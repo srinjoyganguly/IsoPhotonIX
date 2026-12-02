@@ -102,7 +102,7 @@ def tidy_mode(vendor,mesh,span,wave,treatment,slab,ref):
 
 def tidy_study(ref):
     import tidy3d as td
-    td.log.setLevel('ERROR')
+    td.config.logging.level='ERROR'
     output={}
     for vendor in DIMENSIONS:
         wave=PORT_WAVE if vendor=='lumerical' else 1.55
