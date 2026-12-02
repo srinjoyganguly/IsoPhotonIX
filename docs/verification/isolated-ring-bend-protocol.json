@@ -1,0 +1,27 @@
+{
+  "study": "finite-height isolated lower semicircle with two tangent straight leads",
+  "vendor_geometries": {
+    "lumerical": {"radius_um":3.1,"width_um":0.4,"height_um":0.18,"top_index":1.0},
+    "tidy3d": {"radius_um":5.0,"width_um":0.43,"height_um":0.22,"top_index":1.44}
+  },
+  "material_assumptions": "Nondispersive Si n=3.48 on n=1.44 substrate. Same reciprocal bounded wall operator and vertical mixture as the latest loaded-ring reference. True material and geometry differ between vendor examples.",
+  "meshes_cells_per_um": [20,24],
+  "coordinate_convention": "Source excites the left descending leg. Physical field planes are y=+0.75 um on both straight tangent leads with x=+-R. Tangencies at y=0. Gauge uses positive transverse Ex on both legs. A continuous transported polar TE basis reverses transverse sign around a half circle. Use exp(+i omega t) Fourier convention.",
+  "reference": "Independent straight through guide. Measure the forward guided wave at the input and downstream 1 um for straight beta. Subtract its backward launch residual before forming S11. No coupling bus in the isolated device.",
+  "observables": ["S21_bend","S11_bend","t_tangent = S21_bend exp(-i beta_straight 1.5 um)","r_tangent = S11_bend exp(-i beta_straight 1.5 um)","effective group delay = d(arg(t_tangent))/d(omega)","straight and face control spectra"],
+  "band_um":[1.5,1.6],"samples":201,"centre_wavelength_um":1.55,
+  "gates": {
+    "min_incident_amplitude_relative_to_peak":0.03,
+    "straight_power_absolute_difference_from_one":0.04,
+    "device_incident_magnitude_difference_from_one":0.05,
+    "device_incident_phase_rad":0.06,
+    "max_collected_power":1.05,
+    "partial_window_fraction":0.8,
+    "max_absolute_complex_change_partial_to_full":0.02,
+    "phase_amplitude_floor":0.01,
+    "phase_floor_multiple_of_window_or_straight_backscatter":3.0,
+    "mesh_power_difference_absolute":0.02,
+    "mesh_wrapped_phase_difference_rad":0.10
+  },
+  "interpretation":"Weak returns remain available as complex raw numbers. Return phase requires contrast above an independent straight residual and two-window noise, on both meshes. Do not infer pure bend loss, a complete S-matrix, convergence order, or commercial isolated S-parameter agreement from a single launch. Zero-coupling ring predictions and published fully loaded powers are different observables."
+}

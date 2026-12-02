@@ -1,0 +1,10 @@
+{
+  "registered_before_first_coupler_or_bend_field": true,
+  "case": "Open lower semicircle with two straight tangent leads, measured with and without a single straight bus below it; 100 nm physical edge-to-edge separation. One bus-left and one left-leg incident column. All terminal guides enter normal PML.",
+  "stack": "Historical reciprocal-wall model. Lumerical: R 3.1 um, width 0.4, thickness 0.18, n_Si=3.48, n_oxide=1.44, n_air=1. Tidy3D: R 5 um, width 0.43, thickness 0.22; oxide top and bottom.",
+  "mesh_cells_per_um": [20,24],
+  "reference_planes": "Cartesian x=-4.25/+4.25 or -6.25/+6.25 um for Lumerical/Tidy3D buses and y=+0.75 um for both vertical terminal legs on both meshes. Independently driven uniform bus reference; independently driven vertical leg reference sampled at y=+0.75 and -0.25 um. No circular output phase alignment.",
+  "phase_gauge": "Native E/H collocated at the same instant on the Ez Yee sites; exp(+i omega t) DFT, common positive transverse electric field in locally positive-axis modal basis (Ey on buses, Ex on vertical legs). Input bus travels +x, input leg travels -y. Return coefficient removes its same-source straight-reference backward wave.",
+  "spectral_measurement": "201 bins across 1.50-1.60 um, local projections interpolated between five same-gauge modal bases. Compare first 80% and full synchronized time traces; all physical powers reported without clipping. Native weak reflection can be masked.",
+  "gates": "Straight-reference incident amplitude >=3% of spectrum max; device/reference incident amplitude ratio [0.9,1.1]; straight transfer power [0.90,1.10]; sum of measured outgoing mode powers <=1.05; maximum outer two-row mode-aperture fraction <=0.05. Early-final power change <=0.02 and absolute amplitude change <=0.01 for each channel. Phase requires both |S| >=0.02 and early-final phase change <=0.05 rad. Cross-mesh power difference <=0.02 absolute and strong-channel phase difference <=0.1 rad. No vendor-phase gate for unpublished component coefficients. Coupler-level success is separate from loaded-ring agreement."
+}
