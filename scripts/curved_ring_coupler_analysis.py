@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.curved_ring_coupler import BASIS, GATES, WAVES, configuration, file_sha, spectrum
+from scripts.curved_ring_coupler import BASIS, GATES, WAVES, configuration, file_sha, spectrum, tempfile_file
 
 
 def vectors(value):
@@ -281,6 +281,6 @@ if __name__=='__main__':
     else:
         if args.output is None: p.error('Select an output path for the spectral receipt.')
         report=duration_analysis(args.input) if args.duration_check else analyze(args.input)
-        with args.output.open('x') as out:
+        with tempfile_file(args.output,'w') as out:
             json.dump(report,out,separators=(',',':'),allow_nan=False)
             out.write('\n')

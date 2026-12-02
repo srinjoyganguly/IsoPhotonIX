@@ -1,0 +1,2238 @@
+{
+  "schema": 1,
+  "wavelength_um": 1.55,
+  "allowed_absolute_difference": 2e-09,
+  "complex_encoding": "native_values are [real, imaginary]; powers and amplitude ratios have zero imaginary part.",
+  "method": "Separate direct sine and cosine sums on the exact 1550 nm modal basis using native time samples. Identical reference-plane normalization and coherent straight-return subtraction. Modal power is independent of gauge. Complex checks retain the specified modal phases.",
+  "timing": "Each unique native acquisition contributes once. CUDA events bracket synchronized batches and include dispatch gaps. Synchronized stepping and per-acquisition wall time are separate clocks. Exclusive kernel-active time was not acquired.",
+  "lumerical_straight_port_index": {
+    "Ansys_port": {
+      "port": 1,
+      "center_um": [
+        -4.199999999999999,
+        3.5999999999999996,
+        0.08999999999999997
+      ],
+      "aperture_yz_um": [
+        3.0,
+        3.0
+      ],
+      "mode_wavelength_um": 1.5483870967741937,
+      "neff": 1.9325164936753623,
+      "reported_mode_TE_fraction": 0.9471177406367213
+    },
+    "source_project_sha256": "6132a406d16606f4a20122eb362e7a5895a3a9ad91492e035789b8d1698634b4",
+    "method": "Direct native time-domain Fourier sums at the two qualified wavelength samples; unwrap the straight propagation phase using the native transverse mode only to resolve the integer cycle. Interpolate beta linearly to the saved Ansys fundamental TE port wavelength and calculate n_eff=beta*lambda/(2*pi). Native 2 um apertures, uniform spatial grid and fixed material indices differ from the Ansys 3 um aperture, nonuniform grid and dispersive model.",
+    "rows": [
+      {
+        "mesh": 20,
+        "launch": "bus",
+        "straight_length_um": 8.5,
+        "reference_sha256": "74857eb3c605f38ee6fe94a576976f3ff8158d3f7ff9f7c2959692b0d3e2db99",
+        "qualified_sample_wavelengths_um": [
+          1.548,
+          1.5485
+        ],
+        "direct_beta_rad_per_um": [
+          7.82540304076928,
+          7.819388419100972
+        ],
+        "native_longitudinal_n_eff": 1.927293636557121,
+        "native_minus_Ansys": -0.005222857118241331,
+        "difference_percent": -0.270261968543835
+      },
+      {
+        "mesh": 20,
+        "launch": "leg",
+        "straight_length_um": 1.0,
+        "reference_sha256": "3748fbc5695a8065aba741015d7faca67832a3df60a51cafa908cc86913e4c90",
+        "qualified_sample_wavelengths_um": [
+          1.548,
+          1.5485
+        ],
+        "direct_beta_rad_per_um": [
+          7.82540111191984,
+          7.819377752344765
+        ],
+        "native_longitudinal_n_eff": 1.9272914941433565,
+        "native_minus_Ansys": -0.005224999532005725,
+        "difference_percent": -0.2703728298881705
+      },
+      {
+        "mesh": 24,
+        "launch": "bus",
+        "straight_length_um": 8.5,
+        "reference_sha256": "2b752fbd730491c654ee89027418061b6dafd32979795a3271bcd267fe029c83",
+        "qualified_sample_wavelengths_um": [
+          1.548,
+          1.5485
+        ],
+        "direct_beta_rad_per_um": [
+          7.764900211461074,
+          7.758919016991937
+        ],
+        "native_longitudinal_n_eff": 1.9123900924560628,
+        "native_minus_Ansys": -0.020126401219299428,
+        "difference_percent": -1.0414607733061036
+      },
+      {
+        "mesh": 24,
+        "launch": "leg",
+        "straight_length_um": 1.0,
+        "reference_sha256": "a47ed8f9dc98645a775f08f62fb4efeac387c97dc99ba7cfc9ec2289464d4bdf",
+        "qualified_sample_wavelengths_um": [
+          1.548,
+          1.5485
+        ],
+        "direct_beta_rad_per_um": [
+          7.764914217542484,
+          7.7589350600329166
+        ],
+        "native_longitudinal_n_eff": 1.912393932648972,
+        "native_minus_Ansys": -0.020122561026390207,
+        "difference_percent": -1.0412620586808061
+      }
+    ]
+  },
+  "totals": {
+    "acquisitions": 25,
+    "cell_steps": 983451114240,
+    "compile_seconds": 31.15010006200373,
+    "cuda_event_elapsed_seconds": 1756.4942416992187,
+    "synchronized_step_seconds": 1808.2611785430036,
+    "wall_seconds": 2152.882185170998
+  },
+  "by_duration": {
+    "1": {
+      "acquisitions": 20,
+      "cell_steps": 747193655040,
+      "compile_seconds": 25.04777598200144,
+      "cuda_event_elapsed_seconds": 1335.0895680847166,
+      "synchronized_step_seconds": 1374.0335161369921,
+      "wall_seconds": 1649.4775296679982
+    },
+    "2": {
+      "acquisitions": 5,
+      "cell_steps": 236257459200,
+      "compile_seconds": 6.10232408000229,
+      "cuda_event_elapsed_seconds": 421.40467361450186,
+      "synchronized_step_seconds": 434.2276624060114,
+      "wall_seconds": 503.40465550299996
+    }
+  },
+  "stages": [
+    {
+      "path": "duration-x2/lumerical-r20-bend-leg.json",
+      "receipt_sha256": "deee4719306643477f910ddb8b4fb98adb21ea783da701d267e0aed0d6713346",
+      "arrays_sha256": "260658c1c8ef249cf20469fb07c8e2528e2c9a483497e5df36b521cc70c4584d",
+      "acquisition_id": "a7e26b2450e94de9ad357d6eafb09bb9",
+      "duration_multiplier": 2,
+      "requested_duration_um_c": 320.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.1,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            3.0999999999999996,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 20,
+      "role": "bend",
+      "launch": "leg",
+      "grid_shape": [
+        250,
+        170,
+        70
+      ],
+      "cells": 2975000,
+      "steps": 11136,
+      "cell_steps": 33129600000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 1061.580887354864,
+      "native_samples": 1856,
+      "step_batches": 116,
+      "compile_seconds": 1.234643180000603,
+      "cuda_event_elapsed_seconds": 65.32180191040035,
+      "synchronized_step_seconds": 67.27955505300088,
+      "wall_seconds": 80.39015718100018
+    },
+    {
+      "path": "duration-x2/lumerical-r20-coupler-leg.json",
+      "receipt_sha256": "d71b2257fade40b5bb9cb1f83821cd60b026f5373549118eb3500ace2064981e",
+      "arrays_sha256": "94f80a5fc20b78bb8d797444d9ac558a1670f0655806b2374a7e81df292f94e7",
+      "acquisition_id": "a3622c81236e4aa4b3b26a86e8cc8679",
+      "duration_multiplier": 2,
+      "requested_duration_um_c": 320.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -4.25,
+            -3.6,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            4.25,
+            -3.6,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.1,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            3.0999999999999996,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 20,
+      "role": "coupler",
+      "launch": "leg",
+      "grid_shape": [
+        250,
+        170,
+        70
+      ],
+      "cells": 2975000,
+      "steps": 11136,
+      "cell_steps": 33129600000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 1061.580887354864,
+      "native_samples": 1856,
+      "step_batches": 116,
+      "compile_seconds": 1.2970660420005515,
+      "cuda_event_elapsed_seconds": 66.71092483520508,
+      "synchronized_step_seconds": 68.79642150899781,
+      "wall_seconds": 83.315922279
+    },
+    {
+      "path": "duration-x2/lumerical-r20-leg-reference-leg.json",
+      "receipt_sha256": "d75774356177197e00b9af727d2f207694ea4d75389c164cbc5cbea730fe02f7",
+      "arrays_sha256": "0a275079176bcef1b145c8e3d863fe723784bf8eaedd4b74fcf94c6f20213069",
+      "acquisition_id": "ab3b5665bb7d497db02e916f0d3998b3",
+      "duration_multiplier": 2,
+      "requested_duration_um_c": 320.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.1,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_down": {
+          "axis": 1,
+          "native_um": [
+            -3.1,
+            -0.25,
+            0.0
+          ],
+          "inward_sign": 1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 20,
+      "role": "leg-reference",
+      "launch": "leg",
+      "grid_shape": [
+        250,
+        170,
+        70
+      ],
+      "cells": 2975000,
+      "steps": 11136,
+      "cell_steps": 33129600000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 1061.580887354864,
+      "native_samples": 1856,
+      "step_batches": 116,
+      "compile_seconds": 1.1561691150000115,
+      "cuda_event_elapsed_seconds": 61.411121551513666,
+      "synchronized_step_seconds": 63.24297711100007,
+      "wall_seconds": 76.40016538799955
+    },
+    {
+      "path": "duration-x2/lumerical-r24-coupler-leg.json",
+      "receipt_sha256": "db39bc0f5570bb5e697fe182516ec50bd23304b9c781377804ebbbc90ef4a982",
+      "arrays_sha256": "9ba4ea0c92821e61245414f75077fd055b6c62d537d1700839b8ffc91127e42b",
+      "acquisition_id": "c2564d77217240e0b46a5a633fc3fda7",
+      "duration_multiplier": 2,
+      "requested_duration_um_c": 320.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -4.25,
+            -3.5833333333333335,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            4.25,
+            -3.5833333333333335,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.0833333333333335,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            3.083333333333334,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 24,
+      "role": "coupler",
+      "launch": "leg",
+      "grid_shape": [
+        300,
+        204,
+        84
+      ],
+      "cells": 5140800,
+      "steps": 13312,
+      "cell_steps": 68434329600,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 1057.5135276331976,
+      "native_samples": 1664,
+      "step_batches": 104,
+      "compile_seconds": 1.3468517830006022,
+      "cuda_event_elapsed_seconds": 115.26218249511717,
+      "synchronized_step_seconds": 118.76212037100868,
+      "wall_seconds": 134.10474835700006
+    },
+    {
+      "path": "duration-x2/lumerical-r24-leg-reference-leg.json",
+      "receipt_sha256": "27ae8877d1354fe53953e2d4e70506a0b84e351a41a9e27d72d3634553b52eca",
+      "arrays_sha256": "09112a75253174ed71b614fb3a0970626b2b7e31949fad8ed7e27cce41d59cd8",
+      "acquisition_id": "8323b5d9adfc447799bd38ed1ee9653f",
+      "duration_multiplier": 2,
+      "requested_duration_um_c": 320.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.0833333333333335,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_down": {
+          "axis": 1,
+          "native_um": [
+            -3.0833333333333335,
+            -0.25,
+            0.0
+          ],
+          "inward_sign": 1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 24,
+      "role": "leg-reference",
+      "launch": "leg",
+      "grid_shape": [
+        300,
+        204,
+        84
+      ],
+      "cells": 5140800,
+      "steps": 13312,
+      "cell_steps": 68434329600,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 1057.5135276331976,
+      "native_samples": 1664,
+      "step_batches": 104,
+      "compile_seconds": 1.0675939600005222,
+      "cuda_event_elapsed_seconds": 112.6986428222656,
+      "synchronized_step_seconds": 116.14658836200397,
+      "wall_seconds": 129.19366229800016
+    },
+    {
+      "path": "lumerical-r20-bend-leg.json",
+      "receipt_sha256": "9d8d9267a55e78d6129d7e081b85ce011f83d09c885cd8fe0444d672bcc0c793",
+      "arrays_sha256": "9ebcfb86f9552b80de05d3423d680e5c87df79c7f3149d55ddbb3a2cbe2c49ce",
+      "acquisition_id": "364bffb1dd124c42be09a26b039f669d",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 160.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.1,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            3.0999999999999996,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 20,
+      "role": "bend",
+      "launch": "leg",
+      "grid_shape": [
+        250,
+        170,
+        70
+      ],
+      "cells": 2975000,
+      "steps": 5568,
+      "cell_steps": 16564800000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 530.790443677432,
+      "native_samples": 928,
+      "step_batches": 58,
+      "compile_seconds": 1.254445424000096,
+      "cuda_event_elapsed_seconds": 32.633454315185546,
+      "synchronized_step_seconds": 33.53528745599988,
+      "wall_seconds": 46.42514974000005
+    },
+    {
+      "path": "lumerical-r20-bus-reference-bus.json",
+      "receipt_sha256": "74857eb3c605f38ee6fe94a576976f3ff8158d3f7ff9f7c2959692b0d3e2db99",
+      "arrays_sha256": "2c56a99912461cc552596038f4bba7ac25b25fb040aa965f737cb69754f5fb55",
+      "acquisition_id": "1cc5b00d401043029e9dcb00dda87a29",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 160.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -4.25,
+            -3.6,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            4.25,
+            -3.6,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 20,
+      "role": "bus-reference",
+      "launch": "bus",
+      "grid_shape": [
+        250,
+        170,
+        70
+      ],
+      "cells": 2975000,
+      "steps": 5568,
+      "cell_steps": 16564800000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 530.790443677432,
+      "native_samples": 928,
+      "step_batches": 58,
+      "compile_seconds": 1.0223605810001573,
+      "cuda_event_elapsed_seconds": 29.89844354248047,
+      "synchronized_step_seconds": 30.737850951000382,
+      "wall_seconds": 44.81061820500008
+    },
+    {
+      "path": "lumerical-r20-coupler-bus.json",
+      "receipt_sha256": "9d5ca7e53f6962c7959f48d06f179cd877f8d541a81a95a60739e08aca6b89bc",
+      "arrays_sha256": "5732412a450ef492161b561bee4474e9fdc644ed344253aa60ab5310f43eba73",
+      "acquisition_id": "57e8986819614a0980a82e3099821c58",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 160.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -4.25,
+            -3.6,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            4.25,
+            -3.6,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.1,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            3.0999999999999996,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 20,
+      "role": "coupler",
+      "launch": "bus",
+      "grid_shape": [
+        250,
+        170,
+        70
+      ],
+      "cells": 2975000,
+      "steps": 5568,
+      "cell_steps": 16564800000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 530.790443677432,
+      "native_samples": 928,
+      "step_batches": 58,
+      "compile_seconds": 1.3197321170000578,
+      "cuda_event_elapsed_seconds": 32.40565328979492,
+      "synchronized_step_seconds": 33.30634060700049,
+      "wall_seconds": 46.72794107699974
+    },
+    {
+      "path": "lumerical-r20-coupler-leg.json",
+      "receipt_sha256": "89747f926928274b892b7a4610e61112d75e005e49a6368fcde7d900bffb8100",
+      "arrays_sha256": "5502846790db10cf62e1bfdb0482a4c2d28c175544ee86a4fd10c88edf12fbdf",
+      "acquisition_id": "9b7227a0447c4e0887ea1b60ae9336ae",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 160.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -4.25,
+            -3.6,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            4.25,
+            -3.6,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.1,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            3.0999999999999996,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 20,
+      "role": "coupler",
+      "launch": "leg",
+      "grid_shape": [
+        250,
+        170,
+        70
+      ],
+      "cells": 2975000,
+      "steps": 5568,
+      "cell_steps": 16564800000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 530.790443677432,
+      "native_samples": 928,
+      "step_batches": 58,
+      "compile_seconds": 1.322571870000047,
+      "cuda_event_elapsed_seconds": 32.33298205566406,
+      "synchronized_step_seconds": 33.24443052599827,
+      "wall_seconds": 46.46299049499976
+    },
+    {
+      "path": "lumerical-r20-leg-reference-leg.json",
+      "receipt_sha256": "3748fbc5695a8065aba741015d7faca67832a3df60a51cafa908cc86913e4c90",
+      "arrays_sha256": "dafadcf73f8ed7371829a8267abf160458cd402f710be12f1f19d6c5b271aad7",
+      "acquisition_id": "fd6c663a271045daa6621bfc06d77895",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 160.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.1,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_down": {
+          "axis": 1,
+          "native_um": [
+            -3.1,
+            -0.25,
+            0.0
+          ],
+          "inward_sign": 1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 20,
+      "role": "leg-reference",
+      "launch": "leg",
+      "grid_shape": [
+        250,
+        170,
+        70
+      ],
+      "cells": 2975000,
+      "steps": 5568,
+      "cell_steps": 16564800000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 530.790443677432,
+      "native_samples": 928,
+      "step_batches": 58,
+      "compile_seconds": 1.0894084390001808,
+      "cuda_event_elapsed_seconds": 30.13144442749023,
+      "synchronized_step_seconds": 30.987972898001317,
+      "wall_seconds": 43.18763158499996
+    },
+    {
+      "path": "lumerical-r24-bend-leg.json",
+      "receipt_sha256": "d6799fa63c04fc22a0af9237f975f394546457dd44569a2044b5d4d6b1680945",
+      "arrays_sha256": "c29350b9a5d4d93e499a9fc3a40f8af3597c481a1887c3dd1c2a71fa72f1585f",
+      "acquisition_id": "ddeac9c9044748ff880f22ca8fb344f7",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 160.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.0833333333333335,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            3.083333333333334,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 24,
+      "role": "bend",
+      "launch": "leg",
+      "grid_shape": [
+        300,
+        204,
+        84
+      ],
+      "cells": 5140800,
+      "steps": 6656,
+      "cell_steps": 34217164800,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 528.7567638165988,
+      "native_samples": 832,
+      "step_batches": 52,
+      "compile_seconds": 1.3432099110004856,
+      "cuda_event_elapsed_seconds": 60.675880004882806,
+      "synchronized_step_seconds": 62.416704721000315,
+      "wall_seconds": 77.09491412599982
+    },
+    {
+      "path": "lumerical-r24-bus-reference-bus.json",
+      "receipt_sha256": "2b752fbd730491c654ee89027418061b6dafd32979795a3271bcd267fe029c83",
+      "arrays_sha256": "a47094bdb42a787ebc6a0ef297568d29f7495ea253ca7cccc622a44b1c588652",
+      "acquisition_id": "a4cafce50d66425caaeac04bc9e5d35d",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 160.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -4.25,
+            -3.5833333333333335,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            4.25,
+            -3.5833333333333335,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 24,
+      "role": "bus-reference",
+      "launch": "bus",
+      "grid_shape": [
+        300,
+        204,
+        84
+      ],
+      "cells": 5140800,
+      "steps": 6656,
+      "cell_steps": 34217164800,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 528.7567638165988,
+      "native_samples": 832,
+      "step_batches": 52,
+      "compile_seconds": 1.1034661290004806,
+      "cuda_event_elapsed_seconds": 57.58525213623045,
+      "synchronized_step_seconds": 59.21197664000192,
+      "wall_seconds": 71.72456799799966
+    },
+    {
+      "path": "lumerical-r24-coupler-bus.json",
+      "receipt_sha256": "df85a0719386290c1437e7ac739e2ff051a0e6676d524146224a7beb5ee589f0",
+      "arrays_sha256": "4941446574aed79fb6de8f238bdaf2bedd55e366fb41ec1e2e519df3b635126f",
+      "acquisition_id": "dd93b03e14ff446d8b94a394812ec36a",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 160.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -4.25,
+            -3.5833333333333335,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            4.25,
+            -3.5833333333333335,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.0833333333333335,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            3.083333333333334,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 24,
+      "role": "coupler",
+      "launch": "bus",
+      "grid_shape": [
+        300,
+        204,
+        84
+      ],
+      "cells": 5140800,
+      "steps": 6656,
+      "cell_steps": 34217164800,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 528.7567638165988,
+      "native_samples": 832,
+      "step_batches": 52,
+      "compile_seconds": 1.3485623830001714,
+      "cuda_event_elapsed_seconds": 62.31110278320313,
+      "synchronized_step_seconds": 64.14852179999616,
+      "wall_seconds": 79.07226148300015
+    },
+    {
+      "path": "lumerical-r24-coupler-leg.json",
+      "receipt_sha256": "79310f2a54540d3c93929abb70d56ac4b65eb74c449479030626ed749f393224",
+      "arrays_sha256": "311496a4df31e6b64bff9a6d121c71cfc9003aca401c067786639102ef9554c1",
+      "acquisition_id": "338823cc911640daaaf131417cd4fcbf",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 160.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -4.25,
+            -3.5833333333333335,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            4.25,
+            -3.5833333333333335,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.0833333333333335,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            3.083333333333334,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 24,
+      "role": "coupler",
+      "launch": "leg",
+      "grid_shape": [
+        300,
+        204,
+        84
+      ],
+      "cells": 5140800,
+      "steps": 6656,
+      "cell_steps": 34217164800,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 528.7567638165988,
+      "native_samples": 832,
+      "step_batches": 52,
+      "compile_seconds": 1.4656415310000739,
+      "cuda_event_elapsed_seconds": 62.66218957519532,
+      "synchronized_step_seconds": 64.4969616669996,
+      "wall_seconds": 79.23163358599959
+    },
+    {
+      "path": "lumerical-r24-leg-reference-leg.json",
+      "receipt_sha256": "a47ed8f9dc98645a775f08f62fb4efeac387c97dc99ba7cfc9ec2289464d4bdf",
+      "arrays_sha256": "5a75495998bddd6a105d6e0ba545b9f8170f17737d501f3e06294a964eb8c94b",
+      "acquisition_id": "335619bccccf4dd38d596b3079969cc0",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 160.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -3.0833333333333335,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_down": {
+          "axis": 1,
+          "native_um": [
+            -3.0833333333333335,
+            -0.25,
+            0.0
+          ],
+          "inward_sign": 1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "lumerical",
+      "mesh": 24,
+      "role": "leg-reference",
+      "launch": "leg",
+      "grid_shape": [
+        300,
+        204,
+        84
+      ],
+      "cells": 5140800,
+      "steps": 6656,
+      "cell_steps": 34217164800,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 528.7567638165988,
+      "native_samples": 832,
+      "step_batches": 52,
+      "compile_seconds": 1.110381936000067,
+      "cuda_event_elapsed_seconds": 57.153499145507816,
+      "synchronized_step_seconds": 58.79996063900262,
+      "wall_seconds": 71.76707432700005
+    },
+    {
+      "path": "tidy3d-r20-bend-leg.json",
+      "receipt_sha256": "ec8c3bdaaed98d200b32c43e1d4e4c6a2636e9337bad3f2b59a336a28bdee0ad",
+      "arrays_sha256": "e17f826e48c9c68452020e321f0022c83b436d8057bf2df81334ce447f112ef1",
+      "acquisition_id": "23e9f17811994850823a660b56501c9e",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 190.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "tidy3d",
+      "mesh": 20,
+      "role": "bend",
+      "launch": "leg",
+      "grid_shape": [
+        330,
+        210,
+        70
+      ],
+      "cells": 4851000,
+      "steps": 6624,
+      "cell_steps": 32133024000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 631.4575967886691,
+      "native_samples": 1104,
+      "step_batches": 69,
+      "compile_seconds": 1.3186173860003692,
+      "cuda_event_elapsed_seconds": 65.54694250488281,
+      "synchronized_step_seconds": 67.41376367899466,
+      "wall_seconds": 81.444085911
+    },
+    {
+      "path": "tidy3d-r20-bus-reference-bus.json",
+      "receipt_sha256": "e19521713ba9a0520f93bacd52c1b069439f463b8b7849ce25f297a8ec9526c7",
+      "arrays_sha256": "9320249fa7f7a1fc63a2103bc356e38907db48f641223fbedff247f60eb3ca8e",
+      "acquisition_id": "734760daf7554aefb66f28faa620a8d3",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 190.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -6.25,
+            -5.55,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            6.25,
+            -5.55,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "tidy3d",
+      "mesh": 20,
+      "role": "bus-reference",
+      "launch": "bus",
+      "grid_shape": [
+        330,
+        210,
+        70
+      ],
+      "cells": 4851000,
+      "steps": 6624,
+      "cell_steps": 32133024000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 631.4575967886691,
+      "native_samples": 1104,
+      "step_batches": 69,
+      "compile_seconds": 1.0479118200000812,
+      "cuda_event_elapsed_seconds": 64.87927636718752,
+      "synchronized_step_seconds": 66.7563087449962,
+      "wall_seconds": 78.95882265900036
+    },
+    {
+      "path": "tidy3d-r20-coupler-bus.json",
+      "receipt_sha256": "e1a8921a96c495acf68fa7f6db86d7315d4c72666a6d37b57dc5ea72f95b024f",
+      "arrays_sha256": "4768a0203d16a0fdbd7e8fb81f17a332443987fde1ca0f3023fc575b3cde29ea",
+      "acquisition_id": "e4b5980170bd46fd929f69fc189bfc41",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 190.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -6.25,
+            -5.55,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            6.25,
+            -5.55,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "tidy3d",
+      "mesh": 20,
+      "role": "coupler",
+      "launch": "bus",
+      "grid_shape": [
+        330,
+        210,
+        70
+      ],
+      "cells": 4851000,
+      "steps": 6624,
+      "cell_steps": 32133024000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 631.4575967886691,
+      "native_samples": 1104,
+      "step_batches": 69,
+      "compile_seconds": 1.4927463089998128,
+      "cuda_event_elapsed_seconds": 66.81153533935547,
+      "synchronized_step_seconds": 68.76583199099878,
+      "wall_seconds": 82.58724786099992
+    },
+    {
+      "path": "tidy3d-r20-coupler-leg.json",
+      "receipt_sha256": "2692d01743a0425febab296f0fee7ea1296a9ef69d8c1a3d018ccf9f370d883f",
+      "arrays_sha256": "db3dd5aa9c7b26101483f3ac11eadf1afa3e61c4fba760d1eb59d5b26302914c",
+      "acquisition_id": "6ecf19c4671c4ab3951c3c04ef967d0b",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 190.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -6.25,
+            -5.55,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            6.25,
+            -5.55,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "tidy3d",
+      "mesh": 20,
+      "role": "coupler",
+      "launch": "leg",
+      "grid_shape": [
+        330,
+        210,
+        70
+      ],
+      "cells": 4851000,
+      "steps": 6624,
+      "cell_steps": 32133024000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 631.4575967886691,
+      "native_samples": 1104,
+      "step_batches": 69,
+      "compile_seconds": 1.334632435000458,
+      "cuda_event_elapsed_seconds": 66.3296069946289,
+      "synchronized_step_seconds": 68.30724968899995,
+      "wall_seconds": 82.75075203100005
+    },
+    {
+      "path": "tidy3d-r20-leg-reference-leg.json",
+      "receipt_sha256": "508219843f66181891cf7f7b1e6176faf0ac144dec33f547240e9f19fb94ae19",
+      "arrays_sha256": "b0335ad345440ec3eb871d168ac267ceded7554f836edd3da4fd1be5500b1690",
+      "acquisition_id": "3f3e84d2ad984530b040d1f233d7c952",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 190.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_down": {
+          "axis": 1,
+          "native_um": [
+            -5.0,
+            -0.25,
+            0.0
+          ],
+          "inward_sign": 1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "tidy3d",
+      "mesh": 20,
+      "role": "leg-reference",
+      "launch": "leg",
+      "grid_shape": [
+        330,
+        210,
+        70
+      ],
+      "cells": 4851000,
+      "steps": 6624,
+      "cell_steps": 32133024000,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 631.4575967886691,
+      "native_samples": 1104,
+      "step_batches": 69,
+      "compile_seconds": 1.4080089549997865,
+      "cuda_event_elapsed_seconds": 63.47158880615233,
+      "synchronized_step_seconds": 65.27113756300878,
+      "wall_seconds": 78.35455002799972
+    },
+    {
+      "path": "tidy3d-r24-bend-leg.json",
+      "receipt_sha256": "e9da73a11e7b6ff2a72640129a63b0da4ae21fc4950579b381b922e90704e57d",
+      "arrays_sha256": "c63674d86fe377db0f350a2e326fde7215c3a164e6ead5ac966c4421339d7378",
+      "acquisition_id": "db53cdf0b0564976a916de0e140b3709",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 190.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "tidy3d",
+      "mesh": 24,
+      "role": "bend",
+      "launch": "leg",
+      "grid_shape": [
+        396,
+        252,
+        84
+      ],
+      "cells": 8382528,
+      "steps": 7936,
+      "cell_steps": 66523742208,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 630.4407568582525,
+      "native_samples": 992,
+      "step_batches": 62,
+      "compile_seconds": 1.2921895569998014,
+      "cuda_event_elapsed_seconds": 110.64650524902345,
+      "synchronized_step_seconds": 113.92600775200208,
+      "wall_seconds": 128.75697614099954
+    },
+    {
+      "path": "tidy3d-r24-bus-reference-bus.json",
+      "receipt_sha256": "27cc41efad6194641b793369474e541da22a87e73d129f6833429f211c4c2a9e",
+      "arrays_sha256": "c5e02e320168875d68952f84568d23b0d7952dcd868e54fe993c7757ebdf347a",
+      "acquisition_id": "94afc3cd23634fd1b9c443b238b94d15",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 190.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -6.25,
+            -5.541666666666666,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            6.25,
+            -5.541666666666666,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "tidy3d",
+      "mesh": 24,
+      "role": "bus-reference",
+      "launch": "bus",
+      "grid_shape": [
+        396,
+        252,
+        84
+      ],
+      "cells": 8382528,
+      "steps": 7936,
+      "cell_steps": 66523742208,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 630.4407568582525,
+      "native_samples": 992,
+      "step_batches": 62,
+      "compile_seconds": 1.0513192600001275,
+      "cuda_event_elapsed_seconds": 105.70110595703129,
+      "synchronized_step_seconds": 108.81297846899724,
+      "wall_seconds": 121.88282593199983
+    },
+    {
+      "path": "tidy3d-r24-coupler-bus.json",
+      "receipt_sha256": "d0ef3d5095890f84ec5c83a16b7269d7dd6b03292813d4dff51aa16da760f065",
+      "arrays_sha256": "97116de519bd461d7868a1a8e18a607407cbf46be75b3b011b3d1f670413b9a4",
+      "acquisition_id": "4b29cc59d0f9419d93672406aab5ce40",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 190.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -6.25,
+            -5.541666666666666,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            6.25,
+            -5.541666666666666,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "tidy3d",
+      "mesh": 24,
+      "role": "coupler",
+      "launch": "bus",
+      "grid_shape": [
+        396,
+        252,
+        84
+      ],
+      "cells": 8382528,
+      "steps": 7936,
+      "cell_steps": 66523742208,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 630.4407568582525,
+      "native_samples": 992,
+      "step_batches": 62,
+      "compile_seconds": 1.3214051189997917,
+      "cuda_event_elapsed_seconds": 112.35723596191401,
+      "synchronized_step_seconds": 115.75240214699534,
+      "wall_seconds": 130.9514516729996
+    },
+    {
+      "path": "tidy3d-r24-coupler-leg.json",
+      "receipt_sha256": "201ffdd30956b17cf5af8f2db2ad0d5f860bb760359bb5b62ac6f215312e4ef9",
+      "arrays_sha256": "101b3d8a533dd8ab6340ae8cbaf991c7f31c4fc3cac3e48e8fde2a8a4d89f05d",
+      "acquisition_id": "2a67f5b391db4ee8a80a9b6c288f8342",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 190.0,
+      "ports": {
+        "bus_left": {
+          "axis": 0,
+          "native_um": [
+            -6.25,
+            -5.541666666666666,
+            0.0
+          ],
+          "inward_sign": 1
+        },
+        "bus_right": {
+          "axis": 0,
+          "native_um": [
+            6.25,
+            -5.541666666666666,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_right": {
+          "axis": 1,
+          "native_um": [
+            5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "tidy3d",
+      "mesh": 24,
+      "role": "coupler",
+      "launch": "leg",
+      "grid_shape": [
+        396,
+        252,
+        84
+      ],
+      "cells": 8382528,
+      "steps": 7936,
+      "cell_steps": 66523742208,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 630.4407568582525,
+      "native_samples": 992,
+      "step_batches": 62,
+      "compile_seconds": 1.3231774899995798,
+      "cuda_event_elapsed_seconds": 114.49704370117192,
+      "synchronized_step_seconds": 117.94407111899727,
+      "wall_seconds": 133.53698133200032
+    },
+    {
+      "path": "tidy3d-r24-leg-reference-leg.json",
+      "receipt_sha256": "b68cb75cacf43eaa3e931e4260acf2ae62b0526959ca5d8a4a4696d1399fc878",
+      "arrays_sha256": "31fd8535163871c5ec9457309044c655ee0405aa106f557c544419a7c97143e1",
+      "acquisition_id": "ae58eb2eb0d74626839ffec79a156bee",
+      "duration_multiplier": 1,
+      "requested_duration_um_c": 190.0,
+      "ports": {
+        "leg_left": {
+          "axis": 1,
+          "native_um": [
+            -5.0,
+            0.75,
+            0.0
+          ],
+          "inward_sign": -1
+        },
+        "leg_down": {
+          "axis": 1,
+          "native_um": [
+            -5.0,
+            -0.25,
+            0.0
+          ],
+          "inward_sign": 1
+        }
+      },
+      "device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "jax-cuda12-plugin": "0.10.2"
+      },
+      "vendor": "tidy3d",
+      "mesh": 24,
+      "role": "leg-reference",
+      "launch": "leg",
+      "grid_shape": [
+        396,
+        252,
+        84
+      ],
+      "cells": 8382528,
+      "steps": 7936,
+      "cell_steps": 66523742208,
+      "dt_seconds": 7.94406195637919e-17,
+      "simulated_time_fs": 630.4407568582525,
+      "native_samples": 992,
+      "step_batches": 62,
+      "compile_seconds": 1.0779873299998144,
+      "cuda_event_elapsed_seconds": 107.05882592773433,
+      "synchronized_step_seconds": 110.1977570780009,
+      "wall_seconds": 123.74905347799995
+    }
+  ],
+  "centre_checks": [
+    {
+      "receipt_sha256": "deee4719306643477f910ddb8b4fb98adb21ea783da701d267e0aed0d6713346",
+      "reference_sha256": "d75774356177197e00b9af727d2f207694ea4d75389c164cbc5cbea730fe02f7",
+      "native_values": {
+        "s11_physical": [
+          -0.035078786388282254,
+          -0.005110281041744707
+        ],
+        "s21_physical": [
+          -0.14130888746764866,
+          0.9821648659291153
+        ],
+        "straight": [
+          0.05259444722653272,
+          0.998612976261143
+        ],
+        "reference_return": [
+          -1.5230596736208165e-05,
+          4.846924809380546e-06
+        ],
+        "incident_ratio": [
+          0.9999987239110671,
+          5.837985251673973e-06
+        ],
+        "t_tangent": [
+          -0.8388228098321809,
+          0.5300870864755586
+        ],
+        "r_tangent": [
+          -0.01888430728411532,
+          -0.030000319418290546
+        ]
+      },
+      "max_complex_difference": 4.705160927239994e-11
+    },
+    {
+      "receipt_sha256": "d6799fa63c04fc22a0af9237f975f394546457dd44569a2044b5d4d6b1680945",
+      "reference_sha256": "a47ed8f9dc98645a775f08f62fb4efeac387c97dc99ba7cfc9ec2289464d4bdf",
+      "native_values": {
+        "s11_physical": [
+          -0.025149798672981574,
+          0.0006053802329182142
+        ],
+        "s21_physical": [
+          0.04406981739065614,
+          0.9928156503765259
+        ],
+        "straight": [
+          0.11271694427955942,
+          0.9935971677224257
+        ],
+        "reference_return": [
+          -2.9989783287547166e-05,
+          -2.6762884723236032e-06
+        ],
+        "incident_ratio": [
+          0.9999973968512149,
+          -7.899265078299472e-07
+        ],
+        "t_tangent": [
+          -0.7848956511141415,
+          0.6095604000421267
+        ],
+        "r_tangent": [
+          -0.015024178478592028,
+          -0.020178030616522666
+        ]
+      },
+      "max_complex_difference": 5.552161534055141e-11
+    },
+    {
+      "receipt_sha256": "ec8c3bdaaed98d200b32c43e1d4e4c6a2636e9337bad3f2b59a336a28bdee0ad",
+      "reference_sha256": "508219843f66181891cf7f7b1e6176faf0ac144dec33f547240e9f19fb94ae19",
+      "native_values": {
+        "s11_physical": [
+          0.0023953403692120513,
+          -0.0011684820022359143
+        ],
+        "s21_physical": [
+          0.23018109125790173,
+          0.9711191034520591
+        ],
+        "straight": [
+          -0.9998559732371595,
+          0.017734944972232308
+        ],
+        "reference_return": [
+          0.00019710651259825725,
+          -1.3608502985875351e-05
+        ],
+        "incident_ratio": [
+          1.00000226641549,
+          3.4765302690424445e-06
+        ],
+        "t_tangent": [
+          0.9768983629169057,
+          -0.20426756079338532
+        ],
+        "r_tangent": [
+          -0.0011043517089775687,
+          -0.0024255747724620863
+        ]
+      },
+      "max_complex_difference": 6.38011883166305e-11
+    },
+    {
+      "receipt_sha256": "e9da73a11e7b6ff2a72640129a63b0da4ae21fc4950579b381b922e90704e57d",
+      "reference_sha256": "b68cb75cacf43eaa3e931e4260acf2ae62b0526959ca5d8a4a4696d1399fc878",
+      "native_values": {
+        "s11_physical": [
+          0.004421632545730106,
+          0.0036123177050348255
+        ],
+        "s21_physical": [
+          -0.529769283446404,
+          0.8461758810315158
+        ],
+        "straight": [
+          -0.9995303416225932,
+          -0.032052775771324725
+        ],
+        "reference_return": [
+          0.00018082573965897937,
+          4.823370495824705e-06
+        ],
+        "incident_ratio": [
+          1.0000156499882615,
+          5.287065585356574e-06
+        ],
+        "t_tangent": [
+          0.8706620951033873,
+          0.4884840135285478
+        ],
+        "r_tangent": [
+          0.003395608820622924,
+          -0.004590154061562156
+        ]
+      },
+      "max_complex_difference": 5.609434436025227e-11
+    },
+    {
+      "receipt_sha256": "9d8d9267a55e78d6129d7e081b85ce011f83d09c885cd8fe0444d672bcc0c793",
+      "reference_sha256": "3748fbc5695a8065aba741015d7faca67832a3df60a51cafa908cc86913e4c90",
+      "native_values": {
+        "s11_physical": [
+          -0.03505009171034724,
+          -0.005145038220828473
+        ],
+        "s21_physical": [
+          -0.14184550340073912,
+          0.9820461367036522
+        ],
+        "straight": [
+          0.05262610662547875,
+          0.9986698613450512
+        ],
+        "reference_return": [
+          -1.7073312081086184e-05,
+          4.203753889110199e-06
+        ],
+        "incident_ratio": [
+          0.9999980791957694,
+          9.650047727125136e-06
+        ],
+        "t_tangent": [
+          -0.8391035798226176,
+          0.5295658068441026
+        ],
+        "r_tangent": [
+          -0.018837953666782536,
+          -0.030001864089514378
+        ]
+      },
+      "max_complex_difference": 5.1756893507763695e-11
+    },
+    {
+      "receipt_sha256": "9d5ca7e53f6962c7959f48d06f179cd877f8d541a81a95a60739e08aca6b89bc",
+      "reference_sha256": "74857eb3c605f38ee6fe94a576976f3ff8158d3f7ff9f7c2959692b0d3e2db99",
+      "native_values": {
+        "bus_left": [
+          0.000748731103150612,
+          -0.0014525459778747369
+        ],
+        "bus_right": [
+          -0.8211451095698968,
+          -0.4204732138280756
+        ],
+        "leg_left": [
+          0.0029230611216447436,
+          0.005912516404111685
+        ],
+        "leg_right": [
+          0.3434942185752663,
+          -0.16718220752587112
+        ],
+        "reference_forward_power": [
+          1.0001400817813972,
+          0.0
+        ],
+        "reference_backward_power": [
+          2.1097254082573227e-09,
+          0.0
+        ],
+        "incident_amplitude_ratio": [
+          0.999999796658199,
+          0.0
+        ]
+      },
+      "max_complex_difference": 3.97237798210881e-13
+    },
+    {
+      "receipt_sha256": "89747f926928274b892b7a4610e61112d75e005e49a6368fcde7d900bffb8100",
+      "reference_sha256": "3748fbc5695a8065aba741015d7faca67832a3df60a51cafa908cc86913e4c90",
+      "native_values": {
+        "bus_left": [
+          0.0028639193009218486,
+          0.005875003407503823
+        ],
+        "bus_right": [
+          -0.34342804750840994,
+          0.16719846294886032
+        ],
+        "leg_left": [
+          -0.03293393963341136,
+          -0.006534717332200949
+        ],
+        "leg_right": [
+          -0.17961855443564514,
+          0.890447189763496
+        ],
+        "reference_forward_power": [
+          1.0001109990575,
+          0.0
+        ],
+        "reference_backward_power": [
+          3.091695321783726e-10,
+          0.0
+        ],
+        "incident_amplitude_ratio": [
+          0.9999981970158367,
+          0.0
+        ]
+      },
+      "max_complex_difference": 6.099060286824305e-13
+    },
+    {
+      "receipt_sha256": "df85a0719386290c1437e7ac739e2ff051a0e6676d524146224a7beb5ee589f0",
+      "reference_sha256": "2b752fbd730491c654ee89027418061b6dafd32979795a3271bcd267fe029c83",
+      "native_values": {
+        "bus_left": [
+          -0.0027741375568288164,
+          -0.0011110218469020418
+        ],
+        "bus_right": [
+          -0.9239728874855375,
+          0.049482869325542155
+        ],
+        "leg_left": [
+          0.008074259335205653,
+          -0.001348354838306929
+        ],
+        "leg_right": [
+          0.25840167759908145,
+          -0.2717557400314531
+        ],
+        "reference_forward_power": [
+          0.9998262693171146,
+          0.0
+        ],
+        "reference_backward_power": [
+          4.932674736568499e-10,
+          0.0
+        ],
+        "incident_amplitude_ratio": [
+          1.0000003339941286,
+          0.0
+        ]
+      },
+      "max_complex_difference": 6.508019132710037e-13
+    },
+    {
+      "receipt_sha256": "79310f2a54540d3c93929abb70d56ac4b65eb74c449479030626ed749f393224",
+      "reference_sha256": "a47ed8f9dc98645a775f08f62fb4efeac387c97dc99ba7cfc9ec2289464d4bdf",
+      "native_values": {
+        "bus_left": [
+          0.008044778204551264,
+          -0.0013624425980846096
+        ],
+        "bus_right": [
+          -0.2583544905205499,
+          0.2718087419731247
+        ],
+        "leg_left": [
+          -0.025101726437494955,
+          -0.0035977028983198624
+        ],
+        "leg_right": [
+          -0.009391308717682978,
+          0.9135201513827
+        ],
+        "reference_forward_power": [
+          0.9999404412337475,
+          0.0
+        ],
+        "reference_backward_power": [
+          9.065496216211356e-10,
+          0.0
+        ],
+        "incident_amplitude_ratio": [
+          0.999997412846682,
+          0.0
+        ]
+      },
+      "max_complex_difference": 5.893151325344521e-13
+    },
+    {
+      "receipt_sha256": "e1a8921a96c495acf68fa7f6db86d7315d4c72666a6d37b57dc5ea72f95b024f",
+      "reference_sha256": "e19521713ba9a0520f93bacd52c1b069439f463b8b7849ce25f297a8ec9526c7",
+      "native_values": {
+        "bus_left": [
+          -0.0015498864258610813,
+          -0.0007670365647930873
+        ],
+        "bus_right": [
+          -0.6355206229493614,
+          -0.679122465862844
+        ],
+        "leg_left": [
+          0.0036733187986260256,
+          -0.0018955075586664933
+        ],
+        "leg_right": [
+          0.32971489726080017,
+          -0.1614855690012395
+        ],
+        "reference_forward_power": [
+          1.0000270086960124,
+          0.0
+        ],
+        "reference_backward_power": [
+          3.9382607487357486e-08,
+          0.0
+        ],
+        "incident_amplitude_ratio": [
+          0.9999995572725924,
+          0.0
+        ]
+      },
+      "max_complex_difference": 5.010822896327728e-13
+    },
+    {
+      "receipt_sha256": "2692d01743a0425febab296f0fee7ea1296a9ef69d8c1a3d018ccf9f370d883f",
+      "reference_sha256": "508219843f66181891cf7f7b1e6176faf0ac144dec33f547240e9f19fb94ae19",
+      "native_values": {
+        "bus_left": [
+          0.0037105497875211785,
+          -0.0018809876820134932
+        ],
+        "bus_right": [
+          -0.32926582342412114,
+          0.16127944213879478
+        ],
+        "leg_left": [
+          0.0007103755272585344,
+          -0.0021793522556392227
+        ],
+        "leg_right": [
+          0.14695967181448247,
+          0.916353228355786
+        ],
+        "reference_forward_power": [
+          1.0000264954911957,
+          0.0
+        ],
+        "reference_backward_power": [
+          3.903616866216352e-08,
+          0.0
+        ],
+        "incident_amplitude_ratio": [
+          1.000001501247325,
+          0.0
+        ]
+      },
+      "max_complex_difference": 5.277808297514104e-13
+    },
+    {
+      "receipt_sha256": "d0ef3d5095890f84ec5c83a16b7269d7dd6b03292813d4dff51aa16da760f065",
+      "reference_sha256": "27cc41efad6194641b793369474e541da22a87e73d129f6833429f211c4c2a9e",
+      "native_values": {
+        "bus_left": [
+          -0.0008170506810792952,
+          0.0017384563528006567
+        ],
+        "bus_right": [
+          0.18970498269317607,
+          -0.9144027657361422
+        ],
+        "leg_left": [
+          -0.0039063616560302454,
+          -0.003223348026126377
+        ],
+        "leg_right": [
+          0.3271568835650793,
+          0.1440833739190945
+        ],
+        "reference_forward_power": [
+          1.0000563276846632,
+          0.0
+        ],
+        "reference_backward_power": [
+          1.9103570811031574e-08,
+          0.0
+        ],
+        "incident_amplitude_ratio": [
+          0.9999976357963525,
+          0.0
+        ]
+      },
+      "max_complex_difference": 4.291889684260337e-13
+    },
+    {
+      "receipt_sha256": "201ffdd30956b17cf5af8f2db2ad0d5f860bb760359bb5b62ac6f215312e4ef9",
+      "reference_sha256": "b68cb75cacf43eaa3e931e4260acf2ae62b0526959ca5d8a4a4696d1399fc878",
+      "native_values": {
+        "bus_left": [
+          -0.003878125100679984,
+          -0.0032147600363848887
+        ],
+        "bus_right": [
+          -0.3268651158387161,
+          -0.14397739718139285
+        ],
+        "leg_left": [
+          0.004408773785132922,
+          0.006228447954955624
+        ],
+        "leg_right": [
+          -0.5452341893107617,
+          0.7560589802040375
+        ],
+        "reference_forward_power": [
+          1.000088284258825,
+          0.0
+        ],
+        "reference_backward_power": [
+          3.272121302615698e-08,
+          0.0
+        ],
+        "incident_amplitude_ratio": [
+          1.0000140681103091,
+          0.0
+        ]
+      },
+      "max_complex_difference": 5.005493724974932e-13
+    },
+    {
+      "receipt_sha256": "d71b2257fade40b5bb9cb1f83821cd60b026f5373549118eb3500ace2064981e",
+      "reference_sha256": "d75774356177197e00b9af727d2f207694ea4d75389c164cbc5cbea730fe02f7",
+      "native_values": {
+        "bus_left": [
+          0.0028730236727237107,
+          0.0058667091215724755
+        ],
+        "bus_right": [
+          -0.3433159826907316,
+          0.16731919372277324
+        ],
+        "leg_left": [
+          -0.03296778487233758,
+          -0.006512713110654462
+        ],
+        "leg_right": [
+          -0.1792120543729072,
+          0.890619326437637
+        ],
+        "reference_forward_power": [
+          0.9999940522362027,
+          0.0
+        ],
+        "reference_backward_power": [
+          2.5546375704878337e-10,
+          0.0
+        ],
+        "incident_amplitude_ratio": [
+          0.999998768425434,
+          0.0
+        ]
+      },
+      "max_complex_difference": 5.090313294127974e-13
+    },
+    {
+      "receipt_sha256": "db39bc0f5570bb5e697fe182516ec50bd23304b9c781377804ebbbc90ef4a982",
+      "reference_sha256": "27ae8877d1354fe53953e2d4e70506a0b84e351a41a9e27d72d3634553b52eca",
+      "native_values": {
+        "bus_left": [
+          0.00804481513491754,
+          -0.0013621139538177785
+        ],
+        "bus_right": [
+          -0.2583554859572789,
+          0.2718300933041432
+        ],
+        "leg_left": [
+          -0.025107545275214714,
+          -0.003597552259198671
+        ],
+        "leg_right": [
+          -0.00937602738260602,
+          0.9135598066449153
+        ],
+        "reference_forward_power": [
+          1.0000066711683073,
+          0.0
+        ],
+        "reference_backward_power": [
+          8.119525202713372e-10,
+          0.0
+        ],
+        "incident_amplitude_ratio": [
+          0.9999964547447752,
+          0.0
+        ]
+      },
+      "max_complex_difference": 4.029838923720177e-13
+    }
+  ],
+  "published_input_sha256": {
+    "isolated-ring-bend.json": "7b0320c7fd6573f18e6116c37de7cb293d25a216871b8257af92030cd6fa844e",
+    "curved-ring-coupler-spectrum.json": "6f8abcb0a0718edab23637397c0b71a0929f3e25b4d53e9b3f782b051a52da1a",
+    "curved-ring-coupler-duration.json": "4548cc4a825752e05f50d61de7dc9e3cd19f9d57e3280f87a50a2bad30db787c",
+    "isolated-ring-vendor-references.json": "0e0a6d6b689bd5424c541ec5ebd0c126482baf7e603b7b885781c91d275ccd2c"
+  }
+}

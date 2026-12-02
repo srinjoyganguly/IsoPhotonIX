@@ -306,6 +306,11 @@ def load_and_compare(directory):
         valid=np.asarray(low['pole_phase_valid']) & np.asarray(high['pole_phase_valid'])
         comparisons[vendor]=compare_meshes(as_complex(low),as_complex(high),valid)
     return dict(input_sha256=identity, cases=rows, nominal_window_control=nominal_summary, mesh_comparison_ring_self=comparisons,
+        criteria=dict(central_line_absolute_error_nm=CENTER_LIMIT_NM, mesh_absolute_power=MESH_POWER_LIMIT,
+                      mesh_wrapped_phase_rad=MESH_PHASE_LIMIT, mesh_phase_minimum_power=PHASE_POWER_FLOOR),
+        interpretation=dict(central_peak_height='For the two-half model, interpolate the three component magnitudes across the phase crossing and evaluate at zero round-trip phase. The vendor number is the sampled peak height, with finite spectral resolution.',
+            phase='Positive-exponent Fourier transform. Remove both 0.75 µm tangent leads using the measured straight-leg beta from the same circulating launch and time window. No fitted phase. The open port planes are matched between our meshes; the filed full-device bus ports are a separate fixture.',
+            uncertainty='Two grids and paired observation times test sensitivity. They do not provide a continuum error interval. Power comparisons use like channels from the corresponding full-ring examples. Weak return phase is masked by the native analyses.'),
         scope='Real-frequency pole-phase diagnostic. Two identical half-sections, fundamental travelling mode, physical arc-end planes, no fitted offset. Junction transition, omitted backward/radiative coupling, material and voxelization differences limit the prediction. Paired nearest interior peaks do not identify absolute angular order. Tidy3D published power is digitized; its existing 20-cell native full ring used a different wall operator and no 24-cell reciprocal full-ring run exists.')
 
 
@@ -315,7 +320,7 @@ def plot_comparison(result, directory, output):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
 
-    fig, axes = plt.subplots(2, 2, figsize=(10.5, 6.3), sharex=True, layout='constrained')
+    fig, axes = plt.subplots(2, 2, figsize=(10.5, 6.5), sharex=True, sharey='row', layout='constrained')
     for col,(vendor,title) in enumerate((('lumerical','Ansys Lumerical geometry · 3.1 µm radius'),
                                          ('tidy3d','Tidy3D geometry · 5.0 µm radius'))):
         axes[0,col].set_title(title,loc='left',fontsize=12,weight='bold',pad=9)
@@ -338,10 +343,14 @@ def plot_comparison(result, directory, output):
             axis.set_xlim(x[0],x[-1])
             axis.spines[['top','right']].set_visible(False)
             axis.axvline(1550,color='#98a1aa',linewidth=.8,zorder=0)
-            axis.set_ylim(bottom=0)
         axes[1,col].set_xlabel('Vacuum wavelength (nm)')
-        axes[0,col].legend(frameon=False,fontsize=8,loc='best')
-        axes[1,col].legend(frameon=False,fontsize=8,loc='best')
+    for row in axes:
+        peaks = [np.nanmax(curve.get_ydata()) for panel in row for curve in panel.get_lines()
+                 if len(curve.get_xdata()) > 2 and np.any(np.isfinite(curve.get_ydata()))]
+        row[0].set_ylim(0, 1.06*max(peaks))
+    handles,_ = axes[1,0].get_legend_handles_labels()
+    fig.legend(handles,['20 cells/µm','24 cells/µm','Published full ring (Tidy3D digitized)'],
+               loc='outside lower center',ncols=3,frameon=False,fontsize=9)
     axes[0,0].set_ylabel('Open bus → ring power (%)')
     axes[1,0].set_ylabel('Closed-ring drop power (%)')
     fig.suptitle('Measured junction transfer and the two-half-ring prediction',fontsize=15,weight='bold')

@@ -17,6 +17,7 @@ Powers refer to each example’s own geometry and guided channel. The Lumerical 
 
 ## Current refinement campaign
 
+- [x] Measured the isolated 180° bend and the 100 nm curved bus–ring junction in both vendor geometries at 20 and 24 cells/µm on NVIDIA. Matched straight references and reciprocal launches separate local transfer from accumulated phase. [Component measurements and open resonance gates](../DEVELOPMENT_STATUS.md#ring-substructure-calibration--2-december-2026).
 - [x] Checked the actual 100 nm coupling gap independently against Lumerical at 1550 nm. Four local mesh series expose the size of the coarse-grid error. The 128-cell wall and MPB mode splittings are 0.10992 and 0.11085 against the published 0.109. [Matched gap and sensitivity](RING_GAP_MODES.md).
 - [x] Ran the rotated wall model on the RTX 3080 Ti at 16 cells/µm. The 3,200 µm/c run has 236 of 241 usable bins, 25.50 nm spacing and 0.29248% drop at 1550 nm versus 67.44% published. The longer observation and finer meshes have their own records. [GPU spectrum and raw arrays](verification/v014-ring3d-lumerical-r16-t3200-wall-tensor.json).
 - [x] Reconstructed and checked the Lumerical grating's mirrored fields against the full-width GPU calculation at 12 cells/µm. Maximum differences over five samples were 0.0000161 percentage points in guided power and 2.11 × 10⁻⁷ in complex reflected amplitude. [Field and reflection checks](verification/v014-grating-mirror-lumerical-r12.json).
