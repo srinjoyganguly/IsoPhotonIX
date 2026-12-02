@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
   const page = await browser.newPage({ viewport: { width: 1600, height: 1100 }, acceptDownloads: true });
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   try {
-    await page.goto(base);
+    await page.goto(require('./legacy-workspace.cjs')(base));
     const panel = page.getByRole('region', { name: 'Public mode benchmark evidence' });
     await panel.locator('.benchmark-card').first().waitFor();
     const response = await page.request.get(`${base}/api/benchmarks`);

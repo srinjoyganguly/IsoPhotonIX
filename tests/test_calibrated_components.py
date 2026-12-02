@@ -47,6 +47,10 @@ class CalibratedComponents(unittest.TestCase):
                 self.assertIn('calibration.ipynb',archive.namelist())
                 self.assertIn('run.py',archive.namelist())
                 self.assertEqual(json.loads(archive.read('config.json')),config.model_dump())
+            (root/'calculation/linked-report.json').symlink_to(root/'test.zip')
+            with self.assertRaisesRegex(ValueError, 'linked artifact'):
+                result_zip(root, io.BytesIO())
+            (root/'calculation/linked-report.json').unlink()
             (bundle/'source/scripts/calibrate_multimode.py').write_text('changed')
             with self.assertRaisesRegex(ValueError,'source or settings changed'):
                 verify_source(bundle)

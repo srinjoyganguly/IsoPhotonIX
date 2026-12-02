@@ -13,7 +13,7 @@ const {chromium}=require('playwright');
   page.setDefaultTimeout(60000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   try {
-    await page.goto(origin);
+    await page.goto(require('./legacy-workspace.cjs')(origin));
     await page.getByRole('button',{name:'Calibrated components',exact:true}).click();
     const lab=page.getByRole('region',{name:'Calibrated components',exact:true});
     await lab.getByRole('button',{name:'Multimode slab joint',exact:true}).click();

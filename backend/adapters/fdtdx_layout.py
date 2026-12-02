@@ -4,7 +4,7 @@ import importlib.metadata
 import time
 import numpy as np
 
-from ..layout_grid import rasterize
+from ..layout_grid import rasterize, yee_permittivity
 from .fdtdx_adapter import _runtime
 from .fdtdx_taper import _save_fields
 from scripts.gpu_timing import StageTiming
@@ -57,9 +57,15 @@ def run(config, output_dir):
     key=jax.random.PRNGKey(0)
     objects,arrays,params,sim,_=fdtdx.place_objects(object_list=[volume,scene,source,*bounds.values()],
         config=sim,constraints=constraints,key=key)
+    expected = epsilon[None, ...]
+    sampling = 'Scalar permittivity at cell centres. Checked every initialized voxel before evolving.'
+    if config.get('interface_sampling') == 'yee-average':
+        expected = yee_permittivity(epsilon)
+        arrays = arrays.aset('inv_permittivities', jax.device_put(1 / expected, target))
+        sampling = 'Arithmetic mean of adjacent voxel centres at each staggered E site. Raw component permittivities and their interpolated display values are exported.'
     arrays,objects,_=fdtdx.apply_params(arrays,objects,params,key)
-    actual=np.asarray(1/arrays.inv_permittivities[0])
-    if arrays.fields.E.device != target or actual.shape!=shape or not np.allclose(actual,epsilon,rtol=1e-6,atol=1e-6):
+    actual=np.asarray(1/arrays.inv_permittivities)
+    if arrays.fields.E.device != target or actual.shape != expected.shape or not np.allclose(actual,expected,rtol=1e-6,atol=1e-6):
         raise RuntimeError('The placed device or material grid differs from the validated layout.')
     initialized=time.perf_counter()
     with timer.compile():
@@ -82,8 +88,8 @@ def run(config, output_dir):
         'source':{'type':'Ey soft electric point dipole, ramped sinusoid','position_um':spec['source_um'],
                   'requested_um':spec['requested_source_um'],'wavelength_um':config['wavelength_um'],'startup_periods':4},
         'boundaries':{'faces':'six PML','pml_cells':pml,'pml_um':pml*dx},'field_sampling':'Spatially averaged Yee samples, positive outermost layer omitted in display, raw fields also exported.',
-        'material_sampling':'Scalar permittivity at cell centres. Checked every initialized voxel before evolving.',
-        'material_grid_check':{'cells':int(actual.size),'maximum_absolute_error':float(np.max(abs(actual-epsilon)))},
+        'material_sampling':sampling,
+        'material_grid_check':{'cells':int(epsilon.size),'maximum_absolute_error':float(np.max(abs(actual-expected)))},
         'performance':timer.report(shape=shape,steps=int(step),dt_seconds=sim.time_step_duration,spacing_um=dx,pml_cells=pml),
         'timings':{'initialization_s':initialized-started,'total_s':time.perf_counter()-started},
         'assumptions':['Finite as-drawn solids in homogeneous cladding. Fields include the near-source field.']}

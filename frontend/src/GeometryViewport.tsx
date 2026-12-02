@@ -10,6 +10,7 @@ export type GeometryViewportProps = {
   onSelect: (id: string | null) => void;
   /** Change when opening a different document to fit it without disrupting edits. */
   resetKey?: string | number;
+  theme?: 'light' | 'dark';
 };
 type CameraView = 'iso' | 'xy' | 'xz' | 'yz';
 type ViewportEngine = {
@@ -122,7 +123,7 @@ function axisLabel(text: string, color: string): THREE.Sprite {
   return new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false }));
 }
 
-export function GeometryViewport({ document, selectedId, onSelect, resetKey }: GeometryViewportProps) {
+export function GeometryViewport({ document, selectedId, onSelect, resetKey, theme }: GeometryViewportProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<ViewportEngine | null>(null);
   const documentRef = useRef(document);
@@ -365,6 +366,13 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey }: G
     if (ports) ports.visible = portsVisible;
     engine.render();
   }, [gridVisible, domainVisible, portsVisible, attempt]);
+
+  useEffect(() => {
+    const view = engineRef.current;
+    if (!view) return;
+    view.renderer.setClearColor(theme === 'light' ? 0xeaf0f4 : 0x0b141f);
+    view.render();
+  }, [theme, attempt]);
 
   useEffect(() => { engineRef.current?.fit('iso'); }, [resetKey, attempt]);
 

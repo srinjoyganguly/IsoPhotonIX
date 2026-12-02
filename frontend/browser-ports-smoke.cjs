@@ -26,7 +26,7 @@ const fmt = value => value === null ? 'Masked' : Number(value).toPrecision(6);
   });
   const panel = page.getByRole('region', { name: '2D port measurements', exact: true });
   async function enter() {
-    await page.goto(base); await page.getByRole('navigation', { name: 'Workspace' }).getByRole('button', { name: 'Ports · 2D', exact: true }).click();
+    await page.goto(require('./legacy-workspace.cjs')(base)); await page.getByRole('navigation', { name: 'Workspace' }).getByRole('button', { name: 'Ports · 2D', exact: true }).click();
     await panel.getByText('Port study validated', { exact: true }).waitFor({ timeout: 70000 });
     await panel.locator('input[name="port-target"]').first().waitFor({ timeout: 70000 });
   }

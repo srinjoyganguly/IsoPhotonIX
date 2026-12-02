@@ -17,7 +17,7 @@ const {chromium}=require('playwright');
   async function waitSaved(geometry){await page.waitForFunction(expected=>{const canonical=v=>JSON.stringify(v,(_k,item)=>item&&typeof item==='object'&&!Array.isArray(item)?Object.fromEntries(Object.keys(item).sort().map(k=>[k,item[k]])):item);return canonical(JSON.parse(localStorage.getItem('isophotonix.geometry.v1')))===canonical(expected);},geometry);}
   async function download(locator,name){const waiting=page.waitForEvent('download');await locator.click();const d=await waiting;const file=path.join(output,name);await d.saveAs(file);assert.ok(fs.statSync(file).size>100);return file;}
   try{
-    await page.goto(base);await page.locator('.geometry-3d-host canvas').first().waitFor();
+    await page.goto(require('./legacy-workspace.cjs')(base));await page.locator('.geometry-3d-host canvas').first().waitFor();
     await library.locator(':scope>summary').click();
     const response=await page.request.get(base+'/api/library');assert.equal(response.status(),200);const catalog=await response.json();assert.equal(catalog.components.length,27);
     await library.getByRole('button',{name:`Choose component ${catalog.components[0].name}`,exact:true}).waitFor();

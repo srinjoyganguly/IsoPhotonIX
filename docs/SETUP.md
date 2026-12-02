@@ -39,8 +39,8 @@ python3.11 -m venv .venv
 .venv/bin/python -m pip install --no-cache-dir --timeout 120 -r requirements-api.txt
 ```
 
-The pinned core packages are FastAPI 0.120.4, Uvicorn 0.38.0, Pydantic 2.13.4,
-Starlette 0.49.3, and NumPy 2.4.6. The requirements file also pins the installed
+The pinned core packages are FastAPI 0.140.0, Uvicorn 0.38.0, Pydantic 2.13.4,
+Starlette 1.10.0, and NumPy 2.4.6. The requirements file also pins the installed
 test/HTTP dependencies. If pip reports no versions for a known package, check
 the configured package index and network access; do not install a similarly
 named substitute package. The ordinary index-based pip command above timed out

@@ -13,7 +13,9 @@ def physics_spec(config):
         from .layout_grid import rasterize
         spec, _, _ = rasterize(config)
         keys = ('study_type', 'wavelength_um', 'resolution', 'duration_fs', 'pml_um', 'cladding_index', 'solver')
-        return {k: config[k] for k in keys} | {k: spec[k] for k in ('grid','source_um','epsilon_xyz_sha256')}
+        return ({k: config[k] for k in keys}
+                | {k: spec[k] for k in ('grid','source_um','epsilon_xyz_sha256')}
+                | {'interface_sampling': config.get('interface_sampling', 'cell-center')})
     if config.get('study_type') == 'taper-3d':
         from .taper_geometry import taper_geometry
         keys = ('study_type', 'schema_version', 'wavelength_um', 'resolution', 'duration_fs', 'pml_um', 'cladding_index', 'solver')
@@ -58,6 +60,9 @@ def compare_runs(reference, candidate, directory):
         raise ValueError('Saved coordinate grids differ. This comparison never resamples or interpolates between runs.')
     if not np.array_equal(ra['epsilon'], ca['epsilon']):
         raise ValueError('Actual material grids differ; these are not identical discretized studies.')
+    if ('epsilon_components' in ra) != ('epsilon_components' in ca) or (
+            'epsilon_components' in ra and not np.array_equal(ra['epsilon_components'], ca['epsilon_components'])):
+        raise ValueError('Actual component-specific material grids differ.')
     def metrics(left, right):
         left, right = left.astype(np.float64), right.astype(np.float64)
         delta = right-left

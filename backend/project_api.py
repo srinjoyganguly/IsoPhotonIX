@@ -1,0 +1,61 @@
+"""Local project file endpoints. Opening or saving a project starts no worker."""
+from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
+from pydantic import ValidationError
+
+from .project import MAX_PROJECT_BYTES, NewProjectRequest, new_project, normalize_project, parse_json
+
+router = APIRouter(prefix='/api/projects')
+
+
+async def document(request: Request):
+    if request.headers.get('content-type', '').partition(';')[0].strip().lower() != 'application/json':
+        raise HTTPException(415, 'Send an application/json project document.')
+    body = bytearray()
+    async for chunk in request.stream():
+        if len(body) + len(chunk) > MAX_PROJECT_BYTES:
+            raise HTTPException(413, 'Project JSON exceeds 4 MiB.')
+        body.extend(chunk)
+    try:
+        return await run_in_threadpool(parse_json, body)
+    except ValueError as exc:
+        raise HTTPException(422, 'Invalid project JSON: ' + str(exc)) from exc
+
+
+def validation_error(exc):
+    if isinstance(exc, ValidationError):
+        return HTTPException(422, exc.errors(include_context=False, include_input=False, include_url=False))
+    return HTTPException(422, str(exc))
+
+
+def opened(value=Depends(document)):
+    try:
+        return normalize_project(value)
+    except (ValueError, TypeError, KeyError) as exc:
+        raise validation_error(exc) from exc
+
+
+@router.post('/new')
+def create(value=Depends(document)):
+    try:
+        request = NewProjectRequest.model_validate(value)
+        return new_project(request.name, request.geometry).model_dump()
+    except (ValueError, KeyError, TypeError) as exc:
+        raise validation_error(exc) from exc
+
+
+@router.post('/validate')
+def validate(project=Depends(opened)):
+    return project.model_dump()
+
+
+def compiled(study_id: str, project=Depends(opened)):
+    try:
+        return project.compile(study_id)
+    except (ValueError, KeyError, TypeError) as exc:
+        raise validation_error(exc) from exc
+
+
+@router.post('/{study_id}/config')
+def config(study=Depends(compiled)):
+    return study.model_dump()

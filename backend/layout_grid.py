@@ -57,6 +57,21 @@ def layout_spec(config):
             'note':'Planning estimate. The finite structure ends inside cladding on every side.'}
 
 
+def yee_permittivity(epsilon):
+    """Interpolate a cell-centred scalar raster to the staggered electric sites.
+
+    For example, Ey at (i, j+1/2, k) averages the four adjacent centres
+    in x and z. Exterior cladding extends to the domain edge without wrapping.
+    This is an arithmetic interpolation of the voxel model, not an exact
+    treatment of the electromagnetic jump conditions of a curved interface.
+    """
+    def to_face(values, axis):
+        previous = np.maximum(np.arange(values.shape[axis]) - 1, 0)
+        return (values + np.take(values, previous, axis=axis)) * .5
+
+    return np.stack([to_face(to_face(epsilon, y), z) for y, z in ((1, 2), (0, 2), (0, 1))])
+
+
 def _inside(contour, x, y):
     """Even–odd inclusion with an explicit boundary rule on sampled centres."""
     inside = np.zeros(x.shape, dtype=bool)

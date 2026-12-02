@@ -102,7 +102,7 @@ class JobManager:
                     job['port_progress'] = {'stage':stage,'message':labels[stage]}
             return job
 
-    def submit(self, config):
+    def submit(self, config, *, project_snapshot=None):
         with self.lock:
             self._require_active()
             config = json.loads(json.dumps(config))
@@ -111,12 +111,22 @@ class JobManager:
             job_id = uuid.uuid4().hex
             output = self.directory/job_id
             output.mkdir()
-            (output/"config.json").write_text(json.dumps(config, indent=2))
             job = {"id": job_id, "status": "queued", "config": config,
                    "created_at": datetime.now(timezone.utc).isoformat(), "error": None}
-            self.jobs[job_id] = job
-            self._save(job)
-            threading.Thread(target=self._run, args=(job_id,), daemon=True).start()
+            try:
+                (output / 'config.json').write_text(json.dumps(config, indent=2))
+                if project_snapshot is not None:
+                    data, job['project'] = project_snapshot
+                    (output / 'project.json').write_bytes(data)
+                self._save(job)
+                self.jobs[job_id] = job
+                threading.Thread(target=self._run, args=(job_id,), daemon=True).start()
+            except Exception:
+                self.jobs.pop(job_id, None)
+                for name in ('config.json', 'project.json', 'job.tmp', 'job.json'):
+                    (output / name).unlink(missing_ok=True)
+                output.rmdir()
+                raise
             return dict(job)
 
     def calibration_can_resume(self, job):

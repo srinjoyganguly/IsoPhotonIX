@@ -1,15 +1,15 @@
 import io
 import json
 import zipfile
-import tempfile
 from pathlib import Path
 from contextlib import asynccontextmanager
 from urllib.parse import urlsplit
 
 import numpy as np
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse, Response
-from starlette.background import BackgroundTask
+from .storage import artifact, usage
+from .archive_io import copy_artifact, open_artifact
 from fastapi.staticfiles import StaticFiles
 
 from .calibration_phase import registered_csv
@@ -23,6 +23,8 @@ from .passport import FramesUnavailable, build_passport, passport_html, stored_f
 from .runtime import ROOT
 from .study3d import Waveguide3DConfig, example3d, parse_study
 from .layout_study import LayoutStudy, example_layout
+from . import project_api
+from .project import ID as ProjectId, snapshot as project_snapshot
 from .taper_ports import TaperPortStudy, example_taper_ports
 from .taper_study import TaperStudy, example_taper
 from .volume import stored_volume, volume_info, volume_slice
@@ -48,8 +50,9 @@ async def lifespan(app):
         manager.shutdown()
 
 
-app = FastAPI(title="IsoPhotonIX", version="0.13.0-preview.2", lifespan=lifespan)
+app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.1", lifespan=lifespan)
 
+app.include_router(project_api.router)
 
 @app.middleware("http")
 async def local_browser_only(request: Request, call_next):
@@ -65,7 +68,7 @@ async def local_browser_only(request: Request, call_next):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "version": "0.13.0-preview.2", "compute": "local"}
+    return {"status": "ok", "version": "0.14.0-preview.1", "compute": "local"}
 
 
 class LibraryPlacement(BaseModel):
@@ -266,7 +269,8 @@ def reproduce_study(config: dict):
     try:
         if config.get('study_type')=='calibrated-component':
             calibrated=Calibration.model_validate(config)
-            return code_archive(design_archive(calibrated), f'isophotonix-{calibrated.case}-python-notebook.zip')
+            return _archive_response(lambda stream: design_archive(calibrated, target=stream),
+                                     f'isophotonix-{calibrated.case}-python-notebook.zip', kind='builds')
         study = parse_study(config)
         return code_archive(study_bundle(study.model_dump()),'isophotonix-study-python-notebook.zip')
     except ValidationError as exc:
@@ -486,7 +490,11 @@ def calibrated_presets():
     receipts = json.loads(index.read_text()) if index.is_file() else {}
     next_index = ROOT/'docs/verification/v012-calibrated-index.json'
     if next_index.is_file():
-        receipts.update(json.loads(next_index.read_text()))
+        from .evidence import gallery_index
+        try:
+            receipts.update(gallery_index(next_index, manager.directory.parent))
+        except (ValueError, OSError) as error:
+            raise HTTPException(409, 'Spatial reference gallery failed verification. Check the registered local dataset.') from error
     for case in ('coupler','splitter'):
         if case not in receipts:
             continue
@@ -548,7 +556,8 @@ def planar_layout_example():
 
 @app.post('/api/reproduce/calibration')
 def export_calibration_inputs(config: Calibration):
-    return code_archive(design_archive(config), f'isophotonix-{config.case}-python-notebook.zip')
+    return _archive_response(lambda stream: design_archive(config, target=stream),
+                                     f'isophotonix-{config.case}-python-notebook.zip', kind='builds')
 
 
 @app.post('/api/calibrations/jobs',status_code=202)
@@ -625,20 +634,17 @@ def calibration_download(job_id):
         from .calibration_replay import diagnostic_ring
         try:
             folder_data=folder/'calculation'
-            diagnostic=diagnostic_ring(json.loads((folder_data/'report.json').read_text()),folder_data)
+            with open_artifact(folder_data/'report.json') as stream, open_artifact(folder_data/'arrays.npz'):
+                diagnostic=diagnostic_ring(json.load(stream),folder_data)
         except (OSError,ValueError):
             pass
     if job['status']!='completed' and not diagnostic:
         raise HTTPException(409,'A complete acquired study with verified numerical arrays is required to export.')
-    with tempfile.NamedTemporaryFile(suffix='.zip',delete=False) as tmp:
-        path=Path(tmp.name)
+    filename = f'isophotonix-{job["config"]["case"]}-{"diagnostic-" if diagnostic else ""}{job_id[:8]}.zip'
     try:
-        result_zip(folder,path)
-        return FileResponse(path,media_type='application/zip',filename=f'isophotonix-{job["config"]["case"]}-{"diagnostic-" if diagnostic else ""}{job_id[:8]}.zip',
-                            background=BackgroundTask(path.unlink,missing_ok=True))
-    except BaseException:
-        path.unlink(missing_ok=True)
-        raise
+        return _archive_response(lambda stream: result_zip(folder, stream), filename)
+    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
+        raise HTTPException(409, 'Calibrated source or result artifacts could not be verified.') from exc
 
 
 @app.get('/api/calibrations/jobs/{job_id}/export')
@@ -656,11 +662,36 @@ def create_job(config: WaveguideConfig):
     return submit_checked(config)
 
 
-def submit_checked(config):
+@app.get('/api/projects/{project_id}/jobs')
+def project_jobs(project_id: ProjectId, offset: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=100)):
+    with manager.lock:
+        matching = [job for job in manager.jobs.values() if (job.get('project') or {}).get('id') == project_id]
+        matching.sort(key=lambda job: (job.get('created_at', ''), job['id']), reverse=True)
+        return [{**{key: job.get(key) for key in ('id', 'status', 'created_at', 'error', 'project')},
+                 'config': {key: job['config'].get(key) for key in
+                            ('study_type', 'solver', 'device', 'resolution', 'wavelength_um')}}
+                for job in matching[offset:offset+limit]]
+
+
+@app.post('/api/projects/{study_id}/export')
+def export_project_program(study_id: str, project=Depends(project_api.opened), config=Depends(project_api.compiled)):
+    from .reproduce import study_bundle
+    data = study_bundle(config.model_dump(), project_snapshot=project_snapshot(project, study_id))
+    return code_archive(data, f'isophotonix-{study_id}-python-notebook.zip')
+
+
+@app.post('/api/projects/{study_id}/jobs', status_code=202)
+def submit_project(study_id: str, project=Depends(project_api.opened), config=Depends(project_api.compiled)):
+    return submit_checked(config, project_snapshot(project, study_id))
+
+
+def submit_checked(config, snapshot=None):
     target = next((t for t in capabilities(target=(config.solver,config.device))["targets"] if t["solver"] == config.solver and t["device"] == config.device), None)
     if not target or not target["available"]:
         raise HTTPException(409, (target or {}).get("reason", "Requested execution target is unavailable."))
     try:
+        if snapshot is not None:
+            return manager.submit(config.model_dump(), project_snapshot=snapshot)
         return manager.submit(config.model_dump())
     except RuntimeError as exc:
         raise HTTPException(409, str(exc)) from exc
@@ -801,12 +832,14 @@ def reproduce_run(job_id: str):
     if job['config'].get('study_type') == 'calibrated-component':
         return calibration_download(job_id)
     try:
-        build_passport(job,output)
-        config = json.loads((output/'config.json').read_text())
-        if config != job['config'] or json.loads((output/'metadata.json').read_text()).get('config') != config:
-            raise ValueError('Saved configuration differs from the immutable run.')
-        data = study_bundle(config,output)
-        return code_archive(data,f'isophotonix-{job_id[:8]}-python-notebook.zip')
+        _, manifest = build_passport(job,output)
+        config = job['config']
+        source = None
+        if 'project' in job:
+            with open_artifact(output/'project.json') as stream:
+                source = (stream.read(), job['project'])
+        return _archive_response(lambda stream: study_bundle(config, output, project_snapshot=source, target=stream,
+                                 reference_records=manifest['files']), f'isophotonix-{job_id[:8]}-python-notebook.zip', kind='builds')
     except (OSError,ValueError,KeyError,TypeError,zipfile.BadZipFile) as exc:
         raise HTTPException(409,'Saved result files are inconsistent; reproducible code export is unavailable.') from exc
 
@@ -842,30 +875,67 @@ def export(job_id: str):
         raise HTTPException(409, "Only completed runs can be exported as results.")
     if job['config'].get('study_type') == 'calibrated-component':
         return calibration_download(job_id)
-    stream = io.BytesIO()
     output = manager.directory/job_id
     try:
         record, manifest = build_passport(job, output)
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
         raise HTTPException(409, "Saved result files are missing or invalid; export could not be produced.") from exc
-    with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as archive:
-        for name in manifest['files']:
-            archive.write(output/name, name)
-        archive.writestr("run-log.txt", job["logs"])
-        archive.writestr("passport.html", passport_html(record))
-        archive.writestr("manifest.json", json.dumps(manifest, indent=2))
-        array_note = ("3D arrays: fields[component,z,y,x] in Ex/Ey/Ez order, field=Ey[z,y,x], epsilon[z,y,x], and x_um/y_um/z_um display coordinates. Final-time snapshots only. Read metadata field_sampling before interpreting interpolated Yee-grid samples. FDTDX also retains raw_fields and their coordinate convention. "
-                      if job["config"].get("study_type") in ("waveguide-3d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d") else
-                      "2D arrays: field and epsilon[y,x], x_um/y_um, plus any frames/times_fs. Field is signed Ez. The final snapshot may be later than the last recorded frame. ")
-        measurement_note = 'Fields use arbitrary source amplitude, not normalized transmission. '
-        if job['config'].get('study_type') == 'waveguide-ports-2d':
-            array_note = 'arrays.npz contains actual final-time Ez and material samples after the pulse. spectra.npz preserves signed measured powers and unclipped ratios. spectrum.csv retains raw values and valid_bin flags; ignore unqualified bins as measurements. Supplemental monitor files retain solver-specific provenance. '
-            measurement_note = 'R=-reflected_flux/incident_flux and T=transmitted_flux/incident_flux use the measured straight reference. 1-R-T is uncollected flux, not absorption. These are finite-aperture powers, not complex modal S-parameters. '
-        if job['config'].get('study_type') in ('waveguide-ports-3d','taper-ports-3d'):
-            measurement_note = 'sparameters.npz preserves complex unit-power modal amplitudes and the 2x2 S-matrix in [frequency,outgoing,incoming] order. Read physical reference planes, phase gauge and four-stage settlement in metadata.json. CSV retains raw complex values and validity flags. Residual fundamental-channel power includes radiation/other modes/error, not absorption. arrays.npz is the actual forward-device late-time volume, not a monochromatic field synthesized from S. '
-        archive.writestr("README.txt", "Actual local solver output. Open passport.html for configuration, recorded execution, file checks, limitations and reproduction. manifest.json identifies all original result files with SHA256. " + array_note + measurement_note + f"Reproduce with {record['reproduce_command']} (choose a new output directory).\n")
-    stream.seek(0)
-    return StreamingResponse(stream, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="waveguide-{job_id[:8]}.zip"'})
+    def write_archive(stream):
+        with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as archive:
+            for name, expected in manifest['files'].items():
+                copy_artifact(archive, name, output/name, expected=expected)
+            archive.writestr("run-log.txt", job["logs"])
+            archive.writestr("passport.html", passport_html(record))
+            archive.writestr("manifest.json", json.dumps(manifest, indent=2))
+            array_note = ("3D arrays: fields[component,z,y,x] in Ex/Ey/Ez order, field=Ey[z,y,x], epsilon[z,y,x], and x_um/y_um/z_um display coordinates. Final-time snapshots only. Read metadata field_sampling before interpreting interpolated Yee-grid samples. FDTDX also retains raw_fields and their coordinate convention. "
+                          if job["config"].get("study_type") in ("waveguide-3d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d") else
+                          "2D arrays: field and epsilon[y,x], x_um/y_um, plus any frames/times_fs. Field is signed Ez. The final snapshot may be later than the last recorded frame. ")
+            measurement_note = 'Fields use arbitrary source amplitude, not normalized transmission. '
+            if job['config'].get('study_type') == 'waveguide-ports-2d':
+                array_note = 'arrays.npz contains actual final-time Ez and material samples after the pulse. spectra.npz preserves signed measured powers and unclipped ratios. spectrum.csv retains raw values and valid_bin flags; ignore unqualified bins as measurements. Supplemental monitor files retain solver-specific provenance. '
+                measurement_note = 'R=-reflected_flux/incident_flux and T=transmitted_flux/incident_flux use the measured straight reference. 1-R-T is uncollected flux, not absorption. These are finite-aperture powers, not complex modal S-parameters. '
+            if job['config'].get('study_type') in ('waveguide-ports-3d','taper-ports-3d'):
+                measurement_note = 'sparameters.npz preserves complex unit-power modal amplitudes and the 2x2 S-matrix in [frequency,outgoing,incoming] order. Read physical reference planes, phase gauge and four-stage settlement in metadata.json. CSV retains raw complex values and validity flags. Residual fundamental-channel power includes radiation/other modes/error, not absorption. arrays.npz is the actual forward-device late-time volume, not a monochromatic field synthesized from S. '
+            archive.writestr("README.txt", "Actual local solver output. Open passport.html for configuration, recorded execution, file checks, limitations and reproduction. manifest.json identifies all original result files with SHA256. " + array_note + measurement_note + f"Reproduce with {record['reproduce_command']} (choose a new output directory).\n")
+    try:
+        return _archive_response(write_archive, f'waveguide-{job_id[:8]}.zip')
+    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
+        raise HTTPException(409, 'Result artifacts changed or could not be archived.') from exc
+
+
+class _ScratchResponse(FileResponse):
+    async def __call__(self, scope, receive, send):
+        # A pathsend extension can outlive this lease. Deliver all bytes while
+        # the pinned descriptor remains open, including on head/range requests.
+        if 'http.response.pathsend' in scope.get('extensions', {}):
+            scope = {**scope, 'extensions': {k:v for k,v in scope['extensions'].items() if k != 'http.response.pathsend'}}
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            self.lease.__exit__(None, None, None)
+
+
+def _archive_response(write, filename, *, kind='temporary'):
+    lease = artifact(manager.directory.parent, kind)
+    stream = lease.__enter__()
+    try:
+        write(stream)
+        stream.flush()
+        # The open descriptor pins the archive until Starlette finishes the response.
+        response = _ScratchResponse(f'/proc/self/fd/{stream.fileno()}', media_type='application/zip', filename=filename)
+        response.lease = lease
+        return response
+    except BaseException:
+        lease.__exit__(None, None, None)
+        raise
+
+
+@app.get('/api/storage')
+def storage_overview():
+    try:
+        return usage(manager.directory.parent)
+    except (OSError, ValueError) as error:
+        raise HTTPException(409, 'Storage inspection could not complete. Inspect the configured state directory.') from error
 
 
 dist = ROOT/"frontend/dist"

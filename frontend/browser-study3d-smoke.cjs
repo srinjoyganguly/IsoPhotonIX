@@ -32,7 +32,7 @@ const { chromium } = require('playwright');
     assert.equal(pixel.height, slice.field.length); assert.equal(pixel.width, slice.field[0].length);
   }
   try {
-    await page.goto(baseUrl);
+    await page.goto(require('./legacy-workspace.cjs')(baseUrl));
     await panel.getByText('Study needs attention', { exact: true }).waitFor();
     assert.equal(await run.isDisabled(), true, 'Unsupported ring draft must not run as a waveguide.');
     await panel.getByRole('button', { name: 'Open runnable 3D waveguide', exact: true }).click();

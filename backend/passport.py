@@ -4,6 +4,7 @@ from functools import lru_cache
 import hashlib
 from html import escape
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -50,6 +51,14 @@ def stored_frames(output):
 
 def build_passport(job, output):
     output = Path(output)
+    from .archive_io import native_result_names, open_artifact
+    inspected = native_result_names(job['config']) | {'metadata.json', 'config.json', 'implementation.zip'}
+    if 'project' in job:
+        inspected.add('project.json')
+    for name in inspected:
+        if os.path.lexists(output/name):
+            with open_artifact(output/name):
+                pass
     config = json.loads((output / "config.json").read_text())
     metadata = json.loads((output / "metadata.json").read_text())
     ismodal = config.get('study_type') in ('waveguide-ports-3d','taper-ports-3d')
@@ -221,9 +230,25 @@ def build_passport(job, output):
         passport['title'] = 'Finite-height taper modal S-parameter passport'
         passport['limitations'][2] = 'Two uniform incident references match their respective taper ends. Each output mode is normalized at its own port.'
         passport['numerical']['port_neff_real'] = modal['mode_neff_ports'].real.tolist()
+    if 'project' in job:
+        project_file = file_record(output / 'project.json')
+        if project_file['sha256'] != job['project']['sha256']:
+            raise ValueError('Saved project differs from the project at submission.')
+        from .project import read_project
+        document = read_project(output / 'project.json')
+        identity = job['project']
+        selected = next((study for study in document.studies if study.id == identity['study_id']), None)
+        if document.id != identity['id'] or document.name != identity['name'] or selected is None:
+            raise ValueError('Saved project identity or study selection differs from the run record.')
+        if {**selected.settings.model_dump(), 'geometry': document.geometry} != config:
+            raise ValueError('Saved project study differs from the executed physical configuration.')
+        files.append(project_file)
+        passport['project'] = dict(identity)
     manifest = {"schema_version": 1, "algorithm": "sha256", "run_id": job["id"],
                 "files": {record["name"]: {"sha256": record["sha256"], "size_bytes": record["size_bytes"]}
                           for record in files}}
+    if 'project' in passport:
+        manifest['project'] = passport['project']
     return passport, manifest
 
 
@@ -241,10 +266,12 @@ def passport_html(passport):
                         [("Physical configuration · µm and fs", "config"), ("Numerical record", "numerical"),
                          ("Solver and runtime versions", "versions"), ("Source", "source"),
                          ("Boundaries", "boundaries"), ("Recorded source assumptions", "source_assumptions")])
+    if 'project' in passport:
+        sections = f"<h2>Project and selected study</h2><pre>{rendered(passport['project'])}</pre>" + sections
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Waveguide run passport</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{rendered(passport['title'])}</title>
 <style>body{{font:16px/1.6 system-ui,sans-serif;max-width:980px;margin:40px auto;padding:0 24px;color:#172b3a;background:#f7fafb}}h1{{line-height:1.15}}h2{{margin-top:30px}}.tag{{color:#176854;font-weight:bold}}pre,code{{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}}pre{{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:16px}}table{{width:100%;border-collapse:collapse;font-size:13px}}td,th{{text-align:left;padding:10px;border-bottom:1px solid #d7e2e7}}li{{margin-bottom:10px}}small{{color:#4c6473}}</style>
-<p class="tag">IsoPhotonIX · LOCAL COMPUTE</p><h1>Waveguide run passport</h1>
+<p class="tag">IsoPhotonIX · LOCAL COMPUTE</p><h1>{rendered(passport['title'])}</h1>
 <p>An inspectable record of actual saved solver output. These checks describe the files, not scientific convergence.</p>
 <p><strong>Run:</strong> {rendered(passport['run_id'])}<br><strong>Solver:</strong> {rendered(passport['solver'])}<br>
 <strong>Requested target:</strong> {rendered(passport['requested_device'])}<br><strong>Recorded actual device:</strong> {rendered(passport['actual_device'])} · {rendered(passport['device_name'])}<br>

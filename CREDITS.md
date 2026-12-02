@@ -77,11 +77,11 @@ holders.
 | React / React DOM | 19.2.0 | [MIT](https://github.com/facebook/react/blob/main/LICENSE) |
 | Three.js / OrbitControls (post-event 3D workspace) | 0.187.0 | [MIT](https://github.com/mrdoob/three.js/blob/dev/LICENSE) |
 | TypeScript | 5.9.3 | [Apache-2.0](https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt) |
-| Vite | 7.2.2 | [MIT](https://github.com/vitejs/vite/blob/main/LICENSE) |
-| FastAPI | 0.120.4 | [MIT](https://github.com/fastapi/fastapi/blob/master/LICENSE) |
+| Vite | 7.3.8 | [MIT](https://github.com/vitejs/vite/blob/main/LICENSE) |
+| FastAPI | 0.140.0 | [MIT](https://github.com/fastapi/fastapi/blob/master/LICENSE) |
 | Pydantic | 2.13.4 | [MIT](https://github.com/pydantic/pydantic/blob/main/LICENSE) |
 | Uvicorn | 0.38.0 | [BSD-3-Clause](https://github.com/encode/uvicorn/blob/main/LICENSE.md) |
-| Starlette | 0.49.3 | [BSD-3-Clause](https://github.com/encode/starlette/blob/main/LICENSE.md) |
+| Starlette | 1.10.0 | [BSD-3-Clause](https://github.com/encode/starlette/blob/main/LICENSE.md) |
 | HTTPX | 0.28.1 | [BSD-3-Clause](https://github.com/encode/httpx/blob/master/LICENSE.md) |
 | Playwright (browser tests) | 1.62.1 | [Apache-2.0](https://github.com/microsoft/playwright/blob/main/LICENSE) |
 

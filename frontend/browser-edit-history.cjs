@@ -50,7 +50,7 @@ const { chromium } = require('playwright');
     return JSON.parse(fs.readFileSync(target, 'utf8'));
   }
   try {
-    await page.goto(base);
+    await page.goto(require('./legacy-workspace.cjs')(base));
     await page.locator('.geometry-3d-host canvas').waitFor();
     assert.ok(await button('Undo').isDisabled() && await button('Redo').isDisabled());
     const slot = await generate('/api/library/build', { component_id: 'slot' });
@@ -199,7 +199,7 @@ const { chromium } = require('playwright');
 
     // Even a new tab with a live opener, which initially copies sessionStorage, starts its own history.
     const popupReady = page.waitForEvent('popup');
-    await page.evaluate(url => window.open(url, '_blank'), base);
+    await page.evaluate(url => window.open(url, '_blank'), require('./legacy-workspace.cjs')(base));
     const other = await popupReady;
     await other.locator('.geometry-3d-host canvas').waitFor();
     assert.ok(await other.getByRole('button', { name: 'Undo', exact: true }).isDisabled());

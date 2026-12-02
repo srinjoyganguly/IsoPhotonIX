@@ -11,6 +11,14 @@ import zipfile
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='isophotonix', description='IsoPhotonIX local photonics simulation and design')
     commands = parser.add_subparsers(dest='command', required=True)
+    from ._resources import activate_backend
+    resources = activate_backend()
+    from backend.storage import add_cli, storage_command
+    add_cli(commands)
+    datasets = commands.add_parser('datasets', help='install an optional full-resolution reference gallery')
+    datasets.add_argument('operation', choices=('import-spatial',))
+    datasets.add_argument('source', type=Path, help='local pinned spatial reference JSON')
+    datasets.add_argument('--data-dir', type=Path)
     web = commands.add_parser('web', help='serve the local workbench on 127.0.0.1')
     web.add_argument('--port', type=int, default=8000)
     desktop = commands.add_parser('desktop', help='launch the local workbench in a dedicated browser app window')
@@ -21,6 +29,17 @@ def main(argv=None):
     run = commands.add_parser('run', help='run an exported study configuration in its selected solver')
     run.add_argument('config', type=Path)
     run.add_argument('--output', required=True, type=Path, help='new directory for the result')
+    run.add_argument('--study', help='selected study ID for a project containing multiple studies')
+    project = commands.add_parser('project', help='create, import or validate a portable project')
+    operations = project.add_subparsers(dest='operation', required=True)
+    create = operations.add_parser('new', help='create an empty editable project')
+    create.add_argument('--name', required=True)
+    create.add_argument('-o', '--output', required=True, type=Path)
+    migrate = operations.add_parser('import', help='normalize project, geometry or finite-layout JSON')
+    migrate.add_argument('input', type=Path)
+    migrate.add_argument('-o', '--output', required=True, type=Path)
+    inspect = operations.add_parser('validate', help='validate project structure without executing a study')
+    inspect.add_argument('input', type=Path)
     references = commands.add_parser('compare-examples',help='reproduce the published component comparisons with local MPB')
     references.add_argument('--output',required=True,type=Path,help='new directory for measured results and refinement records')
     references.add_argument('--case',choices=('all','lumerical-coupler','tidy3d-strip-plugin'),default='all')
@@ -65,14 +84,38 @@ def main(argv=None):
     for command in (web, desktop, doctor, setup, run, references, cavity, beamz, calibration):
         command.add_argument('--data-dir', type=Path, help='location for local runs, settings and managed environments')
     args = parser.parse_args(argv)
+    if args.command == 'datasets':
+        from backend.evidence import import_reference
+        from backend.solver_environment import default_user_state
+        try:
+            print(import_reference(args.source, args.data_dir or default_user_state()))
+        except (ValueError, OSError) as error:
+            parser.exit(1, f'Dataset import stopped: {error}\n')
+        return 0
+    if args.command in ('disk-usage', 'clean', 'cache'):
+        from backend.solver_environment import default_user_state
+        try:
+            storage_command(args, (args.data_dir or default_user_state()).expanduser())
+        except (ValueError, OSError) as error:
+            parser.exit(1, f'Storage operation stopped: {error}\n')
+        return 0
     if args.command in ('web', 'desktop') and not 1 <= args.port <= 65535:
         parser.error('Choose a port from 1 to 65535.')
-    resources = Path(__file__).resolve().parent / '_app'
+    if args.command == 'project':
+        from .project import new_project, read_project, save_project
+        try:
+            doc = new_project(args.name) if args.operation == 'new' else read_project(args.input)
+            if args.operation == 'validate':
+                print(json.dumps({'id': doc.id, 'name': doc.name, 'studies': [study.id for study in doc.studies]}))
+            else:
+                print(save_project(doc, args.output))
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            parser.exit(1, f'Project error: {exc}\n')
+        return 0
     if not (resources / 'frontend/dist/index.html').is_file():
         parser.exit(1, 'The compiled interface is missing. Reinstall the built IsoPhotonIX wheel.\n')
     # The application source lives in a private package resource tree. Numerical
     # subprocesses run with that tree as their cwd and resolve the same sources.
-    sys.path.insert(0, str(resources))
     if args.command == 'compare-taper-mesh':
         from backend.taper_refinement import compare_taper_mesh
         try:
@@ -131,7 +174,8 @@ def main(argv=None):
         return 0
     if args.command == 'run':
         return subprocess.call([sys.executable, str(resources / 'scripts/run_simulation.py'),
-                                str(args.config.resolve()), '--output', str(args.output.resolve())])
+                                str(args.config.resolve()), '--output', str(args.output.resolve()),
+                                *(['--study', args.study] if args.study is not None else [])])
     if args.command == 'benchmark-beamz':
         from backend.solver_environment import solver_interpreter
         interpreter = solver_interpreter('beamz', args.device, data)

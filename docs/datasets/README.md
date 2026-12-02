@@ -1,0 +1,34 @@
+# Reference data and local storage
+
+The historical spatial gallery contains recorded field planes, spectra, receipts and comparison metadata. The installed core retains the original spectra, reports, physical axes and up to 40 × 40 original display samples per plane. The field description identifies compact previews. Source checkouts retain full field-plane sampling. Native results from a new simulation always use the sampling recorded by its worker.
+
+Download the pinned original JSON once and import it on a connected or offline workstation.
+
+```bash
+isophotonix datasets import-spatial v012-calibrated-index.json
+isophotonix web
+```
+
+Use the same `--data-dir` for both commands if overriding the default state directory. The importer checks the file length (18,336,848 bytes) and SHA-256 `b4be6e0bc88bf82d2b3efccc78028f237b3d80af5056c0ca8ee37314112f0289`. It refuses a changed file and preserves existing data. [Full reference JSON](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v012-calibrated-index.json) · [Dataset inventory with SHA-256, Git IDs and retrieval template](manifest.json)
+
+## Inspect and clean
+
+```bash
+isophotonix disk-usage
+isophotonix cache inspect
+isophotonix clean --temporary --builds --dry-run
+isophotonix clean --temporary --builds
+```
+
+The final command removes abandoned exports and program-build archives created in the application's private scratch directory. Workers hold a lock until a download ends. Each eligible file carries an ownership record tied to its name, device and inode. Unknown files, links and active downloads are protected. Saved runs, projects, optional datasets, solver environments and shared package caches are outside the pruning scope. The GUI Storage view is read-only. Commands report filesystem allocation in bytes; files with multiple links may share blocks. Linux/WSL2 filesystems with user extended attributes, advisory locks and /proc are required for managed scratch.
+
+## Review budgets
+
+The source target is below 25 MiB excluding individually inventoried legacy artifacts. The whole checkout total remains visible. The core wheel target is below 10 MiB. New tracked files over 1 MiB and raw output formats require explicit review and provenance. The guard checks the Git index. Stage intended changes before testing. CI rehashes protected data and audits wheel contents.
+
+```bash
+python scripts/check_size_budget.py --verify-archives
+python scripts/check_size_budget.py --wheel dist/isophotonix-0.14.0a1-py3-none-any.whl
+```
+
+Each retained historic file has an independent digest. Before moving any of these out of Git, verify retrieval from a versioned source and review its licensing and reproduction path. A single gallery import does not restore every archived simulation volume.

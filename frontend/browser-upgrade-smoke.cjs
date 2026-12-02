@@ -18,7 +18,7 @@ const {chromium}=require('playwright');
     assert.deepEqual(actual,[...expected,255],'Canvas sample must equal the real numerical array using its declared scale.');
   }
   try{
-    await page.goto(base);await page.getByRole('button',{name:'2D simulation',exact:true}).click();await page.getByText('Parameters validated',{exact:false}).waitFor();
+    await page.goto(require('./legacy-workspace.cjs')(base));await page.getByRole('button',{name:'2D simulation',exact:true}).click();await page.getByText('Parameters validated',{exact:false}).waitFor();
     await page.getByLabel('Core width',{exact:true}).fill('0.65');await page.getByText('Parameters validated',{exact:false}).waitFor();
     const target=process.env.PHOTONICS_TEST_TARGET||'meep:cpu';await page.locator(`input[name="execution-target"][value="${target}"]`).check({force:true});
     await page.getByRole('button',{name:'Run simulation'}).click();await page.locator('.status-tag.completed').waitFor({timeout:180000});await page.locator('.field-canvas').waitFor();

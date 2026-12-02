@@ -21,7 +21,7 @@ const {chromium} = require('playwright');
     return {input:response.request().postDataJSON(),result:await response.json()};
   }
   try {
-    await page.goto(process.env.PHOTONICS_URL || 'http://127.0.0.1:8000');
+    await page.goto(require('./legacy-workspace.cjs')(process.env.PHOTONICS_URL || 'http://127.0.0.1:8000'));
     await page.locator('.geometry-3d-host canvas').waitFor();
     const material = page.getByRole('region',{name:'Optical material editor',exact:true});
     await material.locator('.material-custom > summary').click();

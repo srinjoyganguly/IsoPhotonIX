@@ -1,6 +1,6 @@
 # Product roadmap
 
-For the current delivery status, remaining chunks and numerical release gates, see [Remaining work](NEXT_CHUNKS.md).
+For the current delivery status, remaining chunks and numerical release gates, see [the canonical development status](../DEVELOPMENT_STATUS.md).
 
 Plan prepared on 1 November 2026 after the hackathon submission. The submitted
 v0.2 release remains the numerical baseline. Items below describe planned work

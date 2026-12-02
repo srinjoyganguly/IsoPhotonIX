@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export function CodeExport({ value, kind = 'study', disabled = false }: { value: unknown; kind?: 'study' | 'geometry' | 'calibration'; disabled?: boolean }) {
+export function CodeExport({ value, kind = 'study', disabled = false, projectStudyId }: { value: unknown; kind?: 'study' | 'geometry' | 'calibration'; disabled?: boolean; projectStudyId?: string }) {
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
   async function download() {
@@ -8,7 +8,7 @@ export function CodeExport({ value, kind = 'study', disabled = false }: { value:
     const snapshot = JSON.stringify(value);
     setBusy(true);setError('');
     try {
-      const response = await fetch(`/api/reproduce/${kind}`,{method:'POST',headers:{'Content-Type':'application/json'},body:snapshot});
+      const response = await fetch(projectStudyId ? `/api/projects/${projectStudyId}/export` : `/api/reproduce/${kind}`,{method:'POST',headers:{'Content-Type':'application/json'},body:snapshot});
       if (!response.ok) { const body=await response.json();throw new Error(typeof body.detail==='string'?body.detail:JSON.stringify(body.detail)); }
       const url=URL.createObjectURL(await response.blob());
       const link=document.createElement('a');link.href=url;link.download=`isophotonix-${kind}-python-notebook.zip`;link.click();

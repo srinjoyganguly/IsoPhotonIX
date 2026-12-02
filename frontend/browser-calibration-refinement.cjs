@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
     const page=await browser.newPage({viewport:{width:1440,height:960}});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(origin);
+    await page.goto(require('./legacy-workspace.cjs')(origin));
     await page.getByRole('button',{name:'Calibrated components',exact:true}).click();
     const lab=page.getByRole('region',{name:'Calibrated components',exact:true});
     await lab.getByRole('button',{name:'Y splitter',exact:true}).click();

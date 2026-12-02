@@ -52,7 +52,7 @@ const { chromium } = require('playwright');
       design_epsilon_sha256: value.result.geometry_translation.epsilon_xyz_sha256 };
   }
   try {
-    await page.goto(base);
+    await page.goto(require('./legacy-workspace.cjs')(base));
     const dimensions = { length_um: 2, width_um: .5, height_um: .35 };
     const first = await post('/api/library/build', { component_id: 'strip', parameters: dimensions, placement: { x: -1 } });
     first.geometry.domain = { x: 7, y: 4.5, z: 3 };

@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
     page.setDefaultTimeout(180000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(origin);
+    await page.goto(require('./legacy-workspace.cjs')(origin));
     await page.getByRole('button',{name:'Calibrated components',exact:true}).click();
     const panel=page.getByRole('region',{name:'Calibrated components',exact:true});
     await panel.getByRole('button',{name:'Y splitter',exact:true}).click();

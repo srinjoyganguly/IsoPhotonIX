@@ -9,14 +9,16 @@ from datetime import datetime, timezone
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import pprint
 import re
 import subprocess
 import zipfile
 
+from .archive_io import copy_artifact, native_result_names, open_artifact
 from .reproduction_runtime import validate_geometry
-from .source_snapshot import FORMAT as SOURCE_FORMAT, FILENAME as SOURCE_FILENAME, numerical_source_files, read_implementation
+from .source_snapshot import FORMAT as SOURCE_FORMAT, FILENAME as SOURCE_FILENAME, numerical_source_files, decode_implementation
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = Path(__file__).with_name('reproduction_runtime.py')
@@ -66,7 +68,7 @@ def _design_sources():
     return files
 
 
-def _archive(files, kind, config, *, versions=None, snapshot_origin='not_applicable', implementation=None):
+def _archive(files, kind, config, *, versions=None, snapshot_origin='not_applicable', implementation=None, target=None, reference_records=None):
     revision = None
     if (ROOT / '.git').exists():
         try:
@@ -78,24 +80,37 @@ def _archive(files, kind, config, *, versions=None, snapshot_origin='not_applica
                 'snapshot_origin': snapshot_origin, 'implementation_snapshot': implementation,
                 'source_identity': 'Run-time source comes from the verified worker archive when available; older results use an explicitly labeled export-time compatibility snapshot.',
                 'study_schema_version': config['schema_version'], 'recorded_versions': versions or {},
-                'files': {name: {'sha256': hashlib.sha256(data).hexdigest(), 'size_bytes': len(data)} for name, data in files.items()}}
-    files['bundle-manifest.json'] = _json(manifest)
-    stream = io.BytesIO()
+                'files': {}}
+    stream = io.BytesIO() if target is None else target
+    expected = reference_records or {}
     with zipfile.ZipFile(stream, 'w', zipfile.ZIP_DEFLATED) as archive:
         for name, data in files.items():
-            info = zipfile.ZipInfo(name)
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o100644 << 16
-            archive.writestr(info, data)
-    return stream.getvalue()
+            if isinstance(data, Path):
+                record = copy_artifact(archive, name, data, expected=expected.get(name.removeprefix('reference/')))
+            else:
+                record = {'sha256': hashlib.sha256(data).hexdigest(), 'size_bytes': len(data)}
+                info = zipfile.ZipInfo(name)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, data)
+            manifest['files'][name] = record
+        archive.writestr('bundle-manifest.json', _json(manifest))
+    if target is None:
+        return stream.getvalue()
 
 
-def study_bundle(config, output=None):
-    """Export an editable study, optionally with its saved numerical reference."""
+def study_bundle(config, output=None, *, project_snapshot=None, target=None, reference_records=None):
+    """Write an editable study into target, or return its bytes when target is omitted."""
     from .study3d import parse_study
     config = parse_study(config).model_dump(by_alias=True)
     files = _base_files()
     files['config.json'] = _json(config)
+    if project_snapshot is not None:
+        payload, origin = project_snapshot
+        if hashlib.sha256(payload).hexdigest() != origin['sha256']:
+            raise ValueError('Saved project differs from the project at submission.')
+        files['project.json'] = payload
+        files['project-origin.json'] = _json(origin)
     notice='docs/licenses/FDTDX-MIT.txt' if config['solver']=='fdtdx' else 'docs/licenses/MEEP-GPL-2.0.txt'
     files[notice]=(ROOT/notice).read_bytes()
     versions = {}
@@ -104,8 +119,10 @@ def study_bundle(config, output=None):
     numerical_source = None
     if output is not None:
         output = Path(output)
-        original = json.loads((output / 'config.json').read_text())
-        metadata = json.loads((output / 'metadata.json').read_text())
+        with open_artifact(output/'config.json') as stream:
+            original = json.load(stream)
+        with open_artifact(output/'metadata.json') as stream:
+            metadata = json.load(stream)
         if original != config or metadata.get('config') != config:
             raise ValueError('Saved result configuration does not match the study export.')
         versions = metadata.get('versions', {})
@@ -113,25 +130,27 @@ def study_bundle(config, output=None):
         if implementation is not None:
             if not isinstance(implementation, dict) or implementation.get('format') != SOURCE_FORMAT or implementation.get('filename') != SOURCE_FILENAME:
                 raise ValueError('Unknown recorded numerical implementation format.')
-            numerical_source = read_implementation(output / SOURCE_FILENAME, implementation.get('sha256'))
+            with open_artifact(output/SOURCE_FILENAME) as stream:
+                original_source = stream.read(8*1024*1024+1)
+            if len(original_source) > 8*1024*1024:
+                raise ValueError('Recorded implementation exceeds the source archive limit.')
+            numerical_source = decode_implementation(original_source, implementation.get('sha256'))
             if implementation.get('file_count') != len(numerical_source):
                 raise ValueError('Recorded numerical source file count differs from its archive.')
-            files['reference/' + SOURCE_FILENAME] = (output / SOURCE_FILENAME).read_bytes()
+            files['reference/' + SOURCE_FILENAME] = original_source
             snapshot_origin = 'run_time'
         else:
             snapshot_origin = 'export_time_compatibility'
         files['reference/config.json'] = _json(original)
         # Metadata contains physics provenance, never copy worker logs or runtime settings.
         files['reference/metadata.json'] = _json(metadata)
-        arrays = sorted(output.glob('*.npz'))
-        if not any(path.name == 'arrays.npz' for path in arrays):
-            raise ValueError('The saved study has no numerical arrays to reproduce.')
-        for path in arrays:
-            if not re.fullmatch(r'[a-z][a-z0-9_-]*\.npz', path.name):
-                raise ValueError('Unexpected numerical artifact filename.')
-            files['reference/' + path.name] = path.read_bytes()
-        for name in ('spectrum.csv', 'sparameters.csv'):
-            if (output / name).is_file(): files['reference/' + name] = (output / name).read_bytes()
+        # First-party native adapters use these names. Unknown files in the run
+        # directory are never copied into a shareable program.
+        for name in sorted(native_result_names(config)):
+            if reference_records is not None and name not in reference_records:
+                continue
+            if reference_records is not None or name == 'arrays.npz' or os.path.lexists(output/name):
+                files['reference/'+name] = output/name
     files.update(numerical_source if numerical_source is not None else _source_snapshot())
     if config.get('study_type')=='layout-3d':
         files.update(_design_sources())
@@ -180,7 +199,8 @@ def study_bundle(config, output=None):
     ])
     files['README.md'] = _study_readme(config, output is not None, snapshot_origin).encode()
     return _archive(files, 'executable-study', config, versions=versions,
-                    snapshot_origin=snapshot_origin, implementation=implementation)
+                    snapshot_origin=snapshot_origin, implementation=implementation, target=target,
+                    reference_records=reference_records)
 
 
 def _study_readme(config, has_reference, snapshot_origin):

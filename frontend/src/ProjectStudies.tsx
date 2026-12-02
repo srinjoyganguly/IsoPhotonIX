@@ -1,0 +1,155 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { request } from './api';
+import { RunPassport } from './RunPassport';
+import { VolumeSlices } from './Study3DPanel';
+import { CodeExport } from './CodeExport';
+import type { FieldSettings, Project, ProjectStudy } from './projectStore';
+
+type Target = { solver: FieldSettings['solver']; device: FieldSettings['device']; available: boolean; reason?: string; device_name?: string };
+type Job = { id: string; status: string; error?: string; logs?: string; result?: Record<string, unknown>; project?: { id: string; study_id: string } };
+const targetKey = (t: Pick<Target, 'solver' | 'device'>) => t.solver + '/' + t.device;
+const targetsLabel = (t: Pick<Target, 'solver' | 'device'>) => (t.solver === 'meep' ? 'Meep' : 'FDTDX') + ' · ' + t.device.toUpperCase();
+const controls = [
+  ['wavelength_um', 'Wavelength (µm)', .5, 3, 'any'],
+  ['resolution', 'Resolution (cells/µm)', 10, 40, '1'],
+  ['duration_fs', 'Duration (fs)', 5, 120, 'any'],
+  ['pml_um', 'PML thickness (µm)', .5, 1.5, 'any'],
+  ['cladding_index', 'Cladding index', 1, 2.5, 'any'],
+] as const;
+
+function StudyForm({ study, targets, onApply }: {
+  study?: ProjectStudy; targets: Target[]; onApply: (study: ProjectStudy) => void;
+}) {
+  const s = study?.settings;
+  const [route, setRoute] = useState(s ? targetKey(s) : '');
+  const selected = targets.find(t => targetKey(t) === route);
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!selected?.available) return;
+    const f = new FormData(event.currentTarget);
+    const n = (key: string) => Number(f.get(key));
+    const name = String(f.get('name')).trim();
+    if (!name) return;
+    onApply({ id: study?.id ?? crypto.randomUUID(), name, settings: {
+      ...s, interface_sampling: f.get('sampling') === 'yee-average' ? 'yee-average' : undefined, schema_version: 6, study_type: 'layout-3d', solver: selected.solver, device: selected.device,
+      wavelength_um: n('wavelength_um'), resolution: n('resolution'), duration_fs: n('duration_fs'),
+      pml_um: n('pml_um'), cladding_index: n('cladding_index'),
+      source_um: { x: n('x'), y: n('y'), z: n('z') },
+    } });
+  }
+  const defaults = { wavelength_um: 1.55, resolution: 16, duration_fs: 35, pml_um: .75, cladding_index: 1 };
+  return <form className="studio-form" onSubmit={submit}>
+    <label>Study name<input name="name" defaultValue={study?.name ?? 'Finite layout fields'} maxLength={120} pattern=".*\S.*" required /></label>
+    <label>Execution target<select required value={route} onChange={e => setRoute(e.target.value)}>
+      <option value="">Choose a local target…</option>
+      {targets.map(t => <option value={targetKey(t)} key={targetKey(t)} disabled={!t.available}>{targetsLabel(t)}{t.available ? t.device_name ? ' · ' + t.device_name : '' : ' · unavailable'}</option>)}
+    </select></label>
+    <div className="field-grid">{controls.map(([key, label, min, max, step]) =>
+      <label key={key}>{label}<input type="number" required name={key} min={min} max={max} step={step} defaultValue={s?.[key] ?? defaults[key]} /></label>)}</div>
+    <label>Dielectric interface sampling<select name="sampling" defaultValue={s ? s.interface_sampling ?? 'cell-center' : 'yee-average'}><option value="cell-center">Cell centre</option><option value="yee-average">Yee-component average</option></select><small>Yee averaging improved mirror symmetry in a centred strip test. Check convergence for your layout.</small></label>
+    <fieldset><legend>Ey dipole position (µm)</legend><div className="source-grid">{(['x','y','z'] as const).map(axis =>
+      <label key={axis}>{axis.toUpperCase()}<input type="number" step="any" required name={axis} defaultValue={s?.source_um[axis] ?? 0} /></label>)}</div></fieldset>
+    <button className="studio-action primary" disabled={!selected?.available}>{study ? 'Apply settings' : 'Add study'}</button>
+  </form>;
+}
+
+export function ProjectStudies({ project, onChange }: { project: Project; onChange: (studies: ProjectStudy[]) => void }) {
+  const [id, setId] = useState(project.studies[0]?.id ?? '');
+  const study = project.studies.find(s => s.id === id);
+  const [editing, setEditing] = useState(!study);
+  const [targets, setTargets] = useState<Target[]>([]);
+  const [error, setError] = useState('');
+  const [targetError, setTargetError] = useState('');
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [jobId, setJobId] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const [pageSize, setPageSize] = useState(0);
+  const job = jobs.find(j => j.id === jobId && j.project?.study_id === id);
+  useEffect(() => {
+    let active = true;
+    setTargetError('');
+    request<{ targets: Target[] }>('/api/capabilities' + (retry ? '?refresh=true' : '')).then(r => { if (active) setTargets(r.targets); })
+      .catch(e => { if (active) setTargetError(e.message); });
+    return () => { active = false; };
+  }, [retry]);
+  useEffect(() => {
+    let active = true;
+    function refresh() {
+      request<Job[]>('/api/projects/' + project.id + '/jobs').then(r => {
+        if (active) {
+          setJobs(old => [...old.filter(j=>!r.some(value=>value.id===j.id)), ...r]);
+          setPageSize(r.length);
+        }
+      }).catch(e => { if (active) setError(e.message); });
+    }
+    refresh();
+    return () => { active = false; };
+  }, [project.id]);
+  const running = jobs.filter(j => ['queued','running'].includes(j.status)).map(j => j.id).join(',');
+  useEffect(() => {
+    if (!running) return;
+    let active = true;
+    const timer = setInterval(async () => {
+      try {
+        const updates = await Promise.all(running.split(',').map(key => request<Job>('/api/jobs/' + key)));
+        if (active) setJobs(old => old.map(j => updates.find(u => u.id === j.id) ?? j));
+      } catch(e) { if (active) setError((e as Error).message); }
+    }, 1200);
+    return () => { active = false; clearInterval(timer); };
+  }, [running]);
+  function select(value: string) { setId(value); setEditing(!value); setError(''); setJobId(''); }
+  function apply(value: ProjectStudy) {
+    onChange(study ? project.studies.map(s => s.id === value.id ? value : s) : [...project.studies, value]);
+    setId(value.id); setEditing(false); setError('');
+  }
+  async function run() {
+    if (!study) return;
+    setBusy(true); setError('');
+    try {
+      const value = await request<Job>('/api/projects/' + study.id + '/jobs', project);
+      setJobs(old => [value, ...old.filter(j => j.id !== value.id)]); setJobId(value.id);
+    } catch(e) { setError((e as Error).message); }
+    finally { setBusy(false); }
+  }
+  async function loadOlder() {
+    try {
+      const older=await request<Job[]>('/api/projects/' + project.id + '/jobs?offset=' + jobs.length);
+      setJobs(old=>[...old,...older.filter(j=>!old.some(prev=>prev.id===j.id))]);
+      setPageSize(older.length);
+    } catch(e) {setError((e as Error).message);}
+  }
+  async function selectJob(value: string) {
+    setJobId(value);
+    if (!value) return;
+    try {
+      const full=await request<Job>('/api/jobs/'+value);
+      setJobs(old=>old.map(j=>j.id===value?full:j));
+    } catch(e) {setError((e as Error).message);}
+  }
+  const available = !!study && targets.some(t => t.available && targetKey(t) === targetKey(study.settings));
+  const previous = jobs.filter(j => j.project?.study_id === id);
+  return <section className="study-workspace"><aside className="studio-card"><h2>Studies</h2>
+    {project.studies.map(s => <button key={s.id} aria-pressed={id === s.id} className="study-link" onClick={() => select(s.id)}>{s.name}<small>{targetsLabel(s.settings)}</small></button>)}
+    <button className="studio-action" disabled={!id || busy || project.studies.length >= 64} onClick={() => select('')}>New field study</button>
+  </aside><article className="studio-card study-content">
+    <h2>{!study ? 'New field study' : study.name}</h2>
+    <p className="studio-muted">Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.</p>
+    {targetError && <p className="studio-error" role="alert">{targetError}</p>}
+    {(targetError || !targets.some(t => t.available)) && <button className="studio-action" onClick={() => setRetry(n => n + 1)}>Refresh execution targets</button>}
+    {editing || !study ? <StudyForm key={study?.id ?? 'new'} study={study} targets={targets} onApply={apply}/> : <>
+      <dl className="study-summary">{[['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um + ' µm'],['Resolution',study.settings.resolution + ' cells/µm'],['Duration',study.settings.duration_fs + ' fs']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <div className="studio-tools"><button className="studio-action primary" disabled={busy || !available || !!running} onClick={run}>{busy ? 'Submitting…' : 'Run field study'}</button>
+        <button className="studio-action" onClick={() => setEditing(true)}>Edit study</button><CodeExport value={project} projectStudyId={study.id} /></div>
+      {!available && <p className="studio-muted">The selected execution target must be available to run.</p>}
+    </>}
+    {error && <p className="studio-error" role="alert">{error}</p>}
+    {previous.length > 0 && <label className="studio-run-list">Saved runs<select value={jobId} onChange={e => void selectJob(e.target.value)}><option value="">Inspect a run…</option>{previous.map(j=><option key={j.id} value={j.id}>{j.id.slice(0,12)} · {j.status}</option>)}</select></label>}
+    {pageSize === 100 && <button className="studio-action" onClick={loadOlder}>Load older project runs</button>}
+    {job && <section className="study-results"><h3>Run <code>{job.id.slice(0,12)}</code></h3><p role="status">Run status · {job.status}</p>
+      <details className="run-log"><summary>Worker log</summary><pre>{job.logs || 'No worker output recorded yet.'}</pre></details>
+      {job.error && <p role="alert" className="studio-error">{job.error}</p>}{job.status === 'completed' && <>
+        <VolumeSlices key={job.id} job={job}/><div className="studio-tools"><a className="studio-action" href={'/api/jobs/' + job.id + '/export'}>Download results</a><a className="studio-action" href={'/api/jobs/' + job.id + '/reproduce'}>Download run Python + notebook</a></div><RunPassport key={job.id} jobId={job.id}/></>}
+    </section>}
+  </article></section>;
+}

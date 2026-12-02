@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   try {
-    await page.goto(process.env.PHOTONICS_URL || 'http://127.0.0.1:8000');
+    await page.goto(require('./legacy-workspace.cjs')(process.env.PHOTONICS_URL || 'http://127.0.0.1:8000'));
     await page.getByRole('button', {name:'2D simulation', exact:true}).click();
     await page.getByText('Parameters validated', {exact:false}).waitFor();
     const run = page.getByRole('button', { name: 'Run simulation' });

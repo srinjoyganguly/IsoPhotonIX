@@ -25,7 +25,7 @@ const {chromium}=require('playwright');
   async function json(url){const response=await page.request.get(base+url);assert.equal(response.status(),200,url);return response.json();}
   async function download(locator){const waiting=page.waitForEvent('download');await locator.click();const d=await waiting;const dest=path.join(output,d.suggestedFilename());await d.saveAs(dest);assert.ok(fs.statSync(dest).size>100);return path.basename(dest);}
   try{
-    await page.goto(base);await page.getByRole('button',{name:'3D ports & S-matrix',exact:true}).click();
+    await page.goto(require('./legacy-workspace.cjs')(base));await page.getByRole('button',{name:'3D ports & S-matrix',exact:true}).click();
     await panel.getByRole('button',{name:taper?'Open taper port example':'Open 3D gap example',exact:true}).click();
     await panel.getByText('3D modal study validated',{exact:true}).waitFor();
     const run=panel.getByRole('button',{name:'Run 3D S-matrix',exact:true});assert.ok(await run.isDisabled(),'Target must be explicitly selected.');

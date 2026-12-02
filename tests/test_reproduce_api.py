@@ -69,6 +69,7 @@ class ReproduceAPI(unittest.TestCase):
             np.savez(output / 'arrays.npz', field=np.ones((2, 2)), epsilon=np.ones((2, 2)),
                      x_um=np.arange(2.), y_um=np.arange(2.))
             (output / 'worker.log').write_text('private fixture log')
+            (output / 'private-lab-data.npz').write_bytes(b'personal data')
             with patch('backend.app.manager') as manager:
                 manager.directory = root; manager.get.return_value = job
                 client = TestClient(app)
@@ -78,9 +79,17 @@ class ReproduceAPI(unittest.TestCase):
                     self.assertEqual(archive.read('reference/arrays.npz'), (output / 'arrays.npz').read_bytes())
                     self.assertEqual(json.loads(archive.read('reference/config.json')), config)
                     self.assertFalse(any('worker.log' in name for name in archive.namelist()))
+                    self.assertNotIn('reference/private-lab-data.npz', archive.namelist())
                     manifest = json.loads(archive.read('bundle-manifest.json'))
                     for name, record in manifest['files'].items():
                         self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), record['sha256'])
+                original = root/'original.npz'
+                (output/'arrays.npz').rename(original)
+                (output/'arrays.npz').symlink_to(original)
+                for endpoint in ('export','reproduce'):
+                    self.assertEqual(client.get('/api/jobs/saved/'+endpoint).status_code, 409)
+                (output/'arrays.npz').unlink()
+                original.rename(output/'arrays.npz')
                 job['status'] = 'running'
                 self.assertEqual(client.get('/api/jobs/saved/reproduce').status_code, 409)
                 job['status'] = 'completed'

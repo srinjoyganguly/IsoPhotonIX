@@ -1,0 +1,81 @@
+"""Bounded local installation of the pinned historical spatial reference gallery."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import tempfile
+
+SPATIAL_INDEX = 'v012-calibrated-index.json'
+SIZE = 18336848
+SHA256 = 'b4be6e0bc88bf82d2b3efccc78028f237b3d80af5056c0ca8ee37314112f0289'
+URL = ('https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/'
+       '8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/' + SPATIAL_INDEX)
+
+
+def verified_bytes(path):
+    # O_NONBLOCK also ensures a replaced FIFO cannot stall a service worker.
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as source:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_size != SIZE:
+            raise ValueError('Expected the original 18,336,848-byte spatial reference file.')
+        data = source.read(SIZE+1)
+    if len(data) != SIZE or hashlib.sha256(data).hexdigest() != SHA256:
+        raise ValueError('The spatial reference digest differs from the registered dataset.')
+    return data
+
+
+def import_reference(source, state):
+    data = verified_bytes(source)
+    state = Path(state).expanduser().absolute()
+    location = state/'datasets'
+    if location.resolve(strict=False) != location:
+        raise ValueError('The dataset directory must be a canonical local path.')
+    location.mkdir(mode=0o700, parents=True, exist_ok=True)
+    destination = location/SPATIAL_INDEX
+    if os.path.lexists(destination):
+        verified_bytes(destination)
+        return destination
+    with tempfile.NamedTemporaryFile(dir=location, prefix='.spatial-') as temporary:
+        temporary.write(data)
+        temporary.flush()
+        os.fsync(temporary.fileno())
+        try:
+            os.link(temporary.name, destination)
+        except FileExistsError:
+            verified_bytes(destination)
+    return destination
+
+
+def gallery_index(packaged, state):
+    installed = state/'datasets'/SPATIAL_INDEX
+    if os.path.lexists(installed):
+        if installed.parent.resolve() != installed.parent:
+            raise ValueError('The registered dataset path changed.')
+        return json.loads(verified_bytes(installed))
+    return json.loads(packaged.read_bytes())
+
+
+def compact_index(content, limit=40):
+    """Sample genuine preview pixels on both physical axes, preserving spectra."""
+    groups = json.loads(content)
+    for group in groups.values():
+        for record in group.get('recorded', []):
+            field = record.get('field')
+            if not field or 'display_sampling' in field:
+                continue
+            x, y, values = field['horizontal_um'], field['vertical_um'], field['values']
+            if len(values) != len(y) or any(len(row) != len(x) for row in values):
+                raise ValueError('Recorded field dimensions differ from its physical axes.')
+            def indices(length):
+                if length <= limit:
+                    return range(length)
+                return [round(i*(length-1)/(limit-1)) for i in range(limit)]
+            ix, iy = indices(len(x)), indices(len(y))
+            field['horizontal_um'] = [x[i] for i in ix]
+            field['vertical_um'] = [y[i] for i in iy]
+            field['values'] = [[values[j][i] for i in ix] for j in iy]
+            field['display_sampling'] = {'reference_pixels_xy': [len(x), len(y)], 'sampled_pixels_xy':[len(ix), len(iy)]}
+            field['description'] += ' Core preview uses sampled measured values. Install the optional spatial reference gallery for its full recorded sampling.'
+    return json.dumps(groups, separators=(',', ':'), allow_nan=False).encode()

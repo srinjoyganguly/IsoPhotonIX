@@ -20,7 +20,11 @@ const { chromium } = require('playwright');
     if (route.request().url().startsWith(origin + '/')) return route.continue();
     external.push(route.request().url()); return route.abort();
   });
-  await page.reload();
+  if (new URL(page.url()).searchParams.get('workspace') !== 'legacy') {
+    await page.goto(require('./legacy-workspace.cjs')(origin));
+  } else {
+    await page.reload();
+  }
   const title = 'Finite taper desktop recovery';
   const field = page.getByRole('textbox', { name: 'Design name', exact: true });
   await field.waitFor({ timeout: 30000 });

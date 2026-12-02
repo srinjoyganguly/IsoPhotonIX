@@ -1,0 +1,1223 @@
+{
+  "geometry_um": {
+    "length": 3.0,
+    "width": 0.5,
+    "height": 0.5,
+    "domain_xyz": [
+      6.0,
+      3.0,
+      3.0
+    ]
+  },
+  "material": "n=2 strip and n=1 cladding; homogeneous controls set both to 1.",
+  "drive": "1550 nm Ey point current on x=0, four-period onset, 24 fs requested.",
+  "pml_um": 0.75,
+  "observable": "Signed difference (left-right)/(left+right) of sums of final Ey squared in mirrored apertures: 0.375<|x|<1.125 and |y|,|z|<0.5 um. This diagnostic is not a power or energy measurement.",
+  "mirror_absolute_limit": 0.01,
+  "fdtdx_cpu_cuda_raw_vector_relative_l2_limit": 5e-05,
+  "cases": {
+    "cell-center-meep-cpu-16": {
+      "solver": "meep",
+      "device": "CPU",
+      "device_name": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "cells": 221184,
+      "shape_xyz": [
+        96,
+        48,
+        48
+      ],
+      "core_cells": 3072,
+      "time_steps": 231,
+      "final_time_fs": 24.079158122116603,
+      "left_sum_Ey2": 308.02532155665165,
+      "right_sum_Ey2": 342.72325315110066,
+      "signed_mirror_contrast": -0.05332002703199414,
+      "mirror_passed": false,
+      "material_grid_check": {
+        "bulk_voxels": 217840,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "config_sha256": "9215db8040f4af1cbf55d1215f78a297ea4a10ec2cd094a2dc84cca5db950718",
+      "arrays_sha256": "c6ecea3b4d34971e41543500715eb7beb78e49417f1ecee6f94cdd40d1010910",
+      "source_sha256": "ed9e5ff6da84e5bb8ae382bdf418017860eb817521e7e4f6f386d62d6db4c5ba",
+      "wall_seconds": 4.46,
+      "peak_rss_kib": 168040,
+      "compile_seconds": null,
+      "step_seconds": null,
+      "cuda_event_seconds": null,
+      "kernel_active_seconds": null
+    },
+    "cell-center-fdtdx-cpu-16": {
+      "solver": "fdtdx",
+      "device": "cpu:0",
+      "device_name": "cpu",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "cells": 221184,
+      "shape_xyz": [
+        96,
+        48,
+        48
+      ],
+      "core_cells": 3072,
+      "time_steps": 201,
+      "final_time_fs": 23.951346798483254,
+      "left_sum_Ey2": 0.004190828203091801,
+      "right_sum_Ey2": 0.004675452294334083,
+      "signed_mirror_contrast": -0.05465923296505017,
+      "mirror_passed": false,
+      "material_grid_check": {
+        "cells": 221184,
+        "maximum_absolute_error": 0.0
+      },
+      "config_sha256": "0f70a37288557eac836a2491e33e5f2fc19c473f8c106602a0d67aacf4148b0a",
+      "arrays_sha256": "d183f72e8aed339be4ecee4bc77620e0ef99840b8a2998bddd02fd635b9fa39a",
+      "source_sha256": "ed9e5ff6da84e5bb8ae382bdf418017860eb817521e7e4f6f386d62d6db4c5ba",
+      "wall_seconds": 12.6,
+      "peak_rss_kib": 1293156,
+      "compile_seconds": 0.8834359530000029,
+      "step_seconds": 0.9194525030000023,
+      "cuda_event_seconds": null,
+      "kernel_active_seconds": null
+    },
+    "cell-center-fdtdx-gpu-16": {
+      "solver": "fdtdx",
+      "device": "cuda:0",
+      "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "cells": 221184,
+      "shape_xyz": [
+        96,
+        48,
+        48
+      ],
+      "core_cells": 3072,
+      "time_steps": 201,
+      "final_time_fs": 23.951346798483254,
+      "left_sum_Ey2": 0.0041908275526642055,
+      "right_sum_Ey2": 0.004675451123334408,
+      "signed_mirror_contrast": -0.05465918548016083,
+      "mirror_passed": false,
+      "material_grid_check": {
+        "cells": 221184,
+        "maximum_absolute_error": 0.0
+      },
+      "config_sha256": "cbfc907fe3c8d5376894f4905c812787241dbf9c8860e2377cb8fe574a8d603a",
+      "arrays_sha256": "eed712f581b5c06124d0a1957988fc51a5e9b452282f30bd3eb89c4a35f04641",
+      "source_sha256": "ed9e5ff6da84e5bb8ae382bdf418017860eb817521e7e4f6f386d62d6db4c5ba",
+      "wall_seconds": 11.51,
+      "peak_rss_kib": 1317744,
+      "compile_seconds": 0.6793804049999608,
+      "step_seconds": 0.3032954239999981,
+      "cuda_event_seconds": 0.29599334716796877,
+      "kernel_active_seconds": null
+    },
+    "yee-average-meep-cpu-16": {
+      "solver": "meep",
+      "device": "CPU",
+      "device_name": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "cells": 221184,
+      "shape_xyz": [
+        96,
+        48,
+        48
+      ],
+      "core_cells": 3072,
+      "time_steps": 231,
+      "final_time_fs": 24.079158122116603,
+      "left_sum_Ey2": 345.40121824394373,
+      "right_sum_Ey2": 345.40121824394373,
+      "signed_mirror_contrast": 0.0,
+      "mirror_passed": true,
+      "material_grid_check": {
+        "bulk_voxels": 217840,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "config_sha256": "27470943a6b5c3fa609bca9eeefce36151faf10cbfb75747626f12ab93c5400b",
+      "arrays_sha256": "20f4724fed77cff6099e0dcb41cf54f0113db3a3a60263b81d3f3f53506a5c0d",
+      "source_sha256": "8bad9db0547196a4b6d51dcf9bece18a499aa48fbf07061bea1f7ac5e70831f1",
+      "wall_seconds": 5.84,
+      "peak_rss_kib": 166724,
+      "compile_seconds": null,
+      "step_seconds": null,
+      "cuda_event_seconds": null,
+      "kernel_active_seconds": null
+    },
+    "yee-average-fdtdx-cpu-16": {
+      "solver": "fdtdx",
+      "device": "cpu:0",
+      "device_name": "cpu",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "cells": 221184,
+      "shape_xyz": [
+        96,
+        48,
+        48
+      ],
+      "core_cells": 3072,
+      "time_steps": 201,
+      "final_time_fs": 23.951346798483254,
+      "left_sum_Ey2": 0.004691195021424865,
+      "right_sum_Ey2": 0.004691209006785967,
+      "signed_mirror_contrast": -1.4905946343587527e-06,
+      "mirror_passed": true,
+      "material_grid_check": {
+        "cells": 221184,
+        "maximum_absolute_error": 1.1920928955078125e-07
+      },
+      "config_sha256": "3a7b8dda5e8bfd160dd8b1a3ff08c106bd6f2fb8b27db66a91a2d1c230279fd4",
+      "arrays_sha256": "ea383e8a583279d26895eade57332c12a98c03d86564a11fe4d576ca1a3e3893",
+      "source_sha256": "3523c4fca652d1515cbbacbf36b8e0bda882d7296e6ab66d0c7258bc33c51aea",
+      "wall_seconds": 10.8,
+      "peak_rss_kib": 1319500,
+      "compile_seconds": 0.839200505000008,
+      "step_seconds": 1.0171040909999647,
+      "cuda_event_seconds": null,
+      "kernel_active_seconds": null
+    },
+    "yee-average-fdtdx-gpu-16": {
+      "solver": "fdtdx",
+      "device": "cuda:0",
+      "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "cells": 221184,
+      "shape_xyz": [
+        96,
+        48,
+        48
+      ],
+      "core_cells": 3072,
+      "time_steps": 201,
+      "final_time_fs": 23.951346798483254,
+      "left_sum_Ey2": 0.004691193403884048,
+      "right_sum_Ey2": 0.004691207500323451,
+      "signed_mirror_contrast": -1.502434136723636e-06,
+      "mirror_passed": true,
+      "material_grid_check": {
+        "cells": 221184,
+        "maximum_absolute_error": 0.0
+      },
+      "config_sha256": "63453cd90295ff30a464b7b3a441ad329aafc735fe3ebee980e2acaf23a0336a",
+      "arrays_sha256": "07b45c89d0e097cb00a426c279d9402429428a73ebaa3fe17679f56bf67d4910",
+      "source_sha256": "3523c4fca652d1515cbbacbf36b8e0bda882d7296e6ab66d0c7258bc33c51aea",
+      "wall_seconds": 10.96,
+      "peak_rss_kib": 1314000,
+      "compile_seconds": 0.6899765980001575,
+      "step_seconds": 0.17266544800008887,
+      "cuda_event_seconds": 0.16857292175292968,
+      "kernel_active_seconds": null
+    },
+    "cell-center-meep-cpu-24": {
+      "solver": "meep",
+      "device": "CPU",
+      "device_name": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "cells": 746496,
+      "shape_xyz": [
+        144,
+        72,
+        72
+      ],
+      "core_cells": 10368,
+      "time_steps": 346,
+      "final_time_fs": 24.04441186220013,
+      "left_sum_Ey2": 1101.420678670815,
+      "right_sum_Ey2": 1181.9927627494997,
+      "signed_mirror_contrast": -0.035285806160695835,
+      "mirror_passed": false,
+      "material_grid_check": {
+        "bulk_voxels": 738992,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "config_sha256": "30e70a4b6a97efade790aad439c1c8a6968eadd0b9a4816a34669659493a98fd",
+      "arrays_sha256": "b861ef4f85a6a3ac58ed44d7ab5a0206126f3afada744ef3858606aa6415f888",
+      "source_sha256": "ed9e5ff6da84e5bb8ae382bdf418017860eb817521e7e4f6f386d62d6db4c5ba",
+      "wall_seconds": 11.84,
+      "peak_rss_kib": 289484,
+      "compile_seconds": null,
+      "step_seconds": null,
+      "cuda_event_seconds": null,
+      "kernel_active_seconds": null
+    },
+    "cell-center-fdtdx-cpu-24": {
+      "solver": "fdtdx",
+      "device": "cpu:0",
+      "device_name": "cpu",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "cells": 746496,
+      "shape_xyz": [
+        144,
+        72,
+        72
+      ],
+      "core_cells": 10368,
+      "time_steps": 302,
+      "final_time_fs": 23.991067108265153,
+      "left_sum_Ey2": 0.0031212531115773524,
+      "right_sum_Ey2": 0.0033619471059405117,
+      "signed_mirror_contrast": -0.037125799957989036,
+      "mirror_passed": false,
+      "material_grid_check": {
+        "cells": 746496,
+        "maximum_absolute_error": 0.0
+      },
+      "config_sha256": "7b8bf7586af7f9e1b3f4ea9707b9a9be4015b2569a6d8ee64632a8c0eb27821d",
+      "arrays_sha256": "93949ea6cdbe65beb16dcb24ddbd59e771ea14b212c0d6765bcb9b02a05e5897",
+      "source_sha256": "ed9e5ff6da84e5bb8ae382bdf418017860eb817521e7e4f6f386d62d6db4c5ba",
+      "wall_seconds": 15.53,
+      "peak_rss_kib": 1611964,
+      "compile_seconds": 0.7362300910000386,
+      "step_seconds": 5.429993576000015,
+      "cuda_event_seconds": null,
+      "kernel_active_seconds": null
+    },
+    "cell-center-fdtdx-gpu-24": {
+      "solver": "fdtdx",
+      "device": "cuda:0",
+      "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "cells": 746496,
+      "shape_xyz": [
+        144,
+        72,
+        72
+      ],
+      "core_cells": 10368,
+      "time_steps": 302,
+      "final_time_fs": 23.991067108265153,
+      "left_sum_Ey2": 0.0031212521046142666,
+      "right_sum_Ey2": 0.0033619462827150174,
+      "signed_mirror_contrast": -0.037125838779075736,
+      "mirror_passed": false,
+      "material_grid_check": {
+        "cells": 746496,
+        "maximum_absolute_error": 0.0
+      },
+      "config_sha256": "7c5d2568d6f3bd6e03a13208a57cc88d988a427b9f23ae3ccd3f242675ecc0f6",
+      "arrays_sha256": "ef0c5f14ac236ff63c6b71cbc1ac6092d4298313b47fc18a160f2f8bea089afe",
+      "source_sha256": "ed9e5ff6da84e5bb8ae382bdf418017860eb817521e7e4f6f386d62d6db4c5ba",
+      "wall_seconds": 12.33,
+      "peak_rss_kib": 1328092,
+      "compile_seconds": 0.702078060999952,
+      "step_seconds": 0.5109570860000758,
+      "cuda_event_seconds": 0.500324462890625,
+      "kernel_active_seconds": null
+    },
+    "yee-average-meep-cpu-24": {
+      "solver": "meep",
+      "device": "CPU",
+      "device_name": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "cells": 746496,
+      "shape_xyz": [
+        144,
+        72,
+        72
+      ],
+      "core_cells": 10368,
+      "time_steps": 346,
+      "final_time_fs": 24.04441186220013,
+      "left_sum_Ey2": 1171.4957884621258,
+      "right_sum_Ey2": 1171.4957884621258,
+      "signed_mirror_contrast": 0.0,
+      "mirror_passed": true,
+      "material_grid_check": {
+        "bulk_voxels": 738992,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "config_sha256": "e5f1b62a2c02b2902d9b3c48b7d24d7bc3fd686622f4a28b2f28384eddb0f717",
+      "arrays_sha256": "03a104dbe60d118d0ea929e33d79478b0937bc0e18a506c02020feebe18ba0d6",
+      "source_sha256": "8bad9db0547196a4b6d51dcf9bece18a499aa48fbf07061bea1f7ac5e70831f1",
+      "wall_seconds": 17.36,
+      "peak_rss_kib": 285180,
+      "compile_seconds": null,
+      "step_seconds": null,
+      "cuda_event_seconds": null,
+      "kernel_active_seconds": null
+    },
+    "yee-average-fdtdx-cpu-24": {
+      "solver": "fdtdx",
+      "device": "cpu:0",
+      "device_name": "cpu",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "cells": 746496,
+      "shape_xyz": [
+        144,
+        72,
+        72
+      ],
+      "core_cells": 10368,
+      "time_steps": 302,
+      "final_time_fs": 23.991067108265153,
+      "left_sum_Ey2": 0.0033242912700923,
+      "right_sum_Ey2": 0.0033242939067493022,
+      "signed_mirror_contrast": -3.9657414802924145e-07,
+      "mirror_passed": true,
+      "material_grid_check": {
+        "cells": 746496,
+        "maximum_absolute_error": 1.1920928955078125e-07
+      },
+      "config_sha256": "a9369ad1e8f62584812fd26f4adb2498e0a21f15cc2f7d14ecd7c0f0bf0d57be",
+      "arrays_sha256": "35932fc66b3b9071933ebd036ad4321ff704ce6175700f90311da0afba4d82ec",
+      "source_sha256": "3523c4fca652d1515cbbacbf36b8e0bda882d7296e6ab66d0c7258bc33c51aea",
+      "wall_seconds": 15.85,
+      "peak_rss_kib": 1603164,
+      "compile_seconds": 0.7261399129999973,
+      "step_seconds": 5.697846280000022,
+      "cuda_event_seconds": null,
+      "kernel_active_seconds": null
+    },
+    "yee-average-fdtdx-gpu-24": {
+      "solver": "fdtdx",
+      "device": "cuda:0",
+      "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "cells": 746496,
+      "shape_xyz": [
+        144,
+        72,
+        72
+      ],
+      "core_cells": 10368,
+      "time_steps": 302,
+      "final_time_fs": 23.991067108265153,
+      "left_sum_Ey2": 0.003324290118494385,
+      "right_sum_Ey2": 0.003324292566565052,
+      "signed_mirror_contrast": -3.682094038915618e-07,
+      "mirror_passed": true,
+      "material_grid_check": {
+        "cells": 746496,
+        "maximum_absolute_error": 0.0
+      },
+      "config_sha256": "fc16741254ad19082f7858e539241f44f083b6b62351bc80253c0ac75861492c",
+      "arrays_sha256": "ec749dfebd0703a4ee1f772d34b9954ada31a0a6084a03482d4ed6386fc3d2a5",
+      "source_sha256": "3523c4fca652d1515cbbacbf36b8e0bda882d7296e6ab66d0c7258bc33c51aea",
+      "wall_seconds": 11.16,
+      "peak_rss_kib": 1360316,
+      "compile_seconds": 0.6871579170001496,
+      "step_seconds": 0.5575434760000917,
+      "cuda_event_seconds": 0.5450987548828125,
+      "kernel_active_seconds": null
+    },
+    "air-meep-cpu-16": {
+      "solver": "meep",
+      "device": "CPU",
+      "device_name": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "cells": 221184,
+      "shape_xyz": [
+        96,
+        48,
+        48
+      ],
+      "core_cells": 3072,
+      "time_steps": 231,
+      "final_time_fs": 24.079158122116603,
+      "left_sum_Ey2": 203.5468173704562,
+      "right_sum_Ey2": 203.5468173704562,
+      "signed_mirror_contrast": 0.0,
+      "mirror_passed": true,
+      "material_grid_check": {
+        "bulk_voxels": 221184,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "config_sha256": "249caa992707736aee3cef2492a4f83c27bc5ee63b6a832a9c644919bf11962f",
+      "arrays_sha256": "1275db97cf6d821f737c3eb3cd567cb3d8a47010313f0a37d46db3bcc1758e3e",
+      "source_sha256": "ed9e5ff6da84e5bb8ae382bdf418017860eb817521e7e4f6f386d62d6db4c5ba",
+      "wall_seconds": 4.22,
+      "peak_rss_kib": 165820,
+      "compile_seconds": null,
+      "step_seconds": null,
+      "cuda_event_seconds": null,
+      "kernel_active_seconds": null
+    },
+    "air-fdtdx-gpu-16": {
+      "solver": "fdtdx",
+      "device": "cuda:0",
+      "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "cells": 221184,
+      "shape_xyz": [
+        96,
+        48,
+        48
+      ],
+      "core_cells": 3072,
+      "time_steps": 201,
+      "final_time_fs": 23.951346798483254,
+      "left_sum_Ey2": 0.0027737483698120004,
+      "right_sum_Ey2": 0.0027737346316102016,
+      "signed_mirror_contrast": 2.4764747896132936e-06,
+      "mirror_passed": true,
+      "material_grid_check": {
+        "cells": 221184,
+        "maximum_absolute_error": 0.0
+      },
+      "config_sha256": "6fc5a4746b33ac2e43f2ae1da4df0038d2de5d185b6b5cd94106f6a192a0a842",
+      "arrays_sha256": "6a20dfbf2583e31ac6204ad6b35dfe17b50ce40157e2a35c75d7fe7b725fa3a3",
+      "source_sha256": "ed9e5ff6da84e5bb8ae382bdf418017860eb817521e7e4f6f386d62d6db4c5ba",
+      "wall_seconds": 11.66,
+      "peak_rss_kib": 1317888,
+      "compile_seconds": 0.9256506090000585,
+      "step_seconds": 0.40064885699996466,
+      "cuda_event_seconds": 0.39375155639648435,
+      "kernel_active_seconds": null
+    }
+  },
+  "paired_fdtdx_devices": {
+    "cell-center-16": {
+      "raw_vector_relative_l2": 2.3447416326969646e-06,
+      "passed": true
+    },
+    "yee-average-16": {
+      "raw_vector_relative_l2": 2.5103558660757683e-06,
+      "passed": true
+    },
+    "cell-center-24": {
+      "raw_vector_relative_l2": 1.2095703973279615e-06,
+      "passed": true
+    },
+    "yee-average-24": {
+      "raw_vector_relative_l2": 1.1172611363376012e-06,
+      "passed": true
+    }
+  },
+  "translated_control": {
+    "core_displacements_um": [
+      0.25,
+      -0.25
+    ],
+    "absolute_sign_reversal_limit": 0.005,
+    "minimum_absolute_contrast": 0.01,
+    "pairs": {
+      "meep-cpu": {
+        "positive_x": {
+          "solver": "meep",
+          "device": "CPU",
+          "device_name": "CPU",
+          "versions": {
+            "meep": "1.35.0",
+            "numpy": "2.4.6",
+            "python": "3.11.18"
+          },
+          "cells": 221184,
+          "shape_xyz": [
+            96,
+            48,
+            48
+          ],
+          "core_cells": 3072,
+          "time_steps": 231,
+          "final_time_fs": 24.079158122116603,
+          "left_sum_Ey2": 331.68609602677043,
+          "right_sum_Ey2": 319.91661948336275,
+          "signed_mirror_contrast": 0.018062350360516028,
+          "mirror_passed": false,
+          "material_grid_check": {
+            "bulk_voxels": 217840,
+            "maximum_bulk_error": 0.0,
+            "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+          },
+          "config_sha256": "d334e0aacccf345eaa18ea7ad5f720011f5e3e11b38f130c945344e518073916",
+          "arrays_sha256": "edf2843f9e4ccc00bf9ab9b4724fb94f37af4fb97186e3d2b59727868f9549c9",
+          "source_sha256": "048942521e44fe7de99aabed2a672132612f7038d0535e0c224e4be92e7c4b65",
+          "wall_seconds": 5.67,
+          "peak_rss_kib": 168080,
+          "compile_seconds": null,
+          "step_seconds": null,
+          "cuda_event_seconds": null,
+          "kernel_active_seconds": null
+        },
+        "negative_x": {
+          "solver": "meep",
+          "device": "CPU",
+          "device_name": "CPU",
+          "versions": {
+            "meep": "1.35.0",
+            "numpy": "2.4.6",
+            "python": "3.11.18"
+          },
+          "cells": 221184,
+          "shape_xyz": [
+            96,
+            48,
+            48
+          ],
+          "core_cells": 3072,
+          "time_steps": 231,
+          "final_time_fs": 24.079158122116603,
+          "left_sum_Ey2": 319.91661948336275,
+          "right_sum_Ey2": 331.68609602677043,
+          "signed_mirror_contrast": -0.018062350360516028,
+          "mirror_passed": false,
+          "material_grid_check": {
+            "bulk_voxels": 217840,
+            "maximum_bulk_error": 0.0,
+            "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+          },
+          "config_sha256": "2edc7f2ac6ad3292f31014030c8fcd353c949f196407f8f76c515471deb58ba0",
+          "arrays_sha256": "f760d0b3ca7290b455ff32def7c7dbf7999ffa2e6764c954dbbd467bf74dbc53",
+          "source_sha256": "048942521e44fe7de99aabed2a672132612f7038d0535e0c224e4be92e7c4b65",
+          "wall_seconds": 5.77,
+          "peak_rss_kib": 168012,
+          "compile_seconds": null,
+          "step_seconds": null,
+          "cuda_event_seconds": null,
+          "kernel_active_seconds": null
+        },
+        "sign_reversal_error": 0.0,
+        "passed": true
+      },
+      "fdtdx-gpu": {
+        "positive_x": {
+          "solver": "fdtdx",
+          "device": "cuda:0",
+          "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "versions": {
+            "fdtdx": "0.6.2",
+            "jax": "0.10.2",
+            "jaxlib": "0.10.2",
+            "numpy": "2.4.6"
+          },
+          "cells": 221184,
+          "shape_xyz": [
+            96,
+            48,
+            48
+          ],
+          "core_cells": 3072,
+          "time_steps": 201,
+          "final_time_fs": 23.951346798483254,
+          "left_sum_Ey2": 0.0052795762810851285,
+          "right_sum_Ey2": 0.004895641631978484,
+          "signed_mirror_contrast": 0.037732326952302775,
+          "mirror_passed": false,
+          "material_grid_check": {
+            "cells": 221184,
+            "maximum_absolute_error": 0.0
+          },
+          "config_sha256": "3fe96d1a628b3661210e142b1a30d714c91891a799e3ea8e21800f9ca80751b2",
+          "arrays_sha256": "4f1b2c569c1c69f1ff22f098107e886377536212f162079fd314f4aece01fbc2",
+          "source_sha256": "3523c4fca652d1515cbbacbf36b8e0bda882d7296e6ab66d0c7258bc33c51aea",
+          "wall_seconds": 10.24,
+          "peak_rss_kib": 1315924,
+          "compile_seconds": 0.6933913670000038,
+          "step_seconds": 0.1795678549999593,
+          "cuda_event_seconds": 0.17693490600585937,
+          "kernel_active_seconds": null
+        },
+        "negative_x": {
+          "solver": "fdtdx",
+          "device": "cuda:0",
+          "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "versions": {
+            "fdtdx": "0.6.2",
+            "jax": "0.10.2",
+            "jaxlib": "0.10.2",
+            "numpy": "2.4.6"
+          },
+          "cells": 221184,
+          "shape_xyz": [
+            96,
+            48,
+            48
+          ],
+          "core_cells": 3072,
+          "time_steps": 201,
+          "final_time_fs": 23.951346798483254,
+          "left_sum_Ey2": 0.004895640251287185,
+          "right_sum_Ey2": 0.005279597770092497,
+          "signed_mirror_contrast": -0.037734499969294115,
+          "mirror_passed": false,
+          "material_grid_check": {
+            "cells": 221184,
+            "maximum_absolute_error": 0.0
+          },
+          "config_sha256": "f173f3db45ebe0388571b2daaa6379439ed5c40aab3286fbf3118e2097467a21",
+          "arrays_sha256": "88d620f81ffd0542aa0f9dd3208f65522fef450c25f8330e60752df200925fe2",
+          "source_sha256": "3523c4fca652d1515cbbacbf36b8e0bda882d7296e6ab66d0c7258bc33c51aea",
+          "wall_seconds": 11.0,
+          "peak_rss_kib": 1313712,
+          "compile_seconds": 0.7744025980000515,
+          "step_seconds": 0.16809290099990903,
+          "cuda_event_seconds": 0.16485888671875,
+          "kernel_active_seconds": null
+        },
+        "sign_reversal_error": 2.1730169913400377e-06,
+        "passed": true
+      }
+    }
+  },
+  "corrected_gate_passed": true,
+  "qualification": "Two mesh resolutions, one finite strip, one source. No commercial, transmission, reflection or geometry-general accuracy claim.",
+  "registered_protocols": {
+    "registered": {
+      "sha256": "245c5893fe83607fcc2f8b04778d8e80655b8e699cf14bdc11fd4d36967470a3",
+      "content": {
+        "scope": "Final native Ey snapshot of finite dielectric strip in air; centered current on x mirror plane. No guided-power or efficiency interpretation.",
+        "observable": "Relative difference abs(Ileft-Iright)/(Ileft+Iright) where I=sum(Ey**2) in 0.375<abs(x)<1.125, abs(y),abs(z)<0.5 um with equal mirrored x sampling.",
+        "symmetry_limit": 0.01,
+        "rationale": "Exact continuum reflection imposes zero. Grid and centered current preserve x-mirror; 1% flags material/source/PML asymmetry. This absolute threshold is for the bilateral contrast only.",
+        "cpu_cuda_l2_limit": 5e-05,
+        "rationale_numeric": "Ordered grid, FP32, approx 200-310 steps; tolerance comparable to steps times FP32 epsilon with a modest allowance for accumulated roundoff.",
+        "native_gates": "Check finite nonzero outputs, identical paired physical coordinates and intended material grid, actual requested device. FDTDX CPU/CUDA native arrays/axes and step counts must agree under relative field L2 limit; no source-amplitude comparison across distinct solvers."
+      }
+    },
+    "homogeneous-plan": {
+      "sha256": "9d208bf3983365c68c1154c39a579cee39f0496091487fbd971734bb8f44c29f",
+      "content": {
+        "before": "Independent homogeneous negative control after finite-strip symmetry failed on the coarse mesh. Hold source, material map grid, geometry, boundaries, duration and analysis threshold fixed, change both core index and material n from 2 to 1.0. If imbalance is below the original 1% while the strip exceeds it, the discrete dielectric introduces sensitivity; do not conclude a unique cause.",
+        "limits_sha256": "245c5893fe83607fcc2f8b04778d8e80655b8e699cf14bdc11fd4d36967470a3"
+      }
+    },
+    "yee-plan": {
+      "sha256": "93dc78f8bef267466ab3b937f9462d0c92ca23f269ae654bdf979c9e2aa207b6",
+      "content": {
+        "intervention": "Retain the original material raster. Interpolate centre samples symmetrically onto electric-component sites. Test the proposed opt-in setting on all six device/mesh routes via canonical projects. Keep original zero-symmetry limit 0.01 and raw CPU/CUDA relative-L2 limit 0.00005. Homogeneous and baseline results retained. This tests a discrete invariance, not absolute calibration of a physical interface."
+      }
+    },
+    "translated-plan": {
+      "sha256": "6328047ca2c5625d7c35979b4c23ce91aa983e5d58624c0c5c4a52ec00e94adb",
+      "content": {
+        "independent_control": "Translate the finite core by +0.25 and -0.25 um along x, keep domain, source, normalization, duration and integration boxes unchanged. An asymmetric physical device may break the parity invariant. A mirrored pair should reverse signed contrast within 0.005 absolute, and each magnitude should exceed 0.01. Run native Meep CPU and FDTDX CUDA at 16 cells/um. The sign is not specified in advance."
+      }
+    }
+  },
+  "baseline_project_migration": {
+    "fdtdx-gpu-16": {
+      "arrays": 11,
+      "numerically_identical": true,
+      "device": "cuda:0",
+      "project_sha256": "af16ee379fce41d1bc1174569da0d23d87e8d0f93a85d8b3c8e5c77aa9219406"
+    },
+    "meep-cpu-16": {
+      "arrays": 10,
+      "numerically_identical": true,
+      "device": "CPU",
+      "project_sha256": "64962fc56df9898227e7adb7a3e0bf8ce4e3f45f6ab27f8785e3ab5f462ebe5c"
+    }
+  },
+  "standalone_project_replays": {
+    "meep-cpu-16-yee": {
+      "project_sha256": "9685cdbe5fba6884c35bd2b498b25a3cf45dd9fef63290697ff16604fd172192",
+      "python": {
+        "passed": true,
+        "all_arrays_exact": true,
+        "all_array_bytes_equal": true,
+        "byte_exact_by_file": {
+          "arrays.npz": true
+        },
+        "diagnostic_variations": [],
+        "all_arrays_pointwise_passed": true,
+        "rtol": 1e-06,
+        "atol": 1e-12,
+        "array_names": [
+          "field",
+          "fields",
+          "epsilon",
+          "x_um",
+          "y_um",
+          "z_um",
+          "design_epsilon",
+          "design_x_um",
+          "design_y_um",
+          "design_z_um"
+        ],
+        "field_relative_l2": 0.0,
+        "field_max_abs_error": 0.0,
+        "actual_device": "CPU",
+        "recorded_physical_times": {
+          "actual_duration_fs": {
+            "reference": 24.079158122116603,
+            "reproduced": 24.079158122116603,
+            "exact": true
+          },
+          "time_steps": {
+            "reference": 231,
+            "reproduced": 231,
+            "exact": true
+          }
+        },
+        "versions_match": true,
+        "implementation_preserved": true,
+        "source_sha256": "8bad9db0547196a4b6d51dcf9bece18a499aa48fbf07061bea1f7ac5e70831f1"
+      },
+      "notebook": {
+        "passed": true,
+        "all_arrays_exact": true,
+        "all_array_bytes_equal": true,
+        "byte_exact_by_file": {
+          "arrays.npz": true
+        },
+        "diagnostic_variations": [],
+        "all_arrays_pointwise_passed": true,
+        "rtol": 1e-06,
+        "atol": 1e-12,
+        "array_names": [
+          "field",
+          "fields",
+          "epsilon",
+          "x_um",
+          "y_um",
+          "z_um",
+          "design_epsilon",
+          "design_x_um",
+          "design_y_um",
+          "design_z_um"
+        ],
+        "field_relative_l2": 0.0,
+        "field_max_abs_error": 0.0,
+        "actual_device": "CPU",
+        "recorded_physical_times": {
+          "actual_duration_fs": {
+            "reference": 24.079158122116603,
+            "reproduced": 24.079158122116603,
+            "exact": true
+          },
+          "time_steps": {
+            "reference": 231,
+            "reproduced": 231,
+            "exact": true
+          }
+        },
+        "versions_match": true,
+        "implementation_preserved": true,
+        "source_sha256": "8bad9db0547196a4b6d51dcf9bece18a499aa48fbf07061bea1f7ac5e70831f1"
+      }
+    },
+    "fdtdx-gpu-16-qualified": {
+      "project_sha256": "8b4f72d13b2b65121eaa2f18b2266a9bc9853491bd18a51d6bae13e6cb167c12",
+      "python": {
+        "passed": true,
+        "all_arrays_exact": true,
+        "all_array_bytes_equal": true,
+        "byte_exact_by_file": {
+          "arrays.npz": true
+        },
+        "diagnostic_variations": [],
+        "all_arrays_pointwise_passed": true,
+        "rtol": 1e-06,
+        "atol": 1e-12,
+        "array_names": [
+          "field",
+          "fields",
+          "epsilon",
+          "raw_fields",
+          "raw_epsilon",
+          "x_um",
+          "y_um",
+          "z_um",
+          "raw_x_um",
+          "raw_y_um",
+          "raw_z_um",
+          "raw_inverse_epsilon_components",
+          "raw_epsilon_components",
+          "epsilon_components"
+        ],
+        "field_relative_l2": 0.0,
+        "field_max_abs_error": 0.0,
+        "actual_device": "cuda:0",
+        "recorded_physical_times": {
+          "simulated_time_fs": {
+            "reference": 23.951346798483254,
+            "reproduced": 23.951346798483254,
+            "exact": true
+          },
+          "time_steps": {
+            "reference": 201,
+            "reproduced": 201,
+            "exact": true
+          }
+        },
+        "versions_match": true,
+        "implementation_preserved": true,
+        "source_sha256": "3523c4fca652d1515cbbacbf36b8e0bda882d7296e6ab66d0c7258bc33c51aea"
+      },
+      "notebook": {
+        "passed": true,
+        "all_arrays_exact": true,
+        "all_array_bytes_equal": true,
+        "byte_exact_by_file": {
+          "arrays.npz": true
+        },
+        "diagnostic_variations": [],
+        "all_arrays_pointwise_passed": true,
+        "rtol": 1e-06,
+        "atol": 1e-12,
+        "array_names": [
+          "field",
+          "fields",
+          "epsilon",
+          "raw_fields",
+          "raw_epsilon",
+          "x_um",
+          "y_um",
+          "z_um",
+          "raw_x_um",
+          "raw_y_um",
+          "raw_z_um",
+          "raw_inverse_epsilon_components",
+          "raw_epsilon_components",
+          "epsilon_components"
+        ],
+        "field_relative_l2": 0.0,
+        "field_max_abs_error": 0.0,
+        "actual_device": "cuda:0",
+        "recorded_physical_times": {
+          "simulated_time_fs": {
+            "reference": 23.951346798483254,
+            "reproduced": 23.951346798483254,
+            "exact": true
+          },
+          "time_steps": {
+            "reference": 201,
+            "reproduced": 201,
+            "exact": true
+          }
+        },
+        "versions_match": true,
+        "implementation_preserved": true,
+        "source_sha256": "3523c4fca652d1515cbbacbf36b8e0bda882d7296e6ab66d0c7258bc33c51aea"
+      }
+    }
+  },
+  "gpu_info": {
+    "model": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "driver": "621.47",
+    "memory_total_mib": 16384,
+    "compute_capability": "8.6",
+    "source": "nvidia-smi in Ubuntu 24.04 WSL2"
+  },
+  "acquisition_utc_date": "2026-12-02",
+  "reproduce_command": "PYTHONPATH=src:. .venv/bin/python scripts/verify_project_symmetry.py --data-dir . --output /tmp/isophotonix-field-parity.json",
+  "portable_replay_commands": [
+    "Set MEEP_PYTHON or FDTDX_PYTHON to the verified local solver interpreter from isophotonix doctor. In the extracted executable bundle, use its pinned notebook environment.",
+    "python study.py --output script-results",
+    "jupyter nbconvert --execute --to notebook study.ipynb --output executed-study.ipynb"
+  ],
+  "method_sources": [
+    "https://meep.readthedocs.io/en/latest/Yee_Lattice/",
+    "https://fdtdx.readthedocs.io/en/latest/notebooks/basic_simulation.html"
+  ],
+  "notes": [
+    "Meep exports its collocated final native output. FDTDX retains its raw staggered and collocated electric fields. The per-solver source amplitudes have different conventions.",
+    "Wall time includes worker startup and file I/O. CUDA event elapsed time measures the stepping interval; exclusive kernel time was not acquired.",
+    "Measured check is invariant to excitation amplitude; source y is snapped to the selected Ey site. No x symmetry constraint is used in either solver or averaged into the fields."
+  ],
+  "independent_full_command_replay": {
+    "native_solves": 18,
+    "corrected_gate_passed": true,
+    "maximum_absolute_contrast_difference": 0.0,
+    "relative_L2_checks": {
+      "cell-center-16": {
+        "raw_vector_relative_l2": 2.3447416326969646e-06,
+        "passed": true
+      },
+      "yee-average-16": {
+        "raw_vector_relative_l2": 2.5103558660757683e-06,
+        "passed": true
+      },
+      "cell-center-24": {
+        "raw_vector_relative_l2": 1.2095703973279615e-06,
+        "passed": true
+      },
+      "yee-average-24": {
+        "raw_vector_relative_l2": 1.1172611363376012e-06,
+        "passed": true
+      }
+    },
+    "all_three_requested_targets": true,
+    "after_case_temporary_directories_cleaned": true
+  },
+  "all_fresh_cuda_acquisitions": [
+    {
+      "case": "fdtdx-gpu-16",
+      "id": "a560db03fcbb4842968b0ccd6482a495",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.6793804049999608,
+      "synchronized_steps_s": 0.3032954239999981,
+      "cuda_event_s": 0.29599334716796877
+    },
+    {
+      "case": "fdtdx-gpu-16-project",
+      "id": "d541cc4f4a694f1fbf024a2225d98ff4",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.6666842419999739,
+      "synchronized_steps_s": 0.12543594399994618,
+      "cuda_event_s": 0.1234872283935547
+    },
+    {
+      "case": "fdtdx-gpu-16-qualified",
+      "id": "559359ddbc1f49f6b0459355e9a6d47b",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.6899765980001575,
+      "synchronized_steps_s": 0.17266544800008887,
+      "cuda_event_s": 0.16857292175292968
+    },
+    {
+      "case": "fdtdx-gpu-16-qualified-bundle/output/20261202-220607-9bd1a92b",
+      "id": "965fae635dd74b9d90d9f9ebb12df99b",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.8157755429999725,
+      "synchronized_steps_s": 0.16082113100014794,
+      "cuda_event_s": 0.15813734436035157
+    },
+    {
+      "case": "fdtdx-gpu-16-qualified-bundle/script-results",
+      "id": "bf0d1366f88f43e3a0b96b4a21371922",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.80063933800011,
+      "synchronized_steps_s": 0.16073066300009486,
+      "cuda_event_s": 0.157665283203125
+    },
+    {
+      "case": "fdtdx-gpu-16-yee",
+      "id": "fc074defd06e4874a1f8e6914e924172",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.7463115650000418,
+      "synchronized_steps_s": 0.1633117090000269,
+      "cuda_event_s": 0.16066355895996093
+    },
+    {
+      "case": "fdtdx-gpu-16-yee-final",
+      "id": "75a8490a360246c2907c67b76d09ec35",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.8250920820000829,
+      "synchronized_steps_s": 0.1163353609999831,
+      "cuda_event_s": 0.11440435028076172
+    },
+    {
+      "case": "fdtdx-gpu-16-yee-final-bundle/output/20261202-220400-0882616d",
+      "id": "e8338ef09bad462c9223c85238787410",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.7115418690000297,
+      "synchronized_steps_s": 0.16361644700009492,
+      "cuda_event_s": 0.16042906188964845
+    },
+    {
+      "case": "fdtdx-gpu-16-yee-final-bundle/script-results",
+      "id": "db812f0c24d4420abfd3c12107d82489",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.6950470670001323,
+      "synchronized_steps_s": 0.1524247170000308,
+      "cuda_event_s": 0.1493053436279297
+    },
+    {
+      "case": "fdtdx-gpu-24",
+      "id": "8afc9dcb8b124d6da1f23aa98f5a77a2",
+      "cells": 746496,
+      "steps": 302,
+      "compile_s": 0.702078060999952,
+      "synchronized_steps_s": 0.5109570860000758,
+      "cuda_event_s": 0.500324462890625
+    },
+    {
+      "case": "fdtdx-gpu-24-qualified",
+      "id": "4055cf64854042c4b9b5d2412e1df398",
+      "cells": 746496,
+      "steps": 302,
+      "compile_s": 0.6871579170001496,
+      "synchronized_steps_s": 0.5575434760000917,
+      "cuda_event_s": 0.5450987548828125
+    },
+    {
+      "case": "fdtdx-gpu-24-yee",
+      "id": "804390da853f4e289418502fd71ad86e",
+      "cells": 746496,
+      "steps": 302,
+      "compile_s": 0.6897150250001687,
+      "synchronized_steps_s": 0.5709488869999859,
+      "cuda_event_s": 0.5593507690429688
+    },
+    {
+      "case": "fdtdx-gpu-24-yee-final",
+      "id": "5dcaaa5f0a294273ad467d217af5183c",
+      "cells": 746496,
+      "steps": 302,
+      "compile_s": 0.7833761729998514,
+      "synchronized_steps_s": 0.5410350009999547,
+      "cuda_event_s": 0.5306596069335937
+    },
+    {
+      "case": "fdtdx-gpu-air16",
+      "id": "0cc371b36e024c879c90458c00df587e",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.9256506090000585,
+      "synchronized_steps_s": 0.40064885699996466,
+      "cuda_event_s": 0.39375155639648435
+    },
+    {
+      "case": "translated-minus-fdtdx-gpu-16",
+      "id": "6539f0be7766441db4e35abd8d6d7b5c",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.7451612600000317,
+      "synchronized_steps_s": 0.16719307500011382,
+      "cuda_event_s": 0.16178175354003907
+    },
+    {
+      "case": "translated-minus-fdtdx-gpu-16-qualified",
+      "id": "f843f185187c4889837ce2c2129b5f60",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.7744025980000515,
+      "synchronized_steps_s": 0.16809290099990903,
+      "cuda_event_s": 0.16485888671875
+    },
+    {
+      "case": "translated-plus-fdtdx-gpu-16",
+      "id": "4278924f70894e449a65e75370ff1e9d",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.6900852430001123,
+      "synchronized_steps_s": 0.1538528660000793,
+      "cuda_event_s": 0.15130419921875
+    },
+    {
+      "case": "translated-plus-fdtdx-gpu-16-qualified",
+      "id": "baeb7cd9fc1a4fe882a14cd02fdaa27a",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.6933913670000038,
+      "synchronized_steps_s": 0.1795678549999593,
+      "cuda_event_s": 0.17693490600585937
+    },
+    {
+      "case": "full-command/cell-center-fdtdx-gpu-16",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.6888495209998382,
+      "synchronized_steps_s": 0.1534245280001869,
+      "cuda_event_s": 0.15067135620117186
+    },
+    {
+      "case": "full-command/yee-average-fdtdx-gpu-16",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.6944017480000184,
+      "synchronized_steps_s": 0.1543347089998406,
+      "cuda_event_s": 0.15117208862304687
+    },
+    {
+      "case": "full-command/cell-center-fdtdx-gpu-24",
+      "cells": 746496,
+      "steps": 302,
+      "compile_s": 0.703087190000133,
+      "synchronized_steps_s": 0.5479431159999422,
+      "cuda_event_s": 0.5354680786132813
+    },
+    {
+      "case": "full-command/yee-average-fdtdx-gpu-24",
+      "cells": 746496,
+      "steps": 302,
+      "compile_s": 0.6719214429999738,
+      "synchronized_steps_s": 0.5077114410000831,
+      "cuda_event_s": 0.49568154907226564
+    },
+    {
+      "case": "full-command/air-fdtdx-gpu-16",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.7185166820001996,
+      "synchronized_steps_s": 0.1681667179998385,
+      "cuda_event_s": 0.1644400634765625
+    },
+    {
+      "case": "full-command/fdtdx-gpu/positive_x",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.7590213650000806,
+      "synchronized_steps_s": 0.17157241700010673,
+      "cuda_event_s": 0.16763699340820312
+    },
+    {
+      "case": "full-command/fdtdx-gpu/negative_x",
+      "cells": 221184,
+      "steps": 201,
+      "compile_s": 0.6781732920001105,
+      "synchronized_steps_s": 0.1653568249998898,
+      "cuda_event_s": 0.16213912963867189
+    }
+  ]
+}

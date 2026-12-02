@@ -66,7 +66,7 @@ async function main() {
     return file;
   }
   try {
-    await page.goto(base);
+    await page.goto(require('./legacy-workspace.cjs')(base));
     await library.locator(':scope > summary').click();
     let design;
     if (fromDesign) {

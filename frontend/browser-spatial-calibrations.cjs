@@ -13,7 +13,7 @@ const {chromium} = require('playwright');
     const page=await browser.newPage({viewport:{width:1440,height:960},acceptDownloads:true});
     page.setDefaultTimeout(180000);
     const errors=[]; page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(origin);
+    await page.goto(require('./legacy-workspace.cjs')(origin));
     await page.getByRole('button',{name:'Calibrated components',exact:true}).click();
     const panel=page.getByRole('region',{name:'Calibrated components',exact:true});
     await panel.getByRole('button',{name:'3D finite-width grating',exact:true}).click();

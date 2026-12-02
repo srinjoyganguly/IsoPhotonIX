@@ -1,0 +1,80 @@
+import { request } from './api';
+import type { GeometryDocument, Vec3 } from './geometryModel';
+
+export type FieldSettings = {
+  schema_version: 6; study_type: 'layout-3d'; solver: 'meep' | 'fdtdx'; device: 'cpu' | 'gpu';
+  interface_sampling?: 'yee-average' | 'cell-center';
+  wavelength_um: number; resolution: number; duration_fs: number; pml_um: number;
+  cladding_index: number; source_um: Vec3;
+};
+export type ProjectStudy = { id: string; name: string; settings: FieldSettings };
+export type Project = {
+  schema: 'isophotonix-project'; schema_version: 1; id: string; name: string;
+  geometry: GeometryDocument; studies: ProjectStudy[];
+};
+export type StoredProject = { project: Project; savedAt: number; revision: number };
+
+export async function finiteStripStarter(): Promise<GeometryDocument> {
+  // Use the parametric recipe so the inspector and backend share the same dimensions and ports.
+  const built = await request<{ geometry: GeometryDocument }>('/api/library/build', {
+    component_id: 'strip', parameters: {length_um: 3, width_um: .5, height_um: .35},
+  });
+  return built.geometry;
+}
+
+let connection: Promise<IDBDatabase> | undefined;
+function library(): Promise<IDBDatabase> {
+  if (!connection) connection = new Promise<IDBDatabase>((resolve, reject) => {
+    const open = indexedDB.open('isophotonix.projects', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('projects', { keyPath: 'project.id' });
+    open.onsuccess = () => {
+      const db = open.result;
+      db.onversionchange = () => { db.close(); connection = undefined; };
+      resolve(db);
+    };
+    open.onerror = () => { connection = undefined; reject(open.error); };
+  });
+  return connection;
+}
+
+export async function recentProjects(): Promise<StoredProject[]> {
+  const db = await library();
+  return new Promise((resolve, reject) => {
+    const read = db.transaction('projects').objectStore('projects').getAll();
+    read.onsuccess = () => resolve((read.result as StoredProject[]).sort((a, b) => b.savedAt - a.savedAt));
+    read.onerror = () => reject(read.error);
+  });
+}
+
+// The revision check and replacement share a single transaction across tabs.
+export async function writeProject(project: Project, expected: number): Promise<number> {
+  const db = await library();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('projects', 'readwrite');
+    const store = tx.objectStore('projects');
+    const lookup = store.get(project.id);
+    let conflict = false;
+    lookup.onsuccess = () => {
+      if ((lookup.result?.revision ?? 0) !== expected) {
+        conflict = true;
+        tx.abort();
+        return;
+      }
+      store.put({ project, revision: expected + 1, savedAt: Date.now() } satisfies StoredProject);
+    };
+    tx.oncomplete = () => resolve(expected + 1);
+    tx.onabort = () => reject(conflict
+      ? new Error('Another tab saved this project. Download your edits before reopening the recent project.')
+      : tx.error ?? new Error('Browser storage is unavailable. Download your project to keep it.'));
+  });
+}
+
+export function downloadProject(project: Project) {
+  let data = new Blob([JSON.stringify(project, null, 2) + '\n'], { type: 'application/json' });
+  if (data.size > 4 * 1024 * 1024) data = new Blob([JSON.stringify(project)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(data);
+  link.download = (project.name.replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '') || 'project') + '.isophotonix.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}

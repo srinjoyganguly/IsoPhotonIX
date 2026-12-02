@@ -24,7 +24,7 @@ const { chromium } = require('playwright');
     exports.push({ kind, file: `${name}.zip`, config: request.postDataJSON() });
   }
   try {
-    await page.goto(base);
+    await page.goto(require('./legacy-workspace.cjs')(base));
     const geometryButton = page.getByRole('button', { name: 'Export geometry Python + notebook', exact: true });
     await download(geometryButton, 'geometry', 'design');
     assert.ok(exports[0].config.objects.some(o => o.kind === 'ring'), 'A general geometry draft must export intact.');

@@ -48,11 +48,11 @@ The caps are 128 solids, 1.2 million cells and 1.2 billion cell updates.
 Minimum checks protect against obvious sampling errors. They do not establish
 mesh convergence for a narrow slot, sharp corner or resonant cavity.
 
-Meep uses the common piecewise-constant permittivity with subpixel averaging
+With the original cell-centre setting, Meep uses piecewise-constant permittivity with subpixel averaging
 off and retains the input raster beside its native sampled dielectric. Values
 within homogeneous 3×3×3 neighborhoods are checked independently against the
-placed material. FDTDX compares its entire initialized scalar permittivity
-grid with the common raster and verifies the JAX device before and after
+placed material. FDTDX compares every initialized material coefficient with
+the selected discretization and verifies the JAX device before and after
 time evolution. Both retain actual coordinates and the source/model settings.
 
 ## Verification
@@ -97,3 +97,15 @@ CPU/GPU native material arrays and coordinates matched exactly. The largest
 electric-field relative L2 difference across the seven was 2.81 × 10⁻⁶ on
 the displayed grid. [FDTDX CPU cases](verification/v09-new-family-fields-fdtdx-cpu.json)
 · [NVIDIA cases and comparisons](verification/v09-new-family-fields-fdtdx-gpu.json).
+
+## Sampling dielectric boundaries
+
+Finite-layout studies support `interface_sampling: "yee-average"` in project study settings or exported configuration JSON. FDTDX interpolates the cell-centred dielectric onto the three staggered electric-field sites. The saved arrays include the three native inverse-permittivity coefficients, the permittivities reconstructed from those coefficients and copies interpolated onto the display coordinates. Meep evaluates the same input raster by trilinear interpolation at its native positions and exports its sampled dielectric. Older configurations retain their original cell-centre sampling. Arithmetic interpolation can restore mirror symmetry while leaving other interface errors, particularly for curved, tilted or high-contrast boundaries. [Meep's Yee lattice and output convention](https://meep.readthedocs.io/en/latest/Yee_Lattice/).
+
+A 24 fs test excites a 3 × 0.5 × 0.5 µm dielectric strip at 1550 nm. Its exact x-reflection symmetry gives an independent reference for the final sampled Ey field. The predeclared left/right contrast limit is 1%. The test records the legacy and interpolated models, a homogeneous control, physically translated strips, and a separate same-grid CPU/NVIDIA comparison of the full native vector field. Reproduce the experiment from the checkout with registered local solver environments. The command writes a new compact receipt and removes its temporary field volumes when it exits.
+
+```sh
+PYTHONPATH=src:. .venv/bin/python scripts/verify_project_symmetry.py --data-dir . --output /tmp/isophotonix-field-parity.json
+```
+
+The receipt records field-array hashes and measurements, device identity, native CUDA-event intervals and the two grid sizes. These data qualify the tested mirror and device-repeatability observables. Absolute optical power and scattering phase require separate port and mesh-convergence measurements. [Measured results and acceptance limits](verification/project-field-parity.json).

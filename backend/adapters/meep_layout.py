@@ -1,4 +1,5 @@
 """Meep Maxwell evolution of the common staircase permittivity field."""
+from functools import lru_cache
 import math
 import platform
 import time
@@ -8,6 +9,27 @@ import numpy as np
 from ..layout_grid import rasterize
 from .meep3d_adapter import C_UM_PER_FS
 from ..volume import validate_volume
+
+
+def centered_permittivity(epsilon, resolution):
+    """Interpolate the same cell-centred raster at Meep's physical sample points."""
+    @lru_cache(maxsize=1024)
+    def stencil(coordinate, count):
+        u = min(max(coordinate * resolution + count / 2 - .5, 0.), count - 1.)
+        i = math.floor(u)
+        return i, min(i + 1, count - 1), u - i
+
+    def sample(point):
+        i, ip, a = stencil(point.x, epsilon.shape[0])
+        j, jp, b = stencil(point.y, epsilon.shape[1])
+        k, kp, c = stencil(point.z, epsilon.shape[2])
+        # Use Python floats for the callback's double-precision interpolation.
+        e00 = (1-a)*float(epsilon[i,j,k]) + a*float(epsilon[ip,j,k])
+        e10 = (1-a)*float(epsilon[i,jp,k]) + a*float(epsilon[ip,jp,k])
+        e01 = (1-a)*float(epsilon[i,j,kp]) + a*float(epsilon[ip,j,kp])
+        e11 = (1-a)*float(epsilon[i,jp,kp]) + a*float(epsilon[ip,jp,kp])
+        return (1-c)*((1-b)*e00+b*e10) + c*((1-b)*e01+b*e11)
+    return sample
 
 
 def run(config, output_dir):
@@ -29,6 +51,10 @@ def run(config, output_dir):
             return float(epsilon[i,j,k])
         return config['cladding_index']**2
 
+    sampling = 'Cell-centre staircase, no subpixel smoothing. epsilon is the native sampled Meep dielectric; design_epsilon records the input grid.'
+    if config.get('interface_sampling') == 'yee-average':
+        eps_at = centered_permittivity(epsilon, resolution)
+        sampling = 'Trilinear interpolation of input voxels at native Meep sample positions. epsilon is the sampled Meep dielectric; design_epsilon records the input grid.'
     wavelength = config['wavelength_um']
     def current(t):
         return -math.cos(2*math.pi*t/wavelength) * min(1., max(0.,t/(4*wavelength)))
@@ -77,7 +103,7 @@ def run(config, output_dir):
         'grid_shape':counts,'field_units':'arbitrary point-current source units','array_order':'component,z,y,x',
         'precision':'Meep native evolution, float32 exported fields','actual_duration_fs':actual_time,'time_steps':steps,
         'field_sampling':'Native Meep final-time get_array electric fields on common output coordinates.',
-        'material_sampling':'Cell-centre staircase, no subpixel smoothing. epsilon is the native sampled Meep dielectric; design_epsilon records the input grid.',
+        'material_sampling':sampling,
         'geometry_translation':spec,
         'material_grid_check':{'bulk_voxels':int(bulk.sum()),'maximum_bulk_error':bulk_error,
             'rule':'Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation.'},

@@ -1,6 +1,7 @@
 """Copy only explicitly selected application files into release artifacts."""
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import re
 import shutil
 
@@ -8,9 +9,9 @@ from setuptools.command.build_py import build_py
 from setuptools.command.sdist import sdist
 
 ROOT = Path(__file__).resolve().parent
-MODULES = ('__init__ app benchmarks calibrated_geometry calibrations calibration_phase calibration_performance calibration_fields planar_port_layout calibration_replay capabilities compare3d component_library geometry_draft jobs '
+MODULES = ('__init__ archive_io storage evidence app benchmarks calibrated_geometry calibrations calibration_phase calibration_performance calibration_fields planar_port_layout calibration_replay capabilities compare3d component_library geometry_draft jobs '
            'layout_examples layout_grid layout_study library_layout mode_benchmarks model passport ports ports3d ports_capabilities ports_probe probe '
-           'reproduce reproduction_runtime runtime solver_environment source_snapshot sparameters spectra study3d taper_geometry '
+           'reproduce reproduction_runtime runtime solver_environment source_snapshot project project_api sparameters spectra study3d taper_geometry '
            'taper_refinement taper_study taper_ports taper_port_geometry thin_film volume worker').split()
 ADAPTERS = ('fdtdx_adapter fdtdx3d_adapter fdtdx_ports_adapter fdtdx_ports3d_adapter fdtdx_taper fdtdx_layout '
             'meep_adapter meep3d_adapter meep_ports_adapter meep_ports3d_adapter meep_taper meep_layout').split()
@@ -50,17 +51,40 @@ class FrontendAssets(HTMLParser):
         self.paths.add('frontend/dist' + reference)
 
 
+def frontend_files(dist):
+    """Follow Vite static and lazy imports to package only the live asset graph."""
+    index = dist / 'index.html'
+    manifest_path = dist / '.vite/manifest.json'
+    if not index.is_file() or not manifest_path.is_file():
+        raise RuntimeError('Build the interface with pnpm run build in frontend before packaging.')
+    html = FrontendAssets()
+    html.feed(index.read_text())
+    manifest = json.loads(manifest_path.read_bytes())
+    pending = [key for key, node in manifest.items() if node.get('isEntry')]
+    if not pending:
+        raise ValueError('The UI build manifest has no entry point.')
+    visited, selected = set(), set()
+    while pending:
+        key = pending.pop()
+        if key in visited:
+            continue
+        visited.add(key)
+        node = manifest[key]
+        for name in [node['file'], *node.get('css', []), *node.get('assets', [])]:
+            if not re.fullmatch(r'assets/[\w-]+\.(?:css|js|png|svg|webp|woff2)', name, flags=re.ASCII):
+                raise ValueError(f'Unexpected bundled asset: {name!r}')
+            selected.add('frontend/dist/' + name)
+        pending.extend(node.get('imports', []))
+        pending.extend(node.get('dynamicImports', []))
+    if not html.paths or not html.paths.issubset(selected):
+        raise ValueError('The HTML references assets outside its build manifest.')
+    return selected | {'frontend/dist/.vite/manifest.json'}
+
+
 def runtime_files():
-    index = ROOT / 'frontend/dist/index.html'
-    if not index.is_file():
-        raise RuntimeError('Build the web interface with pnpm build in frontend before building a wheel from source.')
-    assets = FrontendAssets()
-    assets.feed(index.read_text())
-    if not any(p.endswith('.js') for p in assets.paths) or not any(p.endswith('.css') for p in assets.paths):
-        raise RuntimeError('The compiled interface requires a local script and stylesheet.')
-    selected = {*FILES, *assets.paths, *(f'backend/{m}.py' for m in MODULES),
+    assets = frontend_files(ROOT / 'frontend/dist')
+    selected = {*FILES, *assets, *(f'backend/{m}.py' for m in MODULES),
                 *(f'backend/adapters/{m}.py' for m in ADAPTERS)}
-    import json
     for row in json.loads((ROOT/'docs/verification/v014-ring-meshes.json').read_bytes())['qualified']:
         if row['geometry'] not in ('lumerical','tidy3d'):
             raise ValueError('Unexpected reciprocal ring geometry.')
@@ -90,10 +114,14 @@ def runtime_files():
 
 
 def copy_payload(destination):
+    from backend.evidence import SPATIAL_INDEX, compact_index
     for name in runtime_files():
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / name, target)
+        if name == 'docs/verification/' + SPATIAL_INDEX:
+            target.write_bytes(compact_index((ROOT / name).read_bytes()))
+        else:
+            shutil.copyfile(ROOT / name, target)
 
 
 class ApplicationBuild(build_py):

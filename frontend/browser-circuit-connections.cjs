@@ -144,7 +144,7 @@ function withoutLinks(scene) {
   }
 
   try {
-    await page.goto(url);
+    await page.goto(require('./legacy-workspace.cjs')(url));
     await page.locator('.geometry-3d-host canvas').first().waitFor();
     await openDetails(library);
     await button('Choose component Strip waveguide', library).click();

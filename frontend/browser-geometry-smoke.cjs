@@ -30,7 +30,7 @@ const { chromium } = require('playwright');
     await input('Import geometry file').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(typeof value === 'string' ? value : JSON.stringify(value)) });
   }
   try {
-    await page.goto(url);
+    await page.goto(require('./legacy-workspace.cjs')(url));
     await canvas.waitFor();
     await page.waitForFunction(() => !!document.querySelector('.geometry-3d-host canvas')?.dataset.camera);
     assert.equal(await page.locator('.geometry-3d-error').count(), 0);
@@ -111,7 +111,7 @@ const { chromium } = require('playwright');
     checks.push('JSON export/roundtrip; malformed import retention; imported preview treated as draft; browser reload recovery');
 
     // A second tab cannot silently replace this tab's next autosave.
-    const other = await context.newPage(); await other.goto(url);
+    const other = await context.newPage(); await other.goto(require('./legacy-workspace.cjs')(url));
     await other.getByLabel('Design name', { exact: true }).fill('Second tab design');
     await other.getByLabel('Design name', { exact: true }).press('Enter');
     await page.getByText('Another tab changed the saved draft.', { exact: false }).waitFor();
@@ -154,7 +154,7 @@ const { chromium } = require('playwright');
     // Verify the editor remains usable when WebGL is unavailable at startup.
     const noGl = await chromium.launch({ ...launch, args: ['--disable-webgl'] });
     try {
-      const fallback = await noGl.newPage(); await fallback.goto(url);
+      const fallback = await noGl.newPage(); await fallback.goto(require('./legacy-workspace.cjs')(url));
       await fallback.getByText('3D view unavailable', { exact: true }).waitFor();
       const item = fallback.getByLabel('Object name', { exact: true });
       await item.fill('Editable without WebGL'); await item.press('Enter');

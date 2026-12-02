@@ -11,7 +11,7 @@ const {chromium} = require('playwright');
   try{
     const page=await browser.newPage({viewport:{width:1440,height:960}});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(origin);await page.getByRole('button',{name:'Calibrated components',exact:true}).click();
+    await page.goto(require('./legacy-workspace.cjs')(origin));await page.getByRole('button',{name:'Calibrated components',exact:true}).click();
     const panel=page.getByRole('region',{name:'Calibrated components',exact:true});
     const api=await (await page.request.get(origin+'/api/calibrations')).json();
     let pairs=0, fields=0, qRows=0, powerDiagnostics=0;

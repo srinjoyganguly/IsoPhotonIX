@@ -373,16 +373,17 @@ def create_bundle(config, destination):
     return destination
 
 
-def design_archive(config):
+def design_archive(config, *, target=None):
     """Capture the runnable inputs before a solver or local device is available."""
     with tempfile.TemporaryDirectory() as folder:
         bundle = create_bundle(config, Path(folder)/'program')
-        buffer = io.BytesIO()
+        buffer = io.BytesIO() if target is None else target
         with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
             for file in sorted(bundle.rglob('*')):
                 if file.is_file():
                     archive.write(file, file.relative_to(bundle))
-        return buffer.getvalue()
+        if target is None:
+            return buffer.getvalue()
 
 
 def run_config(config, output, checkpoint=None):
@@ -415,22 +416,36 @@ def run_job(config, directory, checkpoint=None):
 
 
 def result_zip(directory, target):
-    from .calibration_replay import diagnostic_ring, verify_source
-    verify_source(directory/'replay')
+    from .archive_io import copy_artifact, open_artifact
+    from .calibration_replay import diagnostic_ring
+    replay = directory/'replay'
+    with open_artifact(replay/'manifest.json') as stream:
+        manifest_data = stream.read()
+    declared = json.loads(manifest_data)['files']
     reference_hashes={}
     with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED,allowZip64=True) as archive:
-        for folder,prefix in [(directory/'replay',''),(directory/'calculation','reference/')]:
-            for path in sorted(folder.rglob('*')):
-                if path.is_file() and '__pycache__' not in path.parts and path.suffix!='.pyc':
-                    name=str(path.relative_to(folder))
-                    archive.write(path,prefix+name)
-                    if prefix:
-                        with path.open('rb') as stream:
-                            reference_hashes[name]=hashlib.file_digest(stream,'sha256').hexdigest()
-        report_path=directory/'calculation/report.json'
+        archive.writestr('manifest.json', manifest_data)
+        for name, expected in declared.items():
+            relative = Path(name)
+            if relative.is_absolute() or relative.as_posix() != name or '..' in relative.parts or name == 'manifest.json':
+                raise ValueError('Invalid calibrated program member.')
+            record = copy_artifact(archive, name, replay/relative)
+            if record['sha256'] != expected:
+                raise ValueError(f'Export source or settings changed: {name}')
+        folder = directory/'calculation'
+        for path in sorted(folder.rglob('*')):
+            if path.is_symlink():
+                raise ValueError('A calibrated result contains a linked artifact.')
+            relative = path.relative_to(folder)
+            if path.is_file() and not any(p.startswith('.') or p == '__pycache__' for p in relative.parts) and path.suffix in ('.json','.csv','.npz'):
+                name = relative.as_posix()
+                record = copy_artifact(archive, 'reference/'+name, path)
+                reference_hashes[name] = record['sha256']
+        report_path = folder/'report.json'
         if report_path.is_file() and 'gpu-performance.csv' not in reference_hashes:
             from .calibration_performance import stage_rows, timing_csv
-            report=json.loads(report_path.read_text())
+            with open_artifact(report_path) as stream:
+                report=json.load(stream)
             if diagnostic_ring(report,report_path.parent):
                 archive.writestr('diagnostic.json',json.dumps({'numerical_gate_passed':False,'qualified_wavelengths':report['valid_bins'],
                     'total_wavelengths':report['total_bins'],'scope':'Read the wavelength validity mask when using these measured fields.'},indent=2))

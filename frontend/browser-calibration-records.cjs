@@ -108,7 +108,7 @@ async function checkSpectra(view, report, entry) {
     const page=await browser.newPage({viewport:{width:1440,height:960}});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(120000);
     const catalog=await (await page.request.get(origin+'/api/calibrations')).json();
-    await page.goto(origin);
+    await page.goto(require('./legacy-workspace.cjs')(origin));
     await page.getByRole('button',{name:'Calibrated components',exact:true}).click();
     const panel=page.getByRole('region',{name:'Calibrated components',exact:true});
     const cases={};

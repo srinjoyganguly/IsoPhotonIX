@@ -45,7 +45,7 @@ const {chromium} = require('playwright');
     y:solid.position.y+Math.sin(a)*p.x+Math.cos(a)*p.y};};
   let domain;
   try {
-    await page.goto(base);await page.locator('.geometry-3d-host canvas').waitFor();
+    await page.goto(require('./legacy-workspace.cjs')(base));await page.locator('.geometry-3d-host canvas').waitFor();
     const initialPath=await download(button('Export geometry'),'initial.json');
     const initial=JSON.parse(fs.readFileSync(initialPath,'utf8'));domain=initial.domain;
     await button('Draw in XY').click();

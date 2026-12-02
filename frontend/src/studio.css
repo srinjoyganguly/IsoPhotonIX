@@ -1,0 +1,75 @@
+/* Project chrome and design surfaces share theme tokens. The scientific field palette is fixed. */
+.studio {
+  --paper:#fff; --bg:#f5f7fa; --ink:#122638; --muted:#475e70; --line:#c7d3dc;
+  --accent:#13665f; --accent-ink:#fff; --tint:#e0f1ed; --soft:#edf2f5; --danger:#923529;
+  min-height:100vh; color:var(--ink); background:var(--bg); font-family:Inter,"Segoe UI",sans-serif; color-scheme:light;
+}
+.studio[data-theme=dark] {
+  --paper:#162433; --bg:#0d1823; --ink:#e4edf5; --muted:#abbdcb; --line:#3d5263;
+  --accent:#80dfc9; --accent-ink:#102923; --tint:#1c3937; --soft:#213343; --danger:#ffb5ab; color-scheme:dark;
+}
+.studio [hidden]{display:none!important}
+.studio :focus-visible{outline:3px solid #2586bd;outline-offset:2px}
+.studio h1,.studio h2,.studio h3{color:inherit;letter-spacing:-.025em}
+.studio-head{display:flex;align-items:center;gap:18px;min-height:62px;padding:10px clamp(16px,3.5vw,64px);background:var(--paper);border-bottom:1px solid var(--line)}
+.studio-wordmark{color:var(--ink);font-weight:700;font-size:20px;display:inline-flex;gap:10px;align-items:center;letter-spacing:-.055em;white-space:nowrap}
+.studio-symbol{display:grid;width:31px;height:31px;padding:7px;gap:2px;align-content:center;background:var(--accent);border-radius:6px;overflow:hidden}
+.studio-symbol i{display:block;height:3px;border-radius:3px;transform:skew(-25deg);background:var(--accent-ink)}
+.studio-symbol i:nth-child(2){width:74%}.studio-symbol i:last-child{width:47%}
+.studio .head-actions,.studio .studio-tools,.studio-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.studio .head-actions{margin-left:auto}
+.studio-action,.studio .study-link{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:8px 13px;cursor:pointer;line-height:1.4;text-decoration:none;display:inline-block}
+.studio-action.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.studio-action:hover:enabled,.studio .study-link:hover:enabled{border-color:var(--accent)}.studio button:disabled{opacity:.48;cursor:not-allowed}
+.studio-home{max-width:1050px;margin:auto;padding:clamp(30px,6vh,70px) 26px 22px}
+.studio-home h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 28px;font-weight:625}
+.project-actions{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.studio-card{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:clamp(17px,2vw,28px);min-width:0}
+.studio-card h2,.studio-recent h2,.storage-dialog h2{font-size:21px;line-height:1.35;font-weight:650;margin:0 0 15px}
+.studio-form{display:grid;gap:13px}.studio-form label,.studio-run-list{display:grid;gap:5px;font-size:12px;font-weight:550;color:var(--muted)}
+.studio-form input,.studio-form select,.studio-run-list select,.studio-project-name{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 10px;border-radius:5px;width:100%;font:inherit;font-size:13px;line-height:1.4}
+.studio-form input::placeholder{color:var(--muted);opacity:.9}.studio-form>.studio-action,.open-card .studio-action{justify-self:start;align-self:flex-start}
+.studio-form .studio-action{margin-top:4px}.open-card p,.studio-muted,.recent-empty,.storage-dialog p{color:var(--muted);line-height:1.6;font-size:13px}
+.open-card p{max-width:320px;margin-bottom:25px}.studio-recent{margin-top:38px}.studio-recent h2{margin-bottom:2px}
+.studio-recent ul{list-style:none;padding:0;margin:14px 0}.studio-recent li+li{border-top:1px solid var(--line)}
+.studio-recent li button{display:grid;grid-template-columns:minmax(8em,1.2fr) 1fr auto;gap:12px;text-align:left;align-items:center;width:100%;padding:15px 12px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px}
+.studio-recent li button:hover{background:var(--tint)}.studio-recent li span,.studio-recent time{color:var(--muted);font-size:12px}.recent-empty{border:1px dashed var(--line);padding:18px;margin:14px 0;border-radius:6px}
+.studio-foot{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:32px;padding:17px 0;color:var(--muted);font-size:12px}
+.studio-foot a{color:var(--accent);text-underline-offset:3px}.studio-project-name{width:min(260px,21vw);font-weight:650}.studio-main{padding:0 clamp(12px,2.5vw,54px) 14px;max-width:2600px;margin:auto}
+.studio-tabs{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.studio-tabs nav{display:flex;gap:4px}.studio-tabs nav button{color:var(--muted);background:transparent;padding:14px 14px 11px;border-bottom:3px solid transparent;font-size:13px;font-weight:600}.studio-tabs nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.studio-tabs>span{font-size:11px;color:var(--muted)}.studio-warning,.studio-error{font-size:13px;line-height:1.5;padding:10px 14px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere}.studio-warning{background:var(--tint);color:var(--ink)}.studio-error{color:var(--danger);border:1px solid var(--danger);border-radius:5px}.studio-warning button,.studio-error button{background:transparent;color:inherit;font-size:18px}
+.studio .geometry-editor{padding:0}.studio .geo-workspace{grid-template-columns:minmax(175px, .68fr) minmax(340px,2.1fr) minmax(205px,.76fr);gap:12px}
+.studio .panel,.studio .geo-document-bar,.studio .geo-edit-tools,.studio .geometry-3d,.studio .geometry-3d-toolbar,.studio .geometry-3d-help,.studio .plan-view-tabs,.studio .geo-status{background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:none}
+.studio .panel-heading,.studio .component-library>summary{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.studio .panel-heading h2,.studio .component-library>summary strong,.studio .geo-object-select,.studio .geo-edit-selection strong,.studio .geo-domain summary,.studio .geo-template-list>button,.studio .geo-document-name input,.studio .geo-visibility,.studio .geo-properties h3,.studio .geometry-3d-toolbar button{color:var(--ink)}
+.studio .tag,.studio .geo-template-list>button:hover,.studio .geo-object-row.selected,.studio .geometry-3d-toolbar button[aria-pressed=true],.studio .plan-view-tabs button[aria-pressed=true],.studio .geo-notice{color:var(--accent);border-color:var(--line);background:var(--tint)}
+.studio .geo-properties .parameter>span,.studio .geo-template-list small,.studio .geo-object-select small,.studio .geo-domain p,.studio .geo-status,.studio .geo-empty,.studio .geo-tree-note,.studio .geo-document-name>span,.studio .geo-edit-selection span,.studio .library-open-label,.studio .component-library>summary small,.studio .geo-template-list h3,.studio .geometry-3d-help,.studio .plan-view-tabs button{color:var(--muted)}
+.studio .geo-template-list,.studio .geo-domain,.studio .geo-tree-note,.studio .geo-file-actions,.studio .input-wrap,.studio .geo-document-bar,.studio .component-library>summary,.studio .geo-connection-panel,.studio .plan-view-tabs,.studio .geo-text-input,.studio .geo-add select,.studio .geo-component-picker select,.studio .geo-vector input,.studio .geo-properties .input-wrap input{border-color:var(--line)}
+.studio .geo-add select,.studio .geo-text-input,.studio .geo-component-picker select,.studio .input-wrap,.studio .input-wrap input,.studio .button.secondary,.studio .geo-object-actions button,.studio .plan-view-tabs button{background:var(--soft);color:var(--ink)}
+.studio .button.secondary{border-color:var(--line)}.studio .button.primary{background:var(--accent);color:var(--accent-ink)}
+.studio .geo-object-actions .geo-delete,.studio .geo-edit-buttons .geo-delete-selection{color:var(--danger)}.studio .geo-shape-symbol,.studio .geo-template-list>button>span{color:var(--accent)}
+.studio .library-preview-label,.studio .library-design-badge{display:none}.studio .geometry-3d-stage{height:clamp(340px,52vh,710px);min-height:340px}
+.studio[data-theme=light] .geometry-3d-caption,.studio[data-theme=light] .geometry-preview-pill{color:#375366}.studio[data-theme=light] .geometry-3d-axis-key span:nth-child(1){color:#a73234}.studio[data-theme=light] .geometry-3d-axis-key span:nth-child(2){color:#307446}.studio[data-theme=light] .geometry-3d-axis-key span:nth-child(3){color:#365ba0}
+.study-workspace{display:grid;grid-template-columns:minmax(175px,235px) minmax(0,1fr);gap:14px;align-items:start}.study-workspace .study-content{min-height:330px}.study-content>.studio-muted{margin:0 0 18px;max-width:70ch}
+.studio .study-link{width:100%;text-align:left;margin-bottom:8px;overflow-wrap:anywhere}.studio .study-link[aria-pressed=true]{border-color:var(--accent);background:var(--tint)}.study-link small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.field-grid,.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.studio-form fieldset{border:1px solid var(--line);border-radius:5px;padding:10px 12px 12px}.studio-form legend{color:var(--muted);font-size:12px;padding:0 5px}
+.study-summary{display:flex;flex-wrap:wrap;gap:20px;padding:14px 0 20px}.study-summary dt{font-size:12px;color:var(--muted)}.study-summary dd{margin:3px 0;font-size:14px;font-weight:600}
+.study-results,.studio-run-list{margin-top:20px}.study-results h3{font-size:16px}.study-results>p{font-size:13px;margin:8px 0}.study-results>.volume-slices,.study-results .slice3d-display,.study-results .run-passport{color:#dce6ef;background:#111f2c}
+.studio .storage-dialog{position:fixed;inset:0;margin:auto;padding:22px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--paper);width:min(calc(100% - 32px),580px);max-height:85vh;overflow:auto;box-shadow:0 16px 70px #0a19233b}
+.storage-dialog::backdrop{background:#14263765}.studio-row{justify-content:space-between}.storage-dialog h2{margin:0}.storage-dialog p{margin:12px 0}.storage-path{overflow-wrap:anywhere}.storage-groups{margin:18px 0}.storage-groups div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);gap:14px;padding:9px 0;font-size:13px}.storage-dialog ul{overflow-wrap:anywhere}
+@media(max-width:900px){.studio-head{gap:8px;padding:10px 12px;flex-wrap:wrap}.studio .geo-workspace{grid-template-columns:180px minmax(0,1fr)}.studio .geo-inspector{grid-column:1;grid-row:2}.studio .geo-stage-column{grid-column:2;grid-row:1/span 2}.studio .geo-document-bar{flex-wrap:wrap}}
+@media(max-width:650px){.project-actions,.study-workspace{grid-template-columns:1fr}.studio-home{padding:24px 15px}.studio .geo-workspace{display:flex;flex-direction:column}.studio .geo-workspace>aside{width:100%}.studio .head-actions{flex-wrap:wrap}.studio .studio-project-name{width:38vw}.studio-tabs>span{max-width:98px}.studio .field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-recent li button{grid-template-columns:1fr;gap:4px}.studio-recent{margin-top:24px}.studio .geometry-3d-stage{height:42vh}.studio-head .head-actions{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.studio *, .studio *::before, .studio *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.studio .studio-head{position:relative}
+.panel-controls{font-size:12px;color:var(--muted);padding:5px 1px 0}.panel-controls summary{cursor:pointer;padding:4px;display:list-item;width:fit-content}.panel-controls>div{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:8px 4px;color:var(--ink)}.panel-controls label{display:flex;align-items:center;gap:6px}.studio input[type=range],.studio input[type=checkbox]{accent-color:var(--accent)}
+@media(min-width:901px){.studio .geo-workspace{grid-template-columns:var(--scene-width,230px) minmax(0,1fr) var(--inspector-width,250px)}.studio .geo-workspace[data-scene=false]{grid-template-columns:minmax(0,1fr) var(--inspector-width,250px)}.studio .geo-workspace[data-inspector=false]{grid-template-columns:var(--scene-width,230px) minmax(0,1fr)}.studio .geo-workspace[data-inspector=false][data-scene=false]{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:651px) and (max-width:900px){.studio .geo-workspace[data-inspector=false][data-scene=false]{grid-template-columns:1fr}.studio .geo-workspace[data-inspector=false][data-scene=false]>.geo-stage-column{grid-column:1;grid-row:1}}
+@media(max-width:900px){.panel-controls label:has(input[type=range]){display:none}}
+.studio .geo-template-list h3,.studio .geo-document-name>span,.studio .geo-properties h3,.studio .geo-vector .parameter>span,.studio .tag,.studio .geo-tree-note{font-size:10px}
+.studio .geo-template-list>button,.studio .geo-object-select,.studio .geo-domain summary,.studio .geometry-3d-toolbar button{font-size:12px}
+.studio .geo-template-list small,.studio .geo-object-select small,.studio .geo-status,.studio .geometry-3d-help,.studio .geo-document-name input{font-size:11px}
+.studio .component-library>summary{padding:12px 15px;min-height:50px}.studio .library-open-label{margin-left:auto}
+.study-results .slice3d-header p,.study-results .slice3d-controls label,.study-results .slice3d-controls .range-value,.study-results .slice3d-note,.study-results .slice3d-position,.study-results .volume3d-results>p{color:var(--muted);font-size:12px}
+.study-results .slice3d-readout,.study-results .slice3d-axis-u,.study-results .slice3d-axis-v,.study-results .slice3d-x-ticks,.study-results .slice3d-y-ticks,.study-results .slice3d-scale,.study-results .colorbar-labels{color:#bacee1}
+.studio .run-log{margin:10px 0;font-size:13px}.run-log summary{cursor:pointer;color:var(--accent);padding:5px 0}.run-log pre{max-height:200px;overflow:auto;background:var(--soft);color:var(--ink);padding:10px;font-size:12px}
+.command-search{display:grid;gap:6px;margin:12px 0;font-size:13px;color:var(--muted)}.command-search input{background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:10px;border-radius:5px}
+.command-dialog ul{list-style:none;padding:0}.command-dialog li button{display:flex;justify-content:space-between;width:100%;text-align:left;color:var(--ink);background:var(--paper);padding:10px 8px;font-size:13px}.command-dialog li button:hover{background:var(--tint)}.command-dialog kbd{color:var(--muted);font-size:11px}

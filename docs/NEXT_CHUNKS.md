@@ -1,6 +1,6 @@
-# What works and what remains
+# GPU mesh-refinement campaign backlog
 
-This is the product backlog through the current GPU mesh-refinement campaign. For each piece, the
+This historical backlog records the GPU mesh-refinement campaign. For current priorities, see [Development status](../DEVELOPMENT_STATUS.md). For each piece, the
 release gate describes a result that a user could independently reproduce.
 Previous evidence for the [27-family library](verification/v09-checks.json),
 [finite-layout fields](LAYOUT_FIELDS.md) and [taper ports](TAPER_PORTS.md) has

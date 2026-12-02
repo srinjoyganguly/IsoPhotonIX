@@ -32,6 +32,44 @@ def unpack(data, folder):
 
 
 class ReproductionExports(unittest.TestCase):
+    def test_streamed_modal_bundle_keeps_native_monitors_excludes_private_files_and_checks_hash(self):
+        config = example_ports3d().model_dump()
+        names = ['arrays.npz','sparameters.npz','port-modes.npz','device-reverse-monitors.npz',
+                 'device-forward-monitors.npz','reference-reverse-monitors.npz','reference-forward-monitors.npz',
+                 'sparameters.csv']
+        with tempfile.TemporaryDirectory() as temporary, tempfile.TemporaryFile() as target:
+            folder = Path(temporary)
+            (folder/'config.json').write_text(json.dumps(config))
+            (folder/'metadata.json').write_text(json.dumps({'config':config}))
+            expected = {}
+            for name in [*names, 'private-lab-data.npz', 'spectra.npz']:
+                payload = name.encode()*235
+                (folder/name).write_bytes(payload)
+                if name in names:
+                    expected[name] = {'sha256': hashlib.sha256(payload).hexdigest(), 'size_bytes': len(payload)}
+            original = Path.read_bytes
+            def bounded(path):
+                if path.parent == folder and path.suffix in ('.npz', '.csv'):
+                    raise AssertionError('A native result was read into a single in-memory buffer.')
+                return original(path)
+            with patch.object(Path, 'read_bytes', bounded):
+                result = study_bundle(config, folder, target=target, reference_records=expected)
+                self.assertIsNone(result)
+            with zipfile.ZipFile(target) as archive:
+                manifest = json.loads(archive.read('bundle-manifest.json'))
+                self.assertNotIn('reference/private-lab-data.npz', archive.namelist())
+                self.assertNotIn('reference/spectra.npz', archive.namelist())
+                for name, record in expected.items():
+                    self.assertEqual(manifest['files']['reference/'+name], record)
+                    self.assertEqual(archive.read('reference/'+name), (folder/name).read_bytes())
+            (folder/'arrays.npz').write_bytes(b'modified')
+            with self.assertRaisesRegex(ValueError, 'changed during export'):
+                study_bundle(config, folder, target=io.BytesIO(), reference_records=expected)
+            (folder/'arrays.npz').unlink()
+            (folder/'arrays.npz').symlink_to(folder/'private-lab-data.npz')
+            with self.assertRaises(OSError):
+                study_bundle(config, folder, target=io.BytesIO())
+
     def test_exported_alignment_verifies_its_bundled_generator_before_use(self):
         from backend.library_layout import build_design
         geometry = build_design('strip')['geometry']
@@ -159,7 +197,7 @@ class ReproductionExports(unittest.TestCase):
             self.assertFalse(runner.compare_results(actual)['passed'])
 
     def test_reproduction_records_exact_complex_samples_and_fails_real_discrepancy(self):
-        config = WaveguideConfig().model_dump()
+        config = example_ports3d().model_dump()
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary); original = base / 'original'; original.mkdir()
             metadata = {'config': config, 'actual_device': 'CPU', 'versions': {'meep': 'fixture'}}

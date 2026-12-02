@@ -72,8 +72,22 @@ def _save_fields(output, layout, arrays):
     import numpy as np
 
     raw_fields = np.asarray(arrays.fields.E).transpose(0, 3, 2, 1).copy()
-    raw_eps = np.asarray(1. / arrays.inv_permittivities[0]).transpose(2, 1, 0).copy()
-    if not np.isfinite(raw_fields).all() or not np.isfinite(raw_eps).all():
+    # For the component model, preserve the coefficients used by the solver.
+    # Reconstruct epsilon on the host so target-specific reciprocal rounding
+    # cannot make byte-identical CPU/GPU coefficients appear different.
+    inverse = np.asarray(arrays.inv_permittivities).transpose(0, 3, 2, 1)
+    material = (np.reciprocal(inverse) if inverse.shape[0] == 3
+                else np.asarray(1. / arrays.inv_permittivities).transpose(0, 3, 2, 1))
+    component_material = {}
+    raw_eps = material[0]
+    display_eps = raw_eps[:-1, :-1, :-1]
+    if material.shape[0] == 3:
+        raw_eps = material[1]
+        centered = cell_center_fields(material)
+        display_eps = centered[1]
+        component_material = {'raw_inverse_epsilon_components': inverse,
+                              'raw_epsilon_components': material, 'epsilon_components': centered}
+    if not np.isfinite(raw_fields).all() or not np.isfinite(material).all():
         raise RuntimeError('FDTDX returned non-finite field or material samples.')
     fields = cell_center_fields(raw_fields)
     if not np.isfinite(fields).all() or not np.any(fields[1]):
@@ -82,8 +96,8 @@ def _save_fields(output, layout, arrays):
     raw_axes = {f'raw_{a}_um': values - layout['dx'] / 2 for a, values in zip('xyz', layout['centres'])}
     output.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(output/'arrays.npz', field=fields[1], fields=fields,
-                        epsilon=raw_eps[:-1, :-1, :-1], raw_fields=raw_fields, raw_epsilon=raw_eps,
-                        **axes, **raw_axes)
+                        epsilon=display_eps, raw_fields=raw_fields, raw_epsilon=raw_eps,
+                        **axes, **raw_axes, **component_material)
     peaks = {name: float(np.max(np.abs(component))) for name, component in zip(('Ex', 'Ey', 'Ez'), fields)}
     return list(fields.shape[1:]), peaks
 

@@ -125,7 +125,10 @@ def capture_implementation(output, root=None):
 
 def read_implementation(path, expected_sha256):
     """Read only declared, hash-verified Python source; never extract a ZIP."""
-    data = Path(path).read_bytes()
+    return decode_implementation(Path(path).read_bytes(), expected_sha256)
+
+
+def decode_implementation(data, expected_sha256):
     if not isinstance(expected_sha256,str) or not re.fullmatch('[0-9a-f]{64}',expected_sha256):
         raise ValueError('A recorded numerical implementation SHA256 is required.')
     if _hash(data) != expected_sha256:

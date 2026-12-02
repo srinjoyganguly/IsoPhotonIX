@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { GeometryViewport } from './GeometryViewport';
 import { GeometryStage } from './PlanSketch';
 import { Study3DPanel } from './Study3DPanel';
 import { PublicBenchmarks } from './PublicBenchmarks';
 import { ModalPorts } from './ModalPorts';
+import { finiteStripStarter } from './projectStore';
 import { CodeExport } from './CodeExport';
 import { ComponentLibrary } from './ComponentLibrary';
 import { PortAlignment } from './PortAlignment';
@@ -63,8 +64,20 @@ function TextInput({ label, value, onCommit }: { label: string; value: string; o
     onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { cancelled.current = true; e.currentTarget.blur(); } }}/>
 }
 
-export function GeometryEditor({ slabConfig, onSimulation }: { slabConfig: SlabConfig; onSimulation: () => void }) {
-  const [initial] = useState(initialDraft);
+type ProjectGeometry = {
+  id: string; geometry: GeometryDocument; onChange: (geometry: GeometryDocument) => void;
+  theme: 'light' | 'dark'; onStudy: () => void;
+};
+export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConfig: SlabConfig; onSimulation: () => void; project?: ProjectGeometry }) {
+  const [initial] = useState(() => {
+    if (!project) return initialDraft();
+    let history = initialHistory(project.geometry);
+    try {
+      history = unpackHistory(sessionStorage.getItem('isophotonix.history.' + project.id),
+        serializeGeometryDocument(project.geometry), project.geometry);
+    } catch { /* The saved geometry remains available without tab history. */ }
+    return { history, warning: '', stored: null };
+  });
   const [history, setHistory] = useState(initial.history);
   const { document: scene, selectedId } = history.present;
   const editorRef = useRef<HTMLDivElement>(null);
@@ -77,6 +90,10 @@ export function GeometryEditor({ slabConfig, onSimulation }: { slabConfig: SlabC
   const [studyMode,setStudyMode] = useState<'fields'|'modal'>('fields');
   const [libraryEdit,setLibraryEdit] = useState(0);
   const [familyNames,setFamilyNames] = useState<Record<string,string>>({});
+  const [sceneOpen, setSceneOpen] = useState(true);
+  const [inspectorOpen, setInspectorOpen] = useState(true);
+  const [sceneWidth, setSceneWidth] = useState(230);
+  const [inspectorWidth, setInspectorWidth] = useState(250);
   const [addKind, setAddKind] = useState<GeometryObject['kind']>('box');
   const importRef = useRef<HTMLInputElement>(null);
   const changed = useRef(false);
@@ -87,6 +104,7 @@ export function GeometryEditor({ slabConfig, onSimulation }: { slabConfig: SlabC
   const selectionName = component ? familyNames[component.family] ?? component.family : selected?.name;
 
   function inspectFieldStudy() {
+    if (project) { project.onStudy(); return; }
     setStudyMode('fields');
     requestAnimationFrame(() => document.getElementById('geometry-studies')?.scrollIntoView({ behavior: 'smooth' }));
   }
@@ -99,6 +117,7 @@ export function GeometryEditor({ slabConfig, onSimulation }: { slabConfig: SlabC
   }
 
   useEffect(() => {
+    if (project) return;
     const onStorage = (event: StorageEvent) => {
       if (event.key !== DRAFT_KEY && event.key !== LEGACY_DRAFT_KEY && event.key !== null) return;
       try {
@@ -125,7 +144,7 @@ export function GeometryEditor({ slabConfig, onSimulation }: { slabConfig: SlabC
   }
 
   useEffect(() => {
-    if (!changed.current || paused.current) return;
+    if (project || !changed.current || paused.current) return;
     try {
       // Check before writing too: the other tab's storage event may still be queued.
       const current = savedDraft();
@@ -139,6 +158,23 @@ export function GeometryEditor({ slabConfig, onSimulation }: { slabConfig: SlabC
     }
     saveCheckpoint();
   }, [history]);
+
+  const published = useRef(scene);
+  useLayoutEffect(() => {
+    if (!project || published.current === scene) return;
+    published.current = scene;
+    project.onChange(scene);
+  }, [scene, project]);
+
+  useEffect(() => {
+    if (!project || !changed.current) return;
+    try {
+      const key = 'isophotonix.history.' + project.id;
+      const checkpoint = packHistory(history);
+      if (checkpoint) sessionStorage.setItem(key, checkpoint.text);
+      else sessionStorage.removeItem(key);
+    } catch { /* The project store saves geometry independently of tab history. */ }
+  }, [history, project?.id]);
 
   function resumeSaving() {
     try {
@@ -194,6 +230,14 @@ export function GeometryEditor({ slabConfig, onSimulation }: { slabConfig: SlabC
   function replace(document: GeometryDocument, text: string) {
     if (apply(document, text, initialSelection(document))) setResetKey(key => key + 1);
   }
+  async function openStrip() {
+    const expected = scene;
+    try {
+      const strip = project ? await finiteStripStarter() : createGeometryTemplate('strip');
+      if (project && published.current !== expected) return;
+      replace(strip, 'Strip template opened. Undo restores your previous design.');
+    } catch (reason) { setError((reason as Error).message); }
+  }
   function addObject() {
     const object = createGeometryObject(addKind);
     const target = addKind === 'polygon' ? upgradeToV2(scene) : scene;
@@ -248,20 +292,26 @@ export function GeometryEditor({ slabConfig, onSimulation }: { slabConfig: SlabC
     return <div className="geo-vector">{(['x', 'y', 'z'] as const).map(axis => <NumericInput key={axis} label={`${label} ${axis.toUpperCase()}`} value={vector[axis]} onCommit={value => onCommit({ ...vector, [axis]: value })}/>)}</div>;
   }
   return <div className="geometry-editor" ref={editorRef}>
-    <div className="geo-intro"><div><span className="eyebrow">YOUR LOCAL PHOTONICS STUDIO</span><h1>Design in three dimensions.</h1><p>Build, inspect, and keep your geometry. Every dimension is in micrometres.</p></div><span className="geo-stage">GEOMETRY WORKSPACE · PREVIEW</span></div>
+    {!project && <div className="geo-intro"><div><span className="eyebrow">YOUR LOCAL PHOTONICS STUDIO</span><h1>Design in three dimensions.</h1><p>Build, inspect, and keep your geometry. Every dimension is in micrometres.</p></div><span className="geo-stage">GEOMETRY WORKSPACE · PREVIEW</span></div>}
     <ComponentLibrary document={scene} selectedId={selectedId} editRequest={libraryEdit} onFamilies={setFamilyNames} onStudy={inspectFieldStudy} onApply={applyLayout}/>
     <div className="geo-document-bar">
       <label className="geo-document-name"><span>DESIGN</span><TextInput label="Design name" value={scene.name} onCommit={name => apply({ ...scene, name })}/></label>
-      <div className="geo-file-actions"><button className="button secondary compact" onClick={() => importRef.current?.click()}>Import geometry</button><button className="button primary compact" onClick={exportDesign}>Export geometry</button><CodeExport value={scene} kind="geometry"/><button className="button secondary compact" onClick={()=>{setStudyMode('modal');setTimeout(()=>document.getElementById('geometry-studies')?.scrollIntoView({behavior:'smooth'}),0);}}>3D ports &amp; S-matrix</button><input ref={importRef} type="file" hidden aria-label="Import geometry file" accept=".json,application/json" onChange={e => importDesign(e.target.files?.[0])}/></div>
+      <div className="geo-file-actions"><button className="button secondary compact" onClick={() => importRef.current?.click()}>Import geometry</button><button className="button primary compact" onClick={exportDesign}>Export geometry</button><CodeExport value={scene} kind="geometry"/>{!project && <button className="button secondary compact" onClick={()=>{setStudyMode('modal');setTimeout(()=>document.getElementById('geometry-studies')?.scrollIntoView({behavior:'smooth'}),0);}}>3D ports &amp; S-matrix</button>}<input ref={importRef} type="file" hidden aria-label="Import geometry file" accept=".json,application/json" onChange={e => importDesign(e.target.files?.[0])}/></div>
     </div>
     {autosavePaused && <div className="geo-message error-banner" role="alert"><span>Another tab changed the saved draft. Your current design is still open. Export it or choose Save this draft to resume saving.</span><button className="button secondary compact" onClick={resumeSaving}>Save this draft</button></div>}
     {error && <div className="geo-message error-banner" role="alert"><span>{error} The last valid geometry is retained.</span><button aria-label="Dismiss geometry error" onClick={() => setError('')}>×</button></div>}
     <PortAlignment scene={scene} selected={component} selectedId={selectedId} names={familyNames} onApply={applyLayout}/>
-    <div className="geo-workspace">
-      <aside className="panel geo-tree-panel">
+    {project && <details className="panel-controls"><summary>Workspace panels</summary><div>
+      <label><input type="checkbox" checked={sceneOpen} onChange={e=>setSceneOpen(e.target.checked)}/> Scene</label>
+      <label>Scene width <input type="range" min={170} max={340} step={10} value={sceneWidth} onChange={e=>setSceneWidth(Number(e.target.value))} disabled={!sceneOpen}/></label>
+      <label><input type="checkbox" checked={inspectorOpen} onChange={e=>setInspectorOpen(e.target.checked)}/> Inspector</label>
+      <label>Inspector width <input type="range" min={190} max={360} step={10} value={inspectorWidth} onChange={e=>setInspectorWidth(Number(e.target.value))} disabled={!inspectorOpen}/></label>
+    </div></details>}
+    <div className="geo-workspace" data-scene={sceneOpen} data-inspector={inspectorOpen} style={project ? {'--scene-width':sceneWidth+'px','--inspector-width':inspectorWidth+'px'} as CSSProperties : undefined}>
+      <aside className="panel geo-tree-panel" hidden={!!project && !sceneOpen}>
         <div className="panel-heading"><h2>Scene</h2><span className="tag">{scene.objects.length} objects</span></div>
-        <div className="geo-template-list"><h3>START FROM A DESIGN</h3>
-          <button onClick={() => replace(createGeometryTemplate('strip'), 'Strip template opened. Undo restores your previous design.')}><span aria-hidden="true">━</span><div>Strip waveguide<small>A finite dielectric guide</small></div></button>
+        <div className="geo-template-list"><h3>{project ? 'Geometry templates' : 'START FROM A DESIGN'}</h3>
+          <button onClick={openStrip}><span aria-hidden="true">━</span><div>Strip waveguide<small>A finite dielectric guide</small></div></button>
           <button onClick={() => replace(createGeometryTemplate('coupler'), 'Coupler template opened. Undo restores your previous design.')}><span aria-hidden="true">═</span><div>Directional coupler<small>Two guides with an editable gap</small></div></button>
           <button onClick={() => replace(createGeometryTemplate('ring'), 'Ring template opened. Undo restores your previous design.')}><span aria-hidden="true">◎</span><div>Ring & bus<small>An annulus beside a straight guide</small></div></button>
         </div>
@@ -294,12 +344,12 @@ export function GeometryEditor({ slabConfig, onSimulation }: { slabConfig: SlabC
         </div>
     {message && <div className="geo-message geo-notice" role="status"><span>{message}</span><button aria-label="Dismiss geometry notice" onClick={() => setMessage('')}>×</button></div>}
         <GeometryStage scene={scene} selectedId={selectedId} onSelect={setSelectedId} onApply={apply}>
-          <GeometryViewport document={scene} selectedId={selectedId} onSelect={setSelectedId} resetKey={resetKey}/>
+          <GeometryViewport theme={project?.theme} document={scene} selectedId={selectedId} onSelect={setSelectedId} resetKey={resetKey}/>
         </GeometryStage>
-        <div className="geo-science-boundary"><div><strong>{scene.mode === 'slab-preview' ? 'Extruded view of the 2D slab' : '3D geometry'}</strong><p>{scene.mode === 'slab-preview' ? 'The slab solver is invariant along z. The displayed thickness is illustrative and does not change its physics.' : 'The field study checks the geometry and mesh before each run. A single taper uses matched access guides. A passive layout uses the finite geometry you drew.'}</p></div><button onClick={onSimulation}>Open tested 2D simulation →</button></div>
-        <div className="geo-status" role="status"><span>{saveState}</span><span>X propagation · Y lateral · Z vertical</span></div>
+        {!project && <div className="geo-science-boundary"><div><strong>{scene.mode === 'slab-preview' ? 'Extruded view of the 2D slab' : '3D geometry'}</strong><p>{scene.mode === 'slab-preview' ? 'The slab solver is invariant along z. The displayed thickness is illustrative and does not change its physics.' : 'The field study checks the geometry and mesh before each run. A single taper uses matched access guides. A passive layout uses the finite geometry you drew.'}</p></div><button onClick={onSimulation}>Open tested 2D simulation →</button></div>}
+        <div className="geo-status" role="status"><span>{project ? 'Dimensions in µm' : saveState}</span><span>X propagation · Y lateral · Z vertical</span></div>
       </div>
-      <aside className="panel geo-inspector">
+      <aside className="panel geo-inspector" hidden={!!project && !inspectorOpen}>
         <div className="panel-heading"><h2>Inspector</h2><span className="tag">{selected?.kind || 'DOMAIN'}</span></div>
         {selected ? <div className="geo-properties" key={selected.id}>
           <label className="parameter"><span>Object name</span><TextInput label="Object name" value={selected.name} onCommit={name => editObject({ name })}/></label>
@@ -313,12 +363,12 @@ export function GeometryEditor({ slabConfig, onSimulation }: { slabConfig: SlabC
           <div className="geo-object-actions"><button onClick={duplicate} disabled={scene.objects.length >= (scene.schema_version===2?GEOMETRY_LIMITS.maxV2Objects:GEOMETRY_LIMITS.maxObjects)}>Duplicate</button></div>
         </div> : <p className="geo-empty">Select a shape to edit its dimensions, position, and material.</p>}
         <details className="geo-domain"><summary>Design domain</summary>{vectorInputs('Domain', scene.domain, domain => apply({ ...scene, mode: 'draft-3d', domain }))}<p>Objects must fit inside this centred box. Arbitrary overlaps remain drafts. A validated waveguide uses a centred core and optional substrate meeting its lower surface; its adapters define the material placement.</p></details>
-        <button className="geo-slab-preview" onClick={() => replace(createSlabPreview(slabConfig), 'Current validated 2D slab opened as an illustrative extrusion.')}>Preview current 2D slab</button>
+        {!project && <button className="geo-slab-preview" onClick={() => replace(createSlabPreview(slabConfig), 'Current validated 2D slab opened as an illustrative extrusion.')}>Preview current 2D slab</button>}
       </aside>
     </div>
-    <nav className="geo-study-tabs" id="geometry-studies" aria-label="3D study type"><button aria-pressed={studyMode==='fields'} onClick={()=>setStudyMode('fields')}>3D field study</button><button aria-pressed={studyMode==='modal'} onClick={()=>setStudyMode('modal')}>3D modal S-parameters</button></nav>
+    {!project && <><nav className="geo-study-tabs" id="geometry-studies" aria-label="3D study type"><button aria-pressed={studyMode==='fields'} onClick={()=>setStudyMode('fields')}>3D field study</button><button aria-pressed={studyMode==='modal'} onClick={()=>setStudyMode('modal')}>3D modal S-parameters</button></nav>
     <div hidden={studyMode!=='fields'}><Study3DPanel geometry={scene} familyNames={familyNames} onOpenGeometry={document => replace(document, 'Field example opened. Select a CPU or GPU target in the study below.')} onEditGeometry={document => apply(document, 'Substrate fitted to the core. Review the geometry and study validation before running.')}/></div>
     <div hidden={studyMode!=='modal'}><ModalPorts geometry={scene} active={studyMode==='modal'} onOpenGeometry={document=>replace(document,'Finite-height modal study opened. Inspect the geometry and explicitly select its execution target.')}/></div>
-    <PublicBenchmarks/>
+    <PublicBenchmarks/></>}
   </div>;
 }

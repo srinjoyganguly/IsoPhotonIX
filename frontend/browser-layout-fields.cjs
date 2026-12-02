@@ -19,7 +19,7 @@ const {chromium}=require('playwright');
     const download=await pending;await download.saveAs(path.join(output,name));
   }
   try {
-    await page.goto(base);
+    await page.goto(require('./legacy-workspace.cjs')(base));
     const loading=page.waitForResponse(r=>r.url().endsWith('/api/layout/example'));
     await panel.getByRole('button',{name:'Open finite coupler example'}).click();
     const example=await (await loading).json();

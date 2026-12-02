@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   try {
-    await page.goto(url);
+    await page.goto(require('./legacy-workspace.cjs')(url));
     await page.getByRole('button', { name: '3D ports & S-matrix', exact: true }).click();
     await page.getByText('Taper mesh sensitivity', { exact: true }).click();
     const panel = page.locator('details.modal-mesh');

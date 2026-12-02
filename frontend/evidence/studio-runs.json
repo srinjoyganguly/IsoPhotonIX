@@ -1,0 +1,831 @@
+{
+  "scope": "Browser and Meep CPU end-to-end receipt; exploratory field snapshots, no external accuracy claim. Config keys identify the exact solver-produced config.json bytes before formatting in this receipt.",
+  "node": "24.22.3",
+  "playwright": "1.62.1",
+  "chrome": "158.0.8127.91",
+  "screenshots_sha256": {
+    "studio-before.png": "60bb1d88ef0c93243fc38faf02a067ebad4a3d2e41540997c2ba090ff4d57731",
+    "studio-design.png": "109daded3dac15a35d6e97f34be0c0af71f63e7198ffaab45ae8065f4f021211",
+    "studio-fields.png": "f81a8167485ae31632ce60cf9b8e33b4858d25407bceb29402103dff3bcca53e",
+    "studio-projects.png": "5afbdb58288be1028e3d40e9d10982df1a8f259bf1c1dffa03ddf564c8a7d9a9"
+  },
+  "runs": [
+    {
+      "run_id": "cc206cd377384ff890192d7845139c39",
+      "project": "Directional coupler",
+      "config_file_sha256": "9ac4d5bfc47b01815a24e5965599dc3848567a9590490cfd8aa00455c7581158",
+      "arrays_npz_sha256": "c56acf8cb74d6518d3885316d60596e4a7c7ae54769308ac15d8db047c8f5c86",
+      "project_file_sha256": "31b5567f69459f0f0b6e44b3f730dae583bcb050c8e319ffc258d83a1ad62c45",
+      "sampled_grid_xyz": [
+        85,
+        57,
+        43
+      ],
+      "time_steps": 96,
+      "actual_duration_fs": 10.006922855944563,
+      "actual_device": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "timings_seconds": {
+        "initialization_s": 2.2009696369998437,
+        "total_s": 3.4686887069999557
+      },
+      "field_units": "arbitrary point-current source units",
+      "field_peak_abs": 2.250473976135254
+    },
+    {
+      "run_id": "3306696bbd244ef3b740321d3ab49303",
+      "project": "Directional coupler",
+      "config_file_sha256": "47b69017e2209a2bc96e4245da1f6fb1313c61e79b73cacb10b9dab5f2f2a685",
+      "arrays_npz_sha256": "c56acf8cb74d6518d3885316d60596e4a7c7ae54769308ac15d8db047c8f5c86",
+      "project_file_sha256": "c14ff2cf5135ceccdf262fcd99d6cb9338e87655035e766b4f2afcbfcea4f915",
+      "sampled_grid_xyz": [
+        85,
+        57,
+        43
+      ],
+      "time_steps": 96,
+      "actual_duration_fs": 10.006922855944563,
+      "actual_device": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "timings_seconds": {
+        "initialization_s": 2.2372074490001523,
+        "total_s": 3.5264880820000144
+      },
+      "field_units": "arbitrary point-current source units",
+      "field_peak_abs": 2.250473976135254
+    },
+    {
+      "run_id": "7b1c6b8d87474d86864b49091f3009c1",
+      "project": "Directional coupler",
+      "config_file_sha256": "9d7c729c81b2417cec9bcd1e6c9bffa19e097f8f9c4dc72c4daaa2811bbc1844",
+      "arrays_npz_sha256": "c56acf8cb74d6518d3885316d60596e4a7c7ae54769308ac15d8db047c8f5c86",
+      "project_file_sha256": "0b7488c367ffb9c409fdb1ec1cc9540093062ed9cc3e458aaaac42a9f2149cba",
+      "sampled_grid_xyz": [
+        85,
+        57,
+        43
+      ],
+      "time_steps": 96,
+      "actual_duration_fs": 10.006922855944563,
+      "actual_device": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "timings_seconds": {
+        "initialization_s": 2.6468470309998793,
+        "total_s": 4.000870920999887
+      },
+      "field_units": "arbitrary point-current source units",
+      "field_peak_abs": 2.250473976135254
+    },
+    {
+      "run_id": "3d348525f41c4d65bad67c85e6723b36",
+      "project": "Directional coupler",
+      "config_file_sha256": "498d0a48338a26d5cc3a823d5b0d7734bb470923ced80025d35d29b730491e6b",
+      "arrays_npz_sha256": "c56acf8cb74d6518d3885316d60596e4a7c7ae54769308ac15d8db047c8f5c86",
+      "project_file_sha256": "b9684d5d8c26692fe5f51a1f1f5961e8f0698510cd351ce1ab375a3211baef58",
+      "sampled_grid_xyz": [
+        85,
+        57,
+        43
+      ],
+      "time_steps": 96,
+      "actual_duration_fs": 10.006922855944563,
+      "actual_device": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "timings_seconds": {
+        "initialization_s": 2.1160167880000245,
+        "total_s": 3.3557484860000386
+      },
+      "field_units": "arbitrary point-current source units",
+      "field_peak_abs": 2.250473976135254
+    },
+    {
+      "run_id": "065724358cfc4eae83d58e122199e3ac",
+      "project": "Finite strip",
+      "config_file_sha256": "5fdddc5f3e072164f6af307cb0cb278888ec45dcdd0000fe1f2b50843e6726f7",
+      "arrays_npz_sha256": "72c89b07b176821dc155c145cfa6a2a024d845ba1e33aefb533b58eca4739777",
+      "project_file_sha256": "8df8858912930fc8aa1057af2ec33f42656996ba6f75944a526afb29d8d357e9",
+      "sampled_grid_xyz": [
+        85,
+        45,
+        43
+      ],
+      "time_steps": 336,
+      "actual_duration_fs": 35.02422999580597,
+      "actual_device": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "timings_seconds": {
+        "initialization_s": 1.7076038509999307,
+        "total_s": 3.829288151000128
+      },
+      "field_units": "arbitrary point-current source units",
+      "field_peak_abs": 8.331674575805664
+    }
+  ],
+  "solver_configs": {
+    "9ac4d5bfc47b01815a24e5965599dc3848567a9590490cfd8aa00455c7581158": {
+      "schema_version": 6,
+      "study_type": "layout-3d",
+      "source_um": {
+        "x": -1.0,
+        "y": -0.375,
+        "z": 0.0
+      },
+      "wavelength_um": 1.55,
+      "cladding_index": 1.0,
+      "resolution": 16,
+      "duration_fs": 10.0,
+      "interface_sampling": "yee-average",
+      "pml_um": 0.75,
+      "solver": "meep",
+      "device": "cpu",
+      "geometry": {
+        "schema": "isophotonix-geometry",
+        "schema_version": 2,
+        "units": "um",
+        "name": "Directional coupler",
+        "mode": "draft-3d",
+        "domain": {
+          "x": 5,
+          "y": 3.25,
+          "z": 2.35
+        },
+        "objects": [
+          {
+            "id": "component-3a0b2479e4114a45-1",
+            "name": "Lower coupling guide",
+            "visible": true,
+            "kind": "box",
+            "position": {
+              "x": 0,
+              "y": -0.375,
+              "z": 0
+            },
+            "size": {
+              "x": 3,
+              "y": 0.5,
+              "z": 0.35
+            },
+            "radius": 1,
+            "inner_radius": 0.6,
+            "rotation_deg": 0,
+            "refractive_index": 2,
+            "material_id": "generic-core",
+            "component_id": "component-3a0b2479e4114a45"
+          },
+          {
+            "id": "component-3a0b2479e4114a45-2",
+            "name": "Upper coupling guide",
+            "visible": true,
+            "kind": "box",
+            "position": {
+              "x": 0,
+              "y": 0.375,
+              "z": 0
+            },
+            "size": {
+              "x": 3,
+              "y": 0.5,
+              "z": 0.35
+            },
+            "radius": 1,
+            "inner_radius": 0.6,
+            "rotation_deg": 0,
+            "refractive_index": 2,
+            "material_id": "generic-core",
+            "component_id": "component-3a0b2479e4114a45"
+          }
+        ],
+        "materials": [
+          {
+            "id": "generic-core",
+            "name": "Generic dielectric · n = 2",
+            "model": "constant-nk",
+            "reference_wavelength_um": 1.55,
+            "source": "Original IsoPhotonIX design preset.",
+            "notes": "Illustrative lossless constant index, not a measured material dataset.",
+            "n": 2,
+            "k": 0
+          }
+        ],
+        "components": [
+          {
+            "id": "component-3a0b2479e4114a45",
+            "family": "directional_coupler",
+            "generator_version": 1,
+            "parameters": {
+              "length_um": 3,
+              "width_um": 0.5,
+              "gap_um": 0.25,
+              "height_um": 0.35
+            },
+            "object_ids": [
+              "component-3a0b2479e4114a45-1",
+              "component-3a0b2479e4114a45-2"
+            ],
+            "placement": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "rotation_deg": 0
+            },
+            "material_id": "generic-core",
+            "ports": [
+              {
+                "name": "lower_in",
+                "x": -1.5,
+                "y": -0.375,
+                "z": 0,
+                "angle_deg": 180,
+                "width_um": 0.5
+              },
+              {
+                "name": "lower_out",
+                "x": 1.5,
+                "y": -0.375,
+                "z": 0,
+                "angle_deg": 0,
+                "width_um": 0.5
+              },
+              {
+                "name": "upper_in",
+                "x": -1.5,
+                "y": 0.375,
+                "z": 0,
+                "angle_deg": 180,
+                "width_um": 0.5
+              },
+              {
+                "name": "upper_out",
+                "x": 1.5,
+                "y": 0.375,
+                "z": 0,
+                "angle_deg": 0,
+                "width_um": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "47b69017e2209a2bc96e4245da1f6fb1313c61e79b73cacb10b9dab5f2f2a685": {
+      "schema_version": 6,
+      "study_type": "layout-3d",
+      "source_um": {
+        "x": -1.0,
+        "y": -0.375,
+        "z": 0.0
+      },
+      "wavelength_um": 1.55,
+      "cladding_index": 1.0,
+      "resolution": 16,
+      "duration_fs": 10.0,
+      "interface_sampling": "yee-average",
+      "pml_um": 0.75,
+      "solver": "meep",
+      "device": "cpu",
+      "geometry": {
+        "schema": "isophotonix-geometry",
+        "schema_version": 2,
+        "units": "um",
+        "name": "Directional coupler",
+        "mode": "draft-3d",
+        "domain": {
+          "x": 5,
+          "y": 3.25,
+          "z": 2.35
+        },
+        "objects": [
+          {
+            "id": "component-3b76c62177914e15-1",
+            "name": "Lower coupling guide",
+            "visible": true,
+            "kind": "box",
+            "position": {
+              "x": 0,
+              "y": -0.375,
+              "z": 0
+            },
+            "size": {
+              "x": 3,
+              "y": 0.5,
+              "z": 0.35
+            },
+            "radius": 1,
+            "inner_radius": 0.6,
+            "rotation_deg": 0,
+            "refractive_index": 2,
+            "material_id": "generic-core",
+            "component_id": "component-3b76c62177914e15"
+          },
+          {
+            "id": "component-3b76c62177914e15-2",
+            "name": "Upper coupling guide",
+            "visible": true,
+            "kind": "box",
+            "position": {
+              "x": 0,
+              "y": 0.375,
+              "z": 0
+            },
+            "size": {
+              "x": 3,
+              "y": 0.5,
+              "z": 0.35
+            },
+            "radius": 1,
+            "inner_radius": 0.6,
+            "rotation_deg": 0,
+            "refractive_index": 2,
+            "material_id": "generic-core",
+            "component_id": "component-3b76c62177914e15"
+          }
+        ],
+        "materials": [
+          {
+            "id": "generic-core",
+            "name": "Generic dielectric · n = 2",
+            "model": "constant-nk",
+            "reference_wavelength_um": 1.55,
+            "source": "Original IsoPhotonIX design preset.",
+            "notes": "Illustrative lossless constant index, not a measured material dataset.",
+            "n": 2,
+            "k": 0
+          }
+        ],
+        "components": [
+          {
+            "id": "component-3b76c62177914e15",
+            "family": "directional_coupler",
+            "generator_version": 1,
+            "parameters": {
+              "length_um": 3,
+              "width_um": 0.5,
+              "gap_um": 0.25,
+              "height_um": 0.35
+            },
+            "object_ids": [
+              "component-3b76c62177914e15-1",
+              "component-3b76c62177914e15-2"
+            ],
+            "placement": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "rotation_deg": 0
+            },
+            "material_id": "generic-core",
+            "ports": [
+              {
+                "name": "lower_in",
+                "x": -1.5,
+                "y": -0.375,
+                "z": 0,
+                "angle_deg": 180,
+                "width_um": 0.5
+              },
+              {
+                "name": "lower_out",
+                "x": 1.5,
+                "y": -0.375,
+                "z": 0,
+                "angle_deg": 0,
+                "width_um": 0.5
+              },
+              {
+                "name": "upper_in",
+                "x": -1.5,
+                "y": 0.375,
+                "z": 0,
+                "angle_deg": 180,
+                "width_um": 0.5
+              },
+              {
+                "name": "upper_out",
+                "x": 1.5,
+                "y": 0.375,
+                "z": 0,
+                "angle_deg": 0,
+                "width_um": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "9d7c729c81b2417cec9bcd1e6c9bffa19e097f8f9c4dc72c4daaa2811bbc1844": {
+      "schema_version": 6,
+      "study_type": "layout-3d",
+      "source_um": {
+        "x": -1.0,
+        "y": -0.375,
+        "z": 0.0
+      },
+      "wavelength_um": 1.55,
+      "cladding_index": 1.0,
+      "resolution": 16,
+      "duration_fs": 10.0,
+      "interface_sampling": "yee-average",
+      "pml_um": 0.75,
+      "solver": "meep",
+      "device": "cpu",
+      "geometry": {
+        "schema": "isophotonix-geometry",
+        "schema_version": 2,
+        "units": "um",
+        "name": "Directional coupler",
+        "mode": "draft-3d",
+        "domain": {
+          "x": 5,
+          "y": 3.25,
+          "z": 2.35
+        },
+        "objects": [
+          {
+            "id": "component-b0452286acb745fe-1",
+            "name": "Lower coupling guide",
+            "visible": true,
+            "kind": "box",
+            "position": {
+              "x": 0,
+              "y": -0.375,
+              "z": 0
+            },
+            "size": {
+              "x": 3,
+              "y": 0.5,
+              "z": 0.35
+            },
+            "radius": 1,
+            "inner_radius": 0.6,
+            "rotation_deg": 0,
+            "refractive_index": 2,
+            "material_id": "generic-core",
+            "component_id": "component-b0452286acb745fe"
+          },
+          {
+            "id": "component-b0452286acb745fe-2",
+            "name": "Upper coupling guide",
+            "visible": true,
+            "kind": "box",
+            "position": {
+              "x": 0,
+              "y": 0.375,
+              "z": 0
+            },
+            "size": {
+              "x": 3,
+              "y": 0.5,
+              "z": 0.35
+            },
+            "radius": 1,
+            "inner_radius": 0.6,
+            "rotation_deg": 0,
+            "refractive_index": 2,
+            "material_id": "generic-core",
+            "component_id": "component-b0452286acb745fe"
+          }
+        ],
+        "materials": [
+          {
+            "id": "generic-core",
+            "name": "Generic dielectric · n = 2",
+            "model": "constant-nk",
+            "reference_wavelength_um": 1.55,
+            "source": "Original IsoPhotonIX design preset.",
+            "notes": "Illustrative lossless constant index, not a measured material dataset.",
+            "n": 2,
+            "k": 0
+          }
+        ],
+        "components": [
+          {
+            "id": "component-b0452286acb745fe",
+            "family": "directional_coupler",
+            "generator_version": 1,
+            "parameters": {
+              "length_um": 3,
+              "width_um": 0.5,
+              "gap_um": 0.25,
+              "height_um": 0.35
+            },
+            "object_ids": [
+              "component-b0452286acb745fe-1",
+              "component-b0452286acb745fe-2"
+            ],
+            "placement": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "rotation_deg": 0
+            },
+            "material_id": "generic-core",
+            "ports": [
+              {
+                "name": "lower_in",
+                "x": -1.5,
+                "y": -0.375,
+                "z": 0,
+                "angle_deg": 180,
+                "width_um": 0.5
+              },
+              {
+                "name": "lower_out",
+                "x": 1.5,
+                "y": -0.375,
+                "z": 0,
+                "angle_deg": 0,
+                "width_um": 0.5
+              },
+              {
+                "name": "upper_in",
+                "x": -1.5,
+                "y": 0.375,
+                "z": 0,
+                "angle_deg": 180,
+                "width_um": 0.5
+              },
+              {
+                "name": "upper_out",
+                "x": 1.5,
+                "y": 0.375,
+                "z": 0,
+                "angle_deg": 0,
+                "width_um": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "498d0a48338a26d5cc3a823d5b0d7734bb470923ced80025d35d29b730491e6b": {
+      "schema_version": 6,
+      "study_type": "layout-3d",
+      "source_um": {
+        "x": -1.0,
+        "y": -0.375,
+        "z": 0.0
+      },
+      "wavelength_um": 1.55,
+      "cladding_index": 1.0,
+      "resolution": 16,
+      "duration_fs": 10.0,
+      "interface_sampling": "yee-average",
+      "pml_um": 0.75,
+      "solver": "meep",
+      "device": "cpu",
+      "geometry": {
+        "schema": "isophotonix-geometry",
+        "schema_version": 2,
+        "units": "um",
+        "name": "Directional coupler",
+        "mode": "draft-3d",
+        "domain": {
+          "x": 5,
+          "y": 3.25,
+          "z": 2.35
+        },
+        "objects": [
+          {
+            "id": "component-dac228275bf14055-1",
+            "name": "Lower coupling guide",
+            "visible": true,
+            "kind": "box",
+            "position": {
+              "x": 0,
+              "y": -0.375,
+              "z": 0
+            },
+            "size": {
+              "x": 3,
+              "y": 0.5,
+              "z": 0.35
+            },
+            "radius": 1,
+            "inner_radius": 0.6,
+            "rotation_deg": 0,
+            "refractive_index": 2,
+            "material_id": "generic-core",
+            "component_id": "component-dac228275bf14055"
+          },
+          {
+            "id": "component-dac228275bf14055-2",
+            "name": "Upper coupling guide",
+            "visible": true,
+            "kind": "box",
+            "position": {
+              "x": 0,
+              "y": 0.375,
+              "z": 0
+            },
+            "size": {
+              "x": 3,
+              "y": 0.5,
+              "z": 0.35
+            },
+            "radius": 1,
+            "inner_radius": 0.6,
+            "rotation_deg": 0,
+            "refractive_index": 2,
+            "material_id": "generic-core",
+            "component_id": "component-dac228275bf14055"
+          }
+        ],
+        "materials": [
+          {
+            "id": "generic-core",
+            "name": "Generic dielectric · n = 2",
+            "model": "constant-nk",
+            "reference_wavelength_um": 1.55,
+            "source": "Original IsoPhotonIX design preset.",
+            "notes": "Illustrative lossless constant index, not a measured material dataset.",
+            "n": 2,
+            "k": 0
+          }
+        ],
+        "components": [
+          {
+            "id": "component-dac228275bf14055",
+            "family": "directional_coupler",
+            "generator_version": 1,
+            "parameters": {
+              "length_um": 3,
+              "width_um": 0.5,
+              "gap_um": 0.25,
+              "height_um": 0.35
+            },
+            "object_ids": [
+              "component-dac228275bf14055-1",
+              "component-dac228275bf14055-2"
+            ],
+            "placement": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "rotation_deg": 0
+            },
+            "material_id": "generic-core",
+            "ports": [
+              {
+                "name": "lower_in",
+                "x": -1.5,
+                "y": -0.375,
+                "z": 0,
+                "angle_deg": 180,
+                "width_um": 0.5
+              },
+              {
+                "name": "lower_out",
+                "x": 1.5,
+                "y": -0.375,
+                "z": 0,
+                "angle_deg": 0,
+                "width_um": 0.5
+              },
+              {
+                "name": "upper_in",
+                "x": -1.5,
+                "y": 0.375,
+                "z": 0,
+                "angle_deg": 180,
+                "width_um": 0.5
+              },
+              {
+                "name": "upper_out",
+                "x": 1.5,
+                "y": 0.375,
+                "z": 0,
+                "angle_deg": 0,
+                "width_um": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "5fdddc5f3e072164f6af307cb0cb278888ec45dcdd0000fe1f2b50843e6726f7": {
+      "schema_version": 6,
+      "study_type": "layout-3d",
+      "source_um": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "wavelength_um": 1.55,
+      "cladding_index": 1.0,
+      "resolution": 16,
+      "duration_fs": 35.0,
+      "interface_sampling": "yee-average",
+      "pml_um": 0.75,
+      "solver": "meep",
+      "device": "cpu",
+      "geometry": {
+        "schema": "isophotonix-geometry",
+        "schema_version": 2,
+        "units": "um",
+        "name": "Strip waveguide",
+        "mode": "draft-3d",
+        "domain": {
+          "x": 5,
+          "y": 2.5,
+          "z": 2.35
+        },
+        "objects": [
+          {
+            "id": "component-fb95dcbe4ddb4e13-1",
+            "name": "Strip core",
+            "visible": true,
+            "kind": "box",
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "size": {
+              "x": 3,
+              "y": 0.5,
+              "z": 0.35
+            },
+            "radius": 1,
+            "inner_radius": 0.6,
+            "rotation_deg": 0,
+            "refractive_index": 2,
+            "material_id": "generic-core",
+            "component_id": "component-fb95dcbe4ddb4e13"
+          }
+        ],
+        "materials": [
+          {
+            "id": "generic-core",
+            "name": "Generic dielectric · n = 2",
+            "model": "constant-nk",
+            "reference_wavelength_um": 1.55,
+            "source": "Original IsoPhotonIX design preset.",
+            "notes": "Illustrative lossless constant index, not a measured material dataset.",
+            "n": 2,
+            "k": 0
+          }
+        ],
+        "components": [
+          {
+            "id": "component-fb95dcbe4ddb4e13",
+            "family": "strip",
+            "generator_version": 1,
+            "parameters": {
+              "length_um": 3,
+              "width_um": 0.5,
+              "height_um": 0.35
+            },
+            "object_ids": [
+              "component-fb95dcbe4ddb4e13-1"
+            ],
+            "placement": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "rotation_deg": 0
+            },
+            "material_id": "generic-core",
+            "ports": [
+              {
+                "name": "in",
+                "x": -1.5,
+                "y": 0,
+                "z": 0,
+                "angle_deg": 180,
+                "width_um": 0.5
+              },
+              {
+                "name": "out",
+                "x": 1.5,
+                "y": 0,
+                "z": 0,
+                "angle_deg": 0,
+                "width_um": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   const panel = page.getByRole('region', { name: 'Finite-height 3D simulation' });
   try {
-    await page.goto(base);
+    await page.goto(require('./legacy-workspace.cjs')(base));
     await panel.getByLabel('Recent 3D run', { exact: true }).selectOption(id);
     await panel.locator('.slice3d-canvas[data-plane="xy"][data-component="Ey"]').waitFor();
     await panel.getByText('Exploratory grid · Commercial solver agreement: not validated', { exact: true }).waitFor();
