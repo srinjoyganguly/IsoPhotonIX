@@ -57,3 +57,20 @@ class IsolatedRingBendTests(unittest.TestCase):
         np.testing.assert_allclose(result['t_tangent'],tangent,atol=1e-12)
         np.testing.assert_allclose(result['r_tangent'],expected_r,atol=1e-12)
         self.assertAlmostEqual(group_index(w,tangent,radius),2.47,places=10)
+
+    def test_return_arrival_windows_reconstruct_complex_reflection(self):
+        from scripts.isolated_ring_bend import return_arrivals
+        t = .1*np.arange(1, 201)
+        incident = np.cos(2*np.pi*t/1.55)*np.exp(-((t-3)/1.2)**2)
+        reflected = .04*np.cos(2*np.pi*t/1.55+.5)*np.exp(-((t-13)/1.2)**2)
+        ref = dict(time_um_c=t, basis_wavelengths_um=[1.55], projections=np.zeros((len(t),2,1,2)))
+        ref['projections'][:,0,0,1] = incident
+        ref['projections'][:,0,0,0] = .001*incident
+        dev = dict(ref, projections=ref['projections'].copy())
+        dev['projections'][:,0,0,0] += reflected
+        result = return_arrivals(ref,dev,100)
+        terms = [complex(*row['s11_physical_contribution_1550']) for row in result['windows']]
+        self.assertAlmostEqual(sum(terms),complex(*result['total_s11_physical']),places=12)
+        self.assertEqual(np.argmax(np.abs(terms)),2)
+        phase_weight = np.exp(2j*np.pi*t/1.55)
+        self.assertAlmostEqual(sum(terms),(phase_weight @ reflected)/(phase_weight @ incident),places=10)
