@@ -10,6 +10,29 @@ Opened on clean commit `5339581` in the physical WSL2 checkout. Ubuntu sees the 
 
 **First acquisition.** Protocols committed at `6dff530`; the numerical worker and material implementation used by the original jobs are pinned at `d1fec83`. At 1550 nm the initial Ansys-geometry, 20 cells/µm bus launch delivered 14.594% to the other ring leg and 85.108% down the bus. The reciprocal launch gave 14.590% cross power. Bus-driven device stepping took 32.406 CUDA-event seconds and the straight bus control 29.898 s (2,975,000 cells × 5,568 steps each). The isolated bend transmitted 98.45% on the nominal window, but its reflected amplitude moved by 0.02239 between the 80% and 100% windows, above the independently registered 0.02 criterion. The ring-driven junction return also failed its nominal time-window check. Paired twofold-duration controls and device reruns were registered while preserving the original records. The quoted bend transmission is provisional under the joint gate.
 
+**Fine-mesh intermediate check.** Both 24-cell Lumerical-geometry launches and their independent references completed. Straight-bus transit explains 0.513 rad of the 0.527 rad physical bus-through phase change between grids at 1550 nm. The initial 24-cell bend passes all 201 joint tests. The nominal two-half model places its central line at 1544.793 nm (bare semicircles 1544.315 nm), 0.207 nm below the archived native full-ring line and 5.299 nm below the filed Ansys line. The peak interpolation gives 72.46% at the predicted line, versus 71.53% at the filed line. At the same wavelength of 1550 nm the nominal prediction is only 1.782% against 67.442%. Comparison of peak heights therefore cannot establish same-wavelength agreement. The ring-driven return on this grid also warranted the registered duration extension. Per-stage timing, final masks and final values are recorded at closure below.
+
+### Replaying the component experiment
+
+From the checkout root, the FDTDX worker is `~/miniconda3/envs/fdtdx-gpu/bin/python`. Preserve the original records in `datasets/ring-substructures-20261202`; pass an empty output directory for a fresh acquisition. Each device requires its same-source, same-duration straight reference. Set `JAX_PLATFORMS=cuda` for acquisition. Use one worker at a time on this 16 GiB GPU. The two independent launches are required to measure circulating self-transfer and to test mirror reciprocity.
+
+```bash
+export PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+worker="$HOME/miniconda3/envs/fdtdx-gpu/bin/python"
+raw=datasets/ring-substructures-20261202
+fresh=$(mktemp -d)
+replay=$(mktemp -d)
+# Example for a fresh empty destination: straight control, then bus input into the open ring.
+JAX_PLATFORMS=cuda "$worker" -m scripts.curved_ring_coupler --vendor lumerical --resolution 24 --role bus-reference --launch bus --output "$fresh"
+JAX_PLATFORMS=cuda "$worker" -m scripts.curved_ring_coupler --vendor lumerical --resolution 24 --role coupler --launch bus --output "$fresh"
+# Reproject existing records into new filenames. The output directory must exist.
+"$worker" -m scripts.curved_ring_coupler_analysis --input "$raw" --output "$replay/curved-ring-coupler-spectrum.json"
+"$worker" -m scripts.curved_ring_coupler_analysis --input "$raw" --duration-check --output "$replay/curved-ring-coupler-duration.json"
+"$worker" -m scripts.isolated_ring_bend "$raw" --output "$replay/isolated-ring-bend.json"
+```
+
+Use `--vendor tidy3d` for the independent 5 µm layout and either resolution 20 or 24. For the other nominal stages run `leg-reference`, `bend` and `coupler` with `--launch leg`. The duration protocols select the reference/device pairs to rerun with `--duration-scale 2` and a separate `duration-x2` directory. Each raw receipt identifies the exact worker source, component material, native grid and device. The spectra are reduced to fundamental-mode port records; bulk field volumes were unnecessary for this measurement.
+
 ## Validated checkpoint · 2 December 2026
 
 Baseline `8ecd616d66708f1648ddde8626545b02729bbd2e` on `feat/layout-fields-and-sketching`. The tree was clean at entry. This session delivers the first milestone A increment with a portable editable project, an engineering landing page, owned-storage controls and a real CPU/CUDA field study. Milestones B–E remain open. The previous public prerelease is v0.13.0a2. This is the sole session and milestone record.

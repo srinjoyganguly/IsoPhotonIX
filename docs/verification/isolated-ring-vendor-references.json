@@ -235,7 +235,7 @@
         "width_um": 0.43,
         "height_um": 0.22,
         "edge_gap_um": 0.1,
-        "materials": "Dispersive silicon and oxide Palik_LowLoss. Both claddings are oxide.",
+        "materials": "Dispersive cSi and SiO2. Pinned notebook cell 7 selects Palik_Lossless for both. The current example uses the newer Palik_LowLoss name. Both claddings are oxide.",
         "source_xyz_um": [
           -5,
           5.53,
@@ -465,6 +465,97 @@
           "backward_ring_power_abs_difference": 1.32e-05
         },
         "use": "Method control only: its 50 nm gap, 500 nm width and 45 degree bent modal port differ from the requested 100 nm junction. Do not subtract its two powers from the local device and report an accuracy percentage. Backward ring power is a different port from bus reflection."
+      },
+      "pinned_material_phase_control": {
+        "material_n_and_k": {
+          "cSi": [
+            3.4772318424714372,
+            1.703906874840979e-16
+          ],
+          "SiO2": [
+            1.4445618291988784,
+            2.7255074285041468e-11
+          ]
+        },
+        "cases": [
+          {
+            "mesh": 20,
+            "receipt_sha256": "e19521713ba9a0520f93bacd52c1b069439f463b8b7849ce25f297a8ec9526c7",
+            "fixed": {
+              "n_eff_real": 2.289433717727661,
+              "n_eff_imag": 0.0,
+              "inverse_material_sha256": "08d8d99b6ea615c2733a72256c51174c4723146a05de4d8175136c861e18e723",
+              "ey_fraction_of_transverse_e": 0.9756251573562622
+            },
+            "pinned_material_phase_indices": {
+              "n_eff_real": 2.288160800933838,
+              "n_eff_imag": 0.0,
+              "inverse_material_sha256": "34cd88a3e0f917480957e2a71be78e7e2119443cdf2b76ba9738081126f75f8c",
+              "ey_fraction_of_transverse_e": 0.9756240248680115
+            },
+            "delta_n_eff": -0.0012729167938232422,
+            "estimated_straight_phase_change_per_semicircle_rad": -0.08105280768089308,
+            "order_fixed_resonance_shift_estimate_nm_at_ng4p2": -0.4697669120061965
+          },
+          {
+            "mesh": 24,
+            "receipt_sha256": "27cc41efad6194641b793369474e541da22a87e73d129f6833429f211c4c2a9e",
+            "fixed": {
+              "n_eff_real": 2.3136518001556396,
+              "n_eff_imag": 0.0,
+              "inverse_material_sha256": "7681e123346f3741beff2709ea892a079aa909fd24fd9cf4be87f05514c15947",
+              "ey_fraction_of_transverse_e": 0.9761235117912292
+            },
+            "pinned_material_phase_indices": {
+              "n_eff_real": 2.3121984004974365,
+              "n_eff_imag": 0.0,
+              "inverse_material_sha256": "9b69669683269e78b57e5438631de33f65b382be473d2292792f4d6ab51eeef2",
+              "ey_fraction_of_transverse_e": 0.9761207699775696
+            },
+            "delta_n_eff": -0.001453399658203125,
+            "estimated_straight_phase_change_per_semicircle_rad": -0.09254503008479568,
+            "order_fixed_resonance_shift_estimate_nm_at_ng4p2": -0.5363736833844865
+          }
+        ],
+        "reference_notebook": {
+          "url": "https://raw.githubusercontent.com/flexcompute/tidy3d-notebooks/18fd47f8bd87ad89582b507c20bf4997f79d55c0/RingResonator.ipynb",
+          "sha256": "b1dac0b3a47518cc5461c5457511748f5435eaea53703d9fdff1236adbd24908",
+          "bytes": 249554
+        },
+        "pinned_notebook_cell": 7,
+        "pinned_material_variants": {
+          "silicon": [
+            "cSi",
+            "Palik_Lossless"
+          ],
+          "oxide": [
+            "SiO2",
+            "Palik_Lossless"
+          ]
+        },
+        "current_example_url": "https://www.flexcompute.com/tidy3d/examples/notebooks/RingResonator/",
+        "current_variant_name": "Palik_LowLoss",
+        "migration_source": "https://docs.flexcompute.com/projects/tidy3d/en/v2.12.0.dev0/changelog.html",
+        "migration_note": "The new Palik_LowLoss name denotes the previous low-loss Palik fit. The original Palik_Lossless variant is deprecated in newer versions. Palik_NoLoss is a separate refit.",
+        "installed_tidy3d": "2.11.2",
+        "frequency_Hz": 193414489032258.06,
+        "wavelength_um": 1.55,
+        "material_values_method": "Tidy3D installed material_library[material][variant].nk_model(C_0/1.55). n is the bulk phase index; k is the positive extinction coefficient.",
+        "workbench_fixed_n_and_k": {
+          "cSi": [
+            3.48,
+            0.0
+          ],
+          "SiO2": [
+            1.44,
+            0.0
+          ]
+        },
+        "same_grid_method": "Single-frequency CPU FDTDX compute_mode, native diagonal reciprocal-wall bus cross-section. The fixed-index coefficients are byte-identical to the native GPU reference plane and recomputed source-mode n_eff agrees with the stored basis. The perturbation uses the real material index n in the same lossless transverse eigenproblem. Imaginary extinction and frequency dispersion are not propagated; the material k is separately evaluated and reported.",
+        "interpretation": "This is a transverse mode eigenvalue. It differs from the effective longitudinal propagation index inferred from a phase change between two monitored native FDTD planes. A straight section of length pi*5 um changes phase by (2pi/lambda)*delta_n_eff*pi*5. The optional wavelength shift uses 1550*delta_n_eff/4.2 nm at an assumed group index of 4.2. Neither quantity is the computed resonance shift of a closed ring.",
+        "assumed_group_index_for_scale": 4.2,
+        "reproduction_setting": "Run from the checkout root. Defaults to the persisted native archive. Set RING_NATIVE_ROOT to an alternative location if necessary; this checks the original SHA-derived material identity on both meshes.",
+        "reproduction_shell": "env PYTHONDONTWRITEBYTECODE=1 JAX_PLATFORMS=cpu OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:scripts ~/miniconda3/envs/fdtdx-gpu/bin/python - <<'PY'\nimport hashlib, json, os\nfrom pathlib import Path\nimport numpy as np\nimport tidy3d as td\nimport jax\nimport jax.numpy as jnp\nfrom fdtdx.core.physics.modes import compute_mode\nfrom scripts.isolated_ring_bend_material import half_ring_inverse\n\nroot = Path(os.environ.get(\"RING_NATIVE_ROOT\", \"datasets/ring-substructures-20261202\"))\nfrequency = td.C_0 / 1.55\noptics = {k: td.material_library[k][\"Palik_Lossless\"].nk_model(frequency) for k in (\"cSi\",\"SiO2\")}\nresult = {\"material_n_and_k\": {k:[float(n),float(kappa)] for k,(n,kappa) in optics.items()}, \"cases\":[]}\nassert jax.default_backend() == \"cpu\"\nfor mesh in (20,24):\n    path = root / f\"tidy3d-r{mesh}-bus-reference-bus.json\"\n    raw = json.loads(path.read_bytes())\n    geom = raw[\"config\"][\"geometry\"]\n    port = raw[\"config\"][\"ports\"][0]\n    local = dict(geom, shape=port[\"size\"], origin_um=[orig+start/mesh for orig,start in zip(geom[\"origin_um\"],port[\"start\"])])\n    indices = {\"fixed\": (geom[\"silicon_index\"], geom[\"substrate_index\"]),\n               \"pinned_material_phase_indices\": (optics[\"cSi\"][0], optics[\"SiO2\"][0])}\n    row = {\"mesh\":mesh, \"receipt_sha256\":hashlib.sha256(path.read_bytes()).hexdigest()}\n    for label,(si,oxide) in indices.items():\n        model = dict(local, silicon_index=si, substrate_index=oxide, top_index=oxide)\n        inv = np.ascontiguousarray(half_ring_inverse(model, \"bus-reference\")[[0,4,8]])\n        digest = hashlib.sha256(inv.tobytes()).hexdigest()\n        if label == \"fixed\": assert digest == raw[\"plane_material_hash\"][0]\n        e,h,n = compute_mode(frequency=frequency,inv_permittivities=jnp.asarray(inv),inv_permeabilities=1.,\n            resolution=1e-6/mesh,direction=\"+\",mode_index=0,filter_pol=\"te\",dtype=jnp.float32)\n        assert e.device.platform==\"cpu\"\n        ey,ez = np.linalg.norm(np.array(e[1]))**2, np.linalg.norm(np.array(e[2]))**2\n        row[label] = {\"n_eff_real\":float(np.real(n)),\"n_eff_imag\":float(np.imag(n)),\"inverse_material_sha256\":digest,\n                      \"ey_fraction_of_transverse_e\":float(ey/(ey+ez))}\n        if label==\"fixed\":\n            with np.load(path.with_suffix(\".npz\"),allow_pickle=False) as f:\n                center = np.flatnonzero(np.isclose(f[\"basis_wavelengths_um\"],1.55,atol=1e-13,rtol=0)).item()\n                np.testing.assert_allclose(row[label][\"n_eff_real\"],f[\"neff\"][0,center],atol=3e-6,rtol=0)\n    dn = row[\"pinned_material_phase_indices\"][\"n_eff_real\"]-row[\"fixed\"][\"n_eff_real\"]\n    row.update(delta_n_eff=dn, estimated_straight_phase_change_per_semicircle_rad=(2*np.pi/1.55)*(np.pi*5)*dn)\n    result[\"cases\"].append(row)\nprint(json.dumps(result, indent=2, allow_nan=False))\nPY"
       }
     }
   },
