@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "observable": "Longitudinal phase index of a finite-height 3D straight dielectric strip on matched Yee planes; phase exponent exp(+i omega t), forward propagation along +x or +y.",
+  "cases": ["lumerical", "tidy3d", "tidy3d-frozen"],
+  "dimensions_um": {"lumerical": [0.4,0.18], "tidy3d": [0.43,0.22]},
+  "materials": "Si/oxide 3.48/1.44 with air top for Ansys and oxide top for Tidy3D. Tidy3D-frozen uses n=3.4772318424714372/1.4445618291988784 from the pinned notebook materials at 1550 nm, held lossless and constant at both test wavelengths.",
+  "mesh_cells_per_um": [20,24],
+  "offsets_cells": [0,0.25,0.5],
+  "directions": ["+x","+y"],
+  "wavelength_um": [1.5483870967741937,1.55],
+  "fixture": "Volume 6 x 4 x 4 um (guide/transverse/z). Z core center 0, oxide interface at -height/2. Move only the core transverse center relative to the grid. Three 2 x 2 um centered physical apertures at -1,0,1 um; launch at -1.5 um. Six 0.75 um PML. Source-to-input 0.5 um; outer downstream monitor to start of PML 1.25 um; aperture edges to transverse PML 0.25 um. TE mode at 1.55 um, native modal basis solved at both probe wavelengths. Relative phase is measured within one run; same transverse material and aperture on each port.",
+  "normalization": "Forward overlap on downstream planes divided by the independently measured forward amplitude on the first plane of that straight test. Two 1 um intervals and one 2 um interval. Resolve each interval's integer phase branch by nearest lossless transverse-mode index, require it remain within pi/2. Source spectrum has no absolute amplitude calibration.",
+  "acquisition": "Native GPU-only FDTDX FP32, Courant factor 0.99, 120 um/c target. Record every completed step and exact sample times. Record actual device, cells, compile, synchronized solve, worker wall and CUDA event intervals. Record driver/solver provenance, native trace checksums. Run 36 stages sequentially.",
+  "per_case_gates": {"reference_power_error":0.02,"max_backward_to_forward_power":0.0025,"max_aperture_edge_electric_fraction":0.05,"max_segment_phase_difference_rad":0.01,"max_half_ring_time_window_phase_change_rad":0.10,"max_branch_residual_rad":1.5707963267948966,"max_longitudinal_time_window_phase_change_rad":0.01,"minimum_quasi_TE_electric_fraction":0.5},
+  "qualification": "Test every interval power (80% and full records), common material hash on all planes, finite relative amplitudes, plus minimum TE fraction. Test 80%-to-full difference in measured 2 um transfer phase <=0.01 rad and in the pi*R-scaled phase <=0.10 rad. Check the direct beta against both adjacent intervals requiring <=0.01 rad per 1 um. Warn on finite PML or domain effects beyond these controls.",
+  "comparison": "For qualified pairs report (beta_b-beta_a)*pi*R rad. Absolute value <=0.10 rad is the previously registered half-ring diagnostic. Compare both axes, every registration against zero and matched axes/registrations across both meshes. Report Ansys mode index at the exact filed wavelength with signed difference. No fitted phase and no conversion of a straight guide measurement into an accepted 1 nm closed-ring accuracy claim.",
+  "failed_case_policy": "Preserve nominal traces and masks. If a nominal run fails timing but has finite nonzero signals and valid guided modes, extend only that fixture to 240 um/c once using identical geometry and excitation. Keep nominal and extension separately and report the shared-history agreement. Spatial gate failure remains open."
+}
