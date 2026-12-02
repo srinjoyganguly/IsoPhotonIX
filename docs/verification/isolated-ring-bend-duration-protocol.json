@@ -1,0 +1,6 @@
+{
+  "extends_sha256": "2fa790f2335cfe5654f561303a08b9aee28afd9e7ea4d5f9710675eb7c029723",
+  "trigger_observed": "Original Lumerical r20 run finished. All 201 bins failed the joint 80%-versus-full complex-change gate. At 1550 nm |delta t|=0.000913 and |delta r|=0.022388 versus limit 0.020. The late backward pulse persisted beyond 80%.",
+  "rule_before_extended_runs": "Repeat any original isolated vendor/mesh pair if one or more preregistered joint bins fail. Extend both straight reference and bend to twice the requested duration, preserving source, material, planes, mode basis, precision and gates. Retain original receipt and failures. At most one such duration extension per pair. If window and mesh criteria still fail retain failed masks.",
+  "diagnostics": "Compare original 80% and 100% to extended traces truncated to exactly those native time samples. Also retain independent channel power/phase masks alongside the unchanged original joint validity mask. Weak-return phase requires the original noise bound on both meshes. Doubling duration establishes timing sensitivity, without proving domain/PML independence."
+}

@@ -1,0 +1,8 @@
+{
+  "purpose": "Distinguish a late returning wave from a stationary weak reflection in the open half-ring. Supplemental duration runs preserve the original data.",
+  "trigger_observed_before_registration": "Lumerical r20 leg launch gave appreciable same-leg return and zero bins qualified for that return in the nominal early-versus-final check. Both co-directional transfer channels passed at all 201 wavelengths.",
+  "selection": "For each vendor and mesh, extend an incident column when any strong through/cross channel lacks qualification because of the time comparison, or a same-launch return has incomplete convergence with final magnitude >=0.02 at one or more wavelengths. A low amplitude alone cannot trigger a run or qualify return phase.",
+  "intervention": "Exactly double nominal duration of the device and its independent same-launch straight reference. All geometry, mesh, PML, incident pulse, native port bases, physical planes, and existing gates remain fixed. Record separate acquisitions in duration-x2. Compare nominal and doubled complex amplitudes; retain both even if they disagree.",
+  "secondary_phase_check": "Device/reference incident phase difference <=0.06 rad in both primary and doubled results. This cross-check was added after the first coarse bus result, before viewing fine and Tidy3D results. Require identical real launch profile and material SHA-256 values.",
+  "interpretation": "A late-window pass in the longer run can qualify its own measurement. Changing duration shifts reflector phase and power when residual echoes persist; report the measured nominal-to-doubled difference. Do not assign phase to channels below the amplitude floor, and do not silently substitute any doubled record for the predeclared nominal one."
+}

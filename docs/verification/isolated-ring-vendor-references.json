@@ -1,0 +1,1723 @@
+{
+  "schema": 1,
+  "acquired_date_utc": "2026-12-02",
+  "quantity_conventions": {
+    "length": "um",
+    "optical_power": "fraction of incident fundamental TE power",
+    "phase": "rad",
+    "time": "fs",
+    "velocity_um_per_fs": 0.299792458
+  },
+  "files_fetched_and_verified": {
+    "project": {
+      "url": "https://optics.ansys.com/hc/en-us/article_attachments/50334806316307",
+      "sha256": "6132a406d16606f4a20122eb362e7a5895a3a9ad91492e035789b8d1698634b4",
+      "bytes": 2009879
+    },
+    "total_flux": {
+      "url": "https://optics.ansys.com/hc/en-us/article_attachments/50334805250579",
+      "sha256": "b366f4234fadd989534fe8fad48b6ecc80a34c9269aa0eaeb99aa103d74f3649",
+      "bytes": 8142
+    },
+    "s_parameters": {
+      "url": "https://optics.ansys.com/hc/en-us/article_attachments/50334805245587",
+      "sha256": "497d0ed797b82d5887bd67ee1630712fb5ac38de0eee6a7b99d55e63fc938bd8",
+      "bytes": 247803
+    },
+    "tidy_loaded": {
+      "url": "https://raw.githubusercontent.com/flexcompute/tidy3d-notebooks/18fd47f8bd87ad89582b507c20bf4997f79d55c0/RingResonator.ipynb",
+      "sha256": "b1dac0b3a47518cc5461c5457511748f5435eaea53703d9fdff1236adbd24908",
+      "bytes": 249554
+    },
+    "tidy_coupler": {
+      "url": "https://raw.githubusercontent.com/flexcompute/tidy3d-notebooks/ab2fa018e4e2cc94ee135e900c1a5830b6a6c71e/WaveguideToRingCoupling.ipynb",
+      "sha256": "46951bf312b9348f516587cadeb6a686344f0d19e392516cfd38bf67d6d24b1d",
+      "bytes": 462924
+    }
+  },
+  "references": {
+    "lumerical": {
+      "design_article": "https://optics.ansys.com/hc/en-us/articles/360042800293-Ring-resonator-getting-started-Design-and-initial-simulation",
+      "final_fdtd_article": "https://optics.ansys.com/hc/en-us/articles/360042800213-Ring-resonator-getting-started-Final-parameter-extraction",
+      "three_dimensional_project_geometry": {
+        "radius_um": 3.1,
+        "Lc_um": 0.0,
+        "gap_um": 0.1,
+        "base width_um": 0.4,
+        "base height_um": 0.18,
+        "x span_um": 22.0,
+        "base_angle_deg": 90.0,
+        "bezier_control_fraction": 0.55191502449,
+        "maximum_radial_difference_nm": 0.6078370623899487,
+        "perimeter_difference_nm": 0.7421584786884594
+      },
+      "loaded_ring_ports": [
+        {
+          "port": 1,
+          "center_um": [
+            -4.199999999999999,
+            3.5999999999999996,
+            0.08999999999999997
+          ],
+          "aperture_yz_um": [
+            3.0,
+            3.0
+          ],
+          "mode_wavelength_um": 1.5483870967741937,
+          "neff": 1.9325164936753623,
+          "reported_mode_TE_fraction": 0.9471177406367213
+        },
+        {
+          "port": 2,
+          "center_um": [
+            -4.199999999999999,
+            -3.5999999999999996,
+            0.08999999999999997
+          ],
+          "aperture_yz_um": [
+            3.0,
+            3.0
+          ],
+          "mode_wavelength_um": 1.5483870967741937,
+          "neff": 1.9325164936753572,
+          "reported_mode_TE_fraction": 0.9471177406367207
+        },
+        {
+          "port": 3,
+          "center_um": [
+            4.199999999999999,
+            3.5999999999999996,
+            0.08999999999999997
+          ],
+          "aperture_yz_um": [
+            3.0,
+            3.0
+          ],
+          "mode_wavelength_um": 1.5483870967741937,
+          "neff": 1.9325164936753654,
+          "reported_mode_TE_fraction": 0.9471177406367215
+        },
+        {
+          "port": 4,
+          "center_um": [
+            4.199999999999999,
+            -3.5999999999999996,
+            0.08999999999999997
+          ],
+          "aperture_yz_um": [
+            3.0,
+            3.0
+          ],
+          "mode_wavelength_um": 1.5483870967741937,
+          "neff": 1.9325164936753585,
+          "reported_mode_TE_fraction": 0.9471177406367205
+        }
+      ],
+      "design_constraints_at_1550nm": {
+        "kind": "Rounded design targets inferred from a lossless symmetric-bus Q model; separate from isolated junction measurements.",
+        "Q_target_approx": 2000,
+        "uncoupled_straight_group_index_approx": 4.63,
+        "self_amplitude_approx": 0.95,
+        "cross_amplitude_approx": 0.31,
+        "implied_self_power_approx": 0.9025,
+        "implied_cross_power_approx": 0.0961,
+        "straight_parallel_even_odd_index_split": 0.109,
+        "straight_parallel_gap_nm": 100,
+        "design_equivalent_straight_coupling_length_um": 1.427,
+        "simulated_device_straight_interaction_length_um": 0,
+        "phase_statement": "The tutorial tunes a free coupling phase to align its model peak near 1550 nm."
+      },
+      "loaded_ring": {
+        "published_drop_peak_wavelengths_um": [
+          1.52463718,
+          1.55009208,
+          1.57724075
+        ],
+        "central_peak_um": 1.55009208,
+        "neighbor_FSR_nm_lower_and_upper": [
+          25.454899999999945,
+          27.148670000000095
+        ],
+        "effective_loaded_roundtrip_group_delay_fs_lower_and_upper": [
+          309.6933682097994,
+          300.3905215244241
+        ],
+        "delay_definition": "1 / abs(c/lambda_left - c/lambda_right), interval average of total loaded round-trip phase including junction dispersion.",
+        "power_at_1550nm": {
+          "through": 0.093915300002907,
+          "drop": 0.6744231240959558,
+          "reflection": 0.0007615791758866508,
+          "add_side": 0.000824536588624558
+        },
+        "published_half_maximum": [
+          {
+            "published_nominal_peak_um": 1.55009208,
+            "read_peak_um": 1.5500920771652973,
+            "read_peak_power": 0.7153218182890001,
+            "loaded_q_half_max": 1090.9476500617614,
+            "fwhm_nm": 1.4208675155746864,
+            "largest_sample_interval_nm": 0.20060404892752182,
+            "number_of_peaks_above_half_height": 1
+          }
+        ],
+        "symmetric_junction_inference": {
+          "kind": "Conditional single-resonance equivalent. No direct measurement of the isolated coupler or its complex phase.",
+          "assumptions": "Two identical lossless reciprocal junctions, negligible backscatter, uniform inter-junction propagation loss, constant coefficients across the linewidth, unity off-resonance baseline.",
+          "recipe": "Take peak drop D and interpolate its two half-power wavelengths. In frequency calculate adjacent FSR and FWHM. Let q=(sqrt(1+s*s)-s)^2 with s=sin(pi*FWHM/(2*FSR)), b=sqrt(D)*(1-q), a=((b+sqrt(b*b+4*q))/2)^2, K=1-q/a. Predict held-out through S=t*(1-a*z)/(1-q*z), t=sqrt(1-K), z=exp(2*pi*i*(f-f0)/FSR). Reversing the detuning sign leaves power unchanged.",
+          "frequency_fwhm_THz": 0.17725746763511385,
+          "max_abs_through_screen_fraction": 0.05,
+          "holdout_window_nm_either_side": 2.8417350311493728,
+          "holdout_note": "Five-percentage-point through-power consistency screen, set as a diagnostic for this extraction. Only drop and adjacent FSR enter the inversion. Geometrical matching alone cannot make K a validated target.",
+          "solutions": [
+            {
+              "neighbor_um": 1.52463718,
+              "roundtrip_pole_amplitude": 0.8419511043404454,
+              "intrinsic_roundtrip_amplitude": 0.9738653370290608,
+              "inferred_single_junction_cross_power": 0.13545428476902344,
+              "through_at_resonance_model": 0.023639530083935073,
+              "through_at_resonance_reference": 0.03618745290000001,
+              "samples": 29,
+              "through_max_abs_holdout_power_error": 0.08748452430869053,
+              "through_rms_holdout_power_error": 0.03917035584017543,
+              "drop_max_abs_shape_error": 0.07376379192681026,
+              "through_holdout_within_5_percentage_points": false
+            },
+            {
+              "neighbor_um": 1.57724075,
+              "roundtrip_pole_amplitude": 0.8462927248813805,
+              "intrinsic_roundtrip_amplitude": 0.974633869806436,
+              "inferred_single_junction_cross_power": 0.1316813922653275,
+              "through_at_resonance_model": 0.023648232964443263,
+              "through_at_resonance_reference": 0.03618745290000001,
+              "samples": 29,
+              "through_max_abs_holdout_power_error": 0.08749583069135436,
+              "through_rms_holdout_power_error": 0.03916833551264988,
+              "drop_max_abs_shape_error": 0.07375067354211517,
+              "through_holdout_within_5_percentage_points": false
+            }
+          ]
+        },
+        "all_digitized_or_native_maxima_um": [
+          1.5246371801131047,
+          1.5500920771652973,
+          1.57724074834012
+        ],
+        "center_peak_sampling": {
+          "nominal_label_um": 1.55009208,
+          "nominal_origin": "scripts/calibrate_ring.py reference_peaks_um retained in previous ring receipts; plotted/readout label for Tidy3D.",
+          "read_drop_maximum_um": 1.5500920771652973,
+          "read_minus_nominal_nm": -2.8347026947983522e-06,
+          "native_or_digitized_spacing_below_and_above_nm": [
+            0.20034484112496642,
+            0.20039664247817335
+          ],
+          "neighboring_sample_wavelength_um": [
+            1.5498917323241723,
+            1.5500920771652973,
+            1.5502924738077755
+          ],
+          "neighboring_sample_drop": [
+            0.626332953744,
+            0.7153218182890001,
+            0.7107046390890001
+          ],
+          "interpretation": "Unfitted maximum within the tabulated or digitized grid. Finite grid spacing, linewidth, and sampling can bias true peak location. The interval between adjacent samples is a sampling scale, not physical solver uncertainty."
+        }
+      },
+      "isolated_junction_complex_s": null,
+      "isolated_junction_comparison": "The cited FDTD file measures the entire closed ring at four bus ports. Its complex amplitudes, reflection and drop port include both junctions and multiple circulations. Straight-pair index splitting and designed Q cannot supply isolated curved-junction absolute phase or return.",
+      "model_difference": "Published core and substrate are dispersive Palik materials and the ring path is a cubic Bezier representation. The isolated GPU geometry uses fixed indices and a circular centre line."
+    },
+    "tidy3d": {
+      "add_drop_article": "https://www.flexcompute.com/tidy3d/examples/notebooks/RingResonator/",
+      "add_drop_geometry": {
+        "radius_um": 5,
+        "width_um": 0.43,
+        "height_um": 0.22,
+        "edge_gap_um": 0.1,
+        "materials": "Dispersive silicon and oxide Palik_LowLoss. Both claddings are oxide.",
+        "source_xyz_um": [
+          -5,
+          5.53,
+          0
+        ],
+        "through_xyz_um": [
+          5,
+          5.53,
+          0
+        ],
+        "drop_xyz_um": [
+          -5,
+          -5.53,
+          0
+        ]
+      },
+      "loaded_ring": {
+        "published_drop_peak_wavelengths_um": [
+          1.51242,
+          1.52927,
+          1.54701,
+          1.56475,
+          1.58293
+        ],
+        "central_peak_um": 1.54701,
+        "neighbor_FSR_nm_lower_and_upper": [
+          17.740000000000087,
+          17.740000000000087
+        ],
+        "effective_loaded_roundtrip_group_delay_fs_lower_and_upper": [
+          444.8391185979375,
+          455.1596584161903
+        ],
+        "delay_definition": "1 / abs(c/lambda_left - c/lambda_right), interval average of total loaded round-trip phase including junction dispersion.",
+        "power_at_1550nm": {
+          "through": 0.9893965015048625,
+          "drop": 0.021588430572647196
+        },
+        "published_half_maximum": [
+          {
+            "published_nominal_peak_um": 1.54701,
+            "read_peak_um": 1.5467849223946786,
+            "read_peak_power": 0.7994250960446708,
+            "loaded_q_half_max": 1440.6424917136612,
+            "fwhm_nm": 1.0736771484192165,
+            "largest_sample_interval_nm": 0.22172949002219333,
+            "number_of_peaks_above_half_height": 1
+          }
+        ],
+        "symmetric_junction_inference": {
+          "kind": "Conditional single-resonance equivalent. No direct measurement of the isolated coupler or its complex phase.",
+          "assumptions": "Two identical lossless reciprocal junctions, negligible backscatter, uniform inter-junction propagation loss, constant coefficients across the linewidth, unity off-resonance baseline.",
+          "recipe": "Take peak drop D and interpolate its two half-power wavelengths. In frequency calculate adjacent FSR and FWHM. Let q=(sqrt(1+s*s)-s)^2 with s=sin(pi*FWHM/(2*FSR)), b=sqrt(D)*(1-q), a=((b+sqrt(b*b+4*q))/2)^2, K=1-q/a. Predict held-out through S=t*(1-a*z)/(1-q*z), t=sqrt(1-K), z=exp(2*pi*i*(f-f0)/FSR). Reversing the detuning sign leaves power unchanged.",
+          "frequency_fwhm_THz": 0.1345242258572006,
+          "max_abs_through_screen_fraction": 0.05,
+          "holdout_window_nm_either_side": 2.147354296838433,
+          "holdout_note": "Five-percentage-point through-power consistency screen, set as a diagnostic for this extraction. Only drop and adjacent FSR enter the inversion. Geometrical matching alone cannot make K a validated target.",
+          "solutions": [
+            {
+              "neighbor_um": 1.52927,
+              "roundtrip_pole_amplitude": 0.8271131694436279,
+              "intrinsic_roundtrip_amplitude": 0.9801504246334517,
+              "inferred_single_junction_cross_power": 0.15613649838192478,
+              "through_at_resonance_model": 0.011123739736687075,
+              "through_at_resonance_reference": 0.0469133338004831,
+              "samples": 18,
+              "through_max_abs_holdout_power_error": 0.25586708510757444,
+              "through_rms_holdout_power_error": 0.08394381793780463,
+              "drop_max_abs_shape_error": 0.0993860683043492,
+              "through_holdout_within_5_percentage_points": false
+            },
+            {
+              "neighbor_um": 1.56475,
+              "roundtrip_pole_amplitude": 0.8274937216829592,
+              "intrinsic_roundtrip_amplitude": 0.9801978077292989,
+              "inferred_single_junction_cross_power": 0.15578905078362704,
+              "through_at_resonance_model": 0.011124172509573647,
+              "through_at_resonance_reference": 0.0469133338004831,
+              "samples": 18,
+              "through_max_abs_holdout_power_error": 0.2558662261153844,
+              "through_rms_holdout_power_error": 0.08394018816941043,
+              "drop_max_abs_shape_error": 0.09938516596787683,
+              "through_holdout_within_5_percentage_points": false
+            }
+          ]
+        },
+        "all_digitized_or_native_maxima_um": [
+          1.5124168514412417,
+          1.529490022172949,
+          1.5467849223946786,
+          1.5645232815964523,
+          1.5827050997782706
+        ],
+        "center_peak_sampling": {
+          "nominal_label_um": 1.54701,
+          "nominal_origin": "scripts/calibrate_ring.py reference_peaks_um retained in previous ring receipts; plotted/readout label for Tidy3D.",
+          "read_drop_maximum_um": 1.5467849223946786,
+          "read_minus_nominal_nm": -0.22507760532142207,
+          "native_or_digitized_spacing_below_and_above_nm": [
+            0.22172949002219333,
+            0.22172949002219333
+          ],
+          "neighboring_sample_wavelength_um": [
+            1.5465631929046564,
+            1.5467849223946786,
+            1.5470066518847008
+          ],
+          "neighboring_sample_drop": [
+            0.6812920690579612,
+            0.7994250960446708,
+            0.734075518832883
+          ],
+          "interpretation": "Unfitted maximum within the tabulated or digitized grid. Finite grid spacing, linewidth, and sampling can bias true peak location. The interval between adjacent samples is a sampling scale, not physical solver uncertainty.",
+          "central_pixel_column": 302,
+          "central_drop_visible_power_envelope": [
+            0.6390804841860313,
+            1.0
+          ],
+          "quantization_half_pixel_nm": 0.11086474501108648,
+          "full_pixel_nm": 0.22172949002217296
+        },
+        "1550_nm_plot_readout": {
+          "pixel_columns": [
+            316,
+            317
+          ],
+          "bracketing_wavelengths_um": [
+            1.5498891352549888,
+            1.550110864745011
+          ],
+          "through_visible_power_envelopes": [
+            [
+              0.9789054371900613,
+              1.0
+            ],
+            [
+              0.9789054371900613,
+              1.0
+            ]
+          ],
+          "drop_visible_power_envelopes": [
+            [
+              0.02020949938191079,
+              0.026101572156825358
+            ],
+            [
+              0.01778279410038923,
+              0.022967361763386363
+            ]
+          ],
+          "interpretation": "Center is between two pixel columns. Visible coloured extents delimit readout variability; they are not confidence intervals."
+        }
+      },
+      "power_provenance": {
+        "kind": "published full-band figure digitization",
+        "notebook_sha256": "b1dac0b3a47518cc5461c5457511748f5435eaea53703d9fdff1236adbd24908",
+        "plot_sha256": "a9fc0b553c3e597bc4726063db06fb62d49523da06f0fe46b5c17d7ae1d56878",
+        "horizontal_pixel_nm": 0.22172949002217296,
+        "vertical_pixel_db": 0.09259259259259259,
+        "maximum_half_trace_range_db": 12.87037037037037,
+        "scope": "A steep line can cover many y pixels within one column. Readout varies across the plotted linewidth.",
+        "power_balance": "Independent digitized traces at 1550 nm sum to 1.010985, within plot-readout limitations; do not use this power sum as a conservation or intrinsic-loss measurement."
+      },
+      "loaded_ring_complex_s_available": false,
+      "isolated_junction_reference_at_matching_geometry": null,
+      "standalone_coupler_comparison": {
+        "article": "https://www.flexcompute.com/tidy3d/examples/notebooks/WaveguideToRingCoupling/",
+        "geometry": {
+          "radius_um": 5,
+          "width_um": 0.5,
+          "height_um": 0.22,
+          "edge_gap_um": 0.05,
+          "materials": "Si Li1993_293K, SiO2 Horiba, fully oxide clad."
+        },
+        "planes": {
+          "source_x_um": -5.3875,
+          "bus_reflection_x_um": -5.775,
+          "bus_through_x_um": 5.3875,
+          "ring_theta_deg": 45,
+          "ring_monitor_center_xy_um": [
+            3.5355339059327373,
+            2.014466094067262
+          ],
+          "ring_monitor_normal": "y",
+          "mode_spec": "angle_theta=pi/4,bend_radius=5,bend_axis=1"
+        },
+        "forward_power_at_1550nm_digitized": {
+          "through": {
+            "median_power_fraction": 0.875,
+            "pixel_row_span": [
+              63,
+              64
+            ],
+            "display_half_width_plus_half_pixel_in_power": 0.003246753246753247
+          },
+          "coupled": {
+            "median_power_fraction": 0.12337662337662338,
+            "pixel_row_span": [
+              294,
+              295,
+              296
+            ],
+            "display_half_width_plus_half_pixel_in_power": 0.00487012987012987
+          }
+        },
+        "digitization": {
+          "png_sha256": "9caebf7650e905e54895f3592bbf46342c690894bb00f03f18992bbde1e4d4a0",
+          "cell_zero_based": 39,
+          "x_axis_columns_at_1500_and_1600nm": [
+            61,
+            523
+          ],
+          "y_axis_rows_at_0_and_1": [
+            333,
+            25
+          ],
+          "x_column": 292,
+          "horizontal_pixel_nm": 0.21645021645021645,
+          "vertical_pixel_in_power": 0.003246753246753247,
+          "method": "Median of pixels of channel trace (RGB max-minus-min > 60) in centre column; cell plots both terminations. Differences between terminations are smaller than one displayed pixel."
+        },
+        "published_max_across_band": {
+          "through_abs_difference_pml_vs_absorber": 4.867e-05,
+          "coupled_abs_difference_pml_vs_absorber": 3.06e-05,
+          "backward_ring_power_pml_extruded": 2.075e-05,
+          "backward_ring_power_absorber": 1.226e-05,
+          "backward_ring_power_abs_difference": 1.32e-05
+        },
+        "use": "Method control only: its 50 nm gap, 500 nm width and 45 degree bent modal port differ from the requested 100 nm junction. Do not subtract its two powers from the local device and report an accuracy percentage. Backward ring power is a different port from bus reflection."
+      }
+    }
+  },
+  "independent_bent_mode_prediction": {
+    "method": "Tidy3D local CPU vector eigensolver (ModeSolver.data), fixed-index cross-section, matched core dimensions, no remote FDTD or cloud job.",
+    "versions": {
+      "tidy3d": "2.11.2",
+      "scipy": "1.17.1",
+      "numpy": "2.4.6"
+    },
+    "stored_reference": {
+      "path": "docs/verification/v014-ring-bent-modes.json",
+      "sha256": "39002284555ab3d46fc0086ed4e733e5b03f7cc7eab57295c0939c3606d81193"
+    },
+    "worker": {
+      "path": "scripts/check_ring_bend_modes.py",
+      "sha256": "5ca11c51aded99fcd76258fa42d1ed7a7b54a38b778f7dfdfd1f6203bcfed689",
+      "function": "measure(model, mesh, span=2.5, sign=+1 or -1 or 0)",
+      "fresh_mesh": 20,
+      "archived_meshes": [
+        24,
+        32,
+        48,
+        64
+      ],
+      "local_subpixel": false,
+      "precision": "double",
+      "warning_scope": "During the fresh r20 Lumerical solves the Tidy3D solver warned about the second candidate mode at all five frequencies for both bend signs. Mode indices and the independent localization, TE and branch-overlap diagnostics are recorded for the selected mode.",
+      "fresh_r20_reproduction_shell": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 JAX_PLATFORMS=cpu ~/miniconda3/envs/fdtdx-gpu/bin/python - <<'PY'\nfrom pathlib import Path\nimport json\nimport numpy as np\nfrom scripts.check_ring_bend_modes import measure, WAVES\n\nroot = Path(\"docs/verification\")\nreference = json.loads((root / \"isolated-ring-vendor-references.json\").read_text())\narchive = json.loads((root / \"v014-ring-bent-modes.json\").read_text())\nfor vendor in (\"lumerical\", \"tidy3d\"):\n    model = archive[\"cases\"][vendor][\"model\"]\n    records = reference[\"independent_bent_mode_prediction\"][\"cases\"][vendor][\"samples\"]\n    for sign in (1, -1, 0):\n        row = measure(model, 20, 2.5, sign)\n        saved = next(x for x in records if x[\"mesh\"] == 20 and x[\"signed_R_um\"] == row[\"signed_bend_radius_um\"])\n        n = np.array(row[\"n_eff\"])\n        length = np.pi * model[\"radius_um\"]\n        phi = (np.pi if sign else 0) + 2 * np.pi * n * length / WAVES\n        delay = length * row[\"group_index\"] / 0.299792458\n        np.testing.assert_allclose(n, saved[\"n_eff\"], rtol=0, atol=2e-8)\n        np.testing.assert_allclose(np.angle(np.exp(1j * phi)), saved[\"phase_rad_fixed_gauge_wrapped\"], rtol=0, atol=3e-6)\n        np.testing.assert_allclose(delay, saved[\"group_delay_fs\"], rtol=0, atol=1e-3)\n        print(vendor, sign, \"group delay (fs)\", delay, flush=True)\nPY",
+      "reproduction_scope": "Run this POSIX shell block from the checkout root. Substitute the Python executable of a local environment with the recorded versions if its prefix differs. It computes six independent CPU eigenmode cases serially and checks n_eff, five oriented phases and group delay against this receipt."
+    },
+    "wavelengths_um": [
+      1.548,
+      1.549,
+      1.55,
+      1.551,
+      1.552
+    ],
+    "phase_model": "At tangencies: phi=pi + (2pi/lambda)*real(n_bend)*pi*R using DFT exp(+i omega t), fixed global transverse-electric gauge and pi from tangent reversal. Group delay ng*pi*R/c. Subtract both straight leads from the GPU measurement before comparison. There is no fitted phase offset.",
+    "scope": "Uniform curved-mode propagation only. Abrupt straight-to-bend modal mismatch, backscatter, loss from transitions and curvature-dependent junction phase are excluded. Opposite curvature signs, grid refinement and finite transverse window bound observed sensitivities; they are not a continuum error bound.",
+    "cases": {
+      "lumerical": {
+        "model": {
+          "width_um": 0.4,
+          "height_um": 0.18,
+          "radius_um": 3.1,
+          "top_index": 1.0,
+          "substrate_index": 1.44,
+          "silicon_index": 3.48
+        },
+        "samples": [
+          {
+            "mesh": 20,
+            "window_um": 2.5,
+            "signed_R_um": 3.1,
+            "n_eff": [
+              2.3405467136540303,
+              2.3392077947112444,
+              2.337868077238945,
+              2.3365275613496834,
+              2.335186247162262
+            ],
+            "central_group_index": 4.415048932448702,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 143.42550406455834,
+            "phase_rad_fixed_gauge_wrapped": [
+              1.4142748711009752,
+              1.301653190257969,
+              1.189145303031214,
+              1.0767509937575175,
+              0.9644700475759044
+            ],
+            "unwrapped_center_phase_rad": 95.43692491072501,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9850093597845467,
+            "max_edge_E2_fraction": 1.8634779924038984e-07,
+            "min_adjacent_squared_Ey_overlap": 0.9999992412602318
+          },
+          {
+            "mesh": 20,
+            "window_um": 2.5,
+            "signed_R_um": -3.1,
+            "n_eff": [
+              2.3641926003717724,
+              2.3628433228040433,
+              2.3614932315724855,
+              2.360142326771941,
+              2.3587906085034467
+            ],
+            "central_group_index": 4.45476515645192,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 144.71570934526022,
+            "phase_rad_fixed_gauge_wrapped": [
+              2.3489831367508067,
+              2.2353488228841236,
+              2.1218290117781216,
+              2.0084234856992715,
+              1.8951320277194161
+            ],
+            "unwrapped_center_phase_rad": 96.36960861947192,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9837807162380794,
+            "max_edge_E2_fraction": 1.6965321438029638e-07,
+            "min_adjacent_squared_Ey_overlap": 0.9999992442052347
+          },
+          {
+            "mesh": 20,
+            "window_um": 2.5,
+            "signed_R_um": null,
+            "n_eff": [
+              2.351427985853097,
+              2.350085333877691,
+              2.348741843291542,
+              2.347397514146603,
+              2.346052346500112
+            ],
+            "central_group_index": 4.43180213488457,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 143.9697418614263,
+            "phase_rad_fixed_gauge_wrapped": [
+              -1.2971873675603656,
+              -1.4102342004092032,
+              -1.5231682734020746,
+              -1.635989802593411,
+              -1.748699003272517
+            ],
+            "unwrapped_center_phase_rad": 92.72461133429172,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9850502457093945,
+            "max_edge_E2_fraction": 4.1792464476127995e-09,
+            "min_adjacent_squared_Ey_overlap": 0.9999992583495098
+          },
+          {
+            "mesh": 24,
+            "window_um": 2.5,
+            "signed_R_um": null,
+            "n_eff": [
+              2.282698955715036,
+              2.281293013252278,
+              2.2798862358519467,
+              2.278478623959766,
+              2.277070178030556
+            ],
+            "central_group_index": 4.461037937548992,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 144.91948438931962,
+            "phase_rad_fixed_gauge_wrapped": [
+              2.269179013478446,
+              2.1553858772574834,
+              2.041706608875483,
+              1.9281410056703516,
+              1.814688865860884
+            ],
+            "unwrapped_center_phase_rad": 90.0063009093897,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9798694303634159,
+            "max_edge_E2_fraction": 5.6982521551761e-09,
+            "min_adjacent_squared_Ey_overlap": 0.9999991070361711
+          },
+          {
+            "mesh": 24,
+            "window_um": 2.5,
+            "signed_R_um": 3.1,
+            "n_eff": [
+              2.274344440004648,
+              2.2729431618381053,
+              2.271541091960858,
+              2.2701382309348297,
+              2.268734579332555
+            ],
+            "central_group_index": 4.445362541999449,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 144.4102597935103,
+            "phase_rad_fixed_gauge_wrapped": [
+              -1.2026628281928247,
+              -1.316058504962225,
+              -1.4293391202151577,
+              -1.5425048743381888,
+              -1.6555559667831086
+            ],
+            "unwrapped_center_phase_rad": 92.81844048747864,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9796965427163533,
+            "max_edge_E2_fraction": 3.344138952459156e-07,
+            "min_adjacent_squared_Ey_overlap": 0.9999990841895414
+          },
+          {
+            "mesh": 24,
+            "window_um": 2.5,
+            "signed_R_um": -3.1,
+            "n_eff": [
+              2.292903291902807,
+              2.291493067437778,
+              2.290082038472423,
+              2.2886702055533052,
+              2.2872575692375148
+            ],
+            "central_group_index": 4.477799998938828,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 145.4640099746034,
+            "phase_rad_fixed_gauge_wrapped": [
+              -0.4690421153284314,
+              -0.5832648150544025,
+              -0.6973718910515566,
+              -0.8113635453998534,
+              -0.9252399792435392
+            ],
+            "unwrapped_center_phase_rad": 93.55040771664224,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9784820827279382,
+            "max_edge_E2_fraction": 3.0954488742273694e-07,
+            "min_adjacent_squared_Ey_overlap": 0.9999990872168897
+          },
+          {
+            "mesh": 32,
+            "window_um": 2.5,
+            "signed_R_um": null,
+            "n_eff": [
+              2.197578394084579,
+              2.1960894374298,
+              2.1945996601331066,
+              2.193109063414846,
+              2.191617648512001
+            ],
+            "central_group_index": 4.504389521722533,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 146.32778651851908,
+            "phase_rad_fixed_gauge_wrapped": [
+              -1.0955876997548761,
+              -1.210488001981833,
+              -1.3252724433985354,
+              -1.439941199960774,
+              -1.5544944465150115
+            ],
+            "unwrapped_center_phase_rad": 86.63932185711568,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9735595533268777,
+            "max_edge_E2_fraction": 2.4993189072588495e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999988764349438
+          },
+          {
+            "mesh": 32,
+            "window_um": 2.5,
+            "signed_R_um": 3.1,
+            "n_eff": [
+              2.1916175210728106,
+              2.1901348660357116,
+              2.188651442530722,
+              2.1871672520152625,
+              2.1856822959662994
+            ],
+            "central_group_index": 4.488552308378768,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 145.81330517492327,
+            "phase_rad_fixed_gauge_wrapped": [
+              1.8103750812445123,
+              1.695875834930302,
+              1.5814939916827309,
+              1.4672293819161946,
+              1.3530818372527131
+            ],
+            "unwrapped_center_phase_rad": 89.54608829219694,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9731837524009492,
+            "max_edge_E2_fraction": 9.664281458062374e-07,
+            "min_adjacent_squared_Ey_overlap": 0.9999988402754981
+          },
+          {
+            "mesh": 32,
+            "window_um": 2.5,
+            "signed_R_um": -3.1,
+            "n_eff": [
+              2.2054938984806323,
+              2.204003541781388,
+              2.2025124051061153,
+              2.2010204898933043,
+              2.199527797600887
+            ],
+            "central_group_index": 4.514377618370876,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 146.6522558094267,
+            "phase_rad_fixed_gauge_wrapped": [
+              2.3589002778333814,
+              2.243742670111825,
+              2.128702860632469,
+              2.0137806782984278,
+              1.8989759532202977
+            ],
+            "unwrapped_center_phase_rad": 90.09329716114668,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9721026115958092,
+            "max_edge_E2_fraction": 9.026420676764811e-07,
+            "min_adjacent_squared_Ey_overlap": 0.9999988438663749
+          },
+          {
+            "mesh": 48,
+            "window_um": 2.5,
+            "signed_R_um": null,
+            "n_eff": [
+              2.107451147338373,
+              2.105884259857502,
+              2.1043166415701213,
+              2.1027482951174847,
+              2.1011792231701896
+            ],
+            "central_group_index": 4.534689315083368,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 147.31209342028185,
+            "phase_rad_fixed_gauge_wrapped": [
+              1.6249195188617915,
+              1.5092406306171608,
+              1.3936821543695612,
+              1.278243961419069,
+              1.1629259245543762
+            ],
+            "unwrapped_center_phase_rad": 83.07509114770419,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9649923586883515,
+            "max_edge_E2_fraction": 6.311915829626785e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999985868927318
+          },
+          {
+            "mesh": 48,
+            "window_um": 2.5,
+            "signed_R_um": 3.1,
+            "n_eff": [
+              2.104030162557455,
+              2.1024716534992027,
+              2.1009124844329707,
+              2.099352658493117,
+              2.097792178850889
+            ],
+            "central_group_index": 4.518133614149387,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 146.77427157777709,
+            "phase_rad_fixed_gauge_wrapped": [
+              -1.6519026902763334,
+              -1.7671632969202908,
+              -1.8823012362715053,
+              -1.997316621937731,
+              -2.112209565779498
+            ],
+            "unwrapped_center_phase_rad": 86.0822930642427,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9643182656248408,
+            "max_edge_E2_fraction": 2.5305533313282348e-06,
+            "min_adjacent_squared_Ey_overlap": 0.9999985193943152
+          },
+          {
+            "mesh": 48,
+            "window_um": 2.5,
+            "signed_R_um": -3.1,
+            "n_eff": [
+              2.113230704098443,
+              2.1116663218173444,
+              2.110101270329408,
+              2.1085355527463037,
+              2.106969172216185
+            ],
+            "central_group_index": 4.536447300385953,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 147.36920262383072,
+            "phase_rad_fixed_gauge_wrapped": [
+              -1.2882105890042972,
+              -1.4039380024234764,
+              -1.5195425093749326,
+              -1.6350242248241817,
+              -1.75038326200195
+            ],
+            "unwrapped_center_phase_rad": 86.44505179113928,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.963444398105115,
+            "max_edge_E2_fraction": 2.3983468858532753e-06,
+            "min_adjacent_squared_Ey_overlap": 0.9999985234681611
+          },
+          {
+            "mesh": 64,
+            "window_um": 2.5,
+            "signed_R_um": null,
+            "n_eff": [
+              2.061116200746986,
+              2.0595108839202525,
+              2.0579049180643323,
+              2.0562983069061547,
+              2.0546910542114905
+            ],
+            "central_group_index": 4.547652103990147,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 147.73319736759558,
+            "phase_rad_fixed_gauge_wrapped": [
+              -0.20667419908141546,
+              -0.32268876028704657,
+              -0.4385792479299472,
+              -0.5543457549592535,
+              -0.6699883725531312
+            ],
+            "unwrapped_center_phase_rad": 81.24282974540468,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9599055593584196,
+            "max_edge_E2_fraction": 9.495336220508005e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999984106088626
+          },
+          {
+            "mesh": 64,
+            "window_um": 2.5,
+            "signed_R_um": 3.1,
+            "n_eff": [
+              2.059154814846966,
+              2.057559217269909,
+              2.0559630577524146,
+              2.054366340822348,
+              2.052769071069014
+            ],
+            "central_group_index": 4.5304423046122295,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 147.17412674609312,
+            "phase_rad_fixed_gauge_wrapped": [
+              2.8573860009885874,
+              2.7418054413192334,
+              2.626351833336632,
+              2.5110251101239993,
+              2.3958252073593553
+            ],
+            "unwrapped_center_phase_rad": 84.30776082667126,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9590224389394246,
+            "max_edge_E2_fraction": 3.91412741298654e-06,
+            "min_adjacent_squared_Ey_overlap": 0.9999983117797744
+          },
+          {
+            "mesh": 64,
+            "window_um": 2.5,
+            "signed_R_um": -3.1,
+            "n_eff": [
+              2.0657686747007773,
+              2.0641685656532505,
+              2.062567887321289,
+              2.060966644195086,
+              2.059364840824898
+            ],
+            "central_group_index": 4.544057017398906,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 147.6164088303916,
+            "phase_rad_fixed_gauge_wrapped": [
+              3.1188280668751855,
+              3.0029005053178577,
+              2.887100053262263,
+              2.7714266420000837,
+              2.6558802053681956
+            ],
+            "unwrapped_center_phase_rad": 84.56850904659689,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9583282174273163,
+            "max_edge_E2_fraction": 3.7631956354082874e-06,
+            "min_adjacent_squared_Ey_overlap": 0.999998315925618
+          },
+          {
+            "mesh": 64,
+            "window_um": 3.0,
+            "signed_R_um": null,
+            "n_eff": [
+              2.0610360488198474,
+              2.059430673954716,
+              2.057824650233798,
+              2.056217981384424,
+              2.054610671172706
+            ],
+            "central_group_index": 4.547661392209921,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 147.73349910096778,
+            "phase_rad_fixed_gauge_wrapped": [
+              -0.20984255853853603,
+              -0.32585736706496565,
+              -0.44174809486397815,
+              -0.5575148348827202,
+              -0.673157678299798
+            ],
+            "unwrapped_center_phase_rad": 81.23966089847065,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.959894740208411,
+            "max_edge_E2_fraction": 6.585760097789381e-09,
+            "min_adjacent_squared_Ey_overlap": 0.9999984102197946
+          },
+          {
+            "mesh": 64,
+            "window_um": 3.0,
+            "signed_R_um": 3.1,
+            "n_eff": [
+              2.0590761195012255,
+              2.0574805243274987,
+              2.055884369802534,
+              2.0542876604375837,
+              2.0526904007932854
+            ],
+            "central_group_index": 4.530353884486673,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 147.1712543654533,
+            "phase_rad_fixed_gauge_wrapped": [
+              2.85427521935414,
+              2.7386967628772436,
+              2.623245357590822,
+              2.507920935730159,
+              2.392723431652318
+            ],
+            "unwrapped_center_phase_rad": 84.30465435092545,
+            "selected_mode_indices": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min_TE": 0.9590106933735694,
+            "max_edge_E2_fraction": 2.1313885327505766e-06,
+            "min_adjacent_squared_Ey_overlap": 0.9999982919600642
+          },
+          {
+            "mesh": 64,
+            "window_um": 3.0,
+            "signed_R_um": -3.1,
+            "n_eff": [
+              2.065689542112831,
+              2.0640894315736342,
+              2.062488754425744,
+              2.0608875151623587,
+              2.0592857183259046
+            ],
+            "central_group_index": 4.543973973164286,
+            "curved_centerline_length_um": 9.738937226128359,
+            "group_delay_fs": 147.61371108878282,
+            "phase_rad_fixed_gauge_wrapped": [
+              3.1157000013084866,
+              2.999774400234035,
+              2.8839760117657005,
+              2.768304767114277,
+              2.652760599608787
+            ],
+            "unwrapped_center_phase_rad": 84.56538500510032,
+            "selected_mode_indices": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min_TE": 0.9583165306142645,
+            "max_edge_E2_fraction": 2.075842472553511e-06,
+            "min_adjacent_squared_Ey_overlap": 0.9999982966291954
+          }
+        ]
+      },
+      "tidy3d": {
+        "model": {
+          "width_um": 0.43,
+          "height_um": 0.22,
+          "radius_um": 5.0,
+          "top_index": 1.44,
+          "substrate_index": 1.44,
+          "silicon_index": 3.48
+        },
+        "samples": [
+          {
+            "mesh": 20,
+            "window_um": 2.5,
+            "signed_R_um": 5.0,
+            "n_eff": [
+              2.5717662312442933,
+              2.570742822774348,
+              2.5697189576933344,
+              2.5686946363133303,
+              2.567669858948607
+            ],
+            "central_group_index": 4.157063464981945,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 217.81401922549048,
+            "phase_rad_fixed_gauge_wrapped": [
+              -2.5359654563981304,
+              -2.707027310868582,
+              -2.877897515014595,
+              -3.0485764196744323,
+              3.0641209325369028
+            ],
+            "unwrapped_center_phase_rad": 166.76810577883424,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9910561034664953,
+            "max_edge_E2_fraction": 1.6860402063164917e-08,
+            "min_adjacent_squared_Ey_overlap": 0.999999557705078
+          },
+          {
+            "mesh": 20,
+            "window_um": 2.5,
+            "signed_R_um": -5.0,
+            "n_eff": [
+              2.586634550414663,
+              2.585607220656681,
+              2.584579429668377,
+              2.5835511777607536,
+              2.582522465247014
+            ],
+            "central_group_index": 4.178012674012043,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 218.91167661197937,
+            "phase_rad_fixed_gauge_wrapped": [
+              -1.5880040331379202,
+              -1.7599277191383318,
+              -1.9316589369039572,
+              -2.1031980389235936,
+              -2.2745453766375046
+            ],
+            "unwrapped_center_phase_rad": 167.71434435694488,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9905507765931086,
+            "max_edge_E2_fraction": 1.627485272512298e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999995588964845
+          },
+          {
+            "mesh": 20,
+            "window_um": 2.5,
+            "signed_R_um": null,
+            "n_eff": [
+              2.578173257530003,
+              2.5771495971021565,
+              2.5761254648129666,
+              2.5751008609765913,
+              2.574075785909217
+            ],
+            "central_group_index": 4.163895962126011,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 218.17201560366274,
+            "phase_rad_fixed_gauge_wrapped": [
+              1.0141208330271432,
+              0.8427792103941066,
+              0.6716286280173528,
+              0.5006687363711045,
+              0.32989918695933157
+            ],
+            "unwrapped_center_phase_rad": 164.0344466146866,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.991068232712967,
+            "max_edge_E2_fraction": 1.3653226448977883e-09,
+            "min_adjacent_squared_Ey_overlap": 0.9999995639693827
+          },
+          {
+            "mesh": 24,
+            "window_um": 2.5,
+            "signed_R_um": null,
+            "n_eff": [
+              2.5409803985862935,
+              2.5399261845781806,
+              2.538871507555311,
+              2.5378163679435346,
+              2.536760766171339
+            ],
+            "central_group_index": 4.173979399405994,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 218.70034864934806,
+            "phase_rad_fixed_gauge_wrapped": [
+              -1.3571892723987482,
+              -1.5289467810209978,
+              -1.7005121494546167,
+              -1.8718857222455292,
+              -2.0430678428841054
+            ],
+            "unwrapped_center_phase_rad": 161.66230583721463,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9893997141422304,
+            "max_edge_E2_fraction": 1.1056320822474125e-09,
+            "min_adjacent_squared_Ey_overlap": 0.9999995126131569
+          },
+          {
+            "mesh": 24,
+            "window_um": 2.5,
+            "signed_R_um": 5.0,
+            "n_eff": [
+              2.535336916829507,
+              2.5342833448439848,
+              2.533229325288219,
+              2.5321748585924433,
+              2.5311199451897353
+            ],
+            "central_group_index": 4.167306170232861,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 218.35069729577674,
+            "phase_rad_fixed_gauge_wrapped": [
+              1.424591156486607,
+              1.2531068417407674,
+              1.0818152981026763,
+              0.9107161800849405,
+              0.7398091432714659
+            ],
+            "unwrapped_center_phase_rad": 164.44463328477192,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9893561807528181,
+            "max_edge_E2_fraction": 1.68608568204964e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999995059968619
+          },
+          {
+            "mesh": 24,
+            "window_um": 2.5,
+            "signed_R_um": -5.0,
+            "n_eff": [
+              2.54858687227223,
+              2.5475295207882445,
+              2.546471717238679,
+              2.5454134620520192,
+              2.5443547556595894
+            ],
+            "central_group_index": 4.186417237813226,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.352043192089,
+            "phase_rad_fixed_gauge_wrapped": [
+              2.2693703460972836,
+              2.097099846240874,
+              1.9250228456846592,
+              1.7531389974215663,
+              1.5814479555192598
+            ],
+            "unwrapped_center_phase_rad": 165.2878408323539,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9888637082854461,
+            "max_edge_E2_fraction": 1.6199970482039862e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999995072362011
+          },
+          {
+            "mesh": 32,
+            "window_um": 2.5,
+            "signed_R_um": null,
+            "n_eff": [
+              2.4865270062032825,
+              2.485430330618946,
+              2.4843332146773065,
+              2.4832356590130367,
+              2.4821376642645467
+            ],
+            "central_group_index": 4.185203709257059,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.288458997503,
+            "phase_rad_fixed_gauge_wrapped": [
+              1.454203779499097,
+              1.2819821021612663,
+              1.1099546066498087,
+              0.9381209577579179,
+              0.7664808213803848
+            ],
+            "unwrapped_center_phase_rad": 158.18958728613947,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.986520776396685,
+            "max_edge_E2_fraction": 3.874211611509524e-09,
+            "min_adjacent_squared_Ey_overlap": 0.999999433313585
+          },
+          {
+            "mesh": 32,
+            "window_um": 2.5,
+            "signed_R_um": 5.0,
+            "n_eff": [
+              2.4827878330081705,
+              2.4816920096213475,
+              2.480595761405942,
+              2.479499089011527,
+              2.4784019930916665
+            ],
+            "central_group_index": 4.18010923401671,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.02152823320446,
+            "phase_rad_fixed_gauge_wrapped": [
+              -1.9257878419389762,
+              -2.0978013156027293,
+              -2.269619887300812,
+              -2.441243892684745,
+              -2.612673666287285
+            ],
+            "unwrapped_center_phase_rad": 161.09319809936844,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9863975879660644,
+            "max_edge_E2_fraction": 4.235651852029754e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999994258111115
+          },
+          {
+            "mesh": 32,
+            "window_um": 2.5,
+            "signed_R_um": -5.0,
+            "n_eff": [
+              2.4921495652852914,
+              2.4910508945263845,
+              2.489951795727455,
+              2.4888522695371105,
+              2.4877523166079554
+            ],
+            "central_group_index": 4.19388616241483,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.7433859032291,
+            "phase_rad_fixed_gauge_wrapped": [
+              -1.3289106191735052,
+              -1.5014908466031252,
+              -1.6738756452598331,
+              -1.8460653518756864,
+              -2.018060302060653
+            ],
+            "unwrapped_center_phase_rad": 161.68894234140942,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9859839219018177,
+            "max_edge_E2_fraction": 4.13498648954093e-08,
+            "min_adjacent_squared_Ey_overlap": 0.999999426865093
+          },
+          {
+            "mesh": 48,
+            "window_um": 2.5,
+            "signed_R_um": null,
+            "n_eff": [
+              2.4280807131911324,
+              2.4269409096919325,
+              2.4258007055473105,
+              2.4246601016932967,
+              2.423519099071158
+            ],
+            "central_group_index": 4.1934269044900825,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.71932256734476,
+            "phase_rad_fixed_gauge_wrapped": [
+              -2.272164377736515,
+              -2.444728331656818,
+              -2.6170951334547956,
+              -2.78926510490595,
+              -2.961238566623563
+            ],
+            "unwrapped_center_phase_rad": 154.46253754603487,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9826487472248565,
+            "max_edge_E2_fraction": 5.663910546655031e-09,
+            "min_adjacent_squared_Ey_overlap": 0.9999993379605945
+          },
+          {
+            "mesh": 48,
+            "window_um": 2.5,
+            "signed_R_um": 5.0,
+            "n_eff": [
+              2.425945934614757,
+              2.4248073254284552,
+              2.423668332111475,
+              2.4225289556295113,
+              2.4213891969538475
+            ],
+            "central_group_index": 4.189404926293006,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.50858649277626,
+            "phase_rad_fixed_gauge_wrapped": [
+              0.733320911300667,
+              0.5609209220820343,
+              0.38871892499247546,
+              0.21671459851938932,
+              0.04490762233413746
+            ],
+            "unwrapped_center_phase_rad": 157.46835160448214,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9824282762388377,
+            "max_edge_E2_fraction": 6.716250169594943e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999993288258315
+          },
+          {
+            "mesh": 48,
+            "window_um": 2.5,
+            "signed_R_um": -5.0,
+            "n_eff": [
+              2.4321004318768726,
+              2.430959778377281,
+              2.429818738474392,
+              2.4286773131330532,
+              2.4275355033236794
+            ],
+            "central_group_index": 4.198729302750862,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.99714769232625,
+            "phase_rad_fixed_gauge_wrapped": [
+              1.1257140202455398,
+              0.9529304553371968,
+              0.7803452327856074,
+              0.6079580303467945,
+              0.43576852696131235
+            ],
+            "unwrapped_center_phase_rad": 157.85997791227527,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9821082284649357,
+            "max_edge_E2_fraction": 6.594434820089402e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999993297051728
+          },
+          {
+            "mesh": 64,
+            "window_um": 2.5,
+            "signed_R_um": null,
+            "n_eff": [
+              2.400120530266361,
+              2.398960977424357,
+              2.3978010496724873,
+              2.3966407481240926,
+              2.395480073898609
+            ],
+            "central_group_index": 4.195978757377592,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.85302977162075,
+            "phase_rad_fixed_gauge_wrapped": [
+              2.2283597895878358,
+              2.0556883334940834,
+              1.8832158069432352,
+              1.710941896004806,
+              1.5388662879448929
+            ],
+            "unwrapped_center_phase_rad": 152.6796631792533,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9804024229816448,
+            "max_edge_E2_fraction": 7.082912886938468e-09,
+            "min_adjacent_squared_Ey_overlap": 0.999999288719989
+          },
+          {
+            "mesh": 64,
+            "window_um": 2.5,
+            "signed_R_um": 5.0,
+            "n_eff": [
+              2.39878363051726,
+              2.3976254175498193,
+              2.3964668469311254,
+              2.3953079198139067,
+              2.394148637357365
+            ],
+            "central_group_index": 4.192527592263397,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.67220209100776,
+            "phase_rad_fixed_gauge_wrapped": [
+              -0.9984697609499155,
+              -1.171000818582853,
+              -1.343332028892319,
+              -1.5154637050776492,
+              -1.6873961591193725
+            ],
+            "unwrapped_center_phase_rad": 155.73630065059734,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9801241899079164,
+            "max_edge_E2_fraction": 8.071712581014803e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999992783974339
+          },
+          {
+            "mesh": 64,
+            "window_um": 2.5,
+            "signed_R_um": -5.0,
+            "n_eff": [
+              2.403370697238071,
+              2.402210905455622,
+              2.4010507542903876,
+              2.3998902448944235,
+              2.398729378426234
+            ],
+            "central_group_index": 4.199562689219401,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 220.04081391436247,
+            "phase_rad_fixed_gauge_wrapped": [
+              -0.7060115316488113,
+              -0.8788319895560609,
+              -1.0514523369751592,
+              -1.2238728876573353,
+              -1.3960939541350674
+            ],
+            "unwrapped_center_phase_rad": 156.0281803425145,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9798650411676676,
+            "max_edge_E2_fraction": 7.964463848173335e-08,
+            "min_adjacent_squared_Ey_overlap": 0.9999992791349395
+          },
+          {
+            "mesh": 64,
+            "window_um": 3.0,
+            "signed_R_um": null,
+            "n_eff": [
+              2.4001062397825144,
+              2.3989466657812724,
+              2.3977867168750318,
+              2.396626394177309,
+              2.3954656988077114
+            ],
+            "central_group_index": 4.195997209946681,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.8539966147474,
+            "phase_rad_fixed_gauge_wrapped": [
+              2.2274486692889695,
+              2.0547764532127757,
+              1.8823031679700304,
+              1.7100284996388893,
+              1.537952135493947
+            ],
+            "unwrapped_center_phase_rad": 152.6787505402801,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9804000687528622,
+            "max_edge_E2_fraction": 2.505672413078215e-10,
+            "min_adjacent_squared_Ey_overlap": 0.9999992886700978
+          },
+          {
+            "mesh": 64,
+            "window_um": 3.0,
+            "signed_R_um": 5.0,
+            "n_eff": [
+              2.3987694277455187,
+              2.397611194140143,
+              2.3964526028799993,
+              2.395293655117595,
+              2.3941343520119127
+            ],
+            "central_group_index": 4.192545345354739,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 219.67313228421062,
+            "phase_rad_fixed_gauge_wrapped": [
+              -0.9993752889762949,
+              -1.1719070769865985,
+              -1.3442390169548153,
+              -1.5163714220956868,
+              -1.6883046044050891
+            ],
+            "unwrapped_center_phase_rad": 155.73539366253485,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9801218060936348,
+            "max_edge_E2_fraction": 9.164756624299377e-09,
+            "min_adjacent_squared_Ey_overlap": 0.9999992783472659
+          },
+          {
+            "mesh": 64,
+            "window_um": 3.0,
+            "signed_R_um": -5.0,
+            "n_eff": [
+              2.403356339144088,
+              2.4021965262790963,
+              2.40103635402672,
+              2.399875823538801,
+              2.3987149359736235
+            ],
+            "central_group_index": 4.1995809777556445,
+            "curved_centerline_length_um": 15.707963267948966,
+            "group_delay_fs": 220.0417721628036,
+            "phase_rad_fixed_gauge_wrapped": [
+              -0.7069269625762605,
+              -0.8797481727963533,
+              -1.0523692718504654,
+              -1.2247905735046618,
+              -1.3970123903067693
+            ],
+            "unwrapped_center_phase_rad": 156.0272634076392,
+            "selected_mode_indices": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_TE": 0.9798626967858465,
+            "max_edge_E2_fraction": 9.012167573793507e-09,
+            "min_adjacent_squared_Ey_overlap": 0.9999992790840935
+          }
+        ]
+      }
+    }
+  }
+}
