@@ -81,12 +81,15 @@ def file_sha(path):
     with Path(path).open('rb') as fh:return hashlib.file_digest(fh,'sha256').hexdigest()
 
 
-def acquire(vendor,r,role,launch,workdir):
+def acquire(vendor,r,role,launch,workdir,duration_scale=1):
+    if duration_scale not in (1,2):
+        raise ValueError("Supported acquisition durations are the registered nominal and doubled windows.")
     started=time.monotonic()
     directory=Path(workdir); directory.mkdir(exist_ok=True,parents=True)
     stem=f'{vendor}-r{r}-{role}-{launch}'
     dest=directory/(stem+'.json'); arrays_file=directory/(stem+'.npz')
     config=configuration(vendor,r,role,launch)
+    config["duration_um_c"]*=duration_scale
     config=json.loads(json.dumps(config))
     sources={name:file_sha(Path(__file__).resolve().parents[1]/name) for name in SOURCE_FILES}
     versions={name:importlib.metadata.version(name) for name in ('fdtdx','jax','jaxlib','jax-cuda12-plugin')}
@@ -232,6 +235,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--vendor',choices=CASES,required=True);p.add_argument('--resolution',choices=(20,24),type=int,required=True)
     p.add_argument('--role',choices=ROLES,required=True);p.add_argument('--launch',choices=('bus','leg'),required=True)
+    p.add_argument('--duration-scale',type=int,choices=(1,2),default=1)
     p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    result=acquire(a.vendor,a.resolution,a.role,a.launch,a.output)
+    result=acquire(a.vendor,a.resolution,a.role,a.launch,a.output,a.duration_scale)
     print(json.dumps(dict(device=result['device'],performance=result['performance'],wall_s=result['wall_s'])))
