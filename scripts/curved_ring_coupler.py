@@ -84,14 +84,21 @@ def file_sha(path):
 def acquire(vendor,r,role,launch,workdir,duration_scale=1):
     if duration_scale not in (1,2):
         raise ValueError("Supported acquisition durations are the registered nominal and doubled windows.")
-    started=time.monotonic()
-    directory=Path(workdir); directory.mkdir(exist_ok=True,parents=True)
-    stem=f'{vendor}-r{r}-{role}-{launch}'
-    dest=directory/(stem+'.json'); arrays_file=directory/(stem+'.npz')
     config=configuration(vendor,r,role,launch)
     config["duration_um_c"]*=duration_scale
+    return acquire_config(config, f'{vendor}-r{r}-{role}-{launch}', workdir, half_ring_inverse)
+
+
+def acquire_config(config, stem, workdir, material_builder, extra_sources=()):
+    """Measure complex modal waves on axis-normal registered planes in one CUDA volume."""
+    started=time.monotonic()
+    directory=Path(workdir); directory.mkdir(exist_ok=True,parents=True)
+    dest=directory/(stem+'.json'); arrays_file=directory/(stem+'.npz')
     config=json.loads(json.dumps(config))
-    sources={name:file_sha(Path(__file__).resolve().parents[1]/name) for name in SOURCE_FILES}
+    role,launch=config['role'],config['launch']
+    r=config['geometry']['resolution']
+    basis_um=np.asarray(config['basis_um'],dtype=float)
+    sources={name:file_sha(Path(__file__).resolve().parents[1]/name) for name in (*SOURCE_FILES,*extra_sources)}
     versions={name:importlib.metadata.version(name) for name in ('fdtdx','jax','jaxlib','jax-cuda12-plugin')}
     jax,jnp,fdtdx,target=_ports_runtime('gpu')
     if target.platform!='gpu' or 'NVIDIA' not in target.device_kind:
@@ -126,7 +133,7 @@ def acquire(vendor,r,role,launch,workdir,duration_scale=1):
     constraints=list(constraints)+[source.set_grid_coordinates(axes=(0,1,2),sides=('-','-','-'),coordinates=tuple(pos))]
     objects,arrays,params,sim,_=fdtdx.place_objects(object_list=[volume,*bounds.values(),source],
         config=sim,constraints=constraints,key=key)
-    inverse=half_ring_inverse(g,role)
+    inverse=material_builder(g,role)
     material_hash=fingerprint(inverse)
     is_device=role in ('coupler','bend')
     diagonal=jax.device_put(inverse[[0,4,8]],target)
@@ -144,7 +151,7 @@ def acquire(vendor,r,role,launch,workdir,duration_scale=1):
     objects=objects.aset('object_list',[native if item.name=='launch' else item for item in objects.object_list])
     source_sha=fingerprint(np.stack([e,h]))
     native_ep_sha=fingerprint(np.asarray(native._inv_permittivity))
-    if not 1.44<float(np.real(n))<3.48:raise ValueError('Unguided launch mode.')
+    if not max(g['top_index'],g['substrate_index'])<float(np.real(n))<g['silicon_index']:raise ValueError('Unguided launch mode.')
     weights=[]; bases={}; mode_neff=[];edges=[]; signatures=[]
     for m in monitors:
         cut=slab(m['start'],m['size'])
@@ -152,8 +159,8 @@ def acquire(vendor,r,role,launch,workdir,duration_scale=1):
         local=frame(np.asarray(diagonal[(slice(None),*cut)]),m['axis'])
         signature=fingerprint(local);signatures.append(signature)
         if signature not in bases:
-            bases[signature]=port_basis(jax.device_put(local,target),1/BASIS,LIGHT*1e6/BASIS,dx,
-                                        sim.time_step_duration,1.44,3.48)
+            bases[signature]=port_basis(jax.device_put(local,target),1/basis_um,LIGHT*1e6/basis_um,dx,
+                                        sim.time_step_duration,max(g["top_index"],g["substrate_index"]),g["silicon_index"])
         basis,details=bases[signature]; me,mh=basis['mode_e'],basis['mode_h']
         power=.5*np.real((me[:,1]*mh[:,2].conj()-me[:,2]*mh[:,1].conj()).sum(axis=(1,2)))*dx**2
         terms=np.stack([mh[:,2],-mh[:,1],-me[:,2],me[:,1]],axis=1)
@@ -201,12 +208,15 @@ def acquire(vendor,r,role,launch,workdir,duration_scale=1):
     steps=int(state[0]); perf=timer.report(shape=shape,steps=steps,dt_seconds=sim.time_step_duration,spacing_um=dx,pml_cells=pml)
     traced=np.concatenate(traces)
     data=dict(time_um_c=dt*stride*np.arange(1,len(traced)+1),projections=traced,
-              neff=np.asarray(mode_neff),basis_wavelengths_um=BASIS)
+              neff=np.asarray(mode_neff),basis_wavelengths_um=basis_um)
     with tempfile_file(arrays_file,'wb') as out:np.savez_compressed(out,**data)
     report=dict(config=config,sources=sources,versions=versions,device=str(target),device_name=target.device_kind,
                 source_profile_hash=source_sha,source_material_hash=native_ep_sha,source_neff=float(np.real(n)),
                 plane_material_hash=signatures,mode_edge_fraction=edges,material_sha256=material_hash,
                 performance=perf,wall_s=time.monotonic()-started,arrays_sha256=file_sha(arrays_file))
+    if config.get('study')=='straight-registration':
+        report['quasi_te_fraction']=[bases[h][1]['ey_transverse_fraction'] for h in signatures]
+        report['precision']='float32 FDTD; complex128 host Fourier projection'
     with tempfile_file(dest,'w') as out:json.dump(report,out,indent=2,allow_nan=False)
     return report
 

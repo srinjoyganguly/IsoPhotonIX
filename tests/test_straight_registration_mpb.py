@@ -2,6 +2,7 @@ import json
 import math
 import unittest
 
+from scripts.check_straight_modal_limit import modal_limit
 from scripts.check_straight_registration_mpb import BASE, FIXED, MATERIALS, PORT_WAVE, semicircle_phase, settings, slab_index, summarize
 
 
@@ -38,3 +39,14 @@ class StraightModeReferenceTests(unittest.TestCase):
             self.assertFalse(info['high_mesh_and_box_gate_pass'])
         self.assertFalse(data['slab_fine_gate'])
         self.assertAlmostEqual(semicircle_phase(.1*1.55/(2*math.pi**2*5),1.55,5),.1)
+
+
+    def test_first_order_limit_has_known_solution_and_rejects_mixed_wavelength(self):
+        rows=[dict(mesh=m,neff=2.2+5/m,vendor='test',wavelength_um=1.55,treatment=FIXED,slab=False,
+                   span_um=2.5,mode_qualified=True) for m in (128,160,192)]
+        self.assertAlmostEqual(modal_limit(rows)['intercept_160_192'],2.2)
+        rows[1]['mode_qualified']=False
+        self.assertFalse(modal_limit(rows)['internal_limit_gate'])
+        rows[2]['wavelength_um']=1.5
+        with self.assertRaises(ValueError):
+            modal_limit(rows)

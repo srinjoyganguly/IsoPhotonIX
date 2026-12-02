@@ -51,7 +51,10 @@ async function check() {
     }
     assert.deepEqual(await exported('Export CSV'), await fs.readFile(cliCsv));
     assert.deepEqual(await exported('Save input JSON'), input);
-    if (evidence) await dialog.screenshot({path:evidence});
+    if (evidence) {
+      await dialog.evaluate(el => { el.scrollTop = 0; });
+      await dialog.screenshot({path:evidence});
+    }
     for (const width of [1280,390]) {
       await page.setViewportSize({width,height:850});
       const fits = await dialog.evaluate(el=> el.getBoundingClientRect().right<=innerWidth && el.clientWidth+1>=el.scrollWidth);

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "primary_report_sha256": "5246f76f5b21c161903c01d79ce0d9d8d417ab8bfa3ca161ef259cdafe34ff9d",
+  "quadrature_probes": 72,
+  "maximum_independent_index_difference": 4.440892098500626e-16,
+  "compatibility": {
+    "raw_stem": "lumerical-r20-bus-reference-bus",
+    "old_stage": "1cc5b00d401043029e9dcb00dda87a29",
+    "live_stage": "cffb2c8cb0df4cccb7f10498d7b5fcea",
+    "original_arrays_sha256": "2c56a99912461cc552596038f4bba7ac25b25fb040aa965f737cb69754f5fb55",
+    "live_arrays_sha256": "2c56a99912461cc552596038f4bba7ac25b25fb040aa965f737cb69754f5fb55",
+    "original_receipt_sha256": "74857eb3c605f38ee6fe94a576976f3ff8158d3f7ff9f7c2959692b0d3e2db99",
+    "live_receipt_sha256": "cd1dda671298e0c4b140395d575400f5b7f96aad995d266c3ba90080aa76add0",
+    "array_comparisons": {
+      "time_um_c": {
+        "shape": [
+          928
+        ],
+        "bit_identical": true,
+        "maximum_absolute_difference": 0.0
+      },
+      "projections": {
+        "shape": [
+          928,
+          2,
+          5,
+          2
+        ],
+        "bit_identical": true,
+        "maximum_absolute_difference": 0.0
+      },
+      "neff": {
+        "shape": [
+          2,
+          5
+        ],
+        "bit_identical": true,
+        "maximum_absolute_difference": 0.0
+      },
+      "basis_wavelengths_um": {
+        "shape": [
+          5
+        ],
+        "bit_identical": true,
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "identical_source_profile": true,
+    "identical_material": true,
+    "performance": {
+      "schema": 1,
+      "acquisition_id": "cffb2c8cb0df4cccb7f10498d7b5fcea",
+      "platform": "gpu",
+      "device": "cuda:0",
+      "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        250,
+        170,
+        70
+      ],
+      "cells": 2975000,
+      "spacing_um": 0.05,
+      "pml_cells": 15,
+      "steps": 5568,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_time_fs": 530.790443677432,
+      "compile_seconds": 1.1306293689995073,
+      "synchronized_step_seconds": 31.66698974100109,
+      "step_batches": 58,
+      "cuda_event_elapsed_seconds": 30.680585174560548,
+      "cuda_event_note": null,
+      "kernel_active_seconds": null,
+      "kernel_count": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "stage_through_steps_seconds": 40.006813122000494,
+      "million_cell_steps_per_second": 523.0936105856816
+    },
+    "worker_wall_seconds": 43.65901601400037,
+    "deduplication": "An exact duplicate native payload can be recovered directly from the original dataset using its SHA-256. Distinct acquisitions retain distinct timing and source receipts."
+  }
+}

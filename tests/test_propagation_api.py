@@ -32,4 +32,3 @@ class PropagationApiTests(unittest.TestCase):
         self.assertEqual(self.client.post(self.url,content=b'x'*(MAX_PROJECT_BYTES+1),headers=headers).status_code,413)
         self.assertEqual(self.client.post(self.url,content=b'{"comparisons":[],"comparisons":[]} ',headers=headers).status_code,422)
         self.assertEqual(self.client.post(self.url,content=b'text').status_code,415)
-
