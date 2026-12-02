@@ -50,3 +50,16 @@ Send JSON with `Content-Type: application/json`. The path study ID selects one s
 Use `GET /api/projects/{project_id}/jobs` for this project’s runs, sorted newest first. Supply `limit` (1–100) and `offset` to page through summaries. Fetch the existing individual job URL to inspect its full configuration, fields and result passport.
 
 CLI project runs and API job submissions write the exact normalized project to `project.json` in the run directory alongside `config.json`. The CLI writes `project-origin.json`. API jobs record project ID, selected study ID and project SHA-256 in the job record and passport. The result ZIP includes the saved project. Reproduction exports include the portable `project.json`, standalone `study.py`, notebook and frozen physical configuration. The project digest identifies the submitted document, including its name and companion studies. Scientific accuracy requires separate numerical checks.
+
+## Compare propagation
+
+In a project, open **Studies & results → Compare propagation**. Enter two measured positive real phase indices for the same guide, fundamental mode and vacuum wavelength. Set the physical path length and your phase tolerance. Select the qualification checkbox only when both measurements passed their original checks. **Open comparison file** imports multiple cases, including other explicitly named mode branches. **Export CSV** preserves each index, its source qualification and its comparison result. **Save input JSON** keeps the exact input for offline replay.
+
+The signed, unwrapped phase difference is `2π L (n_case − n_reference) / λ`. Enter both length L and vacuum wavelength λ in µm. A difference of one full optical cycle is 2π radians. Passing certifies the specified pair at that length and tolerance. Unqualified source data yield an inconclusive row and blank numerical differences. Both records must identify the same physical guide, guided mode and wavelength. Use a separate pair for each quantity that changes.
+
+```bash
+isophotonix compare-propagation comparison.json
+isophotonix compare-propagation comparison.json --format csv --output results.csv
+```
+
+From Python or a notebook, `from isophotonix.propagation import read_propagation, compare_propagation` exposes the same calculation. `read_propagation("comparison.json")` evaluates a file. `compare_propagation(document)` accepts its decoded object. The local Studio posts the same JSON to `/api/analysis/propagation`. Inputs use schema `isophotonix-propagation-comparison`, integer version 1 and a `comparisons` list. Each row carries `id`, `propagation_length_um`, `phase_tolerance_rad`, `case` and `reference`. Each measurement carries its `name`, `guide_id`, `mode_id`, `wavelength_um`, `n_eff` and boolean `qualified`. An unqualified measurement may have a null index and an explanatory `reason`.

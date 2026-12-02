@@ -3,10 +3,12 @@ import json
 import zipfile
 from pathlib import Path
 from contextlib import asynccontextmanager
+from typing import Literal
 from urllib.parse import urlsplit
 
 import numpy as np
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse, Response
 from .storage import artifact, usage
 from .archive_io import copy_artifact, open_artifact
@@ -24,6 +26,7 @@ from .runtime import ROOT
 from .study3d import Waveguide3DConfig, example3d, parse_study
 from .layout_study import LayoutStudy, example_layout
 from . import project_api
+from .propagation import compare_propagation, propagation_csv
 from .project import ID as ProjectId, snapshot as project_snapshot
 from .taper_ports import TaperPortStudy, example_taper_ports
 from .taper_study import TaperStudy, example_taper
@@ -50,7 +53,7 @@ async def lifespan(app):
         manager.shutdown()
 
 
-app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.1", lifespan=lifespan)
+app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.2", lifespan=lifespan)
 
 app.include_router(project_api.router)
 
@@ -66,9 +69,23 @@ async def local_browser_only(request: Request, call_next):
     return await call_next(request)
 
 
+@app.post("/api/analysis/propagation")
+async def propagation_analysis(request: Request, format: Literal['json', 'csv'] = 'json'):
+    document = await project_api.read_document(request, 'Propagation')
+    try:
+        report = await run_in_threadpool(compare_propagation, document)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    if format == 'csv':
+        content = await run_in_threadpool(propagation_csv, report)
+        return Response(content, media_type='text/csv', headers={
+            'Content-Disposition': 'attachment; filename="propagation-comparison.csv"'})
+    return report
+
+
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "version": "0.14.0-preview.1", "compute": "local"}
+    return {"status": "ok", "version": "0.14.0-preview.2", "compute": "local"}
 
 
 class LibraryPlacement(BaseModel):

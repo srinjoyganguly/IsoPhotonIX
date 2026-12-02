@@ -73,3 +73,18 @@
 .studio .run-log{margin:10px 0;font-size:13px}.run-log summary{cursor:pointer;color:var(--accent);padding:5px 0}.run-log pre{max-height:200px;overflow:auto;background:var(--soft);color:var(--ink);padding:10px;font-size:12px}
 .command-search{display:grid;gap:6px;margin:12px 0;font-size:13px;color:var(--muted)}.command-search input{background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:10px;border-radius:5px}
 .command-dialog ul{list-style:none;padding:0}.command-dialog li button{display:flex;justify-content:space-between;width:100%;text-align:left;color:var(--ink);background:var(--paper);padding:10px 8px;font-size:13px}.command-dialog li button:hover{background:var(--tint)}.command-dialog kbd{color:var(--muted);font-size:11px}
+
+.study-analysis{margin-top:24px;border-top:1px solid var(--line)}
+.study-analysis h3,.propagation-dialog h3{font-size:15px;margin:16px 0 10px}
+.studio .propagation-dialog{width:min(900px,calc(100% - 28px))}
+.phase-form fieldset{padding:12px;border:1px solid var(--line);border-radius:6px}
+.phase-form legend{font-size:13px;font-weight:600;padding:0 4px}
+.phase-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.phase-form .phase-check{display:flex;align-items:center;gap:8px;margin-top:12px}
+.phase-form .phase-check input{width:auto}
+.phase-table{overflow-x:auto;margin:14px 0}
+.phase-table table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.phase-table caption{text-align:left;padding-bottom:8px;font-weight:600}
+.phase-table td,.phase-table th{padding:8px;text-align:left;border-bottom:1px solid var(--line)}
+.phase-table thead{background:var(--soft)}
+.phase-table small{display:block;color:var(--muted);font-weight:400}

@@ -76,6 +76,10 @@ def main(argv=None):
     mesh.add_argument('coarse', type=Path, help='coarse result directory or extracted result export')
     mesh.add_argument('fine', type=Path, help='finer result directory for the same physical study and target')
     mesh.add_argument('--output', type=Path, help='new JSON file for the report (default: standard output)')
+    propagation = commands.add_parser('compare-propagation', help='compare measured straight-guide propagation phase')
+    propagation.add_argument('input', type=Path, help='v1 JSON with paired effective indices, wavelengths and lengths')
+    propagation.add_argument('--output', type=Path, help='new report file (default: standard output)')
+    propagation.add_argument('--format', choices=('json', 'csv'), default='json')
     setup = commands.add_parser('setup', help='install a managed local numerical environment')
     setup.add_argument('profile', choices=['meep', 'fdtdx-cpu', 'fdtdx-cuda12', 'beamz-cpu'])
     setup.add_argument('--conda', help='path to the Conda executable')
@@ -111,6 +115,24 @@ def main(argv=None):
                 print(save_project(doc, args.output))
         except (ValueError, OSError, KeyError, TypeError) as exc:
             parser.exit(1, f'Project error: {exc}\n')
+        return 0
+    if args.command == 'compare-propagation':
+        from tempfile import NamedTemporaryFile
+        from .propagation import propagation_csv, read_propagation
+        try:
+            report = read_propagation(args.input)
+            result = propagation_csv(report) if args.format == 'csv' else json.dumps(report, indent=2, allow_nan=False) + '\n'
+            if args.output is None:
+                sys.stdout.write(result)
+            else:
+                # Publish only complete reports. The link fails if another process already created the target.
+                with NamedTemporaryFile(dir=args.output.parent, prefix='.isophotonix-') as stream:
+                    stream.write(result.encode('utf-8'))
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                    os.link(stream.name, args.output)
+        except (ValueError, OSError) as exc:
+            parser.exit(1, f'Could not compare propagation: {exc}\n')
         return 0
     if not (resources / 'frontend/dist/index.html').is_file():
         parser.exit(1, 'The compiled interface is missing. Reinstall the built IsoPhotonIX wheel.\n')

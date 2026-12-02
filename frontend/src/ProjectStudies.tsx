@@ -1,7 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { request } from './api';
 import { RunPassport } from './RunPassport';
 import { VolumeSlices } from './Study3DPanel';
+import { PropagationComparison } from './PropagationComparison';
 import { CodeExport } from './CodeExport';
 import type { FieldSettings, Project, ProjectStudy } from './projectStore';
 
@@ -57,6 +58,8 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const [id, setId] = useState(project.studies[0]?.id ?? '');
   const study = project.studies.find(s => s.id === id);
   const [editing, setEditing] = useState(!study);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const compareButton = useRef<HTMLButtonElement>(null);
   const [targets, setTargets] = useState<Target[]>([]);
   const [error, setError] = useState('');
   const [targetError, setTargetError] = useState('');
@@ -132,6 +135,8 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   return <section className="study-workspace"><aside className="studio-card"><h2>Studies</h2>
     {project.studies.map(s => <button key={s.id} aria-pressed={id === s.id} className="study-link" onClick={() => select(s.id)}>{s.name}<small>{targetsLabel(s.settings)}</small></button>)}
     <button className="studio-action" disabled={!id || busy || project.studies.length >= 64} onClick={() => select('')}>New field study</button>
+    <div className="study-analysis"><h3>Analysis</h3><button className="studio-action" ref={compareButton} onClick={() => setCompareOpen(true)}>Compare propagation</button></div>
+    {compareOpen && <PropagationComparison onClose={() => { setCompareOpen(false); requestAnimationFrame(() => compareButton.current?.focus()); }}/>}
   </aside><article className="studio-card study-content">
     <h2>{!study ? 'New field study' : study.name}</h2>
     <p className="studio-muted">Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.</p>

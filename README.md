@@ -4,7 +4,9 @@ Design a photonic layout in 3D, run it on a local electromagnetic solver and ins
 
 ## Start a project
 
-The development checkout adds a project workspace in 0.14.0a1. Open **New project** to start with an empty scene, or **Open project** to import a saved design. Place a component, edit its dimensions, inspect it in 3D, then open **Studies & results**. Choose a finite-layout study and a solver/device, check the grid estimate and run. The result belongs to the submitted design snapshot. **Save project file** downloads an editable copy. Recent projects are stored in the current browser profile. [Project format, migration and SDK](docs/PROJECT_FILE.md)
+The local development package includes a project workspace. Open **New project** to start with an empty scene, or **Open project** to import a saved design. Place a component, edit its dimensions, inspect it in 3D, then open **Studies & results**. Choose a finite-layout study and a solver/device, check the grid estimate and run. The result belongs to the submitted design snapshot. **Save project file** downloads an editable copy. Recent projects are stored in the current browser profile. [Project format, migration and SDK](docs/PROJECT_FILE.md)
+
+Use **Studies & results → Compare propagation** to check measured guide indices against a phase tolerance and export the comparison. [Offline CLI and Python interface](docs/PROJECT_FILE.md#compare-propagation)
 
 ![Editable ring and bus in the project workspace](frontend/evidence/studio-design.png)
 
@@ -13,7 +15,7 @@ The development checkout adds a project workspace in 0.14.0a1. Open **New projec
 The tested development platform is Ubuntu 24.04 under WSL2 with Python 3.11. From a checkout with the frontend built, or from a built source distribution, install the application in a Python environment. A wheel includes the compiled interface.
 
 ```bash
-python -m pip install /path/to/isophotonix-0.14.0a1-py3-none-any.whl
+python -m pip install /path/to/isophotonix-0.14.0a2-py3-none-any.whl
 isophotonix doctor
 isophotonix web
 ```
