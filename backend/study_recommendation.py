@@ -22,7 +22,7 @@ ROUTES={
     'fields':('waveguide-3d','layout-3d'),
     'guided-transfer':('waveguide-ports-3d','planar-eme','beamz-planar'),
     'guided-modes':('slab-modes',),
-    'diffraction':('periodic-te','periodic-tm'),
+    'diffraction':('periodic-te','periodic-tm','periodic-fdfd'),
     'free-space':('scalar-angular-spectrum',),
     'capacitance':('electrostatic-capacitance',),
 }
@@ -35,6 +35,7 @@ MODELS={
     'beamz-planar':('beamz','Planar guided-pulse transfer','Launch a scalar Ez pulse between straight terminal guides and compare with a matched straight reference. Material and geometry are invariant along z. The measured forward transfer and input reflection use one launch.'),
     'slab-modes':('modes','Symmetric dielectric slab modes','Find bound TE or TM modes of one centered, lossless slab with homogeneous cladding. The cross section varies along y, with propagation along x and invariance along z. Check the stored cutoff and boundary diagnostics.'),
     'periodic-te':('periodic','Periodic TE diffraction','Illuminate a periodic x–z dielectric cell with TE polarization (Ey). Each bar spans y. The signed orders resolve power in the exterior media. Finite-beam and fiber coupling require different observables.'),
+    'periodic-fdfd':('periodic','Finite-difference TE diffraction','Solve the scalar Ey field on a periodic dielectric grid with outgoing exterior channels. Studio retains signed order amplitudes and powers at the material faces. This CPU study covers lossless rectangular layers and incidence within 45 degrees.'),
     'periodic-tm':('periodic','Periodic TM diffraction','Illuminate a periodic x–z dielectric cell with TM polarization (Hy). Each bar spans y. Magnetic-field amplitudes and normal power use the TM convention.'),
     'scalar-angular-spectrum':('wave','Homogeneous scalar wave propagation','Propagate a scalar beam or pupil field between specified planes in one homogeneous medium. The transverse sampling, pupil extent and free-space distances must pass the wave model.'),
     'electrostatic-capacitance':('electrostatic','Electrostatic capacitance per length','Use electrode potentials and the static dielectric cross section in y–z, invariant along x. Static relative permittivity must be specified independently for every dielectric. The result is capacitance per unit length.'),
@@ -116,6 +117,10 @@ def _facts(config):
         return [f'{len(config.section_object_ids)} sections. Reference planes at {config.left_plane_x_um:g} and {config.right_plane_x_um:g} µm.']
     if kind=='slab-modes':
         return [f'Core {config.core_object_id}. {config.polarization} polarization and {config.mode_count} requested modes.']
+    if kind=='periodic-fdfd':
+        nz,nx=config.layout()['grid_shape']
+        return [f'Period {config.period_um:g} µm. Native z × x grid {nz} × {nx}.',
+                f'{len(config.wavelength_um)} wavelength samples at {config.incidence_deg:g}° incidence.']
     if kind in ('periodic-te','periodic-tm'):
         return [f'Period {config.period_um:g} µm. {2*config.half_orders+1} retained Fourier orders.']
     if kind=='beamz-planar':

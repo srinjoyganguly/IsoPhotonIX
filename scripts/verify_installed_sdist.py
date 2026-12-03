@@ -39,7 +39,8 @@ def run(archive,reference,wheelhouse,checkout):
     report.update(reference_wheel_bytes=reference.stat().st_size,reference_wheel_sha256=digest(reference))
     base_env={**os.environ,'PIP_NO_INDEX':'1','PYTHONDONTWRITEBYTECODE':'1','OMP_NUM_THREADS':'1',
               'OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','JAX_PLATFORMS':'cpu'}
-    for name in ('PYTHONPATH','MEEP_PYTHON','FDTDX_PYTHON','BEAMZ_PYTHON','MPB_PYTHON'):
+    external_workers = [k for k in base_env if k.startswith('ISOPHOTONIX_') and k.endswith('_PYTHON')]
+    for name in ('PYTHONPATH','MEEP_PYTHON','FDTDX_PYTHON','BEAMZ_PYTHON','MPB_PYTHON','PHOTONICS_DATA_DIR',*external_workers):
         base_env.pop(name,None)
     with TemporaryDirectory(prefix='isophotonix-sdist-install-') as temp:
         work=Path(temp);start=allocated(work)
@@ -72,16 +73,23 @@ def run(archive,reference,wheelhouse,checkout):
         invoke([python,'-m','pip','install','--no-index','--find-links',str(wheelhouse),str(rebuilt)],work,base_env)
         assert 'No broken requirements found' in invoke([python,'-m','pip','check'],work,base_env)
         env={**base_env,'ISOPHOTONIX_DATA_DIR':str(work/'fresh-state')}
-        results={}
         for command in ([cli,'project','new','--name','Source archive test','-o',str(work/'project.json')],
                         [cli,'project','validate',str(work/'project.json')],
                         [cli,'resonances','recorded','ansys-r20-dense','-o',str(work/'power.json')],
                         [cli,'resonances','inspect',str(work/'power.json'),'-o',str(work/'measurement.json')]):
             invoke(command,work,env)
+        periodic=work/'tooth.json'
+        combined=work/'per-method.json'
+        invoke([cli,'diffraction','example','--polarization','te','--device','cpu','-o',str(periodic)],work,env)
+        invoke([cli,'diffraction','fdfd-project',str(periodic),'--study-id','diffraction-1','--cells-per-period','64',
+                '--target','fdfd/cpu','-o',str(combined)],work,env)
+        options=json.loads(invoke([cli,'project','recommend',str(combined),'--quantity','diffraction'],work,env))
+        admitted=[r['study_id'] for r in options['routes'] if r['status']=='saved-admitted']
+        assert admitted==['diffraction-1','fdfd-1'] and options['solver_started'] is False
         value=json.loads((work/'measurement.json').read_bytes())
         assert value['sample_count']==1081 and value['unverified_samples']==1081
         report['normal_entrypoints']={'pip_check':True,'native_worker_execution_requested':False,
-                                      'new_and_validate_local_project':True,'inspected_real_ring_samples':value['sample_count']}
+                                      'new_and_validate_local_project':True,'offline_diffraction_recommendations':admitted,'inspected_real_ring_samples':value['sample_count']}
         report['temporary_allocated_bytes_before']=start
         report['temporary_allocated_bytes_before_cleanup']=allocated(work)
     report['temporary_allocated_bytes_after_cleanup']=0

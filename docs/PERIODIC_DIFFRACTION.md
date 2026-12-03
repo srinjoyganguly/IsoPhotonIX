@@ -17,6 +17,8 @@ The study accepts axis-aligned rectangular regions, positive real scalar indices
 
 Open a saved Fourier **TE** study in **Studies & results → Compare with finite differences**. Choose the CPU target explicitly, enter 32–192 lateral cells per period and add the study. The companion uses the same editable dielectric boxes, wavelength samples, incidence and front/rear reference planes. Save the project to retain both studies. The finite-difference study has its own settings and job history.
 
+The CPU target can reuse the local Meep worker with NumPy and SciPy installed. A separate SciPy worker can be registered by setting `ISOPHOTONIX_FDFD_PYTHON` to its Python executable before starting Studio.
+
 The scalar Ey equation uses a periodic Bloch boundary across x and outgoing discrete channels in the upper and lower media. The solver admits up to nine increasing vacuum wavelengths, incidence angles up to ±45°, at least eight grid cells per shortest material wavelength and no more than 24,000 physical cells per wavelength. The reported mesh shape and pitch are ordered z, x. The plotted field samples lie at interior cell centers.
 
 After a run, select an order and wavelength to inspect its signed amplitude, normal power and phase. Each wavelength reports the relative algebraic residual and discrete flux imbalance. A grazing order or mismatch between discrete and continuum propagation classifications masks the corresponding wavelength. As with the Fourier study, weak orders with normal power at or below 0.01 have unresolved displayed phase. This measures one periodic, invariant TE cell. Finite-device and fiber coupling require their own launch, geometry and collection model.

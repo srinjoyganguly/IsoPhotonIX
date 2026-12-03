@@ -1,5 +1,7 @@
 # Photonics journey — original Blender film
 
+Watch the 24-second animation on the project site. [Play the Blender demonstration](https://srinjoyganguly.github.io/IsoPhotonIX/#blender-journey)
+
 This 24-second film presents the six-step workflow: open a slab waveguide,
 edit a physical parameter, understand the solver guidance, explicitly select
 the GPU, inspect an actual recorded electromagnetic field, and export the

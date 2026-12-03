@@ -9,7 +9,14 @@ from ._resources import activate_backend
 activate_backend()
 from backend.project import MAX_PROJECT_BYTES, Project, canonical_bytes, new_project, normalize_project, read_project
 
-__all__ = ['Project', 'new_project', 'normalize_project', 'read_project', 'save_project']
+__all__ = ['Project', 'new_project', 'normalize_project', 'read_project', 'save_project', 'recommend_studies']
+
+
+def recommend_studies(project, quantity):
+    """Check saved studies and candidate observables against the editable scene without running a solver."""
+    from backend.study_recommendation import recommend
+    canonical = normalize_project(project.model_dump() if isinstance(project, Project) else project)
+    return recommend(canonical, quantity)
 
 
 def save_project(project, path, *, overwrite=False):

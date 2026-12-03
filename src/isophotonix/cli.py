@@ -86,6 +86,10 @@ def main(argv=None):
     migrate.add_argument('-o', '--output', required=True, type=Path)
     inspect = operations.add_parser('validate', help='validate project structure without executing a study')
     inspect.add_argument('input', type=Path)
+    from backend.study_recommendation import ROUTES
+    guide = operations.add_parser('recommend', help='check which studies can measure a physical quantity in this scene')
+    guide.add_argument('input', type=Path)
+    guide.add_argument('--quantity', choices=tuple(ROUTES), required=True)
     references = commands.add_parser('compare-examples',help='reproduce the published component comparisons with local MPB')
     references.add_argument('--output',required=True,type=Path,help='new directory for measured results and refinement records')
     references.add_argument('--case',choices=('all','lumerical-coupler','tidy3d-strip-plugin'),default='all')
@@ -259,7 +263,10 @@ def main(argv=None):
         from .project import new_project, read_project, save_project
         try:
             doc = new_project(args.name) if args.operation == 'new' else read_project(args.input)
-            if args.operation == 'validate':
+            if args.operation == 'recommend':
+                from .project import recommend_studies
+                print(json.dumps(recommend_studies(doc, args.quantity), ensure_ascii=False, indent=2, allow_nan=False))
+            elif args.operation == 'validate':
                 print(json.dumps({'id': doc.id, 'name': doc.name, 'studies': [study.id for study in doc.studies]}))
             else:
                 print(save_project(doc, args.output))

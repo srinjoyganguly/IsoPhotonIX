@@ -27,6 +27,8 @@ For a new study, the guide checks example controls against your geometry. It can
 
 The choices cover full 3D fields, guided transmission and reflection, slab modes, periodic diffraction, homogeneous scalar propagation and electrostatic capacitance per length. A finite-height waveguide, a two-dimensional dielectric step and a homogeneous optical bench impose different boundaries. The guide identifies those assumptions alongside each result.
 
+From a shell, `isophotonix project recommend design.json --quantity diffraction` returns the same geometry checks as Studio. In Python, call `isophotonix.project.recommend_studies(project, "diffraction")`. The result lists matching saved studies and prospective measurement routes, along with limits and any input errors. Neither entry point starts a worker. To compare models on an existing Fourier TE cell, add a finite-difference study from the saved study or the CLI. [Finite-difference study and replay](PERIODIC_DIFFRACTION.md#compare-the-same-cell-with-finite-differences)
+
 ## Editable file and execution snapshot
 
 Version 1 has the top-level fields `schema` (`isophotonix-project`), `schema_version` (integer 1), `id`, `name`, `geometry` and `studies`. Each study has an `id`, a `name` and a `settings` object. The settings follow the finite-layout `layout-3d` schema version 6 with the geometry supplied by the project. Lengths are in µm, duration is in fs, and positions use the geometry's Cartesian x/y/z axes. The project reader accepts at most 4 MiB of JSON and 64 uniquely identified studies. Duplicate JSON keys, non-finite numbers, unsupported versions and unknown fields fail validation. Project documents contain data only.

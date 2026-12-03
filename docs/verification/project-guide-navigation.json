@@ -1,0 +1,26 @@
+{
+  "procedure": "scripts/check_local_guide_page.cjs",
+  "source": "docs/index.html",
+  "screens": [
+    {
+      "width": 1440,
+      "actual_target_ids": [
+        "blender-journey",
+        "guides"
+      ],
+      "choose_measurement_link": true,
+      "document_width": 1440,
+      "external_requests": 0
+    },
+    {
+      "width": 320,
+      "actual_target_ids": [
+        "blender-journey",
+        "guides"
+      ],
+      "choose_measurement_link": true,
+      "document_width": 320,
+      "external_requests": 0
+    }
+  ]
+}

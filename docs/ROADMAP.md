@@ -17,7 +17,7 @@ feature by feature instead of claiming parity with COMSOL or Tidy3D.
 
 ## What we already have
 
-The [v0.2 evidence](../README.md#verification-status) covers one 2D dielectric
+The [v0.2 evidence](PROJECT.md#evidence-against-the-judging-criteria) covers one 2D dielectric
 slab journey using Meep CPU and FDTDX CPU/NVIDIA GPU, validated input, explicit
 target selection, real recorded fields, cancellation, immutable run metadata,
 and export with a run passport and file hashes. That route's three-cell
