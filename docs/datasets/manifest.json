@@ -2380,6 +2380,28 @@
       "role": "archived scientific figure",
       "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/curved-ring-coupler-spectrum.json",
+      "revision": "1b77031913963cd783311a200f407d0dba544b4d",
+      "title": "curved ring coupler spectrum",
+      "bytes": 748456,
+      "sha256": "6f8abcb0a0718edab23637397c0b71a0929f3e25b4d53e9b3f782b051a52da1a",
+      "git_blob": "4bcf80408b5b6e4ad11fb011a7e912e54f5cc409",
+      "role": "archived native ring substructure measurement",
+      "licensing": "Project numerical evidence; see associated protocol and upstream references.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/isolated-ring-bend.json",
+      "revision": "1b77031913963cd783311a200f407d0dba544b4d",
+      "title": "isolated ring bend",
+      "bytes": 374666,
+      "sha256": "7b0320c7fd6573f18e6116c37de7cb293d25a216871b8257af92030cd6fa844e",
+      "git_blob": "8060612f0210383dca7da5a89a3d51f2f079e3f3",
+      "role": "archived native ring substructure measurement",
+      "licensing": "Project numerical evidence; see associated protocol and upstream references.",
+      "retrieval_checked": "2026-12-03"
     }
   ],
   "calibration_arrays": {

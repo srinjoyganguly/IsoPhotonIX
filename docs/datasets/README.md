@@ -81,3 +81,10 @@ isophotonix datasets restore --id docs/verification/v013-grating-notebook-replay
 ```
 
 Six earlier Studio optical-study screenshots can be restored individually from their original published revision. For example, run `isophotonix datasets restore --id docs/verification/planar-eme-studio.png --checkout .`. The catalog records their original PNG bytes, file sizes and SHA-256 digests.
+
+The archived isolated-bend and curved-coupler native spectra remain byte-for-byte recoverable before repeating the substructure audit. Their unpacked size is 1,123,122 bytes together. Both were independently downloaded from the pinned public revision and compared with their recorded hashes.
+
+```sh
+isophotonix datasets restore --id docs/verification/isolated-ring-bend.json --checkout . --download
+isophotonix datasets restore --id docs/verification/curved-ring-coupler-spectrum.json --checkout . --download
+```

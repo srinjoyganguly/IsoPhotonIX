@@ -160,3 +160,7 @@ test-results/
 /docs/verification/planar-eme-studio.png
 /docs/verification/slab-modes-studio.png
 /docs/verification/periodic-studio.png
+
+# Original native substructure spectra remain individually recoverable by their catalog IDs.
+/docs/verification/curved-ring-coupler-spectrum.json
+/docs/verification/isolated-ring-bend.json
