@@ -1,0 +1,35 @@
+{
+  "schema": "isophotonix-fdtdx-lorentz-phase-refinement",
+  "version": 1,
+  "parent_sha256": "cc2926b3a7de44e4b87f95205a273bfc8c1058e7a3f5d7005aa4650252f7a298",
+  "registered_before": "All new 120-fs and 28-cells/µm finite native datasets. Keep original r24/90 phase rejection (−0.194469 rad vs ±0.18).",
+  "controls": [
+    {
+      "resolution_cells_per_um": 24,
+      "duration_fs": 120,
+      "grid": [
+        101,
+        77,
+        58
+      ],
+      "cells": 451066,
+      "planned_fdtdx_updates": 681560726,
+      "planned_meep_updates": 778990982
+    },
+    {
+      "resolution_cells_per_um": 28,
+      "duration_fs": 90,
+      "grid": [
+        118,
+        90,
+        68
+      ],
+      "cells": 722160,
+      "planned_fdtdx_updates": 954695520,
+      "planned_meep_updates": 1091183760
+    }
+  ],
+  "scope": "Both public project configurations explicitly compile for both CPU solvers and lie inside the existing 120 fs duration, 1.2M-cell and 1.2 billion-step-cell limits. Acquire full/weak actual patterned guide with the same physical source, current, monitor, pole values, field components and helper as original; no parameter adjustment. Compute each solver's 2+2 period fits at the newly specified physical duration. Compare at common resolution,duration only. Record source-grid snap, label counts, pitch and actual duration for provenance.",
+  "gates": "Retain original settling and physical checks: both full/weak phasors drift ≤0.05, residual ≤0.08; cross-solver |Δ magnitude|≤.15 and principal |Δ phase|≤.18 rad. Duty of both solver comparisons must be explicit. Diagnose late duration sensitivity via each solver's |arg[(r24/120)/(r24/90)]| and relative |ratio-magnitude change|, small if both ≤.03 rad/3%. Diagnose additional mesh sensitivity at 90fs r24→r28 using original 0.18rad/15% limits. Neither clearing a later mesh nor small temporal drift retroactively changes prior failures. No fitted reference plane or calibration constant.",
+  "time": "Serial on a single CPU worker. No GPU allocation for the extra controls; all original and refined CPU/GPU route tests remain independent."
+}
