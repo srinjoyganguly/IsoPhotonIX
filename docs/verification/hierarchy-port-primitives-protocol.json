@@ -1,0 +1,5 @@
+{
+  "schema": "isophotonix-circuit-port-primitive-v1",
+  "registration": "Same continuous rectangular solid, aperture, wavelength, materials and mode. At each of 16,20,28,44,52,60 cells/µm compare the actual native finite-height prism against a Meep Block with exactly the same boundaries. The full circuit includes bends and is not replaced by blocks.",
+  "controls": "Record three wavelengths and independent FEM reference. Treat differences greater than 0.001 in n_eff as evidence of numerical sensitivity to representation. Repeat the nominal prism at 44 and 52 in fresh processes to distinguish a reproducible discrepancy from acquisition variability. The prior 20→28 straight 19 µm phase screening failed its 0.12 rad bound, so this cheap prospective diagnostic precedes another whole-mask CPU run."
+}
