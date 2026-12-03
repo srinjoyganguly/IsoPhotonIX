@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from fastapi.testclient import TestClient
@@ -49,7 +50,11 @@ class VectorEvidenceTest(unittest.TestCase):
 
     def test_source_hashes_and_recomputed_invariants_bind_export(self):
         client=TestClient(app)
-        response=client.get('/api/modes/vector-eme/benchmarks?archive=true')
+        with tempfile.TemporaryDirectory() as replacement:
+            source=Path(replacement)/"fresh-development-edit.py"
+            source.write_text("raise RuntimeError('unrelated source edited after import')\n")
+            with patch("backend.vector_eme_evidence.__file__",str(source)):
+                response=client.get('/api/modes/vector-eme/benchmarks?archive=true')
         self.assertEqual(response.status_code,200)
         self.assertEqual(response.headers['content-type'],'application/zip')
         with tempfile.TemporaryDirectory() as place:
@@ -57,7 +62,8 @@ class VectorEvidenceTest(unittest.TestCase):
             with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
                 archive.extractall(root)
             completed=subprocess.run([sys.executable,'-I',str(root/'inspect_evidence.py')],cwd=root,
-                                     capture_output=True,text=True,check=True,timeout=30)
+                                     capture_output=True,text=True,check=False,timeout=30)
+            self.assertEqual(completed.returncode,0,completed.stderr)
             self.assertEqual(json.loads(completed.stdout),client.get('/api/modes/vector-eme/benchmarks').json())
             original=root/'measurements'/(RECORDS['original']+'.json')
             original.write_bytes(original.read_bytes()+b" ")
@@ -68,3 +74,17 @@ class VectorEvidenceTest(unittest.TestCase):
             raw, parsed=read_records(root/'measurements')
             with self.assertRaisesRegex(ValueError,"signed reference-plane"):
                 verified_summary(raw, parsed)
+
+    def test_radiation_outcomes_bind_the_original_port_and_independent_field(self):
+        measurements=Path(__file__).resolve().parents[1]/"docs"/"verification"
+        raw,parsed=read_records(measurements)
+        if "radiation" not in parsed:
+            self.skipTest("This checkpoint has no original radiation-basis evidence.")
+        for key,err in (("protocol_sha256","registration changed"),
+                        ("independent_tidy_reference_sha256","independently measured third mode")):
+            with self.subTest(key=key),patch.dict(parsed["radiation"],{key:"0"*64}):
+                with self.assertRaisesRegex(ValueError,err):
+                    verified_summary(raw,parsed)
+        with patch.dict(parsed["radiation"]["measured"][0],{"external_fields_sha256":"0"*64}):
+            with self.assertRaisesRegex(ValueError,"original physical terminal fields"):
+                verified_summary(raw,parsed)

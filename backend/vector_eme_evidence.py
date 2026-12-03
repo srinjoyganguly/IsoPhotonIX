@@ -8,6 +8,10 @@ from pathlib import Path
 import zipfile
 
 
+# The running service and the exported reviewer must use the same implementation,
+# even when a developer updates the checkout while an existing service is live.
+REVIEWER_SOURCE = Path(__file__).read_bytes()
+
 RECORDS = {
     "p0": "vector-eme-meep-step-protocol",
     "original": "vector-eme-meep-step",
@@ -237,11 +241,13 @@ def verified_summary(raw, measurements):
                 raise ValueError("The refinement source measurements or registered controls changed.")
     if "default" in measurements and measurements["default"]["native_fine_sha256"]!=hashes[RECORDS["fine"]+".json"]:
         raise ValueError("The binary guide audit lost its original fine native basis.")
-    for study,protocol in (("weak_window","p_weak_window"),("recovery","p_recovery"),("weak_tidy","p_weak_tidy")):
+    for study,protocol in (("weak_window","p_weak_window"),("recovery","p_recovery"),("weak_tidy","p_weak_tidy"),("radiation","p_radiation")):
         if study in measurements and measurements[study]["protocol_sha256"]!=hashes[RECORDS[protocol]+".json"]:
             raise ValueError("The open-port physics or registration changed.")
     if "recovery" in measurements and measurements["recovery"]["original_sha256"]!=hashes[RECORDS["weak_window"]+".json"]:
         raise ValueError("The original unrecovered boundary poles do not match the retained reconstruction.")
+    if "radiation" in measurements and measurements["radiation"]["independent_tidy_reference_sha256"]!=hashes[RECORDS["weak_tidy"]+".json"]:
+        raise ValueError("The radiation basis study references a different independently measured third mode.")
     value = summarize(measurements)
     value["source_sha256"] = hashes
     return value
@@ -268,7 +274,7 @@ def bundle(raw, measurements):
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in raw.items():
             archive.writestr("measurements/"+name, data)
-        archive.writestr("inspect_evidence.py", Path(__file__).read_bytes())
+        archive.writestr("inspect_evidence.py", REVIEWER_SOURCE)
         archive.writestr("inspect.ipynb", json.dumps(notebook, indent=2))
         archive.writestr("summary.json", json.dumps(summary, sort_keys=True, indent=2, allow_nan=False))
         archive.writestr("README.txt", "Run python inspect_evidence.py after extracting the archive, or open inspect.ipynb.\n"
