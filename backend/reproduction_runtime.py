@@ -245,6 +245,65 @@ def summarize(output):
     return metadata
 
 
+def vector_eme_view(output, *, section=0, channel=0, fraction=.5):
+    """Inspect the same physical section, input and fractional distance as the local Studio."""
+    import numpy as np
+    output=Path(output)
+    config=json.loads((output/'config.json').read_text())
+    metadata=json.loads((output/'metadata.json').read_text())
+    if config.get('study_type')!='vector-eme':raise ValueError('Select full-vector EME output.')
+    ids=config['section_object_ids']
+    ports=config['mode_count']
+    if (not isinstance(section,int) or not 0<=section<len(ids) or not isinstance(channel,int) or
+            not 0<=channel<2*ports or not np.isfinite(fraction) or not 0<=fraction<=1):
+        raise ValueError('Choose an existing section, physical incident channel and position between zero and one.')
+    geometry=next(obj for obj in config['geometry']['objects'] if obj['id']==ids[section])
+    length=geometry['size']['x']
+    x=geometry['position']['x']+(fraction-.5)*length
+    with np.load(output/'arrays.npz',allow_pickle=False) as arrays:
+        k=config['field_wavelength_index']
+        beta=arrays['beta'][k,section]
+        f=arrays['forward_left'][section,:,channel]*np.exp(1j*beta*(fraction*length))
+        b=arrays['backward_right'][section,:,channel]*np.exp(1j*beta*(length-fraction*length))
+        e,h=arrays['E'][section],arrays['H'][section]
+        electric=np.einsum('m,mayz->ayz',f,e)+np.einsum('m,a,mayz->ayz',b,[-1,1,1],e)
+        magnetic=np.einsum('m,mayz->ayz',f,h)+np.einsum('m,a,mayz->ayz',b,[1,-1,-1],h)
+        centered=electric.copy()
+        centered[1]=(electric[1]+np.roll(electric[1],1,axis=0))/2
+        centered[2]=(electric[2]+np.roll(electric[2],1,axis=1))/2
+        intensity=np.sum(abs(centered)**2,axis=0).T
+        ny,nz=electric.shape[1:];domain=config['geometry']['domain']
+        opposite=channel+ports if channel<ports else channel-ports
+        matrix=arrays['S'];power=arrays['power_rt'][:,channel];waves=arrays['wavelength_um']
+        spectra=[]
+        for j,wave in enumerate(waves):
+            status=metadata['wavelengths'][j]
+            spectra.append(dict(wavelength_um=float(wave),r=complex(matrix[j,channel,channel]),
+                t=complex(matrix[j,opposite,channel]),R=float(power[j,0]),T=float(power[j,1]),
+                interface_residuals=[interface[channel] for interface in status['native_continuity_residuals']],
+                native_wavelength_checks=status['gates']))
+        return dict(section=section,channel=channel,incident_side='left' if channel<ports else 'right',
+            mode_number=channel%ports+1,fraction=fraction,x_um=x,field_wavelength_um=float(waves[k]),
+            y_um=(np.arange(ny)/ny-.5)*domain['y'],z_um=(np.arange(nz)/nz-.5)*domain['z'],
+            E_native=electric,H_native=magnetic,electric_intensity=intensity,spectra=spectra,
+            reference_planes_x_um=metadata['reference_planes_x_um'],phase_convention=metadata['field_reference'])
+
+
+def plot_vector_eme(view):
+    """Plot the selected full-vector EME field and its signed coherent port powers."""
+    import matplotlib.pyplot as plt
+    fig,axes=plt.subplots(1,2,figsize=(10,4),constrained_layout=True)
+    image=axes[0].pcolormesh(view['y_um'],view['z_um'],view['electric_intensity'],shading='nearest',cmap='viridis')
+    axes[0].set(xlabel='y (µm)',ylabel='z (µm)',aspect='equal',title=f"Electric intensity at x = {view['x_um']:.3f} µm")
+    fig.colorbar(image,ax=axes[0])
+    for key,title in (('R','Reflected'),('T','Transmitted')):
+        axes[1].plot([item['wavelength_um'] for item in view['spectra']],[item[key] for item in view['spectra']],'o-',label=title)
+    axes[1].set(xlabel='Vacuum wavelength (µm)',ylabel='Port power / incident power',
+                title=f"{view['incident_side'].title()} mode {view['mode_number']}")
+    axes[1].legend()
+    return fig
+
+
 def plot_results(output):
     """Plot saved numerical samples without changing normalization or sampling."""
     import numpy as np
@@ -266,26 +325,7 @@ def plot_results(output):
             return fig
 
         if 'forward_left' in arrays and 'backward_right' in arrays and 'power_rt' in arrays:
-            config=json.loads((output/'config.json').read_text())
-            by_id={q['id']:q for q in config['geometry']['objects']}
-            section=by_id[config['section_object_ids'][0]];length=section['size']['x']
-            w=config['field_wavelength_index'];beta=arrays['beta'][w,0]
-            phase=np.exp(.5j*beta*length)
-            f=arrays['forward_left'][0,:,0]*phase;b=arrays['backward_right'][0,:,0]*phase
-            modes=arrays['E'][0]
-            e=np.einsum('m,mayz->ayz',f,modes)+np.einsum('m,a,mayz->ayz',b,[-1,1,1],modes)
-            e[1]=(e[1]+np.roll(e[1],1,axis=0))/2;e[2]=(e[2]+np.roll(e[2],1,axis=1))/2
-            intensity=(abs(e)**2).sum(axis=0);domain=config['geometry']['domain']
-            y=(np.arange(intensity.shape[0])/intensity.shape[0]-.5)*domain['y']
-            z=(np.arange(intensity.shape[1])/intensity.shape[1]-.5)*domain['z']
-            fig,axes=plt.subplots(1,2,figsize=(10,4),constrained_layout=True)
-            image=axes[0].pcolormesh(y,z,intensity.T,shading='nearest',cmap='viridis')
-            axes[0].set(xlabel='y (µm)',ylabel='z (µm)',aspect='equal',title='First section midpoint · electric intensity')
-            fig.colorbar(image,ax=axes[0])
-            for i,title in enumerate(('Reflected','Transmitted')):
-                axes[1].plot(arrays['wavelength_um'],arrays['power_rt'][:,0,i],'o-',label=title)
-            axes[1].set(xlabel='Vacuum wavelength (µm)',ylabel='Port power / incident power',title='Left fundamental mode')
-            axes[1].legend();return fig
+            return plot_vector_eme(vector_eme_view(output))
         if 'displacement' in arrays and 'power_x' in arrays and 'electric' in arrays:
             fig,axes=plt.subplots(1,2,figsize=(9,4),constrained_layout=True)
             intensity=(abs(arrays['electric'])**2).sum(axis=0)

@@ -171,6 +171,30 @@ def study_bundle(config, output=None, *, project_snapshot=None, target=None, ref
                          f'Numerical source provenance: {snapshot_origin}; see bundle-manifest.json.\n'
                          'A saved reference is compared after execution; changed settings are a new experiment.\n"""\n'
                          'from workbench_runtime import main\n\n' + config_code + '\nif __name__ == "__main__":\n    main(CONFIG)\n').encode()
+    study_type=config.get('study_type')
+    if study_type=='vector-eme':
+        inspection_help=('## Inspect the modal fields and signed scattering\n\nChoose a section, physical input channel and fractional position. '
+            'The stored complex E and H modes and directional amplitudes reconstruct the electric intensity at that location. '
+            'The matrix uses outgoing rows and incoming columns at the two physical x reference planes. '
+            'The cell prints complex same-mode reflection and transmission, signed port powers and native interface checks. '
+            'Weak scattering phase can be sensitive to the finite transverse basis and mesh.')
+    elif study_type=='vector-periodic-cell':
+        inspection_help=('## Inspect transmitted polarization\n\nThe stored complex transverse transmitted fields were sampled for independent x- and y-polarized inputs. '
+            'The Jones matrices use output polarization first and input polarization second. The saved empty-cell reference fixes the normalization and phase.')
+    else:
+        inspection_help=('## Inspect actual saved samples\n\nThe field is the stored final-time snapshot; a 3D study shows its central XY plane. '
+              'The material panel shows the actual sampled permittivity. Port plots use saved masks, normalization and complex amplitudes. '
+              'Near-zero S-parameter phases (`|S| < 1e-8`) are undefined and masked. Read the exported physical reference planes, '
+              'mode gauge and phase convention before interpreting phase. Uncollected power is not absorption.')
+    plot_code = 'plot_results(OUTPUT)\nplt.show()\n'
+    if config.get('study_type')=='vector-eme':
+        plot_code = ('from workbench_runtime import vector_eme_view, plot_vector_eme\n'
+                     '# Use zero-based section and channel indices. Channels list the left inputs first, then the right.\n'
+                     'SECTION, INPUT, FRACTION = 0, 0, 0.5\n'
+                     'VIEW = vector_eme_view(OUTPUT, section=SECTION, channel=INPUT, fraction=FRACTION)\n'
+                     'print(VIEW["phase_convention"], "Reference planes (µm)", VIEW["reference_planes_x_um"])\n'
+                     'for sample in VIEW["spectra"]:\n    print(sample)\n'
+                     'plot_vector_eme(VIEW)\nplt.show()\n')
     files['study.ipynb'] = _notebook([
         _cell('markdown', '# Reproducible IsoPhotonIX study\n\nThe exact physical configuration and numerical implementation are included in this bundle. '
               f'Source provenance: **{snapshot_origin}**. Run-time archives identify original solver bytes; export-time compatibility snapshots cannot make that historical claim. '
@@ -191,11 +215,8 @@ def study_bundle(config, output=None, *, project_snapshot=None, target=None, ref
               '# Otherwise set this to your local solver environment Python executable. No machine-specific path is embedded.\n'
               'SOLVER_PYTHON = None\nOUTPUT = run(CONFIG, solver_python=SOLVER_PYTHON)\n', 'run-real-solver'),
         _cell('code', 'METADATA = summarize(OUTPUT)\nMETADATA\n', 'actual-provenance'),
-        _cell('markdown', '## Inspect actual saved samples\n\nThe field is the stored final-time snapshot; a 3D study shows its central XY plane. '
-              'The material panel shows the actual sampled permittivity. Port plots use saved masks, normalization and complex amplitudes. '
-              'Near-zero S-parameter phases (`|S| < 1e-8`) are undefined and masked. Read the exported physical reference planes, '
-              'mode gauge and phase convention before interpreting phase. Uncollected power is not absorption.', 'inspection-help'),
-        _cell('code', 'plot_results(OUTPUT)\nplt.show()\n', 'plot-saved-data'),
+        _cell('markdown', inspection_help, 'inspection-help'),
+        _cell('code', plot_code, 'plot-saved-data'),
         _cell('code', 'REPRODUCTION = compare_results(OUTPUT)\nREPRODUCTION\n', 'compare-gui-reference'),
     ])
     files['README.md'] = _study_readme(config, output is not None, snapshot_origin).encode()
