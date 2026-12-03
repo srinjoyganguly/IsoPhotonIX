@@ -138,6 +138,10 @@ JAX_PLATFORMS=cpu "$FDTDX_GPU_PYTHON" scripts/check_ring_circulation_longitudina
   --output datasets/calibration-figures/loaded-ring-direction.png
 ```
 
+### Open semicircle and closed-ring tangent planes
+
+The earlier Ansys and Tidy3D open-semicircle experiments placed their input on a straight extension at y = +0.75 µm. Pairing the isolated semicircle and its bus-loaded counterpart on that same input changed complex reflection magnitude by 0.00040–0.00421 across the 45 available wavelength/mesh/duration combinations. Every change was below its registered three-times-error threshold of 0.015–0.0686. A separate reduction reproduced all ten original 1550 nm complex coefficients to 4.60 × 10⁻¹⁷. At y = +0.75 µm the recorded material crosses the straight extension, while the full ring continues to curve. Its return therefore includes the straight-to-bend transition. The closed-ring experiment measures the curved fields at y = 0 to compare an upper half with and without its bus. [Matched open-semiring data and plane comparison](verification/open-ring-return-intervention.json) · [Prerecorded eligibility tests](verification/open-ring-return-intervention-protocol.json)
+
 ## Planar Meep ring add/drop filter
 
 The Meep model propagates a planar magnetic Hz field. It uses the published lateral ring and bus layout, and evaluates the symmetric vertical slab's fundamental TE index at 1.55 µm from the declared core thickness. The in-plane solver holds that index fixed over the sweep. This removes vertical radiation and vertical index dispersion. Those omissions matter for both free spectral range (FSR) and linewidth. An independent finite-height MPB strip calculation reports the straight-guide group-delay estimate λ²/(2πR n_g). This estimate also omits bend and coupling phase. Its value is kept separate from the measured ring spectrum.
