@@ -1,0 +1,72 @@
+{
+  "mesh": 28,
+  "duration_scale": 1,
+  "same_acquisitions_after_python_and_notebook": true,
+  "same_arrays_after_python_and_notebook": true,
+  "exported_array_shapes": {
+    "wavelength_um": [
+      1003
+    ],
+    "channel_order": [
+      4
+    ],
+    "common_s": [
+      3,
+      1003,
+      4
+    ],
+    "native_s": [
+      3,
+      1003,
+      4
+    ],
+    "power": [
+      3,
+      1003,
+      4
+    ],
+    "power_valid": [
+      1003,
+      4
+    ],
+    "phase_valid": [
+      1003,
+      4
+    ],
+    "amplitude_floor": [
+      1003,
+      4
+    ],
+    "ring_Hz": [
+      17417,
+      3
+    ]
+  },
+  "exact_arrays_against_independently_reduced_calibration_fields": {
+    "wavelength_um": true,
+    "common_s": true,
+    "native_s": true,
+    "power_valid": true,
+    "phase_valid": true,
+    "amplitude_floor": true,
+    "channel_order": true,
+    "ring_Hz": true
+  },
+  "measured_power_max_absolute_residual": 6.661338147750939e-16,
+  "executed_python_sha256": "e61e84f2ef09b448a5f2c884f11585cd3e1d717c905e8872245b0a9c57948c6d",
+  "notebook_all_code_cells_ran": true,
+  "notebook_contains_real_spectrum_figure": false,
+  "actual_device_names": {
+    "bottom-reference": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "top-reference": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "plus-half": "NVIDIA GeForce RTX 3080 Ti Laptop GPU"
+  },
+  "acquired_native_stage_ids": {
+    "bottom-reference": "6d865ebc81604b7e9f7045d57796d52b",
+    "top-reference": "ed39338f26e44b018d125283d0412d84",
+    "plus-half": "ae903743041a4eae9e3659f47a0c901a"
+  },
+  "additional_cuda_steps_for_cached_replays": 0,
+  "interpretation": "The two exports reconstruct geometry and its solver identity, verify the stored native GPU stage receipts and reduce those actual Maxwell fields anew. The complete long acquisition was measured once.",
+  "qualified": false
+}
