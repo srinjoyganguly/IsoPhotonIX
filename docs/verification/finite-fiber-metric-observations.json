@@ -57,5 +57,13 @@
     ],
     "browser_errors": [],
     "scope": "Desktop and phone UI against the registered 40 and 20 nm designs for each vendor. No full-device spectral row existed at this check."
+  },
+  "transients": {
+    "tidy3d-40": {
+      "export_sha256": "aba30ffc8dcc844835c893a39feadf10fa66fd71b0dc159e2df727c38e5c12cd",
+      "state_sha256": "1b7a2520ec47ddc99f277358bf667fa3d49db0bcad5baf81b870f374a3d9675a",
+      "completed_steps": 6589,
+      "detector_sample_fs": 359.9608025123029
+    }
   }
 }
