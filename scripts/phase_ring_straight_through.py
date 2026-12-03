@@ -1,16 +1,18 @@
 """Compare physical S31 with the ring-induced excess phase over its measured straight bus transit."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 
+from backend.calibration_phase import phase_bytes
 from scripts.phase_component_comparison import distribution, file_sha, fixed_mode_ring_spectrum, measured_beta, native_data
 
 
 def measure(directory):
     registered_path=directory/'v014-ring-phase-reciprocal.json'
-    dataset=json.loads(registered_path.read_text())
+    dataset=json.loads(phase_bytes(registered_path))
     rows=dataset['native_samples']
     if [r['resolution'] for r in rows] != [20,24]:
         raise ValueError('This diagnostic requires the matched 20- and 24-cell reciprocal-wall acquisitions.')
@@ -49,7 +51,7 @@ def measure(directory):
               'ring_excess_over_straight_rad':np.angle(excess)}
     center=int(np.argmin(abs(w-1.55)))
     return {'native_mesh_order':[20,24],'native_arrays_sha256':[r['sha256'] for r in runs],
-            'registered_source_sha256':file_sha(registered_path),'signed_convention':'Principal angle of 20-cell quantity times conjugate of 24-cell quantity.',
+            'registered_source_sha256':hashlib.sha256(phase_bytes(registered_path)).hexdigest(),'signed_convention':'Principal angle of 20-cell quantity times conjugate of 24-cell quantity.',
             'target_port_planes_um':[-4.2,4.2],'wavelength_um':w.tolist(),'qualified_bins':mask.tolist(),
             'passband_bins':passband.tolist(),'passband_rule':'On both meshes: through power >=0.90 and drop power <=0.05; retain the independent partial-time and signal gates.',
             'all_qualified':{k:distribution(v[mask]) for k,v in channels.items()},

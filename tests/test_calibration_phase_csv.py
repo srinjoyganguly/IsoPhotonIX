@@ -3,12 +3,12 @@ import io
 import json
 from pathlib import Path
 import unittest
-from backend.calibration_phase import registered_csv
+from backend.calibration_phase import phase_bytes, registered_csv
 
 class PhaseCSV(unittest.TestCase):
     def test_exported_mask_phase_and_port_match_registered_samples(self):
         path=Path(__file__).resolve().parents[1]/'docs/verification/v014-ring-phase-wall.json'
-        study=json.loads(path.read_text())
+        study=json.loads(phase_bytes(path))
         rows=list(csv.DictReader(io.StringIO(registered_csv(study))))
         self.assertTrue(any(r['signed_phase_minus_vendor_rad'] for r in rows))
         self.assertTrue(any(r['native_spectrum_valid']=='False' for r in rows))

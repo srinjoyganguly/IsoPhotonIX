@@ -19,6 +19,14 @@ PACKED_PHASE = {
     "v014-ring-phase-tidy3d.json": [
         160875,
         "df3c6580749cdf6c5fd4f075d809bbe0b888bedf68c9b645ac0117d4ca6a5a48"
+    ],
+    "v014-ring-phase-reciprocal.json": [
+        331684,
+        "c82f991c14437228283999bc449f314cbbfb7256620421be31e959621cf1501a"
+    ],
+    "v014-ring-phase-wall.json": [
+        316005,
+        "de429e1542943b03aa65108cf442731ce42a3854ec4372d79e5c900ffcabf94f"
     ]
 }
 
@@ -29,7 +37,9 @@ def phase_bytes(path):
     if path.name not in PACKED_PHASE:
         return path.read_bytes()
     size, expected = PACKED_PHASE[path.name]
-    with gzip.open(path.with_suffix(".json.gz"), "rb") as stream:
+    packed=path.with_suffix(".json.gz")
+    source=gzip.open(packed,"rb") if packed.is_file() else path.open("rb")
+    with source as stream:
         data = stream.read(size + 1)
     if len(data) != size or hashlib.sha256(data).hexdigest() != expected:
         raise ValueError("The historical circuit phase report differs from its recorded source.")

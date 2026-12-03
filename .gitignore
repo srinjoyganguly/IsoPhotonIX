@@ -232,3 +232,7 @@ test-results/
 /docs/verification/v014-ring-phase-baseline.json
 /docs/verification/v014-ring-phase-wall-r16-t6000.json
 /docs/verification/v014-ring-phase-tidy3d.json
+
+# Original signed ring reports retained locally and in the immutable public catalog.
+/docs/verification/v014-ring-phase-reciprocal.json
+/docs/verification/v014-ring-phase-wall.json

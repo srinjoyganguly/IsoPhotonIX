@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.calibration_phase import phase_bytes
 from scripts.phase_component_comparison import compare, file_sha, mode_gauge_valid, native_data
 
 
@@ -32,7 +33,7 @@ def control(directory):
             fixed[field]={'shape':list(a.shape),'dtype':a.dtype.str,'sha256':first}
     rows=[]
     for receipt,path in zip(receipts,phase_paths,strict=True):
-        panel=json.loads(path.read_text())
+        panel=json.loads(phase_bytes(path))
         row=next(s for s in panel['native_samples'] if s['resolution']==20)
         if row['arrays_sha256']!=receipt['arrays_sha256']:
             raise ValueError('Registered ports do not refer to this acquisition.')
@@ -54,7 +55,7 @@ def control(directory):
         raise ValueError('The line-order comparison requires exactly three interior peaks on each operator.')
     return {'case':'Lumerical ring, 20 cells/µm, 3200 µm/c','interfaces':list(names),
             'source_report_sha256':[file_sha(p) for p in paths],'source_arrays_sha256':[r['arrays_sha256'] for r in receipts],
-            'registered_report_sha256':[file_sha(p) for p in phase_paths],
+            'registered_report_sha256':[hashlib.sha256(phase_bytes(p)).hexdigest() for p in phase_paths],
             'byte_identical_fields':fixed,'ordered_peak_positions_nm':observed,
             'reciprocal_minus_original_peak_nm':(np.asarray(observed[1])-observed[0]).tolist(),
             'common_valid_in_band_samples':int(valid.sum()),'fixed_basis_port_comparison':spectral,
