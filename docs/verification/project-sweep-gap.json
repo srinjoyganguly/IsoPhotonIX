@@ -1,0 +1,85 @@
+{
+  "request_id": "234e57e1-15c3-4584-8b05-7621c5a4d665",
+  "plan_sha256": "ac46888b144e9a80a80f75e57cab7d2ddd8deba8be376885fea4c28160eaae08",
+  "solver": "meep",
+  "device": "cpu",
+  "case_count": 2,
+  "cases": [
+    {
+      "maximum_complex_ratio_error": 0.0,
+      "maximum_power_error": 0.0,
+      "valid_bins": 5,
+      "stages": {
+        "reference_forward": {
+          "time_steps": 2721,
+          "total_seconds": 40.511976548998064,
+          "settled": true
+        },
+        "device_forward": {
+          "time_steps": 2721,
+          "total_seconds": 39.76659276999999,
+          "settled": true
+        },
+        "reference_reverse": {
+          "time_steps": 2721,
+          "total_seconds": 51.558333486002084,
+          "settled": true
+        },
+        "device_reverse": {
+          "time_steps": 2721,
+          "total_seconds": 34.302229649001674,
+          "settled": true
+        }
+      },
+      "planes_um": [
+        -1.75,
+        1.75
+      ],
+      "native_wall_s": 177.5713422789995,
+      "job": "c559583cbfec4106bed17fd8b205d720",
+      "coordinates": [
+        0.625
+      ],
+      "cfg": "ea3bf65c86a9ccd833c488692dff03a8e92b1c7fe5d811d517a842c3adb43420",
+      "arrays_sha256": "c0fc905dc9ce9ea7ce861688161e3d7bfd34bb3ed627a5e9aafddc6464ebe3cb"
+    },
+    {
+      "maximum_complex_ratio_error": 0.0,
+      "maximum_power_error": 0.0,
+      "valid_bins": 5,
+      "stages": {
+        "reference_forward": {
+          "time_steps": 2721,
+          "total_seconds": 35.079777478000324,
+          "settled": true
+        },
+        "device_forward": {
+          "time_steps": 2721,
+          "total_seconds": 35.98756705499909,
+          "settled": true
+        },
+        "reference_reverse": {
+          "time_steps": 2721,
+          "total_seconds": 38.076331634998496,
+          "settled": true
+        },
+        "device_reverse": {
+          "time_steps": 2721,
+          "total_seconds": 44.15876650199789,
+          "settled": true
+        }
+      },
+      "planes_um": [
+        -1.75,
+        1.75
+      ],
+      "native_wall_s": 163.1451546899989,
+      "job": "f13f45d6647b4a2c93cb640fb7f2b15e",
+      "coordinates": [
+        0.75
+      ],
+      "cfg": "7b04f1707b5d0ba3dc50e5ea825a39d96ee0a230686f4f7e9f8262fab4298fb6",
+      "arrays_sha256": "3c6242c9348aaede393a79d8d30a843280a78e50a47a1a0e248f33f7af4bc648"
+    }
+  ]
+}
