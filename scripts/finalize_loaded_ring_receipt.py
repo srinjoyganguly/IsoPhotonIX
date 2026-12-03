@@ -35,7 +35,7 @@ def compare_budgets(local,external):
     return change
 
 
-def peak_budgets(fixed,external,inside,gauge):
+def peak_budgets(fixed,external,inside,gauge,lower_signals=None):
     band=np.flatnonzero((WAVES>=1.535)&(WAVES<=1.562))
     local=np.asarray(fixed['s_vendor_planes'])
     ids=band[np.argmax(abs(local[:,band,2])**2,axis=1)]
@@ -47,9 +47,20 @@ def peak_budgets(fixed,external,inside,gauge):
     def same_frequency(j):
         local_budget=power_budget(local[-1,j])
         filed_budget=power_budget(external[j])
-        return {'wavelength_um':float(WAVES[j]),'native':local_budget,'public':filed_budget,
-                'native_minus_public':compare_budgets(local_budget,filed_budget),
-                'local_power_valid':fixed['power_valid'][j].tolist()}
+        summary={'wavelength_um':float(WAVES[j]),'native':local_budget,'public':filed_budget,
+                 'native_minus_public':compare_budgets(local_budget,filed_budget),
+                 'local_power_valid':fixed['power_valid'][j].tolist(),
+                 'incident_device_over_reference_power':float(abs(fixed['loading'][-1,j])**2),
+                 'incident_device_over_reference_phase_rad':float(np.angle(fixed['loading'][-1,j])),
+                 'measured_max_power_window_drift':fixed['power_window_error'][j].tolist()}
+        if lower_signals is not None:
+            b=lower_signals[-1,j]
+            base=np.array([b[0,1],b[1,0],b[2,1],b[3,0]])/b[0,0]
+            summary['bare_straight_reference_powers']=dict(zip(CHANNELS,(abs(base)**2).tolist(),strict=True))
+            raw=fixed['s_native'][-1,j,0]+base[0]
+            summary['uncorrected_device_input_return_power']=float(abs(raw)**2)
+            summary['coherent_subtraction_change_in_return_power']=local_budget['reflection']-abs(raw)**2
+        return summary
     different=compare_budgets(power_budget(local[-1,ix]),power_budget(external[pub]))
     positions=WAVES[ids]
     local_windows=[power_budget(local[f,j]) for f,j in enumerate(ids)]
@@ -87,7 +98,7 @@ def finalize(path,data,public):
             if not np.array_equal(fixed["s_vendor_planes"],registered[i,j]):
                 raise ValueError("Recomputed fixed-profile port amplitudes differ from the original acquisition.")
             target=report["cases"][name]["commercial_fixed_profile_check"]
-            target['central_peak_power_budget']=peak_budgets(fixed,public_s,inside,target['all_four_basis_checks'])
+            target['central_peak_power_budget']=peak_budgets(fixed,public_s,inside,target['all_four_basis_checks'],low['fixed_signals'])
             for c,channel in enumerate(CHANNELS):
                 traced=fixed["power_valid"][:,c]&inside
                 row=target["channels"][channel]
