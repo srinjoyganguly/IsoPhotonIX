@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "inputs_sha256": {
+    "docs/verification/loaded-ring-x-registration.json": "e7ff546aefebd96b10aba7636b3bc71d1fd94df5d991a4045f00c6c371689aac",
+    "docs/verification/loaded-ring-poles.json": "b4e6a3cf58f4fb280ec57c51ff3b3d9fb45ccf153f548da44862f8083ddbfc6c",
+    "datasets/loaded-ring-x-registration-preflight/ansys-four-port.txt": "497d0ed797b82d5887bd67ee1630712fb5ac38de0eee6a7b99d55e63fc938bd8",
+    "datasets/calibration-arrays/0bc35801425be4e6fb54ba76345931c5e24e71f558ad84ba38204ed9eda392a2.npz": "0bc35801425be4e6fb54ba76345931c5e24e71f558ad84ba38204ed9eda392a2"
+  },
+  "source_sha256": {
+    "scripts/plot_loaded_ring_registration.py": "384f52ff07df165161ccd91dc8aa727e16e46e1369752255e552d38b0f76ef63",
+    "scripts/plot_registered_calibration.py": "6c308f5286e55fd2319284e7150a974d8625b7d7c643f16be090d722270f7f7c"
+  },
+  "local_file": "datasets/calibration-figures/loaded-ring-registration.png",
+  "bytes": 292220,
+  "sha256": "a03386238e66969a4fbae60639532202516f4187d573d70f5a8bad60953cabb8",
+  "dimensions": [
+    2065,
+    1347
+  ],
+  "matplotlib": "3.10.9",
+  "scope": "The spectral overlay uses the matched fixed central modal profile at the vendor planes; the peak-registration and cavity analyses retain the wavelength-dependent local profiles. All local and commercial spectra retain their measured wavelengths. Open linewidth markers indicate incomplete qualification; diamond marks require a candidate meeting the native multi-probe temporal controls."
+}

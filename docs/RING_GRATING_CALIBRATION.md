@@ -1,6 +1,6 @@
 # Ring spectra and grating radiation
 
-These local CPU studies answer different optical questions. The ring study launches one guided mode and records the through and drop spectra. The grating study measures the fraction of incoming guided power radiated upward and separately measures how much of a specified incoming Gaussian beam couples into a guide.
+The ring studies launch a guided mode and measure transmission, reflection and the two upper-bus outputs. The grating studies measure radiation from a guided input and, in a separate experiment, coupling from an incident Gaussian beam. The tables identify the physical dimension, mesh, solver and execution target for each measurement.
 
 ## Reproducing the eight-period grating comparison
 
@@ -37,8 +37,7 @@ The Ansys total falls just inside the 0.10 rad phase tolerance at 1550 nm becaus
 From the repository root, the checked paths for reproducing the figure are
 
 ```bash
-PYTHONPATH=. .venv/bin/python scripts/store_verification_spectra.py bend \
-  --archive datasets/differential-bend-12sigma/differential-bend-spectra.npz
+PYTHONPATH=. .venv/bin/python scripts/store_verification_spectra.py bend
 PYTHONPATH=. .local/meep-conda/bin/python scripts/plot_differential_bend.py \
   --output datasets/calibration-figures/differential-bend.png
 ```
@@ -49,7 +48,39 @@ The calibrated spectra are local scientific data. A fresh checkout can rebuild t
 python3 scripts/prepare_loaded_ring_references.py datasets/loaded-ring-x-registration-preflight
 ```
 
-## Ring add/drop filter
+## Full three-dimensional ring against Ansys
+
+The measured 3D device has a 3.1 µm radius, two 100 nm bus gaps, a 400 × 180 nm silicon core, silica below and air above. It uses a fixed refractive index over the band. Each component of the local four-port comparison uses the same central TE port profile across frequency as the filed Ansys FDTD example. The native fields and the published port plane locations determine the comparison. [Ansys source project and four-port data](https://optics.ansys.com/hc/en-us/articles/360042800213-Ring-resonator-getting-started-Final-parameter-extraction) · [Physics, controls and limits](verification/loaded-ring-x-registration-protocol.json)
+
+Resampling the *same* archived unshifted fields at 0.025 nm raised the 20 and 24 cells/µm peak estimates by 0.02762 and 0.02213 in absolute power. Repeating both full devices with a longer source cutoff changed the two matched-grid peak heights by only −0.0000234 and −0.0000230. The new peaks were 0.690236 at 1545.675 nm and 0.592387 at 1544.775 nm using the local wavelength-dependent port profiles. The sample spacing sets the peak-location precision; the actual time record sets frequency resolution. [Matched old and new spectra](verification/loaded-ring-sampling-control.json)
+
+Independently measured open 90° and 270° bends predicted a −0.880 to −0.863 nm change between the two meshes at the coarse ring's measured resonance. The new loaded-ring spectrum moved −0.900 nm. Allowing a smooth maximum anywhere between its two adjacent lower samples and repeating with both coarser interpolation grids gave a measured-minus-predicted interval of −0.087 to +0.031 nm. The data cannot resolve a separate coupling-phase contribution on that scale. The half-circle phase change exceeded the 0.10 rad mesh limit at both peak brackets. This phase comparison gives no estimate of the drop height. [Signed phase roots and matching material tensors](verification/loaded-ring-arc-phase.json)
+
+The device and both straight buses kept their physical dimensions while the ring center moved horizontally by zero, plus half a cell or minus half a cell. The two half-cell positions differ by one complete lattice step. Their power differences stayed within 0.01 on every jointly qualified bin at both meshes. Their plane-corrected phases agreed within 0.05 rad everywhere the corresponding phase controls resolved them. Moving from zero to half a cell changed the measured peak height in opposite directions on the two meshes. The ten stages used 7,723.02 s of native CUDA integration and 8,314.90 s of worker wall time. Each 20 cells/µm full ring advanced 3,601,360 cells for 111,966 steps. Each 24 cells/µm full ring advanced 6,250,272 cells for 134,360 steps. [Native timing, spectra, phase masks and resource records](verification/loaded-ring-x-registration.json)
+
+| Design and horizontal displacement | Central drop peak (nm) | Peak drop power | Loaded Q from half-height width |
+| --- | ---: | ---: | ---: |
+| Ansys FDTD, published samples | 1550.092 | 0.71532 | 1091.1 |
+| FDTDX 20 cells/µm, zero | 1545.675 | 0.69024 | 932.7 |
+| FDTDX 20 cells/µm, +½ / −½ | 1545.075 / 1545.075 | 0.64325 / 0.64323 | 883.9 / 883.9 |
+| FDTDX 24 cells/µm, zero | 1544.775 | 0.59239 | 834.6 |
+| FDTDX 24 cells/µm, +½ / −½ | 1545.200 / 1545.200 | 0.72170 / 0.72171 | 999.6 / 999.6 |
+
+The detailed local peaks in this table use wavelength-dependent port profiles and 0.025 nm spectral sampling. The commercial comparison uses its filed central TE profile at each physical port. At the exact published peak wavelength the six local results yielded 0.01758–0.02555 drop power. At their respective local peaks the reflected and upper add-port powers each ranged from about 0.035 to 0.092, compared with 0.00101 and 0.00110 at the Ansys peak. The local uncollected fraction was 0.172–0.205, compared with 0.246 for the corresponding Ansys measurement. This fraction includes radiation, other modes and numerical imbalance. No local case passed the absolute drop-phase comparison against the Ansys file. These full-device cases use the Ansys geometry. The independent Tidy3D geometry has its own bend results above. [All four ports, physical planes and fixed-profile controls](verification/loaded-ring-x-registration.json)
+
+All six frequency-domain linewidth estimates passed their sampling and duration tests. The post-source field measurements failed the independent free-decay and held-out single-pole criteria in all six cases. The reported Q values describe the measured spectral widths. The data leave the intrinsic and external decay rates unresolved. [Independent multi-probe pole fits](verification/loaded-ring-poles.json) · [Held-out decay-window results](verification/loaded-ring-holdout.json)
+
+With the local numerical archive and the two verified public Ansys inputs in place, regenerate both figures from the repository root. The first figure shows the registration controls, complete drop shape and linewidth. The second accounts for the four guided outputs at each device's own peak. [Registration figure provenance](verification/loaded-ring-registration-figure.json) · [Four-port figure provenance](verification/loaded-ring-port-budget-figure.json)
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/store_verification_spectra.py loaded-ring
+PYTHONPATH=. .local/meep-conda/bin/python scripts/plot_loaded_ring_registration.py \
+  --public datasets/loaded-ring-x-registration-preflight \
+  --output datasets/calibration-figures/loaded-ring-registration.png \
+  --budget-output datasets/calibration-figures/loaded-ring-port-budget.png
+```
+
+## Planar Meep ring add/drop filter
 
 The Meep model propagates a planar magnetic Hz field. It uses the published lateral ring and bus layout, and evaluates the symmetric vertical slab's fundamental TE index at 1.55 µm from the declared core thickness. The in-plane solver holds that index fixed over the sweep. This removes vertical radiation and vertical index dispersion. Those omissions matter for both free spectral range (FSR) and linewidth. An independent finite-height MPB strip calculation reports the straight-guide group-delay estimate λ²/(2πR n_g). This estimate also omits bend and coupling phase. Its value is kept separate from the measured ring spectrum.
 
@@ -108,7 +139,7 @@ The complete grating campaign includes actual reference/device modal amplitudes 
 
 The complete ring campaign retains both vendors’ loaded spectra, the rejected short-time controls, PML/clearance/aperture changes, bare-ring poles at three meshes and four-port complex amplitudes. The checks qualify reference normalization, passivity and observation-window consistency. Absolute bare-ring wavelength convergence has a separate reported flag and remains unresolved for the non-aligned meshes. [Complete campaign](verification/v011-ring.json) · [Complete original arrays](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-ring-arrays.npz)
 
-## Reproduce locally
+## Reproduce the planar Meep studies locally
 
 Run the programs with the managed Meep/MPB interpreter from the workbench source checkout and choose fresh output directories:
 
@@ -128,4 +159,4 @@ Run the programs with the managed Meep/MPB interpreter from the workbench source
 
 For a long campaign, pass the same checkpoint directory after an interruption. Each grating stage, bare-ring pole or complete referenced planar-ring spectrum is written atomically and checked against its settings, numerical worker source, native solver versions, array hash and result hash before reuse. Interrupted stages are recomputed. `--loaded-case` selects one planar vendor ring with a straight reference. The default runs the full two-vendor ring campaign.
 
-Each run writes its inputs, numerical comparisons and sensitivities to `report.json` and the corresponding measured arrays to `arrays.npz`. The full campaigns repeat independent excitations on several meshes, with a substantial local CPU runtime. FDTDX CPU/NVIDIA routes for these particular ring and grating measurements remain open.
+These Meep commands write the inputs, numerical comparisons and sensitivities to `report.json` and the measured arrays to `arrays.npz`. The full campaigns repeat independent excitations on several meshes and can require substantial CPU time. The NVIDIA measurements above have their own geometry, sources and verification receipts.

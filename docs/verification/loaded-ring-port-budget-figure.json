@@ -1,0 +1,15 @@
+{
+  "input_sha256": {
+    "docs/verification/loaded-ring-x-registration.json": "e7ff546aefebd96b10aba7636b3bc71d1fd94df5d991a4045f00c6c371689aac"
+  },
+  "script_sha256": "384f52ff07df165161ccd91dc8aa727e16e46e1369752255e552d38b0f76ef63",
+  "bytes": 94697,
+  "sha256": "762745feb7591217650a6a39ff722c7dce5be7515a27a86008ad24428059ebae",
+  "dimensions": [
+    1802,
+    1032
+  ],
+  "matplotlib": "3.10.9",
+  "local_file": "datasets/calibration-figures/loaded-ring-port-budget.png",
+  "scope": "Each row uses its own sampled central drop maximum. All four TE guided powers are measured with the central port profile; uncollected is the signed complement to their sum."
+}
