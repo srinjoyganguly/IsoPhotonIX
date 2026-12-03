@@ -6,6 +6,14 @@ channel at each end of a finite-height rectangular guide. A straight guide and
 a centred cladding-filled gap are supported, with an optional continuous
 substrate. Arbitrary rings, bends and couplers remain geometry drafts.
 
+## Configurable sources and multimode receivers
+
+Open the [measured finite-height two-mode example](../examples/finite-guide-multimode.json) with **Open project file**. Under **Studies & results**, choose **Edit study** and **Custom sources and modal planes**. The Meep CPU study accepts up to four signed electric dipoles or guided-mode launches, one to four X-normal receiver planes, and one to four MPB band numbers. Set each dipole component and position, or choose the direction and band for a modal launch. Configure absorbing or zero-Bloch periodic transverse boundaries independently. A repeated substrate-to-air discontinuity along Z is rejected. The two X boundaries absorb outgoing waves.
+
+Run the example to inspect the final signed 3D fields and the positive- and negative-X modal amplitudes at each receiver. The run archive includes the complex tangential Ey, Ez, Hy and Hz arrays, actual transverse axes and quadrature weights. Net selected modal power is the sum of forward powers minus backward powers. Total plane flux includes additional modes and radiation. A reference-normalized scattering matrix requires independently measured matched launches. [Native solver and gauge convention](../backend/adapters/meep_guide_ports.py) · [Meep mode decomposition](https://meep.readthedocs.io/en/latest/Mode_Decomposition/)
+
+The tested strip is 1.2 µm wide and 0.5 µm high with lossless indices 2.1/1.44. At 1550 nm and 16 cells/µm both guided bands passed the signed power, bidirectional propagation, 120/150 fs duration and phase checks. The 1 µm plane-to-plane phase residuals against MPB were ±0.0688 and ±0.0829 rad. At 14 cells/µm band 1 missed the 0.15 rad limit in both directions at ±0.1661 rad. Reversing two electric dipoles reversed the stored final electric volume and complex tangential E/H exactly. Other widths, wavelengths, branch degeneracies, and modes near cutoff need independent checks. [Fifteen measured native cases](verification/guide-multimode.json) · [Declared thresholds](verification/guide-multimode-protocol.json)
+
 ## Open the editable gap project
 
 In Studio, open the finite-height gap starter from Help or choose **Two-port waveguide gap** in **New project**. Inspect the rails in Design, then open the port study under **Studies & results**. The steps below also describe the earlier reference workspace.

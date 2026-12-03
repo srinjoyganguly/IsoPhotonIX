@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "study_type": "waveguide-3d",
+  "geometry": {
+    "schema": "isophotonix-geometry",
+    "schema_version": 1,
+    "units": "um",
+    "name": "Finite-height guide with two modal receivers",
+    "mode": "draft-3d",
+    "domain": {
+      "x": 8.0,
+      "y": 4.0,
+      "z": 4.0
+    },
+    "objects": [
+      {
+        "id": "core",
+        "name": "Finite-height core",
+        "visible": true,
+        "kind": "box",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "size": {
+          "x": 8.0,
+          "y": 1.2,
+          "z": 0.5
+        },
+        "radius": 1.0,
+        "inner_radius": 0.6,
+        "rotation_deg": 0.0,
+        "refractive_index": 2.1
+      }
+    ]
+  },
+  "wavelength_um": 1.55,
+  "cladding_index": 1.44,
+  "resolution": 16,
+  "duration_fs": 150.0,
+  "pml_um": 0.75,
+  "solver": "meep",
+  "device": "cpu",
+  "experiment": {
+    "sources": [
+      {
+        "kind": "guided-mode",
+        "x_um": -2.0,
+        "y_um": 0.0,
+        "z_um": 0.0,
+        "amplitude": 1.0,
+        "component": null,
+        "band": 1,
+        "direction": 1
+      }
+    ],
+    "monitor_x_um": [
+      -0.5,
+      0.5
+    ],
+    "bands": [
+      1,
+      2
+    ],
+    "y_boundary": "pml",
+    "z_boundary": "pml"
+  }
+}
