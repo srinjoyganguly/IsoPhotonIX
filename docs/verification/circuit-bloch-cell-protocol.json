@@ -1,0 +1,39 @@
+{
+  "schema": "isophotonix-circuit-bloch-cell-protocol-v1",
+  "question": "Does a time-domain Bloch cell with the same transverse Yee mesh and finite prism recover the measured travelling-guide index and its nonmonotonic mesh motion?",
+  "reference": "docs/verification/hierarchy-travelling-phase.json, central upper guide channels, both launch directions",
+  "fixed": {
+    "input": "datasets/cascaded-four-port/mask-2/model.json",
+    "wavelength_um": 1.55,
+    "k_cycles_per_um": [
+      1.64,
+      1.675,
+      1.71
+    ],
+    "meshes_per_um": [
+      16,
+      20,
+      28
+    ],
+    "nominal": "1 axial Yee cell at all k, two cells at central k, Bloch x, unchanged 7 x 4 um transverse cell with 0.75 um y/z PML, mirror-z, Courant 0.5, 0.50 x 0.25 um Cartesian silicon prism, original physical x extension, upper rail y=1.25, z=0. n=3.48/1.45. Turn off geometry replication: the single long prism already spans the full Bloch cell and both ends.",
+    "translation": "repeat nominal one-cell three-k experiment after shifting the same prism and probes by +0.5/resolution in y only; do not alter material, dimensions or boundaries",
+    "homogeneous": "each mesh, 1 and 2 axial cells, center k, uniform n=3.48, zero transverse wavevector, periodic transverse boundaries and transversely uniform Ey launch. Compare the native frequency to the exact Yee dispersion relation arcsin(C*sin(pi*k*dx)/n)/(pi*dt).",
+    "mode": "positive-frequency TE-like guided bound mode from an Ey Gaussian pulse centered at f=1/1.55, fwidth=0.085 per um, cutoff=4. Independently sample signed complex Ey at guide center and y+0.125 um. Fit unwrapped native phase slope against actual times over 115–150 and 160–195 um/c; reject pi alias, relative envelope nulls, nonfinite frequencies and residuals above threshold. Verify late transverse Ey dominance, central even symmetry and low cladding field. No phase intercept or frequency offset is used in index inversion.",
+    "inversion": "For each native mesh/offset fit a quadratic through the three k(f) samples and interpolate at exactly f=1/1.55; central sample linear leave-one-out to diagnose curvature, require a bracket and increasing f(k). Compare roundtrip-free predicted phase over 19 um to the separately measured travelling-guide index and report target minus measured signed residual and mesh changes."
+  },
+  "gates": {
+    "late_frequency_window_difference_per_um": 0.00002,
+    "independent_probe_difference_per_um": 0.00002,
+    "phase_fit_rms_rad": 0.01,
+    "min_window_amplitude_over_max": 0.9,
+    "homogeneous_yee_error_per_um": 0.00002,
+    "one_vs_two_cell_center_frequency_per_um": 0.00002,
+    "minimum_Ey_fraction_over_Ex_Ey_Ez_on_local_cross_section": 0.65,
+    "even_Ey_relative_asymmetry_at_y_plus_minus_0p125": 0.06,
+    "exterior_Ey_to_center_amplitude_at_y_plus_minus_0p75_max": 0.2,
+    "index_linear_vs_quadratic_max": 0.00065,
+    "travel_phase_error_at_19um_rad": 0.12,
+    "translation": "Attribute transverse registration sensitivity only if the shifted index changes by at least the 19 um / 0.12 rad budget on at least two meshes and all shifted extraction controls pass. This would establish sensitivity, not convergence to continuum. No commercial target or fit."
+  },
+  "limits": "CPU3, one thread, no accelerator, repeat no failed case in place. Retain private native traces, exact runtime/steps/hash; stop a stage at 6 minutes or campaign after 65 minutes, report missing or failed gates. Official Meep Python interface and frequency-vs-Bloch-wavevector band-diagram tutorial."
+}
