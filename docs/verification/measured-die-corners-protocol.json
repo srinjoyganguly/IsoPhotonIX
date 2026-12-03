@@ -1,0 +1,7 @@
+{
+  "schema": "isophotonix-metrology-corners-protocol-v1",
+  "source": "Y. Xing et al., Photonics Research 6 (2018) 1008, Table 4 and Figures 2 and 9. DOI 10.1364/PRJ.6.001008",
+  "pdf_sha256": "98f6a56bdc99006801a8ba0692da8c17243138831cd09c9e39b130aff06fa4df",
+  "geometry": "For the single 450 nm nominal drawn oxide-clad silicon strip, make the pair of observed die means separately. Each width is the base of an 85 degree trapezoid. Central die base/height 469.34/211.58 nm, edge die 463.88/212.86 nm. Optical inversion errors reported 0.37/0.26 nm. These values are optical extractions using a simulated material/geometry map.",
+  "controls": "Independently derive top width = bottom width - 2 h tan(5 deg), verify generated polygon and finite-height solver provenance, then replay both as Meep CPU projects. Independently solve the finite transverse trapezoid at 1.55 um with MPB at two meshes. Record distinct effective indices and differences with mesh. Assumed constant n(Si)=3.48, n(oxide)=1.44. Report any unresolved difference. No population yield, foundry qualification, or per-device optical prediction claimed."
+}
