@@ -3,7 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 
-CATALOG_SHA256 = "9f950574fc00826d6fe7c94b2dd11d536da918f4abdfb392842fc11f11b5b3b8"
+CATALOG_SHA256 = "de07800b5878a87ccdb3f893bd06e2a6673d805cca5969c044b6d2376ae935ac"
 
 def measured_ring_catalog(root):
     payload=(Path(root)/"docs/verification/ring-workbench-measurements.json").read_bytes()

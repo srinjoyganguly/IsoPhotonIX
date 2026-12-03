@@ -1,5 +1,6 @@
 """Reduce public native receipts into the compact shipped ring measurement catalog."""
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -16,6 +17,31 @@ def row(value):
     return dict(wavelength_nm=1000*value["wavelength_um"],drop_power=value["drop_power"],
                 stable=value["qualified"],window_power_span=value["window_power_span"],
                 window_position_span_nm=value["window_position_span_nm"])
+
+
+def phase_mechanisms():
+    paths=[BASE/name for name in ("ring-three-mesh-guide-shifts.json","ring-three-mesh-bend.json","ring-first-pass-arc.json.gz")]
+    straight,bend,arc=[json.loads(gzip.decompress(p.read_bytes()) if p.suffix==".gz" else p.read_bytes()) for p in paths]
+    contrasts=[]
+    for old,new in ((20,24),(24,28)):
+        k=f"r{old}_to_r{new}"
+        direct=arc["comparisons"][k]
+        ideal=bend["pairs"][k]
+        pulse=straight["pairs"][k][1]
+        measured=direct["actual_central_shift_nm"]
+        if abs(measured-ideal["measured_shift_nm"])>1e-8 or abs(measured-pulse["ring_shift_nm"])>1e-8:
+            raise ValueError("The physical ring diagnostics used different measured central lines.")
+        sample=[row["predicted_shift_nm"] for row in ideal["samples"]]
+        contrasts.append(dict(mesh_pair=[old,new],observed_nm=measured,straight_nm=pulse["mean_reference_shift_nm"],
+              ideal_bend_nm=[min(sample),max(sample)],first_pass_nm={v["arc"]:v["conditional_shift_range_nm"] for v in direct["arcs"]},
+              quarter_difference_nm=direct["maximum_quarter_prediction_difference_nm"],uniform_cause=direct["uniform_arc_cause_identified"]))
+    windows=[j["windows"] for j in arc["meshes"]]
+    clipped=[sum(any(not p["packet_pass"] for p in w["probes"]) for w in rows) for rows in windows]
+    total={len(w) for w in windows}
+    if len(set(clipped))!=1 or len(total)!=1:raise ValueError("The paired mesh windows cannot share the same label.")
+    return dict(contrasts=contrasts,window_count=total.pop(),clipped_window_count=clipped[0],edge_limit=.20,quarter_limit_nm=.30,
+        peak_edge_fraction=max(max(q["left_edge_to_peak"],q["right_edge_to_peak"]) for r in windows for w in r for q in w["probes"]),
+        source_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
 
 
 def build():
@@ -70,7 +96,7 @@ def build():
                 central_power_change=d["r24_to_r28_local"]["height_change"])
         reference=d["independent_Tidy3D_reference"]
         tidy={k:reference[k] for k in ("source_url","published_central_nm","measured_central_nm","central_difference_nm","stable_bins","total_bins")}
-    return dict(schema=1,components="Finite-height bus-loaded add/drop ring",rows=rows,lumerical=published,tidy3d=tidy,
+    return dict(schema=1,components="Finite-height bus-loaded add/drop ring",rows=rows,lumerical=published,tidy3d=tidy,phase_mechanisms=phase_mechanisms(),
         common_planes_x_um=[-3.85,3.85,-3.85,3.85],channel_order=["reflection","through","drop","add_side"],
         note="Lumerical and Tidy3D use distinct example geometries. The Tidy3D measurement is separate from the 100 nm-gap Ansys ring.")
 

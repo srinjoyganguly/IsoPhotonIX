@@ -8,11 +8,38 @@ type Row={id:string;label:string;peaks:Peak[];source_url:string;central_error_nm
   independent_refinement?:{local_r24_to_r28:boolean;extrapolation:boolean;central_wavelength_change_nm:number;central_power_change:number};
   clock:{device_kind:string;cells:number;steps:number;cuda_event_elapsed_seconds:number;compile_seconds:number};
   field_and_two_references_cuda_seconds:number;commercial_phase:Record<string,{eligible:number;within_0p10:number}>};
-type Catalog={rows:Row[];channel_order:string[];common_planes_x_um:number[];note:string;
+type Contrast={mesh_pair:number[];observed_nm:number;straight_nm:number;ideal_bend_nm:number[];
+  first_pass_nm:Record<string,number[]>;quarter_difference_nm:number;uniform_cause:boolean};
+type PhaseMechanisms={contrasts:Contrast[];window_count:number;clipped_window_count:number;edge_limit:number;quarter_limit_nm:number;peak_edge_fraction:number};
+type Catalog={phase_mechanisms?:PhaseMechanisms;rows:Row[];channel_order:string[];common_planes_x_um:number[];note:string;
   lumerical:{wavelength_nm:number;drop_power:number};tidy3d:{source_url:string;central_difference_nm:number;stable_bins:number;total_bins:number}};
 const units=(n:number)=>n.toLocaleString('en-GB');
 const signed=(n:number,digits:number)=>(n>=0?'+':'')+n.toFixed(digits);
 const portNames:Record<string,string>={reflection:'Return',through:'Through',drop:'Drop',add_side:'Add'};
+
+function PhaseDiagnostics({study}:{study:PhaseMechanisms}){
+  const range=(v:number[])=>v.map(n=>signed(n,3)).join(' to ');
+  const methods:[string,(r:Contrast)=>string][]=[
+    ['Observed full-ring shift',r=>signed(r.observed_nm,3)],
+    ['Straight-guide prediction',r=>signed(r.straight_nm,3)],
+    ['Straight guide plus ideal bend',r=>range(r.ideal_bend_nm)],
+    ['First pulse, bottom to right quarter',r=>range(r.first_pass_nm['bottom-right'])],
+    ['First pulse, right to top quarter',r=>range(r.first_pass_nm['right-top'])],
+    ['First pulse, bottom to top half-turn',r=>range(r.first_pass_nm['bottom-top'])],
+  ];
+  return <section aria-label="Ring phase and mesh diagnostics">
+    <h4>What shifts the resonance?</h4>
+    <p>The observed shift comes from the full-ring drop peaks. The other estimates use straight-guide phase, isolated bend modes or signed first-transit fields. Each model uses zero fitted wavelength offsets.</p>
+    <table aria-label="Observed and estimated ring wavelength shifts"><caption>Change in central wavelength (nm)</caption>
+      <thead><tr><th>Method</th>{study.contrasts.map(r=><th key={r.mesh_pair.join()}>{r.mesh_pair.join(' → ')} cells/µm</th>)}</tr></thead>
+      <tbody>{methods.map(([name,render])=><tr key={name}><th>{name}</th>{study.contrasts.map(r=><td key={r.mesh_pair.join()}>{render(r)}</td>)}</tr>)}</tbody>
+    </table>
+    <p>{study.clipped_window_count} of {study.window_count} pulse windows per mesh exceeded the {(100*study.edge_limit).toFixed(0)}% edge-amplitude limit.
+      {' '}The highest edge amplitude was {(100*study.peak_edge_fraction).toFixed(1)}% of the packet peak.
+      {' '}The maximum difference between quarter-arc predictions was {study.contrasts.map(r=>r.quarter_difference_nm.toFixed(3)).join(' and ')} nm
+      {' '}across the two mesh changes, against a {study.quarter_limit_nm.toFixed(2)} nm limit. The scattering location remains unresolved.</p>
+  </section>;
+}
 
 export function LoadedRingMeasurements(){
   const [catalog,setCatalog]=useState<Catalog|null>(null),[error,setError]=useState(''),[id,setId]=useState('');
@@ -51,6 +78,7 @@ export function LoadedRingMeasurements(){
         {' '}Device and both reference runs used {data.field_and_two_references_cuda_seconds.toFixed(2)} CUDA seconds.</p>
       <a href={data.source_url} target="_blank" rel="noreferrer">Full native measurement receipt</a>
     </details>
+    {catalog.phase_mechanisms&&<PhaseDiagnostics study={catalog.phase_mechanisms}/>}
     <RingSpectra selected={id} filedNm={catalog.lumerical.wavelength_nm} filedPower={catalog.lumerical.drop_power}/>
     <p>{catalog.note} Its central wavelength difference was {signed(catalog.tidy3d.central_difference_nm,2)} nm,
       with {catalog.tidy3d.stable_bins}/{catalog.tidy3d.total_bins} stable bins. <a href={catalog.tidy3d.source_url} target="_blank" rel="noreferrer">Tidy3D reference</a></p>

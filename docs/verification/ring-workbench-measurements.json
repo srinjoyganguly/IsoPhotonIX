@@ -317,6 +317,76 @@
     "stable_bins": 240,
     "total_bins": 241
   },
+  "phase_mechanisms": {
+    "contrasts": [
+      {
+        "mesh_pair": [
+          20,
+          24
+        ],
+        "observed_nm": 2.5000000000002274,
+        "straight_nm": 0.23861046290403465,
+        "ideal_bend_nm": [
+          -0.30489511921993895,
+          0.6696209621048776
+        ],
+        "first_pass_nm": {
+          "bottom-right": [
+            1.7525095632767362,
+            1.9225775889769985
+          ],
+          "right-top": [
+            2.276825061220403,
+            2.452218631459618
+          ],
+          "bottom-top": [
+            2.0954966895672578,
+            2.1049346065305006
+          ]
+        },
+        "quarter_difference_nm": 0.6997090681828819,
+        "uniform_cause": false
+      },
+      {
+        "mesh_pair": [
+          24,
+          28
+        ],
+        "observed_nm": -5.2999999999999545,
+        "straight_nm": -9.408235509618066,
+        "ideal_bend_nm": [
+          -9.79762251578764,
+          -8.848660228784055
+        ],
+        "first_pass_nm": {
+          "bottom-right": [
+            -5.421496278480993,
+            -5.2646862132930945
+          ],
+          "right-top": [
+            -4.901394869608023,
+            -4.751610313481114
+          ],
+          "bottom-top": [
+            -5.087061221206999,
+            -5.08264027170137
+          ]
+        },
+        "quarter_difference_nm": 0.669885964999879,
+        "uniform_cause": false
+      }
+    ],
+    "window_count": 9,
+    "clipped_window_count": 2,
+    "edge_limit": 0.2,
+    "quarter_limit_nm": 0.3,
+    "peak_edge_fraction": 0.2888334533663999,
+    "source_sha256": {
+      "ring-three-mesh-guide-shifts.json": "f5a3ce9dd50f3a8cb15bdfa7716fe04f205e951d5877f5d8f16e74f55da72958",
+      "ring-three-mesh-bend.json": "5a80aa43606e07ea25dd0b603976105a7022562bebfd59491afece522928b5bb",
+      "ring-first-pass-arc.json.gz": "240c378dd8266316520f8289921248d5a26b25cdacf20e3db1e6e8aa498afceb"
+    }
+  },
   "common_planes_x_um": [
     -3.85,
     3.85,

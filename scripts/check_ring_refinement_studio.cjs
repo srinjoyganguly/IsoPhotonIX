@@ -14,7 +14,7 @@ async function main(){
     page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==origin)external.push(r.url());});
     const api=await page.request.get(origin+'/api/calibrations/ring-refinement');assert.equal(api.status(),200);const expected=await api.json();
     const btn=name=>page.getByRole('button',{name,exact:true});
-    const runs=[],spectra=[];
+    const runs=[],spectra=[],mechanisms=[];
     for(const width of [1440,390])for(const workspace of ['studio','reference']){
       await page.setViewportSize({width,height:920});
       await page.goto(workspace==='studio'?origin:origin+'/?workspace=legacy');
@@ -46,6 +46,17 @@ async function main(){
         runs.push({workspace,width,mesh:r.id,central_power:r.peaks[1].drop_power,
           phase_channel_count:4,elapsed_cuda_seconds:r.clock.cuda_event_elapsed_seconds});
       }
+      const mechanism=panel.getByRole('region',{name:'Ring phase and mesh diagnostics'});
+      const mechanismRows=mechanism.getByRole('table').locator('tbody tr');
+      const signed=v=>(v>=0?'+':'')+v.toFixed(3);
+      for(const [i,row] of expected.phase_mechanisms.contrasts.entries()){
+        const fields=[[row.observed_nm],[row.straight_nm],row.ideal_bend_nm,...['bottom-right','right-top','bottom-top'].map(k=>row.first_pass_nm[k])];
+        for(const [j,values] of fields.entries())
+          assert.equal(await mechanismRows.nth(j).locator('td').nth(i).innerText(),values.map(signed).join(' to '));
+        const text=await mechanism.innerText();assert(text.includes(row.quarter_difference_nm.toFixed(3)));
+        mechanisms.push({workspace,width,mesh_pair:row.mesh_pair,observed_nm:row.observed_nm,quarter_limit_nm:expected.phase_mechanisms.quarter_limit_nm,uniform_cause:row.uniform_cause});
+      }
+      assert((await mechanism.innerText()).includes(expected.phase_mechanisms.clipped_window_count+' of '+expected.phase_mechanisms.window_count+' pulse windows'));
       const graph=panel.getByRole('region',{name:'Native four-port ring spectra',exact:true});
       for(const [port,quantity,range] of [['drop','power','central'],['reflection','phase','full']]){
         await graph.getByRole('combobox',{name:'Spectral port'}).selectOption(port);
@@ -75,7 +86,7 @@ async function main(){
       }
     }
     assert.equal(errors.length,0);assert.equal(external.length,0);
-    await fs.writeFile(output,JSON.stringify({procedure:'scripts/check_ring_refinement_studio.cjs',observed:runs,inspected_spectra:spectra,
+    await fs.writeFile(output,JSON.stringify({procedure:'scripts/check_ring_refinement_studio.cjs',observed:runs,inspected_spectra:spectra,phase_diagnostics:mechanisms,
       page_errors:errors,external_requests:external},null,2)+'\n');
   }finally{await browser.close();}
 }
