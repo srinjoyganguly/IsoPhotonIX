@@ -1,0 +1,15 @@
+{
+  "schema": "isophotonix-independent-strip-cut-audit-v1",
+  "source": "Product commit 61be251; registered before the additional unequal-span acquisition and quantitative handling audit.",
+  "physics": "500 × 220 nm silicon strip at 1.55 µm. Original E,D,H are MPB complex phasors normalized to positive unit forward power, with the dominant transverse E maximum real and positive. Report local phase on (-π,π] modulo 2π; only where component amplitude > 1e−4 of that field family’s peak full vector norm.",
+  "cases": [
+    "Existing 3 µm square native quasi-TE r96, quasi-TM r128 and r160.",
+    "New quasi-TE r96 project with y=4.375 and z=2.75 µm, all other quantities fixed. Native display strides must be different and both >1."
+  ],
+  "controls": [
+    "Reconstruct display on returned physical coordinates by independently locating each native array element and compare absolute or signed field, phase, intensity and physical ε. Every displayed coordinate and every y/z line sample must match the native array; 1e−12 maximum absolute point difference, wrapped for phase. No interpolation in cuts.",
+    "Test y and z cuts at different non-grid-fixed requested coordinates, including native planes absent from decimated display. Use the nearest physical orthogonal sample; verify native bounds, CSV values, both coordinates, explicit phase absence and physical units.",
+    "Check the full native phase validity count (and nonzero weak samples), top and bottom out-of-range requests refused, and resolves at actual endpoints. Signed-transposition control must produce a different physical response in the asymmetrical core; distinguish core at |y|≈.18 µm,z≈0 from cladding at |z|≈.18 µm,y≈0. Compare raw saved 2D orientation and local sample with design across a non-square grid, including direct native material point checks.",
+    "This is a readout and coordinate-integrity audit. It does not establish additional mode-area or general commercial convergence."
+  ]
+}
