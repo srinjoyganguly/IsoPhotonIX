@@ -89,7 +89,8 @@ def run(config: dict, output_dir: Path) -> dict:
     layout = grid_layout(config)
     started = time.perf_counter()
     requested = config["device"]
-    if config.get("sheet_modal_x_um"):
+    launch_band=(config.get("sheet_source") or {}).get("mode_band")
+    if config.get("sheet_modal_x_um") or launch_band:
         # FDTDX's local eigenmode callback requires CPU availability during readout.
         # The shared ports runtime still explicitly pins and checks Maxwell steps on the requested target.
         from .fdtdx_ports_adapter import _ports_runtime
@@ -132,11 +133,17 @@ def run(config: dict, output_dir: Path) -> dict:
     polarization = drive.get("component","Ey")
     direction = drive.get("direction","+")
     amplitude = drive.get("amplitude",1.)
-    source = fdtdx.UniformPlaneSource(name="excitation", partial_grid_shape=tuple(layout["source_shape"]),
-        fixed_E_polarization_vector=(0, 1, 0) if polarization=="Ey" else (0, 0, 1),
-        direction=direction, static_amplitude_factor=amplitude, normalize_by_energy=False,
+    source_args=dict(name="excitation",direction=direction,static_amplitude_factor=amplitude,
         temporal_profile=fdtdx.SingleFrequencyProfile(num_startup_periods=4),
-        wave_character=fdtdx.WaveCharacter(wavelength=config["wavelength_um"] * 1e-6))
+        wave_character=fdtdx.WaveCharacter(wavelength=config["wavelength_um"]*1e-6))
+    if launch_band:
+        layout["source_shape"]=[1,shape[1]-2*pml,shape[2]-2*pml]
+        layout["source_start"]=[layout["source_start"][0],pml,pml]
+        source=fdtdx.ModePlaneSource(partial_grid_shape=tuple(layout["source_shape"]),
+            mode_index=launch_band-1,filter_pol="te",**source_args)
+    else:
+        source=fdtdx.UniformPlaneSource(partial_grid_shape=tuple(layout["source_shape"]),
+            fixed_E_polarization_vector=(0,1,0) if polarization=="Ey" else (0,0,1),normalize_by_energy=False,**source_args)
     constraints.append(source.set_grid_coordinates(axes=(0, 1, 2), sides=("-", "-", "-"), coordinates=tuple(layout["source_start"])))
     key = jax.random.PRNGKey(0)
     receivers, placements = detectors(fdtdx, config, layout)
@@ -161,6 +168,27 @@ def run(config: dict, output_dir: Path) -> dict:
     material_error = float(np.max(np.abs(epsilon_xyz - expected)))
     if epsilon_xyz.shape != shape or not np.allclose(epsilon_xyz, expected, rtol=1e-6, atol=1e-6):
         raise RuntimeError("The initialized FDTDX material grid differs from the explicit geometry translation.")
+    prepared=None
+    if launch_band or config.get("sheet_mode_count",1)>1:
+        from .fdtdx_guide_planes import prepare_basis
+        prepared=prepare_basis(config,layout,arrays,sim.time_step_duration,max(launch_band or 1,config.get("sheet_mode_count",1)))
+    if launch_band:
+        from fdtdx.core.physics.modes import compute_mode
+        from .fdtdx_ports3d_adapter import canonical_source_profile
+        src=objects["excitation"]
+        e,h,n=compute_mode(frequency=299792458e6/config["wavelength_um"],inv_permittivities=src._inv_permittivity,
+            inv_permeabilities=src._inv_permeability,resolution=dx*1e-6,direction=direction,
+            mode_index=launch_band-1,filter_pol="te",dtype=jnp.float32)
+        se,sh,gauge=canonical_source_profile(e,h,mode_index=launch_band-1)
+        source_neff=abs(float(np.real(np.asarray(n))))
+        receiver_neff=float(prepared[1][launch_band-1][0]["mode_neff"][0].real)
+        if abs(source_neff-receiver_neff)>1e-5:
+            raise ValueError("Native source and forward receiver solve different guided modes.")
+        signed_power=float(.5*dx**2*np.sum(se[1]*sh[2]-se[2]*sh[1]))
+        if (1 if direction=="+" else -1)*signed_power<=0:
+            raise ValueError("The native source E/H fields have the wrong energy-flow direction.")
+        src=src.aset("_E",jax.device_put(se,target)).aset("_H",jax.device_put(sh,target))
+        objects=objects.aset("object_list",[src if item.name=="excitation" else item for item in objects.object_list])
     setup_s = time.perf_counter() - started
     print(f"FDTDX 3D: material grid verified; compiling {shape} cells, {sim.time_steps_total} time steps, six-face PML", flush=True)
     with timing.compile():
@@ -175,6 +203,9 @@ def run(config: dict, output_dir: Path) -> dict:
         timing.end_steps()
     performance = timing.report(shape=shape, steps=int(final_step), dt_seconds=sim.time_step_duration,
                                 spacing_um=dx, pml_cells=pml)
+    print(f"Native acquisition {performance['acquisition_id']}: {performance['steps']} steps, "
+          f"{performance['synchronized_step_seconds']:.6f} synchronized seconds, "
+          f"CUDA elapsed seconds {performance['cuda_event_elapsed_seconds']}.",flush=True)
     actual = final_arrays.fields.E.device
     if actual != target:
         raise RuntimeError("FDTDX's 3D result fields are on a different execution device; fallback refused.")
@@ -190,7 +221,7 @@ def run(config: dict, output_dir: Path) -> dict:
     raw_axes = {f"raw_{axis}_um": np.arange(count) * dx - count * dx / 2 for axis, count in zip("xyz", shape)}
     output_dir = Path(output_dir); output_dir.mkdir(parents=True, exist_ok=True)
     probe_arrays, probe_meta = readout(config, layout, final_arrays.detector_states, int(final_step), sim.time_step_duration)
-    plane_arrays, plane_meta = modal_readout(config, layout, final_arrays, sim.time_step_duration)
+    plane_arrays, plane_meta = modal_readout(config, layout, final_arrays, sim.time_step_duration, prepared)
     np.savez_compressed(output_dir / "arrays.npz", field=fields[1], fields=fields, epsilon=epsilon,
         raw_fields=raw_fields, raw_epsilon=raw_epsilon, **axes, **raw_axes, **probe_arrays, **plane_arrays)
     peaks = {name: float(np.max(np.abs(values))) for name, values in zip(("Ex", "Ey", "Ez"), fields)}
@@ -207,18 +238,19 @@ def run(config: dict, output_dir: Path) -> dict:
         "time_step_fs": sim.time_step_duration * 1e15, "simulated_time_fs": int(final_step) * sim.time_step_duration * 1e15,
         "setup_seconds": setup_s, "compile_seconds": timing.compile_s, "compute_seconds": timing.step_s,
         "total_seconds": time.perf_counter() - started,
-        "source": {"type": f"finite uniform E/H plane directed {direction}x; not an eigenmode", "component": polarization,
+        "source": {"type": f"finite quasi-TE guided band {launch_band} directed {direction}x" if launch_band else f"finite uniform E/H plane directed {direction}x; not an eigenmode", "component": polarization,
+            **({"mode_band":launch_band,"native_filter":"te","actual_mode_neff":source_neff,"mode_signed_power":signed_power,"gauge_real_imag":[float(gauge.real),float(gauge.imag)]} if launch_band else {}),
             "direction": direction, "amplitude": amplitude,
             "requested_x_um": layout["requested_source_x_um"], "x_um": (layout["source_start"][0] - shape[0] / 2) * dx,
             "grid_start_xyz": layout["source_start"],
             "grid_shape_xyz": layout["source_shape"], "wavelength_um": config["wavelength_um"],
             "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
-            "normalization": "unit electric polarization scaled by the signed drive amplitude; no energy normalization"},
+            "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude" if launch_band else "unit electric polarization scaled by the signed drive amplitude; no energy normalization"},
         "boundaries": {"x": "PML", "y": "PML", "z": "PML", "pml_cells": pml, "actual_pml_um": pml * dx},
         "geometry_translation": object_records, "material_grid_check": {"passed": True, "maximum_absolute_error": material_error},
         "assumptions": ["Finite-height rectangular dielectric guide; full 3D Maxwell time evolution.",
             "Isotropic, lossless nondispersive media. Grid-quantized material boxes, no subpixel smoothing.",
-            "Source injects a finite uniform E/H plane; it is not a solved waveguide eigenmode.",
+            "Source injects the selected field-identified local quasi-TE mode." if launch_band else "Source injects a finite uniform E/H plane; it is not a solved waveguide eigenmode.",
             "Field amplitudes are not calibrated against Meep's electric-current sheet.",
             "No normalized transmission, mode purity, or scientific convergence claim.",
             "Displayed fields are explicit spatial averages to common cell centres; raw fields retain staggered Yee locations in the export.",

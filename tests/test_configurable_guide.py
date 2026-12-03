@@ -81,6 +81,32 @@ class GuideExperimentTest(unittest.TestCase):
             with self.subTest(changes=changes),self.assertRaises(ValidationError):
                 Waveguide3DConfig.model_validate(dict(config,**changes))
 
+    def test_two_band_project_round_trip_and_source_target(self):
+        import json
+        from pathlib import Path
+        fixture=Path(__file__).resolve().parents[1]/"examples/finite-guide-two-band.json"
+        cfg=json.loads(fixture.read_bytes())
+        native=normalize_project(cfg).compile()
+        self.assertEqual(native.sheet_mode_count,2)
+        self.assertEqual(native.sheet_source.mode_band,2)
+        self.assertEqual(native.sheet_modal_x_um,[-1.5,-.5,.5,1.5])
+        self.assertIn("band 2",native.warnings()[0])
+        for patch in ({"solver":"meep"},{"sheet_mode_count":3},{"sheet_modal_x_um":[]},
+                      {"sheet_source":dict(cfg["sheet_source"],component="Ez")}):
+            with self.subTest(patch=patch),self.assertRaises(ValidationError):
+                Waveguide3DConfig.model_validate(dict(cfg,**patch))
+        self.assertNotIn("sheet_mode_count",example3d().model_dump(by_alias=True))
+
+    def test_odd_mode_uses_the_positive_lobe_instead_of_its_center_node(self):
+        import numpy as np
+        from backend.adapters.fdtdx_ports3d_adapter import canonical_source_profile
+        e=np.zeros((3,1,9,5),complex)
+        e[1,0,2,2],e[1,0,6,2]=-1j,1j
+        ce,ch,gauge=canonical_source_profile(e,2*e,mode_index=1)
+        self.assertAlmostEqual(ce[1,0,6,2],1.)
+        self.assertAlmostEqual(ce[1,0,2,2],-1.)
+        np.testing.assert_allclose(ch,2*ce)
+
     def test_native_detector_trilinear_coordinates_reproduce_affine_vector(self):
         import numpy as np
         from backend.adapters.fdtdx_guide_probes import probe_grid

@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "study_type": "waveguide-3d",
+  "geometry": {
+    "schema": "isophotonix-geometry",
+    "schema_version": 1,
+    "units": "um",
+    "name": "Wide finite-height two-band waveguide",
+    "mode": "draft-3d",
+    "domain": {
+      "x": 6.0,
+      "y": 4.5,
+      "z": 4.0
+    },
+    "objects": [
+      {
+        "id": "core",
+        "name": "Finite-height core",
+        "visible": true,
+        "kind": "box",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "size": {
+          "x": 6.0,
+          "y": 1.5,
+          "z": 0.5
+        },
+        "radius": 1.0,
+        "inner_radius": 0.6,
+        "rotation_deg": 0.0,
+        "refractive_index": 2.5
+      }
+    ]
+  },
+  "wavelength_um": 1.55,
+  "cladding_index": 1.44,
+  "resolution": 18,
+  "duration_fs": 110.0,
+  "pml_um": 0.75,
+  "solver": "fdtdx",
+  "device": "cpu",
+  "sheet_modal_x_um": [
+    -1.5,
+    -0.5,
+    0.5,
+    1.5
+  ],
+  "sheet_mode_count": 2,
+  "sheet_source": {
+    "mode_band": 2,
+    "x_um": 0.0,
+    "component": "Ey",
+    "amplitude": 1.0,
+    "direction": "+"
+  }
+}

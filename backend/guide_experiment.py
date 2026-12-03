@@ -30,6 +30,7 @@ class GuideSource(GuideModel):
 
 
 class GuideSheetSource(GuideModel):
+    mode_band: Literal[1,2] | None = Field(default=None,exclude_if=lambda value:value is None)
     x_um: float
     component: Literal["Ey","Ez"] = "Ey"
     amplitude: float = Field(default=1.,ge=-10.,le=10.)
@@ -37,6 +38,8 @@ class GuideSheetSource(GuideModel):
 
     @model_validator(mode="after")
     def nonzero(self):
+        if self.mode_band and self.component!="Ey":
+            raise ValueError("The guided-mode source supports the quasi-TE family.")
         if self.amplitude == 0.:
             raise ValueError("Set a nonzero signed sheet amplitude.")
         return self

@@ -15,11 +15,22 @@ from .fdtdx_ports_adapter import _ports_runtime, measured_energy_tail
 from .fdtdx3d_adapter import cell_center_fields
 
 
-def canonical_source_profile(electric, magnetic):
+def mode_phase_anchor(electric, mode_index=0):
+    import numpy as np
+    ey=electric[1,0]
+    if mode_index==0:
+        return ey[ey.shape[0]//2,ey.shape[1]//2]
+    if mode_index!=1:
+        raise ValueError("Only the fundamental and first antisymmetric quasi-TE modes are supported.")
+    positive=ey[ey.shape[0]//2+1:,:]
+    return positive.ravel()[np.argmax(abs(positive))]
+
+
+def canonical_source_profile(electric, magnetic, *, mode_index=0):
     """Fix the arbitrary eigenvector phase before real-valued TFSF injection."""
     import numpy as np
     e,h=np.asarray(electric),np.asarray(magnetic)
-    anchor=e[1,0,e.shape[2]//2,e.shape[3]//2]
+    anchor=mode_phase_anchor(e,mode_index)
     if not np.isfinite(anchor) or abs(anchor)<1e-9:
         raise RuntimeError('The fundamental source-mode Ey phase anchor is unavailable.')
     phase=np.exp(-1j*np.angle(anchor))
@@ -109,7 +120,7 @@ def modal_amplitudes(phasors, mode_e, mode_h, cell_area_um2):
     return np.stack([plus, minus], axis=1), power
 
 
-def port_basis(ep, frequencies, frequencies_hz, dx, dt, highest_cladding, core_index):
+def port_basis(ep, frequencies, frequencies_hz, dx, dt, highest_cladding, core_index, *, mode_index=0):
     """Frequency-resolved power basis for one measured transverse material plane."""
     import numpy as np
     import jax.numpy as jnp
@@ -120,12 +131,12 @@ def port_basis(ep, frequencies, frequencies_hz, dx, dt, highest_cladding, core_i
     raw_es, raw_hs = [], []
     for f, f_hz in zip(frequencies, frequencies_hz):
         e, h, n = compute_mode(frequency=float(f_hz), inv_permittivities=ep,
-            inv_permeabilities=1., resolution=dx*1e-6, direction='+', mode_index=0, filter_pol='te', dtype=jnp.float32)
+            inv_permeabilities=1., resolution=dx*1e-6, direction='+', mode_index=mode_index, filter_pol='te', dtype=jnp.float32)
         e,h,n = np.asarray(e),np.asarray(h),complex(np.asarray(n))
         ey_fractions.append(require_quasi_te_mode(e))
-        anchor = e[1,0,aperture[0]//2,aperture[1]//2]
+        anchor=mode_phase_anchor(e,mode_index)
         if not np.isfinite(anchor) or abs(anchor) < 1e-9:
-            raise RuntimeError('Fundamental Ey mode phase anchor is unavailable.')
+            raise RuntimeError('The guided Ey mode phase anchor is unavailable.')
         gauge = np.exp(-1j*np.angle(anchor)); e=e*gauge;h=h*gauge
         transverse = np.concatenate([e[1:].ravel(),h[1:].ravel()])
         imaginary_fraction = np.linalg.norm(transverse.imag)/np.linalg.norm(transverse)
@@ -146,6 +157,8 @@ def port_basis(ep, frequencies, frequencies_hz, dx, dt, highest_cladding, core_i
               'ey_transverse_fraction': ey_fractions, 'minimum_ey_transverse_fraction': .5,
               'edge_electric_l2_fraction': edge_fractions,
               'gauge': 'Ey at the center sample is real and positive; common +x basis at both ports'}
+    if mode_index==1:
+        record["gauge"]="Ey at the largest positive-Y lobe sample is real and positive; common +x basis at all ports."
     return data, record
 
 

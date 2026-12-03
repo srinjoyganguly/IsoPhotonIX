@@ -58,6 +58,7 @@ class Waveguide3DConfig(StrictModel):
 
     experiment: GuideExperiment | None = Field(default=None,exclude_if=lambda value:value is None)
     sheet_modal_x_um: list[float] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
+    sheet_mode_count: Literal[1,2] = Field(default=1,exclude_if=lambda value:value==1)
     sheet_source: GuideSheetSource | None = Field(default=None,exclude_if=lambda value:value is None)
     sheet_probes_um: list[GuidePoint] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
 
@@ -116,6 +117,10 @@ class Waveguide3DConfig(StrictModel):
             raise ValueError("Each 3D PML must span at least eight grid cells.")
         if domain.x - 2 * self.pml_um < 4:
             raise ValueError("Leave at least 4 µm of propagation length between X PML layers.")
+        if self.sheet_mode_count==2 and not self.sheet_modal_x_um:
+            raise ValueError("Select at least one modal receiver for the two-band readout.")
+        if self.sheet_source and self.sheet_source.mode_band and self.solver!="fdtdx":
+            raise ValueError("Select FDTDX for the directed guided-mode launch.")
         if self.sheet_modal_x_um:
             if self.solver != "fdtdx" or self.experiment:
                 raise ValueError("Select FDTDX for sheet-mode receivers, or the Meep custom modal study.")
@@ -173,6 +178,10 @@ class Waveguide3DConfig(StrictModel):
             return ["Finite-height Meep CPU study. Positive and negative X amplitudes use local unit-power MPB modes.",
                     "Transverse periodic boundaries repeat the complete scene at zero Bloch wavevector. X uses PML.",
                     "Finite-pulse modal amplitudes depend on the drive and capture time. Absolute S-parameters require a matched reference."]
+        if self.sheet_source and self.sheet_source.mode_band:
+            return [f"Finite-height FDTDX propagation with a signed quasi-TE band {self.sheet_source.mode_band} eigenmode launch.",
+                    "The eigenmode uses the full nonabsorbing transverse section. The executable study verifies its guided index and signed normal flux.",
+                    "Complex modal amplitudes use the local incident source normalization. Absolute S-parameters require an independent matched reference."]
         return ["Full 3D finite-height, lossless nondispersive straight guide; all six faces use PML.",
                 "Finite electric sheet/plane excitation, not an eigenmode. No normalized transmission or mode-purity result.",
                 "Meep current-sheet and FDTDX directed E/H-plane injection are different; amplitudes are not calibrated across solvers.",

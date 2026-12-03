@@ -20,14 +20,15 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
   const [parameters,setParameters]=useState(()=>Object.fromEntries(fields.map(([key])=>[key,String(study.settings[key])])));
   const [experiment,setExperiment]=useState<GuideExperiment|undefined>(study.settings.experiment);
   const [sheetProbes,setSheetProbes]=useState<GuidePoint[]>(study.settings.sheet_probes_um??[]);
+  const [bands,setBands]=useState<1|2>(study.settings.sheet_mode_count??1);
   const [receivers,setReceivers]=useState<number[]>(study.settings.sheet_modal_x_um??[]);
   const [sheetSource,setSheetSource]=useState<SheetSource|undefined>(study.settings.sheet_source);
   const selected=useMemo(()=>{
     const [solver,device]=target.split('/') as [Settings['solver'],Settings['device']];
     const values=Object.fromEntries(fields.map(([key])=>[key,parameters[key].trim()===''?NaN:Number(parameters[key])]));
-    const drive=sheetSource&&!experiment?{...sheetSource,direction:solver==='fdtdx'?sheetSource.direction:undefined}:undefined;
-    return {...study,name:name.trim(),settings:{...study.settings,...values,solver,device,experiment,sheet_source:drive,sheet_modal_x_um:!experiment&&receivers.length?receivers:undefined,sheet_probes_um:!experiment&&sheetProbes.length?sheetProbes:undefined}};
-  },[experiment,name,parameters,receivers,sheetProbes,sheetSource,study,target]);
+    const drive=sheetSource&&!experiment?{...sheetSource,mode_band:solver==='fdtdx'?sheetSource.mode_band:undefined,direction:solver==='fdtdx'?sheetSource.direction:undefined}:undefined;
+    return {...study,name:name.trim(),settings:{...study.settings,...values,solver,device,experiment,sheet_source:drive,sheet_mode_count:!experiment&&receivers.length&&bands===2?bands:undefined,sheet_modal_x_um:!experiment&&receivers.length?receivers:undefined,sheet_probes_um:!experiment&&sheetProbes.length?sheetProbes:undefined}};
+  },[bands,experiment,name,parameters,receivers,sheetProbes,sheetSource,study,target]);
   const valid=!!name.trim()&&fields.every(([k,,min,max,step])=>selected.settings[k]>=min&&selected.settings[k]<=max&&(step==='any'||Number.isInteger(selected.settings[k])));
   const check=useStudyAdmission<unknown>(project,valid?selected:undefined);
   const available=useModeTarget(true,0,nativeGuideTarget(selected.settings));
@@ -47,7 +48,7 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
     {!experiment&&<>
       <GuideSheetControls source={sheetSource} initialX={-project.geometry.domain.x/2+Number(parameters.pml_um)+.5}
         directed={selected.settings.solver==='fdtdx'} onChange={setSheetSource}/>
-      <SheetReceiverControls positions={receivers} onChange={setReceivers} enabled={selected.settings.solver==='fdtdx'}/>
+      <SheetReceiverControls positions={receivers} onChange={setReceivers} bands={bands} setBands={setBands} enabled={selected.settings.solver==='fdtdx'}/>
       <GuidePointControls probes={sheetProbes} updateProbes={setSheetProbes}/>
     </>}
     {check.error&&<p className="studio-error" role="alert">{check.error}</p>}
