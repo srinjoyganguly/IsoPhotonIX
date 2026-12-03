@@ -1,0 +1,125 @@
+{
+  "schema": "isophotonix-native-architecture-lineage-audit",
+  "version": 1,
+  "scope": "Read-only inventory of local native jobs and canonical projects. Negative controls alter copies of actual measured results, and live negative HTTP tests use an isolated in-memory manager view.",
+  "archive_inventory": {
+    "native_job_records": 227,
+    "study_solver_device_combinations": {
+      "beamz-planar / beamz / cpu": 5,
+      "beamz-planar / beamz / gpu": 1,
+      "causal-film-1d / meep / cpu": 20,
+      "dbr-cavity-1d / meep / cpu": 8,
+      "layout-3d / fdtdx / cpu": 7,
+      "layout-3d / fdtdx / gpu": 7,
+      "layout-3d / meep / cpu": 22,
+      "periodic-te / fourier-modal / cpu": 5,
+      "periodic-te / fourier-modal / gpu": 2,
+      "periodic-tm / fourier-modal / cpu": 63,
+      "periodic-tm / fourier-modal / gpu": 1,
+      "planar-eme / eigenmode-expansion / cpu": 3,
+      "scalar-angular-spectrum / angular-spectrum / cpu": 8,
+      "scalar-angular-spectrum / angular-spectrum / gpu": 3,
+      "slab / fdtdx / cpu": 2,
+      "slab / fdtdx / gpu": 7,
+      "slab / meep / cpu": 14,
+      "slab-modes / mpb / cpu": 4,
+      "taper-3d / fdtdx / cpu": 1,
+      "taper-3d / fdtdx / gpu": 1,
+      "taper-3d / meep / cpu": 1,
+      "taper-ports-3d / fdtdx / cpu": 1,
+      "taper-ports-3d / fdtdx / gpu": 1,
+      "taper-ports-3d / meep / cpu": 3,
+      "waveguide-3d / fdtdx / cpu": 2,
+      "waveguide-3d / fdtdx / gpu": 3,
+      "waveguide-3d / meep / cpu": 3,
+      "waveguide-ports-2d / fdtdx / cpu": 1,
+      "waveguide-ports-2d / fdtdx / gpu": 1,
+      "waveguide-ports-2d / meep / cpu": 1,
+      "waveguide-ports-3d / fdtdx / cpu": 2,
+      "waveguide-ports-3d / fdtdx / gpu": 3,
+      "waveguide-ports-3d / meep / cpu": 21
+    },
+    "gates": {
+      "recorded_worker_target_and_snapshot_match": 227,
+      "native_settings_identical": 227,
+      "canonical_project_compiles_exactly": 155,
+      "canonical_project_exact_historical_compiler": 2
+    },
+    "normalized_native_formats": {},
+    "historical_box_stack_restorations": [
+      {
+        "job": "341fd82c873848c5ae58f07d98740e4e",
+        "export_http_status": 200,
+        "arrays_sha256": "b0e65cf0cc3ae263a8845e576d60220f688cc81d5d26f703b1a4479741c3b505",
+        "native_config_sha256": "f6a90ca052eddd578a2956163ff52dde8b414f131c00aa3f959e8556f7c54598",
+        "original_first_layer": {
+          "thickness_um": 0.333,
+          "ridge_index": 1.46847,
+          "groove_index": 1.0,
+          "fill": 0.27813504823151125,
+          "centre_fraction": -0.3609324758842443
+        },
+        "current_first_layer": {
+          "thickness_um": 0.33299999999999996,
+          "ridge_index": 1.46847,
+          "groove_index": 1.0,
+          "fill": 0.2781350482315113,
+          "centre_fraction": -0.3609324758842443
+        },
+        "native_configuration_and_raw_fields_preserved": true
+      },
+      {
+        "job": "3be9bc048b22481fa3311e2077fb4714",
+        "export_http_status": 200,
+        "arrays_sha256": "b0e65cf0cc3ae263a8845e576d60220f688cc81d5d26f703b1a4479741c3b505",
+        "native_config_sha256": "f6a90ca052eddd578a2956163ff52dde8b414f131c00aa3f959e8556f7c54598",
+        "original_first_layer": {
+          "thickness_um": 0.333,
+          "ridge_index": 1.46847,
+          "groove_index": 1.0,
+          "fill": 0.27813504823151125,
+          "centre_fraction": -0.3609324758842443
+        },
+        "current_first_layer": {
+          "thickness_um": 0.33299999999999996,
+          "ridge_index": 1.46847,
+          "groove_index": 1.0,
+          "fill": 0.2781350482315113,
+          "centre_fraction": -0.3609324758842443
+        },
+        "native_configuration_and_raw_fields_preserved": true
+      }
+    ],
+    "unresolved": []
+  },
+  "measured_sweep": {
+    "registered_plan": "5fddc20cec96b424e974da7c04e57e599ee05704280b28d2754bdf6373d0f5a4",
+    "archived_case_count": 4,
+    "live_report_completed": true,
+    "physical_direction": "transmission",
+    "signed_order": 0,
+    "live_valid_native_bins": 4,
+    "incorrect_physical_coordinate_http_status": 409,
+    "incorrect_coordinate_error": "Sweep coordinate incidence_deg differs from the value in its physical project.",
+    "fresh_verified_export_sha256": "0626b563438f56d2c09f9e9c1634e542a18699f744e0a287869ab889ad3f0109",
+    "previous_export_sha256": "e322666a5e9c1b990cbb9e0194e15cf2201229528913ca0c728febca18f96ffb",
+    "previous_accepted_mislabeled_case": true,
+    "previous_mismatched_metadata": {
+      "accepted": true,
+      "arrays_exact": true,
+      "physical_results_passed": true
+    },
+    "normal_sweep_python_replay": {
+      "physical_results_passed": true,
+      "versions_match": true,
+      "recorded_implementation_preserved": true
+    },
+    "current_accepted_mislabeled_case": false,
+    "current_mismatched_metadata": {
+      "accepted": false,
+      "arrays_exact": true,
+      "physical_results_passed": false
+    },
+    "passed": true
+  }
+}

@@ -3,6 +3,7 @@ import json
 
 from .archive_io import open_artifact
 from .parameter_sweep import digest
+from .sweep_replay import check_case_inputs, check_plan_identity
 
 
 class UnknownSweep(LookupError):
@@ -22,6 +23,9 @@ def records(manager, request_id):
             or any(r['plan_sha256'] != first['plan_sha256'] or r['count'] != first['count']
                    or r['axes'] != first['axes'] or r.get('sampling') != first.get('sampling') for _, r in rows)):
         raise ValueError('The persisted sweep has inconsistent case records.')
+    if len(rows)==first['count']:
+        check_plan_identity(first['plan_sha256'],rows[0][0]['project']['study_id'],first['axes'],
+                            first.get('sampling',{'kind':'cartesian'}),[spec for _,spec in rows])
     return rows
 
 
@@ -71,10 +75,9 @@ def result(manager, request_id, direction='t', order=0, parameter='S21'):
         case = {k: registered[k] for k in ('index', 'coordinates', 'config_sha256', 'project_sha256')}
         case.update(job_id=job['id'], status=job['status'], error=job.get('error'), elapsed_s=job.get('elapsed_s'),
                     channel=None, samples=[])
+        with open_artifact(directory/'project.json') as f:
+            check_case_inputs(first['axes'],registered,json.load(f),job['config'],job['project'])
         if job['status'] == 'completed':
-            with open_artifact(directory/'project.json') as f:
-                if digest(json.load(f)) != registered['project_sha256']:
-                    raise ValueError('The saved project differs from the registered sweep.')
             case['channel'], case['samples'] = samples(directory, job['config'], direction, order, parameter)
         cases.append(case)
     return {'request_id': str(request_id), 'plan_sha256': first['plan_sha256'], 'axes': first['axes'],

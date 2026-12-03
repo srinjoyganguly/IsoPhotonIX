@@ -7,7 +7,7 @@ from tempfile import TemporaryFile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from .archive_io import open_artifact
-from .parameter_sweep import digest
+from .sweep_replay import check_case_inputs, check_plan_identity
 from .passport import build_passport
 from .reproduce import _cell, _notebook, study_bundle
 
@@ -18,13 +18,16 @@ def sweep_archive(directory, rows, target):
     total = 0
     cases = []
     first = rows[0][1]
+    if len(rows)!=first['count']:
+        raise ValueError('A measured export requires all registered sweep cases.')
+    check_plan_identity(first['plan_sha256'],rows[0][0]['project']['study_id'],first['axes'],
+                        first.get('sampling',{'kind':'cartesian'}),[ticket for _,ticket in rows])
     with ZipFile(target, 'w', compression=ZIP_DEFLATED, compresslevel=5) as bundle:
         for job, ticket in rows:
             path = directory/job['id']
             with open_artifact(path/'project.json') as inp:
                 project = inp.read()
-            if digest(json.loads(project)) != ticket['project_sha256'] or digest(job['config']) != ticket['config_sha256']:
-                raise ValueError('Sweep provenance differs from the stored project or solver configuration.')
+            check_case_inputs(first['axes'],ticket,json.loads(project),job['config'],job['project'])
             _, manifest = build_passport(job, path)
             files = {}
             with TemporaryFile() as single:

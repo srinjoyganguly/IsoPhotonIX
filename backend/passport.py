@@ -32,8 +32,12 @@ def _project_file(output, identity, config):
     selected = next((study for study in document.studies if study.id == identity['study_id']), None)
     if document.id != identity['id'] or document.name != identity['name'] or selected is None:
         raise ValueError('Saved project identity or study selection differs from the run record.')
-    if document.compile(selected.id).model_dump() != config:
-        raise ValueError('Saved project study differs from the executed physical configuration.')
+    compiled=document.compile(selected.id).model_dump()
+    if compiled!=config:
+        from .periodic_project import matches_historical_box_stack
+        if (compiled.get('study_type') not in ('periodic-te','periodic-tm') or
+                not matches_historical_box_stack(document.geometry,selected.settings,compiled,config)):
+            raise ValueError('Saved project study differs from the executed physical configuration.')
     return project_file
 
 

@@ -1,8 +1,31 @@
 """Select an explicitly configured native worker in the local IsoPhotonIX state."""
 import json
 import os
+import re
 from pathlib import Path
 import sys
+
+
+def native_target_matches(config, metadata):
+    """Accept the native adapter's recorded target and reject inconsistent explicit claims."""
+    solver=config['solver']
+    device=config['device']
+    for key in ('device','requested_device'):
+        if key in metadata and metadata[key]!=device:
+            return False
+    if 'solver' in metadata and str(metadata['solver']).casefold()!=solver.casefold():
+        return False
+    actual=metadata.get('actual_device')
+    if not isinstance(actual,str):
+        return False
+    label=actual.casefold().split(' / ',1)[0]
+    if device=='cpu':
+        return re.fullmatch(r'cpu(?::[0-9]+)?',label) is not None
+    if device!='gpu':
+        return False
+    if solver=='angular-spectrum':
+        return actual.startswith('NVIDIA ') and len(actual.strip())>6
+    return re.fullmatch(r'(?:cuda|gpu)(?::[0-9]+)?',label) is not None
 
 
 def default_user_state():
@@ -15,6 +38,14 @@ def default_user_state():
 
 
 def solver_interpreter(solver, device, data_dir):
+    if solver not in ('meep','fdtdx','beamz','mpb','fourier-modal','angular-spectrum','eigenmode-expansion'):
+        raise ValueError('Unknown native solver.')
+    if device is not None and device not in ('cpu','gpu'):
+        raise ValueError('Choose CPU or NVIDIA GPU explicitly.')
+    if solver=='meep' and device=='gpu':
+        raise ValueError('Meep runs on CPU only.')
+    if solver=='fourier-modal' and device is None:
+        raise ValueError('Choose CPU or NVIDIA GPU for Fourier propagation.')
     if solver=='angular-spectrum':
         if device=='cpu':return os.environ.get('ISOPHOTONIX_WAVE_CPU_PYTHON') or sys.executable
         if device=='gpu':return solver_interpreter('fdtdx','gpu',data_dir)

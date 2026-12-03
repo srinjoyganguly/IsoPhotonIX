@@ -105,11 +105,12 @@ def run(config,output):
 '''
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)/'source'
-            for name in ('worker.py','source_snapshot.py','__init__.py'):
-                put(root,'backend/'+name,(ROOT/'backend'/name).read_text())
-            put(root,'backend/study3d.py','"""Fixture schema root."""\n')
-            for name in ('volume','spectra','sparameters'):
-                put(root,f'backend/{name}.py','"""Unused fixture worker branch."""\n')
+            # Use the same closure the installed worker archives. Adding a new native study
+            # must not require a growing, incomplete set of stubs for unused branches.
+            for name,data in source_files(ROOT).items():
+                file=Path(temporary)/name
+                file.parent.mkdir(parents=True,exist_ok=True)
+                file.write_bytes(data)
             put(root,'backend/adapters/meep_adapter.py',adapter)
             for mutate in (False,True):
                 output=Path(temporary)/('changed' if mutate else 'stable');output.mkdir()

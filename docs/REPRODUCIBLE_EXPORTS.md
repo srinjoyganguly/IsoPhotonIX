@@ -256,3 +256,9 @@ as another solver execution or as an originally successful pointwise test.
 Fresh controller/notebook installation was tested on the existing WSL machine.
 Numerical replay uses the already qualified solver environments; installing
 native Meep/CUDA on every platform has not been established.
+
+## Check the executed design and target
+
+A completed-study replay checks the entire physical configuration recorded by the worker, the requested and actual execution targets, the native array inventory and the recorded numerical source. The report exposes `metadata_config_preserved` and `reference_target_verified` alongside the per-array comparisons. An edited design starts a new experiment. An unchanged design with inconsistent native metadata fails the replay check even when every array is identical.
+
+Sweep reports and standalone restores verify each coordinate against its selected study, geometry object or component recipe. The ordered case hashes, axis definitions and sampling method must identify the registered plan. These checks also run when using `sweep.py --restore-only`. Two early periodic TM projects recover their exact original single-box arithmetic and native fields when exporting. Their newer editor compiler uses an algebraically equivalent interval representation. [Measured compatibility and negative controls](verification/architecture-lineage.json).

@@ -77,6 +77,35 @@ def compile_periodic(scene, settings):
     return PeriodicTE(**settings.model_dump(exclude={'background_index'}),period_um=period,layers=layers)
 
 
+def matches_historical_box_stack(scene, settings, current, recorded):
+    """Verify the exact pre-seam v9 box compiler (9757907) for an existing completed run.
+
+    The caller has already applied the current geometry and material admission.
+    Only the original finite stack with one unrotated box per horizontal band qualifies.
+    """
+    outside_layers={key:value for key,value in current.items() if key!='layers'}
+    if outside_layers!={key:value for key,value in recorded.items() if key!='layers'}:
+        return False
+    period=current['period_um']
+    background=settings.background_index
+    layers=[]
+    bottom=None
+    for solid in sorted(scene['objects'],key=lambda s:-s['position']['z']):
+        size,pos=solid['size'],solid['position']
+        top=pos['z']+size['z']/2
+        if bottom is not None:
+            gap=bottom-top
+            if gap < -1e-9:
+                return False
+            if gap > 1e-9:
+                layers.append(dict(thickness_um=gap,ridge_index=background,groove_index=background,
+                                   fill=1.,centre_fraction=0.))
+        bottom=pos['z']-size['z']/2
+        layers.append(dict(thickness_um=size['z'],ridge_index=solid['refractive_index'],groove_index=background,
+                           fill=min(size['x']/period,1.),centre_fraction=pos['x']/period))
+    return layers==recorded['layers']
+
+
 def project_from_config(config):
     """Represent a rectangular stack using the shared editable dielectric geometry."""
     spec=PeriodicTE.model_validate(config)

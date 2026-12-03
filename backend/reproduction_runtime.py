@@ -50,10 +50,10 @@ def compare_results(output, *, rtol=1e-6, atol=1e-12):
     import numpy as np
 
     output, reference = Path(output), BUNDLE / 'reference'
+    manifest = check_bundle()
     if not reference.exists():
         return {'status': 'no_reference', 'passed': None,
                 'reason': 'This was exported before execution; no GUI result was supplied.'}
-    manifest = check_bundle()
     expected_config = json.loads((reference / 'config.json').read_text())
     actual_config = json.loads((output / 'config.json').read_text())
     if actual_config != expected_config:
@@ -73,15 +73,18 @@ def compare_results(output, *, rtol=1e-6, atol=1e-12):
             _hash(output / 'implementation.zip') == old_implementation.get('sha256'))
     details, passed, exact = {}, True, True
     physical_passed, pointwise_passed, diagnostic_variations = True, True, []
-    for original in sorted(reference.glob('*.npz')):
+    numerical_files=sorted(reference.glob('*.npz'))
+    if not any(path.name=='arrays.npz' for path in numerical_files):
+        raise ValueError('A measured study requires its native arrays.npz reference.')
+    for original in numerical_files:
         path = output / original.name
         if not path.is_file():
             details[original.name] = {'passed': False, 'reason': 'Missing reproduced array file'}
             passed = exact = physical_passed = pointwise_passed = False
             continue
         with np.load(original, allow_pickle=False) as old, np.load(path, allow_pickle=False) as new:
-            if set(old.files) != set(new.files):
-                details[original.name] = {'passed': False, 'reason': 'Array names differ'}
+            if not old.files or set(old.files) != set(new.files):
+                details[original.name] = {'passed': False, 'reason': 'Reference or reproduced array inventory is empty or differs'}
                 passed = exact = physical_passed = pointwise_passed = False
                 continue
             records = {}
@@ -146,17 +149,21 @@ def compare_results(output, *, rtol=1e-6, atol=1e-12):
                 exact &= same
             details[original.name] = records
     requested_target_preserved = new_meta.get('config', {}).get('solver') == expected_config['solver'] and new_meta.get('config', {}).get('device') == expected_config['device']
-    actual = str(new_meta.get('actual_device', '')).lower()
-    actual_target_preserved = (actual.startswith(('cuda', 'gpu')) if expected_config['device'] == 'gpu' else actual.startswith('cpu'))
+    if __package__:
+        from . import solver_environment
+    else:
+        solver_environment = _bundled_module('workbench_solver_environment')
+    reference_target_verified = solver_environment.native_target_matches(expected_config,old_meta)
+    actual_target_preserved = reference_target_verified and solver_environment.native_target_matches(expected_config,new_meta)
     if expected_config.get('study_type') == 'scalar-angular-spectrum' and expected_config['device'] == 'gpu':
-        # The JAX worker records its bound CUDA device_kind (e.g. NVIDIA GeForce ...).
-        actual_target_preserved = (actual.startswith('nvidia ') and actual == str(old_meta.get('actual_device', '')).lower())
+        actual_target_preserved &= new_meta.get('actual_device')==old_meta.get('actual_device')
+    metadata_config_preserved = new_meta.get('config') == expected_config == old_meta.get('config')
     recorded_times = {}
     for key in ('field_time_fs', 'simulated_time_fs', 'actual_duration_fs', 'time_steps', 'time_step_fs'):
         if key in old_meta:
             recorded_times[key] = {'reference': old_meta[key], 'reproduced': new_meta.get(key), 'exact': old_meta[key] == new_meta.get(key)}
     times_preserved = all(value['exact'] for value in recorded_times.values())
-    execution_preserved = (requested_target_preserved and actual_target_preserved and times_preserved and
+    execution_preserved = (requested_target_preserved and metadata_config_preserved and actual_target_preserved and times_preserved and
                            versions_match and implementation_preserved is not False)
     passed &= execution_preserved
     physical_passed &= execution_preserved
@@ -164,7 +171,7 @@ def compare_results(output, *, rtol=1e-6, atol=1e-12):
               'physical_results_passed': bool(physical_passed), 'all_arrays_pointwise_passed': bool(pointwise_passed),
               'diagnostic_variations': diagnostic_variations,
               'rtol': rtol, 'atol': atol, 'requested_target_preserved': requested_target_preserved,
-              'actual_target_preserved': actual_target_preserved, 'recorded_physical_times': recorded_times,
+              'actual_target_preserved': actual_target_preserved, 'reference_target_verified': reference_target_verified, 'metadata_config_preserved': metadata_config_preserved, 'recorded_physical_times': recorded_times,
               'actual_device': new_meta.get('actual_device'), 'reference_actual_device': old_meta.get('actual_device'),
               'versions_match': versions_match,
               'snapshot_origin': manifest.get('snapshot_origin', 'export_time_compatibility'),

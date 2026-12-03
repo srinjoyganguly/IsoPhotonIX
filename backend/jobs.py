@@ -435,7 +435,14 @@ class JobManager:
                 else:
                     if not (output/"arrays.npz").exists() or not (output/"metadata.json").exists():
                         raise RuntimeError("Solver exited without numerical results.")
+                    import zipfile
+                    with zipfile.ZipFile(output/'arrays.npz') as archive:
+                        if not any(info.filename.endswith('.npy') and info.file_size>0 for info in archive.infolist()):
+                            raise ValueError('Native worker produced an empty numerical archive.')
                     result = json.loads((output/"metadata.json").read_text())
+                    from .solver_environment import native_target_matches
+                    if result.get('config') != config or not native_target_matches(config,result):
+                        raise ValueError('Native worker metadata differs from the submitted configuration or execution target.')
                 job.update(status="completed", result=result, elapsed_s=round(time.monotonic()-started, 3))
                 self._save(job)
         except Exception as exc:

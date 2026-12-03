@@ -9,6 +9,52 @@ import sys
 ROOT = Path(__file__).resolve().parent
 
 
+def _canonical_hash(value):
+    payload=json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+    return hashlib.sha256(payload).hexdigest()
+
+
+def check_plan_identity(plan_hash, study_id, axes, sampling, cases):
+    if not cases or [c['index'] for c in cases]!=list(range(len(cases))):
+        raise ValueError('A complete sweep requires each ordered case exactly once.')
+    identity=[study_id,axes,[c['project_sha256'] for c in cases],[c['config_sha256'] for c in cases]]
+    if sampling.get('kind')!='cartesian':
+        identity.append(sampling)
+    if _canonical_hash(identity)!=plan_hash:
+        raise ValueError('The sweep axes, sampling, study ID or ordered case hashes differ from its registered plan.')
+
+
+def check_case_inputs(axes, case, project, config, origin):
+    if (_canonical_hash(project)!=case['project_sha256'] or _canonical_hash(config)!=case['config_sha256']
+            or origin['sha256']!=case['project_sha256'] or project['id']!=origin['id']):
+        raise ValueError('Sweep provenance differs from its saved physical project or solver configuration.')
+    studies=[row for row in project['studies'] if row['id']==origin['study_id']]
+    if len(studies)!=1 or len(axes)!=len(case['coordinates']):
+        raise ValueError('Sweep coordinates or selected project study are inconsistent.')
+    scene=project['geometry']
+    for axis,coordinate in zip(axes,case['coordinates'],strict=True):
+        name=axis['parameter']
+        selected=axis.get('objects',[])
+        if type(coordinate) not in (float,int):
+            raise ValueError('A sweep coordinate must be a physical numerical value.')
+        if not selected:
+            actual=[studies[0]['settings'].get(name)]
+        elif name.startswith('component.'):
+            targets={item['id']:item for item in scene.get('components',[])}
+            actual=[targets[key]['parameters'].get(name.split('.',1)[1]) for key in selected]
+        else:
+            targets={item['id']:item for item in scene['objects']}
+            actual=[]
+            for key in selected:
+                value=targets[key]
+                for part in name.split('.'):
+                    value=value[part]
+                actual.append(value)
+        expected=coordinate%360 if name=='rotation_deg' else coordinate
+        if any(type(v) not in (int,float) or v!=expected for v in actual):
+            raise ValueError(f'Sweep coordinate {name} differs from the value in its physical project.')
+
+
 def restore(case, destination):
     destination.mkdir(parents=True, exist_ok=False)
     for name, checksum in case['files'].items():
@@ -36,7 +82,7 @@ def run(output, indices=None, restore_only=False):
     manifest = json.loads((ROOT/'sweep.json').read_bytes())
     cases = manifest['cases']
     selected = list(range(len(cases))) if indices is None else indices
-    if len(set(selected)) != len(selected) or any(type(i) is not int or not 0 <= i < len(cases) for i in selected):
+    if not selected or len(set(selected)) != len(selected) or any(type(i) is not int or not 0 <= i < len(cases) for i in selected):
         raise ValueError('Select distinct case indices from the manifest.')
     output = Path(output).absolute()
     output.mkdir(parents=True, exist_ok=False)
@@ -45,6 +91,9 @@ def run(output, indices=None, restore_only=False):
         case = cases[i]
         path = output/f'case-{i:02d}'
         restore(case, path)
+        origin=json.loads((path/'project-origin.json').read_bytes())
+        check_plan_identity(manifest['plan_sha256'],origin['study_id'],manifest['axes'],manifest.get('sampling',{'kind':'cartesian'}),cases)
+        check_case_inputs(manifest['axes'],case,json.loads((path/'project.json').read_bytes()),json.loads((path/'config.json').read_bytes()),origin)
         row = {k: case[k] for k in ('index','coordinates','job_id','config_sha256','project_sha256')}
         if not restore_only:
             subprocess.run([sys.executable, 'study.py', '--output', 'computed'], cwd=path, check=True)
