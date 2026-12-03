@@ -14,7 +14,7 @@ async function main(){
     page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==origin)external.push(r.url());});
     const api=await page.request.get(origin+'/api/calibrations/ring-refinement');assert.equal(api.status(),200);const expected=await api.json();
     const btn=name=>page.getByRole('button',{name,exact:true});
-    const runs=[];
+    const runs=[],spectra=[];
     for(const width of [1440,390])for(const workspace of ['studio','reference']){
       await page.setViewportSize({width,height:920});
       await page.goto(workspace==='studio'?origin:origin+'/?workspace=legacy');
@@ -46,9 +46,36 @@ async function main(){
         runs.push({workspace,width,mesh:r.id,central_power:r.peaks[1].drop_power,
           phase_channel_count:4,elapsed_cuda_seconds:r.clock.cuda_event_elapsed_seconds});
       }
+      const graph=panel.getByRole('region',{name:'Native four-port ring spectra',exact:true});
+      for(const [port,quantity,range] of [['drop','power','central'],['reflection','phase','full']]){
+        await graph.getByRole('combobox',{name:'Spectral port'}).selectOption(port);
+        await graph.getByRole('combobox',{name:'Quantity'}).selectOption(quantity);
+        await graph.getByRole('combobox',{name:'Wavelength range'}).selectOption(range);
+        const described=graph.getByRole('img',{name:(port==='drop'?'Drop power fraction':'Return phase in radians')+' measured across four ring runs'});
+        await described.waitFor();
+        const values=await (await page.request.get(origin+'/api/calibrations/ring-refinement/spectrum?port='+port+'&observable='+quantity)).json();
+        const slider=graph.getByRole('slider',{name:'Inspect wavelength'});
+        await slider.focus();await slider.press('Home');
+        const table=graph.getByRole('table',{name:'Measured values at the inspected wavelength'});
+        await page.waitForFunction(({node,text})=>node.textContent.includes(text),{node:await table.elementHandle(),text:range==='full'?'1500.000000':'1538.000000'});
+        await graph.getByRole('button',{name:'Inspect filed wavelength'}).click();
+        const at=values.wavelength_nm.indexOf(expected.lumerical.wavelength_nm);assert(at>=0);
+        await page.waitForFunction(({node,text})=>node.textContent.includes(text),{node:await table.elementHandle(),text:expected.lumerical.wavelength_nm.toFixed(6)});
+        assert.equal(await described.locator('path[data-run]').count(),4);
+        assert.equal(await described.locator('[data-vendor]').count(),port==='drop'?1:0);
+        for(const [i,r] of values.runs.entries()){
+          const td=table.locator('tbody tr').nth(i).locator('td');
+          assert.equal(await td.nth(0).innerText(),(r.simulated_time_fs/1000).toFixed(3));
+          assert.equal(await td.nth(1).innerText(),r.values[at]===null?'Masked':r.values[at].toPrecision(6));
+          assert.equal(await td.nth(2).innerText(),r.accepted+'/1003');
+          assert((await described.locator('path[data-run="'+r.id+'"]').getAttribute('d')).includes('M'));
+        }
+        spectra.push({workspace,width,port,quantity,range,filed_index:at,original_valid_counts:values.runs.map(r=>r.accepted),
+          real_plotted_runs:values.runs.length,masked_at_filed_wavelength:values.runs.map(r=>r.values[at]===null)});
+      }
     }
     assert.equal(errors.length,0);assert.equal(external.length,0);
-    await fs.writeFile(output,JSON.stringify({procedure:'scripts/check_ring_refinement_studio.cjs',observed:runs,
+    await fs.writeFile(output,JSON.stringify({procedure:'scripts/check_ring_refinement_studio.cjs',observed:runs,inspected_spectra:spectra,
       page_errors:errors,external_requests:external},null,2)+'\n');
   }finally{await browser.close();}
 }
