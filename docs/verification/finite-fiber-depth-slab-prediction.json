@@ -1,0 +1,134 @@
+{
+  "protocol_sha256": "48885bd740ffea1516545a95f84d98a0a40d43972235415d0201ce308cc4c357",
+  "scope": "First-order TE slab phase matching from independent ridge and residual sections at the native z origin. It predicts only the slab wavelength shift. It omits the finite taper, lateral diffusion, backscattering and radiation.",
+  "continuous": {
+    "mesh_cells_per_um": null,
+    "rib_te_neff_1550": 2.956229146171818,
+    "film_te_neff_1550": 2.1833280288066828,
+    "estimated_first_order_wavelength_um": 1.5749997029467677
+  },
+  "models_by_mesh": {
+    "12": {
+      "volume-average": {
+        "mesh_cells_per_um": 12,
+        "rib_te_neff_1550": 2.9728776285225833,
+        "film_te_neff_1550": 2.083556430477978,
+        "estimated_first_order_wavelength_um": 1.5704639591927008
+      },
+      "residual-depth-only": {
+        "mesh_cells_per_um": 12,
+        "rib_te_neff_1550": 2.9728776285225833,
+        "film_te_neff_1550": 2.300827656539374,
+        "estimated_first_order_wavelength_um": 1.5893702058885284
+      },
+      "direct-yee": {
+        "mesh_cells_per_um": 12,
+        "rib_te_neff_1550": 3.1253363616702097,
+        "film_te_neff_1550": 2.300827656539374,
+        "estimated_first_order_wavelength_um": 1.642031093522177
+      }
+    },
+    "16": {
+      "volume-average": {
+        "mesh_cells_per_um": 16,
+        "rib_te_neff_1550": 2.995997067668062,
+        "film_te_neff_1550": 2.135391316027947,
+        "estimated_first_order_wavelength_um": 1.5844724617882793
+      },
+      "residual-depth-only": {
+        "mesh_cells_per_um": 16,
+        "rib_te_neff_1550": 2.995997067668062,
+        "film_te_neff_1550": 2.209964579337835,
+        "estimated_first_order_wavelength_um": 1.5911006271582242
+      },
+      "direct-yee": {
+        "mesh_cells_per_um": 16,
+        "rib_te_neff_1550": 3.0065420824530933,
+        "film_te_neff_1550": 2.209964579337835,
+        "estimated_first_order_wavelength_um": 1.5950344485381356
+      }
+    },
+    "18": {
+      "volume-average": {
+        "mesh_cells_per_um": 18,
+        "rib_te_neff_1550": 2.9771288142054964,
+        "film_te_neff_1550": 2.1558191756469633,
+        "estimated_first_order_wavelength_um": 1.5795967174467707
+      },
+      "residual-depth-only": {
+        "mesh_cells_per_um": 18,
+        "rib_te_neff_1550": 2.9771288142054964,
+        "film_te_neff_1550": 2.177688783829265,
+        "estimated_first_order_wavelength_um": 1.581575623745386
+      },
+      "direct-yee": {
+        "mesh_cells_per_um": 18,
+        "rib_te_neff_1550": 3.0041862824707053,
+        "film_te_neff_1550": 2.177688783829265,
+        "estimated_first_order_wavelength_um": 1.5916226131515807
+      }
+    },
+    "22": {
+      "volume-average": {
+        "mesh_cells_per_um": 22,
+        "rib_te_neff_1550": 2.9609105369414728,
+        "film_te_neff_1550": 2.1485769839334035,
+        "estimated_first_order_wavelength_um": 1.5730412043970716
+      },
+      "residual-depth-only": {
+        "mesh_cells_per_um": 22,
+        "rib_te_neff_1550": 2.9609105369414728,
+        "film_te_neff_1550": 2.1923733599833515,
+        "estimated_first_order_wavelength_um": 1.5770998537505108
+      },
+      "direct-yee": {
+        "mesh_cells_per_um": 22,
+        "rib_te_neff_1550": 2.994066841605264,
+        "film_te_neff_1550": 2.1923733599833515,
+        "estimated_first_order_wavelength_um": 1.5896649067945179
+      }
+    },
+    "48": {
+      "volume-average": {
+        "mesh_cells_per_um": 48,
+        "rib_te_neff_1550": 2.958359221131953,
+        "film_te_neff_1550": 2.1767287431549067,
+        "estimated_first_order_wavelength_um": 1.5750970160067461
+      },
+      "residual-depth-only": {
+        "mesh_cells_per_um": 48,
+        "rib_te_neff_1550": 2.958359221131953,
+        "film_te_neff_1550": 2.1836433805997353,
+        "estimated_first_order_wavelength_um": 1.5757468493022566
+      },
+      "direct-yee": {
+        "mesh_cells_per_um": 48,
+        "rib_te_neff_1550": 2.963362829731617,
+        "film_te_neff_1550": 2.1836433805997353,
+        "estimated_first_order_wavelength_um": 1.577678420625083
+      }
+    },
+    "192": {
+      "volume-average": {
+        "mesh_cells_per_um": 192,
+        "rib_te_neff_1550": 2.9562756757337625,
+        "film_te_neff_1550": 2.1829195461399062,
+        "estimated_first_order_wavelength_um": 1.5749727693934588
+      },
+      "residual-depth-only": {
+        "mesh_cells_per_um": 192,
+        "rib_te_neff_1550": 2.9562756757337625,
+        "film_te_neff_1550": 2.1833288577337417,
+        "estimated_first_order_wavelength_um": 1.575011426234164
+      },
+      "direct-yee": {
+        "mesh_cells_per_um": 192,
+        "rib_te_neff_1550": 2.956663587262483,
+        "film_te_neff_1550": 2.1833288577337417,
+        "estimated_first_order_wavelength_um": 1.5751617168374341
+      }
+    }
+  },
+  "r12_residual_minus_volume_wavelength_nm": 18.906246695827633,
+  "r12_full_direct_minus_volume_wavelength_nm": 71.56713432947615
+}

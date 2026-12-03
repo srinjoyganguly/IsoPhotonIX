@@ -48,6 +48,8 @@ def sampled_te(m,height,wavelength,mesh, material_model='volume-average'):
 def screen(mesh,material_model='volume-average', material_samples=None, geometry='lumerical'):
     if geometry not in ('tidy3d','lumerical') or (geometry=='tidy3d' and material_samples is not None):
         raise ValueError('Use the indexed material and illumination of one published grating.')
+    if material_model=='residual-depth-only' and geometry!='tidy3d':
+        raise ValueError('Residual-depth control is defined only for the straight Tidy3D device.')
     m=settings(geometry,12)
     def index(height,wavelength):
         medium=m
@@ -59,7 +61,10 @@ def screen(mesh,material_model='volume-average', material_samples=None, geometry
             medium={**m,**{name:math.sqrt(np.interp(wavelength,waves,perms[key]['real'])) for name,key in
                           (('n_si','Si (Silicon) - Palik'),('n_oxide','SiO2 (Glass) - Palik'))}}
         if mesh is None: return continuous_te(medium,height,wavelength)
-        return sampled_te(medium,height,wavelength,mesh,material_model)
+        sampling=material_model
+        if material_model=='residual-depth-only':
+            sampling='volume-average' if height==m['height'] else 'direct-yee'
+        return sampled_te(medium,height,wavelength,mesh,sampling)
     def equation(wavelength):
         rib=index(m['height'],wavelength)
         film=index(m['height']-m['etch'],wavelength)
