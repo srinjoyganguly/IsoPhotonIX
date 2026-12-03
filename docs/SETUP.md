@@ -10,16 +10,21 @@ workers in those interpreters, so Meep's native dependencies and JAX's CUDA
 runtime do not need to share one environment. No environment files or secrets
 need to be uploaded anywhere.
 
-For an installed copy of IsoPhotonIX, use the v0.13.0a2 wheel, then
-`isophotonix setup meep` with Conda to install Meep and MPB.
-`isophotonix web` serves the bundled GUI and `isophotonix doctor`
-checks the solver targets. The [packaging guide](PACKAGING.md) gives the
-installation commands and tested platforms.
+For the current Studio, install a wheel built from the revision you want to use.
+A wheel includes the browser interface and its pinned Python controller dependencies.
+For a source checkout, build the interface with the pnpm version in
+`frontend/package.json`, then build the wheel from the repository root with
+`python -m pip wheel --no-deps --wheel-dir dist .`. Install that wheel into a
+Python 3.11 virtual environment. The v0.13.0a2 wheel is an earlier public release.
+[Build instructions and release downloads](../README.md) · [Upgrading from Photonics Workbench](PACKAGING.md#upgrading-from-photonics-workbench).
 
-For source development, complete sections 1 and 4 to edit the 27-family
-component library locally. Install the appropriate solver environment to run
-the [finite-height taper](TAPER_FIELDS.md) and other qualified studies, including [finite-layout fields](LAYOUT_FIELDS.md) and [taper ports](TAPER_PORTS.md).
-The remaining library families support design editing and geometric export.
+Run `isophotonix web` to open the local service or `isophotonix desktop` for
+a dedicated application window. In **Projects**, choose a starting geometry
+or open a saved project. **Studies & results** sets the numerical model and
+its execution target. Native solvers use separate registered environments.
+Use `isophotonix setup meep` for Meep and MPB or the relevant FDTDX/BeamZ
+setup profile. [Study files and supported imports](PROJECT_FILE.md) ·
+[Desktop window](DESKTOP_WINDOW.md) · [Native setup profiles](PACKAGING.md#install-and-launch).
 
 **Verification note:** The API was installed and tested in fresh isolated
 virtual environments using official PyPI wheels with verified SHA256 hashes.
@@ -264,7 +269,5 @@ through the UI or passed to the CLI:
 
 The output directory must not already exist. The CLI validates the model and
 launches the exact requested solver/device; it never silently substitutes a
-different target. Results are NumPy `.npz` data with `[y, x]` field/material
-arrays, coordinate vectors in micrometres, and any saved time frames in
-femtoseconds. Read `metadata.json` for the input snapshot, actual device,
+different target. Results are NumPy `.npz` data. The original planar field study stores `[y, x]` samples. The finite-height waveguide stores `[z, y, x]` field volumes and separate Cartesian coordinates in µm. Other studies record their native array dimensions, channel conventions and units in their result metadata. Read `metadata.json` for the input snapshot, actual device,
 versions, source assumptions, and measured timings.

@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { request } from './api';
 
-type Usage = { state_path: string; groups: { name: string; allocated_bytes: number }[];
+type Usage = { state_path: string; groups: { name: string; allocated_bytes: number; apparent_bytes:number; skipped_entries:number }[];
   managed: { eligible_bytes: number; entries: { path: string; kind: string; status: string; allocated_bytes: number }[] } };
-const sizes = (n: number) => n < 1024 ? n + ' B' : n < 1024**2 ? (n / 1024).toFixed(1) + ' KiB' : (n / 1024**2).toFixed(1) + ' MiB';
+function sizes(bytes:number){
+  const units=['B','KiB','MiB','GiB','TiB'];
+  let value=bytes,unit=0;
+  while(value>=1024&&unit<units.length-1){value/=1024;unit++;}
+  return (unit?value.toFixed(1):String(value))+' '+units[unit];
+}
 type Reference={id:string;bytes:number;sha256:string;revision:string;url:string;checkout_file_present:boolean;cache_file_present:boolean};
 function CalibrationArchives(){
   const [files,setFiles]=useState<Reference[]>(),[error,setError]=useState(''),[filter,setFilter]=useState(''),[id,setId]=useState(''),[retry,setRetry]=useState(0);
@@ -37,9 +42,9 @@ export function ProjectStorage({ onClose }: { onClose: () => void }) {
   return <dialog ref={dialog} className="storage-dialog" aria-labelledby="storage-title" onCancel={onClose}>
     <div className="studio-row"><h2 id="storage-title">Local storage</h2><button className="studio-action" onClick={onClose}>Close</button></div>
     {error && <p className="studio-error" role="alert">{error}</p>}{!usage && !error && <p role="status">Measuring allocated space…</p>}
-    {usage && <><p className="storage-path">{usage.state_path}</p><dl className="storage-groups">{usage.groups.map(g => <div key={g.name}><dt>{g.name}</dt><dd>{sizes(g.allocated_bytes)}</dd></div>)}</dl>
+    {usage && <><p className="storage-path">{usage.state_path}</p><dl className="storage-groups">{usage.groups.map(g => <div key={g.name}><dt>{g.name}</dt><dd>{sizes(g.allocated_bytes)} allocated · {sizes(g.apparent_bytes)} apparent{g.skipped_entries>0&&<strong className="storage-partial">Partial measurement · {g.skipped_entries} {g.skipped_entries===1?'entry':'entries'} skipped</strong>}</dd></div>)}</dl>
       <h3>Cleanup preview</h3><p>{sizes(usage.managed.eligible_bytes)} eligible. Saved solver results are protected.</p>
-      {usage.managed.entries.length > 0 && <ul>{usage.managed.entries.map(e => <li key={e.path}>{e.path} · {sizes(e.allocated_bytes)} · {e.status}</li>)}</ul>}
+      {usage.managed.entries.length > 0 && <ul>{usage.managed.entries.map(e => <li key={e.path}>{e.path} · {e.status==='protected'?'size not measured':sizes(e.allocated_bytes)} · {e.status}</li>)}</ul>}
       <p>Inspect managed scratch at the command line with <code>isophotonix clean --dry-run</code>.</p></>}
     <details onToggle={e=>setShowArchives(e.currentTarget.open)}><summary>Historical calibration archives</summary>{showArchives&&<CalibrationArchives/>}</details>
   </dialog>;

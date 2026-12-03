@@ -1,6 +1,8 @@
 # Portable IsoPhotonIX projects
 
-An IsoPhotonIX project stores one editable 3D scene and a list of named finite-layout field and two-port scattering studies. Each study stores its source position, wavelength, cladding, mesh, duration, absorbing boundary and selected solver/device. Geometry is stored once. Moving a component changes the physical input for subsequent studies; each study checks whether its model still supports the edited scene. Completed runs retain their original geometry and execution settings.
+An IsoPhotonIX project stores one editable scene and one or more named studies. A draft can have no studies. A study binds its model, parameters and selected solver to that scene. A geometry edit changes subsequent runs. Selecting a completed run shows whether the current compiled study inputs still match its saved inputs. Fields, numerical results and completed-run code exports retain the original inputs even after editing.
+
+Choose a starter under **Projects**, edit the solids under **Design**, then use **Studies & results** to select a model that admits the scene. Current studies include finite-volume fields and ports, material films and cavities, guided slab modes, planar pulse propagation, periodic diffraction, scalar wave optics and finite-wall eigenmode expansion. Each study guide describes its dimensionality and independent comparisons. [Materials and heat](CAUSAL_FILM.md) · [Cavities](DBR_CAVITY.md) · [Scalar wave optics](SCALAR_WAVE_OPTICS.md) · [Periodic diffraction](PERIODIC_DIFFRACTION.md) · [Mode matching](MODE_MATCHING.md).
 
 ## Create, import and run
 
@@ -13,13 +15,13 @@ isophotonix project validate migrated.isophotonix.json
 isophotonix run migrated.isophotonix.json --study field-1 --output my-field-run
 ```
 
-The new command creates a blank scene. An imported finite-layout configuration includes one study named `field-1`. Importing an earlier geometry draft preserves its objects, material assignments, component IDs, port connections and geometry schema, with an empty studies list. Repeating an import of the same normalized input gives the same project ID. An imported finite-height straight/gap modal configuration becomes a version 2 project with a ports-1 study. Other historical study types remain available through their original standalone execution and export commands. A file containing multiple studies requires an explicit study ID for execution.
+The new command creates a blank scene. An imported finite-layout configuration includes one study named `field-1`. Importing an earlier geometry draft preserves its objects, material assignments, component IDs, port connections and geometry schema, with an empty studies list. Repeating an import of the same normalized input gives the same project ID. An imported finite-height straight/gap modal configuration becomes a version 2 project with the `ports-1` study. The earlier native `waveguide-3d` file becomes a `guide-1` study. It keeps its original lossless guide, optional substrate, excitation, boundary conditions and selected Meep/FDTDX target. The saved configuration can still run directly through `isophotonix run`. For this model, Meep uses a finite Ey current sheet and FDTDX uses a directed E/H plane. The amplitudes of these sources have separate normalizations. A file containing multiple studies requires an explicit study ID for execution.
 
 ## Editable file and execution snapshot
 
 Version 1 has the top-level fields `schema` (`isophotonix-project`), `schema_version` (integer 1), `id`, `name`, `geometry` and `studies`. Each study has an `id`, a `name` and a `settings` object. The settings follow the finite-layout `layout-3d` schema version 6 with the geometry supplied by the project. Lengths are in µm, duration is in fs, and positions use the geometry's Cartesian x/y/z axes. The project reader accepts at most 4 MiB of JSON and 64 uniquely identified studies. Duplicate JSON keys, non-finite numbers, unsupported versions and unknown fields fail validation. Project documents contain data only.
 
-IsoPhotonIX allows structural validation and saving of an unfinished design. Compiling a study checks the current physical geometry, source, grid and simulation budget. The job submit route checks the explicitly selected target. Meep uses CPU. FDTDX supports a configured CPU or NVIDIA GPU. Future material, fabrication and circuit studies require their own physical models.
+IsoPhotonIX allows structural validation and saving of an unfinished design. Compiling a study checks the current physical geometry, source, grid and simulation budget. The job submit route checks the explicitly selected target. Meep uses CPU. FDTDX supports a configured CPU or NVIDIA GPU. MPB, Fourier-modal diffraction, BeamZ, angular spectrum and eigenmode expansion each use the device choices supported by their study. A project can also retain a process stack and GDS cell hierarchy.
 
 ## Two-port scattering from the editor
 

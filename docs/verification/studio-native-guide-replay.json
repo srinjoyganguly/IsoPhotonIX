@@ -1,0 +1,117 @@
+{
+  "schema": "isophotonix-native-waveguide-export-replay-v1",
+  "project_id": "90ccfcd694084e5f4eed3e8dfa962b28",
+  "study_type": "waveguide-3d",
+  "solver": "meep",
+  "bundle_sha256": "cc2839f4f3b0931df237e60e2e3f81f3f89b598f28edba9509af599b40a9780b",
+  "reference_device": "CPU",
+  "replays": {
+    "python": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "field": 0.0,
+        "fields": 0.0,
+        "epsilon": 0.0,
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "z_um": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU",
+      "timings": {
+        "initialization_s": 2.034007247999398,
+        "compute_s": 8.467229947000305,
+        "export_s": 0.42764829999941867,
+        "total_s": 10.928885494999122
+      }
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "field": 0.0,
+        "fields": 0.0,
+        "epsilon": 0.0,
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "z_um": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU",
+      "timings": {
+        "initialization_s": 2.000255938000919,
+        "compute_s": 8.16644511100094,
+        "export_s": 0.4378321029980725,
+        "total_s": 10.60453315199993
+      },
+      "rendered_png_outputs": 1,
+      "executed_code_cells": 6
+    }
+  },
+  "standalone_comparison": {
+    "equal_native_config": true,
+    "saved_shape_order": "z,y,x, with component leading in fields",
+    "all_arrays_bitwise_equal": true,
+    "actual_device": "CPU",
+    "timings": {
+      "initialization_s": 2.2024977559995023,
+      "compute_s": 11.777606477000518,
+      "export_s": 0.48474314200211666,
+      "total_s": 14.464847375002137
+    },
+    "arrays": {
+      "field": {
+        "shape": [
+          64,
+          64,
+          128
+        ],
+        "dtype": "float32",
+        "sha256": "25c09203a94f74317a9803ec6e2a6425a29503e991a2aaf8294fdd7ea9b5db62"
+      },
+      "fields": {
+        "shape": [
+          3,
+          64,
+          64,
+          128
+        ],
+        "dtype": "float32",
+        "sha256": "e9bb36fa6d997f507aa20e0b6ece10fda7e1336fc78489930c6fe86d222618e1"
+      },
+      "epsilon": {
+        "shape": [
+          64,
+          64,
+          128
+        ],
+        "dtype": "float32",
+        "sha256": "683dade561bbe0adfbf87c743d62a9bff7a2f799546b6266f866b9a69d095701"
+      },
+      "x_um": {
+        "shape": [
+          128
+        ],
+        "dtype": "float64",
+        "sha256": "8c96562f21f29d4b39e4553b63cd888a12e57aabc2ab84cdd0c098c4cb6f1202"
+      },
+      "y_um": {
+        "shape": [
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f61b1cfbd892a8183ab18baebef509dbb9960532c31f940c00eccc89ca884d55"
+      },
+      "z_um": {
+        "shape": [
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f61b1cfbd892a8183ab18baebef509dbb9960532c31f940c00eccc89ca884d55"
+      }
+    }
+  }
+}

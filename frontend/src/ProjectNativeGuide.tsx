@@ -1,0 +1,38 @@
+import {useMemo, useState} from 'react';
+import {useStudyAdmission} from './ProjectModalStudy';
+import {useModeTarget} from './ProjectSlabModes';
+import type {NativeGuideStudy, Project} from './projectStore';
+
+type Settings=NativeGuideStudy['settings'];
+type Parameter='wavelength_um'|'cladding_index'|'resolution'|'duration_fs'|'pml_um';
+const fields:[Parameter,string,number,number,number|'any'][]=[
+  ['wavelength_um','Vacuum wavelength (µm)',.5,3,'any'],['cladding_index','Cladding index',1,2.5,'any'],
+  ['resolution','Resolution (cells/µm)',10,32,1],['duration_fs','Duration (fs)',20,150,'any'],
+  ['pml_um','PML thickness (µm)',.5,1.5,'any'],
+];
+export function nativeGuideTarget(s:Pick<Settings,'solver'|'device'>){
+  return '/api/guide/target?solver='+s.solver+'&device='+s.device;
+}
+export function ProjectNativeGuide({project,study,onApply}:{project:Project;study:NativeGuideStudy;onApply:(v:NativeGuideStudy)=>void}){
+  const [name,setName]=useState(study.name),[target,setTarget]=useState(study.settings.solver+'/'+study.settings.device);
+  const [parameters,setParameters]=useState(()=>Object.fromEntries(fields.map(([key])=>[key,String(study.settings[key])])));
+  const selected=useMemo(()=>{
+    const [solver,device]=target.split('/') as [Settings['solver'],Settings['device']];
+    const values=Object.fromEntries(fields.map(([key])=>[key,parameters[key].trim()===''?NaN:Number(parameters[key])]));
+    return {...study,name:name.trim(),settings:{...study.settings,...values,solver,device}};
+  },[name,parameters,study,target]);
+  const valid=!!name.trim()&&fields.every(([k,,min,max,step])=>selected.settings[k]>=min&&selected.settings[k]<=max&&(step==='any'||Number.isInteger(selected.settings[k])));
+  const check=useStudyAdmission<unknown>(project,valid?selected:undefined);
+  const available=useModeTarget(true,0,nativeGuideTarget(selected.settings));
+  return <form className="studio-form" onSubmit={e=>{e.preventDefault();if(valid&&check.data&&available?.available)onApply(selected);}}>
+    <label>Study name<input required value={name} maxLength={120} onChange={e=>setName(e.target.value)}/></label>
+    <label>Execution target<select value={target} onChange={e=>setTarget(e.target.value)}>
+      <option value="meep/cpu">Meep · CPU</option><option value="fdtdx/cpu">FDTDX · CPU</option><option value="fdtdx/gpu">FDTDX · NVIDIA GPU</option>
+    </select></label>
+    <div className="field-grid">{fields.map(([key,title,min,max,step])=><label key={key}>{title}
+      <input type="number" required min={min} max={max} step={step} value={parameters[key]} onChange={e=>setParameters({...parameters,[key]:e.target.value})}/></label>)}</div>
+    {check.error&&<p className="studio-error" role="alert">{check.error}</p>}
+    {available&&!available.available&&<p role="alert">{available.reason}</p>}
+    <button className="studio-action primary" disabled={!valid||!check.data||!available?.available}>Apply settings</button>
+  </form>;
+}

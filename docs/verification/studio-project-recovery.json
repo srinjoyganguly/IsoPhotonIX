@@ -1,0 +1,163 @@
+{
+  "script": "scripts/check_project_history_studio.cjs",
+  "phase": "repaired",
+  "job": "ca50421d8ef54fc0a19935a7fd41545b",
+  "layouts": {
+    "home": [
+      {
+        "view": 320,
+        "document": 320,
+        "offscreen": []
+      },
+      {
+        "view": 360,
+        "document": 360,
+        "offscreen": []
+      },
+      {
+        "view": 390,
+        "document": 390,
+        "offscreen": []
+      },
+      {
+        "view": 768,
+        "document": 768,
+        "offscreen": []
+      },
+      {
+        "view": 1440,
+        "document": 1440,
+        "offscreen": []
+      }
+    ],
+    "design": [
+      {
+        "view": 320,
+        "document": 320,
+        "offscreen": []
+      },
+      {
+        "view": 360,
+        "document": 360,
+        "offscreen": []
+      },
+      {
+        "view": 390,
+        "document": 390,
+        "offscreen": []
+      },
+      {
+        "view": 768,
+        "document": 768,
+        "offscreen": []
+      },
+      {
+        "view": 1440,
+        "document": 1440,
+        "offscreen": []
+      }
+    ],
+    "saved-study": [
+      {
+        "view": 320,
+        "document": 320,
+        "offscreen": []
+      },
+      {
+        "view": 360,
+        "document": 360,
+        "offscreen": []
+      },
+      {
+        "view": 390,
+        "document": 390,
+        "offscreen": []
+      },
+      {
+        "view": 768,
+        "document": 768,
+        "offscreen": []
+      },
+      {
+        "view": 1440,
+        "document": 1440,
+        "offscreen": []
+      }
+    ]
+  },
+  "errors": [],
+  "darkHeader": {
+    "foreground": "rgb(228, 237, 245)",
+    "background": "rgb(33, 51, 67)",
+    "ratio": 10.950144265430746
+  },
+  "afterEdit": {
+    "saved_width_um": 0.5,
+    "current_width_um": 0.625,
+    "notice_count": 1,
+    "job_selection_persisted": true
+  },
+  "storage": {
+    "group_rows": [
+      "runs",
+      ".local",
+      "datasets",
+      ".isophotonix-scratch-v1"
+    ],
+    "text": "runs 2.4 MiB allocated · 18.4 MiB apparent .local 4.0 KiB allocated · 4.0 KiB apparent datasets 0 B allocated · 0 B apparent Partial measurement · 1 entry skipped .isophotonix-scratch-v1 0 B allocated · 0 B apparent"
+  },
+  "lightHeader": {
+    "foreground": "rgb(18, 38, 56)",
+    "background": "rgb(237, 242, 245)",
+    "ratio": 13.690674683231252
+  },
+  "historical_standalone": {
+    "source": "waveguide-3d",
+    "study_id": "guide-1",
+    "native_job": "27a70a8138ab462bb322c4ef717835c2",
+    "geometry_only": false,
+    "exact_original_config": true,
+    "execution": "meep/cpu",
+    "field_shape": [
+      64,
+      64,
+      128
+    ],
+    "field_max_abs": 0.2738570272922516,
+    "export_bytes": 6276849
+  },
+  "migration": {
+    "schema": "isophotonix-project",
+    "schema_version": 2,
+    "stable_id": "6501439932e58de50792267f013ab6f9",
+    "study": "waveguide-ports-3d",
+    "geometry_objects": 2,
+    "independent_unsaved_edits_recovered": true
+  },
+  "before_repair": {
+    "dark_header": {
+      "foreground": "rgb(228, 237, 245)",
+      "background": "rgb(234, 241, 243)",
+      "ratio": 1.0363110961822837
+    },
+    "edited_scene": {
+      "saved_width_um": 0.5,
+      "current_width_um": 0.625,
+      "notice_count": 0,
+      "job_selection_persisted": true
+    },
+    "historical_standalone": {
+      "source": "waveguide-3d",
+      "original_error": "Could not open project. Geometry document fields do not match the versioned geometry format.\n×"
+    },
+    "storage": {
+      "group_rows": [
+        "runs",
+        ".local",
+        "datasets",
+        ".isophotonix-scratch-v1"
+      ],
+      "text": "runs 7.5 MiB .local 4.0 KiB datasets 0 B .isophotonix-scratch-v1 4.0 KiB"
+    }
+  }
+}
