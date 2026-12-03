@@ -1,0 +1,112 @@
+{
+  "plan_sha256": "bf86010f13196ada8c63816ecd687974a554b96caf45295866106bde6cf1f276",
+  "source_bundle_sha256": "413b1a5bb468416ae4a2af5fae92e1ad20c57c839e392bfd04595c60fb03e019",
+  "total_logical_files": 186,
+  "unique_objects": 105,
+  "unique_uncompressed_bytes": 16871995,
+  "replays": {
+    "python": {
+      "cases": [
+        {
+          "index": 0,
+          "coordinates": [
+            0.625
+          ],
+          "arrays": 119,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 3.021481481219136e-08,
+          "nonidentical_arrays": {
+            "device-reverse-monitors.npz/port1_alpha": 8.154869645241075e-11,
+            "device-reverse-monitors.npz/port1_raw_alpha": 8.180119985357093e-12,
+            "device-reverse-monitors.npz/port1_gauge": 6.4267520976401544e-09,
+            "device-reverse-monitors.npz/port1_ey_anchor": 3.021481481219136e-08,
+            "device-reverse-monitors.npz/port1_group_velocity": 1.5928647290053277e-11,
+            "device-reverse-monitors.npz/port1_electric_l2_fraction": 1.0502776849607987e-08,
+            "device-reverse-monitors.npz/port1_edge_intensity_relative_peak": 2.9758716389542694e-10,
+            "device-reverse-monitors.npz/port1_mode_neff": 5.995204332975845e-15,
+            "device-reverse-monitors.npz/port1_signed_mode_neff": 5.995204332975845e-15,
+            "reference-reverse-monitors.npz/port1_alpha": 7.879455396131777e-12,
+            "reference-reverse-monitors.npz/port1_gauge": 3.7080099637189666e-10,
+            "reference-reverse-monitors.npz/port1_ey_anchor": 1.9505719067933846e-09,
+            "reference-reverse-monitors.npz/port1_electric_l2_fraction": 6.795897178335508e-11,
+            "reference-reverse-monitors.npz/port1_edge_intensity_relative_peak": 7.714050969179209e-12
+          },
+          "native_solver_seconds": 104.54906224099977,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 1,
+          "coordinates": [
+            0.75
+          ],
+          "arrays": 119,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 103.15898947000096,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        }
+      ]
+    },
+    "notebook": {
+      "cases": [
+        {
+          "index": 0,
+          "coordinates": [
+            0.625
+          ],
+          "arrays": 119,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 3.021481481219136e-08,
+          "nonidentical_arrays": {
+            "device-reverse-monitors.npz/port1_alpha": 8.154869645241075e-11,
+            "device-reverse-monitors.npz/port1_raw_alpha": 8.180119985357093e-12,
+            "device-reverse-monitors.npz/port1_gauge": 6.4267520976401544e-09,
+            "device-reverse-monitors.npz/port1_ey_anchor": 3.021481481219136e-08,
+            "device-reverse-monitors.npz/port1_group_velocity": 1.5928647290053277e-11,
+            "device-reverse-monitors.npz/port1_electric_l2_fraction": 1.0502776849607987e-08,
+            "device-reverse-monitors.npz/port1_edge_intensity_relative_peak": 2.9758716389542694e-10,
+            "device-reverse-monitors.npz/port1_mode_neff": 5.995204332975845e-15,
+            "device-reverse-monitors.npz/port1_signed_mode_neff": 5.995204332975845e-15,
+            "reference-reverse-monitors.npz/port1_alpha": 7.879455396131777e-12,
+            "reference-reverse-monitors.npz/port1_gauge": 3.7080099637189666e-10,
+            "reference-reverse-monitors.npz/port1_ey_anchor": 1.9505719067933846e-09,
+            "reference-reverse-monitors.npz/port1_electric_l2_fraction": 6.795897178335508e-11,
+            "reference-reverse-monitors.npz/port1_edge_intensity_relative_peak": 7.714050969179209e-12
+          },
+          "native_solver_seconds": 107.11285898500137,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 1,
+          "coordinates": [
+            0.75
+          ],
+          "arrays": 119,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 103.79248795500098,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        }
+      ],
+      "rendered_plots": 2
+    }
+  }
+}
