@@ -15,7 +15,7 @@ Use **Studies & results → Compare propagation** to check measured guide indice
 The tested development platform is Ubuntu 24.04 under WSL2 with Python 3.11. From a checkout with the frontend built, or from a built source distribution, install the application in a Python environment. A wheel includes the compiled interface.
 
 ```bash
-python -m pip install /path/to/isophotonix-0.14.0a5-py3-none-any.whl
+python -m pip install /path/to/isophotonix-0.14.0a6-py3-none-any.whl
 isophotonix doctor
 isophotonix web
 ```
