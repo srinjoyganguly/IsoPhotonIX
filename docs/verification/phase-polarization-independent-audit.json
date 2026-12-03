@@ -1,0 +1,569 @@
+{
+  "schema": 1,
+  "native_Fresnel": {
+    "new_native_output_sha256": "f1d4b591bba94f29cdc591306c25f74eba8a1e695cec98d7b0ca019121c63319",
+    "retained_native_output": "datasets/phase-and-polarization-audit/fresh-meep-fresnel.json",
+    "reproduction_script": "scripts/check_meep_port_phase.py",
+    "source_sha256": "e112d4429c28f04ef96229ab2a0759e2445d803be35018470d1823b283736b60",
+    "native_rows": [
+      {
+        "resolution": 32,
+        "incident_from": "left",
+        "native_field_reflection": [
+          0.08417729969428768,
+          -0.31973871151596456
+        ],
+        "unsigned_MPB_ratio": [
+          -0.08417676049777947,
+          0.3197395757296803
+        ],
+        "signed_MPB_ratio": [
+          0.08417676049777947,
+          -0.3197395757296803
+        ],
+        "analytic": [
+          0.08355084408624028,
+          -0.3226923729554014
+        ],
+        "unsigned_minus_direct_abs": 0.6612681524478383,
+        "signed_minus_direct_abs": 1.0186256530069172e-06,
+        "signed_minus_analytic_abs": 0.0030184073301097207
+      },
+      {
+        "resolution": 32,
+        "incident_from": "right",
+        "native_field_reflection": [
+          -0.28227953769920366,
+          -0.17215583139887491
+        ],
+        "unsigned_MPB_ratio": [
+          0.28227825281212165,
+          0.17215767991194164
+        ],
+        "signed_MPB_ratio": [
+          -0.28227825281212165,
+          -0.17215767991194164
+        ],
+        "analytic": [
+          -0.2914488720481939,
+          -0.16176732084369386
+        ],
+        "unsigned_minus_direct_abs": 0.6612694555914505,
+        "signed_minus_direct_abs": 2.251207536273299e-06,
+        "signed_minus_analytic_abs": 0.013858564815309614
+      },
+      {
+        "resolution": 64,
+        "incident_from": "left",
+        "native_field_reflection": [
+          0.08371035464899267,
+          -0.3219589303393966
+        ],
+        "unsigned_MPB_ratio": [
+          -0.08371018780493676,
+          0.32195912148325573
+        ],
+        "signed_MPB_ratio": [
+          0.08371018780493676,
+          -0.32195912148325573
+        ],
+        "analytic": [
+          0.08355084408624028,
+          -0.3226923729554014
+        ],
+        "unsigned_minus_direct_abs": 0.6653270590458861,
+        "signed_minus_direct_abs": 2.537181780510908e-07,
+        "signed_minus_analytic_abs": 0.0007503653390794257
+      },
+      {
+        "resolution": 64,
+        "incident_from": "right",
+        "native_field_reflection": [
+          -0.28920408569267003,
+          -0.16439513468155872
+        ],
+        "unsigned_MPB_ratio": [
+          0.28920402759653197,
+          0.16439528250787253
+        ],
+        "signed_MPB_ratio": [
+          -0.28920402759653197,
+          -0.16439528250787253
+        ],
+        "analytic": [
+          -0.2914488720481939,
+          -0.16176732084369386
+        ],
+        "unsigned_minus_direct_abs": 0.6653262988597209,
+        "signed_minus_direct_abs": 1.5883255431523967e-07,
+        "signed_minus_analytic_abs": 0.003456227585178698
+      },
+      {
+        "resolution": 96,
+        "incident_from": "left",
+        "native_field_reflection": [
+          0.08362167185454815,
+          -0.32236667339187647
+        ],
+        "unsigned_MPB_ratio": [
+          -0.08362171314401597,
+          0.3223666173695933
+        ],
+        "signed_MPB_ratio": [
+          0.08362171314401597,
+          -0.3223666173695933
+        ],
+        "analytic": [
+          0.08355084408624028,
+          -0.3226923729554014
+        ],
+        "unsigned_minus_direct_abs": 0.6660715922796077,
+        "signed_minus_direct_abs": 6.95939391145746e-08,
+        "signed_minus_analytic_abs": 0.00033337535157110953
+      },
+      {
+        "resolution": 96,
+        "incident_from": "right",
+        "native_field_reflection": [
+          -0.290455311936361,
+          -0.16293755233049412
+        ],
+        "unsigned_MPB_ratio": [
+          0.29045529621012584,
+          0.1629375410631077
+        ],
+        "signed_MPB_ratio": [
+          -0.29045529621012584,
+          -0.1629375410631077
+        ],
+        "analytic": [
+          -0.2914488720481939,
+          -0.16176732084369386
+        ],
+        "unsigned_minus_direct_abs": 0.6660718513429387,
+        "signed_minus_direct_abs": 1.9346019448135515e-08,
+        "signed_minus_analytic_abs": 0.0015351248509218034
+      }
+    ],
+    "worker": "1.35.0",
+    "physical_cases": 6,
+    "true_native_stages": 12,
+    "signed_vs_direct_max": 2.251207536273299e-06,
+    "unsigned_vs_direct_min": 0.6612681524478383,
+    "finest_max_signed_vs_analytic": 0.0015351248509218034,
+    "scope": "Independent normal-incidence interface illuminated from each side. The signed convention is tested against a point field and the analytic Fresnel reflection, separately from a compact network whose global reflected-mode gauge can cancel in a cascade."
+  },
+  "polarization": {
+    "prior_45_fs": {
+      "raw_sha256": "69a598bac7583a7761dba2ab4f46d0a24e0ab7af9296a5c8176f6cc1b277ed6a",
+      "channels": {
+        "xy": {
+          "axes": [
+            0,
+            1
+          ],
+          "oriented_normal": "+z",
+          "status": "inconclusive",
+          "maximum_Stokes_difference": null,
+          "normalized_Stokes": null,
+          "signed_minor_over_major": null,
+          "full_window_residual": 0.165225386406065,
+          "between_halves_drift": 0.21277679592865176
+        },
+        "xz": {
+          "axes": [
+            0,
+            2
+          ],
+          "oriented_normal": "\u2212y",
+          "status": "inconclusive",
+          "maximum_Stokes_difference": null,
+          "normalized_Stokes": null,
+          "signed_minor_over_major": null,
+          "full_window_residual": 0.22201031268053165,
+          "between_halves_drift": 0.21863175638632137
+        },
+        "yz": {
+          "axes": [
+            1,
+            2
+          ],
+          "oriented_normal": "+x",
+          "status": "inconclusive",
+          "maximum_Stokes_difference": null,
+          "normalized_Stokes": null,
+          "signed_minor_over_major": null,
+          "full_window_residual": 0.1678987391096603,
+          "between_halves_drift": 0.2134267418940084
+        }
+      }
+    },
+    "long_120_fs": {
+      "raw_sha256": "e978f1311baedde091914ed63c368e227ea8b616d860e9bdc42dac6289855345",
+      "channels": {
+        "xy": {
+          "axes": [
+            0,
+            1
+          ],
+          "oriented_normal": "+z",
+          "status": "qualified",
+          "maximum_Stokes_difference": 1.214306433183765e-17,
+          "normalized_Stokes": [
+            -0.9806782949945508,
+            -0.19506860740513962,
+            -0.014775660107093984
+          ],
+          "signed_minor_over_major": -0.007388233325576779,
+          "full_window_residual": 0.002642811766197631,
+          "between_halves_drift": 6.800257467124958e-06
+        },
+        "xz": {
+          "axes": [
+            0,
+            2
+          ],
+          "oriented_normal": "\u2212y",
+          "status": "qualified",
+          "maximum_Stokes_difference": 5.551115123125783e-16,
+          "normalized_Stokes": [
+            -0.35169945585806867,
+            -0.2699898847133092,
+            -0.8963330602525112
+          ],
+          "signed_minor_over_major": -0.620995306435255,
+          "full_window_residual": 0.010769198694095499,
+          "between_halves_drift": 0.00010040006868415266
+        },
+        "yz": {
+          "axes": [
+            1,
+            2
+          ],
+          "oriented_normal": "+x",
+          "status": "qualified",
+          "maximum_Stokes_difference": 2.220446049250313e-16,
+          "normalized_Stokes": [
+            0.9601323484680645,
+            0.10061191909519487,
+            0.2608124137405676
+          ],
+          "signed_minor_over_major": 0.13270265963524847,
+          "full_window_residual": 0.0030458089054896513,
+          "between_halves_drift": 1.617303898226947e-05
+        }
+      }
+    },
+    "early_from_same_120_fs": {
+      "raw_sha256": "e978f1311baedde091914ed63c368e227ea8b616d860e9bdc42dac6289855345",
+      "channels": {
+        "xy": {
+          "axes": [
+            0,
+            1
+          ],
+          "oriented_normal": "+z",
+          "status": "inconclusive",
+          "maximum_Stokes_difference": null,
+          "normalized_Stokes": null,
+          "signed_minor_over_major": null,
+          "full_window_residual": 0.16323629468398784,
+          "between_halves_drift": 0.2078855219999055
+        },
+        "xz": {
+          "axes": [
+            0,
+            2
+          ],
+          "oriented_normal": "\u2212y",
+          "status": "inconclusive",
+          "maximum_Stokes_difference": null,
+          "normalized_Stokes": null,
+          "signed_minor_over_major": null,
+          "full_window_residual": 0.22726408568198364,
+          "between_halves_drift": 0.20336336605204475
+        },
+        "yz": {
+          "axes": [
+            1,
+            2
+          ],
+          "oriented_normal": "+x",
+          "status": "inconclusive",
+          "maximum_Stokes_difference": null,
+          "normalized_Stokes": null,
+          "signed_minor_over_major": null,
+          "full_window_residual": 0.16570176679618134,
+          "between_halves_drift": 0.20819248299164703
+        }
+      }
+    }
+  },
+  "circuits": {
+    "native": {
+      "(16, 'primitive')": {
+        "s_matrix_sha256": "7adc6e5939c4132bc8d8eb3735c8de8cbeb25bf9d1d85b5187922a45eff30f2c",
+        "raw_monitor_sha256": {
+          "reference-forward-monitors.npz": "6954f9dd3329b54ef191957c38ef64f4f5065e2bb0fe9400c35bbb56c8fd1b24",
+          "device-forward-monitors.npz": "11dacc673cb02b4f8402a2ac26ff42e7b5567d7e61c70e0818d711e4df037b03",
+          "reference-reverse-monitors.npz": "94f09bfc4ecca5c73ff01cf3ad885afe7712b9d3b0b519143464756243de0035",
+          "device-reverse-monitors.npz": "22da122850e95e2d73a0fc45756f02bdcdc6ff83f0ac175ffaebaa1c114d481a"
+        },
+        "max_native_gauge_error": 0,
+        "max_normalized_S_error": 0.0,
+        "measured_max_singular_value": 0.7824011179117881,
+        "max_reciprocity_complex": 1.1511711147645277e-05,
+        "minimum_relative_incident_power": 0.07381454915791776
+      },
+      "(16, 'spacer')": {
+        "s_matrix_sha256": "5843be386ff67042f301c9a22203f98199edb005409a98abd3059753729636bd",
+        "raw_monitor_sha256": {
+          "reference-forward-monitors.npz": "c50725afa3ec17eca7a830f7c025337f0d58f9ab2063ae54c8faf7892de0b094",
+          "device-forward-monitors.npz": "b4d7294b08e4f2d5306d3494d88239eb52df20055aaff2bfeaf6271f80c7fdfb",
+          "reference-reverse-monitors.npz": "aeede037bfdeadf532b8eb74128e87b71d37f867b4ed8d85ec93954bc56804c6",
+          "device-reverse-monitors.npz": "7edd883b95be4fd6f2fc676cd05ba96e95f21206b38d6ed94f4784f83d5dfeea"
+        },
+        "max_native_gauge_error": 0,
+        "max_normalized_S_error": 0.0,
+        "measured_max_singular_value": 1.000206870183702,
+        "max_reciprocity_complex": 8.493581258851067e-07,
+        "minimum_relative_incident_power": 0.07381428982096121
+      },
+      "(16, 'short_pair')": {
+        "s_matrix_sha256": "95adf02c17413ee11ea3e84181eecb62a9811e41920f93739c7c85fb6deb3bd8",
+        "raw_monitor_sha256": {
+          "reference-forward-monitors.npz": "44ac34a0c310581fe91d98f7cbd9fc5626626c72e6a38a7324527e5995d86f5b",
+          "device-forward-monitors.npz": "65f10665cefa3519f395b3d188c6a479ddb70a2952fb95e3ca80fa61f8906f31",
+          "reference-reverse-monitors.npz": "a2b2592717a97dcc1ed32f53bfee03aef5639a348c3ca0867830c07aac2210c5",
+          "device-reverse-monitors.npz": "5d65f8cfb1297187896d61b0cb30ba1ec4d52c791a58d08b0992ebd8983a4087"
+        },
+        "max_native_gauge_error": 0,
+        "max_normalized_S_error": 0.0,
+        "measured_max_singular_value": 0.7237286329232193,
+        "max_reciprocity_complex": 1.0131782177822547e-05,
+        "minimum_relative_incident_power": 0.07381469770151353
+      },
+      "(16, 'long_pair')": {
+        "s_matrix_sha256": "2301d0b511ed364fed3e115f10e72897c74fc8e9b1c12c580b16e62fb0d8495b",
+        "raw_monitor_sha256": {
+          "reference-forward-monitors.npz": "a3359d87b4bc98f7d61210af876bd9d0ade6e0433967e8b0fe1dbe80d8dcf417",
+          "device-forward-monitors.npz": "ebe7868ae6e2a508361a24084f81405f86e10564e9e8c6ff46b170cb8d011454",
+          "reference-reverse-monitors.npz": "3e92fe58c54ea03e8ea94421dfb808895b5644b6e251fb03b0520444fa670892",
+          "device-reverse-monitors.npz": "4d6d41dced3296482b0e55490e741331c0957fcdd1e8d1bd98d26a9cec42ec11"
+        },
+        "max_native_gauge_error": 0,
+        "max_normalized_S_error": 0.0,
+        "measured_max_singular_value": 0.6975408369314059,
+        "max_reciprocity_complex": 5.752480146922423e-06,
+        "minimum_relative_incident_power": 0.07381456476415814
+      },
+      "(20, 'primitive')": {
+        "s_matrix_sha256": "efe6e2d228cf9c86bbb8d95ac9e6c7d9ad18cf3d75632f40d1e1ceddc280bdb0",
+        "raw_monitor_sha256": {
+          "reference-forward-monitors.npz": "763e0616370ef36066f4c8811fe769b0f2207bfb555ac25997773e54e0f7bc4d",
+          "device-forward-monitors.npz": "f4b5fe2a67710d97eaaadd1326dadc89aa977277fdb97b3dd2df294db5294d5b",
+          "reference-reverse-monitors.npz": "bd4084552d6855ed72c931cc01ebbf8ea34f259b3584a98116d410c9735baf38",
+          "device-reverse-monitors.npz": "0766591e83df7dca8fc0baa5fd1dba2828a46b3c1515ad9f3ff26b298c20a6e5"
+        },
+        "max_native_gauge_error": 0,
+        "max_normalized_S_error": 0.0,
+        "measured_max_singular_value": 0.7790021297868891,
+        "max_reciprocity_complex": 0.00012373954109182392,
+        "minimum_relative_incident_power": 0.07400759362822389
+      },
+      "(20, 'spacer')": {
+        "s_matrix_sha256": "f1253c303d2a4796691a2812cd440016c3e05d1b794e09d935347448e412d4bb",
+        "raw_monitor_sha256": {
+          "reference-forward-monitors.npz": "adc7dc790d2a43926ace447e2d2ca7beece03970306ee094040310a80a54483e",
+          "device-forward-monitors.npz": "f2ad94ac5744cc9a844d9a3b8d07280ad5649bc64eceefde16a1e4ed37b379e4",
+          "reference-reverse-monitors.npz": "65266e70b0d438b20a9f43667600ad6288ad9ac8915452655fdae2616f8a6a6f",
+          "device-reverse-monitors.npz": "c6e295e8575c1532e95ebcb509de833954f60dba940594afbc2ab6ad1aa80cf9"
+        },
+        "max_native_gauge_error": 0,
+        "max_normalized_S_error": 0.0,
+        "measured_max_singular_value": 1.0008411381964948,
+        "max_reciprocity_complex": 2.7415990764829222e-05,
+        "minimum_relative_incident_power": 0.07400756119958364
+      },
+      "(20, 'short_pair')": {
+        "s_matrix_sha256": "fd130655b972a5d95dede4eeef2bec0f6ca58bf6a6a93a190db4cf4ea66ce1aa",
+        "raw_monitor_sha256": {
+          "reference-forward-monitors.npz": "33ebbbe178e0c3ec2eef4c6389c74471d0c23342747e0fb54ad766f3cdf9d9d4",
+          "device-forward-monitors.npz": "bab591c9edd7f995d336441c0719ff3c655f410c411d45981e9c7d6ce3691c4a",
+          "reference-reverse-monitors.npz": "d63c6a31bb963c2931a26866bd65d47b4f994b5e476b1bfb8886310df9865be5",
+          "device-reverse-monitors.npz": "17850a9cb86b96615f06da5de38d383ebf974e1ab4f190005cba5db95bb72844"
+        },
+        "max_native_gauge_error": 0,
+        "max_normalized_S_error": 0.0,
+        "measured_max_singular_value": 0.7165915352328913,
+        "max_reciprocity_complex": 9.443993908291275e-05,
+        "minimum_relative_incident_power": 0.0740076293037302
+      },
+      "(20, 'long_pair')": {
+        "s_matrix_sha256": "e3fc26517f4a175e39c6d2c4209ba3dd0fed067446e9b20b9efb3ab44e6eed34",
+        "raw_monitor_sha256": {
+          "reference-forward-monitors.npz": "d05d70b7120093adba3453d2761eb1e57ad0880448c604b940c188053f7ba7a5",
+          "device-forward-monitors.npz": "e686b4030d674fcb607413d3c3149789653189efec418e572f54460a5dbcfc0a",
+          "reference-reverse-monitors.npz": "81fda670259f9ede8da78c31fa2aa07e4ecd57baee0b88d0035ba8185602c87f",
+          "device-reverse-monitors.npz": "114b674ac2d25022599a465ecced45a485b9cb6d1965ec6dfec9ad0df1fc3d57"
+        },
+        "max_native_gauge_error": 0,
+        "max_normalized_S_error": 0.0,
+        "measured_max_singular_value": 0.6899260644189269,
+        "max_reciprocity_complex": 7.410432174786116e-05,
+        "minimum_relative_incident_power": 0.07400761493884181
+      }
+    },
+    "network": {
+      "zero-r16": {
+        "independent_cascade_max_abs": 1.6653345369377348e-16,
+        "minimum_internal_feedback_denominator": 0.8818471278565866,
+        "max_direct_power_error": 0.020758296171284107,
+        "weak_count": 0,
+        "strong_count": 20,
+        "counts": {
+          "pass": 20,
+          "fail": 0,
+          "inconclusive": 0
+        }
+      },
+      "measured-r16": {
+        "independent_cascade_max_abs": 1.6883057536160646e-16,
+        "minimum_internal_feedback_denominator": 0.946524485966416,
+        "max_direct_power_error": 0.010305868318205541,
+        "weak_count": 0,
+        "strong_count": 20,
+        "counts": {
+          "pass": 20,
+          "fail": 0,
+          "inconclusive": 0
+        }
+      },
+      "analytic-r16": {
+        "independent_cascade_max_abs": 1.7772239894833365e-16,
+        "minimum_internal_feedback_denominator": 0.910338688511643,
+        "max_direct_power_error": 0.032983236039511005,
+        "weak_count": 0,
+        "strong_count": 20,
+        "counts": {
+          "pass": 16,
+          "fail": 4,
+          "inconclusive": 0
+        }
+      },
+      "zero-r20": {
+        "independent_cascade_max_abs": 1.2412670766236366e-16,
+        "minimum_internal_feedback_denominator": 0.8752542467642549,
+        "max_direct_power_error": 0.020284145522344477,
+        "weak_count": 0,
+        "strong_count": 20,
+        "counts": {
+          "pass": 20,
+          "fail": 0,
+          "inconclusive": 0
+        }
+      },
+      "measured-r20": {
+        "independent_cascade_max_abs": 2.237726045655905e-16,
+        "minimum_internal_feedback_denominator": 0.9266883644017581,
+        "max_direct_power_error": 0.00959028385807853,
+        "weak_count": 0,
+        "strong_count": 20,
+        "counts": {
+          "pass": 20,
+          "fail": 0,
+          "inconclusive": 0
+        }
+      },
+      "analytic-r20": {
+        "independent_cascade_max_abs": 1.1443916996305594e-16,
+        "minimum_internal_feedback_denominator": 0.8673004566708268,
+        "max_direct_power_error": 0.06513578925846034,
+        "weak_count": 0,
+        "strong_count": 20,
+        "counts": {
+          "pass": 0,
+          "fail": 20,
+          "inconclusive": 0
+        }
+      }
+    }
+  },
+  "adverse_controls": {
+    "native_threshold_sensitivity": {
+      "threshold_power": 0.99,
+      "outcomes": {
+        "zero": {
+          "weak_phase_count_suppressed": 20,
+          "weak_amplitude_passes": 20,
+          "statuses": {
+            "pass": 20,
+            "fail": 0,
+            "inconclusive": 0
+          }
+        },
+        "analytic": {
+          "weak_phase_count_suppressed": 20,
+          "weak_amplitude_passes": 0,
+          "statuses": {
+            "pass": 0,
+            "fail": 20,
+            "inconclusive": 0
+          }
+        }
+      },
+      "scope": "Only for exercising weak-channel rejection on actual archived matrices. Physical comparison thresholds and reported strong-channel outcomes are unchanged."
+    },
+    "manufactured_null_reflection": {
+      "phase_valid": [
+        [
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ],
+        [
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      ],
+      "positive_transfer_phase": true
+    },
+    "manufactured_feedback": {
+      "outcomes": {
+        "1.0": {
+          "valid": [
+            false,
+            false
+          ],
+          "status": [
+            "ill-conditioned",
+            "ill-conditioned"
+          ]
+        },
+        "0.9999999999999": {
+          "valid": [
+            false,
+            false
+          ],
+          "status": [
+            "ill-conditioned",
+            "ill-conditioned"
+          ]
+        }
+      },
+      "scope": "Analytical repeated-reflection pole; all complex coefficients and phases are missing at singular and near-singular test points."
+    }
+  },
+  "scope": "Point Stokes sign comes from the signed oriented real-time ellipse area, and each scalar-port S column uses its own independently signed incident traveling mode. Fields have single-point coherent and fundamental-guided-mode scope respectively."
+}
