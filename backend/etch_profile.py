@@ -101,12 +101,39 @@ def build_profile(value):
     return {'recipe':canonical,'geometry':scene,'report':report}
 
 
+def sem_guide_profile(preset):
+    """Build a measured-size Dwivedi strip using the registered sidewall transfer."""
+    names={"sem-470":(450.,470.),"sem-607":(600.,606.7),"sem-805":(800.,805.)}
+    nominal,base=names[preset]
+    height,step=211.,21.7
+    top=base-step
+    angle=math.degrees(math.atan(step/(2*height)))
+    recipe=example_profile()
+    recipe.update(rails=[{"center_um":0.,"mask_width_um":nominal/1000}],film_height_um=height/1000,
+                  etch_depth_um=height/1000,sidewall_angle_deg=angle,side_bias_um=(top-nominal)/2000)
+    # Malitson fused silica at 1.55 micrometres, matched with the published FEM check.
+    wave2=1.55**2
+    recipe["cladding_index"]=math.sqrt(1+sum(b*wave2/(wave2-c**2) for b,c in
+                    [(0.6961663,0.0684043),(0.4079426,0.1162414),(0.8974794,9.896161)]))
+    recipe["material"].update(name="Bulk silicon at 1550 nm",n=3.4757,k=0.,reference_wavelength_um=1.55,
+                              source="https://doi.org/10.1063/1.555624",
+                              notes="Li 293 K silicon index, treated as constant at the design wavelength.")
+    record=dict(schema="isophotonix-sem-guide-v1",source="https://doi.org/10.1109/JLT.2015.2476603",
+                source_location="Figure 6 (electron micrographs) and Table I",nominal_mask_nm=nominal,
+                sem_bottom_width_nm=base,sem_height_nm=height,sem_height_halfwidth_nm=1.,
+                sem_width_halfwidth_nm=4. if base in (470.,805.) else None,
+                top_width_nm=top,top_width_source="SEM annotation" if base==606.7 else "middle-device sidewall transferred",
+                model="Straight trapezoid in oxide. Independent measured phase and group-index errors are recorded in the dispersion study.")
+    return recipe,record
+
+
 def measured_die_corner(die):
     """Construct Xing et al. Table 4 die means for the nominal 450 nm fully etched silicon strip."""
-    import math
+    if die in ('sem-470','sem-607','sem-805'):
+        return sem_guide_profile(die)
     samples = {'center':([0,0],469.34,211.58,1.26,.30),'edge':([-2,2],463.88,212.86,1.18,.42)}
     if die not in samples:
-        raise ValueError('Choose the measured center or edge die from the 2018 200 mm wafer.')
+        raise ValueError('Choose a listed measured die or a published SEM guide.')
     location,width,height,sigma_width,sigma_height = samples[die]
     top_nm = width-2*height*math.tan(math.radians(5.))
     recipe = example_profile()

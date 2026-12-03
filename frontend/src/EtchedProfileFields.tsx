@@ -4,6 +4,7 @@ import type {Project} from './projectStore';
 
 type Recipe={schema:string;schema_version:number;rails:{center_um:number;mask_width_um:number}[];material:unknown;
   cladding_index:number;film_height_um:number;etch_depth_um:number;sidewall_angle_deg:number;side_bias_um:number;wafer_width_um:number;length_um:number};
+type Measurement={source:string;schema:string;optically_extracted_mean_base_width_nm?:number;optically_extracted_mean_height_nm?:number;sem_bottom_width_nm?:number;sem_height_nm?:number;top_width_nm?:number;top_width_source?:string};
 type Preview={project:Project;recipe:Recipe;report:{rails:{top_width_um:number;base_width_um:number}[];
   retained_slab_height_um:number;retained_volume_um3:number;design_grid:{signed_relative_volume_error:number;within_eight_percent:boolean}};
   estimate:{grid:number[]};mask_provenance:{gds_sha256:string}|null};
@@ -24,7 +25,7 @@ export function EtchedProfileFields({change}:{change:(p:Project|null)=>void}){
   const [target,setTarget]=useState(''),[mesh,setMesh]=useState('24'),[mask,setMask]=useState<File>(),[stack,setStack]=useState<File>();
   const [preview,setPreview]=useState<Preview>(),[error,setError]=useState(''),[busy,setBusy]=useState(false),[retry,setRetry]=useState(0);
   const [preset,setPreset]=useState('example');
-  const [measurement,setMeasurement]=useState<{source:string;optically_extracted_mean_base_width_nm:number;optically_extracted_mean_height_nm:number}>();
+  const [measurement,setMeasurement]=useState<Measurement>();
   const revision=useRef(0);
   function invalidate(){revision.current++;setBusy(false);setPreview(undefined);setError('');change(null);}
   useEffect(()=>{
@@ -68,9 +69,14 @@ export function EtchedProfileFields({change}:{change:(p:Project|null)=>void}){
   return <fieldset><legend>Protected mask and etch</legend>
     <label>Starting process <select aria-label="Starting process" value={preset} onChange={e=>{invalidate();setBase(undefined);setValues({});setMask(undefined);setStack(undefined);setPreset(e.target.value);}}>
       <option value="example">Example etch</option><option value="center">Xing et al. · wafer centre die</option>
-      <option value="edge">Xing et al. · wafer edge die</option></select></label>
-    {measurement&&<p>Optically extracted die means for the 450 nm mask: base width {measurement.optically_extracted_mean_base_width_nm} nm,
+      <option value="edge">Xing et al. · wafer edge die</option>
+      <option value="sem-470">Dwivedi et al. · 470 nm strip</option><option value="sem-607">Dwivedi et al. · 606.7 nm strip</option>
+      <option value="sem-805">Dwivedi et al. · 805 nm strip</option></select></label>
+    {measurement?.schema==='isophotonix-extracted-die-mean-v1'&&<p>Optically extracted die means for the 450 nm mask: base width {measurement.optically_extracted_mean_base_width_nm} nm,
       {' '}film height {measurement.optically_extracted_mean_height_nm} nm. <a href={measurement.source} target="_blank" rel="noreferrer">Published measurements, Table 4</a></p>}
+    {measurement?.schema==='isophotonix-sem-guide-v1'&&<p>Measured base width {measurement.sem_bottom_width_nm} nm and film height {measurement.sem_height_nm} nm.
+      {' '}Top width {measurement.top_width_nm} nm ({measurement.top_width_source}).{' '}
+      <a href={measurement.source} target="_blank" rel="noreferrer">Dwivedi et al., Figure 6</a></p>}
     <p>Wafer height runs along +y. Light propagates along +z. A positive angle widens each rail at its base.</p>
     <details><summary>Use a local GDS mask</summary><p>Choose straight protected rectangles along GDS x on one process layer. Their width, length and film height come from the files.</p>
       <label>Protected GDS mask<input type="file" accept=".gds,.gdsii" onChange={e=>{invalidate();setMask(e.target.files?.[0]);}}/></label>

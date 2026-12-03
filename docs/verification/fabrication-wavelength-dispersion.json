@@ -1,0 +1,396 @@
+{
+  "schema": "isophotonix-fabricated-strips-dispersion-v1",
+  "protocol_sha256": "f3149ac7ee0de23fdd78fd6ee6390d5d62b2570efdd7c777276371da84816da4",
+  "figure_rgb_sha256": "bb89cc8b9e83bb05e8eea85e0c50061eb030a95c959edc64d2a01f561c58e9a3",
+  "axes": {
+    "phase": [
+      [
+        93.0,
+        812.0,
+        1.52,
+        1.58
+      ],
+      [
+        13.0,
+        464.0,
+        2.75,
+        2.3
+      ]
+    ],
+    "group": [
+      [
+        108.0,
+        814.0,
+        1.52,
+        1.58
+      ],
+      [
+        554.0,
+        996.0,
+        4.3,
+        3.85
+      ]
+    ]
+  },
+  "profiles": [
+    {
+      "sem_base_nm": 470,
+      "table_at_1550": {
+        "phase": {
+          "figure": 2.356873614190687,
+          "table": 2.355,
+          "table_halfwidth": 0.002,
+          "axis_per_pixel": 0.000997782705099759,
+          "difference": 0.0018736141906869896,
+          "within_table_plus_one_pixel": true
+        },
+        "group": {
+          "figure": 4.272002262443439,
+          "table": 4.2739,
+          "table_halfwidth": 0.0042,
+          "axis_per_pixel": 0.0010180995475117527,
+          "difference": -0.0018977375565611965,
+          "within_table_plus_one_pixel": true
+        }
+      },
+      "group_from_slope": {
+        "full": 4.282245011086481,
+        "leave_one_out": [
+          4.266679600886936,
+          4.290077605321506,
+          4.282220066518854,
+          4.283335445042739,
+          4.282245011086409
+        ]
+      },
+      "group_label_mismatch": 0.3831760180995478,
+      "group_when_assigned_by_table": 0.0018977375565611965,
+      "group_10nm_vs_prior_2p5nm": -3.616831028363521e-05,
+      "central_neff_vs_original": -2.220446049250313e-15,
+      "minimum_quasi_te_fraction": 0.9752962595144564,
+      "worker_seconds": 29.105645893003384,
+      "phase": {
+        "wavelength_um": [
+          1.53,
+          1.54,
+          1.55,
+          1.56,
+          1.57
+        ],
+        "independent_fem": [
+          2.3616881805409373,
+          2.349332133801721,
+          2.3369696147590853,
+          2.3246020842597206,
+          2.312231069151247
+        ],
+        "measured_figure": [
+          2.381818181818182,
+          2.3688470066518845,
+          2.356873614190687,
+          2.34440133037694,
+          2.331929046563193
+        ],
+        "authors_fem": [
+          2.3799381164271862,
+          2.367792413262636,
+          2.355049097244219,
+          2.342906596218041,
+          2.3308942233816747
+        ],
+        "figure_marker_halfspan_plus_one_pixel": [
+          0.003991130820399036,
+          0.003991130820399036,
+          0.003991130820399036,
+          0.0034922394678491564,
+          0.003991130820399036
+        ],
+        "inside_plotted_extent": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mean_signed_vs_measurement": -0.019809219417635048,
+        "mean_abs_vs_authors_fem": 0.018351472804209124,
+        "independent_marker_estimator_max_difference": 0.0004988913525498894
+      },
+      "group": {
+        "wavelength_um": [
+          1.54,
+          1.55,
+          1.56
+        ],
+        "independent_fem": [
+          4.252661699004327,
+          4.253548454264099,
+          4.254208641671096
+        ],
+        "measured_figure": [
+          4.270475113122171,
+          4.272002262443439,
+          4.274038461538462
+        ],
+        "authors_fem": [
+          4.273028193525931,
+          4.274038461538462,
+          4.275048729550992
+        ],
+        "figure_marker_halfspan_plus_one_pixel": [
+          0.006108597285068296,
+          0.006617647058823728,
+          0.005599547511312419
+        ],
+        "inside_plotted_extent": [
+          false,
+          false,
+          false
+        ],
+        "mean_signed_vs_measurement": -0.01869901405485012,
+        "mean_abs_vs_authors_fem": 0.02056552989195441,
+        "independent_marker_estimator_max_difference": 0.0010180995475113116
+      }
+    },
+    {
+      "sem_base_nm": 606.7,
+      "table_at_1550": {
+        "phase": {
+          "figure": 2.5354767184035474,
+          "table": 2.534,
+          "table_halfwidth": 0.0035,
+          "axis_per_pixel": 0.000997782705099759,
+          "difference": 0.0014767184035475722,
+          "within_table_plus_one_pixel": true
+        },
+        "group": {
+          "figure": 4.045984162895928,
+          "table": 4.0453,
+          "table_halfwidth": 0.0045,
+          "axis_per_pixel": 0.0010180995475117527,
+          "difference": 0.0006841628959275425,
+          "within_table_plus_one_pixel": true
+        }
+      },
+      "group_from_slope": {
+        "full": 4.035343680709551,
+        "leave_one_out": [
+          4.04312638580933,
+          4.033105796642372,
+          4.035268847006647,
+          4.024439341146596,
+          4.050709534368006
+        ]
+      },
+      "group_label_mismatch": 0.0006841628959275425,
+      "group_when_assigned_by_table": 0.0006841628959275425,
+      "group_10nm_vs_prior_2p5nm": -7.623862654071445e-06,
+      "central_neff_vs_original": 0.0,
+      "minimum_quasi_te_fraction": 0.9896893714330086,
+      "worker_seconds": 40.04057739199561,
+      "phase": {
+        "wavelength_um": [
+          1.53,
+          1.54,
+          1.55,
+          1.56,
+          1.57
+        ],
+        "independent_fem": [
+          2.54872975519692,
+          2.538948966228787,
+          2.5291663891475937,
+          2.5193823345453126,
+          2.509597121589697
+        ],
+        "measured_figure": [
+          2.5544345898004432,
+          2.5449556541019955,
+          2.5354767184035474,
+          2.525,
+          2.516019955654102
+        ],
+        "authors_fem": [
+          2.555714880803999,
+          2.5462278791734474,
+          2.5359759471297934,
+          2.525760272007168,
+          2.5161031186586844
+        ],
+        "figure_marker_halfspan_plus_one_pixel": [
+          0.005986696230598554,
+          0.005487804878048674,
+          0.005986696230598554,
+          0.005487804878048674,
+          0.005487804878048674
+        ],
+        "inside_plotted_extent": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mean_signed_vs_measurement": -0.006012470250355584,
+        "mean_abs_vs_authors_fem": 0.006791506212956389,
+        "independent_marker_estimator_max_difference": 0.0009977827050997787
+      },
+      "group": {
+        "wavelength_um": [
+          1.54,
+          1.55,
+          1.56
+        ],
+        "independent_fem": [
+          4.045328152026902,
+          4.045580344616875,
+          4.04578520406127
+        ],
+        "measured_figure": [
+          4.044966063348416,
+          4.045984162895928,
+          4.0470022624434385
+        ],
+        "authors_fem": [
+          4.040893665158371,
+          4.0414027149321265,
+          4.041911764705882
+        ],
+        "figure_marker_halfspan_plus_one_pixel": [
+          0.007635746606335481,
+          0.006617647058823728,
+          0.006617647058823728
+        ],
+        "inside_plotted_extent": [
+          true,
+          true,
+          true
+        ],
+        "mean_signed_vs_measurement": -0.0004195959942453105,
+        "mean_abs_vs_authors_fem": 0.004161851969555504,
+        "independent_marker_estimator_max_difference": 0.0005090497737556558
+      }
+    },
+    {
+      "sem_base_nm": 805,
+      "table_at_1550": {
+        "phase": {
+          "figure": 2.6766629711751664,
+          "table": 2.67,
+          "table_halfwidth": 0.004,
+          "axis_per_pixel": 0.000997782705099759,
+          "difference": 0.006662971175166454,
+          "within_table_plus_one_pixel": false
+        },
+        "group": {
+          "figure": 3.8907239819004524,
+          "table": 3.8902,
+          "table_halfwidth": 0.005,
+          "axis_per_pixel": 0.0010180995475117527,
+          "difference": 0.0005239819004523305,
+          "within_table_plus_one_pixel": true
+        }
+      },
+      "group_from_slope": {
+        "full": 3.906080931263895,
+        "leave_one_out": [
+          3.8905155210643283,
+          3.9139135254989075,
+          3.9060559866962468,
+          3.9071713652201003,
+          3.906080931263708
+        ]
+      },
+      "group_label_mismatch": 0.38180226244343896,
+      "group_when_assigned_by_table": 0.0005239819004523305,
+      "group_10nm_vs_prior_2p5nm": -2.7911214650622185e-06,
+      "central_neff_vs_original": 8.881784197001252e-16,
+      "minimum_quasi_te_fraction": 0.9960856888912591,
+      "worker_seconds": 59.8498357440003,
+      "phase": {
+        "wavelength_um": [
+          1.53,
+          1.54,
+          1.55,
+          1.56,
+          1.57
+        ],
+        "independent_fem": [
+          2.6697947387721923,
+          2.6617781510322693,
+          2.6537715672763684,
+          2.6457751035942403,
+          2.63778887444102
+        ],
+        "measured_figure": [
+          2.6926274944567625,
+          2.6841463414634146,
+          2.6766629711751664,
+          2.668680709534368,
+          2.66069844789357
+        ],
+        "authors_fem": [
+          2.6893365852674447,
+          2.680964517908995,
+          2.673173430696883,
+          2.6653590773608427,
+          2.656985596233784
+        ],
+        "figure_marker_halfspan_plus_one_pixel": [
+          0.006485587583148433,
+          0.005986696230598554,
+          0.006485587583148433,
+          0.006485587583148433,
+          0.006485587583148433
+        ],
+        "inside_plotted_extent": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mean_signed_vs_measurement": -0.022781505881438145,
+        "mean_abs_vs_authors_fem": 0.019382154470371747,
+        "independent_marker_estimator_max_difference": 0.002494456762749447
+      },
+      "group": {
+        "wavelength_um": [
+          1.54,
+          1.55,
+          1.56
+        ],
+        "independent_fem": [
+          3.895562356210707,
+          3.894007743723619,
+          3.892425144751412
+        ],
+        "measured_figure": [
+          3.8917420814479637,
+          3.8907239819004524,
+          3.890214932126697
+        ],
+        "authors_fem": [
+          3.887661851722937,
+          3.886651583710407,
+          3.885132265924122
+        ],
+        "figure_marker_halfspan_plus_one_pixel": [
+          0.007126696832579604,
+          0.007126696832579604,
+          0.0076357466063350365
+        ],
+        "inside_plotted_extent": [
+          true,
+          true,
+          true
+        ],
+        "mean_signed_vs_measurement": 0.003104749736874949,
+        "mean_abs_vs_authors_fem": 0.007516514442757287,
+        "independent_marker_estimator_max_difference": 0.0005090497737556558
+      }
+    }
+  ],
+  "interpretation": "Figure 7 lower-panel outer width labels are reversed relative to Table I and the independent slope of each upper measured phase-index series. The widest phase index visibly differs from the Table I central value, reported to only two decimal places. Plot marker extents include a pixel of digitization and do not replace the published table uncertainties.",
+  "limits": "Bulk dispersion and straight observed-size trapezoids, no optical retuning. One paper and three waveguides. Source curves are approximate readouts of the original study."
+}
