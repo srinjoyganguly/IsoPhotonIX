@@ -46,7 +46,10 @@ def run(config: dict, output_dir: Path) -> dict:
     resolution = int(config["resolution"])
     pml = float(config["pml_um"])
     duration = float(config["duration_fs"]) * C_UM_PER_FS
-    source_x = -domain["x"] / 2 + pml + 0.5
+    drive = config.get("sheet_source") or {}
+    polarization = drive.get("component", "Ey")
+    amplitude = drive.get("amplitude", 1.)
+    source_x = drive.get("x_um", -domain["x"] / 2 + pml + 0.5)
     cell = mp.Vector3(domain["x"], domain["y"], domain["z"])
 
     def source_profile(t):
@@ -71,7 +74,7 @@ def run(config: dict, output_dir: Path) -> dict:
         sources,layers,aperture=setup(mp,config)
     else:
         sources=[mp.Source(mp.CustomSource(source_profile,start_time=0,center_frequency=1/wavelength),
-            component=mp.Ey,center=mp.Vector3(source_x,core["position"]["y"],core["position"]["z"]),
+            component=getattr(mp,polarization),amplitude=amplitude,center=mp.Vector3(source_x,core["position"]["y"],core["position"]["z"]),
             size=mp.Vector3(0,core["size"]["y"],core["size"]["z"]))]
         layers=[mp.PML(pml)]
     print("Meep 3D: initializing native fields and boundary layers",flush=True)
@@ -101,8 +104,8 @@ def run(config: dict, output_dir: Path) -> dict:
         raise RuntimeError("Meep 3D field/material arrays do not match their coordinate axes.")
     if not all(np.isfinite(array).all() for array in (fields, epsilon, x_um, y_um, z_um)):
         raise RuntimeError("Meep 3D returned non-finite numerical arrays.")
-    if not np.any(fields if experiment else fields[1]):
-        raise RuntimeError("Meep 3D returned an all-zero Ey field.")
+    if not np.any(fields if experiment else fields[1 if polarization=="Ey" else 2]):
+        raise RuntimeError("Meep returned a zero field on the requested drive component.")
     actual_time = float(sim.meep_time() / C_UM_PER_FS)
     time_steps = int(sim.timestep())
     arrays,observations=readout(mp,sim,config,monitors) if experiment else ({},{})
@@ -131,10 +134,10 @@ def run(config: dict, output_dir: Path) -> dict:
         "timings": {"initialization_s": initialized - started, "compute_s": solved - initialized,
                     "export_s": finished - solved, "total_s": finished - started},
         "source": {"type": "uniform electric current sheet; not an eigenmode; bidirectional radiation",
-                   "component": "Ey", "x_um": source_x, "y_um": core["position"]["y"],
+                   "component": polarization, "x_um": source_x, "y_um": core["position"]["y"],
                    "z_um": core["position"]["z"], "width_um": core["size"]["y"],
                    "height_um": core["size"]["z"], "wavelength_um": wavelength,
-                   "amplitude": 1, "startup_periods": 4,
+                   "amplitude": amplitude, "startup_periods": 4,
                    "temporal_profile": "-cos(2*pi*t/T) * clip(t/(4*T),0,1)"},
         "boundaries": {"x": "PML both faces", "y": "PML both faces", "z": "PML both faces", "pml_um": pml},
         "material_sampling": "Meep subpixel smoothing enabled; Dielectric output is the harmonic mean of the permittivity eigenvalues; fields interpolated onto common output grid by get_array.",

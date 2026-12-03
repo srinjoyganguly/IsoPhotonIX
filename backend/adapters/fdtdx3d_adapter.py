@@ -70,7 +70,7 @@ def grid_layout(config: dict) -> dict:
             raise ValueError("Substrate must fill domain x/y and touch the core bottom from the domain's lower z face.")
         # One shared interface prevents rounding the two touching solids into a gap.
         placement["substrate"] = {"start": [0, 0, 0], "shape": [shape[0], shape[1], core_start[2]]}
-    source_x = -domain[0] / 2 + config["pml_um"] + .5
+    source_x = (config.get("sheet_source") or {}).get("x_um", -domain[0] / 2 + config["pml_um"] + .5)
     source_index = round((source_x + shape[0] * dx / 2) / dx)
     if source_index <= pml_cells or source_index >= shape[0] - pml_cells - 1:
         raise ValueError("Source must be inside the propagation domain, outside the PML.")
@@ -121,8 +121,13 @@ def run(config: dict, output_dir: Path) -> dict:
         object_records.append({"id": name, "requested_size_um": spec["size"], "requested_position_um": spec["position"],
             "grid_start_xyz": placed["start"], "grid_shape_xyz": placed["shape"], "actual_min_um": low,
             "actual_max_um": high, "refractive_index": spec["refractive_index"], "visibility_ignored_for_physics": True})
+    drive = config.get("sheet_source") or {}
+    polarization = drive.get("component","Ey")
+    direction = drive.get("direction","+")
+    amplitude = drive.get("amplitude",1.)
     source = fdtdx.UniformPlaneSource(name="excitation", partial_grid_shape=tuple(layout["source_shape"]),
-        fixed_E_polarization_vector=(0, 1, 0), direction="+", normalize_by_energy=False,
+        fixed_E_polarization_vector=(0, 1, 0) if polarization=="Ey" else (0, 0, 1),
+        direction=direction, static_amplitude_factor=amplitude, normalize_by_energy=False,
         temporal_profile=fdtdx.SingleFrequencyProfile(num_startup_periods=4),
         wave_character=fdtdx.WaveCharacter(wavelength=config["wavelength_um"] * 1e-6))
     constraints.append(source.set_grid_coordinates(axes=(0, 1, 2), sides=("-", "-", "-"), coordinates=tuple(layout["source_start"])))
@@ -169,7 +174,7 @@ def run(config: dict, output_dir: Path) -> dict:
         raise RuntimeError("FDTDX returned non-finite raw 3D samples, including the outer grid cells.")
     fields = cell_center_fields(raw_fields)
     epsilon = raw_epsilon[:-1, :-1, :-1].copy()
-    if not np.isfinite(fields).all() or not np.isfinite(epsilon).all() or not np.any(fields[1]):
+    if not np.isfinite(fields).all() or not np.isfinite(epsilon).all() or not np.any(fields[1 if polarization=="Ey" else 2]):
         raise RuntimeError("FDTDX returned invalid or zero 3D electric fields.")
     axes = {f"{axis}_um": (np.arange(count - 1) + .5) * dx - count * dx / 2 for axis, count in zip("xyz", shape)}
     raw_axes = {f"raw_{axis}_um": np.arange(count) * dx - count * dx / 2 for axis, count in zip("xyz", shape)}
@@ -191,12 +196,13 @@ def run(config: dict, output_dir: Path) -> dict:
         "time_step_fs": sim.time_step_duration * 1e15, "simulated_time_fs": int(final_step) * sim.time_step_duration * 1e15,
         "setup_seconds": setup_s, "compile_seconds": timing.compile_s, "compute_seconds": timing.step_s,
         "total_seconds": time.perf_counter() - started,
-        "source": {"type": "finite uniform E/H plane directed +x; not an eigenmode", "component": "Ey",
+        "source": {"type": f"finite uniform E/H plane directed {direction}x; not an eigenmode", "component": polarization,
+            "direction": direction, "amplitude": amplitude,
             "requested_x_um": layout["requested_source_x_um"], "x_um": (layout["source_start"][0] - shape[0] / 2) * dx,
             "grid_start_xyz": layout["source_start"],
             "grid_shape_xyz": layout["source_shape"], "wavelength_um": config["wavelength_um"],
             "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
-            "normalization": "unit electric polarization; no energy normalization"},
+            "normalization": "unit electric polarization scaled by the signed drive amplitude; no energy normalization"},
         "boundaries": {"x": "PML", "y": "PML", "z": "PML", "pml_cells": pml, "actual_pml_um": pml * dx},
         "geometry_translation": object_records, "material_grid_check": {"passed": True, "maximum_absolute_error": material_error},
         "assumptions": ["Finite-height rectangular dielectric guide; full 3D Maxwell time evolution.",

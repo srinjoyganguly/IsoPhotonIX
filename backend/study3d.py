@@ -8,7 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .guide_experiment import GuideExperiment, GuidePoint
+from .guide_experiment import GuideExperiment, GuidePoint, GuideSheetSource
 
 
 class StrictModel(BaseModel):
@@ -57,6 +57,7 @@ class Waveguide3DConfig(StrictModel):
     device: Literal["cpu", "gpu"] = "cpu"
 
     experiment: GuideExperiment | None = Field(default=None,exclude_if=lambda value:value is None)
+    sheet_source: GuideSheetSource | None = Field(default=None,exclude_if=lambda value:value is None)
     sheet_probes_um: list[GuidePoint] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
 
     @property
@@ -114,6 +115,13 @@ class Waveguide3DConfig(StrictModel):
             raise ValueError("Each 3D PML must span at least eight grid cells.")
         if domain.x - 2 * self.pml_um < 4:
             raise ValueError("Leave at least 4 µm of propagation length between X PML layers.")
+        if self.sheet_source:
+            if self.experiment:
+                raise ValueError("Select a sheet launch or custom modal sources for this study.")
+            if self.solver == "meep" and self.sheet_source.direction is not None:
+                raise ValueError("A Meep electric current sheet radiates in both X directions.")
+            if abs(self.sheet_source.x_um) > domain.x / 2 - self.pml_um - 2 / self.resolution:
+                raise ValueError("Place the sheet source two grid cells inside the nonabsorbing region.")
         if self.sheet_probes_um:
             if self.experiment:
                 raise ValueError("Put the point probes for custom sources inside the custom experiment.")
@@ -158,7 +166,7 @@ class Waveguide3DConfig(StrictModel):
                     "Transverse periodic boundaries repeat the complete scene at zero Bloch wavevector. X uses PML.",
                     "Finite-pulse modal amplitudes depend on the drive and capture time. Absolute S-parameters require a matched reference."]
         return ["Full 3D finite-height, lossless nondispersive straight guide; all six faces use PML.",
-                "Ey finite sheet/plane excitation, not an eigenmode. No normalized transmission or mode-purity result.",
+                "Finite electric sheet/plane excitation, not an eigenmode. No normalized transmission or mode-purity result.",
                 "Meep current-sheet and FDTDX directed E/H-plane injection are different; amplitudes are not calibrated across solvers.",
                 "FDTDX rounds solids and boundaries to its voxel grid; Meep uses subpixel material averaging. Exports describe actual sampling and placements.",
                 "Scene visibility is presentation only: hidden solids still participate in the simulation.",

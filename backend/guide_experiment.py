@@ -29,6 +29,19 @@ class GuideSource(GuideModel):
         return self
 
 
+class GuideSheetSource(GuideModel):
+    x_um: float
+    component: Literal["Ey","Ez"] = "Ey"
+    amplitude: float = Field(default=1.,ge=-10.,le=10.)
+    direction: Literal["+","-"] | None = Field(default=None,exclude_if=lambda value:value is None)
+
+    @model_validator(mode="after")
+    def nonzero(self):
+        if self.amplitude == 0.:
+            raise ValueError("Set a nonzero signed sheet amplitude.")
+        return self
+
+
 class GuidePoint(GuideModel):
     x_um: float
     y_um: float

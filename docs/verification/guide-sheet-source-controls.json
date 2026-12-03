@@ -1,0 +1,187 @@
+{
+  "protocol": "docs/verification/guide-sheet-source-protocol.json",
+  "physical_runs": 7,
+  "results": {
+    "fdtdx": {
+      "signed_negative_half_relative_l2": {
+        "probe_synchronized_fields": 1.0288748571135276e-07,
+        "probe_native_dft": 5.2123323418427834e-08,
+        "fields": 2.38087281445587e-07
+      },
+      "polarization_unit_vector_distance": 1.429826774524617,
+      "source_component_peaks": {
+        "Ey": 1.0949316024780273,
+        "Ez": 1.0024659633636475
+      },
+      "signed_x_flux_at_left_and_right": [
+        -0.0006217298971919894,
+        0.1889657114725019
+      ],
+      "qualified_native_dft": true,
+      "actual_sources": {
+        "ey": {
+          "type": "finite uniform E/H plane directed +x; not an eigenmode",
+          "component": "Ey",
+          "direction": "+",
+          "amplitude": 1.0,
+          "requested_x_um": 0.0,
+          "x_um": 0.0,
+          "grid_start_xyz": [
+            56,
+            23,
+            24
+          ],
+          "grid_shape_xyz": [
+            1,
+            10,
+            7
+          ],
+          "wavelength_um": 1.55,
+          "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+          "normalization": "unit electric polarization scaled by the signed drive amplitude; no energy normalization"
+        },
+        "ez": {
+          "type": "finite uniform E/H plane directed +x; not an eigenmode",
+          "component": "Ez",
+          "direction": "+",
+          "amplitude": 1.0,
+          "requested_x_um": 0.0,
+          "x_um": 0.0,
+          "grid_start_xyz": [
+            56,
+            23,
+            24
+          ],
+          "grid_shape_xyz": [
+            1,
+            10,
+            7
+          ],
+          "wavelength_um": 1.55,
+          "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+          "normalization": "unit electric polarization scaled by the signed drive amplitude; no energy normalization"
+        },
+        "ez-negative": {
+          "type": "finite uniform E/H plane directed +x; not an eigenmode",
+          "component": "Ez",
+          "direction": "+",
+          "amplitude": -0.5,
+          "requested_x_um": 0.0,
+          "x_um": 0.0,
+          "grid_start_xyz": [
+            56,
+            23,
+            24
+          ],
+          "grid_shape_xyz": [
+            1,
+            10,
+            7
+          ],
+          "wavelength_um": 1.55,
+          "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+          "normalization": "unit electric polarization scaled by the signed drive amplitude; no energy normalization"
+        },
+        "reverse": {
+          "type": "finite uniform E/H plane directed -x; not an eigenmode",
+          "component": "Ez",
+          "direction": "-",
+          "amplitude": 1.0,
+          "requested_x_um": 0.0,
+          "x_um": 0.0,
+          "grid_start_xyz": [
+            56,
+            23,
+            24
+          ],
+          "grid_shape_xyz": [
+            1,
+            10,
+            7
+          ],
+          "wavelength_um": 1.55,
+          "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+          "normalization": "unit electric polarization scaled by the signed drive amplitude; no energy normalization"
+        }
+      },
+      "max_native_phase_residual": 1.0787806390539663e-06,
+      "field_convention": "Sx=0.5 Re(Ey Hz* - Ez Hy*) at each colocated receiver. Finite-window local flux density in relative drive units.",
+      "reverse_signed_flux": [
+        -0.1881275891246499,
+        0.0006185535161582923
+      ],
+      "forward_reverse_complex_mirror_error": 0.06352737435427573,
+      "mirror_agreement": false,
+      "downstream_outward_flux": true,
+      "downstream_to_upstream_abs_flux": [
+        303.9353782501946,
+        304.1411684037808
+      ],
+      "signed_drive_and_physical_flux_qualified": true
+    },
+    "meep": {
+      "signed_negative_half_relative_l2": {
+        "probe_synchronized_fields": 0.0,
+        "probe_native_dft": 0.0,
+        "fields": 0.0
+      },
+      "polarization_unit_vector_distance": 1.4337953566977868,
+      "source_component_peaks": {
+        "Ey": 0.2575327157974243,
+        "Ez": 0.24381063878536224
+      },
+      "signed_x_flux_at_left_and_right": [
+        -0.10685737311013863,
+        0.10685737311013864
+      ],
+      "qualified_native_dft": true,
+      "actual_sources": {
+        "ey": {
+          "type": "uniform electric current sheet; not an eigenmode; bidirectional radiation",
+          "component": "Ey",
+          "x_um": 0.0,
+          "y_um": 0.0,
+          "z_um": 0.0,
+          "width_um": 0.75,
+          "height_um": 0.5,
+          "wavelength_um": 1.55,
+          "amplitude": 1.0,
+          "startup_periods": 4,
+          "temporal_profile": "-cos(2*pi*t/T) * clip(t/(4*T),0,1)"
+        },
+        "ez": {
+          "type": "uniform electric current sheet; not an eigenmode; bidirectional radiation",
+          "component": "Ez",
+          "x_um": 0.0,
+          "y_um": 0.0,
+          "z_um": 0.0,
+          "width_um": 0.75,
+          "height_um": 0.5,
+          "wavelength_um": 1.55,
+          "amplitude": 1.0,
+          "startup_periods": 4,
+          "temporal_profile": "-cos(2*pi*t/T) * clip(t/(4*T),0,1)"
+        },
+        "ez-negative": {
+          "type": "uniform electric current sheet; not an eigenmode; bidirectional radiation",
+          "component": "Ez",
+          "x_um": 0.0,
+          "y_um": 0.0,
+          "z_um": 0.0,
+          "width_um": 0.75,
+          "height_um": 0.5,
+          "wavelength_um": 1.55,
+          "amplitude": -0.5,
+          "startup_periods": 4,
+          "temporal_profile": "-cos(2*pi*t/T) * clip(t/(4*T),0,1)"
+        }
+      },
+      "max_native_phase_residual": 8.285765956136062e-16,
+      "field_convention": "Sx=0.5 Re(Ey Hz* - Ez Hy*) at each colocated receiver. Finite-window local flux density in relative drive units.",
+      "outward_bidirectional_flux": true,
+      "signed_drive_and_physical_flux_qualified": true
+    }
+  },
+  "signed_drive_and_source_direction_qualified": true,
+  "fdtdx_mirror_complex_field_gate": false
+}

@@ -48,6 +48,21 @@ class GuideExperimentTest(unittest.TestCase):
         with self.assertRaises(ValidationError):
             Waveguide3DConfig.model_validate(dict(self.cfg,sheet_probes_um=points))
 
+    def test_sheet_drive_roundtrip_and_native_direction(self):
+        base=example3d().model_dump(by_alias=True)
+        self.assertNotIn("sheet_source",base)
+        drive=dict(x_um=.37,component="Ez",amplitude=-.5)
+        for solver,device in (("meep","cpu"),("fdtdx","cpu"),("fdtdx","gpu")):
+            source={**drive,**({"direction":"-"} if solver=="fdtdx" else {})}
+            model=Waveguide3DConfig.model_validate(dict(base,solver=solver,device=device,sheet_source=source))
+            settings=normalize_project(model.model_dump(by_alias=True)).studies[0].settings
+            self.assertEqual(settings.sheet_source.model_dump(),source)
+        for source in (dict(drive,amplitude=0.),dict(drive,x_um=3.99),dict(drive,component="Ex"),dict(drive,direction="-")):
+            with self.subTest(source=source), self.assertRaises(ValidationError):
+                Waveguide3DConfig.model_validate(dict(base,solver="meep",device="cpu",sheet_source=source))
+        with self.assertRaises(ValidationError):
+            Waveguide3DConfig.model_validate(dict(self.cfg,sheet_source=drive))
+
     def test_native_detector_trilinear_coordinates_reproduce_affine_vector(self):
         import numpy as np
         from backend.adapters.fdtdx_guide_probes import probe_grid

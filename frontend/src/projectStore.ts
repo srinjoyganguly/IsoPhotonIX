@@ -1,11 +1,12 @@
 import { request } from './api';
+import type {SheetSource} from './GuideSheetControls';
 import type {GuideExperiment,GuidePoint} from './GuideExperimentControls';
 import type { MaskContext } from './gdsModel';
 import type { ComponentInstance, GeometryDocument, Vec3 } from './geometryModel';
 
 export type NativeGuideStudy = {id:string;name:string;settings: {
   schema_version:2;study_type:'waveguide-3d';solver:'meep'|'fdtdx';device:'cpu'|'gpu';
-  wavelength_um:number;cladding_index:number;resolution:number;duration_fs:number;pml_um:number;experiment?:GuideExperiment;sheet_probes_um?:GuidePoint[];
+  wavelength_um:number;cladding_index:number;resolution:number;duration_fs:number;pml_um:number;experiment?:GuideExperiment;sheet_probes_um?:GuidePoint[];sheet_source?:SheetSource;
 }};
 export const isNativeGuideStudy=(s:ProjectStudy):s is NativeGuideStudy=>s.settings.study_type==='waveguide-3d';
 
