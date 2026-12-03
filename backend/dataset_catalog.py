@@ -134,7 +134,9 @@ def calibration_rows(root):
 
 
 def cache_path(checkout,row):
-    return Path(checkout)/'datasets'/'calibration-arrays'/(row['sha256']+'.npz')
+    suffix = Path(row['path']).suffix
+    directory = {'.npz': 'calibration-arrays', '.png': 'archived-figures'}.get(suffix, 'archived-receipts')
+    return Path(checkout) / 'datasets' / directory / (row['sha256'] + suffix)
 
 
 def restore_arrays(root,checkout,*,identifier=None,all_arrays=False,regression=False,download=False):
@@ -143,9 +145,16 @@ def restore_arrays(root,checkout,*,identifier=None,all_arrays=False,regression=F
     if checkout.resolve()!=checkout or not (checkout/'docs/verification').is_dir():
         raise ValueError('Choose the root of an existing IsoPhotonIX source checkout.')
     if sum(map(bool,(identifier,all_arrays,regression)))!=1:raise ValueError('Choose one catalog ID, --regression or --all.')
-    rows=calibration_rows(root)
-    selected=rows if all_arrays else [r for r in rows if (r.get('regression_fixture') if regression else r['path']==identifier)]
-    if not selected:raise ValueError('Unknown calibration array ID. Run isophotonix datasets list --filter .npz.')
+    if identifier:
+        row = catalog(root).get(identifier)
+        if row is None:
+            raise ValueError('Unknown reference ID. Run isophotonix datasets list to see available files.')
+        selected = [row]
+    else:
+        rows = calibration_rows(root)
+        selected = rows if all_arrays else [row for row in rows if row.get('regression_fixture')]
+        if not selected:
+            raise ValueError('The catalog has no matching calibration arrays.')
     for row in selected:
         cached=cache_path(checkout,row)
         local=cached if os.path.lexists(cached) else None

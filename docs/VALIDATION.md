@@ -16,14 +16,14 @@ material fitting and monitor sampling. [Ansys convergence guidance](https://opti
 
 | Check | Current evidence | What it establishes |
 | --- | --- | --- |
-| Full 3D geometry and fields | [Meep](verification/meep-3d.json), [FDTDX](verification/fdtdx-3d.json) | Finite Ex/Ey/Ez volumes, material probes, downstream signal, variation along z, response to changed core height |
-| Explicit NVIDIA execution | [FDTDX](verification/fdtdx-3d.json) | Actual CUDA device execution; unavailable GPU does not trigger a CPU fallback |
+| Full 3D geometry and fields | [Meep](verification/meep-3d.json), [FDTDX](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-3d.json) | Finite Ex/Ey/Ez volumes, material probes, downstream signal, variation along z, response to changed core height |
+| Explicit NVIDIA execution | [FDTDX](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-3d.json) | Actual CUDA device execution; unavailable GPU does not trigger a CPU fallback |
 | Same FDTDX case on CPU/GPU | Displayed E relative L2 difference approximately 1.16 × 10⁻⁶; raw E approximately 1.40 × 10⁻⁶ | Consistency between two execution devices for one implementation and case |
 | Meep spatial refinement | Three resolutions and one thicker-PML experiment below | Measured sensitivity of one final-time field diagnostic |
 | Analytical accuracy | Not completed for this 3D workflow | No passed analytical benchmark claimed |
 | Independent commercial comparison | Not completed | No passed Lumerical/Tidy3D/COMSOL comparison claimed |
-| Finite-height complex modal S-parameters | Separate [four-solve 3D modal study](3D_PORTS.md), [Meep evidence](verification/meep-ports3d.json), [FDTDX evidence](verification/fdtdx-ports3d.json) | Incident-normalized fundamental-channel amplitudes and physical-plane phase; does not qualify the older unnormalized field study |
-| Standalone code replay | [Python/notebook evidence](verification/reproducible-exports.json) | Comparison with saved GUI arrays for the same implementation; distinct from independent numerical accuracy |
+| Finite-height complex modal S-parameters | Separate [four-solve 3D modal study](3D_PORTS.md), [Meep evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/meep-ports3d.json), [FDTDX evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-ports3d.json) | Incident-normalized fundamental-channel amplitudes and physical-plane phase; does not qualify the older unnormalized field study |
+| Standalone code replay | [Python/notebook evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/reproducible-exports.json) | Comparison with saved GUI arrays for the same implementation; distinct from independent numerical accuracy |
 
 CPU/GPU agreement can reproduce the same modeling or discretization error on
 both devices. A nonzero plausible field, a smooth image, passing software tests,
@@ -67,8 +67,8 @@ yet been established.
 ## Two-dimensional port measurements
 
 The separate [2D guided-port study](PORT_MEASUREMENTS.md) now measures total
-incident-normalized power. Its [Meep evidence](verification/meep-ports.json)
-and [FDTDX evidence](verification/fdtdx-ports.json) record straight-guide checks,
+incident-normalized power. Its [Meep evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/meep-ports.json)
+and [FDTDX evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-ports.json) record straight-guide checks,
 gap spectra and selected numerical sensitivities. Meep uses native 2D and MPB
 mode preparation; FDTDX uses three periodic z cells and local Tidy3D source-mode
 preparation. Their numerical sources and interfaces differ. Passing settling
@@ -99,7 +99,7 @@ so neither variant establishes an exactly matched commercial solve.
 The [benchmark guide](PUBLIC_BENCHMARKS.md) records source provenance, limitations
 and reproduction commands. No scalar result certifies a whole solver or device.
 
-An additional [six-run propagation check](verification/public-slab-propagation.json)
+An additional [six-run propagation check](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/public-slab-propagation.json)
 uses the unchanged 2D product adapters for COMSOL's slab model. At 45 cells/µm,
 projecting actual late-time phasors onto a fixed analytic transverse TE0 profile
 gives effective-index discrepancies of 0.06324% for Meep CPU and 0.06016% for

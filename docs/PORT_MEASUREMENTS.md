@@ -10,7 +10,7 @@ This is a dedicated **two-dimensional model invariant along z**. It does not
 add calibrated ports to the finite-height 3D editor. The measured quantities
 are total power through finite cross-sections, not complex modal S-parameters.
 
-![Actual FDTDX NVIDIA gap spectrum, measured settling and exports in the local workbench](port-measurements.png)
+![Actual FDTDX NVIDIA gap spectrum, measured settling and exports in the local workbench](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/port-measurements.png)
 
 This original application screenshot shows the browser-tested 0.3125 µm gap.
 The canonical numerical qualification below uses the bundled 0.25 µm gap.
@@ -179,7 +179,7 @@ processor and chunk layouts. [Meep FluxData contract](https://meep.readthedocs.i
 
 ## Numerical qualification status
 
-[Meep qualification evidence](verification/meep-ports.json) records seven actual
+[Meep qualification evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/meep-ports.json) records seven actual
 reference/device pairs, exact configurations, solver versions, times and
 normalization. The canonical straight pair gives R approximately zero and T
 between 0.999627 and 1.000000. The gap gives R from 0.25359 to 0.29201 and T from
@@ -203,7 +203,7 @@ unsuccessful early cutoff-5 diagnostic that informed the current cutoff-6 pulse.
 
 ### FDTDX CPU and NVIDIA route
 
-[FDTDX qualification evidence](verification/fdtdx-ports.json) records six actual
+[FDTDX qualification evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-ports.json) records six actual
 reference/device pairs, including CPU/GPU gap studies, a straight-guide check,
 grid refinement, a longer-time diagnostic and a deliberately insufficient
 ringdown. It records exact configurations, package versions, signed spectra,

@@ -155,7 +155,7 @@ Imported files are data, never executable Python or shell commands.
 
 Current increment: the first full 3D straight-guide journey is implemented.
 See [Meep numerical checks](verification/meep-3d.json),
-[FDTDX CPU/GPU checks](verification/fdtdx-3d.json), and the
+[FDTDX CPU/GPU checks](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-3d.json), and the
 [3D guide](3D_SIMULATION.md). Outputs are final-time volume slices; an automatic
 convergence framework, analytical qualification and broader studies remain open.
 The later [bounded 3D modal study](3D_PORTS.md) supplies its own guided-port

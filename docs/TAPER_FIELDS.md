@@ -11,7 +11,7 @@ The default taper widens from 0.4 to 1.2 µm over 6 µm and has a height of
 0.22 µm. A browser verification case widens from 0.5 to 1.15 µm over 3 µm
 and has a height of 0.3 µm. This is the computed Ey field for that case.
 
-![Computed taper field in the local workbench](verification/v08-taper-field.png)
+![Computed taper field in the local workbench](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v08-taper-field.png)
 
 ## Physical model
 
@@ -43,7 +43,7 @@ Quantitative accuracy requires refinement of the chosen geometry and observable.
   both access guides, eliminating an artificial numerical seam found in
   separate touching objects. The widened taper changes the field. Checks at
   16 and 20 cells/µm compare material width/height to the requested geometry.
-  [Native cases and array hashes](verification/meep-taper.json)
+  [Native cases and array hashes](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/meep-taper.json)
 - **FDTDX CPU and NVIDIA.** On the default study, all 982,800 voxel values
   matched the expected taper and leads. CPU/GPU field relative L2 difference
   was 1.77 × 10⁻⁶ on identical coordinate and material grids. Changing to a
@@ -61,7 +61,7 @@ Quantitative accuracy requires refinement of the chosen geometry and observable.
 
 - **Python and Jupyter.** All six solver replays from the three GUI downloads
   reproduced every saved numerical array byte-for-byte. Each executed notebook
-  rendered a field plot. [Standalone execution records](verification/taper-exports.json)
+  rendered a field plot. [Standalone execution records](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/taper-exports.json)
 
 The source archives include the geometry validator, taper compiler, adapter and
 worker. Exported numerical bundles can be replayed on the selected local target

@@ -14,7 +14,7 @@ for guide in guides:
         if url.scheme or not url.path:
             continue
         resolved = (origin.parent / unquote(url.path)).resolve()
-        if not resolved.is_relative_to(root) or not resolved.is_file():
+        if not resolved.is_relative_to(root) or not (resolved.is_file() or resolved.is_dir()):
             failures.append(f'{guide}: {target}')
         count += 1
 if failures:

@@ -159,8 +159,8 @@ error and are reported separately from accuracy. In the canonical Meep gap,
 the default is explicitly not a spatially converged result.
 
 Actual qualification records are retained in
-[Meep evidence](verification/meep-ports3d.json) and
-[FDTDX evidence](verification/fdtdx-ports3d.json). Their failed prototype checks
+[Meep evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/meep-ports3d.json) and
+[FDTDX evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-ports3d.json). Their failed prototype checks
 are distinguished from the corrected implementation. Browser and standalone
 replay evidence are linked from the export guide.
 

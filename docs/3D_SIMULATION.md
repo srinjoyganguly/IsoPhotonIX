@@ -202,7 +202,7 @@ accuracy or commercial-solver comparison.
 
 [Meep evidence](verification/meep-3d.json) records actual 3D CPU runs, geometry
 and downstream-field checks, finite-height response, and grid/PML sensitivity
-experiments. [FDTDX evidence](verification/fdtdx-3d.json) records actual CPU and
+experiments. [FDTDX evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-3d.json) records actual CPU and
 RTX 3080 Ti Laptop GPU runs inside WSL, exact material-grid checks, raw-to-display
 sampling checks, an edited-height response, and explicit failure when GPU
 visibility is removed. CPU/GPU relative L2 differences were approximately

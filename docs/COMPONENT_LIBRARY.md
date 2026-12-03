@@ -27,7 +27,7 @@ direction after a rotation; they describe connection intent, not computed
 eigenmodes.
 
 All lengths are in **micrometres**. Every recipe has a finite positive core
-height. The [exported catalog](verification/v09-component-catalog.json) records the exact names,
+height. The [exported catalog](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-component-catalog.json) records the exact names,
 units, defaults, minima and maxima of every physical parameter. The backend checks
 these bounds when it builds a component.
 Related dimensions also have constraints: for example, a slab must be thinner
@@ -197,13 +197,13 @@ commit `175a198`. For each family, the full geometry matched in three cases:
 defaults, edited dimensions, and edited dimensions with translation, rotation
 and a silicon material. All 27 defaults and one multi-component layout also
 reproduced exactly in standalone Python and executed notebooks.
-[60 archived-geometry comparisons](verification/v09-legacy-library-audit.json) ·
-[56 script/notebook executions](verification/v09-library-exports.json) ·
+[60 archived-geometry comparisons](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-legacy-library-audit.json) ·
+[56 script/notebook executions](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-library-exports.json) ·
 [Vendor coverage and comparison requirements](VENDOR_COMPONENT_COVERAGE.md).
 Each of the 27 families also passed a finite-layout Meep field calculation
 with the specific settings and source listed in its [numerical record](verification/v09-family-fields.json).
 All seven additional families also have real [FDTDX CPU](verification/v09-new-family-fields-fdtdx-cpu.json)
-and [FDTDX NVIDIA](verification/v09-new-family-fields-fdtdx-gpu.json) field records.
+and [FDTDX NVIDIA](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-new-family-fields-fdtdx-gpu.json) field records.
 
 The family taxonomy was informed by the public
 [Tidy3D component tutorial](https://www.flexcompute.com/tidy3d/examples/notebooks/PICComponents/)

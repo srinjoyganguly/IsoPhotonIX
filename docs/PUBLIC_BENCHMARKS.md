@@ -139,7 +139,7 @@ scalar reference facts needed for these checks are recorded with attribution.
 
 ## Propagation measured with the existing FDTD product adapters
 
-An additional [recorded benchmark](verification/public-slab-propagation.json)
+An additional [recorded benchmark](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/public-slab-propagation.json)
 runs the unchanged 2D Meep CPU and FDTDX NVIDIA GPU product adapters using the
 COMSOL slab's physical model. It measures propagation from actual saved time
 frames, separately from the MPB mode study. The schema-version-1 configurations

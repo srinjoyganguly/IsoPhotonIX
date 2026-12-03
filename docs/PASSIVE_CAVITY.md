@@ -81,4 +81,4 @@ This case qualifies one passive longitudinal cavity measurement with Meep CPU.
 Finite-width radiation, material loss, carrier dynamics, optical gain,
 threshold and pump-dependent lasing require separate measurements and models.
 
-![Measured cavity modes and published values in the workbench](verification/v010-passive-cavity.png)
+![Measured cavity modes and published values in the workbench](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-passive-cavity.png)

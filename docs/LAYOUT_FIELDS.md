@@ -64,8 +64,8 @@ All 27 FDTDX CPU/CUDA pairs agreed exactly on the sampling time, coordinates
 and material buffers. Across families, the largest relative L2 difference was
 2.881 × 10⁻⁶ in displayed fields and 3.121 × 10⁻⁶ in native Yee fields. Every
 case produced a nonzero field at least 0.6 µm away from the source. These runs
-qualify the sampled excitation and field recording of each preset. [Meep runs](verification/v010-all-family-meep.json) ·
-[FDTDX CPU runs](verification/v010-all-family-fdtdx-cpu.json) · [Matched CUDA runs](verification/v010-all-family-fdtdx-gpu.json).
+qualify the sampled excitation and field recording of each preset. [Meep runs](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-all-family-meep.json) ·
+[FDTDX CPU runs](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-all-family-fdtdx-cpu.json) · [Matched CUDA runs](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-all-family-fdtdx-gpu.json).
 
 - All 27 families completed real Meep CPU field runs. The record includes
   each geometry override, grid, field digest, native material check and field
@@ -84,7 +84,7 @@ qualify the sampled excitation and field recording of each preset. [Meep runs](v
   browser export exactly. [Sketch solve](verification/v09-sketch-field.json) · [Sketch interaction](verification/v09-sketch-browser.json)
 - All 20 original v0.7 generators matched archived geometry in 60 comparisons.
   All 27 families opened in the browser and reproduced their geometry in
-  standalone design code. [Compatibility](verification/v09-legacy-library-audit.json) · [Design replays](verification/v09-library-exports.json)
+  standalone design code. [Compatibility](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-legacy-library-audit.json) · [Design replays](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-library-exports.json)
 
 The [vendor review](VENDOR_COMPONENT_COVERAGE.md) separates geometry coverage,
 device observables and high-fidelity simulation requirements. The
@@ -96,7 +96,7 @@ configurations as their Meep cases. All seven input material digests matched.
 CPU/GPU native material arrays and coordinates matched exactly. The largest
 electric-field relative L2 difference across the seven was 2.81 × 10⁻⁶ on
 the displayed grid. [FDTDX CPU cases](verification/v09-new-family-fields-fdtdx-cpu.json)
-· [NVIDIA cases and comparisons](verification/v09-new-family-fields-fdtdx-gpu.json).
+· [NVIDIA cases and comparisons](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-new-family-fields-fdtdx-gpu.json).
 
 ## Sampling dielectric boundaries
 

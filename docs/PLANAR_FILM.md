@@ -62,7 +62,7 @@ the run time and recording every Fourier update reduced that residual to
 mesh was refined. It is reported with a dedicated absolute bound of 10⁻⁷
 on each of the three meshes. The 0.002 bound on power and complex-amplitude
 differences applies to every finest-mesh observable. These comparisons
-qualify the specified planar cases. [Raw reference, device and boundary-control readings](verification/v010-thin-film-meep.json).
+qualify the specified planar cases. [Raw reference, device and boundary-control readings](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-thin-film-meep.json).
 
 From the checkout, reproduce the 24 native simulations with the Meep
 interpreter:

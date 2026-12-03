@@ -21,7 +21,7 @@ isophotonix datasets fetch docs/verification/v011-ring-arrays.npz -o ring-arrays
 isophotonix datasets list --filter component-library-mobile --json
 ```
 
-The 89 historical numerical archives cover the planar and three-dimensional component campaigns. They occupy 708,043,460 bytes. Their saved scientific receipts and plots stay in the checkout. An archive supplies the original arrays for numerical reanalysis. The Storage dialog lists each archive, its digest, availability and pinned download.
+The 89 historical numerical archives cover the planar and three-dimensional component campaigns. They occupy 708,043,460 bytes. The catalog also identifies archived scientific receipts and plots. An archive supplies the original arrays for numerical reanalysis. The Storage dialog lists each archive, its digest, availability and pinned download.
 
 From a source checkout, restore the original input paths for existing scripts and notebooks. A restore first checks an existing output, then the local content-addressed cache under `datasets/calibration-arrays/`. By default, missing data is recovered from the pinned Git commit in local history. Network access requires `--download`. Every path is published only after its size and SHA-256 match the inventory. Existing different data is preserved.
 
@@ -32,6 +32,15 @@ isophotonix datasets restore --all --checkout .
 ```
 
 The regression group contains six archives totalling 285,024 bytes. A shallow checkout can use the download option with any restore selection. To transfer one archive from another workstation, use `datasets fetch ID --output PATH --from-file FILE`. Full-history clones retain the original Git objects. A shallow clone of the updated revision avoids transferring that history. Opening a project and starting a simulation both work offline. [Original archive identities](manifest.json) · [Calibration measurements and limits](../CALIBRATED_COMPONENTS.md)
+
+## Recover historical reports and figures
+
+Each archived report and figure has an immutable public URL and a content digest. Restoring a single ID works offline from a full-history checkout. The cache uses `datasets/archived-receipts/` for reports and `datasets/archived-figures/` for figures. The original public demo posters can also be restored byte for byte. The local demo page includes lossless WebP copies with identical decoded pixels.
+
+```bash
+isophotonix datasets restore --id docs/verification/meep-ports3d.json --checkout .
+isophotonix datasets restore --id docs/journey-blender.png --checkout .
+```
 
 ## Inspect and clean
 

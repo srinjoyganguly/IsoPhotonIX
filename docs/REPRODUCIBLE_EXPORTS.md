@@ -186,7 +186,7 @@ The v0.9 finite-layout field study passed six Python/notebook replays
 from actual GUI downloads across Meep CPU and FDTDX CPU/NVIDIA, with identical
 numerical array bytes. The 27-family geometry check passed 56 actual script
 and notebook executions. [Layout replay record](verification/v09-layout-exports.json)
-· [All design replays](verification/v09-library-exports.json).
+· [All design replays](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-library-exports.json).
 Taper modal measurements retain each end's complex effective indices and
 native reference/device monitor arrays. The [taper measurement guide](TAPER_PORTS.md)
 documents the physical planes, source conventions and sensitivity limits.
@@ -194,7 +194,7 @@ documents the physical planes, source conventions and sensitivity limits.
 The v0.8 taper checks cover six actual GUI-download replays. Python and Jupyter
 each reproduced every saved numerical array byte-for-byte on Meep CPU, FDTDX
 CPU and FDTDX NVIDIA. Each notebook also displayed the computed field.
-[Taper execution records](verification/taper-exports.json)
+[Taper execution records](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/taper-exports.json)
 
 The v0.7 design-export checks execute Python and notebooks outside the checkout
 for all 20 component defaults and a custom-material design: **42 replays** with
@@ -203,7 +203,7 @@ regeneration and reject changed source hashes. The library's geometric ports
 and material records survive these checks; they are not numerical field or
 S-parameter measurements.
 
-The [all-family execution record](verification/component-library-exports.json)
+The [all-family execution record](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/component-library-exports.json)
 includes archive and geometry hashes. The actual browser-downloaded design
 bundle also passed both executions with exact JSON reproduction
 ([GUI export record](verification/component-library-gui-export.json)). Re-run
@@ -228,7 +228,7 @@ the real Meep and FDTDX runtimes. The notebook harness uses the official
 with notebook validation, a fresh local kernel and visible failures. The
 isolated QA environment uses nbformat 5.10.4, NBClient 0.10.2, ipykernel 7.1.0,
 Matplotlib 3.10.8 and JupyterLab 4.4.10. Numerical replay evidence is recorded in
-[`verification/reproducible-exports.json`](verification/reproducible-exports.json).
+[`verification/reproducible-exports.json`](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/reproducible-exports.json).
 
 The v0.6 numerical replay matrix contains all three execution routes—Meep CPU, FDTDX CPU
 and FDTDX NVIDIA GPU—for each of the four executable schemas. Every one of

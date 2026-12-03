@@ -35,8 +35,8 @@ FDTDX checks separately exposed a backward source gauge problem and tangential
 permittivity sampled at the wrong x positions. The adapter fixes travel with
 the exported source, and fresh four-direction simulations checked them.
 
-[Meep](docs/verification/meep-ports3d.json) and
-[FDTDX](docs/verification/fdtdx-ports3d.json) retain the failed prototype findings,
+[Meep](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/meep-ports3d.json) and
+[FDTDX](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-ports3d.json) retain the failed prototype findings,
 corrected matrices and sensitivity checks. Meep mesh refinement still changes
 modal power by 0.02066, so neither the interface nor documentation claims
 converged commercial accuracy. Standalone replay also reports any numerical

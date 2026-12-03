@@ -1,0 +1,242 @@
+{
+  "schema": "isophotonix-historical-evidence-recovery-v1",
+  "baseline_commit": "8ecd616d66708f1648ddde8626545b02729bbd2e",
+  "method": "Before relocation, compare the complete source bytes against both the pinned Git blob and its independently retrieved anonymous HTTPS response. After relocation, restore each individual reference using the normal datasets restore CLI in an empty analysis directory with only a linked local Git object database. Compare cache copy, byte length and SHA-256.",
+  "archived_reports": 24,
+  "archived_figures": 11,
+  "original_bytes": 2668145,
+  "entries": [
+    {
+      "path": "docs/verification/fdtdx-ports3d.json",
+      "bytes": 250282,
+      "sha256": "b466b0347e7e6e4722721dd1e19504f07edc48aaa905173813be10778a62f03a",
+      "git_blob": "e9b0ad84257309fd3bff3a844b6306f299f9737b"
+    },
+    {
+      "path": "docs/verification/meep-ports3d.json",
+      "bytes": 185742,
+      "sha256": "f5ee3c8d3712c52006099677f0b9f0f4f468470d208fca51a9d6dc0cdc2f7727",
+      "git_blob": "79bb89f7dfe77b4576ca9cd89ebaedf32737423e"
+    },
+    {
+      "path": "docs/verification/public-slab-propagation.json",
+      "bytes": 132346,
+      "sha256": "2644df83adc634ccc8a724098c86d63b3ecb2122bd9794c535066f6630883944",
+      "git_blob": "bd84c0c1285136c52e0b0cbe4582b13cbdae0986"
+    },
+    {
+      "path": "docs/verification/fdtdx-ports.json",
+      "bytes": 83891,
+      "sha256": "d467eda888a57535ee3d882a69ceb2d346b85040c4f2f8ed2b1a761360261aa3",
+      "git_blob": "f94c34579310c2165edade4cc34139bdf5635798"
+    },
+    {
+      "path": "docs/verification/v010-all-family-fdtdx-gpu.json",
+      "bytes": 71946,
+      "sha256": "5fef97acd3290c3933b5a601fee761d219e6862746431339fe552cda167a0c50",
+      "git_blob": "e1fb1e3a088599bf67e29838f2b0e7df2fee51b1"
+    },
+    {
+      "path": "docs/verification/reproducible-exports.json",
+      "bytes": 58880,
+      "sha256": "745989d626b684cfa3fa680ea6404524d000e28000fa325511b1d6324db21c04",
+      "git_blob": "66bcda641a34f779d800b10049a95d405cf8032b"
+    },
+    {
+      "path": "docs/verification/v09-component-catalog.json",
+      "bytes": 53202,
+      "sha256": "561ea44fe0432772d784be39bffec0250eea392bf639677baa5a901b5c4a2186",
+      "git_blob": "f3ab8579a309652a4c73985f448d405c1ddd5b14"
+    },
+    {
+      "path": "docs/verification/fdtdx-taper-ports.json",
+      "bytes": 52126,
+      "sha256": "4be173f1e075835884c7aeb094cfe7ad5345863557b4a5334426cb9985acdba4",
+      "git_blob": "af3b1dd990288e02c2e6e4f884b179744aa16ebd"
+    },
+    {
+      "path": "docs/verification/meep-ports.json",
+      "bytes": 28129,
+      "sha256": "42cf146af5e56badc2a0beb349450b9ed61f5014bbf1b92c0d9ceac1a8b5e4c0",
+      "git_blob": "997669f5fd768358bd2e765af94f643ff47b83d6"
+    },
+    {
+      "path": "docs/verification/v010-all-family-fdtdx-cpu.json",
+      "bytes": 27133,
+      "sha256": "89a536067834b2bd83a91b3c8461132517ceb1689e6cc382c370831f2cc39b83",
+      "git_blob": "bd5d6d268610dcb1d2ea80afb46914d8ce049978"
+    },
+    {
+      "path": "docs/verification/v09-meep-taper-ports.json",
+      "bytes": 25461,
+      "sha256": "7b91acabc93f1cc7508ef84b2e77d66bffc6faee5aceb4d7809756548a66150f",
+      "git_blob": "71c5f232046891025a7e554ed61dbd44724eb98f"
+    },
+    {
+      "path": "docs/verification/v010-thin-film-meep.json",
+      "bytes": 21674,
+      "sha256": "42109c3073214b4fa52d4259aacb77e5b5a34d3ef3eb2e36bb0b207aa820011a",
+      "git_blob": "ca1a74430e349bfeff9af2780aa831681fc86b69"
+    },
+    {
+      "path": "docs/verification/v010-all-family-meep.json",
+      "bytes": 20556,
+      "sha256": "dae307ac84c6bf36348464ad51e089a85d5706863d1192b7d7d020b69ab4c2f3",
+      "git_blob": "9e2d857c3edb0ef49744ac6e88a5492bec6e54f2"
+    },
+    {
+      "path": "docs/verification/meep-taper.json",
+      "bytes": 14917,
+      "sha256": "2e12e2eb55e59d967607ce5b1a9b10e576e0ef6bad94f44f487ff63422b4ae10",
+      "git_blob": "9091ba9e5e30a1bf6320adf401e5dcae75547dca"
+    },
+    {
+      "path": "docs/verification/v010-catalog-exports.json",
+      "bytes": 14643,
+      "sha256": "f8b2c3bb4bb4c4c5266a25b29abff9f84b5b96f76827100642e49afcc9ddfbd2",
+      "git_blob": "48661c9c7a6e0a40480c9be91fe692b17e6fd26a"
+    },
+    {
+      "path": "docs/verification/v09-library-exports.json",
+      "bytes": 14640,
+      "sha256": "c43679058c77a4afa1e40912e1998485fef3959143816cc283ebb36fea162f1f",
+      "git_blob": "8d37b34e3ecd0c7f7cecd5169a733df783185300"
+    },
+    {
+      "path": "docs/verification/v09-legacy-library-audit.json",
+      "bytes": 14302,
+      "sha256": "ef4dd24abcb6a80faffc5e854ce6a8e43b97d5e42d6e886a8a2da264a840cd69",
+      "git_blob": "0749e07d7d8f251fdad88c757be238ed899b9339"
+    },
+    {
+      "path": "docs/verification/v010-legacy-library-audit.json",
+      "bytes": 14302,
+      "sha256": "05bfb604a34324472ae6f4f8d8ac231c954938a77c3795cf4e7b922600ac829a",
+      "git_blob": "c1fe6d1f35ac57c4352d74950ca442ede2b55f64"
+    },
+    {
+      "path": "docs/verification/v09-new-family-fields-fdtdx-gpu.json",
+      "bytes": 14151,
+      "sha256": "be294efa3eb1268268dee568659ce106ff792f210de3a6a06e858cc9e41875ac",
+      "git_blob": "f6f441e0a8323bb7ec266bea1ba24ab86a861dcc"
+    },
+    {
+      "path": "docs/verification/v09-taper-port-exports.json",
+      "bytes": 13894,
+      "sha256": "473109459e88485abcbab5114bf38c3b39273eb4e5784613a65dcf94d6d3d11e",
+      "git_blob": "b5bc620be63fc7f5e3924299dcde23a65572f895"
+    },
+    {
+      "path": "docs/verification/fdtdx-3d.json",
+      "bytes": 11676,
+      "sha256": "7193cdc9098da83a4739eaf208944d1e3f63af254f28c8cb21195ba7586699da",
+      "git_blob": "7e1ebf851113182dac5741c9038a6a0faee5d6b4"
+    },
+    {
+      "path": "docs/verification/component-library-exports.json",
+      "bytes": 11086,
+      "sha256": "db0e81a45909ae2a121c9f66a28d4319eb1787e5acb4481d3ed3724503b7aa8f",
+      "git_blob": "7ba05d54c7c91036b63278b442619c09bffdde7a"
+    },
+    {
+      "path": "docs/verification/v09-meep-taper-replay-investigation.json",
+      "bytes": 10725,
+      "sha256": "e31706c9225024d3370da0f17e161d2154587be0c595f5a1041254b11a08cc49",
+      "git_blob": "47808017dd03ce77c6d0163dce6dfd6b0abbbcba"
+    },
+    {
+      "path": "docs/verification/taper-exports.json",
+      "bytes": 10643,
+      "sha256": "b6b0a454d911e801f23d69328192149d886e15fb4b132c570ae14b2edfd1f544",
+      "git_blob": "95001d6c9afb32d32b2faff0139679190c351b0e"
+    },
+    {
+      "path": "docs/application.png",
+      "bytes": 170312,
+      "sha256": "c72d8d15ef68bfba67201e2bf3bb426b8c2a35879046fbd25a62a34e2cced825",
+      "git_blob": "eabcd8afb1c9e90065bd29654503af214115ffdd"
+    },
+    {
+      "path": "docs/3d-workspace.png",
+      "bytes": 162927,
+      "sha256": "4b5f1c1dd593943d528ce33f1d14d914754d05058da8e7e5e66c4a380b248117",
+      "git_blob": "94f519e21c07046a31fb185cb80f719e4a904636"
+    },
+    {
+      "path": "docs/port-measurements.png",
+      "bytes": 156832,
+      "sha256": "9456b6bc340fed7cbd41b45911a528e4ec115e360a733dbfcf4ee26bf0b029a7",
+      "git_blob": "db63a94e523a93d40cce487ed2c24c1ad974f428"
+    },
+    {
+      "path": "docs/journey-blender.png",
+      "bytes": 754390,
+      "sha256": "bf3d90884eb14698bb4394ff1c0261fded882cf09770bdd596470058aca89653",
+      "git_blob": "c5f62912bf919a0030cac1ea3373ebb5d94f2010"
+    },
+    {
+      "path": "docs/verification/component-library-3d-layout.png",
+      "bytes": 67558,
+      "sha256": "5890e2cea2ecabcad8d6a88d62a2cd9a43e991a8ac0a99ed804a48e7fdb46107",
+      "git_blob": "72e5407c6fbba15d9cdf9896f4fb2719bc34f928"
+    },
+    {
+      "path": "docs/verification/v014-reciprocal-ring-shift-forecast.png",
+      "bytes": 50502,
+      "sha256": "52632890e53ebb57fa66f91b1245b7c7ee783d420424444806b8e4d5fdeca3ce",
+      "git_blob": "cd3b080ae3a40b37a2e9b25827eea92d4f259dc2"
+    },
+    {
+      "path": "docs/verification/v08-taper-field.png",
+      "bytes": 43971,
+      "sha256": "d9284ebd36c08152bfad0a4e79425daa04dee84874973070a87adc7e8ad20aa8",
+      "git_blob": "9b0edeb0dd3afeb75a1553a61ebbc07dbfbef9a9"
+    },
+    {
+      "path": "docs/verification/v012-ring-compared-spectrum.png",
+      "bytes": 29957,
+      "sha256": "4191b4a099c8c08fba6d630414c18dbce810273aead6133062a3e1a905941c61",
+      "git_blob": "acdbbf47a7b382565d9f3fe3ca0b7d81ecabe6ca"
+    },
+    {
+      "path": "docs/verification/v010-passive-cavity.png",
+      "bytes": 29360,
+      "sha256": "4cb94f589e5bc8bc33ab0e10269cc149a630bd61f694243b9ab409b68c4011bb",
+      "git_blob": "46a829337f540733f06c3a6e3d0a5e6b9278c64c"
+    },
+    {
+      "path": "docs/verification/v012-grating3d-field.png",
+      "bytes": 25237,
+      "sha256": "ff4e4ad0991e0d395063d0751305c66793c6c1280ab99a301c9e9b8c168604c8",
+      "git_blob": "2576819c362de6c60f07e5c9d85b7013a5f72f8e"
+    },
+    {
+      "path": "docs/verification/v011-spectrum-inspector.png",
+      "bytes": 20752,
+      "sha256": "5898e04f5390e72184fa22237767b4193af0c3ae8cab5188741e33ff87ac01f0",
+      "git_blob": "30ce8c5faf5cd43fcd7213b6a165f63f1e649589"
+    }
+  ],
+  "posters": [
+    {
+      "path": "docs/application.webp",
+      "original_size_px": [
+        1440,
+        1176
+      ],
+      "bytes": 75536,
+      "sha256": "4045a31ee0b7e3074dea6b1728d0a8e50f6719428bd51f758191062741b9e085",
+      "decoded_rgba_pixel_equality": true
+    },
+    {
+      "path": "docs/journey-blender.webp",
+      "original_size_px": [
+        1280,
+        720
+      ],
+      "bytes": 512442,
+      "sha256": "6fb931979934b087e4b22fe1bd0cc6653daadd6538e5443c3453f00f46e8e4f5",
+      "decoded_rgba_pixel_equality": true
+    }
+  ]
+}

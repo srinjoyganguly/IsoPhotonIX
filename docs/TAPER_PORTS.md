@@ -61,7 +61,7 @@ cells/µm changed forward phase by up to 0.054 radians in Meep and 0.064 radians
 in FDTDX.
 These differences help assess each observable separately.
 [Browser comparison](verification/v09-taper-ports-comparison.json) ·
-[FDTDX native checks and refinement](verification/fdtdx-taper-ports.json).
+[FDTDX native checks and refinement](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-taper-ports.json).
 
 All six taper-port replays from the browser downloads (Python and notebook on
 each target) passed the original pointwise checks. The complex S arrays
@@ -71,6 +71,6 @@ missed the raw-monitor tolerances. The final adapter builds the reference and
 device leads with the same prism geometry and explicitly initializes the
 seeded simulation before registering monitors. Its final replays reproduced
 every saved array byte for byte.
-[Six export checks](verification/v09-taper-port-exports.json) ·
-[Meep controls and refinement](verification/v09-meep-taper-ports.json) ·
-[Earlier replay and correction](verification/v09-meep-taper-replay-investigation.json).
+[Six export checks](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-taper-port-exports.json) ·
+[Meep controls and refinement](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-meep-taper-ports.json) ·
+[Earlier replay and correction](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-meep-taper-replay-investigation.json).
