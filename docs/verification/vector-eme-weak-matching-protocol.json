@@ -1,0 +1,7 @@
+{
+  "schema":"isophotonix-vector-eme-tangential-weak-form-v1",
+  "basis":"Reuse every saved eigenfield and both resolutions/retained mode counts of the preregistered 0.50 to 0.46 um strip discontinuity and all uniform and Fresnel cases.",
+  "previous":"Unweighted least-squares E/H residual balancing produced through power above unity on reverse incidence; preserve that prior receipt.",
+  "new":"Derive the finite Galerkin equations directly from Maxwell tangential continuity. Test the electric equation with left port tangential H and the magnetic equation with right port tangential E, using their unconjugated reciprocal cross flux; also report interchange of the two test sides as sensitivity. No scaling of final S, conservation correction, chosen phase offset or fitting. Reconstruct the full native tangential residual for each incident mode outside the projected weak basis, retaining the original 10% limit.",
+  "assessment":"Use the original 2% energy and reciprocity, 2 percentage-point basis power and 10% full-field continuity gates. A reciprocal finite projection alone cannot prove radiated power or strong junction agreement."
+}
