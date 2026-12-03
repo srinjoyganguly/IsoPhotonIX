@@ -1,0 +1,23 @@
+{
+  "schema": "isophotonix-process",
+  "schema_version": 1,
+  "layers": [
+    {
+      "name": "Finite core",
+      "layer": 7,
+      "datatype": 0,
+      "z_min_um": -0.25,
+      "z_max_um": 0.25,
+      "material": {
+        "id": "scalar-d84bdb34d4",
+        "name": "Scalar n=2",
+        "model": "constant-nk",
+        "reference_wavelength_um": 1.55,
+        "source": "Original scene scalar index.",
+        "notes": "Scalar lossless geometry value, with no broadband characterization.",
+        "n": 2.0,
+        "k": 0
+      }
+    }
+  ]
+}

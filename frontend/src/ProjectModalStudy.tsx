@@ -13,7 +13,7 @@ const fields: [Parameter,string,number,number,number|'any'][] = [
   ['spectrum_tolerance','Complex spectrum tolerance',1e-6,1e-2,'any'],
 ];
 type Admission = {
-  valid:boolean; config:{gap_um:number}; layout:{port_1_x_um:number;port_2_x_um:number;aperture_y_um:number;aperture_z_um:number};
+  valid:boolean; config:{gap_um:number;gap_center_separation_um?:number}; layout:{port_1_x_um:number;port_2_x_um:number;aperture_y_um:number;aperture_z_um:number};
   estimate:{grid:number[];stage_count:number;planning_memory_mib:number}; warnings:string[];
 };
 
@@ -53,6 +53,7 @@ export function ModalAdmission({value}: {value:ReturnType<typeof useModalAdmissi
   return <div className="studio-modal-admission" aria-label="Two-port geometry check">
     <dl className="study-summary">{[
       ['Port 1',layout.port_1_x_um+' µm'],['Port 2',layout.port_2_x_um+' µm'],['Gap',data.config.gap_um+' µm'],
+      ...(data.config.gap_center_separation_um!==undefined?[['Gap centre spacing',data.config.gap_center_separation_um+' µm']]:[]),
       ['Aperture (y × z)',layout.aperture_y_um+' × '+layout.aperture_z_um+' µm'],
     ].map(([label,v])=><div key={label}><dt>{label}</dt><dd>{v}</dd></div>)}</dl>
     <p className="studio-muted">Physical x reference planes · {estimate.grid.join(' × ')} cells · {estimate.stage_count} solves · {estimate.planning_memory_mib} MiB estimated memory.</p>
@@ -69,16 +70,17 @@ export function ProjectModalForm({project,study,targets,onApply}:{
   const [name,setName]=useState(study?.name??'Finite-height two-port scattering');
   const [route,setRoute]=useState(settings?settings.solver+'/'+settings.device:'');
   const [left,setLeft]=useState(settings?.core_object_ids[0]??objects.find(o=>o.id==='core')?.id??'');
-  const [right,setRight]=useState(settings ? settings.core_object_ids[1]??'' : objects.find(o=>o.id==='core-right')?.id??'');
+  const [middle,setMiddle]=useState(settings?.core_object_ids.length===3?settings.core_object_ids[1]:'');
+  const [right,setRight]=useState(settings ? (settings.core_object_ids.length>1?settings.core_object_ids[settings.core_object_ids.length-1]:'') : objects.find(o=>o.id==='core-right')?.id??'');
   const [sub,setSub]=useState(settings ? settings.substrate_object_id??'' : objects.find(o=>o.id==='substrate')?.id??'');
   const [numbers,setNumbers]=useState<Record<Parameter,string>>(()=>Object.fromEntries(fields.map(([k])=>[k,String(settings?.[k]??defaults[k])])) as Record<Parameter,string>);
   const target=targets.find(t=>t.solver+'/'+t.device===route);
   const draft=useMemo<ModalStudy|undefined>(()=>{
-    if (!left || !target || !name.trim() || fields.some(([k])=>numbers[k].trim()==='' || !Number.isFinite(Number(numbers[k])))) return;
+    if (!left || (middle && !right) || !target || !name.trim() || fields.some(([k])=>numbers[k].trim()==='' || !Number.isFinite(Number(numbers[k])))) return;
     const values=Object.fromEntries(fields.map(([k])=>[k,Number(numbers[k])])) as Pick<ModalSettings,Parameter>;
     return {id,name:name.trim(),settings:{...values,schema_version:4,study_type:'waveguide-ports-3d',solver:target.solver,device:target.device,
-      core_object_ids:right?[left,right]:[left],substrate_object_id:sub||null}};
-  },[id,name,left,right,sub,target,numbers]);
+      core_object_ids:[left,middle,right].filter(Boolean),substrate_object_id:sub||null}};
+  },[id,name,left,middle,right,sub,target,numbers]);
   const admission=useModalAdmission(project,draft);
   function choices(value:string) {
     return <>
@@ -95,8 +97,9 @@ export function ProjectModalForm({project,study,targets,onApply}:{
     <fieldset><legend>Scene solids</legend>
       <label>Left or straight core<select required value={left} onChange={e=>setLeft(e.target.value)}><option value="">Choose a core…</option>{choices(left)}</select></label>
       <label>Right core (optional)<select value={right} onChange={e=>setRight(e.target.value)}><option value="">None · straight guide</option>{choices(right)}</select></label>
+      <label>Middle core (double gap)<select value={middle} onChange={e=>setMiddle(e.target.value)}><option value="">None</option>{choices(middle)}</select></label>
       <label>Substrate (optional)<select value={sub} onChange={e=>setSub(e.target.value)}><option value="">None</option>{choices(sub)}</select></label>
-      <small>Bind every solid in the scene. For a gap, use two collinear boxes with equal cross-sections on opposite sides of x = 0.</small>
+      <small>Bind every solid in the scene. Use two equal-cross-section rails for one centred gap. For a symmetric pair, bind the middle rail as well and select Meep CPU.</small>
     </fieldset>
     <label>Execution target<select required value={route} onChange={e=>setRoute(e.target.value)}><option value="">Choose a local target…</option>
       {targets.map(t=><option key={t.solver+'/'+t.device} value={t.solver+'/'+t.device} disabled={!t.available}>{t.solver==='meep'?'Meep':'FDTDX'} · {t.device==='gpu'?'NVIDIA GPU':'CPU'}{t.available ? t.device_name ? ' · '+t.device_name : '' : ' · unavailable'}</option>)}</select></label>

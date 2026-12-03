@@ -18,8 +18,8 @@ def run(config, output_dir):
     if not is_taper:
         if (config.get('schema_version'), config.get('study_type')) != (4, 'waveguide-ports-3d'):
             raise ValueError('Expected a supported finite-height 3D modal-port study.')
-        if config.get('device_kind') not in ('straight', 'gap'):
-            raise ValueError('Only straight and centered cladding-gap studies are supported.')
+        if config.get('device_kind') not in ('straight', 'gap', 'gap_pair'):
+            raise ValueError('The finite guide supports a straight core, one centered gap or a symmetric gap pair.')
     import meep as mp
     import numpy as np
 
@@ -96,9 +96,11 @@ def run(config, output_dir):
             result.append(mp.Block(size=mp.Vector3(*size),
                 center=mp.Vector3(*(obj['position'][axis] for axis in 'xyz')),
                 material=mp.Medium(index=obj['refractive_index'])))
-        if kind == 'gap':
-            result.append(mp.Block(size=mp.Vector3(config['gap_um'], width, core_height),
-                                   material=mp.Medium(index=cladding_index)))
+        if kind in ('gap', 'gap_pair'):
+            half_separation = config['gap_center_separation_um']/2 if kind == 'gap_pair' else 0.
+            for center in ([-half_separation, half_separation] if half_separation else [0.]):
+                result.append(mp.Block(size=mp.Vector3(config['gap_um'], width, core_height),
+                                       center=mp.Vector3(center), material=mp.Medium(index=cladding_index)))
         return result
 
     def build(kind, direction):

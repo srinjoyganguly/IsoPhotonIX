@@ -1,0 +1,14 @@
+{
+  "schema": "isophotonix-mask-ports-studio-v1",
+  "project": "f092e7226763665a2ea58219e635f830",
+  "rails_reopened": [
+    "boundary-1",
+    "boundary-2",
+    "boundary-3"
+  ],
+  "three_dimensional_canvas": true,
+  "saved_project_identical": true,
+  "state_after_unbound_middle": "blocked",
+  "readout": "Port 1\n-3.5 µm\nPort 2\n3.5 µm\nGap\n0.5 µm\nGap centre spacing\n3.5 µm\nAperture (y × z)\n1.75 × 1.75 µm\n\nPhysical x reference planes · 184 × 52 × 52 cells · 4 solves · 486 MiB estimated memory.\n\nMode and numerical limits",
+  "errors": []
+}

@@ -15,6 +15,13 @@ def execute(action,payload):
         return export_mask(**payload)
     if action=='import':
         return import_mask(**payload)
+    if action=='physical-mask':
+        import base64
+        from .mask_drc import inspect_gds
+        mask = import_mask(payload['gds_base64'], payload['process'], top_cell=payload.get('top_cell'))
+        raw = base64.b64decode(payload['gds_base64'], validate=True)
+        mask['drc'] = inspect_gds(raw, mask['process'], payload['rules'], mask['report']['top_cell'])
+        return mask
     if action=='drc':
         from .mask_drc import check_mask
         return check_mask(**payload)
@@ -24,9 +31,9 @@ def execute(action,payload):
 def dispatch(action,payload):
     """Use an installed optional extra or the explicitly registered local GDS/FDTDX environment."""
     import importlib.util
-    if action=='drc' and os.environ.get('ISOPHOTONIX_DRC_PYTHON'):
+    if action in ('drc','physical-mask') and os.environ.get('ISOPHOTONIX_DRC_PYTHON'):
         chosen=os.environ['ISOPHOTONIX_DRC_PYTHON']
-    elif action=='drc' and all(importlib.util.find_spec(module) is not None for module in ('gdstk','klayout')):
+    elif action in ('drc','physical-mask') and all(importlib.util.find_spec(module) is not None for module in ('gdstk','klayout')):
         chosen=sys.executable
     elif os.environ.get('ISOPHOTONIX_GDS_PYTHON'):
         chosen=os.environ['ISOPHOTONIX_GDS_PYTHON']

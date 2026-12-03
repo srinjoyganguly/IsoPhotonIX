@@ -11,6 +11,7 @@ from pydantic import Field, StringConstraints, field_validator, model_validator
 
 from .causal_film import FilmSettings, FilmStudy
 from .dbr_study import DbrSettings,DbrStudy
+from .slab_modes import SlabModeSettings,SlabModeStudy
 from .geometry_draft import SOLID_KEYS, validate_geometry
 from .layout_study import LayoutSettings, LayoutStudy
 from .periodic_project import PeriodicSettings, compile_periodic, project_from_config
@@ -29,7 +30,7 @@ ObjectId = Annotated[str, StringConstraints(pattern=r'^[A-Za-z0-9][A-Za-z0-9_-]{
 class ProjectPortSettings(ModalPortSettings):
     solver: Literal['meep', 'fdtdx']
     device: Literal['cpu', 'gpu']
-    core_object_ids: list[ObjectId] = Field(min_length=1, max_length=2)
+    core_object_ids: list[ObjectId] = Field(min_length=1, max_length=3)
     substrate_object_id: ObjectId | None = None
 
     @model_validator(mode='after')
@@ -47,7 +48,7 @@ class ProjectPortSettings(ModalPortSettings):
 class ProjectStudy(StrictModel):
     id: ID
     name: Name
-    settings: Annotated[LayoutSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings, Field(discriminator='study_type')]
+    settings: Annotated[LayoutSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | SlabModeSettings, Field(discriminator='study_type')]
 
     @field_validator('settings', mode='before')
     @classmethod
@@ -63,23 +64,24 @@ def _same(a, b):
     return math.isclose(a, b, rel_tol=0, abs_tol=1e-8)
 
 
-def _join_core(left, right, span):
-    """Compile two physical rails into the worker's centered cladding interruption."""
-    for solid in (left, right):
+def _join_core(segments, span):
+    """Recover the interruptions from ordered physical rails with matched cross sections."""
+    left, right = segments[0], segments[-1]
+    for solid in segments:
         if not all(_same(solid['position'][a], 0) for a in ('y', 'z')):
-            raise ValueError('Both gap segments must be centred in y and z.')
-    if (left['refractive_index'] != right['refractive_index'] or
-            any(not _same(left['size'][a], right['size'][a]) for a in ('y', 'z'))):
-        raise ValueError('Gap segments must have equal width, height and optical index.')
-    xl, xr = left['position']['x'], right['position']['x']
-    hl, hr = left['size']['x'] / 2, right['size']['x'] / 2
-    if not (_same(xl - hl, -span / 2) and _same(xr + hr, span / 2)):
+            raise ValueError('Gap segments must be centred in y and z.')
+        if (solid['refractive_index'] != left['refractive_index'] or
+                any(not _same(solid['size'][a], left['size'][a]) for a in ('y', 'z'))):
+            raise ValueError('Gap segments must have equal width, height and optical index.')
+    edges = [(s['position']['x']-s['size']['x']/2, s['position']['x']+s['size']['x']/2) for s in segments]
+    if not (_same(edges[0][0], -span/2) and _same(edges[-1][1], span/2)):
         raise ValueError('Bind left then right core segments; their outer faces must reach both x boundaries.')
-    lower, upper = xl + hl, xr - hr
-    if upper <= lower or not _same(lower, -upper):
-        raise ValueError('The core segments must enclose a positive cladding gap centred at x=0.')
+    gaps = [(prev[1], following[0]) for prev, following in zip(edges, edges[1:])]
+    if any(b <= a for a, b in gaps) or not all(_same(a, -b) for (a,_),(_,b) in zip(gaps,reversed(gaps))):
+        raise ValueError('The core segments must enclose a positive cladding gap centred at x=0, or two equal mirror-symmetric gaps.')
+    separation = (sum(gaps[-1])-sum(gaps[0]))/2 if len(gaps)==2 else None
     core = {**left, 'size': {**left['size'], 'x': span}, 'position': {**left['position'], 'x': 0.}}
-    return core, upper - lower
+    return core, gaps[0][1]-gaps[0][0], separation
 
 
 def _modal_config(scene, settings):
@@ -108,8 +110,9 @@ def _modal_config(scene, settings):
         boxes[obj['id']] = box
     core = boxes[ids[0]]
     gap = 0.
-    if len(ids) == 2:
-        core, gap = _join_core(core, boxes[ids[1]], scene['domain']['x'])
+    separation = None
+    if len(ids) > 1:
+        core, gap, separation = _join_core([boxes[i] for i in ids], scene['domain']['x'])
     objects = []
     for obj in scene['objects']:
         if obj['id'] == ids[0]:
@@ -119,24 +122,32 @@ def _modal_config(scene, settings):
     geometry = {key: scene[key] for key in ('schema', 'units', 'name', 'mode', 'domain')}
     geometry.update(schema_version=1, objects=objects)
     params = settings.model_dump(exclude={'core_object_ids', 'substrate_object_id'})
-    return ModalPortStudy(**params, geometry=geometry, device_kind='gap' if len(ids)==2 else 'straight', gap_um=gap)
+    return ModalPortStudy(**params, geometry=geometry, device_kind=('straight','gap','gap_pair')[len(ids)-1],
+                          gap_um=gap, gap_center_separation_um=separation)
 
 
 def _import_modal(study):
     """Materialize a legacy study's implicit cladding gap in the shared scene."""
     scene = study.geometry.model_dump(by_alias=True)
     ids = ['core']
-    if study.device_kind == 'gap':
+    if study.device_kind != 'straight':
         core = next(solid for solid in scene['objects'] if solid['id'] == 'core')
-        other = copy.deepcopy(core)
-        other.update(id='core-right', name=(core['name'][:70] + ' (right)'))
-        ids.append(other['id'])
-        extent = (scene['domain']['x'] - study.gap_um) / 2
-        centre = (scene['domain']['x'] + study.gap_um) / 4
-        core['size']['x'] = other['size']['x'] = extent
-        core['position']['x'], other['position']['x'] = -centre, centre
-        scene['objects'].insert(scene['objects'].index(core)+1, other)
-    params = study.model_dump(exclude={'geometry', 'gap_um', 'device_kind'})
+        centers = ([0.] if study.gap_center_separation_um is None
+                   else [-study.gap_center_separation_um/2, study.gap_center_separation_um/2])
+        half_span = scene['domain']['x']/2
+        cuts = [-half_span, *(edge for center in centers for edge in (center-study.gap_um/2, center+study.gap_um/2)), half_span]
+        segments = []
+        for i, (low, high) in enumerate(zip(cuts[::2], cuts[1::2])):
+            obj=copy.deepcopy(core)
+            if i:
+                role = 'right' if i == len(centers) else 'middle'
+                obj.update(id='core-'+role, name=core['name'][:70]+' ('+role+')')
+                ids.append(obj['id'])
+            obj['size']['x'], obj['position']['x'] = high-low, (high+low)/2
+            segments.append(obj)
+        index=scene['objects'].index(core)
+        scene['objects'][index:index+1]=segments
+    params = study.model_dump(exclude={'geometry', 'gap_um', 'gap_center_separation_um', 'device_kind'})
     params.update(core_object_ids=ids, substrate_object_id='substrate' if study.substrate else None)
     return scene, {'id': 'ports-1', 'name': 'Finite-height two-port scattering', 'settings': params}
 
@@ -178,7 +189,7 @@ class Project(StrictModel):
     def unique_studies(self):
         if len({s.id for s in self.studies}) != len(self.studies):
             raise ValueError('Study IDs must be unique within a project.')
-        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings)) for s in self.studies):
+        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, SlabModeSettings)) for s in self.studies):
             raise ValueError('Specialized optical studies require project schema version 2.')
         if (self.process is not None or self.gds_hierarchy is not None) and self.schema_version < 2:
             raise ValueError('Process mappings and GDS hierarchy require project version 2.')
@@ -199,6 +210,8 @@ class Project(StrictModel):
             if study.id == study_id:
                 if isinstance(study.settings, ProjectPortSettings):
                     return _modal_config(self.geometry, study.settings)
+                if isinstance(study.settings,SlabModeSettings):
+                    return SlabModeStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings, PeriodicSettings):
                     return compile_periodic(self.geometry, study.settings)
                 if isinstance(study.settings,DbrSettings):
@@ -243,6 +256,9 @@ def normalize_project(value):
         geometry, study = project_from_config(value)
         studies.append(study)
         version = 2
+    elif value.get('study_type')=='slab-modes':
+        native=SlabModeStudy.model_validate(value)
+        geometry=native.geometry;studies.append({'id':'modes-1','name':'Guided slab modes','settings':native.model_dump(exclude={'geometry'})});version=2
     elif value.get('study_type') == 'dbr-cavity-1d':
         native=DbrStudy.model_validate(value)
         geometry=native.geometry

@@ -27,8 +27,10 @@ class ModalPortSettings(StrictModel):
 
 class ModalPortStudy(ModalPortSettings):
     geometry: Geometry
-    device_kind: Literal['straight', 'gap'] = 'gap'
+    device_kind: Literal['straight', 'gap', 'gap_pair'] = 'gap'
     gap_um: float = Field(.25, ge=0, le=1)
+
+    gap_center_separation_um: float | None = Field(default=None, gt=0, le=12, exclude_if=lambda v: v is None)
 
     @property
     def core(self):
@@ -54,11 +56,18 @@ class ModalPortStudy(ModalPortSettings):
             raise ValueError('The finite core width and height must each span at least six cells.')
         if self.device_kind == 'straight' and self.gap_um != 0:
             raise ValueError('A straight validation study requires gap_um=0.')
-        if self.device_kind == 'gap' and self.gap_um*self.resolution < 3:
+        if self.device_kind != 'straight' and self.gap_um*self.resolution < 3:
             raise ValueError('The cladding gap must span at least three cells.')
+        if self.device_kind == 'gap_pair':
+            if self.solver != 'meep' or self.device != 'cpu':
+                raise ValueError('The directly simulated double gap requires Meep CPU.')
+            if self.gap_center_separation_um is None or (self.gap_center_separation_um-self.gap_um)*self.resolution < 4:
+                raise ValueError('Specify a double-gap centre separation that leaves at least four guide cells between the gaps.')
+        elif self.gap_center_separation_um is not None:
+            raise ValueError('Only a double gap accepts a centre separation.')
         if self.geometry.domain.x-2*self.pml_um < 5:
             raise ValueError('Leave at least 5 µm between the longitudinal PML layers for both sources and ports.')
-        if self.layout()['port_2_x_um']-self.gap_um/2 < .75:
+        if self.layout()['port_2_x_um']-(self.gap_um+(self.gap_center_separation_um or 0))/2 < .75:
             raise ValueError('Leave at least 0.75 µm of uniform guide between the gap and each port.')
         if self.estimate()['maximum_cell_updates'] > 48_000_000_000:
             raise ValueError('The four-stage study exceeds the local work budget. Reduce grid, domain or time cap.')
@@ -67,11 +76,13 @@ class ModalPortStudy(ModalPortSettings):
     def layout(self):
         source = self.geometry.domain.x/2-self.pml_um-.5
         port = source-1.
+        gap_locations = ({'gap_centers_x_um': [-self.gap_center_separation_um/2, self.gap_center_separation_um/2]}
+                         if self.device_kind == 'gap_pair' else {'gap_center_x_um': 0.})
         return {'source_forward_x_um':-source, 'source_reverse_x_um':source,
                 'port_1_x_um':-port, 'port_2_x_um':port,
                 'aperture_y_um':self.geometry.domain.y-2*self.pml_um,
                 'aperture_z_um':self.geometry.domain.z-2*self.pml_um,
-                'gap_center_x_um':0., 'mode':'Fundamental Ey-like guided mode',
+                **gap_locations, 'mode':'Fundamental Ey-like guided mode',
                 'reference_planes':'Physical port monitor centres; no automatic de-embedding.'}
 
     def estimate(self):

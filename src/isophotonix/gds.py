@@ -9,7 +9,7 @@ from backend.gds_exchange import MAX_GDS_BYTES
 from backend.gds_worker import dispatch
 from backend.process_stack import suggest_process, validate_process
 
-__all__=['export_gds','import_gds','check_mask_drc','suggest_process','validate_process']
+__all__=['export_gds','import_gds','check_mask_drc','mask_to_ports','suggest_process','validate_process']
 
 
 def export_gds(geometry,process,path,*,sidecar_path=None,hierarchy=None):
@@ -47,19 +47,78 @@ def check_mask_drc(geometry, process, rules, *, hierarchy=None):
     return dispatch('drc', {'geometry':geometry,'process':process,'rules':rules,'hierarchy':hierarchy})
 
 
+def mask_to_ports(path, process, rules, template, *, top_cell=None):
+    """Build a finite-height modal project and provenance from the exact, rule-checked bare GDS.
+
+    The single-study template supplies the transverse domain, cladding and numerical
+    settings. The physical mask and its explicit layer stack supply every core rail.
+    """
+    import hashlib
+    import math
+    from backend.project import normalize_project, canonical_bytes, ProjectPortSettings
+    document = normalize_project(template.model_dump() if hasattr(template,'model_dump') else template)
+    if len(document.studies)!=1 or not isinstance(document.studies[0].settings,ProjectPortSettings):
+        raise ValueError('Select a template containing one finite-height modal study.')
+    selected = document.studies[0]
+    if selected.settings.substrate_object_id is not None:
+        raise ValueError('This single-layer mask workflow requires a template with no substrate.')
+    with Path(path).open('rb') as stream:
+        raw=stream.read(MAX_GDS_BYTES+1)
+    if len(raw)>MAX_GDS_BYTES:
+        raise ValueError('GDS file exceeds 4 MiB.')
+    imported=dispatch('physical-mask',dict(gds_base64=base64.b64encode(raw).decode(),process=process,rules=rules,top_cell=top_cell))
+    scene,stack,drc=imported['geometry'],imported['process'],imported['drc']
+    if len(stack['layers'])!=1 or len(drc['layers'])!=1 or 'thickness' not in drc['layers'][0]['checks']:
+        raise ValueError('Provide one physical core layer and explicit width, spacing and thickness rules.')
+    if drc['status']!='pass':
+        raise ValueError(f"Mask rules {drc['status']}: {drc['total_violations']} violation(s); no modal project created.")
+    if len(scene['objects']) not in (1,2,3):
+        raise ValueError('The modal mask must contain one, two or three disjoint rectangular rails.')
+    for obj in scene['objects']:
+        if obj['kind']!='polygon' or obj['holes'] or obj['rotation_deg']!=0 or len(obj['vertices'])!=4:
+            raise ValueError('Only four-corner axis-aligned rectangular rails are supported.')
+        half_x,half_y=obj['size']['x']/2,obj['size']['y']/2
+        expected=[(x,y) for x in (-half_x,half_x) for y in (-half_y,half_y)]
+        if any(not any(abs(v['x']-x)<1e-10 and abs(v['y']-y)<1e-10 for v in obj['vertices']) for x,y in expected):
+            raise ValueError('A mask rail is not an axis-aligned rectangle.')
+        obj.update(kind='box')
+        del obj['vertices'],obj['holes']
+    rails=sorted(scene['objects'], key=lambda o:o['position']['x'])
+    xmin=rails[0]['position']['x']-rails[0]['size']['x']/2
+    xmax=rails[-1]['position']['x']+rails[-1]['size']['x']/2
+    if not math.isclose(-xmin,xmax,rel_tol=0,abs_tol=1e-8):
+        raise ValueError('The physical device must be centred on x=0, with rails reaching both longitudinal boundaries.')
+    scene['domain']={**document.geometry['domain'],'x':xmax-xmin}
+    settings=selected.settings.model_dump()
+    settings.update(core_object_ids=[o['id'] for o in rails], substrate_object_id=None)
+    identity=hashlib.sha256(canonical_bytes([drc['gds_sha256'],drc['rules_sha256'],drc['process_sha256'],document.model_dump(),imported['report']['top_cell']])).hexdigest()[:32]
+    project=normalize_project(dict(schema='isophotonix-project',schema_version=2,id=identity,name=scene['name'],
+        geometry=scene,process=stack,gds_hierarchy=imported['hierarchy'],studies=[{'id':selected.id,'name':selected.name,'settings':settings}]))
+    compiled=project.compile()
+    receipt={'schema':'isophotonix-mask-to-ports','schema_version':1,'project_sha256':hashlib.sha256(canonical_bytes(project.model_dump())).hexdigest(),
+             'template_sha256':hashlib.sha256(canonical_bytes(document.model_dump())).hexdigest(),
+             'native_config_sha256':hashlib.sha256(canonical_bytes(compiled.model_dump())).hexdigest(),
+             'gds_import':imported['report'],'drc':drc,'device_kind':compiled.device_kind,'reference_planes':compiled.layout(),
+             'rail_bounds_um':[[r['position']['x']-r['size']['x']/2,r['position']['x']+r['size']['x']/2] for r in rails]}
+    return project.model_dump(),receipt
+
+
 def add_cli(commands):
     parser=commands.add_parser('gds',help='exchange local GDSII masks with explicit physical process layers')
     sub=parser.add_subparsers(dest='operation',required=True)
-    for action in ('stack','export','import','drc'):
+    for action in ('stack','export','import','drc','to-ports'):
         command=sub.add_parser(action)
-        command.add_argument('input',type=Path,help='GDS file for import; editable project or geometry JSON otherwise')
+        command.add_argument('input',type=Path,help='GDS file for import or to-ports; editable project or geometry JSON otherwise')
         command.add_argument('--output','-o',type=Path,required=True,help='new output file, never overwrites')
         if action!='stack':
             command.add_argument('--process',type=Path,required=True,help='reviewed version-1 process mapping JSON')
         if action in ('export','import'):
             command.add_argument('--sidecar',type=Path,help='identity JSON to create (export) or read (import)')
-        if action=='drc':command.add_argument('--rules',required=True,type=Path,help='user mask rule deck JSON')
-        if action=='import':command.add_argument('--top-cell',help='root for a multi-cell library')
+        if action in ('drc','to-ports'):command.add_argument('--rules',required=True,type=Path,help='user mask rule deck JSON')
+        if action=='to-ports':
+            command.add_argument('--template',required=True,type=Path,help='single modal study defining cladding, transverse domain and solver settings')
+            command.add_argument('--receipt',required=True,type=Path,help='new geometry and KLayout provenance JSON')
+        if action in ('import','to-ports'):command.add_argument('--top-cell',help='root for a multi-cell library')
 
 
 def run_cli(args):
@@ -68,6 +127,22 @@ def run_cli(args):
         with path.open('rb') as f:data=f.read(MAX_PROJECT_BYTES+1)
         return parse_json(data)
     if args.output.exists():raise FileExistsError('Output already exists.')
+    if args.operation=='to-ports':
+        if args.receipt.resolve()==args.output.resolve() or args.receipt.exists():
+            raise FileExistsError('Choose distinct new output and receipt paths.')
+        project,receipt=mask_to_ports(args.input,read_json(args.process),read_json(args.rules),read_json(args.template),top_cell=args.top_cell)
+        created=[]
+        try:
+            for path,record in [(args.output,project),(args.receipt,receipt)]:
+                with path.open('x',encoding='utf-8') as stream:
+                    created.append(path)
+                    json.dump(record,stream,indent=2,allow_nan=False)
+                    stream.write('\n')
+        except BaseException:
+            for path in created:
+                path.unlink(missing_ok=True)
+            raise
+        return 0
     if args.operation=='import':
         stack=read_json(args.process)
         result=import_gds(args.input,stack,top_cell=args.top_cell,sidecar=read_json(args.sidecar) if args.sidecar else None)
