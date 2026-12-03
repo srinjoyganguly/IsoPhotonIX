@@ -1,0 +1,37 @@
+{
+  "schema": "isophotonix-point-polarization-studio-v1",
+  "job": "82357586cee242c3b28eda36d932b9a7",
+  "source_sha256": "09b7930617e8340c588fa5c1276b0739c2607605dfc0e74556d759de61c1cc89",
+  "checked": {
+    "three_measured_planes": {
+      "xy": {
+        "stokes": [
+          -0.9806782949945508,
+          -0.19506860740513962,
+          -0.014775660107093996
+        ],
+        "signed_minor_major": -0.0073882333255767835
+      },
+      "xz": {
+        "stokes": [
+          -0.3516994558580692,
+          -0.26998988471330915,
+          -0.8963330602525114
+        ],
+        "signed_minor_major": -0.6209953064352546
+      },
+      "yz": {
+        "stokes": [
+          0.9601323484680643,
+          0.1006119190951949,
+          0.26081241374056763
+        ],
+        "signed_minor_major": 0.13270265963524858
+      }
+    },
+    "weak_window_withheld": true,
+    "outside_time_interval_rejected": true,
+    "mobile_width_px": 390
+  },
+  "downloaded_bundle_sha256": "40e13b854c1c0b19e73cf19e54f74f318fb84a42be300233714e746b96a09c70"
+}
