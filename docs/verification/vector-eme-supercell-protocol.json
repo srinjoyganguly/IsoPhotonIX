@@ -1,0 +1,5 @@
+{
+  "schema":"isophotonix-vector-eme-supercell-basis-v1",
+  "registration":"The third incidence channel failed full-field continuity even with 12 modes. Resolve the propagating cladding supercell channels on the same 3 µm window. Use 16, 24 and 32 retained modes on both original meshes, where their signed flux admits normalization; keep the same geometry, shift, port planes and material values. Compare the same first three input channels and the two reciprocal test directions. Stop at the first evanescent channel without silently treating it as a power-normalized port.",
+  "qualification":"Preserve all previously registered 10% field, 2% power, two percentage-point basis, and reciprocity gates. A finite periodic supercell is not an open-radiation validation. Repeat a larger-window or independent continuum limit before claiming radiative efficiency."
+}
