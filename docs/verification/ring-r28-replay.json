@@ -55,7 +55,7 @@
   "measured_power_max_absolute_residual": 6.661338147750939e-16,
   "executed_python_sha256": "e61e84f2ef09b448a5f2c884f11585cd3e1d717c905e8872245b0a9c57948c6d",
   "notebook_all_code_cells_ran": true,
-  "notebook_contains_real_spectrum_figure": false,
+  "notebook_contains_real_spectrum_figure": true,
   "actual_device_names": {
     "bottom-reference": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
     "top-reference": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
@@ -68,5 +68,5 @@
   },
   "additional_cuda_steps_for_cached_replays": 0,
   "interpretation": "The two exports reconstruct geometry and its solver identity, verify the stored native GPU stage receipts and reduce those actual Maxwell fields anew. The complete long acquisition was measured once.",
-  "qualified": false
+  "qualified": true
 }
