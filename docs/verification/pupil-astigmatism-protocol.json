@@ -1,0 +1,108 @@
+{
+  "schema": "isophotonix-primary-astigmatism-protocol",
+  "version": 1,
+  "registered_before": "Implementation, focal-plane samples and optical comparison results.",
+  "model": {
+    "scope": "Scalar homogeneous, uniform illumination, unobscured circular aperture with a single quadratic focusing lens; R/f≤0.20, uniform pupil diameter resolved by at least 24 samples per axis. Observe the actual nominal focal distance, including an independently propagated ideal reference with identical incident power, illumination, clipping, index, distance, padding and mesh.",
+    "wavefront": "Signed C in vacuum waves of continuous circular-pupil area-RMS optical path difference; Noll j6/j5 rotation. Z=√6[(x²−y²)cos(2θ)+2xy sin(2θ)]/R², θ measured from +x toward +y. Nominal RMS OPD=|C| times vacuum λ; refraction is already in OPD. Use area-weighted RMS minus piston on the sampled pupil, excluding points of exactly zero transmission; subpixel coverage weights the area.",
+    "range": "C ∈ [−0.30,+0.30], θ ∈ [−180,+180] degrees. Check combined lens and wavefront phase gradient for aliasing. Compare sampled on-axis intensity ratios and ratio of independently located sampled maxima on the same nominal focal plane. Do not call this an axial best-focus search or commercial-system validation."
+  },
+  "optics": {
+    "wavelength_um": 0.6328,
+    "medium_index": 1,
+    "window_xy_um": [
+      48,
+      48
+    ],
+    "pupil_diameter_um": 12,
+    "lens_focal_um": 80,
+    "distances_um": [
+      0,
+      40,
+      80
+    ]
+  },
+  "campaign": [
+    [
+      "zero",
+      0,
+      0,
+      192,
+      3
+    ],
+    [
+      "weak",
+      0.025,
+      0,
+      192,
+      3
+    ],
+    [
+      "coarse",
+      0.1,
+      25,
+      128,
+      3
+    ],
+    [
+      "normal",
+      0.1,
+      25,
+      192,
+      3
+    ],
+    [
+      "fine",
+      0.1,
+      25,
+      256,
+      3
+    ],
+    [
+      "expanded",
+      0.1,
+      25,
+      192,
+      4
+    ],
+    [
+      "signed-equivalent",
+      -0.1,
+      115,
+      192,
+      3
+    ],
+    [
+      "rotated",
+      0.1,
+      70,
+      192,
+      3
+    ],
+    [
+      "strong",
+      0.225,
+      0,
+      192,
+      3
+    ],
+    [
+      "underpadded",
+      0.225,
+      0,
+      192,
+      1
+    ]
+  ],
+  "qualification": {
+    "focal_plane": "Both independently propagated fields must satisfy native source/transfer/edge qualification; cropped focal intensity fraction ≥0.95 on both, maxima interior, focal-plane Airy FWHM sampled by >=4 cells on both axes; weighted RMS relative difference ≤3%, physical aperture & lens resolved. On failure, return null Strehl and preserve actual fields and rejection reasons.",
+    "reference": "Evaluate the unaberrated and aberrated complex scalar focal amplitude by independent continuous polar pupil quadrature at origin and native focal peak. In the paraxial focal limit, on-axis ratio is |sum_{m>=0} (−a²/4)^m / [(m!)²(2m+1)]|² with a=2π√6 C. Polar Gauss radial / periodic angular quadrature (minimum 32 radial and 128 angular) vs analytic series ≤1e−10. Actual on-axis Strehl vs continuum ≤0.025 absolute for numerically qualified cases; sampled peak vs direct pupil evaluation at measured peak ≤0.03 absolute.",
+    "checks": "Zero C reproduces preexisting unmodified physical arrays exactly. Normal-to-fine mesh and expanded-pad on-axis and peak Strehl changes ≤0.015; source/input power invariant to 1e−12, signed-equivalent complex optical fields relative L2 ≤1e−10, rotated on-axis ratio change ≤0.015. Weak C vs 1−(2πC)² ≤0.005. Preserve exceptions and primary data.",
+    "gpu": "Same physical normal C=0.10, θ=25° case on real NVIDIA CUDA if available. Recorded GPU events; against native CPU maximum complex-field discrepancy ≤1e−10, both Strehl ≤1e−10, masks exact; run Python and executed Jupyter exports on own declared devices. No fallback.",
+    "negative": "Noncircular, unsupported illumination, absent matching focal plane, undersampled physical pupil/combined phase and low-capture or alias-failed focal diagnostics are not qualified. Tamper physical OPD, matched ideal array or claimed Strehl and verify refusal."
+  },
+  "sources": [
+    "https://opg.optica.org/josa/abstract.cfm?uri=josa-66-3-207",
+    "https://poppy-optics.readthedocs.io/en/latest/wfe.html"
+  ]
+}
