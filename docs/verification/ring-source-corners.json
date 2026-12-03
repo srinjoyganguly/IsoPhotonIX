@@ -1,0 +1,58 @@
+{
+  "protocol_sha256": "b19226c14f9d9c5dcfb05f9a0e8761c6a17c857bcc48542b1b2e4c94e2552d22",
+  "source_sha256": "077a9cf531c2e34d26322db6ccae55d8d7225e587abd0fd43f837b83c8b624cc",
+  "base_receipt_sha256": "5765c278545674f40fbf46bbce5b4d0a6b994fb71a4dde7dd67742f607ae1ce5",
+  "project_sha256": "6132a406d16606f4a20122eb362e7a5895a3a9ad91492e035789b8d1698634b4",
+  "component_order": [
+    "Ey",
+    "Ez",
+    "Ex"
+  ],
+  "filed_minus_area": [
+    {
+      "corner_cells": 4,
+      "over_0p01_corner": 3,
+      "over_0p01_other": 0,
+      "max_corner_epsilon_delta": 0.10562685066039479,
+      "max_noncorners_epsilon_delta": 0.00037040944578525803
+    },
+    {
+      "corner_cells": 4,
+      "over_0p01_corner": 4,
+      "over_0p01_other": 0,
+      "max_corner_epsilon_delta": 9.418558615319526,
+      "max_noncorners_epsilon_delta": 0.0013533277076192007
+    },
+    {
+      "corner_cells": 4,
+      "over_0p01_corner": 4,
+      "over_0p01_other": 0,
+      "max_corner_epsilon_delta": 0.7027034040467393,
+      "max_noncorners_epsilon_delta": 0.0013533277076271943
+    }
+  ],
+  "hybrids": {
+    "corner_only": {
+      "neff": 1.9325090882297158,
+      "imag_neff": 0.0,
+      "TE_fraction": 0.9448363480513421,
+      "native_E_overlap": 0.9999999650025317,
+      "native_H_overlap": 0.9999999958689395,
+      "edge_E_norm_fraction": 1.0007131038184561e-07
+    },
+    "complement_only": {
+      "neff": 1.9286262591127001,
+      "imag_neff": 0.0,
+      "TE_fraction": 0.945670603278041,
+      "native_E_overlap": 0.9971961723653266,
+      "native_H_overlap": 0.9999300424999082,
+      "edge_E_norm_fraction": 1.0019592587831827e-07
+    }
+  },
+  "native_minus_area_neff": 0.003897630267602148,
+  "corner_fraction": 0.9980969580396827,
+  "native_minus_corner_only": 7.4173539450494985e-06,
+  "signed_nonadditive_index": 3.355730360254938e-08,
+  "qualified": true,
+  "scope": "Sensitivity to exchange of selected tensor entries in the pinned straight lead. The filed rule for a curved corner and its absolute cavity phase are unmeasured."
+}
