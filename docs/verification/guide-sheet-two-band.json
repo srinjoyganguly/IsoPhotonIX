@@ -1,0 +1,1025 @@
+{
+  "protocol_sha256": "ebc2843e6766cb3a74c54d9223a99646dc6f9e8c6e02fc92432ea0e9a59681e6",
+  "method_sha256": "6859d278dce3c3d371cb57709b045be51b337c8c184583811af45c58235b8752",
+  "meshes": {
+    "18": {
+      "reference": {
+        "mpb_receipt_sha256": "5089fab4c9ea58b40d7c2b94fe0d958e7d30a2a2b1c7634d5f34933f3aa9f705",
+        "mpb_native_fields_sha256": "163140315067bfc3d464a426300f1965124f71b82f9efff3e8aae98ca56a25f9",
+        "full_vector_bands": [
+          {
+            "native_band": 1,
+            "neff": 2.2251221468528186,
+            "y_parity": 0.9999999944241412,
+            "ey_transverse_fraction": 0.9994227198050755,
+            "signed_forward_flux": 0.18958571604051813,
+            "group_velocity_over_c": 0.380081574195979,
+            "frequency_residual": 7.666201007339168e-12
+          },
+          {
+            "native_band": 2,
+            "neff": 2.0953025929410445,
+            "y_parity": -0.9999899397311421,
+            "ey_transverse_fraction": 0.00665803835015077,
+            "signed_forward_flux": 0.18021880697948256,
+            "group_velocity_over_c": 0.3606395124208384,
+            "frequency_residual": 8.520961713998076e-12
+          },
+          {
+            "native_band": 3,
+            "neff": 2.0605584379635573,
+            "y_parity": -0.999995162205566,
+            "ey_transverse_fraction": 0.9962740441239497,
+            "signed_forward_flux": 0.1768703315814952,
+            "group_velocity_over_c": 0.3567744386112797,
+            "frequency_residual": 9.422351787691241e-12
+          },
+          {
+            "native_band": 4,
+            "neff": 1.9541108200819413,
+            "y_parity": 0.9999998775552067,
+            "ey_transverse_fraction": 0.03521887242650979,
+            "signed_forward_flux": 0.17140437598671715,
+            "group_velocity_over_c": 0.34476207028352834,
+            "frequency_residual": 2.1339596756320134e-12
+          }
+        ],
+        "core_center_yz_um": [
+          0.0,
+          -0.027777777777777776
+        ],
+        "native_mpb_version": "1.35.0",
+        "compared_modes": [
+          {
+            "studio_band": 1,
+            "measured_parity_family": "even",
+            "mpb_native_band": 1,
+            "mpb_neff": 2.2251221468528186,
+            "fdtdx_neff": 2.229461908340454,
+            "signed_index_difference": 0.004339761487635485,
+            "full_transverse_eh_overlap": 0.9951346926422968,
+            "fdtdx_y_parity": 0.9978371858596802,
+            "fdtdx_other_band_overlap": 0.00024907140831199756,
+            "mpb_y_parity": 0.9999999944241412,
+            "mpb_signed_flux": 0.18958571604051813,
+            "mpb_group_velocity_over_c": 0.380081574195979,
+            "mpb_eigenfrequency_residual": 7.666201007339168e-12,
+            "mpb_transverse_ey_fraction": 0.9994227198050755,
+            "qualified": true,
+            "opposing_launch_power_relative_differences": [
+              0.0013731103190933098,
+              0.0014775656655239056
+            ],
+            "mirror_power_pass": true
+          },
+          {
+            "studio_band": 2,
+            "measured_parity_family": "odd",
+            "mpb_native_band": 3,
+            "mpb_neff": 2.0605584379635573,
+            "fdtdx_neff": 2.067035675048828,
+            "signed_index_difference": 0.006477237085270815,
+            "full_transverse_eh_overlap": 0.9934188541219964,
+            "fdtdx_y_parity": -0.9925351738929749,
+            "fdtdx_other_band_overlap": 0.00024907140831199756,
+            "mpb_y_parity": -0.999995162205566,
+            "mpb_signed_flux": 0.1768703315814952,
+            "mpb_group_velocity_over_c": 0.3567744386112797,
+            "mpb_eigenfrequency_residual": 9.422351787691241e-12,
+            "mpb_transverse_ey_fraction": 0.9962740441239497,
+            "qualified": true,
+            "opposing_launch_power_relative_differences": [
+              0.0012862981830832447,
+              0.0013808172059459208
+            ],
+            "mirror_power_pass": true
+          }
+        ]
+      },
+      "launches": [
+        {
+          "band": 1,
+          "x_direction": 1,
+          "downstream_x_um": [
+            0.5,
+            1.5
+          ],
+          "measured_power": [
+            0.0022216928912389376,
+            0.0018251788531614644
+          ],
+          "within_two_mode_power_fraction": [
+            0.9999999432758866,
+            0.9999999521215313
+          ],
+          "downstream_forward_to_reverse_power": [
+            7671718.749130253,
+            7748213.659407957
+          ],
+          "native_mode_spacing_um": 1.0,
+          "signed_propagation_phase_error_against_mpb_rad": 0.10977423253324751,
+          "passed": true
+        },
+        {
+          "band": 1,
+          "x_direction": -1,
+          "downstream_x_um": [
+            -0.5,
+            -1.5
+          ],
+          "measured_power": [
+            0.002218642261804121,
+            0.0018224820315545928
+          ],
+          "within_two_mode_power_fraction": [
+            0.9999999425795533,
+            0.9999999517092879
+          ],
+          "downstream_forward_to_reverse_power": [
+            8448667.340672204,
+            7995243.135629756
+          ],
+          "native_mode_spacing_um": 1.0,
+          "signed_propagation_phase_error_against_mpb_rad": 0.10976569675427394,
+          "passed": true
+        },
+        {
+          "band": 2,
+          "x_direction": 1,
+          "downstream_x_um": [
+            0.5,
+            1.5
+          ],
+          "measured_power": [
+            0.0022102959488899646,
+            0.00176629122736379
+          ],
+          "within_two_mode_power_fraction": [
+            0.9999999430060169,
+            0.9999999518783774
+          ],
+          "downstream_forward_to_reverse_power": [
+            2103477.0462491955,
+            1599294.1299588887
+          ],
+          "native_mode_spacing_um": 1.0,
+          "signed_propagation_phase_error_against_mpb_rad": 0.10101437393792351,
+          "passed": true
+        },
+        {
+          "band": 2,
+          "x_direction": -1,
+          "downstream_x_um": [
+            -0.5,
+            -1.5
+          ],
+          "measured_power": [
+            0.002207452849226831,
+            0.0017638523020463348
+          ],
+          "within_two_mode_power_fraction": [
+            0.9999999423472128,
+            0.999999951598424
+          ],
+          "downstream_forward_to_reverse_power": [
+            1999291.308003095,
+            1654025.4229003363
+          ],
+          "native_mode_spacing_um": 1.0,
+          "signed_propagation_phase_error_against_mpb_rad": 0.10103577372876424,
+          "passed": true
+        }
+      ],
+      "pass_all": true
+    },
+    "20": {
+      "reference": {
+        "mpb_receipt_sha256": "e7433c9ac23b18370b2158a9f2a3f820de3731114e211151787c2fd436dfdea1",
+        "mpb_native_fields_sha256": "fac8eb5bd879105efe33203e6fe265163788f81d191ca19e14e922acc23cb32a",
+        "full_vector_bands": [
+          {
+            "native_band": 1,
+            "neff": 2.2214392531612837,
+            "y_parity": 0.999999998192837,
+            "ey_transverse_fraction": 0.9994399958820418,
+            "signed_forward_flux": 0.18906859121293237,
+            "group_velocity_over_c": 0.3807386241851085,
+            "frequency_residual": 1.6911028133392847e-11
+          },
+          {
+            "native_band": 2,
+            "neff": 2.0888498795596213,
+            "y_parity": -0.9999911929363435,
+            "ey_transverse_fraction": 0.0065189608613713205,
+            "signed_forward_flux": 0.17979509185327033,
+            "group_velocity_over_c": 0.3618268912726117,
+            "frequency_residual": 1.5156542687577712e-11
+          },
+          {
+            "native_band": 3,
+            "neff": 2.0562713696151445,
+            "y_parity": -0.9999997862174801,
+            "ey_transverse_fraction": 0.9963717088398673,
+            "signed_forward_flux": 0.17753416224372687,
+            "group_velocity_over_c": 0.35743021418069926,
+            "frequency_residual": 1.559152806862585e-11
+          },
+          {
+            "native_band": 4,
+            "neff": 1.9473136050121116,
+            "y_parity": 0.9999999524719264,
+            "ey_transverse_fraction": 0.03479961530220372,
+            "signed_forward_flux": 0.17199292325129048,
+            "group_velocity_over_c": 0.3460172519962137,
+            "frequency_residual": 1.7602141966222007e-11
+          }
+        ],
+        "core_center_yz_um": [
+          0.0,
+          0.0
+        ],
+        "native_mpb_version": "1.35.0",
+        "compared_modes": [
+          {
+            "studio_band": 1,
+            "measured_parity_family": "even",
+            "mpb_native_band": 1,
+            "mpb_neff": 2.2214392531612837,
+            "fdtdx_neff": 2.228684663772583,
+            "signed_index_difference": 0.007245410611299352,
+            "full_transverse_eh_overlap": 0.9960829890245753,
+            "fdtdx_y_parity": 0.9982469081878662,
+            "fdtdx_other_band_overlap": 0.00021849316886038785,
+            "mpb_y_parity": 0.999999998192837,
+            "mpb_signed_flux": 0.18906859121293237,
+            "mpb_group_velocity_over_c": 0.3807386241851085,
+            "mpb_eigenfrequency_residual": 1.6911028133392847e-11,
+            "mpb_transverse_ey_fraction": 0.9994399958820418,
+            "qualified": true,
+            "opposing_launch_power_relative_differences": [
+              0.0011996643114923391,
+              0.0012945768981215775
+            ],
+            "mirror_power_pass": true
+          },
+          {
+            "studio_band": 2,
+            "measured_parity_family": "odd",
+            "mpb_native_band": 3,
+            "mpb_neff": 2.0562713696151445,
+            "fdtdx_neff": 2.0660016536712646,
+            "signed_index_difference": 0.009730284056120198,
+            "full_transverse_eh_overlap": 0.9946620917011547,
+            "fdtdx_y_parity": -0.9939534664154053,
+            "fdtdx_other_band_overlap": 0.00021849316886038788,
+            "mpb_y_parity": -0.9999997862174801,
+            "mpb_signed_flux": 0.17753416224372687,
+            "mpb_group_velocity_over_c": 0.35743021418069926,
+            "mpb_eigenfrequency_residual": 1.559152806862585e-11,
+            "mpb_transverse_ey_fraction": 0.9963717088398673,
+            "qualified": true,
+            "opposing_launch_power_relative_differences": [
+              0.0011302242038463684,
+              0.0012186350784530039
+            ],
+            "mirror_power_pass": true
+          }
+        ]
+      },
+      "launches": [
+        {
+          "band": 1,
+          "x_direction": 1,
+          "downstream_x_um": [
+            0.5,
+            1.5
+          ],
+          "measured_power": [
+            0.0018148808759969155,
+            0.0014935295276935607
+          ],
+          "within_two_mode_power_fraction": [
+            0.9999999564291576,
+            0.9999999633605895
+          ],
+          "downstream_forward_to_reverse_power": [
+            15891919.283074588,
+            16398384.915067682
+          ],
+          "native_mode_spacing_um": 1.0,
+          "signed_propagation_phase_error_against_mpb_rad": 0.10399011688091928,
+          "passed": true
+        },
+        {
+          "band": 1,
+          "x_direction": -1,
+          "downstream_x_um": [
+            -0.5,
+            -1.5
+          ],
+          "measured_power": [
+            0.001812703628180372,
+            0.0014915960388703462
+          ],
+          "within_two_mode_power_fraction": [
+            0.9999999559142664,
+            0.9999999630528732
+          ],
+          "downstream_forward_to_reverse_power": [
+            16354380.534874825,
+            15208561.464490432
+          ],
+          "native_mode_spacing_um": 1.0,
+          "signed_propagation_phase_error_against_mpb_rad": 0.10398339525126157,
+          "passed": true
+        },
+        {
+          "band": 2,
+          "x_direction": 1,
+          "downstream_x_um": [
+            0.5,
+            1.5
+          ],
+          "measured_power": [
+            0.0018069130985956462,
+            0.0014464997062270458
+          ],
+          "within_two_mode_power_fraction": [
+            0.9999999562281272,
+            0.9999999632956278
+          ],
+          "downstream_forward_to_reverse_power": [
+            2680145.3752092174,
+            2029977.3410346026
+          ],
+          "native_mode_spacing_um": 1.0,
+          "signed_propagation_phase_error_against_mpb_rad": 0.10106242722308953,
+          "passed": true
+        },
+        {
+          "band": 2,
+          "x_direction": -1,
+          "downstream_x_um": [
+            -0.5,
+            -1.5
+          ],
+          "measured_power": [
+            0.0018048708816773664,
+            0.0014447369509440655
+          ],
+          "within_two_mode_power_fraction": [
+            0.9999999557534889,
+            0.9999999630798098
+          ],
+          "downstream_forward_to_reverse_power": [
+            2576504.0711041535,
+            2108277.681079319
+          ],
+          "native_mode_spacing_um": 1.0,
+          "signed_propagation_phase_error_against_mpb_rad": 0.1010780113556298,
+          "passed": true
+        }
+      ],
+      "pass_all": true
+    }
+  },
+  "native_runs": {
+    "r18-b1-positive": {
+      "timing": {
+        "schema": 1,
+        "acquisition_id": "8a5c9ba733ed49f193546ed94ca42f52",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 4.515743455998745,
+        "synchronized_step_seconds": 64.78084469999885,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 102.57902234100038,
+        "million_cell_steps_per_second": 10.10206623625597
+      },
+      "field_sha256": "81b03bc59948e0e9c2e37ab15f66c309ca80c72d662cac5de9694ee0d9e6b6aa",
+      "configuration_sha256": "02f661a8f768b70555fb57c3583583d1d06024bb8c6a1e632b54ef60ee31a143",
+      "source": {
+        "type": "finite quasi-TE guided band 1 directed +x",
+        "component": "Ey",
+        "mode_band": 1,
+        "native_filter": "te",
+        "actual_mode_neff": 2.229461908340454,
+        "mode_signed_power": 0.00308642047457397,
+        "gauge_real_imag": [
+          -1.0,
+          8.742277657347586e-08
+        ],
+        "direction": "+",
+        "amplitude": 1.0,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          54,
+          14,
+          14
+        ],
+        "grid_shape_xyz": [
+          1,
+          53,
+          44
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude"
+      },
+      "target": "cpu:0"
+    },
+    "r18-b1-negative": {
+      "timing": {
+        "schema": 1,
+        "acquisition_id": "d942570ea7084f3392b0c68b69024efb",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 10.797332643000118,
+        "synchronized_step_seconds": 165.14693107600033,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 212.34131426100066,
+        "million_cell_steps_per_second": 3.9626554349885974
+      },
+      "field_sha256": "4e71d9ffbafed46b25a97a954a90f73a36e98bc4b81d58abe640c3dc4ed82488",
+      "configuration_sha256": "07aa5cf3cf54fb83420b70e342c19c5ff8b4d929a1241e83e94b6ef48e03bede",
+      "source": {
+        "type": "finite quasi-TE guided band 1 directed -x",
+        "component": "Ey",
+        "mode_band": 1,
+        "native_filter": "te",
+        "actual_mode_neff": 2.229461908340454,
+        "mode_signed_power": -0.00308642047457397,
+        "gauge_real_imag": [
+          -4.371138828673793e-08,
+          -1.0
+        ],
+        "direction": "-",
+        "amplitude": 1.0,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          54,
+          14,
+          14
+        ],
+        "grid_shape_xyz": [
+          1,
+          53,
+          44
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude"
+      },
+      "target": "cpu:0"
+    },
+    "r18-b2-positive": {
+      "timing": {
+        "schema": 1,
+        "acquisition_id": "6d514f5363bd4371aef5e9c5a4d0edb0",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 3.232263100999262,
+        "synchronized_step_seconds": 146.9583083590005,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 180.77355894799985,
+        "million_cell_steps_per_second": 4.453102320702644
+      },
+      "field_sha256": "414c8fab0942640cb4cb3aecc9917c8ec949865bdbeedeb552b2952c4d538adc",
+      "configuration_sha256": "48eaefeec23de285920459ceb4e9be94f2a74a34594c6d0800ee80792d34697a",
+      "source": {
+        "type": "finite quasi-TE guided band 2 directed +x",
+        "component": "Ey",
+        "mode_band": 2,
+        "native_filter": "te",
+        "actual_mode_neff": 2.067035675048828,
+        "mode_signed_power": 0.003086421638727188,
+        "gauge_real_imag": [
+          1.0,
+          -0.0
+        ],
+        "direction": "+",
+        "amplitude": 1.0,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          54,
+          14,
+          14
+        ],
+        "grid_shape_xyz": [
+          1,
+          53,
+          44
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude"
+      },
+      "target": "cpu:0"
+    },
+    "r18-b2-negative": {
+      "timing": {
+        "schema": 1,
+        "acquisition_id": "b8c2da376f59452b8921ab407ebf736e",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 11.012511210999946,
+        "synchronized_step_seconds": 183.92848687199876,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 234.6496667149986,
+        "million_cell_steps_per_second": 3.5580153739612417
+      },
+      "field_sha256": "d359f87b29eb5e40e12c3a8905f2fa08f460d2cf2f4843a2639858c4a3659891",
+      "configuration_sha256": "0817a84217e947b3ecd42160181c21abf8d78b69e670bf3fa995a53a692b8b8e",
+      "source": {
+        "type": "finite quasi-TE guided band 2 directed -x",
+        "component": "Ey",
+        "mode_band": 2,
+        "native_filter": "te",
+        "actual_mode_neff": 2.067035675048828,
+        "mode_signed_power": -0.003086421638727188,
+        "gauge_real_imag": [
+          -4.371138828673793e-08,
+          1.0
+        ],
+        "direction": "-",
+        "amplitude": 1.0,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          54,
+          14,
+          14
+        ],
+        "grid_shape_xyz": [
+          1,
+          53,
+          44
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude"
+      },
+      "target": "cpu:0"
+    },
+    "r20-b1-positive": {
+      "timing": {
+        "schema": 1,
+        "acquisition_id": "5f88c12d83644121920d579f84f680c3",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          120,
+          90,
+          80
+        ],
+        "cells": 864000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1154,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 110.00936997193902,
+        "compile_seconds": 36.528069111998775,
+        "synchronized_step_seconds": 551.8232630519997,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 702.5576531369989,
+        "million_cell_steps_per_second": 1.8068393755013639
+      },
+      "field_sha256": "ca9600c1a69cb7ab351b97cfe6dc451218b18be40a322bc435891c2475808872",
+      "configuration_sha256": "b54b0dd295a1354312ae2affcf1c400def9f1ff9302a250df0c86ccac3e64d88",
+      "source": {
+        "type": "finite quasi-TE guided band 1 directed +x",
+        "component": "Ey",
+        "mode_band": 1,
+        "native_filter": "te",
+        "actual_mode_neff": 2.228684663772583,
+        "mode_signed_power": 0.002500001108273864,
+        "gauge_real_imag": [
+          -1.0,
+          8.742277657347586e-08
+        ],
+        "direction": "+",
+        "amplitude": 1.0,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          60,
+          15,
+          15
+        ],
+        "grid_shape_xyz": [
+          1,
+          60,
+          50
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude"
+      },
+      "target": "cpu:0"
+    },
+    "r20-b1-negative": {
+      "timing": {
+        "schema": 1,
+        "acquisition_id": "c3c7095483894e1c98832cb1b6d95eb6",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          120,
+          90,
+          80
+        ],
+        "cells": 864000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1154,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 110.00936997193902,
+        "compile_seconds": 11.26868717600155,
+        "synchronized_step_seconds": 268.4172277710022,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 322.7742539139981,
+        "million_cell_steps_per_second": 3.7145752837095447
+      },
+      "field_sha256": "97c8423ddcd2ca87b9746d02a7c12a26beccbb9475e4f107ab751adbed13459b",
+      "configuration_sha256": "ff5aec5266c71a44ec0fdc302f597a61524fb7547f35d1fc43c5709b68bdd67c",
+      "source": {
+        "type": "finite quasi-TE guided band 1 directed -x",
+        "component": "Ey",
+        "mode_band": 1,
+        "native_filter": "te",
+        "actual_mode_neff": 2.228684663772583,
+        "mode_signed_power": -0.002500001108273864,
+        "gauge_real_imag": [
+          -4.371138828673793e-08,
+          -1.0
+        ],
+        "direction": "-",
+        "amplitude": 1.0,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          60,
+          15,
+          15
+        ],
+        "grid_shape_xyz": [
+          1,
+          60,
+          50
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude"
+      },
+      "target": "cpu:0"
+    },
+    "r20-b2-positive": {
+      "timing": {
+        "schema": 1,
+        "acquisition_id": "72594e7bd9fe4cef99fd112d20b749e2",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          120,
+          90,
+          80
+        ],
+        "cells": 864000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1154,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 110.00936997193902,
+        "compile_seconds": 6.7255761829983385,
+        "synchronized_step_seconds": 201.62082407999696,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 236.55505818799793,
+        "million_cell_steps_per_second": 4.945203475631062
+      },
+      "field_sha256": "f91ffb557c2502e0196c4f9d5dec570284e55b0059e3c6e36a88cfcbf4c3e4a5",
+      "configuration_sha256": "c51358035fb2d221fd03c06c75893c608403b8daf9ef07f2ea97620639afe496",
+      "source": {
+        "type": "finite quasi-TE guided band 2 directed +x",
+        "component": "Ey",
+        "mode_band": 2,
+        "native_filter": "te",
+        "actual_mode_neff": 2.0660016536712646,
+        "mode_signed_power": 0.002500001108273864,
+        "gauge_real_imag": [
+          -1.0,
+          8.742277657347586e-08
+        ],
+        "direction": "+",
+        "amplitude": 1.0,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          60,
+          15,
+          15
+        ],
+        "grid_shape_xyz": [
+          1,
+          60,
+          50
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude"
+      },
+      "target": "cpu:0"
+    },
+    "r20-b2-negative": {
+      "timing": {
+        "schema": 1,
+        "acquisition_id": "206df71455b249118e4cab6626beb2b0",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          120,
+          90,
+          80
+        ],
+        "cells": 864000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1154,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 110.00936997193902,
+        "compile_seconds": 8.325015602000349,
+        "synchronized_step_seconds": 176.79050794299837,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 216.41926883500128,
+        "million_cell_steps_per_second": 5.639759801592263
+      },
+      "field_sha256": "ec8378c95d3ae3b521393ce7857d088772f9b76c8a644acc7391a2667ebc6186",
+      "configuration_sha256": "4f9215d9c7a6e4b7e885d2f3f7fc1e89aea2ddb843dd4f797bf240c8b03ccf28",
+      "source": {
+        "type": "finite quasi-TE guided band 2 directed -x",
+        "component": "Ey",
+        "mode_band": 2,
+        "native_filter": "te",
+        "actual_mode_neff": 2.0660016536712646,
+        "mode_signed_power": -0.002500001108273864,
+        "gauge_real_imag": [
+          -4.371138828673793e-08,
+          -1.0
+        ],
+        "direction": "-",
+        "amplitude": 1.0,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          60,
+          15,
+          15
+        ],
+        "grid_shape_xyz": [
+          1,
+          60,
+          50
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude"
+      },
+      "target": "cpu:0"
+    },
+    "r18-b2-minus-half": {
+      "timing": {
+        "schema": 1,
+        "acquisition_id": "efeb96b343134a44b75b8cd90248e1c8",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 12.677574359000573,
+        "synchronized_step_seconds": 246.29192615400098,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 295.56731526099975,
+        "million_cell_steps_per_second": 2.657092314064754
+      },
+      "field_sha256": "6aa32b5c6fa6910d6c89308df86c1c441be7fd935c9163c3b771f07dc654ec4c",
+      "configuration_sha256": "7cbfa231d631e642a815738f8b2ca018bed0e59717140adbc90b873aa8bef26e",
+      "source": {
+        "type": "finite quasi-TE guided band 2 directed +x",
+        "component": "Ey",
+        "mode_band": 2,
+        "native_filter": "te",
+        "actual_mode_neff": 2.067035675048828,
+        "mode_signed_power": 0.003086421638727188,
+        "gauge_real_imag": [
+          1.0,
+          -0.0
+        ],
+        "direction": "+",
+        "amplitude": -0.5,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          54,
+          14,
+          14
+        ],
+        "grid_shape_xyz": [
+          1,
+          53,
+          44
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude"
+      },
+      "target": "cpu:0"
+    },
+    "r18-b1-unobserved": {
+      "timing": {
+        "schema": 1,
+        "acquisition_id": "0412bedda5ff43658b9594f0908efa4b",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 25.899046680999163,
+        "synchronized_step_seconds": 302.4704859090016,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 385.07126660500217,
+        "million_cell_steps_per_second": 2.1635842651996224
+      },
+      "field_sha256": "aacbdec4fd4ba2e3679143f3f5a292579db87e466ab4811c48328a0ba686aa4e",
+      "configuration_sha256": "f146bdacc610ee28ac474f8949e85baf89524e94a3eec63f7eba7484e6df63d2",
+      "source": {
+        "type": "finite quasi-TE guided band 1 directed +x",
+        "component": "Ey",
+        "mode_band": 1,
+        "native_filter": "te",
+        "actual_mode_neff": 2.229461908340454,
+        "mode_signed_power": 0.00308642047457397,
+        "gauge_real_imag": [
+          -1.0,
+          8.742277657347586e-08
+        ],
+        "direction": "+",
+        "amplitude": 1.0,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          54,
+          14,
+          14
+        ],
+        "grid_shape_xyz": [
+          1,
+          53,
+          44
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "gauge-fixed native eigenmode scaled by signed source amplitude"
+      },
+      "target": "cpu:0"
+    }
+  },
+  "distinct_physical_count": 10,
+  "amplitude_negative_half_relative_l2": 8.567705320739155e-09,
+  "observers_preserved_all_native_baseline_arrays": {
+    "field": true,
+    "fields": true,
+    "epsilon": true,
+    "raw_fields": true,
+    "raw_epsilon": true,
+    "x_um": true,
+    "y_um": true,
+    "z_um": true,
+    "raw_x_um": true,
+    "raw_y_um": true,
+    "raw_z_um": true
+  },
+  "all_registered_optical_checks_pass": true,
+  "scope": "Two selected guided mode powers in a centered, lossless wide dielectric guide. Purity is relative to the two selected guided modes. Residual signed section flux and full fields are available; absolute scattering requires a matched incident run."
+}
