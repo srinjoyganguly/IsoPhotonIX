@@ -1,0 +1,6 @@
+{
+  "schema":"isophotonix-beamz-planar-built-shape-check-v1",
+  "registration":"Before solving the geometry below. Straight, gap, and rotated-notch controls previously measured.",
+  "case":"0.125 µm terminal gap, unchanged domain and native settings at 24 cells/µm, add three n=2 solids with their centers at y=0.8 µm. Disk at x=-0.55 µm, radius 0.18; ring at x=0, outer radius 0.22, inner 0.10; 25° rotated polygon at x=0.55 (half widths 0.22 and 0.20) with a central rectangular hole (half widths 0.09 and 0.08).",
+  "checks":"Native cell-centered epsilon must match an independent analytic inclusion test away from the boundary by at least 0.066 µm (over one cell diagonal at r24). Center disk remains high index, ring and polygon holes remain cladding. Dynamic fields must differ from the original gap by at least 1e-4 in relative full-snapshot L2. Qualification masks remain separate from geometry admission."
+}
