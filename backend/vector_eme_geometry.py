@@ -14,6 +14,8 @@ def vector_spec(cfg):
     mats={m['id']:m for m in g.get('materials',[])};sections=[]
     for key in ids:
         obj=objects[key];size=obj['size'];pos=obj['position']
+        if cfg.get("mirror_sector") is not None and any(abs(pos[q])>1e-12 for q in "yz"):
+            raise ValueError("A transverse mirror sector requires a core centered in both y and z.")
         if obj['kind']!='box' or abs(obj['rotation_deg'])>1e-9:
             raise ValueError('Each uniform section must be an axis-aligned box.')
         if any(abs(pos[q])+size[q]/2>domain[q]/2-pml+1e-9 for q in 'yz'):

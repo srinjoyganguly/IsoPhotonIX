@@ -22,7 +22,7 @@ def acquire(cfg,output):
             cache_key=json.dumps(shape,sort_keys=True)
             if cache_key not in cache:
                 cache[cache_key]=guided_vector_section(shape,span_um=spec['span_um'],grid=spec['grid'],wavelength_um=wavelength,
-                      background_index=spec['background_index'],pml_um=cfg['pml_um'],guess_index=cfg['guess_index'],mode_count=k,allow_reactive=bool(aux),closed_complex_pairs=bool(aux))
+                      background_index=spec['background_index'],pml_um=cfg['pml_um'],guess_index=cfg['guess_index'],mode_count=k,allow_reactive=bool(aux),closed_complex_pairs=bool(aux),mirror_sector=cfg.get('mirror_sector'))
             modes=cache[cache_key]
             if previous is not None:
                 match=track_modes(previous[i],modes)
@@ -32,7 +32,7 @@ def acquire(cfg,output):
             if any(m['reactive'] for m in modes[:p]):
                 raise ValueError('A requested external mode carries no real forward power; reduce the port modes and use auxiliary modes.')
             bases.append(modes)
-            stats.append([dict(**({"open_port_identity":m["open_port_identity"]} if "open_port_identity" in m else {}),auxiliary=mi>=p,normalization='transverse-energy' if m['complex_auxiliary'] else 'unit-reactive-flux' if m['reactive'] else 'unit-forward-power',residual=m['residual'],pml_intensity_fraction=m['pml_fraction'],Ez_intensity_fraction=m['transverse_Ez_fraction']) for mi,m in enumerate(modes)])
+            stats.append([dict(**({"transverse_mirror":m["transverse_mirror"]} if "transverse_mirror" in m else {}),**({"open_port_identity":m["open_port_identity"]} if "open_port_identity" in m else {}),auxiliary=mi>=p,normalization='transverse-energy' if m['complex_auxiliary'] else 'unit-reactive-flux' if m['reactive'] else 'unit-forward-power',residual=m['residual'],pml_intensity_fraction=m['pml_fraction'],Ez_intensity_fraction=m['transverse_Ez_fraction']) for mi,m in enumerate(modes)])
         n=vector_network(bases,lengths)
         flux=[port_powers_for_drive(bases,n['S'],ch) for ch in incident];scattering.append(n['S'][np.ix_(incident,incident)]);powers.append([[p['reflection'],p['transmission']] for p in flux])
         betas=np.array([[m['beta'] for m in basis] for basis in bases]);beta_all.append(betas)

@@ -45,7 +45,7 @@ export async function slabModeStarter():Promise<GeometryDocument>{return (await 
 export type VectorCellStudy={id:string;name:string;settings:{schema_version:24;study_type:'vector-periodic-cell';solver:'meep';device:'cpu';post_id:string;resolution:number;wavelength_um:number}};
 export const isVectorCellStudy=(study:ProjectStudy):study is VectorCellStudy=>study.settings.study_type==='vector-periodic-cell';
 export async function vectorCellStarter():Promise<GeometryDocument>{return (await request<Project>('/api/periodic/vector-cell/example')).geometry;}
-export type VectorEmeStudy={id:string;name:string;settings:{schema_version:23;study_type:'vector-eme';solver:'vector-eme';device:'cpu';section_object_ids:string[];background_index:number;background_k:number;wavelength_um:number[];resolution:number;mode_count:number;auxiliary_mode_count?:number;guess_index:number;pml_um:number;field_wavelength_index:number}};
+export type VectorEmeStudy={id:string;name:string;settings:{schema_version:23;study_type:'vector-eme';solver:'vector-eme';device:'cpu';section_object_ids:string[];background_index:number;background_k:number;wavelength_um:number[];resolution:number;mode_count:number;auxiliary_mode_count?:number;mirror_sector?:'even-even'|'even-odd'|'odd-even'|'odd-odd';guess_index:number;pml_um:number;field_wavelength_index:number}};
 export const isVectorEmeStudy=(s:ProjectStudy):s is VectorEmeStudy=>s.settings.study_type==='vector-eme';
 export async function vectorEmeStarter(kind:'step'|'lossy'):Promise<GeometryDocument>{return (await request<Project>('/api/modes/vector-eme/example?kind='+kind)).geometry;}
 export type EmeStudy={id:string;name:string;settings:{schema_version:14;study_type:'planar-eme';solver:'eigenmode-expansion';device:'cpu';

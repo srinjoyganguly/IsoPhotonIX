@@ -19,6 +19,7 @@ class VectorEmeSettings(BaseModel):
     resolution:int=Field(ge=8,le=128)
     mode_count:int=Field(ge=1,le=32)
     auxiliary_mode_count:int=Field(default=0,ge=0,le=63,exclude_if=lambda value:value==0)
+    mirror_sector:Literal["even-even","even-odd","odd-even","odd-odd"]|None=Field(default=None,exclude_if=lambda v:v is None)
     guess_index:float=Field(gt=0,le=10)
     pml_um:float=Field(ge=0.,le=3.)
     field_wavelength_index:int=Field(default=0,ge=0,le=12)

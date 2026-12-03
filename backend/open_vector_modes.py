@@ -55,7 +55,31 @@ def _uniform_eigenpairs(ny,nz,dy,dz,epsilon,k0,guess,count):
     return np.asarray(values),np.column_stack(vectors)
 
 
-def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,pml_um,guess_index,mode_count,allow_reactive=False,closed_complex_pairs=False,single_mode_refinement=False):
+def _mirror_embedding(ny,nz,sector):
+    """Orthonormal reflection orbits for (Ey, Ez) on their own staggered native sites."""
+    from scipy.sparse import block_diag,coo_matrix,kron
+    choices={"even-even":(1,1),"even-odd":(1,-1),"odd-even":(-1,1),"odd-odd":(-1,-1)}
+    if sector not in choices:
+        raise ValueError("Select even or odd transverse mirror parity independently in y and z.")
+    sy,sz=choices[sector]
+    def axis(count,half,sign):
+        n=np.arange(count)
+        reflected=(-n-half)%count
+        first=n[(n<reflected)|((n==reflected)&(sign==1))]
+        other=reflected[first]
+        paired=other!=first
+        column=np.arange(len(first))
+        weights=np.where(paired,1/np.sqrt(2),1.)
+        return coo_matrix((np.r_[weights,sign*weights[paired]],
+                           (np.r_[first,other[paired]],np.r_[column,column[paired]])),
+                          shape=(count,len(first))).tocsr()
+    # Tangential electric fields change sign only across the mirror normal to their component.
+    ey=kron(axis(ny,1,-sy),axis(nz,0,sz),format="csr")
+    ez=kron(axis(ny,0,sy),axis(nz,1,-sz),format="csr")
+    return block_diag((ey,ez),format="csr")
+
+
+def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,pml_um,guess_index,mode_count,allow_reactive=False,closed_complex_pairs=False,single_mode_refinement=False,mirror_sector=None):
     """Return all requested local vector eigenpairs nearest a declared real index shift."""
     from scipy.sparse import bmat,diags,eye,kron
     from scipy.sparse.linalg import eigs
@@ -93,7 +117,22 @@ def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,p
             [k0*diags(ey.ravel())+zb@zf/k0,-zb@yf/k0]],format='csr')
     op=(A@B).tocsc()
     if not pml_um and not np.any(op.data.imag):op=op.real
-    if not pml_um and np.all(ex==ex.flat[0]) and np.all(ey==ex.flat[0]) and np.all(ez==ex.flat[0]):
+    sector_control=None
+    if mirror_sector is not None:
+        if max(abs(cy),abs(cz))>1e-12:
+            raise ValueError("A transverse mirror sector requires a core centered in both y and z.")
+        embedding=_mirror_embedding(ny,nz,mirror_sector)
+        acted=op@embedding
+        reduced=(embedding.T@acted).tocsc()
+        invariant=np.linalg.norm((acted-embedding@reduced).data)/np.linalg.norm(acted.data)
+        if invariant>1e-10 or mode_count>=reduced.shape[0]-1:
+            raise ValueError("The original Maxwell operator does not resolve this mirror sector or requested mode count.")
+        seed=np.random.default_rng(2603).standard_normal(reduced.shape[0])
+        vals,restricted=eigs(reduced,k=mode_count,sigma=(k0*guess_index)**2,v0=seed,tol=1e-10,maxiter=1800)
+        vectors=embedding@restricted
+        sector_control=dict(sector=mirror_sector,full_unknowns=op.shape[0],solved_unknowns=reduced.shape[0],
+                            full_operator_invariance_error=float(invariant))
+    elif not pml_um and np.all(ex==ex.flat[0]) and np.all(ey==ex.flat[0]) and np.all(ez==ex.flat[0]):
         vals,vectors=_uniform_eigenpairs(ny,nz,dy,dz,ex.flat[0],k0,guess_index,mode_count)
     else:
         seed=np.random.default_rng(2603).standard_normal(op.shape[0])
@@ -131,6 +170,7 @@ def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,p
                for y,z in [(yn,zn),(yh,zn),(yn,zh)]]
         tail=float(sum(a[m].sum() for a,m in zip(intensity,masks))/intensity.sum())
         result.append(dict(beta=beta,n_eff=beta/k0,E=E,H=H,residual=residual,pml_fraction=tail,reactive=reactive or complex_pair,complex_auxiliary=complex_pair,
+                           **({"transverse_mirror":sector_control} if sector_control else {}),
                            eps=np.stack([ex,ey,ez]),dA=dy*dz,transverse_Ez_fraction=float(intensity[2].sum()/intensity[1:].sum())))
     return result
 
