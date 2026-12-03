@@ -59,7 +59,7 @@ class Checkpoint:
         self.binding={k:metadata[k] for k in ('geometry','domain','local_tooth_nm','role','fdtdx_version','jax_version','half_y_shape',
                          'source_eh_sha256','source_delay_sha256','epsilon_sha256','dt_seconds','worker_sha256','grid_implementation_sha256',
                          'observation_implementation_sha256','evolution_implementation_sha256','restart_implementation_sha256','protocol_sha256')}
-        for key in ('duration_implementation_sha256','curved_geometry_sha256','fiber_implementation_sha256'):
+        for key in ('duration_implementation_sha256','curved_geometry_sha256','fiber_implementation_sha256','terminal_control','terminal_implementation_sha256','base_grating_protocol_sha256'):
             if key in metadata:
                 self.binding[key]=metadata[key]
         self.binding.update(device=str(device),device_kind=device.device_kind,windows=windows)

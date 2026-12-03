@@ -1,0 +1,24 @@
+{
+  "schema": "isophotonix-fiber-terminal-response-v1",
+  "registered_utc": "2026-12-03T17:56:00Z",
+  "activation": "Run both optical controls after completing both original finite commercial pairs and confirming the independent 20 nm delayed-return test. Obtain each geometry's own CUDA memory bound before propagation. Record failed/inconclusive qualification.",
+  "source": "docs/verification/finite-fiber-rectilinear-device-protocol.json",
+  "device": "Tidy3D twenty-tooth full finite taper, 40 nm local vertices; all source, material, receiver, and optical dimensions retained unchanged.",
+  "controls": {
+    "duration": "Original downstream strip boundary, extend horizon from 2000 to 3600 fs.",
+    "lead-6um": "Add exactly 6.000 um of straight strip beyond the existing strip receive plane. Translate only the x-min PML and extend the outgoing straight lead on the existing physical grid. Apply the same changed domain to its paired incident reference."
+  },
+  "prechecks": [
+    "Old chip interior x/y/z nodes, source E/H and delay, receiver apertures and time step are shared by both duration controls. Preserve the original minimum/maximum PML thicknesses.",
+    "Verify signed device S21 power, phase and sign-resolved S11 in the first common 360–1440 fs against the original 40 nm ground truth. At each earlier common time, require all-bin max guide-power change <0.1 pp and return-amplitude difference <0.0015 between the two new runs."
+  ],
+  "acquisition": "Fresh reference/device on each domain. 60 fs cumulative windows from 360 to 3600 fs, last two intervals must satisfy the original weak-amplitude and energy gates. References may terminate after convergence. Devices must reach 3000 fs before adaptive termination. Never prolong a superseded raw monitor by rescaling.",
+  "prediction": {
+    "centroid_speed_um_per_fs": 0.07443154795804181,
+    "lead_extension_um": 6,
+    "doubled_flight_fs": 161.22,
+    "coarse_original_echo_fs": 1860.016,
+    "estimate": "For a termination-dominated return, late S11 spectral-increment RMS should shift positively by 80–240 fs for the extended lead. At each wavelength use signed reference-subtracted amplitudes, while the lag estimate uses their squared-magnitude average. Evaluate matched 60 fs intervals from 1560 through 2460 fs. Subtract each trace's median quiet 1260–1500 fs baseline. Estimate cross-correlation at integer lags −3 to +5 intervals, weighted by reference-window RMS and normalized on a fixed common set; report raw coefficients, boundary maxima and alternative lags. If fewer than three clearly above-baseline bins or an ambiguous lag, withhold attribution."
+  },
+  "limitation": "A shifted late pulse establishes a round trip into the extended termination-side region. It cannot alone distinguish a discontinuity inside the PML from reflection at the PML entrance or mode adaptation. A failed prediction leaves all candidate mechanisms open."
+}

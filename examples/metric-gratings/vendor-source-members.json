@@ -166,7 +166,7 @@
     "scripts/finite_metric_admission.py": {
       "bytes": 8818,
       "sha256": "291c28d74a8ebb3bf6db213a9cf087440b9466b271b8a9215c88c2a79c511e37",
-      "origin": "project"
+      "origin": "edit"
     },
     "scripts/finite_metric_evolution.py": {
       "bytes": 3384,
@@ -226,7 +226,7 @@
     "scripts/measure_finite_metric.py": {
       "bytes": 19997,
       "sha256": "1179014647b7648d2845691f23428d0cb35d744ca42d335fb8dcc06fee421f6a",
-      "origin": "project"
+      "origin": "edit"
     },
     "scripts/measure_loaded_ring_losses.py": {
       "bytes": 9232,
@@ -241,7 +241,7 @@
     "scripts/metric_duration.py": {
       "bytes": 4584,
       "sha256": "b8723a1c01c3f60d9549a23b0f83f7844f64984350b7b9a23c6ff44b087407d7",
-      "origin": "project"
+      "origin": "edit"
     },
     "scripts/metric_focusing_grating.py": {
       "bytes": 6010,
@@ -261,7 +261,7 @@
     "scripts/metric_native_checkpoint.py": {
       "bytes": 7272,
       "sha256": "29ab10571304194d6387fcac89f7ed712921c7732ffd9c0f65c69404e7b93ee5",
-      "origin": "project"
+      "origin": "edit"
     },
     "scripts/metric_observation_plane.py": {
       "bytes": 1989,
@@ -296,12 +296,12 @@
     "scripts/profile_finite_metric.py": {
       "bytes": 3022,
       "sha256": "47a46c8a445530a497c46d523c9fa1f82b55e4fc57769d10b0999b4622ede709",
-      "origin": "project"
+      "origin": "edit"
     },
     "scripts/qualify_finite_metric.py": {
       "bytes": 8997,
       "sha256": "2068bd7cef86c057bab7e49f4ec8d2f821e35292a03c9f4b4b40f281985de4bb",
-      "origin": "project"
+      "origin": "edit"
     },
     "scripts/reciprocal_ring_wall.py": {
       "bytes": 6920,
@@ -407,6 +407,231 @@
           24,
           25,
           "        flow_norm = np.linalg.norm(flow[i])\n        flow_residual = float(np.linalg.norm(flow[i] - comparison_flow[i]) / flow_norm) if flow_norm else None\n        rows.append(dict(position_um=point.tolist(), spectral_poynting_real=flow[i].real.tolist(),\n                         spectral_poynting_imag=flow[i].imag.tolist(), spectral_poynting_relative_residual=flow_residual, preview_min=preview[:, 0, i].T.tolist(),\n"
+        ]
+      ]
+    },
+    "scripts/measure_finite_metric.py": {
+      "base_sha256": "0d9c5f599bcf1df9ea18735a7ce8e1fcf2fb5ceb1149d76d41879f2ad4f332cb",
+      "replacements": [
+        [
+          47,
+          52,
+          "    focusing=layout in ('lumerical','ansys-compact')\n    if focusing:\n        from scripts import metric_focusing_setup as fiber\n        from scripts.metric_focusing_grating import materials\n        m=fiber.parameters(layout)\n        axes,upper_i=fiber.axes(layout,nm)\n        x,y,z=axes\n    else:\n        m=settings(layout,12)\n        x,y,old_z=mesh(nm,layout)\n        z,upper_i=center_observation(old_z)\n        axes=(x,y,z)\n"
+        ],
+        [
+          63,
+          64,
+          "    if layout in ('compact','ansys-compact'):\n"
+        ],
+        [
+          66,
+          67,
+          "    time_limit=m['max_time_fs']*1e-15 if layout in ('tidy3d','lumerical') else (720.e-15 if stage=='settling' else 160.e-15)\n"
+        ],
+        [
+          90,
+          95,
+          "    if focusing:\n        sx0,sx1=clipx(m['beam_x'],m['source_half_span'])\n        sx2,sx3=clipx(m['beam_x'],m['upper_half_span'])\n        sy0,sy1=indices(y,-1.25,1.25)\n        sz0,sz1=indices(z,-1.075,1.175)\n        outx=coords(0,m['output_x'])\n        from scripts.lumerical_grating3d import lp01\n        phase_index=lp01(m['fiber_radius'],m['fiber_core_n'],m['fiber_clad_n'],1.55)[2]\n    else:\n        sx0,sx1=clipx(m['beam_x'],2*m['waist'])\n        sx2,sx3=clipx(m['beam_x'],2.2*m['waist'])\n        sy0,sy1=indices(y,-1,1)\n        sz0,sz1=indices(z,.13-.78,.13+.78)\n        outx=coords(0,-m['taper']-m['buffer']/2)\n"
+        ],
+        [
+          99,
+          99,
+          "        def apply(self,key,inv_permittivities,inv_permeabilities,*args,**kwargs):\n            # The single LP01 modal phase index sets one delay across the core and tail.\n            if focusing:\n                inv_permittivities=inv_permittivities.at[:,*self.grid_slice].set(1/phase_index**2)\n            return super().apply(key,inv_permittivities,inv_permeabilities,*args,**kwargs)\n"
+        ],
+        [
+          122,
+          123,
+          "    if layout in ('tidy3d','lumerical') or stage=='settling':\n"
+        ],
+        [
+          135,
+          136,
+          "    if role=='device' or focusing:\n"
+        ],
+        [
+          138,
+          139,
+          "            planes=(materials(m,native_axes,component,role=='reference') if focusing else permittivity_planes(native_axes,component,layout))\n            for k,v in enumerate(planes):\n"
+        ],
+        [
+          150,
+          151,
+          "    if focusing:\n        e,h,_=fiber.initial_fields(m,xx,yy)\n    else:\n        e,h=sampled_gaussian_fields(xx,yy,m['beam_x'],m['waist'],m['angle_deg'])\n"
+        ],
+        [
+          164,
+          164,
+          "    if focusing:\n        metadata.update(curved_geometry_sha256=sha(ROOT/'scripts/metric_focusing_grating.py'),\n                        fiber_implementation_sha256=sha(ROOT/'scripts/metric_focusing_setup.py'),\n                        fiber_phase_index=phase_index,nominal_tooth_count=m['teeth'],\n                        source_center_x_um=m['beam_x'],source_center_y_um=0.)\n        metadata['protocol_sha256']=sha(ROOT/'docs/verification/finite-fiber-ansys-metric-protocol.json')\n"
+        ],
+        [
+          166,
+          167,
+          "    if layout in ('tidy3d','lumerical') or stage=='settling':\n"
+        ],
+        [
+          178,
+          178,
+          "    if device=='gpu' and stage!='plan' and domain!='mirror-y':\n        raise ValueError('GPU memory admission covers the measured electric-mirror domain only. Full-domain comparison is available on compact CPU controls.')\n    if stage=='run' and layout not in ('tidy3d','lumerical'):\n        raise ValueError('Choose smoke or settling for an eight-tooth compact control.')\n"
+        ],
+        [
+          180,
+          181,
+          "    if stage in ('smoke','settling') and layout not in ('compact','ansys-compact'):\n"
+        ],
+        [
+          182,
+          183,
+          "    if layout in ('tidy3d','lumerical') and stage=='run' and device!='gpu':\n"
+        ],
+        [
+          184,
+          185,
+          "    if device=='gpu' and stage!='plan' and not (layout in ('compact','ansys-compact') and nm==40 and stage=='probe' and domain=='mirror-y'):\n"
+        ],
+        [
+          234,
+          235,
+          "            if layout in ('tidy3d','lumerical') or stage=='settling':\n"
+        ],
+        [
+          252,
+          253,
+          "            if layout in ('tidy3d','lumerical') or stage=='settling':\n"
+        ],
+        [
+          284,
+          285,
+          "    p.add_argument('--geometry',required=True,choices=('compact','tidy3d','ansys-compact','lumerical'));p.add_argument('--mesh-nm',required=True,type=int,choices=[40,20,10])\n"
+        ]
+      ]
+    },
+    "scripts/finite_metric_admission.py": {
+      "base_sha256": "62330159b389d92cac4a6acaefecc67e4c694fe1973165b1da1c4aad60541ca1",
+      "replacements": [
+        [
+          15,
+          15,
+          "\ndef protocol(geometry):\n    if geometry in ('ansys-compact','lumerical'):\n        return ROOT/'docs/verification/finite-fiber-ansys-metric-protocol.json'\n    if geometry in ('compact','tidy3d'):\n        return PROTOCOL\n    raise ValueError('Unknown physical metric-grating benchmark.')\n"
+        ],
+        [
+          54,
+          55,
+          "        if v['protocol_sha256']!=sha(protocol(v['geometry'])) or v['protocol_sha256']!=candidate['protocol_sha256'] or v['fdtdx_version']!='0.6.3' or v['domain']!='mirror-y' or v['requested_target']!='gpu':\n"
+        ],
+        [
+          58,
+          59,
+          "    if any(v.get(key)!=candidate.get(key) for v in (actual,base) for key in ('curved_geometry_sha256','fiber_implementation_sha256')):\n        raise ValueError('The physical curved silicon or fiber operator differs.')\n    if candidate['geometry'] in ('tidy3d','lumerical') and candidate['local_tooth_nm']<40 and base['geometry']!=candidate['geometry']:\n"
+        ],
+        [
+          93,
+          94,
+          "    return dict(schema='isophotonix-native-rectilinear-admission-v1',protocol_sha256=sha(protocol(values['geometry'])),\n"
+        ],
+        [
+          110,
+          111,
+          "    if a['profile']!=fixed['profile'] or a['protocol_sha256']!=sha(protocol(geometry)):\n"
+        ],
+        [
+          117,
+          117,
+          "    if geometry in ('ansys-compact','lumerical') and (native.get('curved_geometry_sha256')!=sha(Path(__file__).with_name('metric_focusing_grating.py')) or\n            native.get('fiber_implementation_sha256')!=sha(Path(__file__).with_name('metric_focusing_setup.py'))):\n        raise ValueError('The curved fiber or chip grid differs from its measured memory baseline.')\n"
+        ]
+      ]
+    },
+    "scripts/metric_duration.py": {
+      "base_sha256": "6264632b9b221d9c2e887718cd475782e3d5c3b1a20acceb9a94de47c2ddc67a",
+      "replacements": [
+        [
+          32,
+          33,
+          "            self.basis,_=sdk_basis(coords,m[\"geometry\"])\n"
+        ]
+      ]
+    },
+    "scripts/metric_native_checkpoint.py": {
+      "base_sha256": "8ac05a7dc24db5a5ffbece3deda8805391527685c446d3033338adb865a63a6d",
+      "replacements": [
+        [
+          61,
+          63,
+          "        for key in ('duration_implementation_sha256','curved_geometry_sha256','fiber_implementation_sha256'):\n            if key in metadata:\n                self.binding[key]=metadata[key]\n"
+        ]
+      ]
+    },
+    "scripts/profile_finite_metric.py": {
+      "base_sha256": "07523ccc62789c5318a4ca33fd9cc41f53a9497961dff06d00b65707c43a908e",
+      "replacements": [
+        [
+          7,
+          8,
+          "from scripts.finite_metric_admission import qualify, sha, protocol\n"
+        ],
+        [
+          19,
+          20,
+          "            if (m['protocol_sha256']!=sha(protocol(geom)) or sha(report)!=t['native_report_sha256']\n"
+        ],
+        [
+          32,
+          33,
+          "        previous=None if geom_a in ('compact','ansys-compact') and nm_a==40 else data/f'{geom_a}-{nm_a}nm-{role}-admission.json'\n"
+        ]
+      ]
+    },
+    "scripts/qualify_finite_metric.py": {
+      "base_sha256": "bc5c4a4ff77b64a2b2fb441dee709054cb017c961d84d36c377b74d2598f9d16",
+      "replacements": [
+        [
+          18,
+          20,
+          "    low,high=(inset,inset) if np.isscalar(inset) else inset\n    weights=np.maximum(0.,np.minimum(border[1:],edges[-1]-high)-np.maximum(border[:-1],edges[0]+low))\n    if not np.isclose(weights.sum(),edges[-1]-edges[0]-low-high,atol=1e-11) or np.count_nonzero(weights)<3:\n"
+        ],
+        [
+          30,
+          30,
+          "        scope=(row['geometry'],row['domain'],row['local_tooth_nm'],row['role'],row['measured_stage'])\n        if scope!=(geometry,domain,mesh,role,stage):\n            raise ValueError('Native field receipt differs from its selected geometry, role, mesh or stage.')\n"
+        ],
+        [
+          40,
+          40,
+          "    for k in ('worker_sha256','upper_z_colocated_um','observation_implementation_sha256','curved_geometry_sha256','fiber_implementation_sha256',\n              'evolution_implementation_sha256','restart_implementation_sha256','duration_implementation_sha256'):\n        if ref.get(k)!=dev.get(k):\n            raise ValueError('Incident and device use different physical sources or acquisition programs at '+k)\n"
+        ],
+        [
+          48,
+          49,
+          "def sdk_basis(data,geometry=\"tidy3d\"):\n"
+        ],
+        [
+          52,
+          53,
+          "    if geometry in (\"ansys-compact\",\"lumerical\"):\n        from scripts.metric_focusing_setup import strip_mode\n        modes,neff=strip_mode()\n        center_z=.11\n    else:\n        modes,neff=receiver()\n        center_z=.13\n"
+        ],
+        [
+          63,
+          64,
+          "        center=basis[0,f,1,np.argmin(abs(y[:-1])),np.argmin(abs((z[1:]+z[:-1])/2-center_z))]\n"
+        ],
+        [
+          72,
+          74,
+          "    cut=lambda axis:inset.get(axis,0.) if isinstance(inset,dict) else inset\n    u=np.sqrt(widths(inc['upper_x_edges_um'],True,cut('upper_x'))[:,None]*widths(inc['upper_y_edges_um'],True,cut('upper_y'))[None,:])\n    p=np.sqrt(widths(obj['port_y_edges_um'],True,cut('port_y'))[:,None]*widths(obj['port_z_edges_um'],False,cut('port_z'))[None,:])\n"
+        ],
+        [
+          96,
+          97,
+          "    basis,neff=sdk_basis(data,geometry)\n"
+        ],
+        [
+          115,
+          116,
+          "    return dict(scope=('Curved eight-tooth compact tilted-fiber control, with a separate local SDK projection onto the 500 nm strip. The nominal filed Ansys device has 38 curved periods.' if geometry=='ansys-compact' else 'Straight eight-tooth compact three-dimensional mirror control. Local SDK projection onto the physical 500 nm output strip. The Tidy3D device has twenty teeth.'),\n"
+        ],
+        [
+          123,
+          125,
+          "    p.add_argument('--save-basis',type=Path);p.add_argument('--mesh-nm',type=int,default=40)\n    p.add_argument('--geometry',choices=('compact','ansys-compact'),default='compact');a=p.parse_args()\n    r=summarize(a.data,a.geometry,a.mesh_nm,'cpu','smoke',a.save_basis)\n"
         ]
       ]
     }

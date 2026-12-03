@@ -22,6 +22,9 @@ class Duration:
                       'source_eh_sha256','source_delay_sha256','worker_sha256','grid_implementation_sha256','observation_implementation_sha256'):
                 if ref[k]!=m[k]:
                     raise ValueError('Registered incident fields differ from the device at '+k)
+            for key in ('protocol_sha256','terminal_control','terminal_implementation_sha256','base_grating_protocol_sha256'):
+                if ref.get(key)!=m.get(key):
+                    raise ValueError('Matched source uses a different terminal or duration study.')
             if sha(archive)!=ref['raw_sha256'] or not ref.get('duration',{}).get('qualified'):
                 raise ValueError('The native reference must pass its measured duration and provenance gates.')
             with np.load(archive,allow_pickle=False) as raw:

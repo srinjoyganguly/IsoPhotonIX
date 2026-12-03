@@ -43,7 +43,8 @@ def native_pair(directory,geometry,mesh,device,stage,domain):
         if ref[k]!=dev[k]:
             raise ValueError('Incident and device disagree on '+k)
     for k in ('worker_sha256','upper_z_colocated_um','observation_implementation_sha256','curved_geometry_sha256','fiber_implementation_sha256',
-              'evolution_implementation_sha256','restart_implementation_sha256','duration_implementation_sha256'):
+              'evolution_implementation_sha256','restart_implementation_sha256','duration_implementation_sha256',
+              'terminal_control','terminal_implementation_sha256','base_grating_protocol_sha256'):
         if ref.get(k)!=dev.get(k):
             raise ValueError('Incident and device use different physical sources or acquisition programs at '+k)
     common=min(len(ref['native_index_windows']),len(dev['native_index_windows']))

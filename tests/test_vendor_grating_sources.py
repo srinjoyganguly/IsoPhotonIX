@@ -14,7 +14,7 @@ from backend.vendor_grating_sources import CASES,EXPORT,ROOT,SOURCE,TREE,project
 class FullGratingSources(unittest.TestCase):
     def test_plain_package_and_corrupt_project_member(self):
         project=project_files(ROOT)
-        self.assertEqual(len(project),28)
+        self.assertEqual(len(project),22)
         indexes=json.loads((ROOT/BASE/'compact-40-members.json').read_bytes())
         with TemporaryDirectory() as stage:
             root=Path(stage)
@@ -37,7 +37,7 @@ class FullGratingSources(unittest.TestCase):
                     cfg=json.loads(zf.read('design.json'))
                     self.assertEqual(f"{cfg['geometry']}-{cfg['local_tooth_nm']}",case)
                     self.assertEqual(cfg['target'],'gpu')
-            worker=root/'scripts/measure_finite_metric.py'
-            worker.write_bytes(worker.read_bytes().replace(b'center_observation',b'center_observatioX',1))
+            worker=root/'scripts/metric_focusing_setup.py'
+            worker.write_bytes(worker.read_bytes().replace(b'parameters',b'parameterX',1))
             with self.assertRaisesRegex(ValueError,'measured source differs'):
                 vendor_export('tidy3d-40',root)

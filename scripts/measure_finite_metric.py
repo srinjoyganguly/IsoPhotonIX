@@ -37,7 +37,7 @@ def indices(arr,low,high):
     return lo,hi
 
 
-def make(layout,nm,role,backend,stage,domain='mirror-y'):
+def make(layout,nm,role,backend,stage,domain='mirror-y',terminal=None):
     import fdtdx
     import jax
     import jax.numpy as jnp
@@ -45,6 +45,8 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     from fdtdx.objects.object import RealCoordinateConstraint
     if version('fdtdx')!='0.6.3':
         raise ValueError('Metric-aware FDTDX version 0.6.3 is required.')
+    if terminal is not None and layout not in ('compact','tidy3d'):
+        raise ValueError('Terminal controls apply only to the registered straight grating family.')
     focusing=layout in ('lumerical','ansys-compact')
     if focusing:
         from scripts import metric_focusing_setup as fiber
@@ -55,6 +57,9 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     else:
         m=settings(layout,12)
         x,y,old_z=mesh(nm,layout)
+        if terminal is not None and layout=='tidy3d':
+            from scripts.metric_terminal_control import physical_grid
+            x=physical_grid(x,m['pml'],terminal)
         z,upper_i=center_observation(old_z)
         axes=(x,y,z)
     shape=tuple(len(a)-1 for a in axes)
@@ -72,6 +77,8 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
         bandwidth=.18*C*1e6/1.55
     t_off=12/(2*np.pi*bandwidth)
     time_limit=m['max_time_fs']*1e-15 if layout in ('tidy3d','lumerical') else (720.e-15 if stage=='settling' else 160.e-15)
+    if terminal is not None and layout=='tidy3d':
+        time_limit=3600.e-15
     cfg=fdtdx.SimulationConfig(time=time_limit,grid=grid,backend=backend,courant_factor=.96,dtype=jnp.float32,
                                symmetry=(0,0,0))
     if cfg.backend!=backend:
@@ -187,6 +194,10 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
                   epsilon_sha256=eps_sha,protocol_sha256=sha(PROTOCOL),worker_sha256=sha(Path(__file__).resolve()),
                   grid_implementation_sha256=sha(ROOT/'scripts/finite_grating_metric_grid.py'),
                   observation_implementation_sha256=sha(ROOT/'scripts/metric_observation_plane.py'))
+    if terminal is not None:
+        from scripts import metric_terminal_control as study
+        metadata.update(terminal_control=terminal, terminal_implementation_sha256=sha(Path(study.__file__)),
+                        base_grating_protocol_sha256=sha(PROTOCOL),protocol_sha256=sha(study.PROTOCOL))
     if focusing:
         metadata.update(curved_geometry_sha256=sha(ROOT/'scripts/metric_focusing_grating.py'),
                         fiber_implementation_sha256=sha(ROOT/'scripts/metric_focusing_setup.py'),
@@ -201,7 +212,7 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     return target,cfg,key,native,arr,metadata,positions
 
 
-def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_new_windows=None):
+def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_new_windows=None,terminal=None):
     import fdtdx
     import jax
     import jax.numpy as jnp
@@ -219,12 +230,12 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
         raise ValueError('Full finite-device acquisitions require the explicitly selected NVIDIA target.')
     if device=='gpu' and stage!='plan' and not (layout in ('compact','ansys-compact') and nm==40 and stage=='probe' and domain=='mirror-y'):
         from scripts.finite_metric_admission import accept
-        accept(admission,nm,role,layout)
+        accept(admission,nm,role,layout,terminal)
     target=jax.devices(device)[0]
     host=jax.devices('cpu')[0]
     setup=host if stage=='plan' else target
     with jax.default_device(setup):
-        _,cfg,key,native,arrays,m,coords=make(layout,nm,role,setup.platform,stage,domain)
+        _,cfg,key,native,arrays,m,coords=make(layout,nm,role,setup.platform,stage,domain,terminal)
         state=(jnp.array(0,dtype=jnp.int32),arrays)
     shape=m['half_y_shape']
     def evolve(st,last):
@@ -254,6 +265,9 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
             compiled=jax.jit(evolve,donate_argnums=(0,)).lower(state,jnp.array(1,dtype=jnp.int32)).compile()
         ends=([1] if stage=='probe' else [min(math.ceil(t*1e-15/cfg.time_step_duration),cfg.time_steps_total) for t in
               ((60.,100.,150.) if stage=='smoke' else tuple(range(60,721,60)) if stage=='settling' else tuple(range(360,2041,120)))])
+        if terminal is not None and layout=='tidy3d' and stage=='run':
+            from scripts.metric_terminal_control import windows
+            ends=[min(math.ceil(t*1e-15/cfg.time_step_duration),cfg.time_steps_total) for t in windows()]
         ends=list(dict.fromkeys(ends))
         def observe(st):
             samples={}
@@ -289,6 +303,9 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
                 from scripts.metric_duration import Duration
                 m['duration_implementation_sha256']=sha(ROOT/'scripts/metric_duration.py')
                 duration=Duration(role,m,coords,output,stem)
+                if terminal is not None and layout=='tidy3d' and role=='device':
+                    from scripts.metric_terminal_control import MinimumDuration
+                    duration=MinimumDuration(duration,m['dt_seconds'])
             arrays,perf,checkpoint=advance(compiled,state,target,m,coords,ends,output/(stem+'-resume'),observe,timer.compile_s,max_new_windows,duration)
             if arrays is None:
                 return 'paused'
@@ -322,6 +339,7 @@ if __name__=='__main__':
     p.add_argument('--stage',choices=('plan','probe','smoke','settling','run'),required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--admission',type=Path);p.add_argument('--domain',choices=('full','mirror-y'),default='mirror-y')
     p.add_argument('--max-new-windows',type=int,help='Checkpoint this many new physical intervals, then release the target.')
+    p.add_argument('--terminal-control',choices=('duration','lead-6um'))
     a=p.parse_args()
     if a.max_new_windows is not None and (a.max_new_windows<1 or a.stage not in ('run','smoke','settling')):
         p.error('Choose a positive window count for a native run or smoke acquisition.')
@@ -334,7 +352,7 @@ if __name__=='__main__':
             stem=f'{a.geometry}-{a.domain}-{a.mesh_nm}nm-{a.role}-{a.stage}-{a.device}'
             start=continue_from(a.output,stem)
             with ResourceMonitor() as monitor:
-                result=run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain,a.max_new_windows)
+                result=run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain,a.max_new_windows,a.terminal_control)
             record(a.output,stem,start,result=='paused',monitor.result())
     else:
-        run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain,a.max_new_windows)
+        run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain,a.max_new_windows,a.terminal_control)
