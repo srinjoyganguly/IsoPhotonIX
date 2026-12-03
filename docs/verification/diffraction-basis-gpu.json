@@ -1,0 +1,141 @@
+{
+  "schema": "isophotonix-basis-qualification-v1",
+  "protocol_sha256": "297ff9cffc35b79a7e0aff5752fdd11c030b6646eba7b92493c135f972ec8ea1",
+  "device": "gpu",
+  "controls": {
+    "multiorder": {
+      "request_id": "a0e2f020-c588-4c96-aa78-ef710054e08f",
+      "plan_sha256": "286b4271b4fb63c99dfddc0690a8b78a991e94274e85ea887fd057e7f200793e",
+      "status": "passed",
+      "recommended_half_orders": 63,
+      "pairs": [
+        {
+          "levels": [
+            7,
+            15
+          ],
+          "power": 0.006734365608254113,
+          "phase_rad": 0.06723294619136677,
+          "status": "failed",
+          "weak_phase": 7,
+          "floor_crossings": 1
+        },
+        {
+          "levels": [
+            15,
+            31
+          ],
+          "power": 0.0005298501887234797,
+          "phase_rad": 0.006395210322454936,
+          "status": "passed",
+          "weak_phase": 7,
+          "floor_crossings": 0
+        },
+        {
+          "levels": [
+            31,
+            63
+          ],
+          "power": 5.912333901703093e-05,
+          "phase_rad": 0.0007380598760455825,
+          "status": "passed",
+          "weak_phase": 7,
+          "floor_crossings": 0
+        }
+      ],
+      "acquisitions": [
+        {
+          "job_id": "148a22e2bac54065813971c6acc53e1d",
+          "half_orders": 7,
+          "basis_size": 15,
+          "array_sha256": "1d7ef71494e40dfaf7f174b0057b1127891da44aa8ab3f48b64994788c9d13e2",
+          "implementation_sha256": "d670d7ea85a167a1a0eb978e1edd19bfc92feb8f7593a20b78c21ea27c5dc5c0",
+          "actual_device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "timings": {
+            "synchronized_solver_wall_s": 3.56505416499931,
+            "cuda_event_elapsed_seconds": 3.505848388671875,
+            "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+          },
+          "status": "completed"
+        },
+        {
+          "job_id": "9bafa8c36dfe40ba89fe79638a45fbc2",
+          "half_orders": 15,
+          "basis_size": 31,
+          "array_sha256": "eb26b14840c6baddef89e16aad7efd25843fc35b8924e545ed8cf2967ae3cb10",
+          "implementation_sha256": "d670d7ea85a167a1a0eb978e1edd19bfc92feb8f7593a20b78c21ea27c5dc5c0",
+          "actual_device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "timings": {
+            "synchronized_solver_wall_s": 3.5397000049997587,
+            "cuda_event_elapsed_seconds": 3.4810869140625,
+            "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+          },
+          "status": "completed"
+        },
+        {
+          "job_id": "a507e14f3cc547b282f7734b5c2161a3",
+          "half_orders": 31,
+          "basis_size": 63,
+          "array_sha256": "68c2e0f1f62644539464931cacb5490b572ffeb67977ee62b1a65bd6c4f3bfb2",
+          "implementation_sha256": "d670d7ea85a167a1a0eb978e1edd19bfc92feb8f7593a20b78c21ea27c5dc5c0",
+          "actual_device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "timings": {
+            "synchronized_solver_wall_s": 3.8796405130015046,
+            "cuda_event_elapsed_seconds": 3.8158642578125,
+            "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+          },
+          "status": "completed"
+        },
+        {
+          "job_id": "8fa70ccf9e0d47ddbe7e40cc4241ceee",
+          "half_orders": 63,
+          "basis_size": 127,
+          "array_sha256": "46d0c4fbfb6d9260bdfb68bed58c3640acfe37725dbfc7b30e5425567ae01ec3",
+          "implementation_sha256": "d670d7ea85a167a1a0eb978e1edd19bfc92feb8f7593a20b78c21ea27c5dc5c0",
+          "actual_device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "timings": {
+            "synchronized_solver_wall_s": 2.803480316000787,
+            "cuda_event_elapsed_seconds": 2.76166650390625,
+            "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+          },
+          "status": "completed"
+        }
+      ],
+      "public_transmitted_orders": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "public_powers": [
+        0.005747777617985552,
+        0.013412588808840512,
+        0.11905896569893014,
+        0.25452632009083254,
+        0.2883544501251912,
+        0.12836234681651093,
+        0.07431358489103855,
+        0.035536880679363225,
+        0.02469573837671145
+      ],
+      "fine_transmitted_powers": [
+        0.005825586617066303,
+        0.01300537009891211,
+        0.11956465493542068,
+        0.25405928823205126,
+        0.28876362459321137,
+        0.1288878085512025,
+        0.0740164932723269,
+        0.03486814239115796,
+        0.025583921253663204
+      ],
+      "max_abs_public_power_difference": 0.0008881828769517555,
+      "strict_reanalysis_status": "failed"
+    }
+  }
+}

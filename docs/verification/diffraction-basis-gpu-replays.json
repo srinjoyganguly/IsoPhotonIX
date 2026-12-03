@@ -1,0 +1,186 @@
+{
+  "plan_sha256": "286b4271b4fb63c99dfddc0690a8b78a991e94274e85ea887fd057e7f200793e",
+  "source_bundle_sha256": "90b8e1200b47edc22942f12f0536296d632b0b080e00d10899042152ebd59dc1",
+  "total_logical_files": 360,
+  "unique_objects": 112,
+  "unique_uncompressed_bytes": 2401506,
+  "replays": {
+    "python": {
+      "cases": [
+        {
+          "index": 0,
+          "coordinates": [
+            7.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 1.4217791915866692e-15,
+          "nonidentical_arrays": {
+            "arrays.npz/magnetic": 1.4217791915866692e-15
+          },
+          "native_solver_seconds": 3.702760592001141,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 1,
+          "coordinates": [
+            15.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 1.3648068773467966e-14,
+          "nonidentical_arrays": {
+            "arrays.npz/r": 1.6191875843441811e-15,
+            "arrays.npz/power_r": 1.8041124150158794e-16,
+            "arrays.npz/t": 1.7776119106058848e-15,
+            "arrays.npz/power_t": 1.942890293094024e-15,
+            "arrays.npz/magnetic": 1.3648068773467966e-14
+          },
+          "native_solver_seconds": 3.4934616190003,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 2,
+          "coordinates": [
+            31.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 1.0369459276459405e-13,
+          "nonidentical_arrays": {
+            "arrays.npz/r": 5.294007719744271e-15,
+            "arrays.npz/power_r": 3.86843335142828e-16,
+            "arrays.npz/t": 2.09272266551218e-14,
+            "arrays.npz/power_t": 1.27675647831893e-14,
+            "arrays.npz/magnetic": 1.0369459276459405e-13
+          },
+          "native_solver_seconds": 3.7520624339995265,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 3,
+          "coordinates": [
+            63.0
+          ],
+          "arrays": 7,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 2.6225681159994565,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        }
+      ],
+      "basis_reproduction": {
+        "same_qualification": true,
+        "recommended_half_orders": 63,
+        "maximum_difference_in_reported_extrema": 1.2793585635328952e-14,
+        "adjacent_pairs": 3
+      }
+    },
+    "notebook": {
+      "cases": [
+        {
+          "index": 0,
+          "coordinates": [
+            7.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 1.4895204919483639e-15,
+          "nonidentical_arrays": {
+            "arrays.npz/magnetic": 1.4895204919483639e-15
+          },
+          "native_solver_seconds": 3.5306822629972885,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 1,
+          "coordinates": [
+            15.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 1.3098867446213857e-14,
+          "nonidentical_arrays": {
+            "arrays.npz/r": 1.6191875843441811e-15,
+            "arrays.npz/power_r": 1.8041124150158794e-16,
+            "arrays.npz/t": 1.7776119106058848e-15,
+            "arrays.npz/power_t": 1.942890293094024e-15,
+            "arrays.npz/magnetic": 1.3098867446213857e-14
+          },
+          "native_solver_seconds": 3.468055795998225,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 2,
+          "coordinates": [
+            31.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 1.0395346095121042e-13,
+          "nonidentical_arrays": {
+            "arrays.npz/r": 5.405732369734289e-15,
+            "arrays.npz/power_r": 4.40619762898109e-16,
+            "arrays.npz/t": 2.0406467370345845e-14,
+            "arrays.npz/power_t": 1.2045919817182948e-14,
+            "arrays.npz/magnetic": 1.0395346095121042e-13
+          },
+          "native_solver_seconds": 3.7899540990001697,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 3,
+          "coordinates": [
+            63.0
+          ],
+          "arrays": 7,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 2.620711340001435,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        }
+      ],
+      "basis_reproduction": {
+        "same_qualification": true,
+        "recommended_half_orders": 63,
+        "maximum_difference_in_reported_extrema": 1.3271501952960563e-14,
+        "adjacent_pairs": 3
+      },
+      "rendered_plots": 2
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "isophotonix-basis-target-equivalence-v1",
+  "protocol_sha256": "297ff9cffc35b79a7e0aff5752fdd11c030b6646eba7b92493c135f972ec8ea1",
+  "levels": [
+    {
+      "half_orders": 7,
+      "masks_match": true,
+      "max_abs_order_power_difference": 1.1657341758564144e-15,
+      "max_phase_difference_rad": 1.1277622894002329e-14,
+      "max_abs_complex_difference_all_orders": 5.3793170826263015e-15,
+      "eligible_phases": 10,
+      "cuda_seconds": 3.505848388671875,
+      "gpu": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "within_registered_limits": true
+    },
+    {
+      "half_orders": 15,
+      "masks_match": true,
+      "max_abs_order_power_difference": 6.328271240363392e-15,
+      "max_phase_difference_rad": 3.4362181747302485e-14,
+      "max_abs_complex_difference_all_orders": 1.3645472033731847e-14,
+      "eligible_phases": 11,
+      "cuda_seconds": 3.4810869140625,
+      "gpu": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "within_registered_limits": true
+    },
+    {
+      "half_orders": 31,
+      "masks_match": true,
+      "max_abs_order_power_difference": 6.078471059822732e-15,
+      "max_phase_difference_rad": 1.7568654451733133e-14,
+      "max_abs_complex_difference_all_orders": 2.1260589748635225e-14,
+      "eligible_phases": 11,
+      "cuda_seconds": 3.8158642578125,
+      "gpu": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "within_registered_limits": true
+    },
+    {
+      "half_orders": 63,
+      "masks_match": true,
+      "max_abs_order_power_difference": 3.0253577421035516e-14,
+      "max_phase_difference_rad": 2.247468117561776e-13,
+      "max_abs_complex_difference_all_orders": 6.676113581218918e-14,
+      "eligible_phases": 11,
+      "cuda_seconds": 2.76166650390625,
+      "gpu": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "within_registered_limits": true
+    }
+  ],
+  "all_pass": true
+}
