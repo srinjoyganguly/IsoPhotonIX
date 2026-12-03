@@ -1,0 +1,8 @@
+{
+  "schema":"isophotonix-planar-eme-field-validation-v1",
+  "registered_after":"Primary bilateral spectra, 84 modal convergence cases and finite-wall analytic controls were visible. No independent planar two-dimensional FDTD field map has yet been acquired.",
+  "case":"Registered width step: W 1 to 0.5 µm, n=2.4/1, PEC y±2 µm, input and output planes x±1 µm, λ=1.55 µm. Both launch directions and transverse resolutions 24 and 48. Compute native Meep time-integrated Ez, Hx and Hy on the two-dimensional physical domain between the modal ports. Exactly the primary Gaussian source, reference planes, core geometry, and final time. Reuse only a digest-verified uniform reference on this exact hardware/input.",
+  "registration":"Divide the native FDTD vector field by the independent directional unit-power amplitude of the uniform reference at the corresponding physical input port. No fitted magnitude or phase. Bilinearly interpolate the mode-matched physical field to the actual native FDTD coordinates; use only coordinates inside the common rectangular domain. Evaluate the interval |x|≤0.25 µm separately.",
+  "gates":{"max_relative_L2_per_complex_component_over_domain_or_junction":0.08,"max_absolute_weighted_global_phase_error_rad":0.08,"max_relative_error_in_signed_axial_integrated_power":0.04,"max_first_to_final_window_field_L2":0.002},
+  "scope":"A dimensional comparison against a separate native time-domain field with the same finitely confined scalar physical problem. Report all components, directions and meshes even on failure. This additional test does not replace the predeclared primary scattering gates."
+}
