@@ -170,5 +170,175 @@
     "url": "https://www.flexcompute.com/tidy3d/examples/notebooks/RingResonator/",
     "http_status": 200
   },
-  "checked_utc": "2026-12-03T17:41:46+00:00"
+  "checked_utc": "2026-12-03T17:41:46+00:00",
+  "inspected_spectra": [
+    {
+      "workspace": "studio",
+      "width": 1440,
+      "port": "drop",
+      "quantity": "power",
+      "range": "central",
+      "filed_index": 502,
+      "original_valid_counts": [
+        1003,
+        993,
+        1003,
+        1003
+      ],
+      "real_plotted_runs": 4,
+      "masked_at_filed_wavelength": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "workspace": "studio",
+      "width": 1440,
+      "port": "reflection",
+      "quantity": "phase",
+      "range": "full",
+      "filed_index": 502,
+      "original_valid_counts": [
+        125,
+        24,
+        76,
+        105
+      ],
+      "real_plotted_runs": 4,
+      "masked_at_filed_wavelength": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "workspace": "reference",
+      "width": 1440,
+      "port": "drop",
+      "quantity": "power",
+      "range": "central",
+      "filed_index": 502,
+      "original_valid_counts": [
+        1003,
+        993,
+        1003,
+        1003
+      ],
+      "real_plotted_runs": 4,
+      "masked_at_filed_wavelength": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "workspace": "reference",
+      "width": 1440,
+      "port": "reflection",
+      "quantity": "phase",
+      "range": "full",
+      "filed_index": 502,
+      "original_valid_counts": [
+        125,
+        24,
+        76,
+        105
+      ],
+      "real_plotted_runs": 4,
+      "masked_at_filed_wavelength": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "workspace": "studio",
+      "width": 390,
+      "port": "drop",
+      "quantity": "power",
+      "range": "central",
+      "filed_index": 502,
+      "original_valid_counts": [
+        1003,
+        993,
+        1003,
+        1003
+      ],
+      "real_plotted_runs": 4,
+      "masked_at_filed_wavelength": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "workspace": "studio",
+      "width": 390,
+      "port": "reflection",
+      "quantity": "phase",
+      "range": "full",
+      "filed_index": 502,
+      "original_valid_counts": [
+        125,
+        24,
+        76,
+        105
+      ],
+      "real_plotted_runs": 4,
+      "masked_at_filed_wavelength": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "workspace": "reference",
+      "width": 390,
+      "port": "drop",
+      "quantity": "power",
+      "range": "central",
+      "filed_index": 502,
+      "original_valid_counts": [
+        1003,
+        993,
+        1003,
+        1003
+      ],
+      "real_plotted_runs": 4,
+      "masked_at_filed_wavelength": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "workspace": "reference",
+      "width": 390,
+      "port": "reflection",
+      "quantity": "phase",
+      "range": "full",
+      "filed_index": 502,
+      "original_valid_counts": [
+        125,
+        24,
+        76,
+        105
+      ],
+      "real_plotted_runs": 4,
+      "masked_at_filed_wavelength": [
+        true,
+        false,
+        false,
+        true
+      ]
+    }
+  ]
 }
