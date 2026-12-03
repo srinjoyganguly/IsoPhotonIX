@@ -1,0 +1,83 @@
+{
+  "raw": {
+    "name": "periodic-native-field-limit.npz",
+    "sha256": "96202b5f8b3bdab1d74c8a800a7b467203138333876e15480da580eb4ec0f244",
+    "bytes": 2351
+  },
+  "protocol_sha256": "1293a30507bb39b25ac01bb0ecf9185e36ba23a30ced3823f4bb0b3bcbc8d780",
+  "code_sha256": "90e22a1d7e72bd173c15b0a403bc662d5f25db0263a4900419723ffafb6dc811",
+  "solver": "FDTDX CPU",
+  "versions": {
+    "fdtdx": "0.6.2",
+    "jax": "0.10.2",
+    "jaxlib": "0.10.2",
+    "numpy": "2.4.6"
+  },
+  "grid": [
+    12,
+    48,
+    12
+  ],
+  "steps_per_case": 192,
+  "cells": 6912,
+  "dt_um_c": 0.028578838324886474,
+  "discrete_vacuum_wavelength_um": 1.6094922300851302,
+  "index": 2.0,
+  "compile_s": 1.2742424360003497,
+  "total_wall_s": 2.1190323190021445,
+  "native_cases": [
+    {
+      "case": "positive",
+      "native_step_s": 0.036319099002867006,
+      "max_relative_field_error": 1.3715963314095717e-07,
+      "max_relative_signed_flux_error": 7.822746106714258e-08,
+      "signed_flux_range": [
+        0.684928859078057,
+        1.2365420893086503
+      ]
+    },
+    {
+      "case": "negative",
+      "native_step_s": 0.03467532200011192,
+      "max_relative_field_error": 1.3905808113084597e-07,
+      "max_relative_signed_flux_error": 7.796435900184403e-08,
+      "signed_flux_range": [
+        -1.2365420984028108,
+        -0.6849288588978508
+      ]
+    },
+    {
+      "case": "mixture",
+      "native_step_s": 0.033975820002524415,
+      "max_relative_field_error": 1.2546827214092175e-07,
+      "max_relative_signed_flux_error": 1.0412475611427577e-07,
+      "signed_flux_range": [
+        0.5861943311223422,
+        1.0896356211834817
+      ]
+    }
+  ],
+  "independent_mixture_checks": [
+    {
+      "estimated_counter_share": 0.10913137266720227,
+      "expected_counter_share": 0.10913140311804007,
+      "heldout_complex_field_error": 3.3727245421983486e-08
+    },
+    {
+      "estimated_counter_share": 0.10913136989155182,
+      "expected_counter_share": 0.10913140311804007,
+      "heldout_complex_field_error": 3.206305446282417e-08
+    },
+    {
+      "estimated_counter_share": 0.10913136860600825,
+      "expected_counter_share": 0.10913140311804007,
+      "heldout_complex_field_error": 2.145665338549228e-08
+    }
+  ],
+  "gates": {
+    "sign": true,
+    "field": true,
+    "flux": true,
+    "counter_and_heldout": true
+  }
+}
