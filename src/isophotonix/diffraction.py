@@ -8,7 +8,7 @@ from backend.periodic_project import example_periodic_project
 from backend.slanted_grating import SlantedGrating
 from backend.periodic_results import response as _read_fourier_result
 
-__all__ = ['SlantedGrating', 'PeriodicTE', 'example_periodic_project', 'read_diffraction_result','fdfd_project']
+__all__ = ['SlantedGrating', 'PeriodicTE', 'example_periodic_project', 'read_diffraction_result','fdfd_project','compare_periodic_runs']
 
 
 def read_diffraction_result(directory):
@@ -29,6 +29,12 @@ def fdfd_project(project, study_id, cells_per_period, *, target):
     return add_fdfd_study(project, study_id, cells_per_period, target)
 
 
+def compare_periodic_runs(fourier_run, fdfd_run):
+    """Compare native amplitudes and powers from two saved TE runs at their shared physical faces."""
+    from backend.diffraction_pair import compare_saved
+    return compare_saved(fourier_run, fdfd_run)
+
+
 def add_cli(commands):
     sub = commands.add_parser('diffraction', help='create or inspect a one-dimensional periodic diffraction study')
     actions=sub.add_subparsers(dest='operation', required=True)
@@ -46,6 +52,10 @@ def add_cli(commands):
     derived.add_argument('--cells-per-period',type=int,required=True)
     derived.add_argument('--target',choices=('fdfd/cpu',),required=True)
     derived.add_argument('--output','-o',type=Path,required=True)
+    compare=actions.add_parser('compare',help='compare a saved Fourier TE and finite-difference TE run at matched material faces')
+    compare.add_argument('fourier_run',type=Path)
+    compare.add_argument('fdfd_run',type=Path)
+    compare.add_argument('--output','-o',type=Path)
     inspect=actions.add_parser('spectrum',help='read order powers, signed amplitudes and the sampled complex field')
     inspect.add_argument('run',type=Path)
     inspect.add_argument('--output','-o',type=Path)
@@ -66,7 +76,9 @@ def run_cli(args):
         config['device']=args.device
         print(save_project(normalize_project(config),args.output))
     else:
-        payload=json.dumps(read_diffraction_result(args.run),indent=2,allow_nan=False)+'\n'
+        data=(compare_periodic_runs(args.fourier_run,args.fdfd_run) if args.operation=='compare'
+              else read_diffraction_result(args.run))
+        payload=json.dumps(data,indent=2,allow_nan=False)+'\n'
         if args.output is None:
             print(payload,end='')
         else:

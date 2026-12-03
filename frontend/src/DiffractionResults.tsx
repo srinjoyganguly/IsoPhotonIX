@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {request} from './api';
 import type {NativeDiffraction} from './ProjectDiffraction';
+import {DiffractionPair,type DiffractionJob} from './DiffractionPair';
 import './diffraction.css';
 
 type Sample={wavelength_um:number;valid:boolean;reason:string|null;R:number;T:number;r_real:number[];r_imag:number[];t_real:number[];t_imag:number[];
@@ -57,7 +58,7 @@ function FieldMap({f,finiteDifference=false}:{f:Field;finiteDifference?:boolean}
     <p data-field-value={value(f,q,j,i)}>x = {fmt(x[i])} µm · depth = {fmt(z[j])} µm · {quantities.find(v=>v[0]===q)?.[1]} = {fmt(value(f,q,j,i))}</p>
   </section>;
 }
-export function DiffractionResults({id,finiteDifference=false}:{id:string;finiteDifference?:boolean}) {
+export function DiffractionResults({id,finiteDifference=false,jobs=[]}:{id:string;finiteDifference?:boolean;jobs?:DiffractionJob[]}) {
   const [data,setData]=useState<Data>(),[error,setError]=useState(''),[retry,setRetry]=useState(0),[bin,setBin]=useState(0),[order,setOrder]=useState(0);
   useEffect(()=>{let live=true;setData(undefined);setError('');
     request<Data>('/api/jobs/'+id+(finiteDifference?'/fdfd':'/periodic')).then(d=>{if(live){setBin(Math.floor(d.samples.length/2));setOrder(0);setData(d);}})
@@ -86,5 +87,6 @@ export function DiffractionResults({id,finiteDifference=false}:{id:string;finite
       <p>Signed {data.metadata.field_component} amplitudes use a unit incident {data.metadata.field_component} wave. {planeLabel} Phase readouts require normal order power above 0.01.</p></>:<p role="status" className="studio-error">Wavelength masked · {s.reason}</p>}
     {data.field?<FieldMap f={data.field} finiteDifference={finiteDifference}/>:<p role="status">{data.metadata.field_reason||'No spatial field was stored at the requested wavelength.'}</p>}
     <button className="studio-action" onClick={()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));a.href=u;a.download='periodic-diffraction-'+id.slice(0,8)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}}>Export diffraction data JSON</button>
+    {data.metadata.field_component==='Ey'&&<DiffractionPair key={id} id={id} finiteDifference={finiteDifference} jobs={jobs}/>}
   </section>;
 }

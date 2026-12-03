@@ -1,0 +1,55 @@
+{
+  "procedure": "scripts/check_diffraction_pair_studio.cjs",
+  "fourier_job": "6cb768aba21145ea903c07d86b5af892",
+  "fdfd_job": "8a6e4301a695493db9796a27303bbfae",
+  "source_sha256": {
+    "fourier": "997d927c955eefb92e937ec7f66e8abaee00d4acbee065fed9d8dc3fd4aa12ca",
+    "fdfd": "537e270d812799b44a04b8963586298c9f289837649bc3e988daa8ba612cbb50"
+  },
+  "native_wavelengths_um": [
+    1.5,
+    1.55,
+    1.6
+  ],
+  "selected": {
+    "wavelength_um": 1.55,
+    "order": -1,
+    "side": "transmitted",
+    "status": "resolved",
+    "fourier": {
+      "power": 0.24723876158995367,
+      "real": -0.08734997074917984,
+      "imag": -0.48602989205926744
+    },
+    "fdfd": {
+      "power": 0.2488202885095738,
+      "real": -0.08192749054546399,
+      "imag": -0.48859003272056917
+    },
+    "power_delta": 0.0015815269196201298,
+    "amplitude_delta": {
+      "real": 0.005422480203715857,
+      "imag": -0.002560140661301724,
+      "abs": 0.0059964666067060515
+    },
+    "magnitude_ratio": 1.003228799322674,
+    "phase_delta_rad": 0.011687182555140209
+  },
+  "missing_order_held_out": -32,
+  "missing_id_rejected": true,
+  "comparison_identical_from_either_input": true,
+  "downloaded_json_matches_api": true,
+  "additional_solver_submissions": 1,
+  "screens": [
+    {
+      "width": 1440,
+      "doc_width": 1440
+    },
+    {
+      "width": 320,
+      "doc_width": 320
+    }
+  ],
+  "external_requests": 0,
+  "unhandled_errors": 0
+}

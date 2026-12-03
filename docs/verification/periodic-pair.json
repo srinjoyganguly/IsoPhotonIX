@@ -1,0 +1,138 @@
+{
+  "schema": "isophotonix-periodic-pair-qualification",
+  "version": 1,
+  "protocol_sha256": "092edcd6c9b746fdf225edbdef2d692dfccea2c93b1ea8aa4491cdb61b3c7dde",
+  "procedure": "scripts/verify_diffraction_pair.py",
+  "installed_cli_equals_browser_json": true,
+  "incompatible_conventions_rejected": [
+    "field_component",
+    "normalization",
+    "reference_planes"
+  ],
+  "sources": {
+    "fourier": {
+      "study_type": "periodic-te",
+      "actual_device": "CPU / NumPy",
+      "array_sha256": "997d927c955eefb92e937ec7f66e8abaee00d4acbee065fed9d8dc3fd4aa12ca",
+      "checksum_in_original_metadata": true,
+      "half_orders": 15,
+      "cells_per_period": null
+    },
+    "fdfd": {
+      "study_type": "periodic-fdfd",
+      "actual_device": "CPU",
+      "array_sha256": "537e270d812799b44a04b8963586298c9f289837649bc3e988daa8ba612cbb50",
+      "checksum_in_original_metadata": true,
+      "half_orders": null,
+      "cells_per_period": 64
+    }
+  },
+  "cell": {
+    "period_um": 2.4,
+    "front_depth_um": 0.0,
+    "rear_depth_um": 0.5,
+    "top_index": 1.0,
+    "bottom_index": 1.0,
+    "incidence_deg": 20.0
+  },
+  "native_pair": {
+    "original_order_side_counts": {
+      "missing-order": 198,
+      "evanescent": 164,
+      "weak": 6,
+      "resolved": 16
+    },
+    "direct_formula_maximum_errors": {
+      "power": 0,
+      "complex": 0,
+      "phase": 6.938893903907228e-17,
+      "amplitude_ratio": 2.220446049250313e-16
+    },
+    "differences": {
+      "maximum_absolute_power_difference": 0.0058147872658737,
+      "maximum_absolute_eligible_phase_rad": 0.02128797993124222
+    }
+  },
+  "independent_homogeneous_cutoff_control": {
+    "config_sha256": {
+      "fourier": "122d81714905a829fed32bff07a439477daeb55ac8fcc6f2b139c7cd4bd9c1a7",
+      "fdfd": "60bdf0778c194cf774427ee27d18a7f70829859e0447ece1334ead96458a2a0f"
+    },
+    "array_sha256": {
+      "fourier": "62fe6c0ebcb52711f503461de6184a1bea3ceaafcc2d7c449d566c78782c72a8",
+      "fdfd": "f31e122a01113fcf66174229f881b1d7dd0dc047d66e0ad8e0afa12e5102a23c"
+    },
+    "sample_state": {
+      "1.45": "missing-wavelength",
+      "1.5": "masked",
+      "1.55": "matched",
+      "1.65": "missing-wavelength"
+    },
+    "reasons_at_1p50_um": {
+      "fourier": "A mode is at grazing cutoff; the bidirectional amplitude basis is singular.",
+      "fdfd": "An exterior diffraction order is at grazing cutoff."
+    },
+    "zero_order_at_1p55_um": {
+      "order": 0,
+      "r": {
+        "status": "weak",
+        "fourier": {
+          "power": 0.0,
+          "real": 0.0,
+          "imag": 0.0
+        },
+        "fdfd": {
+          "power": 5.2886036272873504e-30,
+          "real": -1.943859773669051e-15,
+          "imag": 1.2288257840713857e-15
+        },
+        "power_delta": 5.2886036272873504e-30,
+        "amplitude_delta": {
+          "real": -1.943859773669051e-15,
+          "imag": 1.2288257840713857e-15,
+          "abs": 2.299696420679771e-15
+        },
+        "magnitude_ratio": null,
+        "phase_delta_rad": null
+      },
+      "t": {
+        "status": "resolved",
+        "fourier": {
+          "power": 1.0,
+          "real": 0.5289640103269624,
+          "imag": 0.8486442574947509
+        },
+        "fdfd": {
+          "power": 1.0000000000000004,
+          "real": 0.5286595314528587,
+          "imag": 0.8488339648035087
+        },
+        "power_delta": 4.440892098500626e-16,
+        "amplitude_delta": {
+          "real": -0.00030447887410367525,
+          "imag": 0.00018970730875778052,
+          "abs": 0.0003587425926365053
+        },
+        "magnitude_ratio": 1.0000000000000002,
+        "phase_delta_rad": 0.00035874259456021443
+      }
+    },
+    "original_order_side_counts": {
+      "missing-order": 66,
+      "evanescent": 60,
+      "weak": 1,
+      "resolved": 1
+    },
+    "direct_formula_maximum_errors": {
+      "power": 0,
+      "complex": 0,
+      "phase": 2.4936649967166602e-18,
+      "amplitude_ratio": 2.220446049250313e-16
+    },
+    "differences": {
+      "maximum_absolute_power_difference": 4.440892098500626e-16,
+      "maximum_absolute_eligible_phase_rad": 0.0003587425945602169
+    }
+  },
+  "scope": "Two saved scalar TE solvers at matched planes. The differences quantify these saved settings. No vendor field phase is used."
+}

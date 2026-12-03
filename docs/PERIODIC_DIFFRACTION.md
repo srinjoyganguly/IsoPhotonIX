@@ -25,6 +25,14 @@ After a run, select an order and wavelength to inspect its signed amplitude, nor
 
 The native qualification passed 65 of 69 original checks. At normal incidence, the asymmetric and historical multiorder cells exceeded one or more original mesh or independent Meep tolerances. All 20 supplemental checks at 160 and 192 cells per period passed. The earlier differences remain recorded. The interactive 64-cell asymmetric example at +20° and 1.55 µm gave transmitted order −1 power 0.24882029 and front-to-rear phase −1.73693221 rad. Its saved Python and notebook reproduced all 11 native arrays exactly. [Original checks](verification/fdfd-periodic-independent.json) · [Finer grids](verification/fdfd-periodic-refinement.json) · [Installed Studio measurement](verification/fdfd-periodic-studio.json) · [Code and notebook verification](verification/fdfd-periodic-replays.json) · [Independent acquisition and CLI comparison](verification/fdfd-periodic-cli.json)
 
+## Compare two saved diffraction runs
+
+Open either completed TE result, expand **Compare saved diffraction runs**, choose the other method's completed run, and select **Compare signed orders**. The picker includes jobs in the current project. A completed run ID can also identify a measurement from another local project. Both results must describe the same registered material profile, origin, incidence, exterior media and front/rear faces. The comparison reads the saved measurements and preserves each method's flux normalization.
+
+Choose a wavelength, signed order and output side. Every difference is FDFD minus Fourier. The amplitude ratio is the FDFD magnitude divided by the Fourier magnitude. Signed phase and amplitude ratio require both propagating normal powers to exceed 0.01. The report distinguishes a weak signal, an evanescent order, an absent order, a missing wavelength and a native cutoff. Power, normalized Ey and the two energy-balance residuals remain available where defined.
+
+For the asymmetric two-layer cell at +20°, the two methods gave transmitted order −1 powers of 0.24723876 and 0.24882029 at 1.55 µm. Their signed phase difference was +0.01168718 rad. Across three wavelengths, 16 outgoing order/side points had resolved phases. The largest eligible phase difference was 0.02128798 rad. Independently run homogeneous controls masked the 1.5 µm grazing point in both solvers. [Registered comparison](verification/periodic-pair-protocol.json) · [Signed measurements and cutoff controls](verification/periodic-pair.json) · [Installed Studio and JSON export](verification/periodic-pair-studio.json)
+
 ## Reproduce a project from Python or the CLI
 
 ```bash
@@ -33,9 +41,10 @@ isophotonix diffraction slanted --device cpu -o slanted.json
 isophotonix diffraction example --polarization te --device cpu -o tooth.json
 isophotonix diffraction fdfd-project tooth.json --study-id diffraction-1 --cells-per-period 64 --target fdfd/cpu -o checked-tooth.json
 isophotonix diffraction spectrum /path/to/completed/run -o order-fields.json
+isophotonix diffraction compare /path/to/fourier-run /path/to/fdfd-run -o compared.json
 ```
 
-Open the generated project in Studio to edit or run it. The Python entry points are `isophotonix.diffraction.SlantedGrating`, `example_periodic_project`, `fdfd_project`, `read_diffraction_result`. The finite-difference solve uses a SciPy CPU worker. The Fourier CPU study uses NumPy, and its explicit NVIDIA route uses a separate JAX worker. The receipts identify which calculations ran on the selected device and which steps used the host.
+Open the generated project in Studio to edit or run it. The Python entry points are `isophotonix.diffraction.SlantedGrating`, `example_periodic_project`, `fdfd_project`, `read_diffraction_result`. The Python function `isophotonix.diffraction.compare_periodic_runs(fourier_run, fdfd_run)` returns the same comparison JSON as Studio and the CLI. The finite-difference solve uses a SciPy CPU worker. The Fourier CPU study uses NumPy, and its explicit NVIDIA route uses a separate JAX worker. The receipts identify which calculations ran on the selected device and which steps used the host.
 
 ## Local target measurements
 
