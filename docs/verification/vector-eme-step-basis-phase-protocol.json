@@ -1,0 +1,6 @@
+{
+  "question":"Does the complex local reflection of either well-confined physical mode converge as the retained transverse EME basis expands, and do the two reciprocal projections agree?",
+  "inputs":"Reuse the certified 64-mode native transverse fields at 24 and 32 cells/um for the three-micron periodic 500/460 nm step, at 1.55 um. Choose the same central transverse electric-field gauge as the FDTD comparison. Use no external field or external reflection to select a basis.",
+  "test":"Evaluate local complex r and t for both directions and two primary polarizations at 4, 8, 16, 24, 32, 48 and 64 retained modes. Test both published reciprocal Galerkin projections at every count. Record native field-continuity and signed coefficients. At a truncation that splits a degenerate spatial shell, label the cut; never promote that truncation as converged. Compare 48-to-64 differences and the full-basis projection spread with the independent weak-reflection repeatability floor.",
+  "scope":"This post-processing isolates modal-matching uncertainty on the original numerical geometry. It neither changes the independent FDTD acquisition nor adjusts model parameters to match it."
+}
