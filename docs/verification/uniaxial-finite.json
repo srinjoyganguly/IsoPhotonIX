@@ -1,0 +1,315 @@
+{
+  "schema": "isophotonix-finite-uniaxial-qualification",
+  "schema_version": 1,
+  "protocol_sha256": "d70b80fe0e64ee04a085793f7ed0291fcfbede9ce6049eb75158684a91bc3e22",
+  "cases": {
+    "guide-r24": {
+      "job": "e6aa8bea63a34a17b67ab913c02c3007",
+      "passed": true,
+      "project_sha256": "a6a5f4ab8207c03b3b71ef6f7e425fff8e7a8ea8703e400f4460647a534941ef",
+      "config_sha256": "9141ade1715812cf5fa5fe928c0f68c3028d695c884220c3bb5b75856fa6bcca",
+      "job_source_sha256": "67b44176869b70385df6af7ca45078a35c566723b94c6af0f329e81394e9ca64",
+      "arrays_sha256": "69a598bac7583a7761dba2ab4f46d0a24e0ab7af9296a5c8176f6cc1b277ed6a",
+      "target": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "grid_xyz": [
+        101,
+        77,
+        58
+      ],
+      "cells": 451066,
+      "steps": 648,
+      "native_cuboids": 68,
+      "seconds": {
+        "initialization_s": 0.521586462000414,
+        "total_s": 36.811430204001226
+      },
+      "probe_coordinates_um": {
+        "x": 0.75,
+        "y": 0.15,
+        "z": 0.0
+      },
+      "sample_count": 129,
+      "probe_peak_Ex_Ey_Ez": [
+        0.060945663131525024,
+        0.4942550029032456,
+        0.09843121271188152
+      ],
+      "cross_to_driven_peak_ratio": 0.19915066541299173,
+      "bulk_scalar_dielectric": {
+        "bulk_voxels": 445425,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "constitutive_rows": [
+        {
+          "object_id": "patterned-guide",
+          "material_id": "guide-crystal",
+          "homogeneous_cells": 2201,
+          "label": 1,
+          "epsilon_relative_xyz": [
+            [
+              3.4527744118133405,
+              0.6251273730724404,
+              0.6810303068891819
+            ],
+            [
+              0.6251273730724404,
+              2.9977188989665566,
+              0.4768625546330772
+            ],
+            [
+              0.6810303068891819,
+              0.4768625546330772,
+              3.0795066892201035
+            ]
+          ],
+          "axis_frame": "scene Cartesian",
+          "n_ordinary": 1.6,
+          "n_extraordinary": 2.1,
+          "polar_deg": 58.0,
+          "azimuth_deg": 35.0,
+          "position_um": [
+            -0.041666666666666664,
+            -0.08333333333333333,
+            -0.020833333333333332
+          ],
+          "native_inverse_epsilon_xyz": [
+            [
+              0.3115456338742435,
+              -0.05537196827810023,
+              -0.0603236878976387
+            ],
+            [
+              -0.05537196827810023,
+              0.35185313040616534,
+              -0.042239100998536463
+            ],
+            [
+              -0.0603236878976387,
+              -0.042239100998536463,
+              0.34460860533410365
+            ]
+          ],
+          "maximum_inverse_error": 1.1102230246251565e-16
+        },
+        {
+          "object_id": "cylinder",
+          "material_id": "inclusion-crystal",
+          "homogeneous_cells": 264,
+          "label": 2,
+          "epsilon_relative_xyz": [
+            [
+              3.0410714251394246,
+              -0.36888266369010225,
+              0.4070169858037258
+            ],
+            [
+              -0.36888266369010225,
+              2.4220128110393095,
+              -0.18979513747944168
+            ],
+            [
+              0.40701698580372575,
+              -0.18979513747944166,
+              2.4594157638212666
+            ]
+          ],
+          "axis_frame": "scene Cartesian",
+          "n_ordinary": 1.5,
+          "n_extraordinary": 1.85,
+          "polar_deg": 65.0,
+          "azimuth_deg": -25.0,
+          "position_um": [
+            0.375,
+            0.4583333333333333,
+            0.020833333333333332
+          ],
+          "native_inverse_epsilon_xyz": [
+            [
+              0.341716234053804,
+              0.04790295121371345,
+              -0.05285505862234892
+            ],
+            [
+              0.04790295121371345,
+              0.4221069314452645,
+              0.024646718607832692
+            ],
+            [
+              -0.05285505862234892,
+              0.024646718607832692,
+              0.4172497993576798
+            ]
+          ],
+          "maximum_inverse_error": 1.6653345369377348e-16
+        }
+      ],
+      "data_checksums": {
+        "design_object_labels": "62fac47d185a4ead4ef1664045c41b0e2e5dbe690360e5f81e71087f9654633f",
+        "probe_electric": "8eca5377278c7e243687648c9b94e8b577929f6631775ec8dc4e477fbce52a66",
+        "fields": "52f8c940f00839dd727e49408bf256f0987d0ea4ac0b0dc4077f7f3df543242a",
+        "tensor_native_inverse_xyz": "e6af4394b156a8ed136667e380e4cf549cbfed33e689c43eb4b1d1bfa26aa2dc"
+      }
+    },
+    "isotropic-r24": {
+      "job": "deb9eca83ccd4c658dad32b0d2b517ab",
+      "passed": true,
+      "project_sha256": "a2744c4b279bc49d1d9b6c436abfb48126ee21ee4e1e9d45ee0c164783b9b7dc",
+      "config_sha256": "0f3308b58cfb687a5040d17817d02c0d4d69df37ffda66f7d88921df702047b9",
+      "job_source_sha256": "67b44176869b70385df6af7ca45078a35c566723b94c6af0f329e81394e9ca64",
+      "arrays_sha256": "387cdcd0370cc0ea1c7e5c76d89d6418b383c5e765ec54570529bb15fe8523a9",
+      "target": "CPU",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "grid_xyz": [
+        101,
+        77,
+        58
+      ],
+      "cells": 451066,
+      "steps": 648,
+      "native_cuboids": 68,
+      "seconds": {
+        "initialization_s": 0.47370991600109846,
+        "total_s": 24.341268959000445
+      },
+      "probe_coordinates_um": {
+        "x": 0.75,
+        "y": 0.15,
+        "z": 0.0
+      },
+      "sample_count": 129,
+      "probe_peak_Ex_Ey_Ez": [
+        0.11079062202667983,
+        0.3787526612016793,
+        0.01225109513183175
+      ],
+      "cross_to_driven_peak_ratio": 0.2925144385129105,
+      "bulk_scalar_dielectric": {
+        "bulk_voxels": 445425,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "constitutive_rows": [
+        {
+          "object_id": "patterned-guide",
+          "material_id": "guide-crystal",
+          "homogeneous_cells": 2201,
+          "label": 1,
+          "epsilon_relative_xyz": [
+            [
+              2.5600000000000005,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.5600000000000005,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2.5600000000000005
+            ]
+          ],
+          "axis_frame": "scene Cartesian",
+          "n_ordinary": 1.6,
+          "n_extraordinary": 1.6,
+          "polar_deg": 58.0,
+          "azimuth_deg": 35.0,
+          "position_um": [
+            -0.041666666666666664,
+            -0.08333333333333333,
+            -0.020833333333333332
+          ],
+          "native_inverse_epsilon_xyz": [
+            [
+              0.39062499999999994,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.39062499999999994,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.39062499999999994
+            ]
+          ],
+          "maximum_inverse_error": 0.0
+        },
+        {
+          "object_id": "cylinder",
+          "material_id": "inclusion-crystal",
+          "homogeneous_cells": 264,
+          "label": 2,
+          "epsilon_relative_xyz": [
+            [
+              2.25,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.25,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2.25
+            ]
+          ],
+          "axis_frame": "scene Cartesian",
+          "n_ordinary": 1.5,
+          "n_extraordinary": 1.5,
+          "polar_deg": 65.0,
+          "azimuth_deg": -25.0,
+          "position_um": [
+            0.375,
+            0.4583333333333333,
+            0.020833333333333332
+          ],
+          "native_inverse_epsilon_xyz": [
+            [
+              0.4444444444444444,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.4444444444444444,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.4444444444444444
+            ]
+          ],
+          "maximum_inverse_error": 0.0
+        }
+      ],
+      "data_checksums": {
+        "design_object_labels": "62fac47d185a4ead4ef1664045c41b0e2e5dbe690360e5f81e71087f9654633f",
+        "probe_electric": "40d3cea088c5c955065de9a2e7b123837a7fa60a0f67fd84ea292ecd153f8950",
+        "fields": "f13e4a5f6355aa4252832d45344a66311fa2b1b13acd6d4b607b1e8b6b2cecdc",
+        "tensor_native_inverse_xyz": "3f1c0bf9d09410af011df48a387d9126f82429450b0803db674ee3e91bf97314"
+      }
+    }
+  },
+  "supplemental_relative_vector_probe_change": 0.5038882817732956,
+  "all_finite_gates_passed": true
+}

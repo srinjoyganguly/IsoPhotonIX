@@ -1,0 +1,1228 @@
+{
+  "schema": "isophotonix-uniaxial-lumerical-lcd-result",
+  "schema_version": 1,
+  "registered_protocol_sha256": "26d563f52f0782d1be32267aa72a77587072313d2b4ea1d459432cf454a8199d",
+  "vendor": {
+    "source_sha256": "dfc99bd490124789b374dd120112599f15e3f7efada34cd5db1b31bc0161365f",
+    "native_project_version": "1.1",
+    "cladding_index": 1.5,
+    "local_material_index_xyz": [
+      1.5,
+      1.5,
+      1.6
+    ],
+    "director_theta_phi_rad": [
+      1.5707963267948966,
+      0.0
+    ],
+    "frequency_hz": 545077196363636.3,
+    "wavelength_um": 0.55,
+    "incident_polarization_deg": 45.0,
+    "thickness_um": [
+      2.0,
+      2.052631578947368,
+      2.1052631578947367,
+      2.1578947368421053,
+      2.210526315789474,
+      2.263157894736842,
+      2.3157894736842106,
+      2.3684210526315788,
+      2.4210526315789473,
+      2.4736842105263155,
+      2.526315789473684,
+      2.5789473684210527,
+      2.6315789473684212,
+      2.6842105263157894,
+      2.736842105263158,
+      2.789473684210526,
+      2.842105263157895,
+      2.8947368421052633,
+      2.947368421052632,
+      3.0
+    ],
+    "major_minor": [
+      2.2336614620183184,
+      2.429137562282479,
+      2.654827259715286,
+      2.9186164794157796,
+      3.235376508362845,
+      3.6209340888923034,
+      4.100235771324683,
+      4.7156792606148565,
+      5.536512756128737,
+      6.688310854869419,
+      8.423091963105367,
+      11.34491573052368,
+      17.338301105613546,
+      36.3998080365251,
+      230.90006161546071,
+      29.91762198502609,
+      15.735599595715497,
+      10.63784647706201,
+      8.020951520809767,
+      6.430871098441283
+    ],
+    "minor_major": [
+      0.44769541714544697,
+      0.41166874018463356,
+      0.37667234142655437,
+      0.34262809350003065,
+      0.3090830379138831,
+      0.2761718317567925,
+      0.24388841417207704,
+      0.2120585274643158,
+      0.18061910882315463,
+      0.1495145817380708,
+      0.1187212492016206,
+      0.08814521180703738,
+      0.057675777684829475,
+      0.02747267235575962,
+      0.004330878012780233,
+      0.03342511649156155,
+      0.06355016813418923,
+      0.09400398869792514,
+      0.12467348760375546,
+      0.15549992912194746
+    ],
+    "native_analysis": "Magnitude of major/minor electric-field ellipse from 400 evenly spaced optical phases in the far-field specular order.",
+    "source_article": "https://optics.ansys.com/hc/en-us/articles/360042216294-Polarization-properties-of-a-uniaxial-liquid-crystal"
+  },
+  "meshes": {
+    "64": {
+      "native_versions": {
+        "meep": "1.35.0"
+      },
+      "gates": {
+        "all_20_bins_qualified": true,
+        "stable_minor_major_max": true,
+        "stable_minor_major_rms": true,
+        "peak_thickness": true,
+        "independent_transfer": false
+      },
+      "passed": false,
+      "all_samples": [
+        {
+          "thickness_um": 2.0,
+          "lumerical_major_minor": 2.2336614620183184,
+          "meep_major_minor": 2.3056908692100953,
+          "lumerical_minor_major": 0.44769541714544697,
+          "meep_minor_major": 0.43370948523666975,
+          "independent_transfer_minor_major": 0.45715864092249114,
+          "meep_minus_lumerical": -0.013985931908777227,
+          "meep_minus_transfer": -0.0234491556858214,
+          "meep_400_sample_minor_major_range": [
+            0.43370948523666975,
+            0.43377842317363524
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.25227129734002063,
+            0.15405001544767286
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.44691667238006627,
+            -0.49006752548620086
+          ],
+          "relative_dft_drift": 1.7703859728568617e-11,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.6764961539993237,
+          "sha256": "ba9774b95ac6f9918fdbb97267a85dc4ad3c83a77bf723d6245169015a111706"
+        },
+        {
+          "thickness_um": 2.052631578947368,
+          "lumerical_major_minor": 2.429137562282479,
+          "meep_major_minor": 2.426903042807267,
+          "lumerical_minor_major": 0.41166874018463356,
+          "meep_minor_major": 0.41204777544111193,
+          "independent_transfer_minor_major": 0.42104944891073043,
+          "meep_minus_lumerical": 0.0003790352564783661,
+          "meep_minus_transfer": -0.009001673469618499,
+          "meep_400_sample_minor_major_range": [
+            0.41204777544111193,
+            0.4121208301368741
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.2358988112326879,
+            0.15405001544767286
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4563076568388829,
+            -0.4900675254862009
+          ],
+          "relative_dft_drift": 3.420946591873773e-11,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7080112830008147,
+          "sha256": "e7824dd736a1f31f7c1a76d54a0828620d308786f44a74257653c51b8b0a577b"
+        },
+        {
+          "thickness_um": 2.1052631578947367,
+          "lumerical_major_minor": 2.654827259715286,
+          "meep_major_minor": 2.704760858191554,
+          "lumerical_minor_major": 0.37667234142655437,
+          "meep_minor_major": 0.36971845291661604,
+          "independent_transfer_minor_major": 0.3852795713531099,
+          "meep_minus_lumerical": -0.006953888509938333,
+          "meep_minus_transfer": -0.015561118436493881,
+          "meep_400_sample_minor_major_range": [
+            0.36971845291661604,
+            0.3698007202434841
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.20149829067527342,
+            0.15405001544767288
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4717131530536112,
+            -0.49006752548620097
+          ],
+          "relative_dft_drift": 2.3664405248637857e-11,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.6960658319985669,
+          "sha256": "e9adfb2de2c9d2ec319ccdb72563cf5ffde6824ab2f3dbe3e3cdc4c2d6cf9727"
+        },
+        {
+          "thickness_um": 2.1578947368421053,
+          "lumerical_major_minor": 2.9186164794157796,
+          "meep_major_minor": 3.02690262519506,
+          "lumerical_minor_major": 0.34262809350003065,
+          "meep_minor_major": 0.3303707201137856,
+          "independent_transfer_minor_major": 0.3519208964695108,
+          "meep_minus_lumerical": -0.012257373386245052,
+          "meep_minus_transfer": -0.021550176355725204,
+          "meep_400_sample_minor_major_range": [
+            0.3303707201137856,
+            0.33046341843306026
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.16794862822035844,
+            0.15405001544767302
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4846268286781451,
+            -0.4900675254862009
+          ],
+          "relative_dft_drift": 3.552133150735157e-11,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7482742030006193,
+          "sha256": "b574129f1e1da099c6c81bb9e392c58d5374177fff10eb832c1d659f3d77d349"
+        },
+        {
+          "thickness_um": 2.210526315789474,
+          "lumerical_major_minor": 3.235376508362845,
+          "meep_major_minor": 3.22126611106774,
+          "lumerical_minor_major": 0.3090830379138831,
+          "meep_minor_major": 0.3104369417243005,
+          "independent_transfer_minor_major": 0.318724149157708,
+          "meep_minus_lumerical": 0.0013539038104173895,
+          "meep_minus_transfer": -0.00828720743340755,
+          "meep_400_sample_minor_major_range": [
+            0.3104369417243005,
+            0.31053585268654943
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.1504959490072228,
+            0.154050015447673
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.49095347917196186,
+            -0.490067525486201
+          ],
+          "relative_dft_drift": 8.230921319124877e-11,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7959530879998056,
+          "sha256": "acf24b40f14dd46ebd275ad88fa50f06c140dc3fa81aac0a90ed51a93b334cea"
+        },
+        {
+          "thickness_um": 2.263157894736842,
+          "lumerical_major_minor": 3.6209340888923034,
+          "meep_major_minor": 3.6992442551769327,
+          "lumerical_minor_major": 0.2761718317567925,
+          "meep_minor_major": 0.27032548569901627,
+          "independent_transfer_minor_major": 0.28499161389834726,
+          "meep_minus_lumerical": -0.0058463460577762305,
+          "meep_minus_transfer": -0.014666128199330997,
+          "meep_400_sample_minor_major_range": [
+            0.27032548569901627,
+            0.2704395201231083
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.1137415840585809,
+            0.15405001544767297
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.500486964831397,
+            -0.49006752548620097
+          ],
+          "relative_dft_drift": 8.698280623809975e-11,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7401363979988673,
+          "sha256": "d5d7bb906b69c7697066bae8d2616acf00acb699dac009c41abdf871f6aa4d61"
+        },
+        {
+          "thickness_um": 2.3157894736842106,
+          "lumerical_major_minor": 4.100235771324683,
+          "meep_major_minor": 4.294189912957259,
+          "lumerical_minor_major": 0.24388841417207704,
+          "meep_minor_major": 0.23287279330208632,
+          "independent_transfer_minor_major": 0.2531427439249103,
+          "meep_minus_lumerical": -0.011015620869990722,
+          "meep_minus_transfer": -0.020269950622823996,
+          "meep_400_sample_minor_major_range": [
+            0.23287279330208632,
+            0.23300547740904476
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.07814814185580862,
+            0.15405001544767308
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.50668991931012,
+            -0.49006752548620097
+          ],
+          "relative_dft_drift": 7.41552794455308e-11,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.8150019669992616,
+          "sha256": "54565886d64a7f9211ecb0162ca683902f8d61e6d1a5862836724e8de5d4e135"
+        },
+        {
+          "thickness_um": 2.3684210526315788,
+          "lumerical_major_minor": 4.7156792606148565,
+          "meep_major_minor": 4.668039410675359,
+          "lumerical_minor_major": 0.2120585274643158,
+          "meep_minor_major": 0.21422269865869079,
+          "independent_transfer_minor_major": 0.22201192338617398,
+          "meep_minus_lumerical": 0.002164171194374981,
+          "meep_minus_transfer": -0.007789224727483196,
+          "meep_400_sample_minor_major_range": [
+            0.21422269865869079,
+            0.21436704749770755
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.06016600420940171,
+            0.154050015447673
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.509683605521482,
+            -0.4900675254862008
+          ],
+          "relative_dft_drift": 1.503729759950757e-10,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7961529139975028,
+          "sha256": "5fe439cd977f4f915352b1ec4acc5bab4fa83f6bcfb8d9d728009902f94bcd38"
+        },
+        {
+          "thickness_um": 2.4210526315789473,
+          "lumerical_major_minor": 5.536512756128737,
+          "meep_major_minor": 5.687095447230499,
+          "lumerical_minor_major": 0.18061910882315463,
+          "meep_minor_major": 0.1758366831151005,
+          "independent_transfer_minor_major": 0.18985920016770946,
+          "meep_minus_lumerical": -0.004782425708054122,
+          "meep_minus_transfer": -0.014022517052608957,
+          "meep_400_sample_minor_major_range": [
+            0.1758366831151005,
+            0.1760127180604737
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.02235704511534814,
+            0.1540500154476731
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.513035509412257,
+            -0.4900675254862008
+          ],
+          "relative_dft_drift": 2.74603407762228e-10,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.6694936969979608,
+          "sha256": "76857fae122666a209f286721d52ce20e57157b507be33888368d8634300f15f"
+        },
+        {
+          "thickness_um": 2.4736842105263155,
+          "lumerical_major_minor": 6.688310854869419,
+          "meep_major_minor": 7.177923231756572,
+          "lumerical_minor_major": 0.1495145817380708,
+          "meep_minor_major": 0.13931606228049354,
+          "independent_transfer_minor_major": 0.15882100951180714,
+          "meep_minus_lumerical": -0.01019851945757727,
+          "meep_minus_transfer": -0.019504947231313602,
+          "meep_400_sample_minor_major_range": [
+            0.13931606228049354,
+            0.13953830640852363
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.014204119158846243,
+            0.15405001544767308
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.512402838391945,
+            -0.4900675254862008
+          ],
+          "relative_dft_drift": 1.6722123112432027e-10,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.6499806350002473,
+          "sha256": "a9ad7798a175eeb20aef3f3ec3b1434c964c43c226c468c9bd1febb3a40266ce"
+        },
+        {
+          "thickness_um": 2.526315789473684,
+          "lumerical_major_minor": 8.423091963105367,
+          "meep_major_minor": 8.23082665234217,
+          "lumerical_minor_major": 0.1187212492016206,
+          "meep_minor_major": 0.12149447950230362,
+          "independent_transfer_minor_major": 0.1289691900518826,
+          "meep_minus_lumerical": 0.0027732303006830217,
+          "meep_minus_transfer": -0.007474710549578975,
+          "meep_400_sample_minor_major_range": [
+            0.12149447950230362,
+            0.12174930044978095
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.03217001642522102,
+            0.15405001544767322
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.5119130365711911,
+            -0.49006752548620086
+          ],
+          "relative_dft_drift": 2.9143679491696163e-10,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7086737179997726,
+          "sha256": "04652e3300e095a4aece7997140b202db252903f84584fe8a420a99940408532"
+        },
+        {
+          "thickness_um": 2.5789473684210527,
+          "lumerical_major_minor": 11.34491573052368,
+          "meep_major_minor": 11.845519592083281,
+          "lumerical_minor_major": 0.08814521180703738,
+          "meep_minor_major": 0.0844201043463159,
+          "independent_transfer_minor_major": 0.09800132694660912,
+          "meep_minus_lumerical": -0.00372510746072148,
+          "meep_minus_transfer": -0.013581222600293222,
+          "meep_400_sample_minor_major_range": [
+            0.0844201043463159,
+            0.08478648487225873
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.06970902206377225,
+            0.1540500154476732
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.5089342545204846,
+            -0.49006752548620086
+          ],
+          "relative_dft_drift": 6.775165310033241e-10,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7383292240010633,
+          "sha256": "264fbc92492fc8095c885c76a6e1af4f64eca23b2797955f11a53fd1dfa18c66"
+        },
+        {
+          "thickness_um": 2.6315789473684212,
+          "lumerical_major_minor": 17.338301105613546,
+          "meep_major_minor": 20.793307698788844,
+          "lumerical_minor_major": 0.057675777684829475,
+          "meep_minor_major": 0.048092396577108676,
+          "independent_transfer_minor_major": 0.06726068461988069,
+          "meep_minus_lumerical": -0.0095833811077208,
+          "meep_minus_transfer": -0.019168288042772014,
+          "meep_400_sample_minor_major_range": [
+            0.048092396577108676,
+            0.048732693783632416
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.10609835446973567,
+            0.15405001544767322
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.5015850846455386,
+            -0.4900675254862009
+          ],
+          "relative_dft_drift": 4.809618383934605e-10,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7173927910007478,
+          "sha256": "01d713f74458585cbc34355b07458d686b78a040ec24de05c053c3f24dbd2459"
+        },
+        {
+          "thickness_um": 2.6842105263157894,
+          "lumerical_major_minor": 36.3998080365251,
+          "meep_major_minor": 32.6440116624604,
+          "lumerical_minor_major": 0.02747267235575962,
+          "meep_minor_major": 0.030633489852289475,
+          "independent_transfer_minor_major": 0.037946222111887175,
+          "meep_minus_lumerical": 0.0031608174965298552,
+          "meep_minus_transfer": -0.0073127322595977,
+          "meep_400_sample_minor_major_range": [
+            0.030633489852289475,
+            0.03162922410912373
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.1235192530774212,
+            0.15405001544767327
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4975908284197383,
+            -0.49006752548620086
+          ],
+          "relative_dft_drift": 6.120219740998937e-10,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.6645203409971145,
+          "sha256": "da17c5793c21160c56acb5a02c4cda3d4156e43b26b4bf7bda6e20363800fee6"
+        },
+        {
+          "thickness_um": 2.736842105263158,
+          "lumerical_major_minor": 230.90006161546071,
+          "meep_major_minor": 179.53542375277777,
+          "lumerical_minor_major": 0.004330878012780233,
+          "meep_minor_major": 0.005569931432456532,
+          "independent_transfer_minor_major": 0.007756875099266708,
+          "meep_minus_lumerical": 0.0012390534196762984,
+          "meep_minus_transfer": -0.002186943666810176,
+          "meep_400_sample_minor_major_range": [
+            0.005569931432456532,
+            0.00964475564235506
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.15949367958177735,
+            0.1540500154476733
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.488303032975745,
+            -0.4900675254862008
+          ],
+          "relative_dft_drift": 1.3941309618787428e-09,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.6996392490000289,
+          "sha256": "1635af5ae0a71f9352405fa9dc8612a4fd92df9e8807e68ef38552dd061f282e"
+        },
+        {
+          "thickness_um": 2.789473684210526,
+          "lumerical_major_minor": 29.91762198502609,
+          "meep_major_minor": 23.66646661736263,
+          "lumerical_minor_major": 0.03342511649156155,
+          "meep_minor_major": 0.04225387828981456,
+          "independent_transfer_minor_major": 0.023067514929222117,
+          "meep_minus_lumerical": 0.00882876179825301,
+          "meep_minus_transfer": 0.019186363360592446,
+          "meep_400_sample_minor_major_range": [
+            0.04225387828981456,
+            0.04298124243739508
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.19453760354240504,
+            0.15405001544767333
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4745837110578504,
+            -0.4900675254862008
+          ],
+          "relative_dft_drift": 1.3477709107821507e-09,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7369108719976794,
+          "sha256": "f08546b84b95058a75db4d44515ab797fd5f13efea7378f16cdeeb9dd76c3a88"
+        },
+        {
+          "thickness_um": 2.842105263157895,
+          "lumerical_major_minor": 15.735599595715497,
+          "meep_major_minor": 16.718497128230396,
+          "lumerical_minor_major": 0.06355016813418923,
+          "meep_minor_major": 0.05981398880114812,
+          "independent_transfer_minor_major": 0.05254236093090721,
+          "meep_minus_lumerical": -0.0037361793330411147,
+          "meep_minus_transfer": 0.00727162787024091,
+          "meep_400_sample_minor_major_range": [
+            0.05981398880114812,
+            0.06033000600368051
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.21091202499313733,
+            0.15405001544767327
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4671990180223054,
+            -0.49006752548620086
+          ],
+          "relative_dft_drift": 1.2782948183467533e-09,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7489026229995943,
+          "sha256": "63dad41df94ab9b7685e5d0729c6b202c71590c46981d47a1f77433a1dcb0547"
+        },
+        {
+          "thickness_um": 2.8947368421052633,
+          "lumerical_major_minor": 10.63784647706201,
+          "meep_major_minor": 10.450133840481081,
+          "lumerical_minor_major": 0.09400398869792514,
+          "meep_minor_major": 0.09569255430263122,
+          "independent_transfer_minor_major": 0.08242355812893368,
+          "meep_minus_lumerical": 0.0016885656047060799,
+          "meep_minus_transfer": 0.013268996173697548,
+          "meep_400_sample_minor_major_range": [
+            0.09569255430263122,
+            0.09601591998522276
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.24411173614844464,
+            0.15405001544767336
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.45180454380752977,
+            -0.49006752548620075
+          ],
+          "relative_dft_drift": 2.8436764646465566e-09,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7248486400021648,
+          "sha256": "85c306fee3a22d7aeb2d97ae31472a91a93710349d03857da2b497b6a38726c9"
+        },
+        {
+          "thickness_um": 2.947368421052632,
+          "lumerical_major_minor": 8.020951520809767,
+          "meep_major_minor": 7.510470065445304,
+          "lumerical_minor_major": 0.12467348760375546,
+          "meep_minor_major": 0.13314745831966895,
+          "independent_transfer_minor_major": 0.11363993858279689,
+          "meep_minus_lumerical": 0.008473970715913492,
+          "meep_minus_transfer": 0.019507519736872064,
+          "meep_400_sample_minor_major_range": [
+            0.13314745831966895,
+            0.13337999579828455
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.2766408554810855,
+            0.15405001544767336
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4322617211711126,
+            -0.49006752548620075
+          ],
+          "relative_dft_drift": 3.176117404120235e-09,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.8093927560003067,
+          "sha256": "070c06c6ebd989136690e2c3a36cc4b467bf2fdabc59672d06ea9e5eff87aebd"
+        },
+        {
+          "thickness_um": 3.0,
+          "lumerical_major_minor": 6.430871098441283,
+          "meep_major_minor": 5.9124927903970335,
+          "lumerical_minor_major": 0.15549992912194746,
+          "meep_minor_major": 0.16913339862742538,
+          "independent_transfer_minor_major": 0.14392744923875478,
+          "meep_minus_lumerical": 0.013633469505477919,
+          "meep_minus_transfer": 0.0252059493886706,
+          "meep_400_sample_minor_major_range": [
+            0.16913339862742538,
+            0.1693164282163788
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.30604535471227623,
+            0.15405001544767338
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4113422316886969,
+            -0.49006752548620075
+          ],
+          "relative_dft_drift": 3.5578335722016755e-09,
+          "steps": 9831,
+          "time_fs": 256.1928609291432,
+          "wall_seconds": 0.7577068339996913,
+          "sha256": "4687402d9e31ad9d638d5dfc5910a99ab5c9c67e77bfe8c5883ee5258abfc43d"
+        }
+      ],
+      "native_seconds": 15.275208768987795,
+      "matched_reference_sha256": "8b1faa2efb12506da46a501d22b92cad7c0865728accdf72eafd99febb1aeef5",
+      "minimum_relative_reference_polarization_power": 1.0,
+      "maximum_relative_dft_drift": 3.5578335722016755e-09,
+      "maximum_abs_minor_major_difference": 0.013985931908777227,
+      "rms_minor_major_difference": 0.0076178833037486215,
+      "maximum_abs_independent_transfer_difference": 0.0252059493886706,
+      "maximum_abs_major_minor_difference": 51.36463786268294,
+      "best_meep_index": 14,
+      "best_lumerical_index": 14,
+      "best_meep_thickness_um": 2.736842105263158,
+      "best_lumerical_thickness_um": 2.736842105263158
+    },
+    "128": {
+      "native_versions": {
+        "meep": "1.35.0"
+      },
+      "gates": {
+        "all_20_bins_qualified": true,
+        "stable_minor_major_max": true,
+        "stable_minor_major_rms": true,
+        "peak_thickness": true,
+        "independent_transfer": true
+      },
+      "passed": true,
+      "all_samples": [
+        {
+          "thickness_um": 2.0,
+          "lumerical_major_minor": 2.2336614620183184,
+          "meep_major_minor": 2.228694390675259,
+          "lumerical_minor_major": 0.44769541714544697,
+          "meep_minor_major": 0.44869319193512924,
+          "independent_transfer_minor_major": 0.45715864092249114,
+          "meep_minus_lumerical": 0.0009977747896822708,
+          "meep_minus_transfer": -0.008465448987361901,
+          "meep_400_sample_minor_major_range": [
+            0.44869319193512924,
+            0.44875947238253006
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.3215117822874392,
+            0.08843007076776903
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.40435610973726477,
+            -0.5097254172658418
+          ],
+          "relative_dft_drift": 1.0698896651758213e-11,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 2.1565037920008763,
+          "sha256": "86978a7f1de474244d906c3ab60462e49687fde86a4ba841664f2b7a43cb53db"
+        },
+        {
+          "thickness_um": 2.052631578947368,
+          "lumerical_major_minor": 2.429137562282479,
+          "meep_major_minor": 2.4015643729153493,
+          "lumerical_minor_major": 0.41166874018463356,
+          "meep_minor_major": 0.4163952510613165,
+          "independent_transfer_minor_major": 0.42104944891073043,
+          "meep_minus_lumerical": 0.00472651087668291,
+          "meep_minus_transfer": -0.004654197849413955,
+          "meep_400_sample_minor_major_range": [
+            0.4163952510613165,
+            0.4164674511339851
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.2994646242497332,
+            0.08843007076776907
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.42183675556574685,
+            -0.5097254172658414
+          ],
+          "relative_dft_drift": 3.0811372392543806e-11,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 2.146738881998317,
+          "sha256": "ca115586607bfd1b2ea08c15beb1ab112e2047efbd049f65489398a0cf775190"
+        },
+        {
+          "thickness_um": 2.1052631578947367,
+          "lumerical_major_minor": 2.654827259715286,
+          "meep_major_minor": 2.6007258661461927,
+          "lumerical_minor_major": 0.37667234142655437,
+          "meep_minor_major": 0.3845080379355091,
+          "independent_transfer_minor_major": 0.3852795713531099,
+          "meep_minus_lumerical": 0.007835696508954715,
+          "meep_minus_transfer": -0.0007715334176008337,
+          "meep_400_sample_minor_major_range": [
+            0.3845080379355091,
+            0.3845868857451618
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.2755823621598578,
+            0.08843007076776917
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4372400245343673,
+            -0.5097254172658419
+          ],
+          "relative_dft_drift": 2.569008786482138e-11,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 2.350001129998418,
+          "sha256": "beb7e50265049bbfba991a3d8e8974ab6c5a9fd5bf5f073fc3270828b0468fbd"
+        },
+        {
+          "thickness_um": 2.1578947368421053,
+          "lumerical_major_minor": 2.9186164794157796,
+          "meep_major_minor": 2.899329737302441,
+          "lumerical_minor_major": 0.34262809350003065,
+          "meep_minor_major": 0.3449073029307828,
+          "independent_transfer_minor_major": 0.3519208964695108,
+          "meep_minus_lumerical": 0.0022792094307521604,
+          "meep_minus_transfer": -0.007013593538727991,
+          "meep_400_sample_minor_major_range": [
+            0.3449073029307828,
+            0.34499589413831255
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.24414365379641575,
+            0.08843007076776901
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4549938111453764,
+            -0.5097254172658411
+          ],
+          "relative_dft_drift": 2.069385182641106e-11,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 2.235851053999795,
+          "sha256": "68e9c6c891b4cce20322abebccdeeaf2acff66746f43118c0322c941705da1eb"
+        },
+        {
+          "thickness_um": 2.210526315789474,
+          "lumerical_major_minor": 3.235376508362845,
+          "meep_major_minor": 3.1724036598295644,
+          "lumerical_minor_major": 0.3090830379138831,
+          "meep_minor_major": 0.3152183981699619,
+          "independent_transfer_minor_major": 0.318724149157708,
+          "meep_minus_lumerical": 0.006135360256078803,
+          "meep_minus_transfer": -0.003505750987746137,
+          "meep_400_sample_minor_major_range": [
+            0.3152183981699619,
+            0.3153157516650485
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.21979105611414668,
+            0.08843007076776913
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.46814858563209066,
+            -0.5097254172658418
+          ],
+          "relative_dft_drift": 7.276489833135007e-11,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 2.28479193900057,
+          "sha256": "243a54327f048d03ced7768a0c8c2264ae9d539779955eaba75882f6c436a09b"
+        },
+        {
+          "thickness_um": 2.263157894736842,
+          "lumerical_major_minor": 3.6209340888923034,
+          "meep_major_minor": 3.5075754463540525,
+          "lumerical_minor_major": 0.2761718317567925,
+          "meep_minor_major": 0.28509721752085176,
+          "independent_transfer_minor_major": 0.28499161389834726,
+          "meep_minus_lumerical": 0.008925385764059268,
+          "meep_minus_transfer": 0.00010560362250450206,
+          "meep_400_sample_minor_major_range": [
+            0.28509721752085176,
+            0.28520520808430794
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.1935791091722616,
+            0.0884300707677692
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.47952575644326256,
+            -0.5097254172658419
+          ],
+          "relative_dft_drift": 9.012097834905624e-11,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 2.4017232149999472,
+          "sha256": "035f3d5a983299db778288717a2b54935a356b09c01f60202defec46bd78d7b2"
+        },
+        {
+          "thickness_um": 2.3157894736842106,
+          "lumerical_major_minor": 4.100235771324683,
+          "meep_major_minor": 4.044323852205233,
+          "lumerical_minor_major": 0.24388841417207704,
+          "meep_minor_major": 0.2472601197489993,
+          "independent_transfer_minor_major": 0.2531427439249103,
+          "meep_minus_lumerical": 0.0033717055769222626,
+          "meep_minus_transfer": -0.005882624175911011,
+          "meep_400_sample_minor_major_range": [
+            0.2472601197489993,
+            0.24738498747180213
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.15897280689450127,
+            0.08843007076776921
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.49116834198921877,
+            -0.5097254172658418
+          ],
+          "relative_dft_drift": 4.588585463796491e-11,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 2.1308005819992104,
+          "sha256": "fe512f153d27841eb5b0a3f816b83bdfba14b8f5a2c5e7483873596478accb4c"
+        },
+        {
+          "thickness_um": 2.3684210526315788,
+          "lumerical_major_minor": 4.7156792606148565,
+          "meep_major_minor": 4.556500129392429,
+          "lumerical_minor_major": 0.2120585274643158,
+          "meep_minor_major": 0.21946668969662503,
+          "independent_transfer_minor_major": 0.22201192338617398,
+          "meep_minus_lumerical": 0.007408162232309223,
+          "meep_minus_transfer": -0.0025452336895489536,
+          "meep_400_sample_minor_major_range": [
+            0.21946668969662503,
+            0.21960756145484872
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.13304055982407412,
+            0.08843007076776921
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.49949411588775083,
+            -0.5097254172658415
+          ],
+          "relative_dft_drift": 1.3775654685787398e-10,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 2.0101111340009084,
+          "sha256": "3b1135cf997ffa1de95c159af99259f1d2798df6666ba85fb6cd7b89a4f52f84"
+        },
+        {
+          "thickness_um": 2.4210526315789473,
+          "lumerical_major_minor": 5.536512756128737,
+          "meep_major_minor": 5.241809508380916,
+          "lumerical_minor_major": 0.18061910882315463,
+          "meep_minor_major": 0.19077381549274935,
+          "independent_transfer_minor_major": 0.18985920016770946,
+          "meep_minus_lumerical": 0.010154706669594726,
+          "meep_minus_transfer": 0.0009146153250398914,
+          "meep_400_sample_minor_major_range": [
+            0.19077381549274935,
+            0.19093601963419474
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.10542868709685094,
+            0.08843007076776929
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.5064482659302598,
+            -0.5097254172658419
+          ],
+          "relative_dft_drift": 2.352930345854289e-10,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 2.0076616919977823,
+          "sha256": "22428db83644a3f82c9a03f8e1ae610e848bdbff91052b659e76d11153638b93"
+        },
+        {
+          "thickness_um": 2.4736842105263155,
+          "lumerical_major_minor": 6.688310854869419,
+          "meep_major_minor": 6.499740069200743,
+          "lumerical_minor_major": 0.1495145817380708,
+          "meep_minor_major": 0.15385230630045296,
+          "independent_transfer_minor_major": 0.15882100951180714,
+          "meep_minus_lumerical": 0.004337724562382156,
+          "meep_minus_transfer": -0.004968703211354175,
+          "meep_400_sample_minor_major_range": [
+            0.15385230630045296,
+            0.15405354426888246
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.06874222788842918,
+            0.08843007076776925
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.511723441985972,
+            -0.5097254172658419
+          ],
+          "relative_dft_drift": 1.4731236963630039e-10,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.916023474001122,
+          "sha256": "0792037460f6ef2b63f2f0924a3f17a553c5bf855153bb98b4679aad9859d0da"
+        },
+        {
+          "thickness_um": 2.526315789473684,
+          "lumerical_major_minor": 8.423091963105367,
+          "meep_major_minor": 7.858984538359358,
+          "lumerical_minor_major": 0.1187212492016206,
+          "meep_minor_major": 0.12724290207202266,
+          "independent_transfer_minor_major": 0.1289691900518826,
+          "meep_minus_lumerical": 0.00852165287040206,
+          "meep_minus_transfer": -0.0017262879798599362,
+          "meep_400_sample_minor_major_range": [
+            0.12724290207202266,
+            0.12748622274166235
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.0419794337207537,
+            0.08843007076776929
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.5148970798957568,
+            -0.5097254172658415
+          ],
+          "relative_dft_drift": 2.5859650860435076e-10,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.945727624999563,
+          "sha256": "2c2d4507fbc94c3e71d2a686364d2c1918ba6fcefbd3aa965e3f5f3092a5bb9d"
+        },
+        {
+          "thickness_um": 2.5789473684210527,
+          "lumerical_major_minor": 11.34491573052368,
+          "meep_major_minor": 11.068238659703404,
+          "lumerical_minor_major": 0.08814521180703738,
+          "meep_minor_major": 0.09034861198292927,
+          "independent_transfer_minor_major": 0.09800132694660912,
+          "meep_minus_lumerical": 0.0022034001758918925,
+          "meep_minus_transfer": -0.007652714963679849,
+          "meep_400_sample_minor_major_range": [
+            0.09034861198292927,
+            0.09069103980141036
+          ],
+          "transmitted_Ex_Ey_real": [
+            0.004361841591925481,
+            0.08843007076776925
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.5172862657381128,
+            -0.5097254172658413
+          ],
+          "relative_dft_drift": 5.84153742920277e-10,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.8885749969995231,
+          "sha256": "b0be1616d8e19e30e9a7b903702ad2fe8b912508332a3a38de552bfdb64a9220"
+        },
+        {
+          "thickness_um": 2.6315789473684212,
+          "lumerical_major_minor": 17.338301105613546,
+          "meep_major_minor": 15.854255955781701,
+          "lumerical_minor_major": 0.057675777684829475,
+          "meep_minor_major": 0.06307454621579525,
+          "independent_transfer_minor_major": 0.06726068461988069,
+          "meep_minus_lumerical": 0.0053987685309657765,
+          "meep_minus_transfer": -0.004186138404085438,
+          "meep_400_sample_minor_major_range": [
+            0.06307454621579525,
+            0.06356409803642885
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.023645711369268973,
+            0.08843007076776938
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.5159926967063837,
+            -0.5097254172658416
+          ],
+          "relative_dft_drift": 4.601571307034754e-10,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.8981934289986384,
+          "sha256": "fd193348cff70611a8ac29f593e532824c6b398bad08ca6190bc6a9fa4f4d5a1"
+        },
+        {
+          "thickness_um": 2.6842105263157894,
+          "lumerical_major_minor": 36.3998080365251,
+          "meep_major_minor": 27.0656243488365,
+          "lumerical_minor_major": 0.02747267235575962,
+          "meep_minor_major": 0.03694723561930276,
+          "independent_transfer_minor_major": 0.037946222111887175,
+          "meep_minus_lumerical": 0.009474563263543137,
+          "meep_minus_transfer": -0.000998986492584418,
+          "meep_400_sample_minor_major_range": [
+            0.03694723561930276,
+            0.037776914571566116
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.05047888272042854,
+            0.08843007076776935
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.5138892927823506,
+            -0.5097254172658414
+          ],
+          "relative_dft_drift": 5.345367178420183e-10,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.8787245460007398,
+          "sha256": "98a377b1624240e30412644e790a44c03eb8f55ff2a97d2b7b48cf5ab8710bc1"
+        },
+        {
+          "thickness_um": 2.736842105263158,
+          "lumerical_major_minor": 230.90006161546071,
+          "meep_major_minor": 1063.2140616433253,
+          "lumerical_minor_major": 0.004330878012780233,
+          "meep_minor_major": 0.0009405443702036632,
+          "independent_transfer_minor_major": 0.007756875099266708,
+          "meep_minus_lumerical": -0.0033903336425765702,
+          "meep_minus_transfer": -0.006816330729063044,
+          "meep_400_sample_minor_major_range": [
+            0.0009405443702036632,
+            0.007929804482221716
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.08746908076997767,
+            0.08843007076776929
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.5098792269659023,
+            -0.5097254172658414
+          ],
+          "relative_dft_drift": 1.2195530511422803e-09,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.8835351279994939,
+          "sha256": "60a10e3d388f805a04b54a8f75b2e273e5de9c12f449ec3de4ebeef7c6d43e3a"
+        },
+        {
+          "thickness_um": 2.789473684210526,
+          "lumerical_major_minor": 29.91762198502609,
+          "meep_major_minor": 37.68493658396645,
+          "lumerical_minor_major": 0.03342511649156155,
+          "meep_minor_major": 0.026535801586713117,
+          "independent_transfer_minor_major": 0.023067514929222117,
+          "meep_minus_lumerical": -0.006889314904848436,
+          "meep_minus_transfer": 0.003468286657491,
+          "meep_400_sample_minor_major_range": [
+            0.026535801586713117,
+            0.027679340812608193
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.11522510395489305,
+            0.08843007076776944
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.5038222279140498,
+            -0.5097254172658416
+          ],
+          "relative_dft_drift": 1.19154383337969e-09,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.9171153570023307,
+          "sha256": "09627c35119117a736c190e3c78d4755c1711130618cb6b57696670fe28af9b3"
+        },
+        {
+          "thickness_um": 2.842105263157895,
+          "lumerical_major_minor": 15.735599595715497,
+          "meep_major_minor": 18.921620930231374,
+          "lumerical_minor_major": 0.06355016813418923,
+          "meep_minor_major": 0.05284959484640579,
+          "independent_transfer_minor_major": 0.05254236093090721,
+          "meep_minus_lumerical": -0.01070057328778344,
+          "meep_minus_transfer": 0.0003072339154985837,
+          "meep_400_sample_minor_major_range": [
+            0.05284959484640579,
+            0.05343291454200211
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.1413681919106461,
+            0.08843007076776946
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4965222179018831,
+            -0.5097254172658416
+          ],
+          "relative_dft_drift": 1.1054762858268672e-09,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.9248207860000548,
+          "sha256": "c33328b0c15e15fe1987ae2847846ad997e732c69b2ccb037cf60f2448c9a922"
+        },
+        {
+          "thickness_um": 2.8947368421052633,
+          "lumerical_major_minor": 10.63784647706201,
+          "meep_major_minor": 11.301107494344803,
+          "lumerical_minor_major": 0.09400398869792514,
+          "meep_minor_major": 0.08848690276598208,
+          "independent_transfer_minor_major": 0.08242355812893368,
+          "meep_minus_lumerical": -0.005517085931943069,
+          "meep_minus_transfer": 0.006063344637048398,
+          "meep_400_sample_minor_major_range": [
+            0.08848690276598208,
+            0.08883650885490453
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.17651013085577585,
+            0.08843007076776943
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.4861307040789218,
+            -0.5097254172658419
+          ],
+          "relative_dft_drift": 2.4766908021885837e-09,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.9853531759981706,
+          "sha256": "68ede1b428318d499db930585c8c90edcab3c0f00fb136c4880add62a9720318"
+        },
+        {
+          "thickness_um": 2.947368421052632,
+          "lumerical_major_minor": 8.020951520809767,
+          "meep_major_minor": 8.590482028400396,
+          "lumerical_minor_major": 0.12467348760375546,
+          "meep_minor_major": 0.1164079031530442,
+          "independent_transfer_minor_major": 0.11363993858279689,
+          "meep_minus_lumerical": -0.008265584450711266,
+          "meep_minus_transfer": 0.0027679645702473055,
+          "meep_400_sample_minor_major_range": [
+            0.1164079031530442,
+            0.11667384306540429
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.20306345944722398,
+            0.08843007076776954
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.47557790939932093,
+            -0.5097254172658415
+          ],
+          "relative_dft_drift": 2.8976522857346517e-09,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.9729308030000539,
+          "sha256": "15219a73eb98bd2b2986a96280462696bb9ef62a3e305f7f14199eecc1fe31ee"
+        },
+        {
+          "thickness_um": 3.0,
+          "lumerical_major_minor": 6.430871098441283,
+          "meep_major_minor": 6.5632773619305835,
+          "lumerical_minor_major": 0.15549992912194746,
+          "meep_minor_major": 0.15236290421007756,
+          "independent_transfer_minor_major": 0.14392744923875478,
+          "meep_minus_lumerical": -0.003137024911869901,
+          "meep_minus_transfer": 0.008435454971322781,
+          "meep_400_sample_minor_major_range": [
+            0.15236290421007756,
+            0.15256611109487242
+          ],
+          "transmitted_Ex_Ey_real": [
+            -0.23572536093966723,
+            0.08843007076776953
+          ],
+          "transmitted_Ex_Ey_imag": [
+            0.45929626670090207,
+            -0.5097254172658415
+          ],
+          "relative_dft_drift": 2.680892091962122e-09,
+          "steps": 19661,
+          "time_fs": 256.17983108167454,
+          "wall_seconds": 1.9237374869990163,
+          "sha256": "6662b143e6c12fcef6caa652827f152c793ff8a726035122d540e6b87a508f87"
+        }
+      ],
+      "native_seconds": 43.01222351499382,
+      "matched_reference_sha256": "246dda8227be7eabbfc7b43975a36d5c8de8dd1998affe979e42827027aeeaf5",
+      "minimum_relative_reference_polarization_power": 1.0,
+      "maximum_relative_dft_drift": 2.8976522857346517e-09,
+      "maximum_abs_minor_major_difference": 0.01070057328778344,
+      "rms_minor_major_difference": 0.0066100781758136025,
+      "maximum_abs_independent_transfer_difference": 0.008465448987361901,
+      "maximum_abs_major_minor_difference": 832.3140000278646,
+      "best_meep_index": 14,
+      "best_lumerical_index": 14,
+      "best_meep_thickness_um": 2.736842105263158,
+      "best_lumerical_thickness_um": 2.736842105263158
+    }
+  },
+  "primary_finest_mesh_pass": true,
+  "scope": "Independent local full-wave native run at 20 vendor thicknesses; observable is transmitted polarization ellipticity in the zeroth order. No fitted phase, no interpolation and no vendor software execution."
+}

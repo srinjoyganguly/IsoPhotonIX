@@ -1,0 +1,118 @@
+{
+  "schema": "isophotonix-uniaxial-studio",
+  "version": 1,
+  "authoring": {
+    "optic_axis_edited_and_restored": true,
+    "project_save_reopen": true,
+    "targets": [
+      {
+        "value": "",
+        "disabled": false
+      },
+      {
+        "value": "meep/cpu",
+        "disabled": false
+      },
+      {
+        "value": "fdtdx/cpu",
+        "disabled": true
+      },
+      {
+        "value": "fdtdx/gpu",
+        "disabled": true
+      }
+    ],
+    "geometry_objects": [
+      "patterned-guide",
+      "cylinder"
+    ],
+    "settings": {
+      "schema_version": 6,
+      "study_type": "layout-3d",
+      "source_um": {
+        "x": -0.8,
+        "y": -0.17,
+        "z": 0
+      },
+      "field_probe_um": {
+        "x": 0.75,
+        "y": 0.15,
+        "z": 0
+      },
+      "wavelength_um": 1.55,
+      "cladding_index": 1,
+      "resolution": 24,
+      "duration_fs": 45,
+      "pml_um": 0.5,
+      "solver": "meep",
+      "device": "cpu"
+    }
+  },
+  "measured": {
+    "job": "7143f4b10291468e9d1a7d202b824c85",
+    "device": "CPU",
+    "tensors": {
+      "patterned-guide": {
+        "material_id": "guide-crystal",
+        "measured_inverse_max_error": 1.1102230246251565e-16,
+        "epsilon": [
+          [
+            3.4527744118133405,
+            0.6251273730724404,
+            0.6810303068891819
+          ],
+          [
+            0.6251273730724404,
+            2.9977188989665566,
+            0.4768625546330772
+          ],
+          [
+            0.6810303068891819,
+            0.4768625546330772,
+            3.0795066892201035
+          ]
+        ]
+      },
+      "cylinder": {
+        "material_id": "inclusion-crystal",
+        "measured_inverse_max_error": 1.6653345369377348e-16,
+        "epsilon": [
+          [
+            3.0410714251394246,
+            -0.36888266369010225,
+            0.4070169858037258
+          ],
+          [
+            -0.36888266369010225,
+            2.4220128110393095,
+            -0.18979513747944168
+          ],
+          [
+            0.40701698580372575,
+            -0.18979513747944166,
+            2.4594157638212666
+          ]
+        ]
+      }
+    },
+    "probe_um": {
+      "x": 0.75,
+      "y": 0.15,
+      "z": 0
+    },
+    "source_um": {
+      "x": -0.8125,
+      "y": -0.16666666666666666,
+      "z": 0
+    },
+    "sample_count": 129,
+    "final_probe_sample": [
+      0.03299737631895286,
+      -0.3758923715741608,
+      -0.0816473561347494
+    ],
+    "trace_sha256": "88905f750dad07774e821c1fef0f587ce930b036c1d76110f94fed204b20755c",
+    "bundle_sha256": "09b3d1e31fb69e5c8a12c9fce2c932f5569872182c0ec1bb63d878e0900b27b8",
+    "responsive_width_px": 390
+  }
+}
