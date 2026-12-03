@@ -31,7 +31,10 @@ for row in report['rows']:
     intro=('Compare source-specific optical constants at their exactly shared vacuum wavelengths. '
            'The table intervals apply the stated absolute and relative extinction tolerances and the printed '
            'rounding increments. They do not estimate experimental uncertainty. The normal-incidence slab '
-           'powers are analytic air/film/air predictions for each source. Edit inputs.json, then run '
+           'powers are analytic air/film/air predictions for each source. When the original Schinke and Jellison '
+           'tables are selected, the report also includes the separately sourced 295 K experimental uncertainty '
+           'and a 293 to 303 K sensitivity from Schinke et al. (2015), https://doi.org/10.1063/1.4923379. '
+           'The original local table supplies the Jellison central values. Edit inputs.json, then run '
            'python compare.py or run compare.ipynb in a Python 3.11 kernel.')
     files={'inputs.json':raw,'reference.json':encode(dict(inputs_sha256=hashlib.sha256(raw).hexdigest(),report=result)),
            'material_comparison.py':Path(material_comparison.__file__).read_bytes(),'compare.py':script.encode(),

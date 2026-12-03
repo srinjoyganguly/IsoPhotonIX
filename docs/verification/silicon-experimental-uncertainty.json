@@ -1,0 +1,119 @@
+{
+  "protocol_sha256": "f569c5d58fd53f10bdb510d03b14a601b85e25ac2db4897076e058f75a80160a",
+  "comparison": {
+    "schinke_table_side": "first",
+    "temperature_K": 295,
+    "coverage_factor": 2,
+    "temperature_sensitivity_K": [
+      293,
+      303
+    ],
+    "source": "https://isfh.de/en/datensaetze",
+    "article": "https://doi.org/10.1063/1.4923379",
+    "archive_sha256": "6ccc2bf1e94d85330e1d9873b452d7f13b392743257dc0664a8a9bacfec62ecd",
+    "jellison_source": "https://doi.org/10.1016/0925-3467(92)90015-F",
+    "rows": [
+      {
+        "wavelength_nm": 800,
+        "alpha_cm_inverse": 827.1,
+        "expanded_uncertainty_percent": 6.5,
+        "temperature_coefficient_per_K": 0.004636,
+        "schinke_k_from_alpha": 0.005265482137252264,
+        "schinke_transcribed_k": 0.0052655,
+        "jellison_central_k": 0.006,
+        "schinke_k_interval_295K": [
+          0.004923225798330867,
+          0.005607738476173661
+        ],
+        "conditional_k_envelope_293_to_303K": [
+          0.004877634615581097,
+          0.005816749131499356
+        ],
+        "minimum_jellison_halfwidth_for_overlap_295K": 0.00039226152382633873,
+        "minimum_jellison_halfwidth_for_overlap_293_to_303K": 0.00018325086850064405
+      },
+      {
+        "wavelength_nm": 810,
+        "alpha_cm_inverse": 754.63,
+        "expanded_uncertainty_percent": 6.0,
+        "temperature_coefficient_per_K": 0.004774,
+        "schinke_k_from_alpha": 0.0048641753355701985,
+        "schinke_transcribed_k": 0.004864,
+        "jellison_central_k": 0.007,
+        "schinke_k_interval_295K": [
+          0.004572324815435986,
+          0.005156025855704411
+        ],
+        "conditional_k_envelope_293_to_303K": [
+          0.004528728767190542,
+          0.005354029302725305
+        ],
+        "minimum_jellison_halfwidth_for_overlap_295K": 0.0018439741442955893,
+        "minimum_jellison_halfwidth_for_overlap_293_to_303K": 0.0016459706972746955
+      },
+      {
+        "wavelength_nm": 820,
+        "alpha_cm_inverse": 687.13,
+        "expanded_uncertainty_percent": 5.5,
+        "temperature_coefficient_per_K": 0.004925,
+        "schinke_k_from_alpha": 0.004483765577916096,
+        "schinke_transcribed_k": 0.0044836,
+        "jellison_central_k": 0.005,
+        "schinke_k_interval_295K": [
+          0.00423715847113071,
+          0.0047303726847014805
+        ],
+        "conditional_k_envelope_293_to_303K": [
+          0.004195486611470267,
+          0.0049178882459154
+        ],
+        "minimum_jellison_halfwidth_for_overlap_295K": 0.00026962731529851965,
+        "minimum_jellison_halfwidth_for_overlap_293_to_303K": 8.211175408460048e-05
+      },
+      {
+        "wavelength_nm": 830,
+        "alpha_cm_inverse": 624.3,
+        "expanded_uncertainty_percent": 5.1,
+        "temperature_coefficient_per_K": 0.005138,
+        "schinke_k_from_alpha": 0.0041234578853492155,
+        "schinke_transcribed_k": 0.0041235,
+        "jellison_central_k": 0.006,
+        "schinke_k_interval_295K": [
+          0.0039131615331964055,
+          0.004333754237502025
+        ],
+        "conditional_k_envelope_293_to_303K": [
+          0.0038730202591872247,
+          0.004513129110850157
+        ],
+        "minimum_jellison_halfwidth_for_overlap_295K": 0.0016662457624979747,
+        "minimum_jellison_halfwidth_for_overlap_293_to_303K": 0.0014868708891498435
+      },
+      {
+        "wavelength_nm": 840,
+        "alpha_cm_inverse": 565.87,
+        "expanded_uncertainty_percent": 4.6,
+        "temperature_coefficient_per_K": 0.005314,
+        "schinke_k_from_alpha": 0.0037825623211912543,
+        "schinke_transcribed_k": 0.0037828,
+        "jellison_central_k": 0.004,
+        "schinke_k_interval_295K": [
+          0.0036085644544164566,
+          0.003956560187966052
+        ],
+        "conditional_k_envelope_293_to_303K": [
+          0.00357028649908439,
+          0.0041260510544935975
+        ],
+        "minimum_jellison_halfwidth_for_overlap_295K": 4.343981203394805e-05,
+        "minimum_jellison_halfwidth_for_overlap_293_to_303K": 0.0
+      }
+    ],
+    "scope": "The 295 K interval uses the published expanded uncertainty. The separate temperature envelope holds that relative uncertainty fixed. The stated Jellison half-width is the minimum needed for overlap; the imported transcription supplies central values only."
+  },
+  "maximum_k_difference_from_independent_transcription": 2.3767880874547842e-07,
+  "source_file": "alphaSi_data.txt",
+  "verified_observations": 5,
+  "reversed_tables_pass": true,
+  "altered_input_withholds_source_claim": true
+}

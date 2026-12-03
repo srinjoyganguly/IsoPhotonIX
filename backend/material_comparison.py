@@ -1,8 +1,50 @@
 """Test two independent optical-constant measurements at exactly shared wavelengths."""
+import hashlib
+import json
 import cmath
 import math
 from collections.abc import Mapping
 from numbers import Real
+
+
+# Five original ISFH values (nm, cm^-1, expanded relative % for k=2, K^-1).
+ISFH_SERIES = ((800,827.10,6.5,.004636), (810,754.63,6.0,.004774),
+               (820,687.13,5.5,.004925), (830,624.30,5.1,.005138), (840,565.87,4.6,.005314))
+SCHINKE_ID = "a99ec1acb6992702ce504aef21359fc09159d3e23a9d051d08937a5249e1c09f"
+JELLISON_ID = "13e8b383feca15f0db2bf648e2dc1976b067725dc675669530dac458f7913e1a"
+
+
+def _optical_identity(source, samples):
+    if source.get("source") not in ("https://doi.org/10.1063/1.4923379",
+                                    "https://www.sciencedirect.com/science/article/pii/092534679290015F"):
+        return None
+    data = [source.get("source"), [[w,z.real,z.imag] for w,z in sorted(samples.items())]]
+    return hashlib.sha256(json.dumps(data,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+
+
+def _published_uncertainty(schinke, jellison, side):
+    rows = []
+    for nm, alpha, relative_uncertainty, coefficient in ISFH_SERIES:
+        wavelength = nm / 1000
+        measured = alpha * nm * 1e-7 / (4 * math.pi)
+        uncertainty = relative_uncertainty / 100
+        lower, upper = measured * (1-uncertainty), measured * (1+uncertainty)
+        temperatures = [measured * (t/295)**(coefficient*295) for t in (293,303)]
+        envelope = [temperatures[0]*(1-uncertainty), temperatures[1]*(1+uncertainty)]
+        observed = jellison[wavelength].imag
+        def distance(lo, hi):
+            return max(0., lo-observed, observed-hi)
+        rows.append(dict(wavelength_nm=nm, alpha_cm_inverse=alpha, expanded_uncertainty_percent=relative_uncertainty,
+                         temperature_coefficient_per_K=coefficient, schinke_k_from_alpha=measured,
+                         schinke_transcribed_k=schinke[wavelength].imag, jellison_central_k=observed,
+                         schinke_k_interval_295K=[lower,upper], conditional_k_envelope_293_to_303K=envelope,
+                         minimum_jellison_halfwidth_for_overlap_295K=distance(lower,upper),
+                         minimum_jellison_halfwidth_for_overlap_293_to_303K=distance(*envelope)))
+    return dict(schinke_table_side=side, temperature_K=295, coverage_factor=2, temperature_sensitivity_K=[293,303],
+                source="https://isfh.de/en/datensaetze", article="https://doi.org/10.1063/1.4923379",
+                archive_sha256="6ccc2bf1e94d85330e1d9873b452d7f13b392743257dc0664a8a9bacfec62ecd",
+                jellison_source="https://doi.org/10.1016/0925-3467(92)90015-F", rows=rows,
+                scope="The 295 K interval uses the published expanded uncertainty. The separate temperature envelope holds that relative uncertainty fixed. The stated Jellison half-width is the minimum needed for overlap; the imported transcription supplies central values only.")
 
 
 def _samples(table):
@@ -67,6 +109,12 @@ def compare_optical_tables(left, right, *, thickness_um=1., k_step_left=0., k_st
                          rounded_minimum_worst_absolute_k_error=max(0.,abs(y.imag-x.imag)-(k_step_left+k_step_right)/2)/2,
                          exact_k=assess(exact),rounded_k=assess(expanded),
                          film_flux_left=film_flux(x,w,thickness_um),film_flux_right=film_flux(y,w,thickness_um)))
-    return dict(schema='isophotonix-measured-material-comparison-v1',left=left.get('name'),right=right.get('name'),
+    result=dict(schema='isophotonix-measured-material-comparison-v1',left=left.get('name'),right=right.get('name'),
                 thickness_um=thickness_um,max_abs_n=max_abs_n,max_abs_k=max_abs_k,max_relative_k=max_relative_k,
                 relative_k_floor=1e-4,reporting_step_k=[k_step_left,k_step_right],rows=rows)
+    identities=(_optical_identity(left,a),_optical_identity(right,b))
+    if identities==(SCHINKE_ID,JELLISON_ID):
+        result['published_uncertainty']=_published_uncertainty(a,b,'first')
+    elif identities==(JELLISON_ID,SCHINKE_ID):
+        result['published_uncertainty']=_published_uncertainty(b,a,'second')
+    return result
