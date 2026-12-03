@@ -68,6 +68,8 @@ from .help_guides import guide_router
 app.include_router(guide_router())
 from .material_fit_api import router as material_fit_router
 app.include_router(material_fit_router)
+from .metric_grating_api import router as metric_grating_router
+app.include_router(metric_grating_router)
 
 @app.middleware("http")
 async def local_browser_only(request: Request, call_next):

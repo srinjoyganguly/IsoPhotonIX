@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "segments": [
+    "compact-source-1.json",
+    "compact-source-2.json",
+    "compact-source-3.json"
+  ],
+  "members": {
+    "backend/__init__.py": {
+      "bytes": 44,
+      "sha256": "046df2e3976bba3b7042d9396ad9fbace7408b8dd96fc3fde3b5ded8d3c4e242"
+    },
+    "backend/adapters/fdtdx3d_adapter.py": {
+      "bytes": 15359,
+      "sha256": "c6f03c3095ee87a829e44de9f1f27148ee44a22ad3196c48c66577f02f907f0f"
+    },
+    "backend/adapters/fdtdx_adapter.py": {
+      "bytes": 8297,
+      "sha256": "ddd5474bb05fcacbdcbdd780d875f40773891990963ea457581b07f3f0ccc30a"
+    },
+    "backend/adapters/fdtdx_guide_probes.py": {
+      "bytes": 3601,
+      "sha256": "618f90f26755ae19300188457aebef7054424def980449abf724976abc06fe7b"
+    },
+    "backend/adapters/fdtdx_ports3d_adapter.py": {
+      "bytes": 31741,
+      "sha256": "c2d4dc47567d880e598d3fc3228fdac45807de4cecec32c07cbb69586d9c67df"
+    },
+    "backend/adapters/fdtdx_ports_adapter.py": {
+      "bytes": 22224,
+      "sha256": "8ea9a80bad1892cc670b2d2042825bd7ef17fb128cf0a6f4f98512422843c33f"
+    },
+    "backend/adapters/fdtdx_taper.py": {
+      "bytes": 12294,
+      "sha256": "3e92a38b3fa2d2bbcd739ac3430e10078cd89f40832bbc4ebae826f7cc0e5583"
+    },
+    "backend/adapters/guide_point_readout.py": {
+      "bytes": 2174,
+      "sha256": "26a49eb92607a4ec8d8a35dfb29d7d2ecf279219830ff31d771452bbeda0376a"
+    },
+    "backend/archive_io.py": {
+      "bytes": 2404,
+      "sha256": "da6fa929dbfd348b1dfd2af6e51a91095d5d5bf78b14fb8a69ec708b31f8dc0b"
+    },
+    "backend/component_library.py": {
+      "bytes": 37781,
+      "sha256": "9734cc1cd12df9927fadca7c402f1a39d30f6bf0e8173f5b1b151d41475d6818"
+    },
+    "backend/dataset_catalog.py": {
+      "bytes": 10465,
+      "sha256": "a9f13f9f60a602fa821f02a902e7ce8175d2f73404304aaeed35191a3a6c327a"
+    },
+    "backend/geometry_draft.py": {
+      "bytes": 23375,
+      "sha256": "980b3a6559651f8e72f9523289bdf6311a8317e1872a9a1086068b29457e8dbb"
+    },
+    "backend/sparameters.py": {
+      "bytes": 11741,
+      "sha256": "3f438b144954a70b6eb34d0a56f2f2f186b8c62265647e4c465aa2f0b8d41e3a"
+    },
+    "backend/taper_geometry.py": {
+      "bytes": 3721,
+      "sha256": "f5faad2ed60b56d8c1e4105acc4bd13a37879742bb85c46b5beb13af80260aa6"
+    },
+    "backend/taper_port_geometry.py": {
+      "bytes": 1136,
+      "sha256": "0b44ce98215f8cd65d51c5d9e6a4975284221651e0a5c4543a8583457fb2e8f3"
+    },
+    "docs/verification/finite-fiber-rectilinear-device-protocol.json": {
+      "bytes": 2519,
+      "sha256": "9f0a8419c5aae9f6b87c28183cf0b82b9941e8d9ccd84c11b3c5b83fe92539e5"
+    },
+    "docs/verification/v012-grating-commercial-references.json": {
+      "bytes": 5673,
+      "sha256": "e36c4f699040b718b8c6656b3eed9bc87e50ac7795b7a80a93565c3e8c5417d2"
+    },
+    "scripts/audit_grating_vendor_mesh.py": {
+      "bytes": 5693,
+      "sha256": "538c616d9b025bc2cb51349ede5ff73122bc307ba392317df2513f035d536de3"
+    },
+    "scripts/audit_ring_vendor_project.py": {
+      "bytes": 7679,
+      "sha256": "0d19a35eae3bb6e38d307887a6b447519a27f37655c1808e669f1fbad8d446e7"
+    },
+    "scripts/calibrate_finite_grating.py": {
+      "bytes": 60385,
+      "sha256": "3ba610b2ab5eb8766ba4bcb845025fada7768c607fb1a1a4d56e4f051a4511ce"
+    },
+    "scripts/compare_grating_domain.py": {
+      "bytes": 4264,
+      "sha256": "f417ceffbbf2d26094f33fe0e46d41e099951978cb8c51a2c46bd87186d90868"
+    },
+    "scripts/compare_grating_tidy_receiver.py": {
+      "bytes": 4090,
+      "sha256": "ccfdb495af50df9c751f2c59bbf8542994becfa33993e8dc3930cb6ee650b40d"
+    },
+    "scripts/compare_loaded_ring3d.py": {
+      "bytes": 8751,
+      "sha256": "9d122853c46a93402fc383c9fe668839c5918a7825b5aeb9090e53f91ac0ec06"
+    },
+    "scripts/finite_grating_metric_grid.py": {
+      "bytes": 7575,
+      "sha256": "043bac1201c2d074f8d4c70e897251d1521cddca5b2b21e2ec012a89b47c5866"
+    },
+    "scripts/finite_metric_admission.py": {
+      "bytes": 7814,
+      "sha256": "62330159b389d92cac4a6acaefecc67e4c694fe1973165b1da1c4aad60541ca1"
+    },
+    "scripts/finite_metric_evolution.py": {
+      "bytes": 3384,
+      "sha256": "19c3b5f1323329eff415138fdc60decf57bfd88f978dc21def3dcfb75ef57cde"
+    },
+    "scripts/gpu_timing.py": {
+      "bytes": 5407,
+      "sha256": "7150612d42ed0dbb5cfe2ab9c0feda5fa1b74d8e307ac36b62da21395f34633b"
+    },
+    "scripts/grating_angular_spectrum.py": {
+      "bytes": 3469,
+      "sha256": "6cb92ee07a20d8eb7862413c0a4cf167f95806639b9374de3f42bddfabc50e5e"
+    },
+    "scripts/grating_cuda_identity.py": {
+      "bytes": 3426,
+      "sha256": "b6361ca12ebf470b5ae5d3ed02946b5026a49ff3142825c4afec0abc5b35b4c0"
+    },
+    "scripts/grating_emission.py": {
+      "bytes": 4940,
+      "sha256": "43cf1048a5374cdba38f8d55c57355f338a769873897ac31e9aee0aa2d781f76"
+    },
+    "scripts/grating_mirror.py": {
+      "bytes": 1472,
+      "sha256": "201bc4850163a537ccd875417d15467637dedea6c24bb741bbf72b67ea64fad5"
+    },
+    "scripts/grating_residual_depth.py": {
+      "bytes": 2152,
+      "sha256": "6de5e3c879d23424afdb6f7879870e93bd7a0c6dd5d0ac082ec74b252fbd1b38"
+    },
+    "scripts/grating_tooth_depth.py": {
+      "bytes": 2290,
+      "sha256": "5cf20a3d4cfbada14257da43fd02680e36e0f650a38615ef617220880673f8ad"
+    },
+    "scripts/lumerical_grating3d.py": {
+      "bytes": 6555,
+      "sha256": "c94d48be928224ace40059572c8440d537c3a6e868d84ce78f74ec77a19ad28f"
+    },
+    "scripts/measure_finite_metric.py": {
+      "bytes": 17652,
+      "sha256": "0d9c5f599bcf1df9ea18735a7ce8e1fcf2fb5ceb1149d76d41879f2ad4f332cb"
+    },
+    "scripts/measure_rectilinear_tooth.py": {
+      "bytes": 10320,
+      "sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c"
+    },
+    "scripts/metric_duration.py": {
+      "bytes": 4570,
+      "sha256": "6264632b9b221d9c2e887718cd475782e3d5c3b1a20acceb9a94de47c2ddc67a"
+    },
+    "scripts/metric_native_checkpoint.py": {
+      "bytes": 7241,
+      "sha256": "8ac05a7dc24db5a5ffbece3deda8805391527685c446d3033338adb865a63a6d"
+    },
+    "scripts/metric_observation_plane.py": {
+      "bytes": 1989,
+      "sha256": "ae4ae2765c62df72af4811128071c0e723ffdba3830827e523668a1ba5b996fb"
+    },
+    "scripts/metric_target_resources.py": {
+      "bytes": 2582,
+      "sha256": "45c5eb2644ffdc5be9e38eabc8c00acccc8be760f5811017b6e193c70d2ffc8c"
+    },
+    "scripts/plan_grating_memory.py": {
+      "bytes": 4262,
+      "sha256": "d43de682cad958e9ebf2967e1f34462d12420736b2ae9ada3e3116294ad81670"
+    },
+    "scripts/profile_finite_metric.py": {
+      "bytes": 2995,
+      "sha256": "07523ccc62789c5318a4ca33fd9cc41f53a9497961dff06d00b65707c43a908e"
+    },
+    "scripts/qualify_finite_metric.py": {
+      "bytes": 7659,
+      "sha256": "bc5c4a4ff77b64a2b2fb441dee709054cb017c961d84d36c377b74d2598f9d16"
+    },
+    "scripts/reduce_finite_metric_device.py": {
+      "bytes": 5564,
+      "sha256": "47efbc2612969bddaa6485a5c2e8549812894ed4c445ab744fbcd286e1752cf3"
+    },
+    "scripts/reference_finite_grating.py": {
+      "bytes": 8873,
+      "sha256": "4768b264d30e3b33247455585f7b9c69db94d84a2a3ac1ea1f7b7420d076514e"
+    },
+    "scripts/summarize_metric_settling.py": {
+      "bytes": 2838,
+      "sha256": "7e0c8551d0b3b98cbc28bf20cf1c3372b913fb4991c1c8fc37bf27996b3836d8"
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "source": "Original Python and Jupyter acquisitions of an 8-tooth compact grating. Each program evolved an independent native FDTDX CPU Maxwell reference and device.",
+  "wavelength_um": [
+    1.5,
+    1.525,
+    1.55,
+    1.575,
+    1.6
+  ],
+  "guide_power": [
+    0.18147791891277074,
+    0.2504382229194045,
+    0.27117432805494723,
+    0.26986438519434236,
+    0.2579916602963321
+  ],
+  "s11": {
+    "real": [
+      0.11901908939025031,
+      -0.03792965737990348,
+      -0.04684089856278285,
+      0.1329053151088796,
+      -0.05760419287899035
+    ],
+    "imag": [
+      0.038052705650232076,
+      -0.10762102232427559,
+      0.11290657338741568,
+      -0.030352051661453234,
+      -0.08983661060222238
+    ]
+  },
+  "s21": {
+    "real": [
+      -0.17750491154268447,
+      0.4800064826238798,
+      -0.4233790093964385,
+      -0.03139004928393871,
+      0.4446584110151202
+    ],
+    "imag": [
+      0.38725950639202456,
+      -0.14153444654378466,
+      -0.3031906041707718,
+      0.5185354857676515,
+      -0.2455006269031517
+    ]
+  },
+  "role": {
+    "reference": {
+      "raw_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279",
+      "worker_sha256": "0d9c5f599bcf1df9ea18735a7ce8e1fcf2fb5ceb1149d76d41879f2ad4f332cb",
+      "source_eh_sha256": "2c7870036f20adb12603745586341b06d979a73135ba96dc3e42a50e858c7bb3",
+      "source_delay_sha256": "54242f8dc890b6d019caa20f3fe0792767c503bbc3ef2755b26cf1549f763131",
+      "upper_z_colocated_um": 0.93,
+      "output_x_lower_edge_um": -3.465,
+      "synchronized_step_seconds": 43.841503851002926,
+      "cells": 706860,
+      "steps": 3295,
+      "grid_shape": [
+        204,
+        33,
+        105
+      ],
+      "duration": {
+        "qualified": true,
+        "energy_tail_fractions": [
+          1.0,
+          3.9561673474963754e-06,
+          2.622347326265706e-13
+        ],
+        "max_incident_relative_l2": [
+          0.00021704618286156314,
+          0.0002129912315924148,
+          0.00021050115877888298,
+          0.00020948553440715793,
+          0.00020976982717743685
+        ],
+        "relative_power_changes": [
+          1.137411371183168e-06,
+          1.1113853251527895e-10
+        ]
+      },
+      "python_raw_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279",
+      "notebook_raw_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279",
+      "bitwise_equal_arrays": 14,
+      "platform": "cpu"
+    },
+    "device": {
+      "raw_sha256": "112bf500fbce4884bb68bf90db8f0bf2bb10ed15b514ea7c16953610bb0452b9",
+      "worker_sha256": "0d9c5f599bcf1df9ea18735a7ce8e1fcf2fb5ceb1149d76d41879f2ad4f332cb",
+      "source_eh_sha256": "2c7870036f20adb12603745586341b06d979a73135ba96dc3e42a50e858c7bb3",
+      "source_delay_sha256": "54242f8dc890b6d019caa20f3fe0792767c503bbc3ef2755b26cf1549f763131",
+      "upper_z_colocated_um": 0.93,
+      "output_x_lower_edge_um": -3.465,
+      "synchronized_step_seconds": 132.96835687699422,
+      "cells": 706860,
+      "steps": 8785,
+      "grid_shape": [
+        204,
+        33,
+        105
+      ],
+      "duration": {
+        "qualified": true,
+        "energy_tail_fractions": [
+          0.00013918906915932894,
+          5.3592513722833246e-05,
+          1.9044151486014016e-05
+        ],
+        "relative_guide_changes": [
+          0.001603086739910379,
+          0.0005269315103104242
+        ],
+        "return_gate": {
+          "max_reference_plane_relative_l2_change": [
+            0.00021704618286156314,
+            0.0002129912315924148,
+            0.00021050115877888298,
+            0.00020948553440715793,
+            0.00020976982717743685
+          ],
+          "max_absolute_return_change": [
+            0.00015946720664250367,
+            0.000184560327554847,
+            0.00019494706088519177,
+            0.00018939000562038767,
+            0.0001693903433614329
+          ],
+          "max_phase_change_rad": [
+            0.0008815285162336467,
+            0.0012111503714960568,
+            0.0006805906873175104,
+            5.350235581800258e-05,
+            0.0008177896328011788
+          ],
+          "amplitude_qualified": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_qualified": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reference_l2_limit": 0.002,
+          "absolute_amplitude_limit": 0.001,
+          "phase_amplitude_floor": 0.005,
+          "phase_limit_rad": 0.05,
+          "consecutive_changes": 2
+        },
+        "normalization_reference_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279"
+      },
+      "python_raw_sha256": "112bf500fbce4884bb68bf90db8f0bf2bb10ed15b514ea7c16953610bb0452b9",
+      "notebook_raw_sha256": "112bf500fbce4884bb68bf90db8f0bf2bb10ed15b514ea7c16953610bb0452b9",
+      "bitwise_equal_arrays": 15,
+      "platform": "cpu"
+    }
+  },
+  "source_index_sha256": "61fcb2becc6dc5de69bd92cf80c761f00f7cd10439157e05b643fb19e2cdbde6",
+  "sdk_gaussian_at_observation_plane": {
+    "geometry": "compact",
+    "actual_z_um": 0.93,
+    "raw_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279",
+    "wavelength_um": [
+      1.5,
+      1.525,
+      1.55,
+      1.575,
+      1.6
+    ],
+    "matched_vector_overlap": {
+      "electric": [
+        0.9695686096234596,
+        0.9685282212394305,
+        0.967498521885403,
+        0.9664661620660587,
+        0.9654166385682977
+      ],
+      "magnetic": [
+        0.9705922412926259,
+        0.9694511019051483,
+        0.9682905231332201,
+        0.9671107632921921,
+        0.9659104800498852
+      ]
+    },
+    "normal_incidence_negative": {
+      "electric": [
+        0.4970543477647727,
+        0.5064823840295755,
+        0.5158056377296645,
+        0.5250186877225446,
+        0.5340781181763471
+      ],
+      "magnetic": [
+        0.4914019492712465,
+        0.5014129162935719,
+        0.51086623172661,
+        0.5197859071651011,
+        0.5282290429076255
+      ]
+    },
+    "description": "Publicly specified downward Gaussian, TE polarization, physical waist, registered plane and tilt. Negative control places the beam at normal incidence.",
+    "definition": "Squared normalized complex E and H inner products on the recorded physical area; arbitrary amplitude and a global phase cancel separately per field. This measures beam shape, not delivered guide power.",
+    "scope": "Independent SDK overlap from the earlier compact reference with identical raw archive SHA."
+  }
+}

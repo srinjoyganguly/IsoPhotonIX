@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { MetricGratingControl } from './MetricGratingControl';
 import { CalibrationField, type FieldPlane } from './CalibrationField';
 
 type FieldCrop = Omit<FieldPlane,'values'|'description'> & {
@@ -109,5 +110,6 @@ export function FiniteGratingEvidence({routes,onConfigure}:{routes:FiniteGrating
     <GratingPorts key={'ports-'+route.arrays_sha256} data={data} source={source.name}/>
     {data.field_crop&&<RecordedGratingField key={'field-'+route.arrays_sha256} crop={data.field_crop}/>}
     <button type="button" className="button secondary compact" onClick={()=>onConfigure(route)}>Use these grating settings</button>
+    <MetricGratingControl/>
   </section>;
 }

@@ -1,0 +1,81 @@
+{
+  "protocol_sha256": "5c3cf569fe1cef518a518ddc44f6a203c425482f42b89c9fdf18ba2feed0785b",
+  "geometry_implementation_sha256": "c4061b2b4ec0fd8b1c91e97fa682a5773a0fc149092a3bb8236d0441b26506a5",
+  "quadrature": [
+    {
+      "nm": 40,
+      "cells": 13,
+      "max_absolute_area_fraction_error": 2.4940426390784864e-08
+    },
+    {
+      "nm": 20,
+      "cells": 13,
+      "max_absolute_area_fraction_error": 1.3870719911546203e-07
+    }
+  ],
+  "full_component_area_um2": [
+    1149.0441746548145,
+    785.223229508701
+  ],
+  "independent_closed_form_um2": [
+    1149.0441746548133,
+    785.2232295087019
+  ],
+  "relative_error": [
+    8.881784197001252e-16,
+    -1.1102230246251565e-15
+  ],
+  "groove_first_negative_control": {
+    "ridge_sample_fraction": 1.0,
+    "groove_sample_fraction": 0.0
+  },
+  "nominal_radial_periods": 38,
+  "centerline_periods_inside_filed_nonabsorbing_domain": 23.834351258751674,
+  "native_source_x_um": 2.8582013154835044,
+  "reconstruction_fiber_axis_at_source_um": 2.9199157587314675,
+  "fiber_mode": [
+    {
+      "wavelength_um": 1.5,
+      "neff": 1.4411463513700158,
+      "dispersion_residual": -4.440892098500626e-16,
+      "mode_continuity_abs": 0.0,
+      "radial_power_relative_error": 0.0,
+      "infinite_cladding_power_beyond_physical_radius": 8.673764587257736e-12
+    },
+    {
+      "wavelength_um": 1.525,
+      "neff": 1.4410717523889658,
+      "dispersion_residual": -4.440892098500626e-16,
+      "mode_continuity_abs": 0.0,
+      "radial_power_relative_error": 0.0,
+      "infinite_cladding_power_beyond_physical_radius": 1.5118152281933353e-11
+    },
+    {
+      "wavelength_um": 1.55,
+      "neff": 1.440997125313867,
+      "dispersion_residual": -2.930988785010413e-14,
+      "mode_continuity_abs": 0.0,
+      "radial_power_relative_error": -4.440892098500626e-16,
+      "infinite_cladding_power_beyond_physical_radius": 2.5918316166799048e-11
+    },
+    {
+      "wavelength_um": 1.575,
+      "neff": 1.4409224937175318,
+      "dispersion_residual": -2.2648549702353193e-13,
+      "mode_continuity_abs": 0.0,
+      "radial_power_relative_error": -2.220446049250313e-16,
+      "infinite_cladding_power_beyond_physical_radius": 4.37377973964451e-11
+    },
+    {
+      "wavelength_um": 1.6,
+      "neff": 1.440847880644887,
+      "dispersion_residual": -1.1581846592889633e-12,
+      "mode_continuity_abs": 0.0,
+      "radial_power_relative_error": 0.0,
+      "infinite_cladding_power_beyond_physical_radius": 7.270330616639551e-11
+    }
+  ],
+  "geometry_qualified": true,
+  "fiber_envelope_qualified": true,
+  "scope": "Exact chip areas and analytical continuous weak-guidance fiber checks. These controls do not propagate the finite 3D focusing grating or validate commercial S parameters."
+}
