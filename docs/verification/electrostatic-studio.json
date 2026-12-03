@@ -1,0 +1,77 @@
+{
+  "schema": "isophotonix-electrostatic-installed-browser",
+  "version": 1,
+  "passed": true,
+  "job": "ba22c4d0a33b4a87ae5c12498703b056",
+  "project_id": "f51e4648dce1407bbd743e798eea39e7",
+  "explicit_target_selection": true,
+  "off_grid_material_rejected": true,
+  "actual_device": "CPU / SciPy sparse direct",
+  "source_arrays_sha256": "96d810f0d12c737b33e6268602d0504c5ac28c7fd45e99e8f8851a686397c4f8",
+  "mesh": [
+    32,
+    64
+  ],
+  "top_V": -2.5,
+  "bottom_V": 0.5,
+  "static_epsilon_by_id": {
+    "component-strip-1": 6.5
+  },
+  "signed_measurements": {
+    "potential_V": {
+      "sample": -0.7730754594732059,
+      "units": "V",
+      "range": [
+        -2.4518232378694167,
+        0.45361551941671185
+      ],
+      "colors": 403
+    },
+    "Ey_V_per_m": {
+      "sample": 12191.129672054492,
+      "units": "V/m",
+      "range": [
+        -1479193.619638122,
+        1490609.750049054
+      ],
+      "colors": 276
+    },
+    "Ez_V_per_m": {
+      "sample": 409770.5863417205,
+      "units": "V/m",
+      "range": [
+        343326.37715033663,
+        2685222.654309292
+      ],
+      "colors": 229
+    },
+    "epsilon_r": {
+      "sample": 6.5,
+      "units": "1",
+      "range": [
+        1,
+        6.5
+      ],
+      "colors": 6
+    }
+  },
+  "capacitance_F_per_m": 2.140447330720211e-11,
+  "bottom_C_per_m": 6.421341992160635e-11,
+  "top_C_per_m": -6.42134199216063e-11,
+  "clicked_probe": "y = 0.59375 \u00b5m, z = 0.53125 \u00b5m \u00b7 -0.45537 V",
+  "desktop": [
+    900,
+    450
+  ],
+  "mobile": [
+    330,
+    165
+  ],
+  "raw_zip_sha256": "ccdc0adcb6fcd4f64d7c81889570effa633f2b55a6d4ca0fbee5f70f6d65147f",
+  "replay_zip_sha256": "7552cf4ad74cfffe6b895255414a5812e2441e1abdc5c8933b5da2a39e018e49",
+  "browser_errors": [],
+  "local_screenshot_sha256": "c476e068a9bddf5e9693ad55ba9bfda0c5d00ca94cd05b87c3ffdee5154848d9",
+  "local_screenshot_path": "datasets/electrostatic-study/electrostatic-browser.png",
+  "browser": "Microsoft Edge / headless",
+  "checker_sha256": "096f7488836ad86cc72aa3aa7b9223e63526e0013e0bd15593af01ef766ca0d3"
+}

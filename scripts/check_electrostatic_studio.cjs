@@ -14,6 +14,7 @@ async function main() {
     const page = await browser.newPage({viewport:{width:1430,height:1000},acceptDownloads:true});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const label = name=>page.getByLabel(name,{exact:true});
+    const select = name=>page.getByRole('combobox',{name,exact:true});
     const button = name=>page.getByRole('button',{name,exact:true});
     const save = async control=>{
       const [file]=await Promise.all([page.waitForEvent('download'),control.click()]);
@@ -21,10 +22,10 @@ async function main() {
     };
     await page.goto(origin);
     await label('Project name').fill('Electrode field qualification');
-    await label('Starting geometry').selectOption('electrostatic');
+    await select('Starting geometry').selectOption('electrostatic');
     await button('Create project').click();
     await button('Studies & results').click();
-    const target=label('Execution target'),add=button('Add study');
+    const target=select('Execution target'),add=button('Add study');
     assert.equal(await target.inputValue(),'');
     assert.ok(await add.isDisabled());
     await target.selectOption('cpu');
@@ -58,7 +59,7 @@ async function main() {
     const choices={potential_V:'Electric potential',Ey_V_per_m:'Lateral electric field Ey',
       Ez_V_per_m:'Vertical electric field Ez',epsilon_r:'Static relative permittivity'};
     for(const [field,name] of Object.entries(choices)){
-      await label('Field to inspect').selectOption(field);
+      await select('Field to inspect').selectOption(field);
       const image=page.getByRole('img',{name:name+' measured across y and z',exact:true});
       await image.waitFor();
       const response=await getField(field);
@@ -80,7 +81,7 @@ async function main() {
     }
     assert.ok(observations.Ez_V_per_m.sample>0);
     assert.deepEqual(observations.epsilon_r.range,[1,6.5]);
-    await label('Field to inspect').selectOption('potential_V');
+    await select('Field to inspect').selectOption('potential_V');
     const heatmap=page.getByRole('img',{name:'Electric potential measured across y and z',exact:true});
     await heatmap.waitFor();
     const desktop=await heatmap.boundingBox();assert.ok(desktop.width>180&&desktop.height>70);
