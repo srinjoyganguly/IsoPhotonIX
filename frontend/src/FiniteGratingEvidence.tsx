@@ -102,8 +102,8 @@ export function FiniteGratingEvidence({routes,onConfigure}:{routes:FiniteGrating
     <p>{data.vendor_guide_increment_rms_rad===null?'Tidy3D publishes a guide-power figure with ±0.08 dB digitization uncertainty here. External phase and reflection are unavailable.':
       `The RMS difference between successive guide-phase increments is ${data.vendor_guide_increment_rms_rad.toFixed(3)} rad. The filed Ansys fiber mode is flagged unverified, so its absolute phase is unresolved.`} <a href={source.url} target="_blank" rel="noreferrer">Published {source.name} example</a></p>
     <p>{data.cells.toLocaleString()} cells · {data.steps.map(n=>n.toLocaleString()).join(' + ')} reference and device steps · {data.cuda_seconds.map(n=>n.toFixed(2)).join(' + ')} elapsed CUDA seconds. Aperture checks passed at {counted(data.crop_pass)} wavelengths.</p>
-    <GratingPorts key={route.arrays_sha256} data={data} source={source.name}/>
-    {data.field_crop&&<RecordedGratingField key={route.arrays_sha256} crop={data.field_crop}/>}
+    <GratingPorts key={'ports-'+route.arrays_sha256} data={data} source={source.name}/>
+    {data.field_crop&&<RecordedGratingField key={'field-'+route.arrays_sha256} crop={data.field_crop}/>}
     <button type="button" className="button secondary compact" onClick={()=>onConfigure(route)}>Use these grating settings</button>
   </section>;
 }

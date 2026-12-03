@@ -33,6 +33,8 @@ async function main(){
         assert.deepEqual(values,[String(Math.round(d.wavelength_um[i]*1000)),(100*d.local_power[i]).toFixed(2)+'%',
           (100*d.vendor_power[i]).toFixed(2)+'%',(d.delta_pp[i]>0?'+':'')+d.delta_pp[i].toFixed(2)]);
       }
+      assert.equal(await panel.getByText('Inspect complex port measurements',{exact:true}).count(),1);
+      assert.equal(await panel.getByText('Inspect measured Ey field',{exact:true}).count(),d.field_crop?1:0);
       await panel.getByText('Inspect complex port measurements',{exact:true}).click();
       const signed=value=>(value>0?'+':'')+value.toFixed(5);
       const gate=value=>value===null?'Unresolved':value?'Within limit':'Outside limit';
