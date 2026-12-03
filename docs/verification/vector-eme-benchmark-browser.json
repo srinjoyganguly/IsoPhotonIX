@@ -1,0 +1,221 @@
+{
+  "source_sha256": {
+    "vector-eme-meep-step-protocol.json": "d0b52545c5e39d8dc8eb8aaa470df4edf6834cd78ad142976b396d7c8a62cf1a",
+    "vector-eme-meep-step.json": "ccefd39af6df282be371c8d8715a677030cf63476ecae1011072d9a9bc8cd777",
+    "vector-eme-meep-matched-step.json": "8e6e63636413b3d08ffe8f667821a1b766599e79573079eb7610249ab54146ae",
+    "vector-eme-continuous-solids.json": "9d2ca20a68b1e3a549076d87767787440ea62383fffae69ae0070e20ce9deb02",
+    "vector-eme-meep-matched-native-flux.json": "dadbed846e79521146f7f93a75645070f58a596ab4382b97c366be63d23534b0",
+    "vector-eme-meep-open-protocol.json": "645397503755d39bb763cb16527b1d3eed2745ff3b7f5ce4f58ca7fc9258f3db",
+    "vector-eme-meep-open-step.json": "836d3b9ca04c1c5d5c70d671d72cf61229dd2b07aacb63e76bd308625196b081",
+    "vector-lossy-tidy-protocol.json": "efcf0d64d6c6c1642b76c5ec8847ffbc5714508af95c46b2990be38b5b0dd5db",
+    "vector-lossy-tidy.json": "0cfa7cbf8d46e96be2a60bc160f037b9239c40f207a31fdf215e4b86f9db1eb6",
+    "vector-lossy-tidy-tracking-protocol.json": "6fb3be7e4894f540419298aad37db2ed6e7f9c30cc1843c6bd46131c0cbe11cc",
+    "vector-lossy-tidy-tracking.json": "e5f6ce7126a4ceed661e5a2e550a332f5c272841eea170323326820eb0751d15",
+    "vector-lossy-shared-tensor-protocol.json": "abdd811153e004dbe04c9986c3443ea0ede6c56b2f7ae19ca06005b039834405",
+    "vector-lossy-shared-tensor.json": "e6cf751ec22c489b690cf009f37ea32fba3cbb0d7a83e18eb39e69f38a5fca68",
+    "vector-lossy-shared-tensor-refinement-protocol.json": "0565630b04a86a22d906292e0697b081aa96c03ae5a7ebee80595441b475430f",
+    "vector-lossy-shared-tensor-refinement.json": "78f2cbabb10b3b8b63acc301bce40a081ab7c01be17f04126b5374b3f4abe3ef",
+    "vector-lossy-parity-protocol.json": "f27966cde3d8102fbb6bf7a7ac9053e98949efa87ebfbb38489c5479d37c1910",
+    "vector-lossy-parity.json": "18a8e4c25b5ca40d99b24d945d8ddf7d16aa1ccd1e2ca181919144cb8764b621"
+  },
+  "views": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "layout": {
+        "panel_width_px": 1061,
+        "viewport_width_px": 1440,
+        "controls_fit": true,
+        "horizontal_tables": 0
+      },
+      "tested": [
+        {
+          "pol": "TE",
+          "geometry": "Prism and block",
+          "rows": 4
+        },
+        {
+          "pol": "TE",
+          "geometry": "Matched material",
+          "rows": 4
+        },
+        {
+          "pol": "TM",
+          "geometry": "Prism and block",
+          "rows": 4
+        },
+        {
+          "pol": "TM",
+          "geometry": "Matched material",
+          "rows": 4
+        }
+      ],
+      "guideChecks": [
+        {
+          "method": "Single index target",
+          "field_overlaps": [
+            "0.0000",
+            "0.9920",
+            "—",
+            "—"
+          ],
+          "field_status": [
+            "Withheld",
+            "Identified",
+            "Unverified",
+            "Unverified"
+          ]
+        },
+        {
+          "method": "Field tracking",
+          "field_overlaps": [
+            "0.9854",
+            "0.9920",
+            "0.0048",
+            "0.0036"
+          ],
+          "field_status": [
+            "Identified",
+            "Identified",
+            "Withheld",
+            "Withheld"
+          ]
+        },
+        {
+          "method": "Shared interface tensor",
+          "field_overlaps": [
+            "0.9980",
+            "1.0000",
+            "0.9991",
+            "1.0000"
+          ],
+          "field_status": [
+            "Identified",
+            "Identified",
+            "Identified",
+            "Identified"
+          ]
+        },
+        {
+          "method": "Mirror-symmetry tracking",
+          "field_overlaps": [
+            "0.9920",
+            "0.9976",
+            "0.9971"
+          ],
+          "field_status": [
+            "Identified",
+            "Identified",
+            "Identified"
+          ]
+        }
+      ],
+      "open_mesh_rows": 4,
+      "archive_members": 21,
+      "downloaded": "vector-waveguide-evidence.zip",
+      "native_jobs_submitted": 0,
+      "page_errors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "panel_width_px": 330,
+        "viewport_width_px": 390,
+        "controls_fit": true,
+        "horizontal_tables": 6
+      },
+      "tested": [
+        {
+          "pol": "TE",
+          "geometry": "Prism and block",
+          "rows": 4
+        },
+        {
+          "pol": "TE",
+          "geometry": "Matched material",
+          "rows": 4
+        },
+        {
+          "pol": "TM",
+          "geometry": "Prism and block",
+          "rows": 4
+        },
+        {
+          "pol": "TM",
+          "geometry": "Matched material",
+          "rows": 4
+        }
+      ],
+      "guideChecks": [
+        {
+          "method": "Single index target",
+          "field_overlaps": [
+            "0.0000",
+            "0.9920",
+            "—",
+            "—"
+          ],
+          "field_status": [
+            "Withheld",
+            "Identified",
+            "Unverified",
+            "Unverified"
+          ]
+        },
+        {
+          "method": "Field tracking",
+          "field_overlaps": [
+            "0.9854",
+            "0.9920",
+            "0.0048",
+            "0.0036"
+          ],
+          "field_status": [
+            "Identified",
+            "Identified",
+            "Withheld",
+            "Withheld"
+          ]
+        },
+        {
+          "method": "Shared interface tensor",
+          "field_overlaps": [
+            "0.9980",
+            "1.0000",
+            "0.9991",
+            "1.0000"
+          ],
+          "field_status": [
+            "Identified",
+            "Identified",
+            "Identified",
+            "Identified"
+          ]
+        },
+        {
+          "method": "Mirror-symmetry tracking",
+          "field_overlaps": [
+            "0.9920",
+            "0.9976",
+            "0.9971"
+          ],
+          "field_status": [
+            "Identified",
+            "Identified",
+            "Identified"
+          ]
+        }
+      ],
+      "open_mesh_rows": 4,
+      "archive_members": 21,
+      "downloaded": "vector-waveguide-evidence.zip",
+      "native_jobs_submitted": 0,
+      "page_errors": []
+    }
+  ]
+}

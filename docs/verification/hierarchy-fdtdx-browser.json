@@ -1,0 +1,34 @@
+{
+  "views": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "matched_native_samples": 48,
+      "withheld_phases": 48,
+      "controls_fit": true,
+      "download": "four-port-fdtdx.zip",
+      "archive_bytes": 98919,
+      "mask_sha256": "60dd4c4be5542f0b0308dc3e720985aa723d07f42506ba0c719d02a6ca4fcef5",
+      "errors": [],
+      "external": [],
+      "native_jobs_launched": 0
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "matched_native_samples": 48,
+      "withheld_phases": 48,
+      "controls_fit": true,
+      "download": "four-port-fdtdx.zip",
+      "archive_bytes": 98919,
+      "mask_sha256": "60dd4c4be5542f0b0308dc3e720985aa723d07f42506ba0c719d02a6ca4fcef5",
+      "errors": [],
+      "external": [],
+      "native_jobs_launched": 0
+    }
+  ]
+}
