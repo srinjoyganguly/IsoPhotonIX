@@ -1,0 +1,49 @@
+"""Run the certified half-cell-z ring sequentially, measuring fresh GPU capacity and native times."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+from scripts.calibrate_layout_ports3d import gpu_lock_path
+from scripts.loaded_ring_x_registration import digest,key,read
+from scripts.ring_vertical_device import ROLES
+from scripts.run_ring_direction_campaign import observed_run
+
+
+def run(data):
+    data=data.resolve();frozen=data/"frozen";cert=data/"certificate.json"
+    if not cert.exists() or json.loads(cert.read_bytes())["frozen_sources_sha256"]!=digest(frozen/"vertical-manifest.json"):
+        raise ValueError("The geometry and frozen numerical program have not been certified.")
+    env=dict(os.environ,PYTHONPATH=str(frozen),XLA_PYTHON_CLIENT_PREALLOCATE="false",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
+    # The FDTDX CUDA import is responsible for the actual backend and verifies device.platform.
+    # Match the archived profile's automatic backend selection, then explicitly select/verify GPU.
+    env.pop("JAX_PLATFORMS",None)
+    with gpu_lock_path().open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        memory=data/"fresh-memory.json"
+        if not memory.exists():
+            command=[sys.executable,"scripts/profile_ring_wall_memory.py","--source",str(frozen),"--vendor","lumerical",
+                     "--base-mesh","20","--candidate-mesh","24","--model","reciprocal-wall","--output",str(memory)]
+            with (data/f"memory-{time.time_ns()}.log").open("x") as stream:
+                subprocess.run(command,cwd=frozen,env=env,stdout=stream,stderr=subprocess.STDOUT,check=True)
+        for role in ROLES:
+            name=key(24,role);m=data/(name+".json")
+            if m.exists():
+                old,_=read(data,name)
+                if old["certificate_sha256"]!=digest(cert):raise ValueError("Unrelated checkpoint cannot be reused.")
+                continue
+            log=data/f"{name}-{time.time_ns()}.log"
+            with log.open("x") as stream:
+                observed_run([sys.executable,"-m","scripts.ring_vertical_device",role,str(data)],frozen,env,stream,
+                             log.with_suffix(".telemetry.json"),m)
+            receipt,_=read(data,name)
+            print(name,receipt["native"]["performance"]["cuda_event_elapsed_seconds"],flush=True)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("data",type=Path)
+    run(p.parse_args().data)
