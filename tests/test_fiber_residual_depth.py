@@ -4,6 +4,7 @@ import numpy as np
 
 from scripts.calibrate_finite_grating import aligned, settings
 from scripts.grating_residual_depth import apply
+from scripts.grating_tooth_depth import apply as apply_tooth_depth
 
 
 class ResidualDepthTests(unittest.TestCase):
@@ -35,3 +36,30 @@ class ResidualDepthTests(unittest.TestCase):
     def test_other_geometry_requires_a_separate_registration(self):
         with self.assertRaisesRegex(ValueError,'extended straight-grating'):
             apply({'geometry':'lumerical'},None,None)
+
+    def test_tooth_depth_has_exact_vertical_limit_and_unchanged_terminal_and_tail(self):
+        mesh = 12
+        m = settings('tidy3d', mesh, 'residual-and-tooth-depth', grating_domain='mirror-y', resolve_weak_return=True)
+        step = 1 / mesh
+        x = (np.arange(-16, 15 * mesh) + 0.31) * step
+        y = (np.arange(-4, 5) + 0.5) * step
+        z = (np.arange(-6, 9) + 0.2) * step
+        si, oxide = m['n_si'] ** 2, m['n_oxide'] ** 2
+        height = m['height']
+        weights = np.maximum(0, np.minimum(z + step / 2, height) - np.maximum(z - step / 2, 0)) / step
+        original = aligned(np.broadcast_to(oxide + (si - oxide) * weights, (len(x), len(y), len(z))))
+        base = apply(m, (x, y, z), original.copy())
+        corrected = apply_tooth_depth(m, (x, y, z), original.copy())
+        outside = (x < -2 * step) | (x > m['period'] * m['teeth'] + 2 * step)
+        np.testing.assert_array_equal(corrected[:, outside], base[:, outside])
+        inside = np.argmin(abs(x - 0.24))
+        for component in range(3):
+            center = z if component == 2 else z - step / 2
+            fill = np.maximum(0, np.minimum(center + step / 2, height) - np.maximum(center - step / 2, 0)) / step
+            expected = 1 / (fill / si + (1 - fill) / oxide) if component == 2 else oxide + (si - oxide) * fill
+            np.testing.assert_allclose(corrected[component, inside, 4], expected, atol=1e-12, rtol=0)
+        self.assertGreater(np.max(abs(corrected - base)), 0.1)
+        for geometry, resolution, domain in [('tidy3d', 16, 'mirror-y'), ('tidy3d', 12, 'full'), ('lumerical', 12, 'mirror-y')]:
+            with self.subTest(geometry=geometry, resolution=resolution, domain=domain):
+                with self.assertRaises(ValueError):
+                    settings(geometry, resolution, 'residual-and-tooth-depth', grating_domain=domain)

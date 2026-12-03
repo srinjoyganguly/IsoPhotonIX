@@ -25,8 +25,8 @@ def inspect(baseline, control, cache):
         if any(a['settings'][k]!=b['settings'][k] for k in ('geometry','resolution','period','teeth','height','etch','angle_deg','waist')):
             raise ValueError('Require identical optical geometry, source and mesh.')
         s,t=(r['settings'].get('grating_material_model','volume-average') for r in reports)
-        if (s,t)!=('volume-average','residual-depth-only'):
-            raise ValueError('Expected the preregistered residual-depth intervention.')
+        if (s,t) not in (('volume-average','residual-depth-only'),('residual-depth-only','residual-and-tooth-depth')):
+            raise ValueError('Expected a preregistered fixed-source vertical material intervention.')
         x,y=archives
         exact={}
         for key in ('ref_source_E','ref_source_H','ref_source_time_offset_E','ref_source_time_offset_H',

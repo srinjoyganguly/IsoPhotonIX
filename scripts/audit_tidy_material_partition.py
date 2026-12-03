@@ -7,18 +7,10 @@ import numpy as np
 
 from scripts import calibrate_finite_grating as grating
 from scripts.grating_residual_depth import apply as add_residual_correction
+from scripts.grating_tooth_depth import fraction, previous_average, vertical_shape
 from scripts.qualify_fiber_apertures import ROOT, sha
 
 PROTOCOL = ROOT / "docs/verification/finite-fiber-tidy-material-partition-protocol.json"
-
-
-def fraction(x, width, lo, hi):
-    return np.clip((np.minimum(x + width / 2, hi) - np.maximum(x - width / 2, lo)) / width, 0, 1)
-
-
-def previous_average(values, axis):
-    indices = np.maximum(0, np.arange(values.shape[axis]) - 1)
-    return (values + np.take(values, indices, axis=axis)) / 2
 
 
 def legacy_ridge(m, x, y, step):
@@ -29,19 +21,6 @@ def legacy_ridge(m, x, y, step):
         start = j * m["period"]
         teeth += fraction(x, step, start, start + m["fill"] * m["period"])
     return taper + teeth[:, None] * fraction(y, step, -m["width"] / 2, m["width"] / 2)
-
-
-def vertical_shape(model, zs, component):
-    step = 1 / model["resolution"]
-    si, oxide = model["n_si"] ** 2, model["n_oxide"] ** 2
-    old_cell = fraction(zs, step, 0, model["height"])
-    if component == 2:
-        new = 1 / (old_cell / si + (1 - old_cell) / oxide)
-        old = oxide + (si - oxide) * old_cell
-    else:
-        new = oxide + (si - oxide) * fraction(zs - step / 2, step, 0, model["height"])
-        old = oxide + (si - oxide) * previous_average(old_cell, 0)
-    return new - old
 
 
 def native_hashes(array, path, expected):
