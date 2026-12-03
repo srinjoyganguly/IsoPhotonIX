@@ -1049,8 +1049,13 @@ def film_heat_example():
 
 
 @app.get('/api/periodic/example')
-def periodic_example(polarization: Literal['te','tm']='te'):
-    from .periodic_project import example_periodic_project
+def periodic_example(polarization: Literal['te','tm']='te', benchmark: Literal['straight-tooth'] | None=None,
+                     device: Literal['cpu','gpu']='cpu'):
+    from .periodic_project import example_periodic_project, published_tooth_project
+    if benchmark == 'straight-tooth':
+        if polarization != 'te':
+            raise HTTPException(422,'The measured straight-tooth benchmark uses TE polarization.')
+        return published_tooth_project(device).model_dump()
     return example_periodic_project(polarization).model_dump()
 
 

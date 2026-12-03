@@ -65,6 +65,62 @@
           "Signed Re(Ey) at 1.550 \u00b5m in solver units. x spans -50.9667 to 13.2833 \u00b5m and z spans -2.9050 to 1.8450 \u00b5m.\n"
         ]
       }
+    },
+    {
+      "geometry": "tidy3d",
+      "domain": "mirror-y",
+      "mesh": 17,
+      "passed": true,
+      "reference_arrays_sha256": "99a49cca9e62a45ef85b63ecd57dbaa4229e702f70c5b2f8464b313f2fb5c6b3",
+      "reference_report_sha256": "9024a3cbf59d3f19666f7df427d4aed3c253fc2c0ef286a5a7701ccd7f9b4be4",
+      "sha256": "6aa4d7f3019640a8c70e05158a60457322c6bdf2abefc4de1e964ae52474aa7e",
+      "size_bytes": 26251307,
+      "material": "direct-yee",
+      "native_worker_sha256": "3ba610b2ab5eb8766ba4bcb845025fada7768c607fb1a1a4d56e4f051a4511ce",
+      "python": {
+        "matched_arrays": 51,
+        "acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "array_bytes_identical": true
+      },
+      "notebook": {
+        "matched_arrays": 51,
+        "acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "array_bytes_identical": true
+      }
+    },
+    {
+      "geometry": "tidy3d",
+      "domain": "mirror-y",
+      "mesh": 12,
+      "passed": true,
+      "reference_arrays_sha256": "74d75af09558153adb05063e058e44ac90b4c5eef075ec2d4b0f537c0281b698",
+      "reference_report_sha256": "8dd66189fae18164b5f52d5a94fb60cc3484e21f8cb0a9a65a885332b57e69b8",
+      "sha256": "eee5c6058ee4776d02088a803b894719bf8001ef23c6e6d763f2268910f0437c",
+      "size_bytes": 13247112,
+      "material": "residual-and-tooth-depth",
+      "native_worker_sha256": "3ba610b2ab5eb8766ba4bcb845025fada7768c607fb1a1a4d56e4f051a4511ce",
+      "python": {
+        "matched_arrays": 51,
+        "acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "array_bytes_identical": true
+      },
+      "notebook": {
+        "matched_arrays": 51,
+        "acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "array_bytes_identical": true
+      }
     }
   ]
 }

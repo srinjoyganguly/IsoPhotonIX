@@ -17,6 +17,18 @@ export function useDiffractionTarget(device:'cpu'|'gpu'|'',retry=0){
   },[device,retry,key]);
   return state?.key===key?state:undefined;
 }
+export function ToothTarget({onChange}:{onChange:(d:'cpu'|'gpu'|'')=>void}){
+  const [device,setDevice]=useState<'cpu'|'gpu'|''>('');
+  const [retry,setRetry]=useState(0);
+  const target=useDiffractionTarget(device,retry);
+  useEffect(()=>onChange(target?.available?device:''),[device,target,onChange]);
+  return <><p>One repeating tooth at 14.5° incidence. Inspect all reflected and transmitted orders over 1500–1600 nm.</p>
+    <label>Diffraction execution target<select required value={device} onChange={e=>{onChange('');setDevice(e.target.value as typeof device);}}>
+      <option value="">Choose a local target…</option><option value="cpu">Fourier modal · CPU</option><option value="gpu">Fourier modal · NVIDIA GPU</option></select></label>
+    {device&&<p role="status">{target?.available?'Available locally · '+(target.label||device.toUpperCase()):target?.reason||'Checking the selected local target…'}</p>}
+    {target&&!target.available&&<button type="button" onClick={()=>setRetry(n=>n+1)}>Retry diffraction target</button>}</>;
+}
+
 export function useDiffractionAdmission(project:Project,study?:PeriodicStudy){return useStudyAdmission<NativeDiffraction>(project,study);}
 export function DiffractionAdmission({check}:{check:ReturnType<typeof useDiffractionAdmission>}){
   if(check.error)return <p role="alert" className="studio-error">{check.error}</p>;

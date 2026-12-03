@@ -27,11 +27,27 @@
       "mesh": 12,
       "rows": 5,
       "native_arrays_sha256": "9189bf3b910c174ad5ff9797968476ebced88b3fe87653434d376e37c3f8224d"
+    },
+    {
+      "geometry": "tidy3d",
+      "material": "direct-yee",
+      "mesh": 17,
+      "rows": 5,
+      "native_arrays_sha256": "99a49cca9e62a45ef85b63ecd57dbaa4229e702f70c5b2f8464b313f2fb5c6b3"
+    },
+    {
+      "geometry": "tidy3d",
+      "material": "residual-and-tooth-depth",
+      "mesh": 12,
+      "rows": 5,
+      "native_arrays_sha256": "74d75af09558153adb05063e058e44ac90b4c5eef075ec2d4b0f537c0281b698"
     }
   ],
   "desktop_px": 1440,
   "mobile_px": 390,
   "all_values_matched": true,
+  "complex_ports_all_bins": true,
+  "signed_mesh_deltas": true,
   "selected_mesh_and_geometry": true,
   "explicit_target_still_required": true,
   "page_errors": []

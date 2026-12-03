@@ -158,3 +158,26 @@ def example_periodic_project(polarization='te'):
     if polarization not in examples:
         raise ValueError('Choose TE or TM polarization.')
     return normalize_project(examples[polarization]().model_dump())
+
+
+def published_tooth_project(device="cpu"):
+    """Editable TE cross-section of the 620 nm straight coupler unit cell."""
+    from .project import normalize_project
+    spec = PeriodicTE(
+        period_um=.62, top_index=1., bottom_index=3.47, incidence_deg=14.5, device=device,
+        wavelength_um=[(1500 + 2.5*i)/1000 for i in range(41)], half_orders=25, field_wavelength_index=20,
+        layers=[
+            dict(thickness_um=.42, ridge_index=1.44, groove_index=1.44, fill=1.),
+            dict(thickness_um=.16, ridge_index=3.47, groove_index=1.44, fill=.8),
+            dict(thickness_um=.10, ridge_index=3.47, groove_index=3.47, fill=1.),
+            dict(thickness_um=2., ridge_index=1.44, groove_index=1.44, fill=1.),
+        ],
+    )
+    project = normalize_project(spec.model_dump())
+    data = project.model_dump()
+    data['name'] = 'Straight grating tooth unit cell'
+    data['studies'][0]['name'] = 'TE tooth diffraction at 14.5 degrees'
+    names = ('Top oxide', 'Patterned silicon tooth', 'Residual silicon film', 'Buried oxide')
+    for obj, name in zip(data['geometry']['objects'], names, strict=True):
+        obj['name'] = name
+    return normalize_project(data)
