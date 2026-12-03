@@ -1,0 +1,38 @@
+{
+  "schema": "isophotonix-lumerical-liquid-crystal-qualification",
+  "version": 1,
+  "registered": "After inspecting the vendor's public 20-point spectrum and before making any Meep measurements of this structure. Use the native source values without optical adjustment.",
+  "vendor": {
+    "article": "https://optics.ansys.com/hc/en-us/articles/360042216294-Polarization-properties-of-a-uniaxial-liquid-crystal",
+    "attachment": "https://optics.ansys.com/hc/en-us/article_attachments/360056229774",
+    "file_sha256": "dfc99bd490124789b374dd120112599f15e3f7efada34cd5db1b31bc0161365f",
+    "native_outputs": "20 thickness values and corresponding far-field polarization-ellipse major/minor ratios stored in the LCD.fsp reported sweep; do not reconstruct the vendor data from its analytical half-wave condition."
+  },
+  "physics": {
+    "wavelength_um": 0.55,
+    "background_index": 1.5,
+    "ordinary_index": 1.5,
+    "extraordinary_index": 1.6,
+    "native_director_angles_rad": [
+      1.5707963267948966,
+      0
+    ],
+    "incidence": "Normal plane in the 1.5 background with equal coherent Ex/Ey amplitude at 45°. The reported ellipticity is invariant to the in-plane exchange of principal x/y at this incidence and polarization.",
+    "geometry": "Single homogeneous slab in the same material at both sides, in a 1.5 index background; use all 20 native thicknesses from 2 to 3 µm inclusive. Single near-monochromatic Gaussian pulse. Physical cell z=7 µm, PML=.7 µm, planar source z=−2.25 µm and monitor z=+2.25 µm. x/y span two periodic grid cells, zero Bloch vector, no subpixel smoothing, Courant 0.5."
+  },
+  "mesh_cells_per_um": [
+    64,
+    128
+  ],
+  "analysis": "Obtain measured, consistently timed complex transmitted Ex/Ey by DFT. Form the real two-dimensional ellipse matrix whose columns are Re(E) and -Im(E). Divide its smaller singular value by its larger one. Compare this stable minor/major against the reciprocal of each published major/minor, including its near-linear peak. Preserve raw Jones field, native data, hashes, timings, stage validity and unsmoothed results. Independently compute both principal Fabry-Perot transmission channels in n=1.5 background and their ellipse. Report an illustrative 400-sample global-time-phase discretization range to characterize the vendor analysis, never to fit to vendor data.",
+  "gates": {
+    "all_20_vendor_points_and_finite_native_dtfs": true,
+    "minimum_input_closed_relative_power_per_polarization": 0.01,
+    "maximum_early_late_relative_complex_dft_drift": 0.00001,
+    "maximum_absolute_minor_over_major_error_finest": 0.025,
+    "root_mean_square_absolute_minor_over_major_error_finest": 0.012,
+    "maximum_best_thickness_bin_error": 1,
+    "independent_analytic_vs_native_finest_maximum_absolute_minor_over_major": 0.025
+  },
+  "comparison_limits": "Vendor ellipse calculation samples optical phase at 400 points, potentially biasing large major/minor ratios at near-linear polarization. Original absolute major/minor mismatch will also be reported, without a threshold. Original FDTD used its own mesh and solver source. We compare ellipticity, not absolute E or propagation phase."
+}
