@@ -1,0 +1,135 @@
+{
+  "schema": "isophotonix-periodic-cpu-field-invariants-v1",
+  "cases": {
+    "te": {
+      "sampling": {
+        "highest_order": 63,
+        "highest_order_grid_shape": [
+          70,
+          511
+        ],
+        "lateral_samples_per_fastest_period": 8.005969344767532,
+        "all_layer_faces_um": [
+          0.0,
+          0.21,
+          0.4
+        ],
+        "thick_film_spectrum_valid": true,
+        "thick_film_field_reason": "Resolving all retained spatial harmonics would exceed 160,000 field samples.",
+        "thick_film_power_residual": 9.71445146547012e-17
+      },
+      "field_component": "Ey",
+      "case": {
+        "period_um": 1.56,
+        "top_index": 1.22,
+        "bottom_index": 1.62,
+        "incidence_deg": 27.0,
+        "device": "cpu",
+        "wavelength_um": [
+          1.23
+        ],
+        "half_orders": 17,
+        "layers": [
+          {
+            "thickness_um": 0.21,
+            "ridge_index": 2.37,
+            "groove_index": 1.15,
+            "fill": 0.42,
+            "centre_fraction": -0.08
+          },
+          {
+            "thickness_um": 0.19,
+            "ridge_index": 1.85,
+            "groove_index": 1.15,
+            "fill": 0.55,
+            "centre_fraction": 0.16
+          }
+        ],
+        "study_type": "periodic-te"
+      },
+      "max_absolute_errors": {
+        "Bloch_edges": 2.5049310886356963e-15,
+        "front_scalar_trace": 2.424922536124218e-15,
+        "rear_scalar_trace": 1.942097114741681e-15,
+        "lateral_envelope_translation": 2.852301022535568e-14,
+        "translated_r": 1.0441908018455664e-14,
+        "translated_t": 7.27047753766077e-15,
+        "power_normalized_reciprocal_t00": 4.2459354316225824e-14,
+        "uniform_Fresnel_all_spatial_samples": 7.027150473277823e-16
+      },
+      "threshold": 1e-10,
+      "native_field_shape": [
+        38,
+        143
+      ],
+      "exact_oblique_cutoff_trials": 30,
+      "incorrectly_qualified_cutoffs": [],
+      "scope": "Independent physical front/rear tangential scalar amplitudes, lateral Bloch/translation of the full complex field and reciprocity after admittance normalization. Independent Fresnel reconstruction inside a single oblique film. All calculations use NumPy CPU."
+    },
+    "tm": {
+      "sampling": {
+        "highest_order": 63,
+        "highest_order_grid_shape": [
+          143,
+          511
+        ],
+        "lateral_samples_per_fastest_period": 8.005969344767532,
+        "all_layer_faces_um": [
+          0.0,
+          0.21,
+          0.4
+        ],
+        "thick_film_spectrum_valid": true,
+        "thick_film_field_reason": "Resolving all retained spatial harmonics would exceed 160,000 field samples.",
+        "thick_film_power_residual": 9.71445146547012e-17
+      },
+      "field_component": "Hy",
+      "case": {
+        "period_um": 1.56,
+        "top_index": 1.22,
+        "bottom_index": 1.62,
+        "incidence_deg": 27.0,
+        "device": "cpu",
+        "wavelength_um": [
+          1.23
+        ],
+        "half_orders": 17,
+        "layers": [
+          {
+            "thickness_um": 0.21,
+            "ridge_index": 2.37,
+            "groove_index": 1.15,
+            "fill": 0.42,
+            "centre_fraction": -0.08
+          },
+          {
+            "thickness_um": 0.19,
+            "ridge_index": 1.85,
+            "groove_index": 1.15,
+            "fill": 0.55,
+            "centre_fraction": 0.16
+          }
+        ],
+        "study_type": "periodic-tm"
+      },
+      "max_absolute_errors": {
+        "Bloch_edges": 1.897149936107019e-15,
+        "front_scalar_trace": 1.4602703977091184e-15,
+        "rear_scalar_trace": 1.5151595604785605e-15,
+        "lateral_envelope_translation": 9.206989244277281e-14,
+        "translated_r": 3.405726188050128e-14,
+        "translated_t": 4.2999648647512474e-14,
+        "power_normalized_reciprocal_t00": 2.1340915368956424e-14,
+        "uniform_Fresnel_all_spatial_samples": 1.4936523181711916e-15
+      },
+      "threshold": 1e-10,
+      "native_field_shape": [
+        69,
+        143
+      ],
+      "exact_oblique_cutoff_trials": 30,
+      "incorrectly_qualified_cutoffs": [],
+      "scope": "Independent physical front/rear tangential scalar amplitudes, lateral Bloch/translation of the full complex field and reciprocity after admittance normalization. Independent Fresnel reconstruction inside a single oblique film. All calculations use NumPy CPU."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "isophotonix-periodic-export-replay-v1",
+  "project_id": "e9d21f2684b945a6964b0e2e433421de",
+  "study_type": "periodic-te",
+  "solver": "fourier-modal",
+  "bundle_sha256": "82f9672841ff5a31ba996886838055df5158af6fce7f65808c9bad89a8f485b6",
+  "reference_device": "CPU / NumPy",
+  "replays": {
+    "python": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "wavelength_um": 0.0,
+        "orders": 0.0,
+        "valid_bin": 0.0,
+        "r": 0.0,
+        "power_r": 0.0,
+        "t": 0.0,
+        "power_t": 0.0,
+        "x_um": 0.0,
+        "depth_um": 0.0,
+        "epsilon": 0.0,
+        "electric": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU / NumPy",
+      "timings": {
+        "synchronized_solver_wall_s": 0.008128298999508843,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_scope": null
+      }
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "wavelength_um": 0.0,
+        "orders": 0.0,
+        "valid_bin": 0.0,
+        "r": 0.0,
+        "power_r": 0.0,
+        "t": 0.0,
+        "power_t": 0.0,
+        "x_um": 0.0,
+        "depth_um": 0.0,
+        "epsilon": 0.0,
+        "electric": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU / NumPy",
+      "timings": {
+        "synchronized_solver_wall_s": 0.008017108999410993,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_scope": null
+      },
+      "rendered_png_outputs": 1,
+      "executed_code_cells": 6
+    }
+  }
+}

@@ -5,15 +5,15 @@ import './diffraction.css';
 
 type Sample={wavelength_um:number;valid:boolean;reason:string|null;R:number;T:number;r_real:number[];r_imag:number[];t_real:number[];t_imag:number[];
   order_R:number[];order_T:number[];continuity_residual:number};
-type Field={x_um:number[];depth_um:number[];electric_real:number[][];electric_imag:number[][];epsilon:number[][];wavelength_um:number};
-type Data={orders:number[];samples:Sample[];field:Field|null;metadata:{actual_device:string;field_reason?:string;config:NativeDiffraction;reference_planes:string;
+type Field={x_um:number[];depth_um:number[];real:number[][];imag:number[][];component:'Ey'|'Hy';epsilon:number[][];wavelength_um:number};
+type Data={orders:number[];samples:Sample[];field:Field|null;metadata:{actual_device:string;field_component:string;field_reason?:string;config:NativeDiffraction;reference_planes:string;
   timings:{synchronized_solver_wall_s:number;cuda_event_elapsed_seconds?:number|null}}};
 const fmt=(v:number)=>String(Number(v.toPrecision(7)));
-const quantities=[['real','Re(Ey)'],['imag','Im(Ey)'],['magnitude','|Ey|'],['epsilon','Relative permittivity']] as const;
-type Quantity=typeof quantities[number][0];
+type Quantity='real'|'imag'|'magnitude'|'epsilon';
+const quantityLabels=(component:string):[Quantity,string][]=>[['real','Re('+component+')'],['imag','Im('+component+')'],['magnitude','|'+component+'|'],['epsilon','Relative permittivity']];
 function value(f:Field,q:Quantity,j:number,i:number){
-  if(q==='epsilon')return f.epsilon[j][i];if(q==='real')return f.electric_real[j][i];
-  if(q==='imag')return f.electric_imag[j][i];return Math.hypot(f.electric_real[j][i],f.electric_imag[j][i]);
+  if(q==='epsilon')return f.epsilon[j][i];if(q==='real')return f.real[j][i];
+  if(q==='imag')return f.imag[j][i];return Math.hypot(f.real[j][i],f.imag[j][i]);
 }
 function nearest(axis:number[],v:number){
   let lo=0,hi=axis.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(axis[m]<v)lo=m;else hi=m;}
@@ -26,6 +26,7 @@ function fieldScale(f:Field,q:Quantity){
 }
 function FieldMap({f}:{f:Field}) {
   const [q,setQ]=useState<Quantity>('real'),[i,ix]=useState(Math.floor(f.x_um.length/2)),[j,iz]=useState(Math.floor(f.depth_um.length/2));
+  const quantities=quantityLabels(f.component);
   const canvas=useRef<HTMLCanvasElement>(null);
   const [lo,hi]=useMemo(()=>fieldScale(f,q),[f,q]);
   const {x_um:x,depth_um:z}=f;
@@ -71,10 +72,10 @@ export function DiffractionResults({id}:{id:string}) {
     <div className="diffraction-controls"><label>Diffraction wavelength<select value={bin} onChange={e=>setBin(Number(e.target.value))}>{data.samples.map((r,i)=><option key={i} value={i}>{fmt(r.wavelength_um)} µm · {r.valid?'resolved':'masked'}</option>)}</select></label>
       <label>Diffraction order<select value={order} onChange={e=>setOrder(Number(e.target.value))}>{data.orders.map(v=><option key={v} value={v}>{v}</option>)}</select></label></div>
     {s.valid?<><dl className="study-summary">{[['Total reflected power',s.R],['Total transmitted power',s.T],['Lossless balance residual',Math.abs(1-s.R-s.T)],['Boundary residual',s.continuity_residual]].map(([l,v])=><div key={l}><dt>{l}</dt><dd data-diffraction-total={l} data-value={v}>{fmt(Number(v))}</dd></div>)}</dl>
-      <div className="diffraction-table"><table><caption>Order {order} at {fmt(s.wavelength_um)} µm</caption><thead><tr><th>Output</th><th>Character</th><th>Normal power</th><th>Real E</th><th>Imaginary E</th><th>Phase (rad)</th></tr></thead>
+      <div className="diffraction-table"><table><caption>Order {order} at {fmt(s.wavelength_um)} µm</caption><thead><tr><th>Output</th><th>Character</th><th>Normal power</th><th>Real {data.metadata.field_component}</th><th>Imaginary {data.metadata.field_component}</th><th>Phase (rad)</th></tr></thead>
       <tbody>{(['r','t'] as const).map(k=>{const p=(k==='r'?s.order_R:s.order_T)[h],re=(k==='r'?s.r_real:s.t_real)[h],im=(k==='r'?s.r_imag:s.t_imag)[h];
         return <tr key={k} data-diffraction-order={k}><th>{k==='r'?'Reflected':'Transmitted'}</th><td>{Math.abs(kx)<(k==='r'?c.top_index:c.bottom_index)?'Propagating':'Evanescent'}</td><td>{fmt(p)}</td><td>{fmt(re)}</td><td>{fmt(im)}</td><td>{p>.01?fmt(Math.atan2(im,re)):'Unresolved'}</td></tr>;})}</tbody></table></div>
-      <p>{data.metadata.reference_planes} Phase readouts require normal order power above 0.01.</p></>:<p role="status" className="studio-error">Wavelength masked · {s.reason}</p>}
+      <p>Signed {data.metadata.field_component} amplitudes use a unit incident {data.metadata.field_component} wave. {data.metadata.reference_planes} Phase readouts require normal order power above 0.01.</p></>:<p role="status" className="studio-error">Wavelength masked · {s.reason}</p>}
     {data.field?<FieldMap f={data.field}/>:<p role="status">{data.metadata.field_reason||'No spatial field was stored at the requested wavelength.'}</p>}
     <button className="studio-action" onClick={()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));a.href=u;a.download='periodic-diffraction-'+id.slice(0,8)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}}>Export diffraction data JSON</button>
   </section>;

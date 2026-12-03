@@ -30,7 +30,7 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const causal=hasCausalSolid(project);
   const planar=causal&&solid?.kind==='box'&&solid.size.x===project.geometry.domain.x&&solid.size.y===project.geometry.domain.y;
   const [newKind,setNewKind]=useState<'field'|'modal'|'film'|'periodic'|'dbr'>(()=>
-    project.geometry.name==='Passive DBR cavity'?'dbr':project.geometry.name==='Periodic diffraction cell'?'periodic':planar?'film':project.geometry.objects.some(o=>o.id==='core-right')?'modal':'field');
+    project.geometry.name==='Passive DBR cavity'?'dbr':['Periodic diffraction cell','Multilevel blazed diffraction cell'].includes(project.geometry.name)?'periodic':planar?'film':project.geometry.objects.some(o=>o.id==='core-right')?'modal':'field');
   const dbr=study?isDbrStudy(study):newKind==='dbr';
   const dbrStudy=study&&isDbrStudy(study)?study:undefined;
   const dbrValidation=useStudyAdmission<unknown>(project,editing?undefined:dbrStudy);
@@ -156,7 +156,7 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
     {compareOpen && <PropagationComparison onClose={() => { setCompareOpen(false); requestAnimationFrame(() => compareButton.current?.focus()); }}/>}
   </aside><article className="studio-card study-content">
     <h2>{study?.name ?? (dbr?'New DBR cavity study':periodic?'New diffraction study':film?'New causal-film study':modal?'New two-port study':'New field study')}</h2>
-    <p className="studio-muted">{dbr ? 'Measure passive resonance decay, mirror leakage and core absorption in a longitudinal DBR cavity. An optional effective model uses the measured loss rates to predict single-mode emission.' : periodic ? 'Illuminate one periodic cell with a TE plane wave. Inspect the field and the reflected and transmitted power in each diffraction order.' : film ? 'Measure reflection, transmission and absorption of a uniform dispersive film in vacuum. Compare its face-referenced field amplitudes with the analytic slab solution.' : modal ? 'Measure the fundamental guided mode at two physical planes. Each port launches a reference and a device run to determine complex transmission and reflection.' : 'Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.'}</p>
+    <p className="studio-muted">{dbr ? 'Measure passive resonance decay, mirror leakage and core absorption in a longitudinal DBR cavity. An optional effective model uses the measured loss rates to predict single-mode emission.' : periodic ? 'Illuminate one periodic cell with a TE or TM plane wave. Inspect the field and the reflected and transmitted power in each diffraction order.' : film ? 'Measure reflection, transmission and absorption of a uniform dispersive film in vacuum. Compare its face-referenced field amplitudes with the analytic slab solution.' : modal ? 'Measure the fundamental guided mode at two physical planes. Each port launches a reference and a device run to determine complex transmission and reflection.' : 'Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.'}</p>
     {targetError && <p className="studio-error" role="alert">{targetError}</p>}
     {periodicTarget&&!periodicTarget.available&&<p role="alert">{periodicTarget.reason}</p>}
     {((!periodic&&(targetError||!targets.some(t=>t.available)))||(periodicTarget&&!periodicTarget.available)) && <button className="studio-action" onClick={() => setRetry(n => n + 1)}>Refresh execution targets</button>}
@@ -172,7 +172,7 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
       <dl className="study-summary">{(isDbrStudy(study)
         ? [['Execution target',targetsLabel(study.settings)],['Resolution',study.settings.resolution+' cells/µm'],['Core D conductivity',study.settings.sigma_d_per_um+' c/µm'],['Carrier and photon model',study.settings.active_model?'Enabled':'Off']]
         : isPeriodicStudy(study)
-        ? [['Execution target',targetsLabel(study.settings)],['Fourier orders',String(2*study.settings.half_orders+1)],['Wavelengths',study.settings.wavelength_um.join(', ')+' µm'],['Incidence',study.settings.incidence_deg+'°']]
+        ? [['Execution target',targetsLabel(study.settings)],['Polarization',study.settings.study_type==='periodic-tm'?'TM · Hy':'TE · Ey'],['Fourier orders',String(2*study.settings.half_orders+1)],['Wavelengths',study.settings.wavelength_um.join(', ')+' µm'],['Incidence',study.settings.incidence_deg+'°']]
         : !isFieldStudy(study)
         ? [['Execution target',targetsLabel(study.settings)],['Wavelengths',study.settings.wavelength_min_um+'–'+study.settings.wavelength_max_um+' µm'],['Resolution',study.settings.resolution+' cells/µm'],['Samples',String(study.settings.frequency_points)]]
         : [['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um + ' µm'],['Resolution',study.settings.resolution + ' cells/µm'],['Duration',study.settings.duration_fs + ' fs']]
@@ -212,7 +212,7 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
       <details className="run-log"><summary>Worker log</summary><pre>{job.logs || 'No worker output recorded yet.'}</pre></details>
       {job.error && <p role="alert" className="studio-error">{job.error}</p>}{job.status === 'completed' && <>
         {job.config?.study_type==='dbr-cavity-1d'?<Suspense fallback={<p role="status">Reading the cavity measurement…</p>}><DbrResults key={job.id} id={job.id}/></Suspense>
-        : job.config?.study_type==='periodic-te'?<Suspense fallback={<p role="status">Reading diffraction orders and fields…</p>}><DiffractionResults key={job.id} id={job.id}/></Suspense>
+        : (job.config?.study_type==='periodic-te'||job.config?.study_type==='periodic-tm')?<Suspense fallback={<p role="status">Reading diffraction orders and fields…</p>}><DiffractionResults key={job.id} id={job.id}/></Suspense>
         : job.config?.study_type==='causal-film-1d' ? <Suspense fallback={<p role="status">Reading measured film spectrum…</p>}><FilmResults key={job.id} id={job.id}/></Suspense>
         : job.config?.study_type==='waveguide-ports-3d' ? <>
           <Suspense fallback={<p role="status">Opening the measured matrix…</p>}><MatrixResults key={job.id} job={{id:job.id,config:{study_type:'waveguide-ports-3d'}}}/></Suspense>

@@ -1,0 +1,129 @@
+{
+  "schema": "isophotonix-published-blazed-tm-studio-v1",
+  "procedure": "scripts/check_blazed_studio.cjs",
+  "job_id": "3be9bc048b22481fa3311e2077fb4714",
+  "execution_target": "CPU / NumPy",
+  "native_config": {
+    "study_type": "periodic-tm",
+    "schema_version": 9,
+    "solver": "fourier-modal",
+    "period_um": 1.866,
+    "top_index": 1,
+    "bottom_index": 1,
+    "incidence_deg": 0,
+    "wavelength_um": [
+      0.416
+    ],
+    "half_orders": 31,
+    "field_wavelength_index": null,
+    "layers": [
+      {
+        "thickness_um": 0.333,
+        "ridge_index": 1.46847,
+        "groove_index": 1,
+        "fill": 0.27813504823151125,
+        "centre_fraction": -0.3609324758842443
+      },
+      {
+        "thickness_um": 0.281,
+        "ridge_index": 1.46847,
+        "groove_index": 1,
+        "fill": 0.9222936763129689,
+        "centre_fraction": -0.03885316184351556
+      },
+      {
+        "thickness_um": 1.248,
+        "ridge_index": 1.46847,
+        "groove_index": 1,
+        "fill": 1,
+        "centre_fraction": 0
+      }
+    ],
+    "device": "cpu"
+  },
+  "protocol_sha256": "f705070d747a9b2cce22b70c82ef7af2ff78b379c0052cec6605f44822dc5921",
+  "project_id": "31653cca4fdc46b2aa5168e9432850a0",
+  "stored_diffraction_json_sha256": "b66fe3355bc5eb0df3ae02a7bfa123c9a851b36b231c1012a6c093a79c776194",
+  "bundle_sha256": "9dfc0bf3b154d79ab9f46a44cb21a7c2818f75a4f8b83453a42af480df360b15",
+  "screenshot_sha256": "2d12ef2bc52ae2a69181007db587f9323dbe1d84e269faab447edbdaa477f26e",
+  "native_field_component": "Hy",
+  "field_grid_shape": [
+    286,
+    249
+  ],
+  "native_order_table_rows_checked": 18,
+  "reference_order_comparison": [
+    {
+      "order": -4,
+      "T": 0.005823905409349175,
+      "reference_primary": 0.005747777617985552,
+      "reference_web": 0.005826389902109339
+    },
+    {
+      "order": -3,
+      "T": 0.01300997537856916,
+      "reference_primary": 0.013412588808840512,
+      "reference_web": 0.013056886324165597
+    },
+    {
+      "order": -2,
+      "T": 0.11957895975434925,
+      "reference_primary": 0.11905896569893014,
+      "reference_web": 0.11961706378164005
+    },
+    {
+      "order": -1,
+      "T": 0.25405617560289045,
+      "reference_primary": 0.25452632009083254,
+      "reference_web": 0.2547912202502404
+    },
+    {
+      "order": 0,
+      "T": 0.28876584136958766,
+      "reference_primary": 0.2883544501251912,
+      "reference_web": 0.28861258988008626
+    },
+    {
+      "order": 1,
+      "T": 0.12882868521218882,
+      "reference_primary": 0.12836234681651093,
+      "reference_web": 0.12917779963134482
+    },
+    {
+      "order": 2,
+      "T": 0.07401122279595085,
+      "reference_primary": 0.07431358489103855,
+      "reference_web": 0.07414095757477912
+    },
+    {
+      "order": 3,
+      "T": 0.03489868509752137,
+      "reference_primary": 0.035536880679363225,
+      "reference_web": 0.035192063221005945
+    },
+    {
+      "order": 4,
+      "T": 0.02559898939520679,
+      "reference_primary": 0.02469573837671145,
+      "reference_web": 0.025325365506035077
+    }
+  ],
+  "max_abs_primary_T": 0.0009032510184953414,
+  "rms_primary_T": 0.0005121431838587695,
+  "scope": "Normal incidence. Absolute transmitted order powers from the pinned and web Tidy3D grating examples with their original signed labels. Complex Hy at the model faces is local. Vendor reference-phase alignment remains unqualified.",
+  "metadata": {
+    "solver_wall_s": 0.06010999699901731,
+    "R": 0.05542755998438484,
+    "T": 0.9445724400156136,
+    "balance": 1.5543122344752192e-15,
+    "continuity_residual": 2.9065013609393254e-15
+  },
+  "checks": [
+    "native preset geometry and study values",
+    "explicit target",
+    "signed complex magnetically normalized orders",
+    "actual reconstructed Hy and permittivity samples",
+    "390 and 1440 px viewports",
+    "completed replay bundle"
+  ]
+}

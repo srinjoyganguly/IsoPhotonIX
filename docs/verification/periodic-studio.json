@@ -1,0 +1,167 @@
+{
+  "schema": "isophotonix-periodic-studio-verification-v1",
+  "procedure": "scripts/check_periodic_studio.cjs",
+  "job_id": "2ba917ef60b5455c97186fb784d2431d",
+  "project_sha256": "356ae7e3130c856829b4330988ceafcffb8f752716d9357c56c5fe5aedc13f16",
+  "result_json_sha256": "5d17a27736d963bae51d8dc12216f2301c2184240311f9b8dd38a15cd4e38d84",
+  "completed_code_zip_sha256": "82f9672841ff5a31ba996886838055df5158af6fce7f65808c9bad89a8f485b6",
+  "screenshot_sha256": "a7da648f495eb8d5bf9b64f9c82caf20643a22505650ccad564cfd36ac86b367",
+  "requested_targets": [
+    "cpu"
+  ],
+  "actual_device": "CPU / NumPy",
+  "solver_wall_s": 0.010334487000363879,
+  "native_config": {
+    "study_type": "periodic-te",
+    "schema_version": 9,
+    "solver": "fourier-modal",
+    "period_um": 0.62,
+    "top_index": 1.44,
+    "bottom_index": 1.44,
+    "incidence_deg": 0,
+    "wavelength_um": [
+      0.88,
+      0.8928,
+      0.91,
+      1.55
+    ],
+    "half_orders": 9,
+    "field_wavelength_index": 3,
+    "layers": [
+      {
+        "thickness_um": 0.16,
+        "ridge_index": 3.47,
+        "groove_index": 1.44,
+        "fill": 0.7,
+        "centre_fraction": 0
+      },
+      {
+        "thickness_um": 0.1,
+        "ridge_index": 3.47,
+        "groove_index": 1.44,
+        "fill": 1,
+        "centre_fraction": 0
+      }
+    ],
+    "device": "cpu"
+  },
+  "samples": [
+    {
+      "wavelength_um": 0.88,
+      "R": 0.3611420079907852,
+      "T": 0.6388579920092128,
+      "balance_error": 1.9984014443252818e-15,
+      "continuity_residual": 1.526551983156134e-15
+    },
+    {
+      "wavelength_um": 0.91,
+      "R": 0.2395236464645488,
+      "T": 0.7604763535354522,
+      "balance_error": 9.992007221626409e-16,
+      "continuity_residual": 1.2220188542251468e-15
+    },
+    {
+      "wavelength_um": 1.55,
+      "R": 0.7969643927253742,
+      "T": 0.2030356072746231,
+      "balance_error": 2.6645352591003757e-15,
+      "continuity_residual": 2.4287475742855365e-15
+    }
+  ],
+  "cutoff_um": 0.8928,
+  "cutoff_reason": "A mode is at grazing cutoff; the bidirectional amplitude basis is singular.",
+  "order_rows_checked": 114,
+  "weak_phase_rows_masked": 104,
+  "evanescent_rows": 104,
+  "field_shape": [
+    32,
+    97
+  ],
+  "field_wavelength_um": 1.55,
+  "native_spatial_probes": [
+    {
+      "quantity": "real",
+      "x_um": -0.31,
+      "depth_um": 0,
+      "value": 2.996373790367727
+    },
+    {
+      "quantity": "real",
+      "x_um": 0,
+      "depth_um": 0.13473684210526315,
+      "value": -4.076966223813425
+    },
+    {
+      "quantity": "real",
+      "x_um": 0.31,
+      "depth_um": 0.26,
+      "value": 2.932524777546811
+    },
+    {
+      "quantity": "imag",
+      "x_um": -0.31,
+      "depth_um": 0,
+      "value": -1.0976087890206339
+    },
+    {
+      "quantity": "imag",
+      "x_um": 0,
+      "depth_um": 0.13473684210526315,
+      "value": 1.3871943426908535
+    },
+    {
+      "quantity": "imag",
+      "x_um": 0.31,
+      "depth_um": 0.26,
+      "value": -0.7200065641117128
+    },
+    {
+      "quantity": "magnitude",
+      "x_um": -0.31,
+      "depth_um": 0,
+      "value": 3.19108146955511
+    },
+    {
+      "quantity": "magnitude",
+      "x_um": 0,
+      "depth_um": 0.13473684210526315,
+      "value": 4.306502262220351
+    },
+    {
+      "quantity": "magnitude",
+      "x_um": 0.31,
+      "depth_um": 0.26,
+      "value": 3.0196210065652154
+    },
+    {
+      "quantity": "epsilon",
+      "x_um": -0.31,
+      "depth_um": 0,
+      "value": 2.0736
+    },
+    {
+      "quantity": "epsilon",
+      "x_um": 0,
+      "depth_um": 0.13473684210526315,
+      "value": 12.0409
+    },
+    {
+      "quantity": "epsilon",
+      "x_um": 0.31,
+      "depth_um": 0.26,
+      "value": 12.0409
+    }
+  ],
+  "checks": [
+    "explicit target",
+    "edit geometry and compile fill fraction",
+    "invalid wavelengths",
+    "geometry admission after edit and undo",
+    "save and reopen",
+    "project export",
+    "completed export",
+    "all complex coefficients, signed phases, power and masks",
+    "physical field and permittivity probes",
+    "390 and 1440 px viewports"
+  ]
+}

@@ -1,0 +1,75 @@
+"""Replay an unmodified downloaded diffraction Python study and its notebook against the embedded native arrays."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+from zipfile import ZipFile
+
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def replay(bundle,controller,solver):
+    result={}
+    with ZipFile(bundle) as z:
+        cfg=json.loads(z.read('config.json'))
+        assert cfg['study_type'] in ('periodic-te','periodic-tm')
+        project=json.loads(z.read('project.json'))
+        expected=json.loads(z.read('reference/metadata.json'))
+        for name in z.namelist():
+            path=Path(name)
+            if path.is_absolute() or '..' in path.parts:
+                raise ValueError('Expected a local project export with canonical artifact names.')
+        with tempfile.TemporaryDirectory(prefix='isophotonix-periodic-replays-') as tmp:
+            for route in ('python','notebook'):
+                run=Path(tmp)/route
+                run.mkdir()
+                z.extractall(run)
+                env={**os.environ,'PATH':str(controller.parent)+os.pathsep+os.environ['PATH'],
+                     'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MPLCONFIGDIR':str(run/'mpl'),
+                     'ISOPHOTONIX_PERIODIC_CPU_PYTHON':str(solver),'FDTDX_PYTHON':str(solver)}
+                env.pop('PYTHONPATH',None)
+                if route=='python':
+                    cmd=[str(controller),'study.py','--output','computed']
+                else:
+                    cmd=[str(controller),'-c','import sys;sys.path.insert(0,'+repr(str(ROOT/'scripts'))+');from verify_design_exports import execute_notebook;from pathlib import Path;execute_notebook(Path.cwd(),"study.ipynb",360)']
+                status=subprocess.run(cmd,cwd=run,env=env,capture_output=True,text=True,timeout=480)
+                if status.returncode:raise RuntimeError((status.stdout+status.stderr)[-2300:])
+                out=run/'computed' if route=='python' else next((run/'output').iterdir())
+                check=json.loads((out/'reproduction-check.json').read_bytes())
+                meta=json.loads((out/'metadata.json').read_bytes())
+                delta={};exact=True
+                with np.load(run/'reference/arrays.npz') as old,np.load(out/'arrays.npz') as new:
+                    assert set(old.files)==set(new.files)
+                    for k in old.files:
+                        a,b=old[k],new[k]
+                        assert a.shape==b.shape and a.dtype==b.dtype and np.array_equal(np.isnan(a),np.isnan(b))
+                        same=np.array_equal(a,b,equal_nan=True)
+                        exact=exact and bool(same)
+                        use=np.isfinite(a)
+                        delta[k]=float(np.max(abs(a[use].astype(complex)-b[use]),initial=0))
+                assert check['physical_results_passed'] and check['recorded_implementation_preserved'] and check['versions_match'],check
+                assert meta['actual_device']==expected['actual_device'] and max(delta.values())<=1e-9
+                result[route]={'all_arrays_exact':exact,'max_absolute_by_array':delta,'physical_results_passed':True,'source_preserved':True,
+                    'versions_match':True,'device':meta['actual_device'],'timings':meta['timings']}
+                if route=='notebook':
+                    cells=json.loads((run/'executed-study.ipynb').read_bytes())['cells']
+                    images=sum('image/png' in o.get('data',{}) for c in cells for o in c.get('outputs',[]))
+                    assert images>0
+                    result[route].update(rendered_png_outputs=images,executed_code_cells=sum(c['cell_type']=='code' and c['execution_count'] is not None for c in cells))
+    return {'schema':'isophotonix-periodic-export-replay-v1','project_id':project['id'],'study_type':cfg['study_type'],'solver':cfg['solver'],
+            'bundle_sha256':hashlib.sha256(bundle.read_bytes()).hexdigest(),'reference_device':expected['actual_device'],'replays':result}
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--bundle',type=Path,required=True);p.add_argument('--notebook-python',type=Path,required=True)
+    p.add_argument('--solver-python',type=Path,required=True);p.add_argument('--receipt',type=Path,required=True)
+    a=p.parse_args()
+    report=replay(a.bundle,a.notebook_python.absolute(),a.solver_python.absolute())
+    a.receipt.write_text(json.dumps(report,indent=2,allow_nan=False)+chr(10))
+    print(json.dumps({k:{'exact':v['all_arrays_exact'],'max_error':max(v['max_absolute_by_array'].values())} for k,v in report['replays'].items()}))

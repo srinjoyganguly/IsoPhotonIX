@@ -20,7 +20,7 @@ export type FilmSettings = {heat_flow?:FilmHeatSettings;schema_version:8;study_t
 export type FilmStudy={id:string;name:string;settings:FilmSettings};
 export type FieldStudy = { id: string; name: string; settings: FieldSettings };
 export type ModalStudy = { id: string; name: string; settings: ModalSettings };
-export type PeriodicStudy={id:string;name:string;settings:{schema_version:9;study_type:'periodic-te';solver:'fourier-modal';device:'cpu'|'gpu';
+export type PeriodicStudy={id:string;name:string;settings:{schema_version:9;study_type:'periodic-te'|'periodic-tm';solver:'fourier-modal';device:'cpu'|'gpu';
   top_index:number;bottom_index:number;background_index:number;incidence_deg:number;wavelength_um:number[];half_orders:number;field_wavelength_index:number|null}};
 export type RateSettings={sheet_gain_slope_m2_s:number;transparency_m2:number;carrier_lifetime_ns:number;injection_efficiency:number;
   spontaneous_fraction:number;current_density_a_m2:number[];step_current_density_a_m2:number;step_duration_ns:number;trace_points:number};
@@ -29,7 +29,7 @@ export type DbrStudy={id:string;name:string;settings:{schema_version:10;study_ty
 export type ProjectStudy = FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
 export function isDbrStudy(study:ProjectStudy):study is DbrStudy{return study.settings.study_type==='dbr-cavity-1d';}
 export async function dbrStarter(left=3,right=3):Promise<GeometryDocument>{return (await request<Project>('/api/cavities/dbr/example?left_pairs='+left+'&right_pairs='+right)).geometry;}
-export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te';}
+export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te'||study.settings.study_type==='periodic-tm';}
 export function isFilmStudy(study:ProjectStudy):study is FilmStudy {return study.settings.study_type==='causal-film-1d';}
 export function isFieldStudy(study:ProjectStudy):study is FieldStudy {return study.settings.study_type==='layout-3d';}
 export type StudyTarget = { solver: FieldSettings['solver']; device: FieldSettings['device']; available: boolean; reason?: string; device_name?: string };
@@ -50,8 +50,8 @@ export async function finiteStripStarter(): Promise<GeometryDocument> {
   return built.geometry;
 }
 
-export async function periodicStarter():Promise<GeometryDocument>{
-  return (await request<Project>('/api/periodic/example')).geometry;
+export async function periodicStarter(polarization:'te'|'tm'='te'):Promise<GeometryDocument>{
+  return (await request<Project>('/api/periodic/example?polarization='+polarization)).geometry;
 }
 
 export async function causalLayoutStarter():Promise<GeometryDocument> {
