@@ -237,3 +237,9 @@ test-results/
 /docs/verification/v014-ring-phase-reciprocal.json
 /docs/verification/v014-ring-phase-wall.json
 /docs/verification/v011-calibrated-index.json
+
+# Originals retained locally and retrievable from the verified public data catalog.
+/docs/verification/vector-eme-third-junction-mismatch.png
+/docs/verification/vector-eme-third-meep-fields.png
+/frontend/evidence/studio-projects.png
+/frontend/evidence/studio-fields.png

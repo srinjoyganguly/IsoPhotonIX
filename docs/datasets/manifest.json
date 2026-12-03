@@ -3053,6 +3053,78 @@
       "licensing": "IsoPhotonIX measurements under the project license. Numerical references and original sources are identified in the gallery.",
       "retrieval_checked": "2026-12-03",
       "lossless_offline_copy": "docs/verification/v011-calibrated-index.json.gz"
+    },
+    {
+      "path": "docs/verification/vector-eme-third-junction-mismatch.png",
+      "revision": "af8a84f72eafe93f4c304ae1272c6b88c997ecb5",
+      "title": "vector eme third junction mismatch",
+      "bytes": 137060,
+      "sha256": "ba4c50d310bc3e55ca7d12cb4f107b494a8072e94b68399494a67d3fb86c95be",
+      "git_blob": "bfb2de94d51b30005df90b49d7c5af0ea5adf666",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/vector-eme-third-junction-mismatch.webp",
+      "original_size_px": [
+        1276,
+        899
+      ],
+      "decoded_rgba_sha256": "c5ff619ec457629fb1165854247ae551b119664f2ce81474ddbf754ff4cdef33",
+      "preview_bytes": 85160
+    },
+    {
+      "path": "docs/verification/vector-eme-third-meep-fields.png",
+      "revision": "af8a84f72eafe93f4c304ae1272c6b88c997ecb5",
+      "title": "vector eme third meep fields",
+      "bytes": 132994,
+      "sha256": "7fb11acc1827d1b7c5bdf8101686c912049ef1127189336e1451d9125002591f",
+      "git_blob": "6aaab58857773efdea7f9d420b436e54033d280f",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/vector-eme-third-meep-fields.webp",
+      "original_size_px": [
+        2120,
+        734
+      ],
+      "decoded_rgba_sha256": "00d253252ecb54c0f1a7b6ae2db1bb4db25bcc82f7e438e362e2b5c87bf1a34c",
+      "preview_bytes": 50846
+    },
+    {
+      "path": "frontend/evidence/studio-projects.png",
+      "revision": "af8a84f72eafe93f4c304ae1272c6b88c997ecb5",
+      "title": "studio projects",
+      "bytes": 42656,
+      "sha256": "5afbdb58288be1028e3d40e9d10982df1a8f259bf1c1dffa03ddf564c8a7d9a9",
+      "git_blob": "41b11fdd33b597713dfcd697bc1113df34b71b18",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "frontend/evidence/studio-projects.webp",
+      "original_size_px": [
+        1440,
+        900
+      ],
+      "decoded_rgba_sha256": "9f96fc36b6b259a32cebcbf2e85d98d53e792fd5e8303a0ce73ec91acde7aa5a",
+      "preview_bytes": 17730
+    },
+    {
+      "path": "frontend/evidence/studio-fields.png",
+      "revision": "af8a84f72eafe93f4c304ae1272c6b88c997ecb5",
+      "title": "studio fields",
+      "bytes": 43170,
+      "sha256": "f81a8167485ae31632ce60cf9b8e33b4858d25407bceb29402103dff3bcca53e",
+      "git_blob": "478f5fae390ba2503b0a61d23e32388a5c259989",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "frontend/evidence/studio-fields.webp",
+      "original_size_px": [
+        1440,
+        900
+      ],
+      "decoded_rgba_sha256": "42a7b6b4301f68b07f6fee16fb4b377c887f4f1cec3c1aada2c35337cea1f934",
+      "preview_bytes": 21336
     }
   ],
   "calibration_arrays": {

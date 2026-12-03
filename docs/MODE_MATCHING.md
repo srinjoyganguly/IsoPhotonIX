@@ -123,7 +123,7 @@ The admitted 500 nm source was independently time-stepped through a uniform phys
 
 The registered source aperture and mesh study measured sixteen native bands across eight width/grid/window combinations. At 460 nm width and 24 cells/µm, the 5 and 6.5 µm aperture indices were 1.457115 and 1.454007. At 32 cells/µm the same pair gave 1.458653 and 1.458704, both above silica by less than 0.001. Both 500 nm source settings passed on both meshes. Minimum overlap of the selected native field with the two independent EME port profiles was 0.96831 across all eight configurations. This isolates a mesh-dependent cutoff in the native launch. The registered time-domain comparison uses the 32-cell/µm, 5 µm source aperture, whose narrower-guide sign was independently reproduced at 6.5 µm. [Source mesh and aperture protocol](verification/vector-eme-third-meep-source-refinement-protocol.json) · [Independent band measurements](verification/vector-eme-third-meep-source-refinement.json)
 
-![Signed native source and propagated third-mode fields, with 460 nm source cutoff across the two meshes](verification/vector-eme-third-meep-fields.png)
+![Signed native source and propagated third-mode fields, with 460 nm source cutoff across the two meshes](verification/vector-eme-third-meep-fields.webp)
 
 ### Reproduce the original near-cutoff projects
 
@@ -151,7 +151,7 @@ The complete frozen radiation candidate pool was then included. At 7.5 µm, all 
 
 The top panels show the full measured 6 µm cross-section with the absorber's inner edge dotted. The lower panels expand the 500 nm silicon outline (cyan) and 460 nm outline (dashed white). Each display cell sums the squared residual of its four native staggered field samples and divides by cell area. The color scale integrates to one independently for each incident mode.
 
-![Measured transverse location of the irreducible field mismatch for 500 and 460 nm incidence](verification/vector-eme-third-junction-mismatch.png)
+![Measured transverse location of the irreducible field mismatch for 500 and 460 nm incidence](verification/vector-eme-third-junction-mismatch.webp)
 
 ### Independent bidirectional 3D step at matched mesh
 
