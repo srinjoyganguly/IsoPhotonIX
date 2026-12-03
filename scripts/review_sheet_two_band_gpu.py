@@ -46,13 +46,18 @@ def review(data):
                 raise ValueError("The measured export inventories differ.")
             errors = {k: signed_error(measured[k], expected[k]) for k in sorted(SIGNED)}
             identical = {k: bool(np.array_equal(measured[k], expected[k])) for k in sorted(set(expected.files) - SIGNED)}
+            plane_components = [[signed_error(measured["monitor_phasors"][i, j], expected["monitor_phasors"][i, j])
+                                 for j in range(6)] for i in range(len(expected["monitor_x_um"]))]
+            volume_components = [signed_error(measured["raw_fields"][j], expected["raw_fields"][j]) for j in range(3)]
         checks[name] = bool(all(c["cells"] == 629856 and c["steps"] == 1039 for c in clocks)
                             and clocks[0]["dt_seconds"] == clocks[1]["dt_seconds"]
                             and clocks[1]["cuda_event_elapsed_seconds"] > 0
                             and min(c["compile_seconds"] for c in clocks) > 0
                             and max(errors.values()) <= 1e-4 and all(identical.values())
                             and abs(gpu["phase_error_rad"]) <= .15 and min(gpu["native_fraction"]) >= .90)
-        cases[name] = dict(cpu=cpu, gpu=gpu, signed_relative_l2=errors, exact_material_coordinates_and_clock=identical)
+        cases[name] = dict(cpu=cpu, gpu=gpu, signed_relative_l2=errors, exact_material_coordinates_and_clock=identical,
+                           each_transverse_plane_ex_ey_ez_hx_hy_hz_relative_l2=plane_components,
+                           native_volume_ex_ey_ez_relative_l2=volume_components)
     whole = cases["r18-b2-positive"]["gpu"]
     late = cases["r18-b2-positive-final10"]["gpu"]
     bias = abs(late["ratio"] - 1.)
