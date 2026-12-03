@@ -1,0 +1,212 @@
+{
+  "schema": "isophotonix-independent-ring-registration-geometry-v1",
+  "procedure": "scripts/check_loaded_ring_x_registration.py",
+  "sources_sha256": {
+    "calibrate_loaded_ring3d.py": "06914e8f69b6698b7fa9b4a042d13716f1cff6b60e8200758931b48dffa86e7f",
+    "ring_wall_tensor.py": "2052e099bb8f72e6e358f4171521f605a054525b1a49eb61b98bb0b2943895d2"
+  },
+  "rows": [
+    {
+      "mesh": 20,
+      "shape": [
+        236,
+        218,
+        70
+      ],
+      "overlap_x_planes": 235,
+      "centroid_displacement_um": 0.05,
+      "expected_one_cell_um": 0.05,
+      "archived_reference_material_sha256": "153f334e5a39b3c4e367f483e8594db780e1d0538bdf40e010de60c9bd873455",
+      "gap_nm": 100.0,
+      "fixed_grid_indices": [
+        25,
+        41,
+        195,
+        41,
+        195
+      ],
+      "cases": {
+        "zero": {
+          "material_sha256": "64a2b2ba007ba71409626848bee24a761af8746c8f47d62d116aad7ed6b51c53",
+          "shared_translated_window_material_sha256": "7de7893f2368dce3ceb367beac606bf2db5dcf76ad59fb99f19b6b5fa379f520",
+          "reciprocal_links_sha256": "6fd33dca5ddf50a2778f55d491f66a0316a7cf247a0ff1f8dae454ca6e496986",
+          "shared_translated_window_links_sha256": "92b739bd81bc4ecbd6c060a0a3aac934b6683c407e08612888f0476a44cd356d",
+          "source_and_fixed_monitor_tensor_sha256": "513e6cf4b7abb1e662953cc8069cbdef0b435d4b5a3ef2a27932cf653f126578",
+          "pml_faces_bitwise_equal_straight_reference": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "pml_max_absolute_difference": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "curved_material_x_centroid_um": 0.0,
+          "candidate_links": 26680,
+          "links_limited": 11624
+        },
+        "minus-half": {
+          "material_sha256": "13b4f4397490962cd074f4615f725a51029b5996b0fa5a4f3e93eb013049a1e8",
+          "shared_translated_window_material_sha256": "815ca4adb340a9c2f496ad27f1dff07ac366490c6d8c37d09cc5aaba866bb369",
+          "reciprocal_links_sha256": "04d549acbdcf86218c309cfa53965db3b6971ff4076079aec50b2a7d17f72282",
+          "shared_translated_window_links_sha256": "7ee6aef1fabb285153207b959a859dc4ca2f697747eb46a708e3f5640dcdcf7b",
+          "source_and_fixed_monitor_tensor_sha256": "513e6cf4b7abb1e662953cc8069cbdef0b435d4b5a3ef2a27932cf653f126578",
+          "pml_faces_bitwise_equal_straight_reference": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "pml_max_absolute_difference": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "curved_material_x_centroid_um": -0.025,
+          "candidate_links": 26640,
+          "links_limited": 11552
+        },
+        "plus-half": {
+          "material_sha256": "76702215e6761d41d4190aa9b2da1cb591e8f1700db01b49e9b3074ca314c3ac",
+          "shared_translated_window_material_sha256": "815ca4adb340a9c2f496ad27f1dff07ac366490c6d8c37d09cc5aaba866bb369",
+          "reciprocal_links_sha256": "6394826431356ee390ffc615165825d1400dc9260896064148449850054dbf4f",
+          "shared_translated_window_links_sha256": "7ee6aef1fabb285153207b959a859dc4ca2f697747eb46a708e3f5640dcdcf7b",
+          "source_and_fixed_monitor_tensor_sha256": "513e6cf4b7abb1e662953cc8069cbdef0b435d4b5a3ef2a27932cf653f126578",
+          "pml_faces_bitwise_equal_straight_reference": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "pml_max_absolute_difference": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "curved_material_x_centroid_um": 0.025,
+          "candidate_links": 26640,
+          "links_limited": 11552
+        }
+      }
+    },
+    {
+      "mesh": 24,
+      "shape": [
+        284,
+        262,
+        84
+      ],
+      "overlap_x_planes": 283,
+      "centroid_displacement_um": 0.041666666666666664,
+      "expected_one_cell_um": 0.041666666666666664,
+      "archived_reference_material_sha256": "2b55254fe5aeddcb1443d62e4a75702372243b7b731ff1f0352342c70dbe55cc",
+      "gap_nm": 100.0,
+      "fixed_grid_indices": [
+        30,
+        49,
+        235,
+        49,
+        235
+      ],
+      "cases": {
+        "zero": {
+          "material_sha256": "e92bc9898d4a6c5480506aec2f99696643173794ff89f6f3e00afe132e5fb241",
+          "shared_translated_window_material_sha256": "e70209d0455a8542d268db5b11fe4568e146d48d84c046809d502ac25d8096c5",
+          "reciprocal_links_sha256": "a7f69bdf82964513e8ff18127daf95154eadb22314a452b288d0ac86c0fdb670",
+          "shared_translated_window_links_sha256": "c46ddfe7adb7aefbe41623ad8a5f51d8f9ca31b8f682183f94523e47d06178e3",
+          "source_and_fixed_monitor_tensor_sha256": "d5d62f4b7fe59b99c34b6d7b0cd5bffbb72d078fcd6a95bc14c37e96fc6a3c99",
+          "pml_faces_bitwise_equal_straight_reference": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "pml_max_absolute_difference": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "curved_material_x_centroid_um": 0.0,
+          "candidate_links": 32160,
+          "links_limited": 13912
+        },
+        "minus-half": {
+          "material_sha256": "71b2792e2d16b777bee3d86d6250c80a8f31b8a6a32fc47a176b32482f576e09",
+          "shared_translated_window_material_sha256": "a8d840840e23c43ad822e2ea0240f96862fbd62e1b8125d2d184650f2bbfb200",
+          "reciprocal_links_sha256": "fa7b2dd7419d4180ced542854fd5e53179667abbb6d97e1dd0534b05b95401df",
+          "shared_translated_window_links_sha256": "d4124a266341b5dc4dbb794a9425c6430f064d27f35b578c3bba43af3fbf59c8",
+          "source_and_fixed_monitor_tensor_sha256": "d5d62f4b7fe59b99c34b6d7b0cd5bffbb72d078fcd6a95bc14c37e96fc6a3c99",
+          "pml_faces_bitwise_equal_straight_reference": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "pml_max_absolute_difference": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "curved_material_x_centroid_um": -0.020833333333333332,
+          "candidate_links": 32200,
+          "links_limited": 14276
+        },
+        "plus-half": {
+          "material_sha256": "7c8ab7ec86f3b9be3a14222a3f6194c60f41bf9de13c69da4735421a82558dcd",
+          "shared_translated_window_material_sha256": "a8d840840e23c43ad822e2ea0240f96862fbd62e1b8125d2d184650f2bbfb200",
+          "reciprocal_links_sha256": "645c1138ec5af679af63041343408dba46f8eb541736a0a38119408a35c9845b",
+          "shared_translated_window_links_sha256": "d4124a266341b5dc4dbb794a9425c6430f064d27f35b578c3bba43af3fbf59c8",
+          "source_and_fixed_monitor_tensor_sha256": "d5d62f4b7fe59b99c34b6d7b0cd5bffbb72d078fcd6a95bc14c37e96fc6a3c99",
+          "pml_faces_bitwise_equal_straight_reference": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "pml_max_absolute_difference": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "curved_material_x_centroid_um": 0.020833333333333332,
+          "candidate_links": 32200,
+          "links_limited": 14276
+        }
+      }
+    }
+  ],
+  "gauge": "For exp(+i beta x-i omega t), translating the device by positive delta x multiplies fixed-plane S_out,in by exp(i*(beta_in-s_out*beta_out)*delta x). s_out = [-1,+1,-1,+1] for reflection, through, drop, add. Remove this phase for the +/- one-cell comparison. For unlike sampled upper/lower buses, retain their separate positive measured propagation constants.",
+  "scope": "All nine raw Yee constitutive rows, all four assembled reciprocal links, every y/z plane within the common integer-translated x interval, full source and monitor planes, and every six-sided PML cell. The translated material and link windows are bit-identical float32. PML differences are numerically zero throughout; signs of floating zero differ from the straight reference on the two z faces. This tests only the dielectric/link geometry and analytic sign. Native source/eigenbasis identities, PML residuals, settling and spectra require separate measured controls."
+}

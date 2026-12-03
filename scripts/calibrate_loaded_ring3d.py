@@ -113,7 +113,7 @@ def permittivity(g, reference, silicon_epsilon=SILICON**2, oxide_epsilon=OXIDE**
     radius,width,height,bus = [g[k] for k in ('radius_um','width_um','height_um','bus_y_um')]
     eps = np.empty((3,nx,ny,nz), dtype)
     for component in range(3):
-        xs = (np.arange(nx)-nx/2+.5*(component==0))*dx
+        xs = (np.arange(nx)-nx/2+.5*(component==0)-g.get('ring_x_shift_cells',0.))*dx
         ys = (np.arange(ny)-ny/2+.5*(component==1))*dx
         zs = (np.arange(nz)-nz/2+.5*(component==2))*dx
         fill = lateral_fraction(xs,ys,dx,radius,width,bus,reference,g.get('ring_interface','legacy'))
@@ -160,11 +160,12 @@ def stage(runtime, g, duration, reference, frozen_source=None):
                                   **{f'boundary_type_{s}{a}':'pml' for s in ('min','max') for a in 'xyz'})
     bounds,constraints=fdtdx.boundary_objects_from_config(boundary,volume)
     aperture=2*g['half_ap']
+    pulse_end=g.get('pulse_end_um_c',PULSE_END)
     source=fdtdx.ModePlaneSource(name='launch',partial_grid_shape=(1,aperture,aperture),
         mode_index=0,filter_pol='te',direction='+',wave_character=fdtdx.WaveCharacter(wavelength=1.55e-6),
         temporal_profile=fdtdx.GaussianPulseProfile(spectral_width=fdtdx.WaveCharacter(frequency=.14*LIGHT*1e6/(2*np.pi)),
             center_wave=fdtdx.WaveCharacter(wavelength=1.55e-6)),
-        switch=fdtdx.OnOffSwitch(end_time=PULSE_END*1e-6/LIGHT))
+        switch=fdtdx.OnOffSwitch(end_time=pulse_end*1e-6/LIGHT))
     constraints=list(constraints)+[source.set_grid_coordinates(axes=(0,1,2),sides=('-','-','-'),
         coordinates=(g['source_x'],*g['ports'][0][1:]))]
     key=jax.random.PRNGKey(0)
@@ -307,9 +308,14 @@ def stage(runtime, g, duration, reference, frozen_source=None):
             jax.block_until_ready((state,signal,probe))
         signal_np, probe_np=np.asarray(signal),np.asarray(probe)
         if not np.isfinite(signal_np).all() or not np.isfinite(probe_np).all():
-            raise ValueError(f'Nonfinite native fields at step {int(state[0])}.')
+            error=ValueError(f'Nonfinite native fields at step {int(state[0])}.')
+            if 'ring_x_shift_cells' in g:
+                timer.end_steps()
+                error.native_performance=timer.report(shape=shape,steps=int(state[0]),dt_seconds=sim.time_step_duration,
+                                                      spacing_um=dx,pml_cells=int(pml))
+            raise error
         traces.append(signal_np);probes.append(probe_np)
-        if not snapshot_times or (snapshot_times[-1]<PULSE_END+40<=float(state[0])*dt) or first+chunk>=size:
+        if not snapshot_times or (snapshot_times[-1]<pulse_end+40<=float(state[0])*dt) or first+chunk>=size:
             snapshot_times.append(float(state[0])*dt)
             snapshots.append(np.asarray(state[1].fields.E[:,:,:,shape[2]//2]))
         if first%max(chunk,(size//8//chunk)*chunk)==0:
@@ -339,6 +345,8 @@ def stage(runtime, g, duration, reference, frozen_source=None):
                     curved_inverse_xy_nonzero_cells=int(np.count_nonzero(full_inverse[[1,3]])),
                     model='Sequential vertical-wall lamination, local radial normal, frozen positive-Ey source',
                     electric_update='Native diagonal' if reference else 'FDTDX lossless xy block, native CPML and H update')
+    if 'ring_x_shift_cells' in g or 'pulse_end_um_c' in g:
+        info.update(ring_x_shift_cells=g.get('ring_x_shift_cells',0.),source_switch_end_um_c=pulse_end)
     if link_info is not None:
         info.update(reciprocal_operator=link_info,electric_update='Reciprocal bounded edge coupling, native CPML and H update')
     if ade:

@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "scope": "Independent blocked Fourier summation applied to archived native r20/r24 E/H projection time series. The historical early S uses the full recorded incident reference; that convention is reproduced here only to check the legacy reduction. New qualification additionally checks truncated reference windows. No new Maxwell field calculation.",
+  "files": {
+    "commercial_fsp_sha256": "6132a406d16606f4a20122eb362e7a5895a3a9ad91492e035789b8d1698634b4"
+  },
+  "cases": {
+    "20": {
+      "archive_sha256": "3df5cd665236045d46adb3124acfd83031a9a5e7bbc6e3d1b04ab740db752b73",
+      "native_data_bins": 241,
+      "direct_max_complex_S_error_for_original_full_and_early_using_its_full_reference": {
+        "s_early": 3.185488924951312e-15,
+        "s": 3.2742463309029682e-15
+      },
+      "fixed_profile_peak_normalized_projection_errors": {
+        "reference": [
+          8.247399361936945e-16,
+          7.958842473050482e-16,
+          7.02232318084479e-16
+        ],
+        "device": [
+          1.1736380510004163e-15,
+          1.8256599704623204e-15,
+          1.4359346733891517e-15
+        ]
+      },
+      "central_project_mode_overlaps": [
+        {
+          "file_port": 1,
+          "wavelength_um": 1.5483870967741937,
+          "port_x_um": -4.199999999999999,
+          "native_aperture_to_full_filed_power": 0.9915664940338832,
+          "overlap_magnitude": 0.9998807678695766,
+          "overlap_phase_rad": 0.0,
+          "file_Ey_peak_phase_rad": 0.0
+        },
+        {
+          "file_port": 3,
+          "wavelength_um": 1.5483870967741937,
+          "port_x_um": 4.199999999999999,
+          "native_aperture_to_full_filed_power": 0.9915664940338831,
+          "overlap_magnitude": 0.9998807678695766,
+          "overlap_phase_rad": 0.0,
+          "file_Ey_peak_phase_rad": 0.0
+        },
+        {
+          "file_port": 2,
+          "wavelength_um": 1.5483870967741937,
+          "port_x_um": -4.199999999999999,
+          "native_aperture_to_full_filed_power": 0.9915657774209073,
+          "overlap_magnitude": 0.9998807798432642,
+          "overlap_phase_rad": 0.0,
+          "file_Ey_peak_phase_rad": 0.0
+        },
+        {
+          "file_port": 4,
+          "wavelength_um": 1.5483870967741937,
+          "port_x_um": 4.199999999999999,
+          "native_aperture_to_full_filed_power": 0.9915657774209071,
+          "overlap_magnitude": 0.9998807798432643,
+          "overlap_phase_rad": 0.0,
+          "file_Ey_peak_phase_rad": 0.0
+        }
+      ]
+    },
+    "24": {
+      "archive_sha256": "54bc09034fd81e6795d580062517bc5f11947585e3a97a2b44c6008e0d817bda",
+      "native_data_bins": 241,
+      "direct_max_complex_S_error_for_original_full_and_early_using_its_full_reference": {
+        "s_early": 1.0647302538741618e-15,
+        "s": 1.0647302538741618e-15
+      },
+      "fixed_profile_peak_normalized_projection_errors": {
+        "reference": [
+          1.009127601649112e-15,
+          1.0866253368320797e-15,
+          1.0113605449944009e-15
+        ],
+        "device": [
+          9.468721134564488e-16,
+          1.0435997820610885e-15,
+          9.079409872097536e-16
+        ]
+      },
+      "central_project_mode_overlaps": [
+        {
+          "file_port": 1,
+          "wavelength_um": 1.5483870967741937,
+          "port_x_um": -4.199999999999999,
+          "native_aperture_to_full_filed_power": 1.0000065626943504,
+          "overlap_magnitude": 1.0000793185847436,
+          "overlap_phase_rad": 0.0,
+          "file_Ey_peak_phase_rad": 0.0
+        },
+        {
+          "file_port": 3,
+          "wavelength_um": 1.5483870967741937,
+          "port_x_um": 4.199999999999999,
+          "native_aperture_to_full_filed_power": 1.0000065626943502,
+          "overlap_magnitude": 1.0000793185847439,
+          "overlap_phase_rad": 0.0,
+          "file_Ey_peak_phase_rad": 0.0
+        },
+        {
+          "file_port": 2,
+          "wavelength_um": 1.5483870967741937,
+          "port_x_um": -4.199999999999999,
+          "native_aperture_to_full_filed_power": 1.0000050014047892,
+          "overlap_magnitude": 1.0000793356800974,
+          "overlap_phase_rad": 0.0,
+          "file_Ey_peak_phase_rad": 0.0
+        },
+        {
+          "file_port": 4,
+          "wavelength_um": 1.5483870967741937,
+          "port_x_um": 4.199999999999999,
+          "native_aperture_to_full_filed_power": 1.000005001404789,
+          "overlap_magnitude": 1.0000793356800974,
+          "overlap_phase_rad": 0.0,
+          "file_Ey_peak_phase_rad": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -35,7 +35,7 @@ def wall_inverse(g, reference, disk_fractions, lateral_fraction, permittivity):
     slab = np.clip(np.minimum(top, height/2) - np.maximum(bottom, -height/2), 0, dx) / dx
     below = np.clip((-height/2 - bottom) / dx, 0, 1)
     for component in (0, 1):
-        xs = (np.arange(nx) - nx/2 + .5*(component == 0)) * dx
+        xs = (np.arange(nx) - nx/2 + .5*(component == 0) - g.get('ring_x_shift_cells',0.)) * dx
         ys = (np.arange(ny) - ny/2 + .5*(component == 1)) * dx
         straight = lateral_fraction(xs, ys, dx, radius, width, bus, True, 'exact-area')
         fraction = straight
