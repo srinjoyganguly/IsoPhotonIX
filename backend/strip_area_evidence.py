@@ -44,11 +44,29 @@ def read_strip_area(folder):
     expected_mesh=[all(row['relative_step'][j]<=limit['last_two_adjacent_mesh_relative'] for row in rows[-2:]) for j in (0,1)]
     if expected_mesh!=fine['supplemental_gates']['two_consecutive_area_changes']:
         raise ValueError('Recorded fine-grid strip qualification disagrees with the measured area changes.')
+    observation, observation_hash = _file(folder,'strip-observation-grid.json')
+    _, observation_protocol = _file(folder,'strip-observation-grid-protocol.json')
+    interface, interface_hash = _file(folder,'strip-interface-observation.json')
+    _, interface_protocol = _file(folder,'strip-interface-observation-protocol.json')
+    measured_sources={str(row['grid_resolution']):row['array_sha256'] for row in records}
+    selected=[row for row in observation['rows'] if row['source'] in (120,150) and row['readout']==15]
+    if (observation['source_sha256']!=measured_sources or observation['protocol_sha256']!=observation_protocol
+            or interface['protocol_sha256']!=interface_protocol or interface['default_grid_raw_sha256']!=measured_sources['15']
+            or len(selected)!=2 or observation['printed_area_um2']!=published or interface['printed_area_um2']!=published):
+        raise ValueError('The observation-grid controls differ from the original strip fields or reference.')
+    face_modes=interface['stages'][-1]['modes']
+    for j,k in enumerate(('quasi_TE','quasi_TM')):
+        observable=face_modes[k]['observations'][0]['area_um2']['equal_field']
+        if (abs(observable/published[j]-1)<=.01)!=interface['gates'][k]['printed_equal_field_pass']:
+            raise ValueError('The interface area qualification differs from the sampled fields.')
     return {'schema':'isophotonix-strip-area-evidence','version':1,'wavelength_um':1.55,
             'published_area_um2':published,'mpb_area_um2':mpb,'published_url':protocol['source'],'local_version':records[0]['solver_package'],
             'order':['quasi-TE','quasi-TM'],'rows':rows,'primary_gates':primary['original_gates'],
             'fine_gates':fine['supplemental_gates'],'thresholds':limit,
             'lossless_minus_complex_area_um2':primary['lossless_minus_complex_area_um2'],
             'subpixel_smoothing_active':fine['native_field_records'][-1]['subpixel_smoothing_active'],
-            'conforming_fem':fem['comparison'],'hashes':{'conforming_fem':fem_hash,'fem_protocol':fem_protocol_hash,'original':primary_hash,'refinement':fine_hash,'operator_sampling':sampling_hash,
+            'observation_grid':{'default_samples':selected,'passes':observation['readout_alone_passes'],
+                                'relative_change':observation['two_source_relative_difference']},
+            'interface_observation':{'modes':face_modes,'gates':interface['gates']},
+            'conforming_fem':fem['comparison'],'hashes':{'observation_grid':observation_hash,'interface_observation':interface_hash,'conforming_fem':fem_hash,'fem_protocol':fem_protocol_hash,'original':primary_hash,'refinement':fine_hash,'operator_sampling':sampling_hash,
                       'protocol':protocol_hash,'refinement_protocol':extension_hash}}

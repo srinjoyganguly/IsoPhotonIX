@@ -1,0 +1,204 @@
+{
+  "protocol_sha256": "f209f8383ee0c28e79299414a56d9f60684747f059d5747d1d240d5d90013077",
+  "default_grid_raw_sha256": "8c1f355550f8b2b574c8798a73ab71b4075ff292439245ee4f0304d0d7bf314a",
+  "source_material_eps": [
+    [
+      12.075663669334666,
+      0.0
+    ],
+    [
+      2.1249983698346497,
+      0.0006277085542436616
+    ]
+  ],
+  "printed_area_um2": [
+    0.19145485,
+    0.35608204
+  ],
+  "stages": [
+    {
+      "cells_over_height": 14,
+      "silicon_area_um2": 0.11,
+      "flipped": false,
+      "seconds": 211.92734713199752,
+      "modes": {
+        "quasi_TE": {
+          "physical": {
+            "area_um2": 0.1904059569805876,
+            "transverse_only_area_um2": 0.15025164694174137,
+            "longitudinal_l2_fraction": 0.23370149006374022,
+            "neff": [
+              2.447662589612345,
+              5.205503362880693e-05
+            ],
+            "quasi_te_fraction": 0.9835529067813139
+          },
+          "observations": [
+            {
+              "offset_um": 1e-06,
+              "boundary_nodes": 68,
+              "area_um2": {
+                "equal_moments": 0.19091840020743445,
+                "equal_field": 0.1913271788947409,
+                "silicon_side": 0.18955611778678647,
+                "cladding_side": 0.19214729685650314
+              }
+            },
+            {
+              "offset_um": 1e-05,
+              "boundary_nodes": 68,
+              "area_um2": {
+                "equal_moments": 0.19091855168462302,
+                "equal_field": 0.19132652648164455,
+                "silicon_side": 0.18955715988398644,
+                "cladding_side": 0.192146125148364
+              }
+            }
+          ]
+        },
+        "quasi_TM": {
+          "physical": {
+            "area_um2": 0.3390401168460995,
+            "transverse_only_area_um2": 0.32878019640130995,
+            "longitudinal_l2_fraction": 0.3075792316523213,
+            "neff": [
+              1.7848054824883823,
+              0.0002345484462378304
+            ],
+            "quasi_te_fraction": 0.043812921558162445
+          },
+          "observations": [
+            {
+              "offset_um": 1e-06,
+              "boundary_nodes": 68,
+              "area_um2": {
+                "equal_moments": 0.33845687509054767,
+                "equal_field": 0.35931623365978493,
+                "silicon_side": 0.3631533175756786,
+                "cladding_side": 0.3223706012823554
+              }
+            },
+            {
+              "offset_um": 1e-05,
+              "boundary_nodes": 68,
+              "area_um2": {
+                "equal_moments": 0.33846496361287803,
+                "equal_field": 0.3593177102477264,
+                "silicon_side": 0.36315327580118023,
+                "cladding_side": 0.3223807672274742
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cells_over_height": 22,
+      "silicon_area_um2": 0.10999999999999999,
+      "flipped": true,
+      "seconds": 280.33140583599743,
+      "modes": {
+        "quasi_TE": {
+          "physical": {
+            "area_um2": 0.1903830870604058,
+            "transverse_only_area_um2": 0.1502399033534606,
+            "longitudinal_l2_fraction": 0.23369208114524653,
+            "neff": [
+              2.447644595475638,
+              5.2055675543960854e-05
+            ],
+            "quasi_te_fraction": 0.9835437294543379
+          },
+          "observations": [
+            {
+              "offset_um": 1e-06,
+              "boundary_nodes": 68,
+              "area_um2": {
+                "equal_moments": 0.19089824118061383,
+                "equal_field": 0.1913955409459061,
+                "silicon_side": 0.1895918622303415,
+                "cladding_side": 0.19217701011784397
+              }
+            },
+            {
+              "offset_um": 1e-05,
+              "boundary_nodes": 68,
+              "area_um2": {
+                "equal_moments": 0.19089588724850004,
+                "equal_field": 0.19139702125045513,
+                "silicon_side": 0.18959527059440348,
+                "cladding_side": 0.1921761826215012
+              }
+            }
+          ]
+        },
+        "quasi_TM": {
+          "physical": {
+            "area_um2": 0.338955763464783,
+            "transverse_only_area_um2": 0.328650585134223,
+            "longitudinal_l2_fraction": 0.3075569483205867,
+            "neff": [
+              1.7847557997202443,
+              0.00023456222581540588
+            ],
+            "quasi_te_fraction": 0.04382395797911407
+          },
+          "observations": [
+            {
+              "offset_um": 1e-06,
+              "boundary_nodes": 68,
+              "area_um2": {
+                "equal_moments": 0.33763546927633237,
+                "equal_field": 0.35902760298241526,
+                "silicon_side": 0.3631810683485572,
+                "cladding_side": 0.3218603360583653
+              }
+            },
+            {
+              "offset_um": 1e-05,
+              "boundary_nodes": 68,
+              "area_um2": {
+                "equal_moments": 0.33767207598790167,
+                "equal_field": 0.35903808561210676,
+                "silicon_side": 0.3631785188033501,
+                "cladding_side": 0.321883147871345
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "gates": {
+    "quasi_TE": {
+      "continuum_reproduction": true,
+      "continuum_mesh": true,
+      "maximum_offset_change": 1.7977375304401022e-05,
+      "offset_pass": true,
+      "relative_mesh_change": {
+        "equal_moments": 0.00010558975352148448,
+        "equal_field": 0.0003573044434153072,
+        "silicon_side": 0.0001885691898122488,
+        "cladding_side": 0.0001546379357240113
+      },
+      "all_conventions_mesh_pass": true,
+      "signed_equal_field_vs_printed": -0.00030978089138977705,
+      "printed_equal_field_pass": true
+    },
+    "quasi_TM": {
+      "continuum_reproduction": true,
+      "continuum_mesh": true,
+      "maximum_offset_change": 0.00010842081149764482,
+      "offset_pass": true,
+      "relative_mesh_change": {
+        "equal_moments": 0.002426914253095158,
+        "equal_field": 0.0008032775876276599,
+        "silicon_side": 7.64161348265624e-05,
+        "cladding_side": 0.0015828528468797565
+      },
+      "all_conventions_mesh_pass": true,
+      "signed_equal_field_vs_printed": 0.0082721470097602,
+      "printed_equal_field_pass": true
+    }
+  }
+}

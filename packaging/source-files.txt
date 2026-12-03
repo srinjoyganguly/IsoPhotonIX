@@ -421,10 +421,13 @@ scripts/check_sdist_contents.py
 scripts/check_sem_geometry_spread.py
 scripts/check_size_budget.py
 scripts/check_strip_area_studio.cjs
+scripts/check_strip_interface_observation.py
 scripts/check_strip_interface_tensor.py
+scripts/check_strip_observation_grid.py
 scripts/check_strip_operator_sampling.py
 scripts/check_strip_sweep_studio.cjs
 scripts/check_strip_vector_studio.cjs
+scripts/check_travelling_phase_studio.cjs
 scripts/check_vector_cell_studio.cjs
 scripts/check_vector_eme_studio.cjs
 scripts/compare_basis_targets.py

@@ -40,6 +40,11 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.t
 
 
 
+FILES += tuple('docs/verification/'+name+'.json' for name in
+               ('strip-observation-grid','strip-observation-grid-protocol','strip-interface-observation',
+                'strip-interface-observation-protocol','vector-eme-third-meep-straight-500-r32',
+                'vector-eme-radiation-completeness','vector-eme-radiation-completeness-protocol',
+                'vector-eme-junction-lower-bound','vector-eme-junction-lower-bound-protocol'))
 FILES += tuple('examples/weak-guided-port/'+name for name in
                ('open-r24.json','recovered-r20.json','numerical-sources.json.gz','replay.py','replay.ipynb'))
 FILES += tuple('examples/hierarchical-coupler/'+name for name in

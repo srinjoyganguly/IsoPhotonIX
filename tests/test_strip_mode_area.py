@@ -51,6 +51,10 @@ class TestStripArea(unittest.TestCase):
 
     def test_public_record_and_checks(self):
         result = read_strip_area(VERIFICATION)
+        self.assertEqual(result["observation_grid"]["passes"], [True, False])
+        observable = result["interface_observation"]
+        self.assertTrue(observable["gates"]["quasi_TM"]["printed_equal_field_pass"])
+        self.assertEqual(observable["modes"]["quasi_TM"]["observations"][0]["boundary_nodes"], 68)
         self.assertEqual(result["order"], ["quasi-TE", "quasi-TM"])
         self.assertEqual(result["published_area_um2"], [.19145485, .35608204])
         self.assertEqual([row["grid_resolution"] for row in result["rows"]], [15,30,60,90,120,150])
@@ -67,6 +71,7 @@ class TestStripArea(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
             for file in (*VERIFICATION.glob("strip-mode-area*.json"), *VERIFICATION.glob("strip-area-independent-fem*.json"),
+                         *VERIFICATION.glob("strip-observation-grid*.json"), *VERIFICATION.glob("strip-interface-observation*.json"),
                          VERIFICATION / "strip-operator-sampling.json"):
                 shutil.copyfile(file, folder / file.name)
             path = folder / "strip-mode-area.json"
