@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-vector-periodic-protocol-v1",
+  "scope": "Two independently periodic lateral directions, normal incidence, lossless nondispersive rectangular posts in air. Compare the full complex 2 x 2 zero-order transmitted electric-field matrix after empty-cell de-embedding, in a common lab x/y basis.",
+  "fixture": "Square cell 1.0 um, centred rectangular dielectric post 0.68 x 0.26 x 0.24 um, index 2.0, free-space wavelength 1.55 um; rotations 0 and +/-30 degrees. Use identical periodic boundaries in both directions, longitudinal absorbing boundaries. One uniform-index film has an independent analytic transfer matrix. No propagating nonzero orders in air for this wavelength.",
+  "methods": "Meep finite-time Maxwell at 25 and 50 cells/um with matched empty references, both independent sources and full-plane DFT. Independent grcwa 0.1.2 Fourier-modal solve at two harmonic truncations and two raster spacings. Report actual orders, signed co- and cross-polar amplitudes, modal energy and their mesh changes. No fit to the independent code.",
+  "limits": {"analytic_uniform_complex": 0.035, "symmetry_forbidden_cross_amplitude": 0.005, "mirror_cross_sign_complex": 0.02, "reciprocity_transposed_complex": 0.025, "fine_cross_method_complex": 0.04, "mesh_change_complex": 0.035, "lossless_energy": 0.025, "minimum_demonstrated_cross_amplitude": 0.02},
+  "scope_limit": "No lossy, oblique, multi-order or arbitrary-cell acceptance follows from these controls."
+}
