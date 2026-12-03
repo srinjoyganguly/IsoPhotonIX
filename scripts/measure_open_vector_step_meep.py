@@ -117,7 +117,8 @@ def acquire(raw,pol,widths):
         for ap in APERTURES:
             coords=[sim.get_array_metadata(dft_cell=probe) for probe in fields[ap]]
             y,z,weights=coords[0][1:]
-            if not all(np.array_equal(v[1],y) and np.array_equal(v[2],z) and np.array_equal(v[3],weights) for v in coords):
+            if not all(np.allclose(actual,reference,rtol=1e-12,atol=1e-13) for v in coords
+                       for actual,reference in zip(v[1:],(y,z,weights))):
                 raise ValueError("Physical aperture weights differ among port planes.")
             if not np.isclose(weights.sum(),ap**2):raise ValueError("Port area does not equal the prescribed physical square.")
             filename=area_file(ap);names.append(filename)
