@@ -248,11 +248,14 @@ def export(data,mesh,wall,duration_scale=1):
     note={"cell_type":"markdown","metadata":{},"source":["# Finite-height four-port ring\n",
         "Run this notebook from a full IsoPhotonIX checkout with its NVIDIA FDTDX/JAX kernel. The following cell prepares the exact material and runs two fresh straight references and a full 3D ring on the explicitly selected NVIDIA GPU. Reopening the same directory verifies and reuses completed acquisitions."]}
     def code(rows):return dict(cell_type="code",metadata={},execution_count=None,outputs=[],source=[s+"\n" for s in rows])
-    plot=['import matplotlib.pyplot as plt','import numpy as np',
+    plot=['from io import BytesIO', 'from IPython.display import Image, display',
+        'import matplotlib.pyplot as plt','import numpy as np', 'figure, axis = plt.subplots()',
         'with np.load(output / "native-fields-and-ports.npz", allow_pickle=False) as fields:',
         '    wavelength = fields["wavelength_um"] * 1000','    valid = fields["power_valid"][:, 2]',
-        '    plt.plot(wavelength, np.where(valid, fields["power"][-1, :, 2], np.nan))',
-        'plt.xlabel("Vacuum wavelength (nm)")','plt.ylabel("Measured drop power")','plt.show()']
+        '    axis.plot(wavelength, np.where(valid, fields["power"][-1, :, 2], np.nan))',
+        'axis.set_xlabel("Vacuum wavelength (nm)")','axis.set_ylabel("Measured drop power")',
+        'with BytesIO() as image:', '    figure.savefig(image, format="png", dpi=140, bbox_inches="tight")',
+        '    display(Image(data=image.getvalue(), format="png"))', 'plt.close(figure)']
     cells=[note,code(lines),code(plot)]
     for i,cell in enumerate(cells):cell["id"]=f"ring-{i+1}"
     book=dict(cells=cells,metadata={"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"}},
