@@ -26,6 +26,14 @@
       "elapsed_cuda_seconds": 3659.481043334961
     },
     {
+      "workspace": "studio",
+      "width": 1440,
+      "mesh": "r28",
+      "central_power": 0.7699397834592652,
+      "phase_channel_count": 4,
+      "elapsed_cuda_seconds": 3013.8064514160174
+    },
+    {
       "workspace": "reference",
       "width": 1440,
       "mesh": "r20",
@@ -48,6 +56,14 @@
       "central_power": 0.650296275943695,
       "phase_channel_count": 4,
       "elapsed_cuda_seconds": 3659.481043334961
+    },
+    {
+      "workspace": "reference",
+      "width": 1440,
+      "mesh": "r28",
+      "central_power": 0.7699397834592652,
+      "phase_channel_count": 4,
+      "elapsed_cuda_seconds": 3013.8064514160174
     },
     {
       "workspace": "studio",
@@ -74,6 +90,14 @@
       "elapsed_cuda_seconds": 3659.481043334961
     },
     {
+      "workspace": "studio",
+      "width": 390,
+      "mesh": "r28",
+      "central_power": 0.7699397834592652,
+      "phase_channel_count": 4,
+      "elapsed_cuda_seconds": 3013.8064514160174
+    },
+    {
       "workspace": "reference",
       "width": 390,
       "mesh": "r20",
@@ -96,6 +120,14 @@
       "central_power": 0.650296275943695,
       "phase_channel_count": 4,
       "elapsed_cuda_seconds": 3659.481043334961
+    },
+    {
+      "workspace": "reference",
+      "width": 390,
+      "mesh": "r28",
+      "central_power": 0.7699397834592652,
+      "phase_channel_count": 4,
+      "elapsed_cuda_seconds": 3013.8064514160174
     }
   ],
   "page_errors": [],
@@ -104,31 +136,39 @@
     {
       "id": "r20",
       "url": "https://github.com/srinjoyganguly/IsoPhotonIX/blob/c1a56c5c39e6fab7d779bea9970bee378fa19617/docs/verification/ring-matched-wall-device.json",
-      "http": 200,
+      "local_sha256": "a3dbb06c298285a110abf231ce681a8fee78754431cf046dd4ab0e1699fab8c6",
+      "signed_out_status": 200,
       "raw_sha256": "a3dbb06c298285a110abf231ce681a8fee78754431cf046dd4ab0e1699fab8c6",
-      "expected_sha256": "a3dbb06c298285a110abf231ce681a8fee78754431cf046dd4ab0e1699fab8c6",
-      "matched": true
+      "match": true
     },
     {
       "id": "r24",
       "url": "https://github.com/srinjoyganguly/IsoPhotonIX/blob/bc571b10af24ae6c813071148fb7baa0dab059c7/docs/verification/ring-matched-wall-r24-device.json",
-      "http": 200,
+      "local_sha256": "dba10fa4ed3f35a65e7917449239dad1f1476f3f71f7ce5cef0ac2c4547c0610",
+      "signed_out_status": 200,
       "raw_sha256": "dba10fa4ed3f35a65e7917449239dad1f1476f3f71f7ce5cef0ac2c4547c0610",
-      "expected_sha256": "dba10fa4ed3f35a65e7917449239dad1f1476f3f71f7ce5cef0ac2c4547c0610",
-      "matched": true
+      "match": true
     },
     {
       "id": "r24-long",
       "url": "https://github.com/srinjoyganguly/IsoPhotonIX/blob/d0dd048b4c246a758c22f9cfff51999143684ded/docs/verification/ring-r24-duration.json",
-      "http": 200,
+      "local_sha256": "caf6d4319e216bfbfdcadec93c44d80352434cf47dc7165c163b8d2d99308348",
+      "signed_out_status": 200,
       "raw_sha256": "caf6d4319e216bfbfdcadec93c44d80352434cf47dc7165c163b8d2d99308348",
-      "expected_sha256": "caf6d4319e216bfbfdcadec93c44d80352434cf47dc7165c163b8d2d99308348",
-      "matched": true
+      "match": true
+    },
+    {
+      "id": "r28",
+      "url": "https://github.com/srinjoyganguly/IsoPhotonIX/blob/148aa442f73b0ec18971289bd463971bf1a573e8/docs/verification/ring-r28-device.json",
+      "local_sha256": "7845bcda619e125f468acedb3e6dc54f6effb0ba5dd17ff2974b6e8e9f1c39de",
+      "signed_out_status": 200,
+      "raw_sha256": "7845bcda619e125f468acedb3e6dc54f6effb0ba5dd17ff2974b6e8e9f1c39de",
+      "match": true
     }
   ],
   "anonymous_tidy3d_example": {
     "url": "https://www.flexcompute.com/tidy3d/examples/notebooks/RingResonator/",
-    "http": 200
+    "http_status": 200
   },
-  "checked_utc": "2026-12-03T15:58:16+00:00"
+  "checked_utc": "2026-12-03T17:41:46+00:00"
 }
