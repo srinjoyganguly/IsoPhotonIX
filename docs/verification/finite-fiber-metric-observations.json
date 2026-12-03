@@ -9,6 +9,10 @@
     "tidy3d-20": {
       "result_sha256": "5d936b865b66c300c857a7871b777045f2826aa7b11915e0d5ec5af40d5dbfad",
       "field_sha256": "5eacd9603f87ef20328107cea78dfc612314555425344eb7517bb07e2ac9eebb"
+    },
+    "lumerical-40": {
+      "result_sha256": "c7b0d60d9451c57b82bc60b2ed8a1cc2a7015dc484a6602c2469dc75afbf816f",
+      "field_sha256": "4239dc39cc62a7802199eb47f3f46cc18eecc3fe4499864b3b4f47e04d32b916"
     }
   },
   "verified_initial_downloads": {
@@ -79,6 +83,12 @@
       "state_sha256": "89fb0a994fd5a3aef47ef671b70201027a325466da27a366c2386f1f718008fa",
       "completed_steps": 9081,
       "detector_sample_fs": 359.9973659350189
+    },
+    "lumerical-40": {
+      "export_sha256": "4256b3344c1c5ad70bbc93e42c4a303f66080d8de3e2c8bb275b96dc1eb003e0",
+      "state_sha256": "34073a45b229897bbfb94b98f795a1463459dc1d1e71f4bbd1e6d4378ff526aa",
+      "completed_steps": 5425,
+      "detector_sample_fs": 359.9875120377418
     }
   },
   "portable_replays": {
@@ -122,6 +132,27 @@
         504
       ],
       "fresh_physical_acquisition_entry_point": "Jupyter",
+      "opposite_entry_point": "Reopened original matched raw source/device archives and recalculated their signed measurements."
+    },
+    "lumerical-40": {
+      "design": "lumerical-40",
+      "export_sha256": "cc8053eb9fad36c9024073e60f857f1be20a304686ff4e8ff077092fccbe4d54",
+      "verified_manifest_members": 76,
+      "python_notebook_printed_power_decimals_percent": 5,
+      "bitwise_equal_native_and_Studio_S11_S21_quadratures": 20,
+      "bitwise_equal_native_and_Studio_guide_powers": 5,
+      "native_archive_sha256": {
+        "reference": "ce21cb0092b86c4f59d52db1d28ab847ecc29152b9bb73ec77a20d93fe373bf2",
+        "device": "f4c45f272025be37846875815b72a3aa784209a2462885703a019f0b1fedd767"
+      },
+      "original_notebook_source_matches": true,
+      "executed_cells": 2,
+      "rendered_signed_Ey_PNG_sha256": "8e6c9f6adc9b0979486cd266c4851c9afee882f169124147f5c7a93d662250a1",
+      "rendered_PNG_width_height": [
+        738,
+        552
+      ],
+      "fresh_physical_acquisition_entry_point": "Python",
       "opposite_entry_point": "Reopened original matched raw source/device archives and recalculated their signed measurements."
     }
   },

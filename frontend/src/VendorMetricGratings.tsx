@@ -9,7 +9,9 @@ type Spectrum = {
   matched_vendor_power_qualified:boolean[]; guide_time_phase_qualified:boolean[];
   return_gate:{phase_qualified:boolean[]}; s11:Complex; s21:Complex;
   stages:{reference:NativeStage;device:NativeStage};
-  mesh_comparison?:{power_qualified:boolean[]; return_phase_qualified:boolean[]; guide_phase_qualified:boolean[]}|null;
+  mesh_comparison?:{power_qualified:boolean[]; return_phase_qualified:boolean[]; guide_phase_qualified:boolean[];
+    power_delta_pp:number[]; return_complex_delta:Complex; guide_phase_delta_rad:number[]; return_phase_delta_rad:number[]}|null;
+  commercial_complex?:{weak_return_power:number[]; vendor_power:number[][]; adjacent_phase_delta_rad:(number|null)[][]}|null;
 };
 type VendorCase = {id:string;has_transient?:boolean;geometry:string;mesh_nm:number;export_sha256:string;
   admission:{cells:number;cuda_profile_passed:boolean;required_mib:number;role:string}[];measured:Spectrum|null};
@@ -19,6 +21,37 @@ type Data = {cases:VendorCase[];initial_reference:{reached_step:number;observed_
 function signed(v:Complex,i:number){
   const r=v.real[i],q=v.imag[i];
   return `${r.toFixed(4)} ${q<0?'−':'+'} ${Math.abs(q).toFixed(4)}i`;
+}
+
+function GratingComparisons({s}:{s:Spectrum}){
+  const mesh=s.mesh_comparison;
+  const filed=s.commercial_complex;
+  return <>
+    {mesh&&<details className="fiber-field">
+      <summary>Compare the two physical meshes</summary>
+      <p>Fine minus coarse at the same physical ports. Phase differences are principal angles. An open phase gate leaves the reported angle diagnostic.</p>
+      <div className="table-scroll"><table aria-label="Fine minus coarse grating measurements"><thead><tr>
+        <th>λ (nm)</th><th>Guide power Δ (pp)</th><th>|ΔS11|</th><th>Return phase Δ (rad)</th><th>Guide phase Δ (rad)</th><th>Guide phase gate</th>
+      </tr></thead><tbody>{s.wavelength_um.map((v,i)=><tr key={v}>
+        <th>{Math.round(1000*v)}</th><td>{mesh.power_delta_pp[i].toFixed(3)}</td>
+        <td>{Math.hypot(mesh.return_complex_delta.real[i],mesh.return_complex_delta.imag[i]).toFixed(5)}</td>
+        <td>{mesh.return_phase_delta_rad[i].toFixed(3)}</td><td>{mesh.guide_phase_delta_rad[i].toFixed(3)}</td>
+        <td>{mesh.guide_phase_qualified[i]?'Passed':'Open'}</td>
+      </tr>)}</tbody></table></div>
+    </details>}
+    {filed?<details className="fiber-field">
+      <summary>Compare with the Ansys optical S-parameter file</summary>
+      <p>Return power uses the recorded input fiber. Phase compares the change from the preceding wavelength in the filed optical data. The archived absolute fiber phase is unavailable.</p>
+      <div className="table-scroll"><table aria-label="Filed Ansys reflection and relative phase"><thead><tr>
+        <th>λ (nm)</th><th>Fiber return</th><th>Filed return</th><th>S11 phase-increment error (rad)</th><th>S21 phase-increment error (rad)</th>
+      </tr></thead><tbody>{s.wavelength_um.map((v,i)=>{
+        const increment=i>0?filed.adjacent_phase_delta_rad[i-1]:[null,null];
+        return <tr key={v}><th>{Math.round(1000*v)}</th><td>{(100*filed.weak_return_power[i]).toFixed(4)}%</td>
+          <td>{(100*filed.vendor_power[i][0]).toFixed(4)}%</td><td>{increment[0]?.toFixed(3)??'—'}</td>
+          <td>{increment[1]?.toFixed(3)??'—'}</td></tr>;
+      })}</tbody></table></div>
+    </details>:<p>The published Tidy3D comparison supplies guide power. External fiber return and optical phase are unavailable for this design.</p>}
+  </>;
 }
 
 function physicalResult(s:Spectrum){
@@ -34,6 +67,7 @@ function physicalResult(s:Spectrum){
     </table></div>
     <p>Time-window phase tests passed for {counts(s.guide_time_phase_qualified)} guide channels and {counts(s.return_gate.phase_qualified)} return channels.</p>
     {s.mesh_comparison&&<p>Across the two local meshes, {counts(s.mesh_comparison.power_qualified)} power bins, {counts(s.mesh_comparison.guide_phase_qualified)} guide phases and {counts(s.mesh_comparison.return_phase_qualified)} return phases passed.</p>}
+    <GratingComparisons s={s}/>
   </>;
 }
 

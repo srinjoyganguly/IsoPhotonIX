@@ -1,0 +1,509 @@
+{
+  "scope": "Native finite-width guide power, matched reference and fiber return. Positive central Ey on the independent SDK strip receiver.",
+  "geometry": "lumerical",
+  "mesh_nm": 40,
+  "wavelength_um": [
+    1.5,
+    1.525,
+    1.55,
+    1.575,
+    1.6
+  ],
+  "commercial_reference_sha256": "e36c4f699040b718b8c6656b3eed9bc87e50ac7795b7a80a93565c3e8c5417d2",
+  "vendor_guide_power": [
+    0.15061306067750885,
+    0.29454587861600057,
+    0.4002656827642284,
+    0.37022350201649884,
+    0.2237287914242699
+  ],
+  "native_power": [
+    0.2699919436843248,
+    0.3944099278194118,
+    0.4235724624995265,
+    0.3243078535724548,
+    0.16332882575428173
+  ],
+  "signed_power_error_pp": [
+    11.937888300681593,
+    9.986404920341124,
+    2.33067797352981,
+    -4.591564844404406,
+    -6.039996566998818
+  ],
+  "temporal_aperture_power_qualified": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "matched_vendor_power_qualified": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "max_last_two_guide_power_drift": [
+    0.00044110206190633994,
+    0.0009291838978296996,
+    0.0005452104543874348,
+    0.0009404165165112222,
+    0.0004762107580389141
+  ],
+  "max_last_two_guide_phase_drift_rad": [
+    0.001498737689325042,
+    0.0008367367710376199,
+    0.0012585534591102662,
+    0.00011799423122831523,
+    0.0009827941302164166
+  ],
+  "guide_time_phase_qualified": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "phase_anchor_qualified": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "max_physical_crop_power_difference": [
+    2.1054667119768666e-06,
+    3.105057786390031e-06,
+    3.2689274359065656e-06,
+    2.8632388797134034e-06,
+    1.7927286890540017e-06
+  ],
+  "max_physical_crop_s11_difference": [
+    3.13586144099258e-05,
+    2.8427320390615836e-05,
+    1.946915200142206e-05,
+    6.97756877150233e-06,
+    3.1608059826704437e-06
+  ],
+  "receiver_neff": [
+    2.4828388973207036,
+    2.4568523486701475,
+    2.4306866231988633,
+    2.404352066364665,
+    2.3778602565726836
+  ],
+  "receiver_sha256": "fec574f6e5aa28168f706824c60c9a7310a7915db3d0a06db9cec5c6d4ad9920",
+  "incident_field_check": {
+    "geometry": "lumerical",
+    "actual_z_um": 0.8200000000000001,
+    "raw_sha256": "ce21cb0092b86c4f59d52db1d28ab847ecc29152b9bb73ec77a20d93fe373bf2",
+    "wavelength_um": [
+      1.5,
+      1.525,
+      1.55,
+      1.575,
+      1.6
+    ],
+    "matched_vector_overlap": {
+      "electric": [
+        0.9980895731568502,
+        0.9982382371804237,
+        0.9982626584343908,
+        0.9981606810721351,
+        0.9979309623237747
+      ],
+      "magnetic": [
+        0.9982393619214783,
+        0.9983615684262475,
+        0.9983570528336915,
+        0.998226788175049,
+        0.9979705063946158
+      ],
+      "physical_fiber_axis": {
+        "electric": [
+          0.9977367779099686,
+          0.9978820664038422,
+          0.9979033960994355,
+          0.9977998799240909,
+          0.997570990873936
+        ],
+        "magnetic": [
+          0.997866512365523,
+          0.9979976146086437,
+          0.9980016666707355,
+          0.9978783744378596,
+          0.9976268184117353
+        ]
+      }
+    },
+    "normal_incidence_negative": {
+      "electric": [
+        0.0024434323304759805,
+        0.0030751279105282634,
+        0.0037974371046295085,
+        0.004613880957385278,
+        0.005526346701440533
+      ],
+      "magnetic": [
+        0.002448049020537852,
+        0.003084497318698755,
+        0.0038094366965879126,
+        0.004624818673246198,
+        0.005532367330163676
+      ]
+    },
+    "description": "Independent LP01 per wavelength, matched TFSF center advanced to the observed horizontal slice at 10 degrees. The reconstructed fiber-axis alternative and the normal-incidence negative are retained.",
+    "definition": "Squared normalized complex E and H inner products on the recorded physical area; arbitrary amplitude and a global phase cancel separately per field. This measures beam shape, not delivered guide power."
+  },
+  "accuracy_note": "Frozen central material indices and weak-guidance LP01 mode; adjacent commercial phase increments use qualified channels.",
+  "common_physical_planes": {
+    "observed_fiber_z_um": 0.8200000000000001,
+    "target_fiber_z_um": 0.9901250394579352,
+    "measured_fiber_axis_x_um": 2.8899181241809413,
+    "launch_center_x_um": 2.8582013154835044,
+    "guide_observation_x_um": -25.5,
+    "target_guide_x_um": -25.5,
+    "fiber_lead_um": 0.17274949241369975,
+    "guide_lead_um": 0.0,
+    "incoming_gauge_real": [
+      0.6601664690781955,
+      -0.6755056422499759,
+      0.613582389627387,
+      -0.4644016760242724,
+      0.21159075140502026
+    ],
+    "incoming_gauge_imag": [
+      0.7511193201514844,
+      -0.7373548177698763,
+      0.7896307055447791,
+      -0.8856246853525745,
+      0.9773583549138252
+    ]
+  },
+  "registered_source_tree": "9fb6cbe57838170d0297cea88b720e0cee9e55562becc9b1edb65662e8721b06",
+  "registered_source_git": "53c1c4985595db3480e04cfad561a298a40b1406",
+  "stages": {
+    "reference": {
+      "raw_sha256": "ce21cb0092b86c4f59d52db1d28ab847ecc29152b9bb73ec77a20d93fe373bf2",
+      "receipt_sha256": "9db5192e50dc6beeddf70860333c856bd66236d34040020e9171ea9e3e923b2b",
+      "telemetry_sha256": "cb0d8bbac1a3ed3b25ddf0932a17dec9e0640a8c7aa7994d0301ae307e445333",
+      "cells": 8343352,
+      "shape": [
+        794,
+        142,
+        74
+      ],
+      "represented_shape": [
+        794,
+        284,
+        74
+      ],
+      "dt_seconds": 6.63693790630055e-17,
+      "steps": 9041,
+      "observed_fs": 600.0455561086327,
+      "compile_seconds": 2.916272125999967,
+      "synchronized_seconds": 71.48245817700081,
+      "elapsed_cuda_seconds": 71.4603671875,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "native": "0.6.3",
+      "jax": "0.10.2",
+      "global_framebuffer_peak_mib": 4086,
+      "monitor_coverage": true,
+      "source_sha256": "c2a353c36b6dc575ca65dd58e9d1a1560320d11700feabfdf07b77f4e9c8b3c8",
+      "source_delay_sha256": "669c4f501063d06b3f01b241c90d1ff45ffa8ed35ebd19cffb387c383e2a8e3b",
+      "permittivity_sha256": "694737f6826f40c0e677f623cc70e14148565d0ff6bb6fb1ac4583ec26cf95c3",
+      "window_fs": [
+        360.0538814168048,
+        480.0497187627187,
+        600.0455561086327
+      ],
+      "energy_and_time": {
+        "qualified": true,
+        "energy_tail_fractions": [
+          1.1647905040490514e-07,
+          7.895247233768998e-10,
+          3.914951696160074e-11
+        ],
+        "max_incident_relative_l2": [
+          1.7803411895733072e-05,
+          2.2978241854156378e-05,
+          2.2933482260622694e-05,
+          2.0008759022955083e-05,
+          1.7810741698990193e-05
+        ],
+        "relative_power_changes": [
+          1.1125338415570578e-07,
+          9.926898555866888e-09
+        ]
+      }
+    },
+    "device": {
+      "raw_sha256": "f4c45f272025be37846875815b72a3aa784209a2462885703a019f0b1fedd767",
+      "receipt_sha256": "9f750b13367d43867c200c4a42410da08dfeff879727ed2b251ab8aa57901fa9",
+      "telemetry_sha256": "3011a2496781c1ebde1e40bdd8e8980df64d3baf0c1342fbf5792c791a05d859",
+      "cells": 8343352,
+      "shape": [
+        794,
+        142,
+        74
+      ],
+      "represented_shape": [
+        794,
+        284,
+        74
+      ],
+      "dt_seconds": 6.63693790630055e-17,
+      "steps": 19889,
+      "observed_fs": 1320.0205801841164,
+      "compile_seconds": 2.4627623159976793,
+      "synchronized_seconds": 192.4123284889938,
+      "elapsed_cuda_seconds": 192.428609375,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "native": "0.6.3",
+      "jax": "0.10.2",
+      "global_framebuffer_peak_mib": 4186,
+      "monitor_coverage": true,
+      "source_sha256": "c2a353c36b6dc575ca65dd58e9d1a1560320d11700feabfdf07b77f4e9c8b3c8",
+      "source_delay_sha256": "669c4f501063d06b3f01b241c90d1ff45ffa8ed35ebd19cffb387c383e2a8e3b",
+      "permittivity_sha256": "95eec855e02edd71592b71bfe36b125870de92372cccfe4be38a7bb34fa6c513",
+      "window_fs": [
+        360.0538814168048,
+        480.0497187627187,
+        600.0455561086327,
+        720.0413934545466,
+        840.0372308004605,
+        960.0330681463745,
+        1080.0289054922885,
+        1200.0247428382022,
+        1320.0205801841164
+      ],
+      "energy_and_time": {
+        "qualified": true,
+        "energy_tail_fractions": [
+          0.0001297069975407794,
+          6.383077561622486e-05,
+          1.7464250049670227e-05
+        ],
+        "relative_guide_changes": [
+          0.0009646937001283307,
+          0.0014138288514324044
+        ],
+        "return_gate": {
+          "max_reference_plane_relative_l2_change": [
+            1.7803411895733072e-05,
+            2.2978241854156378e-05,
+            2.2933482260622694e-05,
+            2.0008759022955083e-05,
+            1.7810741698990193e-05
+          ],
+          "max_absolute_return_change": [
+            2.41463183965133e-05,
+            2.1987661112531234e-05,
+            2.4181673794849675e-05,
+            1.931416093365696e-05,
+            1.737413435394523e-05
+          ],
+          "max_phase_change_rad": [
+            0.0006811252437236634,
+            0.00020067422971259676,
+            0.0002550644241575335,
+            6.768321730641191e-05,
+            0.00019297335172777672
+          ],
+          "amplitude_qualified": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_qualified": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reference_l2_limit": 0.002,
+          "absolute_amplitude_limit": 0.001,
+          "phase_amplitude_floor": 0.005,
+          "phase_limit_rad": 0.05,
+          "consecutive_changes": 2
+        },
+        "normalization_reference_sha256": "ce21cb0092b86c4f59d52db1d28ab847ecc29152b9bb73ec77a20d93fe373bf2"
+      }
+    }
+  },
+  "s11": {
+    "real": [
+      0.03277021719221854,
+      0.04164156417232821,
+      0.035576221215545316,
+      -0.07047826227331003,
+      -0.01667872287589581
+    ],
+    "imag": [
+      -0.008488569910576395,
+      0.003138255879519256,
+      -0.08504643188978638,
+      -0.039161391435058555,
+      0.043471013747231974
+    ]
+  },
+  "s21": {
+    "real": [
+      0.5176696125441311,
+      -0.03272624951831573,
+      -0.6490723831236596,
+      -0.25796281392200676,
+      0.16162982459302813
+    ],
+    "imag": [
+      0.0448343164633288,
+      -0.6271673783065226,
+      -0.04772320154494708,
+      0.5077036933152002,
+      0.3704114274105332
+    ]
+  },
+  "return_gate": {
+    "max_reference_plane_relative_l2_change": [
+      1.780341189572376e-05,
+      2.2978241854148527e-05,
+      2.2933482260610537e-05,
+      2.000875902302099e-05,
+      1.7810741698947543e-05
+    ],
+    "max_absolute_return_change": [
+      2.41463183965133e-05,
+      2.1987661112531234e-05,
+      2.4181673794849675e-05,
+      1.931416093365696e-05,
+      1.737413435394523e-05
+    ],
+    "max_phase_change_rad": [
+      0.0006811252437236634,
+      0.00020067422971259676,
+      0.0002550644241575335,
+      6.768321730641191e-05,
+      0.00019297335172777672
+    ],
+    "amplitude_qualified": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "phase_qualified": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_l2_limit": 0.002,
+    "absolute_amplitude_limit": 0.001,
+    "phase_amplitude_floor": 0.005,
+    "phase_limit_rad": 0.05,
+    "consecutive_changes": 2
+  },
+  "mesh_comparison": null,
+  "commercial_complex": {
+    "file": "8d3c6ffc490831ddc616433a3b26a5a6fee4088840e0a81209f893a0dbc90233",
+    "registered_port_gauge": "Positive central incoming Ey and strip Ey. Absolute filed fiber phase is unavailable. Signed adjacent increments only.",
+    "channel_order": [
+      "S11",
+      "S21"
+    ],
+    "weak_return_power": [
+      0.0011459429539519182,
+      0.0017438685166834662,
+      0.00849856309316149,
+      0.006500800032195353,
+      0.0021679088329829613
+    ],
+    "vendor_power": [
+      [
+        0.001268209874007498,
+        0.15061306067750885
+      ],
+      [
+        0.0008559222166240433,
+        0.29453348020291364
+      ],
+      [
+        0.0041842722460868394,
+        0.4002643826778796
+      ],
+      [
+        0.007288613552480933,
+        0.3702097475240158
+      ],
+      [
+        0.004036927671417264,
+        0.22372879142426996
+      ]
+    ],
+    "signed_power_errors_pp": [
+      [
+        -0.012226692005557989,
+        11.937888300681593
+      ],
+      [
+        0.08879463000594229,
+        9.987644761649817
+      ],
+      [
+        0.431429084707465,
+        2.330807982164662
+      ],
+      [
+        -0.07878135202855795,
+        -4.590189395156114
+      ],
+      [
+        -0.18690188384343026,
+        -6.039996566998821
+      ]
+    ],
+    "adjacent_phase_qualified": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "adjacent_phase_delta_rad": [
+      [
+        0.3723286562546678,
+        -0.745176260139903
+      ],
+      [
+        -0.7740836629814024,
+        -0.6409209208214296
+      ],
+      [
+        -0.19732019042701388,
+        -0.5626753740626501
+      ],
+      [
+        -0.19870892193808776,
+        -0.4995263543148624
+      ]
+    ]
+  }
+}

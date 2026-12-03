@@ -87,6 +87,30 @@ async function main(){
             const sample=rawPlane.readFloatLE(4*((i*localField.shape[2]+sy)*localField.shape[3]+sz));
             assert((await fieldEntry.getByLabel('Measured strip field sample').innerText()).includes(sample.toExponential(6)));
           }
+          if(c.measured.mesh_comparison){
+            const title='Compare the two physical meshes';
+            await panel.getByText(title,{exact:true}).click();
+            const rows=panel.getByRole('table',{name:'Fine minus coarse grating measurements'}).locator('tbody tr');
+            for(let i=0;i<5;i++){
+              const m=c.measured.mesh_comparison, row=await rows.nth(i).locator('th,td').allTextContents();
+              assert.equal(row[1],m.power_delta_pp[i].toFixed(3));
+              assert.equal(row[2],Math.hypot(m.return_complex_delta.real[i],m.return_complex_delta.imag[i]).toFixed(5));
+              assert.equal(row[4],m.guide_phase_delta_rad[i].toFixed(3));
+            }
+            await panel.getByText(title,{exact:true}).click();
+          }
+          if(c.measured.commercial_complex){
+            const title='Compare with the Ansys optical S-parameter file';
+            await panel.getByText(title,{exact:true}).click();
+            const rows=panel.getByRole('table',{name:'Filed Ansys reflection and relative phase'}).locator('tbody tr');
+            for(let i=0;i<5;i++){
+              const f=c.measured.commercial_complex, row=await rows.nth(i).locator('th,td').allTextContents();
+              assert.equal(row[1],(100*f.weak_return_power[i]).toFixed(4)+'%');
+              assert.equal(row[2],(100*f.vendor_power[i][0]).toFixed(4)+'%');
+              assert.equal(row[4],i===0?'—':f.adjacent_phase_delta_rad[i-1][1]?.toFixed(3)??'—');
+            }
+            await panel.getByText(title,{exact:true}).click();
+          }
           for(let i=0;i<5;i++){
             const cells=await display.nth(i).locator('th,td').allTextContents();
             assert.equal(cells[1],(100*c.measured.native_power[i]).toFixed(3)+'%');
