@@ -1,0 +1,14 @@
+{
+  "scope": "Qualify physical refinement of the 160 nm patterned silicon tooth and 100 nm film in the isolated 620 nm TE unit cell. Keep the existing FDTDX 0.6.2 finite runs intact. This is a local-physics prerequisite for a later finite-width port calculation.",
+  "solver": {
+    "package": "fdtdx",
+    "version": "0.6.3",
+    "wheel_sha256": "477082a19fc447d50812c69dbe5c7597daafbc68dc4d1001976b5d8d96feb2ae",
+    "official": "https://fdtdx.readthedocs.io/en/stable/api/fdtdx.RectilinearGrid.html"
+  },
+  "gold": "finite-fiber-periodic-tooth.json",
+  "experiment": "Check the independent flat air/silicon Fresnel limit at normal incidence and both physical flux planes. Then run one physical cell with 14.5 degree tangential Bloch wavevector at 1500, 1550 and 1600 nm, with matched incident and device fields, native PML, real x/y surface integrals and all propagating orders. Save actual signed electric/magnetic fields, exact metric edges, target, steps, timing and memory. Use 20 and 10 nm maximum near the patterned rectangle, exact interfaces and unchanged physical flux planes. Keep complete inputs and failure evidence if a device or solver route fails.",
+  "gate": "Reference must propagate downward and reproduce incident power at both planes to 1.5 percentage points. Flat reflectance and total R+T closure within 1.5 pp. For the physical tooth require same thresholds as the earlier Meep controls, including <=1.5 pp fine-vs-gold and coarse:fine R/T and final time change <=0.3 pp. Do not infer finite Gaussian-to-guide coupling from this control. If optical orientation, coordinate convention, or version compatibility fails, diagnose using native fields and independent references before requesting a full 3D GPU run.",
+  "time": "Check two postpulse windows at 120 and 240 µm/c. Extend to 480 µm/c if required and keep the earlier measurements.",
+  "resources": "One CPU process and bounded native jobs first. Use NVIDIA for additional runs only after control, memory admission and explicit shared-GPU handoff; no fallback."
+}
