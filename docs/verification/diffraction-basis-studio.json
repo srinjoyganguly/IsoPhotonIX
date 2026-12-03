@@ -1,0 +1,22 @@
+{
+  "schema": "isophotonix-basis-installed-studio-v1",
+  "request_id": "17fb851c-6244-442b-9cf6-1402129c246a",
+  "source_project": "5f6a5536b3d6adf556d7533ed1f89a1106d5601afa207810b8bbcd2939a19db3",
+  "job_ids": [
+    "765dbe57dcc34c88ba6a493f87ebc9f5",
+    "41bd161ab80045fb88f7a228bbf66875",
+    "a9e910d3085844469ccc069b461ad11d",
+    "528ebd98349d4a909667998373db1676"
+  ],
+  "default_status": "passed",
+  "strict_status": "failed",
+  "reported_half_orders": 63,
+  "native_pairs": 3,
+  "actual_target": "CPU / NumPy",
+  "viewports": [
+    1440,
+    390
+  ],
+  "page_errors": [],
+  "external_requests": []
+}

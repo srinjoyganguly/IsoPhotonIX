@@ -33,10 +33,16 @@ def objective(request_id, *, port=8000, direction='t', order=0, parameter='S21',
     return call('GET','/api/analysis/project-sweeps/'+str(UUID(str(request_id)))+'/objective?'+query,port)
 
 
+def convergence(request_id, *, port=8000, absolute_power=.005, phase_rad=.08, phase_power_floor=.01, flux_closure=1e-8):
+    query = urlencode(dict(absolute_power=absolute_power, phase_rad=phase_rad, phase_power_floor=phase_power_floor,
+                           flux_closure=flux_closure))
+    return call('GET', '/api/analysis/project-sweeps/'+str(UUID(str(request_id)))+'/basis-convergence?'+query, port)
+
+
 def add_cli(commands):
     parser = commands.add_parser('sweep', help='scan physical dimensions or solver settings on the selected local target')
     actions = parser.add_subparsers(dest='operation', required=True)
-    for operation in ('plan','queue','report','objective'):
+    for operation in ('plan','queue','report','objective','convergence'):
         cmd = actions.add_parser(operation)
         cmd.add_argument('--output','-o', type=Path, help='new JSON file, default stdout')
         if operation in ('plan','queue'):
@@ -45,7 +51,12 @@ def add_cli(commands):
             cmd.add_argument('--axes', required=True, type=Path, help='JSON list of physical axes and coordinates')
             cmd.add_argument('--uniform-trials',type=int,metavar='COUNT', help='independent continuous uniform samples from each pair of bounds')
             cmd.add_argument('--seed',type=int,help='required explicit seed for uniform trials')
-        if operation in ('queue','report','objective'):
+        if operation == 'convergence':
+            cmd.add_argument('--absolute-power', type=float, default=.005)
+            cmd.add_argument('--phase-rad', type=float, default=.08)
+            cmd.add_argument('--phase-power-floor', type=float, default=.01)
+            cmd.add_argument('--flux-closure', type=float, default=1e-8)
+        if operation in ('queue','report','objective','convergence'):
             cmd.add_argument('--request-id', type=UUID, required=True)
             cmd.add_argument('--port', type=int, default=8000)
         if operation in ('report','objective'):
@@ -63,7 +74,11 @@ def run_cli(args):
         raise FileExistsError('Choose a new output file.')
     if hasattr(args,'port') and not 1 <= args.port <= 65535:
         raise ValueError('Choose a valid loopback port.')
-    if args.operation == 'objective':
+    if args.operation == 'convergence':
+        value = convergence(args.request_id, port=args.port, absolute_power=args.absolute_power,
+                            phase_rad=args.phase_rad, phase_power_floor=args.phase_power_floor,
+                            flux_closure=args.flux_closure)
+    elif args.operation == 'objective':
         value = objective(args.request_id,port=args.port,direction=args.direction,order=args.order,parameter=args.parameter,objective=args.objective,threshold=args.threshold)
     elif args.operation == 'report':
         value = report(args.request_id, port=args.port, direction=args.direction, order=args.order, parameter=args.parameter)

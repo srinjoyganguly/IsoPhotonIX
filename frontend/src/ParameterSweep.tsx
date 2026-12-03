@@ -1,3 +1,4 @@
+import {BasisConvergence} from './BasisConvergence';
 import {useEffect, useRef, useState} from 'react';
 import {request} from './api';
 import {DesignObjective} from './DesignObjective';
@@ -101,6 +102,7 @@ export function ParameterSweep({project,study,canQueue}:{project:Project;study:P
   },[ticket,refresh,order,side,channel]);
   return <details className="studio-card sweep-panel"><summary>Parameter sweep</summary>
     <p>Change one or two parameters across a set of local runs. Each case keeps its editable design and measured results.</p>
+    {periodic&&<button className="studio-action" onClick={()=>{setSampling('cartesian');setAxes([{parameter:'half_orders',objects:[],text:'7, 15, 31, 63'}]);setPlan(undefined);}}>Set up basis convergence</button>}
     <label>Sampling method<select value={sampling} onChange={e=>setSampling(e.target.value)}><option value="cartesian">Cartesian grid</option><option value="independent-uniform">Independent uniform tolerance trials</option></select></label>
     {sampling==='independent-uniform'&&<><p>Enter a lower and upper bound for each physical parameter. Each trial draws independently from those uniform ranges.</p>
       <label>Number of trials<input type="number" min="4" max="32" value={trials} onChange={e=>setTrials(e.target.value)}/></label>
@@ -127,6 +129,8 @@ export function ParameterSweep({project,study,canQueue}:{project:Project;study:P
       <div className="diffraction-table" tabIndex={0} role="region" aria-label="Scrollable sweep measurements"><table><caption>Native samples at the recorded wavelengths</caption><thead><tr><th>Parameters</th><th>Channel</th><th>λ (µm)</th><th>Power</th><th>Phase (rad)</th></tr></thead>
         <tbody>{report.cases.flatMap(c=>c.samples.length?c.samples.map((s,k)=><tr key={c.index+'-'+k}><th title={c.coordinates.join(' × ')}>{c.coordinates.map(display).join(' × ')}</th><td>{c.channel}</td><td>{display(s.wavelength_um)}</td><td>{display(s.power)}</td><td>{display(s.phase_rad)}</td></tr>):
           [<tr key={c.index}><th title={c.coordinates.join(' × ')}>{c.coordinates.map(display).join(' × ')}</th><td colSpan={4}>{c.error||c.status}{c.status==='completed'?' · Individual results in run history':''}</td></tr>])}</tbody></table></div>
+      {ticket&&periodic&&report.axes.length===1&&report.axes[0].parameter==='half_orders'&&report.axes[0].values.length>=3&&
+        <BasisConvergence key={ticket.id} requestId={ticket.id} finished={report.complete}/>}
       {ticket&&report.fully_submitted&&report.cases.every(c=>!['queued','running'].includes(c.status))&&(periodic||study.settings.study_type==='waveguide-ports-3d')&&
         <DesignObjective id={ticket.id} query={'direction='+side+'&order='+order+'&parameter='+channel} onRefine={next=>{
           setSampling('cartesian');setAxes(next.map(a=>({parameter:a.parameter,objects:a.objects,text:a.values.join(', ')})));setPlan(undefined);

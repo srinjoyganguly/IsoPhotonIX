@@ -52,7 +52,7 @@ def replay(bundle,controller,solver):
         mappings=sum(len(c['files']) for c in doc['cases'])
         for route in ('python','notebook'):
             run=Path(scratch)/route;run.mkdir();archive.extractall(run)
-            env={**os.environ,'MEEP_PYTHON':solver,'ISOPHOTONIX_PERIODIC_CPU_PYTHON':solver,
+            env={**os.environ,'MEEP_PYTHON':solver,'ISOPHOTONIX_PERIODIC_CPU_PYTHON':solver,'FDTDX_PYTHON':solver,
                  'PATH':str(Path(controller).parent)+os.pathsep+os.environ['PATH'],
                  'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MPLCONFIGDIR':str(run/'mpl')}
             env.pop('PYTHONPATH',None)
@@ -63,6 +63,22 @@ def replay(bundle,controller,solver):
             r=subprocess.run(cmd,cwd=run,env=env,capture_output=True,text=True,timeout=7200)
             if r.returncode:raise RuntimeError((r.stdout+r.stderr)[-2200:])
             report[route]={'cases':check(run/(route+'-output'),doc)}
+            if doc.get('basis_convergence'):
+                tracked=json.loads(archive.read('recorded-basis-convergence.json'))
+                checked=json.loads((run/(route+'-output')/'basis-convergence.json').read_bytes())
+                assert checked['same_decision_as_recorded'] and checked['criteria']==tracked['criteria']
+                assert len(checked['pairs'])==len(tracked['pairs'])
+                maximum=0.
+                for native,baseline in zip(checked['pairs'],tracked['pairs'],strict=True):
+                    assert native['status']==baseline['status'] and native['channel_counts']==baseline['channel_counts']
+                    for key in ('maximum_power_change','maximum_eligible_phase_change_rad'):
+                        if baseline[key] is None:
+                            assert native[key] is None
+                        else:
+                            maximum=max(maximum,abs(native[key]['value']-baseline[key]['value']))
+                assert maximum<=1e-9
+                report[route]['basis_reproduction']={'same_qualification':True,'recommended_half_orders':checked['recommended_half_orders'],
+                                                    'maximum_difference_in_reported_extrema':maximum,'adjacent_pairs':len(checked['pairs'])}
             if route=='notebook':
                 cells=json.loads((run/'executed-sweep.ipynb').read_bytes())['cells']
                 report[route]['rendered_plots']=sum('image/png' in o.get('data',{}) for c in cells for o in c.get('outputs',[]))

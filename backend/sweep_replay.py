@@ -104,7 +104,43 @@ def run(output, indices=None, restore_only=False):
                 raise ValueError(f'Case {i} failed its recorded numerical or source checks.')
         report.append(row)
         (output/'summary.json').write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
+    if not restore_only and manifest.get('basis_convergence') and selected == list(range(len(cases))):
+        _replay_basis(output, manifest)
     return report
+
+
+def _replay_basis(output, manifest):
+    import numpy as np
+    header = manifest['basis_convergence']
+    evidence = (ROOT/'recorded-basis-convergence.json').read_bytes()
+    kernel = ROOT/'workbench_basis_math.py'
+    if (hashlib.sha256(evidence).hexdigest() != header['evidence_sha256']
+            or hashlib.sha256(kernel.read_bytes()).hexdigest() != header['analysis_sha256']):
+        raise ValueError('Original basis comparison or analysis kernel changed.')
+    from workbench_basis_math import Criteria, compare_pair, decision
+    original = json.loads(evidence)
+    limits = Criteria.model_validate(header['criteria'])
+    if limits.model_dump() != original['criteria'] or manifest['plan_sha256'] != original['plan_sha256']:
+        raise ValueError('The requested tolerances or physical plan changed.')
+    previous = None
+    pairs = []
+    for case in manifest['cases']:
+        native = output/f"case-{case['index']:02d}"/'computed'
+        cfg = json.loads((native/'config.json').read_bytes())
+        if _canonical_hash(cfg) != case['config_sha256']:
+            raise ValueError('A reproduced diffraction input differs from the recorded case.')
+        with np.load(native/'arrays.npz', allow_pickle=False) as source:
+            arrays = {key:source[key] for key in ('wavelength_um','orders','valid_bin','r','t','power_r','power_t')}
+        if previous is not None:
+            pairs.append(compare_pair(cfg, previous, arrays, limits))
+        previous = arrays
+    status, recommended = decision(pairs, True)
+    same = recommended == original['recommended_half_orders'] and status == original['status']
+    result = dict(status=status, recommended_half_orders=recommended, same_decision_as_recorded=bool(same),
+                  criteria=limits.model_dump(), plan_sha256=manifest['plan_sha256'], pairs=pairs)
+    (output/'basis-convergence.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
+    if not same:
+        raise ValueError('The native replay changed the recorded basis qualification. Inspect basis-convergence.json.')
 
 
 def plot_power(output, order=0, direction='t', parameter='S21'):

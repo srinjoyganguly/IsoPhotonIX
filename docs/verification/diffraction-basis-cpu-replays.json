@@ -1,0 +1,158 @@
+{
+  "plan_sha256": "4c3cbeb863dac321e95115f5250babfceaad37a32738e39248a8553389f97642",
+  "source_bundle_sha256": "e8c7a7cc010497461fef4393f0a5f6939dfe17f281bab9f3c1482ac94ac86cc5",
+  "total_logical_files": 360,
+  "unique_objects": 112,
+  "unique_uncompressed_bytes": 2398825,
+  "replays": {
+    "python": {
+      "cases": [
+        {
+          "index": 0,
+          "coordinates": [
+            7.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 0.003639257000031648,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 1,
+          "coordinates": [
+            15.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 0.009017036001750967,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 2,
+          "coordinates": [
+            31.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 0.029993005999131128,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 3,
+          "coordinates": [
+            63.0
+          ],
+          "arrays": 7,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 0.09882787199967424,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        }
+      ],
+      "basis_reproduction": {
+        "same_qualification": true,
+        "recommended_half_orders": 63,
+        "maximum_difference_in_reported_extrema": 0.0,
+        "adjacent_pairs": 3
+      }
+    },
+    "notebook": {
+      "cases": [
+        {
+          "index": 0,
+          "coordinates": [
+            7.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 0.0038229240017244592,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 1,
+          "coordinates": [
+            15.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 0.009153295002761297,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 2,
+          "coordinates": [
+            31.0
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 0.034335651998844696,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 3,
+          "coordinates": [
+            63.0
+          ],
+          "arrays": 7,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 0.10023194600216812,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        }
+      ],
+      "basis_reproduction": {
+        "same_qualification": true,
+        "recommended_half_orders": 63,
+        "maximum_difference_in_reported_extrema": 0.0,
+        "adjacent_pairs": 3
+      },
+      "rendered_plots": 2
+    }
+  }
+}

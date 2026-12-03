@@ -67,14 +67,34 @@ def sweep_router(manager, submit, archive_response):
         except ValueError as error:
             raise HTTPException(422,str(error)) from error
 
+    @router.get('/api/analysis/project-sweeps/{request_id}/basis-convergence')
+    def basis_convergence(request_id: UUID, absolute_power: float = Query(.005, gt=0, le=.2, allow_inf_nan=False),
+                          phase_rad: float = Query(.08, gt=0, le=3.141592653589793, allow_inf_nan=False),
+                          phase_power_floor: float = Query(.01, gt=0, le=.25, allow_inf_nan=False),
+                          flux_closure: float = Query(1e-8, gt=0, le=.01, allow_inf_nan=False)):
+        from .basis_convergence import stability_report
+        try:
+            return stability_report(manager, request_id, dict(absolute_power=absolute_power, phase_rad=phase_rad,
+                                    phase_power_floor=phase_power_floor, flux_closure=flux_closure))
+        except UnknownSweep as error:
+            raise HTTPException(404, str(error)) from error
+        except (ValueError, OSError, TypeError, KeyError) as error:
+            raise HTTPException(409, str(error)) from error
+
     @router.get('/api/analysis/project-sweeps/{request_id}/reproduce')
-    def reproduce(request_id: UUID):
+    def reproduce(request_id: UUID, basis: bool = False,
+                  absolute_power: float = Query(.005, gt=0, le=.2, allow_inf_nan=False),
+                  phase_rad: float = Query(.08, gt=0, le=3.141592653589793, allow_inf_nan=False),
+                  phase_power_floor: float = Query(.01, gt=0, le=.25, allow_inf_nan=False),
+                  flux_closure: float = Query(1e-8, gt=0, le=.01, allow_inf_nan=False)):
         from .sweep_export import sweep_archive
         try:
             rows = records(manager, request_id)
             if len(rows) != rows[0][1]['count'] or any(j['status'] != 'completed' for j, _ in rows):
                 raise ValueError('All physical cases must complete before exporting a measured sweep.')
-            return archive_response(lambda target: sweep_archive(manager.directory, rows, target),
+            limits = (dict(absolute_power=absolute_power, phase_rad=phase_rad, phase_power_floor=phase_power_floor,
+                           flux_closure=flux_closure) if basis else None)
+            return archive_response(lambda target: sweep_archive(manager.directory, rows, target, basis_criteria=limits),
                                     f'isophotonix-sweep-{request_id}-python-notebook.zip', kind='builds')
         except UnknownSweep as error:
             raise HTTPException(404, str(error)) from error

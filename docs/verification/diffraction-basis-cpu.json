@@ -1,0 +1,216 @@
+{
+  "schema": "isophotonix-basis-qualification-v1",
+  "protocol_sha256": "297ff9cffc35b79a7e0aff5752fdd11c030b6646eba7b92493c135f972ec8ea1",
+  "device": "cpu",
+  "controls": {
+    "uniform": {
+      "request_id": "bf249ccb-bfc4-4d71-aa76-339a5187f528",
+      "plan_sha256": "941b22519aa28a88cd544f6b07df1641134d292aa0c5d7dd979329dc276eb542",
+      "status": "passed",
+      "recommended_half_orders": 15,
+      "pairs": [
+        {
+          "levels": [
+            3,
+            7
+          ],
+          "power": 0.0,
+          "phase_rad": 0.0,
+          "status": "passed",
+          "weak_phase": 0,
+          "floor_crossings": 0
+        },
+        {
+          "levels": [
+            7,
+            15
+          ],
+          "power": 3.3306690738754696e-16,
+          "phase_rad": 0.0,
+          "status": "passed",
+          "weak_phase": 0,
+          "floor_crossings": 0
+        }
+      ],
+      "acquisitions": [
+        {
+          "job_id": "1287fd49116344599fef7ab836a9298b",
+          "half_orders": 3,
+          "basis_size": 7,
+          "array_sha256": "3bc57c47a2a7583a1a6cddceed2efc5bd9f9ad2b3619116600deb7defb4275ec",
+          "implementation_sha256": "f7579cc8846aae60879ef13f8c8053886fe31b624e3110ac6748aa106a8449cb",
+          "actual_device": "CPU / NumPy",
+          "timings": {
+            "synchronized_solver_wall_s": 0.001261719000467565,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_scope": null
+          },
+          "status": "completed"
+        },
+        {
+          "job_id": "5a23f95e2df54c84ba5db0eba93e9ad5",
+          "half_orders": 7,
+          "basis_size": 15,
+          "array_sha256": "9c2bfb0ee84e5d0f600e0bac02efdfe1e547ba30c1fce52ac6a9130d7f8281ee",
+          "implementation_sha256": "f7579cc8846aae60879ef13f8c8053886fe31b624e3110ac6748aa106a8449cb",
+          "actual_device": "CPU / NumPy",
+          "timings": {
+            "synchronized_solver_wall_s": 0.0017646740016061813,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_scope": null
+          },
+          "status": "completed"
+        },
+        {
+          "job_id": "a8a7499ba50a4c6ca87aa1d3aa7f44ba",
+          "half_orders": 15,
+          "basis_size": 31,
+          "array_sha256": "a9514532b1aa5a6f0575b74f167128fd82cd45c0dd2c6cf0fbe2b005b593f329",
+          "implementation_sha256": "f7579cc8846aae60879ef13f8c8053886fe31b624e3110ac6748aa106a8449cb",
+          "actual_device": "CPU / NumPy",
+          "timings": {
+            "synchronized_solver_wall_s": 0.004517999001109274,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_scope": null
+          },
+          "status": "completed"
+        }
+      ],
+      "analytic_complex_error": 2.237726045655905e-16
+    },
+    "multiorder": {
+      "request_id": "5ae9bcf1-da20-4471-8b57-1fdeabac3c8a",
+      "plan_sha256": "4c3cbeb863dac321e95115f5250babfceaad37a32738e39248a8553389f97642",
+      "status": "passed",
+      "recommended_half_orders": 63,
+      "pairs": [
+        {
+          "levels": [
+            7,
+            15
+          ],
+          "power": 0.006734365608255133,
+          "phase_rad": 0.06723294619133569,
+          "status": "failed",
+          "weak_phase": 7,
+          "floor_crossings": 1
+        },
+        {
+          "levels": [
+            15,
+            31
+          ],
+          "power": 0.0005298501887184004,
+          "phase_rad": 0.006395210322477141,
+          "status": "passed",
+          "weak_phase": 7,
+          "floor_crossings": 0
+        },
+        {
+          "levels": [
+            31,
+            63
+          ],
+          "power": 5.9123339013228415e-05,
+          "phase_rad": 0.0007380598761459467,
+          "status": "passed",
+          "weak_phase": 7,
+          "floor_crossings": 0
+        }
+      ],
+      "acquisitions": [
+        {
+          "job_id": "1042363e30854059b08ae92a10fa03cb",
+          "half_orders": 7,
+          "basis_size": 15,
+          "array_sha256": "5413af635e06fa697127ba09407467d9adad42316553b8843f77da321d5d19b7",
+          "implementation_sha256": "f7579cc8846aae60879ef13f8c8053886fe31b624e3110ac6748aa106a8449cb",
+          "actual_device": "CPU / NumPy",
+          "timings": {
+            "synchronized_solver_wall_s": 0.0032182920003833715,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_scope": null
+          },
+          "status": "completed"
+        },
+        {
+          "job_id": "87f0d0c44c0e47baa5a81249b7e952c6",
+          "half_orders": 15,
+          "basis_size": 31,
+          "array_sha256": "fcad383c22c4d6c571eaef1e62b53abaaf330c807669ae59f7a0c66c0e8b3e93",
+          "implementation_sha256": "f7579cc8846aae60879ef13f8c8053886fe31b624e3110ac6748aa106a8449cb",
+          "actual_device": "CPU / NumPy",
+          "timings": {
+            "synchronized_solver_wall_s": 0.008640601001388859,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_scope": null
+          },
+          "status": "completed"
+        },
+        {
+          "job_id": "dd9b60a0648348f289bb6a9402fe473e",
+          "half_orders": 31,
+          "basis_size": 63,
+          "array_sha256": "8db8d29751b1f5cea1df597f8e1740345d08f57f5841e8090bb323c9483b269f",
+          "implementation_sha256": "f7579cc8846aae60879ef13f8c8053886fe31b624e3110ac6748aa106a8449cb",
+          "actual_device": "CPU / NumPy",
+          "timings": {
+            "synchronized_solver_wall_s": 0.03131572399797733,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_scope": null
+          },
+          "status": "completed"
+        },
+        {
+          "job_id": "dbcc0e85352843d681067c7e3a95076e",
+          "half_orders": 63,
+          "basis_size": 127,
+          "array_sha256": "4ea353f82275fc6a5c7dfadad15cbad9be7cb23023d021c3510e6118425dbbdd",
+          "implementation_sha256": "f7579cc8846aae60879ef13f8c8053886fe31b624e3110ac6748aa106a8449cb",
+          "actual_device": "CPU / NumPy",
+          "timings": {
+            "synchronized_solver_wall_s": 0.11275828300131252,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_scope": null
+          },
+          "status": "completed"
+        }
+      ],
+      "public_transmitted_orders": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "public_powers": [
+        0.005747777617985552,
+        0.013412588808840512,
+        0.11905896569893014,
+        0.25452632009083254,
+        0.2883544501251912,
+        0.12836234681651093,
+        0.07431358489103855,
+        0.035536880679363225,
+        0.02469573837671145
+      ],
+      "fine_transmitted_powers": [
+        0.005825586617068236,
+        0.013005370098916792,
+        0.11956465493541543,
+        0.2540592882320815,
+        0.2887636245931983,
+        0.1288878085511926,
+        0.07401649327230568,
+        0.03486814239116429,
+        0.025583921253669144
+      ],
+      "max_abs_public_power_difference": 0.0008881828769576952,
+      "strict_reanalysis_status": "failed"
+    }
+  }
+}
