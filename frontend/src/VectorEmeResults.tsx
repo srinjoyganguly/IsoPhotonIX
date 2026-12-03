@@ -47,10 +47,11 @@ export function VectorEmeResults({id}:{id:string}){
               const mode=waveData.modes[terminal][index],tracked=data.tracking?.[i]?.[terminal]?.ambiguous[index];
               return {mode,ok:mode.residual<=1e-7&&mode.pml_intensity_fraction<=.005&&!tracked};};
             const src=endpoint(channel),dst=endpoint(out);
-            const qualified=residual<=.10&&src.ok&&dst.ok;
+            const reciprocalResidual=Math.max(0,...waveData.native_continuity_residuals.map(r=>r[out]));
+            const qualified=residual<=.10&&reciprocalResidual<=.10&&src.ok&&dst.ok;
             return <tr key={wave}><th scope="row">{wave}</th><td data-s-real>{real.toPrecision(8)}</td><td data-s-imag>{imag.toPrecision(8)}</td>
               <td>{p.toPrecision(6)}</td><td data-s-phase>{p===0?'Undefined':qualified?Math.atan2(imag,real).toFixed(7):'Withheld'}</td><td>{(100*residual).toFixed(3)}%</td></tr>;
-          })}</tbody></table></div><p>{data.field_reference} Phase is withheld when the selected input fails interface continuity or either selected port fails its native field checks.</p>
+          })}</tbody></table></div><p>{data.field_reference} Phase is withheld when excitation from either selected port fails interface continuity or its native field checks.</p>
         {data.status.some(w=>w.modes.some(section=>section.some(mode=>mode.open_port_identity)))&&<p>Absorbing-boundary poles were rejected. The open terminal fields were identified by overlap with physical modes independently computed on the same material grid. The downloadable results include overlaps and rejected indices.</p>}
       </details>
       <a href={'/api/jobs/'+id+'/vector-eme?section='+section+'&channel='+channel+'&fraction='+fraction} download="full-vector-response.json">Download complex scattering and field data</a>
