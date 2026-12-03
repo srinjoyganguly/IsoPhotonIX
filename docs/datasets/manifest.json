@@ -2734,6 +2734,83 @@
       "role": "historical native ring measurement",
       "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r16-t1600.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v012-ring3d-lumerical-r16-t1600",
+      "bytes": 101972,
+      "sha256": "cad367821c48e4f4c95e22732ac4fc48f1c2c14863776a1e73a66f7fd0fb8c13",
+      "git_blob": "04059808c55fd9ca7984c4ed3dc41796f4d4086c",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r16-t3200-aperture36c.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v012-ring3d-lumerical-r16-t3200-aperture36c",
+      "bytes": 104239,
+      "sha256": "0b18304ca7b3e67a0a63a346b7f205c6c94b76230b34ad7ed223f5078885c51e",
+      "git_blob": "dd0b9b39d491162230cb627b6ecf58f2c6741a27",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r16-t3200-pml14c.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v012-ring3d-lumerical-r16-t3200-pml14c",
+      "bytes": 104376,
+      "sha256": "f5f8a0e3771560d02d16d56136bcbfb67fd4ba40187fbe9f2172f966750fe159",
+      "git_blob": "7ba1aaf1fe9f0d6c9fecbaedf609746dbb27b981",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r16-t3200.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v012-ring3d-lumerical-r16-t3200",
+      "bytes": 104154,
+      "sha256": "f85d46da0f1da19ce504568a940af52f17461db9f223c2982474b2698214dee8",
+      "git_blob": "8c935b1a12aa8a580428e4bbf48fc18d077df846",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r20-t3200.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v012-ring3d-lumerical-r20-t3200",
+      "bytes": 104441,
+      "sha256": "bf75664b808d5c37c8265ecbe66fd100d62e6736fd49b82befae8ee43ddd66e2",
+      "git_blob": "9a59ec3c5bbe300cd125a50d6451f83921ee5503",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-tidy3d-r16-t2700.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v012-ring3d-tidy3d-r16-t2700",
+      "bytes": 117421,
+      "sha256": "b0fb9e600865f457cce34f7541ad825569b008ea848268c164b4d23059b9a44b",
+      "git_blob": "663f2e8c61f2420cbad9b70289f419461289e4d5",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-tidy3d-r16-t4800.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v012-ring3d-tidy3d-r16-t4800",
+      "bytes": 119126,
+      "sha256": "3cc9e9cd4d5549885354d26d2b7f899f748ef94000b681d7828cefbea5517407",
+      "git_blob": "468650efe8ba31c77128d38ed0d69d15c626e5ef",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
     }
   ],
   "calibration_arrays": {

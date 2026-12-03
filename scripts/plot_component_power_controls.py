@@ -6,11 +6,16 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import historical_report_bytes, analysis_archive
+
 
 def load(directory, filename):
     path=directory/filename
-    report=json.loads(path.read_text())
-    with (directory/report['arrays_file']).open('rb') as stream:
+    receipt=historical_report_bytes(path)
+    if receipt is None:
+        raise FileNotFoundError(path)
+    report=json.loads(receipt)
+    with analysis_archive(directory/report['arrays_file']).open('rb') as stream:
         if hashlib.file_digest(stream,'sha256').hexdigest()!=report['arrays_sha256'] or not report['passed']:
             raise ValueError(f'Unverified numerical result: {filename}')
     return report

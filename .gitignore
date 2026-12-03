@@ -199,3 +199,10 @@ test-results/
 /docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area.json
 /docs/verification/v013-ring3d-lumerical-r20-t3200-exact-area.json
 /docs/verification/v013-ring3d-tidy3d-r16-t4800-exact-area.json
+/docs/verification/v012-ring3d-lumerical-r16-t1600.json
+/docs/verification/v012-ring3d-lumerical-r16-t3200-aperture36c.json
+/docs/verification/v012-ring3d-lumerical-r16-t3200-pml14c.json
+/docs/verification/v012-ring3d-lumerical-r16-t3200.json
+/docs/verification/v012-ring3d-lumerical-r20-t3200.json
+/docs/verification/v012-ring3d-tidy3d-r16-t2700.json
+/docs/verification/v012-ring3d-tidy3d-r16-t4800.json

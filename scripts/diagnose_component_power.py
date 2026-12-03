@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import historical_report_bytes, analysis_archive
+
 from scripts.compare_loaded_ring3d import lumerical_port_spectra
 
 TARGET_UM = 1.55
@@ -118,8 +120,11 @@ def diagnose(directory, lumerical_file, names):
     rows = {}
     for name in names:
         path = directory / (name+'.json')
-        report = json.loads(path.read_text())
-        raw = directory / report['arrays_file']
+        receipt = historical_report_bytes(path)
+        if receipt is None:
+            raise FileNotFoundError(path)
+        report = json.loads(receipt)
+        raw = analysis_archive(directory / report['arrays_file'])
         partial_ring = report['case_id']=='loaded-ring-3d' and report.get('measurement_complete') and report.get('valid_bins',0)>0
         if (not report['passed'] and not partial_ring) or sha(raw) != report['arrays_sha256']:
             raise ValueError(f'Incomplete acquisition or changed arrays in {name}.')
@@ -144,7 +149,7 @@ def diagnose(directory, lumerical_file, names):
         rows[path.name] = {**row, 'vendor':report['vendor'].lower(),
                            'full_native_gate_passed':report['passed'], 'valid_bins':report.get('valid_bins'),
                            'total_bins':report.get('total_bins'),
-                           'source_report_sha256': sha(path), 'native_arrays_sha256': report['arrays_sha256']}
+                           'source_report_sha256': hashlib.sha256(receipt).hexdigest(), 'native_arrays_sha256': report['arrays_sha256']}
     return {'target_um': TARGET_UM, 'lumerical_s_parameter_sha256': sha(lumerical_file), 'records': rows}
 
 
