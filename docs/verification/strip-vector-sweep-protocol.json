@@ -1,0 +1,37 @@
+{
+  "schema": "isophotonix-strip-mode-sweep-qualification",
+  "version": 1,
+  "registration": "Before any new coordinated strip sweep queue or sweep export replay. Independent single-mode measurements at the same 48,64,96 meshes already exist and are reference values; this tests a new product workflow.",
+  "cohorts": {
+    "mesh": {
+      "family": "quasi-TM",
+      "mesh": [
+        48,
+        64,
+        96
+      ],
+      "expected": "Public 500×220 nm strip, all individually qualified; exact prior single-case n_eff and area within absolute 1e−8, first adjacent change within limits and second fails area. Keep qualified cases and failed convergence independently.",
+      "relative_neff": 0.005,
+      "relative_area": 0.01
+    },
+    "physical": {
+      "family": "quasi-TE",
+      "mesh": 48,
+      "widths_um": [
+        0.47,
+        0.535
+      ],
+      "expected": "Two new normal finite physical widths, both native forward-guided. All else identical. Increasing width should raise n_eff; no empirical area ordering assumption. No mesh conclusion for a width axis."
+    },
+    "unqualified": {
+      "family": "quasi-TM",
+      "span_um": 1.4,
+      "meshes": [
+        32,
+        48
+      ],
+      "expected": "Each mode keeps all actual observables, qualification reasons and edge fraction; an unqualified member leaves adjacent changes unresolved. Two meshes never establish two passing refinement intervals."
+    }
+  },
+  "checks": "Test normal editable Studio and Python API using real local CPU project/queue route; use unique request UUID; submitting same plan twice reuses its jobs. Bind pre-run fractional index and area limits in content hash, reject nonfinite/overlarge or thresholds on other studies/axes; numeric resolution changes only, keep case project/calibration hashes, geometry occupations and supported study. Offline sweep Python and executed notebook must restore native selected target, reproduce all real mode values to 1e−8 absolute/relative, retain original qualification and every converged/failed/inconclusive decision, render actual modal trend and checksum raw evidence. Mesh changes (coarse−fine)/fine, withhold differences if either mode is unqualified; physical axes cannot receive a mesh judgment. Record CPU timing, original standalone numerical receipts and stale/invalid cases."
+}
