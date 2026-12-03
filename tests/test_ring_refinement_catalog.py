@@ -37,6 +37,21 @@ class RingRefinementCatalogTest(unittest.TestCase):
 
 
 class RingSpectrumTests(unittest.TestCase):
+    def test_phase_explanation_retains_the_failed_arc_limits(self):
+        model=measured_ring_catalog(ROOT)["phase_mechanisms"]
+        self.assertEqual((model["clipped_window_count"],model["window_count"]),(2,9))
+        self.assertGreater(model["peak_edge_fraction"],model["edge_limit"])
+        for filename,identity in model["source_sha256"].items():
+            source=ROOT/"docs/verification"/filename
+            self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),identity)
+        fine=model["contrasts"][1]
+        self.assertAlmostEqual(fine["observed_nm"],-5.3,8)
+        self.assertAlmostEqual(fine["straight_nm"],-9.40824,4)
+        self.assertTrue(all(v<-8.8 for v in fine["ideal_bend_nm"]))
+        self.assertTrue(all(-5.09<v<-5.08 for v in fine["first_pass_nm"]["bottom-top"]))
+        self.assertGreater(fine["quarter_difference_nm"],model["quarter_limit_nm"])
+        self.assertFalse(fine["uniform_cause"])
+
     def test_original_masks_and_exact_filed_samples(self):
         current=measured_ring_catalog(ROOT)
         spectra=measured_ring_spectrum(ROOT,"drop","power")
