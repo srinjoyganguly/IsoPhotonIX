@@ -105,6 +105,15 @@ class StaticAcquisition(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'selected acquisition'):
             response(self.folder, expected_config={**self.config, 'top_V':2.})
 
+    def test_reject_false_conservation_even_with_valid_fields_and_sums(self):
+        for name,value in [('gauss_residual_relative',-1.),('charge_imbalance_relative',200.),
+                           ('max_cell_net_flux_C_per_m',1e10),('cell_residual_relative_to_local_diagonal',None),
+                           ('capacitance_difference_relative',9e-9)]:
+            altered=copy.deepcopy(self.meta)
+            altered['capacitance'][name]=value
+            with self.subTest(name=name),self.assertRaisesRegex(ValueError,'conservation diagnostics'):
+                read_arrays(self.folder,self.config,altered)
+
     def test_field_corruption_rejected_even_with_recomputed_hash(self):
         path = self.folder/'arrays.npz'
         with np.load(path) as source:

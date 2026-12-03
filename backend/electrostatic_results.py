@@ -80,9 +80,18 @@ def read_arrays(directory,config,meta):
     dy_m=dy*1e-6; dz_m=dz*1e-6
     q0=dy_m*flux_z[0].sum();q1=-dy_m*flux_z[-1].sum()
     net=np.diff(flux_y,axis=1)*dz_m+np.diff(flux_z,axis=0)*dy_m
-    energy=-.5*(dz_m*np.sum(flux_y[:,1:-1]*np.diff(v,axis=1))+
-                 dy_m*(np.sum(flux_z[1:-1]*np.diff(v,axis=0))+
-                       np.sum(flux_z[0]*(v[0]-bottom))+np.sum(flux_z[-1]*(top-v[-1]))))
+    # Reconstruct edge energy from D and the two half-cell series impedances.
+    # This avoids cancellation in the absolute potential when the voltage bias is tiny.
+    gy=2*(dz_m/dy_m)/(1/eps[:,:-1]+1/eps[:,1:])
+    gz=2*(dy_m/dz_m)/(1/eps[:-1]+1/eps[1:])
+    gb=2*eps[0]*dy_m/dz_m
+    gt=2*eps[-1]*dy_m/dz_m
+    flux_scale=EPSILON_0_F_PER_M*bias
+    fy=flux_y*dz_m/flux_scale
+    fz=flux_z*dy_m/flux_scale
+    c_energy=EPSILON_0_F_PER_M*(np.sum(fy[:,1:-1]**2/gy)+np.sum(fz[1:-1]**2/gz)
+                                    +np.sum(fz[0]**2/gb)+np.sum(fz[-1]**2/gt))
+    energy=.5*c_energy*bias**2
     scalars=meta['capacitance']
     if (scalars.get('array_order') != 'z,y' or scalars.get('cells') != ny*nz
             or scalars.get('ny') != ny or scalars.get('nz') != nz
@@ -91,10 +100,33 @@ def read_arrays(directory,config,meta):
         raise ValueError('Saved metre units, material constant or mesh dimensions disagree with the actual samples.')
     checks={'bottom_charge_C_per_m':q0,'top_charge_C_per_m':q1,'capacitance_F_per_m':(q1-q0)/(2*bias),
             'capacitance_energy_F_per_m':2*energy/bias**2,'energy_J_per_m':energy}
-    if (any(not np.isclose(scalars[k],val,rtol=1e-8+roundoff,atol=0) for k,val in checks.items())
+    if (any(not np.isclose(scalars[k],val,rtol=1e-8,atol=0) for k,val in checks.items())
             or max(abs(net).max(),abs(q0+q1))>1e-8*max(abs(q0),abs(q1))
-            or energy<=0 or not np.isclose(checks['capacitance_F_per_m'],checks['capacitance_energy_F_per_m'],rtol=1e-8+roundoff,atol=0)):
+            or energy<=0 or not np.isclose(checks['capacitance_F_per_m'],checks['capacitance_energy_F_per_m'],rtol=1e-8,atol=0)):
         raise ValueError('Stored capacitance, Gauss balance or electric energy disagrees with the measured arrays.')
+    diag=np.zeros_like(eps)
+    diag[:,:-1]+=gy;diag[:,1:]+=gy
+    diag[:-1]+=gz;diag[1:]+=gz
+    diag[0]+=gb;diag[-1]+=gt
+    node=np.diff(fy,axis=1)+np.diff(fz,axis=0)
+    diagnostics={
+        'charge_imbalance_relative':abs(q0+q1)/max(abs(q0),abs(q1)),
+        'capacitance_difference_relative':abs(checks['capacitance_F_per_m']-c_energy)/c_energy,
+        'gauss_residual_relative':np.max(abs(node))/(eps.max()*(dz_m/dy_m+dy_m/dz_m)),
+        'cell_residual_relative_to_local_diagonal':np.max(abs(node)/diag),
+        'max_cell_net_flux_C_per_m':np.max(abs(net)),
+    }
+    # Reordering differences and scaling face charges introduces a few ulps.
+    # Use the measured local face flux scale for the dimensional C/m residual.
+    relative_floor=64*np.finfo(float).eps
+    absolute_floor=relative_floor*max(np.max(abs(flux_y))*dz_m,np.max(abs(flux_z))*dy_m)
+    for name,measured in diagnostics.items():
+        reported=scalars.get(name)
+        dimensional=name=='max_cell_net_flux_C_per_m'
+        if (type(reported) not in (float,int) or not np.isfinite(reported) or reported<0
+                or (not dimensional and reported>1e-8)
+                or not np.isclose(reported,measured,rtol=1e-8,atol=absolute_floor if dimensional else relative_floor)):
+            raise ValueError('Saved conservation diagnostics disagree with the measured displacement flux.')
     return arrays
 
 
