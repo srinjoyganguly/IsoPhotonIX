@@ -81,10 +81,24 @@ def verify(checkout, proof_path):
             phases[filename]=digest(data)
         assert len(disk['rows'])==proof['regeneration']['gpu_ledger_stage_uses']
         assert len(disk['source_sha256'])==proof['regeneration']['gpu_ledger_sources']
+        guides=json.loads(asyncio.run(request(app,'/api/guides')))['guides']
+        tutorial_downloads={}
+        for guide in guides:
+            for kind in ('document','project'):
+                record=guide[kind]
+                if record is None:
+                    continue
+                body=asyncio.run(request(app,record['url']))
+                if len(body)!=record['bytes'] or digest(body)!=record['sha256']:
+                    raise ValueError('The installed tutorial asset differs from its catalog.')
+                tutorial_downloads[record['url']]=digest(body)
+        if len(guides)!=7 or len(tutorial_downloads)!=14:
+            raise ValueError('The installed tutorial catalog is incomplete.')
         measured_disk=int(subprocess.check_output(['du','-s','-B1',str(state)],text=True).split()[0])
     return {'catalog_revision':proof['baseline_revision'],'offline_restores':recovered,
             'gpu_ledger_uses':len(disk['rows']),'gpu_ledger_sources':len(disk['source_sha256']),
-            'gpu_ledger_csv_sha256':digest(timing),'phase_csv_digests':phases,'listening_service_started':False,
+            'gpu_ledger_csv_sha256':digest(timing),'phase_csv_digests':phases,
+            'tutorial_download_digests':tutorial_downloads,'listening_service_started':False,
             'temporary_allocated_bytes_before_cleanup':measured_disk,'temporary_allocated_bytes_after_cleanup':0}
 
 
