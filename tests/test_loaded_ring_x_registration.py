@@ -80,3 +80,13 @@ class RegisteredLoadedRingTests(unittest.TestCase):
                          'no_equal_phase_root_in_band')
         usable[np.argmin(abs(waves-w0))] = False
         self.assertEqual(equivalent_phase(coarse, fine, w0, usable)[1], 'local_or_winding_mask')
+
+    def test_guided_power_budget_preserves_missing_power_and_numerical_excess(self):
+        from scripts.finalize_loaded_ring_receipt import compare_budgets, power_budget
+        filed = power_budget(np.sqrt([0.01,0.2,0.7,0.02]))
+        local = power_budget(np.sqrt([0.02,0.3,0.5,0.03])*1j)
+        delta = compare_budgets(local, filed)
+        self.assertAlmostEqual(delta['drop'], -.2)
+        self.assertAlmostEqual(delta['through'], .1)
+        self.assertAlmostEqual(delta['uncollected'], .08)
+        self.assertAlmostEqual(power_budget(np.array([0,1.01,0,0]))['uncollected'], 1-1.01**2)
