@@ -176,8 +176,8 @@ def tidy_rows(measurements):
 
     for group in measurements["tidy"]["cases"]:
         checks = group.get("native_comparison", [])
-        identity = checks[0]["field_overlap"] if checks else None
-        status = "Identified" if checks and min(c["field_overlap"] for c in checks) >= .95 else "Withheld"
+        identity = min(c["field_overlap"] for c in checks) if checks else None
+        status = "Identified" if identity is not None and identity >= .95 else "Withheld"
         annotated = dict(group,relative_real_index_error=checks[0]["relative_real_index_error"] if checks else None)
         add(annotated,"Single index target",[m["n_eff"] for m in group["measurements"]],
             identity=identity,field_status=status if checks else "Unverified")
@@ -210,9 +210,23 @@ def tidy_rows(measurements):
             score_key = "overlap" if key in ("tensor","fine") else "overlaps"
             indices = [m[index_key][m["selected_candidate"]] for m in pair]
             passing = group["gates"]["identity"] if key in ("tensor","fine") else group["identity_pass"]
-            add(group,method,indices,identity=source[score_key][selected], margin=source["margin"], branch=selected+1,
+            selected_overlaps = []
+            for m in pair:
+                scores = m[score_key]
+                index = m["selected_candidate"]
+                ranked = sorted(scores, reverse=True)
+                margin = ranked[0] - ranked[1]
+                if (scores[index] != ranked[0] or not math.isclose(margin, m["margin"], abs_tol=1e-12)
+                        or m["identity_pass"] != (ranked[0] >= .95 and margin >= .05)):
+                    raise ValueError("The selected candidate disagrees with the recorded electric/magnetic field identity.")
+                selected_overlaps.append(scores[index])
+            if passing and not all(m["identity_pass"] for m in pair):
+                raise ValueError("Both extinction fields must identify the target mode to assign its attenuation.")
+            add(group,method,indices,identity=min(selected_overlaps), margin=min(m["margin"] for m in pair), branch=selected+1,
                 material=source.get("material_grid",source.get("port_tensor")),
                 field_status="Identified" if passing else "Withheld")
+    for row in rows:
+        row["mode_assigned_alpha_per_um"] = row["alpha_per_um"] if row["field_status"] == "Identified" else None
     return rows
 
 
@@ -582,13 +596,13 @@ def bundle(raw, measurements):
         "metadata":{"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},
         "cells":[{"id":"guide","cell_type":"markdown","metadata":{},"source":[
             "# Finite-height waveguide measurements\n",
-            "Extract the archive, then run this notebook from its folder. It checks source hashes and reconstructs the measured quantities using Python's standard library. Native solvers and internet access are unnecessary for reviewing these stored measurements.\n"]},
+            "Extract the archive, then run this notebook from its folder. It checks source hashes and reconstructs the measured quantities using Python's standard library. Loss values in the modal table require identification of both the lossless and absorbing fields. The report retains the raw signed candidate indices and attenuation diagnostics for every solve.\n"]},
             {"id":"review","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
             "from pathlib import Path\n","from inspect_evidence import verify_archive\n",
             "report = verify_archive(Path.cwd())\n",
             "[(row['pol'], row['mesh'], row['widths_nm'], row['mpb_R'], row['eme_R']) for row in report['periodic'] if row['geometry'] == 'Matched material']"]},
             {"id":"modes","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
-            "[(row['method'], row['mesh'], row['neff'], row['alpha_per_um'], row['identity'], row['field_status']) for row in report['tidy']]"]},
+            "[(row['method'], row['mesh'], row['neff'], row['mode_assigned_alpha_per_um'], row['identity'], row['field_status']) for row in report['tidy']]"]},
             {"id":"cutoff","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
                 "[(r['width_um'], r['window_um'], r['native_n'], r['tidy_n'], r['EH_overlap'], r['scattering_phase_status']) for r in report['weak_modes']]"]},
             {"id":"radiation","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[

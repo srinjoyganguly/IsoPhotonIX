@@ -42,11 +42,26 @@ class VectorEvidenceTest(unittest.TestCase):
             self.assertIn('reflect_relative',row['gates'])
         coarse=next(row for row in result['tidy'] if row['method']=='Single index target' and row['mesh']==28)
         self.assertLess(coarse['identity'],.01)
+        self.assertIsNone(coarse['mode_assigned_alpha_per_um'])
+        for mode in result['tidy']:
+            self.assertEqual(mode['mode_assigned_alpha_per_um'],
+                             mode['alpha_per_um'] if mode['field_status']=='Identified' else None)
         self.assertIn('Third',result['excluded_port'])
         native=next(row for row in result['periodic'] if row['widths_nm']==[500,460] and
                     row['mesh']==24 and row['geometry']=='Prism and block' and row['pol']=='TE')
         self.assertAlmostEqual(native['mpb_R'],.0003701,places=6)
         self.assertFalse(native['gates']['reflect_relative'])
+
+    def test_rejected_extinction_field_cannot_promote_modal_attenuation(self):
+        raw, records = read_records(Path(__file__).resolve().parents[1]/"docs"/"verification")
+        group = next(g for g in records["track"]["cases"] if "measurements" in g and not g["identity_pass"])
+        with patch.dict(group,{"identity_pass":True}):
+            with self.assertRaisesRegex(ValueError, "Both extinction fields"):
+                verified_summary(raw, records)
+        valid = next(g for g in records["track"]["cases"] if g.get("identity_pass"))
+        with patch.dict(valid["measurements"][1], {"margin":0.1}):
+            with self.assertRaisesRegex(ValueError, "field identity"):
+                verified_summary(raw, records)
 
     def test_source_hashes_and_recomputed_invariants_bind_export(self):
         client=TestClient(app)

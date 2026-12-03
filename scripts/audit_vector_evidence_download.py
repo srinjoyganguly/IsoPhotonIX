@@ -53,7 +53,7 @@ nbformat.write(book,'executed.ipynb')
                 raise ValueError(f"Notebook {name} did not display the stored values.")
             return ast.literal_eval("".join(outputs[0]["data"]["text/plain"]))
         periodic=[(r["pol"],r["mesh"],r["widths_nm"],r["mpb_R"],r["eme_R"]) for r in expected["periodic"] if r["geometry"]=="Matched material"]
-        guides=[(r["method"],r["mesh"],r["neff"],r["alpha_per_um"],r["identity"],r["field_status"]) for r in expected["tidy"]]
+        guides=[(r["method"],r["mesh"],r["neff"],r["mode_assigned_alpha_per_um"],r["identity"],r["field_status"]) for r in expected["tidy"]]
         if displayed("review")!=periodic or displayed("modes")!=guides:
             raise ValueError("Executed notebook displays differ from the native measured rows.")
         weak=[(r["width_um"],r["window_um"],r["native_n"],r["tidy_n"],r["EH_overlap"],r["scattering_phase_status"]) for r in expected["weak_modes"]]

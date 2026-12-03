@@ -65,7 +65,9 @@ async function main(){
         assert.deepEqual(await panel.locator('[data-field-overlap]').allTextContents(),expected);
         const identities=report.tidy.filter(r=>r.method===method).map(r=>r.field_status);
         assert.deepEqual(await panel.locator('[data-field-status]').allTextContents(),identities);
-        guideChecks.push({method,field_overlaps:expected,field_status:identities});
+        const attenuation=report.tidy.filter(r=>r.method===method).map(r=>r.mode_assigned_alpha_per_um===null?r.field_status:r.mode_assigned_alpha_per_um.toFixed(7));
+        assert.deepEqual(await panel.locator('[data-mode-attenuation]').allTextContents(),attenuation);
+        guideChecks.push({method,field_overlaps:expected,field_status:identities,mode_assigned_attenuation:attenuation});
       }
       let weakPortChecks=[];
       if(report.weak_modes?.length){
