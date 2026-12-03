@@ -26,7 +26,9 @@ async function main(){
     const report=page.getByRole('region',{name:'Physical mask rule report'});await report.getByRole('heading',{name:'Selected rules passed'}).waitFor();
     await label('Minimum width 7/3').fill('.501');await report.waitFor({state:'hidden'});
     await label('Minimum thickness (optional) 7/3').fill('.221');
-    const b=await measure();assert.equal(b.status,'fail');assert.equal(b.total_violations,3);assert.equal(b.markers.length,2);
+    await label('Width angle limit 7/3').fill('80');await label('Spacing angle limit 7/3').fill('76');
+    const b=await measure();
+    assert.equal(b.layers[0].checks.width.ignore_angle_deg,80);assert.equal(b.layers[0].checks.space.ignore_angle_deg,76);assert.equal(b.status,'fail');assert.equal(b.total_violations,3);assert.equal(b.markers.length,2);
     await report.getByRole('heading',{name:'Mask violations found'}).waitFor();
     for(const row of b.layers){
       const values=await report.locator('[data-drc-layer="'+row.layer+'/'+row.datatype+'"] td').allTextContents();
@@ -39,6 +41,8 @@ async function main(){
     const deck=await dl(button('Save rule deck'));assert.deepEqual(JSON.parse(deck),b.rules);
     await label('Minimum width 7/3').fill('.2');
     await label('Load DRC rule deck').setInputFiles({name:'rules.json',mimeType:'application/json',buffer:deck});
+    assert.equal(await label('Width angle limit 7/3').inputValue(),'80');
+    assert.equal(await label('Spacing angle limit 7/3').inputValue(),'76');
     const restored=await measure();assert.deepEqual(restored,b);
     const code=await dl(button('Export DRC Python + notebook'));assert.equal(code.subarray(0,2).toString(),'PK');
     for(const name of ['check.py','check.ipynb','inputs.json','reference.json'])assert.ok(code.toString('latin1').includes(name));
@@ -53,7 +57,7 @@ async function main(){
       tested_process_sha256:b.process_sha256,stream_sha256:b.gds_sha256,precision_um:b.precision_um,reference_count:b.reference_count,cell_count:b.cell_count,
       exact_equality:{rules:a.rules,status:a.status,total_violations:a.total_violations},one_nm_over_limit:{rules:b.rules,status:b.status,total_violations:b.total_violations,layers:b.layers,markers:b.markers},
       native_report_sha256:hash(exported),downloaded_code_sha256:hash(code),screenshot_sha256:screenshot?hash(await fs.readFile(screenshot)):null,
-      verified:{off_grid_rule_rejected:true,previous_scene_preserved:true,edited_rule_invalidates_old_output:true,rule_deck_roundtrip:true,desktop_width_px:1440,mobile_width_px:390}};
+      verified:{off_grid_rule_rejected:true,previous_scene_preserved:true,edited_rule_invalidates_old_output:true,rule_deck_roundtrip:true,independent_angular_limits:true,desktop_width_px:1440,mobile_width_px:390}};
     if(receiptFile)await fs.writeFile(receiptFile,JSON.stringify(r,null,2)+'\n');console.log(JSON.stringify(r));
   }finally{await browser.close();}
 }
