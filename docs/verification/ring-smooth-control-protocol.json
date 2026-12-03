@@ -1,0 +1,35 @@
+{
+  "scope": "Independent lower-sector phase intervention for the already measured Lumerical-geometry r20 ring. This experiment asks whether the two traveling-state upper operator predicts an independent drive without the earlier notch-induced substrate field. The perturbed ring is a holdout, not a replacement vendor benchmark or a detuning correction.",
+  "profile": {
+    "length_um": 2.4,
+    "core_index_base": 3.48,
+    "delta_index": -0.18,
+    "arc_center_rad_over_pi": -0.25,
+    "definition": "n_core(s) = 3.48 - 0.18*(1+cos(2*pi*s/2.4))/2 for |s|<1.2 um and unchanged elsewhere. The straight-guide s is y; the curved s is centerline radius times angular displacement from -pi/4. Modify the eastern guide only. Keep area-integrated material fractions, copied upper half and actual native tangent/source/port neighborhoods. Recompute the in-plane wall mixture at the staggered electric component, including the staggered Ez mixture. This lossless index change is imposed; no carrier, heating or fabrication claim."
+  },
+  "calibration": "Forward straight reference, straight profile, isolated east bend reference and isolated east bend profile. All four use 236x218x70, r20 and the same 12-sigma pulse / directly matched ports. Use archived time/port settings for each fixture. Measure all nine original wavelengths, at 80,90,100 percent windows. Compare through phase and reflection against matching native uniform controls. On straight and curved separate boxes record complex tangential E/H, all six oriented Poynting fluxes, forward incident flux on the input lead, and direct outward off-guide flux. At each terminal face exclude from off-guide flux only the rectangle spanning the guide-center +/-0.90 um laterally and all sampled z. Normalize each flux to the absolute reference input-lead flux of its own box. Preserve flux signs and directions, report full closure; this aperture excludes transverse endcap light within the terminal footprints from the off-guide measurement. Spatial profile and material must agree independently with unchanged tangent, port and source halos before upper-ring studies.",
+  "gates": {
+    "all_nine_all_windows": true,
+    "min_incident_fraction": 0.03,
+    "incident_device_reference_bounds": [
+      0.95,
+      1.05
+    ],
+    "max_reflection_amplitude_change": 0.035,
+    "max_through_power_change": 0.025,
+    "absolute_phase_change_rad": [
+      0.2,
+      2.8
+    ],
+    "max_phase_window_change_rad": 0.04,
+    "max_complex_transfer_window_change": 0.02,
+    "max_abs_integrated_excess_offguide_per_incident": 0.02,
+    "max_sum_absolute_facewise_offguide_changes": 0.035,
+    "max_abs_box_flux_balance": 0.05,
+    "straight_max_abs_total_offguide": 0.025,
+    "curved_remote_field_residual": 0.15,
+    "curved_remote_flux_residual": 0.05
+  },
+  "geometry": "Straight box x=[R-1.3,R+1.3], y=[-2,2], z=[-.775,.775] um. East semicircle box x=[-2,4.35], y=[-4.40,4.40], same z. Input and output straight guide apertures are registered at y=±2 (straight) and x=-2,y=±R (bend). Tangential samples are truly co-located at Ez, Hz/E time-centered. Use tensor-product trapezoidal weights on six closed faces and the exact same discrete masks in both fixtures. Report signed net and each face. Cross-check bent tangent field against the same three-plane, two-direction independent traveling set, both apertures.",
+  "conditional_full": "Only if both calibration fixtures pass all predeclared gates, run dual and bare upper sections again with the same one-sided lower profile. Keep all original 111966 time steps, reference planes, nine wavelengths, port gauges, native original baseline launches, prior power and phase limits and holdout projective sine >=0.04 against BOTH training rays. Preserve each earlier failed notch result. If the smooth perturbation cannot produce a sufficiently independent excitation, report the limitation separately from field error and do not claim discrimination. Native upper-stage test is a conditional propagation/field-holdout experiment, never a comparison of the deliberately perturbed geometry against the vendor."
+}
