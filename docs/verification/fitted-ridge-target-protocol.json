@@ -1,0 +1,17 @@
+{
+  "schema": "isophotonix-fitted-ridge-targets-registration",
+  "version": 1,
+  "registration": "CPU and NVIDIA runs already exist. These comparison criteria were recorded before calculating their paired raw-field differences. This is a single same-code implementation comparison.",
+  "study": "0.95 µm driven 550 × 200 × 170 nm silicon ridge, 40 cells/µm. Match full geometry, material SHA-256 and fit inputs, request/measured source and probe coordinates, pulse, actual step count, array dimensions and sample times.",
+  "gates": {
+    "geometry_and_metadata": "Only the explicit requested device may differ in the two otherwise identical native configurations. Source-grid registration, material labels/permittivity and axes must match.",
+    "relative_l2_max": 0.0001,
+    "relative_l2_scope": "Every nonzero native final electric component and each full probe time series. Norm of GPU-minus-CPU divided by CPU norm; no scale, phase or time alignment.",
+    "peak_normalized_max_abs": 0.001,
+    "phase_floor_fraction": 0.01,
+    "max_phase_difference_rad": 0.01,
+    "phase": "Three signed Fourier components of the finite observation on the same native time axis, trapezoid integral with exp(+i2πct/λ), no extrapolation. Mask a component whose magnitude on either target falls below 1% of that target's strongest component.",
+    "timing": "Report synchronized native evolution and compilation separately; CUDA event time only when recorded. One paired measurement supports no general speed claim."
+  },
+  "scope": "No cross-method raw-field identity or commercially measured 3D ridge field is implied. Meep samples its own Yee lattice and time grid. The fit covers the original silicon table and a bounded spectral band."
+}
