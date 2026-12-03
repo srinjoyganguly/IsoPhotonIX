@@ -5,14 +5,15 @@ import type {Project,SlabModeStudy} from './projectStore';
 
 type Native=SlabModeStudy['settings']&{geometry:Project['geometry']};
 export function useModeAdmission(project:Project,study?:SlabModeStudy){return useStudyAdmission<Native>(project,study);}
-export function useModeTarget(selected:boolean,retry=0){
-  const [target,setTarget]=useState<{key:number;available:boolean;reason?:string;device_name?:string}>();
+export function useModeTarget(selected:boolean,retry=0,endpoint='/api/modes/slab/target'){
+  const [target,setTarget]=useState<{key:string;available:boolean;reason?:string;device_name?:string}>();
+  const key=endpoint+'|'+retry;
   useEffect(()=>{if(!selected)return;let live=true;
-    request<{available:boolean;reason?:string;device_name?:string}>('/api/modes/slab/target'+(retry?'?refresh=true':''))
-      .then(reply=>{if(live)setTarget({...reply,key:retry});}).catch(e=>{if(live)setTarget({available:false,reason:e.message,key:retry});});
+    request<{available:boolean;reason?:string;device_name?:string}>(endpoint+(retry?(endpoint.includes('?')?'&':'?')+'refresh=true':''))
+      .then(reply=>{if(live)setTarget({...reply,key});}).catch(e=>{if(live)setTarget({available:false,reason:e.message,key});});
     return()=>{live=false;};
-  },[selected,retry]);
-  return selected&&target?.key===retry?target:undefined;
+  },[selected,retry,endpoint,key]);
+  return selected&&target?.key===key?target:undefined;
 }
 export function ModeAdmission({check}:{check:ReturnType<typeof useModeAdmission>}){
   if(check.error)return <p role="alert" className="studio-error">{check.error}</p>;

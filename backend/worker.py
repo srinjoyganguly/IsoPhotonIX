@@ -8,7 +8,7 @@ from pathlib import Path
 def main():
     config_path, output = map(Path, sys.argv[1:3])
     config = json.loads(config_path.read_text())
-    if config["solver"] not in ("meep", "fdtdx", "fourier-modal","mpb"):
+    if config["solver"] not in ("meep", "fdtdx", "fourier-modal","mpb","beamz"):
         raise ValueError("Unknown solver")
     from .source_snapshot import capture_implementation, verify_implementation
     implementation = capture_implementation(output)
@@ -21,6 +21,19 @@ def main():
     isports = config.get("schema_version") == 3 and config.get("study_type") == "waveguide-ports-2d"
     suffix = {1: "_adapter", 2: "3d_adapter", 3: "_ports_adapter", 4: "_ports3d_adapter", 5: "_taper", 6: "_layout", 7: "_ports3d_adapter"}
     version = config.get("schema_version", 1)
+    if version==12 or config['solver']=='beamz':
+        if (version,config.get('study_type'),config['solver'])!=(12,'beamz-planar','beamz') or config['device'] not in ('cpu','gpu'):
+            raise ValueError('Unsupported BeamZ propagation geometry or execution target.')
+        import os
+        os.environ['JAX_PLATFORMS']='cuda' if config['device']=='gpu' else 'cpu'
+        from .beamz_planar_solver import acquire
+        from .beamz_planar_results import read_arrays
+        metadata=acquire(config,output)
+        metadata.update(config=config,requested_solver='beamz',requested_device=config['device'],implementation_snapshot=implementation)
+        read_arrays(output,config,metadata);verify_implementation(output,implementation)
+        (output/'metadata.json').write_text(json.dumps(metadata,indent=2,allow_nan=False))
+        print('Recorded native BeamZ reference, device fields, signed modal coefficients and eligibility.',flush=True)
+        return
     if version==11 or config['solver']=='mpb':
         if (version,config.get('study_type'),config['solver'],config['device'])!=(11,'slab-modes','mpb','cpu'):
             raise ValueError('Unsupported MPB geometry or execution target.')

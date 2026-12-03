@@ -7,6 +7,7 @@ frontend/package.json
 frontend/pnpm-lock.yaml
 frontend/src/App.tsx
 frontend/src/BeamZReference.tsx
+frontend/src/BeamzPlanarResults.tsx
 frontend/src/CalibratedComponents.tsx
 frontend/src/CalibrationField.tsx
 frontend/src/CalibrationMeasurement.tsx
@@ -42,6 +43,7 @@ frontend/src/PolygonEditor.tsx
 frontend/src/PortAlignment.tsx
 frontend/src/PortSpectrum.tsx
 frontend/src/PortStudyPanel.tsx
+frontend/src/ProjectBeamzPlanar.tsx
 frontend/src/ProjectDbrStudy.tsx
 frontend/src/ProjectDiffraction.tsx
 frontend/src/ProjectFieldStudy.tsx
@@ -81,6 +83,7 @@ frontend/src/measuredCircuit.css
 frontend/src/modalMesh.css
 frontend/src/modalPorts.css
 frontend/src/planSketch.css
+frontend/src/planarPulse.css
 frontend/src/portStudy.css
 frontend/src/projectStore.ts
 frontend/src/publicBenchmarks.css
@@ -112,12 +115,14 @@ src/isophotonix/managed_setup.py
 src/isophotonix/materials.py
 src/isophotonix/mesh.py
 src/isophotonix/modes.py
+src/isophotonix/planar.py
 src/isophotonix/project.py
 src/isophotonix/propagation.py
 src/isophotonix/queue.py
 src/isophotonix/routing.py
 src/isophotonix/sweeps.py
 src/photonics_workbench/__init__.py
+tests/test_beamz_planar.py
 tests/test_parameter_sweep.py
 tests/test_periodic_results.py
 tests/test_periodic_stack.py

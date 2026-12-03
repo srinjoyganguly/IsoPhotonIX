@@ -1,0 +1,139 @@
+{
+  "schema": "isophotonix-beamz-native-shape-check-v1",
+  "procedure": "scripts/check_beamz_planar_shapes.py",
+  "solver": {
+    "beamz": "0.6.2",
+    "jax": "0.9.0",
+    "jaxlib": "0.9.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "device": "CPU / BeamZ JAX",
+  "shape": [
+    144,
+    192
+  ],
+  "checked_cells": {
+    "material": 24,
+    "cladding": 178
+  },
+  "max_permittivity_discrepancy_away_from_boundaries": 5.378723155757825e-08,
+  "probes": {
+    "disk_center": {
+      "xy_um": [
+        -0.5625000000000002,
+        0.8124999999999993
+      ],
+      "epsilon": 4.0
+    },
+    "ring_center": {
+      "xy_um": [
+        0.020833333333333037,
+        0.8124999999999993
+      ],
+      "epsilon": 2.0736000537872314
+    },
+    "polygon_hole_center": {
+      "xy_um": [
+        0.5624999999999996,
+        0.8124999999999993
+      ],
+      "epsilon": 2.0736000537872314
+    },
+    "ring_wall": {
+      "xy_um": [
+        0.1458333333333326,
+        0.8124999999999993
+      ],
+      "epsilon": 4.0
+    }
+  },
+  "relative_l2_changed_Ez_snapshots": 0.13071662187576294,
+  "valid_bin": [
+    true,
+    true,
+    true
+  ],
+  "maximum_residual": [
+    0.18224242563618087,
+    0.18247449001289834,
+    0.18320268908100407
+  ],
+  "timings": {
+    "reference": {
+      "seconds": 10.21648374600045,
+      "device_kind": "cpu",
+      "actual_platform": "cpu",
+      "steps": 2799,
+      "dt_fs": 0.07862181122498946,
+      "initial_window_steps": 2290,
+      "performance": {
+        "schema": 1,
+        "acquisition_id": "758843b2a3414ee687814fea3dded0da",
+        "platform": "cpu",
+        "device": "TFRT_CPU_0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          192,
+          144
+        ],
+        "cells": 27648,
+        "spacing_um": 0.041666666666666664,
+        "pml_cells": 18,
+        "steps": 2799,
+        "dt_seconds": 7.862181122498946e-17,
+        "simulated_time_fs": 220.06244961874552,
+        "compile_seconds": null,
+        "synchronized_step_seconds": 9.944584108998242,
+        "step_batches": 2,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 10.214094457998726,
+        "million_cell_steps_per_second": 7.7817987310276235,
+        "scope": "Two native advance calls including JIT, source setup, stepping and monitor accumulation. Explicitly synchronized E/H. Final host-side modal decomposition and array serialization are outside the CUDA intervals."
+      }
+    },
+    "device": {
+      "seconds": 3.7569645319999836,
+      "device_kind": "cpu",
+      "actual_platform": "cpu",
+      "steps": 2799,
+      "dt_fs": 0.07862181122498946,
+      "initial_window_steps": 2290,
+      "performance": {
+        "schema": 1,
+        "acquisition_id": "496cd294cbca46838c8527914a8d753f",
+        "platform": "cpu",
+        "device": "TFRT_CPU_0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          192,
+          144
+        ],
+        "cells": 27648,
+        "spacing_um": 0.041666666666666664,
+        "pml_cells": 18,
+        "steps": 2799,
+        "dt_seconds": 7.862181122498946e-17,
+        "simulated_time_fs": 220.06244961874552,
+        "compile_seconds": null,
+        "synchronized_step_seconds": 3.3083667419996345,
+        "step_batches": 2,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 3.7539944279997144,
+        "million_cell_steps_per_second": 23.39122534922658,
+        "scope": "Two native advance calls including JIT, source setup, stepping and monitor accumulation. Explicitly synchronized E/H. Final host-side modal decomposition and array serialization are outside the CUDA intervals."
+      }
+    }
+  },
+  "config_sha256": "2e186d2c0cc3a083acc46acf4e11526da0345013fa84e197a98ff3d3b2dcb101",
+  "native_array_sha256": "62a94154459f9b688f9649c6551d0995f431b16c28f743471e361909f660588d",
+  "baseline_sha256": "125486bc8acc19a17c0b25479d3cea1daab507da196714d718f2e7cc5c734952"
+}

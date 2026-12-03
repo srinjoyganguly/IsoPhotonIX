@@ -19,6 +19,17 @@ def probe(solver, target):
         if answer.devices()!={device} or device.platform!='gpu' or list(answer)!=[1.,1.]:
             raise RuntimeError('The complex128-capable NVIDIA linear solve is unavailable.')
         return {'version':jax.__version__,'device_name':device.device_kind,'actual_platform':'gpu'}
+    if solver=='beamz':
+        if target not in ('cpu','gpu'):raise ValueError('Select a supported BeamZ execution target.')
+        import beamz
+        import jax
+        import jax.numpy as jnp
+        device=jax.devices('cuda' if target=='gpu' else 'cpu')[0]
+        if device.platform!=target or (target=='gpu' and 'NVIDIA' not in device.device_kind.upper()):raise ValueError('Requested BeamZ target unavailable.')
+        with jax.default_device(device):
+            value=jnp.array([2.])*jnp.array([3.]);value.block_until_ready()
+        if value.device!=device or float(value[0])!=6.:raise ValueError('BeamZ JAX field placement failed.')
+        return {'version':importlib.metadata.version('beamz'),'device_name':device.device_kind+' / BeamZ JAX','actual_platform':device.platform}
     if solver=='mpb':
         if target!='cpu':raise ValueError('MPB slab modes require CPU.')
         import meep as mp

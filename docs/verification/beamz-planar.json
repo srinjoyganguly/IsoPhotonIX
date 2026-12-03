@@ -1,0 +1,2078 @@
+{
+  "schema": "isophotonix-beamz-planar-physics-v1",
+  "protocols": {
+    "beamz-planar-protocol.json": "f7c9a4d0ef550927401f6119599b508d5a02eddbcd43715c69c3a65d739dd4e5",
+    "beamz-planar-aperture-protocol.json": "fa36e42fa617948cf64771db61d5890aba5f0d1ad057d2662df5d0ac60496863",
+    "beamz-planar-small-gap-protocol.json": "1c6a608d24a3162e35c7eb863da2e3755c1ddd5b4bd0f4db66dc9d2a6f86fa53"
+  },
+  "qualification_by_design": {
+    "straight": {
+      "pass": true,
+      "checks": {
+        "all_native_projections": {
+          "pass": true
+        },
+        "straight_phase": {
+          "measured": 0.01671477884623454,
+          "limit": 0.08,
+          "pass": true
+        },
+        "straight_power": {
+          "measured": 4.4550536544285535e-06,
+          "limit": 0.015,
+          "pass": true
+        },
+        "straight_point_vs_mode": {
+          "measured": 0.008169371933236537,
+          "limit": 0.04,
+          "pass": true
+        },
+        "mesh_power": {
+          "measured": 1.6919547000338042e-05,
+          "limit": 0.035,
+          "pass": true
+        },
+        "mesh_through_phase": {
+          "measured": 0.05078781527013189,
+          "limit": 0.12,
+          "pass": true
+        },
+        "meep_through_phase": {
+          "measured": 0.000564964132311669,
+          "limit": 0.12,
+          "pass": true
+        },
+        "meep_T": {
+          "measured": 4.3647825955561714e-05,
+          "limit": 0.035,
+          "pass": true
+        },
+        "meep_R": {
+          "measured": 0.0,
+          "limit": 0.035,
+          "pass": true
+        }
+      },
+      "independent_meep_available": true
+    },
+    "gap": {
+      "pass": false,
+      "checks": {
+        "all_native_projections": {
+          "pass": false
+        },
+        "straight_phase": {
+          "measured": 0.01671477884623454,
+          "limit": 0.08,
+          "pass": true
+        },
+        "straight_power": {
+          "measured": 4.4550536544285535e-06,
+          "limit": 0.015,
+          "pass": true
+        },
+        "straight_point_vs_mode": {
+          "measured": 0.008169371933236537,
+          "limit": 0.04,
+          "pass": true
+        },
+        "mesh_power": {
+          "measured": 0.004043255708046312,
+          "limit": 0.035,
+          "pass": true
+        },
+        "mesh_through_phase": {
+          "measured": 0.04332959938783805,
+          "limit": 0.12,
+          "pass": true
+        },
+        "meep_through_phase": {
+          "measured": 0.00040736196895518466,
+          "limit": 0.12,
+          "pass": true
+        },
+        "meep_T": {
+          "measured": 2.8546580123745002e-05,
+          "limit": 0.035,
+          "pass": true
+        },
+        "meep_R": {
+          "measured": 0.0022034160678515574,
+          "limit": 0.035,
+          "pass": true
+        }
+      },
+      "independent_meep_available": true
+    },
+    "extended-gap": {
+      "pass": false,
+      "checks": {
+        "all_native_projections": {
+          "pass": false
+        },
+        "straight_phase": {
+          "measured": 0.03344481165551956,
+          "limit": 0.08,
+          "pass": true
+        },
+        "straight_power": {
+          "measured": 2.373188805915305e-06,
+          "limit": 0.015,
+          "pass": true
+        },
+        "straight_point_vs_mode": {
+          "measured": 0.012019889734574737,
+          "limit": 0.04,
+          "pass": true
+        },
+        "mesh_power": {
+          "measured": 0.004433362315450218,
+          "limit": 0.035,
+          "pass": true
+        },
+        "mesh_through_phase": {
+          "measured": 0.09438952132062796,
+          "limit": 0.12,
+          "pass": true
+        },
+        "meep_through_phase": {
+          "measured": 0.0008763426327738453,
+          "limit": 0.12,
+          "pass": true
+        },
+        "meep_T": {
+          "measured": 0.0001172580818972202,
+          "limit": 0.035,
+          "pass": true
+        },
+        "meep_R": {
+          "measured": 0.0022130866724001386,
+          "limit": 0.035,
+          "pass": true
+        }
+      },
+      "independent_meep_available": true
+    },
+    "small-gap": {
+      "pass": true,
+      "checks": {
+        "all_native_projections": {
+          "pass": true
+        },
+        "straight_phase": {
+          "measured": 0.01671477884623454,
+          "limit": 0.08,
+          "pass": true
+        },
+        "straight_power": {
+          "measured": 4.4550536544285535e-06,
+          "limit": 0.015,
+          "pass": true
+        },
+        "straight_point_vs_mode": {
+          "measured": 0.008169371933236537,
+          "limit": 0.04,
+          "pass": true
+        },
+        "mesh_power": {
+          "measured": 0.0026251530088397326,
+          "limit": 0.035,
+          "pass": true
+        },
+        "mesh_through_phase": {
+          "measured": 0.05021024826405566,
+          "limit": 0.12,
+          "pass": true
+        },
+        "meep_through_phase": {
+          "measured": 0.0005158872108791547,
+          "limit": 0.12,
+          "pass": true
+        },
+        "meep_T": {
+          "measured": 2.1827722406664307e-05,
+          "limit": 0.035,
+          "pass": true
+        },
+        "meep_R": {
+          "measured": 0.001361506342924465,
+          "limit": 0.035,
+          "pass": true
+        }
+      },
+      "independent_meep_available": true
+    },
+    "patterned": {
+      "pass": true,
+      "checks": {
+        "all_native_projections": {
+          "pass": true
+        },
+        "straight_phase": {
+          "measured": 0.01671477884623454,
+          "limit": 0.08,
+          "pass": true
+        },
+        "straight_power": {
+          "measured": 4.4550536544285535e-06,
+          "limit": 0.015,
+          "pass": true
+        },
+        "straight_point_vs_mode": {
+          "measured": 0.008169371933236537,
+          "limit": 0.04,
+          "pass": true
+        },
+        "mesh_power": {
+          "measured": 0.0025937219233816908,
+          "limit": 0.035,
+          "pass": true
+        },
+        "mesh_through_phase": {
+          "measured": 0.050660705855008745,
+          "limit": 0.12,
+          "pass": true
+        }
+      },
+      "independent_meep_available": false
+    }
+  },
+  "native_execution": "BeamZ 0.6.2 JAX CPU in separate environment. Material construction, mode solving and modal decomposition include host work. Independent Meep 1.35 FDTD and overlap monitor.",
+  "phase": "Native BeamZ left-launched fundamental model uses +x, exp(+i beta x-i omega t). Compared native r to Meep at physically equivalent reference planes using r_beamz * exp(i beta dx); beta is obtained from measured straight transmission and the known open-slab phase branch, without a fitted offset. The r24/r48 residual phase after that physical correction is reported even where the projected model itself is unqualified.",
+  "scope": "Left-launched planar fundamental transfer. Two-port reciprocity, arbitrary higher-order radiation channels, commercial device phase and finite-height 3D equivalence are outside these results.",
+  "mesh_comparisons": {
+    "straight": {
+      "power_change": 1.6919547000338042e-05,
+      "max_through_phase_rad": 0.05078781527013189,
+      "both_meshes_projection_qualified": true
+    },
+    "gap": {
+      "power_change": 0.004043255708046312,
+      "max_through_phase_rad": 0.04332959938783805,
+      "both_meshes_projection_qualified": false
+    },
+    "extended-gap": {
+      "power_change": 0.004433362315450218,
+      "max_through_phase_rad": 0.09438952132062796,
+      "both_meshes_projection_qualified": false
+    },
+    "small-gap": {
+      "power_change": 0.0026251530088397326,
+      "max_through_phase_rad": 0.05021024826405566,
+      "both_meshes_projection_qualified": true
+    },
+    "patterned": {
+      "power_change": 0.0025937219233816908,
+      "max_through_phase_rad": 0.050660705855008745,
+      "both_meshes_projection_qualified": true
+    }
+  },
+  "rows": [
+    {
+      "design": "straight",
+      "resolution": 24,
+      "shape_xy": [
+        192,
+        144
+      ],
+      "timings": {
+        "reference": {
+          "seconds": 1.275470469998254,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290
+        },
+        "device": {
+          "seconds": 5.690730152997276,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290
+        }
+      },
+      "archive_sha256": "b1b38a2d4e76fc5f097d15ac825641fef5fd9b1f6c10c21a047bb051a6bc51aa",
+      "configuration_sha256": "0cefea249ef69728504941af25051999e93c9529d43ac5319ba99f117a1bcf58",
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "valid": [
+        true,
+        true,
+        true
+      ],
+      "native_field_frames": [
+        21.93548518010253,
+        43.87097036020506,
+        65.80645723437348,
+        87.74194072041011,
+        109.67742420644674,
+        131.61291446874696,
+        153.54839795478358,
+        175.48388144082023,
+        197.41936492685684,
+        219.3548484128935
+      ],
+      "native_modal_planes_x_um": [
+        -0.9791666666666666,
+        1.0208333333333333
+      ],
+      "electric_sampling_planes_x_um": [
+        -1.0,
+        1.0
+      ],
+      "T": [
+        1.0000213746006548,
+        1.0000010730942643,
+        0.9999836507326443
+      ],
+      "R": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "through_complex": [
+        [
+          -0.8964419484708497,
+          -0.44318529716411126
+        ],
+        [
+          -0.9951458641248994,
+          0.09841637165315117
+        ],
+        [
+          -0.8131869606198954,
+          0.581988503160003
+        ]
+      ],
+      "reflection_complex": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "reconstruction_residual": [
+        0.014991755554101925,
+        0.0033587576926100687,
+        0.009565166088762485
+      ],
+      "maximum_condition": [
+        198.79331299875557,
+        199.00550981904064,
+        199.2391076469661
+      ],
+      "late_change": [
+        7.314758219052224e-07,
+        2.515480084909061e-07,
+        6.901306243655731e-07
+      ],
+      "straight_phase_error_rad": [
+        0.0675025941163664,
+        0.060608411334825876,
+        0.05458463049876275
+      ],
+      "straight_power_error": [
+        2.1374600654766596e-05,
+        1.0730942643366603e-06,
+        -1.6349267355719732e-05
+      ],
+      "straight_point_vs_mode_phase_rad": [
+        -0.009246106831195566,
+        -0.0010941556622474328,
+        0.005767738873207036
+      ],
+      "independent_meep": {
+        "straight_receipt": {
+          "mesh": 24,
+          "gap_um": 0.0,
+          "sha256": "7e267d60ecd93d8520223b1ce2e846a81dc72cad359de9177e41250c3d8598b4",
+          "wall_s": 1.7568784800023423,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "gap_receipt": {
+          "mesh": 24,
+          "gap_um": 0.375,
+          "sha256": "aaea12a44f51bf97d67df185b89b0b8d72fc4604f36fe44d22ff05ce39a96079",
+          "wall_s": 1.693276419002359,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "late": 1.824265181377069e-07,
+        "T": [
+          1.0001368481108506,
+          1.000030738824554,
+          0.999945506587747
+        ],
+        "R": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "beamz_minus_meep_T": [
+          -0.0001154735101958071,
+          -2.9665730289618608e-05,
+          3.814414489733409e-05
+        ],
+        "beamz_minus_meep_R": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "through_phase_difference_rad": [
+          -0.0016916245169075357,
+          -0.0014399835111478649,
+          -0.0012256237116648958
+        ],
+        "reflection_comparison_bins": [],
+        "native_reflection_phase_difference_rad": [],
+        "measured_straight_beta_per_um": [
+          8.083553431679631,
+          7.8046936898086745,
+          7.5433927847564295
+        ],
+        "electric_plane_reflection_phase_difference_rad": []
+      }
+    },
+    {
+      "design": "straight",
+      "resolution": 48,
+      "shape_xy": [
+        384,
+        288
+      ],
+      "timings": {
+        "reference": {
+          "seconds": 7.550494555998739,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 5597,
+          "dt_fs": 0.03931090561249473,
+          "initial_window_steps": 4579
+        },
+        "device": {
+          "seconds": 11.121588449001138,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 5597,
+          "dt_fs": 0.03931090561249473,
+          "initial_window_steps": 4579
+        }
+      },
+      "archive_sha256": "b8236e7d2e670d925204de997267e1ce95a7d812e01ba936b5c4ecdfd02de89b",
+      "configuration_sha256": "3aedfdbe46f48f7f7bed416e5115f9e3ec57b33a637cb45adc236c4ab1dcd689",
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "valid": [
+        true,
+        true,
+        true
+      ],
+      "native_field_frames": [
+        21.9747959791846,
+        43.9495919583692,
+        65.92438454942202,
+        87.8991839167384,
+        109.87397650779121,
+        131.84876909884403,
+        153.8235684661604,
+        175.7983678334768,
+        197.77316720079318,
+        219.74795301558242
+      ],
+      "native_modal_planes_x_um": [
+        -0.9895833333333334,
+        1.0104166666666667
+      ],
+      "electric_sampling_planes_x_um": [
+        -1.0,
+        1.0
+      ],
+      "T": [
+        1.0000044550536544,
+        1.000000349827547,
+        0.9999956131398401
+      ],
+      "R": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "through_complex": [
+        [
+          -0.9177770285618384,
+          -0.39710172613306155
+        ],
+        [
+          -0.9896261205738942,
+          0.1436679898425924
+        ],
+        [
+          -0.7886214377004507,
+          0.6148754679925961
+        ]
+      ],
+      "reflection_complex": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0
+        ]
+      ],
+      "reconstruction_residual": [
+        0.01222660960410828,
+        0.0005959741770328908,
+        0.011540301771316997
+      ],
+      "maximum_condition": [
+        196.71843344337054,
+        197.06998253332839,
+        197.42972827290666
+      ],
+      "late_change": [
+        4.7302160867045706e-07,
+        4.866259276483385e-07,
+        5.140195712572921e-07
+      ],
+      "straight_phase_error_rad": [
+        0.01671477884623454,
+        0.015017457849766089,
+        0.013532572425604418
+      ],
+      "straight_power_error": [
+        4.4550536544285535e-06,
+        3.4982754693047013e-07,
+        -4.386860159910633e-06
+      ],
+      "straight_point_vs_mode_phase_rad": [
+        -0.008169371933236537,
+        -9.681017906615953e-05,
+        0.0066734760379486375
+      ],
+      "independent_meep": {
+        "straight_receipt": {
+          "mesh": 48,
+          "gap_um": 0.0,
+          "sha256": "48440cc37579f46dbf28e16bf2ee446527b9f518714d61c7732732f49c7dcdfe",
+          "wall_s": 34.0508563809999,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "gap_receipt": {
+          "mesh": 48,
+          "gap_um": 0.375,
+          "sha256": "7faf6442685375d7680b254fbd7aab9d0b01ee0291a7239bcf302557c71227ce",
+          "wall_s": 28.655995925000752,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "late": 1.3964697230592608e-06,
+        "T": [
+          1.00004810287961,
+          1.0000100397294442,
+          0.9999650827139226
+        ],
+        "R": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "beamz_minus_meep_T": [
+          -4.3647825955561714e-05,
+          -9.689901897314002e-06,
+          3.053042591749655e-05
+        ],
+        "beamz_minus_meep_R": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "through_phase_difference_rad": [
+          -0.000564964132311669,
+          -0.0003916319033652548,
+          -0.00024148734075313407
+        ],
+        "reflection_comparison_bins": [],
+        "native_reflection_phase_difference_rad": [],
+        "measured_straight_beta_per_um": [
+          8.058159524044564,
+          7.781898213066144,
+          7.52286675571985
+        ],
+        "electric_plane_reflection_phase_difference_rad": []
+      }
+    },
+    {
+      "design": "gap",
+      "resolution": 24,
+      "shape_xy": [
+        192,
+        144
+      ],
+      "timings": {
+        "reference": {
+          "seconds": 16.92378913399807,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290
+        },
+        "device": {
+          "seconds": 5.877897640999436,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290
+        }
+      },
+      "archive_sha256": "88668de4c49e373875a3596854f8e1eb5eb89007704c39b2d3e05ce22fe81aa2",
+      "configuration_sha256": "f5eb40aa82b2bdaea2c65de6648da616d9ca48a9ccac16a88abcb4d22f923d78",
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "valid": [
+        false,
+        false,
+        false
+      ],
+      "native_field_frames": [
+        21.93548518010253,
+        43.87097036020506,
+        65.80645723437348,
+        87.74194072041011,
+        109.67742420644674,
+        131.61291446874696,
+        153.54839795478358,
+        175.48388144082023,
+        197.41936492685684,
+        219.3548484128935
+      ],
+      "native_modal_planes_x_um": [
+        -0.9791666666666666,
+        1.0208333333333333
+      ],
+      "electric_sampling_planes_x_um": [
+        -1.0,
+        1.0
+      ],
+      "T": [
+        0.8672459322338245,
+        0.8610979228119663,
+        0.8559475609185618
+      ],
+      "R": [
+        0.08172084216067502,
+        0.08849179526430409,
+        0.09411544464304923
+      ],
+      "through_complex": [
+        [
+          -0.8389359332206424,
+          0.40426777287465576
+        ],
+        [
+          -0.521145190237585,
+          0.7677926891447963
+        ],
+        [
+          -0.09668834037676258,
+          0.9201081054711718
+        ]
+      ],
+      "reflection_complex": [
+        [
+          0.21809753352845526,
+          0.18480884185958021
+        ],
+        [
+          0.2920618954042888,
+          0.05649464149066162
+        ],
+        [
+          0.294104946386532,
+          -0.0872795803955562
+        ]
+      ],
+      "reconstruction_residual": [
+        0.22993098706566856,
+        0.227334388841691,
+        0.22524879693818498
+      ],
+      "maximum_condition": [
+        198.79331299875557,
+        199.00550981904064,
+        199.2391076469661
+      ],
+      "late_change": [
+        3.2053901210157932e-06,
+        4.74867378161306e-06,
+        4.926704513391901e-06
+      ],
+      "straight_phase_error_rad": [
+        0.0675025941163664,
+        0.060608411334825876,
+        0.05458463049876275
+      ],
+      "straight_power_error": [
+        2.1374600654766596e-05,
+        1.0730942643366603e-06,
+        -1.6349267355719732e-05
+      ],
+      "straight_point_vs_mode_phase_rad": [
+        -0.009246106831195566,
+        -0.0010941556622474328,
+        0.005767738873207036
+      ],
+      "independent_meep": {
+        "straight_receipt": {
+          "mesh": 24,
+          "gap_um": 0.0,
+          "sha256": "7e267d60ecd93d8520223b1ce2e846a81dc72cad359de9177e41250c3d8598b4",
+          "wall_s": 1.7568784800023423,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "gap_receipt": {
+          "mesh": 24,
+          "gap_um": 0.375,
+          "sha256": "aaea12a44f51bf97d67df185b89b0b8d72fc4604f36fe44d22ff05ce39a96079",
+          "wall_s": 1.693276419002359,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "late": 1.824265181377069e-07,
+        "T": [
+          0.8675020643307314,
+          0.8612718011752484,
+          0.8561559937475877
+        ],
+        "R": [
+          0.07291362295007457,
+          0.07956110099889882,
+          0.08517008216026141
+        ],
+        "beamz_minus_meep_T": [
+          -0.0002561320969068914,
+          -0.00017387836328208728,
+          -0.0002084328290258286
+        ],
+        "beamz_minus_meep_R": [
+          0.008807219210600445,
+          0.00893069426540527,
+          0.008945362482787822
+        ],
+        "through_phase_difference_rad": [
+          -0.0013429243660901373,
+          -0.0011762953325431542,
+          -0.001020727228228594
+        ],
+        "reflection_comparison_bins": [
+          0,
+          1,
+          2
+        ],
+        "native_reflection_phase_difference_rad": [
+          -0.33801782293065197,
+          -0.3258223202379327,
+          -0.31484823704582937
+        ],
+        "measured_straight_beta_per_um": [
+          8.083553431679631,
+          7.8046936898086745,
+          7.5433927847564295
+        ],
+        "electric_plane_reflection_phase_difference_rad": [
+          -0.0012030966106673618,
+          -0.0006267498292379821,
+          -0.0005402043476448738
+        ]
+      }
+    },
+    {
+      "design": "gap",
+      "resolution": 48,
+      "shape_xy": [
+        384,
+        288
+      ],
+      "timings": {
+        "reference": {
+          "seconds": 24.377459366001858,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 5597,
+          "dt_fs": 0.03931090561249473,
+          "initial_window_steps": 4579
+        },
+        "device": {
+          "seconds": 12.31650946299851,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 5597,
+          "dt_fs": 0.03931090561249473,
+          "initial_window_steps": 4579
+        }
+      },
+      "archive_sha256": "5a77635a6b3d7925bf06487b98f483c7efd4200dcffbfd88ee839365d0f55d16",
+      "configuration_sha256": "52a4c40c61256b1689df0a96fcc4a4c618c2a454bdbf7ddb5fd7aafda17db19c",
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "valid": [
+        false,
+        false,
+        false
+      ],
+      "native_field_frames": [
+        21.9747959791846,
+        43.9495919583692,
+        65.92438454942202,
+        87.8991839167384,
+        109.87397650779121,
+        131.84876909884403,
+        153.8235684661604,
+        175.7983678334768,
+        197.77316720079318,
+        219.74795301558242
+      ],
+      "native_modal_planes_x_um": [
+        -0.9895833333333334,
+        1.0104166666666667
+      ],
+      "electric_sampling_planes_x_um": [
+        -1.0,
+        1.0
+      ],
+      "T": [
+        0.8712841028395759,
+        0.8651411785200126,
+        0.85993501953487
+      ],
+      "R": [
+        0.07822136241027283,
+        0.08493613582641903,
+        0.09056036064920225
+      ],
+      "through_complex": [
+        [
+          -0.8225455985639479,
+          0.44125144886181666
+        ],
+        [
+          -0.491995275210515,
+          0.7893553241035004
+        ],
+        [
+          -0.06443559299127531,
+          0.92508544140027
+        ]
+      ],
+      "reflection_complex": [
+        [
+          0.18923149505498815,
+          0.2059436905795534
+        ],
+        [
+          0.2771629030311998,
+          0.09009362357978944
+        ],
+        [
+          0.2967462750050683,
+          -0.050020085164048295
+        ]
+      ],
+      "reconstruction_residual": [
+        0.22906867175994014,
+        0.22663596804701913,
+        0.22469883420601455
+      ],
+      "maximum_condition": [
+        196.71843344337054,
+        197.06998253332839,
+        197.42972827290666
+      ],
+      "late_change": [
+        4.7302160867045706e-07,
+        4.866259276483385e-07,
+        5.140195712572921e-07
+      ],
+      "straight_phase_error_rad": [
+        0.01671477884623454,
+        0.015017457849766089,
+        0.013532572425604418
+      ],
+      "straight_power_error": [
+        4.4550536544285535e-06,
+        3.4982754693047013e-07,
+        -4.386860159910633e-06
+      ],
+      "straight_point_vs_mode_phase_rad": [
+        -0.008169371933236537,
+        -9.681017906615953e-05,
+        0.0066734760379486375
+      ],
+      "independent_meep": {
+        "straight_receipt": {
+          "mesh": 48,
+          "gap_um": 0.0,
+          "sha256": "48440cc37579f46dbf28e16bf2ee446527b9f518714d61c7732732f49c7dcdfe",
+          "wall_s": 34.0508563809999,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "gap_receipt": {
+          "mesh": 48,
+          "gap_um": 0.375,
+          "sha256": "7faf6442685375d7680b254fbd7aab9d0b01ee0291a7239bcf302557c71227ce",
+          "wall_s": 28.655995925000752,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "late": 1.3964697230592608e-06,
+        "T": [
+          0.8712591527931759,
+          0.8651431990317611,
+          0.8599635661149937
+        ],
+        "R": [
+          0.07605577005041628,
+          0.08273499373056897,
+          0.0883569445813507
+        ],
+        "beamz_minus_meep_T": [
+          2.4950046400018522e-05,
+          -2.020511748468401e-06,
+          -2.8546580123745002e-05
+        ],
+        "beamz_minus_meep_R": [
+          0.002165592359856555,
+          0.0022011420958500533,
+          0.0022034160678515574
+        ],
+        "through_phase_difference_rad": [
+          -0.00040736196895518466,
+          -0.00031879205740014527,
+          -0.00024084848559340782
+        ],
+        "reflection_comparison_bins": [
+          0,
+          1,
+          2
+        ],
+        "native_reflection_phase_difference_rad": [
+          -0.16835203075398572,
+          -0.16239815732302415,
+          -0.15686799180903205
+        ],
+        "measured_straight_beta_per_um": [
+          8.058159524044564,
+          7.781898213066144,
+          7.52286675571985
+        ],
+        "electric_plane_reflection_phase_difference_rad": [
+          -0.00047370733639069435,
+          -0.00027527788414602217,
+          -0.00014160106486853404
+        ]
+      }
+    },
+    {
+      "design": "extended-gap",
+      "resolution": 24,
+      "shape_xy": [
+        192,
+        144
+      ],
+      "timings": {
+        "reference": {
+          "seconds": 18.21742028600056,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290
+        },
+        "device": {
+          "seconds": 6.151133974999539,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290
+        }
+      },
+      "archive_sha256": "fc9823d56514bfbe543262886a53932d93bbd980304f6258b2db2c002904f114",
+      "configuration_sha256": "4048fa4fe4f66459e5c15c6f815210c103f4edb2444b7f40926414e43119a138",
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "valid": [
+        false,
+        false,
+        false
+      ],
+      "native_field_frames": [
+        21.93548518010253,
+        43.87097036020506,
+        65.80645723437348,
+        87.74194072041011,
+        109.67742420644674,
+        131.61291446874696,
+        153.54839795478358,
+        175.48388144082023,
+        197.41936492685684,
+        219.3548484128935
+      ],
+      "native_modal_planes_x_um": [
+        -1.9791666666666667,
+        2.0208333333333335
+      ],
+      "electric_sampling_planes_x_um": [
+        -2.0,
+        2.0
+      ],
+      "T": [
+        0.8678862397286493,
+        0.8606122071326553,
+        0.8545798159574337
+      ],
+      "R": [
+        0.08163598154864597,
+        0.08838119258247447,
+        0.09399112237496432
+      ],
+      "through_complex": [
+        [
+          0.9315520179736341,
+          0.009852793405907799
+        ],
+        [
+          0.4431511865173267,
+          -0.8150025969412251
+        ],
+        [
+          -0.45643242153154434,
+          -0.8038962996135038
+        ]
+      ],
+      "reflection_complex": [
+        [
+          -0.1133055420919886,
+          -0.2622934152430948
+        ],
+        [
+          -0.2960305544496489,
+          -0.027333192545108288
+        ],
+        [
+          -0.18788630695272462,
+          0.24225989770209772
+        ]
+      ],
+      "reconstruction_residual": [
+        0.21932289122487267,
+        0.21768586084563035,
+        0.21433465739877616
+      ],
+      "maximum_condition": [
+        198.79331299875557,
+        199.00550981904064,
+        199.2391076469661
+      ],
+      "late_change": [
+        0.00017624799995206278,
+        0.00017065936198457256,
+        0.00017118974408637292
+      ],
+      "straight_phase_error_rad": [
+        0.135075713218538,
+        0.12122452606219827,
+        0.1091297854227585
+      ],
+      "straight_power_error": [
+        1.1889800287212537e-05,
+        1.9706589249324225e-06,
+        -4.730460036017625e-06
+      ],
+      "straight_point_vs_mode_phase_rad": [
+        0.013610973729039126,
+        0.0013715658425103268,
+        -0.008840503987924976
+      ],
+      "independent_meep": {
+        "straight_receipt": {
+          "mesh": 24,
+          "gap_um": 0.0,
+          "sha256": "ce7d40c76d0522aed7bf7ca8bdc1a964a44c7cdc5ada5049260759fbd96b3b6a",
+          "wall_s": 1.576392841998313,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "gap_receipt": {
+          "mesh": 24,
+          "gap_um": 0.375,
+          "sha256": "ef5584df5110a38d7e82d04d6fe52e5a56d8cd9b849bd6a49e0e3ba2866cb80b",
+          "wall_s": 1.7154064690002997,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "late": 2.6174100981958963e-07,
+        "T": [
+          0.8679165976010749,
+          0.8604184743073685,
+          0.854292227920137
+        ],
+        "R": [
+          0.07279726949874574,
+          0.07942264811954289,
+          0.08502136218214995
+        ],
+        "beamz_minus_meep_T": [
+          -3.0357872425557098e-05,
+          0.00019373282528678537,
+          0.00028758803729667104
+        ],
+        "beamz_minus_meep_R": [
+          0.008838712049900235,
+          0.00895854446293158,
+          0.008969760192814369
+        ],
+        "through_phase_difference_rad": [
+          -0.002924847215249606,
+          -0.0025972169403464035,
+          -0.002290415014272495
+        ],
+        "reflection_comparison_bins": [
+          0,
+          1,
+          2
+        ],
+        "native_reflection_phase_difference_rad": [
+          -0.3390652295750614,
+          -0.3267791941351252,
+          -0.31571965531783786
+        ],
+        "measured_straight_beta_per_um": [
+          8.083571062926081,
+          7.804695615656811,
+          7.543382915862738
+        ],
+        "electric_plane_reflection_phase_difference_rad": [
+          -0.002249768619807996,
+          -0.0015835434827579993,
+          -0.001412033823557125
+        ]
+      }
+    },
+    {
+      "design": "extended-gap",
+      "resolution": 48,
+      "shape_xy": [
+        384,
+        288
+      ],
+      "timings": {
+        "reference": {
+          "seconds": 31.56079544500244,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 5597,
+          "dt_fs": 0.03931090561249473,
+          "initial_window_steps": 4579
+        },
+        "device": {
+          "seconds": 16.4389604709977,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 5597,
+          "dt_fs": 0.03931090561249473,
+          "initial_window_steps": 4579
+        }
+      },
+      "archive_sha256": "a12b2bdd57122f69e2dd6847932fc1d0e42986b428133f5ba292cee8e55b5859",
+      "configuration_sha256": "81c2b533ab93fa9b9de6b1754a76ed6ccd555672986f9772f9411361c4ddf796",
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "valid": [
+        false,
+        false,
+        false
+      ],
+      "native_field_frames": [
+        21.9747959791846,
+        43.9495919583692,
+        65.92438454942202,
+        87.8991839167384,
+        109.87397650779121,
+        131.84876909884403,
+        153.8235684661604,
+        175.7983678334768,
+        197.77316720079318,
+        219.74795301558242
+      ],
+      "native_modal_planes_x_um": [
+        -1.9895833333333333,
+        2.0104166666666665
+      ],
+      "electric_sampling_planes_x_um": [
+        -2.0,
+        2.0
+      ],
+      "T": [
+        0.8723196020440995,
+        0.8649886032016884,
+        0.8588456326644867
+      ],
+      "R": [
+        0.07821961301864651,
+        0.08490911377918987,
+        0.09051607760724938
+      ],
+      "through_complex": [
+        [
+          0.9307019931480971,
+          -0.07818824716195348
+        ],
+        [
+          0.3735032306119477,
+          -0.8517534501979586
+        ],
+        [
+          -0.5177278309189255,
+          -0.7686374475371799
+        ]
+      ],
+      "reflection_complex": [
+        [
+          -0.0915663890787968,
+          -0.2642635226619764
+        ],
+        [
+          -0.2871923522437445,
+          -0.04929164829760567
+        ],
+        [
+          -0.2029502405746971,
+          0.22209745036339773
+        ]
+      ],
+      "reconstruction_residual": [
+        0.21729009251155018,
+        0.21578744710220707,
+        0.21254252311178395
+      ],
+      "maximum_condition": [
+        196.71843344337054,
+        197.06998253332839,
+        197.42972827290666
+      ],
+      "late_change": [
+        0.0001769742886350529,
+        0.00017220352633178968,
+        0.00017402190762057115
+      ],
+      "straight_phase_error_rad": [
+        0.03344481165551956,
+        0.030034466108351955,
+        0.027053395377928315
+      ],
+      "straight_power_error": [
+        1.9243277809000148e-06,
+        -8.053546912689669e-07,
+        -2.373188805915305e-06
+      ],
+      "straight_point_vs_mode_phase_rad": [
+        0.012019889734574737,
+        7.749447796985716e-05,
+        -0.009831861633188664
+      ],
+      "independent_meep": {
+        "straight_receipt": {
+          "mesh": 48,
+          "gap_um": 0.0,
+          "sha256": "d757e06bcedeaa73088b6e1ff8f75f7049e5a4bf9b7ecc03f59cae6084596dbf",
+          "wall_s": 29.904141978000553,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "gap_receipt": {
+          "mesh": 48,
+          "gap_um": 0.375,
+          "sha256": "cbbb74b67c0abd17345e9e368299a11dacbd70444cba2ef813478db8c6aa790e",
+          "wall_s": 43.42433600000004,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "late": 1.1421839872253875e-06,
+        "T": [
+          0.8724316888393218,
+          0.8649697067289747,
+          0.8587283745825894
+        ],
+        "R": [
+          0.07603495343192843,
+          0.08269602710678974,
+          0.08830885011864288
+        ],
+        "beamz_minus_meep_T": [
+          -0.00011208679522223264,
+          1.8896472713691992e-05,
+          0.0001172580818972202
+        ],
+        "beamz_minus_meep_R": [
+          0.0021846595867180824,
+          0.0022130866724001386,
+          0.0022072274886064946
+        ],
+        "through_phase_difference_rad": [
+          -0.0008763426327738453,
+          -0.0006904682925934421,
+          -0.0005273379527620803
+        ],
+        "reflection_comparison_bins": [
+          0,
+          1,
+          2
+        ],
+        "native_reflection_phase_difference_rad": [
+          -0.1685575373439451,
+          -0.1626425192830698,
+          -0.1571336085770811
+        ],
+        "measured_straight_beta_per_um": [
+          8.058163337535328,
+          7.781898100668349,
+          7.52286381835153
+        ],
+        "electric_plane_reflection_phase_difference_rad": [
+          -0.000679134478625774,
+          -0.000519642185812542,
+          -0.0004072790280909297
+        ]
+      }
+    },
+    {
+      "design": "small-gap",
+      "resolution": 24,
+      "shape_xy": [
+        192,
+        144
+      ],
+      "timings": {
+        "reference": {
+          "seconds": 24.776032488000055,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290
+        },
+        "device": {
+          "seconds": 8.453059186002065,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290
+        }
+      },
+      "archive_sha256": "125486bc8acc19a17c0b25479d3cea1daab507da196714d718f2e7cc5c734952",
+      "configuration_sha256": "77b3bcbf623b6be3cf134491fe6d5891abcbaf8dc1dea8c052b10ac0b0345c19",
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "valid": [
+        true,
+        true,
+        true
+      ],
+      "native_field_frames": [
+        21.93548518010253,
+        43.87097036020506,
+        65.80645723437348,
+        87.74194072041011,
+        109.67742420644674,
+        131.61291446874696,
+        153.54839795478358,
+        175.48388144082023,
+        197.41936492685684,
+        219.3548484128935
+      ],
+      "native_modal_planes_x_um": [
+        -0.9791666666666666,
+        1.0208333333333333
+      ],
+      "electric_sampling_planes_x_um": [
+        -1.0,
+        1.0
+      ],
+      "T": [
+        0.9430278348825667,
+        0.9459909862330597,
+        0.9487347682271379
+      ],
+      "R": [
+        0.05187328116000095,
+        0.04915880829446881,
+        0.04660746915457156
+      ],
+      "through_complex": [
+        [
+          -0.9528260759779846,
+          -0.18748414284670237
+        ],
+        [
+          -0.912334472583357,
+          0.33710057307739427
+        ],
+        [
+          -0.6298369614197366,
+          0.7429940580224658
+        ]
+      ],
+      "reflection_complex": [
+        [
+          0.03476687789252191,
+          0.22508786142661583
+        ],
+        [
+          0.1410740065201175,
+          0.17104658131290038
+        ],
+        [
+          0.2006147534336253,
+          0.07975706777043208
+        ]
+      ],
+      "reconstruction_residual": [
+        0.06766775525753617,
+        0.06218631726073196,
+        0.05981484381311793
+      ],
+      "maximum_condition": [
+        198.79331299875557,
+        199.00550981904064,
+        199.2391076469661
+      ],
+      "late_change": [
+        7.314758219052224e-07,
+        2.2887013249126042e-06,
+        2.0336102708270003e-06
+      ],
+      "straight_phase_error_rad": [
+        0.0675025941163664,
+        0.060608411334825876,
+        0.05458463049876275
+      ],
+      "straight_power_error": [
+        2.1374600654766596e-05,
+        1.0730942643366603e-06,
+        -1.6349267355719732e-05
+      ],
+      "straight_point_vs_mode_phase_rad": [
+        -0.009246106831195566,
+        -0.0010941556622474328,
+        0.005767738873207036
+      ],
+      "independent_meep": {
+        "straight_receipt": {
+          "mesh": 24,
+          "gap_um": 0.0,
+          "sha256": "7e267d60ecd93d8520223b1ce2e846a81dc72cad359de9177e41250c3d8598b4",
+          "wall_s": 1.817778119999275,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "gap_receipt": {
+          "mesh": 24,
+          "gap_um": 0.125,
+          "sha256": "830aa71c826479d4b0492e9eaa52bc740858bc211b3873486eb354c66a34f5af",
+          "wall_s": 1.5658358949985995,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "late": 1.5202966468541222e-07,
+        "T": [
+          0.9431359410343473,
+          0.9459957990055986,
+          0.9487356644943516
+        ],
+        "R": [
+          0.04627140048988855,
+          0.04419166966397492,
+          0.042183555616213966
+        ],
+        "beamz_minus_meep_T": [
+          -0.0001081061517805848,
+          -4.812772538942411e-06,
+          -8.962672137791117e-07
+        ],
+        "beamz_minus_meep_R": [
+          0.0056018806701124,
+          0.004967138630493889,
+          0.004423913538357596
+        ],
+        "through_phase_difference_rad": [
+          -0.0015910322495328129,
+          -0.0013560726631208688,
+          -0.0011629628262832853
+        ],
+        "reflection_comparison_bins": [
+          0,
+          1,
+          2
+        ],
+        "native_reflection_phase_difference_rad": [
+          -0.33779748083819733,
+          -0.32590415174112486,
+          -0.31501097634222053
+        ],
+        "measured_straight_beta_per_um": [
+          8.083553431679631,
+          7.8046936898086745,
+          7.5433927847564295
+        ],
+        "electric_plane_reflection_phase_difference_rad": [
+          -0.0009827545182127177,
+          -0.0007085813324300968,
+          -0.0007029436440359743
+        ]
+      }
+    },
+    {
+      "design": "small-gap",
+      "resolution": 48,
+      "shape_xy": [
+        384,
+        288
+      ],
+      "timings": {
+        "reference": {
+          "seconds": 23.083388061000733,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 5597,
+          "dt_fs": 0.03931090561249473,
+          "initial_window_steps": 4579
+        },
+        "device": {
+          "seconds": 11.147223159001442,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 5597,
+          "dt_fs": 0.03931090561249473,
+          "initial_window_steps": 4579
+        }
+      },
+      "archive_sha256": "e6c2910e808d7e75e9605b16421ee51daf31360a28db78f01c794093a13c21dc",
+      "configuration_sha256": "d42dd29632d5eff3bda8d288711b97f395883dbb26f39d6c1eec80332f59986f",
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "valid": [
+        true,
+        true,
+        true
+      ],
+      "native_field_frames": [
+        21.9747959791846,
+        43.9495919583692,
+        65.92438454942202,
+        87.8991839167384,
+        109.87397650779121,
+        131.84876909884403,
+        153.8235684661604,
+        175.7983678334768,
+        197.77316720079318,
+        219.74795301558242
+      ],
+      "native_modal_planes_x_um": [
+        -0.9895833333333334,
+        1.0104166666666667
+      ],
+      "electric_sampling_planes_x_um": [
+        -1.0,
+        1.0
+      ],
+      "T": [
+        0.9456414572568189,
+        0.948322271404191,
+        0.9508162140563021
+      ],
+      "R": [
+        0.04924812815116122,
+        0.04683447177175843,
+        0.044543292769497894
+      ],
+      "through_complex": [
+        [
+          -0.9623657718270315,
+          -0.13961940578795176
+        ],
+        [
+          -0.8973034647211503,
+          0.37837648394636064
+        ],
+        [
+          -0.5997627760027407,
+          0.768830817916262
+        ]
+      ],
+      "reflection_complex": [
+        [
+          0.00785930728694392,
+          0.22177997980009515
+        ],
+        [
+          0.11724515274283392,
+          0.18190119826451936
+        ],
+        [
+          0.18576634220847174,
+          0.10017064875492653
+        ]
+      ],
+      "reconstruction_residual": [
+        0.06686825541774827,
+        0.062452213798270075,
+        0.06036677376577968
+      ],
+      "maximum_condition": [
+        196.71843344337054,
+        197.06998253332839,
+        197.42972827290666
+      ],
+      "late_change": [
+        4.7302160867045706e-07,
+        4.866259276483385e-07,
+        5.140195712572921e-07
+      ],
+      "straight_phase_error_rad": [
+        0.01671477884623454,
+        0.015017457849766089,
+        0.013532572425604418
+      ],
+      "straight_power_error": [
+        4.4550536544285535e-06,
+        3.4982754693047013e-07,
+        -4.386860159910633e-06
+      ],
+      "straight_point_vs_mode_phase_rad": [
+        -0.008169371933236537,
+        -9.681017906615953e-05,
+        0.0066734760379486375
+      ],
+      "independent_meep": {
+        "straight_receipt": {
+          "mesh": 48,
+          "gap_um": 0.0,
+          "sha256": "48440cc37579f46dbf28e16bf2ee446527b9f518714d61c7732732f49c7dcdfe",
+          "wall_s": 29.542778724997333,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "gap_receipt": {
+          "mesh": 48,
+          "gap_um": 0.125,
+          "sha256": "9f03702fe2cbadf3e12e939e86ab8dd5436f93c62a37293456c39410dd644ffe",
+          "wall_s": 45.69147679299931,
+          "meep": "1.35.0",
+          "time_um_over_c": [
+            137.5,
+            167.5
+          ]
+        },
+        "late": 1.3964697230592608e-06,
+        "T": [
+          0.9456333543794679,
+          0.9483253236240445,
+          0.9508380417787088
+        ],
+        "R": [
+          0.04788662180823675,
+          0.04562127733232637,
+          0.043459051322362934
+        ],
+        "beamz_minus_meep_T": [
+          8.102877350979476e-06,
+          -3.05221985352766e-06,
+          -2.1827722406664307e-05
+        ],
+        "beamz_minus_meep_R": [
+          0.001361506342924465,
+          0.001213194439432061,
+          0.0010842414471349607
+        ],
+        "through_phase_difference_rad": [
+          -0.0005158872108791547,
+          -0.0003759888139984134,
+          -0.00025469814095217564
+        ],
+        "reflection_comparison_bins": [
+          0,
+          1,
+          2
+        ],
+        "native_reflection_phase_difference_rad": [
+          -0.16821176126800239,
+          -0.16238464702769329,
+          -0.15694809890230924
+        ],
+        "measured_straight_beta_per_um": [
+          8.058159524044564,
+          7.781898213066144,
+          7.52286675571985
+        ],
+        "electric_plane_reflection_phase_difference_rad": [
+          -0.0003334378504073535,
+          -0.00026176758881532255,
+          -0.00022170815814585873
+        ]
+      }
+    },
+    {
+      "design": "patterned",
+      "resolution": 24,
+      "shape_xy": [
+        192,
+        144
+      ],
+      "timings": {
+        "reference": {
+          "seconds": 1.6254502450028667,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290
+        },
+        "device": {
+          "seconds": 7.121085061000485,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290
+        }
+      },
+      "archive_sha256": "473c886b27046a0a80996be8eeb34ffe7e0bc38f62dcd6d68f88a72d4fee84d9",
+      "configuration_sha256": "5740c9c22f89f054be9c8eb70f4a538061da192952d3372bcc2558265a870bde",
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "valid": [
+        true,
+        true,
+        true
+      ],
+      "native_field_frames": [
+        21.93548518010253,
+        43.87097036020506,
+        65.80645723437348,
+        87.74194072041011,
+        109.67742420644674,
+        131.61291446874696,
+        153.54839795478358,
+        175.48388144082023,
+        197.41936492685684,
+        219.3548484128935
+      ],
+      "native_modal_planes_x_um": [
+        -0.9791666666666666,
+        1.0208333333333333
+      ],
+      "electric_sampling_planes_x_um": [
+        -1.0,
+        1.0
+      ],
+      "T": [
+        0.9283285646814358,
+        0.9325607968426852,
+        0.9364994662922111
+      ],
+      "R": [
+        0.05078316258102917,
+        0.04727366406330846,
+        0.04416171832994065
+      ],
+      "through_complex": [
+        [
+          -0.940199359006477,
+          -0.21060325259892243
+        ],
+        [
+          -0.9142998047302195,
+          0.3108322118329559
+        ],
+        [
+          -0.6449519010536474,
+          0.7214821630639925
+        ]
+      ],
+      "reflection_complex": [
+        [
+          0.04421263306578948,
+          0.22097150417739167
+        ],
+        [
+          0.1450431555433541,
+          0.1619757608203612
+        ],
+        [
+          0.1978735892020825,
+          0.07076553558213315
+        ]
+      ],
+      "reconstruction_residual": [
+        0.1574623742801311,
+        0.15357339197533215,
+        0.1514001641619434
+      ],
+      "maximum_condition": [
+        198.79331299875557,
+        199.00550981904064,
+        199.2391076469661
+      ],
+      "late_change": [
+        1.093268026101485e-05,
+        1.0768404502891871e-05,
+        1.2018114269679738e-05
+      ],
+      "straight_phase_error_rad": [
+        0.0675025941163664,
+        0.060608411334825876,
+        0.05458463049876275
+      ],
+      "straight_power_error": [
+        2.1374600654766596e-05,
+        1.0730942643366603e-06,
+        -1.6349267355719732e-05
+      ],
+      "straight_point_vs_mode_phase_rad": [
+        -0.009246106831195566,
+        -0.0010941556622474328,
+        0.005767738873207036
+      ],
+      "patterned_control": {
+        "changed_dielectric_cells": 66,
+        "relative_l2_Ez_frames": 0.09957491606473923,
+        "maximum_through_power_change": 0.014699270201130932
+      }
+    },
+    {
+      "design": "patterned",
+      "resolution": 48,
+      "shape_xy": [
+        384,
+        288
+      ],
+      "timings": {
+        "reference": {
+          "seconds": 6.8625492849969305,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 5597,
+          "dt_fs": 0.03931090561249473,
+          "initial_window_steps": 4579
+        },
+        "device": {
+          "seconds": 13.23985803100004,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 5597,
+          "dt_fs": 0.03931090561249473,
+          "initial_window_steps": 4579
+        }
+      },
+      "archive_sha256": "94dd457a17916c6268d628557330a6ce4bf908d2e723627fbe448800ede1654f",
+      "configuration_sha256": "317457969726c7372267c096c755dfa8a4adb3375e675cecdd7fd0bba376cb5a",
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "valid": [
+        true,
+        true,
+        true
+      ],
+      "native_field_frames": [
+        21.9747959791846,
+        43.9495919583692,
+        65.92438454942202,
+        87.8991839167384,
+        109.87397650779121,
+        131.84876909884403,
+        153.8235684661604,
+        175.7983678334768,
+        197.77316720079318,
+        219.74795301558242
+      ],
+      "native_modal_planes_x_um": [
+        -0.9895833333333334,
+        1.0104166666666667
+      ],
+      "electric_sampling_planes_x_um": [
+        -1.0,
+        1.0
+      ],
+      "T": [
+        0.9308065523616342,
+        0.9347529136228799,
+        0.9384356609562329
+      ],
+      "R": [
+        0.04818944065764748,
+        0.04500935854294734,
+        0.04217945015495304
+      ],
+      "through_complex": [
+        [
+          -0.9509244653535097,
+          -0.16293929407535826
+        ],
+        [
+          -0.9002563078156469,
+          0.3525499877478639
+        ],
+        [
+          -0.6154266924300925,
+          0.7481214120721243
+        ]
+      ],
+      "reflection_complex": [
+        [
+          0.017772103186437255,
+          0.21880034964775102
+        ],
+        [
+          0.12227644814519344,
+          0.1733719376714212
+        ],
+        [
+          0.18413994351214694,
+          0.0909501586490995
+        ]
+      ],
+      "reconstruction_residual": [
+        0.1580853134262908,
+        0.1543461737652118,
+        0.15232742966983298
+      ],
+      "maximum_condition": [
+        196.71843344337054,
+        197.06998253332839,
+        197.42972827290666
+      ],
+      "late_change": [
+        1.1108398585588467e-05,
+        1.0694592570862197e-05,
+        1.0707333612801448e-05
+      ],
+      "straight_phase_error_rad": [
+        0.01671477884623454,
+        0.015017457849766089,
+        0.013532572425604418
+      ],
+      "straight_power_error": [
+        4.4550536544285535e-06,
+        3.4982754693047013e-07,
+        -4.386860159910633e-06
+      ],
+      "straight_point_vs_mode_phase_rad": [
+        -0.008169371933236537,
+        -9.681017906615953e-05,
+        0.0066734760379486375
+      ],
+      "patterned_control": {
+        "changed_dielectric_cells": 226,
+        "relative_l2_Ez_frames": 0.09859426319599152,
+        "maximum_through_power_change": 0.014834904895184686
+      }
+    }
+  ]
+}

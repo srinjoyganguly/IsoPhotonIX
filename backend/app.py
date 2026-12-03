@@ -1198,6 +1198,28 @@ def _archive_response(write, filename, *, kind='temporary'):
         raise
 
 
+@app.get('/api/beamz/planar/example')
+def beamz_planar_example(kind:Literal['gap','straight']='gap'):
+    from .beamz_planar import example_planar
+    from .project import normalize_project
+    return normalize_project(example_planar(.125 if kind=='gap' else 0.).model_dump()).model_dump()
+
+
+@app.get('/api/beamz/planar/target')
+def beamz_planar_target(device:Literal['cpu','gpu']='cpu',refresh:bool=False):
+    return capabilities(refresh=refresh,target=('beamz',device))['targets'][0]
+
+
+@app.get('/api/jobs/{job_id}/beamz-planar')
+def beamz_planar_result(job_id:str,frame:int | None=Query(None,ge=0)):
+    from .beamz_planar_results import response
+    job,output=completed_output(job_id)
+    if job['config'].get('study_type')!='beamz-planar':raise HTTPException(422,'Choose a completed BeamZ planar propagation study.')
+    try:return response(output,frame,expected_config=job['config'])
+    except IndexError as e:raise HTTPException(422,str(e)) from e
+    except (OSError,KeyError,ValueError) as e:raise HTTPException(409,'Stored planar propagation arrays failed verification.') from e
+
+
 @app.get('/api/modes/slab/example')
 def slab_mode_example():
     from .slab_modes import example_modes

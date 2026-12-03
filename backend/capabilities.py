@@ -10,7 +10,7 @@ _cache = None
 _checked = 0.0
 _lock = threading.Lock()
 _TARGETS=(("meep","cpu"),("fdtdx","cpu"),("fdtdx","gpu"))
-_target_locks={key:threading.Lock() for key in (*_TARGETS,('fourier-modal','cpu'),('fourier-modal','gpu'),('mpb','cpu'))}
+_target_locks={key:threading.Lock() for key in (*_TARGETS,('fourier-modal','cpu'),('fourier-modal','gpu'),('mpb','cpu'),('beamz','cpu'),('beamz','gpu'))}
 _target_cache={}
 
 

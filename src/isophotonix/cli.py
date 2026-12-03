@@ -29,6 +29,8 @@ def main(argv=None):
     add_sweep_cli(commands)
     from .mesh import add_cli as add_mesh_cli
     add_mesh_cli(commands)
+    from .planar import add_cli as add_planar_cli
+    add_planar_cli(commands)
     from .modes import add_cli as add_mode_cli
     add_mode_cli(commands)
     from .diffraction import add_cli as add_diffraction_cli
@@ -122,6 +124,12 @@ def main(argv=None):
     for command in (web, desktop, doctor, setup, run, references, cavity, beamz, calibration):
         command.add_argument('--data-dir', type=Path, help='location for local runs, settings and managed environments')
     args = parser.parse_args(argv)
+    if args.command == 'planar-pulse':
+        from .planar import run_cli
+        try:
+            return run_cli(args)
+        except (ValueError, KeyError, TypeError, OSError, IndexError) as exc:
+            parser.exit(1, str(exc)+chr(10))
     if args.command == 'guided-modes':
         from .modes import run_cli
         try:

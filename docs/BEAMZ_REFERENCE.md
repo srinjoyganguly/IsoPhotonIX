@@ -1,15 +1,36 @@
 # BeamZ passive reference studies
 
-The workbench measures two quantities with BeamZ 0.6.2. A short electromagnetic
+The earlier BeamZ 0.6.2 reference studies measure two quantities. A short electromagnetic
 time-domain run measures the phase velocity and wave impedance of a dielectric
 on an explicitly chosen CPU or NVIDIA GPU. A separate CPU eigenmode calculation
 measures the fundamental TE index of a silicon slab from a published Lumerical
-example. The BeamZ reference command runs locally. General editor geometry and
-port runs still use the Meep and FDTDX adapters.
+example. The BeamZ reference command runs locally. The editable planar pulse study below also uses BeamZ.
 
 Open the published benchmarks in the workbench and expand **BeamZ propagation · CPU and NVIDIA** to inspect both measured phase-velocity series.
 
-## Run and export
+## Editable planar pulse study
+
+In Studio create **Planar waveguide pulse and gap**, open **Studies & results**, select the local target and add the study. The design editor controls the actual dielectric solids. Each terminal must reach its outer absorber and have the same cross-section as the other terminal. Additional shapes may occupy the region between the two monitored planes. The calculation assumes constant, lossless indices and invariance along z. The two-dimensional electric field points along z.
+
+For an offline study, create a project, run its selected study and inspect a stored field frame.
+
+```bash
+isophotonix planar-pulse example --device cpu --gap-um 0.125 -o gap.json
+isophotonix run gap.json --study pulse-1 --output gap-run
+isophotonix planar-pulse field gap-run --frame 2 -o snapshot.json
+```
+
+BeamZ launches the fundamental mode along +x in a matched straight guide and in the edited device. Each simulation records two integration windows, the transverse E and H phasors, native forward and backward mode amplitudes and modal fit diagnostics. The device also saves signed, time-stamped Ez snapshots and all three final staggered fields. The measured transmission includes the travel phase between the two reference planes. The reflected amplitude removes the measured backward leakage of the matched straight guide. The native amplitude planes lie half a cell beyond the electric sampling planes, toward +x. Only the left port is excited.
+
+The 125 nm gap qualified at all three wavelengths on both 24 and 48 cells/µm. At 48 cells/µm the largest absolute power differences from independent native Meep were 0.000022 in transmission and 0.00137 in reflection. The largest transmitted phase difference was 0.00052 rad. Moving the measured reflected amplitude to the same physical reference plane reduced the largest reflected phase difference to 0.00034 rad. For the 375 nm gap, the native fundamental-mode reconstruction residual exceeded 0.20 at every wavelength on both meshes and remained above 0.20 when the receiving planes moved outward. Studio displays the estimates and failed limit, and masks their phases. A separate rotated, notched insert changed the actual dielectric cells and fields. [Measured spectra, physical reference planes and controls](verification/beamz-planar.json).
+
+The standalone Python program and Jupyter notebook run the same solver used by the GUI. The completed-run bundle contains native reference data, source and software versions. Set BEAMZ_PYTHON to the selected native interpreter. The recorded planar controls used BeamZ 0.6.2, JAX 0.9.0 and a separate controller. The packaged default CPU lock describes another tested environment for the earlier benchmark. Use the software versions in the particular export when reproducing its data.
+
+At 24 cells/µm the installed NVIDIA run used 27,648 grid cells and 2,799 steps per excitation on the RTX 3080 Ti Laptop GPU. The straight-guide stage took 20.95 s on CUDA events and the device 7.68 s. These intervals include dispatch and idle gaps. Host-synchronized intervals were 21.85 s and 8.01 s. CPU and GPU transmission and reflection differed by at most 8.65 × 10⁻⁸ in complex amplitude. The maximum qualified phase difference was 2.90 × 10⁻⁷ rad. Two late electric-field snapshots at 197.42 fs and 219.35 fs failed the registered relative tolerance of 0.2%, measuring 1.26% and 27.45%. Their CPU field norms had decayed to 3.84 × 10⁻⁵ and 1.47 × 10⁻⁶ of the peak. The maximum absolute sample differences in these frames were 3.91 × 10⁻⁷ and 3.48 × 10⁻⁷ of the peak CPU field. These data limit cross-device comparisons of the late residual field. On the same GPU, both the unmodified exported Python and the notebook reproduced all 38 native arrays exactly. [GPU export replays](verification/beamz-planar-gpu-replay.json). [Registered acceptance criteria](verification/beamz-planar-device-protocol.json) · [Per-frame comparisons and actual timings](verification/beamz-planar-cuda.json).
+
+A separate run exercised a disk, annulus and rotated polygon with a rectangular hole in one editable scene. Native permittivity agreed with the independent geometric check at all 202 sampled cells outside the interface guard. The added shapes changed the full time-dependent Ez field by 13.1% in relative L2 norm. The Python program and notebook each reproduced all 38 arrays exactly for this scene and for the stock CPU gap. [Shape and field checks](verification/beamz-planar-shapes.json) · [Shape replays](verification/beamz-planar-shapes-replay.json) · [Gap replays](verification/beamz-planar-cpu-replay.json).
+
+## Earlier reference studies
 
 On Linux or WSL2 x86-64 with CPython 3.11, the managed CPU profile creates a
 separate environment and verifies its field and mode calculations before

@@ -103,3 +103,7 @@ Launch checks use free host memory, free disk and, for GPU jobs, driver-reported
 ## Periodic and slanted gratings
 
 A schema-v9 TE or TM study binds the actual project boxes to dielectric layers and signed diffraction orders. The slanted starter converts physical depth, fill and wall angle into editable periodic bars. [Parameters, field conventions and independent measurements](PERIODIC_DIFFRACTION.md)
+
+## Guided planar pulse propagation
+
+Project v2 can bind a schema-12 BeamZ pulse study to two terminal strips or both ends of one continuous strip. The rest of the planar layout may contain separate polygons with holes, rings, disks and boxes. Study settings preserve the actual source and sampling planes, cladding index, aperture, frequencies via vacuum wavelength, mesh and duration. The scalar Ez model assumes the design extends uniformly in z. The run stores the native time-dependent fields, straight and device projections, timing, source snapshot and qualification masks. [Workflow and independently measured limits](BEAMZ_REFERENCE.md).

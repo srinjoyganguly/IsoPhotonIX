@@ -76,6 +76,7 @@ def build_passport(job, output):
                 pass
     config = json.loads((output / "config.json").read_text())
     metadata = json.loads((output / "metadata.json").read_text())
+    isbeamz=config.get('study_type')=='beamz-planar'
     ismode=config.get('study_type')=='slab-modes'
     isperiodic=config.get('study_type') in ('periodic-te','periodic-tm')
     iscavity=config.get('study_type')=='dbr-cavity-1d'
@@ -86,9 +87,14 @@ def build_passport(job, output):
     is3d = islayout or ismodal or istaper or config.get("study_type") == "waveguide-3d"
     isports = config.get("study_type") == "waveguide-ports-2d"
     snapshot_ok = metadata.get("config") == config and job["config"] == config
-    if (ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
+    if (isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
         raise ValueError("Result configuration differs between saved files and the run snapshot.")
-    if ismode:
+    if isbeamz:
+        from .beamz_planar_results import read_arrays
+        planar=read_arrays(output,config,metadata)
+        field=planar['device_frames'];component='Ez';finite=True;shape_ok=True;nonzero=bool(np.any(field))
+        frame_count=len(field);coordinate_detail=f"{field.shape[2]} × {field.shape[1]} native Ez grid nodes"
+    elif ismode:
         from .slab_mode_results import read_modes
         modes=read_modes(output,config,metadata)
         mask=modes['computed'];component=metadata['field_component']
@@ -245,6 +251,16 @@ def build_passport(job, output):
     if is3d:
         passport["numerical"].update(dimensions="3D", components=["Ex", "Ey", "Ez"],
                                       array_order="component,z,y,x", field_sampling=metadata.get("field_sampling"))
+    if isbeamz:
+        n=int(planar['valid_bin'].sum());total=len(planar['valid_bin'])
+        passport['title']='Planar pulse propagation passport'
+        passport['numerical'].update(study_type='beamz-planar',dimensions='2D invariant z',native_frames=frame_count,
+            electric_sampling_planes_x_um=metadata['geometry_summary']['planes_x_um'],modal_reference_planes_x_um=metadata['amplitude_planes_x_um'])
+        passport['checks'][0]={'label':'Finite native E/H and signed projections','passed':True,'detail':coordinate_detail}
+        passport['checks'].append({'label':'Single-mode transfer qualification','passed':n==total,'detail':f'{n} of {total} samples met incident signal, residual, condition and late window tests.'})
+        passport['source_assumptions']=['Only the left fundamental Ez mode is launched. A matched straight reference supplies the incident amplitude.']
+        passport['limitations']=['Lossless isotropic two-dimensional structure, invariant along z. Higher-order and radiated waves contribute to the modal residual.',
+            'Backward coefficient uses the native Hy half-cell reference. Weak or unqualified transfer phases are masked.']
     if ismode:
         count=int(mask.sum());resolved=int(modes['qualified'].sum())
         passport['title']='Guided slab-mode run passport'

@@ -30,7 +30,12 @@ export type SlabModeStudy = {id:string; name:string; settings:{schema_version:11
   core_object_id:string; cladding_index:number; polarization:'TE'|'TM'; wavelength_um:number[]; mode_count:number; resolution:number}};
 export function isSlabModeStudy(s:ProjectStudy):s is SlabModeStudy {return s.settings.study_type==='slab-modes';}
 export async function slabModeStarter():Promise<GeometryDocument>{return (await request<Project>('/api/modes/slab/example')).geometry;}
-export type ProjectStudy = SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
+export type BeamzPlanarStudy={id:string;name:string;settings:{schema_version:12;study_type:'beamz-planar';solver:'beamz';device:'cpu'|'gpu';
+  input_core_object_id:string;output_core_object_id:string;cladding_index:number;source_x_um:number;input_plane_x_um:number;output_plane_x_um:number;
+  aperture_um:number;wavelength_um:number[];resolution:number;pml_um:number;duration_fs:number}};
+export function isBeamzPlanarStudy(s:ProjectStudy):s is BeamzPlanarStudy{return s.settings.study_type==='beamz-planar';}
+export async function beamzPlanarStarter():Promise<GeometryDocument>{return (await request<Project>('/api/beamz/planar/example')).geometry;}
+export type ProjectStudy = BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
 export function isDbrStudy(study:ProjectStudy):study is DbrStudy{return study.settings.study_type==='dbr-cavity-1d';}
 export async function dbrStarter(left=3,right=3):Promise<GeometryDocument>{return (await request<Project>('/api/cavities/dbr/example?left_pairs='+left+'&right_pairs='+right)).geometry;}
 export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te'||study.settings.study_type==='periodic-tm';}

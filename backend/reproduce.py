@@ -111,7 +111,7 @@ def study_bundle(config, output=None, *, project_snapshot=None, target=None, ref
             raise ValueError('Saved project differs from the project at submission.')
         files['project.json'] = payload
         files['project-origin.json'] = _json(origin)
-    notice={'mpb':'docs/licenses/MPB-GPL-2.0.txt','fdtdx':'docs/licenses/FDTDX-MIT.txt','meep':'docs/licenses/MEEP-GPL-2.0.txt'}.get(config['solver'])
+    notice={'beamz':'docs/licenses/BEAMZ-APACHE-2.0.txt','mpb':'docs/licenses/MPB-GPL-2.0.txt','fdtdx':'docs/licenses/FDTDX-MIT.txt','meep':'docs/licenses/MEEP-GPL-2.0.txt'}.get(config['solver'])
     if notice is not None:
         files[notice]=(ROOT/notice).read_bytes()
     versions = {}
@@ -155,9 +155,9 @@ def study_bundle(config, output=None, *, project_snapshot=None, target=None, ref
     files.update(numerical_source if numerical_source is not None else _source_snapshot())
     if config.get('study_type')=='layout-3d':
         files.update(_design_sources())
-    for name in ('environment-meep.yml', 'environment-meep-linux-64.lock', 'requirements-fdtdx.txt', 'requirements-fdtdx-cuda.txt'):
+    for name in ('environment-meep.yml', 'environment-meep-linux-64.lock', 'environment-beamz-cpu-linux-64.lock', 'requirements-fdtdx.txt', 'requirements-fdtdx-cuda.txt'):
         if (ROOT / name).is_file(): files[name] = (ROOT / name).read_bytes()
-    pip_names = {'scipy','fdtdx', 'jax', 'jaxlib', 'numpy', 'tidy3d', 'equinox', 'pydantic'}
+    pip_names = {'beamz','scipy','fdtdx', 'jax', 'jaxlib', 'numpy', 'tidy3d', 'equinox', 'pydantic'}
     observed = ['# Install in the selected solver environment after its base requirements.',
                 '# Only package versions actually recorded by the GUI worker appear here.']
     for name, version in sorted(versions.items()):
@@ -187,7 +187,7 @@ def study_bundle(config, output=None, *, project_snapshot=None, target=None, ref
         _cell('code', config_code, 'configuration'),
         *([_cell('code','from workbench_runtime import connection_status\nconnection_status(CONFIG["geometry"])\n',
                  'inspect-connections')] if config.get('geometry',{}).get('connections') else []),
-        _cell('code', '# Use None when the current kernel contains the solver or a local managed worker (or MEEP_PYTHON/FDTDX_PYTHON) is configured.\n'
+        _cell('code', '# Use None when the current kernel contains the solver or a local managed worker (or the solver-specific interpreter override) is configured.\n'
               '# Otherwise set this to your local solver environment Python executable. No machine-specific path is embedded.\n'
               'SOLVER_PYTHON = None\nOUTPUT = run(CONFIG, solver_python=SOLVER_PYTHON)\n', 'run-real-solver'),
         _cell('code', 'METADATA = summarize(OUTPUT)\nMETADATA\n', 'actual-provenance'),
@@ -226,7 +226,7 @@ Use Python 3.11 for the controller and install its two lightweight dependencies:
 python -m pip install -r requirements-controller.txt
 ```
 
-Install the selected numerical engine separately. For Meep use the provided
+Install the selected numerical engine separately. For BeamZ install BeamZ and JAX in an isolated interpreter. The CPU wheel lock and observed solver versions accompany the export. On NVIDIA use the matching CUDA-enabled JAX build and host driver. Select this interpreter with BEAMZ_PYTHON. For Meep use the provided
 official conda-forge `environment-meep.yml` (the PyPI package named `meep` is
 unrelated). For FDTDX use `requirements-fdtdx.txt` for CPU or
 `requirements-fdtdx-cuda.txt` for NVIDIA, with a compatible host driver. The
@@ -247,7 +247,7 @@ python study.py --solver-python /path/to/selected/solver/python
 
 That path is a placeholder: use your installed solver interpreter. If the
 current Python already contains it, omit `--solver-python`. Alternatively set
-`MEEP_PYTHON` or `FDTDX_PYTHON`. Without an override, the export also checks the local IsoPhotonIX solver registry. These variables choose an interpreter, not a
+`MEEP_PYTHON`, `FDTDX_PYTHON`, `MPB_PYTHON`, `BEAMZ_PYTHON`. Without an override, the export also checks the local IsoPhotonIX solver registry. These variables choose an interpreter, not a
 different solver or device. Edit the visible `CONFIG` dictionary in `study.py`
 to create a new experiment. Each run writes a new output directory. Optional
 `--output NEW_DIRECTORY` never overwrites an earlier run. `--timeout` controls

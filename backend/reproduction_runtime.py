@@ -197,7 +197,7 @@ def run(config, *, output=None, solver_python=None, timeout_seconds=1800, compar
     env.update(PYTHONUNBUFFERED='1', OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2',
                XLA_PYTHON_CLIENT_PREALLOCATE='false', MPLCONFIGDIR=str(output / '.matplotlib'),
                MPLBACKEND='Agg', PYTHONPATH=str(source))
-    if solver in ('fdtdx','fourier-modal'):
+    if solver in ('fdtdx','fourier-modal','beamz'):
         env['JAX_PLATFORMS'] = 'cuda' if device == 'gpu' else 'cpu'
     command = [str(executable), '-m', 'backend.worker', str(output / 'config.json'), str(output)]
     print(f'Running {solver} on explicitly selected {device}; results: {output}', flush=True)
@@ -241,6 +241,18 @@ def plot_results(output):
     import matplotlib.pyplot as plt
     output = Path(output)
     with np.load(output / 'arrays.npz', allow_pickle=False) as arrays:
+        if 'device_frames' in arrays and 'transmission' in arrays:
+            fig,axes=plt.subplots(1,2,figsize=(10,4))
+            mask=arrays['valid_bin'];waves=arrays['wavelength_um']
+            for k,label in [('transmission','Transmitted'),('reflection','Reflected')]:
+                axes[0].plot(waves[mask],np.abs(arrays[k][mask])**2,'o-',label=label)
+                axes[0].plot(waves[~mask],np.abs(arrays[k][~mask])**2,'x',label=label+' unqualified')
+            axes[0].set(xlabel='Vacuum wavelength (µm)',ylabel='Relative fundamental power');axes[0].legend()
+            frames=arrays['device_frames'];i=int(np.argmax(np.max(abs(frames),axis=(1,2))))
+            x,y=arrays['device_x_um'],arrays['device_y_um']
+            axes[1].pcolormesh(x,y,frames[i],shading='nearest',cmap='RdBu_r')
+            axes[1].set(aspect='equal',xlabel='x (µm)',ylabel='y (µm)',title=f"Native Ez at {arrays['device_frame_times_fs'][i]:.2f} fs")
+            fig.tight_layout();return fig
         if 'profile_gram' in arrays and 'neff' in arrays:
             fig,axes=plt.subplots(1,2,figsize=(10,4));waves=arrays['wavelength_um']
             for o in arrays['order']:
