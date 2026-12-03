@@ -1,7 +1,12 @@
 {
   "schema": 1,
   "source_tree_sha256": "9fb6cbe57838170d0297cea88b720e0cee9e55562becc9b1edb65662e8721b06",
-  "cases": {},
+  "cases": {
+    "tidy3d-40": {
+      "result_sha256": "f1c7e9081920bfa88f58b2bd35115084d8c76e137be16b6a3676f20fe9c76c27",
+      "field_sha256": "8dd773abcc9624e295069c14140f376204d963ba295da819a1da3a10b321c446"
+    }
+  },
   "verified_initial_downloads": {
     "views": [
       {
