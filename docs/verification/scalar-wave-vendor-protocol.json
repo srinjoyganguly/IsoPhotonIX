@@ -1,0 +1,51 @@
+{
+  "schema": "isophotonix-scalar-optics-external-example",
+  "version": 1,
+  "registration": "Supplementary external example after the original 632.8 nm Gaussian/Airy/sinc CPU campaign. Registered before new 355 nm simulations.",
+  "references": {
+    "ansys": "https://optics.ansys.com/hc/en-us/articles/11076041042067-How-to-model-laser-beam-propagation-in-OpticStudio-Part-1-Gaussian-beam-theory-and-ray-based-approach",
+    "lumerical": "https://optics.ansys.com/hc/en-us/articles/360034382854-Plane-wave-and-beam-source-Simulation-object",
+    "tidy3d": "https://docs.flexcompute.com/projects/tidy3d/en/v2.12.0/_modules/tidy3d/components/beam.html"
+  },
+  "published_input": {
+    "vacuum_wavelength_um": 0.355,
+    "beam_waist_radius_um": 12.5,
+    "medium_index": 1
+  },
+  "published_rounded_observables": {
+    "rayleigh_range_um": 1383,
+    "divergence_mrad": 9
+  },
+  "solver": {
+    "window_xy_um": [
+      96,
+      96
+    ],
+    "axis_density_each": [
+      128,
+      256
+    ],
+    "padding": 2,
+    "distances_um": [
+      0,
+      250,
+      500,
+      750,
+      1000
+    ],
+    "source": "unit peak flat-phase Gaussian at waist"
+  },
+  "observables": {
+    "rayleigh_range": "Obtain slope of w²(z)/w²(0)-1 against z², zero intercept, independent x/y 2-sigma intensity radius; measured effective Rayleigh length=1/sqrt(slope).",
+    "divergence": "Far-field slope w0/zR in mrad. Separately label extrapolation from sampled distances.",
+    "tidy3d": "Full published analytical scalar amplitude formula, forward exp(+ikz), waist_distance=0, at every common sampled point. Per-plane absolute complex field discrepancy normalized to that plane's peak; relative phase over vendor amplitude above 10% of peak only."
+  },
+  "gates": {
+    "maximum_relative_rayleigh_range_and_divergence": 0.01,
+    "maximum_complex_error_relative_to_peak": 0.002,
+    "maximum_wrapped_phase_difference_on_eligible_points_rad": 0.005,
+    "maximum_absolute_mesh_change_in_relative_to_peak_final_field": 0.001,
+    "all_planes_and_moments_qualified": true
+  },
+  "scope": "Ansys reports the input beam parameters and derived Rayleigh range in an OpticStudio tutorial. Lumerical documents its scalar Gaussian waist definition. Tidy3D provides the matching open analytical beam-source profile. These accessible quantities are the references; no commercial FDTD or singlet-lens result is implied."
+}
