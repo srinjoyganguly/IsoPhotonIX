@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "geometry": "tidy3d",
+  "resolution": 17,
+  "material_model": "direct-yee",
+  "domain": "mirror-y",
+  "baseline_resolution": 16,
+  "grating_spectrum": "standard",
+  "allocator": "platform",
+  "device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+  "policy": "Higher of compiled-buffer and cell-count scaling from same-role measured baseline peak, plus 20% and 1024 MiB. Both reference and device must fit.",
+  "required_free_with_reserve_mib": 12288.22870912505,
+  "roles": {
+    "reference": {
+      "base": {
+        "geometry": "tidy3d",
+        "resolution": 16,
+        "shape": [
+          1051,
+          113,
+          99
+        ],
+        "cells": 11757537,
+        "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+        "cpu_field_allocation_verified": true,
+        "executed_fdtd_steps": 0,
+        "compiled_cuda_bytes": {
+          "argument_size_in_bytes": 1842755600,
+          "output_size_in_bytes": 1842755692,
+          "alias_size_in_bytes": 1842755596,
+          "temp_size_in_bytes": 940609384,
+          "generated_code_size_in_bytes": 1042796
+        },
+        "compiled_live_bytes": 2783365080,
+        "compilation_seconds": 6.605456900999343,
+        "grating_domain": "mirror-y",
+        "grating_spectrum": "standard",
+        "grating_material_model": "direct-yee",
+        "stage": "reference"
+      },
+      "actual": {
+        "geometry": "tidy3d",
+        "resolution": 16,
+        "shape": [
+          1051,
+          113,
+          99
+        ],
+        "cells": 11757537,
+        "prior_completed_baseline": {
+          "arrays_sha256": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+          "receipt": "finite-fiber-tidy-direct.json",
+          "admission": {
+            "available_mib": 13360,
+            "required_free_with_reserve_mib": 8887.37783857729,
+            "profile_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "allocator": "platform"
+          }
+        },
+        "executed_fdtd_steps": 1,
+        "performance": {
+          "schema": 1,
+          "acquisition_id": "a2670645a2f94d5bb36a1c8b4a9a642d",
+          "platform": "gpu",
+          "device": "cuda:0",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            1051,
+            113,
+            99
+          ],
+          "cells": 11757537,
+          "spacing_um": 0.0625,
+          "pml_cells": 11,
+          "steps": 1,
+          "dt_seconds": 1.1916092934568783e-16,
+          "simulated_time_fs": 0.11916092934568782,
+          "compile_seconds": 6.303800413001227,
+          "synchronized_step_seconds": 0.38053739099996164,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": 0.37212799072265623,
+          "cuda_event_note": null,
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 109.77537103299983,
+          "million_cell_steps_per_second": 30.89719243910301,
+          "setup_before_compile_seconds": 145.5655196129992,
+          "represented_full_shape": [
+            1051,
+            226,
+            99
+          ],
+          "boundary_faces": {
+            "min_y": "PEC mirror, one clamped Yee plane",
+            "remaining_five_faces": "PML, 11 cells per face"
+          }
+        },
+        "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+        "global_free_mib": 5383,
+        "global_used_mib": 10791,
+        "global_total_mib": 16384,
+        "allocator_bytes": {
+          "num_allocs": 3982,
+          "bytes_in_use": 1962210048,
+          "peak_bytes_in_use": 4007041792,
+          "largest_alloc_size": 940609536,
+          "bytes_limit": 17179344896,
+          "bytes_reserved": 0,
+          "peak_bytes_reserved": 0,
+          "largest_free_block_bytes": 0,
+          "pool_bytes": 8164212736,
+          "peak_pool_bytes": 8164212736
+        },
+        "actual_compiled_live_bytes": 2783365080,
+        "grating_domain": "mirror-y",
+        "grating_spectrum": "standard",
+        "grating_material_model": "direct-yee",
+        "stage": "reference"
+      },
+      "observation": {
+        "idle_used_mib": 2809,
+        "free_before_mib": 13365,
+        "total_mib": 16384,
+        "sampled_peak_used_mib": 10807,
+        "samples": 384,
+        "lock_wait_seconds": 6.489000043075066e-05
+      },
+      "candidate": {
+        "geometry": "tidy3d",
+        "resolution": 17,
+        "shape": [
+          1115,
+          119,
+          104
+        ],
+        "cells": 13799240,
+        "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+        "cpu_field_allocation_verified": true,
+        "executed_fdtd_steps": 0,
+        "compiled_cuda_bytes": {
+          "argument_size_in_bytes": 2162310316,
+          "output_size_in_bytes": 2162310408,
+          "alias_size_in_bytes": 2162310312,
+          "temp_size_in_bytes": 1103947368,
+          "generated_code_size_in_bytes": 1159290
+        },
+        "compiled_live_bytes": 3266257780,
+        "compilation_seconds": 6.240609829999812,
+        "grating_domain": "mirror-y",
+        "grating_spectrum": "standard",
+        "grating_material_model": "direct-yee",
+        "stage": "reference"
+      },
+      "estimate": {
+        "geometry": "tidy3d",
+        "resolution": 17,
+        "cells": 13799240,
+        "actual_reference_cells": 11757537,
+        "baseline_native_peak_mib": 7998,
+        "baseline_observed_global_peak_mib": 10807,
+        "idle_used_floor_mib": 2809,
+        "reference_abstract_compiled_live_mib": 2654.4237899780273,
+        "reference_actual_compiled_live_mib": 2654.4237899780273,
+        "reference_abstract_actual_fraction_difference": 0.0,
+        "refined_abstract_compiled_live_mib": 3114.9461555480957,
+        "cell_count_ratio": 1.1736505698429867,
+        "compiled_live_ratio": 1.1734924043812462,
+        "estimated_runtime_mib": 9386.857257604208,
+        "required_free_with_reserve_mib": 12288.22870912505,
+        "available_before_launch_mib": 13365,
+        "fits_envelope": true,
+        "scope": "Hardware-specific memory admission estimate, combining measured baseline allocator/global measurements and CUDA XLA live-buffer analysis. Runtime success remains subject to available memory at launch."
+      }
+    },
+    "device": {
+      "base": {
+        "geometry": "tidy3d",
+        "resolution": 16,
+        "shape": [
+          1051,
+          113,
+          99
+        ],
+        "cells": 11757537,
+        "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+        "cpu_field_allocation_verified": true,
+        "executed_fdtd_steps": 0,
+        "compiled_cuda_bytes": {
+          "argument_size_in_bytes": 1846660784,
+          "output_size_in_bytes": 1846660892,
+          "alias_size_in_bytes": 1846660780,
+          "temp_size_in_bytes": 940609656,
+          "generated_code_size_in_bytes": 1042796
+        },
+        "compiled_live_bytes": 2787270552,
+        "compilation_seconds": 5.371251401000336,
+        "grating_domain": "mirror-y",
+        "grating_spectrum": "standard",
+        "grating_material_model": "direct-yee",
+        "stage": "device"
+      },
+      "actual": {
+        "geometry": "tidy3d",
+        "resolution": 16,
+        "shape": [
+          1051,
+          113,
+          99
+        ],
+        "cells": 11757537,
+        "prior_completed_baseline": {
+          "arrays_sha256": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+          "receipt": "finite-fiber-tidy-direct.json",
+          "admission": {
+            "available_mib": 13435,
+            "required_free_with_reserve_mib": 8887.37783857729,
+            "profile_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "allocator": "platform"
+          }
+        },
+        "executed_fdtd_steps": 1,
+        "performance": {
+          "schema": 1,
+          "acquisition_id": "808694974d544fe7a672c9b6e39ff3a8",
+          "platform": "gpu",
+          "device": "cuda:0",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            1051,
+            113,
+            99
+          ],
+          "cells": 11757537,
+          "spacing_um": 0.0625,
+          "pml_cells": 11,
+          "steps": 1,
+          "dt_seconds": 1.1916092934568783e-16,
+          "simulated_time_fs": 0.11916092934568782,
+          "compile_seconds": 4.159130342000935,
+          "synchronized_step_seconds": 0.42266680000102497,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": 0.41265664672851565,
+          "cuda_event_note": null,
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 99.28268495300108,
+          "million_cell_steps_per_second": 27.81750778620769,
+          "setup_before_compile_seconds": 128.51587341099912,
+          "represented_full_shape": [
+            1051,
+            226,
+            99
+          ],
+          "boundary_faces": {
+            "min_y": "PEC mirror, one clamped Yee plane",
+            "remaining_five_faces": "PML, 11 cells per face"
+          }
+        },
+        "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+        "global_free_mib": 5457,
+        "global_used_mib": 10717,
+        "global_total_mib": 16384,
+        "allocator_bytes": {
+          "num_allocs": 4279,
+          "bytes_in_use": 1966534912,
+          "peak_bytes_in_use": 4015070464,
+          "largest_alloc_size": 940609792,
+          "bytes_limit": 17179344896,
+          "bytes_reserved": 0,
+          "peak_bytes_reserved": 0,
+          "largest_free_block_bytes": 0,
+          "pool_bytes": 8164212736,
+          "peak_pool_bytes": 8164212736
+        },
+        "actual_compiled_live_bytes": 2787270552,
+        "grating_domain": "mirror-y",
+        "grating_spectrum": "standard",
+        "grating_material_model": "direct-yee",
+        "stage": "device"
+      },
+      "observation": {
+        "idle_used_mib": 2734,
+        "free_before_mib": 13440,
+        "total_mib": 16384,
+        "sampled_peak_used_mib": 10721,
+        "samples": 397,
+        "lock_wait_seconds": 2.028699964284897e-05
+      },
+      "candidate": {
+        "geometry": "tidy3d",
+        "resolution": 17,
+        "shape": [
+          1115,
+          119,
+          104
+        ],
+        "cells": 13799240,
+        "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+        "cpu_field_allocation_verified": true,
+        "executed_fdtd_steps": 0,
+        "compiled_cuda_bytes": {
+          "argument_size_in_bytes": 2166729004,
+          "output_size_in_bytes": 2166729112,
+          "alias_size_in_bytes": 2166729000,
+          "temp_size_in_bytes": 1103947640,
+          "generated_code_size_in_bytes": 1159290
+        },
+        "compiled_live_bytes": 3270676756,
+        "compilation_seconds": 7.935047308999856,
+        "grating_domain": "mirror-y",
+        "grating_spectrum": "standard",
+        "grating_material_model": "direct-yee",
+        "stage": "device"
+      },
+      "estimate": {
+        "geometry": "tidy3d",
+        "resolution": 17,
+        "cells": 13799240,
+        "actual_reference_cells": 11757537,
+        "baseline_native_peak_mib": 7987,
+        "baseline_observed_global_peak_mib": 10721,
+        "idle_used_floor_mib": 2734,
+        "reference_abstract_compiled_live_mib": 2658.148338317871,
+        "reference_actual_compiled_live_mib": 2658.148338317871,
+        "reference_abstract_actual_fraction_difference": 0.0,
+        "refined_abstract_compiled_live_mib": 3119.1604194641113,
+        "cell_count_ratio": 1.1736505698429867,
+        "compiled_live_ratio": 1.173433541875988,
+        "estimated_runtime_mib": 9373.947101335934,
+        "required_free_with_reserve_mib": 12272.736521603121,
+        "available_before_launch_mib": 13440,
+        "fits_envelope": true,
+        "scope": "Hardware-specific memory admission estimate, combining measured baseline allocator/global measurements and CUDA XLA live-buffer analysis. Runtime success remains subject to available memory at launch."
+      }
+    }
+  }
+}

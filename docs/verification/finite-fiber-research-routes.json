@@ -35,6 +35,15 @@
       "proof": "finite-fiber-depth-control.json",
       "arrays_sha256": "9189bf3b910c174ad5ff9797968476ebced88b3fe87653434d376e37c3f8224d",
       "memory_profile": null
+    },
+    {
+      "geometry": "tidy3d",
+      "material": "direct-yee",
+      "domain": "mirror-y",
+      "resolution": 17,
+      "proof": "finite-fiber-tidy-finer.json",
+      "arrays_sha256": "99a49cca9e62a45ef85b63ecd57dbaa4229e702f70c5b2f8464b313f2fb5c6b3",
+      "memory_profile": "grating-memory-tidy3d-direct-mirror-r17.json"
     }
   ]
 }
