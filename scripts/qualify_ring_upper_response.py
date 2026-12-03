@@ -10,6 +10,7 @@ from scripts.loaded_ring_direction import FRACTIONS,ORDER as BASE_ROLES,SIDES,WA
 from scripts.loaded_ring_direction_analysis import modes,regions,stage_data
 from scripts.loaded_ring_x_registration import ROOT,digest,key,read
 from scripts.ring_upper_response import ORDER,PROTOCOL,configuration
+from scripts.upper_ring_guide_transfer import qualify as qualify_upper_guides
 from scripts.upper_ring_network import complex_list,holdout,identify,measure_tangent
 
 CROPS=(0,4)
@@ -103,13 +104,14 @@ def external(live,max_reference):
     for role,(m,a) in live.items():
         channels=modes(a,WAVELENGTHS);port=m['config']['ports'][0]
         inward=int(port['inward_sign']<0);inc=channels[:,:,0,inward]
-        outgoing={}
+        outgoing={};incoming={}
         for j,plane in enumerate(m['config']['ports']):
             right=plane['start'][0]>m['config']['geometry']['shape'][0]//2
             upper=plane['start'][1]>m['config']['geometry']['shape'][1]//2
             label=('upper' if upper else 'lower')+('_right' if right else '_left')
             outgoing[label]=channels[:,:,j,0 if right else 1]/inc
-        sampled[role]=(inc,abs(inc)/max_reference[:,None],outgoing)
+            incoming[label]=channels[:,:,j,1 if right else 0]/inc
+        sampled[role]=(inc,abs(inc)/max_reference[:,None],outgoing,incoming)
     return sampled
 
 
@@ -189,7 +191,8 @@ def compare(families):
         if not np.isclose(abs(loaded)**2,abs(base)**2+abs(change)**2+interference,rtol=1e-13,atol=1e-14):raise ValueError('Coherent complex power identity failed.')
         locations[side]=dict(bare=base,added_bus_effect=change,loaded=loaded,bare_return_power=abs(base)**2,
             squared_change=abs(change)**2,interference=interference,total_return_power=abs(loaded)**2,
-            bare_resolved=visible_bare,bus_effect_resolved=visible_bus,classification=category)
+            bare_resolved=visible_bare,bus_effect_resolved=visible_bus,classification=category,
+            relative_change_phase_vs_bare_rad=float(np.angle(change*base.conjugate())) if visible_bare and visible_bus else None)
     return dict(qualified=eligible,delta_U=delta,empirical_complex_amplitude_floor=floor,three_times_floor=3*floor,by_side=locations)
 
 
@@ -207,13 +210,15 @@ def run(data,prior,baseline,certificate,output):
                                  [('power_form','flux_coefficients'),('positive_joint','positive_coefficients')]}
                 points[crop,w]=point
         families={name:qualify_family(name,points,externals,k) for name in STUDIES}
-        exterior={role:{p:vec[-1,k] for p,vec in ext.items()} for role,(_,_,ext) in externals.items()}
-        results.append(dict(wavelength_nm=1000*wave,families=families,comparison=compare(families),external_outgoing_over_incident=exterior))
-        full[f'{wave:.12f}']=points
+        exterior={role:{p:vec[-1,k] for p,vec in ext.items()} for role,(_,_,ext,_) in externals.items()}
+        guide,guide_full=qualify_upper_guides(points,externals,k,families['dual']['qualified'])
+        results.append(dict(wavelength_nm=1000*wave,families=families,comparison=compare(families),upper_guided_transfer=guide,external_outgoing_over_incident=exterior))
+        full[f'{wave:.12f}']={'tangent':points,'external_guides':guide_full}
     detailed=data/'upper-network-per-fit.json'
     detailed.write_text(json.dumps(serial(full),separators=(',',':'),allow_nan=False)+'\n')
     evidence=dict(schema='isophotonix-embedded-upper-two-port-v1',source_commit=SOURCE_COMMIT,native_source_sha256=SOURCE_SHA,
-        analysis_sources={p:digest(ROOT/p) for p in ('scripts/qualify_ring_upper_response.py','scripts/upper_ring_network.py','scripts/loaded_ring_direction_analysis.py')},
+        analysis_sources={p:digest(ROOT/p) for p in ('scripts/qualify_ring_upper_response.py','scripts/upper_ring_network.py','scripts/upper_ring_guide_transfer.py','scripts/loaded_ring_direction_analysis.py')},
+        supplement_sha256=digest(ROOT/'docs/verification/ring-upper-guide-transfer-protocol.json'),
         protocol_sha256=digest(PROTOCOL),geometry_sha256=digest(certificate),native_straight_reference_sha256=ref_sha,
         previous_native_ids=ids,new_native_ids=new,new_native_timings=times,
         new_cuda_seconds=sum(t['cuda_event_elapsed_seconds'] for t in times.values()),new_worker_wall_seconds=sum(t['worker_wall_s'] for t in times.values()),

@@ -72,3 +72,33 @@ class MeasuredFieldNetwork(unittest.TestCase):
             self.assertEqual(estimate['qualified'],not bad)
             for side,v in estimate['by_side'].items():
                 self.assertEqual(v['classification'],'unresolved' if bad else 'upper bus intervention dominates')
+
+
+class GuidedTransferChecks(unittest.TestCase):
+    def test_signed_upper_work_and_heldout_guided_outputs(self):
+        from scripts.upper_ring_guide_transfer import qualify
+        from scripts.qualify_ring_upper_response import SIDES,STUDIES
+        a=np.array([[1,.12j],[.08+.03j,.95]])
+        trial=np.array([.7+.2j,.4-.1j])
+        u=np.array([[.12+.02j,.57+.1j],[.62-.08j,-.12j]])
+        cross=np.array([.03-.01j,.04j])
+        co=np.array([[.32,.03+.01j],[.04j,-.16+.28j]])
+        ci=np.array([[.001,-.002j],[.002+.001j,-.003]])
+        trained=identify(a,u@a,cross);trained['training_inputs']=a
+        trained['holdout']=holdout(u,trial,u@trial,a);trained['holdout']['input']=trial
+        measurements={};ext={}
+        for j,(name,v) in enumerate(zip(STUDIES['dual'],[a[:,0],a[:,1],trial])):
+            b=u@v;measurements[name]={}
+            for i,side in enumerate(SIDES):
+                net=abs(v[i])**2-abs(b[i])**2+2*(v[i].conj()*cross[i]*b[i]).real
+                measurements[name][side]=dict(direct_central_net=net,primary_central_reconstructed=net,positive_central_reconstructed=net)
+            ext[name]=[None,None]
+            for t in (co,ci):ext[name].append({n:np.tile((t@v)[i],(3,1)) for i,n in enumerate(('upper_left','upper_right'))})
+        points={(c,w):{'g_cross':cross,'samples':measurements,'dual':{'power_form':trained,'positive_joint':trained}}
+                for c in (0,4) for w in range(3)}
+        answer,_=qualify(points,ext,0,True)
+        self.assertTrue(answer['qualified']);np.testing.assert_allclose(answer['Cout'],co,atol=1e-14)
+        self.assertLess(answer['max_signed_power_algebraic_error'],1e-14)
+        ext['dual-notch-left'][2]['upper_left']+=.14
+        bad,_=qualify(points,ext,0,True)
+        self.assertFalse(bad['qualified']);self.assertFalse(bad['gates']['resolved_next_drive'])

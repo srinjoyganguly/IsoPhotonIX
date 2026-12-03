@@ -31,7 +31,10 @@ def measure_tangent(field,plus,minus):
     if not direct['usable']:return dict(usable=False,healthy=False)
     c=np.asarray(direct['coefficients_real_imag']);coefficients=c[:,0]+1j*c[:,1]
     other,condition,error=positive_joint(field,basis)
+    positive_net=norm_flux(np.einsum('i,icxz->cxz',other,basis[:,1])) if other is not None else np.nan
     return dict(usable=other is not None,healthy=healthy(direct) and condition<=5 and error<=.17,
+        direct_central_net=direct['poynting_net'],primary_central_reconstructed=direct['poynting_reconstructed'],
+        positive_central_reconstructed=positive_net,
         flux_coefficients=coefficients,positive_coefficients=other,cross=power_form(basis[1,1],basis[0,1]),
         primary_heldout=direct['heldout_field_error'],primary_flux_error=direct['relative_signed_flux_error'],
         primary_gram_condition=direct['gram_condition'],primary_gram_overlap=direct['gram_cross_overlap'],
