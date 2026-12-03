@@ -1,0 +1,533 @@
+{
+  "protocol_sha256": "6c823582f59246c6a56f5afad44b05d2fba127bcc27c67b96d4dd620bc424d81",
+  "analysis_sha256": "763181eebed868b38854650cc85122e9b38e88deaafe6706f82afd71d989e84e",
+  "native_acquisition_id": "fe4d7ab4adca4b3b863de912d97f5a3d",
+  "field_sha256": "2da9c1df2122b4b8b11c4f7258bb86af2598f2c1e09df0674c9c41884404041e",
+  "straight_control_sha256": "f905fd28c20d2bac0aa1e383c69d8814fa8203e88fca46c3b90751837456878f",
+  "registered_optical_receipt_sha256": "f7c88e6e2018441098f6126c0ce209ac925ce2f5779f8472a3049f7a3b1ccee7",
+  "mesh_cells_per_um": 20,
+  "time_unit": "um/c",
+  "carrier_cycles_per_um": 0.6451612903225806,
+  "filter_full_support_um_over_c": 241.0910801087316,
+  "training_end": 1800,
+  "holdout_interval": [
+    2150,
+    2800
+  ],
+  "straight_noise_time": [
+    125.00383883305344,
+    149.86742817570467
+  ],
+  "late_to_straight_raw_field_rms": [
+    4557231.924878795,
+    491838.3982026118,
+    3454546.452771579,
+    13804024.898270475
+  ],
+  "spectral_peak_nm": 1548.05,
+  "spectral_fwhm_nm": 1.6243956289865302,
+  "spectral_q": 953.0186081607536,
+  "models": [
+    {
+      "start_um_over_c": 350,
+      "depth": 48,
+      "rank": 4,
+      "retained_to_first_singular_value": 0.2844153790120925,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1548.1706743891687,
+          "q": 1074.0309391214032,
+          "frequency_per_um": 0.6459236158794639,
+          "amplitude_decay_per_um": 0.0018893579435309963,
+          "normalized_amplitudes": [
+            1.6130086871217142,
+            1.4815430763641328,
+            1.3597439459962477,
+            1.5586451071252239
+          ]
+        }
+      ],
+      "late_relative_norm": 0.5593381283456152,
+      "late_channel_relative_norm": [
+        0.5009317975765222,
+        0.5747942269626807,
+        0.5923360182924257,
+        0.610337978033707
+      ],
+      "forecast_pass": false
+    },
+    {
+      "start_um_over_c": 350,
+      "depth": 48,
+      "rank": 6,
+      "retained_to_first_singular_value": 0.1931425399303806,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1548.179295209517,
+          "q": 1070.073753504471,
+          "frequency_per_um": 0.6459200191439511,
+          "amplitude_decay_per_um": 0.0018963343230348068,
+          "normalized_amplitudes": [
+            1.6072365403018476,
+            1.4943977029603974,
+            1.3776826449791737,
+            1.55857913977178
+          ]
+        }
+      ],
+      "late_relative_norm": 0.2858869442518805,
+      "late_channel_relative_norm": [
+        0.2592936023307382,
+        0.14815001135867864,
+        0.1594957347328658,
+        0.5522789517169059
+      ],
+      "forecast_pass": false
+    },
+    {
+      "start_um_over_c": 350,
+      "depth": 48,
+      "rank": 8,
+      "retained_to_first_singular_value": 0.05253042311109224,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1547.8199059624617,
+          "q": 1148.4309180381995,
+          "frequency_per_um": 0.6460699957067566,
+          "amplitude_decay_per_um": 0.0017673581582811617,
+          "normalized_amplitudes": [
+            0.25798046766894867,
+            0.030055483477540234,
+            0.028407168661423225,
+            0.6731023423339134
+          ]
+        },
+        {
+          "wavelength_nm": 1548.239242305562,
+          "q": 1051.28602882649,
+          "frequency_per_um": 0.6458950094242858,
+          "amplitude_decay_per_um": 0.0019301493227896274,
+          "normalized_amplitudes": [
+            1.4946417240064398,
+            1.532343265654423,
+            1.4173456051168414,
+            0.9216872113993806
+          ]
+        }
+      ],
+      "late_relative_norm": 0.2002156212535035,
+      "late_channel_relative_norm": [
+        0.20437358051126506,
+        0.07556144047222743,
+        0.07784817484005048,
+        0.38363984764866704
+      ],
+      "forecast_pass": false
+    },
+    {
+      "start_um_over_c": 350,
+      "depth": 72,
+      "rank": 4,
+      "retained_to_first_singular_value": 0.2777974947197159,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1548.1768372240144,
+          "q": 1069.8965665446215,
+          "frequency_per_um": 0.6459210446482764,
+          "amplitude_decay_per_um": 0.001896651388666213,
+          "normalized_amplitudes": [
+            1.6092961429125143,
+            1.4852784723147496,
+            1.3617914069954131,
+            1.565162052339335
+          ]
+        }
+      ],
+      "late_relative_norm": 1.0187764375415553,
+      "late_channel_relative_norm": [
+        1.286031864376091,
+        0.6356741320962606,
+        0.6642095343641525,
+        1.2574731040459166
+      ],
+      "forecast_pass": false
+    },
+    {
+      "start_um_over_c": 350,
+      "depth": 72,
+      "rank": 6,
+      "retained_to_first_singular_value": 0.18448245185393497,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1548.1801568216474,
+          "q": 1067.693370801743,
+          "frequency_per_um": 0.6459196596686528,
+          "amplitude_decay_per_um": 0.0019005610722304081,
+          "normalized_amplitudes": [
+            1.6088651586649736,
+            1.496090428461637,
+            1.3791608428889781,
+            1.560152849432177
+          ]
+        }
+      ],
+      "late_relative_norm": 0.2762040564111585,
+      "late_channel_relative_norm": [
+        0.23739517102611665,
+        0.14980495586211062,
+        0.15746068723272078,
+        0.543004517784322
+      ],
+      "forecast_pass": false
+    },
+    {
+      "start_um_over_c": 350,
+      "depth": 72,
+      "rank": 8,
+      "retained_to_first_singular_value": 0.05115856769893625,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1547.796734045673,
+          "q": 1119.8377138706076,
+          "frequency_per_um": 0.6460796679588365,
+          "amplitude_decay_per_um": 0.0018125118607389028,
+          "normalized_amplitudes": [
+            0.24590957046671216,
+            0.04304590643090231,
+            0.04006148543898048,
+            0.6489650354037815
+          ]
+        },
+        {
+          "wavelength_nm": 1548.2347942259446,
+          "q": 1050.5380842517698,
+          "frequency_per_um": 0.6458968650810873,
+          "amplitude_decay_per_um": 0.001931529067564124,
+          "normalized_amplitudes": [
+            1.5289211472273252,
+            1.5474111531622055,
+            1.4311852115775643,
+            0.9402479906348945
+          ]
+        }
+      ],
+      "late_relative_norm": 0.1981240369424986,
+      "late_channel_relative_norm": [
+        0.198671490264215,
+        0.0748366814902775,
+        0.07624722541633572,
+        0.3842784876460417
+      ],
+      "forecast_pass": true
+    },
+    {
+      "start_um_over_c": 500,
+      "depth": 48,
+      "rank": 4,
+      "retained_to_first_singular_value": 0.2915860246610494,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1548.1801743760514,
+          "q": 1054.0310192241793,
+          "frequency_per_um": 0.6459196523447412,
+          "amplitude_decay_per_um": 0.0019251961257355779,
+          "normalized_amplitudes": [
+            1.5886916796981214,
+            1.3015847639578102,
+            1.38830580818668,
+            1.6344708988566965
+          ]
+        }
+      ],
+      "late_relative_norm": 0.9683701514204858,
+      "late_channel_relative_norm": [
+        1.2393002258861054,
+        0.5480404610940431,
+        0.5601492997879876,
+        1.1555638625475557
+      ],
+      "forecast_pass": false
+    },
+    {
+      "start_um_over_c": 500,
+      "depth": 48,
+      "rank": 6,
+      "retained_to_first_singular_value": 0.15469551340094936,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1548.1696504681115,
+          "q": 1050.9367975831553,
+          "frequency_per_um": 0.6459240430773433,
+          "amplitude_decay_per_um": 0.0019308775115453466,
+          "normalized_amplitudes": [
+            1.5792712490369574,
+            1.293559131967962,
+            1.366442739726331,
+            1.6704353369831837
+          ]
+        }
+      ],
+      "late_relative_norm": 0.2987367625128871,
+      "late_channel_relative_norm": [
+        0.26502999345007794,
+        0.17140627593458785,
+        0.1812341151078908,
+        0.5086461174454476
+      ],
+      "forecast_pass": false
+    },
+    {
+      "start_um_over_c": 500,
+      "depth": 48,
+      "rank": 8,
+      "retained_to_first_singular_value": 0.053923239302421086,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1547.562311450527,
+          "q": 926.1742133206037,
+          "frequency_per_um": 0.6461775352119438,
+          "amplitude_decay_per_um": 0.002191840982333515,
+          "normalized_amplitudes": [
+            0.17346800080417735,
+            0.05835816721181462,
+            0.06116946001316393,
+            0.5363477564904299
+          ]
+        },
+        {
+          "wavelength_nm": 1548.2201427415353,
+          "q": 1045.554182267668,
+          "frequency_per_um": 0.6459029774856399,
+          "amplitude_decay_per_um": 0.0019407545619488343,
+          "normalized_amplitudes": [
+            1.5755002729413128,
+            1.3438699007566086,
+            1.430409516034634,
+            1.2088070818681707
+          ]
+        }
+      ],
+      "late_relative_norm": 0.2280087114353744,
+      "late_channel_relative_norm": [
+        0.20765338321571972,
+        0.08744009919370735,
+        0.08855819200937931,
+        0.41362205667002166
+      ],
+      "forecast_pass": false
+    },
+    {
+      "start_um_over_c": 500,
+      "depth": 72,
+      "rank": 4,
+      "retained_to_first_singular_value": 0.28035423123958136,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1548.1698977430353,
+          "q": 1049.613053705558,
+          "frequency_per_um": 0.6459239399098429,
+          "amplitude_decay_per_um": 0.0019333123737691107,
+          "normalized_amplitudes": [
+            1.5891569991780643,
+            1.3015146042994823,
+            1.3942254773862046,
+            1.6375125993765238
+          ]
+        }
+      ],
+      "late_relative_norm": 1.1283110901359135,
+      "late_channel_relative_norm": [
+        1.2508857730086063,
+        0.8726964070591509,
+        0.8781950151944014,
+        1.3897253444540512
+      ],
+      "forecast_pass": false
+    },
+    {
+      "start_um_over_c": 500,
+      "depth": 72,
+      "rank": 6,
+      "retained_to_first_singular_value": 0.14750882301695753,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1548.168796152232,
+          "q": 1050.728603616004,
+          "frequency_per_um": 0.6459243995133911,
+          "amplitude_decay_per_um": 0.0019312611661110395,
+          "normalized_amplitudes": [
+            1.5794885579806994,
+            1.293551099100719,
+            1.3665598762192535,
+            1.6707778990138529
+          ]
+        }
+      ],
+      "late_relative_norm": 0.28534594029421806,
+      "late_channel_relative_norm": [
+        0.23895969574418477,
+        0.16153042021102615,
+        0.1693506453300266,
+        0.5009364160528145
+      ],
+      "forecast_pass": false
+    },
+    {
+      "start_um_over_c": 500,
+      "depth": 72,
+      "rank": 8,
+      "retained_to_first_singular_value": 0.0509281109685922,
+      "eligible_poles": [
+        {
+          "wavelength_nm": 1547.8071657247465,
+          "q": 1062.9846932493433,
+          "frequency_per_um": 0.6460753136077899,
+          "amplitude_decay_per_um": 0.0019094399682196067,
+          "normalized_amplitudes": [
+            0.2572935354406762,
+            0.02451079634607348,
+            0.02545385827404344,
+            0.7903995115180832
+          ]
+        },
+        {
+          "wavelength_nm": 1548.2389264638482,
+          "q": 1051.6173712289865,
+          "frequency_per_um": 0.6458951411872735,
+          "amplitude_decay_per_um": 0.0019295415671689601,
+          "normalized_amplitudes": [
+            1.446094208247617,
+            1.310091210245506,
+            1.394545824457783,
+            0.926008489221022
+          ]
+        }
+      ],
+      "late_relative_norm": 0.21295490512788517,
+      "late_channel_relative_norm": [
+        0.2031177216275491,
+        0.07937475112999708,
+        0.08016823601663858,
+        0.3789736155830025
+      ],
+      "forecast_pass": false
+    }
+  ],
+  "shared_central": {
+    "counts": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      2
+    ],
+    "stable_single": false
+  },
+  "all_forecasts_pass": false,
+  "synthetic_controls": [
+    {
+      "mode_count": 1,
+      "expected_wavelength_nm": [
+        1548.5
+      ],
+      "expected_q": [
+        850
+      ],
+      "matches": [
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "median_nm": 1548.5000030269716,
+          "wavelength_span_nm": 2.5846236439974746e-06,
+          "median_q": 850.0002629245159,
+          "relative_q_span": 2.8129586170141994e-06,
+          "stable_single": true
+        }
+      ],
+      "exact_count_in_all_models": true,
+      "forecast_pass": true,
+      "passed": true
+    },
+    {
+      "mode_count": 2,
+      "expected_wavelength_nm": [
+        1548.5,
+        1553.1
+      ],
+      "expected_q": [
+        850,
+        1200
+      ],
+      "matches": [
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "median_nm": 1548.4999981945107,
+          "wavelength_span_nm": 2.9716090921283467e-06,
+          "median_q": 850.0001559665741,
+          "relative_q_span": 4.962669913997608e-06,
+          "stable_single": true
+        },
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "median_nm": 1553.1000004747516,
+          "wavelength_span_nm": 1.771200004441198e-06,
+          "median_q": 1200.0002451105702,
+          "relative_q_span": 3.3608733372058367e-06,
+          "stable_single": true
+        }
+      ],
+      "exact_count_in_all_models": true,
+      "forecast_pass": true,
+      "passed": true
+    }
+  ],
+  "pole_qualified": false,
+  "relative_q_to_spectral": null,
+  "loaded_q_time_and_frequency_qualified": false,
+  "interpretation": "Shared decaying response is separately tested against unseen late fields in all four channels. Ambiguous model counts, signal below the straight control, unstable fits or unresolved temporal modes remain recorded."
+}
