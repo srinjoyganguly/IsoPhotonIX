@@ -48,8 +48,15 @@ async function main(){
         entire_window_restored:true,default_last_cycles:10,page_errors:errors,external_requests:external},null,2)+'\n');
       return;
     }
-    const start=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/jobs')&&r.ok());
-    await button('Run native waveguide study').click();const id=(await (await start).json()).id;
+    let id;
+    if(settingsOnly&&/^[a-f0-9]{32}$/.test(settingsOnly)){
+      id=settingsOnly;
+      await page.goto(origin+'/?workspace=legacy');await button('3D design').click();
+      await page.getByRole('combobox',{name:'Recent 3D run',exact:true}).selectOption(id);
+    }else{
+      const start=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/jobs')&&r.ok());
+      await button('Run native waveguide study').click();id=(await (await start).json()).id;
+    }
     const heading=page.getByRole('heading',{name:'Directional modal powers',exact:true});await heading.waitFor({timeout:420000});
     const region=page.locator('section').filter({has:heading}).last();
     assert.equal(await region.locator('tbody tr').count(),16);
@@ -57,7 +64,8 @@ async function main(){
     assert.equal(result.status,'completed');const native=result.result;assert.equal(native.monitor_ports.length,4);
     if(cycles!==undefined){
       const w=native.modal_time_window;assert.equal(w.requested_cycles,cycles);
-      assert((await region.innerText()).includes(w.samples+' native samples, '+w.actual_cycles.toFixed(3)+' optical cycles.'));
+      const summary=page.getByLabel('Modal receive interval',{exact:true});
+      assert((await summary.innerText()).includes(w.samples+' native samples, '+w.actual_cycles.toFixed(3)+' optical cycles.'));
     }
     const records=[];
     for(const [i,x] of cfg.sheet_modal_x_um.entries()){
