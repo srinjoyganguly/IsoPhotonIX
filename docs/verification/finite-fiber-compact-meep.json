@@ -17,6 +17,155 @@
   ],
   "cases": [
     {
+      "common_signed_phase_diagnostics": {
+        "s11": {
+          "max_last_two_time_drift_rad": [
+            0.0005772714657784115,
+            0.0003118718757462636,
+            0.0011643833686442412,
+            0.0009038111928314115,
+            0.0005781197337857589
+          ],
+          "minimum_time_window_amplitude": [
+            0.21237368620032568,
+            0.1927071834277703,
+            0.15556080235265848,
+            0.12280995867141781,
+            0.11728520808722749
+          ],
+          "meep_minus_fdtdx_rad": [
+            0.515920197979717,
+            0.7021226414662474,
+            0.8175481185795108,
+            0.7603140886201605,
+            0.58412295173852
+          ],
+          "complex_delta": {
+            "real": [
+              -0.10814658823619813,
+              -0.12176402131210062,
+              -0.03877993955130679,
+              0.03592457541277819,
+              0.06523701656996739
+            ],
+            "imag": [
+              -0.05360766599968074,
+              0.04222438832607592,
+              0.10781944283099895,
+              0.09007303663059091,
+              -0.002741698916135349
+            ]
+          }
+        },
+        "s21": {
+          "max_last_two_time_drift_rad": [
+            0.0009034725425238137,
+            0.000649687494206892,
+            2.75473042606357e-05,
+            0.0006841321517902753,
+            0.0009346516329410485
+          ],
+          "minimum_time_window_amplitude": [
+            0.34413778904429687,
+            0.4346049916346477,
+            0.4815955163563595,
+            0.5026549234497938,
+            0.524228970499331
+          ],
+          "meep_minus_fdtdx_rad": [
+            -1.5169987197173507,
+            -1.386214519012407,
+            -1.293243909352797,
+            -1.179172616894622,
+            -1.086257147949241
+          ],
+          "complex_delta": {
+            "real": [
+              -0.41455410194037584,
+              -0.35752185384678403,
+              0.49381643059326463,
+              0.359494960719817,
+              -0.39212181701887655
+            ],
+            "imag": [
+              -0.33519143815635327,
+              0.48131334768854583,
+              0.3490609408604875,
+              -0.4404031267574447,
+              -0.361935130450488
+            ]
+          }
+        }
+      },
+      "independent_receiver_control": {
+        "mode_profile_sha256": "f58c420ea2a95e8d0041057075ec0550c45c6cffdfb5ebc0f60d8e79e65c9cba",
+        "native_effective_index": [
+          2.4936659996203576,
+          2.468975406576842,
+          2.444099834907158,
+          2.4190477542434143,
+          2.393828750814389
+        ],
+        "native_group_velocity_over_c": [
+          0.25192078029733145,
+          0.25119822843781703,
+          0.2504988288705675,
+          0.24982689116917955,
+          0.24918807781927105
+        ],
+        "native_edge_ey_fraction": [
+          6.113318045211699e-06,
+          8.766973417608253e-06,
+          1.2459673217122656e-05,
+          1.7566422957594252e-05,
+          2.4563132137986444e-05
+        ],
+        "sdk_to_mpb_vector_mode_overlap": {
+          "electric": [
+            0.9930228796678626,
+            0.9928982153333478,
+            0.9927618972256086,
+            0.9926135293954593,
+            0.9924525619885719
+          ],
+          "magnetic": [
+            0.9958352515896907,
+            0.9958940783668272,
+            0.9959425249925323,
+            0.9959804414486831,
+            0.9960071228260245
+          ]
+        },
+        "same_field_mpb_projection_power": [
+          0.12036082051775665,
+          0.1909710773025446,
+          0.23455163707691712,
+          0.2554056753505822,
+          0.27860369034093024
+        ],
+        "sdk_minus_mpb_same_quadrature_pp": [
+          -0.1859413372788568,
+          -0.20895785487923813,
+          -0.2585086975600309,
+          -0.2743703282264143,
+          -0.3774418427276216
+        ],
+        "same_mode_direct_minus_native_monitor_pp": [
+          3.066749977330721,
+          4.629479197120712,
+          5.406030158027889,
+          5.6058884811239995,
+          5.820713770038857
+        ],
+        "centered_plane_net_forward_toward_output": [
+          0.14853014223032732,
+          0.2210531377287924,
+          0.2762062189515293,
+          0.3017245580122589,
+          0.3157361507381629
+        ],
+        "scope": "Both local modal bases are integrated against the same six recorded Meep field components and incident normalization. The native mode-monitor amplitude additionally uses Meep native staggered fields and its flux normalization; this comparison cannot separate their individual contributions. Total aperture flux can include radiation and near fields."
+      },
       "mesh_cells_per_um": 18,
       "roles": {
         "reference": {
@@ -342,6 +491,47 @@
               0.9962866213066585
             ]
           },
+          "fdtdx_common_signed": {
+            "s11": {
+              "real": [
+                -0.10370915372500106,
+                0.008420617704256122,
+                0.1196352279612395,
+                0.08586257600785951,
+                -0.018912109955722067
+              ],
+              "imag": [
+                0.0696990923917356,
+                0.11379822737001602,
+                0.025087373774850538,
+                -0.10588998000540302,
+                -0.10502948033175227
+              ]
+            },
+            "s21": {
+              "real": [
+                0.4259100751246594,
+                -0.07688313242229985,
+                -0.5036133770026511,
+                0.13956831819112575,
+                0.4839565762625958
+              ],
+              "imag": [
+                -0.008861535988626186,
+                -0.49449692301200376,
+                0.1324684662813489,
+                0.500384921587015,
+                -0.15420017052039325
+              ]
+            }
+          },
+          "anchor_delta_rad": [
+            -0.0001884154618258373,
+            -6.244206928852583e-05,
+            -0.000260992304203226,
+            -0.0003227495508914323,
+            -0.0003429167365665247
+          ],
           "used_physical_area_um2": 32.15444573774192,
           "registered_area_covered": 1.0,
           "fdtdx_source_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279"
@@ -436,76 +626,7 @@
         true,
         true
       ],
-      "source_convention": "Native Meep complex-point Gaussian fixed at the nominal carrier and driven by its Gaussian time source. FDTDX uses independently normalized projected waist samples and frequency-dependent propagation delays. Matched full physical incident references supply each normalization.",
-      "independent_receiver_control": {
-        "mode_profile_sha256": "f58c420ea2a95e8d0041057075ec0550c45c6cffdfb5ebc0f60d8e79e65c9cba",
-        "native_effective_index": [
-          2.4936659996203576,
-          2.468975406576842,
-          2.444099834907158,
-          2.4190477542434143,
-          2.393828750814389
-        ],
-        "native_group_velocity_over_c": [
-          0.25192078029733145,
-          0.25119822843781703,
-          0.2504988288705675,
-          0.24982689116917955,
-          0.24918807781927105
-        ],
-        "native_edge_ey_fraction": [
-          6.113318045211699e-06,
-          8.766973417608253e-06,
-          1.2459673217122656e-05,
-          1.7566422957594252e-05,
-          2.4563132137986444e-05
-        ],
-        "sdk_to_mpb_vector_mode_overlap": {
-          "electric": [
-            0.9930228796678626,
-            0.9928982153333478,
-            0.9927618972256086,
-            0.9926135293954593,
-            0.9924525619885719
-          ],
-          "magnetic": [
-            0.9958352515896907,
-            0.9958940783668272,
-            0.9959425249925323,
-            0.9959804414486831,
-            0.9960071228260245
-          ]
-        },
-        "same_field_mpb_projection_power": [
-          0.12036082051775665,
-          0.1909710773025446,
-          0.23455163707691712,
-          0.2554056753505822,
-          0.27860369034093024
-        ],
-        "sdk_minus_mpb_same_quadrature_pp": [
-          -0.1859413372788568,
-          -0.20895785487923813,
-          -0.2585086975600309,
-          -0.2743703282264143,
-          -0.3774418427276216
-        ],
-        "same_mode_direct_minus_native_monitor_pp": [
-          3.066749977330721,
-          4.629479197120712,
-          5.406030158027889,
-          5.6058884811239995,
-          5.820713770038857
-        ],
-        "centered_plane_net_forward_toward_output": [
-          0.14853014223032732,
-          0.2210531377287924,
-          0.2762062189515293,
-          0.3017245580122589,
-          0.3157361507381629
-        ],
-        "scope": "Both local modal bases are integrated against the same six recorded Meep field components and incident normalization. The native mode-monitor amplitude additionally uses Meep native staggered fields and its flux normalization; this comparison cannot separate their individual contributions. Total aperture flux can include radiation and near fields."
-      }
+      "source_convention": "Native Meep complex-point Gaussian fixed at the nominal carrier and driven by its Gaussian time source. FDTDX uses independently normalized projected waist samples and frequency-dependent propagation delays. Matched full physical incident references supply each normalization."
     }
   ],
   "unmeasured_resolutions_cells_um": [

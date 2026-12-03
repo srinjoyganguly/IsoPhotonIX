@@ -59,10 +59,17 @@ def cross_method_launch(meep,fdtdx_dir,gold):
         mask_x=(x[:-1]>=mx[0])&(x[:-1]<=mx[-1]);mask_y=(y[:-1]>=my[0])&(y[:-1]<=my[-1])
         xx,yy=np.meshgrid(x[:-1][mask_x],y[:-1][mask_y],indexing='ij')
         weight=fw[mask_x][:,mask_y]
-        f=native['upper'][-1,...,0][:,:,mask_x][:,:,:,mask_y]
+        full=native['upper'][-1,...,0]
+        fine_anchor=anchor(full,x[:-1],y[:-1],WAVE,1.8,.04)
+        coarse_anchor=anchor(full,x[:-1],y[:-1],WAVE,1.8,.08)
+        f=full[:,:,mask_x][:,:,:,mask_y]
         measured=RegularGridInterpolator((mx,my),meep['upper'][-1].transpose(2,3,0,1),bounds_error=True)((xx,yy)).transpose(2,3,0,1)
     fit=overlaps(measured,f[:,:3],f[:,3:],weight)
-    return dict(squared_field_overlaps=fit,used_physical_area_um2=float(weight.sum()),
+    signed={}
+    for name,degree in (('s11',2),('s21',1)):
+        value=np.asarray(gold[name]['real'])+1j*np.asarray(gold[name]['imag'])
+        signed[name]=gauge(value/fine_anchor**degree)
+    return dict(squared_field_overlaps=fit,fdtdx_common_signed=signed,anchor_delta_rad=np.angle(fine_anchor*coarse_anchor.conj()).tolist(),used_physical_area_um2=float(weight.sum()),
                 registered_area_covered=float(weight.sum()/fw.sum()),fdtdx_source_sha256=sha(path))
 
 
@@ -124,11 +131,20 @@ def measure(directory,res,modes,neff,fdtdx,fdtdx_dir):
     elapsed=np.asarray(d['time_fs'][-3:])
     norm_s11=d['s11'][-1]/phase**2
     m11=np.max(abs(np.diff(d['s11'][-3:],axis=0)),axis=0)
+    hist11=d['s11'][-3:]/phase**2
+    hist21=np.asarray([modal_amplitudes(f*p,*(basis*p),1.)[0][:,1]/np.sqrt(pin)/phase for f in d['output'][-3:]])
+    phase_res={}
+    for name,history in (('s11',hist11),('s21',hist21)):
+        previous=launch['independent_meep_to_fdtdx_fields']['fdtdx_common_signed'][name]
+        fixed=np.asarray(previous['real'])+1j*np.asarray(previous['imag'])
+        phase_res[name]=dict(max_last_two_time_drift_rad=np.max(abs(np.angle(history[1:]*history[:-1].conj())),axis=0).tolist(),
+                             minimum_time_window_amplitude=np.min(abs(history),axis=0).tolist(),
+                             meep_minus_fdtdx_rad=np.angle(history[-1]*fixed.conj()).tolist(),complex_delta=gauge(history[-1]-fixed))
     m21=np.max(abs(np.diff(d['power'][-3:],axis=0)),axis=0)
     min_flux=np.max(abs(np.diff(s['native_flux'][-3:],axis=0))/s['native_flux'][-1],axis=0)
     time_gate=(min_flux<=.002)&(m21<=.003)&(m11<=.001)
     same_mode=native_receiver(directory/f'meep-compact-r{res}-native-mode.npz',md,d,basis,pin,ps,pn)
-    return dict(independent_receiver_control=same_mode,mesh_cells_per_um=res,roles={'reference':mr,'device':md},native_mpb_guide_power=pn.tolist(),local_tidy_receiver_power=ps.tolist(),
+    return dict(common_signed_phase_diagnostics=phase_res,independent_receiver_control=same_mode,mesh_cells_per_um=res,roles={'reference':mr,'device':md},native_mpb_guide_power=pn.tolist(),local_tidy_receiver_power=ps.tolist(),
                local_tidy_receiver_minus_native_pp=(100*(ps-pn)).tolist(),native_forward_to_backward_guide_power=(forward/backward).tolist(),
                native_mpb_minus_fdtdx_pp=(100*differences).tolist(),common_tidy_receiver_minus_fdtdx_pp=(100*(ps-gold)).tolist(),
                matched_meep_fdtdx_mpb_power_qualified=(ok&direction&time_gate&(abs(differences)<=.02)).tolist(),
@@ -152,4 +168,17 @@ if __name__=='__main__':
         residual=np.asarray(fine['native_mpb_guide_power'])-coarse['native_mpb_guide_power']
         ok=np.asarray(fine['registered_source_qualified'])&coarse['registered_source_qualified']&fine['time_qualified']&coarse['time_qualified']&fine['guide_direction_qualified']&coarse['guide_direction_qualified']
         record['meep_18_to_24']={'power_delta_pp':(100*residual).tolist(),'power_qualified':(ok&(abs(residual)<=.01)).tolist()}
+        for component,key in (('s11','reciprocal_s11_common_phase'),('s21','sdk_s21_common_phase')):
+            def phasor(case):
+                a=case[key];return np.asarray(a['real'])+1j*np.asarray(a['imag'])
+            before,after=phasor(coarse),phasor(fine);phase_change=np.angle(after*before.conj())
+            eligible=ok.copy()
+            for a in (coarse,fine):
+                phase=a['common_signed_phase_diagnostics'][component]
+                eligible&=(np.asarray(phase['max_last_two_time_drift_rad'])<=.05)&(np.asarray(phase['minimum_time_window_amplitude'])>=.02)
+                eligible&=abs(np.asarray(a['phase_anchor_40_minus_80_rad']))<=.01
+            record['meep_18_to_24'][component]=dict(complex_delta=gauge(after-before),phase_delta_rad=phase_change.tolist(),
+                phase_available=eligible.tolist(),within_registered_component_phase_tolerance=(eligible&(abs(phase_change)<=.10)).tolist())
+            if component=='s11':
+                record['meep_18_to_24'][component]['within_component_return_amplitude_tolerance']=(ok&(abs(after-before)<=.005)).tolist()
     with a.output.open('x') as fp:json.dump(record,fp,indent=2,allow_nan=False);fp.write('\n')
