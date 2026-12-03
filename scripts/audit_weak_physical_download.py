@@ -84,6 +84,35 @@ def notebook(source,output,solver,kernel,stage):
                            user_edited_cells=["settings"],executed_code_cells=sum(c.cell_type=="code" for c in doc.cells))
 
 
+def compare_physical_replays(python_result,notebook_result,reference):
+    python=json.loads(python_result.read_bytes())
+    notebook=json.loads(notebook_result.read_bytes())
+    if python["stage"]!="straight" or notebook["stage"]!="ports" or python["downloaded_source_sha256"]!=notebook["downloaded_source_sha256"]:
+        raise ValueError("The independent physical Python and notebook runs must use the same original example.")
+    projects={}
+    for name,output in python["projects"].items():
+        other=notebook["projects"][name]
+        if output["arrays_file_sha256"]!=other["arrays_file_sha256"] or not all(
+                all(r["arrays_bitwise"].values()) and r["maximum_signed_S_delta"]==r["maximum_complex_beta_delta"]==0
+                for r in (output,other)):
+            raise ValueError("Independent native re-solves have different original project arrays.")
+        projects[name]=dict(arrays_sha256=output["arrays_file_sha256"],signed_arrays=sorted(output["arrays_bitwise"]),
+            maximum_signed_S_delta=0.,maximum_complex_beta_delta=0.,native_versions=output["native"]["versions"],
+            grid_shape=output["native"]["grid_shape"],reference_planes_x_um=output["native"]["reference_planes_x_um"],
+            python_native_seconds=output["native"]["timings"]["total_s"],notebook_native_seconds=other["native"]["timings"]["total_s"])
+    original=json.loads(reference.read_bytes());run=python["native_3D_straight"]
+    last=original["measurements"][-1]
+    return dict(downloaded_source_sha256=python["downloaded_source_sha256"],original_editable_projects=projects,
+                actual_notebook=dict(executed_code_cells=notebook["executed_code_cells"],user_edited_cells=notebook["user_edited_cells"],
+                   field_and_matrix_image_sha256=notebook["field_image_sha256"],image_pixels=notebook["image_size_pixels"],
+                   independent_wall_seconds=notebook["wall_seconds"]),
+                independent_Meep_launches=python["native_source_measurements"],independent_Meep_straight=run,
+                original_straight_sha256=sha256(reference.read_bytes()).hexdigest(),
+                straight_T_difference=run["T"]-last["through_power"],
+                straight_native_purity_difference=run["native_purity"]-last["native_mode_fraction"][-1],
+                same_physical_decision=run["reference_admitted"]==original["physical_purity_gate"])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("kind",choices=("fetch","python","notebook"))
