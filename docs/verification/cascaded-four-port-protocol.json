@@ -1,0 +1,17 @@
+{
+  "schema": "isophotonix-cascaded-four-port-protocol-v1",
+  "fixture": "Two identical finite-height directional couplers cascaded at their two straight lead reference planes; lower joins lower and upper joins upper. One GDS child definition instantiated twice. The isolated unit, complete nominal circuit and independent swapped-connection negative control use three native frequency samples.",
+  "geometry": "Source profile matches the established silicon coupler: 0.500 µm lateral, 0.250 µm vertical, 3.48 core, 1.45 cladding, 0.125 µm central track separation edge-to-edge. Half-length between unit port planes 4.75 µm. Join the two units with zero additional propagation. Domain/source extensions lie beyond the outer monitor planes only. Quantize mask coordinates on 0.001 µm grid before building both independent models; require zero per-layer XOR and matching external port planes.",
+  "native": "New Meep CPU, independent reference and device launches at all four ports, finite 3D, signed positive-real centre Ey power basis. One thread per excitation, up to four concurrent launches. Measure both unit and combined geometry at 16 and 20 cells/µm. Three native frequencies 1/1.55 + [−0.02,0,0.02] µm⁻¹. Use original paired energy and DFT-settling thresholds and 140 µm/c maximum ringdown; retain all incomplete stages.",
+  "comparison": {
+    "phase_convention": "exp(-iωt), outgoing/incoming electric field at matched external planes",
+    "power_abs": 0.035,
+    "complex_abs": 0.06,
+    "strong_phase_rad": 0.12,
+    "weak_power": 0.02,
+    "weak_complex_abs": 0.04,
+    "grid": "Assess all 48 channel/wavelength comparisons per mesh and the 48 cross-mesh direct comparisons. Unsettled, undefined or geometrically incompatible records cannot pass. Negative control must be distinguished by a failed comparison.",
+    "higher_modes": "Single-mode per external guide; the four-port measured network does not certify multiple transverse modes on one guide or foundry fabrication fidelity."
+  },
+  "provenance": "Record raw solver arrays and source/configuration identities, native job/step times and mesh independently. Retain raw data privately; publish compact signed comparison, physical mask description and scripts. Any new material/corner is its own scope."
+}
