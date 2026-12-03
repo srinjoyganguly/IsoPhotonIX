@@ -1,0 +1,16 @@
+{
+  "source_sha256": "7612e1455c56b9273c7f6399564a612f8cb77be98642ae70a07b9c9a1ff28404",
+  "receipt_sha256": "c4489dcf7b36013dad2323dab84c3eb9c4599064d8d41fdde8e8047f355a4acf",
+  "local_path": "datasets/calibration-figures/fdfd-evanescent.png",
+  "sha256": "391bec82e908179c3eb51d986dbcd115aba175ba4735dee90f63b9d9ad39b5fe",
+  "bytes": 151932,
+  "dimensions": [
+    1996,
+    792
+  ],
+  "native_field_sha256": [
+    "436226fb2e1fd6bdbc978be774682f0d04ea7cf55aa29e46f4dcaebe28f0c19e",
+    "1ee21c3a876b443f99e29f9eed5769aac48ec5170a5d987f6b7c734c4fbe830f"
+  ],
+  "matplotlib": "3.10.9"
+}

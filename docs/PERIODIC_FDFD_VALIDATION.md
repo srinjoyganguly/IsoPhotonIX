@@ -25,3 +25,18 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$FDFD_PYTHON" scripts/qualify_periodic
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$FDFD_PYTHON" scripts/analyze_periodic_fdfd.py --state datasets/fdfd-cell-qualification --output independent.json
 "$FDFD_PYTHON" scripts/analyze_fdfd_refinement.py --state datasets/fdfd-cell-qualification --output refinement.json
 ```
+
+## Total internal reflection and tunnelling
+
+At 1550 nm and 41° incidence from index 2.25 into air, the 128-cell solution gives rear-face electric amplitude **1.68467** and **zero normal power in that evanescent order**. The finite layer in this case extends the incident medium by 230 nm to set the two physical reference planes. Replacing it with a 230 nm air gap between two index-2.25 half spaces gives **36.61294% transmitted power**. The figures use the signed native electric field from the actual grid. The left panel shows the standing field on the incident side of the reflecting interface. The right panel shows the field inside the air barrier. [Field and amplitude checks](verification/fdfd-evanescent-audit.json) · [Figure provenance](verification/fdfd-evanescent-figure.json)
+
+The 18 independent acquisitions cover both oblique-angle signs, three meshes and grazing controls. Matching the discrete field across adjacent material cells and selecting the outgoing or decaying quadratic root reproduced the complete complex field to **8.03 × 10⁻¹³**. The largest fine-grid continuum amplitude errors at 41° were 0.000812 for the reflecting interface and 0.000265 for the barrier. Exact cutoff remained masked on all three meshes. A separately registered near-critical case correctly stayed masked at 32 and 64 cells and resolved at 128. Four additional homogeneous controls proved that an index occupying exactly zero width has no effect on any of the twelve saved numerical arrays. Both exterior half spaces and every nonzero interior fraction still enforce the shortest-material-wavelength limit. [Preregistered physical limits](verification/fdfd-evanescent-audit-protocol.json) · [Zero-width material evidence](verification/fdfd-active-material.json)
+
+From the repository root, the following commands acquire new CPU fields into a fresh local directory and draw the comparison from its numerical archive. The plotting environment needs Matplotlib and Pillow.
+
+```sh
+export PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+dir=datasets/fdfd-evanescent-reproduction
+"$FDFD_PYTHON" scripts/audit_fdfd_evanescent.py --acquire --data "$dir" --output "$dir/measurement.json"
+"$FDFD_PYTHON" scripts/plot_fdfd_evanescent.py --receipt "$dir/measurement.json" --data "$dir" --output "$dir/evanescent-fields.png"
+```
