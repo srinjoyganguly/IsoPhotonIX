@@ -19,7 +19,8 @@ type RefinedWeak={
   junction:{half_length_um:number;width_nm:number;continuity:number;complex_through_mesh_change:number;continuity_pass:boolean}[];
   scattering:{input_width_nm:number;meep_T:number;eme_T:number;meep_R:number;eme_R:number;reflection_floor:number;signed_phase_difference_rad:number;qualified:boolean;criteria:Gates}[];
 };
-type Evidence={refined_weak?:RefinedWeak;source_mesh?:SourceMesh[];third_launch?:LaunchRow[];radiation?:RadiationRow[];weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number;completed_extinction_stages?:number;measured_single_stages?:{identity_pass:boolean;overlaps:number[]}[]}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
+type Cluster={mesh:number;offset_cells:number;extinction:number;best_candidate:number;upper_bound:number;rotation_excluded:boolean};
+type Evidence={cluster_modes?:Cluster[];refined_weak?:RefinedWeak;source_mesh?:SourceMesh[];third_launch?:LaunchRow[];radiation?:RadiationRow[];weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number;completed_extinction_stages?:number;measured_single_stages?:{identity_pass:boolean;overlaps:number[]}[]}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
   flux_calibrated:(Direction&{mesh:number;span_um:number;field_T:number;calibrated_T:number;mpb_T:number})[]};
 const endpoint='/api/modes/vector-eme/benchmarks';
 const power=(n:number)=>n.toExponential(3);
@@ -98,6 +99,13 @@ export function VectorEmeEvidence(){
         return <span key={r.resolution+'-'+r.grid_offset_cells}>{r.resolution} cells/µm · {r.completed_extinction_stages??0}/2 extinction runs recorded.
           {field&&!field.identity_pass&&' The completed run missed the target field. Its best E/H overlap was '+Math.max(...field.overlaps).toFixed(6)+'.'} </span>;
       })}</p>}
+      {method==='Field tracking'&&Boolean(data.cluster_modes?.length)&&<details><summary>Could a different combination of the four fields recover the guide mode?</summary>
+        <p>The upper bound allows arbitrary linear combinations of all four candidates, with electric and magnetic fields combined independently. A value below 0.95 excludes recovery within this set. The calculation uses the original 2 × 1.2 µm physical comparison aperture.</p>
+        <div className="vector-evidence-table" role="region" aria-label="Four-mode field bounds" tabIndex={0}><table><caption>Measured basis-independent E/H overlap limits</caption>
+          <thead><tr><th>Cells/µm</th><th>Offset (cells)</th><th>Core extinction</th><th>Best candidate</th><th>Upper bound</th><th>Guide recovery</th></tr></thead>
+          <tbody>{data.cluster_modes!.map(r=><tr key={[r.mesh,r.offset_cells,r.extinction].join('/')}><th scope="row">{r.mesh}</th><td>{r.offset_cells}</td><td>{r.extinction}</td>
+            <td>{decimal(r.best_candidate,6)}</td><td data-field-bound>{decimal(r.upper_bound,6)}</td><td>{r.rotation_excluded?'Excluded':'Compatible'}</td></tr>)}</tbody></table></div>
+      </details>}
       <details><summary>Signed complex propagation indices</summary>
         <p>Each pair uses the exp(iβx − iωt) convention. The measured change in Im(nₑff) removes residual lossless boundary leakage when calculating material attenuation.</p>
         <div className="vector-evidence-table" role="region" aria-label="Measured complex indices" tabIndex={0}><table><thead><tr>

@@ -69,6 +69,12 @@ async function main(){
         assert.deepEqual(await panel.locator('[data-mode-attenuation]').allTextContents(),attenuation);
         guideChecks.push({method,field_overlaps:expected,field_status:identities,mode_assigned_attenuation:attenuation});
       }
+      if(report.cluster_modes?.length){
+        await panel.getByLabel('Mode selection').selectOption('Field tracking');
+        const detail=panel.locator('details').filter({has:page.getByText('Could a different combination of the four fields recover the guide mode?',{exact:true})});
+        await detail.locator(':scope > summary').click();
+        assert.deepEqual(await detail.locator('[data-field-bound]').allTextContents(),report.cluster_modes.map(r=>r.upper_bound.toFixed(6)));
+      }
       let weakPortChecks=[];
       if(report.weak_modes?.length){
         const disclosure=panel.locator('summary').filter({hasText:'Independent near-cutoff port identification'});
@@ -172,7 +178,7 @@ async function main(){
           horizontal_tables:[...el.querySelectorAll('.vector-evidence-table')].filter(t=>t.scrollWidth>t.clientWidth+1).length};
       });
       assert.ok(layout.controls_fit);assert.deepEqual(errors,[]);assert.deepEqual(launches,[]);assert.deepEqual(external,[]);
-      views.push({viewport,layout,tested,guideChecks,weakPortChecks,radiationChecks,nativeSourceChecks:report.third_launch??[],sourceMeshRows:report.source_mesh?.length??0,refinedWeak:report.refined_weak,portableGeometries:importedProjects,open_mesh_rows:report.open.length,archive_members:entries.size,
+      views.push({viewport,layout,tested,guideChecks,clusterBounds:report.cluster_modes,weakPortChecks,radiationChecks,nativeSourceChecks:report.third_launch??[],sourceMeshRows:report.source_mesh?.length??0,refinedWeak:report.refined_weak,portableGeometries:importedProjects,open_mesh_rows:report.open.length,archive_members:entries.size,
                  downloaded:download.suggestedFilename(),native_jobs_submitted:launches.length,page_errors:errors});
       await page.close();
     }

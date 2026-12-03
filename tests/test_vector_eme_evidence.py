@@ -52,6 +52,18 @@ class VectorEvidenceTest(unittest.TestCase):
         self.assertAlmostEqual(native['mpb_R'],.0003701,places=6)
         self.assertFalse(native['gates']['reflect_relative'])
 
+    def test_candidate_cluster_cannot_change_the_original_field_or_exclusion(self):
+        raw, records = read_records(Path(__file__).resolve().parents[1]/"docs"/"verification")
+        if "cluster" not in records:
+            self.skipTest("The registered four-field cluster acquisition is incomplete.")
+        sample = records["cluster"]["cases"][-1]
+        with patch.dict(sample,{"rotation_excluded":not sample["rotation_excluded"]}):
+            with self.assertRaisesRegex(ValueError,"projection bound"):
+                verified_summary(raw,records)
+        with patch.dict(sample,{"original_fields_sha256":"0"*64}):
+            with self.assertRaisesRegex(ValueError,"stored electric/magnetic"):
+                verified_summary(raw,records)
+
     def test_rejected_extinction_field_cannot_promote_modal_attenuation(self):
         raw, records = read_records(Path(__file__).resolve().parents[1]/"docs"/"verification")
         group = next(g for g in records["track"]["cases"] if "measurements" in g and not g["identity_pass"])

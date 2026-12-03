@@ -32,6 +32,8 @@ RECORDS = {
     "open": "vector-eme-meep-open-step",
     "p_tidy": "vector-lossy-tidy-protocol",
     "tidy": "vector-lossy-tidy",
+    "p_cluster": "vector-lossy-cluster-protocol",
+    "cluster": "vector-lossy-cluster",
     "p_track": "vector-lossy-tidy-tracking-protocol",
     "track": "vector-lossy-tidy-tracking",
     "p_tensor": "vector-lossy-shared-tensor-protocol",
@@ -73,7 +75,7 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"p_wide_radiation", "wide_radiation", "p_sector_radiation", "sector_radiation", "weak_reciprocity", "p_complete_radiation", "complete_radiation", "p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
+OPTIONAL = {"p_cluster", "cluster", "p_wide_radiation", "wide_radiation", "p_sector_radiation", "sector_radiation", "weak_reciprocity", "p_complete_radiation", "complete_radiation", "p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
 
 
 # Preserve the byte-exact original JSONs for offline scientists while keeping the installed package compact.
@@ -227,6 +229,40 @@ def tidy_rows(measurements):
                 field_status="Identified" if passing else "Withheld")
     for row in rows:
         row["mode_assigned_alpha_per_um"] = row["alpha_per_um"] if row["field_status"] == "Identified" else None
+    return rows
+
+
+def cluster_rows(records, hashes):
+    cluster = records.get("cluster")
+    if cluster is None:
+        return []
+    if (cluster["protocol_sha256"] != hashes[RECORDS["p_cluster"]+".json"]
+            or cluster["original_protocol_sha256"] != hashes[RECORDS["p_track"]+".json"]):
+        raise ValueError("The candidate span uses a different registered field experiment.")
+    original = {(g["resolution"], g["grid_offset_cells"], m["config"]["extinction"]): m
+                for g in records["track"]["cases"] for m in g.get("measurements", [])}
+    rows = []
+    seen = set()
+    for sample in cluster["cases"]:
+        key = (sample["resolution"], sample["offset_cells"], sample["extinction"])
+        field = original.get(key)
+        if (key in seen or field is None or field["fields_sha256"] != sample["original_fields_sha256"]
+                or field["native_tracking_source_sha256"] != sample["native_fields_sha256"]):
+            raise ValueError("The candidate span lost its original stored electric/magnetic fields.")
+        seen.add(key)
+        parts = (sample["electric"], sample["magnetic"])
+        bound = sum(p["SVD_projection"] for p in parts)/2
+        best = max(field["overlaps"])
+        independent = all(p["rank"] == p["columns"] == 4 for p in parts)
+        agreement = max(abs(p["SVD_projection"]-p[name]) for p in parts for name in ("QR_projection","rotated_projection"))
+        if (not math.isclose(sample["relaxed_EH_upper_bound"], bound, abs_tol=1e-12) or
+                not math.isclose(sample["best_original_overlap"], best, abs_tol=1e-12) or best > bound + 1e-10 or
+                sample["rotation_excluded"] != (independent and agreement <= 1e-9 and bound < .95)):
+            raise ValueError("The reported modal rotation decision disagrees with its measured projection bound.")
+        rows.append(dict(mesh=key[0], offset_cells=key[1], extinction=key[2],
+                         best_candidate=best, upper_bound=bound, rotation_excluded=sample["rotation_excluded"]))
+    if cluster["missing"] or len(seen) != 10 or seen != set(original):
+        raise ValueError("The candidate span must include the ten original extinction and grid settings.")
     return rows
 
 
@@ -583,6 +619,7 @@ def verified_summary(raw, measurements):
     if "radiation" in measurements and measurements["radiation"]["independent_tidy_reference_sha256"]!=hashes[RECORDS["weak_tidy"]+".json"]:
         raise ValueError("The radiation basis study references a different independently measured third mode.")
     value = summarize(measurements)
+    value["cluster_modes"]=cluster_rows(measurements,hashes)
     value["third_launch"]=third_launch_rows(measurements,hashes)
     value["source_mesh"]=source_mesh_rows(measurements,hashes)
     value["refined_weak"]=refined_weak_rows(measurements,hashes)
@@ -603,6 +640,7 @@ def bundle(raw, measurements):
             "[(row['pol'], row['mesh'], row['widths_nm'], row['mpb_R'], row['eme_R']) for row in report['periodic'] if row['geometry'] == 'Matched material']"]},
             {"id":"modes","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
             "[(row['method'], row['mesh'], row['neff'], row['mode_assigned_alpha_per_um'], row['identity'], row['field_status']) for row in report['tidy']]"]},
+            {"id":"cluster","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":["report['cluster_modes']"]},
             {"id":"cutoff","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
                 "[(r['width_um'], r['window_um'], r['native_n'], r['tidy_n'], r['EH_overlap'], r['scattering_phase_status']) for r in report['weak_modes']]"]},
             {"id":"radiation","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
