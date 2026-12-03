@@ -22,12 +22,12 @@ def config(mesh,band,direction,amplitude=1.,observed=True):
 
 
 def cases():
-    for mesh in (20,24):
+    for mesh in (18,20):
         for band in (1,2):
             for direction in ("+","-"):
                 yield f"r{mesh}-b{band}-"+("positive" if direction=="+" else "negative"), config(mesh,band,direction)
-    yield "r20-b2-minus-half",config(20,2,"+",-.5)
-    yield "r20-b1-unobserved",config(20,1,"+",observed=False)
+    yield "r18-b2-minus-half",config(18,2,"+",-.5)
+    yield "r18-b1-unobserved",config(18,1,"+",observed=False)
 
 
 if __name__=="__main__":
