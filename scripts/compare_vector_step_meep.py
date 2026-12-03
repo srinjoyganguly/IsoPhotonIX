@@ -46,7 +46,7 @@ def field_power(fields, weights):
     return .5*np.sum(weights*(ey*hz.conj()-ez*hy.conj()).real,axis=(-2,-1))
 
 
-def observations(raw, mesh, span, polarization, stage_reader=None):
+def observations(raw, mesh, span, polarization, stage_reader=None, *, port_basis=None):
     def load_stage(widths):
         key = f"r{mesh}-w{span}-{polarization}-" + "-".join(str(v) for v in widths)
         folder = raw / key
@@ -62,7 +62,7 @@ def observations(raw, mesh, span, polarization, stage_reader=None):
     for width in (500,460):
         r, rec = load_stage((width, width))
         refs[width] = r
-        modes[width] = port_mode(r, polarization, span)
+        modes[width] = port_mode(r, polarization, span) if port_basis is None else port_basis(r,width)
         a = project(r["fields"], modes[width], r["weights"])
         # Both increments are positive, 0.25 um; the guided beta*dx is below pi.
         local = np.angle(a[-1, [1,3],0]/a[-1, [0,2],0])/.25

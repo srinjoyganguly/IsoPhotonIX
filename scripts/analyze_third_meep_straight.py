@@ -17,6 +17,16 @@ def joint(field,weights):
     return np.r_[e/np.linalg.norm(e),h/np.linalg.norm(h)]/np.sqrt(2)
 
 
+def anchored_basis(fields,weights,template):
+    basis=fields[-1,-1].copy()
+    flux=.5*np.sum(weights*(basis[0]*basis[3].conj()-basis[1]*basis[2].conj())).real
+    if flux<=0:
+        raise ValueError("The actually propagated native guide mode carries no positive axial power.")
+    gauge=np.vdot(joint(template,weights),joint(basis,weights))
+    basis*=np.exp(-1j*np.angle(gauge))/np.sqrt(flux)
+    return basis,gauge
+
+
 def analyze(raw,source,original,recovered,width,*,refined=False):
     folder=raw/f"THIRD-{width}-{width}"
     native=verified(folder)
@@ -45,12 +55,7 @@ def analyze(raw,source,original,recovered,width,*,refined=False):
             for i,interpolate in enumerate(modes):mpb[i,valid]=interpolate(pts[valid])
             bounds=[external(p,width/1000,y) for p in (original,recovered)]
             dft=stage["fields"]
-            basis=dft[-1,-1].copy()
-            flux=.5*np.sum(w*(basis[0]*basis[3].conj()-basis[1]*basis[2].conj())).real
-            if flux<=0:raise ValueError("The actually propagated native guide mode carries no positive axial power.")
-            # Set the common phase by the independently sampled signed fields at the port.
-            gauge=np.vdot(joint(bounds[0][2],w),joint(basis,w))
-            basis*=np.exp(-1j*np.angle(gauge))/np.sqrt(flux)
+            basis,gauge=anchored_basis(dft,w,bounds[0][2])
             coeff=project(dft,basis,w)
             native_alpha=stage["native_alpha"][-1];net=stage["native_net_flux"][-1]
             purity=(abs(native_alpha[:,0])**2-abs(native_alpha[:,1])**2)/net
