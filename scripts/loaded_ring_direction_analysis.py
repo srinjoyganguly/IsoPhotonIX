@@ -11,6 +11,7 @@ from scripts.loaded_ring_x_registration import digest,key,read
 from scripts.qualify_loaded_ring_poles import finite_json
 
 DX=.05
+ANALYSIS_PROTOCOL='docs/verification/loaded-ring-direction-analysis-protocol.json'
 
 
 def power_form(a,b,dx=DX):
@@ -95,7 +96,12 @@ def axial_index(field,wavelength,sign):
     # The same local coordinate and polarization gauge at all three equally spaced samples.
     # Ez-point Ex and Ez determine the relative electric phase independently of the magnetic readout.
     overlaps=np.array([np.vdot(a[:2],b[:2]) for a,b in zip(field[:-1],field[1:])])
-    return np.angle(overlaps)/(2*np.pi/wavelength*np.diff(PLANES))*sign
+    theta=sign*np.angle(overlaps)
+    dk=2*np.pi/wavelength*np.diff(PLANES)
+    bounds=(1.44,3.48)
+    possible=(theta[None,:]+2*np.pi*np.arange(-2,3)[:,None])/dk
+    valid=(possible>bounds[0])&(possible<bounds[1])&(abs(overlaps)[None,:]>0)
+    return np.where(valid.sum(axis=0)==1,np.where(valid,possible,0.).sum(axis=0),np.nan)
 
 
 def regions(a,side,crop,window,wi):
@@ -178,7 +184,7 @@ def native_control(role,fields,wi,wv,crop):
         indices.extend(axial_index(surface,wv,sgn));signed.extend(sgn*norm_flux(x)/abs(ext['inc'][window,wi])**2 for x in surface)
     ret=ext['back'][:,wi];t=ext['through'][:,wi];ii=ext['incident_fraction'][:,wi]
     q=m['config']['geometry']['case'].startswith('straight')
-    checks=dict(index=bool(min(indices)>1.44 and max(indices)<3.48),direction=bool(min(signed)>0),
+    checks=dict(index=bool(np.isfinite(indices).all() and min(indices)>1.44 and max(indices)<3.48),direction=bool(min(signed)>0),
           incident=bool(min(ii)>.03),return_power=bool(max(ret)<=(.0025 if q else .02)),transfer=bool(min(t)>=.80 and max(t)<=1.05))
     flux_error=np.max(abs(np.asarray(signed).reshape(3,3)-(1-ret)[:,None]))
     if q:checks['absolute_flux_normalization']=bool(flux_error<=.05)
@@ -222,7 +228,8 @@ def evaluate(data,baseline,outdir,receipt):
             gates={'external_replay':exterior['qualified'],
                    'all_native_directions':all(controls[role,c]['qualified'] for c in (0,4) for role in ('straight-plus','straight-minus',side+'-plus',side+'-minus')),
                    'heldout_bent_basis':all(healthy(cases[c,w][0]['bend']) for c in (0,4) for w in range(3)),
-                   'heldout_straight_basis':all(healthy(cases[c,w][0]['straight']) for c in (0,4) for w in range(3))}
+                   'heldout_straight_basis':all(healthy(cases[c,w][0]['straight']) for c in (0,4) for w in range(3)),
+                   'independent_curved_reference_nulls_qualified':all(healthy(null) for c in (0,4) for w in range(3) for null in cases[c,w][1])}
             if all(x is not None for vs in vals.values() for x in vs):
                 gates['window_and_aperture_stability']=all(np.ptp(v)<=.02 for v in vals.values())
                 gates['straight_and_bent_direction_share_agree']=max(abs(a-b) for a,b in zip(vals['bend'],vals['straight']))<=.03
@@ -240,7 +247,7 @@ def evaluate(data,baseline,outdir,receipt):
         small.append({'wavelength_nm':1000*wv,'sides':sides,'both_sides_qualified':all(v['qualified'] for v in sides.values())})
     raw=outdir/'directional-analysis.json'
     raw.write_text(json.dumps(finite_json(details),separators=(',',':'),allow_nan=False)+'\n')
-    pub=dict(protocol_sha256=digest(PROTOCOL),source_sha256=digest(__file__),acquisitions=identities,timing=timing,
+    pub=dict(protocol_sha256=digest(PROTOCOL),analysis_protocol_sha256=digest(ANALYSIS_PROTOCOL),source_sha256=digest(__file__),acquisitions=identities,timing=timing,
              total_CUDA_event_s=sum(v['cuda_s'] for v in timing.values()),total_native_wall_s=sum(v['wall_s'] for v in timing.values()),
              external_replay=exterior,observations=small,full_diagnostics=dict(name=raw.name,sha256=digest(raw),bytes=raw.stat().st_size),
              physical_scope='Signed cross-section flux and projection onto six physically driven finite reference states. A failed null, curvature dependence, or held-out spatial error prevents a unique directional attribution. Static dielectric absorption and intrinsic backscatter are not identified. The official Ansys data expose external ports, not internal directional fields.',

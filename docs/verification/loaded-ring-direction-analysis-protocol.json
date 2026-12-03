@@ -1,0 +1,5 @@
+{
+  "scope": "Independent review before any interior CUDA acquisitions. Keep the original primary observation and device gates. The frozen native worker is unchanged.",
+  "direction_null": "For each side, separately launched curved direction, aperture and observation window, require that projection onto the straight basis passes the same held-out E/H reconstruction, signed flux residual, condition number and Gram overlap tests as a loaded-device fit. Retain the finite measured wrong-direction share even when this test fails. A failed null cannot establish a direction verdict.",
+  "phase_sampling": "At 0.25 um separation the principal positive branch stops at about 3.09 in effective phase index. For each ordered adjacent pair and launch sign, enumerate every signed 2pi winding inside the independently known material-guidance interval 1.44 < n < 3.48 and require exactly one. Missing or ambiguous roots fail the physical propagation control. Test near-3.4 forward/reverse propagation and a genuinely reversed reference."
+}

@@ -32,6 +32,13 @@ class CircleReadoutTests(unittest.TestCase):
         np.testing.assert_allclose(axial_index(r,WAVELENGTHS[3],-1),2.4)
         self.assertTrue(healthy(out))
 
+    def test_signed_phase_branch_recovers_above_principal_nyquist_and_rejects_wrong_launch(self):
+        field=traveling(1)[1]
+        for sign in (-1,1):
+            f=np.exp(sign*2j*np.pi*3.4*np.asarray(PLANES)/WAVELENGTHS[3])[:,None,None,None]*field
+            np.testing.assert_allclose(axial_index(f,WAVELENGTHS[3],sign),3.4)
+        self.assertTrue(np.isnan(axial_index(traveling(-1),WAVELENGTHS[3],1)).all())
+
     def test_interior_mismatch_and_wrong_signed_bases_are_rejected(self):
         f,r=traveling(1),traveling(-1);d=f+.3*r
         d[1,0]=np.flip(d[1,0],axis=0)*np.asarray([(-1.)**i for i in range(d.shape[-2])])[:,None]
