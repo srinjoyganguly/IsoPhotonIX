@@ -1,0 +1,49 @@
+{
+  "schema": "isophotonix-lossless-numerical-format-v1",
+  "old_revision": "1b77031913963cd783311a200f407d0dba544b4d",
+  "algorithm": "Original bytes: UTF-8 json.dumps(document, indent=2, allow_nan=False) plus one LF.",
+  "files": [
+    {
+      "path": "v014-ring-phase-baseline.json",
+      "original_bytes": 546447,
+      "stored_bytes": 314435,
+      "original_sha256": "0ec9c1a7060140fe74a649385f16675c1432482eec2586bf739a1bb39da71f77",
+      "stored_sha256": "f4a79cae2c6f44f7ec9c913dd8826e21ec43e42e05b31cea3069115da0c5291d"
+    },
+    {
+      "path": "v014-ring-phase-wall-r16-t6000.json",
+      "original_bytes": 268052,
+      "stored_bytes": 153786,
+      "original_sha256": "b0f4dbbf6173dccf1227ba589660268a34916ccecb73c189905b0ff748dea4fb",
+      "stored_sha256": "48aae5f905518b2d250c465df172bb8a1d66f49f3ed8c799c60828c91e13e160"
+    },
+    {
+      "path": "v014-ring-phase-tidy3d.json",
+      "original_bytes": 264643,
+      "stored_bytes": 160875,
+      "original_sha256": "4dc69c0fbbff68d7405817647ad1236eaaae88b11f58e5ef1a480786b5984dc6",
+      "stored_sha256": "df3c6580749cdf6c5fd4f075d809bbe0b888bedf68c9b645ac0117d4ca6a5a48"
+    },
+    {
+      "path": "uniaxial-slab.json",
+      "original_bytes": 225821,
+      "stored_bytes": 149987,
+      "original_sha256": "6589de1d13bc5b9acbebbbcaa3005c74bd1509e778ff896d31438711f0518e3a",
+      "stored_sha256": "5698d4eeb54ce74be96c7191f12b005e4f2707c86f5abc36e7395095777aae8e"
+    },
+    {
+      "path": "uniaxial-slab-refinement.json",
+      "original_bytes": 159845,
+      "stored_bytes": 106711,
+      "original_sha256": "54d2f9ad63453a73f1238c11371d911424a2d5ead939330a64c163fee48134f2",
+      "stored_sha256": "2949248fb5dc74b79d2ee2f247e67033ab83b31284cf89fae00cf94e7c8ec563"
+    },
+    {
+      "path": "planar-eme.json",
+      "original_bytes": 254032,
+      "stored_bytes": 185260,
+      "original_sha256": "2e46bc87b6a4714513783b45c5932d53157dde6d06b8427cbf53d188ad9f9d4b",
+      "stored_sha256": "65e8b31b6e4bc6f0ada3f5dd48e8608bca9cc429ebf353991e66711ac0f41a64"
+    }
+  ]
+}

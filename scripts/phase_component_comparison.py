@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 import re
 
+if __package__:
+    from .format_spectral_evidence import readable_spectral_json
+else:
+    from format_spectral_evidence import readable_spectral_json
+
 import numpy as np
 
 from scripts.compare_loaded_ring3d import ANSYS_SHA, tidy_spectrum
@@ -576,4 +581,4 @@ if __name__=='__main__':
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('receipts',type=Path,nargs='+')
     args=p.parse_args()
-    args.output.write_text(json.dumps(analyze(args.component,args.receipts,args.vendor_sfile,args.vendor_ring_project,args.include_partial_rings,args.record_rejected_ring,args.tidy_ring_notebook,args.require_return_windows),indent=2,allow_nan=False)+'\n')
+    args.output.write_text(readable_spectral_json(analyze(args.component,args.receipts,args.vendor_sfile,args.vendor_ring_project,args.include_partial_rings,args.record_rejected_ring,args.tidy_ring_notebook,args.require_return_windows)))
