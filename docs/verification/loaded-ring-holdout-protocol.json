@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "parent": "loaded-ring-poles-protocol.json",
+  "chronology": "A supplemental hypothesis after observing the two r20 linewidths and their failed registered multi-probe harmonic-inversion gate. All rules here are recorded before inspecting any new demodulated native envelope, or the remaining r24/negative-shift linewidths. This analysis cannot replace the original protocol.",
+  "question": "Do the real retained three magnetic probes and fixed-profile backward drop signal have a common dominant single exponential which predicts an independent later interval, or is that interpretation unstable?",
+  "convention": "Complex positive-exponent demodulation at f0=1/(1.55 um) cycles/um. For a physical pole exp[-gamma*t - i2pi*f*t], the baseband ratio over delta=50 um/c is r=exp[-gamma*delta + i2pi*(f0-f)*delta]. Thus gamma=-ln|r|/delta, f=f0-arg(r)/(2pi*delta), Q=pi*f/gamma. Native t unit um/c; terms have no commercial calibration.",
+  "intervals": {
+    "training_centers_um_c": [
+      450,
+      500,
+      550,
+      600,
+      650,
+      700,
+      750
+    ],
+    "holdout_centers_um_c": [
+      1550,
+      1600,
+      1650,
+      1700,
+      1750,
+      1800,
+      1850,
+      1900
+    ],
+    "sigma_um_c": [
+      55,
+      80
+    ],
+    "symmetric_kernel_cutoff_sigma": 4,
+    "source_off_um_c": 85.71428571428571
+  },
+  "method": "For each width, demodulate at the measured sample times within ±4 sigma of each center using normalized Gaussian quadrature. The two full sets of raw samples are disjoint and lie after the corrected source. Estimate one unit-step complex multiplier by least squares of adjacent samples on the training gates, independently estimate the later multiplier for drift, estimate a single complex amplitude only on the early centers and predict, without refitting, all eight late centers. Test both Gaussian widths. Sampling within each set is correlated so this is a deterministic holdout test. The 150 um/c straight reference does not span the late interval; no matched late reference noise claim.",
+  "gates": {
+    "fit_wavelength_nm": [
+      1535,
+      1562
+    ],
+    "q_range": [
+      50,
+      100000
+    ],
+    "min_late_to_early_rms": 0.001,
+    "min_observed_amplitude_lifetimes": 2,
+    "training_relative_L2_max": 0.08,
+    "heldout_relative_L2_max": 0.15,
+    "early_late_wavelength_shift_nm_max": 0.15,
+    "early_late_Q_relative_max": 0.15,
+    "across_width_wavelength_shift_nm_max": 0.15,
+    "across_width_Q_relative_max": 0.15,
+    "cross_channel_wavelength_span_nm_max": 0.15,
+    "cross_channel_Q_relative_span_max": 0.15,
+    "peak_registration_nm_max": 0.3,
+    "linewidth_Q_relative_max": 0.15
+  },
+  "consensus": "Require the drop and at least two distinct spatial probes, all twice-filter-qualified, plus the same native dense frequency-domain peak and Q. Preserve per-signal phase/attenuation, failing tests and all obtained widths. Call agreement a supplemental dominant-pole diagnostic; original multi-probe pass/fail stays unchanged. Failed predictions can arise from multiple physical or numerical modes, residual radiation, noise, or inadequate sampling and do not prove a mode splitting.",
+  "synthetics": "Before evaluating native data, verify both signs of the source detuning with real and complex manufactured single passive poles; reject a comparable unresolved second pole and a zero signal; an out-of-band contaminant tests the narrowband scope. No extra FDTD execution."
+}
