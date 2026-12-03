@@ -25,7 +25,7 @@ def envelope(times,signals):
     return times[half:len(times)-half:thin],filtered[::thin],2*half*dt
 
 
-def models(t,z):
+def models(t,z,future=None):
     results=[]
     for start in (350,500):
         train=(t>=start)&(t<=1800)
@@ -47,6 +47,8 @@ def models(t,z):
                 log=np.log(poles)
                 train_basis=np.exp(np.arange(len(y))[:,None]*log)
                 amplitudes=np.linalg.lstsq(train_basis,y,rcond=1e-12)[0]
+                if future is not None:
+                    future(start,depth,rank,t[train][0],step,log,amplitudes,scale)
                 pred=np.exp(idx[:,None]*log)@amplitudes
                 residual=pred-truth
                 channel=np.linalg.norm(residual,axis=0)/np.linalg.norm(truth,axis=0)
