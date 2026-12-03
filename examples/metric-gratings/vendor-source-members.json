@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "git": "53c1c4985595db3480e04cfad561a298a40b1406",
+  "source_tree_sha256": "9fb6cbe57838170d0297cea88b720e0cee9e55562becc9b1edb65662e8721b06",
+  "members": {
+    "backend/__init__.py": {
+      "bytes": 44,
+      "sha256": "046df2e3976bba3b7042d9396ad9fbace7408b8dd96fc3fde3b5ded8d3c4e242",
+      "origin": "compact"
+    },
+    "backend/adapters/fdtdx3d_adapter.py": {
+      "bytes": 15727,
+      "sha256": "f5b57ed37f592feac2c891e084312b638571bad86cd533b9a0081b98e047f79f",
+      "origin": "edit"
+    },
+    "backend/adapters/fdtdx_adapter.py": {
+      "bytes": 8297,
+      "sha256": "ddd5474bb05fcacbdcbdd780d875f40773891990963ea457581b07f3f0ccc30a",
+      "origin": "compact"
+    },
+    "backend/adapters/fdtdx_guide_planes.py": {
+      "bytes": 5291,
+      "sha256": "629dcb6876a6e4dfc8019b2447ab75cd93a0adf4927706d7afea054df737a5ab",
+      "origin": "project"
+    },
+    "backend/adapters/fdtdx_guide_probes.py": {
+      "bytes": 3670,
+      "sha256": "9afad5d16d84dc594dd26b9ceb484ee0c25e7a098bd93d9b64ef43275162fdeb",
+      "origin": "project"
+    },
+    "backend/adapters/fdtdx_ports3d_adapter.py": {
+      "bytes": 31741,
+      "sha256": "c2d4dc47567d880e598d3fc3228fdac45807de4cecec32c07cbb69586d9c67df",
+      "origin": "compact"
+    },
+    "backend/adapters/fdtdx_ports_adapter.py": {
+      "bytes": 22224,
+      "sha256": "8ea9a80bad1892cc670b2d2042825bd7ef17fb128cf0a6f4f98512422843c33f",
+      "origin": "compact"
+    },
+    "backend/adapters/fdtdx_taper.py": {
+      "bytes": 12294,
+      "sha256": "3e92a38b3fa2d2bbcd739ac3430e10078cd89f40832bbc4ebae826f7cc0e5583",
+      "origin": "compact"
+    },
+    "backend/adapters/guide_point_readout.py": {
+      "bytes": 2967,
+      "sha256": "8d36404b7dc6f409cf999d7d316efc16bc3e5b8da17d0cf8b7410a9bba11777c",
+      "origin": "project"
+    },
+    "backend/archive_io.py": {
+      "bytes": 2404,
+      "sha256": "da6fa929dbfd348b1dfd2af6e51a91095d5d5bf78b14fb8a69ec708b31f8dc0b",
+      "origin": "compact"
+    },
+    "backend/component_library.py": {
+      "bytes": 37781,
+      "sha256": "9734cc1cd12df9927fadca7c402f1a39d30f6bf0e8173f5b1b151d41475d6818",
+      "origin": "compact"
+    },
+    "backend/dataset_catalog.py": {
+      "bytes": 10465,
+      "sha256": "a9f13f9f60a602fa821f02a902e7ce8175d2f73404304aaeed35191a3a6c327a",
+      "origin": "compact"
+    },
+    "backend/geometry_draft.py": {
+      "bytes": 23375,
+      "sha256": "980b3a6559651f8e72f9523289bdf6311a8317e1872a9a1086068b29457e8dbb",
+      "origin": "compact"
+    },
+    "backend/sparameters.py": {
+      "bytes": 11741,
+      "sha256": "3f438b144954a70b6eb34d0a56f2f2f186b8c62265647e4c465aa2f0b8d41e3a",
+      "origin": "compact"
+    },
+    "backend/taper_geometry.py": {
+      "bytes": 3721,
+      "sha256": "f5faad2ed60b56d8c1e4105acc4bd13a37879742bb85c46b5beb13af80260aa6",
+      "origin": "compact"
+    },
+    "backend/taper_port_geometry.py": {
+      "bytes": 1136,
+      "sha256": "0b44ce98215f8cd65d51c5d9e6a4975284221651e0a5c4543a8583457fb2e8f3",
+      "origin": "compact"
+    },
+    "docs/verification/finite-fiber-ansys-metric-protocol.json": {
+      "bytes": 2521,
+      "sha256": "5c3cf569fe1cef518a518ddc44f6a203c425482f42b89c9fdf18ba2feed0785b",
+      "origin": "project"
+    },
+    "docs/verification/finite-fiber-filed-phase.json": {
+      "bytes": 1523,
+      "sha256": "7dc357a2ff38cefa9d8d461c728482a8079e7fc532e214dbc238188339ca4c66",
+      "origin": "project"
+    },
+    "docs/verification/finite-fiber-rectilinear-device-protocol.json": {
+      "bytes": 2519,
+      "sha256": "9f0a8419c5aae9f6b87c28183cf0b82b9941e8d9ccd84c11b3c5b83fe92539e5",
+      "origin": "compact"
+    },
+    "docs/verification/v012-grating-commercial-references.json": {
+      "bytes": 5673,
+      "sha256": "e36c4f699040b718b8c6656b3eed9bc87e50ac7795b7a80a93565c3e8c5417d2",
+      "origin": "compact"
+    },
+    "scripts/audit_grating_vendor_mesh.py": {
+      "bytes": 5693,
+      "sha256": "538c616d9b025bc2cb51349ede5ff73122bc307ba392317df2513f035d536de3",
+      "origin": "compact"
+    },
+    "scripts/audit_metric_grating_source.py": {
+      "bytes": 4467,
+      "sha256": "81cf3b79c5f1016fc274ffd57be362892705631dd20d877e8ff11d8f5a65a293",
+      "origin": "project"
+    },
+    "scripts/audit_ring_vendor_project.py": {
+      "bytes": 7679,
+      "sha256": "0d19a35eae3bb6e38d307887a6b447519a27f37655c1808e669f1fbad8d446e7",
+      "origin": "compact"
+    },
+    "scripts/calibrate_finite_grating.py": {
+      "bytes": 60385,
+      "sha256": "3ba610b2ab5eb8766ba4bcb845025fada7768c607fb1a1a4d56e4f051a4511ce",
+      "origin": "compact"
+    },
+    "scripts/calibrate_loaded_ring3d.py": {
+      "bytes": 34484,
+      "sha256": "06914e8f69b6698b7fa9b4a042d13716f1cff6b60e8200758931b48dffa86e7f",
+      "origin": "project"
+    },
+    "scripts/calibrate_ring.py": {
+      "bytes": 30847,
+      "sha256": "50b544c7d7ea35efd7c826925ba435b4a25412e9a259b177b36d4fe13b245b8e",
+      "origin": "project"
+    },
+    "scripts/calibration_checkpoint.py": {
+      "bytes": 3482,
+      "sha256": "509bc378033beba68ac8d05c03f7ce7cb29c0df923a7eadceabb8de6e5c444ad",
+      "origin": "project"
+    },
+    "scripts/compare_grating_domain.py": {
+      "bytes": 4264,
+      "sha256": "f417ceffbbf2d26094f33fe0e46d41e099951978cb8c51a2c46bd87186d90868",
+      "origin": "compact"
+    },
+    "scripts/compare_grating_port_basis.py": {
+      "bytes": 9721,
+      "sha256": "816921c113e8c9475de07f00158846143a6d7e89391fc615ba9c64b92594b5d9",
+      "origin": "project"
+    },
+    "scripts/compare_grating_tidy_receiver.py": {
+      "bytes": 4090,
+      "sha256": "ccfdb495af50df9c751f2c59bbf8542994becfa33993e8dc3930cb6ee650b40d",
+      "origin": "compact"
+    },
+    "scripts/compare_loaded_ring3d.py": {
+      "bytes": 8751,
+      "sha256": "9d122853c46a93402fc383c9fe668839c5918a7825b5aeb9090e53f91ac0ec06",
+      "origin": "compact"
+    },
+    "scripts/finite_grating_metric_grid.py": {
+      "bytes": 7575,
+      "sha256": "043bac1201c2d074f8d4c70e897251d1521cddca5b2b21e2ec012a89b47c5866",
+      "origin": "compact"
+    },
+    "scripts/finite_metric_admission.py": {
+      "bytes": 8818,
+      "sha256": "291c28d74a8ebb3bf6db213a9cf087440b9466b271b8a9215c88c2a79c511e37",
+      "origin": "project"
+    },
+    "scripts/finite_metric_evolution.py": {
+      "bytes": 3384,
+      "sha256": "19c3b5f1323329eff415138fdc60decf57bfd88f978dc21def3dcfb75ef57cde",
+      "origin": "compact"
+    },
+    "scripts/focusing_metric_phase.py": {
+      "bytes": 4061,
+      "sha256": "fcf6a541e9134173d9e6e30d07017cf4633f53d0ce1bf9df3f2e15f94198d126",
+      "origin": "project"
+    },
+    "scripts/format_spectral_evidence.py": {
+      "bytes": 2937,
+      "sha256": "45bfff2e424d0ea0e10a62c6bd9ec878f1171188efdd20c95097a85d563f677d",
+      "origin": "project"
+    },
+    "scripts/gpu_timing.py": {
+      "bytes": 5407,
+      "sha256": "7150612d42ed0dbb5cfe2ab9c0feda5fa1b74d8e307ac36b62da21395f34633b",
+      "origin": "compact"
+    },
+    "scripts/grating_angular_spectrum.py": {
+      "bytes": 3469,
+      "sha256": "6cb92ee07a20d8eb7862413c0a4cf167f95806639b9374de3f42bddfabc50e5e",
+      "origin": "compact"
+    },
+    "scripts/grating_cuda_identity.py": {
+      "bytes": 3426,
+      "sha256": "b6361ca12ebf470b5ae5d3ed02946b5026a49ff3142825c4afec0abc5b35b4c0",
+      "origin": "compact"
+    },
+    "scripts/grating_emission.py": {
+      "bytes": 4940,
+      "sha256": "43cf1048a5374cdba38f8d55c57355f338a769873897ac31e9aee0aa2d781f76",
+      "origin": "compact"
+    },
+    "scripts/grating_mirror.py": {
+      "bytes": 1472,
+      "sha256": "201bc4850163a537ccd875417d15467637dedea6c24bb741bbf72b67ea64fad5",
+      "origin": "compact"
+    },
+    "scripts/grating_residual_depth.py": {
+      "bytes": 2152,
+      "sha256": "6de5e3c879d23424afdb6f7879870e93bd7a0c6dd5d0ac082ec74b252fbd1b38",
+      "origin": "compact"
+    },
+    "scripts/grating_tooth_depth.py": {
+      "bytes": 2290,
+      "sha256": "5cf20a3d4cfbada14257da43fd02680e36e0f650a38615ef617220880673f8ad",
+      "origin": "compact"
+    },
+    "scripts/lumerical_grating3d.py": {
+      "bytes": 6555,
+      "sha256": "c94d48be928224ace40059572c8440d537c3a6e868d84ce78f74ec77a19ad28f",
+      "origin": "compact"
+    },
+    "scripts/measure_finite_metric.py": {
+      "bytes": 19997,
+      "sha256": "1179014647b7648d2845691f23428d0cb35d744ca42d335fb8dcc06fee421f6a",
+      "origin": "project"
+    },
+    "scripts/measure_loaded_ring_losses.py": {
+      "bytes": 9232,
+      "sha256": "82437d514e203760a84c84bea376ded18eb75ad857972f84acf82940ce05effa",
+      "origin": "project"
+    },
+    "scripts/measure_rectilinear_tooth.py": {
+      "bytes": 10320,
+      "sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+      "origin": "compact"
+    },
+    "scripts/metric_duration.py": {
+      "bytes": 4584,
+      "sha256": "b8723a1c01c3f60d9549a23b0f83f7844f64984350b7b9a23c6ff44b087407d7",
+      "origin": "project"
+    },
+    "scripts/metric_focusing_grating.py": {
+      "bytes": 6010,
+      "sha256": "c4061b2b4ec0fd8b1c91e97fa682a5773a0fc149092a3bb8236d0441b26506a5",
+      "origin": "project"
+    },
+    "scripts/metric_focusing_setup.py": {
+      "bytes": 3339,
+      "sha256": "ac1af64e954f875e88963868a0e12be8b11c0e596e9d31261a2c0039fd1ce69e",
+      "origin": "project"
+    },
+    "scripts/metric_gaussian_phase.py": {
+      "bytes": 2172,
+      "sha256": "d5a99b4b39953bfebdb39c4d667b297ac3f9132e186f117e2f5ea7adfd09a7d2",
+      "origin": "project"
+    },
+    "scripts/metric_native_checkpoint.py": {
+      "bytes": 7272,
+      "sha256": "29ab10571304194d6387fcac89f7ed712921c7732ffd9c0f65c69404e7b93ee5",
+      "origin": "project"
+    },
+    "scripts/metric_observation_plane.py": {
+      "bytes": 1989,
+      "sha256": "ae4ae2765c62df72af4811128071c0e723ffdba3830827e523668a1ba5b996fb",
+      "origin": "compact"
+    },
+    "scripts/metric_target_resources.py": {
+      "bytes": 2582,
+      "sha256": "45c5eb2644ffdc5be9e38eabc8c00acccc8be760f5811017b6e193c70d2ffc8c",
+      "origin": "compact"
+    },
+    "scripts/phase_component_comparison.py": {
+      "bytes": 36616,
+      "sha256": "92bd49784cf156def0fdbeb1c7439fe632ef331b385717fdfaff3aca9749b3b7",
+      "origin": "project"
+    },
+    "scripts/phase_ring_basis.py": {
+      "bytes": 4529,
+      "sha256": "19000ea3a91e18dfbee13d5a7c05a7573352712d7f2fe650096118f9443b75a9",
+      "origin": "project"
+    },
+    "scripts/phase_stability_check.py": {
+      "bytes": 3190,
+      "sha256": "c2fca4bb558501f9d3896f5b4bb9657689bc5a56188aaf8c96f6bf383453551e",
+      "origin": "project"
+    },
+    "scripts/plan_grating_memory.py": {
+      "bytes": 4262,
+      "sha256": "d43de682cad958e9ebf2967e1f34462d12420736b2ae9ada3e3116294ad81670",
+      "origin": "compact"
+    },
+    "scripts/profile_finite_metric.py": {
+      "bytes": 3022,
+      "sha256": "47a46c8a445530a497c46d523c9fa1f82b55e4fc57769d10b0999b4622ede709",
+      "origin": "project"
+    },
+    "scripts/qualify_finite_metric.py": {
+      "bytes": 8997,
+      "sha256": "2068bd7cef86c057bab7e49f4ec8d2f821e35292a03c9f4b4b40f281985de4bb",
+      "origin": "project"
+    },
+    "scripts/reciprocal_ring_wall.py": {
+      "bytes": 6920,
+      "sha256": "2637d8eb250f463f3ac5590155a1ea0d4b26c3056b4f423ac24fe236ab143ede",
+      "origin": "project"
+    },
+    "scripts/reduce_finite_metric_device.py": {
+      "bytes": 7250,
+      "sha256": "aaa79c2c1cb713f0ff07fe6b5d05984e396b20a3f1aa2ac3118714c2fa985106",
+      "origin": "project"
+    },
+    "scripts/reference_finite_grating.py": {
+      "bytes": 8873,
+      "sha256": "4768b264d30e3b33247455585f7b9c69db94d84a2a3ac1ea1f7b7420d076514e",
+      "origin": "compact"
+    },
+    "scripts/ring_ade_stage.py": {
+      "bytes": 5000,
+      "sha256": "362825c1a93720212ea90e0d8c643116aadb3eb1423d601d54ff7dfda9b92e1a",
+      "origin": "project"
+    },
+    "scripts/ring_palik_dispersion.py": {
+      "bytes": 3168,
+      "sha256": "c4022b31af93243b2c6951c5bbf0d1e7dfcfddb2f1b46475ec66087a508aab0e",
+      "origin": "project"
+    },
+    "scripts/ring_stage_provenance.py": {
+      "bytes": 7600,
+      "sha256": "240e2a40950cc0aff03e57233519ca530312e0da1dc6754a4a0b7c4774058f51",
+      "origin": "project"
+    },
+    "scripts/ring_wall_tensor.py": {
+      "bytes": 5844,
+      "sha256": "2052e099bb8f72e6e358f4171521f605a054525b1a49eb61b98bb0b2943895d2",
+      "origin": "project"
+    },
+    "scripts/summarize_metric_settling.py": {
+      "bytes": 2838,
+      "sha256": "7e0c8551d0b3b98cbc28bf20cf1c3372b913fb4991c1c8fc37bf27996b3836d8",
+      "origin": "compact"
+    }
+  },
+  "edits": {
+    "backend/adapters/fdtdx3d_adapter.py": {
+      "base_sha256": "c6f03c3095ee87a829e44de9f1f27148ee44a22ad3196c48c66577f02f907f0f",
+      "replacements": [
+        [
+          86,
+          86,
+          "    from .fdtdx_guide_planes import detectors as modal_detectors, readout as modal_readout\n"
+        ],
+        [
+          136,
+          136,
+          "    mode_planes, mode_placements = modal_detectors(fdtdx, config, layout)\n    receivers.extend(mode_planes)\n    constraints.extend(mode_placements)\n"
+        ],
+        [
+          182,
+          182,
+          "    plane_arrays, plane_meta = modal_readout(config, layout, final_arrays, sim.time_step_duration)\n"
+        ],
+        [
+          183,
+          184,
+          "        raw_fields=raw_fields, raw_epsilon=raw_epsilon, **axes, **raw_axes, **probe_arrays, **plane_arrays)\n"
+        ],
+        [
+          186,
+          187,
+          "    return {**probe_meta, **plane_meta, \"performance\": performance, \"solver\": \"fdtdx\", \"device\": requested, \"actual_device\": str(actual), \"device_name\": actual.device_kind,\n"
+        ]
+      ]
+    }
+  }
+}

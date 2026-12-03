@@ -1,0 +1,43 @@
+"""Portable acquisition source reconstruction from a distribution without Git."""
+from hashlib import sha256
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+from backend.metric_grating_sources import BASE, SHARED
+from backend.vendor_grating_sources import CASES,EXPORT,ROOT,SOURCE,TREE,project_files,sources,vendor_export
+
+
+class FullGratingSources(unittest.TestCase):
+    def test_plain_package_and_corrupt_project_member(self):
+        project=project_files(ROOT)
+        self.assertEqual(len(project),31)
+        indexes=json.loads((ROOT/BASE/'compact-40-members.json').read_bytes())
+        with TemporaryDirectory() as stage:
+            root=Path(stage)
+            names={SOURCE,EXPORT,SHARED,BASE+'/compact-40-members.json',BASE+'/compact-40-export.json',
+                   'scripts/rectilinear_grating_replay.py','CREDITS.md',
+                   *[BASE+'/'+part for part in indexes['segments']],*project}
+            for name in names:
+                dst=root/name;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes((ROOT/name).read_bytes())
+            available,_=sources(root)
+            files={name:sha256(data).hexdigest() for name,data in sorted(available.items())}
+            self.assertEqual(sha256(json.dumps(files,separators=(',',':')).encode()).hexdigest(),TREE)
+            expected=json.loads((root/EXPORT).read_bytes())['cases']
+            for case in CASES:
+                blob=vendor_export(case,root)
+                self.assertEqual(sha256(blob).hexdigest(),expected[case]['sha256'])
+                with ZipFile(io.BytesIO(blob)) as zf:
+                    members=json.loads(zf.read('manifest.json'))['files']
+                    self.assertEqual(len(members),76)
+                    self.assertTrue(all(sha256(zf.read(n)).hexdigest()==v for n,v in members.items()))
+                    cfg=json.loads(zf.read('design.json'))
+                    self.assertEqual(f"{cfg['geometry']}-{cfg['local_tooth_nm']}",case)
+                    self.assertEqual(cfg['target'],'gpu')
+            worker=root/'scripts/measure_finite_metric.py'
+            worker.write_bytes(worker.read_bytes().replace(b'center_observation',b'center_observatioX',1))
+            with self.assertRaisesRegex(ValueError,'measured source differs'):
+                vendor_export('tidy3d-40',root)

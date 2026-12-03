@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "common": {
+    "7582dcbe875d5c31a4dc5f3f3a9f11bb3b6870c86b3ee6afb05c246b0525dc24": {
+      "bytes": 18612,
+      "compact_export": "CREDITS.md"
+    },
+    "285e1388f8e1cd037d258a74a6397acbaab5644c9a7b8cf2a71d584a829bb5b3": {
+      "bytes": 1089,
+      "compact_export": "LICENSE"
+    },
+    "ae936bb89ff733d90ff4f7734f1f5029fed4aa92e8224dd0ed17160af88b5f9b": {
+      "bytes": 1535,
+      "text": "# FDTDX rectilinear grating\n\nExtract this entire archive on Linux or WSL2. In a separate Python 3.11 environment install `python -m pip install -r requirements.txt`. Alternatively set the FDTDX_WHEEL environment variable to a locally downloaded official 0.6.3 wheel to use an existing FDTDX environment without replacing its installation. The checked wheel takes precedence in the replay directory. The tested wheel SHA-256 is `477082a19fc447d50812c69dbe5c7597daafbc68dc4d1001976b5d8d96feb2ae`. GPU designs require an accessible NVIDIA CUDA 12 device. Each machine measures its own resource admission before propagation.\n\nRun `python run.py` or open `grating.ipynb` from the extracted directory. Set `FDTDX_PYTHON` if the notebook and solver use different Python environments. The solver produces separate, SHA-256-identified incident and device fields, Yee coordinates, lockstep snapshots and measured propagation timings. Reusing an output directory continues the captured design. Choose a new `--output` directory to repeat the physical acquisitions. A 20 nm design also acquires the full 40 nm source and device, then compares both complex spectra with the same physical ports.\n\nThe compact eight-tooth, 3 µm-taper design is a local self-check. The full twenty-tooth, 50 µm-taper design reproduces the straight Tidy3D example. Its commercial reference is published guided power at five wavelengths. The Ansys comparison concerns a different focusing grating with a physical fiber and independent four-coefficient reference data.\n"
+    },
+    "47e63f29f079307e5d9f48188157361cd1fafecefd8593639866816b1f96272d": {
+      "bytes": 70,
+      "text": "{\n  \"geometry\": \"tidy3d\",\n  \"local_tooth_nm\": 40,\n  \"target\": \"gpu\"\n}\n"
+    },
+    "4477347d1677d494089f63d15c9c3722285f72f9d1d4128e297690b99895d08f": {
+      "bytes": 2395,
+      "text": "{\n  \"nbformat\": 4,\n  \"nbformat_minor\": 5,\n  \"metadata\": {\n    \"kernelspec\": {\n      \"display_name\": \"Python 3\",\n      \"name\": \"python3\",\n      \"language\": \"python\"\n    }\n  },\n  \"cells\": [\n    {\n      \"cell_type\": \"markdown\",\n      \"id\": \"title\",\n      \"metadata\": {},\n      \"source\": [\n        \"# Finite-width grating\\n\",\n        \"Run the local Maxwell reference and device, then inspect their independent guided-mode projection.\"\n      ]\n    },\n    {\n      \"cell_type\": \"code\",\n      \"id\": \"run\",\n      \"metadata\": {},\n      \"source\": [\n        \"from pathlib import Path\\n\",\n        \"from run import run\\n\",\n        \"output = Path(\\\"notebook-results\\\")\\n\",\n        \"report = run(output)\\n\",\n        \"power = report.get(\\\"guide_power\\\", report.get(\\\"native_power\\\"))\\n\",\n        \"for wave, value in zip(report[\\\"wavelength_um\\\"], power, strict=True):\\n\",\n        \"    print(f\\\"{1000*wave:.0f} nm: {100*value:.5f}%\\\")\\n\"\n      ],\n      \"execution_count\": null,\n      \"outputs\": []\n    },\n    {\n      \"cell_type\": \"code\",\n      \"id\": \"field\",\n      \"metadata\": {},\n      \"source\": [\n        \"import numpy as np\\n\",\n        \"import matplotlib.pyplot as plt\\n\",\n        \"selected_mesh = report.get(\\\"mesh_nm\\\", 40)\\n\",\n        \"archive, = (output / \\\"native\\\").glob(f\\\"*-{selected_mesh}nm-device-*.npz\\\")\\n\",\n        \"with np.load(archive, allow_pickle=False) as fields:\\n\",\n        \"    i = np.argmin(abs(fields[\\\"wavelength_um\\\"] - 1.55))\\n\",\n        \"    y = fields[\\\"port_y_edges_um\\\"][:-1]\\n\",\n        \"    z_edges = fields[\\\"port_z_edges_um\\\"]\\n\",\n        \"    z = (z_edges[1:] + z_edges[:-1]) / 2\\n\",\n        \"    ey = fields[\\\"output\\\"][-1, i, 1, 0].real\\n\",\n        \"lim = np.max(abs(ey))\\n\",\n        \"fig, ax = plt.subplots()\\n\",\n        \"mesh = ax.pcolormesh(y, z, ey.T, shading=\\\"nearest\\\", cmap=\\\"RdBu_r\\\", vmin=-lim, vmax=lim)\\n\",\n        \"ax.set(xlabel=\\\"y (µm)\\\", ylabel=\\\"z (µm)\\\", title=\\\"Real output-plane Ey at 1550 nm\\\", aspect=\\\"equal\\\")\\n\",\n        \"fig.colorbar(mesh, ax=ax, label=\\\"Native phasor amplitude\\\")\\n\",\n        \"from IPython.display import Image, display\\n\",\n        \"from io import BytesIO\\n\",\n        \"picture = BytesIO()\\n\",\n        \"fig.savefig(picture, format=\\\"png\\\", dpi=125, bbox_inches=\\\"tight\\\")\\n\",\n        \"display(Image(data=picture.getvalue()))\\n\",\n        \"plt.close(fig)\\n\"\n      ],\n      \"execution_count\": null,\n      \"outputs\": []\n    }\n  ]\n}\n"
+    },
+    "986edffa455359aca6b59a16bbd5660161d694edd9a44cbf3f39ec465007e5e3": {
+      "bytes": 1069,
+      "compact_export": "licenses/FDTDX-MIT.txt"
+    },
+    "17452921b4decc31707ab138d96dd470f55c112099d7126bfa933ecefa9f4034": {
+      "bytes": 107,
+      "text": "fdtdx==0.6.3\njax[cuda12]==0.10.2\njaxlib==0.10.2\nnumpy==2.4.6\nscipy==1.17.1\ntidy3d==2.11.2\npydantic==2.13.4\n"
+    },
+    "9c2dd5d9d51da110d754619e73b452fe981fa466d7b2e60f9b8a82a3922f4d44": {
+      "bytes": 6098,
+      "project": "scripts/rectilinear_grating_replay.py"
+    },
+    "bc50c50ed4065f590dd45aaf8e635d02fb7d457a6300f590b82821268d00bee2": {
+      "bytes": 70,
+      "text": "{\n  \"geometry\": \"tidy3d\",\n  \"local_tooth_nm\": 20,\n  \"target\": \"gpu\"\n}\n"
+    },
+    "69e7f63901b095d380fc1cd1bf558d9a8109e8639ea1ec5e28145020eaa9775c": {
+      "bytes": 73,
+      "text": "{\n  \"geometry\": \"lumerical\",\n  \"local_tooth_nm\": 40,\n  \"target\": \"gpu\"\n}\n"
+    },
+    "ad6363869a4be85581f1d661ec4ad154a7202152b486039a6b46f98720921f4b": {
+      "bytes": 73,
+      "text": "{\n  \"geometry\": \"lumerical\",\n  \"local_tooth_nm\": 20,\n  \"target\": \"gpu\"\n}\n"
+    }
+  },
+  "cases": {
+    "tidy3d-40": {
+      "sha256": "8d4aa05647a1dd36314461494653f19948bfc0a2b0bcdaf2d57694844deb6d9b",
+      "members": {
+        "CREDITS.md": "7582dcbe875d5c31a4dc5f3f3a9f11bb3b6870c86b3ee6afb05c246b0525dc24",
+        "LICENSE": "285e1388f8e1cd037d258a74a6397acbaab5644c9a7b8cf2a71d584a829bb5b3",
+        "README.md": "ae936bb89ff733d90ff4f7734f1f5029fed4aa92e8224dd0ed17160af88b5f9b",
+        "design.json": "47e63f29f079307e5d9f48188157361cd1fafecefd8593639866816b1f96272d",
+        "grating.ipynb": "4477347d1677d494089f63d15c9c3722285f72f9d1d4128e297690b99895d08f",
+        "licenses/FDTDX-MIT.txt": "986edffa455359aca6b59a16bbd5660161d694edd9a44cbf3f39ec465007e5e3",
+        "requirements.txt": "17452921b4decc31707ab138d96dd470f55c112099d7126bfa933ecefa9f4034",
+        "run.py": "9c2dd5d9d51da110d754619e73b452fe981fa466d7b2e60f9b8a82a3922f4d44"
+      }
+    },
+    "tidy3d-20": {
+      "sha256": "b446d4342c42544f11b0fe4cedd282ef96eb768e86978bbf98de9338226c4129",
+      "members": {
+        "CREDITS.md": "7582dcbe875d5c31a4dc5f3f3a9f11bb3b6870c86b3ee6afb05c246b0525dc24",
+        "LICENSE": "285e1388f8e1cd037d258a74a6397acbaab5644c9a7b8cf2a71d584a829bb5b3",
+        "README.md": "ae936bb89ff733d90ff4f7734f1f5029fed4aa92e8224dd0ed17160af88b5f9b",
+        "design.json": "bc50c50ed4065f590dd45aaf8e635d02fb7d457a6300f590b82821268d00bee2",
+        "grating.ipynb": "4477347d1677d494089f63d15c9c3722285f72f9d1d4128e297690b99895d08f",
+        "licenses/FDTDX-MIT.txt": "986edffa455359aca6b59a16bbd5660161d694edd9a44cbf3f39ec465007e5e3",
+        "requirements.txt": "17452921b4decc31707ab138d96dd470f55c112099d7126bfa933ecefa9f4034",
+        "run.py": "9c2dd5d9d51da110d754619e73b452fe981fa466d7b2e60f9b8a82a3922f4d44"
+      }
+    },
+    "lumerical-40": {
+      "sha256": "cc8053eb9fad36c9024073e60f857f1be20a304686ff4e8ff077092fccbe4d54",
+      "members": {
+        "CREDITS.md": "7582dcbe875d5c31a4dc5f3f3a9f11bb3b6870c86b3ee6afb05c246b0525dc24",
+        "LICENSE": "285e1388f8e1cd037d258a74a6397acbaab5644c9a7b8cf2a71d584a829bb5b3",
+        "README.md": "ae936bb89ff733d90ff4f7734f1f5029fed4aa92e8224dd0ed17160af88b5f9b",
+        "design.json": "69e7f63901b095d380fc1cd1bf558d9a8109e8639ea1ec5e28145020eaa9775c",
+        "grating.ipynb": "4477347d1677d494089f63d15c9c3722285f72f9d1d4128e297690b99895d08f",
+        "licenses/FDTDX-MIT.txt": "986edffa455359aca6b59a16bbd5660161d694edd9a44cbf3f39ec465007e5e3",
+        "requirements.txt": "17452921b4decc31707ab138d96dd470f55c112099d7126bfa933ecefa9f4034",
+        "run.py": "9c2dd5d9d51da110d754619e73b452fe981fa466d7b2e60f9b8a82a3922f4d44"
+      }
+    },
+    "lumerical-20": {
+      "sha256": "19b7bda57a328bb75d53b3ad90c81aabef1147b8c54081fbc614019918f077fc",
+      "members": {
+        "CREDITS.md": "7582dcbe875d5c31a4dc5f3f3a9f11bb3b6870c86b3ee6afb05c246b0525dc24",
+        "LICENSE": "285e1388f8e1cd037d258a74a6397acbaab5644c9a7b8cf2a71d584a829bb5b3",
+        "README.md": "ae936bb89ff733d90ff4f7734f1f5029fed4aa92e8224dd0ed17160af88b5f9b",
+        "design.json": "ad6363869a4be85581f1d661ec4ad154a7202152b486039a6b46f98720921f4b",
+        "grating.ipynb": "4477347d1677d494089f63d15c9c3722285f72f9d1d4128e297690b99895d08f",
+        "licenses/FDTDX-MIT.txt": "986edffa455359aca6b59a16bbd5660161d694edd9a44cbf3f39ec465007e5e3",
+        "requirements.txt": "17452921b4decc31707ab138d96dd470f55c112099d7126bfa933ecefa9f4034",
+        "run.py": "9c2dd5d9d51da110d754619e73b452fe981fa466d7b2e60f9b8a82a3922f4d44"
+      }
+    }
+  }
+}
