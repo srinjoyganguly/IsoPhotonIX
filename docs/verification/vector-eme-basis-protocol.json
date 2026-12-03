@@ -1,0 +1,5 @@
+{
+  "schema":"isophotonix-vector-eme-basis-v1",
+  "registration":"The 4-mode r32 strip step retained a 20.2% pointwise continuity defect for the third incident mode. Run new 8- and 12-mode bases on both physical meshes, with the same geometry, indices, reference planes, incoming channels, reciprocal projection and shifts. Preserve measurements for every incident channel, including auxiliary supercell radiation states.",
+  "gates":"For each previously retained incident channel, test 10% full-field continuity, 2% signed physical Poynting power closure, reciprocity within 2% and <=0.02 absolute stable principal through power for successive basis sizes. Identify channels above or below the exterior light line. Do not reinterpret numerical power closure as radiation convergence. Test both projection-side conventions."
+}
