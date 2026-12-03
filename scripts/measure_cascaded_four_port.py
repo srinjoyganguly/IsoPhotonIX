@@ -74,6 +74,7 @@ if __name__ == "__main__":
     parser.add_argument("--mesh", type=int, choices=(16, 20))
     parser.add_argument("--count", type=int, choices=(1, 2))
     parser.add_argument("--workers", type=int, choices=(1, 2, 3, 4), default=2)
+    parser.add_argument("--after-time", type=int, choices=(140,300),default=140,help="registered maximum post-source time in µm/c")
     args = parser.parse_args()
     if args.action == "prepare":
         prepare(args.root)
@@ -85,6 +86,8 @@ if __name__ == "__main__":
             raise ValueError("The physical mask changed since preparation.")
         model=json.loads((case/"model.json").read_bytes())
         out = args.root / f"r{args.mesh}-n{args.count}"
-        result = measure_physical_model(model, out, args.mesh, 140., jobs=args.workers,
+        if args.after_time != 140:
+            out = out.with_name(out.name+f"-cap{args.after_time}")
+        result = measure_physical_model(model, out, args.mesh, float(args.after_time), jobs=args.workers,
                                         minimum_ringdown=32., resume=out.exists())
         print(result["case"], result["all_stages_settled"], flush=True)
