@@ -1,0 +1,20 @@
+{
+  "schema": "isophotonix-calibration-catalog-studio-v1",
+  "procedure": "scripts/check_calibration_storage.cjs",
+  "archive_count": 89,
+  "optional_bytes": 708043460,
+  "selected_id": "docs/verification/v014-grating3d-lumerical-mirror-r20-return-windows-arrays.npz",
+  "size_bytes": 57542410,
+  "sha256": "7cf219dd6ab6e135b6011bfa692fa12a4b66c42f6fca46b52abc965576eb828c",
+  "origin_revision": "8ecd616d66708f1648ddde8626545b02729bbd2e",
+  "network_requests_outside_localhost": 0,
+  "checks": [
+    "catalog",
+    "search",
+    "empty search",
+    "pinned data link",
+    "digest",
+    "explicit restore command",
+    "390 and 1440 px viewports"
+  ]
+}

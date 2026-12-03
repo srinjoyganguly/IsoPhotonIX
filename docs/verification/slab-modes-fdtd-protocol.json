@@ -1,0 +1,10 @@
+{
+  "schema":"isophotonix-slab-mode-native-propagation-control-v1",
+  "source":"Registered after primary transverse measurements and before independent time-domain acquisition.",
+  "geometry":"Uninterrupted symmetric core index 2.0, cladding 1.44, thickness 1.0 µm along y. Domain 10 × 10 µm in x/y, invariant z, one-micrometre PML on all four exterior sides. The core extends through both x absorbers.",
+  "overlap":"Launch even fundamental TE and TM separately via native Meep EigenModeSource at x=-3.0 µm. Compare signed complex forward modal amplitude at x=+1 to x=-1 µm. Also save complex same-component central E or H DFT at both physical planes and a late convergence control. No phase rotation or fitted gauge. One sample at 1.55 µm.",
+  "meshes":[24,48],
+  "time":"Gaussian source fwidth 0.16 inverse µm, cutoff 5. First DFT at 90 µm/c after the pulse, then integrate 30 µm/c longer. The mode apertures span 8 µm, y centered. Use native MPB eigensolver with eig_resolution equal to the FDTD grid.",
+  "gates":{"finest_forward_modal_power_ratio_error":0.015,"finest_phase_error_rad_vs_MPB_beta_times_2um":0.08,"finest_independent_center_field_phase_error_rad":0.08,"late_complex_ratio_change":0.0001},
+  "scope":"Local lossless straight-guide forward through coefficient across 2 µm. Modal receiver gauge independently checked with a physical phasor. No facet, physical reflection calibration, multi-section EME or vendor S-matrix is implied."
+}
