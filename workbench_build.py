@@ -39,6 +39,13 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.t
          'examples/ports3d-gap.json', 'examples/ports3d-straight.json', 'examples/slab-waveguide.json')
 
 
+
+FILES += tuple('examples/hierarchical-coupler/'+name for name in
+               ('design.gds','network-r16.json','placements.json','schematic.json','swapped-schematic.json'))
+FILES += ('docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
+          'docs/verification/multiport-layout-interchange.json')
+FILES += ('examples/finite-guide-multimode.json','examples/ebeam-optical-mask-rules.json','docs/licenses/SIEPIC-EBEAM-MIT.txt','scripts/grating_residual_depth.py','docs/verification/finite-fiber-research-routes.json')
+
 FILES += tuple('examples/material-fit/'+name for name in ('silicon-295K.json','green-control.json'))
 
 FILES += tuple('examples/etched-profile/'+name for name in ('recipe.json','process.json','protected-strip.gds'))
@@ -131,7 +138,8 @@ def verify_frontend_identity(root, assets, admitted):
     return 'frontend/dist/.vite/build-identity.json'
 
 
-MODULES += ('help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell')
+ADAPTERS += ['meep_guide_ports']
+MODULES += ('guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
 
 
 def runtime_files():
@@ -151,6 +159,12 @@ def runtime_files():
         if row['geometry'] not in ('lumerical','tidy3d'):
             raise ValueError('Unexpected reciprocal ring geometry.')
         selected.add(f"docs/verification/v014-ring-memory-{row['geometry']}-r24-reciprocal.json")
+    fiber_routes=json.loads((ROOT/'docs/verification/finite-fiber-research-routes.json').read_text())['routes']
+    for route in fiber_routes:
+        for filename in (route.get('memory_profile'),route.get('proof')):
+            if filename:
+                if not re.fullmatch(r'[a-zA-Z0-9_-]+[.]json',filename):raise ValueError('Invalid fiber verification filename.')
+                selected.add('docs/verification/'+filename)
     grating_routes=json.loads((ROOT/'docs/verification/v014-grating-meshes.json').read_text())['qualified']
     for route in grating_routes:
         if route['resolution'] >= 16:

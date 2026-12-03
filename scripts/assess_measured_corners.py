@@ -39,6 +39,7 @@ def assess(root):
     return dict(schema="isophotonix-paired-measured-die-means-v1", citation="https://doi.org/10.1364/PRJ.6.001008",
             published_input="Table 4 paired width/height means and uncertainties, Fig. 2/Section 6 sidewall assumption.",
             published_source_sha256=sha(root/"xing-2018.pdf"),
+            studio=read(root/"studio-browser.json"),
             conditions=dict(wavelength_um=1.55,core_index=3.48,cladding_index=1.44,sidewall_from_wafer_deg=85),
             independent_analytic_guide=controls, results=results,
             edge_minus_center_predicted_neff=results["edge"]["fem_neff"]-results["center"]["fem_neff"],

@@ -174,10 +174,12 @@ frontend/src/EvolutionPlayer.tsx
 frontend/src/FieldCanvas.tsx
 frontend/src/FilmHeatResults.tsx
 frontend/src/FilmResults.tsx
+frontend/src/FiniteGratingEvidence.tsx
 frontend/src/GeometryEditor.tsx
 frontend/src/GeometryViewport.css
 frontend/src/GeometryViewport.tsx
 frontend/src/GpuPerformance.tsx
+frontend/src/GuideExperimentControls.tsx
 frontend/src/ImportMeasuredMaterial.tsx
 frontend/src/LayoutProbe.tsx
 frontend/src/LocalGuides.tsx
@@ -215,6 +217,7 @@ frontend/src/ProjectSlabModes.tsx
 frontend/src/ProjectStorage.tsx
 frontend/src/ProjectStudies.tsx
 frontend/src/ProjectStudio.tsx
+frontend/src/ProjectVectorEme.tsx
 frontend/src/PropagationComparison.tsx
 frontend/src/PublicBenchmarks.tsx
 frontend/src/ResonanceAction.tsx
@@ -237,6 +240,8 @@ frontend/src/StudioHelp.tsx
 frontend/src/Study3DPanel.tsx
 frontend/src/StudyRecommendation.tsx
 frontend/src/ThinFilm.tsx
+frontend/src/VectorEmeResults.tsx
+frontend/src/VectorPeriodicCell.tsx
 frontend/src/api.ts
 frontend/src/calibratedComponents.css
 frontend/src/circuitModel.ts
@@ -285,7 +290,9 @@ requirements-api.txt
 scripts/acquire_strip_mode_area.py
 scripts/analyze_strip_mode_area.py
 scripts/assess_evanescent_meep.py
+scripts/assess_measured_corners.py
 scripts/assess_mode_material_controls.py
+scripts/assess_open_vector_modes.py
 scripts/assess_strip_interface_area.py
 scripts/audit_fdfd_evanescent.py
 scripts/audit_lorentz_yee_faces.py
@@ -295,7 +302,9 @@ scripts/build_gpu_performance_index.py
 scripts/build_local_release.py
 scripts/build_spatial_calibration_index.py
 scripts/check_benchmark_manifest.py
+scripts/check_configurable_guide_studio.cjs
 scripts/check_dependency_advisories.py
+scripts/check_finite_fiber_evidence.cjs
 scripts/check_fitted_ridge_studio.cjs
 scripts/check_guide_links.py
 scripts/check_half_open_interface.cjs
@@ -305,6 +314,9 @@ scripts/check_material_assignment_studio.cjs
 scripts/check_material_fit_export.py
 scripts/check_material_fit_studio.cjs
 scripts/check_material_library_fdtdx.cjs
+scripts/check_measured_corner_studio.cjs
+scripts/check_measured_corners_fem.py
+scripts/check_measured_corners_tidy.py
 scripts/check_native_tests.py
 scripts/check_ring_upper_source_halos.py
 scripts/check_sdist_contents.py
@@ -314,6 +326,8 @@ scripts/check_strip_interface_tensor.py
 scripts/check_strip_operator_sampling.py
 scripts/check_strip_sweep_studio.cjs
 scripts/check_strip_vector_studio.cjs
+scripts/check_vector_cell_studio.cjs
+scripts/check_vector_eme_studio.cjs
 scripts/compare_basis_targets.py
 scripts/compare_fitted_ridge_targets.py
 scripts/curved_ring_coupler.py
@@ -329,6 +343,7 @@ scripts/loaded_ring_x_spectra.py
 scripts/localize_upper_ring_residual.py
 scripts/measure_evanescent_meep.py
 scripts/measure_lorentz_pml_control.py
+scripts/measure_open_vector_modes.py
 scripts/measure_tir_termination.py
 scripts/plot_fdfd_evanescent.py
 scripts/plot_loaded_ring_direction.py
@@ -337,16 +352,23 @@ scripts/plot_ring_upper_response.py
 scripts/plot_strip_vector_modes.py
 scripts/plot_upper_residual.py
 scripts/profile_ring_wall_memory.py
+scripts/qualify_cascade_hierarchy.py
 scripts/qualify_fdfd_active_material.py
 scripts/qualify_fdtdx_lorentz.py
 scripts/qualify_loaded_ring_poles.py
 scripts/qualify_material_fit.py
 scripts/qualify_material_refinement.py
+scripts/qualify_measured_corners.py
 scripts/qualify_ring_loaded_paths.py
 scripts/qualify_ring_upper_response.py
 scripts/qualify_strip_registration.py
 scripts/qualify_strip_vector_modes.py
 scripts/qualify_strip_vector_sweep.py
+scripts/qualify_vector_eme.py
+scripts/qualify_vector_periodic.py
+scripts/qualify_vector_reactive.py
+scripts/qualify_weak_vector_port.py
+scripts/refine_vector_eme_basis.py
 scripts/replay_matched_interfaces.py
 scripts/replay_strip_vector_modes.py
 scripts/restore_ring_numerics.py
@@ -392,6 +414,7 @@ src/photonics_workbench/__init__.py
 tests/test_ade_evidence.py
 tests/test_basis_convergence.py
 tests/test_beamz_planar.py
+tests/test_configurable_guide.py
 tests/test_design_objectives.py
 tests/test_diffraction_pair.py
 tests/test_electrostatic_project.py
@@ -402,6 +425,7 @@ tests/test_fitted_material_library.py
 tests/test_frontend_build_identity.py
 tests/test_guide_navigation.py
 tests/test_help_guides.py
+tests/test_measured_corner.py
 tests/test_measured_material_fit.py
 tests/test_mode_material_controls.py
 tests/test_parameter_sweep.py
@@ -418,4 +442,6 @@ tests/test_source_distribution.py
 tests/test_strip_mode_area.py
 tests/test_strip_mode_sweep.py
 tests/test_upper_ring_network.py
+tests/test_vector_eme.py
+tests/test_vector_periodic_cell.py
 workbench_build.py

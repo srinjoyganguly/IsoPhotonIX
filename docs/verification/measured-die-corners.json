@@ -620,5 +620,19 @@
     }
   },
   "edge_minus_center_predicted_neff": -0.007030319902057158,
-  "interpretation": "Geometry measurements come from the publication; the indices and optical fields are local predictions. The conforming FEM has explicit boundary/mesh checks. Native MPB and staircase Tidy3D differences are retained. These two die means do not determine a wafer yield or foundry validation."
+  "interpretation": "Geometry measurements come from the publication; the indices and optical fields are local predictions. The conforming FEM has explicit boundary/mesh checks. Native MPB and staircase Tidy3D differences are retained. These two die means do not determine a wafer yield or foundry validation.",
+  "studio": [
+    {
+      "die": "center",
+      "width_nm": 469.34,
+      "height_nm": 211.58,
+      "top_width_nm": 432.31829714236994
+    },
+    {
+      "die": "edge",
+      "width_nm": 463.88,
+      "height_nm": 212.86,
+      "top_width_nm": 426.6343261637436
+    }
+  ]
 }

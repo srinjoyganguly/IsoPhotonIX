@@ -241,5 +241,14 @@
     ],
     "qualification": "failed native settling"
   },
-  "protocol": "cascaded-four-port-protocol.json"
+  "protocol": "cascaded-four-port-protocol.json",
+  "shipped_example": {
+    "positive_lvs": "pass",
+    "swapped_lvs": "fail",
+    "real_child_mesh_per_um": 16,
+    "external_ports": 4,
+    "wavelengths": 3,
+    "python_and_executed_notebook_exact_complex_samples": 48,
+    "reference_comparison": "complete dictionaries equal including complex matrices and valid-bin masks"
+  }
 }
