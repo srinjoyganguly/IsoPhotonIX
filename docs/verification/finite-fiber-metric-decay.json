@@ -305,5 +305,58 @@
       0.4699999999999999,
       0.47
     ]
+  },
+  "gaussian_support": {
+    "source_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279",
+    "wavelength_um": [
+      1.5,
+      1.525,
+      1.55,
+      1.575,
+      1.6
+    ],
+    "z_um": 0.93,
+    "nominal_square_um": [
+      [
+        -1.2,
+        4.8
+      ],
+      [
+        -3.0,
+        3.0
+      ]
+    ],
+    "native_measured_bounds_um": [
+      [
+        -1.4555729758939298,
+        5.160568122406877
+      ],
+      [
+        -2.43,
+        2.43
+      ]
+    ],
+    "analytic_native_monitor_to_nominal_flux": [
+      0.9989523259911914,
+      0.9989522089060896,
+      0.9989520941747616,
+      0.9989519820247974,
+      0.9989518726887099
+    ],
+    "native_sample_weights_minus_continuous_relative": [
+      0.0006053695144414561,
+      0.0006054167068025862,
+      0.0006054645728827968,
+      0.0006055131074884645,
+      0.000605562305364904
+    ],
+    "nominal_32_to_64_point_quadrature_relative": [
+      -9.769962616701378e-15,
+      -9.43689570931383e-15,
+      -7.993605777301127e-15,
+      -7.216449660063518e-15,
+      -1.199040866595169e-14
+    ],
+    "scope": "Independent Tidy3D analytic vector Gaussian integrated on the measured finite rectangle and the nominal 4-waist square. Does not change the original native incident normalization or assume how commercial source absorption is normalized."
   }
 }
