@@ -2,7 +2,9 @@
 import argparse
 import hashlib
 import json
+import mmap
 import os
+import struct
 from pathlib import Path
 import subprocess
 import urllib.request
@@ -64,6 +66,24 @@ def specimens(root):
 
 def var_path(path, windows):
     return subprocess.check_output(['wslpath','-w',str(path.resolve())],text=True).strip() if windows else str(path.resolve())
+
+
+def external_version(executable):
+    if executable.lower().endswith('.exe'):
+        # Read the fixed Win32 VERSIONINFO signature, version and product fields.
+        # The batch binary used here is a GUI-subsystem executable with no -v stdout.
+        with open(executable,'rb') as stream, mmap.mmap(stream.fileno(),0,access=mmap.ACCESS_READ) as image:
+            tag=struct.pack('<II',0xfeef04bd,0x10000)
+            start=image.find(tag)
+            if start<0 or image.find(tag,start+1)>=0:
+                raise ValueError('No unique fixed Windows binary version record.')
+            hi,lo=struct.unpack_from('<II',image,start+8)
+            parts=[hi>>16,hi&65535,lo>>16,lo&65535]
+            return '.'.join(str(v) for v in (parts if parts[-1] else parts[:-1]))
+    version=subprocess.check_output([executable,'-b','-v'],text=True,timeout=30).strip()
+    if not version:
+        raise ValueError('KLayout did not report its native version.')
+    return version
 
 
 def external(executable, deck, layout, root):
@@ -140,7 +160,7 @@ if __name__=='__main__':
          'deck_authors':['Lukas Chrostowski','Mustafa Hammood'],'license':'MIT; Lukas Chrostowski and contributors (2016–2020).',
          'dbu_um':.001,'effective_limits_nm':{k:{'layer':l,'datatype':0,'width':w,'space':s} for k,(l,w,s) in LIMITS.items()},
          'external_report_sha256':hashlib.sha256(report.read_bytes()).hexdigest(),
-         'gds_sha256':own['gds_sha256'],'local_engine':own['version'],'rows':rows,
+         'gds_sha256':own['gds_sha256'],'local_engine':own['version'],'external_KLayout_file_version':external_version(args.klayout),'rows':rows,
          'all_configured_match':all(r['configured_matches_external'] for r in rows),'configured_rules':custom['rules'],'orthogonal_controls_pass':all(row['registered_pass'] for row in rows if 'expected' in row),
          'scope':'External batch runs the complete upstream rules after binding input and report paths. Comparison covers optical width/space on 1/0 and 4/0 for named coupons. The upstream rules use 80 degree angle selection and a 2 nm tolerance. IsoPhotonIX default selection uses 90 degrees; explicitly selected 80 degree width and space checks are scored separately. Other device-boundary, metal, enclosure and foundry rules are outside this comparison.'}
     if not res['orthogonal_controls_pass']:print('One or more threshold controls failed.')

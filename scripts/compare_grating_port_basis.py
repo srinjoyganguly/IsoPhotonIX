@@ -93,7 +93,7 @@ def basis_check(receipt, vendor, axes, fields):
     row=json.loads(receipt.read_text())
     if not row['passed'] or row['actual_device']!='cuda:0' or row['settings']['geometry']!='lumerical':
         raise ValueError('Input must be a qualified native Lumerical grating.')
-    arrays=analysis_archive(receipt.parent/row['arrays_file'])
+    arrays=analysis_archive(receipt.parent/row.get('arrays_file','arrays.npz'))
     if hashlib.sha256(arrays.read_bytes()).hexdigest()!=row['arrays_sha256']:
         raise ValueError('Changed native array archive.')
     mesh=row['settings']['resolution']
