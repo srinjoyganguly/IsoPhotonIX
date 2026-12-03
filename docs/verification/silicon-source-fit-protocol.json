@@ -1,0 +1,12 @@
+{
+  "schema": "isophotonix-silicon-source-fit-v1",
+  "purpose": "Allow the reported Jellison (100) room-temperature specimen to be selected and exported as its own measured material. Test feasibility before interpreting a fit.",
+  "source": "https://doi.org/10.1016/0925-3467(92)90015-F",
+  "transcription": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/e6d15e364f70de1cad8a96a20f75689f2fba8b21/database/data/main/Si/nk/Jellison.yml",
+  "sha256": "7f8217eeaac5ec7f79590a6471fc9fa4d0863f34bdbc61e4ed4666f5fa04be8a",
+  "sample": "n-type Si (100), 0.2–0.3 ohm cm, room temperature. Do not assign a numerical measurement temperature.",
+  "selection": "All original 5 nm samples between 740 and 840 nm inclusive. Recheck the nine overlapping archived readings. Preserve published precision and the originally independent comparison with Schinke.",
+  "fit": "Use the existing deterministic interior index mod 3 = 1 holdout, endpoints trained. Evaluate the default two-pole fixed dictionary/absolute weighting and the previously implemented two-pole continuous-frequency/absolute-and-relative weighting without adjusting gates. Apply |delta n| <= 0.01, |delta k| <= 0.0005 and relative k <= 15%. A failure remains exploratory.",
+  "simulation": "Use a 350 nm slab, tangential cell averages, native Meep CPU, 256 cells/µm at the registered local film frequency samples between 0.76 and 0.83 µm. Compare native reflected and transmitted fields with the analytic transfer for the identical passive poles and with tabulated n+ik. Preserve both levels of comparison. No simulation independently measures a specimen.",
+  "scope": "The fit applies to this source and spectral range. The two previously disjoint independent extinction intervals remain separate."
+}
