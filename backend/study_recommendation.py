@@ -15,13 +15,14 @@ from .ports3d import example_ports3d
 from .project import ProjectStudy, normalize_project
 from .scalar_wave import example_wave
 from .slab_modes import example_modes
+from .strip_modes import strip_project
 
 
 Quantity=Literal['fields','guided-transfer','guided-modes','diffraction','free-space','capacitance']
 ROUTES={
     'fields':('waveguide-3d','layout-3d'),
     'guided-transfer':('waveguide-ports-3d','planar-eme','beamz-planar'),
-    'guided-modes':('slab-modes',),
+    'guided-modes':('strip-vector-modes','slab-modes'),
     'diffraction':('periodic-te','periodic-tm','periodic-fdfd'),
     'free-space':('scalar-angular-spectrum',),
     'capacitance':('electrostatic-capacitance',),
@@ -29,10 +30,11 @@ ROUTES={
 # The form key opens the same editor as the corresponding New study button.
 MODELS={
     'waveguide-3d':('guide','Native finite-height waveguide','Full-vector fields from the original Ey sheet or directed plane. The centered strip and optional substrate must have constant lossless indices. The excitation has no normalized modal ports.'),
-    'layout-3d':('field','Finite 3D layout fields','A local Ey dipole samples the actual finite solids and surrounding dielectric. Native dispersive or uniaxial solids require Meep CPU and an explicit field probe. A field snapshot does not measure modal transmission.'),
+    'layout-3d':('field','Finite 3D layout fields','A local Ey dipole samples the actual finite solids and surrounding dielectric. Passive Lorentz solids use Meep CPU or FDTDX CPU/NVIDIA with a physical probe. Rotated uniaxial tensors require Meep CPU. A field snapshot does not measure modal transmission.'),
     'waveguide-ports-3d':('modal','Finite-height two-port scattering','Launch the fundamental guided mode in both directions. Admit an axis-aligned straight guide or a centered interruption with matching lossless rectangular rails. The native solver defines both reference planes and apertures.'),
     'planar-eme':('eme','Planar eigenmode expansion','Match forward, backward and evanescent TE modes in contiguous dielectric sections. The transverse walls are perfect conductors. The structure is uniform along z. The two reference planes must be inside terminal sections.'),
     'beamz-planar':('beamz','Planar guided-pulse transfer','Launch a scalar Ez pulse between straight terminal guides and compare with a matched straight reference. Material and geometry are invariant along z. The measured forward transfer and input reflection use one launch.'),
+    'strip-vector-modes':('vector','Finite strip vector mode','Solve the full electric and magnetic transverse fields of a single finite-width, finite-height guide. MPB returns effective index, electric mode area and a confinement check.'),
     'slab-modes':('modes','Symmetric dielectric slab modes','Find bound TE or TM modes of one centered, lossless slab with homogeneous cladding. The cross section varies along y, with propagation along x and invariance along z. Check the stored cutoff and boundary diagnostics.'),
     'periodic-te':('periodic','Periodic TE diffraction','Illuminate a periodic x–z dielectric cell with TE polarization (Ey). Each bar spans y. The signed orders resolve power in the exterior media. Finite-beam and fiber coupling require different observables.'),
     'periodic-fdfd':('periodic','Finite-difference TE diffraction','Solve the scalar Ey field on a periodic dielectric grid with outgoing exterior channels. Studio retains signed order amplitudes and powers at the material faces. This CPU study covers lossless rectangular layers and incidence within 45 degrees.'),
@@ -41,7 +43,7 @@ MODELS={
     'electrostatic-capacitance':('electrostatic','Electrostatic capacitance per length','Use electrode potentials and the static dielectric cross section in y–z, invariant along x. Static relative permittivity must be specified independently for every dielectric. The result is capacitance per unit length.'),
 }
 FACTORIES={'layout-3d':example_layout,'waveguide-ports-3d':example_ports3d,'planar-eme':example_eme,
-           'beamz-planar':example_planar,'slab-modes':example_modes,'periodic-te':lambda:example_periodic_project('te'),
+           'beamz-planar':example_planar,'slab-modes':example_modes,'strip-vector-modes':strip_project,'periodic-te':lambda:example_periodic_project('te'),
            'periodic-tm':lambda:example_periodic_project('tm'),'scalar-angular-spectrum':example_wave,
            'electrostatic-capacitance':example_capacitance}
 
@@ -93,6 +95,9 @@ def _trial(project,kind):
             if not ends:raise ValueError('A rectangular terminal strip must reach each outer x face.')
             if len(ends)>1:raise PortBindingNeeded('More than one strip reaches this outer x face. Choose the input and output strip IDs in the guided-pulse form.')
             settings[key]=ends[0]
+    elif kind=='strip-vector-modes':
+        if len(ids)!=1:raise ValueError('Choose one centered rectangular strip with uniform cladding.')
+        settings['core_object_id']=ids[0]
     elif kind=='slab-modes':
         if len(ids)!=1:raise ValueError('Use one centered, homogeneous slab core and its cladding.')
         settings['core_object_id']=ids[0]
@@ -115,6 +120,10 @@ def _facts(config):
                 f"Physical gap {config.gap_um:g} µm. Aperture {layout['aperture_y_um']:g} × {layout['aperture_z_um']:g} µm."]
     if kind=='planar-eme':
         return [f'{len(config.section_object_ids)} sections. Reference planes at {config.left_plane_x_um:g} and {config.right_plane_x_um:g} µm.']
+    if kind=='strip-vector-modes':
+        layout=config.layout()
+        return [f"Core {config.core_object_id}: {layout['width_um']:g} × {layout['height_um']:g} µm.",
+                f"{config.family} mode in cladding of index {config.cladding_index:g}."]
     if kind=='slab-modes':
         return [f'Core {config.core_object_id}. {config.polarization} polarization and {config.mode_count} requested modes.']
     if kind=='periodic-fdfd':

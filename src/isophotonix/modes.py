@@ -4,6 +4,8 @@ from pathlib import Path
 
 from .project import normalize_project, save_project
 from backend.mode_area import dual_widths, electric_mode_area
+from backend.strip_modes import strip_project
+from backend.strip_mode_results import response as _strip_response
 from backend.slab_modes import SlabModeStudy, example_modes
 from backend.slab_mode_results import response as read_mode_result
 
@@ -20,6 +22,11 @@ def strip_area_evidence():
     return read_strip_area(application_root()/'docs/verification')
 
 
+def read_strip_mode(run,quantity='intensity'):
+    root=Path(run)
+    return _strip_response(root,json.loads((root/'config.json').read_bytes()),quantity)
+
+
 def add_cli(commands):
     cmd=commands.add_parser('guided-modes',help='create or inspect a saved symmetric dielectric slab mode study')
     operations=cmd.add_subparsers(dest='operation',required=True)
@@ -27,6 +34,14 @@ def add_cli(commands):
     create.add_argument('--polarization',choices=('TE','TM'),required=True)
     create.add_argument('--resolution',type=int,default=64)
     create.add_argument('--output','-o',type=Path,required=True)
+    vector=operations.add_parser('vector-example',help='create a finite-height rectangular-strip MPB project')
+    vector.add_argument('--family',choices=['quasi-TE','quasi-TM'],required=True)
+    vector.add_argument('--resolution',type=int,default=48)
+    vector.add_argument('--output','-o',type=Path,required=True)
+    field=operations.add_parser('vector-field',help='read an actual solved strip vector field on its physical transverse plane')
+    field.add_argument('run',type=Path)
+    field.add_argument('--quantity',default='intensity')
+    field.add_argument('--output','-o',type=Path)
     evidence=operations.add_parser('strip-area',help='inspect measured native strip mode areas, grid sensitivity and the published comparison')
     evidence.add_argument('--output','-o',type=Path)
     read=operations.add_parser('spectrum',help='inspect modal dispersion and a selected physical field')
@@ -36,10 +51,14 @@ def add_cli(commands):
 
 
 def run_cli(args):
-    if args.operation=='example':
+    if args.operation=='vector-example':
+        print(save_project(strip_project(family=args.family,resolution=args.resolution),args.output))
+    elif args.operation=='example':
         print(save_project(slab_project(args.polarization,resolution=args.resolution),args.output))
     else:
-        result=strip_area_evidence() if args.operation=='strip-area' else read_mode_result(args.run,args.sample,args.order)
+        if args.operation=='strip-area':result=strip_area_evidence()
+        elif args.operation=='vector-field':result=read_strip_mode(args.run,args.quantity)
+        else:result=read_mode_result(args.run,args.sample,args.order)
         if args.output is not None:
             with args.output.open('x') as f:json.dump(result,f,allow_nan=False)
         else:print(json.dumps(result,allow_nan=False))

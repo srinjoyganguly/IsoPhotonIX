@@ -85,6 +85,7 @@ def build_passport(job, output):
     iswave=config.get('study_type')=='scalar-angular-spectrum'
     iseme=config.get('study_type')=='planar-eme'
     isbeamz=config.get('study_type')=='beamz-planar'
+    isstrip=config.get('study_type')=='strip-vector-modes'
     ismode=config.get('study_type')=='slab-modes'
     isperiodic=config.get('study_type') in ('periodic-te','periodic-tm')
     iscavity=config.get('study_type')=='dbr-cavity-1d'
@@ -95,7 +96,7 @@ def build_passport(job, output):
     is3d = islayout or ismodal or istaper or config.get("study_type") == "waveguide-3d"
     isports = config.get("study_type") == "waveguide-ports-2d"
     snapshot_ok = metadata.get("config") == config and job["config"] == config
-    if (isfdfd or job['config'].get('study_type')=='periodic-fdfd' or isstatic or job['config'].get('study_type') == 'electrostatic-capacitance' or iswave or job['config'].get('study_type')=='scalar-angular-spectrum' or iseme or job['config'].get('study_type')=='planar-eme' or isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
+    if (isstrip or job['config'].get('study_type')=='strip-vector-modes' or isfdfd or job['config'].get('study_type')=='periodic-fdfd' or isstatic or job['config'].get('study_type') == 'electrostatic-capacitance' or iswave or job['config'].get('study_type')=='scalar-angular-spectrum' or iseme or job['config'].get('study_type')=='planar-eme' or isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
         raise ValueError("Result configuration differs between saved files and the run snapshot.")
     if isfdfd:
         from .fdfd_results import read_arrays
@@ -127,6 +128,11 @@ def build_passport(job, output):
         planar=read_arrays(output,config,metadata)
         field=planar['device_frames'];component='Ez';finite=True;shape_ok=True;nonzero=bool(np.any(field))
         frame_count=len(field);coordinate_detail=f"{field.shape[2]} × {field.shape[1]} native Ez grid nodes"
+    elif isstrip:
+        from .strip_mode_results import read_fields
+        strip=read_fields(output,config,metadata)
+        field=strip['electric'];component='E';finite=True;shape_ok=True;nonzero=bool(np.any(field));frame_count=0
+        coordinate_detail=f"{len(strip['y_um'])} × {len(strip['z_um'])} transverse MPB samples"
     elif ismode:
         from .slab_mode_results import read_modes
         modes=read_modes(output,config,metadata)
@@ -336,6 +342,17 @@ def build_passport(job, output):
         passport['source_assumptions']=['Only the left fundamental Ez mode is launched. A matched straight reference supplies the incident amplitude.']
         passport['limitations']=['Lossless isotropic two-dimensional structure, invariant along z. Higher-order and radiated waves contribute to the modal residual.',
             'Backward coefficient uses the native Hy half-cell reference. Weak or unqualified transfer phases are masked.']
+    if isstrip:
+        m=metadata['metrics']
+        passport['title']='Finite rectangular strip vector mode'
+        passport['numerical'].update(study_type='strip-vector-modes',field_component='Ex, Ey, Ez',
+            field_units='unit integrated forward modal power',precision='complex128',metrics=m,points=metadata['point_samples'])
+        passport['checks'].append({'label':'Native guided mode checks','passed':m['qualified'],
+            'detail':', '.join(m['qualification_reasons']) or 'Signed power, fixed frequency, transverse confinement, physical samples, polarization and group velocity passed.'})
+        passport['source']={'mode':config['family'],'wavelength_um':config['wavelength_um'],'direction':'+x'}
+        passport['boundaries']={'y,z':'Transverse periodic supercell','x':'Translation invariant'}
+        passport['limitations']=['One real, lossless rectangular guide, infinitely long along x. Its drawn length is illustrative.',
+            'Refine the transverse grid and window independently. Reported area uses the full vector electric intensity.']
     if ismode:
         count=int(mask.sum());resolved=int(modes['qualified'].sum())
         passport['title']='Guided slab-mode run passport'

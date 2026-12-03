@@ -251,6 +251,14 @@ def plot_results(output):
     import matplotlib.pyplot as plt
     output = Path(output)
     with np.load(output / 'arrays.npz', allow_pickle=False) as arrays:
+        if 'displacement' in arrays and 'power_x' in arrays and 'electric' in arrays:
+            fig,axes=plt.subplots(1,2,figsize=(9,4),constrained_layout=True)
+            intensity=(abs(arrays['electric'])**2).sum(axis=0)
+            for ax,values,label in zip(axes,(intensity,arrays['power_x']),('Electric intensity |E|²','Signed forward power density')):
+                image=ax.pcolormesh(arrays['y_um'],arrays['z_um'],values.T,shading='nearest',cmap='viridis')
+                ax.set(xlabel='y (µm)',ylabel='z (µm)',aspect='equal',title=label)
+                fig.colorbar(image,ax=ax)
+            return fig
         if 'potential_V' in arrays and 'Dz_faces_C_per_m2' in arrays:
             fig, axes = plt.subplots(1, 2, figsize=(10, 4))
             for ax, key, label, cmap in zip(axes, ['potential_V', 'Ez_V_per_m'], ['Potential (V)', 'Signed Ez (V/m)'], ['viridis', 'RdBu_r']):

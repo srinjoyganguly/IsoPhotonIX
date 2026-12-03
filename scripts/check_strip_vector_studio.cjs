@@ -1,0 +1,62 @@
+/** Exercise a real full-vector mode from an installed Studio and inspect its native samples. */
+const fs=require('node:fs/promises'),path=require('node:path'),crypto=require('node:crypto');
+const assert=require('node:assert/strict'),{chromium}=require('playwright');
+async function main(){
+  const [origin,out,receipt]=process.argv.slice(2);
+  assert.equal(new URL(origin).hostname,'127.0.0.1');
+  await fs.mkdir(out,{recursive:true});
+  const browser=await chromium.launch({channel:process.env.ISOPHOTONIX_BROWSER_CHANNEL||undefined,headless:true});
+  try{
+    const page=await browser.newPage({viewport:{width:1440,height:980},acceptDownloads:true});
+    const errors=[],remote=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==origin)remote.push(r.url());});
+    const label=name=>page.getByLabel(name,{exact:true}),button=name=>page.getByRole('button',{name,exact:true});
+    const select=name=>page.getByRole('combobox',{name,exact:true});
+    const download=async(control,file)=>{
+      const [d]=await Promise.all([page.waitForEvent('download'),control.click()]);
+      const bytes=await fs.readFile(await d.path());await fs.writeFile(path.join(out,file),bytes);
+      return crypto.createHash('sha256').update(bytes).digest('hex');
+    };
+    await page.goto(origin);await label('Project name').fill('Verified finite rectangular mode');
+    await select('Starting geometry').selectOption('vector');await button('Create project').click();
+    await page.locator('.geometry-3d-host canvas').waitFor();await button('Studies & results').click();
+    const add=button('Add study');
+    assert.equal(await select('Cross-section execution target').inputValue(),'');assert(await add.isDisabled());
+    await select('Cross-section execution target').selectOption('mpb/cpu');await select('Mode family').selectOption('quasi-TM');
+    await label('Transverse cells per µm').fill('15');assert(await add.isDisabled());
+    await label('Transverse cells per µm').fill('48');await add.click({timeout:180000});
+    const projectHash=await download(button('Save project file'),'project.json');
+    const [admission]=await Promise.all([page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname.endsWith('/jobs')),button('Run strip mode').click()]);
+    assert.ok(admission.ok(),await admission.text());const job=(await admission.json()).id;
+    const panel=page.getByRole('region',{name:'Measured rectangular strip mode'});
+    await panel.waitFor({timeout:240000});const sample=panel.getByLabel('Physical field sample');
+    const metrics=[],hashes={project:projectHash};
+    for(const quantity of ['intensity','epsilon','power_x','Ex_imag','Ez_real','Hx_imag','Hz_real','Dz_real']){
+      const control=select('Displayed physical quantity');
+      if(quantity!=='intensity')await control.selectOption(quantity);
+      const expectedMap=await (await page.request.get(origin+'/api/jobs/'+job+'/strip-mode?quantity='+quantity)).json();
+      assert.equal(expectedMap.quantity,quantity);await panel.locator('canvas').waitFor();
+      // A quantity change replaces the canvas and resets its coordinate cursor.
+      const y=Math.floor(expectedMap.y_um.length/2),z=Math.floor(expectedMap.z_um.length/2);
+      await page.waitForFunction(v=>Number(document.querySelector('[aria-label="Physical field sample"]')?.dataset.value)===v,expectedMap.field[z][y]);
+      await label('y sample').focus();await page.keyboard.press('ArrowRight');
+      await label('z sample').focus();await page.keyboard.press('ArrowLeft');
+      assert.equal(Number(await sample.getAttribute('data-value')),expectedMap.field[z-1][y+1]);
+      metrics.push({quantity,y_um:expectedMap.y_um[y+1],z_um:expectedMap.z_um[z-1],sample:expectedMap.field[z-1][y+1]});
+    }
+    const result=await (await page.request.get(origin+'/api/jobs/'+job+'/strip-mode')).json();
+    assert.equal(result.metadata.actual_device,'CPU');assert.equal(result.metadata.config.family,'quasi-TM');
+    assert.equal(result.metadata.metrics.qualified,true);assert.equal(result.metadata.config.resolution,48);
+    hashes.export=await download(page.getByRole('link',{name:'Download run Python + notebook'}),'native.zip');
+    await panel.scrollIntoViewIfNeeded();await panel.screenshot({path:path.join(out,'desktop.png')});
+    await page.setViewportSize({width:390,height:844});await panel.scrollIntoViewIfNeeded();
+    const box=await panel.boundingBox();assert(box.x>=-1&&box.x+box.width<=391);
+    await panel.screenshot({path:path.join(out,'mobile.png')});assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
+    const record={schema:'isophotonix-strip-vector-studio-v1',procedure:'scripts/check_strip_vector_studio.cjs',job_id:job,
+      hashes,native_grid:result.metadata.grid_shape_yz,family:result.metadata.config.family,actual_device:result.metadata.actual_device,
+      mode_metrics:result.metadata.metrics,samples:metrics,explicit_target:true,invalid_mesh_rejected:true,mobile_fit:true,page_errors:errors,remote_requests:remote};
+    await fs.writeFile(receipt,JSON.stringify(record,null,2)+'\n');console.log(job,record.native_grid,record.mode_metrics.n_eff);
+  } finally{await browser.close();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

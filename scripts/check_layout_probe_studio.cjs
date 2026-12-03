@@ -26,7 +26,9 @@ async function main(){
     const route=selects('Execution target');
     await page.waitForFunction(()=>Array.from(document.querySelectorAll('.study-content option')).some(o=>o.value==='meep/cpu'&&!o.disabled),null,{timeout:180000});
     const options=await route.locator('option').evaluateAll(rows=>rows.map(o=>({value:o.value,disabled:o.disabled,label:o.textContent})));
-    assert.ok(options.filter(v=>v.value.startsWith('fdtdx')).every(v=>v.disabled),JSON.stringify(options));
+    const fdtdx=options.filter(v=>v.value.startsWith('fdtdx/'));
+    assert.equal(fdtdx.length,2);
+    assert.ok(fdtdx.every(v=>!v.label.includes('unsupported')&&v.disabled===v.label.includes('unavailable')),JSON.stringify(options));
     await route.selectOption('meep/cpu');await label('Study name').fill('Edited point-probe measurement');
     const sampling=page.locator('select[name=sampling]');
     assert.equal(await sampling.inputValue(),'cell-center');assert.ok(await sampling.locator('option[value=yee-average]').evaluate(o=>o.disabled));

@@ -32,6 +32,10 @@ export type RateSettings={sheet_gain_slope_m2_s:number;transparency_m2:number;ca
   spontaneous_fraction:number;current_density_a_m2:number[];step_current_density_a_m2:number;step_duration_ns:number;trace_points:number};
 export type DbrStudy={id:string;name:string;settings:{schema_version:10;study_type:'dbr-cavity-1d';core_object_id:string;
   resolution:64|128|256;sigma_d_per_um:number;solver:'meep';device:'cpu';active_model?:RateSettings}};
+export type StripModeStudy={id:string;name:string;settings:{schema_version:17;study_type:'strip-vector-modes';solver:'mpb';device:'cpu';
+  core_object_id:string;cladding_index:number;wavelength_um:number;resolution:number;family:'quasi-TE'|'quasi-TM'}};
+export function isStripModeStudy(s:ProjectStudy):s is StripModeStudy{return s.settings.study_type==='strip-vector-modes';}
+export async function stripModeStarter():Promise<GeometryDocument>{return (await request<Project>('/api/modes/strip/example')).geometry;}
 export type SlabModeStudy = {id:string; name:string; settings:{schema_version:11; study_type:'slab-modes'; solver:'mpb'; device:'cpu';
   core_object_id:string; cladding_index:number; polarization:'TE'|'TM'; wavelength_um:number[]; mode_count:number; resolution:number}};
 export function isSlabModeStudy(s:ProjectStudy):s is SlabModeStudy {return s.settings.study_type==='slab-modes';}
@@ -68,7 +72,7 @@ export type FdfdStudy={id:string;name:string;settings:{
   top_index:number;bottom_index:number;background_index:number;incidence_deg:number;wavelength_um:number[];field_wavelength_index:number;
 }};
 export const isFdfdStudy=(s:ProjectStudy):s is FdfdStudy=>s.settings.study_type==='periodic-fdfd';
-export type ProjectStudy = FdfdStudy | ElectrostaticStudy | NativeGuideStudy | ScalarWaveStudy | EmeStudy | BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
+export type ProjectStudy = StripModeStudy | FdfdStudy | ElectrostaticStudy | NativeGuideStudy | ScalarWaveStudy | EmeStudy | BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
 export function isDbrStudy(study:ProjectStudy):study is DbrStudy{return study.settings.study_type==='dbr-cavity-1d';}
 export async function dbrStarter(left=3,right=3):Promise<GeometryDocument>{return (await request<Project>('/api/cavities/dbr/example?left_pairs='+left+'&right_pairs='+right)).geometry;}
 export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te'||study.settings.study_type==='periodic-tm';}

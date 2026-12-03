@@ -170,6 +170,9 @@ def parse_study(value):
     if value.get('schema_version')==12:
         from .beamz_planar import BeamzPlanarStudy
         return BeamzPlanarStudy.model_validate(value)
+    if value.get('schema_version')==17:
+        from .strip_modes import StripModeStudy
+        return StripModeStudy.model_validate(value)
     if value.get('schema_version')==11:
         from .slab_modes import SlabModeStudy
         return SlabModeStudy.model_validate(value)

@@ -1349,6 +1349,23 @@ def beamz_planar_result(job_id:str,frame:int | None=Query(None,ge=0)):
     except (OSError,KeyError,ValueError) as e:raise HTTPException(409,'Stored planar propagation arrays failed verification.') from e
 
 
+@app.get('/api/modes/strip/example')
+def strip_example(family:Literal['quasi-TE','quasi-TM']='quasi-TE',resolution:int=Query(48,ge=16,le=192)):
+    from .strip_modes import strip_project
+    return strip_project(family=family,resolution=resolution).model_dump()
+
+
+@app.get('/api/jobs/{job_id}/strip-mode')
+def strip_mode_result(job_id:str,quantity:str=Query('intensity',pattern=r'^(?:intensity|power_x|epsilon|[EHD][xyz]_(?:real|imag))$')):
+    from .strip_mode_results import response
+    job,folder=completed_output(job_id)
+    if job['config'].get('study_type')!='strip-vector-modes':
+        raise HTTPException(422,'Choose a completed finite strip vector mode.')
+    try:return response(folder,job['config'],quantity)
+    except (ValueError,KeyError,TypeError,OSError) as exc:
+        raise HTTPException(409,'The saved native mode is inconsistent with its physical project or fields.') from exc
+
+
 @app.get('/api/modes/slab/example')
 def slab_mode_example():
     from .slab_modes import example_modes

@@ -16,6 +16,7 @@ from .eme_project import EmeSettings,EmeStudy
 from .beamz_planar import BeamzPlanarSettings,BeamzPlanarStudy
 from .scalar_wave import ScalarWaveSettings,ScalarWaveStudy
 from .slab_modes import SlabModeSettings,SlabModeStudy
+from .strip_modes import StripModeSettings,StripModeStudy
 from .geometry_draft import SOLID_KEYS, validate_geometry
 from .layout_study import LayoutSettings, LayoutStudy
 from .periodic_project import PeriodicSettings, compile_periodic, project_from_config
@@ -95,7 +96,7 @@ def _native_waveguide(scene, settings):
 class ProjectStudy(StrictModel):
     id: ID
     name: Name
-    settings: Annotated[LayoutSettings | ProjectWaveguideSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | FdfdProjectSettings | SlabModeSettings | ElectrostaticSettings | EmeSettings | BeamzPlanarSettings | ScalarWaveSettings, Field(discriminator='study_type')]
+    settings: Annotated[LayoutSettings | ProjectWaveguideSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | FdfdProjectSettings | SlabModeSettings | StripModeSettings | ElectrostaticSettings | EmeSettings | BeamzPlanarSettings | ScalarWaveSettings, Field(discriminator='study_type')]
 
     @field_validator('settings', mode='before')
     @classmethod
@@ -241,7 +242,7 @@ class Project(StrictModel):
     def unique_studies(self):
         if len({s.id for s in self.studies}) != len(self.studies):
             raise ValueError('Study IDs must be unique within a project.')
-        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectWaveguideSettings, ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, FdfdProjectSettings, SlabModeSettings, ElectrostaticSettings, EmeSettings, BeamzPlanarSettings, ScalarWaveSettings)) for s in self.studies):
+        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectWaveguideSettings, ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, FdfdProjectSettings, SlabModeSettings, StripModeSettings, ElectrostaticSettings, EmeSettings, BeamzPlanarSettings, ScalarWaveSettings)) for s in self.studies):
             raise ValueError('Specialized optical studies require project schema version 2.')
         if (self.process is not None or self.gds_hierarchy is not None) and self.schema_version < 2:
             raise ValueError('Process mappings and GDS hierarchy require project version 2.')
@@ -279,6 +280,8 @@ class Project(StrictModel):
                     return EmeStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings,BeamzPlanarSettings):
                     return BeamzPlanarStudy(geometry=self.geometry,**study.settings.model_dump())
+                if isinstance(study.settings,StripModeSettings):
+                    return StripModeStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings,SlabModeSettings):
                     return SlabModeStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings, FdfdProjectSettings):
@@ -351,6 +354,9 @@ def normalize_project(value):
     elif value.get('study_type')=='beamz-planar':
         native=BeamzPlanarStudy.model_validate(value);geometry=native.geometry
         studies.append({'id':'pulse-1','name':'Planar pulse propagation','settings':native.model_dump(exclude={'geometry'})});version=2
+    elif value.get('study_type')=='strip-vector-modes':
+        native=StripModeStudy.model_validate(value)
+        geometry=native.geometry;studies.append({'id':'strip-mode-1','name':'Finite strip vector mode','settings':native.model_dump(exclude={'geometry'})});version=2
     elif value.get('study_type')=='slab-modes':
         native=SlabModeStudy.model_validate(value)
         geometry=native.geometry;studies.append({'id':'modes-1','name':'Guided slab modes','settings':native.model_dump(exclude={'geometry'})});version=2

@@ -78,6 +78,16 @@ def main():
         (output/'metadata.json').write_text(json.dumps(metadata,indent=2,allow_nan=False))
         print('Recorded native BeamZ reference, device fields, signed modal coefficients and eligibility.',flush=True)
         return
+    if version==17:
+        from .strip_mode_solver import acquire
+        metadata=acquire(config,output)
+        metadata.update(config=config,requested_solver='mpb',requested_device='cpu',implementation_snapshot=implementation)
+        from .strip_mode_results import read_fields
+        read_fields(output,config,metadata)
+        verify_implementation(output,implementation)
+        (output/'metadata.json').write_text(json.dumps(metadata,indent=2,allow_nan=False))
+        print('Stored full-vector transverse strip fields, power flow and modal diagnostics.',flush=True)
+        return
     if version==11 or config['solver']=='mpb':
         if (version,config.get('study_type'),config['solver'],config['device'])!=(11,'slab-modes','mpb','cpu'):
             raise ValueError('Unsupported MPB geometry or execution target.')
