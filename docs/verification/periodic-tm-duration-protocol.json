@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-registered-grating-time-refinement",
+  "base": "periodic-tm-blazed-protocol.json",
+  "observed": "At 256 cells per period the normalized device DFT changed by 0.000622995 over the final 40 um/c. Its change is small compared with the 0.015 power threshold but above the 0.0001 time convergence criterion used for other periodic controls.",
+  "plan": "Retain all primary 160+40 windows. Repeat the same registered 128, 256, 384 cells per period at 320+80 um/c. If any directional Fourier-component drift exceeds 0.0001 or integrated flux imbalance exceeds 0.005, repeat that mesh at 640+160 um/c. Never replace the original receipts. Compare the resulting signed order powers and amplitude phases across all times and resolutions.",
+  "limits": "Time-window convergence is additional evidence. The primary Tidy3D evidence concerns nine normalized powers, with no vendor phase gauge registration."
+}
+

@@ -16,13 +16,23 @@ def run(case, n, wavelengths, directory, window, extension, protocol_hash):
     resolution = n/period
     dx = 1/resolution
     span = round(6.4*resolution)/resolution
-    y0 = -(case['etch_um']+case['residual_um'])/2
+    tm=case.get('polarization','TE')=='TM'
+    if 'layers' in case:
+        layers=case['layers']
+    else:
+        layers=[{'width_um':period*case['fill'],'thickness_um':case['etch_um'],'x_um':0.}]
+        if case['residual_um']:
+            layers.append({'width_um':period,'thickness_um':case['residual_um'],'x_um':0.})
+    primary,secondary=(mp.Hz,mp.Ex) if tm else (mp.Ez,mp.Hx)
+    y0 = -sum(l['thickness_um'] for l in layers)/2
     rear = -y0
     media = [mp.Medium(index=case[k]) for k in ('top_index','ridge_index','groove_index','bottom_index')]
     host, ridge, groove, rear_host = media
     if case['top_index'] != case['bottom_index'] or case['top_index'] != case['groove_index']:
         raise ValueError('The native control assumes one common surrounding dielectric.')
     source_at, left, right = [-round(v*resolution)/resolution for v in (2.05,1.10,-1.10)]
+    if tm:
+        left,right=-round((rear+.5)*resolution)/resolution,round((rear+.5)*resolution)/resolution
     freqs = 1/np.asarray(wavelengths)
     half_order = int(np.floor(case['top_index']*period/min(wavelengths)))
     orders = np.arange(-half_order, half_order+1)
@@ -32,18 +42,20 @@ def run(case, n, wavelengths, directory, window, extension, protocol_hash):
     for name in ('reference','device'):
         shapes = []
         if name == 'device':
-            shapes.append(mp.Block(center=mp.Vector3(0,y0+case['etch_um']/2),
-                          size=mp.Vector3(period*case['fill'],case['etch_um'],mp.inf),material=ridge))
-            if case['residual_um']:
-                shapes.append(mp.Block(center=mp.Vector3(0,rear-case['residual_um']/2),
-                              size=mp.Vector3(mp.inf,case['residual_um'],mp.inf),material=ridge))
+            front=y0
+            for layer in layers:
+                width=layer['width_um']
+                shapes.append(mp.Block(center=mp.Vector3(layer['x_um'],front+layer['thickness_um']/2),
+                              size=mp.Vector3(mp.inf if width==period else width,layer['thickness_um'],mp.inf),
+                              material=ridge))
+                front+=layer['thickness_um']
         pulse = mp.GaussianSource(float(np.mean(freqs)),fwidth=.18,cutoff=6)
         sim = mp.Simulation(cell_size=mp.Vector3(period,span),
             geometry=shapes, default_material=host, boundary_layers=[mp.PML(.8,direction=mp.Y)],
-            resolution=resolution, k_point=mp.Vector3(), sources=[mp.Source(pulse,mp.Ez,
+            resolution=resolution, k_point=mp.Vector3(), sources=[mp.Source(pulse,primary,
             center=mp.Vector3(0,source_at),size=mp.Vector3(period,0))],dimensions=2)
         # DFT and flux use independent native monitors. Flux reference subtraction happens only on the left.
-        dft = [sim.add_dft_fields([mp.Ez,mp.Hx],freqs.tolist(),center=mp.Vector3(0,y),size=mp.Vector3(period,0),
+        dft = [sim.add_dft_fields([primary,secondary],freqs.tolist(),center=mp.Vector3(0,y),size=mp.Vector3(period,0),
                                   decimation_factor=1) for y in (left,right)]
         flux = [sim.add_flux(freqs.tolist(),mp.FluxRegion(center=mp.Vector3(0,y),size=mp.Vector3(period,0),
                     direction=mp.Y),decimation_factor=1) for y in (left,right)]
@@ -63,9 +75,9 @@ def run(case, n, wavelengths, directory, window, extension, protocol_hash):
                     raise ValueError('Physical quadrature coordinates disagree.')
                 harmonics=np.exp(-2j*np.pi*orders[:,None]*x[None,:]/period)
                 components_at_plane=[]
-                for comp in (mp.Ez,mp.Hx):
+                for comp in (primary,secondary):
                     values=np.stack([np.ravel(sim.get_dft_array(monitor,comp,i)) for i in range(len(freqs))])
-                    components_at_plane.append((values*weights)@harmonics.T/np.sum(weights))
+                    components_at_plane.append((-1. if tm and comp==secondary else 1.)*(values*weights)@harmonics.T/np.sum(weights))
                 output.append(np.stack(components_at_plane))
             return np.stack(output)
         t0=time.perf_counter()
@@ -87,7 +99,7 @@ def run(case, n, wavelengths, directory, window, extension, protocol_hash):
     k0=2*np.pi*freqs
     k=k0*case['top_index']
     ky=np.sqrt((k[:,None]**2-(2*np.pi*orders[None,:]/period)**2).astype(complex))
-    q=ky/k0[:,None]
+    q=ky/k0[:,None]/(case['top_index']**2 if tm else 1.)
     if np.min(abs(q)) < 1e-6:
         raise ValueError('The temporal reference does not qualify a grazing diffraction mode.')
     def waves(stage,side):
@@ -126,7 +138,9 @@ def run(case, n, wavelengths, directory, window, extension, protocol_hash):
     output['rear_backward_amplitudes']=np.abs(back_rear/incoming[:,None]).tolist()
     output['native_modal_fields']={stage:{'real':values['fields'].real.tolist(),'imag':values['fields'].imag.tolist()}
                                    for stage,values in result.items()}
-    output['fields_order']='plane [left,right], component [Ez,Hx], wavelength, Fourier order'
+    output['fields_order']='plane [left,right], component '+('[Hz,-Ex]' if tm else '[Ez,Hx]')+', wavelength, Fourier order'
+    output['polarization']='TM' if tm else 'TE'
+    if tm:output['receiver']='Periodic native complex Hz/-Ex harmonics with signed directional decomposition.'
     path = directory/f"{case['id']}-nx{n}.json"
     temporary = path.with_suffix('.pending')
     with temporary.open('x') as stream:
@@ -152,6 +166,11 @@ def main():
     args.output.mkdir(exist_ok=True,parents=True)
     mp.verbosity(0)
     protocol_hash=hashlib.sha256(args.protocol.read_bytes()).hexdigest()
+    if 'geometry' in protocol and protocol.get('schema')=='isophotonix-tm-multilevel-grating-qualification':
+        g=protocol['geometry']
+        layers=[{**l,'x_um':g['left_x_um']+l['width_um']/2} for l in g['top_to_bottom']]
+        protocol={**protocol,'wavelength_um':[g['wavelength_um']],'cases':[{'id':'tidy-blazed-tm','period_um':g['period_um'],
+                  'top_index':1.,'groove_index':1.,'bottom_index':1.,'ridge_index':g['index'],'polarization':'TM','layers':layers}]}
     for case in protocol['cases']:
         if args.cases and case['id'] not in args.cases:
             continue
