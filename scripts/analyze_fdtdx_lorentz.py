@@ -88,7 +88,7 @@ def fdtdx_checks(a,m,n):
         records.append({'id':mat['id'],'label':i,'cells':int(occupied.sum()),'eps_inf':mat['epsilon_inf'],'native_coefficients':lookup[i].tolist(),**r})
     raw=raw_probe(a,cfg['field_probe_um'],n);error=float(abs(raw-probe[-1]).max())
     peak=np.max(abs(a['fields']),axis=(1,2,3));tp=np.max(abs(probe),axis=0)
-    checks={'physical_final_probe':bool(error<=2.e-6*max(np.max(abs(raw)),1e-10)),'native_ade':all(r['qualified'] for r in records),
+    checks={'physical_final_probe':bool(error<=2.e-6*max(np.max(abs(raw)),1e-10)),'native_ade':bool(records) and all(r['qualified'] for r in records),
        'material_placement':m['dispersive_update']['maximum_absolute_coefficient_error']<=3e-6,
        'nonzero_probe':bool((tp>0).all()),'nonzero_finite_field':bool(np.isfinite(a['fields']).all() and np.all(peak>0)),
        'physical_times':bool(len(times)==m['time_steps']+1 and np.array_equal(times,np.arange(len(times))*m['dispersive_update']['time_step_seconds']*1e15)),
@@ -141,19 +141,39 @@ def analyze(state,out,device):
                 q={'label_exact':bool(np.array_equal(ga['design_object_labels'],ca['design_object_labels'])),
                    'epsilon_exact':bool(np.array_equal(ga['design_epsilon'],ca['design_epsilon'])),
                    'coef_max_absolute_error':float(abs(ga['ade_c1_c2_c3_by_label']-ca['ade_c1_c2_c3_by_label']).max())}
+                coordinate_keys=['probe_times_fs',*(f'raw_{axis}_um' for axis in 'xyz'),*(f'design_{axis}_um' for axis in 'xyz')]
+                q['coordinate_axes_exact']=all(np.array_equal(ga[key],ca[key]) for key in coordinate_keys)
+                q['cpu_job']=cf.name
+                q['gpu_job']=gf.name
+                q['cpu_raw_sha256']=sha(cf/'arrays.npz')
+                q['gpu_raw_sha256']=sha(gf/'arrays.npz')
+                # Preserve all Cartesian components separately, including weaker signals.
+                # Only the preregistered Ey probe and total field norms determine the numerical gate.
+                component_errors={}
+                for name in ('probe_electric','raw_fields','fields'):
+                    gpu_values,cpu_values=ga[name],ca[name]
+                    if name=='probe_electric':
+                        gpu_values,cpu_values=gpu_values.T,cpu_values.T
+                    errors={}
+                    for axis,actual,reference in zip('xyz',gpu_values,cpu_values,strict=True):
+                        denominator=float(np.linalg.norm(reference.astype(float)))
+                        errors[axis]=float(np.linalg.norm(actual.astype(float)-reference)/denominator) if denominator>0 else None
+                    component_errors[name]=errors
+                q['relative_L2_by_component']=component_errors
                 for name,key in [('probe','probe_electric'),('volume','fields')]:
                     g,c=ga[key],ca[key]
                     if key=='probe_electric':g,c=g[:,1],c[:,1]
                     q[name+'_relative_L2']=float(np.linalg.norm(g-c)/np.linalg.norm(c))
-            comparisons[role]=q;gates[role+'_device_comparison']=q['label_exact'] and q['epsilon_exact'] and q['coef_max_absolute_error']<=2e-6 and q['probe_relative_L2']<=3e-4 and q['volume_relative_L2']<=3e-4
-        f,w=[find(state,'fdtdx','cpu',16,90,r) for r in ('full','weak')];z=[]
+            comparisons[role]=q;gates[role+'_device_comparison']=q['coordinate_axes_exact'] and q['label_exact'] and q['epsilon_exact'] and q['coef_max_absolute_error']<=2e-6 and q['probe_relative_L2']<=3e-4 and q['volume_relative_L2']<=3e-4
+        f,w=[find(state,'fdtdx','cpu',16,90,r) for r in ('full','weak')];z=[];cpu_valid=True
         for folder,m in (f,w):
             with np.load(folder/'arrays.npz') as a:
                 fitted=late(a['probe_times_fs'],a['probe_electric'][:,1],1.55,90);z.append(complex(*fitted['phasor_re_im'][-1]))
+                cpu_valid=cpu_valid and fitted['qualified']
         actual,valid=pairs[('fdtdx',16,90)];baseline=z[0]/z[1]
         rel=abs(abs(actual)/abs(baseline)-1);ph=abs(float(np.angle(actual/baseline)))
         comparisons['paired_ratio']={'relative_magnitude':rel,'phase_rad':ph}
-        gates['paired_ratio']=bool(valid and max(rel,ph)<=3e-4)
+        gates['paired_ratio']=bool(cpu_valid and valid and max(rel,ph)<=3e-4)
     doc={'schema':'isophotonix-fdtdx-lorentz-layout-validation','version':1,'protocol_sha256':DIGEST,'device':device,
           'gates':gates,'passed_all':all(gates.values()),'cases':records,'paired_response':comparisons,
           'ratio_by_case':{f'{s}-r{n}-{d}fs':{'real':z.real,'imag':z.imag,'magnitude':abs(z),'phase_rad':float(np.angle(z)),'qualified':v} for (s,n,d),(z,v) in pairs.items()}}
