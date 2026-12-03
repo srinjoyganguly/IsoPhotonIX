@@ -1,0 +1,48 @@
+{
+  "schema": "isophotonix-film-heat-studio-verification-v1",
+  "desktop_width": 1400,
+  "mobile_width": 390,
+  "project_settings_persisted": true,
+  "user_created_study": true,
+  "actual_gpu_used": false,
+  "rendered_thermal_profile": true,
+  "failed_balance_temperature_withheld": true,
+  "api_equals_export": true,
+  "code_bundles_downloaded": true,
+  "rows": [
+    {
+      "job": "b998873c8ca6439bb10d43fc0161d4af",
+      "resolution": 192,
+      "meep_version": "1.35.0",
+      "actual_device": "CPU",
+      "resolved": true,
+      "reasons": [],
+      "absolute_absorptance_residual": 0.0028237054751343305,
+      "integrated_absorptance": 0.2544693977881666,
+      "flux_absorptance": 0.2572931032633009,
+      "peak_temperature_k": 302.19050741005765,
+      "native_seconds": 2.4175577240002895,
+      "export_sha256": "b4f8efd42165ee2eab12e7886614909425fbc2a26a25646360a8e3bb78c3b8fa",
+      "code_bundle_sha256": "61f9fe06786df5dc4cf60e43f8ea6feff7f7791128e55b2f9535bfd59adeaa72"
+    },
+    {
+      "job": "9038aec767f141c99829cea396ba91ab",
+      "resolution": 48,
+      "meep_version": "1.35.0",
+      "actual_device": "CPU",
+      "resolved": false,
+      "reasons": [
+        "relative power residual exceeds 3 percent",
+        "integrated absorption differs from independent face flux by more than 0.01"
+      ],
+      "absolute_absorptance_residual": 0.011654086198921693,
+      "integrated_absorptance": 0.2465662025484551,
+      "flux_absorptance": 0.2582202887473768,
+      "peak_temperature_k": null,
+      "native_seconds": 0.5827805640001316,
+      "export_sha256": "a1555624a551489fb0fabd00c6ef1cc8b9a722d4202ea9ba0075d9768cb24bd2",
+      "code_bundle_sha256": "10e63d125001663ca4aae2e44b8182f8a23c27af803ff98e227a9e043c6dc1e2"
+    }
+  ],
+  "screenshot_sha256": "5bf3fddecdd9baaf5e56b1c4f1a87f8b2f58dec35d8af71f78d5578cf5661eab"
+}

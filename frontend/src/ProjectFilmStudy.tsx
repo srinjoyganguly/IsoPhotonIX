@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react';
-import type {FilmSettings,FilmStudy,Project,StudyTarget} from './projectStore';
+import type {FilmHeatSettings,FilmSettings,FilmStudy,Project,StudyTarget} from './projectStore';
 import type {GeometryDocument} from './geometryModel';
 import {useStudyAdmission} from './ProjectModalStudy';
 
@@ -7,6 +7,10 @@ const fields = [
   ['wavelength_min_um','Minimum wavelength (µm)',1.42,.5,3,'any'],['wavelength_max_um','Maximum wavelength (µm)',1.68,.5,3,'any'],
   ['frequency_points','Frequency samples',9,3,33,1],['resolution','Resolution (cells/µm)',192,16,320,1],
   ['after_source_fs','After-source time (fs)',480,80,1500,'any'],['pml_um','PML thickness (µm)',1,.5,1.25,'any'],
+] as const;
+const heatFields = [
+  ['irradiance_w_m2','Incident irradiance (W/m²)',2e8],['conductivity_w_m_k','Thermal conductivity (W/m/K)',1.4],
+  ['front_temperature_k','Front face temperature (K)',300],['rear_temperature_k','Rear face temperature (K)',300],
 ] as const;
 type Native = FilmSettings & {geometry:GeometryDocument};
 export function useFilmAdmission(project:Project,study:FilmStudy|undefined){return useStudyAdmission<Native>(project,study);}
@@ -29,12 +33,21 @@ export function FilmForm({project,study,targets,onApply}:{project:Project;study?
   const [solid,setSolid]=useState(study?.settings.film_object_id??project.geometry.objects.find(s=>s.id==='film')?.id??'');
   const [route,setRoute]=useState(study?'meep/cpu':'');
   const [values,setValues]=useState(()=>Object.fromEntries(fields.map(([k,,value])=>[k,String(study?.settings[k]??value)])));
+  const [heating,setHeating]=useState(!!study?.settings.heat_flow);
+  const [wavelengthIndex,setWavelengthIndex]=useState(study?.settings.heat_flow?.wavelength_index??4);
+  const [thermal,setThermal]=useState(()=>Object.fromEntries(heatFields.map(([key,,fallback])=>[key,String(study?.settings.heat_flow?.[key]??fallback)])));
+  const count=Number(values.frequency_points);
+  const wavelengths=Number.isInteger(count)&&count>=3&&count<=33?Array.from({length:count},(_,i)=>{
+    const min=Number(values.wavelength_min_um),max=Number(values.wavelength_max_um);
+    return 1/(1/min+(1/max-1/min)*i/(count-1));}):[];
   const available=targets.find(t=>t.solver==='meep'&&t.device==='cpu')?.available??false;
   const draft=useMemo<FilmStudy|undefined>(()=>{
     if(!name.trim()||!solid||route!=='meep/cpu'||fields.some(([k])=>!values[k].trim()||!Number.isFinite(Number(values[k]))))return;
     const settings=Object.fromEntries(fields.map(([k])=>[k,Number(values[k])])) as Pick<FilmSettings,typeof fields[number][0]>;
-    return {id,name:name.trim(),settings:{...settings,schema_version:8,study_type:'causal-film-1d',film_object_id:solid,solver:'meep',device:'cpu'}};
-  },[id,name,solid,route,values]);
+    if(heating&&(wavelengthIndex<0||wavelengthIndex>=count||heatFields.some(([key])=>!thermal[key].trim()||!Number.isFinite(Number(thermal[key])))))return;
+    const heat=heating?{heat_flow:{...Object.fromEntries(heatFields.map(([key])=>[key,Number(thermal[key])])),wavelength_index:wavelengthIndex} as FilmHeatSettings}:{};
+    return {id,name:name.trim(),settings:{...settings,...heat,schema_version:8,study_type:'causal-film-1d',film_object_id:solid,solver:'meep',device:'cpu'}};
+  },[id,name,solid,route,values,heating,wavelengthIndex,count,thermal]);
   const admission=useFilmAdmission(project,draft);
   return <form className="studio-form" onSubmit={e=>{e.preventDefault();if(available&&admission.data&&draft)onApply(draft);}}>
     <label>Study name<input maxLength={120} value={name} onChange={e=>setName(e.target.value)} required/></label>
@@ -45,6 +58,14 @@ export function FilmForm({project,study,targets,onApply}:{project:Project;study?
       <option value="meep/cpu" disabled={!available}>Meep · CPU{available?'':' · unavailable'}</option></select></label>
     <div className="field-grid">{fields.map(([k,label,,lo,hi,step])=><label key={k}>{label}<input required type="number" min={lo} max={hi} step={step}
       value={values[k]} onChange={e=>setValues({...values,[k]:e.target.value})}/></label>)}</div>
+    <label><input type="checkbox" checked={heating} onChange={e=>setHeating(e.target.checked)}/> Calculate steady film temperature</label>
+    {heating&&<fieldset><legend>Heating from absorbed light</legend>
+      <label>Illumination wavelength<select value={wavelengthIndex} onChange={e=>setWavelengthIndex(Number(e.target.value))} required>
+        {!wavelengths[wavelengthIndex]&&<option value="">Choose a wavelength…</option>}
+        {wavelengths.map((w,i)=><option key={i} value={i}>{Number.isFinite(w)?Number(w.toPrecision(7)):'—'} µm</option>)}</select></label>
+      <div className="field-grid">{heatFields.map(([key,label])=><label key={key}>{label}<input required type="number" step="any"
+        value={thermal[key]} onChange={e=>setThermal({...thermal,[key]:e.target.value})}/></label>)}</div>
+    </fieldset>}
     <FilmAdmission admission={admission}/><button className="studio-action primary" disabled={!draft||!available||!admission.data}>{study?'Apply settings':'Add study'}</button>
   </form>;
 }

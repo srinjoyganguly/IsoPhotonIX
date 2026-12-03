@@ -1,0 +1,47 @@
+{
+  "schema": "isophotonix-film-heat-qualification-v1",
+  "registered_before_acquisition": true,
+  "device": "Meep CPU, periodic infinite passive planar Lorentz film at normal incidence. Matched vacuum reference. Fields over the film from a native spatial Ex single-frequency DFT. No absorbed-power fitting or calibration factor.",
+  "optical": {
+    "material": "Same synthetic passive oscillator as causal-film-protocol.json",
+    "thickness_um": 0.5,
+    "wavelength_index_zero_based": 4,
+    "source_band_um": [
+      1.42,
+      1.68
+    ],
+    "frequency_points": 9,
+    "mesh_cells_per_um": [
+      48,
+      96,
+      192
+    ],
+    "after_source_fs": 480,
+    "polarization": "Ex",
+    "amplitude": "Native local complex Ex(z) at the chosen frequency, divided by the corresponding independently recorded incident Ex at the left reference plane.",
+    "density_per_um": "(2π/λ)Im(ε)|E(z)/Einc|². Conservative uniform midpoint integration on the true physical film, normalized to incident intensity; no rescaling to the native face flux loss.",
+    "independent": "Complex analytic fields from the transfer/reflection amplitudes and boundary conditions at the incident face. Evaluate the analytical integrated absorptance on a fine independent spatial quadrature.",
+    "closure": "Independently measured absorptance 1−Rflux−Tflux at the same wavelength, using a vacuum-subtracted reflected flux and matching transmitted flux."
+  },
+  "thermal": {
+    "irradiance_w_m2": 200000000,
+    "conductivity_w_m_k": 1.4,
+    "front_temperature_k": 300,
+    "rear_temperature_k": 300,
+    "scope": "Steady one-dimensional conduction strictly through the film, homogeneous constant thermal conductivity, fixed face temperatures, all optical loss converted locally to heat. One-way coupling, no lateral escape, external film or temperature dependence."
+  },
+  "acceptance": {
+    "fine_dft_stationarity_max": 0.00001,
+    "fine_absorbed_power_closure_max_abs": 0.01,
+    "fine_absorbed_power_vs_analytic_max_abs": 0.01,
+    "fine_normalized_spatial_absorption_relative_l2_max": 0.05,
+    "analytic_energy_integral_vs_face_power_max": 1e-7,
+    "fine_temperature_vs_analytic_max_k": 0.15,
+    "conduction_flux_balance_relative_max": 1e-10,
+    "conduction_discrete_vs_independent_green_max_k": 1e-9,
+    "asymmetric_uniform_heating_analytic_max_k": 1e-9,
+    "replay_temperature_field_max_k": 1e-9,
+    "all_bins_measured_and_finite": true
+  },
+  "failure": "Report failed coarse or fine thresholds. Heat results are admitted only for a qualified optical bin with stable local DFT and a passing energy gate; retain unqualified measurements and reasons."
+}

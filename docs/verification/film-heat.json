@@ -1,0 +1,220 @@
+{
+  "schema": "isophotonix-film-heat-validation-v1",
+  "protocol_sha256": "e993703fde53da843ae9967d097fcbac46467ccd9379604ee1ca0fd36a898fcd",
+  "resolution_protocol_sha256": "0b84997c54bab4d8da610e7dc5648d370ab4302675577628d0481a996bbec0b8",
+  "receipts": [
+    {
+      "marker": "r48",
+      "job": "91940d8a4b7f4caf9f2a46316be540cd",
+      "grid_cells": 384,
+      "steps_per_stage": 19101,
+      "native_cpu_seconds": 0.5632751229986752,
+      "stage_records": {
+        "reference": {
+          "steps": 19101,
+          "time_fs": 663.6883106645732,
+          "wall_seconds": 0.2785265989987238
+        },
+        "film": {
+          "steps": 19101,
+          "time_fs": 663.6883106645732,
+          "wall_seconds": 0.2789490380000643
+        }
+      },
+      "valid_bins": 9,
+      "errors": {
+        "spatial_density_l2": 0.05825213574200399,
+        "integrated_vs_analytical": 0.010658219119492413,
+        "continuous_analytic_integral_vs_powers": 3.885780586188048e-16
+      },
+      "qualified": false,
+      "reasons": [
+        "relative power residual exceeds 3 percent",
+        "integrated absorption differs from independent face flux by more than 0.01"
+      ],
+      "wavelength_um": 1.5390967741935484,
+      "integrated_absorptance": 0.2465662025484551,
+      "flux_absorptance": 0.2582202887473768,
+      "absolute_power_residual": 0.011654086198921693,
+      "relative_power_residual": 0.04513234128679629,
+      "spatial_dft_change": 4.02742574103934e-13,
+      "absorbed_w_m2": 49313240.50969102,
+      "native_harmonic_samples": 30,
+      "heat_cells": 24,
+      "sha256": {
+        "arrays.npz": "caf28421af2429e107018157bdb2537b55abe1752757d62f8825730fc0d9bf26",
+        "config.json": "fcbf443e340fa6544d38cd26f0cb18da176028d36160720a2a4fc426dbb5f095",
+        "project.json": "938735659dc5cc6954e4d8a6ddf1375f0eb9656da97f848b5fd8e90f8fdd1982",
+        "implementation.zip": "8acb1af37c80c217b02085401e101d8044485af8e98dcd3d747066ceb8d07446",
+        "metadata.json": "056f8a05110911da792f3e96c2b339349b46b9063dddac72d9a9c8cbcd51357e"
+      }
+    },
+    {
+      "marker": "r96",
+      "job": "1c1a022196bb47578de0d1e0fef1cbe5",
+      "grid_cells": 768,
+      "steps_per_stage": 38200,
+      "native_cpu_seconds": 1.047140139999101,
+      "stage_records": {
+        "reference": {
+          "steps": 38200,
+          "time_fs": 663.6535644046567,
+          "wall_seconds": 0.496436249000908
+        },
+        "film": {
+          "steps": 38200,
+          "time_fs": 663.6535644046567,
+          "wall_seconds": 0.5460557259993948
+        }
+      },
+      "valid_bins": 9,
+      "errors": {
+        "spatial_density_l2": 0.029196383377434514,
+        "integrated_vs_analytical": 0.0054525442372844735,
+        "continuous_analytic_integral_vs_powers": 3.885780586188048e-16,
+        "max_temperature_vs_analytic_k": 0.026692427465320634,
+        "max_temperature_vs_green_k": 5.684341886080802e-14,
+        "relative_heat_balance": 1.4796292328112953e-16
+      },
+      "qualified": true,
+      "reasons": [],
+      "wavelength_um": 1.5390967741935484,
+      "integrated_absorptance": 0.25177187743066304,
+      "flux_absorptance": 0.2574737858764681,
+      "absolute_power_residual": 0.005701908445805037,
+      "relative_power_residual": 0.022145588244625123,
+      "spatial_dft_change": 3.249346488947903e-13,
+      "absorbed_w_m2": 50354375.48613261,
+      "outward_face_flux_w_m2": [
+        26918333.393710807,
+        23436042.092421807
+      ],
+      "max_temperature_k": 302.17925098041337,
+      "max_midpoint_temperature_k": 302.17828389997874,
+      "native_harmonic_samples": 54,
+      "heat_cells": 48,
+      "sha256": {
+        "arrays.npz": "9e04aa658d12ba7b435ac3dc0e252cf4bf5d798a846b51d0faa0275c4271ea32",
+        "config.json": "0eb78f63e5ca3c1a98012a6ef82d1f50bf74f87cce353a1ca3b0533d26104b25",
+        "project.json": "438f72124da1a94d3e20335ea14cf2ad5128e9f27512d7ef316744c48e5d1e00",
+        "implementation.zip": "8acb1af37c80c217b02085401e101d8044485af8e98dcd3d747066ceb8d07446",
+        "metadata.json": "79e21afb8fe7d31fe61a68ff483e3250bd99f9be1d5dc3ab3afc6e93bc679dfc"
+      }
+    },
+    {
+      "marker": "r192",
+      "job": "fe16b4bb5ad640ec9712706afb851133",
+      "grid_cells": 1536,
+      "steps_per_stage": 76398,
+      "native_cpu_seconds": 2.1654691089988773,
+      "stage_records": {
+        "reference": {
+          "steps": 76398,
+          "time_fs": 663.6361912746985,
+          "wall_seconds": 0.9858794760002638
+        },
+        "film": {
+          "steps": 76398,
+          "time_fs": 663.6361912746985,
+          "wall_seconds": 1.1748013199994602
+        }
+      },
+      "valid_bins": 9,
+      "errors": {
+        "spatial_density_l2": 0.014614272185459212,
+        "integrated_vs_analytical": 0.002755023879780938,
+        "continuous_analytic_integral_vs_powers": 3.885780586188048e-16,
+        "max_temperature_vs_analytic_k": 0.013452918287612192,
+        "max_temperature_vs_green_k": 5.684341886080802e-14,
+        "relative_heat_balance": 4.3918329640128717e-16
+      },
+      "qualified": true,
+      "reasons": [],
+      "wavelength_um": 1.5390967741935484,
+      "integrated_absorptance": 0.2544693977881666,
+      "flux_absorptance": 0.2572931032633009,
+      "absolute_power_residual": 0.0028237054751343305,
+      "relative_power_residual": 0.010974664455909226,
+      "spatial_dft_change": 3.3841894925289625e-13,
+      "absorbed_w_m2": 50893879.55763332,
+      "outward_face_flux_w_m2": [
+        27196552.265074287,
+        23697327.29255901
+      ],
+      "max_temperature_k": 302.19050741005765,
+      "max_midpoint_temperature_k": 302.19023333396046,
+      "native_harmonic_samples": 102,
+      "heat_cells": 96,
+      "sha256": {
+        "arrays.npz": "9e2b3b352b9637e16bb778a3241a0dbe7c639b5f97fc16a3160bb70673e40617",
+        "config.json": "3be689c5cfdc81409b238bef50f52f364fb831e4e2a4db2df5beaec9d932f84c",
+        "project.json": "f21ecb188d1b4f85620e69ff7f39527a2a987d62ef2aa3c789c31f2dc5c5586e",
+        "implementation.zip": "8acb1af37c80c217b02085401e101d8044485af8e98dcd3d747066ceb8d07446",
+        "metadata.json": "ec129b2ae67a47714c78d756599b6b4c5e2cc82629393c15551c0ce00856ae85"
+      }
+    },
+    {
+      "marker": "weak-r192",
+      "job": "fe52b82aff0d42b0bc2941e9c14a7eda",
+      "grid_cells": 1536,
+      "steps_per_stage": 76398,
+      "native_cpu_seconds": 2.195869873999982,
+      "stage_records": {
+        "reference": {
+          "steps": 76398,
+          "time_fs": 663.6361912746985,
+          "wall_seconds": 0.9909918359990115
+        },
+        "film": {
+          "steps": 76398,
+          "time_fs": 663.6361912746985,
+          "wall_seconds": 1.1997135050005454
+        }
+      },
+      "valid_bins": 9,
+      "errors": {
+        "spatial_density_l2": 5.6143539157266536e-05,
+        "integrated_vs_analytical": 2.2204499192396243e-13,
+        "continuous_analytic_integral_vs_powers": 1.1545507733840362e-16
+      },
+      "qualified": false,
+      "reasons": [
+        "face absorption is below the resolved power floor",
+        "relative power residual exceeds 3 percent"
+      ],
+      "wavelength_um": 1.5390967741935484,
+      "integrated_absorptance": 6.6290737347747016e-09,
+      "flux_absorptance": 4.551656496154521e-09,
+      "absolute_power_residual": 2.07741723862018e-09,
+      "relative_power_residual": 0.45640905467609244,
+      "spatial_dft_change": 1.193632433471152e-13,
+      "absorbed_w_m2": 1.3258147469549404,
+      "native_harmonic_samples": 102,
+      "heat_cells": 96,
+      "sha256": {
+        "arrays.npz": "8b56c8a3d9149b544ac60bb98e4ead17cc5f0adf9a57ac7c36f4af805c0eac1d",
+        "config.json": "e7216ddbd7c0089e856ae2a5d095b2992b64b728f87bc3f6a7ce472fa715403c",
+        "project.json": "ad6dc8a52cf4649757d436005391277c90982f29af9420901ebb946571a4b716",
+        "implementation.zip": "8acb1af37c80c217b02085401e101d8044485af8e98dcd3d747066ceb8d07446",
+        "metadata.json": "ebe329e662eab53e871fa1cb292001949f08f439b2c9f60acc1ed2e7f5b874b3"
+      }
+    }
+  ],
+  "uniform_source_asymmetric_max_error_k": 5.684341886080802e-14,
+  "gates": {
+    "qualified_bin": true,
+    "dft": true,
+    "measured_power_closure": true,
+    "analytical_absorptance": true,
+    "spatial_density": true,
+    "analytic_energy_integral": true,
+    "temperature": true,
+    "flux_balance": true,
+    "independent_green": true,
+    "constant_source_asymmetric": true,
+    "export": true,
+    "transparent_control_withheld": true
+  },
+  "replay_sha256": "18fd501741052d7f82df30e0004fd348ed6a9ef64c8671efb4b9a5445101e24e",
+  "scope": "Monochromatic absorption of a passive synthetic film drives one-dimensional steady conduction between prescribed face temperatures."
+}

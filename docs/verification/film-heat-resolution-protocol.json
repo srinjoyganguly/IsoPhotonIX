@@ -1,0 +1,22 @@
+{
+  "schema": "isophotonix-film-heat-resolution-supplement-v1",
+  "decision": "The preregistered 48/96/192 used an absolute absorptance closure limit of 0.01; the finest control reached 0.002824. An absolute-only gate would be insufficient for an almost transparent sample. Add a stricter production gate before measuring a weak oscillator control.",
+  "production_admission": "Require measured face absorptance ≥1e-6, absolute integrated-to-face residual ≤0.01, relative residual ≤0.03 against face absorptance, and spatial/spectral DFT qualification. Record rejected results with optical data but no predicted temperature.",
+  "physical_controls": [
+    {
+      "resolutions": [
+        48,
+        96,
+        192
+      ],
+      "oscillator_strength": 0.8,
+      "scope": "Unchanged original strong-loss campaign inputs."
+    },
+    {
+      "resolution": 192,
+      "oscillator_strength": 1e-8,
+      "scope": "Matched near-transparent material with unchanged epsilon_inf and other pole parameters; thermal result must be withheld at the declared observable floor."
+    }
+  ],
+  "prospective": true
+}

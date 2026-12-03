@@ -243,7 +243,20 @@ def plot_results(output):
     with np.load(output / 'arrays.npz', allow_pickle=False) as arrays:
         field, material = arrays['field'], arrays['epsilon']
         if field.ndim==1 and 'reference_dft_final' in arrays:
-            fig,axes=plt.subplots(1,2,figsize=(11,4))
+            heat='heat_generation_w_m3' in arrays
+            if heat:
+                fig,grid=plt.subplots(2,2,figsize=(11,7))
+                axes=grid.flat
+                axes[2].plot(arrays['heat_z_um'],arrays['heat_generation_w_m3'])
+                axes[2].set(xlabel='Film z (µm)',ylabel='Heat generation (W/m³)',title='Native harmonic-field absorption')
+                if 'heat_face_temperature_k' in arrays:
+                    axes[3].plot(arrays['heat_face_z_um'],arrays['heat_face_temperature_k'])
+                    axes[3].set(xlabel='Film z (µm)',ylabel='Temperature (K)',title='Steady temperature at fixed face temperatures')
+                else:
+                    axes[3].text(.5,.5,'Temperature withheld: optical closure incomplete',ha='center',va='center')
+                    axes[3].set_axis_off()
+            else:
+                fig,axes=plt.subplots(1,2,figsize=(11,4))
             axes[0].plot(arrays['z_um'],field)
             axes[0].set(xlabel='z (µm)',ylabel='Ex (a.u.)',title='Recorded final electric field')
             for key in ('R','T','A'):

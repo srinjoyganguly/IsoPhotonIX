@@ -7,9 +7,18 @@ from .geometry_draft import EPS,evaluate_material,validate_geometry
 from .study3d import StrictModel
 
 
+class FilmHeatSettings(StrictModel):
+    wavelength_index: int = Field(ge=0, le=32)
+    irradiance_w_m2: float = Field(gt=0., le=1e12)
+    conductivity_w_m_k: float = Field(gt=0., le=5000.)
+    front_temperature_k: float = Field(ge=1., le=3000.)
+    rear_temperature_k: float = Field(ge=1., le=3000.)
+
+
 class FilmSettings(StrictModel):
     schema_version: Literal[8] = 8
     study_type: Literal['causal-film-1d'] = 'causal-film-1d'
+    heat_flow: FilmHeatSettings | None = Field(default=None,exclude_if=lambda v:v is None)
     film_object_id: str = Field(pattern=r'^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$')
     wavelength_min_um: float = Field(1.42,ge=.5,le=3.)
     wavelength_max_um: float = Field(1.68,ge=.5,le=3.)
@@ -50,6 +59,8 @@ class FilmStudy(FilmSettings):
         if not lo<=self.wavelength_min_um<self.wavelength_max_um<=hi:
             raise ValueError('Use increasing wavelengths entirely inside the declared material band.')
         f0,f1=1/self.wavelength_max_um,1/self.wavelength_min_um
+        if self.heat_flow and self.heat_flow.wavelength_index>=self.frequency_points:
+            raise ValueError('Select an existing spectral bin for monochromatic heating.')
         if not .035<=(f1-f0)/((f1+f0)/2)<=.35:
             raise ValueError('Use a 3.5–35% frequency span for the broadband pulse.')
         if self.resolution*film['size']['z']<6 or self.resolution*self.pml_um<8:
@@ -78,3 +89,10 @@ def example_film():
     geometry=dict(schema='isophotonix-geometry',schema_version=2,units='um',mode='draft-3d',
         name='Passive Lorentz film in vacuum',domain=dict(x=2.,y=2.,z=8.),objects=[film],components=[],materials=[material])
     return FilmStudy(film_object_id='film',geometry=geometry,solver='meep',device='cpu')
+
+
+def example_film_heat():
+    config=example_film().model_dump()
+    config['heat_flow']=dict(wavelength_index=4,irradiance_w_m2=2e8,conductivity_w_m_k=1.4,
+                             front_temperature_k=300.,rear_temperature_k=300.)
+    return FilmStudy.model_validate(config)

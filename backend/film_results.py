@@ -37,6 +37,9 @@ def validate_arrays(output,config):
             'flux_R':-a['film_flux'][0]/a['reference_flux'][0],'flux_T':a['film_flux'][1]/a['reference_flux'][1]}
     if not all(np.allclose(a[k],v,atol=1e-12,rtol=1e-10) for k,v in checks.items()) or not np.array_equal(valid,a['valid_bin']):
         raise ValueError('Saved causal-film ratios or masks disagree with original measured reference and device DFT arrays.')
+    if config.get('heat_flow'):
+        from .film_heat import validate_heat_arrays
+        validate_heat_arrays(config,a)
     return a
 
 
@@ -58,7 +61,11 @@ def film_response(output):
         measured.update({key+'_real':native(a[key].real),key+'_imag':native(a[key].imag)})
         analytic.update({key+'_real':ref[key][:,0].tolist(),key+'_imag':ref[key][:,1].tolist()})
         phases[key]=(valid & (abs(a[key])>1e-8)&(np.hypot(ref[key][:,0],ref[key][:,1])>1e-8)).tolist()
-    return {'wavelength_um':a['wavelength_um'].tolist(),'valid_bin':valid.tolist(),'measured':measured,'analytic':analytic,
+    extra={}
+    if cfg.get('heat_flow'):
+        from .film_heat import heat_response
+        extra['heat_flow']=heat_response(cfg,a)
+    return {**extra,'wavelength_um':a['wavelength_um'].tolist(),'valid_bin':valid.tolist(),'measured':measured,'analytic':analytic,
             'field_profile':{'z_um':a['z_um'].tolist(),'ex':a['field'].tolist(),'epsilon_inf':a['epsilon'].tolist(),'time_fs':m['field_time_fs']},
             'phase_valid':phases,'phase_floor':1e-8,'dft_drift':a['drift'].tolist(),'thresholds':m['thresholds'],
             'phase_convention':m['phase_convention'],'metadata':m}

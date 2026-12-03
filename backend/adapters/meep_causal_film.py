@@ -37,6 +37,13 @@ def run(config,output_dir):
                       for z in (LEFT,RIGHT)]
             flux=[sim.add_flux(fc,fw,n,mp.FluxRegion(center=mp.Vector3(z=z),direction=mp.Z),decimation_factor=1)
                   for z in (LEFT,RIGHT)]
+            heat=config.get('heat_flow')
+            spatial=None
+            if device and heat:
+                # Two cells of padding on both sides retain the native coordinates needed
+                # to interpolate every physical film midpoint for fractional grid registration.
+                spatial=sim.add_dft_fields([mp.Ex],frequencies[heat['wavelength_index']],0.,1,
+                    center=mp.Vector3(),size=mp.Vector3(z=thickness+4/resolution),decimation_factor=1)
             if incident_flux is not None:sim.load_minus_flux_data(flux[0],incident_flux)
             def sample():
                 return np.asarray([[complex(np.asarray(sim.get_dft_array(m,mp.Ex,i)).item()) for i in range(n)]
@@ -44,12 +51,18 @@ def run(config,output_dir):
             print('FILM_STAGE='+('film' if device else 'vacuum_reference'),flush=True)
             sim.run(until_after_sources=after/2)
             early=sample()
+            heat_raw={}
+            if spatial is not None:
+                heat_raw['heat_dft_mid']=np.array(sim.get_dft_array(spatial,mp.Ex,0))
             sim.run(until=after/2)
             final=sample()
+            if spatial is not None:
+                heat_raw['heat_dft_final']=np.array(sim.get_dft_array(spatial,mp.Ex,0))
+                heat_raw['heat_dft_z_um']=np.array(sim.get_array_metadata(dft_cell=spatial)[2])
             z=sim.get_array_metadata(center=mp.Vector3(),size=mp.Vector3(z=size))[2]
             field=sim.get_array(center=mp.Vector3(),size=mp.Vector3(z=size),component=mp.Ex)
             epsilon=sim.get_array(center=mp.Vector3(),size=mp.Vector3(z=size),component=mp.Dielectric)
-            return {'field':field,'epsilon':epsilon,'z_um':z,'mid':early,'late':final,
+            return {'heat_raw':heat_raw,'field':field,'epsilon':epsilon,'z_um':z,'mid':early,'late':final,
                     'flux':np.array([mp.get_fluxes(m) for m in flux])[:,::-1],
                     'incident_flux':None if device else sim.get_flux_data(flux[0]),
                     'steps':int(sim.fields.t),'time_fs':sim.meep_time()/C_UM_PER_FS,'wall_seconds':time.perf_counter()-begin}
@@ -67,12 +80,19 @@ def run(config,output_dir):
     flux_R=-dev['flux'][0]/ref['flux'][0];flux_T=dev['flux'][1]/ref['flux'][1]
     if not all(np.isfinite(a).all() for a in (r,t,flux_R,flux_T,drift,dev['field'])):
         raise ValueError('Film measurement contains nonfinite native data.')
-    np.savez_compressed(Path(output_dir)/'arrays.npz',field=dev['field'],epsilon=dev['epsilon'],z_um=dev['z_um'],
+    raw=dict(field=dev['field'],epsilon=dev['epsilon'],z_um=dev['z_um'],
             wavelength_um=wave,frequency_per_um=frequencies,r=r,t=t,R=R,T=T,A=1-R-T,
             flux_R=flux_R,flux_T=flux_T,drift=drift,valid_bin=valid,
             reference_dft_mid=ref['mid'],reference_dft_final=ref_field,film_dft_mid=dev['mid'],film_dft_final=film_field,
             reference_flux=ref['flux'],film_flux=dev['flux'])
-    return {'solver':'Meep','actual_device':'CPU','device':'cpu','device_name':'CPU','dimensions':1,'field_component':'Ex',
+    heat_summary={}
+    if config.get('heat_flow'):
+        from ..film_heat import derive
+        raw.update(dev['heat_raw'])
+        thermal,summary=derive(config,raw)
+        raw.update(thermal);heat_summary['heat_flow']=summary
+    np.savez_compressed(Path(output_dir)/'arrays.npz',**raw)
+    return {**heat_summary,'solver':'Meep','actual_device':'CPU','device':'cpu','device_name':'CPU','dimensions':1,'field_component':'Ex',
             'field_shape':list(dev['field'].shape),'field_time_fs':dev['time_fs'],'actual_duration_fs':dev['time_fs'],
             'time_steps':dev['steps'],'resolution':resolution,'grid_cells':round(size*resolution),
             'versions':{'meep':mp.__version__,'numpy':np.__version__,'python':platform.python_version()},

@@ -958,6 +958,13 @@ def layout_field_probe(job_id: str):
         raise HTTPException(409,'Stored point-probe measurement is inconsistent.') from exc
 
 
+@app.get('/api/materials/film-heat/example')
+def film_heat_example():
+    from .causal_film import example_film_heat
+    from .project import normalize_project
+    return normalize_project(example_film_heat().model_dump()).model_dump()
+
+
 @app.get('/api/materials/causal-film/example')
 def causal_film_example():
     from .causal_film import example_film

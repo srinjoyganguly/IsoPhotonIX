@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {request} from './api';
 import './filmResults.css';
+import {FilmHeatResults,type HeatResult} from './FilmHeatResults';
 
 type Key='R'|'T'|'A'|'r_real'|'r_imag'|'t_real'|'t_imag';
 type Observable=Key|'r_phase'|'t_phase';
@@ -8,7 +9,7 @@ type Values=Record<Key,(number|null)[]>;
 type Profile={z_um:number[];ex:number[];time_fs:number};
 type Spectrum={wavelength_um:number[];valid_bin:boolean[];measured:Values;analytic:Values;phase_valid:{r:boolean[];t:boolean[]};
   phase_floor:number;dft_drift:number[];thresholds:{max_dft_change:number;min_reference_power_fraction:number};phase_convention:string;
-  metadata:{face_z_um:number[];source_z_um:number;monitors_z_um:number[];actual_device:string};field_profile?:Profile};
+  metadata:{face_z_um:number[];source_z_um:number;monitors_z_um:number[];actual_device:string};field_profile?:Profile;heat_flow?:HeatResult};
 const choices:[Observable,string][]=[['R','Reflectance R'],['T','Transmittance T'],['A','Absorptance A'],['r_real','Re(r)'],['r_imag','Im(r)'],['t_real','Re(t)'],['t_imag','Im(t)'],['r_phase','Reflection phase (rad)'],['t_phase','Transmission phase (rad)']];
 const fmt=(v:number|null|undefined)=>v==null?'—':String(Number(v.toPrecision(7)));
 function sample(data:Spectrum,kind:'measured'|'analytic',metric:Observable,i:number) {
@@ -81,6 +82,7 @@ export function FilmResults({id}:{id:string}) {
       <tbody>{choices.map(([k,l])=><tr key={k} data-observable={k}><th>{l}</th>
         {(['measured','analytic'] as const).map(which=>{const v=sample(data,which,k,index);return <td key={which}>{v===null&&k.endsWith('_phase')?'Unresolved':fmt(v)}</td>;})}</tr>)}</tbody></table></div>
     <p className="studio-muted">{data.phase_convention}. The phase comparison is masked below amplitude {data.phase_floor}. A measured bin requires positive reference flux, reference power above {data.thresholds.min_reference_power_fraction} of peak and relative DFT drift ≤ {data.thresholds.max_dft_change}. The residual reports agreement with the analytic solution.</p>
+    {data.heat_flow&&<FilmHeatResults data={data.heat_flow}/>}
     {data.field_profile&&<ProfilePlot field={data.field_profile}/>}
     <button className="studio-action" onClick={()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
       a.href=url;a.download='film-spectrum-'+id.slice(0,8)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}>Export film spectrum JSON</button>

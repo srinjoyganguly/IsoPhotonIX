@@ -234,6 +234,8 @@ def build_passport(job, output):
             phase_convention=metadata['phase_convention'])
         passport['checks'][1]={'label':'Finite broadband reference and film measurements','passed':bool(np.all(film['valid_bin'])),
             'detail':'Measured reference excitation and both stages must satisfy every per-bin DFT stability check.'}
+        if config.get('heat_flow'):
+            passport['numerical']['steady_film_heat']=metadata['heat_flow']
         passport['limitations']=['Infinite, uniform, isotropic film at normal incidence with vacuum on each side.',
             'A sampled Lorentz model is evaluated over its declared band. Agreement with analytical Maxwell theory does not validate an experimental material fit.',
             'Measured powers, phase and absorption are subject to interface registration, grid, boundary and time convergence.']

@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 PROTOCOL=ROOT/'docs/verification/causal-film-protocol.json'
 
 
-def acquire(state,protocol_path):
+def acquire(state,protocol_path,*,heat=False,weak=False):
     from backend.runtime import interpreter
     worker=interpreter('meep','cpu');os.environ['MEEP_PYTHON']=str(worker)
     os.environ['ISOPHOTONIX_DATA_DIR']=str(state)
@@ -29,10 +29,18 @@ def acquire(state,protocol_path):
         if registration.read_bytes()!=protocol_path.read_bytes():raise ValueError('Protocol changed.')
     else:registration.write_bytes(protocol_path.read_bytes())
     with TestClient(app) as client:
-        for res in protocol['resolutions']:
-            project=client.get('/api/materials/causal-film/example').json()
+        meshes=[protocol['physical_controls'][1]['resolution']] if weak else (
+            protocol['optical']['mesh_cells_per_um'] if heat else protocol['resolutions'])
+        example='film-heat' if heat else 'causal-film'
+        for res in meshes:
+            project=client.get('/api/materials/'+example+'/example').json()
             project['studies'][0]['settings']['resolution']=res
-            step=state/f'r{res}.json'
+            if weak:
+                from backend.geometry_draft import evaluate_material
+                geometry=project['geometry'];material=geometry['materials'][0]
+                material['poles'][0]['delta_epsilon']=protocol['physical_controls'][1]['oscillator_strength']
+                geometry['objects'][0]['refractive_index']=evaluate_material(material,material['reference_wavelength_um'])['n']
+            step=state/(f'weak-r{res}.json' if weak else f'r{res}.json')
             if step.exists():job=json.loads(step.read_bytes())['job']
             else:
                 r=client.post('/api/projects/film-1/jobs',json=project);r.raise_for_status()
@@ -99,8 +107,8 @@ def analyze(state,receipt):
 
 
 def replay(state,receipt,notebook_python,*,case='film'):
-    if case not in ('film','layout'):raise ValueError('Unknown causal replay benchmark.')
-    marker='r192.json' if case=='film' else 'guide-r24.json'
+    if case not in ('film','layout','heat'):raise ValueError('Unknown causal replay benchmark.')
+    marker='guide-r24.json' if case=='layout' else 'r192.json'
     import subprocess,tempfile
     from backend.runtime import interpreter
     from fastapi.testclient import TestClient
@@ -136,10 +144,11 @@ def replay(state,receipt,notebook_python,*,case='film'):
             m=json.loads((output/'metadata.json').read_bytes())
             with np.load(folder/'arrays.npz') as a,np.load(output/'arrays.npz') as b:
                 keys=('r','t','R','T','A','field') if case=='film' else ('fields','epsilon','design_epsilon','probe_electric','probe_times_fs')
+                if case=='heat':keys=('heat_dft_final','heat_generation_w_m3','heat_face_temperature_k','heat_mid_temperature_k','heat_flux_plus_z_w_m2')
                 error=max(float(np.max(abs(a[k]-b[k]))) for k in keys)
             reports[name]={'physical_results_passed':check['physical_results_passed'],'all_arrays_exact':check['all_arrays_exact'],
                     'versions_match':check['versions_match'],'runtime_source_preserved':check['recorded_implementation_preserved'],
-                    'actual_device':m['actual_device'],'native_worker_seconds':m['total_seconds'] if case=='film' else m['timings']['total_s'],'largest_complex_power_or_field_difference':error,
+                    'actual_device':m['actual_device'],'native_worker_seconds':m['total_seconds'] if case!='layout' else m['timings']['total_s'],'largest_complex_power_or_field_difference':error,
                     'arrays_sha256':hashlib.sha256((output/'arrays.npz').read_bytes()).hexdigest()}
             if name=='notebook':
                 cells=[v for v in json.loads((run/'executed-study.ipynb').read_bytes())['cells'] if v['cell_type']=='code']

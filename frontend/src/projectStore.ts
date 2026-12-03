@@ -14,7 +14,8 @@ export type ModalSettings = {
   wavelength_min_um: number; wavelength_max_um: number; frequency_points: number; resolution: number;
   pml_um: number; max_after_sources_fs: number; decay_by: number; spectrum_tolerance: number;
 };
-export type FilmSettings = {schema_version:8;study_type:'causal-film-1d';film_object_id:string;wavelength_min_um:number;
+export type FilmHeatSettings={wavelength_index:number;irradiance_w_m2:number;conductivity_w_m_k:number;front_temperature_k:number;rear_temperature_k:number};
+export type FilmSettings = {heat_flow?:FilmHeatSettings;schema_version:8;study_type:'causal-film-1d';film_object_id:string;wavelength_min_um:number;
   wavelength_max_um:number;frequency_points:number;resolution:number;after_source_fs:number;pml_um:number;solver:'meep';device:'cpu'};
 export type FilmStudy={id:string;name:string;settings:FilmSettings};
 export type FieldStudy = { id: string; name: string; settings: FieldSettings };

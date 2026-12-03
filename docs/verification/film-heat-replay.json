@@ -1,0 +1,30 @@
+{
+  "schema": "isophotonix-causal-heat-export-qualification-v1",
+  "input_job": "fe16b4bb5ad640ec9712706afb851133",
+  "bundle_sha256": "18479274b1b0c898d73f87be60e21c91d1aa0c53a0327bd3c0a4a5e7dfa71279",
+  "replays": {
+    "python": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 2.5511516999995365,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "9e2b3b352b9637e16bb778a3241a0dbe7c639b5f97fc16a3160bb70673e40617"
+    },
+    "notebook": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 2.409032453000691,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "9e2b3b352b9637e16bb778a3241a0dbe7c639b5f97fc16a3160bb70673e40617",
+      "executed_code_cells": 6,
+      "physical_plot_rendered": true
+    }
+  },
+  "passed": true
+}
