@@ -2,6 +2,18 @@
 
 ## Items 1–5 · 3 December 2026
 
+### 15:54 London · Native field and circuit checks
+
+| Item | Measured since the last checkpoint | Remaining qualification |
+| --- | --- | --- |
+| 1 · Loaded ring | The revised wall improved the coarse return but raised the fine-mesh return from 5.720% to 7.065%. Studio now exposes the original four-port evidence, GPU times, and peak versus fixed-wavelength powers. The two-duration acquisition was still running at this checkpoint. | Compare every new measured peak and the frozen duration predictions with the long record before admitting another mesh. See `7f565da`. |
+| 2 · Finite grating | At the exact nonuniform strip coordinates all 13,160 real and imaginary Ey samples in the new viewer match the native archive. The eight-tooth source-bound Python and executed notebook reproduced all 29 arrays. An independent projection on the filed Ansys output Ey had 99.7887% overlap and moved compact power only 0.00752 percentage points. | The full commercial geometries require independent finite-device measurements. Compact overlap alone does not establish their coupling. See `24eebd9`, `a7a455b`. |
+| 3 · Modes and materials | Two independent three-mode open-port bases recovered the weak physical mode. An absorber-localized alternative fails the field-identity check. Minimum periodic-seed overlap was 0.998842. The observed third-column junction residual was 0.32714 in the actual Studio solve. | Keep that column's phase withheld. The silicon intervals and the vendor's printed quasi-TM area still differ as recorded below. See `3f86e6d`. |
+| 4 · General optics | Four signed modal receiver planes on the sheet-source device agreed with independent modal phase to 0.04643 and 0.02213 rad at 14 and 20 cells/µm. Both CPU routes ran with native E/H probes. The negative-launch Studio run recovered 29 arrays exactly. | Repeat the combined physical source and receivers on the NVIDIA device. |
+| 5 · Circuit and fabrication | The measured hierarchy's 16-cell GPU experiment took 246.469 CUDA seconds in eight stages. All 48 powers and 24 weak complex samples agreed with the independent same-mesh Meep comparison. The 24 strong complex samples failed. Three editable SEM cross-sections now replayed 12 arrays each, exactly, through real 483,840-cell Meep runs in Python and Jupyter. Across measured wavelengths and widths, 1/15 phase indices and 6/9 group indices landed in the digitized figure bounds. The caption/row inversion in Dwivedi Fig. 7 was identified from Table I and independently checked using measured slopes. | Repeat the four-port circuit at 20 cells/µm. Phase and absolute agreement with fabricated geometry remain open. See `8c9afc6` and [SEM evidence](docs/verification/sem-profile-studio-replays.json). |
+
+**Verification and cleanup.** The last full local test run passed 799 tests with 71 native opt-ins skipped. Named native tests and browser runs above were executed separately. Hosted checks passed on [4519c23](https://github.com/srinjoyganguly/IsoPhotonIX/actions/runs/47135515158). An immutable 0.14.0a8 candidate at `aa07a9a` rebuilt to the same 3,744,917-byte wheel from checkout and source archive, then passed a fresh offline install and Meep replay. Later source additions require a fresh candidate check. Three verified duplicate private SEM replay inputs shared 22,003,786 identical file bytes. Allocated SEM staging fell **149,757,952 → 127,750,144 bytes**, checkout **11,795,718,144 → 11,773,710,336 bytes**. Both independent solver outputs were retained. No solver dependency changed.
+
 ### 15:10 London · Experimental limits and corrected native port sampling
 
 | Priority | Measured result | Next check |
