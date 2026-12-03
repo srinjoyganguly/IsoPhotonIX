@@ -6,11 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts import calibrate_loaded_ring3d as ring
 from scripts import differential_bend as bend
 from scripts import loaded_ring_x_registration as loaded
-from scripts import qualify_differential_bend as controls
-from scripts.differential_bend_analysis import evaluate
 from scripts.qualify_loaded_ring_poles import finite_json
 from scripts.reciprocal_ring_wall import reciprocal_links
 from scripts.ring_wall_tensor import wall_inverse
@@ -21,6 +18,7 @@ WAVES=bend.WAVES
 
 def constitutive(mesh,ring_dir,arc_dir):
     """Check every registered material row and signed reciprocal edge in the shared curved regions."""
+    from scripts import calibrate_loaded_ring3d as ring
     g=loaded.configuration(mesh,'zero')['geometry']
     native=loaded.read(ring_dir,loaded.key(mesh,'zero'))[0]['native']
     material=wall_inverse(g,False,ring.disk_fractions,ring.lateral_fraction,ring.permittivity)
@@ -90,6 +88,7 @@ def equivalent_phase(q0,q1,w0,usable,step=1,offset=0):
 
 
 def get_windows(data,mesh,placement,receipt):
+    from scripts.differential_bend_analysis import evaluate
     required=receipt['cases'][f'lumerical-r{mesh}-{placement}']['required_extensions']
     scales={(int(s.split('-')[0]),s.split('-')[1]):2 for s in required}
     base=evaluate(data,'lumerical',mesh,placement)
