@@ -113,3 +113,20 @@ class VectorEvidenceTest(unittest.TestCase):
         with patch.dict(records["straight_500"],{"physical_purity_gate":True}):
             with self.assertRaisesRegex(ValueError,"straight decision"):
                 verified_summary(raw,records)
+
+    def test_refined_straight_and_junction_decisions_bind_actual_native_fields(self):
+        raw,records=read_records(Path(__file__).resolve().parents[1]/"docs"/"verification")
+        if "fine_straight_460" not in records or "matched_weak" not in records:
+            self.skipTest("Refined native fields are unavailable in this checkpoint.")
+        with patch.dict(records["fine_straight_460"],{"physical_source_sha256":"0"*64}):
+            with self.assertRaisesRegex(ValueError,"native launch"):
+                verified_summary(raw,records)
+        checks=records["matched_weak"]["measured"][0]["port_checks"][2]
+        with patch.dict(checks,{"continuity":not checks["continuity"]}):
+            with self.assertRaisesRegex(ValueError,"measured E/H continuity"):
+                verified_summary(raw,records)
+        if "fine_weak_step" in records:
+            case=records["fine_weak_step"]["third_channel"][0]["matched_r32"]
+            with patch.dict(case,{"signed_phase_difference_rad":case["signed_phase_difference_rad"]+.1}):
+                with self.assertRaisesRegex(ValueError,"signed field phase"):
+                    verified_summary(raw,records)

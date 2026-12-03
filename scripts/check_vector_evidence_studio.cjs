@@ -94,6 +94,13 @@ async function main(){
         const rows=panel.getByRole('region',{name:'Measured native source cutoff'}).locator('[data-light-line-difference]');
         assert.deepEqual(await rows.allTextContents(),report.source_mesh.map(r=>r.light_line_surplus.toFixed(6)));
       }
+      if(report.refined_weak?.straights.length){
+        await panel.locator('summary').filter({hasText:'Matched 3D third-mode step at 32 cells/µm'}).click();
+        const refined=report.refined_weak;
+        assert.deepEqual(await panel.locator('[data-fine-through]').allTextContents(),refined.straights.map(r=>(100*r.through_power).toFixed(2)+'%'));
+        assert.deepEqual(await panel.locator('[data-fine-continuity]').allTextContents(),refined.junction.map(r=>(100*r.continuity).toFixed(2)+'%'));
+        assert.deepEqual(await panel.locator('[data-fine-scattering]').allTextContents(),refined.scattering.map(r=>r.qualified?'Passed':'Withheld'));
+      }
       const link=panel.getByRole('link',{name:'Download measured records and offline Python / notebook review'});
       const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);
       const stream=await download.createReadStream(),chunks=[];
@@ -104,6 +111,13 @@ async function main(){
       for(const [filename,digest] of Object.entries(report.source_sha256)){
         assert.equal(createHash('sha256').update(entries.get('measurements/'+filename)).digest('hex'),digest);
       }
+      if(entries.has('weak-guided-port/manifest.json')){
+        const manifest=JSON.parse(entries.get('weak-guided-port/manifest.json'));
+        assert.deepEqual(Object.keys(manifest).sort(),['numerical-sources.json.gz','open-r24.json','recovered-r20.json','replay.ipynb','replay.py']);
+        for (const [name,hash] of Object.entries(manifest)){
+          assert.equal(createHash('sha256').update(entries.get('weak-guided-port/'+name)).digest('hex'),hash);
+        }
+      }
       hashes=report.source_sha256;
       const layout=await panel.evaluate(el=>{
         const b=el.getBoundingClientRect();
@@ -112,7 +126,7 @@ async function main(){
           horizontal_tables:[...el.querySelectorAll('.vector-evidence-table')].filter(t=>t.scrollWidth>t.clientWidth+1).length};
       });
       assert.ok(layout.controls_fit);assert.deepEqual(errors,[]);assert.deepEqual(launches,[]);assert.deepEqual(external,[]);
-      views.push({viewport,layout,tested,guideChecks,weakPortChecks,radiationChecks,nativeSourceChecks:report.third_launch??[],sourceMeshRows:report.source_mesh?.length??0,open_mesh_rows:report.open.length,archive_members:entries.size,
+      views.push({viewport,layout,tested,guideChecks,weakPortChecks,radiationChecks,nativeSourceChecks:report.third_launch??[],sourceMeshRows:report.source_mesh?.length??0,refinedWeak:report.refined_weak,portableGeometries:entries.has('weak-guided-port/manifest.json')?2:0,open_mesh_rows:report.open.length,archive_members:entries.size,
                  downloaded:download.suggestedFilename(),native_jobs_submitted:launches.length,page_errors:errors});
       await page.close();
     }

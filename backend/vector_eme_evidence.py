@@ -45,6 +45,11 @@ RECORDS = {
     "straight_500": "vector-eme-third-meep-straight-500",
     "p_radiation": "vector-eme-open-radiation-basis-protocol",
     "radiation": "vector-eme-open-radiation-basis",
+    "p_matched_weak": "vector-eme-matched-third-r32-protocol",
+    "matched_weak": "vector-eme-matched-third-r32",
+    "fine_straight_460": "vector-eme-third-meep-straight-460-r32",
+    "fine_straight_500": "vector-eme-third-meep-straight-500-r32",
+    "fine_weak_step": "vector-eme-third-meep-step-r32",
     "p_default": "vector-lossy-default-refinement-protocol",
     "default": "vector-lossy-default-refinement",
     "p_parity": "vector-lossy-parity-protocol",
@@ -52,7 +57,7 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
+OPTIONAL = {"p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
 
 
 def read_records(directory):
@@ -183,6 +188,18 @@ def radiation_rows(records):
     return rows
 
 
+def check_straight(test):
+    point=next(m for m in test["measurements"] if m["aperture_um"]==5.)
+    identity=min(min(point["incident_and_output_mpb_field_overlaps"]),
+                 min(v[2] for v in point["input_and_output_EME_mode_overlaps"]))
+    admitted=(abs(point["through_power"]-1)<=.02 and point["negative_incident_ratio"]<=.02
+              and point["relative_temporal_complex_change"]<=.005 and min(point["native_mode_fraction"])>=.98
+              and identity>=.95 and test["aperture_4_to_5_complex_delta"]<=.01)
+    if test["physical_purity_gate"]!=admitted:
+        raise ValueError("The independent straight decision contradicts its native power, identity or temporal controls.")
+    return point
+
+
 def third_launch_rows(records, hashes):
     rows=[]
     for width in (460,500):
@@ -210,13 +227,7 @@ def third_launch_rows(records, hashes):
             test=records["straight_500"]
             if test["physical_source_sha256"]!=hashes[RECORDS[key]+".json"]:
                 raise ValueError("The propagated fields came from a different independent source.")
-            point=next(m for m in test["measurements"] if m["aperture_um"]==5.)
-            recomputed=(abs(point["through_power"]-1)<=.02 and point["negative_incident_ratio"]<=.02
-                       and point["relative_temporal_complex_change"]<=.005 and min(point["native_mode_fraction"])>=.98
-                       and min(min(point["incident_and_output_mpb_field_overlaps"]),min(v[2] for v in point["input_and_output_EME_mode_overlaps"]))>=.95
-                       and test["aperture_4_to_5_complex_delta"]<=.01)
-            if test["physical_purity_gate"]!=recomputed:
-                raise ValueError("The independent straight decision contradicts its native power, identity or temporal controls.")
+            point=check_straight(test)
             row.update(straight_purity=point["native_mode_fraction"][-1],straight_through=point["through_power"],straight_ok=test["physical_purity_gate"])
         rows.append(row)
     return rows
@@ -249,6 +260,76 @@ def source_mesh_rows(records, hashes):
     if len(rows)!=8 or len({(r["width_nm"],r["mesh"],r["span_um"]) for r in rows})!=8:
         raise ValueError("The two original widths, apertures and material meshes are incomplete.")
     return rows
+
+
+def refined_weak_rows(records, hashes):
+    """Bind each independent straight and signed step to its native source, basis and planes."""
+    straights=[]
+    for width in (460,500):
+        study=records.get(f"fine_straight_{width}")
+        if study is None:
+            continue
+        source=next(c for c in records["launch_mesh"]["cases"] if
+                    (c["width_nm"],c["mesh"],c["span_um"])==(width,32,6.))
+        original=(json.dumps(source["native"],indent=2,allow_nan=False)+"\n").encode()
+        if study["physical_source_sha256"]!=hashlib.sha256(original).hexdigest():
+            raise ValueError("The refined straight uses a different native launch.")
+        point=check_straight(study)
+        straights.append(dict(width_nm=width,steps=study["actual_steps"],cpu_seconds=study["cpu_wall_s"],
+                              physical_planes_um=study["physical_reference_planes"],through_power=point["through_power"],
+                              native_purity=point["native_mode_fraction"][-1],qualified=study["physical_purity_gate"]))
+    matched=records.get("matched_weak")
+    junction=[]
+    if matched is not None:
+        registration=hashes[RECORDS["p_matched_weak"]+".json"]
+        if matched["protocol_sha256"]!=registration or matched["grid"]!=[192,192] or len(matched["native_modes"])!=6:
+            raise ValueError("The matched open junction requires its original registered grid and six physical ports.")
+        for mode in matched["native_modes"]:
+            binding=mode["binding"]
+            if binding["protocol_sha256"]!=registration or binding["original_fields_sha256"]!=matched["original_matrix_sha256"]:
+                raise ValueError("A transverse field uses a different original mesh or guide.")
+        for step in matched["measured"]:
+            if "continuity" not in step:
+                continue
+            for index,width in ((2,500),(5,460)):
+                checks=step["port_checks"][index]
+                residual=step["continuity"][index]
+                if checks["continuity"]!=(residual<=.10):
+                    raise ValueError("The reported junction validity disagrees with its measured E/H continuity.")
+                junction.append(dict(half_length_um=step["plane_um"],width_nm=width,continuity=residual,
+                                      complex_through_mesh_change=checks["through_delta"],continuity_pass=checks["continuity"]))
+    interference=records.get("fine_weak_step")
+    scattering=[]
+    if interference is not None:
+        if (interference["signed_reference_planes_um"]!=[-1.25,1.25] or
+                interference["matched_EME_sha256"]!=hashes[RECORDS["matched_weak"]+".json"] or
+                interference["source_factorial_sha256"]!=hashes[RECORDS["launch_mesh"]+".json"]):
+            raise ValueError("The refined Meep devices and matched EME study have different physical references.")
+        if len(straights)!=2:
+            raise ValueError("Both independent straight references are required for the bilateral measurement.")
+        for straight in straights:
+            width=straight["width_nm"]
+            source=interference["native_straights"][str(width)]
+            if (source["file_sha256"]!=hashes[RECORDS[f"fine_straight_{width}"]+".json"] or
+                   source["qualified"]!=straight["qualified"]):
+                raise ValueError("A device has lost its actual measured straight-guide reference.")
+        for direction in interference["third_channel"]:
+            match=direction["matched_r32"]
+            if "EME_t" not in match:
+                continue
+            width=direction["input_width_nm"]
+            src=next(r for r in junction if r["width_nm"]==width and r["half_length_um"]==1.25)
+            t=complex(*direction["Meep_t"])
+            phase=cmath.phase(t*complex(*match["EME_t"]).conjugate())
+            if (not math.isclose(phase,match["signed_phase_difference_rad"],abs_tol=1e-12) or
+                match["qualified"]!=all(match["criteria"].values()) or
+                match["qualified"] and not src["continuity_pass"]):
+                raise ValueError("The refined step decision disagrees with the signed field phase or junction continuity.")
+            scattering.append(dict(input_width_nm=width,meep_T=power(direction["Meep_t_flux_calibrated"]),
+                    eme_T=power(match["EME_t"]),meep_R=power(direction["Meep_r"]),eme_R=power(match["EME_r"]),
+                    reflection_floor=direction["reflection_floor"],signed_phase_difference_rad=phase,
+                    qualified=match["qualified"],criteria=match["criteria"]))
+    return dict(straights=straights,junction=junction,scattering=scattering)
 
 
 def weak_port_rows(records):
@@ -328,6 +409,7 @@ def verified_summary(raw, measurements):
     value = summarize(measurements)
     value["third_launch"]=third_launch_rows(measurements,hashes)
     value["source_mesh"]=source_mesh_rows(measurements,hashes)
+    value["refined_weak"]=refined_weak_rows(measurements,hashes)
     value["source_sha256"] = hashes
     return value
 
@@ -351,6 +433,8 @@ def bundle(raw, measurements):
                 "[(r['window_um'],r['auxiliary'],r['third_left'],r['third_right'],r['status']) for r in report['radiation']]"]},
             {"id":"launch","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
                 "[(r['width_nm'],r['real_n'],r['overlap'],r['admitted'],r['straight_purity'],r['straight_through']) for r in report['third_launch']]"]},
+            {"id":"fine-step","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
+                "report['refined_weak']"]},
             {"id":"source-mesh","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
                 "[(r['width_nm'],r['mesh'],r['aperture_um'],r['light_line_surplus'],r['admitted']) for r in report['source_mesh']]"]}]}
     output = io.BytesIO()

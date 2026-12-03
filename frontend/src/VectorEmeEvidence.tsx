@@ -11,7 +11,12 @@ type Weak={window_um:number;width_um:number;native_n:number[];tidy_n:number[];EH
 type RadiationRow={window_um:number;auxiliary:number;third_left:number|null;third_right:number|null;status:string};
 type LaunchRow={width_nm:number;real_n:number;overlap:number;admitted:boolean;straight_purity:number|null;straight_through:number|null;straight_ok:boolean|null};
 type SourceMesh={width_nm:number;mesh:number;span_um:number;aperture_um:number;real_n:number;light_line_surplus:number;E_H_overlap:number;admitted:boolean};
-type Evidence={source_mesh?:SourceMesh[];third_launch?:LaunchRow[];radiation?:RadiationRow[];weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number;completed_extinction_stages?:number;measured_single_stages?:{identity_pass:boolean;overlaps:number[]}[]}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
+type RefinedWeak={
+  straights:{width_nm:number;steps:number;cpu_seconds:number;through_power:number;native_purity:number;qualified:boolean}[];
+  junction:{half_length_um:number;width_nm:number;continuity:number;complex_through_mesh_change:number;continuity_pass:boolean}[];
+  scattering:{input_width_nm:number;meep_T:number;eme_T:number;meep_R:number;eme_R:number;reflection_floor:number;signed_phase_difference_rad:number;qualified:boolean;criteria:Gates}[];
+};
+type Evidence={refined_weak?:RefinedWeak;source_mesh?:SourceMesh[];third_launch?:LaunchRow[];radiation?:RadiationRow[];weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number;completed_extinction_stages?:number;measured_single_stages?:{identity_pass:boolean;overlaps:number[]}[]}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
   flux_calibrated:(Direction&{mesh:number;span_um:number;field_T:number;calibrated_T:number;mpb_T:number})[]};
 const endpoint='/api/modes/vector-eme/benchmarks';
 const power=(n:number)=>n.toExponential(3);
@@ -128,6 +133,25 @@ export function VectorEmeEvidence(){
           <tbody>{data.source_mesh!.map(r=><tr key={r.width_nm+'-'+r.mesh+'-'+r.span_um}><th scope="row">{r.width_nm}</th><td>{r.mesh}</td>
             <td>{r.aperture_um}</td><td data-light-line-difference>{r.light_line_surplus.toFixed(6)}</td><td>{r.E_H_overlap.toFixed(6)}</td><td>{r.admitted?'Admitted':'Withheld'}</td></tr>)}</tbody>
         </table></div>
+      </details>}
+      {Boolean(data.refined_weak?.straights.length)&&<details><summary>Matched 3D third-mode step at 32 cells/µm</summary>
+        <p>The native Meep straight guides test input purity and transmitted power before the width change. Both methods use the same physical planes 1.25 µm from the step. A local field-continuity residual above 10% keeps a channel unqualified.</p>
+        <div role="region" aria-label="Refined Meep straight controls" className="vector-evidence-table" tabIndex={0}><table>
+          <thead><tr><th>Width (nm)</th><th>Meep steps</th><th>CPU time (s)</th><th>Output mode fraction</th><th>Straight power</th><th>Control</th></tr></thead>
+          <tbody>{data.refined_weak!.straights.map(r=><tr key={r.width_nm}><th scope="row">{r.width_nm}</th><td>{r.steps}</td><td>{r.cpu_seconds.toFixed(1)}</td>
+            <td>{percent(r.native_purity)}</td><td data-fine-through>{percent(r.through_power)}</td><td>{r.qualified?'Passed':'Failed'}</td></tr>)}</tbody>
+        </table></div>
+        {Boolean(data.refined_weak!.junction.length)&&<div role="region" aria-label="Matched open EME junction" className="vector-evidence-table" tabIndex={0}><table>
+          <thead><tr><th>Input width (nm)</th><th>Plane distance (µm)</th><th>24→32 mesh |Δt|</th><th>E/H discontinuity</th></tr></thead>
+          <tbody>{data.refined_weak!.junction.map(r=><tr key={r.width_nm+'-'+r.half_length_um}><th scope="row">{r.width_nm}</th>
+            <td>{r.half_length_um}</td><td>{decimal(r.complex_through_mesh_change,5)}</td><td data-fine-continuity>{percent(r.continuity)}</td></tr>)}</tbody>
+        </table></div>}
+        {Boolean(data.refined_weak!.scattering.length)&&<div role="region" aria-label="Bilateral third-mode measurements" className="vector-evidence-table" tabIndex={0}><table>
+          <thead><tr><th>Input width (nm)</th><th>Meep T</th><th>EME T</th><th>Meep R</th><th>EME R</th><th>Reflection amplitude floor</th><th>Diagnostic Δphase (rad)</th><th>Qualification</th></tr></thead>
+          <tbody>{data.refined_weak!.scattering.map(r=><tr key={r.input_width_nm}><th scope="row">{r.input_width_nm}</th>
+            <td>{percent(r.meep_T)}</td><td>{percent(r.eme_T)}</td><td>{power(r.meep_R)}</td><td>{power(r.eme_R)}</td>
+            <td>{power(r.reflection_floor)}</td><td>{decimal(r.signed_phase_difference_rad,5)}</td><td data-fine-scattering>{r.qualified?'Passed':'Withheld'}</td></tr>)}</tbody>
+        </table></div>}
       </details>}
       <a href={endpoint+'?archive=true'} download="vector-waveguide-evidence.zip">Download measured records and offline Python / notebook review</a>
     </>}
