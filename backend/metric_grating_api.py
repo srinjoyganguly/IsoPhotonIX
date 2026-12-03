@@ -44,12 +44,12 @@ def export_compact():
     return Response(frozen_export("compact-40"),media_type="application/zip",
                     headers={"Content-Disposition":'attachment; filename="compact-metric-grating-python-notebook.zip"'})
 
-def vendor_index():
+def vendor_index(key="cases"):
     from .vendor_grating_sources import CASES, TREE
     index=json.loads((ROOT/"docs/verification/finite-fiber-metric-observations.json").read_bytes())
-    if index["schema"]!=1 or index["source_tree_sha256"]!=TREE or set(index["cases"])-set(CASES):
+    if index["schema"]!=1 or index["source_tree_sha256"]!=TREE or set(index.get(key,{}))-set(CASES):
         raise ValueError("Invalid full-grating physical observation index.")
-    return index["cases"]
+    return index.get(key,{})
 
 
 def observed_asset(relative,digest,ceiling):
@@ -70,6 +70,7 @@ def vendor_measurements():
         raise ValueError("The measured grid and export refer to different operators.")
     cases=[]
     registered=vendor_index()
+    transients=vendor_index("transients")
     for case in CASES:
         geometry,mesh=case.split("-")
         mesh=int(mesh)
@@ -81,7 +82,7 @@ def vendor_measurements():
                 raise ValueError("Inconsistent finite-grating result identity.")
         admission=([r for r in memory["admissions"] if r["mesh_nm"]==mesh] if geometry=="tidy3d" else [])
         cases.append(dict(id=case,geometry=geometry,mesh_nm=mesh,admission=admission,
-                          export_sha256=exports[case]["sha256"],measured=measured))
+                          export_sha256=exports[case]["sha256"],measured=measured,has_transient=case in transients))
     return dict(cases=cases,source_tree_sha256=TREE,initial_reference=memory["initial_incident_checkpoint"],
                 initial_source_check=memory["initial_incident_spatial_check"])
 
@@ -105,4 +106,13 @@ def vendor_field(case:str):
     field=observed_asset(BASE+"/"+case+"-field.json",vendor_index()[case]["field_sha256"],160*1024)
     if field["source_sha256"]!=record["stages"]["device"]["raw_sha256"] or field["wavelength_um"]!=[1.55]:
         raise ValueError("The signed finite-device strip field differs from the measured source.")
+    return field
+
+@router.get("/vendor/{case}/transient")
+def vendor_transient(case:str):
+    entries=vendor_index("transients")
+    if case not in entries:raise HTTPException(404,"A measured longitudinal cut is unavailable for this case.")
+    row=entries[case];field=observed_asset(BASE+"/"+case+"-transient.json",row["export_sha256"],160*1024)
+    if field["kind"]!="transient" or field["source_sha256"]!=row["state_sha256"] or field["completed_steps"]!=row["completed_steps"] or field["role"]!="device":
+        raise ValueError("The longitudinal cut differs from its original native device state.")
     return field

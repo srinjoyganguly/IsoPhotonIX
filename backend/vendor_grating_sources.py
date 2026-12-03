@@ -75,6 +75,29 @@ def project_files(root=ROOT):
     return paths
 
 
+def observation_files(root=ROOT):
+    """Validate and include exactly the compact, signed full-device results available in this release."""
+    index_path='docs/verification/finite-fiber-metric-observations.json'
+    index=json.loads(regular(root,index_path,64*1024))
+    if index['source_tree_sha256']!=TREE or index['schema']!=1:
+        raise ValueError('Wrong grating observation or source generation.')
+    chosen={index_path,'docs/verification/finite-fiber-metric-memory.json'}
+    regular(root,'docs/verification/finite-fiber-metric-memory.json',96*1024)
+    for group in ('cases','transients'):
+        for case,row in index.get(group,{}).items():
+            if case not in CASES:raise ValueError('Unknown measured device or mesh.')
+            geometry,mesh=case.split('-')
+            assets=([(f'docs/verification/finite-fiber-metric-{geometry}-{mesh}nm.json',row['result_sha256']),
+                     (BASE+'/'+case+'-field.json',row['field_sha256'])] if group=='cases' else
+                    [(BASE+'/'+case+'-transient.json',row['export_sha256'])])
+            for name,digest in assets:
+                body=regular(root,name,160*1024)
+                if sha256(body).hexdigest()!=digest:
+                    raise ValueError('The compact signed observation changed: '+name)
+                chosen.add(name)
+    return chosen
+
+
 def vendor_export(case,root=ROOT):
     """Return the original offline Python/notebook archive. All four declared hashes are precomputed."""
     from scripts.export_metric_grating import archive

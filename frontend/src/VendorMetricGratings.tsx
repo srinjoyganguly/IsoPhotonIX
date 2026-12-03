@@ -11,7 +11,7 @@ type Spectrum = {
   stages:{reference:NativeStage;device:NativeStage};
   mesh_comparison?:{power_qualified:boolean[]; return_phase_qualified:boolean[]; guide_phase_qualified:boolean[]}|null;
 };
-type VendorCase = {id:string;geometry:string;mesh_nm:number;export_sha256:string;
+type VendorCase = {id:string;has_transient?:boolean;geometry:string;mesh_nm:number;export_sha256:string;
   admission:{cells:number;cuda_profile_passed:boolean;required_mib:number;role:string}[];measured:Spectrum|null};
 type Data = {cases:VendorCase[];initial_reference:{reached_step:number;observed_fs:number;elapsed_cuda_seconds:number;global_peak_mib:number};
   initial_source_check:{matching_source:{matched_vector_overlap:{electric:number[]}};finite_aperture:{analytic_native_monitor_to_nominal_flux:number[]}}};
@@ -60,6 +60,7 @@ export function VendorMetricGratings(){
       {active.measured?physicalResult(active.measured):
         active.id==='tidy3d-40'?<p>The registered incident field reached {data.initial_reference.observed_fs.toFixed(1)} fs in {data.initial_reference.reached_step.toLocaleString()} steps and {data.initial_reference.elapsed_cuda_seconds.toFixed(2)} s CUDA. Its measured electric-field overlap with the independently sampled tilted Gaussian is at least {(100*Math.min(...data.initial_source_check.matching_source.matched_vector_overlap.electric)).toFixed(2)}%. Guided power and return await the device pair.</p>:
         <p>{active.admission.length===2&&active.admission.every(r=>r.cuda_profile_passed)?'Both registered GPU memory checks passed.':'The physical geometry and source are defined.'} A completed optical spectrum for this local mesh is pending.</p>}
+      {active.has_transient&&<NonuniformStripField key={active.id+'-transient'} endpoint={`/api/benchmarks/metric-gratings/vendor/${active.id}/transient`} title="Follow the signed field along the grating and taper"/>}
       {active.measured&&<NonuniformStripField key={active.id} endpoint={`/api/benchmarks/metric-gratings/vendor/${active.id}/field`} title="Inspect the measured 1550 nm full-device field"/>}
       <a className="button secondary compact" href={`/api/benchmarks/metric-gratings/vendor/${active.id}/replay.zip`} download>Download full grating Python and notebook</a>
       <small>SHA-256 <code className="wrap">{active.export_sha256}</code></small>
