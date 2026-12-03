@@ -1,0 +1,70 @@
+{
+  "procedure": "scripts/verify_grating_refinement_export.py",
+  "scope": "Unmodified Python and Jupyter downloads regenerate every tested array from original source-bound local GPU checkpoints. Elapsed CUDA timings refer to the acquisitions. These replays take zero Maxwell steps.",
+  "cases": [
+    {
+      "geometry": "lumerical",
+      "domain": "mirror-y",
+      "mesh": 22,
+      "passed": true,
+      "reference_arrays_sha256": "b38d87172ea6d1a907be5e311c90a40c84578a46fad5125ed2deb985fd2a2355",
+      "reference_report_sha256": "070f837c852bab02d359dc31bca11953fad431eb84050501baa28df940e4c7d4",
+      "sha256": "685428eeb9b584c1b1f562a1083a95b6b90d5264440f4d91d9ae8ee7e142b31d",
+      "size_bytes": 63755083,
+      "native_worker_sha256": "295c32fa44ef2670b04dd7ae0472ef8d0dc59f3b2db9266afbc9d60e0e6bc6ed",
+      "python": {
+        "matched_arrays": 46,
+        "acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "array_bytes_identical": true
+      },
+      "notebook": {
+        "matched_arrays": 46,
+        "acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "array_bytes_identical": true
+      }
+    },
+    {
+      "geometry": "tidy3d",
+      "domain": "mirror-y",
+      "mesh": 12,
+      "passed": true,
+      "reference_arrays_sha256": "9189bf3b910c174ad5ff9797968476ebced88b3fe87653434d376e37c3f8224d",
+      "reference_report_sha256": "5a0657fc098c2507ba776eae10839d3fbb22110c320bf40cbdfc335b2abd3736",
+      "sha256": "cab9bb95cb3c336c2827d1a667fbbdd726c07db2e6aeaec4b571f8d7be082a23",
+      "size_bytes": 13230972,
+      "native_worker_sha256": "295c32fa44ef2670b04dd7ae0472ef8d0dc59f3b2db9266afbc9d60e0e6bc6ed",
+      "python": {
+        "matched_arrays": 51,
+        "acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "array_bytes_identical": true
+      },
+      "notebook": {
+        "matched_arrays": 51,
+        "acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "array_bytes_identical": true
+      },
+      "signed_field_plot": {
+        "pixels": [
+          1009,
+          311
+        ],
+        "png_sha256": "26491b78a79543bc4a55cddbfa3a4ea3369abcbe5c02954fd5d564dc270571d2",
+        "caption": [
+          "Signed Re(Ey) at 1.550 \u00b5m in solver units. x spans -50.9667 to 13.2833 \u00b5m and z spans -2.9050 to 1.8450 \u00b5m.\n"
+        ]
+      }
+    }
+  ]
+}
