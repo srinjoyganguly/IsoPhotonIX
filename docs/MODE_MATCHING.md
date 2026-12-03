@@ -81,7 +81,7 @@ Weak reflection remains a separate qualification. Against the 64-mode EME basis,
 
 The open-boundary campaign repeated both widths, directions and polarizations with 0.5 µm transverse absorbers in a 6 µm cell. Across 3, 4 and 5 µm monitor apertures the measured power in each guided reflection is stable. At 5 µm, native Meep gives quasi-TE R = 0.000038529 forward and 0.000039615 reverse, and quasi-TM R = 0.0000011832 forward and 0.0000008973 reverse. All four directions and polarizations meet the field-identity, launch-purity, time-window, aperture and absolute-complex-reflection criteria. All four miss relative reflection. Quasi-TE through phase differs by 0.146–0.153 rad at the physical ports, while quasi-TM differs by 0.049–0.054 rad. The residual after independently removing lead propagation is 0.0019–0.0115 rad. Open EME uses three retained modes and the independent Meep open check uses one 24-cell/µm mesh. [Open-device results](verification/vector-eme-meep-open-step.json)
 
-![Matched periodic reflected power, port and junction transmission phase, and native Meep reflection across three open-boundary apertures](verification/vector-eme-meep-step.png)
+![Matched periodic reflected power, port and junction transmission phase, and native Meep reflection across three open-boundary apertures](verification/vector-eme-meep-step.webp)
 
 ### Independent silicon-guide absorption
 
@@ -95,7 +95,7 @@ The shared-tensor refinement adds 56 and 80 cells/µm with silicon extinction 0 
 
 For the default binary geometry at 40 cells/µm, moving the grid by a quarter cell changes the high-index modes returned by the full eigensolver. The symmetry-resolved study identifies the same physical polarization at each offset with tangential E/H overlap above 0.99. Its real index spans 1.76106–1.93699 and the incremental attenuation spans 0.004096–0.006942 µm⁻¹. At zero displacement the full and symmetry-restricted calculations agree in real index to 5.2 × 10⁻¹⁵ relative. The measured changes in sampled silicon area help explain why bulk indices and nominal geometry alone do not specify a matched finite-grid comparison. [Field tracking](verification/vector-lossy-tidy-tracking.json) · [Symmetry-resolved controls](verification/vector-lossy-parity.json)
 
-![Effective index and incremental material loss on four meshes, tracked electric and magnetic field overlap, and sampled oxide-clad silicon area](verification/vector-lossy-tidy-convergence.png)
+![Effective index and incremental material loss on four meshes, tracked electric and magnetic field overlap, and sampled oxide-clad silicon area](verification/vector-lossy-tidy-convergence.webp)
 
 The original single-target full-domain calculation does identify the quasi-TM field on the finer default binary grids. A fresh 56-cell/µm local solve gives nₑff = 1.8885493 and incremental attenuation 0.00632903 µm⁻¹. At 80 cells/µm the measured E/H overlap with the independent native mode exceeds 0.9977 for both extinction values, while the real index still differs by 3.87% and attenuation by 18.86%. Both 40→56 and 56→80 refinement intervals miss the registered binary-geometry convergence limits. Mode identity and material sampling therefore remain distinct sources of error. [Native and independent fields on all three meshes](verification/vector-lossy-default-refinement.json)
 

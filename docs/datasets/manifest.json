@@ -2855,6 +2855,60 @@
       "role": "historical native ring measurement",
       "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/finite-fiber-rectilinear-tooth.png",
+      "revision": "3053ead101d5254880c4c345a745b2c31c7c988e",
+      "title": "finite fiber rectilinear tooth",
+      "bytes": 152033,
+      "sha256": "f40d69d7e98cd9b91807cb917431bb1fbb3d47b0396e0e028d3728f3eaffe76d",
+      "git_blob": "4f5d96de093880c132bd00efb142c749eb1d5d36",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/finite-fiber-rectilinear-tooth.webp",
+      "original_size_px": [
+        1230,
+        945
+      ],
+      "decoded_rgba_sha256": "5d642c8ccbd8a59b32cb7f94aa7d22dc7381813f8968fd46457a4bc587ca89eb",
+      "preview_bytes": 52300
+    },
+    {
+      "path": "docs/verification/vector-eme-meep-step.png",
+      "revision": "3053ead101d5254880c4c345a745b2c31c7c988e",
+      "title": "vector eme meep step",
+      "bytes": 150491,
+      "sha256": "ffef2891ef269c72e486960a68317249078c4ec948513234a6410cf2db4a3744",
+      "git_blob": "5b9e558c40404df01b52ebfd15ce33b58481c2a4",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/vector-eme-meep-step.webp",
+      "original_size_px": [
+        1831,
+        1254
+      ],
+      "decoded_rgba_sha256": "43df606786a4ba9d02038578490150bd21994010f8d0bce11938421a0eb314b8",
+      "preview_bytes": 47714
+    },
+    {
+      "path": "docs/verification/vector-lossy-tidy-convergence.png",
+      "revision": "3053ead101d5254880c4c345a745b2c31c7c988e",
+      "title": "vector lossy tidy convergence",
+      "bytes": 235024,
+      "sha256": "b3eb2d5de5864dae0d67b6f5118be7a22e740e922396e0141fbaa154e7c29eb8",
+      "git_blob": "280c8673b66ffb1fcd6655eb4049e2b10d289d16",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/vector-lossy-tidy-convergence.webp",
+      "original_size_px": [
+        1897,
+        1254
+      ],
+      "decoded_rgba_sha256": "9c2ac21f0fe88b8ee49ecc4c58191bc619136764cad50bce48960b2a796f76f1",
+      "preview_bytes": 83798
     }
   ],
   "calibration_arrays": {
