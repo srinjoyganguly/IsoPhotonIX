@@ -328,6 +328,7 @@ frontend/src/ThinFilm.tsx
 frontend/src/VectorEmeEvidence.tsx
 frontend/src/VectorEmeResults.tsx
 frontend/src/VectorPeriodicCell.tsx
+frontend/src/VendorMetricGratings.tsx
 frontend/src/api.ts
 frontend/src/calibratedComponents.css
 frontend/src/circuitModel.ts
