@@ -1,0 +1,588 @@
+{
+  "protocol_sha256": "1648361cf25802cc6f5eeb46e767728de538164953726ed2fff5f8d41afe4577",
+  "commercial_reference_sha256": "e36c4f699040b718b8c6656b3eed9bc87e50ac7795b7a80a93565c3e8c5417d2",
+  "vendor_S_parameter_sha256": null,
+  "comparison": "Positive-phase leads to common physical planes; relative spectral increments only for external Ansys phases. Tidy3D publishes guide power only. Null entries withhold unresolved phase or time histories.",
+  "cases": [
+    {
+      "geometry": "tidy3d",
+      "mesh": 12,
+      "material": "direct-yee",
+      "wavelength_um": [
+        1.5,
+        1.525,
+        1.55,
+        1.575,
+        1.6
+      ],
+      "valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "arrays_sha256": "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+      "receipt_sha256": "e56af0f6b3212cc3da0ab37f0fa99304dd920ffa504eaa9cbc22f217e8a12009",
+      "stages": {
+        "reference": {
+          "acquisition_id": "10568190a0b54891a03fb77f23bf1c67",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            788,
+            84,
+            74
+          ],
+          "cells": 4898208,
+          "steps": 2646,
+          "simulated_time_fs": 420.3997587315867,
+          "compile_seconds": 1.152072182999973,
+          "synchronized_step_seconds": 28.69812685700026,
+          "cuda_event_elapsed_seconds": 28.679078125,
+          "kernel_active_seconds": null,
+          "stage_through_steps_seconds": 56.59021285799986,
+          "source_eh_sha256": "c74744e4f998ca9e27ccae0340f16da5c2b869c9d0cd34936d6cf3deba9c2a65",
+          "source_delay_sha256": "69ed4df2e91e6999371d14facd49525a59f1b3c91399b331736060f7834b1608",
+          "arrays_sha256": "89b89a2c3acf5c094adc9e2baf0dedfc08b1a6d9d00e971ba732b3bd2ab8cf38",
+          "settled": true
+        },
+        "device": {
+          "acquisition_id": "90a283b865c64ccdbc084c8a7dfea224",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            788,
+            84,
+            74
+          ],
+          "cells": 4898208,
+          "steps": 8316,
+          "simulated_time_fs": 1321.2563845849868,
+          "compile_seconds": 1.2118323859999691,
+          "synchronized_step_seconds": 95.98246753800026,
+          "cuda_event_elapsed_seconds": 95.96850903320313,
+          "kernel_active_seconds": null,
+          "stage_through_steps_seconds": 117.60111988799986,
+          "source_eh_sha256": "c74744e4f998ca9e27ccae0340f16da5c2b869c9d0cd34936d6cf3deba9c2a65",
+          "source_delay_sha256": "69ed4df2e91e6999371d14facd49525a59f1b3c91399b331736060f7834b1608",
+          "arrays_sha256": "91841aa62bd77850369714a7ba3c51aa4b93c459aa57de87d12cab070cb8eb14",
+          "settled": true
+        }
+      },
+      "planes": {
+        "sample_z_um": 0.9283333333333341,
+        "target_beam_z_um": 0.93,
+        "target_beam_x_um": 3.6,
+        "guide_x_um": -50.46666666666666,
+        "target_guide_x_um": -50.465,
+        "guide_translation_sensitivity": {
+          "guide_length_um": -0.0016666666666580454,
+          "time_step_seconds": 1.5888123912758381e-16,
+          "estimated_yee_minus_continuous_rad": [
+            -0.000688157447131765,
+            -0.0006325173416498582,
+            -0.000581671922283852,
+            -0.0005351500739915001,
+            -0.0004932054053948921
+          ],
+          "max_abs_rad": 0.000688157447131765
+        },
+        "phase_convention": "Downward free-space Ey reconstructed at common beam anchor from finite-aperture propagating TE/TM components below 80 degrees. Reflection observes the reciprocal Gaussian mode."
+      },
+      "native_S11_S21_real": [
+        [
+          0.005460894274482762,
+          0.04784987635170074
+        ],
+        [
+          0.013243423277337865,
+          -0.0518902131783714
+        ],
+        [
+          0.05197673169765828,
+          -0.11622526577746933
+        ],
+        [
+          0.11829406723018178,
+          0.42230090256098585
+        ],
+        [
+          -0.17394286864353795,
+          0.08122011406861689
+        ]
+      ],
+      "native_S11_S21_imag": [
+        [
+          0.012023970956604372,
+          0.0027633010649786866
+        ],
+        [
+          0.020818896079278813,
+          -0.08794561071815449
+        ],
+        [
+          0.0291465972529155,
+          0.1794192257524696
+        ],
+        [
+          -0.10475492093702726,
+          0.0975410097948675
+        ],
+        [
+          -0.10947427741230245,
+          -0.5889116940346232
+        ]
+      ],
+      "native_S11_S21_power": [
+        [
+          0.0001743972438423441,
+          0.0022972464996487614
+        ],
+        [
+          0.0006088146940625451,
+          0.010427024668285998
+        ],
+        [
+          0.0035511047693940158,
+          0.04569957097465903
+        ],
+        [
+          0.0249670798023816,
+          0.1878523008956257
+        ],
+        [
+          0.042240738966888854,
+          0.35341369030004877
+        ]
+      ],
+      "phase_qualified": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "return_time_windows": {
+        "max_absolute_return_change": [
+          1.290435063761124e-05,
+          1.0970298869303622e-05,
+          1.0836240107115882e-05,
+          1.2310786247422541e-05,
+          1.586279733511689e-05
+        ],
+        "max_phase_change_rad": [
+          0.0008863183252857113,
+          0.00014091952137575408,
+          0.00013837306662442964,
+          7.028245723762797e-05,
+          6.352872145389851e-05
+        ],
+        "amplitude_qualified": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "phase_qualified": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "all_aperture_crops_pass": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_crop_change": {
+        "guide_power_change": 4.130099601751258e-05,
+        "illumination_power_change": 0.0005528271732324619,
+        "return_absolute_change": 0.00030827440477648944
+      },
+      "vendor_S21_power": [
+        0.07110364946451826,
+        0.2590468874157015,
+        0.38018939632056115,
+        0.2744817749939425,
+        0.12127849076095215
+      ],
+      "vendor_delta_percentage_points": [
+        -6.88064029648695,
+        -24.86198627474155,
+        -33.44898253459021,
+        -8.662947409831679,
+        23.21351995390966
+      ],
+      "vendor_mean_abs_pp": 19.41361529391201,
+      "vendor_power_pass": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "geometry": "tidy3d",
+      "mesh": 16,
+      "material": "direct-yee",
+      "wavelength_um": [
+        1.5,
+        1.525,
+        1.55,
+        1.575,
+        1.6
+      ],
+      "valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "arrays_sha256": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+      "receipt_sha256": "0e9d128eb990b56370f3c7a579896e37b3b3f0807113c06e5c359cf0a3a58da7",
+      "stages": {
+        "reference": {
+          "acquisition_id": "4ce711116a7942b99a1fc6536c4749b3",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            1051,
+            113,
+            99
+          ],
+          "cells": 11757537,
+          "steps": 3528,
+          "simulated_time_fs": 420.3997587315867,
+          "compile_seconds": 0.6774021620003623,
+          "synchronized_step_seconds": 92.2504754559991,
+          "cuda_event_elapsed_seconds": 92.28672558593749,
+          "kernel_active_seconds": null,
+          "stage_through_steps_seconds": 107.64481728700002,
+          "source_eh_sha256": "fe9205874fb31c5ead2a6840a1e9af41b82b5d8715d5a8167efaa268ad43cae7",
+          "source_delay_sha256": "297cb828c2da70b03435ed44229df1088ca117b634e3047ee73f92a57b00aedd",
+          "arrays_sha256": "e921cd2362b52cf7ee465358cbb873576c2342eb1222946d370815c0cd8c667a",
+          "settled": true
+        },
+        "device": {
+          "acquisition_id": "2dc6d0c255e642eb9c834a59b772f1fb",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            1051,
+            113,
+            99
+          ],
+          "cells": 11757537,
+          "steps": 12096,
+          "simulated_time_fs": 1441.37060136544,
+          "compile_seconds": 1.382491347999803,
+          "synchronized_step_seconds": 348.73542850200147,
+          "cuda_event_elapsed_seconds": 348.68485546874996,
+          "kernel_active_seconds": null,
+          "stage_through_steps_seconds": 384.27715500500017,
+          "source_eh_sha256": "fe9205874fb31c5ead2a6840a1e9af41b82b5d8715d5a8167efaa268ad43cae7",
+          "source_delay_sha256": "297cb828c2da70b03435ed44229df1088ca117b634e3047ee73f92a57b00aedd",
+          "arrays_sha256": "76ef21d664e58450e946536aca1398470dce9b220a9581eedb30bb01b90f1641",
+          "settled": true
+        }
+      },
+      "planes": {
+        "sample_z_um": 0.9074999999999998,
+        "target_beam_z_um": 0.93,
+        "target_beam_x_um": 3.6,
+        "guide_x_um": -50.51875,
+        "target_guide_x_um": -50.465,
+        "guide_translation_sensitivity": {
+          "guide_length_um": -0.05374999999999375,
+          "time_step_seconds": 1.1916092934568783e-16,
+          "estimated_yee_minus_continuous_rad": [
+            -0.01106361850857608,
+            -0.010193074655652034,
+            -0.00939418292821388,
+            -0.008660368475869259,
+            -0.00799694373093517
+          ],
+          "max_abs_rad": 0.01106361850857608
+        },
+        "phase_convention": "Downward free-space Ey reconstructed at common beam anchor from finite-aperture propagating TE/TM components below 80 degrees. Reflection observes the reciprocal Gaussian mode."
+      },
+      "native_S11_S21_real": [
+        [
+          0.026312075750095407,
+          0.010154859869344194
+        ],
+        [
+          0.10832766178610284,
+          -0.37479433638065146
+        ],
+        [
+          -0.045363823623273264,
+          -0.08308066602981587
+        ],
+        [
+          -0.10286104611504938,
+          0.46899787343720406
+        ],
+        [
+          0.03753031205590298,
+          0.46457506537860294
+        ]
+      ],
+      "native_S11_S21_imag": [
+        [
+          0.03208163182091825,
+          -0.1761176263527879
+        ],
+        [
+          -0.01422486836721061,
+          -0.0074756209898721076
+        ],
+        [
+          -0.17152752779240138,
+          0.564404218549973
+        ],
+        [
+          0.07700271884229615,
+          0.3794265720068847
+        ],
+        [
+          0.02112360263655803,
+          0.09206680655177818
+        ]
+      ],
+      "native_S11_S21_power": [
+        [
+          0.0017215564305717134,
+          0.031120539491106235
+        ],
+        [
+          0.011937229188108751,
+          0.1405266794921971
+        ],
+        [
+          0.03147956928429647,
+          0.3254545189849634
+        ],
+        [
+          0.016509813516988023,
+          0.36392352883351536
+        ],
+        [
+          0.001854730911360658,
+          0.22430628824017576
+        ]
+      ],
+      "phase_qualified": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "return_time_windows": {
+        "max_absolute_return_change": [
+          0.00019421441268095767,
+          0.00015375886333655097,
+          0.00014020772581523966,
+          0.00015370859668702958,
+          0.0002144902221955317
+        ],
+        "max_phase_change_rad": [
+          0.0007753604210226558,
+          0.0014014236603427975,
+          0.000787409703366667,
+          0.0011961429009245998,
+          0.004564286159349912
+        ],
+        "amplitude_qualified": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "phase_qualified": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "all_aperture_crops_pass": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_crop_change": {
+        "guide_power_change": 0.00012613349468881818,
+        "illumination_power_change": 0.00035276198442724116,
+        "return_absolute_change": 0.00016983187795712435
+      },
+      "vendor_S21_power": [
+        0.07110364946451826,
+        0.2590468874157015,
+        0.38018939632056115,
+        0.2744817749939425,
+        0.12127849076095215
+      ],
+      "vendor_delta_percentage_points": [
+        -3.9983109973412025,
+        -11.852020792350437,
+        -5.473487733559773,
+        8.944175383957287,
+        10.302779747922362
+      ],
+      "vendor_mean_abs_pp": 8.114154931026212,
+      "vendor_power_pass": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "mesh_pairs": [
+    {
+      "geometry": "tidy3d",
+      "material": "direct-yee",
+      "meshes": [
+        12,
+        16
+      ],
+      "wavelength_um": [
+        1.5,
+        1.525,
+        1.55,
+        1.575,
+        1.6
+      ],
+      "power_delta_pp": [
+        2.882329299145747,
+        13.009965482391111,
+        27.975494801030436,
+        17.607122793788964,
+        -12.9107402059873
+      ],
+      "power_pass": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "S11_complex_difference": [
+        0.02893236126341506,
+        0.10133645858906232,
+        0.2230365175770345,
+        0.2862611111850374,
+        0.24854921530432347
+      ],
+      "S11_time_eligible": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "S11_difference_pass": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "S11_S21_phase_delta_rad": [
+        [
+          null,
+          -1.5708858846162277
+        ],
+        [
+          -1.134803189278334,
+          -1.0177995093038668
+        ],
+        [
+          -2.34041496293964,
+          -0.42866616753131
+        ],
+        [
+          -3.0594307911242993,
+          0.4532197665600986
+        ],
+        [
+          3.09250618449112,
+          1.629384689851837
+        ]
+      ],
+      "S11_S21_phase_pass": [
+        [
+          null,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ]
+    }
+  ],
+  "admission": {
+    "first_profile_baseline_mesh": 12,
+    "first_required_mib": 13424.338275140622,
+    "first_launch_available_mib": 13312,
+    "first_stage_started": false,
+    "accepted_profile": "grating-memory-tidy3d-direct-mirror-r16.json",
+    "accepted_profile_baseline_mesh": 14,
+    "required_mib": 8887.37783857729,
+    "policy": "Unchanged maximum of observed memory per cell and compiled-buffer scaling with 20% plus 1024 MiB reserve. Runtime rechecked board memory."
+  }
+}
