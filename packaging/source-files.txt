@@ -346,6 +346,7 @@ scripts/qualify_ring_upper_response.py
 scripts/qualify_strip_registration.py
 scripts/qualify_strip_vector_modes.py
 scripts/qualify_strip_vector_sweep.py
+scripts/replay_matched_interfaces.py
 scripts/replay_strip_vector_modes.py
 scripts/restore_ring_numerics.py
 scripts/ring_upper_response.py

@@ -1,0 +1,79 @@
+{
+  "native_tests": 21,
+  "controller_and_material_tests": 25,
+  "mode_studio": {
+    "mode": "quasi-TM",
+    "grid": [
+      144,
+      144
+    ],
+    "areas_um2": {
+      "all-faces": 0.336353627827337,
+      "y-priority": 0.33685270923614274,
+      "z-priority": 0.33664702429231336
+    },
+    "nodal_area_um2": 0.3573499024686572,
+    "cuts": [
+      {
+        "axis": "y",
+        "rows": 144
+      },
+      {
+        "axis": "z",
+        "rows": 144
+      }
+    ],
+    "mobile_fit": true,
+    "page_errors": [],
+    "external_requests": []
+  },
+  "interface_editor": {
+    "records": [
+      {
+        "target": "meep/cpu",
+        "sampling": "yee-half-open"
+      },
+      {
+        "target": "fdtdx/cpu",
+        "sampling": "yee-half-open"
+      }
+    ],
+    "errors": [],
+    "remote": []
+  },
+  "phase_exports": {
+    "meep": {
+      "bundle_sha256": "f9e8639b7e500f3c8e8516ecc6041c671a366e5f8a03e05b5c844ca99f115ba1",
+      "results": {
+        "python": {
+          "native_arrays": 13,
+          "bitwise_equal": true,
+          "reference_passed": true
+        },
+        "notebook": {
+          "native_arrays": 13,
+          "bitwise_equal": true,
+          "reference_passed": true
+        }
+      }
+    },
+    "fdtdx": {
+      "bundle_sha256": "7e798de9dd4390f5af562eb46a7785d0ceff0e74e4743f6f281f4905d98bf11e",
+      "results": {
+        "python": {
+          "native_arrays": 19,
+          "bitwise_equal": true,
+          "reference_passed": true
+        },
+        "notebook": {
+          "native_arrays": 19,
+          "bitwise_equal": true,
+          "reference_passed": true
+        }
+      }
+    }
+  },
+  "private_campaign_allocated_bytes_before_dedup": 596066304,
+  "private_campaign_allocated_bytes_after_dedup": 536498176,
+  "identical_binary_hardlinks": 12
+}
