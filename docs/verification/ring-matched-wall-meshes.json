@@ -1,0 +1,527 @@
+{
+  "protocol_sha256": "3dfb84bb6db9b016e3017e7dd5c712fc400582ea2f854935c5320f3bae230476",
+  "source_sha256": "c93597a5e7185151cfca1aa698adb4f3b3f0a1358cbd71914df1f1d2193095ba",
+  "r20_receipt_sha256": "a3dbb06c298285a110abf231ce681a8fee78754431cf046dd4ab0e1699fab8c6",
+  "r24_receipt_sha256": "dba10fa4ed3f35a65e7917449239dad1f1476f3f71f7ce5cef0ac2c4547c0610",
+  "common_planes_um": [
+    -3.85,
+    3.85,
+    -3.85,
+    3.85
+  ],
+  "spectral_bins": 1003,
+  "r20_z_shift_nm": 25.0,
+  "r24_z_shift_nm": 20.833333333333332,
+  "r20_x_shift_nm": 25.0,
+  "r24_x_shift_nm": 20.833333333333332,
+  "r20_central": {
+    "original": {
+      "wavelength_um": 1.5451,
+      "drop_power": 0.6426941696289054,
+      "window_peak_um": [
+        1.5451,
+        1.5451,
+        1.5451
+      ],
+      "window_peak_power": [
+        0.6425638666264751,
+        0.6438412549735594,
+        0.6426941696289054
+      ],
+      "qualified": true,
+      "window_position_span_nm": 0.0,
+      "window_power_span": 0.0012773883470842406
+    },
+    "new": {
+      "wavelength_um": 1.5492,
+      "drop_power": 0.7465330000935111,
+      "window_peak_um": [
+        1.5492,
+        1.5492,
+        1.5492
+      ],
+      "window_peak_power": [
+        0.7389880892825947,
+        0.7449033230825203,
+        0.7465330000935111
+      ],
+      "qualified": true,
+      "window_position_span_nm": 0.0,
+      "window_power_span": 0.00754491081091635
+    },
+    "published_um": 1.5500920771652973,
+    "published_power": 0.7153218182890001,
+    "observed_shift_nm": 4.0999999999999925,
+    "predicted_shift_interval_nm": [
+      1.0166343281068166,
+      1.0729543666428083
+    ],
+    "prediction_match": false,
+    "observed_minus_predicted_range_nm": [
+      3.0270456333571842,
+      3.083365671893176
+    ],
+    "new_minus_published_nm": -0.892077165297378,
+    "absolute_peak_error_reduction_nm": 4.0999999999999925,
+    "practical_gain_pass": true
+  },
+  "r24_central": {
+    "original": {
+      "wavelength_um": 1.5452,
+      "drop_power": 0.7217034010925211,
+      "window_peak_um": [
+        1.5452,
+        1.5452,
+        1.5452
+      ],
+      "window_peak_power": [
+        0.7176875461899216,
+        0.7209384163885785,
+        0.7217034010925211
+      ],
+      "qualified": true,
+      "window_position_span_nm": 0.0,
+      "window_power_span": 0.0040158549025994805
+    },
+    "new": {
+      "wavelength_um": 1.5517,
+      "drop_power": 0.6537171360026758,
+      "window_peak_um": [
+        1.5517,
+        1.5517,
+        1.5517
+      ],
+      "window_peak_power": [
+        0.6541674185706123,
+        0.6535594776692261,
+        0.6537171360026758
+      ],
+      "qualified": true,
+      "window_position_span_nm": 0.0,
+      "window_power_span": 0.0006079409013862724
+    },
+    "published_um": 1.5500920771652973,
+    "published_power": 0.7153218182890001,
+    "observed_shift_nm": 6.500000000000172,
+    "predicted_shift_interval_nm": [
+      6.005075584551782,
+      6.341290740393998
+    ],
+    "prediction_match": false,
+    "observed_minus_predicted_range_nm": [
+      0.15870925960617388,
+      0.4949244154483905
+    ],
+    "new_minus_published_nm": 1.6079228347027907,
+    "absolute_peak_error_reduction_nm": 3.284154330594591,
+    "practical_gain_pass": true
+  },
+  "r24_minus_r20_registration_displacement_nm": 2.4000000000001798,
+  "r24_minus_r20_shifted_peak_nm": 2.5000000000001688,
+  "r24_minus_r20_shifted_drop_power": -0.09281586409083531,
+  "central_mesh_check": false,
+  "channels": {
+    "reflection": {
+      "power": {
+        "eligible": 1002,
+        "within_limit": 946,
+        "limit": 0.02,
+        "median": 7.2374327427796895e-06,
+        "rms": 0.021006400519459005,
+        "p95": 0.024699048943125145,
+        "maximum": 0.19212871371318957
+      },
+      "phase": {
+        "eligible": 0,
+        "within_limit": 0,
+        "limit": 0.1,
+        "median": null,
+        "rms": null,
+        "p95": null,
+        "maximum": null
+      },
+      "both_pass": 0
+    },
+    "through": {
+      "power": {
+        "eligible": 969,
+        "within_limit": 657,
+        "limit": 0.02,
+        "median": 0.0068460786891298975,
+        "rms": 0.22575059796624447,
+        "p95": 0.7007117491816532,
+        "maximum": 0.9462468413886449
+      },
+      "phase": {
+        "eligible": 966,
+        "within_limit": 714,
+        "limit": 0.1,
+        "median": 0.050826815663948026,
+        "rms": 0.28896802906488894,
+        "p95": 0.8548018899262135,
+        "maximum": 1.2697229945871034
+      },
+      "both_pass": 648
+    },
+    "drop": {
+      "power": {
+        "eligible": 993,
+        "within_limit": 689,
+        "limit": 0.02,
+        "median": 0.005407990636952787,
+        "rms": 0.15398232632069905,
+        "p95": 0.42833878876940656,
+        "maximum": 0.6956372956594273
+      },
+      "phase": {
+        "eligible": 883,
+        "within_limit": 613,
+        "limit": 0.1,
+        "median": 0.05773054992429596,
+        "rms": 0.5586364661935436,
+        "p95": 1.6579276424679736,
+        "maximum": 2.3575356787272415
+      },
+      "both_pass": 590
+    },
+    "add_side": {
+      "power": {
+        "eligible": 1002,
+        "within_limit": 946,
+        "limit": 0.02,
+        "median": 1.8216880254420397e-05,
+        "rms": 0.02096620253588095,
+        "p95": 0.02460261304039313,
+        "maximum": 0.19156711953097427
+      },
+      "phase": {
+        "eligible": 0,
+        "within_limit": 0,
+        "limit": 0.1,
+        "median": null,
+        "rms": null,
+        "p95": null,
+        "maximum": null
+      },
+      "both_pass": 0
+    }
+  },
+  "selected": [
+    {
+      "wavelength_um": 1.5483870967741937,
+      "r20_s": [
+        [
+          0.02897710156271146,
+          0.03850596744857215
+        ],
+        [
+          -0.7427894604573849,
+          -0.10952459186250392
+        ],
+        [
+          0.018781222490399836,
+          -0.5784297832969526
+        ],
+        [
+          -0.029428446603537224,
+          -0.037750718932497755
+        ]
+      ],
+      "r24_s": [
+        [
+          0.00438522061960034,
+          -0.012234250995133221
+        ],
+        [
+          -0.8041289746819462,
+          -0.5595757628404631
+        ],
+        [
+          0.09502191696491362,
+          -0.1440370645519299
+        ],
+        [
+          -0.005597548266763266,
+          0.01360211843116952
+        ]
+      ],
+      "eligible_power": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible_phase": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "absolute_power_residual": [
+        0.002153474886831706,
+        0.3960166234923028,
+        0.30515790785476976,
+        0.0020748000770033797
+      ],
+      "absolute_phase_residual_rad": [
+        null,
+        0.4615587361272607,
+        0.5507093073096149,
+        null
+      ]
+    },
+    {
+      "wavelength_um": 1.5492,
+      "r20_s": [
+        [
+          0.08105339587689099,
+          -0.09915430159270928
+        ],
+        [
+          -0.10036687698862,
+          -0.09008565908020623
+        ],
+        [
+          -0.6750750743720566,
+          -0.5392649108323972
+        ],
+        [
+          -0.0813444103473414,
+          0.09989002403694311
+        ]
+      ],
+      "r24_s": [
+        [
+          0.0035852398576239996,
+          -0.02155536362706149
+        ],
+        [
+          -0.8586141898963315,
+          -0.44209637019166786
+        ],
+        [
+          0.09652873236495153,
+          -0.20390661652359218
+        ],
+        [
+          -0.004620526782252247,
+          0.022927714848806405
+        ]
+      ],
+      "eligible_power": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible_phase": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "absolute_power_residual": [
+        0.015923740861582422,
+        0.914478591659618,
+        0.6956372956594273,
+        0.016047900620924045
+      ],
+      "absolute_phase_residual_rad": [
+        null,
+        0.25597473303954615,
+        1.3389134359175776,
+        null
+      ]
+    },
+    {
+      "wavelength_um": 1.55,
+      "r20_s": [
+        [
+          -0.05781137440983969,
+          -0.030837533049188688
+        ],
+        [
+          -0.24698854776219226,
+          -0.7027998349572557
+        ],
+        [
+          -0.5744906955833159,
+          0.13488392287445422
+        ],
+        [
+          0.057667169578211365,
+          0.031500894854952624
+        ]
+      ],
+      "r24_s": [
+        [
+          -0.0054766456718897535,
+          -0.04249729352876246
+        ],
+        [
+          -0.8883995453295768,
+          -0.27381479301731093
+        ],
+        [
+          0.07876812244032175,
+          -0.3116012555919803
+        ],
+        [
+          0.004594544046487897,
+          0.04386661227413691
+        ]
+      ],
+      "eligible_power": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible_phase": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "absolute_power_residual": [
+        0.0024570948506292475,
+        0.30929734227528904,
+        0.24493347236253177,
+        0.0023724193164203922
+      ],
+      "absolute_phase_residual_rad": [
+        null,
+        0.9338705887504977,
+        2.049006149171973,
+        null
+      ]
+    },
+    {
+      "wavelength_um": 1.5500920771652973,
+      "r20_s": [
+        [
+          -0.05400494822911457,
+          -0.022151009591210972
+        ],
+        [
+          -0.2947974860775145,
+          -0.7211442780415779
+        ],
+        [
+          -0.531705591269811,
+          0.1602410675818676
+        ],
+        [
+          0.0539024452308119,
+          0.022677843910162632
+        ]
+      ],
+      "r24_s": [
+        [
+          -0.007273729500001613,
+          -0.04676563044005179
+        ],
+        [
+          -0.8880198473945725,
+          -0.24846299567752508
+        ],
+        [
+          0.07296835552643076,
+          -0.3298728055078715
+        ],
+        [
+          0.006389382247062799,
+          0.04806187802065238
+        ]
+      ],
+      "eligible_power": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible_phase": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "absolute_power_residual": [
+        0.0011672703278445737,
+        0.2433584820379988,
+        0.19424758680549042,
+        0.0010689898819032278
+      ],
+      "absolute_phase_residual_rad": [
+        null,
+        0.9099162605427759,
+        2.0812072081346056,
+        null
+      ]
+    },
+    {
+      "wavelength_um": 1.5517,
+      "r20_s": [
+        [
+          -0.011762217582134955,
+          0.007293785383091143
+        ],
+        [
+          -0.7364967269923755,
+          -0.6155160718626524
+        ],
+        [
+          -0.16663542025243488,
+          0.18860519761805272
+        ],
+        [
+          0.011736811332600511,
+          -0.006947843206259063
+        ]
+      ],
+      "r24_s": [
+        [
+          -0.13012425119951285,
+          0.23177626790680658
+        ],
+        [
+          -0.17756794686387634,
+          -0.07195596121580379
+        ],
+        [
+          -0.7170138635687092,
+          -0.3736418812886855
+        ],
+        [
+          0.1294649610262718,
+          -0.23050055350471424
+        ]
+      ],
+      "eligible_power": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible_phase": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "absolute_power_residual": [
+        0.07046101004737763,
+        0.8845794274837687,
+        0.5903778521514255,
+        0.0697056560340379
+      ],
+      "absolute_phase_residual_rad": [
+        null,
+        0.31114661902035645,
+        1.3275555798769196,
+        null
+      ]
+    }
+  ],
+  "scope": "Each raw power and complex transfer uses an independent matched two-bus reference and its measured propagation constant. All bins compare the same physical wavelength without line registration or fitted phase. Half-cell physical offsets, aperture rounding and PML rounding differ between the two full uniform meshes."
+}

@@ -50,7 +50,8 @@ def plot(parent, candidate, receipt, output):
     handles, labels = axes[1, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="outside lower center", ncols=3, fontsize=9, frameon=False)
     fig.suptitle(f"Four-port ring response at {evidence['resolution']} cells/µm", size=15)
-    fig.savefig(output, dpi=180, facecolor="white")
+    encoding = {"pil_kwargs": {"lossless": True, "method": 6}} if output.suffix.lower()==".webp" else {}
+    fig.savefig(output, dpi=180, facecolor="white", **encoding)
     plt.close(fig)
 
 
