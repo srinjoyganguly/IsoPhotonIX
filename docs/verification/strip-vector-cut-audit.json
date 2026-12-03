@@ -1,0 +1,346 @@
+{
+  "schema": "isophotonix-native-full-resolution-strip-cuts-v1",
+  "registration_sha256": "41daa49650bd72b5914a572e44a972e847f645f62add6450a895341c489fd25f",
+  "cases": {
+    "quasi-TE-r96": {
+      "job_id": "ea9373b963164f98a389c002b2c53bfa",
+      "native_grid_yz": [
+        288,
+        288
+      ],
+      "family": "quasi-TE",
+      "resolution": 96,
+      "native_seconds": 0.8313379809987964,
+      "array_sha256": "3c11ceec9ce01bce8ea147dfdd1c787463b5d0884b5a1cd37509a70030f13107",
+      "checks": {
+        "independent_asymmetric_dielectric_locations": {
+          "y_018_z_0015": 12.075663669334666,
+          "y_0015_z_018": 2.1249983698346493
+        },
+        "shared_positive_real_electric_gauge_rad": -1.3526309769751525e-24,
+        "endpoint_admission_and_outside_or_nan_refusal": true,
+        "off_display_native_planes_returned_on_both_axes": true
+      },
+      "quantities": {
+        "epsilon": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "intensity": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "power_x": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Ez_real": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Hx_imag": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Dz_abs": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Ex_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 39074,
+          "resolved_on_cuts_yz": [
+            228,
+            155
+          ]
+        },
+        "Hy_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 23048,
+          "resolved_on_cuts_yz": [
+            138,
+            136
+          ]
+        },
+        "Dy_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 26955,
+          "resolved_on_cuts_yz": [
+            193,
+            175
+          ]
+        }
+      },
+      "fixed_planes": {
+        "y": {
+          "requested_um": 0.033437499999999884,
+          "sampled_um": 0.03124999999999989,
+          "native_samples": 288
+        },
+        "z": {
+          "requested_um": -0.04989583333333332,
+          "sampled_um": -0.052083333333333315,
+          "native_samples": 288
+        }
+      },
+      "dominant_component": "Ey",
+      "display_stride_yz": [
+        2,
+        2
+      ],
+      "display_shape_zy": [
+        144,
+        144
+      ]
+    },
+    "quasi-TM-r128": {
+      "job_id": "0863186495324666aa62bcb75be53d7d",
+      "native_grid_yz": [
+        384,
+        384
+      ],
+      "family": "quasi-TM",
+      "resolution": 128,
+      "native_seconds": 4.6953471199994965,
+      "array_sha256": "d9818479882ec7bb0d462daf8118e9f397554f979c233ff24f6eac2c0d0c11a6",
+      "checks": {
+        "independent_asymmetric_dielectric_locations": {
+          "y_018_z_0015": 12.075663669334666,
+          "y_0015_z_018": 2.1249983698346493
+        },
+        "shared_positive_real_electric_gauge_rad": -1.859513921609515e-31,
+        "endpoint_admission_and_outside_or_nan_refusal": true,
+        "off_display_native_planes_returned_on_both_axes": true
+      },
+      "quantities": {
+        "epsilon": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "intensity": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "power_x": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Ez_real": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Hx_imag": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Dz_abs": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Ex_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 136642,
+          "resolved_on_cuts_yz": [
+            291,
+            378
+          ]
+        },
+        "Hy_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 147456,
+          "resolved_on_cuts_yz": [
+            384,
+            384
+          ]
+        },
+        "Dy_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 76616,
+          "resolved_on_cuts_yz": [
+            212,
+            222
+          ]
+        }
+      },
+      "fixed_planes": {
+        "y": {
+          "requested_um": 0.025078124999999975,
+          "sampled_um": 0.0234375,
+          "native_samples": 384
+        },
+        "z": {
+          "requested_um": -0.05304687500000004,
+          "sampled_um": -0.054687500000000056,
+          "native_samples": 384
+        }
+      },
+      "dominant_component": "Ez",
+      "display_stride_yz": [
+        2,
+        2
+      ],
+      "display_shape_zy": [
+        192,
+        192
+      ]
+    },
+    "quasi-TM-r160": {
+      "job_id": "f2d9fc3c75c94f1da036f5ff107faa8f",
+      "native_grid_yz": [
+        480,
+        480
+      ],
+      "family": "quasi-TM",
+      "resolution": 160,
+      "native_seconds": 4.6116340619992116,
+      "array_sha256": "96c8d6af0bf94a103e0fac85d7e3dc27c56bfa69980dda19847571f67a0dacec",
+      "checks": {
+        "independent_asymmetric_dielectric_locations": {
+          "y_018_z_0015": 12.075663669334666,
+          "y_0015_z_018": 2.1249983698346493
+        },
+        "shared_positive_real_electric_gauge_rad": -4.324176083100561e-32,
+        "endpoint_admission_and_outside_or_nan_refusal": true,
+        "off_display_native_planes_returned_on_both_axes": true
+      },
+      "quantities": {
+        "epsilon": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "intensity": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "power_x": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Ez_real": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Hx_imag": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Dz_abs": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Ex_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 213626,
+          "resolved_on_cuts_yz": [
+            363,
+            474
+          ]
+        },
+        "Hy_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 230400,
+          "resolved_on_cuts_yz": [
+            480,
+            480
+          ]
+        },
+        "Dy_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 119154,
+          "resolved_on_cuts_yz": [
+            268,
+            272
+          ]
+        }
+      },
+      "fixed_planes": {
+        "y": {
+          "requested_um": 0.026312499999999905,
+          "sampled_um": 0.02499999999999991,
+          "native_samples": 480
+        },
+        "z": {
+          "requested_um": -0.048687499999999995,
+          "sampled_um": -0.04999999999999999,
+          "native_samples": 480
+        }
+      },
+      "dominant_component": "Ez",
+      "display_stride_yz": [
+        3,
+        3
+      ],
+      "display_shape_zy": [
+        160,
+        160
+      ]
+    },
+    "rectangular": {
+      "job_id": "caa9407baece414bb8c2be411a424fb1",
+      "native_grid_yz": [
+        420,
+        270
+      ],
+      "family": "quasi-TE",
+      "resolution": 96,
+      "native_seconds": 1.0653821360028815,
+      "array_sha256": "388f02fe3050de3fcb177fa2583c56c0d47badf353025ed19af33930c69ee2c5",
+      "checks": {
+        "independent_asymmetric_dielectric_locations": {
+          "y_018_z_0015": 12.075663669334666,
+          "y_0015_z_018": 2.1249983698346493
+        },
+        "shared_positive_real_electric_gauge_rad": 1.0229503254015496e-26,
+        "endpoint_admission_and_outside_or_nan_refusal": true,
+        "off_display_native_planes_returned_on_both_axes": true
+      },
+      "quantities": {
+        "epsilon": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "intensity": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "power_x": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Ez_real": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Hx_imag": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Dz_abs": {
+          "maximum_absolute_error_map_cut_csv": 0.0
+        },
+        "Ex_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 37228,
+          "resolved_on_cuts_yz": [
+            228,
+            159
+          ]
+        },
+        "Hy_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 23544,
+          "resolved_on_cuts_yz": [
+            130,
+            138
+          ]
+        },
+        "Dy_phase": {
+          "maximum_absolute_error_map_cut_csv": 0.0,
+          "resolved_native": 27323,
+          "resolved_on_cuts_yz": [
+            193,
+            179
+          ]
+        }
+      },
+      "fixed_planes": {
+        "y": {
+          "requested_um": 0.02250925925925926,
+          "sampled_um": 0.0203703703703704,
+          "native_samples": 420
+        },
+        "z": {
+          "requested_um": -0.049895833333333396,
+          "sampled_um": -0.05208333333333339,
+          "native_samples": 270
+        }
+      },
+      "dominant_component": "Ey",
+      "display_stride_yz": [
+        3,
+        2
+      ],
+      "display_shape_zy": [
+        135,
+        140
+      ]
+    }
+  }
+}

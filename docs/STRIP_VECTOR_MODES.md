@@ -50,3 +50,5 @@ In **Studies & results**, choose electric intensity, signed forward power, permi
 ```sh
 isophotonix guided-modes vector-cut strip-result --quantity Ez_phase --axis y --at-um 0 --format csv --output strip-y.csv
 ```
+
+An independent readout check used the saved 96, 128 and 160 cells/µm fields and a new 4.375 × 2.75 µm transverse window. For that rectangular run MPB returned 420 y samples and 270 z samples. Studio displayed every third y and every second z sample. Every original coordinate and resolved field value in 72 native cuts and CSVs, including lines through planes omitted from the preview image, agreed with direct indexing of the complex solver arrays. The 1.065 s rectangular solve kept its own native grid and the measured phase-support masks for E, D and H. [Preregistered independent controls](verification/strip-vector-cut-audit-protocol.json) · [Native readout results](verification/strip-vector-cut-audit.json)
