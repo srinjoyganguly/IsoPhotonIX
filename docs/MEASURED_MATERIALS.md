@@ -47,3 +47,7 @@ The matched FDTDX run advanced 614,400 cells through 315 steps and recorded 316 
 | NVIDIA GPU | 0.624 | 1.006 | 0.998 |
 
 These timings cover one geometry and one acquisition per target. The saved CPU and GPU Python/notebook replays also retain each route's raw numerical arrays. [CPU reruns](verification/material-library-cpu-replays.json) · [GPU reruns](verification/material-library-gpu-replays.json)
+
+## Compare two measured tables in Studio
+
+Choose **New project → Measured optical constants → Compare independent optical measurements**. The Schinke/Jellison example shares five exact wavelengths. At 810 and 830 nm the allowable extinction ranges are disjoint even after using the last printed digits. Inspect each interval and its minimum worst error, then vary film thickness to see the resulting absorption predictions from the two tables. Reporting-step controls describe rounding precision. Python and notebook exports preserve both measurements and the chosen inputs. The same comparison can be exported with `isophotonix material compare-tables … --bundle comparison.zip`. [Browser and executed exports](verification/material-table-studio.json) · [Exact physical intervals](verification/silicon-table-feasibility.json)

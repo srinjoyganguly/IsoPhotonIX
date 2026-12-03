@@ -99,7 +99,9 @@ def add_cli(commands):
     compare.add_argument('--thickness-um',type=float,default=1.)
     compare.add_argument('--k-step-left',type=float,default=0.,help='left table k reporting increment, zero for exact tabulated values')
     compare.add_argument('--k-step-right',type=float,default=0.,help='right table k reporting increment')
-    compare.add_argument('--output','-o',type=Path)
+    choice=compare.add_mutually_exclusive_group()
+    choice.add_argument('--output','-o',type=Path)
+    choice.add_argument('--bundle',type=Path,help='write the two source tables, Python and an executable notebook to a new ZIP')
     inspect=actions.add_parser('spectrum',help='inspect a completed causal-film job directory')
     inspect.add_argument('input',type=Path)
     inspect.add_argument('--output','-o',type=Path)
@@ -113,7 +115,13 @@ def run_cli(args):
         for path in (args.left,args.right):
             if path.stat().st_size>256*1024:raise ValueError('Limit each measured table to 256 KiB.')
             tables.append(parse_json(path.read_bytes()))
-        comparison=compare_optical_tables(*tables,thickness_um=args.thickness_um,k_step_left=args.k_step_left,k_step_right=args.k_step_right)
+        options=dict(left=tables[0],right=tables[1],thickness_um=args.thickness_um,k_step_left=args.k_step_left,k_step_right=args.k_step_right)
+        if args.bundle:
+            from backend.material_comparison_export import bundle
+            payload=bundle(options)
+            with args.bundle.open('xb') as stream:stream.write(payload)
+            return 0
+        comparison=compare_optical_tables(**options)
         text=json.dumps(comparison,indent=2,allow_nan=False)+'\n'
         if args.output is None:print(text,end='')
         else:

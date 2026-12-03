@@ -1,0 +1,52 @@
+{
+  "browser": [
+    {
+      "width": 1440,
+      "samples": 5,
+      "disjoint_nm": [
+        810,
+        830
+      ],
+      "native_film_absorption_at_810": [
+        0.1260988137226583,
+        0.162607303922782
+      ],
+      "thickness_response_verified": true,
+      "errors": [],
+      "external": []
+    },
+    {
+      "width": 390,
+      "samples": 5,
+      "disjoint_nm": [
+        810,
+        830
+      ],
+      "native_film_absorption_at_810": [
+        0.1260988137226583,
+        0.162607303922782
+      ],
+      "thickness_response_verified": true,
+      "errors": [],
+      "external": []
+    }
+  ],
+  "same_reference_python_and_jupyter": true,
+  "executed_code_cells": 1,
+  "registered_limits": {
+    "max_abs_n": 0.01,
+    "max_abs_k": 0.0005,
+    "max_relative_k": 0.15,
+    "reporting_step_k": [
+      1e-07,
+      0.001
+    ]
+  },
+  "shared_wavelength_um": [
+    0.8,
+    0.81,
+    0.82,
+    0.83,
+    0.84
+  ]
+}

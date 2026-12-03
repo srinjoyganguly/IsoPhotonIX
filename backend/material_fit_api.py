@@ -11,6 +11,42 @@ from .material_fit import original_material, assign_fitted_material, ridge_from_
 router = APIRouter(prefix='/api/materials/fit')
 
 
+class OpticalComparison(BaseModel):
+    model_config=ConfigDict(strict=True,extra='forbid',allow_inf_nan=False)
+    left: dict
+    right: dict
+    thickness_um: float=Field(default=1.,gt=0)
+    k_step_left: float=Field(default=0.,ge=0)
+    k_step_right: float=Field(default=0.,ge=0)
+
+
+@router.get('/independent-silicon')
+def independent_silicon():
+    import json
+    from pathlib import Path
+    return json.loads((Path(__file__).resolve().parents[1]/'docs/verification/material-fit-independent-silicon.json').read_bytes())
+
+
+@router.post('/compare-tables')
+def compare_tables(value=Depends(document)):
+    from .material_comparison import compare_optical_tables
+    try:
+        return compare_optical_tables(**OpticalComparison.model_validate(value).model_dump())
+    except (TypeError,ValueError) as exc:
+        raise validation_error(exc) from exc
+
+
+@router.post('/export-comparison')
+def export_comparison(value=Depends(document)):
+    from .material_comparison_export import bundle
+    try:
+        data=bundle(OpticalComparison.model_validate(value).model_dump())
+        return Response(data,media_type='application/zip',
+                        headers={'Content-Disposition':'attachment; filename="optical-measurements.zip"'})
+    except (TypeError,ValueError) as exc:
+        raise validation_error(exc) from exc
+
+
 class FilmRequest(BaseModel):
     model_config = ConfigDict(strict=True, extra='forbid', allow_inf_nan=False)
     inputs: FitRequest

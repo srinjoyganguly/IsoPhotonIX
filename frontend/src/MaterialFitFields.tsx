@@ -1,3 +1,4 @@
+import {MaterialTableComparison} from './MaterialTableComparison';
 import {useEffect, useRef, useState} from 'react';
 import {request} from './api';
 import {useModeTarget} from './ProjectSlabModes';
@@ -68,6 +69,7 @@ export function MaterialFitFields({change}:{change:(p:Project|null)=>void}){
     <label>Optical table<select value={dataset} onChange={e=>{invalidate();setDataset(e.target.value);}}>{sources.map(([v,label])=><option key={v} value={v}>{label}</option>)}</select></label>
     {dataset==='custom'&&<label>Local table JSON<input type="file" accept=".json,application/json" onChange={e=>void upload(e.target.files?.[0])}/><a href="/api/materials/fit/example" download="example-optical-table.json">Download an example table</a></label>}
     {table&&<p>{table.name} · {table.wavelength_um.length} wavelengths · {table.wavelength_um[0]}–{table.wavelength_um[table.wavelength_um.length-1]} µm. Source: {table.source}</p>}
+    {table&&<MaterialTableComparison key={dataset+JSON.stringify(table)} left={table} defaultStep={dataset==='silicon-295K'?'0.0000001':'0'}/>}
     <div className="field-grid"><label>Pole frequencies<select value={method} onChange={e=>{invalidate();setMethod(e.target.value);}}><option value="fixed-dictionary">Fixed candidate frequencies</option><option value="continuous-variable-projection">Refine continuous frequencies</option></select></label>
     <label>Absorption weighting<select value={weighting} onChange={e=>{invalidate();setWeighting(e.target.value);}}><option value="absolute">Absolute error</option><option value="absolute-and-relative">Absolute and relative error</option></select></label>
     <label>Maximum passive poles<select value={budget} onChange={e=>{invalidate();setBudget(Number(e.target.value));}}><option>1</option><option>2</option></select></label></div>
