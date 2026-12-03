@@ -13,6 +13,10 @@
     "lumerical-40": {
       "result_sha256": "c7b0d60d9451c57b82bc60b2ed8a1cc2a7015dc484a6602c2469dc75afbf816f",
       "field_sha256": "4239dc39cc62a7802199eb47f3f46cc18eecc3fe4499864b3b4f47e04d32b916"
+    },
+    "lumerical-20": {
+      "result_sha256": "9781a8d3ecf86c35ddc29bc656ac23b36757bafbe2958e58166eecb669a71d16",
+      "field_sha256": "4e5399c1ade465c87a94cf0cd37390f44d970c3a3d59590403647916fea2bf8a"
     }
   },
   "verified_initial_downloads": {
@@ -89,6 +93,12 @@
       "state_sha256": "34073a45b229897bbfb94b98f795a1463459dc1d1e71f4bbd1e6d4378ff526aa",
       "completed_steps": 5425,
       "detector_sample_fs": 359.9875120377418
+    },
+    "lumerical-20": {
+      "export_sha256": "952eaf90a7b084be4eb482f851468b7d02bd78735c822c9883bb111be8d24e53",
+      "state_sha256": "694718814e04ab74ac71bf0aff00f00dcf2d7e9ca24cf7cf0cf99af900c3cb92",
+      "completed_steps": 8921,
+      "detector_sample_fs": 359.9822926893608
     }
   },
   "portable_replays": {
@@ -154,6 +164,27 @@
       ],
       "fresh_physical_acquisition_entry_point": "Python",
       "opposite_entry_point": "Reopened original matched raw source/device archives and recalculated their signed measurements."
+    },
+    "lumerical-20": {
+      "design": "lumerical-20",
+      "export_sha256": "19b7bda57a328bb75d53b3ad90c81aabef1147b8c54081fbc614019918f077fc",
+      "verified_manifest_members": 76,
+      "python_notebook_printed_power_decimals_percent": 5,
+      "bitwise_equal_native_and_Studio_S11_S21_quadratures": 20,
+      "bitwise_equal_native_and_Studio_guide_powers": 5,
+      "native_archive_sha256": {
+        "reference": "22253e6f1cc42810cd45b7f8ae2a906d0a2ef123fe926c1cccbb6e809131cbe2",
+        "device": "18ebc21618430e40d1740baf5b76b20a76167dd3ada13de9adb17e7dc390cc3d"
+      },
+      "original_notebook_source_matches": true,
+      "executed_cells": 2,
+      "rendered_signed_Ey_PNG_sha256": "9f41c358ae56f1beb6dcf36f3a5a62f795aafa61e68d192b26cb72dcd1bdd54a",
+      "rendered_PNG_width_height": [
+        738,
+        552
+      ],
+      "fresh_physical_acquisition_entry_point": "Jupyter",
+      "opposite_entry_point": "Reopened original matched raw source/device archives and recalculated their signed measurements."
     }
   },
   "studio_checks": {
@@ -193,6 +224,20 @@
       "filed_phase_increments_per_view": 8,
       "archive_sha256": "cc8053eb9fad36c9024073e60f857f1be20a304686ff4e8ff077092fccbe4d54",
       "errors": []
+    },
+    "lumerical-20": {
+      "checked_widths_px": [
+        1440,
+        390
+      ],
+      "measured_frequencies": 5,
+      "longitudinal_signed_samples_per_view": 2,
+      "archive_sha256": "19b7bda57a328bb75d53b3ad90c81aabef1147b8c54081fbc614019918f077fc",
+      "endpoint": "registered full-grating evidence",
+      "errors": [],
+      "all_four_case_desktop_mobile_check_sha256": "cbea80a0a79f556f145d15e08fbad6e3ec329961656c4fc5f7c50eb4b742bc25",
+      "verified_csv_rows": 8,
+      "downloaded_gpu_timings_csv_sha256": "b85be9245cf89972eb5b63834a4d0f3e988599d8ac4136da0e29b246cfa85664"
     }
   },
   "filed_receivers": {
@@ -223,6 +268,36 @@
         "filed_receiver_S21": [
           -0.6502492566954726,
           0.016734161325410578
+        ]
+      }
+    },
+    "lumerical-20": {
+      "scope": "The same native six measured fields are reprojected. The archived, valid Ansys guide mode frequency is 1.613 nm from the closest FDTD output; its single-frequency profile does not supply a broadband vendor phase reference.",
+      "geometry": "lumerical",
+      "mesh_nm": 20,
+      "project_sha256": "422335a903fe187c99910efca2eb38c1e85dbb7bbae021954fa1109e71a6e60f",
+      "source_archive_sha256": "18ebc21618430e40d1740baf5b76b20a76167dd3ada13de9adb17e7dc390cc3d",
+      "receiver_gauge": "Real positive central strip Ey at y=0,z=0.11 micrometres.",
+      "comparison": {
+        "nearest_wavelength_um": 1.55,
+        "filed_wavelength_um": 1.5483870967741937,
+        "calculated_neff_at_filed_wavelength": 2.432374734519591,
+        "filed_neff": 2.4527933297367293,
+        "filed_positive_guide_valid": true,
+        "filed_fiber_absolute_gauge_valid": false,
+        "squared_area_weighted_Ey_overlap": 0.9963847663925617,
+        "orthogonal_Ex_negative_overlap": 5.0744308646824396e-18,
+        "native_guide_power": 0.42761880922442924,
+        "filed_receiver_guide_power": 0.4271015832920512,
+        "change_pp": -0.05172259323780182,
+        "guide_phase_difference_rad": -0.00011335926421926941,
+        "native_S21": [
+          -0.5547138144981466,
+          -0.3462822450391371
+        ],
+        "filed_receiver_S21": [
+          -0.5544174631953019,
+          -0.3460099128581972
         ]
       }
     }

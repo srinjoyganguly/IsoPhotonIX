@@ -78,5 +78,52 @@
   ],
   "preregistered_before_fine_device_spectrum": true,
   "test": "Compare only independently anchored channels. Require absolute wrapped residual <=0.35 rad in four bins and RMS less than half the zero-change predictor. Never apply the predicted phase to the native or external optical S data.",
-  "scope": "Local effective-index guide uses actual staggered silicon thickness, mesh pitch, time step, filed nonlinear taper width and output position. Its oxide-clad slab excludes the substrate, source, first curved teeth, radiation, mode conversion and multiple reflections."
+  "scope": "Local effective-index guide uses actual staggered silicon thickness, mesh pitch, time step, filed nonlinear taper width and output position. Its oxide-clad slab excludes the substrate, source, first curved teeth, radiation, mode conversion and multiple reflections.",
+  "measured_holdout": {
+    "spectrum_sha256": "11b4f4ff481494253c91a76765db0b34da67e652487a4a3a6ddae498a823357e",
+    "phase_available": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "signed_native_delta_rad": [
+      0.6164612988327767,
+      0.5942503139835353,
+      0.5680652197654447,
+      0.5463152762416954,
+      0.5286753532310406
+    ],
+    "principal_residual_rad": [
+      -0.06869894684339584,
+      -0.06844015877061482,
+      -0.0729888625044871,
+      -0.07389234519982746,
+      -0.07143710547240902
+    ],
+    "within_035rad": 5,
+    "rms_rad": 0.07112568227728176,
+    "zero_change_rms_rad": 0.5716317123295895,
+    "prediction_passed": true
+  },
+  "implementation_controls": {
+    "0.01": {
+      "slab_numeric": 2.84753238383731,
+      "exact_TE": 2.8481578567840424,
+      "residual": -0.0006254729467323195,
+      "limit": 0.0006,
+      "pass": false
+    },
+    "0.002": {
+      "slab_numeric": 2.8481328132337542,
+      "exact_TE": 2.8481578567840424,
+      "residual": -2.5043550288206262e-05,
+      "limit": 4e-05,
+      "pass": true
+    },
+    "exact": true,
+    "wrong_sign": false,
+    "missing_three": false
+  }
 }

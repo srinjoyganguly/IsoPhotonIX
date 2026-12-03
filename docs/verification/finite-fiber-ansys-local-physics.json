@@ -429,9 +429,25 @@
         "bins_improved": 3,
         "MAE_before_pp": 5.636214046323537,
         "diagnostic_MAE_after_pp": 2.498663056498836
+      },
+      "20": {
+        "full_spectrum_sha256": "11b4f4ff481494253c91a76765db0b34da67e652487a4a3a6ddae498a823357e",
+        "original_residual_pp": [
+          11.112357066908713,
+          2.7354426546549626,
+          -5.349772404720143
+        ],
+        "translated_vendor_curve_residual_pp": [
+          4.27149983366884,
+          2.3524691702569434,
+          1.6417841337558525
+        ],
+        "bins_improved": 3,
+        "MAE_before_pp": 6.399190708761272,
+        "diagnostic_MAE_after_pp": 2.7552510458938784
       }
     },
-    "transfer_to_fine_passed": null,
+    "transfer_to_fine_passed": true,
     "limits": "The reported original values retain their actual wavelengths. The diagnostic shift compares the same native powers with the independently filed vendor response at wavelength + shift. The supported interval precludes shifting the two endpoint bins."
   },
   "measured_incoming_fiber": {
