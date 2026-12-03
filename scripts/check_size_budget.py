@@ -30,6 +30,12 @@ def published_tree(manifest):
     for revision, rows in groups.items():
         url = 'https://api.github.com/repos/srinjoyganguly/IsoPhotonIX/git/trees/' + revision + '?recursive=1'
         req = Request(url, headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'IsoPhotonIX-reference-audit'})
+        # The repository and revision are fixed above. Keep the optional CI token on this
+        # request only; a redirect never inherits an unredirected authorization header.
+        import os
+        token = os.environ.get('ISOPHOTONIX_TREE_READ_TOKEN')
+        if token:
+            req.add_unredirected_header('Authorization', 'Bearer ' + token)
         with urlopen(req, timeout=45) as response:
             tree = json.load(response)
         if tree.get('truncated') or tree['sha'] != revision:
