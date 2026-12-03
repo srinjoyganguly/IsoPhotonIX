@@ -84,13 +84,14 @@ FILES += (
     'scripts/export_metric_grating.py','scripts/rectilinear_grating_replay.py',
     'examples/metric-gratings/compact-40-members.json','examples/metric-gratings/compact-source-1.json',
     'examples/metric-gratings/compact-field.json','examples/metric-gratings/compact-40-export.json',
+    'examples/metric-gratings/vendor-source-members.json','examples/metric-gratings/vendor-export-members.json',
     'examples/metric-gratings/compact-source-2.json','examples/metric-gratings/compact-source-3.json',
     'docs/verification/finite-fiber-metric-portable.json','docs/verification/finite-fiber-ansys-curved-area.json',
     'examples/hierarchical-coupler/gpu-acquisition-sources.json', 'docs/verification/hierarchy-fdtdx-ports-r16.json',
     'docs/verification/hierarchy-fdtdx-ports-r20.json', 'docs/verification/hierarchy-fdtdx-refinement.json',
     'docs/verification/hierarchy-port-flux-r20.json','docs/verification/hierarchy-fdtdx-refinement-replay.json',
     'docs/verification/vector-eme-third-meep-source-460.json','docs/verification/vector-eme-third-meep-source-500.json',
-    'docs/verification/vector-eme-third-meep-source-protocol.json','docs/verification/vector-eme-recovered-package-replay.json','docs/verification/vector-eme-open-port-browser.json',
+    'docs/verification/vector-eme-third-meep-straight-500.json','docs/verification/vector-eme-third-meep-source-protocol.json','docs/verification/vector-eme-recovered-package-replay.json','docs/verification/vector-eme-open-port-browser.json',
     'docs/verification/vector-eme-open-radiation-basis.json','docs/verification/vector-eme-open-radiation-basis-protocol.json',
     'scripts/refine_fdtdx_hierarchy.py', 'docs/verification/hierarchy-fdtdx-replay.json',
     'docs/verification/hierarchy-fdtdx-protocol.json', 'docs/verification/hierarchy-fdtdx-preflight.json',
@@ -186,7 +187,7 @@ def verify_frontend_identity(root, assets, admitted):
 
 
 ADAPTERS += ['meep_guide_ports','guide_point_readout','fdtdx_guide_probes','fdtdx_guide_planes']
-MODULES += ('ring_refinement_evidence','metric_grating_api','metric_grating_sources','port_sampling','hierarchy_gpu_evidence','hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
+MODULES += ('ring_refinement_evidence','vendor_grating_sources','metric_grating_api','metric_grating_sources','port_sampling','hierarchy_gpu_evidence','hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
 
 
 def runtime_files():
@@ -196,6 +197,8 @@ def runtime_files():
     assets.add(receipt)
     selected = {*FILES, *assets, *guide_assets(), *(f'backend/{m}.py' for m in MODULES),
                 *(f'backend/adapters/{m}.py' for m in ADAPTERS)}
+    from backend.vendor_grating_sources import project_files as vendor_grating_files
+    selected.update(vendor_grating_files(ROOT))
     # The standalone worker can dynamically dispatch any adapter. Its complete
     # numerical import closure must be available even in the lightest wheel.
     from backend.source_snapshot import source_files as numerical_sources
