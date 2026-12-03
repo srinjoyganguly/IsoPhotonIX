@@ -1,0 +1,216 @@
+{
+  "protocol_sha256": "8e4fcce1f2ac0815353f115fee38766779f7ddc48b4051475f34bf0915edac90",
+  "requested_offsets_um": [
+    -0.3,
+    -0.15,
+    0.0,
+    0.15,
+    0.3
+  ],
+  "scope": "Center-y line only. Ratios and propagation phase use the negative-x native mode. Total port power away from the native output plane is undetermined.",
+  "cases": [
+    {
+      "geometry": "lumerical",
+      "material": "direct-yee",
+      "mesh": 20,
+      "arrays_sha256": "7cf219dd6ab6e135b6011bfa692fa12a4b66c42f6fca46b52abc965576eb828c",
+      "wavelength_um": 1.55,
+      "native_output_x_um": -25.549999999999997,
+      "published_output_x_um": -25.5,
+      "sampled_x_um": [
+        -25.799999999999997,
+        -25.65,
+        -25.499999999999996,
+        -25.349999999999998,
+        -25.199999999999996
+      ],
+      "actual_uniform_guide_end_um": -25.0,
+      "double_detector_relative_l2": 6.016385214024922e-06,
+      "detector_match": true,
+      "component_difference_over_full_norm": {
+        "Ex": 0.0,
+        "Ey": 1.6046101336542051e-06,
+        "Ez": 0.0,
+        "Hx": 2.2869185158924665e-06,
+        "Hy": 0.0,
+        "Hz": 5.328424776962493e-06
+      },
+      "projected_phase_difference_rad": 5.9854978644580115e-06,
+      "projected_amplitude_ratio": 0.9999997019767761,
+      "center_y_um": 0.0,
+      "sampled_z_um": [
+        -1.0250000000000001,
+        1.1749999999999998
+      ],
+      "native_effective_index": 2.447309732437134,
+      "phase_residual_rad": [
+        -0.01909872236690499,
+        -0.010601650727418126,
+        0.005312933276074374,
+        0.013536022559231807,
+        -0.00335185317546715
+      ],
+      "line_amplitude_ratio": [
+        0.9868719506235899,
+        1.000772640497999,
+        0.9958225035540732,
+        0.9686327729597908,
+        0.9287198756041211
+      ],
+      "phase_check": true,
+      "amplitude_check": false
+    },
+    {
+      "geometry": "lumerical",
+      "material": "direct-yee",
+      "mesh": 22,
+      "arrays_sha256": "b38d87172ea6d1a907be5e311c90a40c84578a46fad5125ed2deb985fd2a2355",
+      "wavelength_um": 1.55,
+      "native_output_x_um": -25.500000000000004,
+      "published_output_x_um": -25.5,
+      "sampled_x_um": [
+        -25.81818181818182,
+        -25.63636363636364,
+        -25.500000000000004,
+        -25.363636363636367,
+        -25.181818181818183
+      ],
+      "actual_uniform_guide_end_um": -25.0,
+      "double_detector_relative_l2": 2.00434988073539e-05,
+      "detector_match": false,
+      "component_difference_over_full_norm": {
+        "Ex": 0.0,
+        "Ey": 5.419005901785567e-06,
+        "Ez": 0.0,
+        "Hx": 7.351920885412255e-06,
+        "Hy": 0.0,
+        "Hz": 1.7841677617980167e-05
+      },
+      "projected_phase_difference_rad": -2.00302129087504e-05,
+      "projected_amplitude_ratio": 1.000000238418579,
+      "center_y_um": 0.0,
+      "sampled_z_um": [
+        -1.0863636363636364,
+        1.140909090909091
+      ],
+      "phase_residual_rad": null,
+      "line_amplitude_ratio": null,
+      "phase_check": null,
+      "amplitude_check": null
+    },
+    {
+      "geometry": "tidy3d",
+      "material": "direct-yee",
+      "mesh": 12,
+      "arrays_sha256": "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+      "wavelength_um": 1.55,
+      "native_output_x_um": -50.46666666666666,
+      "published_output_x_um": -50.465,
+      "sampled_x_um": [
+        -50.8,
+        -50.63333333333333,
+        -50.46666666666666,
+        -50.3,
+        -50.13333333333333
+      ],
+      "actual_uniform_guide_end_um": -50.0,
+      "double_detector_relative_l2": 2.0063609554199502e-05,
+      "detector_match": false,
+      "component_difference_over_full_norm": {
+        "Ex": 0.0,
+        "Ey": 6.004196620779112e-06,
+        "Ez": 0.0,
+        "Hx": 9.541399776935577e-06,
+        "Hy": 0.0,
+        "Hz": 1.659697954892181e-05
+      },
+      "projected_phase_difference_rad": -2.0012743334518746e-05,
+      "projected_amplitude_ratio": 1.0000007152557373,
+      "center_y_um": 0.0,
+      "sampled_z_um": [
+        -0.6549999999999994,
+        0.8450000000000002
+      ],
+      "phase_residual_rad": null,
+      "line_amplitude_ratio": null,
+      "phase_check": null,
+      "amplitude_check": null
+    },
+    {
+      "geometry": "tidy3d",
+      "material": "direct-yee",
+      "mesh": 16,
+      "arrays_sha256": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+      "wavelength_um": 1.55,
+      "native_output_x_um": -50.51875,
+      "published_output_x_um": -50.465,
+      "sampled_x_um": [
+        -50.76875,
+        -50.64375,
+        -50.45625,
+        -50.33125,
+        -50.14375
+      ],
+      "actual_uniform_guide_end_um": -50.0,
+      "double_detector_relative_l2": 3.961431866628118e-05,
+      "detector_match": false,
+      "component_difference_over_full_norm": {
+        "Ex": 0.0,
+        "Ey": 1.0808467777678743e-05,
+        "Ez": 0.0,
+        "Hx": 1.589055682416074e-05,
+        "Hy": 0.0,
+        "Hz": 3.464046312728897e-05
+      },
+      "projected_phase_difference_rad": 3.962673872592859e-05,
+      "projected_amplitude_ratio": 0.9999992251396179,
+      "center_y_um": 0.0,
+      "sampled_z_um": [
+        -0.5925000000000002,
+        0.9074999999999998
+      ],
+      "phase_residual_rad": null,
+      "line_amplitude_ratio": null,
+      "phase_check": null,
+      "amplitude_check": null
+    },
+    {
+      "geometry": "tidy3d",
+      "material": "residual-depth-only",
+      "mesh": 12,
+      "arrays_sha256": "9189bf3b910c174ad5ff9797968476ebced88b3fe87653434d376e37c3f8224d",
+      "wavelength_um": 1.55,
+      "native_output_x_um": -50.46666666666666,
+      "published_output_x_um": -50.465,
+      "sampled_x_um": [
+        -50.8,
+        -50.63333333333333,
+        -50.46666666666666,
+        -50.3,
+        -50.13333333333333
+      ],
+      "actual_uniform_guide_end_um": -50.0,
+      "double_detector_relative_l2": 2.004009365919046e-05,
+      "detector_match": false,
+      "component_difference_over_full_norm": {
+        "Ex": 0.0,
+        "Ey": 5.916039754083613e-06,
+        "Ez": 0.0,
+        "Hx": 8.795310350251384e-06,
+        "Hy": 0.0,
+        "Hz": 1.7007303540594876e-05
+      },
+      "projected_phase_difference_rad": -2.00254416995449e-05,
+      "projected_amplitude_ratio": 1.000000238418579,
+      "center_y_um": 0.0,
+      "sampled_z_um": [
+        -0.6549999999999994,
+        0.8450000000000002
+      ],
+      "phase_residual_rad": null,
+      "line_amplitude_ratio": null,
+      "phase_check": null,
+      "amplitude_check": null
+    }
+  ]
+}
