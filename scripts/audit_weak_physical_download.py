@@ -19,6 +19,10 @@ def signed_checks(output):
         if (len(data["arrays_bitwise"])!=8 or not all(data["arrays_bitwise"].values()) or
                 data["maximum_signed_S_delta"]!=0. or data["maximum_complex_beta_delta"]!=0.):
             raise ValueError("Replaying the original guide changed its signed modal data.")
+        physics=json.loads((output/name/"physics.json").read_bytes())
+        data["native"]={key:physics[key] for key in ("actual_device","device_name","versions","timings",
+                                                     "grid_shape","reference_planes_x_um","qualified")}
+        data["arrays_file_sha256"]=sha256((output/name/"arrays.npz").read_bytes()).hexdigest()
         result[name]=data
     return result
 

@@ -111,11 +111,42 @@ async function main(){
       for(const [filename,digest] of Object.entries(report.source_sha256)){
         assert.equal(createHash('sha256').update(entries.get('measurements/'+filename)).digest('hex'),digest);
       }
+      const importedProjects=[];
       if(entries.has('weak-guided-port/manifest.json')){
         const manifest=JSON.parse(entries.get('weak-guided-port/manifest.json'));
         assert.deepEqual(Object.keys(manifest).sort(),['numerical-sources.json.gz','open-r24.json','recovered-r20.json','replay.ipynb','replay.py']);
         for (const [name,hash] of Object.entries(manifest)){
           assert.equal(createHash('sha256').update(entries.get('weak-guided-port/'+name)).digest('hex'),hash);
+        }
+        for(const name of ['open-r24.json','recovered-r20.json']){
+          const content=entries.get('weak-guided-port/'+name);
+          const original=JSON.parse(content);
+          const imported=await browser.newPage({viewport});
+          try{
+            imported.on('pageerror',error=>errors.push(error.message));
+            imported.on('request',request=>{
+              if(request.method()==='POST'&&/\/jobs(?:\?|$)/.test(request.url()))launches.push(request.url());
+              if(/^https?:/.test(request.url())&&new URL(request.url()).origin!==origin)external.push(request.url());
+            });
+            await imported.goto(origin);
+            const [validation]=await Promise.all([
+              imported.waitForResponse(r=>new URL(r.url()).pathname==='/api/projects/validate'&&r.request().method()==='POST'),
+              imported.getByLabel('Open project file',{exact:true}).setInputFiles({name,mimeType:'application/json',buffer:content})
+            ]);
+            assert.ok(validation.ok());
+            const accepted=await validation.json();
+            assert.deepEqual(accepted.geometry,original.geometry);
+            for(const [key,value] of Object.entries(original.studies[0].settings)){
+              assert.deepEqual(accepted.studies[0].settings[key],value);
+            }
+            await imported.locator('.geometry-3d-host canvas').waitFor();
+            await imported.getByRole('button',{name:'Studies & results',exact:true}).click();
+            const saved=original.studies[0].settings;
+            assert.equal(Number(await imported.getByLabel('Transverse cells per µm',{exact:true}).inputValue()),saved.resolution);
+            assert.equal(Number(await imported.getByLabel('Excitable modes per end',{exact:true}).inputValue()),saved.mode_count);
+            assert.equal(Number(await imported.getByLabel('Absorbing layer thickness (µm, zero for periodic edges)',{exact:true}).inputValue()),saved.pml_um);
+            importedProjects.push({name,mesh:saved.resolution,modes:saved.mode_count,absorber_um:saved.pml_um,solids:accepted.geometry.objects.length});
+          }finally{await imported.close();}
         }
       }
       hashes=report.source_sha256;
@@ -126,7 +157,7 @@ async function main(){
           horizontal_tables:[...el.querySelectorAll('.vector-evidence-table')].filter(t=>t.scrollWidth>t.clientWidth+1).length};
       });
       assert.ok(layout.controls_fit);assert.deepEqual(errors,[]);assert.deepEqual(launches,[]);assert.deepEqual(external,[]);
-      views.push({viewport,layout,tested,guideChecks,weakPortChecks,radiationChecks,nativeSourceChecks:report.third_launch??[],sourceMeshRows:report.source_mesh?.length??0,refinedWeak:report.refined_weak,portableGeometries:entries.has('weak-guided-port/manifest.json')?2:0,open_mesh_rows:report.open.length,archive_members:entries.size,
+      views.push({viewport,layout,tested,guideChecks,weakPortChecks,radiationChecks,nativeSourceChecks:report.third_launch??[],sourceMeshRows:report.source_mesh?.length??0,refinedWeak:report.refined_weak,portableGeometries:importedProjects,open_mesh_rows:report.open.length,archive_members:entries.size,
                  downloaded:download.suggestedFilename(),native_jobs_submitted:launches.length,page_errors:errors});
       await page.close();
     }
