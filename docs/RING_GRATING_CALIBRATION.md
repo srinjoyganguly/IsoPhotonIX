@@ -59,6 +59,7 @@ For an independent repeat of the full ring, use the FDTDX CUDA Python executable
 
 ```bash
 root=$(pwd -P)
+mkdir -p "$root/datasets"
 replay=$(mktemp -d "$root/datasets/ring-repeat.XXXXXXXX")
 python3 scripts/restore_ring_numerics.py loaded-ring --output "$replay/registered-numerics.zip"
 python3 -m zipfile -e "$replay/registered-numerics.zip" "$replay/source"

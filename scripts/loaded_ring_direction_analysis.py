@@ -288,7 +288,8 @@ def evaluate(data,baseline,outdir,receipt):
              frozen_numerical_source=dict(name='registered-numerics.zip',bytes=(data/'registered-numerics.zip').stat().st_size,sha256=digest(data/'registered-numerics.zip')),
              full_diagnostics=dict(name=raw.name,sha256=digest(raw),bytes=raw.stat().st_size),
              physical_scope='Signed cross-section flux and projection onto six physically driven finite reference states. A failed null, curvature dependence, or held-out spatial error prevents a unique directional attribution. Static dielectric absorption and intrinsic backscatter are not identified. The official Ansys data expose external ports, not internal directional fields.',
-             interpolation_source='https://fdtdx.readthedocs.io/en/latest/api/fdtdx.PhasorPoyntingFluxDetector.html')
+             interpolation_source='https://github.com/ymahlau/fdtdx/blob/v0.6.2/src/fdtdx/core/physics/curl.py#L9-L48',
+             frequency_domain_flux_definition='https://fdtdx.readthedocs.io/en/latest/api/fdtdx.PhasorPoyntingFluxDetector.html')
     receipt.write_text(json.dumps(finite_json(pub),indent=2,allow_nan=False)+'\n')
 
 
