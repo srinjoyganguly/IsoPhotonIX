@@ -1,0 +1,151 @@
+{
+  "protocol_sha256": "24982cf68f8164002a1bf0db93cf1b01149d4d51ead584041e14e67f5a0bbdf0",
+  "prediction_sha256": "05c07e27b76c09132b8e97b0b2048d3e99233e154b5349ba63cb473ac654b64f",
+  "native": {
+    "geometry": "lumerical",
+    "material": "direct-yee",
+    "meshes": [
+      12,
+      20
+    ],
+    "archives": [
+      "5121f0f82599afcf0d538301cdc4110b687f37939bfbb561ae99b65cc6603ef8",
+      "7cf219dd6ab6e135b6011bfa692fa12a4b66c42f6fca46b52abc965576eb828c"
+    ],
+    "taper_x_um": [
+      -25.0,
+      -1.1515199645763587
+    ],
+    "sampled_x_um": [
+      -24.523030399291528,
+      -22.615151996457637,
+      -19.037879991144088,
+      -13.07575998228818,
+      -7.113639973432271,
+      -3.5363679681187214,
+      -1.6284895652848306
+    ],
+    "z_interval_um": [
+      -0.3,
+      0.75
+    ],
+    "coarse_quadrature_squared_shape_overlap": [
+      0.9985997636699406,
+      0.9985598612348564,
+      0.9984492986958593,
+      0.9986466898939048,
+      0.9909831238556019,
+      0.9381947395440995,
+      0.8373026594421087
+    ],
+    "fine_quadrature_squared_shape_overlap": [
+      0.997202555060317,
+      0.9973509383946751,
+      0.9971072859767689,
+      0.9973649676857835,
+      0.9896363316809249,
+      0.9365748902282913,
+      0.8422207308595526
+    ],
+    "strong_both_meshes": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "raw_complex_overlap_phase_rad": [
+      -2.2887712708250865,
+      -1.5483857096636875,
+      -0.5176522187660779,
+      1.2538220807660418,
+      -3.064975510748871,
+      -1.950971979315581,
+      -1.1201316386640365
+    ],
+    "quadrature_change_rad": [
+      0.0008271291098023159,
+      0.0007609629782883154,
+      0.0008088785058715242,
+      0.0008844340729785571,
+      0.0011405243275806054,
+      0.00272455066570787,
+      0.0
+    ],
+    "qualified": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "relative_to_wide_end_rad": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "resolved_over_point_one_rad": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "predicted_phase_wrapped_rad": [
+    -1.0427631947203293,
+    -0.4669683167570111,
+    0.6733875153663507,
+    2.59172140362093,
+    -1.7693148884499976,
+    -0.615469861733267,
+    0.0
+  ],
+  "residual_rad": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "terminal": {
+    "12": {
+      "native_index": 2.4572486877441406,
+      "signed_error": 0.10632736687662359,
+      "qualified": false
+    },
+    "20": {
+      "native_index": 2.447309732437134,
+      "signed_error": 0.06592745600752759,
+      "qualified": true
+    }
+  },
+  "quadrature_change_rad": 0.0021682825580455756,
+  "gates": {
+    "terminal": false,
+    "quadrature": true,
+    "phase_by_plane": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "whole_taper": false
+  },
+  "scope": "Predictions were frozen before the held-out field comparison. Wrapped phase is relative to the same fixed physical wide-end plane. Unqualified positions have no signed residual."
+}
