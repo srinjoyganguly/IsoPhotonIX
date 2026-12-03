@@ -23,6 +23,23 @@ PYTHONPATH=. .local/meep-conda/bin/python scripts/plot_registered_calibration.py
   --output datasets/calibration-figures/grating-coupon.png
 ```
 
+## What accounts for the 4.892 nm Ansys ring offset?
+
+The workbench r24 half-cell run peaks at 1545.200 nm with drop power 0.72170. The public four-port Ansys file peaks at 1550.092 nm with drop power 0.71532. The neighboring peaks in the two spectra imply that recovering the central wavelength would require an additional 1.14–1.19 rad around the ring, equivalent to a distributed effective-index change of about +0.0144 to +0.0151. The short-wavelength local neighbor has an unsettled peak height. Its frequency spacing is included as a sensitivity check. [Measured spectra and phase budget](verification/ring-detuning-budget.json)
+
+We independently solved the electromagnetic operator stored for the driven port in the Ansys project. The local Tidy3D sparse solver recovered the filed index of 1.93251649 within 1.2 × 10⁻⁸. Normalized transverse electric and magnetic field overlaps exceed 0.99999996. After collocating the native fields and reflecting the lower ports, all four common-grid monitor shapes agree. Applying the two transverse Maxwell curl equations directly to the original staggered E/H fields recovers the same index within 4.5 × 10⁻⁸. This checks the component axes, eigenvalue and field reconstruction for the straight lead. [Native-port reconstruction](verification/ring-filed-mode.json) · [Ansys project and reference spectrum](https://optics.ansys.com/hc/en-us/articles/360042800213-Ring-resonator-getting-started-Final-parameter-extraction)
+
+| Change on the filed lead grid | Measured or derived change | Conditional central peak shift using published free spectral ranges |
+| --- | ---: | ---: |
+| Workbench area mixture to filed material tensor, same bulk indices | +0.003898 in lead index | +1.27 to +1.31 nm |
+| Fixed silicon/oxide indices to filed bulk indices, same area mixture | −0.003072 in lead index | −1.00 to −1.03 nm |
+| Fixed-bulk area mixture to filed tensor, net | +0.000825 in lead index | +0.27 to +0.28 nm |
+| Circle to filed cubic centerline | +0.742 nm in perimeter | +0.024 to +0.025 nm |
+
+Replacing only the physical corner entries of the three staggered material components accounts for 99.81% of the same-grid mixture difference. Replacing only all other entries changes the index by less than 0.000008. Each group was selected geometrically before solving either hybrid. Transferring a straight-lead index shift into a curved, bus-loaded resonator remains an assumption. Neither vendor attachment supplies a common originating run ID, and the separate published Tidy3D ring uses another radius and stack. [Corner experiment](verification/ring-source-corners.json) · [Preregistered decision](verification/ring-corner-substitution-protocol.json) · [Tidy3D microring benchmark](https://www.flexcompute.com/tidy3d/examples/notebooks/RingResonator/)
+
+A separate lower-arc intervention tests whether an unchanged upper half can predict a new illumination. With a 2.4 µm raised-cosine core-index reduction of 0.18, the straight guide passed all nine wavelengths. At 1545.675 nm the isolated bend acquired −0.829 rad, added 0.04126 in reflected amplitude, and changed normalized off-guide power by 0.02161. The last two exceeded the registered 0.035 and 0.020 limits at all nine wavelengths. Four native GPU acquisitions preserve the raw E/H hashes, mesh dimensions, step counts and CUDA-event times. [Fixture measurements and hardware timings](verification/ring-smooth-control.json) · [Fixture geometry and acceptance criteria](verification/ring-smooth-control-protocol.json)
+
 ## Complementary bends and ring phase
 
 The GPU experiment sends a guided mode through 90° and 270° bends having the same radius, wall profile and two terminal transitions. The ratio of the two measured complex transmissions gives the incremental phase over a nominal half-circle. Independent straight guides determine the phase acquired in their leads. Repeating the calculation on two meshes tests how much of a modeled ring resonance can move as the discretization changes. Both commercial examples specify the geometry. The isolated complex bend transmissions in this comparison come from the local FDTDX runs. [Native fields, masks and uncertainty definitions](verification/differential-bend.json) · [Geometry and terminal checks](verification/differential-bend-geometry.json)
