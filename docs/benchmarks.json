@@ -559,6 +559,17 @@
       "protocol": "verification/strip-vector-cut-audit-protocol.json",
       "result": "verification/strip-vector-cut-audit.json",
       "scope": "Independent raw-array comparison across four meshes, including unequal native grid dimensions and decimation factors. All physical and plotted samples matched."
+    },
+    {
+      "id": "fdfd-evanescent-time-domain",
+      "observable": "Signed phase, evanescent field and barrier transmission against time-domain propagation",
+      "targets": [
+        "Meep CPU",
+        "FDFD CPU"
+      ],
+      "protocol": "verification/fdfd-evanescent-meep-protocol.json",
+      "result": "verification/fdfd-evanescent-meep.json",
+      "scope": "Twelve time-domain stages. Both finite-barrier meshes pass, while two outermost absorber material samples keep the total-internal-reflection fixture unqualified."
     }
   ]
 }

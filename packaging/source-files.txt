@@ -63,6 +63,7 @@ docs/datasets/README.md
 docs/verification/archived-component-analyses.json
 docs/verification/diffraction-basis-gpu-replays.json
 docs/verification/fdfd-evanescent-figure.json
+docs/verification/fdfd-evanescent-meep-boundary-protocol.json
 docs/verification/fdfd-periodic-cli.json
 docs/verification/fdfd-periodic-replays.json
 docs/verification/fdfd-periodic-studio.json
@@ -264,6 +265,7 @@ pyproject.toml
 requirements-api.txt
 scripts/acquire_strip_mode_area.py
 scripts/analyze_strip_mode_area.py
+scripts/assess_evanescent_meep.py
 scripts/audit_fdfd_evanescent.py
 scripts/audit_strip_field_cuts.py
 scripts/build_calibration_index.py
@@ -299,6 +301,7 @@ scripts/loaded_ring_direction_analysis.py
 scripts/loaded_ring_poles.py
 scripts/loaded_ring_x_registration.py
 scripts/loaded_ring_x_spectra.py
+scripts/measure_evanescent_meep.py
 scripts/plot_fdfd_evanescent.py
 scripts/plot_loaded_ring_direction.py
 scripts/plot_registered_calibration.py
@@ -363,6 +366,7 @@ tests/test_fdfd_interface.py
 tests/test_fdfd_periodic.py
 tests/test_fdfd_result_integrity.py
 tests/test_fitted_material_library.py
+tests/test_frontend_build_identity.py
 tests/test_guide_navigation.py
 tests/test_help_guides.py
 tests/test_measured_material_fit.py
