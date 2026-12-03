@@ -1,0 +1,90 @@
+{
+  "schema": "isophotonix-uniaxial-qualification",
+  "version": 1,
+  "registration": "Prospective numerical protocol for a reciprocal, lossless, nondispersive uniaxial dielectric. No experimental material parameter fit.",
+  "native": "Meep CPU with a positive definite symmetric epsilon tensor in lab-frame Cartesian coordinates; mu=1. Rotating the drawn outline and assigning a different optic axis are independent user edits.",
+  "units": {
+    "length": "micrometres",
+    "frequency": "cycles per micrometre",
+    "time": "femtoseconds",
+    "angles": "degrees"
+  },
+  "slab": {
+    "geometry": "Vacuum / slab / vacuum; thickness 1.0 um, faces at z=±0.5 um. Uniform periodic transverse plane in full 3D at zero transverse momentum. Two orthogonal plane-current sources on separate native solves, with their matching vacuum signatures; measure complex Ex/Ey on each side and signed total Poynting flux.",
+    "meshes_cells_per_um": [
+      48,
+      96,
+      144
+    ],
+    "wavelength_um": [
+      1.45,
+      1.65
+    ],
+    "native_frequency_points": 5,
+    "cases": [
+      {
+        "name": "isotropic",
+        "ordinary": 1.5,
+        "extraordinary": 1.5,
+        "polar": 90,
+        "azimuth": 37
+      },
+      {
+        "name": "aligned",
+        "ordinary": 1.5,
+        "extraordinary": 2,
+        "polar": 90,
+        "azimuth": 0
+      },
+      {
+        "name": "diagonal_positive",
+        "ordinary": 1.5,
+        "extraordinary": 2,
+        "polar": 90,
+        "azimuth": 45
+      },
+      {
+        "name": "diagonal_negative",
+        "ordinary": 1.5,
+        "extraordinary": 2,
+        "polar": 90,
+        "azimuth": -45
+      },
+      {
+        "name": "tilted",
+        "ordinary": 1.5,
+        "extraordinary": 2,
+        "polar": 60,
+        "azimuth": 30
+      }
+    ],
+    "reference": "Analytical eigenchannel Fabry-Perot slab with extraordinary transverse index n_o n_e /sqrt(n_o^2+(n_e^2-n_o^2) cos(theta)^2), ordinary n_o, and rotated transverse eigenaxes. Complex r at front face and t from front to rear. No phase fitting.",
+    "qualification": "Primary comparison all cases, all bins on the finest mesh; retain lower mesh passes/failures and all signed native complex Jones elements at all meshes.",
+    "gates": {
+      "all_wavelengths_valid": true,
+      "maximum_relative_spectral_drift": 0.00001,
+      "minimum_incident_relative_power": 0.000001,
+      "maximum_complex_amplitude_error": 0.025,
+      "maximum_power_error": 0.025,
+      "maximum_wrapped_phase_error_rad_when_both_powers_above_0_005": 0.045,
+      "maximum_energy_closure_error": 0.008,
+      "maximum_total_flux_minus_jones_power": 0.008,
+      "maximum_isotropic_or_aligned_cross_power": 0.000001,
+      "maximum_transpose_reciprocity_amplitude": 0.008,
+      "maximum_signed45_cross_antisymmetry_amplitude": 0.008,
+      "maximum_signed45_copolar_difference_amplitude": 0.008
+    }
+  },
+  "finite_layout": {
+    "geometry": "Bounded finite rotated patterned guide in homogeneous cladding with a non-principal tilted axis, finite hole and second finite inclusion; point Ey current, physical off-source native Ex/Ey/Ez monitor, all six PML.",
+    "gates": {
+      "native_bulk_inverse_tensor_reconstructed_all_components_max_abs": 1e-7,
+      "at_least_one_homogeneous_native_sample_per_tensor_solid": true,
+      "real_finite_all_three_field_components": true,
+      "relative_cross_polarized_peak_over_primary_minimum": 0.001,
+      "python_and_executed_notebook_outputs_equal_to_saved_within_1e_minus_8": true,
+      "gui_uses_validated_local_meep_target_and_displays_tensor_and_field_probe": true
+    }
+  },
+  "scope": "A single reciprocal optical tensor per assigned material. Scalar mode-index editors cannot substitute for this constitutive law. Reject unsupported lossy, dispersive or gyrotropic tensors, and explicit FDTDX CPU/GPU requests on this route. Finite vector-probe fields are not plane-wave Jones coefficients."
+}
