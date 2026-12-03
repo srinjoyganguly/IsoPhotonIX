@@ -5,5 +5,6 @@
   "references": [
     "https://meep.readthedocs.io/en/latest/Mode_Decomposition/",
     "https://meep.readthedocs.io/en/latest/Python_User_Interface/#eigenmodesource"
-  ]
+  ],
+  "admission_amendment": "Before any physical run, the product rejected the proposed n=3.48, r12 case because it undersamples the internal wavelength. Keep the admitted work budget unchanged. For all controls use n=2.1 and r14 (more than 10 cells per internal wavelength); all dimensions, time windows, reference-plane and scientific thresholds are unchanged. The synthetic lossless dielectric index is explicitly specified and is not silicon."
 }
