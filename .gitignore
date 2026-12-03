@@ -145,3 +145,12 @@ test-results/
 /docs/verification/v09-taper-ports-browser-meep-cpu-initial.json
 /docs/verification/v09-taper-ports-browser-meep-cpu.json
 /docs/verification/v09-taper-ports-comparison.json
+/docs/verification/v011-ring.json
+/docs/verification/v011-grating.json
+/docs/verification/v011-ring-loaded-tidy3d-short-fine.json
+/docs/verification/v011-ring-loaded-tidy3d-fine.json
+/docs/verification/v011-ring-loaded-lumerical-fine.json
+/docs/verification/v013-power-diagnostics.json
+/docs/verification/v014-power-diagnostics.json
+/docs/verification/v013-grating-notebook-replays-tidy3d.ipynb
+/docs/verification/v013-grating-notebook-replays-lumerical.ipynb

@@ -2,6 +2,8 @@
 import hashlib
 import json
 from pathlib import Path
+
+from backend.dataset_catalog import analysis_archive, historical_report_bytes
 from tempfile import NamedTemporaryFile
 
 from backend.calibration_fields import field_plane
@@ -77,15 +79,17 @@ def spatial_index():
     }
     best_ring, best_grating = {}, {}
     ring_order = {}
-    diagnostics_file = BASE/'v014-power-diagnostics.json'
-    if not diagnostics_file.is_file():
-        diagnostics_file = BASE/'v013-power-diagnostics.json'
-    diagnostics = json.loads(diagnostics_file.read_text())['records']
+    diagnostics_data = historical_report_bytes(BASE / 'v014-power-diagnostics.json')
+    if diagnostics_data is None:
+        diagnostics_data = historical_report_bytes(BASE / 'v013-power-diagnostics.json')
+    if diagnostics_data is None:
+        raise FileNotFoundError('Both historical power diagnostics are missing.')
+    diagnostics = json.loads(diagnostics_data)['records']
     tidy_ring_readout=json.loads((BASE/'v014-tidy-ring-grid.json').read_text())['central_plot_readout']
     tidy_grating_readout=json.loads((BASE/'v012-grating-commercial-references.json').read_text())['tidy3d']['calibration']
     gates_path = BASE/'v014-accuracy-gates.json'
     gates = json.loads(gates_path.read_text()) if gates_path.is_file() else {}
-    if gates and gates['diagnosis_sha256'] != hashlib.sha256(diagnostics_file.read_bytes()).hexdigest():
+    if gates and gates['diagnosis_sha256'] != hashlib.sha256(diagnostics_data).hexdigest():
         raise ValueError('Accuracy gates belong to a different power comparison.')
     paths = {*BASE.glob('v012-*.json'), *BASE.glob('v013-ring3d-*.json'), *BASE.glob('v013-grating3d-*.json'), *BASE.glob('v014-ring3d-*.json'), *BASE.glob('v014-grating3d-*.json')}
     stability_path=BASE/'v014-ring-wall-stability.json'
@@ -103,7 +107,10 @@ def spatial_index():
             if data.get('actual_device','').split(':')[0] not in ('cuda','gpu'):
                 continue
             raw = BASE/data.get('arrays_file','')
-            if raw.parent != BASE or not raw.is_file() or not data.get('arrays_sha256'):
+            if raw.parent != BASE or not data.get('arrays_sha256'):
+                continue
+            raw = analysis_archive(raw)
+            if not raw.is_file():
                 continue
             if hashlib.sha256(raw.read_bytes()).hexdigest() != data['arrays_sha256']:
                 raise ValueError(f'Numerical archive changed for {path.name}')
@@ -210,7 +217,10 @@ def spatial_index():
             view={'label':label,'receipt':path.name,'report':panel}
             source=data.get('source_arrays',{})
             raw=BASE/source['file']
-            if raw.parent!=BASE or hashlib.sha256(raw.read_bytes()).hexdigest()!=source['sha256']:
+            if raw.parent != BASE:
+                raise ValueError('Invalid planar archive path.')
+            raw = analysis_archive(raw)
+            if hashlib.sha256(raw.read_bytes()).hexdigest()!=source['sha256']:
                 raise ValueError(f'Public planar archive changed for {path.name}')
             field=field_plane(data,raw)
             if field is not None:

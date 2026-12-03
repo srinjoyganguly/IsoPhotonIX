@@ -70,3 +70,12 @@ python scripts/check_size_budget.py --wheel dist/isophotonix-0.14.0a3-py3-none-a
 ```
 
 Each retained historic file has an independent digest. Before moving any of these out of Git, verify retrieval from a versioned source and review its licensing and reproduction path. A single gallery import does not restore every archived simulation volume.
+
+## Historical planar power and grating notebook inputs
+
+The published planar ring spectra, grating power controls, two successive full-device power analyses and two executed grating notebooks can be recovered by their catalog IDs. The existing calibration gallery includes the complete recorded phase CSVs. To regenerate its historical indices from a checkout, the index scripts read the original report, the SHA-256-verified local cache or the pinned local Git blob. They never download a missing input automatically. A shallow checkout can recover a specific input with the explicit download option. The grating notebooks retain their original cell outputs. [Verified offline restore and regeneration](../verification/archived-component-analyses.json)
+
+```bash
+isophotonix datasets restore --id docs/verification/v011-ring.json --checkout .
+isophotonix datasets restore --id docs/verification/v013-grating-notebook-replays-tidy3d.ipynb --checkout . --download
+```

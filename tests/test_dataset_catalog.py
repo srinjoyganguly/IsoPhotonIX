@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from backend.dataset_catalog import cache_path, catalog, fetch
+from backend.dataset_catalog import cache_path, catalog, fetch, historical_report_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = 'docs/verification/component-library-mobile.png'
@@ -26,6 +26,26 @@ class DatasetCatalogTests(unittest.TestCase):
         target = self.root / 'docs/datasets'
         target.mkdir(parents=True)
         (target / 'manifest.json').write_text(json.dumps(manifest))
+
+    def test_historical_report_uses_verified_cache_without_network(self):
+        name = 'docs/verification/old.json'
+        manifest = self.root / 'docs/datasets/manifest.json'
+        document = json.loads(manifest.read_text())
+        document['external_entries'][0]['path'] = name
+        manifest.write_text(json.dumps(document))
+        row = catalog(self.root)[name]
+        cache = cache_path(self.root, row)
+        cache.parent.mkdir(parents=True)
+        cache.write_bytes(self.data)
+        with patch('backend.dataset_catalog.__file__', str(self.root/'backend/dataset_catalog.py')),              patch('backend.dataset_catalog.urlopen', side_effect=AssertionError('unexpected network')):
+            self.assertEqual(historical_report_bytes(self.root/name), self.data)
+            cache.write_bytes(b'changed' + self.data[7:])
+            with self.assertRaisesRegex(ValueError, 'SHA-256'):
+                historical_report_bytes(self.root/name)
+            cache.unlink()
+            with self.assertRaisesRegex(FileNotFoundError, 'datasets restore'):
+                historical_report_bytes(self.root/name)
+            self.assertIsNone(historical_report_bytes(self.root/'docs/verification/unknown.json'))
 
     def test_installed_manifest_has_known_entry_and_unique_ids(self):
         row = catalog(ROOT)[ID]

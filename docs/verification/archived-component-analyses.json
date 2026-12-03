@@ -1,0 +1,85 @@
+{
+  "schema": "isophotonix-historical-component-recovery",
+  "schema_version": 1,
+  "baseline_revision": "8ecd616d66708f1648ddde8626545b02729bbd2e",
+  "cohort": [
+    "docs/verification/v011-grating.json",
+    "docs/verification/v011-ring-loaded-lumerical-fine.json",
+    "docs/verification/v011-ring-loaded-tidy3d-fine.json",
+    "docs/verification/v011-ring-loaded-tidy3d-short-fine.json",
+    "docs/verification/v011-ring.json",
+    "docs/verification/v013-grating-notebook-replays-lumerical.ipynb",
+    "docs/verification/v013-grating-notebook-replays-tidy3d.ipynb",
+    "docs/verification/v013-power-diagnostics.json",
+    "docs/verification/v014-power-diagnostics.json"
+  ],
+  "cohort_list_sha256": "bda7ad154f58a1d865a382bdc530c6d2a2df2516fae6af4c15a6e0f9e8ac0fcb",
+  "exact_original_bytes": 1142433,
+  "retention": "Exact bytes verified anonymously against pinned raw GitHub responses, local Git blobs and local files before relocation. A hard link in the digest-addressed cache preserved each inode before its working-tree alias was removed. No Git history was rewritten.",
+  "availability": {
+    "existing_catalog_rows": 223,
+    "external_catalog_rows_after": 232,
+    "published_raw_downloads_verified": 9,
+    "fresh_offline_cli_restores_from_pinned_history": 9,
+    "clean_index_reader_from_history_with_network_forbidden_and_no_cache_writes": 9,
+    "working_tree_docs_links_replaced": 14
+  },
+  "local_bytes": {
+    "historical_source_files_before": 1142433,
+    "historical_source_files_after": 0,
+    "archive_cache_before": {
+      "bytes": 2375680,
+      "apparent_bytes": 2152019,
+      "count": 96
+    },
+    "archive_cache_after": {
+      "bytes": 3551232,
+      "apparent_bytes": 3294452,
+      "count": 105
+    },
+    "explanation": "Archive allocation increased as files moved out of the checked source. Verified original payloads were retained locally with no second copy. Source byte accounting is separate from the Git object store."
+  },
+  "regeneration": {
+    "v011-calibrated-index.json": {
+      "sha256": "96553508d9f852615c57892fa3c4df166c57d074430f96e5c1a0f784cbe1122e",
+      "bytes": 356930
+    },
+    "v012-calibrated-index.json": {
+      "sha256": "b4be6e0bc88bf82d2b3efccc78028f237b3d80af5056c0ca8ee37314112f0289",
+      "bytes": 18336848
+    },
+    "gpu_ledger_stage_uses": 218,
+    "gpu_ledger_sources": 84
+  },
+  "installed_phase_csvs": {
+    "v014-ring-phase-baseline.json": {
+      "csv_bytes": 787651,
+      "sha256": "95f7a3260a87780839ae586bd0232e91375c2afc216c29f34c3a7da0017df989"
+    },
+    "v014-ring-phase-wall.json": {
+      "csv_bytes": 785350,
+      "sha256": "47973276b156f825228e8b44ceb4a46139b216a171b1427cd6f469dbb5df7f7e"
+    },
+    "v014-ring-phase-tidy3d.json": {
+      "csv_bytes": 379483,
+      "sha256": "694da44a0b1f0c6d59f9e3f7f384e3ba7f4c5d4d86f87f44df3ad9a704ab691d"
+    },
+    "v014-ring-phase-wall-r16-t6000.json": {
+      "csv_bytes": 395102,
+      "sha256": "606cd4c1d27c464fa1d9034839d57c9f16d56c2489584a2f22bb21163230f5a7"
+    },
+    "v014-ring-phase-reciprocal.json": {
+      "csv_bytes": 787306,
+      "sha256": "197206e92faf77cec90146e96e3832186fcff14f8c2cd9d2a22a311deaa9ed23"
+    }
+  },
+  "source_budget": {
+    "matched_base_commit": "3a5a36ae6989e6e2946ef5a3054706db55bc203f",
+    "tracked_reviewable_bytes_before": 26398451,
+    "tracked_historical_bytes": 34160902,
+    "tracked_reviewable_bytes_after_this_cohort": 25270648,
+    "difference_bytes": -1127803,
+    "source_limit_bytes": 26214400
+  },
+  "limits": "Installed Gallery checks use the five complete native phase CSV downloads. No solver run or GPU receipt changed."
+}

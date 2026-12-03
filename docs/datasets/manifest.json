@@ -696,6 +696,17 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v011-grating.json",
+      "title": "v011-grating",
+      "bytes": 94721,
+      "sha256": "424183fa054d657cf6bb1db3539c370d756f67ea5249ae9dac90d51cebd8b428",
+      "git_blob": "a3c5c2a6b02687cd4034f8bf9e83d0813fd5564a",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "pre-0.14 offline component analyses"
+    },
+    {
       "path": "docs/verification/v011-meep-multiport-sensitivities.json",
       "bytes": 35738,
       "sha256": "5dc678e6a8d2d0ad45d2d1ed2c75dfd52ae6b8340ff7c3520b09a6eaa637e6d7",
@@ -846,6 +857,17 @@
       "regression_fixture": true
     },
     {
+      "path": "docs/verification/v011-ring-loaded-lumerical-fine.json",
+      "title": "v011-ring-loaded-lumerical-fine",
+      "bytes": 98979,
+      "sha256": "2072b027d8e3aa07768cf84f78eaecfb32faec18ca2738fe337cae6b002d3f3a",
+      "git_blob": "9770aeb9d423ee35cccb1d434b33f1cbafaf9b78",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "pre-0.14 offline component analyses"
+    },
+    {
       "path": "docs/verification/v011-ring-loaded-tidy3d-fine-arrays.npz",
       "bytes": 301976,
       "sha256": "a3e4bb2412a5b69cc23e2abe4f1603a67708bf070240491593176ec664480ff2",
@@ -854,12 +876,45 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v011-ring-loaded-tidy3d-fine.json",
+      "title": "v011-ring-loaded-tidy3d-fine",
+      "bytes": 99948,
+      "sha256": "f2a89bc03cf354b85de9bf00cfcfb54c4de7deb5a3613ebce8f7b7facdccb69c",
+      "git_blob": "fc32067d32c596f28196db52538ff56ba67a3135",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "pre-0.14 offline component analyses"
+    },
+    {
       "path": "docs/verification/v011-ring-loaded-tidy3d-short-fine-arrays.npz",
       "bytes": 248726,
       "sha256": "fc3cb352dda47d911b2f48ad3382ea10b29d3263b2e63c83ab2ed719e301bb99",
       "git_blob": "9bf6fe1cc569fa6a07f590e605f74ef0d99b3564",
       "role": "Historical numerical arrays",
       "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-ring-loaded-tidy3d-short-fine.json",
+      "title": "v011-ring-loaded-tidy3d-short-fine",
+      "bytes": 100632,
+      "sha256": "e8b16021ad3652e371e430ca210a6675cd3ac7344ac5f5bb6b6bd1a7f018f35c",
+      "git_blob": "1085add0e182e7e524aacd559de3bc1b9736dac5",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "pre-0.14 offline component analyses"
+    },
+    {
+      "path": "docs/verification/v011-ring.json",
+      "title": "v011-ring",
+      "bytes": 322003,
+      "sha256": "5dbe00fd31164b53032224f1a714918d7ca5fc787659dd4d4c041f625aa82c4c",
+      "git_blob": "b006fe772dfff7fd5a32f4f78178c3c72d94105d",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "pre-0.14 offline component analyses"
     },
     {
       "path": "docs/verification/v011-spectrum-inspector.png",
@@ -1156,6 +1211,28 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v013-grating-notebook-replays-lumerical.ipynb",
+      "title": "v013-grating-notebook-replays-lumerical",
+      "bytes": 50821,
+      "sha256": "7a0ab9d72277796359ed0bf1bd0244858b33a070d69c16f77c7ba8c5f9bb90fc",
+      "git_blob": "e99657f2f21f7cd61d55fb16e23e7cb0178ddfe6",
+      "role": "archived executed notebook",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "pre-0.14 offline component analyses"
+    },
+    {
+      "path": "docs/verification/v013-grating-notebook-replays-tidy3d.ipynb",
+      "title": "v013-grating-notebook-replays-tidy3d",
+      "bytes": 64177,
+      "sha256": "106e70a543a9a1c8b929efb88be76e2e83c9bb9de52dae811a103a6fc2ee6733",
+      "git_blob": "2cdc58b49969f3af8fc441b34d7a40e2b171e91c",
+      "role": "archived executed notebook",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "pre-0.14 offline component analyses"
+    },
+    {
       "path": "docs/verification/v013-grating-notebook-replays.json",
       "bytes": 13008,
       "sha256": "85eec4ef80bb85e892df3faa3f08b3fb6d964c86d39c095ab1724278d033c5ad",
@@ -1267,6 +1344,17 @@
       ],
       "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-power-diagnostics.json",
+      "title": "v013-power-diagnostics",
+      "bytes": 141527,
+      "sha256": "6f8e6174581589b37226a1ceec2928c6fe6d8ec3b53831a8a21eb1bbd17efb4b",
+      "git_blob": "f441956454432f314d394b089daadbdae0d66612",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "pre-0.14 offline component analyses"
     },
     {
       "path": "docs/verification/v013-receipt-audit.json",
@@ -1575,6 +1663,17 @@
       "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
       "retrieval_checked": "2026-12-03",
       "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-power-diagnostics.json",
+      "title": "v014-power-diagnostics",
+      "bytes": 169625,
+      "sha256": "7c468dea3f0eecf3346dab5b0e1a83e325df266cd4043fe281b355ebc507e00c",
+      "git_blob": "335d405fec11a282c1951c4f1d2157c09cfa1497",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "pre-0.14 offline component analyses"
     },
     {
       "path": "docs/verification/v014-receipt-audit.json",

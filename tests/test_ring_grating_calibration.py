@@ -10,6 +10,8 @@ from unittest.mock import patch
 
 import numpy as np
 
+from backend.dataset_catalog import historical_report_bytes
+
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -148,7 +150,7 @@ class ResonatorAndGrating(unittest.TestCase):
             with np.load(archive,allow_pickle=False) as raw:
                 power=abs(raw[prefix+'_device_modes'][:,1])**2/-raw[prefix+'_reference'][0]
                 np.testing.assert_allclose(power,report['result']['beam_to_guide'])
-        report=json.loads((folder/'v011-ring-loaded-lumerical-fine.json').read_text())
+        report=json.loads(historical_report_bytes(folder / 'v011-ring-loaded-lumerical-fine.json'))
         series=report['series']['lumerical']
         prefix=series['cases']['fine']['array_prefix']
         archive=self.archived(folder/report['arrays_file'])
@@ -163,7 +165,7 @@ class ResonatorAndGrating(unittest.TestCase):
 
     def test_canonical_meep_reports_retain_weak_bins_and_actual_fluxes(self):
         folder=ROOT/'docs/verification'
-        grating=json.loads((folder/'v011-grating.json').read_text())
+        grating=json.loads(historical_report_bytes(folder / 'v011-grating.json'))
         raw=self.archived(folder/grating['arrays_file'])
         self.assertEqual(hashlib.sha256(raw.read_bytes()).hexdigest(),grating['arrays_sha256'])
         with np.load(raw,allow_pickle=False) as arrays:
@@ -176,7 +178,7 @@ class ResonatorAndGrating(unittest.TestCase):
                     self.assertEqual(sum(row['valid_beam_bins']),19)
                 if vendor=='lumerical':
                     self.assertLess(sum(controls['fine']['valid_energy_bins']),len(controls['fine']['wavelength_um']))
-        ring=json.loads((folder/'v011-ring.json').read_text())
+        ring=json.loads(historical_report_bytes(folder / 'v011-ring.json'))
         self.assertTrue(ring['passed'])
         for row in ring['series'].values():
             self.assertEqual(sum(row['valid_bins']),561)

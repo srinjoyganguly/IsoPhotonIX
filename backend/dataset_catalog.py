@@ -1,6 +1,7 @@
 """Retrieve one immutable, digest-verified reference file on explicit request."""
 from contextlib import contextmanager
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -184,3 +185,26 @@ def calibration_inventory(root,state=None):
     return [{'id':row['path'],'bytes':row['bytes'],'sha256':row['sha256'],'revision':row['revision'],
              'url':row['url'],'checkout_file_present':(Path(root)/row['path']).is_file(),
              'cache_file_present':any(cache_path(base,row).is_file() and not cache_path(base,row).is_symlink() for base in (root,state or root))} for row in calibration_rows(root)]
+
+
+def historical_report_bytes(path):
+    """Read a published analysis input from checkout, verified cache, or local history.
+
+    Missing uncatalogued reports remain optional for legacy index builders. An archived
+    report cannot silently disappear from a regenerated index. This never uses network.
+    """
+    path = Path(path).absolute()
+    root = Path(__file__).resolve().parents[1]
+    if path.parent != root / 'docs/verification':
+        return path.read_bytes() if path.is_file() else None
+    row = catalog(root).get(path.relative_to(root).as_posix())
+    if row is None:
+        return path.read_bytes() if path.is_file() else None
+    cached = cache_path(root, row)
+    local = path if os.path.lexists(path) else cached if os.path.lexists(cached) else None
+    if local is None and not (root / '.git').exists():
+        raise FileNotFoundError('Archived reference ' + row['path'] + ' is needed to regenerate this index. Restore it with isophotonix datasets restore --id ' + row['path'] + ' --checkout . --download or import its verified copy.')
+    with _source(row, local, None if local else root) as stream:
+        data = BytesIO()
+        _verify(stream, row, data)
+        return data.getvalue()

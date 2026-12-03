@@ -2,12 +2,14 @@
 import json
 from pathlib import Path
 
+from backend.dataset_catalog import historical_report_bytes
+
 BASE=Path(__file__).resolve().parents[1]/'docs/verification'
 
 
 def read(name):
-    path=BASE/name
-    return json.loads(path.read_text()) if path.is_file() else None
+    data = historical_report_bytes(BASE / name)
+    return json.loads(data) if data is not None else None
 
 
 def matrix_view(report):
