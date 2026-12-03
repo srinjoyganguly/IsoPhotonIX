@@ -61,7 +61,12 @@ docs/UNIAXIAL_MATERIALS.md
 docs/benchmarks.json
 docs/datasets/README.md
 docs/verification/archived-component-analyses.json
+docs/verification/component-recipe-native.json
+docs/verification/component-recipe-replays.json
+docs/verification/component-recipe-studio.json
+docs/verification/diffraction-basis-cpu-replays.json
 docs/verification/diffraction-basis-gpu-replays.json
+docs/verification/diffraction-basis-studio.json
 docs/verification/fdfd-evanescent-figure.json
 docs/verification/fdfd-evanescent-meep-boundary-protocol.json
 docs/verification/fdfd-periodic-cli.json
@@ -83,11 +88,14 @@ docs/verification/measured-fit-data-replays.json
 docs/verification/measured-material-film-replays.json
 docs/verification/measured-material-refined-film.json
 docs/verification/measured-material-studio.json
+docs/verification/periodic-independent-audit.json
 docs/verification/periodic-pair-protocol.json
 docs/verification/periodic-pair-studio.json
 docs/verification/periodic-pair.json
 docs/verification/project-modal-studio.png
 docs/verification/project-queue.json
+docs/verification/project-sweep-gap-replays.json
+docs/verification/project-sweep-grating-replays.json
 docs/verification/resonance-inspector-native.json
 docs/verification/resonance-inspector-protocol.json
 docs/verification/resonance-inspector-replays.json
@@ -134,6 +142,8 @@ docs/verification/v08-managed-install.json
 docs/verification/v08-wheel-browser.json
 docs/verification/v08-wheel-install.json
 docs/verification/v09-wheel-install.json
+examples/material-fit/silicon-disjoint-control.json
+examples/parametric-gap.isophotonix.json
 frontend/evidence/propagation-comparison.png
 frontend/evidence/studio-design.png
 frontend/field-palette.test.mjs

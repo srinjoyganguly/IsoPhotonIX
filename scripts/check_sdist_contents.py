@@ -15,7 +15,7 @@ except ModuleNotFoundError:  # direct invocation inside an extracted source arch
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY_GUIDES = ('README.md','SECURITY.md','CONTRIBUTING.md','CHANGELOG.md','CODE_OF_CONDUCT.md',
-                'docs/ARCHITECTURE.md','docs/PACKAGING.md','docs/PROJECT_FILE.md','docs/SPECTRAL_RESONANCES.md',
+                'docs/ARCHITECTURE.md','docs/PACKAGING.md','docs/PROJECT_FILE.md','docs/PROJECT_SWEEPS.md','docs/SPECTRAL_RESONANCES.md',
                 'docs/SOURCE_DISTRIBUTION.md','docs/MEASURED_MATERIALS.md','docs/STRIP_VECTOR_MODES.md',
                 'docs/COMPONENT_REFERENCE_CHECKS.md','docs/FDTDX_DISPERSIVE_LAYOUT.md',
                 'docs/PERIODIC_FDFD_VALIDATION.md','docs/datasets/README.md')
@@ -52,6 +52,13 @@ def expected_paths(root):
                 checkout_links.add(rel)
             else:
                 paths.add(rel)
+    material_protocol='docs/verification/material-fit-refinement-protocol.json'
+    paths.add(material_protocol)
+    tables=json.loads(_regular(root,material_protocol).read_bytes())['datasets']['observational']
+    for table in tables:
+        if not isinstance(table,str) or not re.fullmatch(r'examples/material-fit/[A-Za-z0-9_-]+[.]json',table):
+            raise ValueError('Unexpected source path in the registered material fitting tables.')
+        paths.add(table)
     workflow=_regular(root,'.github/workflows/checkpoint.yml').read_text()
     ci_files=sorted(set(re.findall(r'scripts/[A-Za-z0-9_./-]+[.](?:py|cjs)',workflow)))
     if not ci_files:

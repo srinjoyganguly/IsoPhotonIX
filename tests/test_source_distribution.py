@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.check_benchmark_manifest import include_sdist_evidence
-from scripts.check_sdist_contents import audit_tree
+from scripts.check_sdist_contents import audit_tree, expected_paths
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -30,6 +30,14 @@ class DistributionGovernance(unittest.TestCase):
         self.assertGreater(result['protocol_digests_verified'],0)
         self.assertIn('scripts/check_installed_studio.cjs',result['ci_programs'])
         self.assertEqual(result['checkout_only_targets'],['DEVELOPMENT_STATUS.md'])
+
+    def test_registered_material_tables_and_documented_gap_are_required(self):
+        required,_,_=expected_paths(ROOT)
+        protocol=ROOT/'docs/verification/material-fit-refinement-protocol.json'
+        tables=json.loads(protocol.read_bytes())['datasets']['observational']
+        self.assertIn('examples/material-fit/silicon-disjoint-control.json',tables)
+        self.assertTrue(set(tables) <= required)
+        self.assertIn('examples/parametric-gap.isophotonix.json',required)
 
     def test_only_registered_files_and_exact_protocol_identities_are_included(self):
         with TemporaryDirectory() as temp:
