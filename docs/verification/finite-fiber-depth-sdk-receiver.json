@@ -1,0 +1,112 @@
+{
+  "procedure": [
+    "scripts/compare_grating_tidy_receiver.py",
+    "scripts/compare_grating_gaussian_beam.py"
+  ],
+  "receiver": {
+    "sdk_version": "2.11.2",
+    "source": "https://www.flexcompute.com/tidy3d/examples/notebooks/GratingCoupler/",
+    "wavelength_um": [
+      1.5,
+      1.525,
+      1.55,
+      1.575,
+      1.6
+    ],
+    "scope": "Client-side CPU ModeSolver on the reconstructed published monitor aperture and automatic grid, with local subpixel extension disabled. This is an independent decomposition of actual FDTDX E/H fields, distinct from the remote published 3D solve.",
+    "examples": [
+      {
+        "mesh": 12,
+        "domain": "mirror-y",
+        "arrays_sha256": "9189bf3b910c174ad5ff9797968476ebced88b3fe87653434d376e37c3f8224d",
+        "native_neff": [
+          2.519932746887207,
+          2.4975225925445557,
+          2.47493314743042,
+          2.452169895172119,
+          2.4292385578155518
+        ],
+        "sdk_neff": [
+          2.6211010593607718,
+          2.5972471848116654,
+          2.5731506899516337,
+          2.548816153697069,
+          2.5242487371976416
+        ],
+        "native_power": [
+          0.027259057817422088,
+          0.14902576224724265,
+          0.3437208332961413,
+          0.3515169290415131,
+          0.19050222744436962
+        ],
+        "reprojected_power": [
+          0.02740759561339195,
+          0.1487608628093199,
+          0.3423911376906098,
+          0.3501416155971384,
+          0.18971363198256264
+        ],
+        "ey_shape_overlap": [
+          0.9855258113883318,
+          0.985494151112035,
+          0.9854541681101135,
+          0.9854063455222957,
+          0.9853512503929998
+        ],
+        "reprojection_minus_native_pp": [
+          0.01485377959698636,
+          -0.026489943792273873,
+          -0.1329695605531478,
+          -0.13753134443746928,
+          -0.07885954618069846
+        ]
+      }
+    ]
+  },
+  "incident_beam": {
+    "sdk_version": "2.11.2",
+    "scope": "Finite-aperture squared normalized vector overlaps with the SDK analytic Gaussian on the actual recorded air plane. Independent global amplitude and phase cancel. This isolates incident profile shape. The full-device measurements supply the coupled power.",
+    "definition": "abs(sum(conj(analytic)*measured))\u00b2/(sum(abs(analytic)\u00b2)*sum(abs(measured)\u00b2)), separately for E and H.",
+    "source": "https://docs.flexcompute.com/projects/tidy3d/en/v2.12.0/api/analytic_beams.html",
+    "examples": [
+      {
+        "mesh": 12,
+        "domain": "mirror-y",
+        "arrays_sha256": "9189bf3b910c174ad5ff9797968476ebced88b3fe87653434d376e37c3f8224d",
+        "wavelength_um": [
+          1.5,
+          1.525,
+          1.55,
+          1.575,
+          1.6
+        ],
+        "sample_z_um": 0.9283333333333341,
+        "vector_shape_overlap": {
+          "E": [
+            0.9953120195806411,
+            0.9951494879814387,
+            0.9950029743939379,
+            0.9948981829729864,
+            0.994834757171268
+          ],
+          "H": [
+            0.9961679583944302,
+            0.9960976722257183,
+            0.9960475813091073,
+            0.995994657312037,
+            0.9959192605513553
+          ]
+        },
+        "analytic_native_aperture_to_nominal_square_power": [
+          0.9809273906732311,
+          0.9809270747870303,
+          0.9809267536656788,
+          0.9809264273085573,
+          0.9809260957149285
+        ],
+        "nominal_square_width_um": 21.6
+      }
+    ]
+  }
+}
