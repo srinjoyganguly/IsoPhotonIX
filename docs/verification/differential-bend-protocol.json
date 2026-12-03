@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "purpose": "Remove common straight-to-curved transitions from the extra half-circle phase and guided power at the previously studied ring geometries. This is an open-bend, finite-volume, single-mode differential experiment.",
+  "geometry": {
+    "ansys": {
+      "R_um": 3.1,
+      "width_um": 0.4,
+      "height_um": 0.18,
+      "Si_n": 3.48,
+      "sub_n": 1.44,
+      "top_n": 1.0
+    },
+    "tidy3d": {
+      "R_um": 5,
+      "width_um": 0.43,
+      "height_um": 0.22,
+      "Si_n": 3.48,
+      "sub_n": 1.44,
+      "top_n": 1.44
+    },
+    "meshes_cells_per_um": [
+      20,
+      24
+    ],
+    "model": "Frozen, nondispersive materials, same reciprocal bounded staggered xy-wall operator as prior ring work, exact annulus/cell and straight intersections, core centered at z=0. This Tidy control approximates its wavelength-dependent material library; it is not a dispersive replication.",
+    "endpoints": "Both arcs join (0,-R) to (+R,0) in the same global lattice. The 90-degree launch travels +x then +y; the complementary 270-degree launch travels -x then -y. Aperture 2 um square. Input/output 0.75 um outside each tangency, source 0.50 um upstream of first plane. Both endpoints have the same *laboratory* positive modal electric gauge at a given plane. Parallel transport maps +Ey to -Ex in BOTH cases (rotation +90 or -270 degrees). The ratio therefore needs zero extra sign. Check native port material digests in signed references; no fitted sign."
+  },
+  "termination": {
+    "reason": "Semi-infinite tangent extensions on a 270-degree arc would form a parasitic waveguide crossing. Both finite tangent leads terminate in native FDTDX graded axis-local CPML before the intersection. External PML 0.75 um in all directions. No crossing material exists. The CPML boxes use a transverse 2.5 um window and full z. Ordinary straight controls have the identical registered source and two identical terminal loads. Measure their returned wave, propagation and transported power in both signed directions at both axes.",
+    "placement": "Nominal CPML ramp 1.50 to 2.50 um outward from each tangent. Independent moved pair 1.75 to 2.75 um with otherwise unchanged core and monitors. Extend silicon to CPML outer face, terminate there. Preserve results on load or field-return failure.",
+    "reference": "Four compact straight fixtures per vendor/mesh/placement. For each angle and signed axis, measure all modes at -0.75, +0.25, +1.25 um along propagation measured from tangent; calculate beta from both adjacent baselines and independently verify total 2 um. Match source/plane material and source profile hashes between the horizontal reference and its device, plus output material hashes against signed vertical reference.",
+    "joint-load_control": "At EVERY mesh, angle and placement, also simulate the full-size two-load geometry with the identical two CPML objects (including any x/y coefficient overlap), continuous input straight toward the distant outer PML, and physically identical isolated output stub. Require |direct no-curve transmission| <0.01, incident and backward residual relative to signed straight fixture <0.02. No correction/subtraction of leakage from bend transmission. Check each CPML mask against the other silicon core, arc, output/native source/monitors; report cladding overlap cell count and minimum separation. Native profiles independently set different tensor components on overlapping cladding sites. Moved-load sensitivity bounds uncertainty only for the tested shifts."
+  },
+  "signals": {
+    "source": "Gaussian quasi-TE pulse 1.55 um, recorded pointwise native in/out mode overlaps. Positive exponent Fourier transform; group delay positive. Six exact modal basis wavelengths [1.50,1.525,1.5483870967741937,1.55,1.575,1.60] um; interpolate complex modal bases at remaining bin coordinates of 1.50\u20131.60 in 0.5 nm increments, plus exact Ansys point.",
+    "duration": "Same device and reference pulse; device nominal 220 um/c Ansys, 280 um/c Tidy, compact straight 125 um/c. Analyze 80%, 90%, 100% windows. If center temporal gate fails in a branch, run both degrees for that vendor/mesh/placement to double duration at most once, retaining originals and failures.",
+    "deembedding": "At each angle S21 = outgoing device modal wave / separately measured incident reference. S11 uses coherent straight launch residual subtraction. Remove 0.75*(signed-direction measured positive beta_x + beta_y) from S21 phase. Ratio Q=t270/t90 yields extra pi*R arc (both straight transitions and orientation transport match by construction). Measure direct signed phase via complex product and independent unwrapped phasor ratio. Report |Q|^2 and wrapped angle(Q). A loaded-ring resonance or radiation loss is a different observable.",
+    "branch": "Only a conditional n_eff from nearest straight-beta winding. Require conditional residual <=pi/2, adjacent-wave phase steps <pi/2, positive group delay, and consistent integer winding across both meshes. Report alternate roots spaced lambda/(pi*R), loop phase modulo 2pi and ratio even if absolute branch remains ambiguous. Independently compare the differential group delay from dphi/dk and difference of temporal transmitted-pulse centroids at central modal frequency; tolerance 15% relative. No shift/fitted commercial resonance.",
+    "uncertainty": "A ring-only equivalent full-loop residual is twice the measured extra-half-circle unwrapped mesh phase delta. Equivalent wavelength shift diagnostic only if positive measured group delay and well-conditioned branch; the 1 nm ring budget is separate from a commercially measured resonance. No vendor publishes an isolated matched 90/270 transfer in these example projects."
+  },
+  "gates": {
+    "min_incident_fraction_of_peak": 0.03,
+    "max_modal_basis_edge_energy_fraction": 0.05,
+    "reference_power_error_from_one": 0.02,
+    "max_straight_reference_backward_amplitude": 0.03,
+    "max_straight_adjacent_and_full_phase_residual_rad": 0.04,
+    "device_incident_magnitude_error": 0.05,
+    "device_incident_phase_rad": 0.06,
+    "max_collected_guided_power": 1.05,
+    "min_device_transmission_amplitude": 0.1,
+    "max_window_complex_change": 0.02,
+    "max_window_ratio_phase_rad": 0.05,
+    "termination_shift_ratio_power_absolute": 0.02,
+    "termination_shift_ratio_phase_rad": 0.05,
+    "mesh_ratio_power_absolute": 0.02,
+    "mesh_ratio_phase_rad": 0.1,
+    "max_group_delay_relative_disagreement": 0.15,
+    "ring_equivalent_wavelength_mesh_nm": 1.0,
+    "weak_return_floor": "max(0.01,3*unsubtracted straight backward amplitude,3*early-to-full return change). Retain all values, with masks and failing bins."
+  },
+  "resources": "Serial use of verified NVIDIA worker, 16 GiB device; no CPU fallback. Record native grid, simulated steps/duration, true CUDA events and synchronized/compile/worker wall seconds per independent acquisition. Compact straight domains and crop full-ring xy box to R+>=1.75 um beyond center; z extent 3.5 um. Retain hashed modal time-series and receipts; do not store large 4D fields. Checkpoint by stage and preserve unqualified or failed stages. No full-ring rerun conditional on this experiment."
+}
