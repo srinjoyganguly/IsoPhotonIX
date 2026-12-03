@@ -1,0 +1,109 @@
+{
+  "actual_native_certificate_sha256": "80ceb3edc8c31e907b7efbd55dffe755f9027221a5950db2dc0638ced78ad904",
+  "certificate": {
+    "mesh": 28,
+    "protocol_sha256": "66316907f245c29dc4d94116cc553a32522b6349f549f1f94c3a7ffe6c0e5b87",
+    "frozen_sources_sha256": "36005031a910220aefaa53274e7f8248537f0f6b64c84f12e5f6b32c216969d4",
+    "static_qualification_sha256": "1934fc4ea978b45e98de1d22433bc2787230e237096e80b8b60b3299354b6e1f",
+    "admission_device_operator_sha256": "385e92b0a138f30100ffd6d3e08341e24ab0c14623451aed236ec9805ea3d31f",
+    "cases": {
+      "bottom-reference": {
+        "0.5": {
+          "material_sha256": "74a40cf8a09359369bfa31beaba0af911f71bff9b15b73c4232a017c6fbe8a2a",
+          "port_eps_sha256": "b0c26491904d63f0c81267adf295b8fe8748a807c629bede1ad88ab736741ba3",
+          "plane_x_um": [
+            -3.8571428571428568,
+            3.8571428571428568,
+            -3.8571428571428568,
+            3.8571428571428568
+          ],
+          "time_steps": 7344,
+          "native_dt_um_over_c": 0.020413455946347484
+        }
+      },
+      "top-reference": {
+        "0.5": {
+          "material_sha256": "74a40cf8a09359369bfa31beaba0af911f71bff9b15b73c4232a017c6fbe8a2a",
+          "port_eps_sha256": "b0c26491904d63f0c81267adf295b8fe8748a807c629bede1ad88ab736741ba3",
+          "plane_x_um": [
+            -3.8571428571428568,
+            3.8571428571428568,
+            -3.8571428571428568,
+            3.8571428571428568
+          ],
+          "time_steps": 7344,
+          "native_dt_um_over_c": 0.020413455946347484
+        }
+      },
+      "plus-half": {
+        "0.5": {
+          "material_sha256": "085b216bce890c848c56a843ee5ab1697a899ef80c6ac5183f999058de10562c",
+          "port_eps_sha256": "b0c26491904d63f0c81267adf295b8fe8748a807c629bede1ad88ab736741ba3",
+          "plane_x_um": [
+            -3.8571428571428568,
+            3.8571428571428568,
+            -3.8571428571428568,
+            3.8571428571428568
+          ],
+          "time_steps": 156753,
+          "native_dt_um_over_c": 0.020413455946347484,
+          "area_um2": 7.79114978090043,
+          "analytic_area_um2": 7.791149780902687,
+          "new_links_sha256": "9247a26c3b4c2470a672e4d85a4e204213439dfde8d5759c2fc2917eb5db3e5c",
+          "operator": {
+            "inverse_lower": 0.08257365570088519,
+            "inverse_upper": 1.0,
+            "active_candidate_links": 44976,
+            "links_limited": 20696,
+            "legacy_max_transpose_discrepancy": 0.06347917020320892,
+            "construction": "Each stored xy edge pair is shared by the forward and transpose actions.",
+            "method": "local Maxwell tangential-E and normal-D constrained reciprocal links",
+            "original_links_sha256": "01ed7f717c44df13aa16dd6d4b49025196712eabcd9f4e2b5c2a5529ccc30e5e",
+            "new_links_sha256": "9247a26c3b4c2470a672e4d85a4e204213439dfde8d5759c2fc2917eb5db3e5c",
+            "original_midplane_links_sha256": "c00f2afe456364495e051e17bd4bb1775ad862cfaa6b5de9fe0d11e70cd37662",
+            "new_midplane_links_sha256": "82c89fef6052f67a74b1940768599f38b947c860c4c7582c08ae880908f83d0c",
+            "changed_links": 27120,
+            "max_changed_inverse_epsilon": 0.11004149913787842,
+            "source_and_port_max_change": 0.0,
+            "worst_rounded_pair_determinant_margin": -1.3293782075152194e-08,
+            "unique_slice_fits": [
+              {
+                "unknowns": 7512,
+                "success": true,
+                "iterations": 12314,
+                "fixed_objective_RMS": 0.027523986533961747,
+                "final_objective_RMS": 0.0015286498438456632,
+                "largest_bounds_excess": 0.0,
+                "scaled_projected_gradient": 3.342881414736265e-08,
+                "projected_iterations": 0,
+                "minimizer": "column-scaled bounded quadratic"
+              },
+              {
+                "unknowns": 3592,
+                "success": true,
+                "iterations": 445,
+                "fixed_objective_RMS": 0.09928458447481836,
+                "final_objective_RMS": 0.06077033611965022,
+                "largest_bounds_excess": 0.0,
+                "scaled_projected_gradient": 1.8587636069211655e-08,
+                "projected_iterations": 0,
+                "minimizer": "column-scaled bounded quadratic"
+              },
+              {
+                "unknowns": 5552,
+                "success": true,
+                "iterations": 3002,
+                "fixed_objective_RMS": 0.04175092509296345,
+                "final_objective_RMS": 0.006840082040884915,
+                "largest_bounds_excess": 0.0,
+                "scaled_projected_gradient": 1.6159589119602025e-06,
+                "projected_iterations": 0,
+                "minimizer": "column-scaled bounded quadratic"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -134,7 +134,7 @@ def case(data,outdir,mesh,pos,scale):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     for arg in ('data','public','outdir','output'):ap.add_argument('--'+arg,type=Path,required=True)
-    ap.add_argument('--mesh',type=int,choices=(20,24))
+    ap.add_argument('--mesh',type=int,choices=(20,24,28))
     ap.add_argument('--position',choices=('zero','plus-half','minus-half'))
     ap.add_argument('--scale',type=int,choices=(1,2),default=1)
     a=ap.parse_args();a.outdir.mkdir(parents=True,exist_ok=True)

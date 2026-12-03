@@ -40,16 +40,16 @@ def put(path,payload):
 
 def certificate(mesh,wall):
     if wall=="matched":
-        if mesh==24:
-            path=EVIDENCE/"ring-matched-wall-r24-material.json"
+        if mesh in (24,28):
+            path=EVIDENCE/("ring-matched-wall-r24-material.json" if mesh==24 else "ring-r28-material.json")
             record=json.loads(path.read_bytes())
             obj=record["certificate"]
             if hashlib.sha256((json.dumps(obj,indent=2)+"\n").encode()).hexdigest()!=record["actual_native_certificate_sha256"]:
-                raise ValueError("Registered r24 revised wall certificate differs from the measured worker.")
+                raise ValueError("Registered revised wall certificate differs from the measured worker.")
             return obj
-        if mesh!=20:raise ValueError("The revised wall covers 20 and 24 cells per micrometre.")
+        if mesh!=20:raise ValueError("The revised wall covers 20, 24 and 28 cells per micrometre.")
         return json.loads((EVIDENCE/"ring-matched-wall-numerical-attempts.json").read_bytes())["r20_cpu_geometry_certificate"]
-    if wall!="registered":raise ValueError("Unknown material registration.")
+    if wall!="registered" or mesh not in (20,24):raise ValueError("The original material covers 20 and 24 cells per micrometre.")
     record=json.loads((EVIDENCE/"ring-registered-material-certificates.json").read_bytes())[str(mesh)]
     obj=record["certificate"]
     raw=(json.dumps(obj,indent=2)+"\n").encode()
@@ -125,7 +125,20 @@ def prepare(data,mesh=20,wall="registered"):
     from scripts.recover_ring_baseline import recover
     data=Path(data).resolve();data.mkdir(parents=True,exist_ok=True)
     selected=certificate(mesh,wall)
-    if mesh not in (20,24):raise ValueError("The recorded models cover 20 and 24 cells per micrometre.")
+    if mesh==28:
+        from scripts.prepare_finer_ring_r28 import prepare as finer
+        with TemporaryDirectory(prefix="physical-parent-",dir=data) as tmp:
+            parent=Path(tmp)/"r24"
+            prepare(parent,24,"matched")
+            rebuilt=finer(parent,data)
+        if rebuilt!=selected:
+            raise ValueError("Rebuilt r28 field tensors / physical clocks differ from the public registration.")
+        bind_tree(data,selected)
+        report=dict(mesh=mesh,wall=wall,material_certified=True,source_tree_sha256=selected["frozen_sources_sha256"],
+                    certificate_sha256=sha(data/"certificate.json"),port_and_material=selected["cases"])
+        put(data/"verified-material.json",(json.dumps(report,indent=2)+"\n").encode())
+        return report
+    if mesh not in (20,24):raise ValueError("The recorded meshes are 20, 24 and 28 cells per micrometre.")
     with TemporaryDirectory(prefix="source-",dir=data) as tmp:
         stage=Path(tmp);archive=stage/"baseline.zip";archive.write_bytes(recover())
         at24=data if mesh==24 and wall=="registered" else stage/"r24"
@@ -226,7 +239,7 @@ def export(data,mesh,wall):
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest="action",required=True)
     for name in ("prepare","export","_verify"):
-        c=sub.add_parser(name);c.add_argument("data",type=Path);c.add_argument("--mesh",choices=(20,24),type=int,default=20)
+        c=sub.add_parser(name);c.add_argument("data",type=Path);c.add_argument("--mesh",choices=(20,24,28),type=int,default=20)
         c.add_argument("--wall",choices=("registered","matched"),default="registered")
     c=sub.add_parser("run");c.add_argument("data",type=Path);c.add_argument("--target",choices=("nvidia",),required=True)
     c=sub.add_parser("read");c.add_argument("data",type=Path)

@@ -22,7 +22,9 @@ def digest(path):
 
 
 def key(mesh,role,scale=1):
-    if mesh not in (20,24) or role not in ROLES or scale not in (1,2):
+    if mesh==28 and (role not in ('bottom-reference','top-reference','plus-half') or scale!=1):
+        raise ValueError('The finer independent ring has one registered duration and geometry.')
+    if mesh not in (20,24,28) or role not in ROLES or scale not in (1,2):
         raise ValueError('Outside registered loaded-ring controls.')
     if 'reference' in role and scale!=1:raise ValueError('Reference interval is fixed.')
     return f'r{mesh}-{role}-t{scale}'
@@ -34,7 +36,13 @@ def archive(mesh):
 
 
 def configuration(mesh,role,scale=1):
-    name=key(mesh,role,scale);original,path=archive(mesh)
+    name=key(mesh,role,scale)
+    if mesh==28:
+        from scripts.ring_r28_geometry import configuration as finer_ring
+        finer=finer_ring(role)
+        finer["geometry"]["vertical_center_shift_cells"]=.5
+        return finer
+    original,path=archive(mesh)
     g=dict(original['physical_model'],ring_x_shift_cells=SHIFTS[role],pulse_end_um_c=12/.14)
     if role=='top-reference':
         # Move the incident and right sampling planes together onto the upper bus.

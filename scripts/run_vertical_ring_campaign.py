@@ -20,8 +20,8 @@ def run(data):
         raise ValueError("The geometry and frozen numerical program have not been certified.")
     certificate=json.loads(cert.read_bytes())
     mesh=certificate.get("mesh",24)
-    if mesh not in (20,24):raise ValueError("Only registered r20 and r24 devices are supported.")
-    base_mesh=16 if mesh==20 else 20
+    if mesh not in (20,24,28):raise ValueError("Only the registered 20, 24 and 28 cell meshes are supported.")
+    base_mesh={20:16,24:20,28:24}[mesh]
     env=dict(os.environ,PYTHONPATH=str(frozen),XLA_PYTHON_CLIENT_PREALLOCATE="false",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
     if "static_qualification_sha256" in certificate:
         static=ROOT/"docs/verification/ring-matched-wall.json"
@@ -31,6 +31,16 @@ def run(data):
             prior=ROOT/"docs/verification/ring-matched-wall-device.json"
             if not prior.is_file() or not json.loads(prior.read_bytes())["matched_wall_comparison"]["r20_registered_structural_remedy_pass"]:
                 raise ValueError("The 20-cell dynamical wall result did not admit a finer GPU confirmation.")
+        if mesh==28:
+            validation=ROOT/"docs/verification/ring-matched-wall-r24-device.json"
+            if not validation.is_file():
+                raise ValueError("Independent r28 capacity measurement requires the inspected r24 result.")
+            report=json.loads(validation.read_bytes())
+            certified=report["matched_wall_comparison"]["source_and_basis_verification"]
+            clean=all(x["identical_source"] and x["identical_basis"] for x in certified.values())
+            if not (clean and report["native_stability"]["usable_spectrum"] and not report["temporal_extension_trigger"] and
+                    all(p["qualified"] for p in report["all_three_peaks"])):
+                raise ValueError("The registered r24 fields did not meet the physical/time-domain prerequisites.")
         env["ISOPHOTONIX_RING_LINK_DIRECTORY"]=str(data/"wall")
     # The FDTDX CUDA import is responsible for the actual backend and verifies device.platform.
     # Match the archived profile's automatic backend selection, then explicitly select/verify GPU.

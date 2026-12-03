@@ -91,15 +91,17 @@ def performance(data):
     fields=("acquisition_id","device_kind","grid_shape","cells","steps","dt_seconds","spacing_um","simulated_time_fs",
             "cuda_event_elapsed_seconds","synchronized_step_seconds","compile_seconds","kernel_active_seconds","stage_through_steps_seconds","setup_seconds")
     memory=json.loads((data/"fresh-memory.json").read_bytes())
+    mesh=memory["candidate_mesh"]
+    baseline=memory["baseline_mesh"]
     timings={}
     for k,d in memory["roles"].items():
         pf=d["performance"]
-        timings["r16-memory-"+k]={i:pf[i] for i in fields}
-        timings["r16-memory-"+k].update(wall_s=pf["stage_through_steps_seconds"],wall_scope="native setup through final step")
+        timings[f"r{baseline}-memory-"+k]={i:pf[i] for i in fields}
+        timings[f"r{baseline}-memory-"+k].update(wall_s=pf["stage_through_steps_seconds"],wall_scope="native setup through final step")
     for r in ROLES:
-        m,archive=read(data,key(20,r));pf=m["native"]["performance"]
-        tags=[json.loads(p.read_bytes()) for p in data.glob(key(20,r)+"-*.telemetry.json")]
-        matches=[d for d in tags if d["returncode"]==0 and d["stage_sha256"]==digest(data/(key(20,r)+".json"))]
+        m,archive=read(data,key(mesh,r));pf=m["native"]["performance"]
+        tags=[json.loads(p.read_bytes()) for p in data.glob(key(mesh,r)+"-*.telemetry.json")]
+        matches=[d for d in tags if d["returncode"]==0 and d["stage_sha256"]==digest(data/(key(mesh,r)+".json"))]
         if len(matches)!=1:raise ValueError("Missing matching board measurements.")
         telemetry=matches[0]
         timings[r]={i:pf[i] for i in fields}
