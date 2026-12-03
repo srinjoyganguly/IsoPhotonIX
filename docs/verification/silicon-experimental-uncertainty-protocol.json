@@ -1,0 +1,14 @@
+{
+  "schema": "isophotonix-experimental-silicon-uncertainty-v1",
+  "scope": "Compare the actual Schinke band-to-band absorption result with the five exactly shared Jellison silicon (100) points at 800, 810, 820, 830 and 840 nm. Keep the existing engineering tolerances unchanged. Treat table rounding, measurement uncertainty, and temperature sensitivity independently.",
+  "sources": {
+    "authors": "https://isfh.de/en/datensaetze",
+    "database": "https://cms.isfh.de/uploads/alpha_Si_data_e1f2292860.zip",
+    "source_sha256": "6ccc2bf1e94d85330e1d9873b452d7f13b392743257dc0664a8a9bacfec62ecd",
+    "paper": "https://doi.org/10.1063/1.4923379",
+    "equations": "23, 24",
+    "jellison": "https://doi.org/10.1016/0925-3467(92)90015-F"
+  },
+  "analysis": "At each published wavelength convert alpha in cm^-1 to extinction k using alpha * lambda_nm * 1e-7 / (4 pi). Check against the independently sourced rounded database k. Form the authors' expanded uncertainty band using their coverage factor 2. Independently show the nominal k from 293 to 303 K using alpha(T)=alpha(295)*(T/295)^(295 cT). At each point report the minimum Jellison absolute uncertainty for its point to overlap the source interval at 295 K and after the temperature sensitivity check. The latter envelope conditions on the relative expanded uncertainty at 295 K carrying over and omits uncertainty in cT. No uncertainty coverage or specific temperature is imputed to Jellison's sample. A decimal reporting increment is not an experimental error bar.",
+  "reproducibility": "Acquire the authors' data by exact public SHA-256 and identify the table headers and units, use no interpolated observation for a shared wavelength, exclude altered or unrelated tables from the automatic evidence binding, and replay all values offline from Python and Jupyter."
+}
