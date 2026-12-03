@@ -1,0 +1,6 @@
+{
+  "schema": "isophotonix-strip-interface-quadrature-v1",
+  "registration": "Native MPB areas, indices and vendor scalar targets were known. This rule was frozen before calculating interface-split integrals of the stored fields.",
+  "integration": "Keep the nominal isotropic rectangle, native periodic mesh, Maxwell fields, wavelengths and dielectric constants. Cut each transverse cell at each physical interface. Apply tensor Gauss-Legendre order 3 within each resulting rectangle. Bilinearly interpolate complex tangential E. In a cell whose closure touches a y-normal dielectric face, interpolate Dy and divide by the one-sided physical permittivity for Ey. For z faces analogously use Dz for Ez. Near a physical corner report all-axis and each single-axis priority as a sensitivity test. Do not use an effective epsilon from the sampled scalar image. Report native point quadrature separately.",
+  "controls": "Require exact uniform field and manufactured planar interface with constant normal D and constant tangential E, independent analytic intensity-area integral; order 3 versus 4 within 1e-6 relative. Require corner convention spread <=0.25 percent. Use the previously registered 1 percent internal and external area gates unchanged, keeping the printed vendor and locally executed reference distinct. No extrapolated result qualifies as a measurement."
+}
