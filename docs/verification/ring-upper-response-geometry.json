@@ -1,0 +1,64 @@
+{
+  "protocol_sha256": "b282aad2a4e29d9342afbc1d3474b3658026ed6f3c6357182c9d05adfea81cdb",
+  "parent_geometry_sha256": "f31cc14060dfd3e17c72623c02da8da66a28401881d104aee28f62c92f829531",
+  "cells": 3601360,
+  "original_material_sha256": "64a2b2ba007ba71409626848bee24a761af8746c8f47d62d116aad7ed6b51c53",
+  "cases": {
+    "dual-right": {
+      "material_sha256": "64a2b2ba007ba71409626848bee24a761af8746c8f47d62d116aad7ed6b51c53",
+      "links_sha256": "6fd33dca5ddf50a2778f55d491f66a0316a7cf247a0ff1f8dae454ca6e496986",
+      "upper_tensor_sha256": "62bb3c65300a6005532933747df8f6442732b15557a28c3b9a1d0ce99151468b",
+      "upper_links_sha256": "2f15b2986a54e5b2d65a9f656efd7f1b6c1601f06fc793b10c36e58c8b77dd2e",
+      "changed_row_xy_locations": 0,
+      "changed_upper_bus_locations": 0,
+      "changed_lower_notch_locations": 0,
+      "same_tangent_and_lower_port_halos": true,
+      "upper_matches_requested_guide": true
+    },
+    "bare-left": {
+      "material_sha256": "e0bfe813535e190d4d6ae0626e03c5c10536082de7e073801e5c0b86e2bce632",
+      "links_sha256": "6fd33dca5ddf50a2778f55d491f66a0316a7cf247a0ff1f8dae454ca6e496986",
+      "upper_tensor_sha256": "75042ce8054e2eeb49cc7d7a2d1711cf9663fee3e4ca865779645f4fc534f471",
+      "upper_links_sha256": "2f15b2986a54e5b2d65a9f656efd7f1b6c1601f06fc793b10c36e58c8b77dd2e",
+      "changed_row_xy_locations": 6136,
+      "changed_upper_bus_locations": 6136,
+      "changed_lower_notch_locations": 0,
+      "same_tangent_and_lower_port_halos": true,
+      "upper_matches_requested_guide": true
+    },
+    "dual-notch-left": {
+      "material_sha256": "a5430fcbd3c930577ac5efff9f7013b2f9bbc630318b6cac8ac70da169531fe7",
+      "links_sha256": "a4c7d4b9fa7fb306649ef186125af9dda744f671832ec5a9776c3a8e53f29a8a",
+      "upper_tensor_sha256": "62bb3c65300a6005532933747df8f6442732b15557a28c3b9a1d0ce99151468b",
+      "upper_links_sha256": "2f15b2986a54e5b2d65a9f656efd7f1b6c1601f06fc793b10c36e58c8b77dd2e",
+      "changed_row_xy_locations": 270,
+      "changed_upper_bus_locations": 0,
+      "changed_lower_notch_locations": 270,
+      "same_tangent_and_lower_port_halos": true,
+      "upper_matches_requested_guide": true
+    },
+    "bare-notch-left": {
+      "material_sha256": "46524a10061371bd2494c83691cc9b9d6bb4d1cc3ef06db43295adea71f805cb",
+      "links_sha256": "a4c7d4b9fa7fb306649ef186125af9dda744f671832ec5a9776c3a8e53f29a8a",
+      "upper_tensor_sha256": "75042ce8054e2eeb49cc7d7a2d1711cf9663fee3e4ca865779645f4fc534f471",
+      "upper_links_sha256": "2f15b2986a54e5b2d65a9f656efd7f1b6c1601f06fc793b10c36e58c8b77dd2e",
+      "changed_row_xy_locations": 6406,
+      "changed_upper_bus_locations": 6136,
+      "changed_lower_notch_locations": 270,
+      "same_tangent_and_lower_port_halos": true,
+      "upper_matches_requested_guide": true
+    },
+    "bare-right": {
+      "material_sha256": "e0bfe813535e190d4d6ae0626e03c5c10536082de7e073801e5c0b86e2bce632",
+      "links_sha256": "6fd33dca5ddf50a2778f55d491f66a0316a7cf247a0ff1f8dae454ca6e496986",
+      "upper_tensor_sha256": "75042ce8054e2eeb49cc7d7a2d1711cf9663fee3e4ca865779645f4fc534f471",
+      "upper_links_sha256": "2f15b2986a54e5b2d65a9f656efd7f1b6c1601f06fc793b10c36e58c8b77dd2e",
+      "changed_row_xy_locations": 6136,
+      "changed_upper_bus_locations": 6136,
+      "changed_lower_notch_locations": 0,
+      "same_tangent_and_lower_port_halos": true,
+      "upper_matches_requested_guide": true
+    }
+  },
+  "qualified": true
+}
