@@ -1,12 +1,11 @@
 """Independent signs, complex gauge and physical aperture for saved 3D port measurements."""
 import numpy as np
-import pytest
+import unittest
 
 from scripts.compare_vector_step_meep import port_mode, project
 
 
-@pytest.mark.parametrize("polarization", ["TE", "TM"])
-def test_forward_and_backward_complex_amplitudes(polarization):
+def check_forward_and_backward_complex_amplitudes(case, polarization):
     y = z = np.linspace(-.45, .45, 10)
     weights = np.full((10,10), .01)
     phase = np.exp(.43j)
@@ -25,5 +24,13 @@ def test_forward_and_backward_complex_amplitudes(polarization):
     reverse[2:] *= -1
     amps = project(forward*fields + backward*reverse, mode, weights)
     np.testing.assert_allclose(amps, [forward, backward], rtol=1e-12, atol=1e-12)
-    with pytest.raises(ValueError, match="quadrature"):
+    with case.assertRaisesRegex(ValueError, "quadrature"):
         port_mode(reference, polarization, 1.2)
+
+
+class TestMeasuredVectorStep(unittest.TestCase):
+    def test_te_signs_and_physical_quadrature(self):
+        check_forward_and_backward_complex_amplitudes(self, "TE")
+
+    def test_tm_signs_and_physical_quadrature(self):
+        check_forward_and_backward_complex_amplitudes(self, "TM")
