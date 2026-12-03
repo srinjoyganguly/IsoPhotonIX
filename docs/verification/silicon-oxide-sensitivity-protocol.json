@@ -1,0 +1,11 @@
+{
+  "schema": "isophotonix-silicon-oxide-sensitivity-v1",
+  "references": {
+    "jellison": "https://doi.org/10.1016/0925-3467(92)90015-F",
+    "paper_data_record": "https://optmat.readthedocs.io/en/latest/generated/sources/jellison_1992.html",
+    "schinke": "https://doi.org/10.1063/1.4923379"
+  },
+  "question": "Can the stated native-oxide thickness or incidence angle sensitivity alone move the Jellison central extinction to the independent published absorption at 810 and 830 nm?",
+  "design": "Construct a synthetic complex ellipsometric ratio from each published (100) silicon central n,k at 800,810,820,830,840 nm, using Jellison Eq.4 oxide, 0.77 nm and 67.24 degrees, incident air and a passive semi-infinite wafer. Keep that ratio fixed and jointly recover real n and k at the stated limits of incidence (±0.02 degree) and film thickness (±0.02 nm), including nominal and the four joint corners. Use a 9 × 9 scan as a sensitivity/monotonicity control. This inversely maps a modeled observable, not recovered raw ellipsometry.",
+  "check": "Use an independent four-boundary-equation complex linear system for TE and TM to verify the recursive slab result at all five central points, to 1e-11. Recover the nominal optical constants within 1e-9; require simulated ratios on each perturbed inverse solution within 1e-10. Also solve for the signed thickness change at the reported angle that would reach the temperature-adjusted Schinke upper bound or its 295K central value. Report the actual recovered k range and the signed shifts, with the 800 nm normalization excluded. Do not add geometric sensitivity a second time to Jellison's propagated error limits. No confidence or causal attribution from modelled quantities. Preserve all previous gates independently."
+}
