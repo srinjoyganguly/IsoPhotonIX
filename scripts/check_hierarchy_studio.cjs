@@ -20,6 +20,8 @@ async function inspect(browser,origin,width,output){
     await d.getByLabel('Hierarchical optical assembly').waitFor();
     await button('Check physical pins').click();
     await d.getByText('Physical pins match',{exact:true}).waitFor();
+    await d.getByText('Physical silicon paths (2)',{exact:true}).click();
+    await d.getByText('first.left_lower · first.right_lower · second.left_lower · second.right_lower',{exact:true}).waitFor();
     await d.getByRole('combobox',{name:'Expected connections',exact:true}).selectOption('swapped');
     await button('Check physical pins').click();
     await d.getByText('Connectivity mismatch',{exact:true}).waitFor();
@@ -65,7 +67,7 @@ async function inspect(browser,origin,width,output){
     assert.deepEqual(JSON.parse(await download('Save compact model')),model);
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     return {viewport_css_px:width,ports:model.ports.map(p=>p.name),wavelength_um:model.wavelength_um,
-      verified_native_coefficients:verified,gds_bytes:m.length,positive_lvs:true,swapped_lvs_rejected:true,
+      verified_native_coefficients:verified,gds_bytes:m.length,positive_lvs:true,connected_silicon_paths:2,swapped_lvs_rejected:true,
       hierarchy_python_and_notebook_exported:true,displaced_reference_rejected:true,reopened_model_identical:true,errors,external};
   }finally{await page.close();}
 }

@@ -14,6 +14,7 @@ MANIFEST.in
 README.md
 SECURITY.md
 backend/hierarchy_export.py
+backend/mask_continuity.py
 docs/3D_PORTS.md
 docs/ARCHITECTURE.md
 docs/BEAMZ_REFERENCE.md
@@ -352,6 +353,7 @@ scripts/check_half_open_interface.cjs
 scripts/check_hierarchy_studio.cjs
 scripts/check_installed_studio.cjs
 scripts/check_local_guides_studio.cjs
+scripts/check_mask_material_paths.py
 scripts/check_material_assignment_studio.cjs
 scripts/check_material_fit_export.py
 scripts/check_material_fit_studio.cjs
@@ -385,6 +387,7 @@ scripts/loaded_ring_x_registration.py
 scripts/loaded_ring_x_spectra.py
 scripts/localize_upper_ring_residual.py
 scripts/measure_evanescent_meep.py
+scripts/measure_hierarchy_field.py
 scripts/measure_lorentz_pml_control.py
 scripts/measure_open_vector_modes.py
 scripts/measure_tir_termination.py
@@ -395,6 +398,7 @@ scripts/plot_ring_upper_response.py
 scripts/plot_strip_vector_modes.py
 scripts/plot_upper_residual.py
 scripts/profile_ring_wall_memory.py
+scripts/publish_hierarchy_evidence.py
 scripts/qualify_cascade_hierarchy.py
 scripts/qualify_fdfd_active_material.py
 scripts/qualify_fdtdx_lorentz.py
@@ -424,6 +428,7 @@ scripts/upper_ring_reciprocity.py
 scripts/verify_installed_history.py
 scripts/verify_installed_scratch.py
 scripts/verify_installed_sdist.py
+scripts/verify_vector_cell_replay.py
 setup.py
 src/isophotonix/__init__.py
 src/isophotonix/__main__.py
@@ -469,6 +474,7 @@ tests/test_frontend_build_identity.py
 tests/test_guide_navigation.py
 tests/test_help_guides.py
 tests/test_hierarchy_api.py
+tests/test_mask_material_paths.py
 tests/test_measured_corner.py
 tests/test_measured_material_fit.py
 tests/test_mode_material_controls.py

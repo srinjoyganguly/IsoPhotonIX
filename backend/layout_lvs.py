@@ -7,8 +7,15 @@ def compare_layout(raw,spec):
     from .compact_network import _id, _number
     if not isinstance(raw,bytes) or not 0<len(raw)<=4*1024*1024:
         raise ValueError('The native mask must be at most 4 MiB.')
-    if not isinstance(spec,dict) or set(spec)!={'schema','top_cell','layer','cells','instances','connections','external_ports'} or spec['schema']!='isophotonix-abutment-lvs-v1':
-        raise ValueError('Use a versioned abutment schematic with explicit cells, pins, placements and connections.')
+    versions=('isophotonix-abutment-lvs-v1','isophotonix-abutment-lvs-v2')
+    if not isinstance(spec,dict) or spec.get('schema') not in versions:
+        raise ValueError('Use a versioned physical pin schematic.')
+    material_paths=spec['schema']==versions[1]
+    keys={'schema','top_cell','layer','cells','instances','connections','external_ports'}
+    if material_paths:
+        keys.add('conductor_groups')
+    if set(spec)!=keys:
+        raise ValueError('Supply the cells, pins, placements and connections required by this schematic version.')
     layout=db.Layout()
     layout.read_bytes(raw)
     top=layout.cell(spec['top_cell'])
@@ -38,6 +45,8 @@ def compare_layout(raw,spec):
             raise ValueError('Coincident identical child placements are ambiguous.')
         physical[key]=tr
     actual_by_point={}
+    found_placements={}
+    interior_probes={}
     child_regions={}
     pins={}
     issues=[]
@@ -52,6 +61,7 @@ def compare_layout(raw,spec):
         if tr is None:
             issues.append({'type':'missing-placement','instance':label})
             continue
+        found_placements[label]=(cell_name,tr)
         if cell_name not in child_regions:
             child_regions[cell_name]=db.Region(layout.cell(cell_name).begin_shapes_rec(layer)).merged()
         region=child_regions[cell_name]
@@ -64,6 +74,7 @@ def compare_layout(raw,spec):
                 raise ValueError('Pin widths must span at least two database units.')
             direction=1 if port['outward']=='+x' else -1
             xinside=x-direction
+            interior_probes.setdefault(cell_name,{})[name]=db.Point(xinside,y)
             box=db.Box(min(x,xinside),y-half,max(x,xinside),y+half)
             broader=db.Box(box.left,y-half-1,box.right,y+half+1)
             if not ((region & db.Region(broader)) ^ db.Region(box)).is_empty():
@@ -103,7 +114,15 @@ def compare_layout(raw,spec):
     for tag,items in [('missing-join',expected-observed),('unexpected-join',observed-expected),
                       ('unlisted-open-pin',exposed-ext),('missing-external-pin',ext-exposed)]:
         issues.extend({'type':tag,'endpoints':item} for item in sorted(items))
-    return dict(schema='isophotonix-abutment-lvs-result-v1',status='fail' if issues else 'pass',issues=issues,
+    continuity=None
+    if material_paths:
+        from .mask_continuity import evaluate
+        continuity=evaluate(spec,layout,top,layer,found_placements,interior_probes)
+        issues.extend(continuity['issues'])
+    result=dict(schema='isophotonix-abutment-lvs-result-v2' if material_paths else 'isophotonix-abutment-lvs-result-v1',status='fail' if issues else 'pass',issues=issues,
                 dbu_um=layout.dbu,top_cell=top.name,mask_sha256=hashlib.sha256(raw).hexdigest(),
                 physical_joins=sorted(observed),physical_external_pins=sorted(exposed),verified_pin_count=len(pins),
                 scope='Rigidly placed cells, declared physical single-layer pins and direct abutments. Optical coupling inside a cell is represented by its compact model.')
+    if continuity is not None:
+        result['material_continuity']=continuity
+    return result

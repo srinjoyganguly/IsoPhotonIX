@@ -139,7 +139,7 @@ def verify_frontend_identity(root, assets, admitted):
 
 
 ADAPTERS += ['meep_guide_ports']
-MODULES += ('hierarchy_api','hierarchy_export','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
+MODULES += ('hierarchy_api','hierarchy_export','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
 
 
 def runtime_files():

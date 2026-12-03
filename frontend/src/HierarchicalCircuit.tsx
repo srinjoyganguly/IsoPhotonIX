@@ -8,7 +8,9 @@ type Workspace={schema:'isophotonix-hierarchy-workspace-v1';network:Circuit;plac
 type NativeCase={qualification_counts:{pass:number;fail:number;inconclusive:number};max_abs_delta_power:number;
   max_abs_delta_complex:number;max_abs_delta_phase_rad:number};
 type Example=Workspace&{swapped_schematic:Workspace['schematic'];benchmark:{meshes:Record<string,{correct:NativeCase}>}};
-type Checks={status:'pass'|'fail';issues:unknown[];verified_pin_count:number;dbu_um:number;top_cell:string};
+type PinPath=[string,string][];
+type Checks={status:'pass'|'fail';issues:unknown[];verified_pin_count:number;dbu_um:number;top_cell:string;
+  material_continuity?:{actual_top_material_paths:PinPath[];expected_top_material_paths:PinPath[]}};
 
 async function archive(path:string,value:unknown,name:string){
   const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});
@@ -120,6 +122,9 @@ export function HierarchicalCircuit(){
       })}>Check physical pins</button>
       {layout&&<div role="status"><strong>{layout.status==='pass'?'Physical pins match':'Connectivity mismatch'}</strong>
         <p>{layout.top_cell} · {layout.verified_pin_count} physical pins · {layout.issues.length} reported differences</p>
+        {layout.material_continuity&&<details><summary>Physical silicon paths ({layout.material_continuity.actual_top_material_paths.length})</summary>
+          <ul>{layout.material_continuity.actual_top_material_paths.map(path=><li key={JSON.stringify(path)}>{path.map(endpoint=>endpoint.join('.')).join(' · ')}</li>)}</ul>
+          <p>The mask connects these pins through silicon on the selected layer. The measured optical model also includes coupling across the gap.</p></details>}
         <button className="studio-action" onClick={()=>saveCircuitJson(layout,'physical-connectivity.json')}>Download pin report</button></div>}
     </fieldset>
     {reportError}

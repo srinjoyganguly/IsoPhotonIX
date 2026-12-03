@@ -18,7 +18,7 @@ def circuit(unit, swapped=False):
 
 def schematic(model,graph):
     half=abs(model['ports'][0]['x'])
-    return dict(schema='isophotonix-abutment-lvs-v1',top_cell='NETWORK',layer=[1,0],
+    return dict(schema='isophotonix-abutment-lvs-v2',conductor_groups={'COUPLER':[['left_lower','right_lower'],['left_upper','right_upper']]},top_cell='NETWORK',layer=[1,0],
                 cells={'COUPLER':[dict(name=p['name'],outward='-x' if p['inward_sign']==1 else '+x',
                                        center_um=[p['x'],p['y']],width_um=model['width']) for p in model['ports']]},
                 instances=[dict(id=name,cell='COUPLER',origin_um=[origin,0.],angle_deg=0,mirror_x=False)

@@ -1,5 +1,5 @@
 {
-  "schema": "isophotonix-abutment-lvs-v1",
+  "schema": "isophotonix-abutment-lvs-v2",
   "top_cell": "NETWORK",
   "layer": [
     1,
@@ -106,5 +106,17 @@
       "second",
       "right_upper"
     ]
-  ]
+  ],
+  "conductor_groups": {
+    "COUPLER": [
+      [
+        "left_lower",
+        "right_lower"
+      ],
+      [
+        "left_upper",
+        "right_upper"
+      ]
+    ]
+  }
 }
