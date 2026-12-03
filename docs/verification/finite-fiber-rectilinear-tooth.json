@@ -1,0 +1,931 @@
+{
+  "scope": "Independent rectilinear FDTDX simulation of one repeated tooth and two native flux integrals; finite-beam port transfer requires the full finite device.",
+  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+  "continuum_proof_sha256": "a9f7cdcfc619586e321ce97ae9e57d3163224356f16cae4a4740fdfd67fc1775",
+  "fresnel_limit": {
+    "signed_R_T": [
+      [
+        0.30262396372351635,
+        0.6976523064681698
+      ],
+      [
+        0.3026239671787987,
+        0.6976523064681698
+      ]
+    ],
+    "closure": [
+      0.0002762701916860788,
+      0.00027627364696858336
+    ],
+    "air_flux_ratio": [
+      0.9999997671968288,
+      0.9999997671968288
+    ],
+    "time_difference": [
+      3.455282338027388e-09,
+      0.0
+    ],
+    "air_gate": true,
+    "time_gate": true,
+    "closure_gate": true,
+    "native": {
+      "air": {
+        "raw_sha256": "b24f07a89650331631178bbcedc72813ed772c3612e0feed1f9c78addab1749f",
+        "metadata_sha256": "41034d32c98fcfefccebe62df9f529e056b73a1cce6c7ae923befaed4a5a896e",
+        "identity": {
+          "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+          "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+          "wavelength_um": 1.55,
+          "angle_degrees": 0.0,
+          "target": "cpu",
+          "mesh_nm": 20,
+          "case": "air"
+        },
+        "grid_shape": [
+          33,
+          4,
+          298
+        ],
+        "steps": [
+          11841,
+          22254
+        ],
+        "dt_seconds": 3.8438544012117105e-17,
+        "actual_device": "cpu:0",
+        "seconds": 6.773458548002964,
+        "cuda_elapsed_seconds": null,
+        "pml_cells": 29
+      },
+      "flat": {
+        "raw_sha256": "4cb742693f2ecfe21867621756fa6f30046189c6013965b221415dd77f47d734",
+        "metadata_sha256": "393ca7439618b48aef932cb538634c9cd2a9fe421fa9601b752b33e3ee2b2eec",
+        "identity": {
+          "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+          "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+          "wavelength_um": 1.55,
+          "angle_degrees": 0.0,
+          "target": "cpu",
+          "mesh_nm": 20,
+          "case": "flat"
+        },
+        "grid_shape": [
+          33,
+          4,
+          298
+        ],
+        "steps": [
+          11841,
+          22254
+        ],
+        "dt_seconds": 3.8438544012117105e-17,
+        "actual_device": "cpu:0",
+        "seconds": 6.354365928003972,
+        "cuda_elapsed_seconds": null,
+        "pml_cells": 29
+      }
+    },
+    "fresnel_R": 0.3053365964496094,
+    "signed_fresnel_error": -0.002712629270810729,
+    "qualified": true
+  },
+  "wavelengths": [
+    {
+      "wavelength_um": 1.5,
+      "fixed_angle_deg": 14.5,
+      "continuum_R_T": [
+        0.31171908342927857,
+        0.6882809165707185
+      ],
+      "measurements": {
+        "20": {
+          "240": {
+            "signed_R_T": [
+              [
+                0.3091985219746318,
+                0.68218139445215
+              ],
+              [
+                0.3125451324618803,
+                0.6892993363005939
+              ]
+            ],
+            "closure": [
+              -0.008620083573218196,
+              0.0018444687624743494
+            ],
+            "air_flux_ratio": [
+              0.999981449588807,
+              0.9999814175614922
+            ],
+            "time_difference": [
+              0.0033466104872484914,
+              0.007117941848443943
+            ],
+            "air_gate": true,
+            "time_gate": false,
+            "closure_gate": true,
+            "native": {
+              "air": {
+                "raw_sha256": "4c55bd5fb5ce67042979ffa80e1ad3cd30abf3dba2569985ed457f4d5e920f4e",
+                "metadata_sha256": "4d57ab47ed855bdebd8f046d5cf432ac75a360c550a629cd4ecc1225321a8364",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.5,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 20,
+                  "case": "air"
+                },
+                "grid_shape": [
+                  33,
+                  4,
+                  298
+                ],
+                "steps": [
+                  11795,
+                  22208
+                ],
+                "dt_seconds": 3.8438544012117105e-17,
+                "actual_device": "cpu:0",
+                "seconds": 23.021684278002795,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 29
+              },
+              "tooth": {
+                "raw_sha256": "23687d7f62d93301690d6e96ab13f9fe1c1191db91bf9915fd7ca578e33cb2c3",
+                "metadata_sha256": "49ad168b69735170498d6a3dd6caaa396c197ebb4922311d56ac044e5688d32d",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.5,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 20,
+                  "case": "tooth"
+                },
+                "grid_shape": [
+                  33,
+                  4,
+                  298
+                ],
+                "steps": [
+                  11795,
+                  22208
+                ],
+                "dt_seconds": 3.8438544012117105e-17,
+                "actual_device": "cpu:0",
+                "seconds": 24.22097674199904,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 29
+              }
+            }
+          },
+          "480": {
+            "signed_R_T": [
+              [
+                0.3125451324618803,
+                0.6892993363005939
+              ],
+              [
+                0.31287094040832575,
+                0.6874876532181702
+              ]
+            ],
+            "closure": [
+              0.0018444687624743494,
+              0.00035859362649581783
+            ],
+            "air_flux_ratio": [
+              0.9999814175614922,
+              0.9999812643077454
+            ],
+            "time_difference": [
+              0.0003258079464454333,
+              -0.0018116830824237429
+            ],
+            "air_gate": true,
+            "time_gate": true,
+            "closure_gate": true,
+            "native": {
+              "air": {
+                "raw_sha256": "3cdb06a557abd38324fdf81ad017b8e7adad0d0ee074dbd200bb50928bb40417",
+                "metadata_sha256": "0c1d4547506f4704241d9a4c2bc5467051661c061246eb8c3096b9367a3544b0",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.5,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 20,
+                  "case": "air"
+                },
+                "grid_shape": [
+                  33,
+                  4,
+                  298
+                ],
+                "steps": [
+                  22208,
+                  43035
+                ],
+                "dt_seconds": 3.8438544012117105e-17,
+                "actual_device": "cpu:0",
+                "seconds": 51.287729692998255,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 29
+              },
+              "tooth": {
+                "raw_sha256": "e754fc13d373a103d5fdddad99241aab6f23ee7d9a6cd72a86d4f503b343f4d2",
+                "metadata_sha256": "fa8854a46e1d18d88b9a03933717a589e5703e084a637f04e70e5280697a5101",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.5,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 20,
+                  "case": "tooth"
+                },
+                "grid_shape": [
+                  33,
+                  4,
+                  298
+                ],
+                "steps": [
+                  22208,
+                  43035
+                ],
+                "dt_seconds": 3.8438544012117105e-17,
+                "actual_device": "cpu:0",
+                "seconds": 49.93655694199697,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 29
+              }
+            }
+          }
+        },
+        "10": {
+          "480": {
+            "signed_R_T": [
+              [
+                0.3100980406361554,
+                0.6909590435204055
+              ],
+              [
+                0.3100330757548929,
+                0.6895994401998634
+              ]
+            ],
+            "closure": [
+              0.0010570841565609168,
+              -0.0003674840452436712
+            ],
+            "air_flux_ratio": [
+              0.9999984513490702,
+              0.999998558920925
+            ],
+            "time_difference": [
+              -6.49648812625081e-05,
+              -0.0013596033205420799
+            ],
+            "air_gate": true,
+            "time_gate": true,
+            "closure_gate": true,
+            "native": {
+              "air": {
+                "raw_sha256": "a060ffc5698eb5c2f3f84dc5671d9fbb3afe77c27ddc5e4040714ce94332515b",
+                "metadata_sha256": "e2494ed01bf80a485a16fe3e2f346944d88a62ca33b60ae47ccd8c833e9c6364",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.5,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 10,
+                  "case": "air"
+                },
+                "grid_shape": [
+                  64,
+                  4,
+                  389
+                ],
+                "steps": [
+                  40451,
+                  78386
+                ],
+                "dt_seconds": 2.110333567127084e-17,
+                "actual_device": "cpu:0",
+                "seconds": 279.1425536710012,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 36
+              },
+              "tooth": {
+                "raw_sha256": "985566be529933037898420d0ea5a2d1e8de643eabf3a6544654e7962ee30492",
+                "metadata_sha256": "1d023b9486212af922a4f9c8613b23ecf7a8c09dab16f9adbacccaa705001fa4",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.5,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 10,
+                  "case": "tooth"
+                },
+                "grid_shape": [
+                  64,
+                  4,
+                  389
+                ],
+                "steps": [
+                  40451,
+                  78386
+                ],
+                "dt_seconds": 2.110333567127084e-17,
+                "actual_device": "cpu:0",
+                "seconds": 310.69985792499574,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 36
+              }
+            }
+          }
+        }
+      },
+      "fine_minus_continuum": [
+        -0.0016860076743856478,
+        0.0013185236291448632
+      ],
+      "fine_minus_coarse": [
+        -0.002837864653432831,
+        0.002111786981693231
+      ],
+      "qualified": true
+    },
+    {
+      "wavelength_um": 1.55,
+      "fixed_angle_deg": 14.5,
+      "continuum_R_T": [
+        0.9998263603529988,
+        0.00017363964698921335
+      ],
+      "measurements": {
+        "20": {
+          "240": {
+            "signed_R_T": [
+              [
+                0.9912630799302782,
+                0.004426116802692627
+              ],
+              [
+                0.9954662319330536,
+                0.003832504871933551
+              ]
+            ],
+            "closure": [
+              -0.004310803267029151,
+              -0.0007012631950128467
+            ],
+            "air_flux_ratio": [
+              0.9999837424286131,
+              0.9999841574004681
+            ],
+            "time_difference": [
+              0.004203152002775434,
+              -0.0005936119307590757
+            ],
+            "air_gate": true,
+            "time_gate": false,
+            "closure_gate": true,
+            "native": {
+              "air": {
+                "raw_sha256": "62139540de5dd154a07558ee9f91d84e604d4839a2b04a786a4a318422b78188",
+                "metadata_sha256": "598a67424aa42b6c26c07b475e05f812f9d1b749589402f19dc8716d3e33e4c9",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.55,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 20,
+                  "case": "air"
+                },
+                "grid_shape": [
+                  33,
+                  4,
+                  298
+                ],
+                "steps": [
+                  11841,
+                  22254
+                ],
+                "dt_seconds": 3.8438544012117105e-17,
+                "actual_device": "cpu:0",
+                "seconds": 23.28900303699629,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 29
+              },
+              "tooth": {
+                "raw_sha256": "93845e1e9f38c37d8ce0382874661435c7c518deea8f12da1f6720a50429e034",
+                "metadata_sha256": "d724d4795446043c8fcbb48e341c9b81cb1cd526f954600f02fd64730f5943ae",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.55,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 20,
+                  "case": "tooth"
+                },
+                "grid_shape": [
+                  33,
+                  4,
+                  298
+                ],
+                "steps": [
+                  11841,
+                  22254
+                ],
+                "dt_seconds": 3.8438544012117105e-17,
+                "actual_device": "cpu:0",
+                "seconds": 25.741155479001463,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 29
+              }
+            }
+          },
+          "480": {
+            "signed_R_T": [
+              [
+                0.9954662319330536,
+                0.003832504871933551
+              ],
+              [
+                0.9958054039651496,
+                0.003905652774912733
+              ]
+            ],
+            "closure": [
+              -0.0007012631950128467,
+              -0.00028894325993766845
+            ],
+            "air_flux_ratio": [
+              0.9999841574004681,
+              0.9999829248534281
+            ],
+            "time_difference": [
+              0.00033917203209599123,
+              7.314790297918185e-05
+            ],
+            "air_gate": true,
+            "time_gate": true,
+            "closure_gate": true,
+            "native": {
+              "air": {
+                "raw_sha256": "11747ae748ebd98d310ff9ca41a1576078d728476390cc9dc9020ecfe0514542",
+                "metadata_sha256": "ef54a17d3a3295f1be5db9e16a151ea45d2e1af5ca5795b5bb1f0049accee524",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.55,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 20,
+                  "case": "air"
+                },
+                "grid_shape": [
+                  33,
+                  4,
+                  298
+                ],
+                "steps": [
+                  22254,
+                  43081
+                ],
+                "dt_seconds": 3.8438544012117105e-17,
+                "actual_device": "cpu:0",
+                "seconds": 52.937018647000514,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 29
+              },
+              "tooth": {
+                "raw_sha256": "5846df7f7073447186b6068954a66e04ac775b119e4d7783fdb74979751ba14b",
+                "metadata_sha256": "81c47797ab57dbda2a0efdec34900263e534cc008de81842cea302cfee730046",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.55,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 20,
+                  "case": "tooth"
+                },
+                "grid_shape": [
+                  33,
+                  4,
+                  298
+                ],
+                "steps": [
+                  22254,
+                  43081
+                ],
+                "dt_seconds": 3.8438544012117105e-17,
+                "actual_device": "cpu:0",
+                "seconds": 66.12170917500043,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 29
+              }
+            }
+          }
+        },
+        "10": {
+          "480": {
+            "signed_R_T": [
+              [
+                1.0000003140110525,
+                6.892970631790331e-06
+              ],
+              [
+                1.0003985483717346,
+                9.642800892421518e-06
+              ]
+            ],
+            "closure": [
+              7.206981684326763e-06,
+              0.000408191172627026
+            ],
+            "air_flux_ratio": [
+              0.9999978063875986,
+              0.999997707403607
+            ],
+            "time_difference": [
+              0.0003982343606820926,
+              2.7498302606311873e-06
+            ],
+            "air_gate": true,
+            "time_gate": true,
+            "closure_gate": true,
+            "native": {
+              "air": {
+                "raw_sha256": "c2f9d1c76b1182e4d46a822ab9acb1edc4614ccf2fe77af4aa5e4f5970286787",
+                "metadata_sha256": "92af46e498045b79f8f0b1376d45be8a951dcab8fc836ab3a211ce1400012191",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.55,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 10,
+                  "case": "air"
+                },
+                "grid_shape": [
+                  64,
+                  4,
+                  389
+                ],
+                "steps": [
+                  40534,
+                  78469
+                ],
+                "dt_seconds": 2.110333567127084e-17,
+                "actual_device": "cpu:0",
+                "seconds": 314.3617528650029,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 36
+              },
+              "tooth": {
+                "raw_sha256": "7e6538d0bc8c949dfa49a80cbaf96b5da8c52d2a670deee9cc7b0975d1f81c2c",
+                "metadata_sha256": "a54ceb8bb2d1505ec0cc9f3e7f2596753c6127a927d2c909b3485c94de7c2970",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.55,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 10,
+                  "case": "tooth"
+                },
+                "grid_shape": [
+                  64,
+                  4,
+                  389
+                ],
+                "steps": [
+                  40534,
+                  78469
+                ],
+                "dt_seconds": 2.110333567127084e-17,
+                "actual_device": "cpu:0",
+                "seconds": 616.497009622999,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 36
+              }
+            }
+          }
+        }
+      },
+      "fine_minus_continuum": [
+        0.0005721880187358197,
+        -0.00016399684609679182
+      ],
+      "fine_minus_coarse": [
+        0.004593144406584981,
+        -0.003896009974020311
+      ],
+      "qualified": true
+    },
+    {
+      "wavelength_um": 1.6,
+      "fixed_angle_deg": 14.5,
+      "continuum_R_T": [
+        0.243947375915449,
+        0.7560526240845571
+      ],
+      "measurements": {
+        "20": {
+          "240": {
+            "signed_R_T": [
+              [
+                0.250266811544446,
+                0.7458373587875687
+              ],
+              [
+                0.2505905450796945,
+                0.748645871099921
+              ]
+            ],
+            "closure": [
+              -0.0038958296679851845,
+              -0.0007635838203845502
+            ],
+            "air_flux_ratio": [
+              0.9999847922896666,
+              0.9999811788815913
+            ],
+            "time_difference": [
+              0.0003237335352485049,
+              0.0028085123123522404
+            ],
+            "air_gate": true,
+            "time_gate": true,
+            "closure_gate": true,
+            "native": {
+              "air": {
+                "raw_sha256": "6f15fd6d4fb259da802a61259bc98eb6e28a1fb92515448f473f6866034a47a7",
+                "metadata_sha256": "2aa8858587266e127fff47a2792c3f542d100bbe7393788c1624f3a84bc98f95",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.6,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 20,
+                  "case": "air"
+                },
+                "grid_shape": [
+                  33,
+                  4,
+                  298
+                ],
+                "steps": [
+                  11887,
+                  22300
+                ],
+                "dt_seconds": 3.8438544012117105e-17,
+                "actual_device": "cpu:0",
+                "seconds": 24.822760196999297,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 29
+              },
+              "tooth": {
+                "raw_sha256": "6dd513d0f541084e1add3974c1c335491906967e881eae0f6148650410dee4fa",
+                "metadata_sha256": "5a8d038cbce9abc9cb0253dbc646d0d64881d0e3e3dcfdc284f497469e082f09",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.6,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 20,
+                  "case": "tooth"
+                },
+                "grid_shape": [
+                  33,
+                  4,
+                  298
+                ],
+                "steps": [
+                  11887,
+                  22300
+                ],
+                "dt_seconds": 3.8438544012117105e-17,
+                "actual_device": "cpu:0",
+                "seconds": 29.186860384001193,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 29
+              }
+            }
+          }
+        },
+        "10": {
+          "240": {
+            "signed_R_T": [
+              [
+                0.24565041566792142,
+                0.751817515661705
+              ],
+              [
+                0.24553945280503234,
+                0.7541801222630772
+              ]
+            ],
+            "closure": [
+              -0.0025320686703735884,
+              -0.00028042493189051054
+            ],
+            "air_flux_ratio": [
+              1.0000005468649285,
+              0.999995606512888
+            ],
+            "time_difference": [
+              -0.00011096286288908574,
+              0.002362606601372219
+            ],
+            "air_gate": true,
+            "time_gate": true,
+            "closure_gate": true,
+            "native": {
+              "air": {
+                "raw_sha256": "0c6209d3d495b7f1cdf4cf189b05d18f823723144e931517a487e99438cbb6e0",
+                "metadata_sha256": "1540170fbcfbe40f69dbc31e027f05dc2eb5bbe65ae18e2b1c819240f70a23d2",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.6,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 10,
+                  "case": "air"
+                },
+                "grid_shape": [
+                  64,
+                  4,
+                  389
+                ],
+                "steps": [
+                  21651,
+                  40618
+                ],
+                "dt_seconds": 2.110333567127084e-17,
+                "actual_device": "cpu:0",
+                "seconds": 141.10422521500004,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 36
+              },
+              "tooth": {
+                "raw_sha256": "ff9bc9a2d4f13292abf8b60511b5a1921b323b9e96c68b2de661b60dbadaa629",
+                "metadata_sha256": "9867e7656514658b7ff72a8800f71870446f9511ab89bf4cc1bfb8aac335d75f",
+                "identity": {
+                  "protocol_sha256": "fe73a01daeb7e11bf3ef4a7b9937f9112c81863f27dae280aea042ef32e774bf",
+                  "worker_sha256": "164cc5d7d6c692cb66b56df113de75e3be2eadf3e0afe305b690e866093e0e5c",
+                  "wavelength_um": 1.6,
+                  "angle_degrees": 14.5,
+                  "target": "cpu",
+                  "mesh_nm": 10,
+                  "case": "tooth"
+                },
+                "grid_shape": [
+                  64,
+                  4,
+                  389
+                ],
+                "steps": [
+                  21651,
+                  40618
+                ],
+                "dt_seconds": 2.110333567127084e-17,
+                "actual_device": "cpu:0",
+                "seconds": 227.34950986400145,
+                "cuda_elapsed_seconds": null,
+                "pml_cells": 36
+              }
+            }
+          }
+        }
+      },
+      "fine_minus_continuum": [
+        0.0015920768895833493,
+        -0.0018725018214799105
+      ],
+      "fine_minus_coarse": [
+        -0.005051092274662189,
+        0.005534251163156201
+      ],
+      "qualified": true
+    }
+  ],
+  "all_qualified": true,
+  "cuda_center_holdout": {
+    "wavelength_um": 1.55,
+    "mesh_nm": 10,
+    "postpulse_um_c": 480,
+    "power_difference": [
+      [
+        1.829718825341331e-07,
+        -2.6703348231069704e-10
+      ],
+      [
+        5.406811709463e-07,
+        -3.015966213749943e-10
+      ]
+    ],
+    "measured_gpu": {
+      "signed_R_T": [
+        [
+          1.000000496982935,
+          6.89270359830802e-06
+        ],
+        [
+          1.0003990890529055,
+          9.642499295800143e-06
+        ]
+      ],
+      "closure": [
+        7.389686533354478e-06,
+        0.0004087315522012247
+      ],
+      "air_flux_ratio": [
+        0.9999978398539224,
+        0.999997741955179
+      ],
+      "time_difference": [
+        0.0003985920699705048,
+        2.749795697492123e-06
+      ]
+    },
+    "fields": {
+      "air": {
+        "original_cpu_sha256": "c2f9d1c76b1182e4d46a822ab9acb1edc4614ccf2fe77af4aa5e4f5970286787",
+        "gpu_sha256": "9957ee536e5c15ce6834e2b75115f2857a34abb2f73cbb22d2a01bfc6e48e130",
+        "relative_field_l2": [
+          [
+            1.1813684063864901e-06,
+            2.2518443043153885e-06
+          ],
+          [
+            2.9247993445939476e-06,
+            2.9012217466093506e-06
+          ]
+        ],
+        "cuda_event_elapsed_seconds": 32.378629882812504,
+        "native_steps": [
+          40534,
+          78469
+        ],
+        "shape": [
+          64,
+          4,
+          389
+        ],
+        "dt_seconds": 2.110333567127084e-17,
+        "actual_device": "cuda:0"
+      },
+      "tooth": {
+        "original_cpu_sha256": "7e6538d0bc8c949dfa49a80cbaf96b5da8c52d2a670deee9cc7b0975d1f81c2c",
+        "gpu_sha256": "b5bf72833d900da47f91eff780d5a63ab24a7b7932f65a18fe9ff937ef852f61",
+        "relative_field_l2": [
+          [
+            1.1475409924193542e-06,
+            0.0001640377515933964
+          ],
+          [
+            1.580347152375196e-06,
+            0.00013895292247610225
+          ]
+        ],
+        "cuda_event_elapsed_seconds": 33.707119140625,
+        "native_steps": [
+          40534,
+          78469
+        ],
+        "shape": [
+          64,
+          4,
+          389
+        ],
+        "dt_seconds": 2.110333567127084e-17,
+        "actual_device": "cuda:0"
+      }
+    },
+    "device_memory": {
+      "initial": {
+        "name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+        "total_mib": 16384,
+        "used_mib": 2690,
+        "free_mib": 13484
+      },
+      "global_peak_mib": 3067,
+      "samples": 407
+    },
+    "agrees_with_same_mesh_cpu": true
+  }
+}

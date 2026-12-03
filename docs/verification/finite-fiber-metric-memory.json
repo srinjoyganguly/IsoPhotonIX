@@ -1,0 +1,239 @@
+{
+  "scope": "Measured same-role GPU baseline/executable profiling. Two finest 14,744,748-cell candidates performed zero electromagnetic propagation steps. Original upper E/H location is 0.9401128922 \u00b5m on both 40/20 nm full finite meshes. Final exact-0.930 \u00b5m implementation requires requalification.",
+  "ladder": [
+    {
+      "layout": "compact",
+      "tooth_nm": 20,
+      "roles": {
+        "reference": {
+          "profile": {
+            "geometry": "compact",
+            "mesh_nm": 20,
+            "role": "reference",
+            "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "native_cells": 2170458,
+            "baseline_cells": 706860,
+            "cell_ratio": 3.0705627705627707,
+            "actual_baseline_peak_mib": 327,
+            "baseline_xla_mib": 32.16446304321289,
+            "candidate_xla_mib": 97.15604782104492,
+            "estimated_runtime_mib": 1004.074025974026,
+            "required_free_mib": 2228.888831168831
+          },
+          "available_mib": 13461,
+          "fits": true,
+          "evidence": {
+            "baseline": {
+              "file": "compact-mirror-y-40nm-reference-plan-gpu.json",
+              "sha256": "56efabed2ea4f4f7d1b8a88dbb1ebc08f9b96391e85774a5b739ba088556861a"
+            },
+            "observed": {
+              "file": "compact-mirror-y-40nm-reference-probe-gpu.json",
+              "sha256": "2131b594b47399f5e721215af23ad54fcbe10c708dfbf42a19cfd4e923bf15e7"
+            },
+            "telemetry": {
+              "file": "compact-mirror-y-40nm-reference-probe-gpu-telemetry.json",
+              "sha256": "a9ebcc5a76c9029a152babce948550e96ffb575e17b416c4be697fcf5019d1b9"
+            },
+            "candidate": {
+              "file": "compact-mirror-y-20nm-reference-plan-gpu.json",
+              "sha256": "9d456a25a832928880ed1d164fbb2caaa77b8ccf2aaea8ad14d0cd67e41f83f8"
+            }
+          }
+        },
+        "device": {
+          "profile": {
+            "geometry": "compact",
+            "mesh_nm": 20,
+            "role": "device",
+            "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "native_cells": 2170458,
+            "baseline_cells": 706860,
+            "cell_ratio": 3.0705627705627707,
+            "actual_baseline_peak_mib": 342,
+            "baseline_xla_mib": 37.718753814697266,
+            "candidate_xla_mib": 114.05523300170898,
+            "estimated_runtime_mib": 1050.1324675324677,
+            "required_free_mib": 2284.158961038961
+          },
+          "available_mib": 13452,
+          "fits": true,
+          "evidence": {
+            "baseline": {
+              "file": "compact-mirror-y-40nm-device-plan-gpu.json",
+              "sha256": "569a137c8e88eaa81180e9ceb4a91a6f77100cca4c465ac6efcf6d37fb099e27"
+            },
+            "observed": {
+              "file": "compact-mirror-y-40nm-device-probe-gpu.json",
+              "sha256": "dadfedc427dcbddd0d760bb786a5be70801d4a96e9b98d0ffb5b36fd2253c339"
+            },
+            "telemetry": {
+              "file": "compact-mirror-y-40nm-device-probe-gpu-telemetry.json",
+              "sha256": "31cd44db6d410793502a9e5d3e200d84b529a8e3b2150ac7ff2e31d00e8afa48"
+            },
+            "candidate": {
+              "file": "compact-mirror-y-20nm-device-plan-gpu.json",
+              "sha256": "d4320a30ccb9106398336410645cd703025d927e5ab97f47ad28aa22ee1ec186"
+            }
+          }
+        }
+      }
+    },
+    {
+      "layout": "tidy3d",
+      "tooth_nm": 40,
+      "roles": {
+        "reference": {
+          "profile": {
+            "geometry": "tidy3d",
+            "mesh_nm": 40,
+            "role": "reference",
+            "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "native_cells": 5959800,
+            "baseline_cells": 2170458,
+            "cell_ratio": 2.7458720693973344,
+            "actual_baseline_peak_mib": 312,
+            "baseline_xla_mib": 97.15604782104492,
+            "candidate_xla_mib": 255.9056739807129,
+            "estimated_runtime_mib": 856.7120856519683,
+            "required_free_mib": 2052.054502782362
+          },
+          "available_mib": 13472,
+          "fits": true,
+          "evidence": {
+            "baseline": {
+              "file": "compact-mirror-y-20nm-reference-plan-gpu.json",
+              "sha256": "9d456a25a832928880ed1d164fbb2caaa77b8ccf2aaea8ad14d0cd67e41f83f8"
+            },
+            "observed": {
+              "file": "compact-mirror-y-20nm-reference-probe-gpu.json",
+              "sha256": "d430ca42787d984a67c21b94a4ea696b1efa6d77f604dc26747ad6522fc4d750"
+            },
+            "telemetry": {
+              "file": "compact-mirror-y-20nm-reference-probe-gpu-telemetry.json",
+              "sha256": "f6c8d93957edd897483bb964fc353b4642c73349d049c8ff966e65e693949bcf"
+            },
+            "candidate": {
+              "file": "tidy3d-mirror-y-40nm-reference-plan-gpu.json",
+              "sha256": "5f1c9ba49dcc04038700e54d1a1f2fde604404311e0b459d525eb7c3d0967549"
+            }
+          }
+        },
+        "device": {
+          "profile": {
+            "geometry": "tidy3d",
+            "mesh_nm": 40,
+            "role": "device",
+            "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "native_cells": 5959800,
+            "baseline_cells": 2170458,
+            "cell_ratio": 2.7458720693973344,
+            "actual_baseline_peak_mib": 451,
+            "baseline_xla_mib": 114.05523300170898,
+            "candidate_xla_mib": 301.53671646118164,
+            "estimated_runtime_mib": 1238.3883032981978,
+            "required_free_mib": 2510.065963957837
+          },
+          "available_mib": 13472,
+          "fits": true,
+          "evidence": {
+            "baseline": {
+              "file": "compact-mirror-y-20nm-device-plan-gpu.json",
+              "sha256": "d4320a30ccb9106398336410645cd703025d927e5ab97f47ad28aa22ee1ec186"
+            },
+            "observed": {
+              "file": "compact-mirror-y-20nm-device-probe-gpu.json",
+              "sha256": "8da400f83dc146dd435da83fcac4ce455fc08d000ff3726e9d2ef08516c327fc"
+            },
+            "telemetry": {
+              "file": "compact-mirror-y-20nm-device-probe-gpu-telemetry.json",
+              "sha256": "4633c8af2f98f393e3bb41edab66d49dddbafa39fdad19a132990507218ffd45"
+            },
+            "candidate": {
+              "file": "tidy3d-mirror-y-40nm-device-plan-gpu.json",
+              "sha256": "7ce6b71bbbb11c81a58335afd304e8a53ed0bee7f628ce5535fd04db8f907572"
+            }
+          }
+        }
+      }
+    },
+    {
+      "layout": "tidy3d",
+      "tooth_nm": 20,
+      "roles": {
+        "reference": {
+          "profile": {
+            "geometry": "tidy3d",
+            "mesh_nm": 20,
+            "role": "reference",
+            "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "native_cells": 14744748,
+            "baseline_cells": 5959800,
+            "cell_ratio": 2.4740340279875164,
+            "actual_baseline_peak_mib": 748,
+            "baseline_xla_mib": 255.9056739807129,
+            "candidate_xla_mib": 632.165210723877,
+            "estimated_runtime_mib": 1850.5774529346622,
+            "required_free_mib": 3244.6929435215948
+          },
+          "available_mib": 13467,
+          "fits": true,
+          "evidence": {
+            "baseline": {
+              "file": "tidy3d-mirror-y-40nm-reference-plan-gpu.json",
+              "sha256": "5f1c9ba49dcc04038700e54d1a1f2fde604404311e0b459d525eb7c3d0967549"
+            },
+            "observed": {
+              "file": "tidy3d-mirror-y-40nm-reference-probe-gpu.json",
+              "sha256": "7198d8b7dafed7f877ce044d9b88757fbf9f60863aecd0375c58d3bf04de0071"
+            },
+            "telemetry": {
+              "file": "tidy3d-mirror-y-40nm-reference-probe-gpu-telemetry.json",
+              "sha256": "7a3de204bd226d0fcc34581d3517fba22e2eabd80d76f56da9acbfcb25c79b16"
+            },
+            "candidate": {
+              "file": "tidy3d-mirror-y-20nm-reference-plan-gpu.json",
+              "sha256": "735123585a954fe976a62c07e3af1747b8e6109a6bfbffcacc343c6eb901a470"
+            }
+          }
+        },
+        "device": {
+          "profile": {
+            "geometry": "tidy3d",
+            "mesh_nm": 20,
+            "role": "device",
+            "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "native_cells": 14744748,
+            "baseline_cells": 5959800,
+            "cell_ratio": 2.4740340279875164,
+            "actual_baseline_peak_mib": 1255,
+            "baseline_xla_mib": 301.53671646118164,
+            "candidate_xla_mib": 744.9986152648926,
+            "estimated_runtime_mib": 3104.912705124333,
+            "required_free_mib": 4749.895246149199
+          },
+          "available_mib": 13335,
+          "fits": true,
+          "evidence": {
+            "baseline": {
+              "file": "tidy3d-mirror-y-40nm-device-plan-gpu.json",
+              "sha256": "7ce6b71bbbb11c81a58335afd304e8a53ed0bee7f628ce5535fd04db8f907572"
+            },
+            "observed": {
+              "file": "tidy3d-mirror-y-40nm-device-probe-gpu.json",
+              "sha256": "eb595c9bdc3b85cc99a0f5c900ee40a6f18c56f1528a2561ef6be3a8d058d23c"
+            },
+            "telemetry": {
+              "file": "tidy3d-mirror-y-40nm-device-probe-gpu-telemetry.json",
+              "sha256": "d368a1dc8b96f24937f9eb15e893725fe1d0da418aadf37f295228880cea479a"
+            },
+            "candidate": {
+              "file": "tidy3d-mirror-y-20nm-device-plan-gpu.json",
+              "sha256": "d784093060ae5f5e1b2c157417b1dce16772b79dcd371d76dd1b5a2eac2883fc"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
