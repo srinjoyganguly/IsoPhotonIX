@@ -27,5 +27,10 @@
     "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.peak_prominences.html",
     "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.peak_widths.html"
   ],
-  "scope": "Pure sample-domain postprocessor for normalized optical power. Device-specific power settlement, discretization, fiber coupling and vendor parity remain distinct. Width bounds from input brackets are discretization bounds only."
+  "scope": "Pure sample-domain postprocessor for normalized optical power. Device-specific power settlement, discretization, fiber coupling and vendor parity remain distinct. Width bounds from input brackets are discretization bounds only.",
+  "registered_supplement": {
+    "reason": "First examination of the corrected 20-cell/µm dense spectrum found that the unbounded shoulder criterion associated a ripple at 1557.45 nm with the 1545.675 nm resonance. Ripple prominence was below 1e-5 and separation was 11.775 nm. Preserve the original diagnostic explicitly for comparison.",
+    "change": "Retain a per-feature unbounded_valley_alert using the original rule. For eligibility use intersecting half-prominence intervals or the originally declared valley-fraction criterion with center distance no greater than 1.5 times the larger of the two measured half-prominence widths. This is a post-observation correction. Qualification of dense ring data remains withheld wherever source masks are unknown.",
+    "independent_controls": "A widely separated tiny ripple must leave isolated primary eligible. A close unresolved equal Lorentzian doublet must flag both. An off-grid isolated Lorentzian and its complementary dip remain distinct held-out shape checks."
+  }
 }
