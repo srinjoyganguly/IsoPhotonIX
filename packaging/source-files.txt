@@ -129,7 +129,7 @@ docs/verification/periodic-independent-audit.json
 docs/verification/periodic-pair-protocol.json
 docs/verification/periodic-pair-studio.json
 docs/verification/periodic-pair.json
-docs/verification/project-modal-studio.png
+docs/verification/project-modal-studio.webp
 docs/verification/project-queue.json
 docs/verification/project-sweep-gap-replays.json
 docs/verification/project-sweep-grating-replays.json
@@ -165,7 +165,7 @@ docs/verification/strip-vector-modes-refinement-protocol.json
 docs/verification/strip-vector-modes-refinement.json
 docs/verification/strip-vector-modes-replays.json
 docs/verification/strip-vector-modes.json
-docs/verification/strip-vector-modes.png
+docs/verification/strip-vector-modes.webp
 docs/verification/strip-vector-phase-studio.json
 docs/verification/strip-vector-studio.json
 docs/verification/strip-vector-sweep-protocol.json

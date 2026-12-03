@@ -2600,6 +2600,96 @@
       "role": "archived numerical study record",
       "licensing": "Project numerical evidence. See CREDITS.md, the registered study and its upstream references.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/ring-vertical-two-mesh.png",
+      "revision": "07ad19dcaa14872aa6c853e8936b7e6b339f93a8",
+      "title": "ring vertical two mesh",
+      "bytes": 276804,
+      "sha256": "dc903497df3c9b4f9aff57fd85db3f876d1cddfae6709996878e5a562c9b88e2",
+      "git_blob": "83b750428a99d833cf9d697346189fb67e9248c6",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/ring-vertical-two-mesh.webp",
+      "original_size_px": [
+        1847,
+        1171
+      ],
+      "decoded_rgba_sha256": "65eb064ce001429e07e44f1d97c4471d22da9ab42e10ae90050b7f43076b3111",
+      "preview_bytes": 118708
+    },
+    {
+      "path": "docs/verification/ring-matched-wall-device.png",
+      "revision": "07ad19dcaa14872aa6c853e8936b7e6b339f93a8",
+      "title": "ring matched wall device",
+      "bytes": 178095,
+      "sha256": "e0e549a680e41e78456dc7f4b2c0ce87ba24e19c69f704c0374606fd5cd4f58c",
+      "git_blob": "2fd1812ad68987bd387cf2753c715ce7d9eeaee2",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/ring-matched-wall-device.webp",
+      "original_size_px": [
+        1620,
+        1080
+      ],
+      "decoded_rgba_sha256": "62d114c204b96932aecb03282c8a2e1b51b42828cc5572da338d36e4f9460bf8",
+      "preview_bytes": 63278
+    },
+    {
+      "path": "docs/verification/ring-vertical-device.png",
+      "revision": "07ad19dcaa14872aa6c853e8936b7e6b339f93a8",
+      "title": "ring vertical device",
+      "bytes": 111671,
+      "sha256": "6f9dce9078166dfa3c36a5604d7b210f4f27c67dae3d84359fbe4636cca39982",
+      "git_blob": "fb0155462db3919fbfd185d2ec02144e0741445b",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/ring-vertical-device.webp",
+      "original_size_px": [
+        1836,
+        756
+      ],
+      "decoded_rgba_sha256": "08395735e4a8dfe9ea8c6735f7a4f5b9d0bb93b91e256fa69030e600f2d48f2e",
+      "preview_bytes": 43912
+    },
+    {
+      "path": "docs/verification/strip-vector-modes.png",
+      "revision": "07ad19dcaa14872aa6c853e8936b7e6b339f93a8",
+      "title": "strip vector modes",
+      "bytes": 148328,
+      "sha256": "195de20b40cdbb77ba6b50fbafccf95a3f0fd512a26f884e6784925623ad32d1",
+      "git_blob": "5e8fad494f697daa5180c14af4883cf79b81ab6c",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/strip-vector-modes.webp",
+      "original_size_px": [
+        1435,
+        514
+      ],
+      "decoded_rgba_sha256": "464e2e241ed0c5cf7525df9464d0966933299e553b0855adf0a28669debe7dd8",
+      "preview_bytes": 77562
+    },
+    {
+      "path": "docs/verification/project-modal-studio.png",
+      "revision": "07ad19dcaa14872aa6c853e8936b7e6b339f93a8",
+      "title": "project modal studio",
+      "bytes": 86599,
+      "sha256": "310c9dee62f7d419f588047a1573c54fdb00332e7ccef29888f3f64cdddbd34c",
+      "git_blob": "c67b35becfbe81c877dd03630424177327c31b47",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/project-modal-studio.webp",
+      "original_size_px": [
+        1061,
+        1423
+      ],
+      "decoded_rgba_sha256": "ae03fd6871925f9013abd9be021d08617cb8e107ddb1a24c56b40b4f5443b4b3",
+      "preview_bytes": 31038
     }
   ],
   "calibration_arrays": {

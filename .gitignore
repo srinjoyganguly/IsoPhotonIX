@@ -186,3 +186,10 @@ test-results/
 /docs/verification/straight-registration.json
 /docs/verification/ring-substructure-reconstruction.json
 /docs/verification/causal-film.json
+
+# Exact PNG originals of locally included pixel-identical lossless previews.
+/docs/verification/ring-vertical-two-mesh.png
+/docs/verification/ring-matched-wall-device.png
+/docs/verification/ring-vertical-device.png
+/docs/verification/strip-vector-modes.png
+/docs/verification/project-modal-studio.png

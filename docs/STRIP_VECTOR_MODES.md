@@ -24,7 +24,7 @@ The Ansys MODE FDE Mode List uses the same effective area formula. The separate 
 
 The two fields below use the actual 160-cell/µm MPB results. The white outline marks the core. The graph retains every registered mesh and the shaded ±1% acceptance interval for the published area.
 
-![MPB quasi-TE and quasi-TM intensity maps and mesh-dependent differences from the published Tidy3D mode areas](verification/strip-vector-modes.png)
+![MPB quasi-TE and quasi-TM intensity maps and mesh-dependent differences from the published Tidy3D mode areas](verification/strip-vector-modes.webp)
 
 | Family, 160 cells/µm | Local n_eff | Printed Tidy3D n_eff | Local area (µm²) | Printed Tidy3D area (µm²) | Area difference vs printed | Area difference vs local Tidy3D r150 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
