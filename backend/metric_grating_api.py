@@ -22,6 +22,18 @@ def measurements():
     return dict(compact=compact,focusing=focusing)
 
 
+@router.get("/compact-40/field")
+def compact_field():
+    proof=measurements()["compact"]
+    path=ROOT/BASE/"compact-field.json"
+    if path.stat().st_size>160*1024:
+        raise ValueError("The signed strip field exceeds its registered size.")
+    field=json.loads(path.read_bytes())
+    if field["source_sha256"]!=proof["role"]["device"]["raw_sha256"] or field["wavelength_um"]!=proof["wavelength_um"]:
+        raise ValueError("The displayed strip field differs from the measured acquisition.")
+    return field
+
+
 @router.get("/compact-40/replay.zip")
 def export_compact():
     from scripts.export_metric_grating import create

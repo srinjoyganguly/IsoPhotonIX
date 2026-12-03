@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { request } from './api';
+import { NonuniformStripField } from './NonuniformStripField';
 
 type Complex = { real:number[]; imag:number[] };
 type Stage = { raw_sha256:string;cells:number; steps:number; synchronized_step_seconds:number; bitwise_equal_arrays:number; upper_z_colocated_um:number;output_x_lower_edge_um:number };
@@ -38,6 +39,7 @@ export function MetricGratingControl(){
         <tbody>{data.compact.wavelength_um.map((w,i)=><tr key={w}><th>{Math.round(1000*w)}</th><td>{(100*data.compact.guide_power[i]).toFixed(3)}%</td><td>{complex(data.compact.s11,i)}</td><td>{complex(data.compact.s21,i)}</td></tr>)}</tbody>
       </table></div>
       <p>Independent Python and notebook runs reproduced all {data.compact.role.reference.bitwise_equal_arrays+data.compact.role.device.bitwise_equal_arrays} native arrays bit for bit.</p>
+      <NonuniformStripField/>
       <a className="button secondary compact" href="/api/benchmarks/metric-gratings/compact-40/replay.zip" download>Download compact Python and notebook</a>
       <h4>Curved Ansys geometry</h4>
       <p>The focusing device uses a tilted step-index fiber and {data.focusing.nominal_radial_periods} nominal radial periods. The filed nonabsorbing simulation region contains {data.focusing.centerline_periods_inside_filed_nonabsorbing_domain.toFixed(2)} centerline periods. Independent integration checked the silicon areas at {data.focusing.quadrature.map(row=>row.nm).join(' and ')} nm. The recorded Ansys power and signed phase comparisons remain in the grating selector above.</p>

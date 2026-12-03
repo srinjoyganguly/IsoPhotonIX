@@ -32,6 +32,24 @@ async function main(){
           String(Math.round(proof.wavelength_um[i]*1000)),(100*proof.guide_power[i]).toFixed(3)+'%',
           signed(proof.s11.real[i],proof.s11.imag[i]),signed(proof.s21.real[i],proof.s21.imag[i])]);
       }
+      await panel.getByText('Inspect the signed output-strip field',{exact:true}).click();
+      const plane=await (await page.request.get(new URL('/api/benchmarks/metric-gratings/compact-40/field',url).href)).json();
+      assert.equal(plane.source_sha256,proof.role.device.raw_sha256);
+      const field=panel.getByRole('img',{name:/Signed output-strip Ey/});await field.waitFor();
+      const raw=Buffer.from(plane.payload,'base64'),ny=plane.shape[2],nz=plane.shape[3];
+      const closest=(axis,target)=>axis.reduce((v,x,i)=>Math.abs(x-target)<Math.abs(axis[v]-target)?i:v,0);
+      let yi=closest(plane.sample_y_um,0),zi=closest(plane.sample_z_um,.13);
+      await field.press('ArrowRight');yi=Math.min(ny-1,yi+1);
+      await field.press('ArrowUp');zi=Math.min(nz-1,zi+1);
+      for(let wave=0;wave<5;wave++){
+        await panel.getByLabel('Field wavelength').selectOption(String(wave));
+        for(let part=0;part<2;part++){
+          await panel.getByLabel('Ey quadrature').selectOption(String(part));
+          const val=raw.readFloatLE(4*((2*wave+part)*ny*nz+yi*nz+zi));
+          assert((await panel.getByLabel('Measured strip field sample').innerText()).includes(val.toExponential(6)));
+        }
+      }
+      assert(await field.evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((v,i)=>i%4===0&&v<190)));
       assert(await panel.getByRole('heading',{name:'Curved Ansys geometry'}).isVisible());
       const click=page.waitForEvent('download');
       await panel.getByRole('link',{name:'Download compact Python and notebook'}).click();
@@ -39,7 +57,7 @@ async function main(){
       assert.equal(download.suggestedFilename(),'compact-metric-grating-python-notebook.zip');
       await download.saveAs(archive+'.'+width);
       const bytes=await fs.readFile(archive+'.'+width);
-      data.push({width,scientific_rows:5,signed_coefficients:10,archive_bytes:bytes.length,archive_sha256:crypto.createHash('sha256').update(bytes).digest('hex')});
+      data.push({width,scientific_rows:5,signed_coefficients:10,native_signed_field_samples:10,archive_bytes:bytes.length,archive_sha256:crypto.createHash('sha256').update(bytes).digest('hex')});
       await page.close();
     }
   }finally{await browser.close();}
