@@ -55,7 +55,12 @@ FILES += ('docs/verification/hierarchy-straight-referenced.json','docs/verificat
           'docs/verification/vector-eme-third-meep-straight-460-r32.json',
           'docs/verification/vector-eme-third-meep-step-r32.json',
           'docs/verification/hierarchy-longitudinal-yee.json','docs/verification/hierarchy-longitudinal-yee-protocol.json',
-          'scripts/measure_circuit_lead_phase.py','scripts/qualify_circuit_lead_phase.py')
+          'scripts/measure_circuit_lead_phase.py','scripts/qualify_circuit_lead_phase.py',
+          'scripts/measure_circuit_bloch.py','scripts/review_circuit_bloch.py','examples/hierarchical-coupler/replay-bloch.py',
+          'docs/verification/circuit-bloch-cell-protocol.json','docs/verification/circuit-bloch-homogeneous-holdout.json',
+          'docs/verification/circuit-bloch-comparison.json','docs/verification/circuit-bloch-native-frequencies.json.gz',
+          'scripts/check_lossy_mode_cluster.py','docs/verification/silicon-source-fit-protocol.json',
+          'docs/verification/silicon-source-fit.json')
 FILES += ('examples/ebeam-public/controls.gds', 'examples/ebeam-public/SiEPIC_EBeam_DRC.lydrc',
           'docs/verification/finite-fiber-metric-observations.json')
 FILES += tuple('examples/hierarchical-coupler/'+name for name in
@@ -83,7 +88,7 @@ FILES += ('docs/verification/hierarchical-mask-plane.json','docs/verification/hi
 FILES += ('docs/verification/ring-workbench-measurements.json','docs/verification/ring-plotted-spectra.json.gz',)
 FILES += ('examples/finite-guide-multimode.json','examples/ebeam-optical-mask-rules.json','docs/licenses/SIEPIC-EBEAM-MIT.txt','scripts/grating_residual_depth.py','scripts/grating_tooth_depth.py','docs/verification/finite-fiber-research-routes.json')
 
-FILES += tuple('examples/material-fit/'+name for name in ('silicon-295K.json','green-control.json'))
+FILES += tuple('examples/material-fit/'+name for name in ('silicon-295K.json','green-control.json','jellison-room-temperature.json'))
 
 FILES += tuple('examples/etched-profile/'+name for name in ('recipe.json','process.json','protected-strip.gds'))
 

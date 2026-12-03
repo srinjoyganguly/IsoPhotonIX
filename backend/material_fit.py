@@ -3,6 +3,7 @@ from itertools import combinations, product
 from pathlib import Path
 from typing import Literal
 import hashlib
+import math
 import json
 
 import numpy as np
@@ -51,7 +52,8 @@ class FitRequest(BaseModel):
 
 def example_table(dataset='silicon-295K'):
     root = Path(__file__).resolve().parents[1]
-    files = {'silicon-295K':'silicon-295K.json', 'green-300K':'green-control.json'}
+    files = {'silicon-295K':'silicon-295K.json', 'green-300K':'green-control.json',
+             'jellison-room-temperature':'jellison-room-temperature.json'}
     if dataset not in files:
         raise ValueError('Choose an available optical table.')
     return json.loads((root/'examples/material-fit'/files[dataset]).read_bytes())
@@ -244,18 +246,24 @@ def ridge_from_fit(inputs,*,target,wavelength_um=.95,allow_failed_fit=False):
     routes={'meep/cpu':('meep','cpu'),'fdtdx/cpu':('fdtdx','cpu'),'fdtdx/gpu':('fdtdx','gpu')}
     if target not in routes:raise ValueError('Choose an explicit local target for the finite ridge.')
     solver,device=routes[target]
+    material,origin=fitted_record(inputs,allow_failed_fit)
+    optical=evaluate_material(material,wavelength_um)
+    largest_index=max(optical['n'],optical['k'],math.sqrt(material['epsilon_inf']))
+    courant=.5 if solver=='meep' else .99/math.sqrt(3)
+    fastest_pole=max(max(p['resonance_per_um'],p['gamma_per_um']) for p in material['poles'])
+    # Multiples of ten retain the exact box and PML lengths on the native grid.
+    resolution=max(40,10*math.ceil(max(largest_index/wavelength_um,fastest_pole*courant)))
+    reference=evaluate_material(material,material['reference_wavelength_um'])
     ridge=dict(id='ridge',name='Finite optical ridge',kind='box',visible=True,
                position=dict(x=0.,y=0.,z=0.),size=dict(x=.55,y=.20,z=.17),
-               radius=.21,inner_radius=0.,rotation_deg=0.,refractive_index=1.45)
+               radius=.21,inner_radius=0.,rotation_deg=0.,refractive_index=reference['n'],material_id=material['id'])
     scene=dict(schema='isophotonix-geometry',schema_version=2,units='um',mode='draft-3d',
-               name='Measured material ridge',domain=dict(x=2.4,y=2.,z=2.),objects=[ridge],materials=[],components=[])
-    # Compose before admitting the solver: FDTDX needs the assigned physical oscillator to enable its probe.
-    cfg=LayoutStudy(geometry=scene,wavelength_um=wavelength_um,resolution=40,duration_fs=15.,
-                    pml_um=.5,source_um=dict(x=-.18,y=.02,z=0.),solver='meep',device='cpu')
-    base=normalize_project(cfg.model_dump())
-    project=assign_fitted_material(base,inputs,['ridge'],allow_failed_fit=allow_failed_fit).model_dump()
-    project['name']='Measured material ridge'
-    project['studies'][0]['settings'].update(solver=solver,device=device,field_probe_um=dict(x=.18,y=.025,z=.015))
+               name='Measured material ridge',domain=dict(x=2.4,y=2.,z=2.),objects=[ridge],materials=[material],components=[])
+    cfg=LayoutStudy(geometry=scene,wavelength_um=wavelength_um,resolution=resolution,duration_fs=15.,
+                    pml_um=.5,source_um=dict(x=-.18,y=.02,z=0.),solver=solver,device=device,
+                    field_probe_um=dict(x=.18,y=.025,z=.015))
+    project=normalize_project(cfg.model_dump()).model_dump()
+    project.update(name='Measured material ridge',schema_version=2,material_library=[origin.model_dump()])
     project=normalize_project(project)
     project.compile()
     return project

@@ -60,7 +60,7 @@ class FilmRequest(BaseModel):
 
 
 @router.get('/example')
-def example(dataset: Literal['silicon-295K','green-300K']='silicon-295K'):
+def example(dataset: Literal['silicon-295K','green-300K','jellison-room-temperature']='silicon-295K'):
     return example_table(dataset)
 
 

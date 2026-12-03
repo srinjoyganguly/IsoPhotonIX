@@ -9,7 +9,7 @@ type Sample = {wavelength_um:number;n:number;k:number;fit_n:number;fit_k:number;
 type Fit = {qualified:boolean;checks:Record<string,boolean|null>;limits:Record<string,number>;held_out_errors:Record<string,number|null>;
   samples:Sample[];material:{poles:unknown[]};scope:string;refinement?:{local_identifiability_gate:boolean}};
 const labels = {max_abs_n:'Absolute n error',max_abs_k:'Absolute k error',max_relative_k:'Relative k error'};
-const sources = [['silicon-295K','Schinke et al. · silicon at 295 K'],['green-300K','Green · silicon at 300 K'],['custom','Local optical table (JSON)']];
+const sources = [['silicon-295K','Schinke et al. · silicon at 295 K'],['green-300K','Green · silicon at 300 K'],['jellison-room-temperature','Jellison · n-type Si (100), room temperature'],['custom','Local optical table (JSON)']];
 
 function FitChart({samples,quantity}:{samples:Sample[];quantity:'n'|'k'}){
   const fitted = quantity==='n'?'fit_n':'fit_k';
@@ -38,7 +38,11 @@ export function MaterialFitFields({change}:{change:(p:Project|null)=>void}){
   const [resolution,setResolution]=useState('128'),[lo,setLo]=useState(''),[hi,setHi]=useState('');
   const seq=useRef(0);
   function invalidate(fit=true){seq.current++;setBusy(false);setError('');change(null);if(fit){setResult(undefined);setOverride(false);}}
-  function loadTable(value:Table){setTable(value);setLo(String(value.wavelength_um[0]));setHi(String(value.wavelength_um[value.wavelength_um.length-1]));}
+  function loadTable(value:Table){
+    const waves=value.wavelength_um, first=waves[0], last=waves[waves.length-1];
+    setTable(value);setLo(String(first));setHi(String(last));
+    setRidgeWave(current=>Number(current)>=first && Number(current)<=last ? current : String(waves[Math.floor(waves.length/2)]));
+  }
   useEffect(()=>{let active=true;setTable(undefined);setResult(undefined);setError('');change(null);
     if(dataset!=='custom')request<Table>('/api/materials/fit/example?dataset='+dataset).then(v=>{if(active)loadTable(v);}).catch(e=>{if(active)setError(e.message);});
     return()=>{active=false;seq.current++;change(null);};},[dataset,change]);
@@ -69,7 +73,7 @@ export function MaterialFitFields({change}:{change:(p:Project|null)=>void}){
     <label>Optical table<select value={dataset} onChange={e=>{invalidate();setDataset(e.target.value);}}>{sources.map(([v,label])=><option key={v} value={v}>{label}</option>)}</select></label>
     {dataset==='custom'&&<label>Local table JSON<input type="file" accept=".json,application/json" onChange={e=>void upload(e.target.files?.[0])}/><a href="/api/materials/fit/example" download="example-optical-table.json">Download an example table</a></label>}
     {table&&<p>{table.name} · {table.wavelength_um.length} wavelengths · {table.wavelength_um[0]}–{table.wavelength_um[table.wavelength_um.length-1]} µm. Source: {table.source}</p>}
-    {table&&<MaterialTableComparison key={dataset+JSON.stringify(table)} left={table} defaultStep={dataset==='silicon-295K'?'0.0000001':'0'}/>}
+    {table&&<MaterialTableComparison key={dataset+JSON.stringify(table)} left={table} defaultStep={dataset==='silicon-295K'?'0.0000001':dataset==='jellison-room-temperature'?'0.001':'0'} compareWithSchinke={dataset==='jellison-room-temperature'}/>}
     <div className="field-grid"><label>Pole frequencies<select value={method} onChange={e=>{invalidate();setMethod(e.target.value);}}><option value="fixed-dictionary">Fixed candidate frequencies</option><option value="continuous-variable-projection">Refine continuous frequencies</option></select></label>
     <label>Absorption weighting<select value={weighting} onChange={e=>{invalidate();setWeighting(e.target.value);}}><option value="absolute">Absolute error</option><option value="absolute-and-relative">Absolute and relative error</option></select></label>
     <label>Maximum passive poles<select value={budget} onChange={e=>{invalidate();setBudget(Number(e.target.value));}}><option>1</option><option>2</option></select></label></div>

@@ -74,14 +74,14 @@ def add_cli(commands):
         fit = actions.add_parser(operation,help='fit a passive material from a measured optical table')
         source = fit.add_mutually_exclusive_group()
         source.add_argument('--table',type=Path,help='JSON table with name, source, wavelength_um, n and k')
-        source.add_argument('--example',choices=['silicon-295K','green-300K'],default='silicon-295K')
+        source.add_argument('--example',choices=['silicon-295K','green-300K','jellison-room-temperature'],default='silicon-295K')
         fit.add_argument('--method',choices=['fixed-dictionary','continuous-variable-projection'],default='fixed-dictionary')
         fit.add_argument('--weighting',choices=['absolute','absolute-and-relative'],default='absolute')
         fit.add_argument('--max-poles',type=int,choices=[1,2],default=2)
         fit.add_argument('--output','-o',type=Path,required=operation!='fit')
         if operation=='fit-ridge':
             fit.add_argument('--target',choices=['meep/cpu','fdtdx/cpu','fdtdx/gpu'],required=True)
-            fit.add_argument('--wavelength',type=float,default=.95,help='in-band vacuum wavelength in micrometres')
+            fit.add_argument('--wavelength',type=float,help='in-band vacuum wavelength in micrometres (default 0.95 if covered, otherwise the middle table sample)')
             fit.add_argument('--allow-failed-fit',action='store_true')
         if operation=='fit-assign':
             fit.add_argument('--project',type=Path,required=True,help='existing editable design')
@@ -139,7 +139,11 @@ def run_cli(args):
                                   resolution=args.resolution,wavelengths=args.band,interface_sampling=args.interface_sampling)
             save_project(project,args.output)
         elif args.operation=='fit-ridge':
-            save_project(ridge_from_fit(inputs,target=args.target,wavelength_um=args.wavelength,
+            wavelength=args.wavelength
+            if wavelength is None:
+                waves=inputs.table.wavelength_um
+                wavelength=.95 if waves[0] <= .95 <= waves[-1] else waves[len(waves)//2]
+            save_project(ridge_from_fit(inputs,target=args.target,wavelength_um=wavelength,
                                         allow_failed_fit=args.allow_failed_fit),args.output)
         elif args.operation=='fit-assign':
             from .project import read_project

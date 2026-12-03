@@ -8,7 +8,7 @@ type SourceUncertainty={independent_wavelengths:number;independent_with_overlapp
 type Comparison={published_uncertainty?:SourceUncertainty;left:string;right:string;rows:{wavelength_um:number;rounded_k:{joint_interval:[number,number]|null};
   rounded_minimum_worst_absolute_k_error:number;film_flux_left:{A:number};film_flux_right:{A:number}}[]};
 
-export function MaterialTableComparison({left,defaultStep}:{left:OpticalTable;defaultStep:string}){
+export function MaterialTableComparison({left,defaultStep,compareWithSchinke=false}:{left:OpticalTable;defaultStep:string;compareWithSchinke?:boolean}){
   const [open,setOpen]=useState(false),[right,setRight]=useState<OpticalTable>();
   const [thickness,setThickness]=useState('1'),[leftStep,setLeftStep]=useState(defaultStep),[rightStep,setRightStep]=useState('0.001');
   const [result,setResult]=useState<Comparison>(),[busy,setBusy]=useState(false),[error,setError]=useState('');
@@ -17,11 +17,11 @@ export function MaterialTableComparison({left,defaultStep}:{left:OpticalTable;de
   useEffect(()=>{
     if(!open||right)return;
     const id=++choice.current;
-    request<OpticalTable>('/api/materials/fit/independent-silicon').then(t=>{
-      if(id===choice.current){setRight(t);setRightStep('0.001');}
+    request<OpticalTable>(compareWithSchinke?'/api/materials/fit/example?dataset=silicon-295K':'/api/materials/fit/independent-silicon').then(t=>{
+      if(id===choice.current){setRight(t);setRightStep(compareWithSchinke?'0.0000001':'0.001');}
     }).catch(e=>{if(id===choice.current)setError(e.message);});
     return ()=>{choice.current++;};
-  },[open,right]);
+  },[open,right,compareWithSchinke]);
   const readRight=async(file?:File)=>{
     if(!file)return;
     const id=++choice.current;

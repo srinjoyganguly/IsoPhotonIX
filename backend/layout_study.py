@@ -14,7 +14,7 @@ class LayoutSettings(StrictModel):
     field_probe_um: Vec3 | None = Field(default=None, exclude_if=lambda value: value is None)
     wavelength_um: float = Field(1.55, ge=.5, le=3.)
     cladding_index: float = Field(1., ge=1., le=2.5)
-    resolution: int = Field(16, ge=10, le=40)
+    resolution: int = Field(16, ge=10, le=50)
     duration_fs: float = Field(35., ge=5., le=120.)
     interface_sampling: Literal['cell-center', 'yee-average', 'yee-half-open'] = Field(
         default='cell-center', exclude_if=lambda value: value == 'cell-center')
