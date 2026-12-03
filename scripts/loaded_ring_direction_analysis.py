@@ -153,6 +153,12 @@ def stage_data(data):
         perf=m['performance']
         timing[role]={'id':perf['acquisition_id'],'cuda_s':perf['cuda_event_elapsed_seconds'],
              'wall_s':m['wall_s'],'cells':perf['cells'],'steps':perf['steps'],'device':perf['device_kind'],
+             'grid_shape':perf['grid_shape'],'spacing_um':perf['spacing_um'],'dt_seconds':perf['dt_seconds'],
+             'simulated_duration_fs':perf['simulated_time_fs'],'compilation_s':perf['compile_seconds'],
+             'synchronized_stepping_s':perf['synchronized_step_seconds'],'step_batches':perf['step_batches'],
+             'million_cell_steps_per_elapsed_CUDA_s':perf['cells']*perf['steps']/(1e6*perf['cuda_event_elapsed_seconds']),
+             'million_cell_steps_per_synchronized_s':perf['million_cell_steps_per_second'],
+             'kernel_active_s':perf['kernel_active_seconds'],'kernel_timing_note':perf['kernel_timing_note'],
              'pre_run_MiB':r['pre_run_MiB'],'post_run_MiB':r['post_run_MiB'],'sampled_board_ranges':sample_summary,
              'hardware_samples':len(trace['samples']),'telemetry_errors':trace['errors']}
     if len(implementations)!=1:raise ValueError('Mixed numerical implementations, devices or installations.')
@@ -185,6 +191,11 @@ def baseline_check(data,baseline):
     dp=float(np.max(abs(abs(new)**2-abs(old_s)**2)))
     dphase=float(np.max(abs(np.angle(new*old_s.conj())[:,phase_mask])))
     return dict(material_equal=True,source_and_offsets_equal=True,sample_times_equal=True,
+                unchanged_geometry_run=dict(acquisition_id=old['native']['performance']['acquisition_id'],
+                    native_acquisition_receipt_sha256=digest(dpath.with_suffix('.json')),
+                    cuda_s=old['native']['performance']['cuda_event_elapsed_seconds'],
+                    observed_ring_over_unobserved_cuda_s_ratio=m['performance']['cuda_event_elapsed_seconds']/old['native']['performance']['cuda_event_elapsed_seconds'],
+                    caveat='Elapsed CUDA events include the native stepping batches. Run-to-run clock and temperature can vary. This paired timing ratio cannot isolate observer overhead.'),
                 native_temporal_projection_max_absolute_change=max_native_trace_difference,
                 max_external_power_difference=dp,max_resolved_external_phase_difference_rad=dphase,
                 qualified=dp<=.002 and dphase<=.02),inc
