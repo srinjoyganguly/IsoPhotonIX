@@ -4,10 +4,12 @@ import { RunPassport } from './RunPassport';
 import { VolumeSlices } from './Study3DPanel';
 import { PropagationComparison } from './PropagationComparison';
 import { CodeExport } from './CodeExport';
-import { isFieldStudy, isFilmStudy, isModalStudy, type Project, type ProjectStudy, type StudyTarget as Target } from './projectStore';
+import { isFieldStudy, isFilmStudy, isModalStudy, isPeriodicStudy, type Project, type ProjectStudy, type StudyTarget as Target } from './projectStore';
 import { ProjectModalForm, ModalAdmission, useModalAdmission, useStudyAdmission } from './ProjectModalStudy';
 import {FilmForm, FilmAdmission, useFilmAdmission} from './ProjectFilmStudy';
 import {ProjectFieldStudy,hasCausalSolid} from './ProjectFieldStudy';
+import {ProjectDiffraction, DiffractionAdmission, useDiffractionAdmission, useDiffractionTarget} from './ProjectDiffraction';
+const DiffractionResults=lazy(()=>import('./DiffractionResults').then(m=>({default:m.DiffractionResults})));
 const LayoutProbe=lazy(()=>import('./LayoutProbe').then(m=>({default:m.LayoutProbe})));
 const FilmResults=lazy(()=>import('./FilmResults').then(m=>({default:m.FilmResults})));
 
@@ -16,8 +18,8 @@ const ModalMesh=lazy(()=>import('./ModalMesh').then(m=>({default:m.ModalMesh})))
 const MatrixResults = lazy(()=>import('./ModalPorts').then(m=>({default:m.MatrixResults})));
 
 type Job = { id: string; status: string; waiting_for?: string; error?: string; logs?: string; result?: Record<string, unknown>; config?: {study_type:string;resolution?:number;field_probe_um?:{x:number;y:number;z:number}}; project?: { id: string; study_id: string } };
-const targetKey = (t: Pick<Target, 'solver' | 'device'>) => t.solver + '/' + t.device;
-const targetsLabel = (t: Pick<Target, 'solver' | 'device'>) => (t.solver === 'meep' ? 'Meep' : 'FDTDX') + ' · ' + t.device.toUpperCase();
+const targetKey = (t: {solver:string;device:string}) => t.solver + '/' + t.device;
+const targetsLabel = (t: {solver:string;device:string}) => (t.solver === 'fourier-modal' ? 'Fourier modal' : t.solver === 'meep' ? 'Meep' : 'FDTDX') + ' · ' + t.device.toUpperCase();
 export function ProjectStudies({ project, onChange }: { project: Project; onChange: (studies: ProjectStudy[]) => void }) {
   const [id, setId] = useState(project.studies[0]?.id ?? '');
   const study = project.studies.find(s => s.id === id);
@@ -25,10 +27,13 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const solid=project.geometry.objects.length===1?project.geometry.objects[0]:undefined;
   const causal=hasCausalSolid(project);
   const planar=causal&&solid?.kind==='box'&&solid.size.x===project.geometry.domain.x&&solid.size.y===project.geometry.domain.y;
-  const [newKind,setNewKind]=useState<'field'|'modal'|'film'>(()=>
-    planar?'film':project.geometry.objects.some(o=>o.id==='core-right')?'modal':'field');
+  const [newKind,setNewKind]=useState<'field'|'modal'|'film'|'periodic'>(()=>
+    project.geometry.name==='Periodic diffraction cell'?'periodic':planar?'film':project.geometry.objects.some(o=>o.id==='core-right')?'modal':'field');
   const modal=study ? isModalStudy(study) : newKind==='modal';
   const film=study ? isFilmStudy(study) : newKind==='film';
+  const periodic=study ? isPeriodicStudy(study) : newKind==='periodic';
+  const periodicStudy=study&&isPeriodicStudy(study)?study:undefined;
+  const periodicValidation=useDiffractionAdmission(project,editing?undefined:periodicStudy);
   const filmStudy=study && isFilmStudy(study)?study:undefined;
   const filmValidation=useFilmAdmission(project,editing ? undefined : filmStudy);
   const modalStudy=study && isModalStudy(study)?study:undefined;
@@ -36,12 +41,12 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const fieldStudy=study&&isFieldStudy(study)?study:undefined;
   const checkedField=fieldStudy&&(causal||fieldStudy.settings.field_probe_um)?fieldStudy:undefined;
   const fieldValidation=useStudyAdmission<unknown>(project,editing?undefined:checkedField);
-  const invalidConfig=(film&&!filmValidation.data)||(modal&&!validation.data?.valid)||(!!checkedField&&!fieldValidation.data);
+  const invalidConfig=(periodic&&!periodicValidation.data)||(film&&!filmValidation.data)||(modal&&!validation.data?.valid)||(!!checkedField&&!fieldValidation.data);
   const [compareOpen, setCompareOpen] = useState(false);
   const [circuitOpen,setCircuitOpen]=useState(false);
   const circuitButton=useRef<HTMLButtonElement>(null);
   const compareButton = useRef<HTMLButtonElement>(null);
-  const endpoint=modal?'/api/ports3d/capabilities':'/api/capabilities';
+  const endpoint=periodic?'':modal?'/api/ports3d/capabilities':'/api/capabilities';
   const [capability,setCapability]=useState<{endpoint:string;targets:Target[]}>();
   const candidates=capability?.endpoint===endpoint?capability.targets:[];
   const targets=film?candidates.filter(t=>t.solver==='meep'&&t.device==='cpu'):candidates;
@@ -53,11 +58,13 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const [priority, setPriority] = useState('normal');
   const [prerequisite, setPrerequisite] = useState('');
   const [retry, setRetry] = useState(0);
+  const periodicTarget=useDiffractionTarget(editing?'':periodicStudy?.settings.device??'',retry);
   const [pageSize, setPageSize] = useState(0);
   const job = jobs.find(j => j.id === jobId && j.project?.study_id === id);
   useEffect(() => {
     let active = true;
     setTargetError('');
+    if(!endpoint)return;
     request<{ targets: Target[] }>(endpoint + (retry ? '?refresh=true' : '')).then(r => { if (active) setCapability({endpoint,targets:r.targets}); })
       .catch(e => { if (active) setTargetError(e.message); });
     return () => { active = false; };
@@ -127,13 +134,14 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
       setJobs(old=>old.map(j=>j.id===value?full:j));
     } catch(e) {setError((e as Error).message);}
   }
-  const available = !!study && targets.some(t => t.available && targetKey(t) === targetKey(study.settings));
+  const available = !!study && (periodic ? !!periodicTarget?.available : targets.some(t => t.available && targetKey(t) === targetKey(study.settings)));
   const previous = jobs.filter(j => j.project?.study_id === id);
   return <section className="study-workspace"><aside className="studio-card"><h2>Studies</h2>
     {project.studies.map(s => <button key={s.id} aria-pressed={id === s.id} className="study-link" onClick={() => select(s.id)}>{s.name}<small>{targetsLabel(s.settings)}</small></button>)}
     <button className="studio-action" disabled={(!id && newKind==='field') || busy || project.studies.length >= 64} onClick={() => {setNewKind('field');select('');}}>New field study</button>
     <button className="studio-action" disabled={(!id && newKind==='modal') || busy || project.studies.length >= 64} onClick={() => {setNewKind('modal');select('');}}>New two-port study</button>
     <button className="studio-action" disabled={(!id && newKind==='film') || busy || project.studies.length>=64} onClick={()=>{setNewKind('film');select('');}}>New causal-film study</button>
+    <button className="studio-action" disabled={(!id&&newKind==='periodic')||busy||project.studies.length>=64} onClick={()=>{setNewKind('periodic');select('');}}>New diffraction study</button>
     <div className="study-analysis"><h3>Analysis</h3><button className="studio-action" ref={compareButton} onClick={() => setCompareOpen(true)}>Compare propagation</button>
       <button className="studio-action" ref={circuitButton} onClick={()=>setCircuitOpen(true)}>Measured optical circuit</button></div>
     {circuitOpen&&<Suspense fallback={<p role="status">Opening circuit analysis…</p>}><MeasuredCircuit onClose={()=>{
@@ -141,24 +149,30 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
     }}/></Suspense>}
     {compareOpen && <PropagationComparison onClose={() => { setCompareOpen(false); requestAnimationFrame(() => compareButton.current?.focus()); }}/>}
   </aside><article className="studio-card study-content">
-    <h2>{study?.name ?? (film?'New causal-film study':modal?'New two-port study':'New field study')}</h2>
-    <p className="studio-muted">{film ? 'Measure reflection, transmission and absorption of a uniform dispersive film in vacuum. Compare its face-referenced field amplitudes with the analytic slab solution.' : modal ? 'Measure the fundamental guided mode at two physical planes. Each port launches a reference and a device run to determine complex transmission and reflection.' : 'Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.'}</p>
+    <h2>{study?.name ?? (periodic?'New diffraction study':film?'New causal-film study':modal?'New two-port study':'New field study')}</h2>
+    <p className="studio-muted">{periodic ? 'Illuminate one periodic cell with a TE plane wave. Inspect the field and the reflected and transmitted power in each diffraction order.' : film ? 'Measure reflection, transmission and absorption of a uniform dispersive film in vacuum. Compare its face-referenced field amplitudes with the analytic slab solution.' : modal ? 'Measure the fundamental guided mode at two physical planes. Each port launches a reference and a device run to determine complex transmission and reflection.' : 'Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.'}</p>
     {targetError && <p className="studio-error" role="alert">{targetError}</p>}
-    {(targetError || !targets.some(t => t.available)) && <button className="studio-action" onClick={() => setRetry(n => n + 1)}>Refresh execution targets</button>}
-    {editing || !study ? (film
+    {periodicTarget&&!periodicTarget.available&&<p role="alert">{periodicTarget.reason}</p>}
+    {((!periodic&&(targetError||!targets.some(t=>t.available)))||(periodicTarget&&!periodicTarget.available)) && <button className="studio-action" onClick={() => setRetry(n => n + 1)}>Refresh execution targets</button>}
+    {editing || !study ? (periodic
+      ? <ProjectDiffraction key={periodicStudy?.id??'new-periodic'} project={project} study={periodicStudy} onApply={apply}/>
+      : film
       ? <FilmForm key={filmStudy?.id??'new-film'} project={project} study={filmStudy} targets={targets} onApply={apply}/>
       : modal
       ? <ProjectModalForm key={modalStudy?.id ?? 'new-modal'} project={project} study={modalStudy} targets={targets} onApply={apply}/>
       : <ProjectFieldStudy project={project} key={study?.id ?? 'new-field'} study={study && isFieldStudy(study)?study:undefined} targets={targets} onApply={apply}/>) : <>
-      <dl className="study-summary">{(!isFieldStudy(study)
+      <dl className="study-summary">{(isPeriodicStudy(study)
+        ? [['Execution target',targetsLabel(study.settings)],['Fourier orders',String(2*study.settings.half_orders+1)],['Wavelengths',study.settings.wavelength_um.join(', ')+' µm'],['Incidence',study.settings.incidence_deg+'°']]
+        : !isFieldStudy(study)
         ? [['Execution target',targetsLabel(study.settings)],['Wavelengths',study.settings.wavelength_min_um+'–'+study.settings.wavelength_max_um+' µm'],['Resolution',study.settings.resolution+' cells/µm'],['Samples',String(study.settings.frequency_points)]]
         : [['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um + ' µm'],['Resolution',study.settings.resolution + ' cells/µm'],['Duration',study.settings.duration_fs + ' fs']]
       ).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       {modal && <ModalAdmission value={validation}/>}
+      {periodic && <DiffractionAdmission check={periodicValidation}/>}
       {film && <FilmAdmission admission={filmValidation}/>}
       {checkedField&&fieldValidation.error&&<p role="alert" className="studio-error">{fieldValidation.error}</p>}
       {checkedField&&fieldValidation.data!==undefined&&checkedField.settings.field_probe_um&&<p className="studio-muted">Electric-field probe at ({Object.values(checkedField.settings.field_probe_um).join(', ')}) µm · native Meep interpolation</p>}
-      <div className="studio-tools"><button className="studio-action primary" disabled={busy || !available || !!running || invalidConfig} onClick={()=>void run()}>{busy ? 'Submitting…' : film ? 'Run causal-film study' : modal ? 'Run two-port study' : 'Run field study'}</button>
+      <div className="studio-tools"><button className="studio-action primary" disabled={busy || !available || !!running || invalidConfig} onClick={()=>void run()}>{busy ? 'Submitting…' : periodic ? 'Run diffraction study' : film ? 'Run causal-film study' : modal ? 'Run two-port study' : 'Run field study'}</button>
         <button className="studio-action" onClick={() => setEditing(true)}>Edit study</button><CodeExport value={project} projectStudyId={study.id} disabled={invalidConfig} /></div>
       <details className="studio-queue"><summary>Schedule a study</summary>
         <label>Queue priority<select value={priority} onChange={e=>setPriority(e.target.value)}>
@@ -186,7 +200,8 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
         onClick={()=>void cancel(job.id)}>Cancel run</button>}
       <details className="run-log"><summary>Worker log</summary><pre>{job.logs || 'No worker output recorded yet.'}</pre></details>
       {job.error && <p role="alert" className="studio-error">{job.error}</p>}{job.status === 'completed' && <>
-        {job.config?.study_type==='causal-film-1d' ? <Suspense fallback={<p role="status">Reading measured film spectrum…</p>}><FilmResults key={job.id} id={job.id}/></Suspense>
+        {job.config?.study_type==='periodic-te'?<Suspense fallback={<p role="status">Reading diffraction orders and fields…</p>}><DiffractionResults key={job.id} id={job.id}/></Suspense>
+        : job.config?.study_type==='causal-film-1d' ? <Suspense fallback={<p role="status">Reading measured film spectrum…</p>}><FilmResults key={job.id} id={job.id}/></Suspense>
         : job.config?.study_type==='waveguide-ports-3d' ? <>
           <Suspense fallback={<p role="status">Opening the measured matrix…</p>}><MatrixResults key={job.id} job={{id:job.id,config:{study_type:'waveguide-ports-3d'}}}/></Suspense>
           <details><summary>Inspect forward-device 3D fields</summary><VolumeSlices key={job.id} job={job}/></details>

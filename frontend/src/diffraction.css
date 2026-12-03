@@ -1,0 +1,8 @@
+.diffraction-results label,.diffraction-map label{display:grid;gap:5px;font-size:13px}.diffraction-results select{width:max-content;max-width:100%}
+.diffraction-controls{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.diffraction-table,.studio [aria-label="Periodic geometry check"] .mesh-scroll{overflow-x:auto}
+.diffraction-table table,.studio [aria-label="Periodic geometry check"] table{border-collapse:collapse;font-size:13px}.diffraction-table caption,.studio [aria-label="Periodic geometry check"] caption{text-align:left;font-weight:bold}
+.diffraction-table th,.diffraction-table td,.studio [aria-label="Periodic geometry check"] th,.studio [aria-label="Periodic geometry check"] td{text-align:left;border-bottom:1px solid var(--line);padding:5px 9px}
+.diffraction-image{position:relative;width:min(100%,600px);margin-top:8px;overflow:hidden;border:1px solid var(--line)}.diffraction-image canvas{width:100%;height:auto;display:block;cursor:crosshair}
+.diffraction-image i{position:absolute;pointer-events:none;width:8px;height:8px;border:1px solid white;background:#111;border-radius:50%;transform:translate(-50%,-50%)}
+.diffraction-map input{max-width:100%}

@@ -20,7 +20,10 @@ export type FilmSettings = {heat_flow?:FilmHeatSettings;schema_version:8;study_t
 export type FilmStudy={id:string;name:string;settings:FilmSettings};
 export type FieldStudy = { id: string; name: string; settings: FieldSettings };
 export type ModalStudy = { id: string; name: string; settings: ModalSettings };
-export type ProjectStudy = FieldStudy | ModalStudy | FilmStudy;
+export type PeriodicStudy={id:string;name:string;settings:{schema_version:9;study_type:'periodic-te';solver:'fourier-modal';device:'cpu'|'gpu';
+  top_index:number;bottom_index:number;background_index:number;incidence_deg:number;wavelength_um:number[];half_orders:number;field_wavelength_index:number|null}};
+export type ProjectStudy = FieldStudy | ModalStudy | FilmStudy | PeriodicStudy;
+export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te';}
 export function isFilmStudy(study:ProjectStudy):study is FilmStudy {return study.settings.study_type==='causal-film-1d';}
 export function isFieldStudy(study:ProjectStudy):study is FieldStudy {return study.settings.study_type==='layout-3d';}
 export type StudyTarget = { solver: FieldSettings['solver']; device: FieldSettings['device']; available: boolean; reason?: string; device_name?: string };
@@ -39,6 +42,10 @@ export async function finiteStripStarter(): Promise<GeometryDocument> {
     component_id: 'strip', parameters: {length_um: 3, width_um: .5, height_um: .35},
   });
   return built.geometry;
+}
+
+export async function periodicStarter():Promise<GeometryDocument>{
+  return (await request<Project>('/api/periodic/example')).geometry;
 }
 
 export async function causalLayoutStarter():Promise<GeometryDocument> {
