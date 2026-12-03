@@ -20,7 +20,11 @@ def row(value):
 
 def build():
     rows=[];tidy=published=None
-    for key,label,name in ROUTES:
+    routes=ROUTES
+    finer_name="ring-r28-device.json"
+    if (BASE/finer_name).is_file():
+        routes=(*routes,("r28","28 cells/µm · independent refinement",finer_name))
+    for key,label,name in routes:
         path=BASE/name
         if not path.is_file():
             if key=="r24-long":continue
@@ -33,22 +37,37 @@ def build():
         if published and pub!=published:raise ValueError("Inconsistent public reference between native acquisitions.")
         published=pub
         peaks=[row(p) for p in d["all_three_peaks"]]
-        bands={ch:dict(eligible=v["absolute_phase_eligible_count"],within_0p10=v["absolute_phase_within_0p10_count"])
-               for ch,v in d["commercial_fixed_mode"].items()}
-        near=min(d["selected_bins"],key=lambda b:abs(1000*b["wavelength_um"]-pub["wavelength_nm"]))
+        absolute=d["commercial_fixed_mode"]
+        if key=="r28":
+            bands={ch:dict(eligible=v["phase"]["eligible"],within_0p10=v["phase"]["within_limit"]) for ch,v in absolute.items()}
+            bins=d["selected"]
+            power_key="common_power"
+        else:
+            bands={ch:dict(eligible=v["absolute_phase_eligible_count"],within_0p10=v["absolute_phase_within_0p10_count"])
+                   for ch,v in absolute.items()}
+            bins=d["selected_bins"]
+            power_key="native_power"
+        near=min(bins,key=lambda b:abs(1000*b["wavelength_um"]-pub["wavelength_nm"]))
         role=d["native_timings"]["plus-half"]
         new=d.get("duration_only_test",{})
         wall=d.get("matched_wall_comparison",{})
         gate=wall.get("r20_registered_structural_remedy_pass",wall.get("r24_registered_structural_remedy_pass",
                        new.get("original_structural_confirmation_pass")))
-        if not isinstance(gate,bool):raise ValueError("Missing original optical wall-remedy decision.")
+        if key!="r28" and not isinstance(gate,bool):raise ValueError("Missing original optical wall-remedy decision.")
         holdout=new.get("all_physical_time_checks_pass")
         timing={k:role[k] for k in ("acquisition_id","device_kind","cells","steps","grid_shape","simulated_time_fs","cuda_event_elapsed_seconds","compile_seconds")}
         rows.append(dict(id=key,label=label,mesh=d["resolution"],peaks=peaks,source_url="https://github.com/srinjoyganguly/IsoPhotonIX/blob/"+commit+"/docs/verification/"+name,
             source_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),central_error_nm=peaks[1]["wavelength_nm"]-pub["wavelength_nm"],
             central_drop_error=peaks[1]["drop_power"]-pub["drop_power"],vendor_selected_bin_nm=near["wavelength_um"]*1000,
-            vendor_selected_bin_native_power=near["native_power"],commercial_phase=bands,structural_gate=gate,
-            duration_holdout=holdout,clock=timing,field_and_two_references_cuda_seconds=d["field_acquisitions_cuda_seconds"]))
+            vendor_selected_bin_native_power=near[power_key],commercial_phase=bands,structural_gate=gate,
+            duration_holdout=holdout,clock=timing,field_and_two_references_cuda_seconds=sum(d["native_timings"][role]["cuda_event_elapsed_seconds"]
+            for role in ("bottom-reference","top-reference","plus-half"))))
+        if key=="r28":
+            rows[-1]["independent_refinement"]=dict(
+                local_r24_to_r28=d["r24_to_r28_local"]["passed"],
+                extrapolation=d["all_three_meshes"]["registered_asymptotic_pass"],
+                central_wavelength_change_nm=d["r24_to_r28_local"]["position_change_nm"],
+                central_power_change=d["r24_to_r28_local"]["height_change"])
         reference=d["independent_Tidy3D_reference"]
         tidy={k:reference[k] for k in ("source_url","published_central_nm","measured_central_nm","central_difference_nm","stable_bins","total_bins")}
     return dict(schema=1,components="Finite-height bus-loaded add/drop ring",rows=rows,lumerical=published,tidy3d=tidy,

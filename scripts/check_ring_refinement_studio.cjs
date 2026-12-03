@@ -32,7 +32,12 @@ async function main(){
         assert((await table.locator('tbody tr').nth(1).innerText()).includes(r.peaks[1].drop_power.toFixed(5)));
         const current=await panel.innerText();
         assert(current.includes(r.vendor_selected_bin_native_power[2].toFixed(5)));
-        assert(current.includes(r.structural_gate?'passed':'failed'));
+        if(r.independent_refinement){
+          assert(current.includes('Independent 24-to-28 mesh check '+(r.independent_refinement.local_r24_to_r28?'passed':'failed')));
+          assert(current.includes('Three-mesh extrapolation '+(r.independent_refinement.extrapolation?'passed':'failed')));
+        }else{
+          assert(current.includes('Curved-wall remedy at this mesh '+(r.structural_gate?'passed':'failed')));
+        }
         const details=panel.locator('details');
         if(!await details.evaluate(e=>e.open))await details.locator('summary').click();
         assert((await details.innerText()).includes(r.clock.cuda_event_elapsed_seconds.toFixed(2)));

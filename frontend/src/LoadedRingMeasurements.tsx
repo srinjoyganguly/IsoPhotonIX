@@ -3,7 +3,8 @@ import {request} from './api';
 
 type Peak={wavelength_nm:number;drop_power:number;stable:boolean;window_power_span:number};
 type Row={id:string;label:string;peaks:Peak[];source_url:string;central_error_nm:number;central_drop_error:number;
-  vendor_selected_bin_nm:number;vendor_selected_bin_native_power:number[];structural_gate:boolean;duration_holdout:boolean|null;
+  vendor_selected_bin_nm:number;vendor_selected_bin_native_power:number[];structural_gate:boolean|null;duration_holdout:boolean|null;
+  independent_refinement?:{local_r24_to_r28:boolean;extrapolation:boolean;central_wavelength_change_nm:number;central_power_change:number};
   clock:{device_kind:string;cells:number;steps:number;cuda_event_elapsed_seconds:number;compile_seconds:number};
   field_and_two_references_cuda_seconds:number;commercial_phase:Record<string,{eligible:number;within_0p10:number}>};
 type Catalog={rows:Row[];channel_order:string[];common_planes_x_um:number[];note:string;
@@ -34,7 +35,10 @@ export function LoadedRingMeasurements(){
         <td>{p.drop_power.toFixed(5)}</td><td>{p.window_power_span.toFixed(5)}</td><td>{p.stable?'Passed':'Open'}</td></tr>)}</tbody></table>
     <p>Central wavelength difference {signed(data.central_error_nm,3)} nm. Own-peak drop-power difference {signed(data.central_drop_error,5)}.
       {' '}At the filed wavelength, measured drop power is {data.vendor_selected_bin_native_power[2].toFixed(5)}.</p>
-    <p>Curved-wall remedy at this mesh <strong>{data.structural_gate?'passed':'failed'}</strong>.
+    <p>{data.structural_gate!==null&&<>Curved-wall remedy at this mesh <strong>{data.structural_gate?'passed':'failed'}</strong>.</>}
+      {data.independent_refinement&&<>Independent 24-to-28 mesh check <strong>{data.independent_refinement.local_r24_to_r28?'passed':'failed'}</strong>.
+        {' '}Central wavelength changed by {signed(data.independent_refinement.central_wavelength_change_nm,3)} nm and drop power by {signed(data.independent_refinement.central_power_change,5)}.
+        {' '}Three-mesh extrapolation <strong>{data.independent_refinement.extrapolation?'passed':'failed'}</strong>.</>}
       {data.duration_holdout!==null&&<> Double-duration check <strong>{data.duration_holdout?'passed':'failed'}</strong>.</>}</p>
     <details><summary>Commercial phase comparison and GPU time</summary>
       <p>Native spectra share X reference planes at {catalog.common_planes_x_um.join(', ')} µm. The commercial phase checks use the filed port planes and the fixed modal basis.</p>
