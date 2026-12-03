@@ -105,6 +105,8 @@ In the lossless 80-cell/µm local Tidy3D calculation, the mode near the physical
 
 The binary-guide control uses the installed Tidy3D 2.11.2 CPU mode solver with its optional subpixel plugin absent. Flexcompute documents that its separate local subpixel plugin requires an API key and a standard Python virtual environment. IsoPhotonIX's shared-tensor control uses the public custom-material interface directly, and its results and scope are recorded separately above. [Tidy3D 2.11.2 configuration](https://docs.flexcompute.com/projects/tidy3d/en/v2.11.2/configuration/reference.html) · [Plugin installation and authentication](https://docs.flexcompute.com/projects/tidy3d/en/v2.11.2/install.html)
 
+All ten registered high-index-shift solves finished. With the local Tidy3D core extinction increased from 0 to 0.001 on the 80-cell/µm grid, the best single-candidate E/H overlap was 0.005524. The four complex indices clustered near 3.121887 + 0.769737i in both cases. Changing the basis inside that cluster cannot recover the guide field on the measured aperture. A separate electric and magnetic projection into all four measured fields, allowing independently chosen coefficients, bounds the possible balanced overlap at **0.003281 for the lossless core and 0.008041 for the absorbing core**. Both miss 0.95. SVD, QR and a unitary rotation of each full-rank basis agreed within 1.9 × 10⁻¹⁵ across the ten cases. Six clusters exclude recovery, including all four quarter-cell shifts at 40 cells/µm. The neutral 28- and 40-cell/µm controls identified the physical guide directly. The r80 pair therefore supplies candidate diagnostics only. Modal attenuation remains unassigned for this search. [Registered subspace test](verification/vector-lossy-cluster-protocol.json) · [Ten measured bounds](verification/vector-lossy-cluster.json) · [Original signed candidate indices, fields and timings](verification/vector-lossy-tidy-tracking.json)
+
 #### Replaying the open-guide field comparison
 
 Studio's **Download evidence** includes the original measured JSON, a standard-library Python reviewer and a Jupyter notebook. To regenerate the physical fields from source, run the following from the repository root with a new output directory. Set `MODE_PYTHON` to the NumPy/SciPy solver interpreter and `TIDY_PYTHON` to the local Tidy3D 2.11.2 interpreter. The figure also uses Matplotlib and Pillow. This local CPU run stores the field arrays and a source-checked completion receipt after each stage.
@@ -121,7 +123,7 @@ out="$PWD/datasets/open-guide-reproduction"
 "$TIDY_PYTHON" scripts/plot_lossy_mode_cluster.py "$out/native" "$out/four" "$out/single" "$out/fields.webp"
 ```
 
-Repeat the same command and directory to resume completed stages with matching acquisition code and inputs. The lossless 80-cell/µm four-mode stage took 9,317.7 seconds on the measured machine. Near-degenerate individual eigenvectors can rotate between eigensolver builds. The projection bound tests the full four-candidate span.
+Repeat the same command and directory to resume completed stages with matching acquisition code and inputs. The 80-cell/µm four-mode stages took 9,317.7 seconds for the lossless guide and 10,292.1 seconds for the absorbing guide on a single CPU core. Near-degenerate individual eigenvectors can rotate between eigensolver builds. The projection bound tests the full four-candidate span.
 
 ### Recovering a near-cutoff external port
 
