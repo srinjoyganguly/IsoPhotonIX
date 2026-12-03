@@ -12,7 +12,7 @@ from compare_vector_step_meep import observations,project
 from measure_open_vector_step_meep import APERTURES,verified
 
 
-def evaluate(raw,eme,reference_folder,refinement):
+def evaluate(raw,eme,reference_folder,refinement,matched):
     survey=json.loads(refinement.read_bytes())
     if not survey["eligible_bilateral_settings"]:
         raise ValueError("There is no independently admitted native source pair.")
@@ -35,6 +35,10 @@ def evaluate(raw,eme,reference_folder,refinement):
         straights[width]=dict(file_sha256=digest(file),qualified=straight["physical_purity_gate"],
                              aperture=straight["measurements"][-1],aperture_change=straight["aperture_4_to_5_complex_delta"])
     _,mat,eme_receipt=local_eme(eme)
+    finer=json.loads(matched.read_bytes())
+    if finer["original_matrix_sha256"]!=eme_receipt["fields_sha256"] or finer["grid"]!=[192,192]:
+        raise ValueError("The matched transverse eigenfields do not trace to the original physical ports.")
+    fresh=next((sample for sample in finer["measured"] if sample["plane_um"]==1.25 and "S_re" in sample),None)
     fixed={}
     for ap in APERTURES:
         read=stage_reader(raw,"THIRD",ap)
@@ -77,7 +81,23 @@ def evaluate(raw,eme,reference_folder,refinement):
               calibrated_modal_T=T,modal_R=R,EME_t=[et.real,et.imag],EME_r=[er.real,er.imag],EME_continuity=residual,
               signed_phase_error_rad=phase,reflection_floor=floor,aperture_r_change=dr,aperture_t_change=dt,
               criteria=criteria,qualified=all(criteria.values())))
-    return dict(source_factorial_sha256=digest(refinement),chosen_native_source=choice,meep=records,open_EME=eme_receipt,
+        if fresh is None:
+            result[-1]["matched_r32"]=dict(qualified=False,reason=finer.get("withheld","The registered physical-plane matrix was unavailable."))
+        else:
+            mf=np.asarray(fresh["S_re"])+1j*np.asarray(fresh["S_im"])
+            vt,vr=mf[j,i],mf[i,i]
+            fphase=float(np.angle(t*vt.conjugate()))
+            src_gate=fresh["port_checks"][i];dest_gate=fresh["port_checks"][j]
+            gates=dict(sources=criteria["launch"],incident_and_output_gates=all(src_gate[k] and dest_gate[k] for k in
+                           ("native_port","continuity","excess_flux","mesh_complex_stability")),
+                       through_power=bool(abs(T-abs(vt)**2)<=.02),through_phase=abs(fphase)<=.08,late=criteria["late"],
+                       aperture=criteria["aperture_t"],reflection_absolute=bool(abs(r-vr)<=.01),
+                       reflection_relative=bool(abs(abs(r)-abs(vr))/max(abs(vr),1e-12)<=.25),resolved=criteria["resolved_reflection"])
+            result[-1]["matched_r32"]=dict(EME_t=[vt.real,vt.imag],EME_r=[vr.real,vr.imag],native_gate_input=src_gate,
+                         native_gate_output=dest_gate,EME_interface_continuity=fresh["continuity"][i],signed_phase_difference_rad=fphase,
+                         absolute_complex_t_difference=float(abs(t-vt)),absolute_complex_r_difference=float(abs(r-vr)),
+                         power_difference=T-float(abs(vt)**2),criteria=gates,qualified=all(gates.values()))
+    return dict(matched_EME_sha256=digest(matched),source_factorial_sha256=digest(refinement),chosen_native_source=choice,meep=records,open_EME=eme_receipt,
                 signed_reference_planes_um=[-1.25,1.25],angular_frequency_convention="exp(-i omega t)",
                 native_straights=straights,apertures=fixed,third_channel=result,
                 limitation="The independently sampled physical source, finite transverse mesh and local EME junction controls each retain their own qualification.")
@@ -85,5 +105,5 @@ def evaluate(raw,eme,reference_folder,refinement):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    for key in ("raw","eme","straight_receipts","refinement","output"):p.add_argument(key,type=Path)
-    a=p.parse_args();a.output.write_text(json.dumps(evaluate(a.raw,a.eme,a.straight_receipts,a.refinement),separators=(",",":"),allow_nan=False)+"\n")
+    for key in ("raw","eme","straight_receipts","refinement","matched_eme","output"):p.add_argument(key,type=Path)
+    a=p.parse_args();a.output.write_text(json.dumps(evaluate(a.raw,a.eme,a.straight_receipts,a.refinement,a.matched_eme),separators=(",",":"),allow_nan=False)+"\n")
