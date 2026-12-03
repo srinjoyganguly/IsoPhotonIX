@@ -1,0 +1,9 @@
+{
+  "parent_protocol": "ring-smooth-control-protocol.json",
+  "parent_sha256": "533efaf463d6bca336f0a25825eb8c916bdc9f20f1a2b902294d6bb96c997544",
+  "decision": "Registered after the first measured section passed the straight guide at all nine wavelengths and failed added reflection and excess off-guide power on the isolated bend at all nine. At 1545.675 nm the previous section gave -0.829 rad, 0.04126 added reflected amplitude, and 0.02161 excess off-guide flux in the bend. Retain that failure. Test exactly half the index perturbation to trade phase magnitude for lower scattering. No fitting to a commercial observable.",
+  "delta_index": -0.09,
+  "length_um": 2.4,
+  "arc_center_rad_over_pi": -0.25,
+  "experiment": "Repeat just the straight and bend phase sections and compare to the same two native baseline acquisitions by exact stage, material, source/profile/clock, aperture and raw field SHA-256. The changed constitutive expression is the same as the first experiment except delta_index. All windows, crops, signs, wavelengths, physical reference planes and thresholds from the parent protocol apply unchanged. If all fixture gates pass, acquire one full r20 dual and bare left-driven smooth ring each. Use the previous independent left/right launches in the same material geometry to predict held-out fields. Keep every gate including excitation distance and frequency settling and compare measured native powers/complex phase against the earlier unshifted and vendor references. Preserve all unqualified results."
+}
