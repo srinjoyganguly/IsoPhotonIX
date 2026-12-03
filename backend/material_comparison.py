@@ -10,6 +10,10 @@ from numbers import Real
 # Five original ISFH values (nm, cm^-1, expanded relative % for k=2, K^-1).
 ISFH_SERIES = ((800,827.10,6.5,.004636), (810,754.63,6.0,.004774),
                (820,687.13,5.5,.004925), (830,624.30,5.1,.005138), (840,565.87,4.6,.005314))
+# Selected propagated k error limits from Jellison (1992), Table 1, pp. 43–44.
+# At 800 nm the original oxide correction was anchored to earlier absorption data.
+JELLISON_K_LIMITS = {800: 0.001, 810: 0.001, 820: 0.001, 830: 0.001, 840: 0.003}
+JELLISON_TRANSCRIPTION = "https://github.com/LupoLab/optmat/blob/ce855a6e8d730876b05478941885c9011f7fd0bf/src/optmat/data/values/absorption/Si/jellison_1992__k_100.csv"
 SCHINKE_ID = "a99ec1acb6992702ce504aef21359fc09159d3e23a9d051d08937a5249e1c09f"
 JELLISON_ID = "13e8b383feca15f0db2bf648e2dc1976b067725dc675669530dac458f7913e1a"
 
@@ -34,17 +38,33 @@ def _published_uncertainty(schinke, jellison, side):
         observed = jellison[wavelength].imag
         def distance(lo, hi):
             return max(0., lo-observed, observed-hi)
-        rows.append(dict(wavelength_nm=nm, alpha_cm_inverse=alpha, expanded_uncertainty_percent=relative_uncertainty,
+        error_limit = JELLISON_K_LIMITS[nm]
+        jellison_bounds = [observed-error_limit, observed+error_limit]
+
+        def interval_gap(first, second):
+            return max(0., first[0]-second[1], second[0]-first[1])
+
+        rows.append(dict(jellison_propagated_k_limit=error_limit,
+                         jellison_k_interval=jellison_bounds,
+                         independent_of_oxide_calibration=(nm != 800),
+                         gap_between_reported_limits_295K=interval_gap([lower,upper],jellison_bounds),
+                         gap_under_temperature_sensitivity=interval_gap(envelope,jellison_bounds),
+                         wavelength_nm=nm, alpha_cm_inverse=alpha, expanded_uncertainty_percent=relative_uncertainty,
                          temperature_coefficient_per_K=coefficient, schinke_k_from_alpha=measured,
                          schinke_transcribed_k=schinke[wavelength].imag, jellison_central_k=observed,
                          schinke_k_interval_295K=[lower,upper], conditional_k_envelope_293_to_303K=envelope,
                          minimum_jellison_halfwidth_for_overlap_295K=distance(lower,upper),
                          minimum_jellison_halfwidth_for_overlap_293_to_303K=distance(*envelope)))
-    return dict(schinke_table_side=side, temperature_K=295, coverage_factor=2, temperature_sensitivity_K=[293,303],
+    independent = [r for r in rows if r["independent_of_oxide_calibration"]]
+    return dict(jellison_transcription=JELLISON_TRANSCRIPTION,
+                jellison_transcription_sha256="ee9d64f6f801b2786657075d6d12e1b4e8acb094b657ea46132b60a2870aed9b",
+                independent_wavelengths=len(independent),
+                independent_with_overlapping_limits_295K=sum(r["gap_between_reported_limits_295K"]==0 for r in independent),
+                schinke_table_side=side, temperature_K=295, coverage_factor=2, temperature_sensitivity_K=[293,303],
                 source="https://isfh.de/en/datensaetze", article="https://doi.org/10.1063/1.4923379",
                 archive_sha256="6ccc2bf1e94d85330e1d9873b452d7f13b392743257dc0664a8a9bacfec62ecd",
                 jellison_source="https://doi.org/10.1016/0925-3467(92)90015-F", rows=rows,
-                scope="The 295 K interval uses the published expanded uncertainty. The separate temperature envelope holds that relative uncertainty fixed. The stated Jellison half-width is the minimum needed for overlap; the imported transcription supplies central values only.")
+                scope="The 295 K interval uses the published expanded uncertainty. The separate temperature envelope holds that relative uncertainty fixed. Jellison Table 1 supplies propagated error limits with unspecified coverage. At 800 nm the oxide calibration was anchored to prior data. Interval overlap does not assign a common statistical coverage.")
 
 
 def _samples(table):

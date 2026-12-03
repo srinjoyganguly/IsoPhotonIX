@@ -19,8 +19,12 @@ async function inspect(browser,origin,width,output) {
     await s.getByText('2 of 5 wavelengths have no common acceptable extinction coefficient after rounding.').waitFor();
     await s.getByText('Published experimental uncertainty',{exact:true}).click();
     const measured=s.getByRole('table',{name:'Schinke and Jellison experimental uncertainty'});
+    await s.getByText(/2 of 4 independently measured wavelengths/).waitFor();
     assert.equal(await measured.getByRole('row').count(),6);
     const measuredAt=nm=>measured.getByRole('row').filter({has:page.getByRole('cell',{name:String(nm),exact:true})});
+    for(const nm of [810,830])assert((await measuredAt(nm).innerText()).includes('Disjoint'));
+    for(const nm of [820,840])assert((await measuredAt(nm).innerText()).includes('Overlap'));
+    assert((await measuredAt(800).innerText()).includes('Calibration point'));
     assert((await measuredAt(810).innerText()).includes('0.001646'));
     assert((await measuredAt(830).innerText()).includes('0.001487'));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));

@@ -3,8 +3,8 @@ import {request} from './api';
 import {downloadCircuit,jsonFile,saveCircuitJson} from './circuitModel';
 
 export type OpticalTable={name:string;source:string;wavelength_um:number[];n:number[];k:number[];temperature_K?:number};
-type SourceUncertainty={rows:{wavelength_nm:number;schinke_k_interval_295K:number[];expanded_uncertainty_percent:number;
-  jellison_central_k:number;minimum_jellison_halfwidth_for_overlap_293_to_303K:number}[]};
+type SourceUncertainty={independent_wavelengths:number;independent_with_overlapping_limits_295K:number;rows:{wavelength_nm:number;schinke_k_interval_295K:number[];expanded_uncertainty_percent:number;
+  jellison_central_k:number;jellison_propagated_k_limit:number;gap_between_reported_limits_295K:number;independent_of_oxide_calibration:boolean;minimum_jellison_halfwidth_for_overlap_293_to_303K:number}[]};
 type Comparison={published_uncertainty?:SourceUncertainty;left:string;right:string;rows:{wavelength_um:number;rounded_k:{joint_interval:[number,number]|null};
   rounded_minimum_worst_absolute_k_error:number;film_flux_left:{A:number};film_flux_right:{A:number}}[]};
 
@@ -68,11 +68,11 @@ export function MaterialTableComparison({left,defaultStep}:{left:OpticalTable;de
               <td>{r.rounded_minimum_worst_absolute_k_error.toPrecision(4)}</td><td>{(r.film_flux_left.A*100).toFixed(2)}%</td><td>{(r.film_flux_right.A*100).toFixed(2)}%</td></tr>)}</tbody></table></div>
         <p>Ranges use the stated tolerance and printed precision of k. Film absorptions are calculated for a free-standing film in air.</p>
         {result.published_uncertainty&&<details aria-label="Published experimental uncertainty"><summary>Published experimental uncertainty</summary>
-          <p>Schinke et al. report expanded uncertainties at 295 K with a coverage factor of two. The last column gives the minimum uncertainty around each Jellison value needed for overlap anywhere from 293 to 303 K, holding the relative Schinke uncertainty fixed.</p>
-          <div className="circuit-table" tabIndex={0}><table aria-label="Schinke and Jellison experimental uncertainty"><thead><tr><th>λ (nm)</th><th>Schinke k interval at 295 K</th><th>Jellison k</th><th>Required Jellison half-width</th></tr></thead>
+          <p>{result.published_uncertainty.independent_with_overlapping_limits_295K} of {result.published_uncertainty.independent_wavelengths} independently measured wavelengths have overlapping experimental limits at 295 K. Schinke et al. use a coverage factor of two. Jellison reports propagated limits with unspecified coverage.</p>
+          <div className="circuit-table" tabIndex={0}><table aria-label="Schinke and Jellison experimental uncertainty"><thead><tr><th>λ (nm)</th><th>Schinke k interval at 295 K</th><th>Jellison k ± limit</th><th>Limits at 295 K</th><th>Half-width needed at 293–303 K</th></tr></thead>
           <tbody>{result.published_uncertainty.rows.map(r=><tr key={r.wavelength_nm}><td>{r.wavelength_nm}</td><td>{r.schinke_k_interval_295K.map(n=>n.toPrecision(4)).join(' to ')}</td>
-            <td>{r.jellison_central_k.toPrecision(3)}</td><td>{r.minimum_jellison_halfwidth_for_overlap_293_to_303K.toPrecision(4)}</td></tr>)}</tbody></table></div>
-          <p>The paired Jellison transcription supplies central values only. The Schinke interval uses the published experimental uncertainty.</p></details>}
+            <td>{r.jellison_central_k.toPrecision(3)} ± {r.jellison_propagated_k_limit.toPrecision(2)}</td><td>{r.independent_of_oxide_calibration?(r.gap_between_reported_limits_295K===0?'Overlap':'Disjoint'):'Calibration point'}</td><td>{r.minimum_jellison_halfwidth_for_overlap_293_to_303K.toPrecision(4)}</td></tr>)}</tbody></table></div>
+          <p>The 800 nm value helped calibrate the oxide layer and is excluded from the independent count. The last column varies the Schinke temperature while holding its relative uncertainty fixed.</p></details>}
         <button type="button" className="studio-action" onClick={()=>saveCircuitJson(result,'material-comparison.json')}>Download measurement comparison</button>
         <button type="button" className="studio-action" disabled={busy} onClick={()=>void calculate(true)}>Export comparison Python + notebook</button></>}
     </section>}

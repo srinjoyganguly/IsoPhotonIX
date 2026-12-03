@@ -1,0 +1,93 @@
+{
+  "protocol_sha256": "ad8a1c7b8182d081f170656d185a4c4e45995c6165aaa410ea6f87c51ac4adc8",
+  "table_sha256": "ee9d64f6f801b2786657075d6d12e1b4e8acb094b657ea46132b60a2870aed9b",
+  "source_record_sha256": "7e284c23ae0d8b3b91c6ce4c36f1c118b347948a82d52b481b028345065f36cc",
+  "uncertainty_level": "not stated",
+  "independent_wavelengths": 4,
+  "independent_with_overlapping_limits_295K": 2,
+  "independent_central_values_confirmed": true,
+  "altered_data_withholds_claim": true,
+  "reversed_order_agrees": true,
+  "measurements": [
+    {
+      "wavelength_nm": 800,
+      "jellison_central_k": 0.006,
+      "jellison_propagated_k_limit": 0.001,
+      "schinke_k_interval_295K": [
+        0.004923225798330867,
+        0.005607738476173661
+      ],
+      "jellison_k_interval": [
+        0.005,
+        0.007
+      ],
+      "independent_of_oxide_calibration": false,
+      "gap_between_reported_limits_295K": 0.0,
+      "gap_under_temperature_sensitivity": 0.0
+    },
+    {
+      "wavelength_nm": 810,
+      "jellison_central_k": 0.007,
+      "jellison_propagated_k_limit": 0.001,
+      "schinke_k_interval_295K": [
+        0.004572324815435986,
+        0.005156025855704411
+      ],
+      "jellison_k_interval": [
+        0.006,
+        0.008
+      ],
+      "independent_of_oxide_calibration": true,
+      "gap_between_reported_limits_295K": 0.0008439741442955893,
+      "gap_under_temperature_sensitivity": 0.0006459706972746955
+    },
+    {
+      "wavelength_nm": 820,
+      "jellison_central_k": 0.005,
+      "jellison_propagated_k_limit": 0.001,
+      "schinke_k_interval_295K": [
+        0.00423715847113071,
+        0.0047303726847014805
+      ],
+      "jellison_k_interval": [
+        0.004,
+        0.006
+      ],
+      "independent_of_oxide_calibration": true,
+      "gap_between_reported_limits_295K": 0.0,
+      "gap_under_temperature_sensitivity": 0.0
+    },
+    {
+      "wavelength_nm": 830,
+      "jellison_central_k": 0.006,
+      "jellison_propagated_k_limit": 0.001,
+      "schinke_k_interval_295K": [
+        0.0039131615331964055,
+        0.004333754237502025
+      ],
+      "jellison_k_interval": [
+        0.005,
+        0.007
+      ],
+      "independent_of_oxide_calibration": true,
+      "gap_between_reported_limits_295K": 0.0006662457624979747,
+      "gap_under_temperature_sensitivity": 0.0004868708891498435
+    },
+    {
+      "wavelength_nm": 840,
+      "jellison_central_k": 0.004,
+      "jellison_propagated_k_limit": 0.003,
+      "schinke_k_interval_295K": [
+        0.0036085644544164566,
+        0.003956560187966052
+      ],
+      "jellison_k_interval": [
+        0.001,
+        0.007
+      ],
+      "independent_of_oxide_calibration": true,
+      "gap_between_reported_limits_295K": 0.0,
+      "gap_under_temperature_sensitivity": 0.0
+    }
+  ]
+}

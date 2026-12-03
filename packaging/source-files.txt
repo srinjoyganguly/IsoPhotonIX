@@ -149,6 +149,8 @@ docs/verification/ring-upper-response-geometry.json
 docs/verification/ring-upper-source-halos.json
 docs/verification/silicon-experimental-uncertainty-protocol.json
 docs/verification/silicon-experimental-uncertainty.json
+docs/verification/silicon-paired-error-limits-protocol.json
+docs/verification/silicon-paired-error-limits.json
 docs/verification/silicon-table-feasibility.json
 docs/verification/silicon-uncertainty-studio.json
 docs/verification/slab-modes-fdtd.json
@@ -434,6 +436,7 @@ scripts/qualify_loaded_ring_poles.py
 scripts/qualify_material_fit.py
 scripts/qualify_material_refinement.py
 scripts/qualify_measured_corners.py
+scripts/qualify_paired_silicon_limits.py
 scripts/qualify_ring_loaded_paths.py
 scripts/qualify_ring_upper_response.py
 scripts/qualify_sem_indices.py
