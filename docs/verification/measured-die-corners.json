@@ -3,6 +3,20 @@
   "citation": "https://doi.org/10.1364/PRJ.6.001008",
   "published_input": "Table 4 paired width/height means and uncertainties, Fig. 2/Section 6 sidewall assumption.",
   "published_source_sha256": "98f6a56bdc99006801a8ba0692da8c17243138831cd09c9e39b130aff06fa4df",
+  "studio": [
+    {
+      "die": "center",
+      "width_nm": 469.34,
+      "height_nm": 211.58,
+      "top_width_nm": 432.31829714236994
+    },
+    {
+      "die": "edge",
+      "width_nm": 463.88,
+      "height_nm": 212.86,
+      "top_width_nm": 426.6343261637436
+    }
+  ],
   "conditions": {
     "wavelength_um": 1.55,
     "core_index": 3.48,
@@ -323,7 +337,308 @@
       "magnitude_change_10_to_14": 3.383651865229709e-05,
       "magnitude_change_larger_window_flipped_mesh": 5.136446290521235e-08,
       "highest_mpb_minus_fem": 0.028564620591943424,
-      "highest_local_tidy3d_minus_fem": 0.005962820212197961
+      "highest_local_tidy3d_minus_fem": 0.005962820212197961,
+      "invariant_axis_control": {
+        "finite_mpb": [
+          {
+            "die": "center",
+            "mesh": 128,
+            "invariant_extrusion_um": 1.0,
+            "bottom_width_um": 0.46934,
+            "top_width_um": 0.43231829714236997,
+            "height_um": 0.21158000000000002,
+            "neff": 2.3251562681983837,
+            "elapsed_cpu_worker_s": 12.729085899998609,
+            "electric_y_fraction": 0.7396080724215224,
+            "computed_frequency_per_um": 0.64516129032112,
+            "group_velocity": 0.24138450921213522,
+            "grid_shape": [
+              384,
+              384
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09538643009666345
+          },
+          {
+            "die": "center",
+            "mesh": 192,
+            "invariant_extrusion_um": 1.0,
+            "bottom_width_um": 0.46934,
+            "top_width_um": 0.43231829714236997,
+            "height_um": 0.21158000000000002,
+            "neff": 2.3249706294711374,
+            "elapsed_cpu_worker_s": 23.94288471499931,
+            "electric_y_fraction": 0.739428656877853,
+            "computed_frequency_per_um": 0.6451612903210334,
+            "group_velocity": 0.24142219596402045,
+            "grid_shape": [
+              576,
+              576
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09538642985249565
+          },
+          {
+            "die": "center",
+            "mesh": 256,
+            "invariant_extrusion_um": 1.0,
+            "bottom_width_um": 0.46934,
+            "top_width_um": 0.43231829714236997,
+            "height_um": 0.21158000000000002,
+            "neff": 2.3250002109769072,
+            "elapsed_cpu_worker_s": 54.776041234999866,
+            "electric_y_fraction": 0.7393047157789859,
+            "computed_frequency_per_um": 0.6451612903209895,
+            "group_velocity": 0.2414269099604696,
+            "grid_shape": [
+              768,
+              768
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09538689912452039
+          },
+          {
+            "die": "center",
+            "mesh": 64,
+            "invariant_extrusion_um": 1.0,
+            "bottom_width_um": 0.46934,
+            "top_width_um": 0.43231829714236997,
+            "height_um": 0.21158000000000002,
+            "neff": 2.322435351541968,
+            "elapsed_cpu_worker_s": 2.671073884999714,
+            "electric_y_fraction": 0.7396132750317724,
+            "computed_frequency_per_um": 0.6451612903210897,
+            "group_velocity": 0.24166936948522527,
+            "grid_shape": [
+              192,
+              192
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09538641424038921
+          },
+          {
+            "die": "center",
+            "mesh": 96,
+            "invariant_extrusion_um": 0.5,
+            "bottom_width_um": 0.46934,
+            "top_width_um": 0.43231829714236997,
+            "height_um": 0.21158000000000002,
+            "neff": 2.3236244860604827,
+            "elapsed_cpu_worker_s": 7.180424938000215,
+            "electric_y_fraction": 0.7394478288838962,
+            "computed_frequency_per_um": 0.6451612903208743,
+            "group_velocity": 0.24155474440156852,
+            "grid_shape": [
+              288,
+              288
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09538543848819431
+          },
+          {
+            "die": "center",
+            "mesh": 96,
+            "invariant_extrusion_um": 1.0,
+            "bottom_width_um": 0.46934,
+            "top_width_um": 0.43231829714236997,
+            "height_um": 0.21158000000000002,
+            "neff": 2.3236244860604827,
+            "elapsed_cpu_worker_s": 8.088213946000906,
+            "electric_y_fraction": 0.7394478288838962,
+            "computed_frequency_per_um": 0.6451612903208743,
+            "group_velocity": 0.24155474440156852,
+            "grid_shape": [
+              288,
+              288
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09538543848819431
+          },
+          {
+            "die": "center",
+            "mesh": 96,
+            "invariant_extrusion_um": 2.0,
+            "bottom_width_um": 0.46934,
+            "top_width_um": 0.43231829714236997,
+            "height_um": 0.21158000000000002,
+            "neff": 2.3236244860604827,
+            "elapsed_cpu_worker_s": 8.065356523000446,
+            "electric_y_fraction": 0.7394478288838962,
+            "computed_frequency_per_um": 0.6451612903208743,
+            "group_velocity": 0.24155474440156852,
+            "grid_shape": [
+              288,
+              288
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09538543848819431
+          }
+        ],
+        "local_tidy3d_face_fitted": [
+          {
+            "die": "center",
+            "resolution": 160,
+            "neff": 2.3538552248410176,
+            "neff_imag": 0.0,
+            "seconds": 3.416545070000211,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              132,
+              94
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          },
+          {
+            "die": "center",
+            "resolution": 240,
+            "neff": 2.3438801051160465,
+            "neff_imag": 0.0,
+            "seconds": 5.425106642998799,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              174,
+              115
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          },
+          {
+            "die": "center",
+            "resolution": 320,
+            "neff": 2.339146360525412,
+            "neff_imag": 0.0,
+            "seconds": 9.058312866000051,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              215,
+              136
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          },
+          {
+            "die": "center",
+            "resolution": 480,
+            "neff": 2.3342506871606568,
+            "neff_imag": 0.0,
+            "seconds": 17.566286097000557,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              294,
+              174
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          },
+          {
+            "die": "center",
+            "resolution": 640,
+            "neff": 2.3318066589940334,
+            "neff_imag": 0.0,
+            "seconds": 31.764240980999602,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              373,
+              212
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          },
+          {
+            "die": "center",
+            "resolution": 80,
+            "neff": 2.383600593211251,
+            "neff_imag": 0.0,
+            "seconds": 2.6064671719996113,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              89,
+              71
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          }
+        ],
+        "sampled_area_controls": [
+          {
+            "die": "center",
+            "r": 96,
+            "extrusion_um": 1e+20,
+            "epsilon_linear_area_um2": 0.09893327134552028,
+            "analytic_area_um2": 0.09538643125469132,
+            "solid_area_um2": 0.10210503472222222,
+            "grid_span_um": [
+              0.46875,
+              0.21875
+            ]
+          },
+          {
+            "die": "center",
+            "r": 192,
+            "extrusion_um": 1e+20,
+            "epsilon_linear_area_um2": 0.0980417841173574,
+            "analytic_area_um2": 0.09538643125469132,
+            "solid_area_um2": 0.09882269965277778,
+            "grid_span_um": [
+              0.4635416666666667,
+              0.21354166666666666
+            ]
+          },
+          {
+            "die": "center",
+            "r": 256,
+            "extrusion_um": 1e+20,
+            "epsilon_linear_area_um2": 0.09833588632527562,
+            "analytic_area_um2": 0.09538643125469132,
+            "solid_area_um2": 0.0997467041015625,
+            "grid_span_um": [
+              0.46484375,
+              0.21484375
+            ]
+          },
+          {
+            "die": "center",
+            "r": 96,
+            "extrusion_um": 1.0,
+            "epsilon_linear_area_um2": 0.09538543848819431,
+            "analytic_area_um2": 0.09538643125469132,
+            "solid_area_um2": 0.0986328125,
+            "grid_span_um": [
+              0.46875,
+              0.21875
+            ]
+          },
+          {
+            "die": "center",
+            "r": 192,
+            "extrusion_um": 1.0,
+            "epsilon_linear_area_um2": 0.09538642985249565,
+            "analytic_area_um2": 0.09538643125469132,
+            "solid_area_um2": 0.0961642795138889,
+            "grid_span_um": [
+              0.4635416666666667,
+              0.21354166666666666
+            ]
+          },
+          {
+            "die": "center",
+            "r": 256,
+            "extrusion_um": 1.0,
+            "epsilon_linear_area_um2": 0.09538689912452039,
+            "analytic_area_um2": 0.09538643125469132,
+            "solid_area_um2": 0.0968170166015625,
+            "grid_span_um": [
+              0.46484375,
+              0.21484375
+            ]
+          }
+        ],
+        "finite_mpb_minus_fem": -0.00026138122151664334,
+        "finite_extrusion_range_neff": 0.0,
+        "finest_local_tidy3d_minus_fem": 0.006545066795609511,
+        "extrapolated_local_tidy3d_neff": 2.3244669574626546,
+        "extrapolation": "First-order 320/640 cells per \u00b5m. This is an estimate; the raw 640-mesh result is recorded separately."
+      }
     },
     "edge": {
       "measurement": {
@@ -616,23 +931,310 @@
       "magnitude_change_10_to_14": 3.4906038140825046e-05,
       "magnitude_change_larger_window_flipped_mesh": 5.21322025548443e-08,
       "highest_mpb_minus_fem": 0.025532686269646554,
-      "highest_local_tidy3d_minus_fem": 0.0027988768767506222
+      "highest_local_tidy3d_minus_fem": 0.0027988768767506222,
+      "invariant_axis_control": {
+        "finite_mpb": [
+          {
+            "die": "edge",
+            "mesh": 128,
+            "invariant_extrusion_um": 1.0,
+            "bottom_width_um": 0.46388,
+            "top_width_um": 0.42663432616374364,
+            "height_um": 0.21286000000000002,
+            "neff": 2.3178883577618663,
+            "elapsed_cpu_worker_s": 11.27993982299995,
+            "electric_y_fraction": 0.7349722958253643,
+            "computed_frequency_per_um": 0.6451612903204859,
+            "group_velocity": 0.2406778952069824,
+            "grid_shape": [
+              384,
+              384
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09477743973992572
+          },
+          {
+            "die": "edge",
+            "mesh": 192,
+            "invariant_extrusion_um": 1.0,
+            "bottom_width_um": 0.46388,
+            "top_width_um": 0.42663432616374364,
+            "height_um": 0.21286000000000002,
+            "neff": 2.318101638763656,
+            "elapsed_cpu_worker_s": 23.856088372998784,
+            "electric_y_fraction": 0.7349519676606099,
+            "computed_frequency_per_um": 0.6451612903197789,
+            "group_velocity": 0.24065165457843643,
+            "grid_shape": [
+              576,
+              576
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09477715547481678
+          },
+          {
+            "die": "edge",
+            "mesh": 256,
+            "invariant_extrusion_um": 1.0,
+            "bottom_width_um": 0.46388,
+            "top_width_um": 0.42663432616374364,
+            "height_um": 0.21286000000000002,
+            "neff": 2.3180082878569905,
+            "elapsed_cpu_worker_s": 56.9649900100012,
+            "electric_y_fraction": 0.7348370669203382,
+            "computed_frequency_per_um": 0.6451612903198463,
+            "group_velocity": 0.2406718915637527,
+            "grid_shape": [
+              768,
+              768
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09477755651838543
+          },
+          {
+            "die": "edge",
+            "mesh": 64,
+            "invariant_extrusion_um": 1.0,
+            "bottom_width_um": 0.46388,
+            "top_width_um": 0.42663432616374364,
+            "height_um": 0.21286000000000002,
+            "neff": 2.3151168023829296,
+            "elapsed_cpu_worker_s": 2.314076696000484,
+            "electric_y_fraction": 0.7351425501963222,
+            "computed_frequency_per_um": 0.6451612903201581,
+            "group_velocity": 0.24097406662220874,
+            "grid_shape": [
+              192,
+              192
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09477744445622607
+          },
+          {
+            "die": "edge",
+            "mesh": 96,
+            "invariant_extrusion_um": 0.5,
+            "bottom_width_um": 0.46388,
+            "top_width_um": 0.42663432616374364,
+            "height_um": 0.21286000000000002,
+            "neff": 2.3168847043752856,
+            "elapsed_cpu_worker_s": 7.079437524000241,
+            "electric_y_fraction": 0.7350504352311099,
+            "computed_frequency_per_um": 0.6451612903197805,
+            "group_velocity": 0.24080276044731075,
+            "grid_shape": [
+              288,
+              288
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09477743838382066
+          },
+          {
+            "die": "edge",
+            "mesh": 96,
+            "invariant_extrusion_um": 1.0,
+            "bottom_width_um": 0.46388,
+            "top_width_um": 0.42663432616374364,
+            "height_um": 0.21286000000000002,
+            "neff": 2.3168847043752856,
+            "elapsed_cpu_worker_s": 10.47950557799959,
+            "electric_y_fraction": 0.7350504352311099,
+            "computed_frequency_per_um": 0.6451612903197805,
+            "group_velocity": 0.24080276044731075,
+            "grid_shape": [
+              288,
+              288
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09477743838382066
+          },
+          {
+            "die": "edge",
+            "mesh": 96,
+            "invariant_extrusion_um": 2.0,
+            "bottom_width_um": 0.46388,
+            "top_width_um": 0.42663432616374364,
+            "height_um": 0.21286000000000002,
+            "neff": 2.3168847043752856,
+            "elapsed_cpu_worker_s": 6.755067705000329,
+            "electric_y_fraction": 0.7350504352311099,
+            "computed_frequency_per_um": 0.6451612903197805,
+            "group_velocity": 0.24080276044731075,
+            "grid_shape": [
+              288,
+              288
+            ],
+            "sampled_silicon_equivalent_area_um2": 0.09477743838382066
+          }
+        ],
+        "local_tidy3d_face_fitted": [
+          {
+            "die": "edge",
+            "resolution": 160,
+            "neff": 2.3465564828756693,
+            "neff_imag": 0.0,
+            "seconds": 3.2607336010005383,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              131,
+              95
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          },
+          {
+            "die": "edge",
+            "resolution": 240,
+            "neff": 2.336753973969406,
+            "neff_imag": 0.0,
+            "seconds": 4.830607101001078,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              173,
+              116
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          },
+          {
+            "die": "edge",
+            "resolution": 320,
+            "neff": 2.332061917363272,
+            "neff_imag": 0.0,
+            "seconds": 9.114570230998652,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              213,
+              137
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          },
+          {
+            "die": "edge",
+            "resolution": 480,
+            "neff": 2.327053688780067,
+            "neff_imag": 0.0,
+            "seconds": 18.263208583999585,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              291,
+              175
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          },
+          {
+            "die": "edge",
+            "resolution": 640,
+            "neff": 2.324647533035142,
+            "neff_imag": 0.0,
+            "seconds": 27.46583044900035,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              370,
+              213
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          },
+          {
+            "die": "edge",
+            "resolution": 80,
+            "neff": 2.3771672342929646,
+            "neff_imag": 0.0,
+            "seconds": 1.80997299900082,
+            "mode_index": 0,
+            "fitted_interfaces": true,
+            "transverse_cells": [
+              89,
+              72
+            ],
+            "tidy3d_version": "2.11.2",
+            "backend": "local CPU mode solver"
+          }
+        ],
+        "sampled_area_controls": [
+          {
+            "die": "edge",
+            "r": 96,
+            "extrusion_um": 1e+20,
+            "epsilon_linear_area_um2": 0.09591758561144346,
+            "analytic_area_um2": 0.09477743973360724,
+            "solid_area_um2": 0.0984157986111111,
+            "grid_span_um": [
+              0.46875,
+              0.21875
+            ]
+          },
+          {
+            "die": "edge",
+            "r": 192,
+            "extrusion_um": 1e+20,
+            "epsilon_linear_area_um2": 0.0984914800929974,
+            "analytic_area_um2": 0.09477743973360724,
+            "solid_area_um2": 0.09876844618055555,
+            "grid_span_um": [
+              0.4635416666666667,
+              0.21354166666666666
+            ]
+          },
+          {
+            "die": "edge",
+            "r": 256,
+            "extrusion_um": 1e+20,
+            "epsilon_linear_area_um2": 0.0973298596558275,
+            "analytic_area_um2": 0.09477743973360724,
+            "solid_area_um2": 0.0982208251953125,
+            "grid_span_um": [
+              0.46484375,
+              0.21484375
+            ]
+          },
+          {
+            "die": "edge",
+            "r": 96,
+            "extrusion_um": 1.0,
+            "epsilon_linear_area_um2": 0.09477743838382066,
+            "analytic_area_um2": 0.09477743973360724,
+            "solid_area_um2": 0.09733072916666667,
+            "grid_span_um": [
+              0.46875,
+              0.21875
+            ]
+          },
+          {
+            "die": "edge",
+            "r": 192,
+            "extrusion_um": 1.0,
+            "epsilon_linear_area_um2": 0.09477715547481678,
+            "analytic_area_um2": 0.09477743973360724,
+            "solid_area_um2": 0.09513346354166667,
+            "grid_span_um": [
+              0.4635416666666667,
+              0.21354166666666666
+            ]
+          },
+          {
+            "die": "edge",
+            "r": 256,
+            "extrusion_um": 1.0,
+            "epsilon_linear_area_um2": 0.09477755651838543,
+            "analytic_area_um2": 0.09477743973360724,
+            "solid_area_um2": 0.0956573486328125,
+            "grid_span_um": [
+              0.46484375,
+              0.21484375
+            ]
+          }
+        ],
+        "finite_mpb_minus_fem": -0.00022298443937618373,
+        "finite_extrusion_range_neff": 0.0,
+        "finest_local_tidy3d_minus_fem": 0.006416260738775215,
+        "extrapolated_local_tidy3d_neff": 2.317233148707012,
+        "extrapolation": "First-order 320/640 cells per \u00b5m. This is an estimate; the raw 640-mesh result is recorded separately."
+      }
     }
   },
   "edge_minus_center_predicted_neff": -0.007030319902057158,
-  "interpretation": "Geometry measurements come from the publication; the indices and optical fields are local predictions. The conforming FEM has explicit boundary/mesh checks. Native MPB and staircase Tidy3D differences are retained. These two die means do not determine a wafer yield or foundry validation.",
-  "studio": [
-    {
-      "die": "center",
-      "width_nm": 469.34,
-      "height_nm": 211.58,
-      "top_width_nm": 432.31829714236994
-    },
-    {
-      "die": "edge",
-      "width_nm": 463.88,
-      "height_nm": 212.86,
-      "top_width_nm": 426.6343261637436
-    }
-  ]
+  "interpretation": "Geometry measurements come from the publication; the indices and optical fields are local predictions. The conforming FEM has explicit boundary/mesh checks. Native MPB and staircase Tidy3D differences are retained. These two die means do not determine a wafer yield or foundry validation."
 }
