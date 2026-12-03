@@ -1,0 +1,143 @@
+{
+  "schema": "isophotonix-primary-astigmatism-qualification",
+  "version": 1,
+  "device": "gpu",
+  "passed": true,
+  "protocol_sha256": "a66464f09e8c953fdcad4848034b57104002cdd974be4c62a14c087f64431c0a",
+  "records": {
+    "normal": {
+      "job": "7d5e12a463dd41c585766a259e5fb2e1",
+      "arrays_sha256": "4fceb344673d4d65e30166175f47bdbbb90a73150a73cd735b1c9240b4a4d877",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "336b9ef985b6bc5b2f21e33544ca1b6381a050cb388520b728993e01b60a50b3",
+      "actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "coefficient_waves": 0.1,
+      "angle_deg": 25,
+      "grid_per_axis": 192,
+      "padding": 3,
+      "input_power": 111.4710693359375,
+      "timings": {
+        "forward_fft_seconds": 0.046658185001433594,
+        "per_plane_wall_seconds": [
+          2.1409978216979653e-06,
+          0.3077107850003813,
+          0.007613816997036338
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": 0.3491603342294693,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.35440555500099435,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": 0.3370629262924194,
+        "reference_cuda_event_seconds": 0.012097407937049866,
+        "reference_fft_wall_seconds": 0.011932089997571893
+      },
+      "wall_seconds": 1.3466652179995435,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 25.0,
+        "signed_coefficient_waves": 0.1,
+        "nominal_rms_waves": 0.1,
+        "sampled_rms_waves": 0.10009337531458876,
+        "sampled_rms_opd_um": 0.06333908789907176,
+        "pupil_mean_waves": 2.4540399798304212e-18,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "on_axis_intensity": 3.3195127838958762,
+        "ideal_on_axis_intensity": 4.929954247371232,
+        "peak_intensity": 3.3195127838958762,
+        "ideal_peak_intensity": 4.929954247371232,
+        "on_axis_strehl": 0.6733354139474862,
+        "peak_strehl": 0.6733354139474862,
+        "ideal_captured_fraction": 0.9798294741042956,
+        "actual_captured_fraction": 0.9792529774144747,
+        "airy_fwhm_samples_on_coarsest_axis": 17.347157333333335,
+        "checks": {
+          "field_plane": true,
+          "ideal_plane": true,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": true,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 0.6713192947904844,
+      "analytic_origin_intensity": 0.6713192947904838,
+      "direct_intensity_at_measured_peak": 0.6713192947904844,
+      "absolute_on_axis_error": 0.002016119157001839,
+      "absolute_peak_error": 0.002016119157001839,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "on_axis_continuum": true,
+        "peak_continuum": true
+      }
+    }
+  },
+  "case_passes": {
+    "normal": true
+  },
+  "comparisons": {
+    "field_complex": {
+      "maximum_absolute_difference": 1.4043333874306805e-15,
+      "pass": true
+    },
+    "ideal_focal_field": {
+      "maximum_absolute_difference": 1.159106867033638e-15,
+      "pass": true
+    },
+    "phase_valid": {
+      "bitwise_equal": true,
+      "pass": true
+    },
+    "plane_qualified": {
+      "bitwise_equal": true,
+      "pass": true
+    },
+    "pupil_amplitude": {
+      "bitwise_equal": true,
+      "pass": true
+    },
+    "aberration_opd_waves": {
+      "bitwise_equal": true,
+      "pass": true
+    },
+    "x_um": {
+      "bitwise_equal": true,
+      "pass": true
+    },
+    "y_um": {
+      "bitwise_equal": true,
+      "pass": true
+    },
+    "distance_um": {
+      "bitwise_equal": true,
+      "pass": true
+    },
+    "on_axis_strehl": {
+      "absolute_difference": 4.440892098500626e-16,
+      "pass": true
+    },
+    "peak_strehl": {
+      "absolute_difference": 4.440892098500626e-16,
+      "pass": true
+    }
+  }
+}

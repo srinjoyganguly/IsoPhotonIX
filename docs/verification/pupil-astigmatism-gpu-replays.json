@@ -1,0 +1,108 @@
+{
+  "schema": "isophotonix-scalar-wave-native-replay-v1",
+  "job": "7d5e12a463dd41c585766a259e5fb2e1",
+  "case": "normal-gpu",
+  "target": "gpu",
+  "passed": true,
+  "executions": {
+    "python": {
+      "source_bundle_sha256": "4487dd122b4b18072e462fc4f476a2fc46d4c3792c9bcef13449349e488d43b5",
+      "reference_actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "replay_actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "wall_seconds": 2.5536340690014185,
+      "timings": {
+        "forward_fft_seconds": 0.0441761360016244,
+        "per_plane_wall_seconds": [
+          1.8860009731724858e-06,
+          0.3018942290000268,
+          0.00798178100012592
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": 0.34075955688953397,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.3459522539997124,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": 0.3292221491336822,
+        "reference_cuda_event_seconds": 0.011537407755851745,
+        "reference_fft_wall_seconds": 0.011480469998787157
+      },
+      "relative_max_complex_difference": 0.0,
+      "bitwise_identical_arrays": {
+        "field_complex": true,
+        "phase_valid": true,
+        "x_um": true,
+        "y_um": true,
+        "distance_um": true,
+        "pupil_amplitude": true,
+        "plane_qualified": true,
+        "aberration_opd_waves": true,
+        "ideal_focal_field": true
+      },
+      "native_audit": {
+        "all_arrays_exact": true,
+        "physical_results_passed": true,
+        "actual_target_preserved": true,
+        "versions_match": true,
+        "recorded_implementation_preserved": true
+      },
+      "passed": true
+    },
+    "notebook": {
+      "source_bundle_sha256": "4487dd122b4b18072e462fc4f476a2fc46d4c3792c9bcef13449349e488d43b5",
+      "reference_actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "replay_actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "wall_seconds": 5.351236754999263,
+      "timings": {
+        "forward_fft_seconds": 0.04034299100021599,
+        "per_plane_wall_seconds": [
+          1.610002072993666e-06,
+          0.2948030990010011,
+          0.007882128000346711
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": 0.3219835435152054,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.3269198490015697,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": 0.3175118955373764,
+        "reference_cuda_event_seconds": 0.00447164797782898,
+        "reference_fft_wall_seconds": 0.0042287610049243085
+      },
+      "relative_max_complex_difference": 0.0,
+      "bitwise_identical_arrays": {
+        "field_complex": true,
+        "phase_valid": true,
+        "x_um": true,
+        "y_um": true,
+        "distance_um": true,
+        "pupil_amplitude": true,
+        "plane_qualified": true,
+        "aberration_opd_waves": true,
+        "ideal_focal_field": true
+      },
+      "native_audit": {
+        "all_arrays_exact": true,
+        "physical_results_passed": true,
+        "actual_target_preserved": true,
+        "versions_match": true,
+        "recorded_implementation_preserved": true
+      },
+      "executed_code_cells": 6,
+      "all_executed": true,
+      "plotted_field": true,
+      "passed": true
+    }
+  }
+}
