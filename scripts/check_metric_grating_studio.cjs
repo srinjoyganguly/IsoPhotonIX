@@ -95,8 +95,8 @@ async function main(){
               const m=c.measured.mesh_comparison, row=await rows.nth(i).locator('th,td').allTextContents();
               assert.equal(row[1],m.power_delta_pp[i].toFixed(3));
               assert.equal(row[2],Math.hypot(m.return_complex_delta.real[i],m.return_complex_delta.imag[i]).toFixed(5));
-              assert.equal(row[3],m.return_phase_delta_rad[i].toFixed(3));
-              assert.equal(row[4],m.guide_phase_delta_rad[i].toFixed(3));
+              assert.equal(row[3],m.return_phase_available[i]?m.return_phase_delta_rad[i].toFixed(3):'—');
+              assert.equal(row[4],m.guide_phase_available[i]?m.guide_phase_delta_rad[i].toFixed(3):'—');
             }
             await panel.getByText(title,{exact:true}).click();
           }

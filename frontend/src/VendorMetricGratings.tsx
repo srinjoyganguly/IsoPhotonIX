@@ -10,7 +10,8 @@ type Spectrum = {
   return_gate:{phase_qualified:boolean[]}; s11:Complex; s21:Complex;
   stages:{reference:NativeStage;device:NativeStage};
   mesh_comparison?:{power_qualified:boolean[]; return_phase_qualified:boolean[]; guide_phase_qualified:boolean[];
-    power_delta_pp:number[]; return_complex_delta:Complex; guide_phase_delta_rad:number[]; return_phase_delta_rad:number[]}|null;
+    power_delta_pp:number[]; return_complex_delta:Complex; guide_phase_delta_rad:number[]; return_phase_delta_rad:number[];
+    guide_phase_available:boolean[];return_phase_available:boolean[]}|null;
   filed_receiver?:{nearest_wavelength_um:number;filed_wavelength_um:number;squared_area_weighted_Ey_overlap:number;change_pp:number;guide_phase_difference_rad:number};
   commercial_complex?:{weak_return_power:number[]; vendor_power:number[][]; adjacent_phase_delta_rad:(number|null)[][]}|null;
 };
@@ -30,13 +31,14 @@ function GratingComparisons({s}:{s:Spectrum}){
   return <>
     {mesh&&<details className="fiber-field">
       <summary>Compare the two physical meshes</summary>
-      <p>Fine minus coarse at the same physical ports. Phase differences are principal angles. An open phase gate leaves the reported angle diagnostic.</p>
+      <p>Fine minus coarse at the same physical ports. Phase differences are principal angles. A dash marks a phase that failed its amplitude, time or reference checks on either mesh. An available angle can still exceed the mesh tolerance.</p>
       <div className="table-scroll"><table aria-label="Fine minus coarse grating measurements"><thead><tr>
         <th>λ (nm)</th><th>Guide power Δ (pp)</th><th>|ΔS11|</th><th>Return phase Δ (rad)</th><th>Guide phase Δ (rad)</th><th>Guide phase gate</th>
       </tr></thead><tbody>{s.wavelength_um.map((v,i)=><tr key={v}>
         <th>{Math.round(1000*v)}</th><td>{mesh.power_delta_pp[i].toFixed(3)}</td>
         <td>{Math.hypot(mesh.return_complex_delta.real[i],mesh.return_complex_delta.imag[i]).toFixed(5)}</td>
-        <td>{mesh.return_phase_delta_rad[i].toFixed(3)}</td><td>{mesh.guide_phase_delta_rad[i].toFixed(3)}</td>
+        <td>{mesh.return_phase_available[i]?mesh.return_phase_delta_rad[i].toFixed(3):'—'}</td>
+        <td>{mesh.guide_phase_available[i]?mesh.guide_phase_delta_rad[i].toFixed(3):'—'}</td>
         <td>{mesh.guide_phase_qualified[i]?'Passed':'Open'}</td>
       </tr>)}</tbody></table></div>
     </details>}
