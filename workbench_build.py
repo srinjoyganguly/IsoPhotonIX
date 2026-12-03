@@ -83,6 +83,7 @@ FILES += (
     'docs/verification/hierarchy-port-dispersion.json', 'scripts/qualify_fdtdx_hierarchy.py',
     'scripts/export_metric_grating.py','scripts/rectilinear_grating_replay.py',
     'examples/metric-gratings/compact-40-members.json','examples/metric-gratings/compact-source-1.json',
+    'examples/metric-gratings/compact-field.json',
     'examples/metric-gratings/compact-source-2.json','examples/metric-gratings/compact-source-3.json',
     'docs/verification/finite-fiber-metric-portable.json','docs/verification/finite-fiber-ansys-curved-area.json',
     'examples/hierarchical-coupler/gpu-acquisition-sources.json', 'docs/verification/hierarchy-fdtdx-ports-r16.json',
@@ -180,7 +181,7 @@ def verify_frontend_identity(root, assets, admitted):
 
 
 ADAPTERS += ['meep_guide_ports','guide_point_readout','fdtdx_guide_probes']
-MODULES += ('metric_grating_api','metric_grating_sources','port_sampling','hierarchy_gpu_evidence','hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
+MODULES += ('ring_refinement_evidence','metric_grating_api','metric_grating_sources','port_sampling','hierarchy_gpu_evidence','hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
 
 
 def runtime_files():

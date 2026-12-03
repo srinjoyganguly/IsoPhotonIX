@@ -259,6 +259,7 @@ frontend/src/HierarchyGpuEvidence.tsx
 frontend/src/HierarchyPortField.tsx
 frontend/src/ImportMeasuredMaterial.tsx
 frontend/src/LayoutProbe.tsx
+frontend/src/LoadedRingMeasurements.tsx
 frontend/src/LocalGuides.tsx
 frontend/src/LorentzParameters.tsx
 frontend/src/MaskExchange.tsx
@@ -271,6 +272,7 @@ frontend/src/MeasuredCircuit.tsx
 frontend/src/MetricGratingControl.tsx
 frontend/src/ModalMesh.tsx
 frontend/src/ModalPorts.tsx
+frontend/src/NonuniformStripField.tsx
 frontend/src/ParameterSweep.tsx
 frontend/src/PassiveCavityReference.tsx
 frontend/src/PeriodicFdfd.tsx
