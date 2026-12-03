@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-design-optimum-phase-refinement",
+  "parent": "design-tolerance-protocol.json",
+  "trigger": "Both completed 128-cell time windows missed propagating powers and eligible phases. The 320+80 window at 256 cells/period reduced the maximum phase error from 0.42804 to 0.09949 rad, still above the original 0.08 rad tolerance. The controlling channel is transmitted +4 at 406 nm. Phase in reflected +4 at 426 nm is also above limit. Retain failures.",
+  "new_case": "Use exactly the same unshifted selected geometry, wavelength triplet, calibrated incident/receiver convention, independent native material translation, and 640+160 µm/c production window at 384 cells per period. Keep signed orders ±4, normal power cutoff 0.01 for phase, 0.015 absolute power, 0.08 rad phase, 0.005 flux and 0.0001 drift. If the case fails, report which originally eligible channel and which physical criterion failed. Do not reselect the optimum using the independent solution.",
+  "analysis": "Retain per-order deltas for all three meshes. Assess spatial discretization by whether the same +4 channel converges as dx decreases, comparing fixed reference planes with analytic-wavenumber deembedding. A large Fourier-to-Meep difference is evidence of disagreement at that mesh. It alone does not identify a unique cause or uncertainty distribution.",
+  "hardware": "CPU Meep 1.35 in the existing native environment, one thread. Record actual grid, steps, two stages, source identity and wall time. Restore CPUs for main reference workers; run only after the previous full-grating finest control ends."
+}
