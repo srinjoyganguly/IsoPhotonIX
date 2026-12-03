@@ -110,5 +110,43 @@
   "observed_failures_corrected": [
     "A second export reduction originally stopped on an existing output. Matching immutable files are now verified and reused; conflicting bytes are preserved and rejected.",
     "A Jupyter virtual environment shared a Python binary with the native solver but lacked SciPy. The exporter now preserves the native environment path and delegates preparation and execution there."
-  ]
+  ],
+  "later_mesh_rebuilds_and_cleanup": {
+    "scope": "Only byte-identical material and numerical-source copies in the private fresh-source replay QA directories. Native runs, failed observations and source provenance remain available.",
+    "before_file_bytes": 7148142,
+    "cases": {
+      "registered20": {
+        "identical_certificate": "6715900e6cbf4c52d65336e263ae79843e25304115375a75d07730939521b807",
+        "source_tree_sha256": "4ba1618bbe440db929f42f4a1f82a273c9b7de8fcb5dbb09f775c375d74f0781",
+        "removed_duplicate_bytes": 1191621,
+        "removed_duplicate_files": 61
+      },
+      "registered24": {
+        "identical_certificate": "beae19f47d6de7d4c257547974b859f6abb523b1d51a831ace9b1ea9dcefd72e",
+        "source_tree_sha256": "39cf53c3c1fe6e3ca8064c7e0191ee470c7eb743b6d584c7e32ed434cda96b14",
+        "removed_duplicate_bytes": 1188604,
+        "removed_duplicate_files": 60
+      },
+      "fresh-matched-r20": {
+        "identical_certificate": "1b3a8cc808e200d169b7816faa0cfbbe2b034cc9b72657e02438ee4fd248d095",
+        "source_tree_sha256": "627e17b7b9542eb74791dbb2e20e3aacc7c5c8131e1ec6dc251a4c7fd291cb71",
+        "removed_duplicate_bytes": 1452851,
+        "removed_duplicate_files": 69
+      },
+      "fresh-matched-r24": {
+        "identical_certificate": "cbe48ccd62f116caf3b190d77e041e8836ac259d3094050ebb38bc9d83928c2e",
+        "source_tree_sha256": "04dcccff5efda250ac285a3b7f28c891207a380f8fead50e29ff07e78ffba181",
+        "removed_duplicate_bytes": 1554950,
+        "removed_duplicate_files": 68
+      },
+      "fresh-r28": {
+        "identical_certificate": "80ceb3edc8c31e907b7efbd55dffe755f9027221a5950db2dc0638ced78ad904",
+        "source_tree_sha256": "36005031a910220aefaa53274e7f8248537f0f6b64c84f12e5f6b32c216969d4",
+        "removed_duplicate_bytes": 1694809,
+        "removed_duplicate_files": 70
+      }
+    },
+    "after_file_bytes": 65307,
+    "removed_file_bytes": 7082835
+  }
 }
