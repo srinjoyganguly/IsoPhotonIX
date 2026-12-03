@@ -89,7 +89,13 @@ def run(config: dict, output_dir: Path) -> dict:
     layout = grid_layout(config)
     started = time.perf_counter()
     requested = config["device"]
-    jax, jnp, fdtdx, target = _runtime(requested)
+    if config.get("sheet_modal_x_um"):
+        # FDTDX's local eigenmode callback requires CPU availability during readout.
+        # The shared ports runtime still explicitly pins and checks Maxwell steps on the requested target.
+        from .fdtdx_ports_adapter import _ports_runtime
+        jax, jnp, fdtdx, target = _ports_runtime(requested)
+    else:
+        jax, jnp, fdtdx, target = _runtime(requested)
     print(f"FDTDX 3D: verified {target.device_kind} ({target}); constructing finite-height guide", flush=True)
     timing = StageTiming(target)
     shape = tuple(layout["shape"])
