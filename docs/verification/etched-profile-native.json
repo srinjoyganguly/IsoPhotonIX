@@ -1,0 +1,561 @@
+{
+  "schema": "isophotonix-etched-profile-native",
+  "version": 1,
+  "protocol_sha256": "a1aa8dab56fd53707c7d35046953289ba0f1c0247d833fcf24c731e312b9ca17",
+  "mask": {
+    "gds_sha256": "5c66d988eb1b3d1b4e09e53ce956c7568f72bad8124ea043bab1ddc57a0933a2",
+    "process_sha256": "fd05caada6969062503559ecb38ecdb74ecea6415344eb76804a68dc3ef99bbc",
+    "top_cell": "TOP",
+    "layer": 11,
+    "datatype": 0,
+    "mask_x_span_um": [
+      -1.0,
+      1.0
+    ],
+    "original_film_z_span_um": [
+      0,
+      0.4
+    ],
+    "coordinate_map": "GDS y \u2192 scene x; wafer film z minus its centre \u2192 scene y; GDS x minus the mask span centre \u2192 scene z.",
+    "import_report": {
+      "gdstk_version": "1.0.0",
+      "top_cell": "TOP",
+      "cell_count": 1,
+      "reference_count": 0,
+      "precision_um": 0.001,
+      "unit_um": 1.0,
+      "identity_restored": false,
+      "layer_areas_um2": {
+        "11/0": 1.248
+      },
+      "layer_summed_polygon_areas_um2": {
+        "11/0": 1.248
+      },
+      "layer_polygon_counts": {
+        "11/0": 1
+      },
+      "geometry_sha256": "33c0654b097078d84db8ee8401efa0496556cee7992d2c7e958a217345f5ab4b",
+      "geometry_xor_area_um2": {
+        "11/0": 0
+      },
+      "gds_sha256": "5c66d988eb1b3d1b4e09e53ce956c7568f72bad8124ea043bab1ddc57a0933a2"
+    }
+  },
+  "mask_coordinate_precision": {
+    "nominal_width_um": 0.625,
+    "actual_imported_width_um": 0.624,
+    "difference_um": -0.0010000000000000009,
+    "database_unit_um": 0.001,
+    "comparison_basis": "All native fields and both independent local mode engines used the imported width after GDS coordinate rounding."
+  },
+  "native_3d_cases": {
+    "a0-r24": {
+      "job": "3bda4dc45b8440bdbf4cc2395ee9f9ad",
+      "actual_device": "CPU",
+      "native_python_version": "3.11.18",
+      "worker_wall_seconds": 10.596,
+      "cpu_affinity_count": 1,
+      "threads_per_worker": 1,
+      "config_sha256": "2dce6d2b4f1026459b33d927b8f707369e0fb920195e106e160ba59af98caf34",
+      "arrays_sha256": "429de53a369746981d96b5cee21257f55f34aafe6f327240cd74a1082fc77f7e",
+      "project_sha256": "1a5a2125a7d286bb989d668bc9ee50a5b9038aa7b7b9da29f6c1770a4dd134d8",
+      "implementation_sha256": "3a25c5c2b110f93a50e313f3f58d7576d3cdfb0a997d73efe5da1250f742a48d",
+      "real_grid_zyx": [
+        96,
+        60,
+        84
+      ],
+      "native_steps": 504,
+      "native_seconds": 9.252257095999084,
+      "film_profile": {
+        "rails": [
+          {
+            "center_um": 0.0,
+            "mask_width_um": 0.624,
+            "top_width_um": 0.644,
+            "base_width_um": 0.644
+          }
+        ],
+        "wafer_vertical_axis": "+y",
+        "propagation_axis": "+z",
+        "lateral_axis": "+x",
+        "top_y_um": 0.2,
+        "ledge_y_um": -0.04999999999999999,
+        "bottom_y_um": -0.2,
+        "retained_slab_height_um": 0.15000000000000002,
+        "retained_cross_section_um2": 0.386,
+        "retained_volume_um3": 0.772,
+        "recipe_sha256": "3ba980ccbb143d910c83cecbea9279fd2efdbc8ba8fa152b6bb2ed576831cc8d",
+        "geometry_sha256": "772d955b5cc4c5a37957fe8aacd59297ffc5f846c89379ab81912f73923a7d28"
+      },
+      "modeled_cross_section_um2": 0.386,
+      "analytic_volume_um3": 0.772,
+      "design_voxel_volume_um3": 0.8333333333333334,
+      "relative_voxel_volume_error": 0.07944732297063894,
+      "binary_voxel_membership_mismatches": 0,
+      "native_epsilon_vs_analytic_L1_per_core_contrast": 0.16844875399779669,
+      "native_epsilon_vs_analytic_L1_per_full_domain": 0.017406787477607755,
+      "native_bulk_material_check": {
+        "bulk_voxels": 474032,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "field_peak": 26.28692626953125,
+      "probe_Ey_harmonic": {
+        "three_cycle_re_im": [
+          [
+            0.2664229764702569,
+            -0.028366483737424654
+          ],
+          [
+            0.4422748413734616,
+            -0.08651216439070858
+          ],
+          [
+            0.6282477715548006,
+            -0.1665423962282892
+          ]
+        ],
+        "relative_cycle_spread": 0.5959112026884749,
+        "starts_after_four_cycle_source_ramp": false,
+        "qualified": false
+      },
+      "gates": {
+        "analytic_volume_vs_drawn_polygon": true,
+        "all_input_voxels_match_exact_profile": true,
+        "finite_nonzero_native_fields_and_probe": true,
+        "normal_native_material_relative_l1": false
+      }
+    },
+    "a15-r24": {
+      "job": "36a3db0a8d8c4439bebb0a5ec2b3a27a",
+      "actual_device": "CPU",
+      "native_python_version": "3.11.18",
+      "worker_wall_seconds": 10.696,
+      "cpu_affinity_count": 1,
+      "threads_per_worker": 1,
+      "config_sha256": "302f908506fd2a6fe4f333a9f1514445273fa24f97c7aed28fda3b8205cd09ae",
+      "arrays_sha256": "994937771c0007ffdef22fb9eca63b45ff4e9de46e8e4a70ae588662131e6737",
+      "project_sha256": "9db5f269e862ee878a16cbd2cbb6a60c6324c91da89f9cf1468bfc49594694c5",
+      "implementation_sha256": "3a25c5c2b110f93a50e313f3f58d7576d3cdfb0a997d73efe5da1250f742a48d",
+      "real_grid_zyx": [
+        96,
+        60,
+        84
+      ],
+      "native_steps": 504,
+      "native_seconds": 9.38109183800043,
+      "film_profile": {
+        "rails": [
+          {
+            "center_um": 0.0,
+            "mask_width_um": 0.624,
+            "top_width_um": 0.644,
+            "base_width_um": 0.7779745962155613
+          }
+        ],
+        "wafer_vertical_axis": "+y",
+        "propagation_axis": "+z",
+        "lateral_axis": "+x",
+        "top_y_um": 0.2,
+        "ledge_y_um": -0.04999999999999999,
+        "bottom_y_um": -0.2,
+        "retained_slab_height_um": 0.15000000000000002,
+        "retained_cross_section_um2": 0.4027468245269452,
+        "retained_volume_um3": 0.8054936490538904,
+        "recipe_sha256": "5c9646ee9c7464ddd82ee45144543dcea88285ed6b0c333af041cf9731d4ccae",
+        "geometry_sha256": "0dd46744e993658c7b1cf4482aefa03be4f1f1e4c29bd8c3da0c1f0676365a3f"
+      },
+      "modeled_cross_section_um2": 0.4027468245269452,
+      "analytic_volume_um3": 0.8054936490538904,
+      "design_voxel_volume_um3": 0.8541666666666666,
+      "relative_voxel_volume_error": 0.060426320766086894,
+      "binary_voxel_membership_mismatches": 0,
+      "native_epsilon_vs_analytic_L1_per_core_contrast": 0.1633143881360866,
+      "native_epsilon_vs_analytic_L1_per_full_domain": 0.01725355648959119,
+      "native_bulk_material_check": {
+        "bulk_voxels": 474008,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "field_peak": 26.43353271484375,
+      "probe_Ey_harmonic": {
+        "three_cycle_re_im": [
+          [
+            0.24518329405592648,
+            -0.0012776420795903298
+          ],
+          [
+            0.4003506530719758,
+            -0.03918492552176252
+          ],
+          [
+            0.5598673717895202,
+            -0.0930542272531978
+          ]
+        ],
+        "relative_cycle_spread": 0.577562152575468,
+        "starts_after_four_cycle_source_ramp": false,
+        "qualified": false
+      },
+      "gates": {
+        "analytic_volume_vs_drawn_polygon": true,
+        "all_input_voxels_match_exact_profile": true,
+        "finite_nonzero_native_fields_and_probe": true,
+        "normal_native_material_relative_l1": false
+      }
+    },
+    "a15-r32": {
+      "job": "7792ceda241f47e5970fb17da215b849",
+      "actual_device": "CPU",
+      "native_python_version": "3.11.18",
+      "worker_wall_seconds": 24.681,
+      "cpu_affinity_count": 1,
+      "threads_per_worker": 1,
+      "config_sha256": "d8be356a4eb7e32b0008517aed5d27a279f5523275b19976d62cc16ea611d771",
+      "arrays_sha256": "fc092ad0c49f36f934fcddbe41c38004cc67b0f291a1cf1112cc2d37fc48678c",
+      "project_sha256": "6ccc4a69a8f9b848bcf4b920d5090a32a8f8b949988cd3f114da24f675f5e901",
+      "implementation_sha256": "3a25c5c2b110f93a50e313f3f58d7576d3cdfb0a997d73efe5da1250f742a48d",
+      "real_grid_zyx": [
+        128,
+        80,
+        112
+      ],
+      "native_steps": 672,
+      "native_seconds": 23.151067666000017,
+      "film_profile": {
+        "rails": [
+          {
+            "center_um": 0.0,
+            "mask_width_um": 0.624,
+            "top_width_um": 0.644,
+            "base_width_um": 0.7779745962155613
+          }
+        ],
+        "wafer_vertical_axis": "+y",
+        "propagation_axis": "+z",
+        "lateral_axis": "+x",
+        "top_y_um": 0.2,
+        "ledge_y_um": -0.04999999999999999,
+        "bottom_y_um": -0.2,
+        "retained_slab_height_um": 0.15000000000000002,
+        "retained_cross_section_um2": 0.4027468245269452,
+        "retained_volume_um3": 0.8054936490538904,
+        "recipe_sha256": "5c9646ee9c7464ddd82ee45144543dcea88285ed6b0c333af041cf9731d4ccae",
+        "geometry_sha256": "0dd46744e993658c7b1cf4482aefa03be4f1f1e4c29bd8c3da0c1f0676365a3f"
+      },
+      "modeled_cross_section_um2": 0.4027468245269452,
+      "analytic_volume_um3": 0.8054936490538904,
+      "design_voxel_volume_um3": 0.734375,
+      "relative_voxel_volume_error": 0.08829200470720577,
+      "binary_voxel_membership_mismatches": 0,
+      "native_epsilon_vs_analytic_L1_per_core_contrast": 0.13918498245207792,
+      "native_epsilon_vs_analytic_L1_per_full_domain": 0.012832302354075132,
+      "native_bulk_material_check": {
+        "bulk_voxels": 1130000,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "field_peak": 70.1855697631836,
+      "probe_Ey_harmonic": {
+        "three_cycle_re_im": [
+          [
+            0.20412855394428983,
+            -0.10584792756622617
+          ],
+          [
+            0.32850564758417694,
+            -0.18991486432313603
+          ],
+          [
+            0.46075427677763403,
+            -0.27868495047865516
+          ]
+        ],
+        "relative_cycle_spread": 0.5745843124396255,
+        "starts_after_four_cycle_source_ramp": false,
+        "qualified": false
+      },
+      "gates": {
+        "analytic_volume_vs_drawn_polygon": true,
+        "all_input_voxels_match_exact_profile": true,
+        "finite_nonzero_native_fields_and_probe": true,
+        "normal_native_material_relative_l1": false,
+        "fine_occupied_volume": false
+      }
+    }
+  },
+  "same_grid_15_vs_0_degree_relative_field_L2": 0.21208868283759727,
+  "measurable_sidewall_field_effect": true,
+  "coarse_vs_fine_Ey_phase_difference_rad": -0.379272423346685,
+  "coarse_vs_fine_Ey_phase_qualified": false,
+  "probe_qualification": "Last three complete cycles each fitted with cosine, sine, DC. Requires >8 samples/cycle, nonzero field, post-ramp data and <=2% complex movement.",
+  "guided_modes": {
+    "-12": {
+      "mpb": [
+        {
+          "n_eff": 2.977591286802199,
+          "lateral_ex_fraction": 0.9903926055587784,
+          "backend_version": "1.35.0",
+          "modes_considered": 1,
+          "engine": "mpb",
+          "angle_deg": -12,
+          "resolution_per_um": 40,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 0.720265277002909,
+          "local_cpu_threads": 1
+        },
+        {
+          "n_eff": 2.9803582043499004,
+          "lateral_ex_fraction": 0.9909256583093525,
+          "backend_version": "1.35.0",
+          "modes_considered": 1,
+          "engine": "mpb",
+          "angle_deg": -12,
+          "resolution_per_um": 64,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 0.6250164430020959,
+          "local_cpu_threads": 1
+        }
+      ],
+      "tidy3d": [
+        {
+          "n_eff": 2.984524930727989,
+          "lateral_ex_fraction": 0.99217845810747,
+          "all_effective_indices": [
+            2.984524930727989,
+            2.80712437784814,
+            2.5110929660641266
+          ],
+          "all_lateral_ex_fractions": [
+            0.99217845810747,
+            0.03408908899419266,
+            0.9674759674170044
+          ],
+          "backend_version": "2.11.2",
+          "modes_considered": 3,
+          "local_subpixel": false,
+          "frequency_hz": 193414489032258.06,
+          "engine": "tidy3d",
+          "angle_deg": -12,
+          "resolution_per_um": 40,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 3.4250429870007792,
+          "local_cpu_threads": 1
+        },
+        {
+          "n_eff": 2.9693246611393773,
+          "lateral_ex_fraction": 0.9919155869098732,
+          "all_effective_indices": [
+            2.9693246611393773,
+            2.7888666630863743,
+            2.4669154822957484
+          ],
+          "all_lateral_ex_fractions": [
+            0.9919155869098732,
+            0.03443749663926483,
+            0.9635138509567585
+          ],
+          "backend_version": "2.11.2",
+          "modes_considered": 3,
+          "local_subpixel": false,
+          "frequency_hz": 193414489032258.06,
+          "engine": "tidy3d",
+          "angle_deg": -12,
+          "resolution_per_um": 64,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 1.768872263000958,
+          "local_cpu_threads": 1
+        }
+      ],
+      "fine_absolute_n_difference": 0.011033543210523078,
+      "mpb_refinement_change": 0.0027669175477011976,
+      "tidy3d_refinement_change": 0.015200269588611537,
+      "gates": {
+        "fine_agreement": true,
+        "mpb_mesh": true,
+        "tidy3d_mesh": true,
+        "bound_quasi_TE": true
+      }
+    },
+    "0": {
+      "mpb": [
+        {
+          "n_eff": 3.01407816873342,
+          "lateral_ex_fraction": 0.9909694837167269,
+          "backend_version": "1.35.0",
+          "modes_considered": 1,
+          "engine": "mpb",
+          "angle_deg": 0,
+          "resolution_per_um": 40,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 0.17651701599970693,
+          "local_cpu_threads": 1
+        },
+        {
+          "n_eff": 3.0182990696765666,
+          "lateral_ex_fraction": 0.9933253278543774,
+          "backend_version": "1.35.0",
+          "modes_considered": 1,
+          "engine": "mpb",
+          "angle_deg": 0,
+          "resolution_per_um": 64,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 0.6312246870002127,
+          "local_cpu_threads": 1
+        }
+      ],
+      "tidy3d": [
+        {
+          "n_eff": 3.017225773587022,
+          "lateral_ex_fraction": 0.991585314698873,
+          "all_effective_indices": [
+            3.017225773587022,
+            2.8338309668656794,
+            2.5711930236898857
+          ],
+          "all_lateral_ex_fractions": [
+            0.991585314698873,
+            0.042485264448697733,
+            0.9526845805172405
+          ],
+          "backend_version": "2.11.2",
+          "modes_considered": 3,
+          "local_subpixel": false,
+          "frequency_hz": 193414489032258.06,
+          "engine": "tidy3d",
+          "angle_deg": 0,
+          "resolution_per_um": 40,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 0.9829226229994674,
+          "local_cpu_threads": 1
+        },
+        {
+          "n_eff": 3.007517504716813,
+          "lateral_ex_fraction": 0.9924868507175562,
+          "all_effective_indices": [
+            3.007517504716813,
+            2.8195195205987393,
+            2.544928608609157
+          ],
+          "all_lateral_ex_fractions": [
+            0.9924868507175562,
+            0.04101812923140598,
+            0.9528507010881858
+          ],
+          "backend_version": "2.11.2",
+          "modes_considered": 3,
+          "local_subpixel": false,
+          "frequency_hz": 193414489032258.06,
+          "engine": "tidy3d",
+          "angle_deg": 0,
+          "resolution_per_um": 64,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 1.697125604001485,
+          "local_cpu_threads": 1
+        }
+      ],
+      "fine_absolute_n_difference": 0.010781564959753798,
+      "mpb_refinement_change": 0.004220900943146422,
+      "tidy3d_refinement_change": 0.009708268870209036,
+      "gates": {
+        "fine_agreement": true,
+        "mpb_mesh": true,
+        "tidy3d_mesh": true,
+        "bound_quasi_TE": true
+      }
+    },
+    "15": {
+      "mpb": [
+        {
+          "n_eff": 3.0468437242996047,
+          "lateral_ex_fraction": 0.9911201393640826,
+          "backend_version": "1.35.0",
+          "modes_considered": 1,
+          "engine": "mpb",
+          "angle_deg": 15,
+          "resolution_per_um": 40,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 0.1937106200020935,
+          "local_cpu_threads": 1
+        },
+        {
+          "n_eff": 3.050100100275905,
+          "lateral_ex_fraction": 0.9921692109199737,
+          "backend_version": "1.35.0",
+          "modes_considered": 1,
+          "engine": "mpb",
+          "angle_deg": 15,
+          "resolution_per_um": 64,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 0.7035978280000563,
+          "local_cpu_threads": 1
+        }
+      ],
+      "tidy3d": [
+        {
+          "n_eff": 3.05799312474151,
+          "lateral_ex_fraction": 0.993443750274564,
+          "all_effective_indices": [
+            3.05799312474151,
+            2.8662941931985446,
+            2.673636035394913
+          ],
+          "all_lateral_ex_fractions": [
+            0.993443750274564,
+            0.06026376883908958,
+            0.9350636715587664
+          ],
+          "backend_version": "2.11.2",
+          "modes_considered": 3,
+          "local_subpixel": false,
+          "frequency_hz": 193414489032258.06,
+          "engine": "tidy3d",
+          "angle_deg": 15,
+          "resolution_per_um": 40,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 1.0820400349984993,
+          "local_cpu_threads": 1
+        },
+        {
+          "n_eff": 3.041534868368713,
+          "lateral_ex_fraction": 0.9929424319428433,
+          "all_effective_indices": [
+            3.041534868368713,
+            2.845760736831991,
+            2.6373952532181035
+          ],
+          "all_lateral_ex_fractions": [
+            0.9929424319428433,
+            0.058756528631061906,
+            0.9336470064861139
+          ],
+          "backend_version": "2.11.2",
+          "modes_considered": 3,
+          "local_subpixel": false,
+          "frequency_hz": 193414489032258.06,
+          "engine": "tidy3d",
+          "angle_deg": 15,
+          "resolution_per_um": 64,
+          "cross_section_window_um": 3.5,
+          "native_wall_seconds": 1.4933778470003745,
+          "local_cpu_threads": 1
+        }
+      ],
+      "fine_absolute_n_difference": 0.00856523190719205,
+      "mpb_refinement_change": 0.003256375976300241,
+      "tidy3d_refinement_change": 0.016458256372797297,
+      "gates": {
+        "fine_agreement": true,
+        "mpb_mesh": true,
+        "tidy3d_mesh": true,
+        "bound_quasi_TE": true
+      }
+    }
+  },
+  "native_mode_angle_ordering": {
+    "mpb": true,
+    "tidy3d": true
+  },
+  "all_geometry_field_and_mode_gates_pass": false
+}

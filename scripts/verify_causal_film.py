@@ -107,8 +107,8 @@ def analyze(state,receipt):
 
 
 def replay(state,receipt,notebook_python,*,case='film'):
-    if case not in ('film','layout','heat','dbr','laser','uniaxial'):raise ValueError('Unknown causal replay benchmark.')
-    marker={'uniaxial':'guide-r24.json','layout':'guide-r24.json','dbr':'cavity.json','laser':'current-2.json'}.get(case,'r192.json')
+    if case not in ('film','layout','heat','dbr','laser','uniaxial','etched-profile'):raise ValueError('Unknown causal replay benchmark.')
+    marker={'etched-profile':'a15-r24.json','uniaxial':'guide-r24.json','layout':'guide-r24.json','dbr':'cavity.json','laser':'current-2.json'}.get(case,'r192.json')
     import subprocess,tempfile
     from backend.runtime import interpreter
     from fastapi.testclient import TestClient
@@ -144,6 +144,9 @@ def replay(state,receipt,notebook_python,*,case='film'):
             m=json.loads((output/'metadata.json').read_bytes())
             with np.load(folder/'arrays.npz') as a,np.load(output/'arrays.npz') as b:
                 keys=('r','t','R','T','A','field') if case=='film' else ('fields','epsilon','design_epsilon','probe_electric','probe_times_fs')
+                if case=='etched-profile':
+                    if set(a.files)!=set(b.files):raise ValueError('Native etched-profile replay arrays changed.')
+                    keys=sorted(a.files)
                 if case=='uniaxial':
                     if set(a.files)!=set(b.files):
                         raise ValueError('Native tensor replay array names changed.')
@@ -158,7 +161,7 @@ def replay(state,receipt,notebook_python,*,case='film'):
                 error=max(float(np.max(abs(a[k].astype(complex)-b[k].astype(complex)),initial=0)) for k in keys)
             reports[name]={'physical_results_passed':check['physical_results_passed'],'all_arrays_exact':check['all_arrays_exact'],
                     'versions_match':check['versions_match'],'runtime_source_preserved':check['recorded_implementation_preserved'],
-                    'actual_device':m['actual_device'],'native_worker_seconds':m['total_seconds'] if case not in ('layout','uniaxial') else m['timings']['total_s'],'largest_complex_power_or_field_difference':error,
+                    'actual_device':m['actual_device'],'native_worker_seconds':m['total_seconds'] if case not in ('layout','uniaxial','etched-profile') else m['timings']['total_s'],'largest_complex_power_or_field_difference':error,
                     'arrays_sha256':hashlib.sha256((output/'arrays.npz').read_bytes()).hexdigest()}
             if name=='notebook':
                 cells=[v for v in json.loads((run/'executed-study.ipynb').read_bytes())['cells'] if v['cell_type']=='code']

@@ -1,0 +1,27 @@
+{
+  "schema": "isophotonix-etched-profile",
+  "schema_version": 1,
+  "rails": [
+    {
+      "center_um": 0.0,
+      "mask_width_um": 0.624
+    }
+  ],
+  "material": {
+    "id": "etched-film",
+    "name": "Ideal silicon film",
+    "model": "constant-nk",
+    "reference_wavelength_um": 1.55,
+    "source": "Declared constant real index for the etched-profile benchmark.",
+    "notes": "Lossless at the design wavelength; no dispersion model.",
+    "n": 3.48,
+    "k": 0
+  },
+  "cladding_index": 1.44,
+  "film_height_um": 0.4,
+  "etch_depth_um": 0.25,
+  "sidewall_angle_deg": 15.0,
+  "side_bias_um": 0.01,
+  "wafer_width_um": 1.5,
+  "length_um": 2.0
+}

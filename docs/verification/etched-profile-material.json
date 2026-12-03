@@ -1,0 +1,84 @@
+{
+  "schema": "isophotonix-etched-material-supplement",
+  "version": 1,
+  "protocol_sha256": "b4b374ae953babf7aeaea9444fa1b43b7215f201e258d98d0274714063c97d4b",
+  "meep_version": "1.35.0",
+  "geometry_sha256": "0dd46744e993658c7b1cf4482aefa03be4f1f1e4c29bd8c3da0c1f0676365a3f",
+  "analytical_volume_um3": 0.8054936490538904,
+  "timesteps": 0,
+  "rows": [
+    {
+      "method": "production-staircase",
+      "resolution_per_um": 48,
+      "grid_xyz": [
+        96,
+        36,
+        108
+      ],
+      "one_core_seconds": 1.3639239799995266,
+      "native_sample_count": 373248,
+      "binary_occupied_volume_um3": 0.8524305555555556,
+      "native_contrast_integral_um3": 0.7953518792762868,
+      "native_epsilon_L1_over_occupied_contrast": 0.08304033644501894,
+      "native_material_gate_pass": true,
+      "native_epsilon_sha256": "33fdf03af999b5c97f0b6b566bdf5882a95f295672e61704518f48e13e47f562",
+      "binary_signed_relative_volume_error": 0.058270982715749486,
+      "binary_volume_gate_pass": true
+    },
+    {
+      "method": "exact-native-prism",
+      "resolution_per_um": 48,
+      "grid_xyz": [
+        96,
+        36,
+        108
+      ],
+      "one_core_seconds": 1.9405344830011018,
+      "native_sample_count": 373248,
+      "binary_occupied_volume_um3": 0.8524305555555556,
+      "native_contrast_integral_um3": 0.7579179001642441,
+      "native_epsilon_L1_over_occupied_contrast": 0.12639726037730056,
+      "native_material_gate_pass": false,
+      "native_epsilon_sha256": "d9dcbd1531ce23bfdbaf867956ffbbf6413c50146df16594fe6e1c0eb474718f",
+      "binary_signed_relative_volume_error": 0.058270982715749486,
+      "binary_volume_gate_pass": true
+    },
+    {
+      "method": "production-staircase",
+      "resolution_per_um": 64,
+      "grid_xyz": [
+        128,
+        48,
+        144
+      ],
+      "one_core_seconds": 3.1818225320021156,
+      "native_sample_count": 884736,
+      "binary_occupied_volume_um3": 0.8232421875,
+      "native_contrast_integral_um3": 0.7805734451805834,
+      "native_epsilon_L1_over_occupied_contrast": 0.0642484353808191,
+      "native_material_gate_pass": true,
+      "native_epsilon_sha256": "af8f33cd42677f4b3ab9fd19878ecb8481f9fe1c14a460ed179439dae5d66370",
+      "binary_signed_relative_volume_error": 0.02203436174444895,
+      "binary_volume_gate_pass": true
+    },
+    {
+      "method": "exact-native-prism",
+      "resolution_per_um": 64,
+      "grid_xyz": [
+        128,
+        48,
+        144
+      ],
+      "one_core_seconds": 4.299251762000495,
+      "native_sample_count": 884736,
+      "binary_occupied_volume_um3": 0.8232421875,
+      "native_contrast_integral_um3": 0.772769180639762,
+      "native_epsilon_L1_over_occupied_contrast": 0.07883386303275924,
+      "native_material_gate_pass": true,
+      "native_epsilon_sha256": "4d3505b468f21d6c56e72f0607efd4e4861f4673351f63f412b71dac51d57022",
+      "binary_signed_relative_volume_error": 0.02203436174444895,
+      "binary_volume_gate_pass": true
+    }
+  ],
+  "scope": "Dielectric initialization in a small padded cell. Only the staircase route is the production field model."
+}

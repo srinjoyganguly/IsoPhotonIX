@@ -1,0 +1,44 @@
+# Fabricate a finite etched waveguide
+
+Choose **Etched strip or rib** in the local Studio, select **Meep · CPU** and preview the geometry. Review the top and base widths, remaining film and sampled-volume change before creating the project. The 3D editor displays the fabrication geometry as editable solids. Under **Studies & results**, run the existing field study to inspect its electric fields and time-resolved vector probe. The completed run exports the configuration, arrays, Python and executable Jupyter notebook.
+
+The optional GDS import accepts one mapped process layer with 1–24 straight, parallel, disjoint rectangular rails with common longitudinal ends. Select both a bare local GDS file and the process JSON. The importer records the original GDS SHA-256, process mapping and selected top cell. GDS coordinates determine the mask widths and length. The mapped material and layer span determine the film index and thickness. The saved fabrication record preserves the normalized process recipe and mask identity. Save the project separately to retain subsequent 3D edits and studies.
+
+## Geometry and sampling
+
+The mask is anchored at the **top** of a lossless constant-index film. Wafer height runs along **+y**, light propagation along **+z**, and the mask width along **x**. GDS x maps to scene z after centring the common end facets. GDS y maps to scene x. The mapped film height is centred at scene y = 0. Both longitudinal end facets are vertical.
+
+For mask width `M`, per-side bias `b`, film thickness `H`, etch depth `d` and angle `θ` measured from vertical, the top width is `T = M + 2b`. The base width is `B = T + 2d tan θ`. Positive angles widen the base. A partial etch retains a finite-width slab of height `H − d`. At full depth only the rail polygons remain. The builder rejects pinches, merges, rails outside the wafer, unsupported masks and geometries that exceed the regular finite-field solver budget.
+
+The design polygon has straight facets at the exact specified coordinates. The time-domain study uses the existing cell-centred Meep staircase dielectric. Each preview reports the signed discrepancy between analytic retained volume and the occupied design voxels. Its 8% indicator grades material occupancy. Phase and radiated power require separate mesh and time tests.
+
+## Reproduce the example
+
+From the repository, run the commands below. The optional GDS route uses the local GDS dependency. The project runs through the registered Meep CPU environment.
+
+```bash
+isophotonix fabricate build examples/etched-profile/recipe.json \
+  --mask examples/etched-profile/protected-strip.gds \
+  --process examples/etched-profile/process.json --target meep/cpu \
+  -o etched-rib.isophotonix.json --record fabrication-record.json
+isophotonix project validate etched-rib.isophotonix.json
+isophotonix run etched-rib.isophotonix.json --output etched-rib-result
+```
+
+For a recipe-only design, generate an editable example with `isophotonix fabricate example -o recipe.json` and omit the mask and process arguments from the build command. The Python API is `isophotonix.fabrication.fabricate_profile(recipe, target="meep/cpu", mask=path, process=stack)`. Inputs use µm and degrees. It returns the normalized recipe, canonical project, geometry, analytic dimensions, resource estimate and optional mask provenance. The CLI creates new output files and preserves existing destinations.
+
+## Measured coverage
+
+The nominal centred 625 nm example is encoded at 1 nm GDS database precision. The exported edges round to −312 and +312 nm, giving **624 nm** for the imported rail. All three numerical programs used this measured mask width. With +10 nm per-side bias, 400 nm film, 250 nm etch depth and +15° angle, the top is 644 nm, the base is 777.975 nm and the retained slab is 150 nm. The unetched film is lossless with index 3.48, surrounded by index 1.44 at 1.55 µm.
+
+| Sidewall angle | MPB guided index, 64 cells/µm | Tidy3D local ModeSolver guided index, 64 cells/µm | Absolute difference |
+| --- | ---: | ---: | ---: |
+| −12° | 2.980358 | 2.969325 | 0.011034 |
+| 0° | 3.018299 | 3.007518 | 0.010782 |
+| +15° | 3.050100 | 3.041535 | 0.008565 |
+
+Both independent vector modes showed the same increase with angle and passed the preregistered 40-to-64 mesh-change bounds. These are infinite-length guided modes. The Tidy3D comparison used its installed, local double-precision solver. The Ansys example documents a trapezoidal waveguide definition. A matched numerical Lumerical reference for this geometry is still outstanding. [Tidy3D width and angle convention](https://docs.flexcompute.com/projects/tidy3d/en/stable/_modules/tidy3d/plugins/waveguide/rectangular_dielectric.html) · [Ansys waveguide geometry](https://optics.ansys.com/hc/en-us/articles/360034382234-Waveguide-Simulation-Object) · [Qualification protocol](verification/etched-profile-protocol.json)
+
+The three finite 2 µm-long Meep devices produced nonzero Ex/Ey/Ez volumes and sampled point signals. At 24 cells/µm, changing 0° to +15° changed the final field by 21.21% in relative L2 norm. At +15° the native 35 fs runs took 9.38 s on 483,840 cells and 504 steps, and 23.15 s on 1,146,880 cells and 672 steps, on one CPU core. The 32-cell occupied volume was **8.83%** away from analytic versus an 8% gate. Native dielectric relative L1 errors were 16.33% and 13.92% on these two meshes versus 9%. The fitted Ey probe phase moved **−0.3793 rad**, and the observation window ended before three complete post-ramp cycles. The finite-field phase remains unqualified. Both standalone controllers for the coarse +15° job regenerated every native array exactly and the notebook rendered the physical data. [Native measurements](verification/etched-profile-native.json) · [Independent Python and notebook replays](verification/etched-profile-replay.json) · [Installed Studio measurements](verification/etched-profile-studio.json)
+
+A separate static Meep control initialized the same finite coupon at 48 and 64 cells/µm within a cladding-padded smaller box. The production staircase dielectric relative L1 decreased to 8.30% and 6.42%, and the occupied volume errors were +5.83% and +2.20%. A second native, subpixel-smoothed prism gave 12.64% and 7.88% against the same binary occupancy convention. This control advanced zero electromagnetic time steps and cannot establish convergence of the propagated fields. [Prospective static controls](verification/etched-profile-material-protocol.json) · [Native dielectric samples and results](verification/etched-profile-material.json)

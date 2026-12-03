@@ -1,0 +1,45 @@
+{
+  "schema": "isophotonix-etched-profile-studio",
+  "version": 1,
+  "explicit_target": true,
+  "refused_pinched_rail": true,
+  "refused_orphan_mask": true,
+  "displayed_fine_grid_occupancy_failure": true,
+  "small_screen_width_px": 390,
+  "mask_sha256": "5c66d988eb1b3d1b4e09e53ce956c7568f72bad8124ea043bab1ddc57a0933a2",
+  "recent_project_reopened": true,
+  "design_grid": {
+    "resolution_per_um": 24,
+    "grid_xyz": [
+      84,
+      60,
+      96
+    ],
+    "core_cells": 11808,
+    "occupied_volume_um3": 0.8541666666666666,
+    "signed_relative_volume_error": 0.06042632076608689,
+    "within_eight_percent": true,
+    "definition": "Binary cell-centre design occupancy. The separate native Meep dielectric interpolates at boundaries."
+  },
+  "drawn_rails": [
+    {
+      "center_um": 0,
+      "mask_width_um": 0.624,
+      "top_width_um": 0.644,
+      "base_width_um": 0.7779745962155613
+    }
+  ],
+  "measured": {
+    "job": "83d90486fbb84fe895909fbdc8bebd8f",
+    "actual_device": "CPU",
+    "probe_um": {
+      "x": 0.125,
+      "y": 0.08000000000000002,
+      "z": 0.45
+    },
+    "samples": 100,
+    "bundle_sha256": "57aab27965f583f473c9298d68ec3c238541159a7738969bf552162de18eafe0",
+    "nonzero_field": true
+  },
+  "browser_errors": []
+}

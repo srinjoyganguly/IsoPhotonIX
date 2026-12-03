@@ -144,7 +144,10 @@ def recipe_from_import(imported,parameters):
     recipe={**parameters,'rails':rails,'length_um':span[1]-span[0],
         'film_height_um':layer['z_max_um']-layer['z_min_um'],'material':layer['material']}
     built=build_profile(recipe)
-    built['mask_provenance']={'gds_sha256':report['gds_sha256'] if 'gds_sha256' in report else None,
+    digest=report.get('gds_sha256','')
+    if len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):
+        raise ValueError('Provide the SHA-256 of the exact source GDS mask.')
+    built['mask_provenance']={'gds_sha256':digest,'database_unit_um':report['precision_um'],
         'process_sha256':hashlib.sha256(canonical_bytes(stack)).hexdigest(),'top_cell':imported['hierarchy']['top_cell'],
         'layer':layer['layer'],'datatype':layer['datatype'],'mask_x_span_um':list(span),'original_film_z_span_um':[layer['z_min_um'],layer['z_max_um']],
         'coordinate_map':'GDS y → scene x; wafer film z minus its centre → scene y; GDS x minus the mask span centre → scene z.'}

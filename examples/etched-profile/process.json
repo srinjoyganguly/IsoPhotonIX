@@ -1,0 +1,23 @@
+{
+  "schema": "isophotonix-process",
+  "schema_version": 1,
+  "layers": [
+    {
+      "name": "Protected top mask",
+      "layer": 11,
+      "datatype": 0,
+      "material": {
+        "id": "etched-film",
+        "name": "Ideal silicon film",
+        "model": "constant-nk",
+        "n": 3.48,
+        "k": 0.0,
+        "reference_wavelength_um": 1.55,
+        "source": "Declared constant real index for the etched-profile benchmark.",
+        "notes": "Lossless at the design wavelength; no dispersion model."
+      },
+      "z_min_um": 0.0,
+      "z_max_um": 0.4
+    }
+  ]
+}

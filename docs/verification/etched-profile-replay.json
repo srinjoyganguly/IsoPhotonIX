@@ -1,0 +1,30 @@
+{
+  "schema": "isophotonix-causal-etched-profile-export-qualification-v1",
+  "input_job": "36a3db0a8d8c4439bebb0a5ec2b3a27a",
+  "bundle_sha256": "244f0f2c9a8fb8eb9b18a0281e3410b55af0c14e273bd0e6c3d1abfcc3e8ac5b",
+  "replays": {
+    "python": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 9.264711722000357,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "994937771c0007ffdef22fb9eca63b45ff4e9de46e8e4a70ae588662131e6737"
+    },
+    "notebook": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 8.982101764999243,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "994937771c0007ffdef22fb9eca63b45ff4e9de46e8e4a70ae588662131e6737",
+      "executed_code_cells": 6,
+      "physical_plot_rendered": true
+    }
+  },
+  "passed": true
+}
