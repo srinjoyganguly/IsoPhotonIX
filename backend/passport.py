@@ -182,6 +182,13 @@ def build_passport(job, output):
         coordinate_detail = f"{len(vector_data['x_um'])} x and {len(vector_data['y_um'])} y samples"
     elif isvectoreme:
         from .vector_eme_results import read_arrays
+        from .vector_eme_geometry import vector_spec
+        sections = vector_spec(config)['sections']
+        expected_planes = [sections[0]['x0'], sections[-1]['x1']]
+        if metadata.get('reference_planes_x_um') != expected_planes:
+            raise ValueError('Recorded phase reference planes differ from the physical vector EME section faces.')
+        if job.get('result') is not None and metadata != job['result']:
+            raise ValueError('Vector EME metadata differs from the completed job record.')
         vector_data = read_arrays(output, config, metadata)
         component = 'E,H'
         field = vector_data['E']
