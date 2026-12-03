@@ -1,0 +1,522 @@
+{
+  "source_sha256": "14861d8ae81acfcfd66e3c77853c25e2f1db96a32b8e4554e533c17721878256",
+  "inputs": {
+    "20": {
+      "optical_receipt_sha256": "a3dbb06c298285a110abf231ce681a8fee78754431cf046dd4ab0e1699fab8c6",
+      "straight_references": {
+        "bottom-reference": {
+          "acquisition_id": "3acec82ab50249afabef0e1268ce5374",
+          "fields_sha256": "f905fd28c20d2bac0aa1e383c69d8814fa8203e88fca46c3b90751837456878f"
+        },
+        "top-reference": {
+          "acquisition_id": "001411a644d9449988e56d898fd49427",
+          "fields_sha256": "a07bc50edce365dfe8a3fa6be3d77dc1b73b22075f4638c209cd8f5b0591a781"
+        }
+      }
+    },
+    "24": {
+      "optical_receipt_sha256": "dba10fa4ed3f35a65e7917449239dad1f1476f3f71f7ce5cef0ac2c4547c0610",
+      "straight_references": {
+        "bottom-reference": {
+          "acquisition_id": "3e21a8151c324787aac126d1ab0521bc",
+          "fields_sha256": "e8b2229b6246cbdaff811cd47c49f0d1ff5b7f2a996d2469ad34d147b1d712ce"
+        },
+        "top-reference": {
+          "acquisition_id": "7fc4ec4ffb564be0a60d77f43663bd64",
+          "fields_sha256": "5133a0eb34ecae81068da82e6a1e18482f63f5d19cbba5f695cbfa5c281019fd"
+        }
+      }
+    },
+    "28": {
+      "optical_receipt_sha256": "7845bcda619e125f468acedb3e6dc54f6effb0ba5dd17ff2974b6e8e9f1c39de",
+      "straight_references": {
+        "bottom-reference": {
+          "acquisition_id": "6d865ebc81604b7e9f7045d57796d52b",
+          "fields_sha256": "62bb9df9b32104b3751577aed6f314d5a5ab85083f2f293cd68f5b1d9f9785de"
+        },
+        "top-reference": {
+          "acquisition_id": "ed39338f26e44b018d125283d0412d84",
+          "fields_sha256": "12a3b1504ef07a6cc89452e4aa69dd004cbc8331c0d68ed03e1631aed4f1fd14"
+        }
+      }
+    }
+  },
+  "pairs": {
+    "r20_to_r24": [
+      {
+        "previous_nm": 1523.3000000000002,
+        "new_nm": 1525.4,
+        "both_peak_windows_qualified": false,
+        "ring_shift_nm": 2.0999999999999908,
+        "measured_beta_profiles": {
+          "bottom-reference": [
+            {
+              "before_beta_per_um": 8.141368456743482,
+              "after_beta_at_old_peak_per_um": 8.146044038826808,
+              "predicted_wavelength_nm": 1523.6739318665352,
+              "predicted_shift_nm": 0.37393186653500443
+            },
+            {
+              "before_beta_per_um": 8.141368451253895,
+              "after_beta_at_old_peak_per_um": 8.146044028788726,
+              "predicted_wavelength_nm": 1523.6739315738027,
+              "predicted_shift_nm": 0.3739315738027216
+            },
+            {
+              "before_beta_per_um": 8.141368449649466,
+              "after_beta_at_old_peak_per_um": 8.1460440280191,
+              "predicted_wavelength_nm": 1523.673931627231,
+              "predicted_shift_nm": 0.37393162723087237
+            }
+          ],
+          "top-reference": [
+            {
+              "before_beta_per_um": 8.141368455618135,
+              "after_beta_at_old_peak_per_um": 8.146043997635221,
+              "predicted_wavelength_nm": 1523.6739286874151,
+              "predicted_shift_nm": 0.37392868741492613
+            },
+            {
+              "before_beta_per_um": 8.141368450096262,
+              "after_beta_at_old_peak_per_um": 8.146043987412698,
+              "predicted_wavelength_nm": 1523.6739283829825,
+              "predicted_shift_nm": 0.3739283829824469
+            },
+            {
+              "before_beta_per_um": 8.141368448395903,
+              "after_beta_at_old_peak_per_um": 8.1460439865813,
+              "predicted_wavelength_nm": 1523.673928438731,
+              "predicted_shift_nm": 0.3739284387309638
+            }
+          ]
+        },
+        "mean_reference_shift_nm": 0.3739300329808657,
+        "ring_minus_straight_prediction_nm": 1.726069967019125,
+        "straight_only_within_ring_position_tolerance": false,
+        "two_independent_bus_difference_nm": 3.188499931638944e-06
+      },
+      {
+        "previous_nm": 1549.1999999999998,
+        "new_nm": 1551.7,
+        "both_peak_windows_qualified": true,
+        "ring_shift_nm": 2.5000000000001688,
+        "measured_beta_profiles": {
+          "bottom-reference": [
+            {
+              "before_beta_per_um": 7.824386915296981,
+              "after_beta_at_old_peak_per_um": 7.827275631333865,
+              "predicted_wavelength_nm": 1549.4386098682894,
+              "predicted_shift_nm": 0.23860986828938557
+            },
+            {
+              "before_beta_per_um": 7.8243869250625195,
+              "after_beta_at_old_peak_per_um": 7.827275645202039,
+              "predicted_wavelength_nm": 1549.4386101931136,
+              "predicted_shift_nm": 0.23861019311377518
+            },
+            {
+              "before_beta_per_um": 7.824386924117628,
+              "after_beta_at_old_peak_per_um": 7.82727564470562,
+              "predicted_wavelength_nm": 1549.4386102233952,
+              "predicted_shift_nm": 0.23861022339533022
+            }
+          ],
+          "top-reference": [
+            {
+              "before_beta_per_um": 7.82438691517927,
+              "after_beta_at_old_peak_per_um": 7.827275636290646,
+              "predicted_wavelength_nm": 1549.4386103450365,
+              "predicted_shift_nm": 0.23861034503669387
+            },
+            {
+              "before_beta_per_um": 7.824386924760381,
+              "after_beta_at_old_peak_per_um": 7.8272756501091685,
+              "predicted_wavelength_nm": 1549.4386106807453,
+              "predicted_shift_nm": 0.23861068074548797
+            },
+            {
+              "before_beta_per_um": 7.824386923864637,
+              "after_beta_at_old_peak_per_um": 7.827275649566267,
+              "predicted_wavelength_nm": 1549.4386107024125,
+              "predicted_shift_nm": 0.23861070241260052
+            }
+          ]
+        },
+        "mean_reference_shift_nm": 0.23861046290403465,
+        "ring_minus_straight_prediction_nm": 2.261389537096134,
+        "straight_only_within_ring_position_tolerance": false,
+        "two_independent_bus_difference_nm": 4.790172170032747e-07
+      },
+      {
+        "previous_nm": 1576.5,
+        "new_nm": 1579.0,
+        "both_peak_windows_qualified": true,
+        "ring_shift_nm": 2.4999999999999467,
+        "measured_beta_profiles": {
+          "bottom-reference": [
+            {
+              "before_beta_per_um": 7.501606436978211,
+              "after_beta_at_old_peak_per_um": 7.5024896059770585,
+              "predicted_wavelength_nm": 1576.5755916993064,
+              "predicted_shift_nm": 0.07559169930648757
+            },
+            {
+              "before_beta_per_um": 7.501606426119861,
+              "after_beta_at_old_peak_per_um": 7.5024895871289985,
+              "predicted_wavelength_nm": 1576.5755910205899,
+              "predicted_shift_nm": 0.07559102058984912
+            },
+            {
+              "before_beta_per_um": 7.501606425810859,
+              "after_beta_at_old_peak_per_um": 7.502489588048058,
+              "predicted_wavelength_nm": 1576.5755911227989,
+              "predicted_shift_nm": 0.07559112279875713
+            }
+          ],
+          "top-reference": [
+            {
+              "before_beta_per_um": 7.50160643684798,
+              "after_beta_at_old_peak_per_um": 7.502489741820031,
+              "predicted_wavelength_nm": 1576.5756033799962,
+              "predicted_shift_nm": 0.07560337999623634
+            },
+            {
+              "before_beta_per_um": 7.501606426145987,
+              "after_beta_at_old_peak_per_um": 7.502489722918667,
+              "predicted_wavelength_nm": 1576.5756026834338,
+              "predicted_shift_nm": 0.07560268343365095
+            },
+            {
+              "before_beta_per_um": 7.501606425710796,
+              "after_beta_at_old_peak_per_um": 7.502489723866669,
+              "predicted_wavelength_nm": 1576.5756027986201,
+              "predicted_shift_nm": 0.07560279862017794
+            }
+          ]
+        },
+        "mean_reference_shift_nm": 0.07559696070950395,
+        "ring_minus_straight_prediction_nm": 2.4244030392904428,
+        "straight_only_within_ring_position_tolerance": false,
+        "two_independent_bus_difference_nm": 1.1675821269818698e-05
+      }
+    ],
+    "r24_to_r28": [
+      {
+        "previous_nm": 1525.4,
+        "new_nm": 1519.8,
+        "both_peak_windows_qualified": false,
+        "ring_shift_nm": -5.600000000000049,
+        "measured_beta_profiles": {
+          "bottom-reference": [
+            {
+              "before_beta_per_um": 8.119813766813147,
+              "after_beta_at_old_peak_per_um": 8.002005448495197,
+              "predicted_wavelength_nm": 1515.8509612542762,
+              "predicted_shift_nm": -9.549038745723992
+            },
+            {
+              "before_beta_per_um": 8.119813761853866,
+              "after_beta_at_old_peak_per_um": 8.002005446199576,
+              "predicted_wavelength_nm": 1515.8509604729866,
+              "predicted_shift_nm": -9.54903952701347
+            },
+            {
+              "before_beta_per_um": 8.119813760316665,
+              "after_beta_at_old_peak_per_um": 8.00200544522485,
+              "predicted_wavelength_nm": 1515.8509606184787,
+              "predicted_shift_nm": -9.549039381521407
+            }
+          ],
+          "top-reference": [
+            {
+              "before_beta_per_um": 8.119813727550534,
+              "after_beta_at_old_peak_per_um": 8.002005465737593,
+              "predicted_wavelength_nm": 1515.850966097032,
+              "predicted_shift_nm": -9.54903390296824
+            },
+            {
+              "before_beta_per_um": 8.119813722456458,
+              "after_beta_at_old_peak_per_um": 8.0020054634324,
+              "predicted_wavelength_nm": 1515.8509653263081,
+              "predicted_shift_nm": -9.549034673691947
+            },
+            {
+              "before_beta_per_um": 8.119813720832939,
+              "after_beta_at_old_peak_per_um": 8.002005462435553,
+              "predicted_wavelength_nm": 1515.8509654755044,
+              "predicted_shift_nm": -9.549034524495736
+            }
+          ]
+        },
+        "mean_reference_shift_nm": -9.549036953008567,
+        "ring_minus_straight_prediction_nm": 3.949036953008518,
+        "straight_only_within_ring_position_tolerance": false,
+        "two_independent_bus_difference_nm": 4.857025714954943e-06
+      },
+      {
+        "previous_nm": 1551.7,
+        "new_nm": 1546.4,
+        "both_peak_windows_qualified": true,
+        "ring_shift_nm": -5.300000000000082,
+        "measured_beta_profiles": {
+          "bottom-reference": [
+            {
+              "before_beta_per_um": 7.7970528847442475,
+              "after_beta_at_old_peak_per_um": 7.684814806083127,
+              "predicted_wavelength_nm": 1542.2917646732026,
+              "predicted_shift_nm": -9.408235326797465
+            },
+            {
+              "before_beta_per_um": 7.797052896453364,
+              "after_beta_at_old_peak_per_um": 7.68481481383662,
+              "predicted_wavelength_nm": 1542.2917646546812,
+              "predicted_shift_nm": -9.408235345318872
+            },
+            {
+              "before_beta_per_um": 7.797052895189485,
+              "after_beta_at_old_peak_per_um": 7.68481481271235,
+              "predicted_wavelength_nm": 1542.2917647621598,
+              "predicted_shift_nm": -9.408235237840179
+            }
+          ],
+          "top-reference": [
+            {
+              "before_beta_per_um": 7.797052897406887,
+              "after_beta_at_old_peak_per_um": 7.684814800884122,
+              "predicted_wavelength_nm": 1542.2917641238294,
+              "predicted_shift_nm": -9.408235876170679
+            },
+            {
+              "before_beta_per_um": 7.7970529090458855,
+              "after_beta_at_old_peak_per_um": 7.684814808554785,
+              "predicted_wavelength_nm": 1542.2917641049348,
+              "predicted_shift_nm": -9.408235895065342
+            },
+            {
+              "before_beta_per_um": 7.79705290765326,
+              "after_beta_at_old_peak_per_um": 7.684814807496048,
+              "predicted_wavelength_nm": 1542.2917642186042,
+              "predicted_shift_nm": -9.408235781395824
+            }
+          ]
+        },
+        "mean_reference_shift_nm": -9.408235509618066,
+        "ring_minus_straight_prediction_nm": 4.108235509617984,
+        "straight_only_within_ring_position_tolerance": false,
+        "two_independent_bus_difference_nm": 5.43555643162108e-07
+      },
+      {
+        "previous_nm": 1579.0,
+        "new_nm": 1573.9,
+        "both_peak_windows_qualified": true,
+        "ring_shift_nm": -5.099999999999882,
+        "measured_beta_profiles": {
+          "bottom-reference": [
+            {
+              "before_beta_per_um": 7.47332820377435,
+              "after_beta_at_old_peak_per_um": 7.3669635471635315,
+              "predicted_wavelength_nm": 1569.751547207115,
+              "predicted_shift_nm": -9.248452792884887
+            },
+            {
+              "before_beta_per_um": 7.473328187429535,
+              "after_beta_at_old_peak_per_um": 7.366963536526245,
+              "predicted_wavelength_nm": 1569.7515476619935,
+              "predicted_shift_nm": -9.24845233800653
+            },
+            {
+              "before_beta_per_um": 7.4733281871255155,
+              "after_beta_at_old_peak_per_um": 7.366963534873865,
+              "predicted_wavelength_nm": 1569.7515476916608,
+              "predicted_shift_nm": -9.24845230833915
+            }
+          ],
+          "top-reference": [
+            {
+              "before_beta_per_um": 7.473328356362503,
+              "after_beta_at_old_peak_per_um": 7.366963484386865,
+              "predicted_wavelength_nm": 1569.7515305852355,
+              "predicted_shift_nm": -9.248469414764537
+            },
+            {
+              "before_beta_per_um": 7.473328340007616,
+              "after_beta_at_old_peak_per_um": 7.366963473652198,
+              "predicted_wavelength_nm": 1569.75153105178,
+              "predicted_shift_nm": -9.248468948219957
+            },
+            {
+              "before_beta_per_um": 7.473328339616091,
+              "after_beta_at_old_peak_per_um": 7.366963472080576,
+              "predicted_wavelength_nm": 1569.7515310776348,
+              "predicted_shift_nm": -9.248468922365083
+            }
+          ]
+        },
+        "mean_reference_shift_nm": -9.2484606153522,
+        "ring_minus_straight_prediction_nm": 4.1484606153523185,
+        "straight_only_within_ring_position_tolerance": false,
+        "two_independent_bus_difference_nm": 1.6614025980743463e-05
+      }
+    ],
+    "r20_to_r28": [
+      {
+        "previous_nm": 1523.3000000000002,
+        "new_nm": 1519.8,
+        "both_peak_windows_qualified": true,
+        "ring_shift_nm": -3.5000000000000586,
+        "measured_beta_profiles": {
+          "bottom-reference": [
+            {
+              "before_beta_per_um": 8.141368456743482,
+              "after_beta_at_old_peak_per_um": 8.027793020722365,
+              "predicted_wavelength_nm": 1514.1160548892153,
+              "predicted_shift_nm": -9.183945110784686
+            },
+            {
+              "before_beta_per_um": 8.141368451253895,
+              "after_beta_at_old_peak_per_um": 8.027793015654503,
+              "predicted_wavelength_nm": 1514.116054044239,
+              "predicted_shift_nm": -9.183945955760997
+            },
+            {
+              "before_beta_per_um": 8.141368449649466,
+              "after_beta_at_old_peak_per_um": 8.027793014455233,
+              "predicted_wavelength_nm": 1514.1160542397424,
+              "predicted_shift_nm": -9.183945760257606
+            }
+          ],
+          "top-reference": [
+            {
+              "before_beta_per_um": 8.141368455618135,
+              "after_beta_at_old_peak_per_um": 8.02779303876003,
+              "predicted_wavelength_nm": 1514.1160567076531,
+              "predicted_shift_nm": -9.183943292347063
+            },
+            {
+              "before_beta_per_um": 8.141368450096262,
+              "after_beta_at_old_peak_per_um": 8.027793033675756,
+              "predicted_wavelength_nm": 1514.1160558655247,
+              "predicted_shift_nm": -9.18394413447543
+            },
+            {
+              "before_beta_per_um": 8.141368448395903,
+              "after_beta_at_old_peak_per_um": 8.027793032424789,
+              "predicted_wavelength_nm": 1514.1160560671974,
+              "predicted_shift_nm": -9.183943932802752
+            }
+          ]
+        },
+        "mean_reference_shift_nm": -9.183944846530267,
+        "ring_minus_straight_prediction_nm": 5.683944846530208,
+        "straight_only_within_ring_position_tolerance": false,
+        "two_independent_bus_difference_nm": 1.8274549802299589e-06
+      },
+      {
+        "previous_nm": 1549.1999999999998,
+        "new_nm": 1546.4,
+        "both_peak_windows_qualified": true,
+        "ring_shift_nm": -2.7999999999999137,
+        "measured_beta_profiles": {
+          "bottom-reference": [
+            {
+              "before_beta_per_um": 7.824386915296981,
+              "after_beta_at_old_peak_per_um": 7.714505180320423,
+              "predicted_wavelength_nm": 1540.0177841712873,
+              "predicted_shift_nm": -9.182215828712703
+            },
+            {
+              "before_beta_per_um": 7.8243869250625195,
+              "after_beta_at_old_peak_per_um": 7.71450519031995,
+              "predicted_wavelength_nm": 1540.017784243459,
+              "predicted_shift_nm": -9.182215756541101
+            },
+            {
+              "before_beta_per_um": 7.824386924117628,
+              "after_beta_at_old_peak_per_um": 7.714505188999081,
+              "predicted_wavelength_nm": 1540.01778437525,
+              "predicted_shift_nm": -9.182215624750079
+            }
+          ],
+          "top-reference": [
+            {
+              "before_beta_per_um": 7.82438691517927,
+              "after_beta_at_old_peak_per_um": 7.714505178586633,
+              "predicted_wavelength_nm": 1540.0177848602134,
+              "predicted_shift_nm": -9.182215139786454
+            },
+            {
+              "before_beta_per_um": 7.824386924760381,
+              "after_beta_at_old_peak_per_um": 7.714505188473571,
+              "predicted_wavelength_nm": 1540.017784944183,
+              "predicted_shift_nm": -9.182215055816956
+            },
+            {
+              "before_beta_per_um": 7.824386923864637,
+              "after_beta_at_old_peak_per_um": 7.714505187168302,
+              "predicted_wavelength_nm": 1540.017785069153,
+              "predicted_shift_nm": -9.182214930846921
+            }
+          ]
+        },
+        "mean_reference_shift_nm": -9.182215277798377,
+        "ring_minus_straight_prediction_nm": 6.382215277798464,
+        "straight_only_within_ring_position_tolerance": false,
+        "two_independent_bus_difference_nm": 6.939030754438136e-07
+      },
+      {
+        "previous_nm": 1576.5,
+        "new_nm": 1573.9,
+        "both_peak_windows_qualified": true,
+        "ring_shift_nm": -2.5999999999999357,
+        "measured_beta_profiles": {
+          "bottom-reference": [
+            {
+              "before_beta_per_um": 7.501606436978211,
+              "after_beta_at_old_peak_per_um": 7.3955816784371615,
+              "predicted_wavelength_nm": 1567.312347579698,
+              "predicted_shift_nm": -9.18765242030184
+            },
+            {
+              "before_beta_per_um": 7.501606426119861,
+              "after_beta_at_old_peak_per_um": 7.395581667154839,
+              "predicted_wavelength_nm": 1567.3123476479557,
+              "predicted_shift_nm": -9.18765235204444
+            },
+            {
+              "before_beta_per_um": 7.501606425810859,
+              "after_beta_at_old_peak_per_um": 7.395581665352229,
+              "predicted_wavelength_nm": 1567.3123477500633,
+              "predicted_shift_nm": -9.187652249936784
+            }
+          ],
+          "top-reference": [
+            {
+              "before_beta_per_um": 7.50160643684798,
+              "after_beta_at_old_peak_per_um": 7.395581622172261,
+              "predicted_wavelength_nm": 1567.3123446398554,
+              "predicted_shift_nm": -9.187655360144653
+            },
+            {
+              "before_beta_per_um": 7.501606426145987,
+              "after_beta_at_old_peak_per_um": 7.395581610837191,
+              "predicted_wavelength_nm": 1567.312344709145,
+              "predicted_shift_nm": -9.187655290854968
+            },
+            {
+              "before_beta_per_um": 7.501606425710796,
+              "after_beta_at_old_peak_per_um": 7.3955816090544415,
+              "predicted_wavelength_nm": 1567.3123448111428,
+              "predicted_shift_nm": -9.187655188857224
+            }
+          ]
+        },
+        "mean_reference_shift_nm": -9.187653719396963,
+        "ring_minus_straight_prediction_nm": 6.587653719397027,
+        "straight_only_within_ring_position_tolerance": false,
+        "two_independent_bus_difference_nm": 2.938920488304575e-06
+      }
+    ]
+  },
+  "method": "At each older measured ring maximum, retain its measured straight-guide propagation constant, then solve beta_new(lambda_new) = beta_old(lambda_old) directly on matched two-port pulses. Repeat independently for both buses and all three temporal windows. The 12 nm symmetric bracket contains no adjacent ring order.",
+  "scope": "A postmeasurement diagnostic of the observed mesh shifts. The straight transfer is measured without a ring, bend or coupler and has no fitted coefficients. Any residual can include bend propagation, coupling, loaded line-shape and grid registration. Agreement alone cannot identify a unique cause."
+}
