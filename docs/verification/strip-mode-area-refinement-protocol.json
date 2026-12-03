@@ -1,0 +1,14 @@
+{
+  "schema": "isophotonix-strip-area-fine-registration",
+  "version": 1,
+  "primary_protocol_sha256": "dd8a44fcf0ec50fa9820bedbc53aa7cde9016315fcfc319c5a04bd02ad233872",
+  "registration": "Registered after all four primary native meshes and same-grid loss removal; before either 120 or 150 was acquired. Original primary 60→90 area changes are 0.50008% quasi-TE and 0.51898% quasi-TM. Both original 0.5% checks remain open.",
+  "design": "Same default waveguide transverse window, 1.55 µm, original cSi/Li1993_293K and SiO2/Horiba, native Tidy3D 2.11.2 CPU local solver without optional extras. Obtain transverse Ey/Ez-dominant modes independently on native grid_resolution 120 and 150. No geometry, material, backend, or smoothing changes.",
+  "checks": [
+    "Reconstruct field area to relative 3e-6; verify loaded raw file digests, polarizations and quadrature.",
+    "For each mode report 90→120 and 120→150 relative area change (denominator finer mesh). A two-step mesh gate passes only when both are ≤0.005; record each check.",
+    "Compare final area and effective index separately against the fixed vendor scalars and historical independent MPB at r256. Area thresholds remain ≤1% vs published and ≤1% vs MPB. Do not choose a preferred grid based on agreement with the printed value.",
+    "Report whether the local implementation used optional subpixel smoothing and what can or cannot be inferred about the unspecified published backend. No local-subpixel or cloud solver is assumed."
+  ],
+  "resource": "One CPU core and one BLAS thread. Preserve actual field arrays in ignored local data. Stop the elective run if the worker exceeds 6 GiB RSS or the OS has less than 3 GiB free memory; report incomplete cases."
+}
