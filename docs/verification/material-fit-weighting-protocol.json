@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-material-fit-weighting-control-v1",
+  "parent_sha256": "edb46342fd648d7367c196d84a0212e7102a68781ca6c05fd411be5d91ab3e5b",
+  "observed_before_registration": "With the original absolute-error weights and unchanged engineering criteria, the 295 K red-band holdout reaches maximum relative k error 16.0906%, above the 15% gate, while n and absolute k pass. The 300 K red-band control reaches 14.2348%. Preserve both exact original fit results.",
+  "change": "Offer the original absolute-error weighting and a second weighting in which the imaginary-permittivity residual at training samples above the predeclared k floor uses 2*n*min(max_abs_k, max_relative_k*k). The same two-pole dictionary, holds, normalized conditioning bound and acceptance criteria apply. No fitted pole may be selected using holdouts. The fit to the red band with revised weights is a retrospective sensitivity comparison.",
+  "fresh_check": "Apply both models without further changes to 0.64 through 0.78 µm inclusive in the same pinned 295 K table. This disjoint wavelength band has no overlap with the original measured fit or its withheld wavelengths. Calculate held-out n and k errors as registered and retain either verdict. This is internal generalization across wavelength, not an independent sample of silicon.",
+  "use": "Use qualified models by default. Persist the failed 295 K red-band model for the already registered native transfer/FDTD comparison as a clearly labeled diagnostic. An attempted downstream application of a rejected fit must give its failed criterion and must require an explicit exploratory choice. No formulation change alters measured data, thresholds or available absorption uncertainty."
+}
