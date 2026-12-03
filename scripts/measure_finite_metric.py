@@ -168,14 +168,11 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y'):
         raise ValueError('CUDA memory admission explicitly requires the GPU.')
     if stage=='smoke' and layout!='compact':
         raise ValueError('Use the compact demonstrator for bounded physics smoke tests.')
-    if stage=='run' and layout=='tidy3d':
-        if device!='gpu' or admission is None:
-            raise ValueError('Full three-dimensional propagation requires an admitted NVIDIA target.')
+    if layout=='tidy3d' and stage=='run' and device!='gpu':
+        raise ValueError('Full finite-device acquisitions require the explicitly selected NVIDIA target.')
+    if device=='gpu' and stage!='plan' and not (layout=='compact' and nm==40 and stage=='probe' and domain=='mirror-y'):
         from scripts.finite_metric_admission import accept
-        accept(admission,nm,role)
-    if stage=='probe' and (layout!='compact' or nm!=40):
-        from scripts.finite_metric_admission import accept
-        accept(admission,nm,role)
+        accept(admission,nm,role,layout)
     target=jax.devices(device)[0]
     host=jax.devices('cpu')[0]
     setup=host if stage=='plan' else target
@@ -262,6 +259,13 @@ if __name__=='__main__':
         import fcntl
         with open(os.environ.get('PHOTONICS_GPU_LOCK','/tmp/photonics-v012-gpu.lock'),'a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
-            run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain)
+            from scripts.finite_metric_admission import ResourceMonitor
+            with ResourceMonitor() as monitor:
+                run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain)
+            stem=f'{a.geometry}-{a.domain}-{a.mesh_nm}nm-{a.role}-{a.stage}-{a.device}'
+            raw=a.output/(stem+'.json')
+            with (a.output/(stem+'-telemetry.json')).open('x') as out:
+                json.dump(dict(native_report_sha256=sha(raw),telemetry=monitor.result()),out,indent=2)
+                out.write(chr(10))
     else:
         run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain)
