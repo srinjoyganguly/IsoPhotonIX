@@ -340,5 +340,95 @@
         true
       ]
     }
+  ],
+  "phase_diagnostics": [
+    {
+      "workspace": "studio",
+      "width": 1440,
+      "mesh_pair": [
+        20,
+        24
+      ],
+      "observed_nm": 2.5000000000002274,
+      "quarter_limit_nm": 0.3,
+      "uniform_cause": false
+    },
+    {
+      "workspace": "studio",
+      "width": 1440,
+      "mesh_pair": [
+        24,
+        28
+      ],
+      "observed_nm": -5.2999999999999545,
+      "quarter_limit_nm": 0.3,
+      "uniform_cause": false
+    },
+    {
+      "workspace": "reference",
+      "width": 1440,
+      "mesh_pair": [
+        20,
+        24
+      ],
+      "observed_nm": 2.5000000000002274,
+      "quarter_limit_nm": 0.3,
+      "uniform_cause": false
+    },
+    {
+      "workspace": "reference",
+      "width": 1440,
+      "mesh_pair": [
+        24,
+        28
+      ],
+      "observed_nm": -5.2999999999999545,
+      "quarter_limit_nm": 0.3,
+      "uniform_cause": false
+    },
+    {
+      "workspace": "studio",
+      "width": 390,
+      "mesh_pair": [
+        20,
+        24
+      ],
+      "observed_nm": 2.5000000000002274,
+      "quarter_limit_nm": 0.3,
+      "uniform_cause": false
+    },
+    {
+      "workspace": "studio",
+      "width": 390,
+      "mesh_pair": [
+        24,
+        28
+      ],
+      "observed_nm": -5.2999999999999545,
+      "quarter_limit_nm": 0.3,
+      "uniform_cause": false
+    },
+    {
+      "workspace": "reference",
+      "width": 390,
+      "mesh_pair": [
+        20,
+        24
+      ],
+      "observed_nm": 2.5000000000002274,
+      "quarter_limit_nm": 0.3,
+      "uniform_cause": false
+    },
+    {
+      "workspace": "reference",
+      "width": 390,
+      "mesh_pair": [
+        24,
+        28
+      ],
+      "observed_nm": -5.2999999999999545,
+      "quarter_limit_nm": 0.3,
+      "uniform_cause": false
+    }
   ]
 }
