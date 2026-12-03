@@ -23,26 +23,39 @@ def grid_axis(feature, span, count):
     return np.r_[-np.asarray(exterior)[::-1], inner, exterior]
 
 
-def solve(base, height, count, span, flip, order, *, top=None, wavelength=1.55, core=3.48, cladding=1.44, guess=2.35):
+def solve(base, height, count, span, flip, order, *, top=None, wavelength=1.55, core=3.48, cladding=1.44, guess=2.35, profile=None):
     if top is None:
         top = base - 2 * height / math.tan(math.radians(85))
     horizontal = grid_axis(base, span, round(count * base / height))
     vertical = grid_axis(height, span, count)
+    if profile is None:
+        levels=np.array([-height/2,height/2])
+        left=-np.array([base,top])/2
+        right=-left
+    else:
+        fraction,left,right=np.asarray(profile,float).T
+        if (not np.all(np.isfinite([fraction,left,right])) or fraction[0]!=0 or fraction[-1]!=1
+                or np.any(np.diff(fraction)<=0) or np.any(right<=left) or min(left)<=-span/2 or max(right)>=span/2
+                or not np.isclose(right[0]-left[0],base,rtol=1e-8)):
+            raise ValueError("Specify increasing physical profile levels from 0 to 1 with valid lateral bounds.")
+        levels=(fraction-.5)*height
+        vertical=np.unique(np.r_[vertical,levels])
     reference = MeshTri.init_tensor(horizontal, vertical)
     x, y = reference.p.copy()
     for level in vertical:
         row = y == level
-        width = float(np.interp(level, [-height / 2, height / 2], [base, top]))
+        l, r = np.interp(level,levels,left), np.interp(level,levels,right)
         x[row] = np.interp(x[row], [-span / 2, -base / 2, base / 2, span / 2],
-                           [-span / 2, -width / 2, width / 2, span / 2])
+                           [-span / 2, l, r, span / 2])
     mesh = MeshTri(np.stack([-x if flip else x, y]), reference.t)
     basis = Basis(mesh, ElementTriP0(), intorder=6)
     triangles = mesh.p[:, mesh.t]
     cx, cy = triangles.mean(axis=1)
-    inside = (np.abs(cy) < height / 2) & (2 * np.abs(cx) < np.interp(cy, [-height / 2, height / 2], [base, top]))
+    physical_x=-cx if flip else cx
+    inside = (np.abs(cy) < height / 2) & (physical_x > np.interp(cy,levels,left)) & (physical_x < np.interp(cy,levels,right))
     u, v = triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
     area = float((0.5 * np.abs(u[0] * v[1] - u[1] * v[0]))[inside].sum())
-    exact = (base + top) * height / 2
+    exact = float(np.sum(np.diff(levels)*((right-left)[:-1]+(right-left)[1:])/2))
     if not math.isclose(area, exact, abs_tol=1e-13, rel_tol=1e-12):
         raise ValueError("Mesh does not reproduce the specified silicon area.")
     epsilon = np.where(inside, core ** 2, cladding ** 2)

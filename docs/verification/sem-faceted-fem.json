@@ -1,0 +1,190 @@
+{
+  "protocol_sha256": "5fa40bb96de256800496c4da5e3ce7a97d6d848154e12cb6c94826ac7dface14",
+  "original_trapezoid_replay_max_index_error": 3.019806626980426e-14,
+  "profiles": [
+    {
+      "base_nm": 470,
+      "flat_top_nm": 381.8190032625214,
+      "height_nm": 211,
+      "independent_top_sem_nm": null,
+      "largest_side_pixel_residual": 1.3131799055782807,
+      "grids": [
+        {
+          "cells_over_height": 8,
+          "span_um": 3.0,
+          "flipped_diagonal": false,
+          "neff": 2.322055809649702,
+          "ng": 4.270074133552987,
+          "area_um2": 0.09515555529155971,
+          "min_quasi_te": 0.9742477853810647,
+          "worker_seconds": 33.622218869997596
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 3.0,
+          "flipped_diagonal": false,
+          "neff": 2.3220085921208784,
+          "ng": 4.270296493099832,
+          "area_um2": 0.0951555552915597,
+          "min_quasi_te": 0.974268248950651,
+          "worker_seconds": 72.58479200299917
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 4.0,
+          "flipped_diagonal": true,
+          "neff": 2.3220085529339896,
+          "ng": 4.270296588665142,
+          "area_um2": 0.0951555552915597,
+          "min_quasi_te": 0.9742682816915791,
+          "worker_seconds": 47.96790551000231
+        }
+      ],
+      "comparison": {
+        "neff": {
+          "trapezoid": 2.3369696147590875,
+          "faceted": 2.3220085529339896,
+          "measured": 2.355,
+          "measured_halfwidth": 0.002,
+          "within_published_interval": false,
+          "facet_minus_trapezoid": -0.014961061825097932,
+          "mesh_change": -4.7217528823750854e-05,
+          "window_and_diagonal_change": -3.918688884496646e-08
+        },
+        "ng": {
+          "trapezoid": 4.253584622574382,
+          "faceted": 4.270296588665142,
+          "measured": 4.2739,
+          "measured_halfwidth": 0.0042,
+          "within_published_interval": true,
+          "facet_minus_trapezoid": 0.01671196609075931,
+          "mesh_change": 0.00022235954684557413,
+          "window_and_diagonal_change": 9.556530944365704e-08
+        }
+      }
+    },
+    {
+      "base_nm": 606.7,
+      "flat_top_nm": 483.20613088263246,
+      "height_nm": 211,
+      "independent_top_sem_nm": 585.0,
+      "largest_side_pixel_residual": 0.5540951827455274,
+      "grids": [
+        {
+          "cells_over_height": 8,
+          "span_um": 3.0,
+          "flipped_diagonal": false,
+          "neff": 2.5159594841279485,
+          "ng": 4.062427979443099,
+          "area_um2": 0.1225973070030279,
+          "min_quasi_te": 0.988576584520819,
+          "worker_seconds": 44.58573519900165
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 3.0,
+          "flipped_diagonal": false,
+          "neff": 2.5159432793222867,
+          "ng": 4.062550424700922,
+          "area_um2": 0.12259730700302791,
+          "min_quasi_te": 0.988604446638352,
+          "worker_seconds": 82.05447567599549
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 4.0,
+          "flipped_diagonal": true,
+          "neff": 2.5159432473024097,
+          "ng": 4.0625504631089955,
+          "area_um2": 0.12259730700302791,
+          "min_quasi_te": 0.9886044712355041,
+          "worker_seconds": 79.08720820299641
+        }
+      ],
+      "comparison": {
+        "neff": {
+          "trapezoid": 2.5291663891475937,
+          "faceted": 2.5159432473024097,
+          "measured": 2.534,
+          "measured_halfwidth": 0.0035,
+          "within_published_interval": false,
+          "facet_minus_trapezoid": -0.013223141845184028,
+          "mesh_change": -1.6204805661779176e-05,
+          "window_and_diagonal_change": -3.201987697210029e-08
+        },
+        "ng": {
+          "trapezoid": 4.045587968479529,
+          "faceted": 4.0625504631089955,
+          "measured": 4.0453,
+          "measured_halfwidth": 0.0045,
+          "within_published_interval": false,
+          "facet_minus_trapezoid": 0.01696249462946664,
+          "mesh_change": 0.00012244525782367788,
+          "window_and_diagonal_change": 3.840807316635164e-08
+        }
+      }
+    },
+    {
+      "base_nm": 805,
+      "flat_top_nm": 645.0046355560016,
+      "height_nm": 211,
+      "independent_top_sem_nm": null,
+      "largest_side_pixel_residual": 0.873937622302833,
+      "grids": [
+        {
+          "cells_over_height": 8,
+          "span_um": 3.0,
+          "flipped_diagonal": false,
+          "neff": 2.644910470110959,
+          "ng": 3.905399003844949,
+          "area_um2": 0.16281660569682319,
+          "min_quasi_te": 0.9954251366963665,
+          "worker_seconds": 39.22946073400453
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 3.0,
+          "flipped_diagonal": false,
+          "neff": 2.6449091693342006,
+          "ng": 3.9054700261832074,
+          "area_um2": 0.16281660569682319,
+          "min_quasi_te": 0.9954448311517118,
+          "worker_seconds": 38.83481153499815
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 4.0,
+          "flipped_diagonal": true,
+          "neff": 2.6449091359798955,
+          "ng": 3.905470017345378,
+          "area_um2": 0.16281660569682319,
+          "min_quasi_te": 0.9954448024725989,
+          "worker_seconds": 83.2746398820018
+        }
+      ],
+      "comparison": {
+        "neff": {
+          "trapezoid": 2.6537715672763675,
+          "faceted": 2.6449091359798955,
+          "measured": 2.67,
+          "measured_halfwidth": 0.004,
+          "within_published_interval": false,
+          "facet_minus_trapezoid": -0.008862431296472018,
+          "mesh_change": -1.300776758306199e-06,
+          "window_and_diagonal_change": -3.33543050956564e-08
+        },
+        "ng": {
+          "trapezoid": 3.894010534845084,
+          "faceted": 3.905470017345378,
+          "measured": 3.8902,
+          "measured_halfwidth": 0.005,
+          "within_published_interval": false,
+          "facet_minus_trapezoid": 0.011459482500293827,
+          "mesh_change": 7.102233825850846e-05,
+          "window_and_diagonal_change": -8.837829579277923e-09
+        }
+      }
+    }
+  ],
+  "scope": "Dimensions in the upper simulated figure use known measured bottom widths and heights. Its illustrated top flats differ from the independent SEM annotation, so this experiment measures geometry sensitivity and does not certify the process sidewall."
+}

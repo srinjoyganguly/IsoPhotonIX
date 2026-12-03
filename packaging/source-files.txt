@@ -76,6 +76,8 @@ docs/verification/diffraction-basis-cpu.json
 docs/verification/diffraction-basis-gpu-replays.json
 docs/verification/diffraction-basis-protocol.json
 docs/verification/diffraction-basis-studio.json
+docs/verification/fabrication-published-dispersion-protocol.json
+docs/verification/fabrication-wavelength-dispersion.json
 docs/verification/fdfd-active-material.json
 docs/verification/fdfd-evanescent-audit-protocol.json
 docs/verification/fdfd-evanescent-audit.json
@@ -113,6 +115,8 @@ docs/verification/hierarchy-port-dispersion-protocol.json
 docs/verification/hierarchy-port-fft-aperture-protocol.json
 docs/verification/hierarchy-port-primitives-protocol.json
 docs/verification/historical-support-recovery.json
+docs/verification/independent-sem-index-protocol.json
+docs/verification/independent-sem-index.json
 docs/verification/installed-guides-studio.json
 docs/verification/material-film-interface-protocol.json
 docs/verification/material-film-interfaces.json
@@ -151,6 +155,9 @@ docs/verification/ring-upper-reciprocity-protocol.json
 docs/verification/ring-upper-response-figure.json
 docs/verification/ring-upper-response-geometry.json
 docs/verification/ring-upper-source-halos.json
+docs/verification/sem-faceted-fem.json
+docs/verification/sem-faceted-outline-protocol.json
+docs/verification/sem-faceted-outline.json
 docs/verification/silicon-experimental-uncertainty-protocol.json
 docs/verification/silicon-experimental-uncertainty.json
 docs/verification/silicon-paired-error-limits-protocol.json
@@ -365,6 +372,7 @@ requirements-api.txt
 scripts/acquire_strip_mode_area.py
 scripts/analyze_strip_mode_area.py
 scripts/assess_evanescent_meep.py
+scripts/assess_faceted_fabrication.py
 scripts/assess_measured_corners.py
 scripts/assess_mode_material_controls.py
 scripts/assess_open_vector_modes.py
@@ -409,9 +417,11 @@ scripts/check_strip_vector_studio.cjs
 scripts/check_vector_cell_studio.cjs
 scripts/check_vector_eme_studio.cjs
 scripts/compare_basis_targets.py
+scripts/compare_fabrication_dispersion.py
 scripts/compare_fitted_ridge_targets.py
 scripts/curved_ring_coupler.py
 scripts/export_ring_gpu_timings.py
+scripts/extract_faceted_guide_outline.py
 scripts/format_spectral_evidence.py
 scripts/freeze_loaded_ring_x_registration.py
 scripts/grating_tooth_depth.py
@@ -424,6 +434,8 @@ scripts/loaded_ring_x_registration.py
 scripts/loaded_ring_x_spectra.py
 scripts/localize_upper_ring_residual.py
 scripts/measure_evanescent_meep.py
+scripts/measure_fabrication_dispersion.py
+scripts/measure_faceted_fabrication.py
 scripts/measure_hierarchy_field.py
 scripts/measure_lorentz_pml_control.py
 scripts/measure_open_vector_modes.py
@@ -456,6 +468,7 @@ scripts/qualify_vector_eme.py
 scripts/qualify_vector_periodic.py
 scripts/qualify_vector_reactive.py
 scripts/qualify_weak_vector_port.py
+scripts/read_published_guide_dispersion.py
 scripts/refine_vector_eme_basis.py
 scripts/replay_matched_interfaces.py
 scripts/replay_strip_vector_modes.py
