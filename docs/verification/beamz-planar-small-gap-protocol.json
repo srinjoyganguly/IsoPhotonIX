@@ -1,0 +1,7 @@
+{
+  "schema":"isophotonix-beamz-planar-small-gap-v1",
+  "trigger":"At both meshes the .375 µm device failed the registered single-mode reconstruction bound, even after moving the ports to ±2 µm. Through power and phase agreed closely between codes, but an admittable nontrivial demonstration is needed.",
+  "geometry":"Return to the registered ±1 µm electric planes, source x=−2.5 µm, identical 8×6 µm cell, n2/1.44, 1 µm wide guide, 0.75 µm CPML, 4.5 µm aperture, 220 fs. Reduce the axial gap to 0.125 µm; run at 24/48 cells per µm with no change to eligibility or comparison thresholds. Reuse the matching reference only for independent Meep analysis. Preserve the actual input and output electric and half-cell-offset native modal planes.",
+  "shape_control":"Add a finite, slightly rotated notched polygon between the bound ports. Compare the actually rasterized dielectric and propagated fields to the unmodified device, verify export from actual native arrays and preserve any failed gates.",
+  "registration":"No calculations for the .125 µm gap or notched polygon had been acquired when this protocol was recorded."
+}
