@@ -90,7 +90,7 @@ def fullwave_example():
            'open fullwave.ipynb in a local Python 3.11 kernel. A completed or interrupted output resumes '
            'only when its physical settings and native implementation match. To run one input, choose '
            '--launch left_lower and a different output directory. The default measures all 48 original '
-           'signed coefficients at the four physical planes. The comparison is applied only to the '
+           'signed coefficients at the four physical planes. After propagation it reads the original native E/H arrays and measures each port in the same fresh serial Meep basis used for the reference. signed-port-review.json contains those complex coefficients and the earlier inline comparator. The comparison is applied only to the '
            'unchanged study. solver-project.json contains the actual extruded mask polygons, materials, '
            'cell and ports. The supplied design.gds records the original drawn layout. '
            'After a complete four-port result, the supplied scripts/measure_hierarchy_field.py can '
@@ -105,7 +105,7 @@ def fullwave_example():
            'native-reference.json':(json.dumps(reference,indent=2)+'\n').encode(),'backend/__init__.py':b'',
            'scripts/__init__.py':b'','design.gds':(fixture/'design.gds').read_bytes()}
     for name in ('backend/calibrated_geometry.py','scripts/calibrate_multiport.py','scripts/calibration_checkpoint.py',
-                 'scripts/measure_hierarchy_field.py','environment-meep.yml','environment-meep-linux-64.lock',
+                 'scripts/measure_hierarchy_field.py','scripts/project_hierarchy_native_fields.py','environment-meep.yml','environment-meep-linux-64.lock',
                  'LICENSE','docs/licenses/MEEP-GPL-2.0.txt'):
         files[name]=(root/name).read_bytes()
     files['manifest.json']=(json.dumps({k:hashlib.sha256(v).hexdigest() for k,v in files.items()},indent=2)+'\n').encode()

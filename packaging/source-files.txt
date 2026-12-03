@@ -416,6 +416,7 @@ scripts/plot_ring_upper_response.py
 scripts/plot_strip_vector_modes.py
 scripts/plot_upper_residual.py
 scripts/profile_ring_wall_memory.py
+scripts/project_hierarchy_native_fields.py
 scripts/publish_hierarchy_evidence.py
 scripts/publish_hierarchy_field.py
 scripts/qualify_cascade_hierarchy.py
