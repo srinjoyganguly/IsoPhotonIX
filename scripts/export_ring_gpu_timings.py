@@ -52,7 +52,7 @@ def rows(base):
     original={}
     sources=["loaded-ring-x-registration.json", "loaded-ring-direction.json", "ring-upper-response.json",
              "ring-smooth-control.json", "ring-gentle-control.json"]
-    sources.extend(v for v in ("ring-phase-holdout.json","ring-vertical-device.json","ring-vertical-r20-device.json") if (base/v).is_file())
+    sources.extend(v for v in ("ring-phase-holdout.json","ring-vertical-device.json","ring-vertical-r20-device.json","ring-matched-wall-device.json") if (base/v).is_file())
     for source in sources:
         report = json.loads((base / source).read_bytes())
         if source in ("ring-smooth-control.json","ring-gentle-control.json"):

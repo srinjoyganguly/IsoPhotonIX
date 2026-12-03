@@ -9,7 +9,7 @@ import sys
 import time
 
 from scripts.calibrate_layout_ports3d import gpu_lock_path
-from scripts.loaded_ring_x_registration import digest,key,read
+from scripts.loaded_ring_x_registration import ROOT,digest,key,read
 from scripts.ring_vertical_device import ROLES
 from scripts.run_ring_direction_campaign import observed_run
 
@@ -18,10 +18,16 @@ def run(data):
     data=data.resolve();frozen=data/"frozen";cert=data/"certificate.json"
     if not cert.exists() or json.loads(cert.read_bytes())["frozen_sources_sha256"]!=digest(frozen/"vertical-manifest.json"):
         raise ValueError("The geometry and frozen numerical program have not been certified.")
-    mesh=json.loads(cert.read_bytes()).get("mesh",24)
+    certificate=json.loads(cert.read_bytes())
+    mesh=certificate.get("mesh",24)
     if mesh not in (20,24):raise ValueError("Only registered r20 and r24 devices are supported.")
     base_mesh=16 if mesh==20 else 20
     env=dict(os.environ,PYTHONPATH=str(frozen),XLA_PYTHON_CLIENT_PREALLOCATE="false",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
+    if "static_qualification_sha256" in certificate:
+        static=ROOT/"docs/verification/ring-matched-wall.json"
+        if digest(static)!=certificate["static_qualification_sha256"] or not json.loads(static.read_bytes())["admit_full_gpu"]:
+            raise ValueError("Independent physical wall qualification is missing.")
+        env["ISOPHOTONIX_RING_LINK_DIRECTORY"]=str(data/"wall")
     # The FDTDX CUDA import is responsible for the actual backend and verifies device.platform.
     # Match the archived profile's automatic backend selection, then explicitly select/verify GPU.
     env.pop("JAX_PLATFORMS",None)

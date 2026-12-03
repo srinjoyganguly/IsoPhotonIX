@@ -1,0 +1,132 @@
+{
+  "protocol_sha256": "52462cfca696cf7ba73942cb51248b5a36c2d0f397015f6c621a53c999247c6d",
+  "original_receipt_sha256": "f5565be0cdb6540243a96f148c8ec43d0f3482de80b6dec06f9e30db7ef3ea01",
+  "source_sha256": "2c153508dc666d9e6ff0f6516b4b1cd7a09b0946b6221dd0849af450bfeac25b",
+  "solver_sha256": "6ab4f12fe09018588d7a159d0525f7d54c4106cc327197475bedb50041dfba4c",
+  "new_cases": {
+    "40": {
+      "order": 1,
+      "over_height": 40,
+      "span_um": 3,
+      "flipped": false,
+      "actual_element_areas_um2": [
+        0.07200000000000001,
+        4.2299999999999995,
+        4.698
+      ],
+      "expected_areas_um2": [
+        0.072,
+        4.2299999999999995,
+        4.698000000000001
+      ],
+      "elapsed_seconds": 45.625734004999686,
+      "modes": [
+        {
+          "neff": 1.9129361622006804,
+          "imag": 0.0,
+          "te": 0.9412735033417605
+        },
+        {
+          "neff": 1.4138796329387653,
+          "imag": 0.0,
+          "te": 0.027982542364995106
+        },
+        {
+          "neff": 1.3532139917507773,
+          "imag": 0.0,
+          "te": 0.9977035651209082
+        }
+      ],
+      "tracked": true,
+      "tracked_neff": 1.9129361622006804,
+      "elements": 21156,
+      "dofs": 42735,
+      "peak_RSS_MiB": 447.4609375
+    },
+    "48": {
+      "order": 1,
+      "over_height": 48,
+      "span_um": 3,
+      "flipped": false,
+      "actual_element_areas_um2": [
+        0.072,
+        4.2299999999999995,
+        4.698
+      ],
+      "expected_areas_um2": [
+        0.072,
+        4.2299999999999995,
+        4.698000000000001
+      ],
+      "elapsed_seconds": 63.29196606500045,
+      "modes": [
+        {
+          "neff": 1.9130453862452839,
+          "imag": 0.0,
+          "te": 0.9413176228829054
+        },
+        {
+          "neff": 1.4138613069084651,
+          "imag": 0.0,
+          "te": 0.027945199226571966
+        },
+        {
+          "neff": 1.3532143605863947,
+          "imag": 0.0,
+          "te": 0.9977983953768367
+        }
+      ],
+      "tracked": true,
+      "tracked_neff": 1.9130453862452839,
+      "elements": 27416,
+      "dofs": 55315,
+      "peak_RSS_MiB": 554.69140625
+    }
+  },
+  "crosscheck_pass": true,
+  "high_order_finite_range": [
+    1.9145242224576224,
+    1.9146299433541452
+  ],
+  "coarse_comparison": {
+    "20": {
+      "continuous": {
+        "half_cell_error_reduction_range": [
+          -0.003252685886699025,
+          -0.003252685886699025
+        ],
+        "ranking": "zero closer"
+      },
+      "full": {
+        "half_cell_error_reduction_range": [
+          -0.003310436353342494,
+          -0.003310436353342494
+        ],
+        "ranking": "zero closer"
+      }
+    },
+    "24": {
+      "continuous": {
+        "half_cell_error_reduction_range": [
+          -0.0013138437386548407,
+          -0.0011024019456093992
+        ],
+        "ranking": "zero closer"
+      },
+      "full": {
+        "half_cell_error_reduction_range": [
+          -0.014670846128686188,
+          -0.014459404335640746
+        ],
+        "ranking": "zero closer"
+      }
+    }
+  },
+  "scope": "Local straight phase index only, with the original unchanged physical mesh thresholds.",
+  "prior_failed_extension_sha256": "23333147de24dd2272242fb5d667b3c184bd1253d277167bcf95ef28922d28d7",
+  "n32_n40_n48_order1_errors": [
+    0.0017819852200446906,
+    0.0015880602569420255,
+    0.0014788362123385745
+  ]
+}

@@ -16,12 +16,17 @@ def complex_pairs(a):
     return np.stack((a.real,a.imag),axis=-1).tolist()
 
 
-def run(data,public):
+def run(data,public,*,matched_wall=False):
     folder=ROOT/"docs"/"verification"
     certificate=json.loads((data/"certificate.json").read_bytes())
     mesh=certificate.get("mesh",24)
     if mesh not in (20,24):raise ValueError("Unexpected matched mesh.")
     protocol=folder/("ring-vertical-device-protocol.json" if mesh==24 else "ring-vertical-r20-device-protocol.json")
+    if matched_wall:
+        protocol=folder/"ring-matched-wall-device-protocol.json"
+        qualification=folder/"ring-matched-wall.json"
+        if mesh!=20 or certificate["static_qualification_sha256"]!=digest(qualification) or not json.loads(qualification.read_bytes())["admit_full_gpu"]:
+            raise ValueError("Independent passive wall certification is missing.")
     if certificate["protocol_sha256"]!=digest(protocol):raise ValueError("Material certificate differs from protocol.")
     tag=key(mesh,"plus-half")
     prereg=folder/"ring-vertical-registration.json";predict=json.loads(prereg.read_bytes())
