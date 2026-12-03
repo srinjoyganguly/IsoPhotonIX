@@ -1,0 +1,5 @@
+{
+  "question":"What fraction of straight-guide injected net flux belongs to the native fundamental mode, and how does cell-center E/H quadrature affect through power normalization?",
+  "test":"Restore unchanged incident Fourier accumulators from each certified straight reference into the identical native Meep flux region on the original grid at x=-1.25 um. Evaluate mp.get_fluxes and the native squared MPB coefficients. Report net modal power divided by direct net flux plus backward content. Compare the two native readouts with the independently collocated signed E/H quadrature, retaining each observable and its unit convention.",
+  "transfer":"Using only each uniform reference, scale the downstream-to-upstream signed empirical through magnitude ratio by the measured native flux-unit conversion between its two transverse port profiles. Keep the complex phase, raw unadjusted values, and original acceptance gates; reflection on the same port receives no such change. Use the measured span and mesh for all quantities. This is a normalization diagnostic independent of the step result."
+}
