@@ -23,6 +23,8 @@ def main(argv=None):
     add_circuit_cli(commands)
     from .materials import add_cli as add_material_cli
     add_material_cli(commands)
+    from .mesh import add_cli as add_mesh_cli
+    add_mesh_cli(commands)
     datasets = commands.add_parser('datasets', help='inspect and retrieve pinned optional reference files')
     datasets.add_argument('--data-dir', type=Path)
     actions = datasets.add_subparsers(dest='operation', required=True)
@@ -105,6 +107,13 @@ def main(argv=None):
     for command in (web, desktop, doctor, setup, run, references, cavity, beamz, calibration):
         command.add_argument('--data-dir', type=Path, help='location for local runs, settings and managed environments')
     args = parser.parse_args(argv)
+    if args.command == 'mesh':
+        from .mesh import run_cli
+        from http.client import HTTPException
+        try:
+            return run_cli(args)
+        except (ValueError, TypeError, KeyError, OSError, HTTPException) as error:
+            parser.exit(1, f'Modal mesh study: {error}\n')
     if args.command == 'queue':
         from .queue import command
         from http.client import HTTPException

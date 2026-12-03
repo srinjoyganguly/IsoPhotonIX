@@ -1,0 +1,858 @@
+{
+  "schema": "isophotonix-modal-mesh-comparison",
+  "schema_version": 1,
+  "wavelength_um": [
+    1.45,
+    1.4953125,
+    1.5435483870967743,
+    1.5950000000000002,
+    1.6500000000000004
+  ],
+  "physics_sha256": "54f17ea390505725ddee6e48f239958d1c5f3a073a697da77a6931536a8d2c1b",
+  "method": {
+    "source": {
+      "type": "3D MPB fundamental Ey-like eigenmode Gaussian pulse",
+      "band": 1,
+      "eig_parity": "ODD_Y + EVEN_Z",
+      "eig_tolerance": 1e-12,
+      "center_frequency_per_um": 0.6478578892371996,
+      "fwidth_per_um": 0.16718913270637414,
+      "cutoff": 6,
+      "source_duration_fs": 239.41562932847356,
+      "profile_note": "Source mode is solved at pulse center; projection modes are solved independently at every reported frequency."
+    },
+    "implementation_sha256": "9cab60706636279112c566d7013027929be8072fc749b2ce72f7996e578c75fe",
+    "versions": {
+      "meep": "1.35.0",
+      "numpy": "2.4.6",
+      "python": "3.11.18"
+    },
+    "basis": "meep-mpb-ey-signed-v2",
+    "device_name": "CPU",
+    "mode_gauge": "Positive-real Ey at the core center at each physical plane; independent +k and -k modes, signed MPB flux overlap multiplied by sign(group velocity)",
+    "normalization": "Direction-specific unit-power MPB coefficients on the Meep Yee integration grid; outgoing device coefficients divided by matching measured incident reference coefficients"
+  },
+  "thresholds": {
+    "absolute_power": 0.02,
+    "absolute_phase_rad": 0.1,
+    "minimum_power_for_phase": 0.01
+  },
+  "runs": [
+    {
+      "job_id": "c8ef5206fb374256a9198ef630076de6",
+      "resolution": 14,
+      "actual_device": "CPU",
+      "physical_coordinates": {
+        "source_planes_um": [
+          -2.75,
+          2.75
+        ],
+        "port_planes_um": [
+          -1.75,
+          1.75
+        ],
+        "aperture_yz_um": [
+          2.5,
+          2.5
+        ],
+        "domain_um": [
+          8.0,
+          4.0,
+          4.0
+        ],
+        "pml_um": 0.75
+      },
+      "represented_gap_um": 0.375,
+      "valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": [
+        112,
+        56,
+        56
+      ],
+      "native_wall_s": 52.88900771800036,
+      "stages": {
+        "reference_forward": {
+          "steps": 2381,
+          "wall_s": 10.04261254100129,
+          "settled": true
+        },
+        "device_forward": {
+          "steps": 2381,
+          "wall_s": 9.788723015999494,
+          "settled": true
+        },
+        "reference_reverse": {
+          "steps": 2381,
+          "wall_s": 10.38542613699974,
+          "settled": true
+        },
+        "device_reverse": {
+          "steps": 2381,
+          "wall_s": 11.007392327999696,
+          "settled": true
+        }
+      },
+      "job_elapsed_s": 55.186,
+      "provenance": {
+        "kind": "native-job",
+        "label": "meep cpu finite-height two-port",
+        "job_id": "c8ef5206fb374256a9198ef630076de6",
+        "config_sha256": "2cfe00fcbd34ef49f30179b2bdfc6234e434e934b2396b30a5300b9a9079344f",
+        "metadata_sha256": "7363b6553acb04a27444a108f310acbf538b1ac67eaa34c2485419d84c4b0aeb",
+        "sparameters_sha256": "d7a64d1510bfa95b9d9477eac1b08c4b089c56f51ecb8a964d8a5044a97bef0c",
+        "implementation_sha256": "9cab60706636279112c566d7013027929be8072fc749b2ce72f7996e578c75fe",
+        "project_sha256": "f56ac9bd7da5f7732839efe00c0e97fd8c90578796bbcdb9e40e759d871b05df"
+      },
+      "primary_process_observation": {
+        "samples": 59,
+        "max_primary_rss_kib": 146908,
+        "max_primary_hwm_kib": 161428
+      },
+      "port_index_from_lower_x_boundary": [
+        31.5,
+        80.5
+      ]
+    },
+    {
+      "job_id": "54829e324cce4709b8066e3f135d3f61",
+      "resolution": 16,
+      "actual_device": "CPU",
+      "physical_coordinates": {
+        "source_planes_um": [
+          -2.75,
+          2.75
+        ],
+        "port_planes_um": [
+          -1.75,
+          1.75
+        ],
+        "aperture_yz_um": [
+          2.5,
+          2.5
+        ],
+        "domain_um": [
+          8.0,
+          4.0,
+          4.0
+        ],
+        "pml_um": 0.75
+      },
+      "represented_gap_um": 0.375,
+      "valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": [
+        128,
+        64,
+        64
+      ],
+      "native_wall_s": 76.27407116299946,
+      "stages": {
+        "reference_forward": {
+          "steps": 2721,
+          "wall_s": 16.93719229400085,
+          "settled": true
+        },
+        "device_forward": {
+          "steps": 2721,
+          "wall_s": 16.497401390999585,
+          "settled": true
+        },
+        "reference_reverse": {
+          "steps": 2721,
+          "wall_s": 17.495577353000044,
+          "settled": true
+        },
+        "device_reverse": {
+          "steps": 2721,
+          "wall_s": 17.15742513100122,
+          "settled": true
+        }
+      },
+      "job_elapsed_s": 78.163,
+      "provenance": {
+        "kind": "native-job",
+        "label": "meep cpu finite-height two-port",
+        "job_id": "54829e324cce4709b8066e3f135d3f61",
+        "config_sha256": "76c4f95519f8e10b0367e5668bf50c2d580ee50af1acac992ae08dc89181acfb",
+        "metadata_sha256": "b11b9f83258c9d874d5c5b6fdc987b4fdadf2d06b6cfdfbc0fbb25f14ac13b00",
+        "sparameters_sha256": "64ed02ae4892dfcee5e9d47f004aa983d558a1d354c48daac442e8827988dbec",
+        "implementation_sha256": "9cab60706636279112c566d7013027929be8072fc749b2ce72f7996e578c75fe",
+        "project_sha256": "f56ac9bd7da5f7732839efe00c0e97fd8c90578796bbcdb9e40e759d871b05df"
+      },
+      "primary_process_observation": {
+        "samples": 151,
+        "max_primary_rss_kib": 162028,
+        "max_primary_hwm_kib": 184556
+      },
+      "port_index_from_lower_x_boundary": [
+        36.0,
+        92.0
+      ]
+    },
+    {
+      "job_id": "15fbe6e0b11a45ae82331fc14bad96de",
+      "resolution": 18,
+      "actual_device": "CPU",
+      "physical_coordinates": {
+        "source_planes_um": [
+          -2.75,
+          2.75
+        ],
+        "port_planes_um": [
+          -1.75,
+          1.75
+        ],
+        "aperture_yz_um": [
+          2.5,
+          2.5
+        ],
+        "domain_um": [
+          8.0,
+          4.0,
+          4.0
+        ],
+        "pml_um": 0.75
+      },
+      "represented_gap_um": 0.375,
+      "valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": [
+        144,
+        72,
+        72
+      ],
+      "native_wall_s": 121.31301870099924,
+      "stages": {
+        "reference_forward": {
+          "steps": 3061,
+          "wall_s": 25.2468490629999,
+          "settled": true
+        },
+        "device_forward": {
+          "steps": 3061,
+          "wall_s": 25.376646528999117,
+          "settled": true
+        },
+        "reference_reverse": {
+          "steps": 3061,
+          "wall_s": 25.987250497000787,
+          "settled": true
+        },
+        "device_reverse": {
+          "steps": 3061,
+          "wall_s": 26.5407449000013,
+          "settled": true
+        }
+      },
+      "job_elapsed_s": 123.396,
+      "provenance": {
+        "kind": "native-job",
+        "label": "meep cpu finite-height two-port",
+        "job_id": "15fbe6e0b11a45ae82331fc14bad96de",
+        "config_sha256": "5e05a1be42159efbef630ac23054dc119783dd9bed75b6a57dc01689870b043d",
+        "metadata_sha256": "05b784b27db5b76fe2607e3238cab6a7996a770171059898e7df803aeb6c4f73",
+        "sparameters_sha256": "a17e6a96f5cb757184fb510edbc80f62182391f3364a1f9f54d5bf3cd792a907",
+        "implementation_sha256": "9cab60706636279112c566d7013027929be8072fc749b2ce72f7996e578c75fe",
+        "project_sha256": "f56ac9bd7da5f7732839efe00c0e97fd8c90578796bbcdb9e40e759d871b05df"
+      },
+      "primary_process_observation": {
+        "samples": 239,
+        "max_primary_rss_kib": 176172,
+        "max_primary_hwm_kib": 208628
+      },
+      "port_index_from_lower_x_boundary": [
+        40.5,
+        103.5
+      ]
+    },
+    {
+      "job_id": "94c63459acaf43fa82d26329eabff89d",
+      "resolution": 20,
+      "actual_device": "CPU",
+      "physical_coordinates": {
+        "source_planes_um": [
+          -2.75,
+          2.75
+        ],
+        "port_planes_um": [
+          -1.75,
+          1.75
+        ],
+        "aperture_yz_um": [
+          2.5,
+          2.5
+        ],
+        "domain_um": [
+          8.0,
+          4.0,
+          4.0
+        ],
+        "pml_um": 0.75
+      },
+      "represented_gap_um": 0.375,
+      "valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": [
+        160,
+        80,
+        80
+      ],
+      "native_wall_s": 166.74899049600026,
+      "stages": {
+        "reference_forward": {
+          "steps": 3401,
+          "wall_s": 39.18882228199982,
+          "settled": true
+        },
+        "device_forward": {
+          "steps": 3401,
+          "wall_s": 36.99945797699911,
+          "settled": true
+        },
+        "reference_reverse": {
+          "steps": 3401,
+          "wall_s": 39.12807690800037,
+          "settled": true
+        },
+        "device_reverse": {
+          "steps": 3401,
+          "wall_s": 37.42510944999958,
+          "settled": true
+        }
+      },
+      "job_elapsed_s": 169.076,
+      "provenance": {
+        "kind": "native-job",
+        "label": "meep cpu finite-height two-port",
+        "job_id": "94c63459acaf43fa82d26329eabff89d",
+        "config_sha256": "f19bedb1ebdf9c93163dd3392b8c0d3ba2fefdc97020ff6934aaaf3713d0a881",
+        "metadata_sha256": "cfa7a79b09f00625c20e4cf6597e7ba7c71b59253e5aecdb32c3b72b6353c471",
+        "sparameters_sha256": "a83ce47ab3a509032baefcb69ed9edeb06c27f88e3a2cb18fde03798e4a00036",
+        "implementation_sha256": "9cab60706636279112c566d7013027929be8072fc749b2ce72f7996e578c75fe",
+        "project_sha256": "f56ac9bd7da5f7732839efe00c0e97fd8c90578796bbcdb9e40e759d871b05df"
+      },
+      "primary_process_observation": {
+        "samples": 329,
+        "max_primary_rss_kib": 229880,
+        "max_primary_hwm_kib": 244600
+      },
+      "port_index_from_lower_x_boundary": [
+        45.0,
+        115.0
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "resolutions": [
+        14,
+        16
+      ],
+      "matched_planes": true,
+      "differing_physical_controls": [],
+      "jointly_valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "power": {
+        "pass": 14,
+        "fail": 6,
+        "unresolved": 0
+      },
+      "phase": {
+        "pass": 2,
+        "fail": 18,
+        "unresolved": 0
+      },
+      "outcome": "fail",
+      "entries": {
+        "S11": {
+          "power_fine_minus_coarse": [
+            -0.00169985304336015,
+            -0.0008888745979416801,
+            0.00043937635255589247,
+            0.0004617613115056318,
+            0.0008297060550255669
+          ],
+          "phase_fine_minus_coarse_rad": [
+            -0.18441676950347927,
+            -0.16956543335169363,
+            -0.1585759961444193,
+            -0.14955974264210617,
+            -0.1364549496115635
+          ],
+          "power_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "S21": {
+          "power_fine_minus_coarse": [
+            0.017544150841218964,
+            0.018795481674350523,
+            0.02036487947912402,
+            0.023386004433074148,
+            0.026059092972943954
+          ],
+          "phase_fine_minus_coarse_rad": [
+            -0.13995324674073414,
+            -0.12896523530098072,
+            -0.11732637510150638,
+            -0.10386333341904506,
+            -0.09003878996268945
+          ],
+          "power_pass": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "phase_pass": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "S12": {
+          "power_fine_minus_coarse": [
+            0.017475503567928874,
+            0.01874658274380503,
+            0.02030845205671694,
+            0.023677200569122592,
+            0.026021569781965903
+          ],
+          "phase_fine_minus_coarse_rad": [
+            -0.14001495947315457,
+            -0.1290817204116533,
+            -0.11739730653979702,
+            -0.10375903376554113,
+            -0.0900883991986679
+          ],
+          "power_pass": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "phase_pass": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "S22": {
+          "power_fine_minus_coarse": [
+            -0.0031149914262441347,
+            -0.002282002424576546,
+            -0.000937585421303816,
+            -0.0008940655753578441,
+            -0.0005002041605024904
+          ],
+          "phase_fine_minus_coarse_rad": [
+            -0.19333026848132498,
+            -0.17895489521883282,
+            -0.16846685637851336,
+            -0.15945206412161164,
+            -0.14677942486453016
+          ],
+          "power_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "resolutions": [
+        16,
+        18
+      ],
+      "matched_planes": true,
+      "differing_physical_controls": [],
+      "jointly_valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "power": {
+        "pass": 20,
+        "fail": 0,
+        "unresolved": 0
+      },
+      "phase": {
+        "pass": 20,
+        "fail": 0,
+        "unresolved": 0
+      },
+      "outcome": "pass",
+      "entries": {
+        "S11": {
+          "power_fine_minus_coarse": [
+            0.006973635492897895,
+            0.00578725151417725,
+            0.004324336100186649,
+            0.0035759305175206146,
+            0.0026357183369668524
+          ],
+          "phase_fine_minus_coarse_rad": [
+            0.033351028005538325,
+            0.03174556619726118,
+            0.03196313295427397,
+            0.0321495397545136,
+            0.02980677174011162
+          ],
+          "power_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "S21": {
+          "power_fine_minus_coarse": [
+            -0.012496831177597145,
+            -0.013200996792826047,
+            -0.013854240687912633,
+            -0.015004664677988111,
+            -0.016368059375723387
+          ],
+          "phase_fine_minus_coarse_rad": [
+            0.005052647387638962,
+            0.005459496330794379,
+            0.004483096164920971,
+            0.001972535875148754,
+            -0.0013383305871671044
+          ],
+          "power_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "S12": {
+          "power_fine_minus_coarse": [
+            -0.012475813760592369,
+            -0.013205124076491548,
+            -0.013859090752668113,
+            -0.01500456194117683,
+            -0.016364218428305044
+          ],
+          "phase_fine_minus_coarse_rad": [
+            0.005151379575520044,
+            0.005538676233037701,
+            0.004542021215375794,
+            0.002021588356575983,
+            -0.0012921748949604656
+          ],
+          "power_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "S22": {
+          "power_fine_minus_coarse": [
+            0.00572439428673685,
+            0.004628219730429456,
+            0.003269876464299659,
+            0.0026484429679102667,
+            0.0018641809183407992
+          ],
+          "phase_fine_minus_coarse_rad": [
+            0.026697266652612565,
+            0.02563772882813909,
+            0.02639945469928824,
+            0.02712930977414643,
+            0.025322149798043803
+          ],
+          "power_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "resolutions": [
+        18,
+        20
+      ],
+      "matched_planes": true,
+      "differing_physical_controls": [],
+      "jointly_valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "power": {
+        "pass": 20,
+        "fail": 0,
+        "unresolved": 0
+      },
+      "phase": {
+        "pass": 20,
+        "fail": 0,
+        "unresolved": 0
+      },
+      "outcome": "pass",
+      "entries": {
+        "S11": {
+          "power_fine_minus_coarse": [
+            -0.007491825877626895,
+            -0.006741246347407137,
+            -0.005844552500592098,
+            -0.005395528869928459,
+            -0.004787931021895356
+          ],
+          "phase_fine_minus_coarse_rad": [
+            -0.05053997033156642,
+            -0.04350667841383588,
+            -0.03816287564741475,
+            -0.03326794952383912,
+            -0.02745545887051692
+          ],
+          "power_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "S21": {
+          "power_fine_minus_coarse": [
+            0.003373986220228664,
+            0.004692805773564457,
+            0.006178254111443571,
+            0.008142459455596662,
+            0.010309722619211481
+          ],
+          "phase_fine_minus_coarse_rad": [
+            -0.05125629855049293,
+            -0.04658873249897252,
+            -0.041211718326023515,
+            -0.03495192935711333,
+            -0.028216415886471294
+          ],
+          "power_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "S12": {
+          "power_fine_minus_coarse": [
+            0.0033541125981180198,
+            0.004693496593714097,
+            0.006182124946332412,
+            0.008143184058853503,
+            0.01030716762431072
+          ],
+          "phase_fine_minus_coarse_rad": [
+            -0.051354511901935775,
+            -0.04666707384067634,
+            -0.04127081564930751,
+            -0.03500023962539268,
+            -0.028261054720422223
+          ],
+          "power_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "S22": {
+          "power_fine_minus_coarse": [
+            -0.006242962762061877,
+            -0.005582741508861039,
+            -0.004790273436006964,
+            -0.004468158530693378,
+            -0.0040164304170672155
+          ],
+          "phase_fine_minus_coarse_rad": [
+            -0.04388689194686033,
+            -0.03740425483508742,
+            -0.03260826602899419,
+            -0.028266802867241356,
+            -0.022992588310197133
+          ],
+          "power_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    }
+  ],
+  "qualification": {
+    "protocol": "project-gap-mesh-protocol.json",
+    "protocol_commit": "e5cc8be",
+    "baseline_id": "3b11062cc6974a6fbf21dc1076759e17",
+    "baseline_r16": {
+      "arrays.npz": {
+        "primary_sha256": "1eeb81af8f9544910abfeeb3f958116b9b1e7c9dd828fff507db8b4c11095738",
+        "baseline_sha256": "1eeb81af8f9544910abfeeb3f958116b9b1e7c9dd828fff507db8b4c11095738",
+        "arrays": 6,
+        "bit_identical_arrays": 6
+      },
+      "sparameters.npz": {
+        "primary_sha256": "64ed02ae4892dfcee5e9d47f004aa983d558a1d354c48daac442e8827988dbec",
+        "baseline_sha256": "64ed02ae4892dfcee5e9d47f004aa983d558a1d354c48daac442e8827988dbec",
+        "arrays": 9,
+        "bit_identical_arrays": 9
+      }
+    },
+    "independent_formula": [
+      {
+        "resolutions": [
+          14,
+          16
+        ],
+        "max_abs_power_difference_between_methods": 2.7755575615628914e-16,
+        "max_abs_phase_rad_difference_between_methods": 1.1102230246251565e-16
+      },
+      {
+        "resolutions": [
+          16,
+          18
+        ],
+        "max_abs_power_difference_between_methods": 2.7755575615628914e-16,
+        "max_abs_phase_rad_difference_between_methods": 1.231653667943533e-16
+      },
+      {
+        "resolutions": [
+          18,
+          20
+        ],
+        "max_abs_power_difference_between_methods": 1.6653345369377348e-16,
+        "max_abs_phase_rad_difference_between_methods": 7.632783294297951e-17
+      }
+    ],
+    "resource_method": "Primary native worker sampled using Linux /proc/PID/status VmRSS and VmHWM. KiB is 1024 bytes. Includes sampled solver process only. Sampling can miss short peaks. CPU acquisition."
+  }
+}

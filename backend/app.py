@@ -1,3 +1,4 @@
+from uuid import UUID
 import io
 import json
 import zipfile
@@ -730,12 +731,59 @@ def queue_project(study_id: str, priority: str = 'normal', after: list[str] = Qu
     return submit_checked(config, project_snapshot(project, study_id), queue_options=(priority, after, estimate))
 
 
+@app.post('/api/projects/{study_id}/mesh/plan')
+def project_mesh_plan(study_id: str, resolution: list[int] = Query(), project=Depends(project_api.opened)):
+    from .modal_mesh import mesh_plan
+    try:
+        plan = mesh_plan(project.model_dump(), study_id, resolution)
+        return {**plan, 'cases': [{k: v for k, v in row.items() if k != 'project'} for row in plan['cases']]}
+    except (ValueError, KeyError, TypeError) as exc:
+        raise project_api.validation_error(exc) from exc
+
+
+@app.post('/api/projects/{study_id}/mesh/queue', status_code=202)
+def queue_mesh_plan(study_id: str, request_id: UUID, resolution: list[int] = Query(), project=Depends(project_api.opened)):
+    from .modal_mesh import mesh_plan
+    from .project import normalize_project, canonical_bytes
+    from hashlib import sha256
+    try:
+        plan = mesh_plan(project.model_dump(), study_id, resolution)
+    except (ValueError, KeyError, TypeError) as exc:
+        raise project_api.validation_error(exc) from exc
+    identity = sha256(canonical_bytes([project.model_dump(), study_id, resolution])).hexdigest()
+    response = {'request_id': str(request_id), 'jobs': [], 'complete': False, 'error': None}
+    for case in plan['cases']:
+        variant = normalize_project(case['project'])
+        try:
+            run = submit_checked(variant.compile(study_id), project_snapshot(variant, study_id),
+                                 queue_options=('normal', [], case['estimate']),
+                                 mesh_request={'request_id': str(request_id), 'plan_sha256': identity,
+                                               'resolution': case['resolution']})
+        except HTTPException as exc:
+            if not response['jobs']:
+                raise
+            response['error'] = exc.detail
+            return response
+        response['jobs'].append({'resolution': case['resolution'], 'id': run['id'], 'status': run['status']})
+    response['complete'] = True
+    return response
+
+
+@app.get('/api/analysis/modal-mesh')
+def modal_mesh_comparison(job_id: list[str] = Query(min_length=2, max_length=8)):
+    from .modal_mesh import compare_modal_meshes
+    try:
+        return compare_modal_meshes([completed_output(key)[1] for key in job_id])
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
 @app.post('/api/projects/{study_id}/jobs', status_code=202)
 def submit_project(study_id: str, project=Depends(project_api.opened), config=Depends(project_api.compiled)):
     return submit_checked(config, project_snapshot(project, study_id))
 
 
-def submit_checked(config, snapshot=None, *, queue_options=None):
+def submit_checked(config, snapshot=None, *, queue_options=None, mesh_request=None):
     if queue_options is not None:
         # Device discovery can allocate GPU memory. Defer computational probes
         # until this job holds the hardware lease.
@@ -745,7 +793,7 @@ def submit_checked(config, snapshot=None, *, queue_options=None):
         if not executable.is_file() or not os.access(executable, os.X_OK):
             raise HTTPException(409, 'The selected local solver interpreter is unavailable.')
         try:
-            return manager.submit(config.model_dump(), project_snapshot=snapshot, queue_options=queue_options)
+            return manager.submit(config.model_dump(), project_snapshot=snapshot, queue_options=queue_options, mesh_request=mesh_request)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
         except RuntimeError as exc:
@@ -889,6 +937,25 @@ def modal_output(job_id):
 def modal_spectrum(job_id: str):
     values,metadata = modal_output(job_id)
     return sparameters_response(values,metadata)
+
+
+@app.get('/api/materials/causal-layout/example')
+def causal_layout_example():
+    from .causal_layout import example_causal_layout
+    from .project import normalize_project
+    return normalize_project(example_causal_layout().model_dump()).model_dump()
+
+
+@app.get('/api/jobs/{job_id}/layout-probe')
+def layout_field_probe(job_id: str):
+    from .causal_layout import probe_response
+    job,output=completed_output(job_id)
+    if job['config'].get('study_type')!='layout-3d' or not job['config'].get('field_probe_um'):
+        raise HTTPException(422,'Choose a finite 3D run with a physical point probe.')
+    try:
+        return probe_response(output)
+    except (ValueError,KeyError,TypeError,OSError) as exc:
+        raise HTTPException(409,'Stored point-probe measurement is inconsistent.') from exc
 
 
 @app.get('/api/materials/causal-film/example')

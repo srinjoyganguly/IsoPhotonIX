@@ -47,6 +47,26 @@ class StudyQueueTests(unittest.TestCase):
             time.sleep(.025)
         self.fail('Timed out waiting for a scheduler transition.')
 
+    def test_mesh_request_survives_restart_and_rejects_changed_plan(self):
+        inputs = dict(project_snapshot=(b'{}', {'id': 'bench', 'study_id': 'port-1'}),
+                      queue_options=('normal', [], {'cells': 1000, 'estimated_steps': 20, 'planning_memory_mib': 32}))
+        identity = {'request_id': '296b9749-d878-4ebe-9ee5-5859f4402238', 'plan_sha256': 'a'*64, 'resolution': 16}
+        config = {'solver':'meep', 'device':'cpu', 'resolution':16}
+        with self.occupied():
+            first = self.manager.submit(config, **inputs, mesh_request=identity)
+            self.manager.shutdown()
+            self.manager.start()
+            duplicate = self.manager.submit(config, **inputs, mesh_request=identity)
+            self.assertEqual(first['id'], duplicate['id'])
+            with self.assertRaisesRegex(ValueError, 'different mesh plan'):
+                self.manager.submit(config, **inputs, mesh_request={**identity,'plan_sha256':'b'*64})
+            second = self.manager.submit({**config,'resolution':18}, **inputs, mesh_request={**identity,'resolution':18})
+            self.assertNotEqual(first['id'],second['id'])
+            self.assertEqual(len(self.manager.jobs),2)
+            self.manager.cancel(first['id'])
+            self.manager.cancel(second['id'])
+            self.assertEqual(self.manager.submit(config, **inputs, mesh_request=identity)['status'],'cancelled')
+
     def test_priority_and_fifo_skip_a_failed_dependency(self):
         output = self.directory.parent/'order'
         def command(config, unused):
