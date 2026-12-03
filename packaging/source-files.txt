@@ -160,6 +160,9 @@ docs/verification/sem-faceted-outline-protocol.json
 docs/verification/sem-faceted-outline.json
 docs/verification/silicon-experimental-uncertainty-protocol.json
 docs/verification/silicon-experimental-uncertainty.json
+docs/verification/silicon-oxide-sensitivity-protocol.json
+docs/verification/silicon-oxide-sensitivity-studio.json
+docs/verification/silicon-oxide-sensitivity.json
 docs/verification/silicon-paired-error-limits-protocol.json
 docs/verification/silicon-paired-error-limits.json
 docs/verification/silicon-table-feasibility.json
@@ -463,6 +466,7 @@ scripts/qualify_paired_silicon_limits.py
 scripts/qualify_ring_loaded_paths.py
 scripts/qualify_ring_upper_response.py
 scripts/qualify_sem_indices.py
+scripts/qualify_silicon_oxide_sensitivity.py
 scripts/qualify_strip_registration.py
 scripts/qualify_strip_vector_modes.py
 scripts/qualify_strip_vector_sweep.py
