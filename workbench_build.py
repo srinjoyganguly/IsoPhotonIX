@@ -262,6 +262,10 @@ class ApplicationSdist(sdist):
         copy_payload(destination)
         from scripts.check_benchmark_manifest import include_sdist_evidence
         include_sdist_evidence(ROOT, destination)
+        # Validate the staged tree itself. A tracked guide can gain a local link
+        # after the reviewed source allowlist was last updated.
+        from scripts.check_sdist_contents import audit_tree
+        audit_tree(destination)
         self.distribution.metadata.write_pkg_info(base_dir)
 
     def make_distribution(self):

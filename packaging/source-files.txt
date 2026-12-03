@@ -62,6 +62,7 @@ docs/benchmarks.json
 docs/datasets/README.md
 docs/verification/archived-component-analyses.json
 docs/verification/diffraction-basis-gpu-replays.json
+docs/verification/fdfd-evanescent-figure.json
 docs/verification/fdfd-periodic-cli.json
 docs/verification/fdfd-periodic-replays.json
 docs/verification/fdfd-periodic-studio.json
@@ -263,6 +264,7 @@ pyproject.toml
 requirements-api.txt
 scripts/acquire_strip_mode_area.py
 scripts/analyze_strip_mode_area.py
+scripts/audit_fdfd_evanescent.py
 scripts/audit_strip_field_cuts.py
 scripts/build_calibration_index.py
 scripts/build_gpu_performance_index.py
@@ -297,11 +299,13 @@ scripts/loaded_ring_direction_analysis.py
 scripts/loaded_ring_poles.py
 scripts/loaded_ring_x_registration.py
 scripts/loaded_ring_x_spectra.py
+scripts/plot_fdfd_evanescent.py
 scripts/plot_loaded_ring_direction.py
 scripts/plot_registered_calibration.py
 scripts/plot_ring_upper_response.py
 scripts/plot_strip_vector_modes.py
 scripts/profile_ring_wall_memory.py
+scripts/qualify_fdfd_active_material.py
 scripts/qualify_fdtdx_lorentz.py
 scripts/qualify_loaded_ring_poles.py
 scripts/qualify_material_fit.py
