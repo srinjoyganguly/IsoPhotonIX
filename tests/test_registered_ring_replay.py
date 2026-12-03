@@ -35,6 +35,16 @@ class RegisteredRingReplayTest(unittest.TestCase):
             self.assertIn('target="nvidia"',script)
             self.assertIn('fields["power_valid"]',"".join(book["cells"][2]["source"]))
 
+    def test_long_duration_ports_export_requires_the_registered_finer_wall(self):
+        with tempfile.TemporaryDirectory() as t:
+            dst=Path(t)
+            with self.assertRaises(ValueError):export(dst,20,"matched",2)
+            export(dst,24,"matched",2)
+            script=(dst/"ring.py").read_text()
+            book=json.loads((dst/"ring.ipynb").read_bytes())
+            self.assertIn('prepare(output, mesh=24, wall="matched", duration_scale=2)',script)
+            self.assertEqual(script,"".join(book["cells"][1]["source"]))
+
     def test_require_a_registered_material_and_explicit_execution_target(self):
         self.assertTrue(certificate(20,"registered")["frozen_sources_sha256"])
         self.assertTrue(certificate(24,"registered")["frozen_sources_sha256"])

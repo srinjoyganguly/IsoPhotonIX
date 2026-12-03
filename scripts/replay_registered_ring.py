@@ -112,11 +112,17 @@ def interpreter():
     return exe
 
 
-def prepare(data,mesh=20,wall="registered"):
+def validate_duration(mesh,wall,scale):
+    if scale not in (1,2) or (scale==2 and (mesh,wall)!=(24,"matched")):
+        raise ValueError("The doubled duration experiment is registered for the 24-cell revised circular wall.")
+
+
+def prepare(data,mesh=20,wall="registered",duration_scale=1):
+    validate_duration(mesh,wall,duration_scale)
     data=Path(data).resolve()
     worker=interpreter()
     if worker.parent.resolve()!=Path(sys.executable).parent.resolve() or not os.path.samefile(worker,sys.executable):
-        subprocess.run([str(worker),"-m","scripts.replay_registered_ring","prepare",str(data),"--mesh",str(mesh),"--wall",wall],
+        subprocess.run([str(worker),"-m","scripts.replay_registered_ring","prepare",str(data),"--mesh",str(mesh),"--wall",wall,"--duration-scale",str(duration_scale)],
                        cwd=ROOT,check=True)
         return json.loads((data/"verified-material.json").read_bytes())
     from scripts.ring_vertical_device import prepare as vertical
@@ -125,6 +131,21 @@ def prepare(data,mesh=20,wall="registered"):
     from scripts.recover_ring_baseline import recover
     data=Path(data).resolve();data.mkdir(parents=True,exist_ok=True)
     selected=certificate(mesh,wall)
+    if duration_scale==2:
+        from scripts.prepare_ring_duration_holdout import prepare as extended
+        with TemporaryDirectory(prefix="physical-parent-",dir=data) as tmp:
+            parent=Path(tmp)/"registered-r24"
+            prepare(parent,24,"matched")
+            proof=extended(parent,data)
+        inventory=json.loads((EVIDENCE/"ring-r24-restart-inventory.json").read_bytes())
+        if not proof["unchanged_field_solver"] or proof["new_certificate_sha256"]!=inventory["new_certificate_sha256"]:
+            raise ValueError("Independent long-pulse preparation does not match the registered physical source.")
+        actual=json.loads((data/"certificate.json").read_bytes())
+        bind_tree(data,actual)
+        report=dict(mesh=mesh,wall=wall,duration_scale=2,material_certified=True,source_tree_sha256=actual["frozen_sources_sha256"],
+                    certificate_sha256=sha(data/"certificate.json"),port_and_material=actual["cases"])
+        put(data/"verified-material.json",(json.dumps(report,indent=2)+"\n").encode())
+        return report
     if mesh==28:
         from scripts.prepare_finer_ring_r28 import prepare as finer
         with TemporaryDirectory(prefix="physical-parent-",dir=data) as tmp:
@@ -167,7 +188,7 @@ def native_results(data):
     import numpy as np
     from scripts.loaded_ring_x_spectra import CHANNELS,WAVES,extract,native,peaks,straight
     data=Path(data).resolve();c=json.loads((data/"certificate.json").read_bytes());mesh=c.get("mesh",24)
-    refs=[native(data,mesh,r) for r in ("bottom-reference","top-reference")];device=native(data,mesh,"plus-half")
+    refs=[native(data,mesh,r) for r in ("bottom-reference","top-reference")];device=native(data,mesh,"plus-half",c.get("duration_scale",1))
     row=extract(device,*[straight(ref) for ref in refs])
     record=data/"native-fields-and-ports.npz"
     payload=io.BytesIO()
@@ -195,10 +216,11 @@ def acquire(data,*,target):
     if env["certificate_sha256"]!=sha(data/"certificate.json"):raise ValueError("Physical preflight differs.")
     from scripts.loaded_ring_x_registration import key,read
     mesh=env["mesh"];roles=("bottom-reference","top-reference","plus-half")
-    if all((data/(key(mesh,role)+".json")).is_file() for role in roles):
+    def tag(role):return key(mesh,role,env.get("duration_scale",1) if role=="plus-half" else 1)
+    if all((data/(tag(role)+".json")).is_file() for role in roles):
         ids=set()
         for role in roles:
-            receipt,_=read(data,key(mesh,role))
+            receipt,_=read(data,tag(role))
             perf=receipt["native"]["performance"]
             if (receipt["certificate_sha256"]!=env["certificate_sha256"] or perf["platform"]!="gpu" or
                 perf["cuda_event_elapsed_seconds"]<=0 or perf["acquisition_id"] in ids):
@@ -209,8 +231,10 @@ def acquire(data,*,target):
     return native_results(data)
 
 
-def export(data,mesh,wall):
+def export(data,mesh,wall,duration_scale=1):
+    validate_duration(mesh,wall,duration_scale)
     certificate(mesh,wall);data=Path(data)
+    duration_option=", duration_scale=2" if duration_scale==2 else ""
     lines=["import os","import sys","from pathlib import Path","",
         'places = [Path(os.environ.get("ISOPHOTONIX_SOURCE", ".")), Path.cwd()]',
         'if "__file__" in globals():', '    places.append(Path(__file__).resolve().parent)',
@@ -218,7 +242,7 @@ def export(data,mesh,wall):
         'source = next((p for p in roots if (p / "scripts/replay_registered_ring.py").is_file()), None)',
         'if source is None:', '    raise RuntimeError("Set ISOPHOTONIX_SOURCE to a full IsoPhotonIX source checkout.")',
         'sys.path.insert(0, str(source))',"from scripts.replay_registered_ring import acquire, prepare","",
-        'output = Path(os.environ.get("ISOPHOTONIX_RING_OUTPUT", "ring-export-run"))',f'prepare(output, mesh={mesh}, wall="{wall}")',
+        'output = Path(os.environ.get("ISOPHOTONIX_RING_OUTPUT", "ring-export-run"))',f'prepare(output, mesh={mesh}, wall="{wall}"{duration_option})',
         'result = acquire(output, target="nvidia")','print(result["native_peaks"])']
     put(data/"ring.py",("\n".join(lines)+"\n").encode())
     note={"cell_type":"markdown","metadata":{},"source":["# Finite-height four-port ring\n",
@@ -241,11 +265,12 @@ def main():
     for name in ("prepare","export","_verify"):
         c=sub.add_parser(name);c.add_argument("data",type=Path);c.add_argument("--mesh",choices=(20,24,28),type=int,default=20)
         c.add_argument("--wall",choices=("registered","matched"),default="registered")
+        c.add_argument("--duration-scale",type=int,choices=(1,2),default=1)
     c=sub.add_parser("run");c.add_argument("data",type=Path);c.add_argument("--target",choices=("nvidia",),required=True)
     c=sub.add_parser("read");c.add_argument("data",type=Path)
     a=p.parse_args()
-    if a.action=="prepare":print(prepare(a.data,a.mesh,a.wall))
-    elif a.action=="export":export(a.data,a.mesh,a.wall)
+    if a.action=="prepare":print(prepare(a.data,a.mesh,a.wall,a.duration_scale))
+    elif a.action=="export":export(a.data,a.mesh,a.wall,a.duration_scale)
     elif a.action=="run":print(acquire(a.data,target=a.target)["native_peaks"])
     elif a.action=="read":print(native_results(a.data)["native_peaks"])
     else:

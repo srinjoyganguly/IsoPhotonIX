@@ -46,16 +46,25 @@ def prepare(parent,data):
         put(dest,v)
     for p in (parent/"wall").iterdir():
         if p.is_file() and p.suffix in (".json",".npz"):put(data/"wall"/p.name,p.read_bytes())
-    ref,mapped=read(parent,key(24,"plus-half"))
-    if digest(mapped)!=trial["native_timings"]["plus-half"]["field_sha256"]:raise ValueError("Wrong parent physical field record.")
-    with ZipFile(mapped) as z:
-        arrays=[x.removesuffix(".npy") for x in z.namelist()]
+    public_inventory=json.loads((ROOT/"docs/verification/ring-r24-restart-inventory.json").read_bytes())
+    field_sha=public_inventory["original_field_sha256"]
+    acquisition=public_inventory["parent_identity"]
+    arrays=public_inventory["parent_fields"]
+    if field_sha!=trial["native_timings"]["plus-half"]["field_sha256"] or public_inventory["original_optical_receipt_sha256"]!=digest(primary):
+        raise ValueError("The published restart inventory has different native provenance.")
+    if (parent/(key(24,"plus-half")+".json")).exists():
+        ref,mapped=read(parent,key(24,"plus-half"))
+        if digest(mapped)!=field_sha or ref["native"]["performance"]["acquisition_id"]!=acquisition:
+            raise ValueError("Supplied native parent differs from the published result; a fresh material-only directory is supported for independent replay.")
+        with ZipFile(mapped) as z:
+            if arrays!=[x.removesuffix(".npy") for x in z.namelist()]:
+                raise ValueError("The published restart inventory differs from the retained native fields.")
     if len(arrays)!=24 or not all(v in arrays for v in ("E_midplane_snapshots","ring_Hz","projections","probe_xyz_grid")):
         raise ValueError("Re-inspect the parent state before assuming a fresh acquisition is required.")
     terminal={"terminal_E","terminal_H","pml_state"}.issubset(arrays)
     if terminal:raise ValueError("A possible native restart exists; verify its numerical state.")
-    out=dict(cert,mesh=24,duration_scale=2,protocol_sha256=digest(ROOT/PROTOCOL),parent_acquisition_id=ref["native"]["performance"]["acquisition_id"],
-             parent_field_sha256=digest(mapped),parent_optical_receipt_sha256=digest(primary),
+    out=dict(cert,mesh=24,duration_scale=2,protocol_sha256=digest(ROOT/PROTOCOL),parent_acquisition_id=acquisition,
+             parent_field_sha256=field_sha,parent_optical_receipt_sha256=digest(primary),
              frozen_sources_sha256=digest(data/"frozen/vertical-manifest.json"))
     put(data/"certificate.json",(json.dumps(out,indent=2,allow_nan=False)+"\n").encode())
     return dict(parent_fields=arrays,parent_identity=out["parent_acquisition_id"],reusable_terminal_state=False,
