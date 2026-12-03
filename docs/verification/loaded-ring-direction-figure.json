@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "datasets/loaded-ring-direction/ring.npz": "4bbf3427d6da87b0a6272f104d137a83cd4a35a10a2e27bac708df42a783714d",
+    "datasets/loaded-ring-x-registration/r20-bottom-reference-t1.npz": "367e37fa18d4f7d9ae74b6e1386a7bcba0a1922e3a26b951f91d8547c324d678",
+    "docs/verification/loaded-ring-direction.json": "c94fc00454415e25cd0e86e76c706aff655ec95fddf48e6d39d8e1933afeb100",
+    "scripts/plot_loaded_ring_direction.py": "a569301767ca506dab06ba8213d84ca28167b15f6f5330d23244914bdbf523a5",
+    "scripts/loaded_ring_direction_analysis.py": "96baf6867368ac3aab26a88db217eea8bb26c5828bb269ce0be377c54359b506"
+  },
+  "local_path": "datasets/calibration-figures/loaded-ring-direction.png",
+  "bytes": 219200,
+  "sha256": "add11bf7faa0ef090a4d7e595089c61b12695a87f4b30675b5ea2900c02eddf2",
+  "matplotlib": "3.10.9",
+  "dimensions": [
+    2065,
+    1347
+  ],
+  "scope": "Upper maps are directly measured signed flux. Lower directional shares come from two finite curved reference states. Open points fail one or more declared qualification gates, preserved in the numerical receipt."
+}

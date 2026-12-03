@@ -1,0 +1,1842 @@
+{
+  "protocol_sha256": "161dbf2b65e80ad8d36fe502f90a9e8347b87fe1a409d43ae01457ed56b0d791",
+  "analysis_protocol_sha256": "16aca319b0ee625ca43f6604a29ddf3d9d821983574626867ca03718bb926059",
+  "source_sha256": "96baf6867368ac3aab26a88db217eea8bb26c5828bb269ce0be377c54359b506",
+  "acquisitions": {
+    "straight-plus": {
+      "stage": "a6d3b6c091aa7f5c3d1b5d1abca04ee06afac23a13c2a18449ede1276d67c4ce",
+      "field": "9d72073210209cf509784e15def20656402b6af7dc719d4344f678c09c213eb1",
+      "resource": "2b83bd5b69efa2ec9acc001a7d40e05edbacdb4e3254be9c5473bf08e060b8a5",
+      "material": "f874a2bb26ce25b6378d7dd0ddd17749b0720e0bc6ef46ffc047afcf6f119668",
+      "sampled_hardware": "f08b56664efb98d8c98703a1d56c728ceb477f59d04687957d24962a37f2e674"
+    },
+    "straight-minus": {
+      "stage": "c75e348f8afc146007ed5bcffa624bb532245cb8250abb609e31526d98b63ea5",
+      "field": "d55c94d7032302123816406d6350aaa3a0a73120e96d80b9774730adecc86c31",
+      "resource": "11cabebf6faf22ef5efb8b24b48a9fc2a278a60e7837c3f0d728cc877b68dbf1",
+      "material": "f874a2bb26ce25b6378d7dd0ddd17749b0720e0bc6ef46ffc047afcf6f119668",
+      "sampled_hardware": "f830de18cc697435fa822a463ecd37149e29a8a94cc7a96eb90c2a347ccb22e8"
+    },
+    "east-plus": {
+      "stage": "d9657f48d915fa173e3d71b3c2f216e117470a9ab78ed9c8dcdfaee0a5801ee9",
+      "field": "5644c8be8fe698c6c837c4133092b1fd892ef270294ea645e5d9686522759975",
+      "resource": "f0d191b815b0bae213e18886709561e2851a2c5062ba8375fc12bb3c55aeef91",
+      "material": "e9b2c360dcc4a0a3a7ad541136f662fb1e36a044f64c608ecf84cfab8e24e730",
+      "sampled_hardware": "00ab2e518850e052cb5807ae4c0dd96f098e79ee1cf057151fa71e04157cdb21"
+    },
+    "east-minus": {
+      "stage": "a9baf134cdf3592ddd2b705cc54f813aef40ce893861e921f56299a121c91098",
+      "field": "aab304966df40baf5a35c750f2dacc10ac36a06fac7e94213a869e883f6caec4",
+      "resource": "22f1933faf083c34667fece67fdd64848ae4317747204c067bdcd8bc3b47287a",
+      "material": "e9b2c360dcc4a0a3a7ad541136f662fb1e36a044f64c608ecf84cfab8e24e730",
+      "sampled_hardware": "24117ed9426f01299a7ae348790c62e92a53117046cf50c4c824775f75952f5a"
+    },
+    "west-plus": {
+      "stage": "5d7683302c5724f6f722204d3cb73f453c48b4926b46185ae93a2805b74b15e6",
+      "field": "cd86b5c2fcbe6d2b4e72c95b20845901bc59ae646a11dd550f6433d5aa7bbf2d",
+      "resource": "fd221c18e0e3a723a3c2bc686ca6bd14738cd5583fd4bc0bad2053f4dc61fb25",
+      "material": "fb16af4e3c01614d22cd4ec531ccfb59c7a4f57a2e333021b65399d80f74cc76",
+      "sampled_hardware": "d862cabe2784f2ecde259deb7286dab9f589e817a9a7d291b1c3ba29a88a42b2"
+    },
+    "west-minus": {
+      "stage": "d0aef088470ba5970b3e0120a523586201cf73b0f14ad6da28a02cf316d2819e",
+      "field": "1cf4a55d80377d2fb3622d46e50ee6d8800d4a87fd6b5d3bf11384016f15f931",
+      "resource": "684091c1a81359d7904094fe2c50846ff1523da5d349b1e2cb3844d0bcaaf32b",
+      "material": "fb16af4e3c01614d22cd4ec531ccfb59c7a4f57a2e333021b65399d80f74cc76",
+      "sampled_hardware": "73bb14514bf4320cf824895acdbd9eff9f15ce4e639e8bcbea6fbd870b440a5e"
+    },
+    "ring": {
+      "stage": "30bd86875574c2e264f9b7b4bd09e19a523399f96c55e9eae43cb1b4cba6d1d3",
+      "field": "4bbf3427d6da87b0a6272f104d137a83cd4a35a10a2e27bac708df42a783714d",
+      "resource": "cc2df7c6217107e932f96fde5200dcc73854882676ae128a1c37ee39edc3bac1",
+      "material": "64a2b2ba007ba71409626848bee24a761af8746c8f47d62d116aad7ed6b51c53",
+      "sampled_hardware": "1c9549bca649c5e27ef660f03c532f3ea299f22ed1a6e1f30b349bb579f8e231"
+    }
+  },
+  "timing": {
+    "straight-plus": {
+      "id": "5c7a097f93ff4a8480438fec352ed0c8",
+      "cuda_s": 42.543070693969725,
+      "wall_s": 58.59483954300231,
+      "cells": 3601360,
+      "steps": 5598,
+      "device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        236,
+        218,
+        70
+      ],
+      "spacing_um": 0.05,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_duration_fs": 533.6503059817285,
+      "compilation_s": 2.482528677002847,
+      "synchronized_stepping_s": 43.249792239010276,
+      "step_batches": 59,
+      "million_cell_steps_per_elapsed_CUDA_s": 473.8824196547157,
+      "million_cell_steps_per_synchronized_s": 466.1389624391257,
+      "kernel_active_s": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "pre_run_MiB": {
+        "used": 2614,
+        "free": 13560,
+        "total": 16384
+      },
+      "post_run_MiB": {
+        "used": 4867,
+        "free": 11307,
+        "total": 16384
+      },
+      "sampled_board_ranges": {
+        "memory_used_MiB": [
+          2614.0,
+          4867.0
+        ],
+        "memory_free_MiB": [
+          11307.0,
+          13560.0
+        ],
+        "GPU_utilization_percent": [
+          8.0,
+          99.0
+        ],
+        "board_power_W": [
+          24.46,
+          149.64
+        ],
+        "temperature_C": [
+          54.5,
+          87.0
+        ],
+        "SM_clock_MHz": [
+          375.0,
+          1920.0
+        ]
+      },
+      "hardware_samples": 13,
+      "telemetry_errors": []
+    },
+    "straight-minus": {
+      "id": "49a7405d94f64981a451d0b9132263b1",
+      "cuda_s": 43.462233642578106,
+      "wall_s": 63.18553389700173,
+      "cells": 3601360,
+      "steps": 5598,
+      "device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        236,
+        218,
+        70
+      ],
+      "spacing_um": 0.05,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_duration_fs": 533.6503059817285,
+      "compilation_s": 2.884439173001738,
+      "synchronized_stepping_s": 44.170925713988254,
+      "step_batches": 59,
+      "million_cell_steps_per_elapsed_CUDA_s": 463.86049658178865,
+      "million_cell_steps_per_synchronized_s": 456.41817449199414,
+      "kernel_active_s": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "pre_run_MiB": {
+        "used": 2619,
+        "free": 13555,
+        "total": 16384
+      },
+      "post_run_MiB": {
+        "used": 4876,
+        "free": 11298,
+        "total": 16384
+      },
+      "sampled_board_ranges": {
+        "memory_used_MiB": [
+          2619.0,
+          4876.0
+        ],
+        "memory_free_MiB": [
+          11298.0,
+          13555.0
+        ],
+        "GPU_utilization_percent": [
+          10.0,
+          98.0
+        ],
+        "board_power_W": [
+          29.4,
+          147.42
+        ],
+        "temperature_C": [
+          67.7,
+          86.9
+        ],
+        "SM_clock_MHz": [
+          435.0,
+          1890.0
+        ]
+      },
+      "hardware_samples": 13,
+      "telemetry_errors": []
+    },
+    "east-plus": {
+      "id": "8b65338a173b4eaa91fbe0e2f9beeb09",
+      "cuda_s": 64.25290393066406,
+      "wall_s": 81.0086419060026,
+      "cells": 3601360,
+      "steps": 8394,
+      "device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        236,
+        218,
+        70
+      ],
+      "spacing_um": 0.05,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_duration_fs": 800.1894727421632,
+      "compilation_s": 2.803194420001091,
+      "synchronized_stepping_s": 65.23887879699396,
+      "step_batches": 88,
+      "million_cell_steps_per_elapsed_CUDA_s": 470.48170573926575,
+      "million_cell_steps_per_synchronized_s": 463.37117371478973,
+      "kernel_active_s": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "pre_run_MiB": {
+        "used": 2626,
+        "free": 13548,
+        "total": 16384
+      },
+      "post_run_MiB": {
+        "used": 4939,
+        "free": 11235,
+        "total": 16384
+      },
+      "sampled_board_ranges": {
+        "memory_used_MiB": [
+          2626.0,
+          5002.0
+        ],
+        "memory_free_MiB": [
+          11172.0,
+          13548.0
+        ],
+        "GPU_utilization_percent": [
+          8.0,
+          99.0
+        ],
+        "board_power_W": [
+          32.78,
+          133.05
+        ],
+        "temperature_C": [
+          72.3,
+          87.0
+        ],
+        "SM_clock_MHz": [
+          382.0,
+          1912.0
+        ]
+      },
+      "hardware_samples": 17,
+      "telemetry_errors": []
+    },
+    "east-minus": {
+      "id": "2ab1ebd78d2d4100a3e5f89318917e4f",
+      "cuda_s": 64.26702590942384,
+      "wall_s": 81.27166560400292,
+      "cells": 3601360,
+      "steps": 8394,
+      "device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        236,
+        218,
+        70
+      ],
+      "spacing_um": 0.05,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_duration_fs": 800.1894727421632,
+      "compilation_s": 2.8791365190008946,
+      "synchronized_stepping_s": 65.30841077700097,
+      "step_batches": 88,
+      "million_cell_steps_per_elapsed_CUDA_s": 470.378322510288,
+      "million_cell_steps_per_synchronized_s": 462.87783580006726,
+      "kernel_active_s": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "pre_run_MiB": {
+        "used": 2692,
+        "free": 13482,
+        "total": 16384
+      },
+      "post_run_MiB": {
+        "used": 4939,
+        "free": 11235,
+        "total": 16384
+      },
+      "sampled_board_ranges": {
+        "memory_used_MiB": [
+          2692.0,
+          4944.0
+        ],
+        "memory_free_MiB": [
+          11230.0,
+          13482.0
+        ],
+        "GPU_utilization_percent": [
+          10.0,
+          99.0
+        ],
+        "board_power_W": [
+          29.47,
+          123.91
+        ],
+        "temperature_C": [
+          71.4,
+          86.9
+        ],
+        "SM_clock_MHz": [
+          270.0,
+          1912.0
+        ]
+      },
+      "hardware_samples": 17,
+      "telemetry_errors": []
+    },
+    "west-plus": {
+      "id": "16327ba1a56744bdb3f3720d63dd66db",
+      "cuda_s": 66.97810290527345,
+      "wall_s": 84.20588455300094,
+      "cells": 3601360,
+      "steps": 8394,
+      "device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        236,
+        218,
+        70
+      ],
+      "spacing_um": 0.05,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_duration_fs": 800.1894727421632,
+      "compilation_s": 3.1894827499963867,
+      "synchronized_stepping_s": 67.96186854599,
+      "step_batches": 88,
+      "million_cell_steps_per_elapsed_CUDA_s": 451.3387887792786,
+      "million_cell_steps_per_synchronized_s": 444.80554297213575,
+      "kernel_active_s": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "pre_run_MiB": {
+        "used": 2692,
+        "free": 13482,
+        "total": 16384
+      },
+      "post_run_MiB": {
+        "used": 4946,
+        "free": 11228,
+        "total": 16384
+      },
+      "sampled_board_ranges": {
+        "memory_used_MiB": [
+          2692.0,
+          4946.0
+        ],
+        "memory_free_MiB": [
+          11228.0,
+          13482.0
+        ],
+        "GPU_utilization_percent": [
+          5.0,
+          99.0
+        ],
+        "board_power_W": [
+          34.54,
+          119.58
+        ],
+        "temperature_C": [
+          74.2,
+          87.0
+        ],
+        "SM_clock_MHz": [
+          577.0,
+          1912.0
+        ]
+      },
+      "hardware_samples": 18,
+      "telemetry_errors": []
+    },
+    "west-minus": {
+      "id": "e7a6cdd38d1843dd819652313353f1a0",
+      "cuda_s": 71.18638146972654,
+      "wall_s": 93.20046114800061,
+      "cells": 3601360,
+      "steps": 8394,
+      "device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        236,
+        218,
+        70
+      ],
+      "spacing_um": 0.05,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_duration_fs": 800.1894727421632,
+      "compilation_s": 3.7245986399975664,
+      "synchronized_stepping_s": 72.26922308900612,
+      "step_batches": 88,
+      "million_cell_steps_per_elapsed_CUDA_s": 424.6572900022435,
+      "million_cell_steps_per_synchronized_s": 418.29446267561553,
+      "kernel_active_s": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "pre_run_MiB": {
+        "used": 2699,
+        "free": 13475,
+        "total": 16384
+      },
+      "post_run_MiB": {
+        "used": 4871,
+        "free": 11303,
+        "total": 16384
+      },
+      "sampled_board_ranges": {
+        "memory_used_MiB": [
+          2699.0,
+          5065.0
+        ],
+        "memory_free_MiB": [
+          11109.0,
+          13475.0
+        ],
+        "GPU_utilization_percent": [
+          10.0,
+          99.0
+        ],
+        "board_power_W": [
+          32.75,
+          121.17
+        ],
+        "temperature_C": [
+          73.5,
+          87.0
+        ],
+        "SM_clock_MHz": [
+          375.0,
+          1560.0
+        ]
+      },
+      "hardware_samples": 20,
+      "telemetry_errors": []
+    },
+    "ring": {
+      "id": "6917e13622364f5e82935402259cf8f2",
+      "cuda_s": 906.5746719512946,
+      "wall_s": 952.4332733629999,
+      "cells": 3601360,
+      "steps": 111966,
+      "device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        236,
+        218,
+        70
+      ],
+      "spacing_um": 0.05,
+      "dt_seconds": 9.532874347655028e-17,
+      "simulated_duration_fs": 10673.57809209543,
+      "compilation_s": 4.752796747001412,
+      "synchronized_stepping_s": 918.7125406530031,
+      "step_batches": 1167,
+      "million_cell_steps_per_elapsed_CUDA_s": 444.7839612506441,
+      "million_cell_steps_per_synchronized_s": 438.9075536874592,
+      "kernel_active_s": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "pre_run_MiB": {
+        "used": 2624,
+        "free": 13550,
+        "total": 16384
+      },
+      "post_run_MiB": {
+        "used": 4860,
+        "free": 11314,
+        "total": 16384
+      },
+      "sampled_board_ranges": {
+        "memory_used_MiB": [
+          2624.0,
+          4946.0
+        ],
+        "memory_free_MiB": [
+          11228.0,
+          13550.0
+        ],
+        "GPU_utilization_percent": [
+          10.0,
+          100.0
+        ],
+        "board_power_W": [
+          31.5,
+          119.65
+        ],
+        "temperature_C": [
+          72.0,
+          87.4
+        ],
+        "SM_clock_MHz": [
+          382.0,
+          1650.0
+        ]
+      },
+      "hardware_samples": 189,
+      "telemetry_errors": []
+    }
+  },
+  "total_CUDA_event_s": 1259.2643905029304,
+  "total_native_wall_s": 1413.900300014011,
+  "external_replay": {
+    "material_equal": true,
+    "source_and_offsets_equal": true,
+    "sample_times_equal": true,
+    "unchanged_geometry_run": {
+      "acquisition_id": "302d546a6987413893fce6ad388c9a66",
+      "native_acquisition_receipt_sha256": "e5923c3fad0a201eca79d9de22a77d03a5670b2ae249b03ebe0cd6bae20954f2",
+      "cuda_s": 965.7248213806166,
+      "observed_ring_over_unobserved_cuda_s_ratio": 0.9387505134798545,
+      "caveat": "Elapsed CUDA events include the native stepping batches. Run-to-run clock and temperature can vary. This paired timing ratio cannot isolate observer overhead."
+    },
+    "native_temporal_projection_max_absolute_change": 0.0,
+    "max_external_power_difference": 0.0,
+    "max_resolved_external_phase_difference_rad": 4.1562920156167794e-17,
+    "qualified": true
+  },
+  "observations": [
+    {
+      "wavelength_nm": 1543.5,
+      "sides": {
+        "east": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.0001234940852674642,
+          "counter_fraction_bent": 0.0018033196373790084,
+          "counter_fraction_straight": 0.0018772997171406132,
+          "direct_signed_flux_over_incident": 0.5655293608088802,
+          "worst_bent_reference_null_heldout_RMS": 0.07462660018747545,
+          "heldout_RMS_bent": 0.04781108912160302,
+          "heldout_RMS_straight": 0.07815988920249756,
+          "relative_signed_flux_error_bent": 0.0024340906104440515,
+          "modal_plus_minus_over_incident": [
+            0.5652130046989486,
+            0.0010211010823090848
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.0013568085570127542,
+            0.002018966768711818,
+            0.0018033196373790084,
+            0.0013610867995301503,
+            0.0020240528526226506,
+            0.0018080081143257046
+          ]
+        },
+        "west": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.00012328024847650635,
+          "counter_fraction_bent": 0.002101087201022566,
+          "counter_fraction_straight": 0.002314422234363867,
+          "direct_signed_flux_over_incident": -0.4763830196330851,
+          "worst_bent_reference_null_heldout_RMS": 0.0750868606593718,
+          "heldout_RMS_bent": 0.032448886023155474,
+          "heldout_RMS_straight": 0.0741747137334676,
+          "relative_signed_flux_error_bent": 0.0010759153020180512,
+          "modal_plus_minus_over_incident": [
+            0.0010044214499970521,
+            0.47704401438275473
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.0015338459363711053,
+            0.002246423643019769,
+            0.002101087201022566,
+            0.0015366183850255343,
+            0.00224975210298996,
+            0.0021043209439741187
+          ]
+        }
+      },
+      "both_sides_qualified": false
+    },
+    {
+      "wavelength_nm": 1544.775,
+      "sides": {
+        "east": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.0002779465879502842,
+          "counter_fraction_bent": 0.013063741833290255,
+          "counter_fraction_straight": 0.014155186946397851,
+          "direct_signed_flux_over_incident": 2.1653764750231623,
+          "worst_bent_reference_null_heldout_RMS": 0.0753872921867647,
+          "heldout_RMS_bent": 0.04042430631191801,
+          "heldout_RMS_straight": 0.07425985233990118,
+          "relative_signed_flux_error_bent": 0.0017502017665453954,
+          "modal_plus_minus_over_incident": [
+            2.1953331284409123,
+            0.029058882973146495
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.012903075453061129,
+            0.012594528860137705,
+            0.013063741833290255,
+            0.012913532475010585,
+            0.01260471698397593,
+            0.013074037354034078
+          ]
+        },
+        "west": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.00027763933984742374,
+          "counter_fraction_bent": 0.015502578238315521,
+          "counter_fraction_straight": 0.016880497668357457,
+          "direct_signed_flux_over_incident": -1.812086802558242,
+          "worst_bent_reference_null_heldout_RMS": 0.0758521029552044,
+          "heldout_RMS_bent": 0.03319440561678304,
+          "heldout_RMS_straight": 0.07405550702167818,
+          "relative_signed_flux_error_bent": 0.0011280989148177787,
+          "modal_plus_minus_over_incident": [
+            0.02903834062178187,
+            1.844091417240812
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.015185446336763029,
+            0.015141969774705239,
+            0.015502578238315521,
+            0.01519425176050566,
+            0.015150642427475268,
+            0.015511258807075505
+          ]
+        }
+      },
+      "both_sides_qualified": false
+    },
+    {
+      "wavelength_nm": 1545.0,
+      "sides": {
+        "east": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.00031069606317626257,
+          "counter_fraction_bent": 0.019901246751965987,
+          "counter_fraction_straight": 0.021586850198619625,
+          "direct_signed_flux_over_incident": 2.888730174995696,
+          "worst_bent_reference_null_heldout_RMS": 0.07552170164334084,
+          "heldout_RMS_bent": 0.03921521718914134,
+          "heldout_RMS_straight": 0.07356649348831515,
+          "relative_signed_flux_error_bent": 0.0016024571981301619,
+          "modal_plus_minus_over_incident": [
+            2.9540636994706846,
+            0.05998329291753898
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.02140974095239373,
+            0.0203216832088112,
+            0.019901246751965987,
+            0.0214210542680297,
+            0.020332818100362866,
+            0.01991220951384708
+          ]
+        },
+        "west": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": true
+          },
+          "qualified": true,
+          "max_control_reverse_or_impurity": 0.000310376660277557,
+          "counter_fraction_bent": 0.023763774325904385,
+          "counter_fraction_straight": 0.025764986893215932,
+          "direct_signed_flux_over_incident": -2.409723078856519,
+          "worst_bent_reference_null_heldout_RMS": 0.07598733092497643,
+          "heldout_RMS_bent": 0.033310982476593386,
+          "heldout_RMS_straight": 0.0740263331295594,
+          "relative_signed_flux_error_bent": 0.0010913203854697024,
+          "modal_plus_minus_over_incident": [
+            0.060304572695718685,
+            2.4773635547945325
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.025557710956915516,
+            0.024319519069341107,
+            0.023763774325904385,
+            0.02556792270086861,
+            0.02432952585367425,
+            0.023773622824170795
+          ]
+        }
+      },
+      "both_sides_qualified": false
+    },
+    {
+      "wavelength_nm": 1545.675,
+      "sides": {
+        "east": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": true
+          },
+          "qualified": true,
+          "max_control_reverse_or_impurity": 0.0004174814230225724,
+          "counter_fraction_bent": 0.04558965902083867,
+          "counter_fraction_straight": 0.04997489332419758,
+          "direct_signed_flux_over_incident": 4.679813226223519,
+          "worst_bent_reference_null_heldout_RMS": 0.07592516875000134,
+          "heldout_RMS_bent": 0.035954080996547934,
+          "heldout_RMS_straight": 0.07150691042920013,
+          "relative_signed_flux_error_bent": 0.0012843231088123937,
+          "modal_plus_minus_over_incident": [
+            4.9541923065797935,
+            0.23664867016101038
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.04372324115350923,
+            0.04482724295433001,
+            0.04558965902083867,
+            0.04372297110194165,
+            0.04482689235293126,
+            0.04558936060239102
+          ]
+        },
+        "west": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": true
+          },
+          "qualified": true,
+          "max_control_reverse_or_impurity": 0.00041713595415758347,
+          "counter_fraction_bent": 0.05464300150895822,
+          "counter_fraction_straight": 0.059425384567157236,
+          "direct_signed_flux_over_incident": -3.850859381979837,
+          "worst_bent_reference_null_heldout_RMS": 0.07639328297545281,
+          "heldout_RMS_bent": 0.03373278386198826,
+          "heldout_RMS_straight": 0.07399060527598314,
+          "relative_signed_flux_error_bent": 0.0010537326153943014,
+          "modal_plus_minus_over_incident": [
+            0.2384431791932609,
+            4.125211316509548
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.05249046807197327,
+            0.053870093512166595,
+            0.05464300150895822,
+            0.05249257663530709,
+            0.053872224876327084,
+            0.054645162408046496
+          ]
+        }
+      },
+      "both_sides_qualified": true
+    },
+    {
+      "wavelength_nm": 1546.5,
+      "sides": {
+        "east": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": true
+          },
+          "qualified": true,
+          "max_control_reverse_or_impurity": 0.0005628336416838871,
+          "counter_fraction_bent": 0.027249649766854935,
+          "counter_fraction_straight": 0.03002484889564596,
+          "direct_signed_flux_over_incident": 2.44152020697221,
+          "worst_bent_reference_null_heldout_RMS": 0.07641869341450234,
+          "heldout_RMS_bent": 0.03291454144605108,
+          "heldout_RMS_straight": 0.06911438212349694,
+          "relative_signed_flux_error_bent": 0.0011231110951057104,
+          "modal_plus_minus_over_incident": [
+            2.520966749675579,
+            0.07061982654242326
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.028455313841093642,
+            0.027536107775273287,
+            0.027249649766854935,
+            0.028441153698553663,
+            0.027522350337754752,
+            0.02723604110677685
+          ]
+        },
+        "west": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": true
+          },
+          "qualified": true,
+          "max_control_reverse_or_impurity": 0.0005624807796201357,
+          "counter_fraction_bent": 0.032329355158967045,
+          "counter_fraction_straight": 0.03562453633480223,
+          "direct_signed_flux_over_incident": -2.0252578843552422,
+          "worst_bent_reference_null_heldout_RMS": 0.07688988583453428,
+          "heldout_RMS_bent": 0.03425121386182781,
+          "heldout_RMS_straight": 0.07394302665886832,
+          "relative_signed_flux_error_bent": 0.001166026071714566,
+          "modal_plus_minus_over_incident": [
+            0.07033164773892983,
+            2.1051416146599418
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.033792506028432506,
+            0.032508269329116234,
+            0.032329355158967045,
+            0.03378009401020205,
+            0.03249629554084311,
+            0.03231755152441901
+          ]
+        }
+      },
+      "both_sides_qualified": true
+    },
+    {
+      "wavelength_nm": 1547.5,
+      "sides": {
+        "east": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.0007548811787821324,
+          "counter_fraction_bent": 0.011662735779867012,
+          "counter_fraction_straight": 0.012918095281694813,
+          "direct_signed_flux_over_incident": 0.8144858323056922,
+          "worst_bent_reference_null_heldout_RMS": 0.07701727400601727,
+          "heldout_RMS_bent": 0.031180624091325243,
+          "heldout_RMS_straight": 0.06648763414190434,
+          "relative_signed_flux_error_bent": 0.0010042462773066298,
+          "modal_plus_minus_over_incident": [
+            0.8242975956284362,
+            0.009727008592942092
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.012387478460068125,
+            0.011218033832581891,
+            0.011662735779867012,
+            0.01237676113579061,
+            0.01120777694422846,
+            0.011652257099126467
+          ]
+        },
+        "west": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.0007545602577692003,
+          "counter_fraction_bent": 0.013222991947348545,
+          "counter_fraction_straight": 0.01516735332528679,
+          "direct_signed_flux_over_incident": -0.6797216685087026,
+          "worst_bent_reference_null_heldout_RMS": 0.07749229372422183,
+          "heldout_RMS_bent": 0.03485826134355702,
+          "heldout_RMS_straight": 0.0739027551208041,
+          "relative_signed_flux_error_bent": 0.0012427446399441316,
+          "modal_plus_minus_over_incident": [
+            0.009244080428615242,
+            0.6898473555658574
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.014088944103253877,
+            0.012650940835086466,
+            0.013222991947348545,
+            0.014077046892822808,
+            0.012639848538453834,
+            0.01321183846707454
+          ]
+        }
+      },
+      "both_sides_qualified": false
+    },
+    {
+      "wavelength_nm": 1548.3870967741937,
+      "sides": {
+        "east": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.0009334616543485245,
+          "counter_fraction_bent": 0.007406696914314202,
+          "counter_fraction_straight": 0.008173679800387069,
+          "direct_signed_flux_over_incident": 0.41071750312685357,
+          "worst_bent_reference_null_heldout_RMS": 0.0775483195690277,
+          "heldout_RMS_bent": 0.031811981952069746,
+          "heldout_RMS_straight": 0.0645176926765815,
+          "relative_signed_flux_error_bent": 0.0009460501757358354,
+          "modal_plus_minus_over_incident": [
+            0.4133475741493673,
+            0.0030843853091431666
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.008199491349765255,
+            0.006691625959106195,
+            0.007406696914314202,
+            0.008191528119451945,
+            0.006684261501251565,
+            0.0073988262256030665
+          ]
+        },
+        "west": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.0009330565588246824,
+          "counter_fraction_bent": 0.007873165786869576,
+          "counter_fraction_straight": 0.00950355319470943,
+          "direct_signed_flux_over_incident": -0.3427390227293208,
+          "worst_bent_reference_null_heldout_RMS": 0.07802685552046415,
+          "heldout_RMS_bent": 0.03540368613594078,
+          "heldout_RMS_straight": 0.07389425792313625,
+          "relative_signed_flux_error_bent": 0.0012767864071738673,
+          "modal_plus_minus_over_incident": [
+            0.002742566144001025,
+            0.3456009361070151
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.008725911909988908,
+            0.007040861427362088,
+            0.007873165786869576,
+            0.00871536278782841,
+            0.007031433340618374,
+            0.007863365233883481
+          ]
+        }
+      },
+      "both_sides_qualified": false
+    },
+    {
+      "wavelength_nm": 1550.0,
+      "sides": {
+        "east": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.0012567114332662109,
+          "counter_fraction_bent": 0.004364583301155928,
+          "counter_fraction_straight": 0.004706261080296973,
+          "direct_signed_flux_over_incident": 0.1806432657306005,
+          "worst_bent_reference_null_heldout_RMS": 0.07851318993374516,
+          "heldout_RMS_bent": 0.03756839246074387,
+          "heldout_RMS_straight": 0.06210271145542725,
+          "relative_signed_flux_error_bent": 0.0011940272645980504,
+          "modal_plus_minus_over_incident": [
+            0.18095544926921014,
+            0.0007932573700042026
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.004118920966506767,
+            0.003963889198177752,
+            0.004364583301155928,
+            0.004114060604939366,
+            0.0039601507568422815,
+            0.004360194484536985
+          ]
+        },
+        "west": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.0012564084745633718,
+          "counter_fraction_bent": 0.0039056007165253585,
+          "counter_fraction_straight": 0.005409994289934749,
+          "direct_signed_flux_over_incident": -0.15040586582203233,
+          "worst_bent_reference_null_heldout_RMS": 0.07899837320850885,
+          "heldout_RMS_bent": 0.036382797504188734,
+          "heldout_RMS_straight": 0.0739583852211092,
+          "relative_signed_flux_error_bent": 0.0013423356961908238,
+          "modal_plus_minus_over_incident": [
+            0.0005918042124544364,
+            0.1509352604847629
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.0037838456067200814,
+            0.003504467846035975,
+            0.0039056007165253585,
+            0.0037761301809480746,
+            0.0034968477902280856,
+            0.0038976290388427516
+          ]
+        }
+      },
+      "both_sides_qualified": false
+    },
+    {
+      "wavelength_nm": 1550.0920771652973,
+      "sides": {
+        "east": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.0012745058650304641,
+          "counter_fraction_bent": 0.004331646737717446,
+          "counter_fraction_straight": 0.0045752797143782265,
+          "direct_signed_flux_over_incident": 0.17405996308076135,
+          "worst_bent_reference_null_heldout_RMS": 0.07856822346207155,
+          "heldout_RMS_bent": 0.03805590050309668,
+          "heldout_RMS_straight": 0.06202086365744148,
+          "relative_signed_flux_error_bent": 0.0012189700368077957,
+          "modal_plus_minus_over_incident": [
+            0.1743129477083623,
+            0.0007583470026027212
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.004512760244630369,
+            0.003650563973601081,
+            0.004331646737717446,
+            0.004507985441081725,
+            0.00364697152505809,
+            0.004327643929393687
+          ]
+        },
+        "west": {
+          "gates": {
+            "external_replay": true,
+            "all_native_directions": true,
+            "heldout_bent_basis": true,
+            "heldout_straight_basis": true,
+            "independent_curved_reference_nulls_qualified": true,
+            "window_and_aperture_stability": true,
+            "straight_and_bent_direction_share_agree": true,
+            "counter_above_all_nulls": false
+          },
+          "qualified": false,
+          "max_control_reverse_or_impurity": 0.0012742534511397028,
+          "counter_fraction_bent": 0.003873681353117198,
+          "counter_fraction_straight": 0.005332243733985391,
+          "direct_signed_flux_over_incident": -0.14476455774675273,
+          "worst_bent_reference_null_heldout_RMS": 0.07905379664422929,
+          "heldout_RMS_bent": 0.0364653763203107,
+          "heldout_RMS_straight": 0.0739702234438138,
+          "relative_signed_flux_error_bent": 0.0013667351357886917,
+          "modal_plus_minus_over_incident": [
+            0.000564821198461057,
+            0.14524510661259615
+          ],
+          "bend_fraction_window_and_aperture": [
+            0.00406668993961972,
+            0.0031126981078650326,
+            0.003873681353117198,
+            0.004058587396229905,
+            0.003105442720534241,
+            0.003865679999832146
+          ]
+        }
+      },
+      "both_sides_qualified": false
+    }
+  ],
+  "individually_driven_reference_controls": {
+    "straight-plus": [
+      {
+        "wavelength_nm": 1543.5,
+        "failed": [],
+        "max_return_power": 4.891997968080563e-10,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1544.775,
+        "failed": [],
+        "max_return_power": 3.9644811508306185e-10,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.0,
+        "failed": [],
+        "max_return_power": 3.8695282556017257e-10,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.675,
+        "failed": [],
+        "max_return_power": 3.7297201162490477e-10,
+        "full_aperture": {
+          "gates": {
+            "index": true,
+            "direction": true,
+            "incident": true,
+            "return_power": true,
+            "transfer": true,
+            "absolute_flux_normalization": true
+          },
+          "qualified": true,
+          "straight_guided_net_flux_error": 0.00031328273256303607,
+          "axial_signed_index_range": [
+            1.932000013598926,
+            1.9320244018469532
+          ],
+          "axial_index_windows_and_intervals": [
+            [
+              1.932024398940884,
+              1.9320000145134695
+            ],
+            [
+              1.9320244012635561,
+              1.932000014435924
+            ],
+            [
+              1.9320244018469532,
+              1.932000013598926
+            ]
+          ],
+          "signed_flux_windows_and_planes": [
+            [
+              1.0002843048528451,
+              1.0002999962430088,
+              1.000313282359591
+            ],
+            [
+              1.0002843013001468,
+              1.0002999942399122,
+              1.0003132746714956
+            ],
+            [
+              1.000284300286687,
+              1.000299993557964,
+              1.0003132788664733
+            ]
+          ],
+          "unresolved_axial_phase_samples": 0,
+          "signed_flux_over_incident_range": [
+            1.000284300286687,
+            1.000313282359591
+          ],
+          "max_return_power": 3.7297201162490477e-10,
+          "guided_transfer_range": [
+            1.0001280076759396,
+            1.0001280143110138
+          ],
+          "min_incident_fraction": 0.9963809949619595
+        }
+      },
+      {
+        "wavelength_nm": 1546.5,
+        "failed": [],
+        "max_return_power": 3.8905808158068774e-10,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1547.5,
+        "failed": [],
+        "max_return_power": 4.6548411794473104e-10,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1548.3870967741937,
+        "failed": [],
+        "max_return_power": 5.936590845324664e-10,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0,
+        "failed": [],
+        "max_return_power": 9.975113464307703e-10,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0920771652973,
+        "failed": [],
+        "max_return_power": 9.91513452778023e-10,
+        "full_aperture": null
+      }
+    ],
+    "straight-minus": [
+      {
+        "wavelength_nm": 1543.5,
+        "failed": [],
+        "max_return_power": 1.5447592151216362e-09,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1544.775,
+        "failed": [],
+        "max_return_power": 1.960316475404351e-09,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.0,
+        "failed": [],
+        "max_return_power": 2.0375450176890542e-09,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.675,
+        "failed": [],
+        "max_return_power": 2.2753191487229416e-09,
+        "full_aperture": {
+          "gates": {
+            "index": true,
+            "direction": true,
+            "incident": true,
+            "return_power": true,
+            "transfer": true,
+            "absolute_flux_normalization": true
+          },
+          "qualified": true,
+          "straight_guided_net_flux_error": 0.0003060150957931995,
+          "axial_signed_index_range": [
+            1.9319796857175608,
+            1.9320003316553598
+          ],
+          "axial_index_windows_and_intervals": [
+            [
+              1.932000330078984,
+              1.9319796901192958
+            ],
+            [
+              1.9320003310289509,
+              1.9319796873698343
+            ],
+            [
+              1.9320003316553598,
+              1.9319796857175608
+            ]
+          ],
+          "signed_flux_windows_and_planes": [
+            [
+              1.0003060128276724,
+              1.0002939705755478,
+              1.000278252842033
+            ],
+            [
+              1.0003060125557894,
+              1.00029396774381,
+              1.0002782517697422
+            ],
+            [
+              1.0003060125622574,
+              1.0002939681927796,
+              1.0002782533686554
+            ]
+          ],
+          "unresolved_axial_phase_samples": 0,
+          "signed_flux_over_incident_range": [
+            1.0002782517697422,
+            1.0003060128276724
+          ],
+          "max_return_power": 2.2753191487229416e-09,
+          "guided_transfer_range": [
+            1.0001210959993125,
+            1.0001210976390975
+          ],
+          "min_incident_fraction": 0.9963810946170312
+        }
+      },
+      {
+        "wavelength_nm": 1546.5,
+        "failed": [],
+        "max_return_power": 2.576761949467242e-09,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1547.5,
+        "failed": [],
+        "max_return_power": 2.954480310306055e-09,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1548.3870967741937,
+        "failed": [],
+        "max_return_power": 3.297172085072827e-09,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0,
+        "failed": [],
+        "max_return_power": 3.927326587658991e-09,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0920771652973,
+        "failed": [],
+        "max_return_power": 3.888242759891229e-09,
+        "full_aperture": null
+      }
+    ],
+    "east-plus": [
+      {
+        "wavelength_nm": 1543.5,
+        "failed": [],
+        "max_return_power": 0.0001234940852674642,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1544.775,
+        "failed": [],
+        "max_return_power": 0.000277945888876785,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.0,
+        "failed": [],
+        "max_return_power": 0.0003106951647687569,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.675,
+        "failed": [],
+        "max_return_power": 0.0004174798157175478,
+        "full_aperture": {
+          "gates": {
+            "index": true,
+            "direction": true,
+            "incident": true,
+            "return_power": true,
+            "transfer": true
+          },
+          "qualified": true,
+          "straight_guided_net_flux_error": null,
+          "axial_signed_index_range": [
+            1.9068455221940799,
+            1.9309576582136312
+          ],
+          "axial_index_windows_and_intervals": [
+            [
+              1.9068657300113565,
+              1.9309277818243755
+            ],
+            [
+              1.906849775431112,
+              1.930954566094857
+            ],
+            [
+              1.9068455221940799,
+              1.9309576582136312
+            ]
+          ],
+          "signed_flux_windows_and_planes": [
+            [
+              0.9957027292669905,
+              0.9933586107185275,
+              0.9958161891370974
+            ],
+            [
+              0.9956977210837841,
+              0.9933541850788579,
+              0.9958119105203511
+            ],
+            [
+              0.9956987286242459,
+              0.9933550238028589,
+              0.9958127736484915
+            ]
+          ],
+          "unresolved_axial_phase_samples": 0,
+          "signed_flux_over_incident_range": [
+            0.9933541850788579,
+            0.9958161891370974
+          ],
+          "max_return_power": 0.0004174798157175478,
+          "guided_transfer_range": [
+            0.9856986732568129,
+            0.9866455287140562
+          ],
+          "min_incident_fraction": 0.9963812413344189
+        }
+      },
+      {
+        "wavelength_nm": 1546.5,
+        "failed": [],
+        "max_return_power": 0.0005628309499820138,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1547.5,
+        "failed": [],
+        "max_return_power": 0.0007548768776596,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1548.3870967741937,
+        "failed": [],
+        "max_return_power": 0.0009334555637492042,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0,
+        "failed": [],
+        "max_return_power": 0.0012567018429352529,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0920771652973,
+        "failed": [],
+        "max_return_power": 0.0012744960587982189,
+        "full_aperture": null
+      }
+    ],
+    "east-minus": [
+      {
+        "wavelength_nm": 1543.5,
+        "failed": [],
+        "max_return_power": 0.00012349400945715712,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1544.775,
+        "failed": [],
+        "max_return_power": 0.0002779465879502842,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.0,
+        "failed": [],
+        "max_return_power": 0.00031069606317626257,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.675,
+        "failed": [],
+        "max_return_power": 0.0004174814230225724,
+        "full_aperture": {
+          "gates": {
+            "index": true,
+            "direction": true,
+            "incident": true,
+            "return_power": true,
+            "transfer": true
+          },
+          "qualified": true,
+          "straight_guided_net_flux_error": null,
+          "axial_signed_index_range": [
+            1.9068455950073615,
+            1.9309576375444901
+          ],
+          "axial_index_windows_and_intervals": [
+            [
+              1.930927760521159,
+              1.9068658036044923
+            ],
+            [
+              1.9309545445821006,
+              1.9068498481729088
+            ],
+            [
+              1.9309576375444901,
+              1.9068455950073615
+            ]
+          ],
+          "signed_flux_windows_and_planes": [
+            [
+              0.9958163372430564,
+              0.9933587619262836,
+              0.9957028862328499
+            ],
+            [
+              0.9958120577384714,
+              0.993354336294913,
+              0.9956978764725161
+            ],
+            [
+              0.9958129201451192,
+              0.9933551745692755,
+              0.9956988851306298
+            ]
+          ],
+          "unresolved_axial_phase_samples": 0,
+          "signed_flux_over_incident_range": [
+            0.993354336294913,
+            0.9958163372430564
+          ],
+          "max_return_power": 0.0004174814230225724,
+          "guided_transfer_range": [
+            0.9856980293165447,
+            0.9866448857952566
+          ],
+          "min_incident_fraction": 0.9963812979879109
+        }
+      },
+      {
+        "wavelength_nm": 1546.5,
+        "failed": [],
+        "max_return_power": 0.0005628336416838871,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1547.5,
+        "failed": [],
+        "max_return_power": 0.0007548811787821324,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1548.3870967741937,
+        "failed": [],
+        "max_return_power": 0.0009334616543485245,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0,
+        "failed": [],
+        "max_return_power": 0.0012567114332662109,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0920771652973,
+        "failed": [],
+        "max_return_power": 0.0012745058650304641,
+        "full_aperture": null
+      }
+    ],
+    "west-plus": [
+      {
+        "wavelength_nm": 1543.5,
+        "failed": [],
+        "max_return_power": 0.0001232793420863356,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1544.775,
+        "failed": [],
+        "max_return_power": 0.0002776372259310749,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.0,
+        "failed": [],
+        "max_return_power": 0.00031037428366955636,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.675,
+        "failed": [],
+        "max_return_power": 0.00041713270871895496,
+        "full_aperture": {
+          "gates": {
+            "index": true,
+            "direction": true,
+            "incident": true,
+            "return_power": true,
+            "transfer": true
+          },
+          "qualified": true,
+          "straight_guided_net_flux_error": null,
+          "axial_signed_index_range": [
+            1.9068431511899608,
+            1.9308369443245017
+          ],
+          "axial_index_windows_and_intervals": [
+            [
+              1.9068596027720661,
+              1.930809189432637
+            ],
+            [
+              1.9068475718024294,
+              1.93083361768815
+            ],
+            [
+              1.9068431511899608,
+              1.9308369443245017
+            ]
+          ],
+          "signed_flux_windows_and_planes": [
+            [
+              0.995793138775519,
+              0.9934450744404206,
+              0.9958861426951979
+            ],
+            [
+              0.99578702505983,
+              0.9934394706842135,
+              0.9958804316506848
+            ],
+            [
+              0.9957898557109625,
+              0.9934422680424604,
+              0.9958833779225883
+            ]
+          ],
+          "unresolved_axial_phase_samples": 0,
+          "signed_flux_over_incident_range": [
+            0.9934394706842135,
+            0.9958861426951979
+          ],
+          "max_return_power": 0.00041713270871895496,
+          "guided_transfer_range": [
+            0.9856813389561484,
+            0.9866315253520327
+          ],
+          "min_incident_fraction": 0.996381757621838
+        }
+      },
+      {
+        "wavelength_nm": 1546.5,
+        "failed": [],
+        "max_return_power": 0.0005624763245329945,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1547.5,
+        "failed": [],
+        "max_return_power": 0.0007545541589768541,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1548.3870967741937,
+        "failed": [],
+        "max_return_power": 0.0009330488835640553,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0,
+        "failed": [],
+        "max_return_power": 0.001256397773348425,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0920771652973,
+        "failed": [],
+        "max_return_power": 0.0012742425695285674,
+        "full_aperture": null
+      }
+    ],
+    "west-minus": [
+      {
+        "wavelength_nm": 1543.5,
+        "failed": [],
+        "max_return_power": 0.00012328024847650635,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1544.775,
+        "failed": [],
+        "max_return_power": 0.00027763933984742374,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.0,
+        "failed": [],
+        "max_return_power": 0.000310376660277557,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1545.675,
+        "failed": [],
+        "max_return_power": 0.00041713595415758347,
+        "full_aperture": {
+          "gates": {
+            "index": true,
+            "direction": true,
+            "incident": true,
+            "return_power": true,
+            "transfer": true
+          },
+          "qualified": true,
+          "straight_guided_net_flux_error": null,
+          "axial_signed_index_range": [
+            1.9068431895602036,
+            1.9308369147139548
+          ],
+          "axial_index_windows_and_intervals": [
+            [
+              1.9308091600639274,
+              1.9068596410784335
+            ],
+            [
+              1.9308335886901373,
+              1.9068476095063631
+            ],
+            [
+              1.9308369147139548,
+              1.9068431895602036
+            ]
+          ],
+          "signed_flux_windows_and_planes": [
+            [
+              0.9958862336433922,
+              0.9934451644833027,
+              0.9957932399689333
+            ],
+            [
+              0.9958805235749304,
+              0.9934395589505244,
+              0.9957871245738128
+            ],
+            [
+              0.9958834691994721,
+              0.9934423579398559,
+              0.9957899566907188
+            ]
+          ],
+          "unresolved_axial_phase_samples": 0,
+          "signed_flux_over_incident_range": [
+            0.9934395589505244,
+            0.9958862336433922
+          ],
+          "max_return_power": 0.00041713595415758347,
+          "guided_transfer_range": [
+            0.9856805947902182,
+            0.9866307798585648
+          ],
+          "min_incident_fraction": 0.9963818122261018
+        }
+      },
+      {
+        "wavelength_nm": 1546.5,
+        "failed": [],
+        "max_return_power": 0.0005624807796201357,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1547.5,
+        "failed": [],
+        "max_return_power": 0.0007545602577692003,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1548.3870967741937,
+        "failed": [],
+        "max_return_power": 0.0009330565588246824,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0,
+        "failed": [],
+        "max_return_power": 0.0012564084745633718,
+        "full_aperture": null
+      },
+      {
+        "wavelength_nm": 1550.0920771652973,
+        "failed": [],
+        "max_return_power": 0.0012742534511397028,
+        "full_aperture": null
+      }
+    ]
+  },
+  "frozen_numerical_source": {
+    "name": "registered-numerics.zip",
+    "bytes": 383263,
+    "sha256": "47478adcb660c9f4af4e962b2310a78410c0f4b9175e47b2a0b799b0c49053d4"
+  },
+  "full_diagnostics": {
+    "name": "directional-analysis.json",
+    "sha256": "b9e4d6cf84cb2affd940c11f63a779632c5e4061e2d174563e0c6d719c44b15a",
+    "bytes": 485422
+  },
+  "physical_scope": "Signed cross-section flux and projection onto six physically driven finite reference states. A failed null, curvature dependence, or held-out spatial error prevents a unique directional attribution. Static dielectric absorption and intrinsic backscatter are not identified. The official Ansys data expose external ports, not internal directional fields.",
+  "interpolation_source": "https://github.com/ymahlau/fdtdx/blob/v0.6.2/src/fdtdx/core/physics/curl.py#L9-L48",
+  "frequency_domain_flux_definition": "https://fdtdx.readthedocs.io/en/latest/api/fdtdx.PhasorPoyntingFluxDetector.html"
+}

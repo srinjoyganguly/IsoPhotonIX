@@ -110,6 +110,34 @@ PYTHONPATH=. .local/meep-conda/bin/python scripts/plot_ring_wall_angular.py \
   --output datasets/calibration-figures/ring-wall-angular.png
 ```
 
+## Light circulating inside the simulated ring
+
+The lower-left input excites the unshifted 20 cells/µm ring. Six additional launches through matched straight guides and open half-rings define the two possible propagation directions at the east and west walls. At three planes on each wall the native solver records the tangential electric and magnetic fields, colocated in space and time. Their complex cross product gives a signed power flow along the laboratory y axis. The two outer planes supply the direction fit. The measured central plane checks its spatial prediction. Separate electric-only and magnetic-only phase fits test whether the answer depends on the power-overlap method. [Native geometry and physical tests](verification/loaded-ring-direction-protocol.json) · [Independent longitudinal checks](verification/ring-circulation-longitudinal-protocol.json) · [FDTDX 0.6.2 Yee interpolation](https://github.com/ymahlau/fdtdx/blob/v0.6.2/src/fdtdx/core/physics/curl.py#L9-L48)
+
+At the local drop peak, 1545.675 nm, the opposite circulating share was **4.56% at the east wall and 5.46% at the west wall**. Here the denominator is the sum of the two fitted traveling-state powers. Independent electric-only fits gave 4.69% and 5.60%, and magnetic-only fits gave 4.62% and 5.53%. Direct signed y flux divided by incident guided power was +4.680 and −3.851. Local circulating power can exceed injected power through resonant buildup. Across the nine registered wavelengths, both walls cleared the magnitude and control thresholds at 1545.675 and 1546.5 nm. Only the west wall cleared them at 1545.0 nm. At the filed Ansys peak, neither wall cleared them. The new observation preserved the external time traces exactly and reproduced all four external powers. This resolves two-direction propagation near the shifted local resonance. The measurements leave its scattering location open. [Frequency-resolved signed fields, nulls, masks and timings](verification/loaded-ring-direction.json) · [Independent electric and magnetic fits](verification/ring-circulation-longitudinal.json) · [Reviewed signed flux maps](verification/loaded-ring-direction-figure.json)
+
+Seven stages took 1,259.26 CUDA-event seconds and 1,413.90 s of native worker wall time. The monitored full ring alone took 906.57 CUDA s for 3,601,360 cells and 111,966 steps (444.78 million cell-steps per elapsed CUDA second). Whole-board memory use peaked at 4,946 MiB among 189 telemetry samples. Four independently excited open half-rings had worst external return power 0.001275 across the nine wavelengths. All 216 singly driven curved-field checks against the straight basis passed, including both aperture sizes. The comparisons give a measured numerical floor for the direction estimates.
+
+The commands below use the exact source archive restored above, the independent geometry certificate and the completed unshifted ring and its two native bus references. Set `RING_BASELINE` to their directory. The first command runs six references and one full device on the selected NVIDIA worker, with one physical acquisition at a time. The following commands read the saved fields on the CPU. The output figure displays the signed interior power density and the spatial prediction error.
+
+```bash
+dir=datasets/loaded-ring-direction
+export PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python scripts/run_ring_direction_campaign.py --data "$dir" \
+  --worker "${FDTDX_GPU_PYTHON:?set an absolute solver Python path}" \
+  --geometry docs/verification/loaded-ring-direction-geometry.json \
+  --frozen-sha256 47478adcb660c9f4af4e962b2310a78410c0f4b9175e47b2a0b799b0c49053d4
+JAX_PLATFORMS=cpu "$FDTDX_GPU_PYTHON" scripts/loaded_ring_direction_analysis.py \
+  --data "$dir" --baseline "${RING_BASELINE:?set the completed native ring directory}" \
+  --outdir "$dir" --receipt "$dir/measurement.json"
+JAX_PLATFORMS=cpu "$FDTDX_GPU_PYTHON" scripts/check_ring_circulation_longitudinal.py \
+  --data "$dir" --primary "$dir/measurement.json" --detailed "$dir/directional-analysis.json" \
+  --output "$dir/longitudinal.json"
+.local/meep-conda/bin/python scripts/plot_loaded_ring_direction.py --data "$dir" \
+  --baseline "$RING_BASELINE" --receipt "$dir/measurement.json" \
+  --output datasets/calibration-figures/loaded-ring-direction.png
+```
+
 ## Planar Meep ring add/drop filter
 
 The Meep model propagates a planar magnetic Hz field. It uses the published lateral ring and bus layout, and evaluates the symmetric vertical slab's fundamental TE index at 1.55 µm from the declared core thickness. The in-plane solver holds that index fixed over the sweep. This removes vertical radiation and vertical index dispersion. Those omissions matter for both free spectral range (FSR) and linewidth. An independent finite-height MPB strip calculation reports the straight-guide group-delay estimate λ²/(2πR n_g). This estimate also omits bend and coupling phase. Its value is kept separate from the measured ring spectrum.
