@@ -1,0 +1,39 @@
+{
+  "schema": "isophotonix-etched-profile-material-control",
+  "version": 1,
+  "scoped_to": "Supplemental local native-material initialization of the same +15 degree finite coupon. No evolution, radiation, phase or field convergence is measured.",
+  "registered_after": "The original 24/32 full-field gates are frozen and retained. This check follows the failed 32-cell material and occupancy thresholds.",
+  "meep_cpu": {
+    "meshes_per_um": [
+      48,
+      64
+    ],
+    "cell_um": [
+      2,
+      0.75,
+      2.25
+    ],
+    "center_um": [
+      0,
+      0,
+      0
+    ],
+    "cores": 1,
+    "finite_length_um": 2,
+    "angle_deg": 15,
+    "source": "none",
+    "boundary": "periodic padded cladding, no waves",
+    "methods": [
+      "same staircase dielectric callback and unsmoothed Meep interpolation as the field solver",
+      "separate native exact Prism/Block subpixel-averaged Meep dielectric, same unshifted coupon"
+    ]
+  },
+  "fixed_gates": {
+    "max_relative_binary_occupied_volume_error": 0.08,
+    "max_native_relative_dielectric_L1_over_occupied_contrast": 0.09,
+    "report_each_mesh_and_each_method": true,
+    "design_occupancy": "Use all three analytically evaluated bin-centre axes. On Meep output evaluate prism membership independently at its saved coordinates; count boundary inclusions with 1e-10 µm tolerance.",
+    "classification": "A pass is material-only for its own method and mesh; compare signed volume and L1 for both; preserve failures and prior receipt.",
+    "phase": "No new propagation claim from the static control."
+  }
+}
