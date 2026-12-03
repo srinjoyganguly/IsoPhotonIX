@@ -1,0 +1,20 @@
+{
+  "benchmark": "Finite-width straight Tidy3D fiber grating",
+  "resolution_cells_per_um": 17,
+  "decision": "The 18 cells/\u00b5m reference and device cannot clear the registered, measured same-route framebuffer limit on this machine. Register one intermediate physical mesh before compiling or measuring it.",
+  "geometry": "Keep the registered half domain, direct per-component Yee integration, weak reciprocal stop, native source, monitor planes, PML, physical taper/beam, 100 nm film and 160 nm etch identical to the measured r16. All differences in shape, discrete eps, snapped planes and step counts must be reported.",
+  "previous_run": {
+    "path": "finite-fiber-tidy-direct.json",
+    "sha256": "1e9329127094ecb60f95a1ec60c9f1f11250301ac90283d28f5a17641123f5d9"
+  },
+  "memory_rejection": {
+    "path": "grating-memory-tidy3d-direct-mirror-r18.json",
+    "sha256": "e077343de12ed211f980c6df8cb068c282f01d764c3c146ff8ec4d0187d6d131"
+  },
+  "limits": {
+    "path": "finite-fiber-registration-protocol.json",
+    "sha256": "1648361cf25802cc6f5eeb46e767728de538164953726ed2fff5f8d41afe4577"
+  },
+  "admission": "Run native r16 same-role compile and one-step measurement with its original admission and released scheduler lock; compile r17 on abstract shape without candidate steps. Require both normal role-specific estimates and live admission to pass, applying the unchanged 20 percent plus 1024 MiB rule. If either fails, withhold. No CPU fallback, baseline shopping or reduced precision.",
+  "outcome": "If admitted, measure independent incident and device native runs and log grid/steps, synchronized CUDA elapsed times and native/whole-device memory. Compare r16:r17 native guided power, phase, weak S11 with applicable floor, temporal windows and fixed nm/cell crop tests against unchanged thresholds plus independent SDK beam and receiver qualification. Contrast with published Tidy3D 3D power only. A single short mesh increment does not establish asymptotic convergence. Publish both signs, failed gates, and unavailable observables."
+}
