@@ -1,0 +1,10 @@
+{
+  "question": "Does unequal snapping of the physical monitor footprint explain intermesh guided power or weak complex return discrepancies?",
+  "pairs": [
+    "Tidy3D direct r12/r16 and r16/r17 if acquired",
+    "Ansys direct r20/r22"
+  ],
+  "coordinates": "Use exact-interpolation Ez points: subtract half a cell from raw x and y for the grating upper monitor, and from raw y in the guide yz plane. Preserve physical guide z. Intersect half-cell outer faces for the two meshes on every monitored axis. Inset all physical edges 0, 0.05 and 0.10 micrometres. Include fractional edge cells so both meshes integrate identical physical apertures. Stay within measured field support.",
+  "physics": "Reintegrate native EH flux, reciprocal focused-fiber or air-Gaussian return, and the negative-x guide-mode projection using physical overlap areas. Renormalize the guide basis and incident-power denominator at each clipped aperture. Continue the independently registered phase gauge of each native measurement. Require reference coefficient amplitude over 1e-8 to use its phase for translation. Keep native time flags and 0.02 amplitude floor for phase.",
+  "checks": "Constant-field quadrature on dissimilar grids and native full-aperture power recovery to 1e-5 are required. Each common aperture should change each individual guided power by at most 0.005 and complex S11 by at most 0.001. Across meshes require normalized power change at most 0.01, complex S11 difference 0.005 and phase change 0.10 rad per qualified bin. Log full bounds, signed power/phase deltas and weak-return masks. Reintegrate previously acquired fields."
+}
