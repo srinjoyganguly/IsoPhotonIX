@@ -1,0 +1,9 @@
+{
+  "schema": "isophotonix-fabrication-geometry-transfer-v1",
+  "source": "Dwivedi et al., JLT 2015, Fig. 6 upper row and measured lower-row bottom width/thickness, https://doi.org/10.1109/JLT.2015.2476603",
+  "pdf_sha256": "9ee78e16804b75c040c9d5faed4c1602313203463af3b7d6125242bd07b9ef2f",
+  "rgb_sha256": "1cf7fb8e6875f004b1d7b53f1a63d6d94cb7155a6d7b5f86a317233ea74ed6a8",
+  "registered": "Use only the colored mode figure's drawn silicon outlines to propose a second cross section for each waveguide. These are the authors' illustrated simulation geometries, independently scaled to the reported SEM bottom widths 470,606.7,805 nm and thickness 211 nm. Preserve at least the upper facets and unequal side positions. Geometry is specified before computing any new index and without fitting a Table I optical result. The original straight trapezoids remain the baseline.",
+  "extraction": "Read the actual embedded native Figure 6 RGB pixels. Identify the tips, sidewall inclination and flat top from black contour pixels. Cross-check the normalized boundary against visible horizontal SEM measurements. For the middle device compare the derived top with the independently labeled SEM width of 585.0 nm and report the difference. An image line does not establish a measured contour. Use it for a geometric sensitivity study even if this comparison fails.",
+  "physics": "Compute full-vector conforming second-order modes for all three shapes at 1545,1550,1555 nm. Check exact polygon area, mesh 8 and 14 height divisions, reversed triangulation and larger window, and a special straight trapezoid against the original solver. Compare the inferred N and group index with the held-out Table I values using exactly its printed intervals. Report effects separately from metrological agreement and from foundry sign-off."
+}
