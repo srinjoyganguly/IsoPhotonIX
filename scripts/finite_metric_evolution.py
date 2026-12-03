@@ -5,7 +5,7 @@ from scripts.gpu_timing import StageTiming
 from scripts.metric_native_checkpoint import Checkpoint
 
 
-def advance(compiled,initial,target,metadata,coords,ends,directory,observe,compile_seconds,max_new_windows=None):
+def advance(compiled,initial,target,metadata,coords,ends,directory,observe,compile_seconds,max_new_windows=None,duration=None):
     import jax
     import jax.numpy as jnp
 
@@ -21,6 +21,8 @@ def advance(compiled,initial,target,metadata,coords,ends,directory,observe,compi
     previous=int(state[0])
     new=0
     for end in ends:
+        if checkpoint.manifest and checkpoint.manifest.get('settled'):
+            break
         if end<=previous:
             continue
         timer=StageTiming(target)
@@ -38,12 +40,15 @@ def advance(compiled,initial,target,metadata,coords,ends,directory,observe,compi
         previous=end
         new+=1
         print(f"Saved native step {end}/{ends[-1]} with {perf['synchronized_step_seconds']:.3f} s synchronized propagation.",flush=True)
+        if duration is not None and duration.evaluate(checkpoint)['qualified']:
+            checkpoint.mark_settled()
+            break
         if max_new_windows is not None and new>=max_new_windows and end<ends[-1]:
             return None,None,checkpoint
     records=checkpoint.summaries()
     chunks=[r['performance'] for r in records]
     combined=dict(chunks[-1])
-    total=ends[-1]
+    total=checkpoint.manifest['end']
     for key in ('compile_seconds','synchronized_step_seconds','step_batches','stage_through_steps_seconds'):
         combined[key]=sum(r[key] for r in chunks)
     combined['cuda_event_elapsed_seconds']=(sum(r['cuda_event_elapsed_seconds'] for r in chunks)

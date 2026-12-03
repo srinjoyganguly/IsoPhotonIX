@@ -1,0 +1,146 @@
+{
+  "scope": "Two independent compact CPU acquisitions at exactly 0.930 \u00b5m. One was stopped after its first interval, its process exited, and a new process restored all Yee and detector accumulators. The other ran uninterrupted.",
+  "resumed_after_step": 1099,
+  "native_steps": 2746,
+  "resumed_sha256": "a7d6f1cee320fae3630d7f00f5daa42aa765826ad41f06f768386ac05422727d",
+  "uninterrupted_sha256": "a7d6f1cee320fae3630d7f00f5daa42aa765826ad41f06f768386ac05422727d",
+  "exact_arrays": {
+    "upper": {
+      "shape": [
+        3,
+        5,
+        6,
+        157,
+        54,
+        1
+      ],
+      "dtype": "complex64",
+      "max_absolute_error": 0
+    },
+    "mirror_middle": {
+      "shape": [],
+      "dtype": "int64",
+      "max_absolute_error": 0
+    },
+    "upper_y_start": {
+      "shape": [],
+      "dtype": "int64",
+      "max_absolute_error": 0
+    },
+    "port_y_start": {
+      "shape": [],
+      "dtype": "int64",
+      "max_absolute_error": 0
+    },
+    "upper_x_edges_um": {
+      "shape": [
+        158
+      ],
+      "dtype": "float64",
+      "max_absolute_error": 0
+    },
+    "upper_y_edges_um": {
+      "shape": [
+        55
+      ],
+      "dtype": "float64",
+      "max_absolute_error": 0
+    },
+    "port_y_edges_um": {
+      "shape": [
+        29
+      ],
+      "dtype": "float64",
+      "max_absolute_error": 0
+    },
+    "port_z_edges_um": {
+      "shape": [
+        48
+      ],
+      "dtype": "float64",
+      "max_absolute_error": 0
+    },
+    "edges_x_um": {
+      "shape": [
+        205
+      ],
+      "dtype": "float64",
+      "max_absolute_error": 0
+    },
+    "edges_y_um": {
+      "shape": [
+        67
+      ],
+      "dtype": "float64",
+      "max_absolute_error": 0
+    },
+    "edges_z_um": {
+      "shape": [
+        106
+      ],
+      "dtype": "float64",
+      "max_absolute_error": 0
+    },
+    "wavelength_um": {
+      "shape": [
+        5
+      ],
+      "dtype": "float64",
+      "max_absolute_error": 0
+    }
+  },
+  "checkpoint_temporaries_retired": true,
+  "source_yee_z_um": 1.18,
+  "registered_upper_z_um": 0.93,
+  "native_intervals": [
+    {
+      "start": 0,
+      "end": 1099,
+      "synchronized_seconds": 18.908362212998327,
+      "compile_seconds": 1.2481211769991205,
+      "raw_sha256": "296948f1a1ec8e79883b60f2e9eb7f6797fc91886b297a85c7709f98ccd0deff"
+    },
+    {
+      "start": 1099,
+      "end": 1831,
+      "synchronized_seconds": 11.937387550002313,
+      "compile_seconds": 2.207999819001998,
+      "raw_sha256": "c020012b70abf09b25af2123d5785c777e2813a211212283418d242d89b65d2f"
+    },
+    {
+      "start": 1831,
+      "end": 2746,
+      "synchronized_seconds": 15.130617819999316,
+      "compile_seconds": 0.0,
+      "raw_sha256": "910a49da9f685a00791ede531ba441256870cc92561f99916e3b1a1e49558d8d"
+    }
+  ],
+  "fresh_full_and_mirror": {
+    "max_power_difference_pp": 8.133762661732824e-05,
+    "max_complex_return_difference": 1.3531832569675624e-06,
+    "max_complex_guide_difference": 9.330417696961131e-07,
+    "field_errors": {
+      "reference_upper_relative_l2": [
+        7.153722577189489e-06,
+        7.232175345822294e-06,
+        7.302113469155665e-06,
+        7.35621737687178e-06,
+        7.425143214743829e-06
+      ],
+      "device_upper_relative_l2": [
+        7.496449305087291e-05,
+        6.551930112361576e-05,
+        5.2797728651063616e-05,
+        3.8783553318734673e-05,
+        3.666435283843687e-05
+      ],
+      "device_output_relative_l2": [
+        2.277859969432223e-05,
+        1.8140395559736427e-05,
+        1.4681593355451377e-05,
+        1.2793528672132526e-05,
+        1.3409319448969454e-05
+      ]
+    }
+  }
+}

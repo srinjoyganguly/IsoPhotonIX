@@ -64,7 +64,7 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     if layout=='compact':
         bandwidth=.18*C*1e6/1.55
     t_off=12/(2*np.pi*bandwidth)
-    time_limit=2e-12 if layout=='tidy3d' else 160.e-15
+    time_limit=2e-12 if layout=='tidy3d' else (720.e-15 if stage=='settling' else 160.e-15)
     cfg=fdtdx.SimulationConfig(time=time_limit,grid=grid,backend=backend,courant_factor=.96,dtype=jnp.float32,
                                symmetry=(0,0,0))
     if cfg.backend!=backend:
@@ -120,6 +120,11 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     detector('upper',(sx2,yi0,upper_i),(sx3-sx2,yi1-yi0,1))
     if role=='device':
         detector('output',(outx,sy0,sz0),(1,sy1-sy0,sz1-sz0))
+    if layout=='tidy3d' or stage=='settling':
+        x0,x1=interior[0];y0,y1=interior[1];z0,z1=interior[2]
+        energy=fdtdx.EnergyDetector(name='energy',partial_grid_shape=(x1-x0,y1-(mid if mirror else y0),z1-z0),
+             exact_interpolation=True,reduce_volume=True,plot=False,switch=fdtdx.OnOffSwitch(interval=max(1,round(4e-15/cfg.time_step_duration))))
+        add(energy,(x0,y0,z0))
     key=jax.random.PRNGKey(0)
     native,arr,params,cfg,_=fdtdx.place_objects(object_list=objs,config=cfg,constraints=cons,key=key)
     redges=tuple(np.asarray(cfg.resolved_grid.edges(k),dtype=float)/1e-6 for k in range(3))
@@ -159,6 +164,9 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
                   observation_implementation_sha256=sha(ROOT/'scripts/metric_observation_plane.py'))
     positions=dict(mirror_middle=mid,upper_y_start=yi0,port_y_start=sy0,upper_x_edges_um=x[sx2:sx3+1],upper_y_edges_um=y[yi0:yi1+1],port_y_edges_um=y[sy0:sy1+1],
                    port_z_edges_um=z[sz0:sz1+1],edges_x_um=x,edges_y_um=y,edges_z_um=z,wavelength_um=WL)
+    if layout=='tidy3d' or stage=='settling':
+        schedule=np.flatnonzero(np.asarray(native['energy']._is_on_at_time_step_arr))
+        positions['energy_time_fs']=schedule*cfg.time_step_duration*1e15
     return target,cfg,key,native,arr,metadata,positions
 
 
@@ -170,7 +178,7 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
 
     if stage in ('plan','probe') and device!='gpu':
         raise ValueError('CUDA memory admission explicitly requires the GPU.')
-    if stage=='smoke' and layout!='compact':
+    if stage in ('smoke','settling') and layout!='compact':
         raise ValueError('Use the compact demonstrator for bounded physics smoke tests.')
     if layout=='tidy3d' and stage=='run' and device!='gpu':
         raise ValueError('Full finite-device acquisitions require the explicitly selected NVIDIA target.')
@@ -210,7 +218,7 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
         with timer.compile():
             compiled=jax.jit(evolve,donate_argnums=(0,)).lower(state,jnp.array(1,dtype=jnp.int32)).compile()
         ends=([1] if stage=='probe' else [min(math.ceil(t*1e-15/cfg.time_step_duration),cfg.time_steps_total) for t in
-              ((60.,100.,150.) if stage=='smoke' else tuple(range(360,2041,120)))])
+              ((60.,100.,150.) if stage=='smoke' else tuple(range(60,721,60)) if stage=='settling' else tuple(range(360,2041,120)))])
         ends=list(dict.fromkeys(ends))
         def observe(st):
             samples={}
@@ -224,6 +232,8 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
                 if not np.isfinite(p).all():
                     raise ValueError('Non-finite native electromagnetic fields.')
                 samples[name]=p
+            if layout=='tidy3d' or stage=='settling':
+                samples['energy_history']=np.asarray(st[1].detector_states['energy']['energy'])[:,0]
             return samples
         if stage=='probe':
             timer.begin_steps()
@@ -239,9 +249,17 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
             from scripts.finite_metric_evolution import advance
             m['evolution_implementation_sha256']=sha(ROOT/'scripts/finite_metric_evolution.py')
             m['restart_implementation_sha256']=sha(ROOT/'scripts/metric_native_checkpoint.py')
-            arrays,perf,checkpoint=advance(compiled,state,target,m,coords,ends,output/(stem+'-resume'),observe,timer.compile_s,max_new_windows)
+            duration=None
+            if layout=='tidy3d' or stage=='settling':
+                from scripts.metric_duration import Duration
+                m['duration_implementation_sha256']=sha(ROOT/'scripts/metric_duration.py')
+                duration=Duration(role,m,coords,output,stem)
+            arrays,perf,checkpoint=advance(compiled,state,target,m,coords,ends,output/(stem+'-resume'),observe,timer.compile_s,max_new_windows,duration)
             if arrays is None:
                 return 'paused'
+            ends=[row['end'] for row in checkpoint.summaries()]
+            if duration is not None:
+                m['duration']=duration.evaluate(checkpoint)
             if arrays['upper'].shape[2:]!=(6,len(coords['upper_x_edges_um'])-1,len(coords['upper_y_edges_um'])-1,1):
                 raise ValueError('Unfolded upper detector coordinates differ from the registered aperture.')
             if 'output' in arrays and arrays['output'].shape[2:]!=(6,1,len(coords['port_y_edges_um'])-1,len(coords['port_z_edges_um'])-1):
@@ -266,11 +284,11 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--geometry',required=True,choices=('compact','tidy3d'));p.add_argument('--mesh-nm',required=True,type=int,choices=[40,20,10])
     p.add_argument('--role',choices=('reference','device'),required=True);p.add_argument('--device',choices=('cpu','gpu'),required=True)
-    p.add_argument('--stage',choices=('plan','probe','smoke','run'),required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--stage',choices=('plan','probe','smoke','settling','run'),required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--admission',type=Path);p.add_argument('--domain',choices=('full','mirror-y'),default='mirror-y')
     p.add_argument('--max-new-windows',type=int,help='Checkpoint this many new physical intervals, then release the target.')
     a=p.parse_args()
-    if a.max_new_windows is not None and (a.max_new_windows<1 or a.stage not in ('run','smoke')):
+    if a.max_new_windows is not None and (a.max_new_windows<1 or a.stage not in ('run','smoke','settling')):
         p.error('Choose a positive window count for a native run or smoke acquisition.')
     if a.device=='gpu':
         import fcntl

@@ -35,9 +35,12 @@ def native_pair(directory,geometry,mesh,device,stage,domain):
         pair[role]=(row,arrays)
     ref,inc=pair['reference'];dev,obj=pair['device']
     for k in ('geometry','local_tooth_nm','source_eh_sha256','source_delay_sha256','source_z_lower_edge_um','upper_z_lower_edge_um',
-              'output_x_lower_edge_um','represented_shape','dt_seconds','native_index_windows','grid_implementation_sha256','fdtdx_version','protocol_sha256'):
+              'output_x_lower_edge_um','represented_shape','dt_seconds','grid_implementation_sha256','fdtdx_version','protocol_sha256'):
         if ref[k]!=dev[k]:
             raise ValueError('Incident and device disagree on '+k)
+    common=min(len(ref['native_index_windows']),len(dev['native_index_windows']))
+    if ref['native_index_windows'][:common]!=dev['native_index_windows'][:common]:
+        raise ValueError('Reference and device use different physical sampling schedules.')
     for k in ('edges_x_um','edges_y_um','edges_z_um','upper_x_edges_um','upper_y_edges_um','port_y_edges_um','port_z_edges_um','wavelength_um'):
         np.testing.assert_array_equal(inc[k],obj[k])
     return pair
@@ -72,7 +75,7 @@ def spectral(pair,basis,inset=0.):
     sampled=basis*p
     ports=[]
     for j in range(len(obj['upper'])):
-        src=inc['upper'][j,...,0]*u; field=obj['upper'][j,...,0]*u
+        src=inc['upper'][min(j,len(inc['upper'])-1),...,0]*u; field=obj['upper'][j,...,0]*u
         pin=-normal_flux(src,1.)
         if not np.all(np.isfinite(pin)&(pin>0)):
             raise ValueError('Incident flux does not travel toward the chip at every measured wavelength.')

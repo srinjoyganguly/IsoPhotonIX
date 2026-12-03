@@ -59,6 +59,8 @@ class Checkpoint:
         self.binding={k:metadata[k] for k in ('geometry','domain','local_tooth_nm','role','fdtdx_version','jax_version','half_y_shape',
                          'source_eh_sha256','source_delay_sha256','epsilon_sha256','dt_seconds','worker_sha256','grid_implementation_sha256',
                          'observation_implementation_sha256','evolution_implementation_sha256','restart_implementation_sha256','protocol_sha256')}
+        if 'duration_implementation_sha256' in metadata:
+            self.binding['duration_implementation_sha256']=metadata['duration_implementation_sha256']
         self.binding.update(device=str(device),device_kind=device.device_kind,windows=windows)
         self.manifest=None
         if self.file.exists():
@@ -114,6 +116,9 @@ class Checkpoint:
             if sha(old)!=previous['state_sha256']:
                 raise ValueError('Prior restart changed; preserving it for inspection.')
             old.unlink()
+    def mark_settled(self):
+        self.manifest['settled']=True
+        durable_json(self.file,self.manifest)
     def all_fields(self):
         points={}
         for row in self.manifest['windows']:
@@ -128,7 +133,8 @@ class Checkpoint:
             return
         rows=self.manifest['windows']
         with np.load(verified_archive,allow_pickle=False) as final:
-            fields={k:final[k] for k in ('upper','output') if k in final}
+            with np.load(known_file(self.root,rows[0]['file']),allow_pickle=False) as first:
+                fields={k:final[k] for k in first.files}
             for j,row in enumerate(rows):
                 f=known_file(self.root,row['file'])
                 if sha(f)!=row['sha256']:

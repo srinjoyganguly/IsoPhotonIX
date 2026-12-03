@@ -27,10 +27,13 @@ def reduce(directory,mesh):
     return_crop=np.maximum.reduce([abs(v['s11'][-1]-s11) for v in crops.values()])
     ref=ROOT/'docs/verification/v012-grating-commercial-references.json';sources=json.loads(ref.read_bytes())['tidy3d']
     vendor=np.interp(WL,sources['wavelength_um'],sources['coupling'])
-    qualified=(power_crop<=.005)&(return_crop<=.001)&(pow_drift<=.003)&(drift<=.002)
+    if not (mr['upper_z_colocated_um']==md['upper_z_colocated_um'] and abs(mr['upper_z_colocated_um']-.93)<1e-12):
+        raise ValueError('The registered 0.93 µm physical measurement plane is missing.')
+    decay_and_dft=bool(mr['duration']['qualified'] and md['duration']['qualified'])
+    qualified=decay_and_dft&(power_crop<=.005)&(return_crop<=.001)&(pow_drift<=.003)&(drift<=.002)
     return dict(mesh_nm=mesh,scope='Finite twenty-tooth guide power, matched reference and output-fiber return. Local S21 phase uses a positive central Ey on the SDK strip basis and the registered source pulse origin.',
                 wavelength_um=WL.tolist(),commercial_reference_sha256=sha(ref),tidy3d_power=vendor.tolist(),
-                native_power=pout.tolist(),signed_power_error_pp=(100*(pout-vendor)).tolist(),
+                native_power=pout.tolist(),reference_window_reused_after_fs=mr['window_fs'][-1],signed_power_error_pp=(100*(pout-vendor)).tolist(),
                 temporal_aperture_power_qualified=qualified.tolist(),matched_vendor_power_qualified=(qualified&(abs(pout-vendor)<=.02)).tolist(),
                 spectrum=dict(s11=as_complex(s11),s21=as_complex(s21),return_history=as_complex(nominal['s11']),
                               guide_history=as_complex(nominal['s21']),weak_return_time=gates),

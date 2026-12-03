@@ -1,0 +1,210 @@
+{
+  "scope": "Eight-tooth, finite-width 3D compact control. Maxwell reference and device on CPU. This design differs from both twenty-tooth and curved vendor gratings.",
+  "wavelength_um": [
+    1.5,
+    1.525,
+    1.55,
+    1.575,
+    1.6
+  ],
+  "stages": {
+    "reference": {
+      "native_index_windows": [
+        1099,
+        2197,
+        3295
+      ],
+      "window_fs": [
+        60.04837282232469,
+        120.04210654290021,
+        180.03584026347573
+      ],
+      "source_ends_fs": 54.857987075053494,
+      "source_eh_sha256": "2c7870036f20adb12603745586341b06d979a73135ba96dc3e42a50e858c7bb3",
+      "source_delay_sha256": "54242f8dc890b6d019caa20f3fe0792767c503bbc3ef2755b26cf1549f763131",
+      "raw_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279",
+      "worker_sha256": "67a37c3bb2022b6c4cbf8bbcb931cf44083ae9a040f64b9aaba4404de1f4df1f",
+      "grid_implementation_sha256": "043bac1201c2d074f8d4c70e897251d1521cddca5b2b21e2ec012a89b47c5866",
+      "duration_implementation_sha256": "6264632b9b221d9c2e887718cd475782e3d5c3b1a20acceb9a94de47c2ddc67a",
+      "upper_z_colocated_um": 0.93,
+      "output_x_lower_edge_um": -3.465,
+      "dt_seconds": 5.4639101749158037e-17,
+      "duration": {
+        "qualified": true,
+        "energy_tail_fractions": [
+          1.0,
+          3.9561673474963754e-06,
+          2.622347326265706e-13
+        ],
+        "max_incident_relative_l2": [
+          0.00021704618286156314,
+          0.0002129912315924148,
+          0.00021050115877888298,
+          0.00020948553440715793,
+          0.00020976982717743685
+        ],
+        "relative_power_changes": [
+          1.137411371183168e-06,
+          1.1113853251527895e-10
+        ]
+      },
+      "platform": "cpu",
+      "cells": 706860,
+      "grid_shape": [
+        204,
+        33,
+        105
+      ],
+      "steps": 3295,
+      "synchronized_step_seconds": 44.63577997399989,
+      "compile_seconds": 1.4246890190006525
+    },
+    "device": {
+      "native_index_windows": [
+        1099,
+        2197,
+        3295,
+        4393,
+        5491,
+        6589,
+        7687,
+        8785
+      ],
+      "window_fs": [
+        60.04837282232469,
+        120.04210654290021,
+        180.03584026347573,
+        240.02957398405124,
+        300.0233077046268,
+        360.0170414252023,
+        420.01077514577787,
+        480.0045088663533
+      ],
+      "source_ends_fs": 54.857987075053494,
+      "source_eh_sha256": "2c7870036f20adb12603745586341b06d979a73135ba96dc3e42a50e858c7bb3",
+      "source_delay_sha256": "54242f8dc890b6d019caa20f3fe0792767c503bbc3ef2755b26cf1549f763131",
+      "raw_sha256": "112bf500fbce4884bb68bf90db8f0bf2bb10ed15b514ea7c16953610bb0452b9",
+      "worker_sha256": "67a37c3bb2022b6c4cbf8bbcb931cf44083ae9a040f64b9aaba4404de1f4df1f",
+      "grid_implementation_sha256": "043bac1201c2d074f8d4c70e897251d1521cddca5b2b21e2ec012a89b47c5866",
+      "duration_implementation_sha256": "6264632b9b221d9c2e887718cd475782e3d5c3b1a20acceb9a94de47c2ddc67a",
+      "upper_z_colocated_um": 0.93,
+      "output_x_lower_edge_um": -3.465,
+      "dt_seconds": 5.4639101749158037e-17,
+      "duration": {
+        "qualified": true,
+        "energy_tail_fractions": [
+          0.00013918906915932894,
+          5.3592513722833246e-05,
+          1.9044151486014016e-05
+        ],
+        "relative_guide_changes": [
+          0.001603086739910379,
+          0.0005269315103104242
+        ],
+        "return_gate": {
+          "max_reference_plane_relative_l2_change": [
+            0.00021704618286156314,
+            0.0002129912315924148,
+            0.00021050115877888298,
+            0.00020948553440715793,
+            0.00020976982717743685
+          ],
+          "max_absolute_return_change": [
+            0.00015946720664250367,
+            0.000184560327554847,
+            0.00019494706088519177,
+            0.00018939000562038767,
+            0.0001693903433614329
+          ],
+          "max_phase_change_rad": [
+            0.0008815285162336467,
+            0.0012111503714960568,
+            0.0006805906873175104,
+            5.350235581800258e-05,
+            0.0008177896328011788
+          ],
+          "amplitude_qualified": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "phase_qualified": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reference_l2_limit": 0.002,
+          "absolute_amplitude_limit": 0.001,
+          "phase_amplitude_floor": 0.005,
+          "phase_limit_rad": 0.05,
+          "consecutive_changes": 2
+        },
+        "normalization_reference_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279"
+      },
+      "platform": "cpu",
+      "cells": 706860,
+      "grid_shape": [
+        204,
+        33,
+        105
+      ],
+      "steps": 8785,
+      "synchronized_step_seconds": 139.04514402399946,
+      "compile_seconds": 1.396085797001433
+    }
+  },
+  "receiver_index": [
+    2.6211010593607718,
+    2.5972471848116654,
+    2.5731506899516337,
+    2.548816153697069,
+    2.5242487371976416
+  ],
+  "receiver_basis_sha256": "6a325715914513d420e439784d9fc98de56b3f3a2365e239bf755b5607a10f13",
+  "guide_power": [
+    0.18147791891277074,
+    0.2504382229194045,
+    0.27117432805494723,
+    0.26986438519434236,
+    0.2579916602963321
+  ],
+  "s11": {
+    "real": [
+      0.11901908939025031,
+      -0.03792965737990348,
+      -0.04684089856278285,
+      0.1329053151088796,
+      -0.05760419287899035
+    ],
+    "imag": [
+      0.038052705650232076,
+      -0.10762102232427559,
+      0.11290657338741568,
+      -0.030352051661453234,
+      -0.08983661060222238
+    ]
+  },
+  "s21": {
+    "real": [
+      -0.17750491154268447,
+      0.4800064826238798,
+      -0.4233790093964385,
+      -0.03139004928393871,
+      0.4446584110151202
+    ],
+    "imag": [
+      0.38725950639202456,
+      -0.14153444654378466,
+      -0.3031906041707718,
+      0.5185354857676515,
+      -0.2455006269031517
+    ]
+  },
+  "source": "A distinct reference in air with the identical Gaussian source and native phase delays.",
+  "energy": "FDTDX EnergyDetector integrates colocated electromagnetic energy with physical cell volumes in the non-PML region. Peak of the last 60 fs divided by peak since launch, sampled about every 4 fs.",
+  "termination": "The last two post-pulse energy ratios must be below 1e-4. Two signed observation changes must pass the source and receiver gates. Elapsed time includes native propagation only."
+}
