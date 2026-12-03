@@ -89,6 +89,11 @@ async function main(){
         const native=panel.getByRole('region',{name:'Independent guided source admission'});
         assert.deepEqual(await native.locator('[data-native-launch]').allTextContents(),report.third_launch.map(r=>r.admitted?'Admitted':'Withheld'));
       }
+      if(report.source_mesh?.length){
+        await panel.locator('summary').filter({hasText:'Native source mesh and aperture'}).click();
+        const rows=panel.getByRole('region',{name:'Measured native source cutoff'}).locator('[data-light-line-difference]');
+        assert.deepEqual(await rows.allTextContents(),report.source_mesh.map(r=>r.light_line_surplus.toFixed(6)));
+      }
       const link=panel.getByRole('link',{name:'Download measured records and offline Python / notebook review'});
       const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);
       const stream=await download.createReadStream(),chunks=[];
@@ -107,7 +112,7 @@ async function main(){
           horizontal_tables:[...el.querySelectorAll('.vector-evidence-table')].filter(t=>t.scrollWidth>t.clientWidth+1).length};
       });
       assert.ok(layout.controls_fit);assert.deepEqual(errors,[]);assert.deepEqual(launches,[]);assert.deepEqual(external,[]);
-      views.push({viewport,layout,tested,guideChecks,weakPortChecks,radiationChecks,nativeSourceChecks:report.third_launch??[],open_mesh_rows:report.open.length,archive_members:entries.size,
+      views.push({viewport,layout,tested,guideChecks,weakPortChecks,radiationChecks,nativeSourceChecks:report.third_launch??[],sourceMeshRows:report.source_mesh?.length??0,open_mesh_rows:report.open.length,archive_members:entries.size,
                  downloaded:download.suggestedFilename(),native_jobs_submitted:launches.length,page_errors:errors});
       await page.close();
     }

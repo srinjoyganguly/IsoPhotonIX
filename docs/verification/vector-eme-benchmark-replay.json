@@ -1,4 +1,5 @@
 {
+  "notebook_source_mesh_rows": 8,
   "notebook_independent_launches": 2,
   "notebook_radiation_rows": 8,
   "notebook_weak_mode_rows": 4,
@@ -29,6 +30,8 @@
     "vector-eme-open-port-identity.json": "86d3ddab4270ddea0b729a71063bc157621680371cf5af25d3adc1bab135bfea",
     "vector-eme-third-tidy-protocol.json": "f4daab7800890e80b5a47a119d8093b34627077b18bdbca5e229089f45d21376",
     "vector-eme-third-tidy.json": "2ea3b0d7f8d53fba3cfbf5e2318e679ded55f091a48ada34501d9add09a1a89e",
+    "vector-eme-third-meep-source-refinement-protocol.json": "a1c184e6a04854700dcb77d7b81205f863762c6c21c820ac31d817959dd41c2a",
+    "vector-eme-third-meep-source-refinement.json": "f14fe4c7bdd215ff5f30daf471c1a4d2014a1bc6b195726983797530568b9b06",
     "vector-eme-third-meep-source-protocol.json": "d2aeb98945eaf60345cef1f64b86be17afbdde8361600324dfd4cb5217d863c4",
     "vector-eme-third-meep-source-460.json": "8a2d850d074b379f0ea0e5204bd969636b95c9e9e2419a2352da8638aa574904",
     "vector-eme-third-meep-source-500.json": "5fafebabccb2b9d1aa3889d0586757a643e2dbf0f0c320149c677f8319ee54f4",
@@ -40,6 +43,6 @@
     "vector-lossy-parity-protocol.json": "f27966cde3d8102fbb6bf7a7ac9053e98949efa87ebfbb38489c5479d37c1910",
     "vector-lossy-parity.json": "0fe140b1d33dd8537e52e91d9acb793cc4e51f2e84b1d94cf45be680d6aaca16"
   },
-  "python_sha256": "0c517c3039c1b767affecb6e538c5387be8b441aac9ac3f1163911c0e51de8a1",
-  "notebook_sha256": "cc246aa9b8c758b23b78fb6bec76176d44c2032ceb57626ed4f2dcfad9e34be3"
+  "python_sha256": "3fe19c87bfb8a167762cefe2974845f3f24f7db096a703ddfe67c0430380bc3e",
+  "notebook_sha256": "d49d82e695aa2095c63f6d00cc2e62706fa23f7c9dd7559847a96ed124695d0d"
 }

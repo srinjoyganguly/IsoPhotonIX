@@ -34,6 +34,8 @@ RECORDS = {
     "recovery": "vector-eme-open-port-identity",
     "p_weak_tidy": "vector-eme-third-tidy-protocol",
     "weak_tidy": "vector-eme-third-tidy",
+    "p_launch_mesh": "vector-eme-third-meep-source-refinement-protocol",
+    "launch_mesh": "vector-eme-third-meep-source-refinement",
     "p_launch": "vector-eme-third-meep-source-protocol",
     "launch_460": "vector-eme-third-meep-source-460",
     "launch_500": "vector-eme-third-meep-source-500",
@@ -47,7 +49,7 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500"}
+OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
 
 
 def read_records(directory):
@@ -217,6 +219,35 @@ def third_launch_rows(records, hashes):
     return rows
 
 
+def source_mesh_rows(records, hashes):
+    campaign=records.get("launch_mesh")
+    if campaign is None:
+        return []
+    protocol=hashes[RECORDS["p_launch_mesh"]+".json"]
+    if campaign["protocol_sha256"]!=protocol or not math.isclose(campaign["cladding_index"]**2, records["p0"]["epsilon_cladding"]):
+        raise ValueError("The refined third port lost the original source protocol or cladding light line.")
+    rows=[]
+    for sample in campaign["cases"]:
+        width=sample["width_nm"];mesh=sample["mesh"];span=sample["span_um"];native=sample["native"]
+        if mesh==24 and span==6.:
+            if native["baseline_sha256"]!=hashes[RECORDS[f"launch_{width}"]+".json"]:
+                raise ValueError("The source cutoff survey has a different baseline source.")
+        else:
+            binding=native["binding"]
+            if (binding["core_width_nm"],binding["resolution"],binding["span_um"],binding["protocol"])!=(width,mesh,span,protocol):
+                raise ValueError("The resolved source uses a different semiconductor, mesh, aperture or protocol.")
+        candidate,=[r for r in native["candidates"] if r["band"]==sample["band"]]
+        overlap=min(o[2] for o in candidate["overlap"])
+        surplus=candidate["real_n"]-campaign["cladding_index"]
+        if not math.isclose(surplus,sample["light_line_surplus"],abs_tol=1e-12) or sample["admitted"]!=candidate["admitted"]:
+            raise ValueError("The reported cutoff or launch decision differs from the actual native source.")
+        rows.append(dict(width_nm=width,mesh=mesh,span_um=span,aperture_um=sample["aperture_um"],real_n=candidate["real_n"],
+                         light_line_surplus=surplus,E_H_overlap=overlap,admitted=sample["admitted"]))
+    if len(rows)!=8 or len({(r["width_nm"],r["mesh"],r["span_um"]) for r in rows})!=8:
+        raise ValueError("The two original widths, apertures and material meshes are incomplete.")
+    return rows
+
+
 def weak_port_rows(records):
     if "recovery" not in records or "weak_tidy" not in records:
         return []
@@ -293,6 +324,7 @@ def verified_summary(raw, measurements):
         raise ValueError("The radiation basis study references a different independently measured third mode.")
     value = summarize(measurements)
     value["third_launch"]=third_launch_rows(measurements,hashes)
+    value["source_mesh"]=source_mesh_rows(measurements,hashes)
     value["source_sha256"] = hashes
     return value
 
@@ -315,7 +347,9 @@ def bundle(raw, measurements):
             {"id":"radiation","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
                 "[(r['window_um'],r['auxiliary'],r['third_left'],r['third_right'],r['status']) for r in report['radiation']]"]},
             {"id":"launch","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
-                "[(r['width_nm'],r['real_n'],r['overlap'],r['admitted'],r['straight_purity'],r['straight_through']) for r in report['third_launch']]"]}]}
+                "[(r['width_nm'],r['real_n'],r['overlap'],r['admitted'],r['straight_purity'],r['straight_through']) for r in report['third_launch']]"]},
+            {"id":"source-mesh","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
+                "[(r['width_nm'],r['mesh'],r['aperture_um'],r['light_line_surplus'],r['admitted']) for r in report['source_mesh']]"]}]}
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in raw.items():
