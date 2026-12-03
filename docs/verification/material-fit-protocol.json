@@ -1,0 +1,19 @@
+{
+  "schema": "isophotonix-band-limited-passive-fit-protocol-v1",
+  "primary": "examples/material-fit/silicon-295K.json",
+  "primary_sha256": "257ce27ff688b154ed0ea5baad44a32e1a8f7ea80c648baa9d5dbca17a751bc9",
+  "cross_publication": "examples/material-fit/green-control.json",
+  "cross_publication_sha256": "b4e9110c5458ffb8ad45b854cdd2af287d068e331dfab24c0577fe8b8289e3ad",
+  "question": "Can a bounded passive Lorentz model of 0.80–0.96 µm crystalline silicon reproduce withheld optical constants and predict simulated normal-incidence film transmission at its registered planes?",
+  "training": "Keep band endpoints. Hold out interior sample indices congruent to 1 modulo 3 before selecting any parameters. Minimum three independent unused indices. Fit no more than two positive oscillator strengths and a real epsilon infinity in [1,20]. For noisy or strongly absorbing tables preserve failure. No extrapolation. No fitted temperatures.",
+  "dictionary": "Enumerate candidate passive pole frequencies outside the high-frequency edge at multiples [1.04,1.12,1.30,1.6,2.0,2.6,3.3] of the largest band frequency, and fractional damping [0.001,0.012,0.06]. Up to two distinct resonance frequencies, limited by canonical Meep coefficient bounds. Solve box-constrained weighted least squares in complex relative permittivity on training points only. Prefer the lower-dimensional model if the train residuals agree to numerical precision.",
+  "held_out": {
+    "max_abs_n": 0.01,
+    "max_abs_k": 0.0005,
+    "max_relative_k_above_1e-4": 0.15,
+    "conditioning_scaled_design_max": 100000000.0
+  },
+  "external_scope": "Green (2008) is a 300 K compilation enforcing Kramers-Kronig consistency. Schinke/Vogt (2015) tabulates 295 K silicon optical constants and measured band-to-band absorption. Cross-publication sensitivity is descriptive: the 5 K temperature difference, sample and underlying data prevent interpreting residuals as a formal independent measurement uncertainty.",
+  "native": "Use the fitted material in a 0.35 µm air/film/air Meep CPU acquisition, 9 native frequencies over 0.81–0.95 µm, 128 and 256 cells/µm. Compare signed amplitudes and powers at physical film faces to analytic transfer matrix using interpolated source n,k and separately the fitted model. Retain all coarse failures. Source-data engineering limits for finest max R/T error 0.025, max absolute complex r/t difference 0.04, max absorption error 0.012. Report phase only where power >0.01; abs circular phase limit 0.06 radians. Registered relation is between a 1D simulation and the optical table used to construct the independent slab calculation; no measured film scattering claim.",
+  "controls": "Known passive oscillator included in dictionary, lossless or weak k with explicit masking, invalid inputs, low sample coverage and exact recovery of training/holdout split; a strict tolerance must expose rather than conceal fit misagreement. Verify local SDK, Studio, native solver and both saved exports."
+}
