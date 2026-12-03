@@ -1,0 +1,38 @@
+import {useEffect, useState} from 'react';
+import {request} from './api';
+import './vectorEmeEvidence.css';
+
+type Sample={wavelength_um:number;incoming:string;outgoing:string;fdtdx:number[];meep_serial:number[];
+  power_fdtdx:number;power_meep:number;reported_phase_difference_rad:number|null;phase_withheld_reason:string|null;status:string};
+type Evidence={ports:{name:string}[];samples:Sample[];counts:Record<string,number>;gpu_mesh_count:number;
+  synchronized_gpu_seconds:number;gpu_compile_seconds:number;solver:{device_name:string};stages:{performance:{cells:number;steps:number}}[]};
+const url='/api/hierarchy/example/fdtdx';
+const label=(name:string)=>name.replaceAll('_',' ');
+const pair=(v:number[])=>v[0].toPrecision(5)+(v[1]<0?' − ':' + ')+Math.abs(v[1]).toPrecision(5)+'i';
+
+export function HierarchyGpuEvidence(){
+  const [open,setOpen]=useState(false),[data,setData]=useState<Evidence>(),[error,setError]=useState('');
+  const [input,setInput]=useState('left_lower'),[output,setOutput]=useState('right_lower');
+  useEffect(()=>{if(!open||data)return;let live=true;
+    request<Evidence>(url).then(value=>{if(live){setData(value);setError('');}}).catch(e=>{if(live)setError(e.message);});
+    return ()=>{live=false;};},[open,data]);
+  const stages=data?.stages.map(s=>s.performance.steps)??[];
+  return <details className="vector-evidence" aria-label="Independent GPU hierarchy evidence" onToggle={e=>setOpen(e.currentTarget.open)}>
+    <summary>Independent four-port NVIDIA simulation</summary>
+    {open&&!data&&<p role={error?'alert':'status'}>{error||'Reading measured local GPU evidence…'}</p>}
+    {open&&data&&<><p>FDTDX and Meep simulated the same two-coupler mask at 16 cells/µm. Each input had its own straight reference. The guided modes are measured at x = ±9.5 µm in both solvers.</p>
+      <div className="vector-evidence-controls"><label>GPU benchmark input<select value={input} onChange={e=>setInput(e.target.value)}>{data.ports.map(p=><option key={p.name} value={p.name}>{label(p.name)}</option>)}</select></label>
+        <label>GPU benchmark output<select value={output} onChange={e=>setOutput(e.target.value)}>{data.ports.map(p=><option key={p.name} value={p.name}>{label(p.name)}</option>)}</select></label></div>
+      <div className="vector-evidence-table" role="region" aria-label="Matched GPU and Meep measurements" tabIndex={0}><table>
+        <thead><tr><th>λ (µm)</th><th>FDTDX S</th><th>Meep S</th><th>FDTDX / Meep power</th><th>Phase Δ (rad)</th><th>Checks</th></tr></thead>
+        <tbody>{data.samples.filter(r=>r.incoming===input&&r.outgoing===output).map(r=><tr key={r.wavelength_um}>
+          <th scope="row">{r.wavelength_um.toFixed(6)}</th><td data-gpu-s>{pair(r.fdtdx)}</td><td>{pair(r.meep_serial)}</td>
+          <td>{r.power_fdtdx.toPrecision(5)} / {r.power_meep.toPrecision(5)}</td><td data-gpu-phase>{r.reported_phase_difference_rad===null?'Withheld':r.reported_phase_difference_rad.toFixed(5)}</td>
+          <td>{r.status}{r.phase_withheld_reason&&<small> · {r.phase_withheld_reason}</small>}</td></tr>)}</tbody></table></div>
+      <p>{data.solver.device_name} · {data.stages[0].performance.cells.toLocaleString()} cells · {Math.min(...stages).toLocaleString()}–{Math.max(...stages).toLocaleString()} steps per run.
+        {' '}{data.synchronized_gpu_seconds.toFixed(1)} s synchronized stepping and {data.gpu_compile_seconds.toFixed(1)} s compilation across eight native stages.</p>
+      <p>This independent GPU comparison uses one mesh. A further GPU refinement is required to establish phase convergence.</p>
+      <a href={url+'?archive=true'} download="four-port-fdtdx.zip">Download measured GPU hierarchy, Python and notebook</a>
+    </>}
+  </details>;
+}

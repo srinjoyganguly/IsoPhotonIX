@@ -1,3 +1,4 @@
+import {HierarchyGpuEvidence} from './HierarchyGpuEvidence';
 import {HierarchicalField} from './HierarchicalField';
 import {useEffect,useRef,useState} from 'react';
 import {request} from './api';
@@ -143,6 +144,7 @@ export function HierarchicalCircuit(){
           The largest power change was {(100*example.benchmark.cross_mesh.max_abs_delta_power).toFixed(2)} percentage points and the largest strong-channel phase change was {example.benchmark.cross_mesh.max_abs_delta_phase_rad.toFixed(3)} rad.</p>
       </div>}
       <HierarchicalField/>
+      <HierarchyGpuEvidence/>
       <a className="studio-action" href="/api/hierarchy/example/fullwave" download="four-port-meep.zip">Export direct Meep CPU simulation</a></section>}
     <details><summary>Import Touchstone with its optical basis</summary><fieldset className="circuit-fields" disabled={busy}>
       <label>Touchstone 2.0<input type="file" aria-label="Touchstone file" onChange={e=>setTouchFile(e.target.files?.[0])}/></label>

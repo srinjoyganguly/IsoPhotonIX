@@ -33,6 +33,20 @@ def example_field():
     return json.loads((ROOT/'docs/verification/hierarchical-mask-plane.json').read_bytes())
 
 
+@router.get('/example/fdtdx')
+def independent_gpu(archive: bool=False):
+    from .hierarchy_gpu_evidence import replay_bundle, verified_result
+    try:
+        if archive:
+            return Response(replay_bundle(ROOT),media_type='application/zip',
+                headers={'Content-Disposition':'attachment; filename="four-port-fdtdx.zip"'})
+        return verified_result(ROOT)
+    except FileNotFoundError as exc:
+        raise HTTPException(404,'Measured independent GPU evidence is unavailable in this build.') from exc
+    except (KeyError, ValueError, OSError) as exc:
+        raise HTTPException(409,'The saved GPU sources or measured arrays are inconsistent.') from exc
+
+
 @router.get('/example/fullwave')
 def fullwave():
     from .hierarchy_export import fullwave_example

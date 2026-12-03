@@ -112,7 +112,11 @@ def compare(root,native,fixture,prior):
                     power_fdtdx=float(px),power_meep=float(py),signed_power_difference=power_delta,complex_difference=complex_delta,
                     strong=bool(strong),meep_mesh_status=meep_mesh,reported_phase_difference_rad=phase,
                     phase_withheld_reason=reason,tests=tests,status=status))
-    return dict(schema="isophotonix-two-coupler-fdtdx-gpu-evidence-v1",protocol_sha256=digest(Path('docs/verification/hierarchy-fdtdx-protocol.json')),
+    transport=root/"transported-source"
+    original_sources=read(transport/"native-source-sha256.json")
+    if any(digest(transport/name)!=expected for name,expected in original_sources.items()):
+        raise ValueError("The transported native worker or immutable geometry bytes changed.")
+    return dict(schema="isophotonix-two-coupler-fdtdx-gpu-evidence-v1",transported_source_sha256=original_sources,protocol_sha256=digest(Path('docs/verification/hierarchy-fdtdx-protocol.json')),
         mask=mask,source=provenance,solver=dict(actual_device=gp["actual_device"],device_name=gp["device_name"],versions=gp["versions"],
             numerical_sha256=gp["numerical_sha256"],native_meep_archive=ref["array_sha256"],native_meep_monitor_archives=projections["native_archive_sha256"]),
         ports=report["sampled_ports"],material_model=gp["material_model"],wavelength_um=wavelengths.tolist(),reference_power=reference_power.tolist(),
