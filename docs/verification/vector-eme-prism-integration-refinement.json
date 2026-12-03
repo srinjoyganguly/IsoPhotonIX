@@ -1,0 +1,4 @@
+{
+  "trigger":"At tolerance 1e-8 and 100000 maximum evaluations, the forward r24 prism passed all maps (maximum 6.36e-8) and both continuous core stripes passed exactly, but the reverse narrow lead missed the 1e-6 gate by 2.05e-7. Keep the failed tolerance result.",
+  "next_control":"Preserve the single connected prism and rectangular prism straights and change only native subpixel tolerance to 1e-10 and the integration cap to 1000000. Run both static meshes only when the preceding mesh meets every original gate. The same complete native Meep optical controls can use this representation after both material screens pass. Keep the binary-function candidate as an independent native representation and report its static results."
+}
