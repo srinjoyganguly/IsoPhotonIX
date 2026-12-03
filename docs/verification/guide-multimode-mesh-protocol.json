@@ -1,0 +1,6 @@
+{
+  "parent": "guide-multimode-protocol.json",
+  "trigger": "At r14 both signed opposite-direction band-1 transfer phase residuals exceed the unchanged 0.15 rad independent MPB limit, +0.16612 and -0.16612; band 2 forward is +0.11799 rad. The two measured monitor transfer powers differ from unity by <=0.0012 and band-1 full/short transfers agree. Preserve that coarse failure. Refine the actual Maxwell mesh and modal solve, not the target or phase gauge.",
+  "new_acquisitions": "At r16 run the same band1,band1-reverse,band1-short,band2,band2-reverse,band2-short. All physical dimensions, ports, source amplitudes, Gaussian bandwidth, time cap, material, wavelength and gates remain unchanged. Retain each native result. A band/mesh that fails remains unqualified. Do not infer arbitrary structures or normalized multimode S-matrices.",
+  "reference": "The physical criterion uses the continuous-axis MPB k at the requested physical plane. 3D Yee temporal, axial and transverse material discretization can leave a residual at finite mesh; the independent straight-reference study explains why this error can survive a small duration change."
+}
