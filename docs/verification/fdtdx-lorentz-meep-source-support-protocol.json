@@ -1,0 +1,12 @@
+{
+  "schema": "isophotonix-meep-source-support-control",
+  "version": 1,
+  "parent_sha256": "b1b2ccda9002e0ba495e90830a23f57a9062275ae4bb924aff9aaf983e7af685",
+  "registered_before": "Any extraction of the native Meep spatial point-source amplitudes at the selected native domains.",
+  "method": "Construct a domain matching each admitted shape and a native Ey point source at the previously recorded application position. No field propagation, no monitor feedback or material fit. Sample native source weights via Simulation.get_source(mp.Ey) on a small physical box containing the source and obtain the library-computed physical center axes from get_array_metadata. Meep get_source_slice maps source entries through the Dielectric indexer. Convert physical locations to the actual Ey sites using the difference of native grid_volume loc(Ey,i) and loc(Dielectric,i) on the same index, independently compare both centers. Extract normalized amplitude-weighted centroid and exact nonzero support at relative threshold 1e-10; spectrum independent of spin-up and dielectric scene.",
+  "cases": "Use original and exact-common sources at r20,28, original r24 and r16 as diagnostics of earlier meshes. Per mesh calculate supplied physical center versus native centroid (tolerance 1e-9 µm), dominant weight and spread. A centroid agreement with multiple occupied sites qualifies the native centroid only. A direct single-site match additionally requires normalized dominant weight ≥0.999999. Preserve any failed single-site, native centering or support result and limit claims.",
+  "references": [
+    "https://meep.readthedocs.io/en/latest/Python_User_Interface/#get_source",
+    "https://github.com/NanoComp/meep/blob/v1.35.0/src/array_slice.cpp"
+  ]
+}
