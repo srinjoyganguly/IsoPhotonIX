@@ -1,0 +1,27 @@
+{
+  "schema": "isophotonix-point-polarization-protocol",
+  "version": 1,
+  "registration": "After observing that the original 45 fs stored probe fails settling on all three planes. Before acquiring the 140 fs control. Do not replace that original rejection.",
+  "native": {
+    "source": "Existing finite uniaxial guide starter; identical geometry, crystal orientations, source and probe coordinates, Meep CPU, staircase cell centres.",
+    "resolution_cells_per_um": 16,
+    "duration_fs": 140,
+    "reference_case": "Previously measured 45 fs anisotropic r24 guide",
+    "planes": [
+      "xy",
+      "xz",
+      "yz"
+    ],
+    "window": "Use the last five source periods ending at the last published native probe sample, without selecting the span in response to outcomes."
+  },
+  "limits": {
+    "minimum_sampled_cycles": 4,
+    "minimum_samples_per_cycle": 8,
+    "relative_projected_harmonic_residual": 0.05,
+    "relative_half_window_phasor_drift": 0.05,
+    "minimum_projected_harmonic_power_fraction": 1e-8,
+    "minimum_projected_signal_relative_to_total_field": 1e-8
+  },
+  "analysis": "Least-squares DC and two harmonic quadratures at the declared source frequency, identical physical time origin in each half. S3=2 Im(conj(a1) a2) with exp(-iωt). Qualified coherent two-axis Stokes vector and signed minor/major, major azimuth withheld for unresolved orientation near circularity. Compare against independent complex covariance/SVD for elliptical/linear/circular waveforms and an independent raw-data demodulation/ellipse major-minor evaluation in the real saved probe. Return explicit inconclusive for drift, unresolved signal, too few cycles and sampling.",
+  "export": "Exercise source CLI and API on exact saved vector fields, execute standalone Python and Jupyter from its export, and test the reader in installed Studio. Numerical eligibility remains distinct from an interface or replay pass."
+}
