@@ -123,5 +123,37 @@
     "bytes_after": 3133440,
     "identical_payloads_hardlinked": 65,
     "original_fields_preserved": true
+  },
+  "exploratory_group_index": {
+    "method": "Differentiate the quadratic k(f) interpolant at f=1/1.55 per um. For the Bloch cell use the three registered real k values and measured f; for both independent travelling directions use the three measured k = n_Ey / wavelength and f = 1 / wavelength. The sampled frequency widths differ. This post-acquisition cross-check has no separate convergence gate.",
+    "rows": [
+      {
+        "mesh": 16,
+        "fixed_k_group_index": 4.246418383801611,
+        "travelling_group_indices": {
+          "left_upper": 4.246718363395702,
+          "right_upper": 4.246718365730213
+        },
+        "max_absolute_difference": 0.00029998192860158923
+      },
+      {
+        "mesh": 20,
+        "fixed_k_group_index": 4.2340644602893605,
+        "travelling_group_indices": {
+          "left_upper": 4.2343121349616135,
+          "right_upper": 4.234312136018216
+        },
+        "max_absolute_difference": 0.0002476757288558673
+      },
+      {
+        "mesh": 28,
+        "fixed_k_group_index": 4.150439333796683,
+        "travelling_group_indices": {
+          "left_upper": 4.150632809382697,
+          "right_upper": 4.1506328094436995
+        },
+        "max_absolute_difference": 0.0001934756470163279
+      }
+    ]
   }
 }
