@@ -1,0 +1,14 @@
+{
+  "schema": "isophotonix-electrostatic-supplemental-triangle-control",
+  "parent": "electrostatic-protocol.json",
+  "reason": "The two registered straight-diagonal structured triangulations give the same terminal charge by construction for rectangular constant-permittivity cells. The cotangent weight on each rectangle diagonal is zero for these right triangles. Their local gradient reconstructions can still differ. This follow-up tests a genuinely different conforming stiffness matrix.",
+  "prespecified": "Keep every design, voltage and point from the original fringing control. Obtain new independent conforming triangles at 80x40 and 160x80. Before assembly smoothly move unconstrained interior vertices by up to 0.18 of the nominal local y and z spacings. Fix both coordinates on exterior boundaries; enforce zero normal displacement along each material interface. Use original probe vertices at fixed coordinates. Require every signed element area positive, every triangle entirely in exactly one registered material and at least one tenth of triangles measurably non-right. Original FV and FE values and tolerances stay in the evidence.",
+  "gates": {
+    "fine_structured_vs_new_capacitance_relative_max": 0.005,
+    "two_oblique_FE_capacitance_relative_max": 0.01,
+    "original_finer_FV_vs_oblique_fine_C_relative_max": 0.0125,
+    "four_point_potential_FE_vs_finer_FV_max_fraction_of_bias": 0.0125,
+    "two_point_directional_field_FE_vs_finer_FV_max_fraction_of_bias_per_height": 0.09,
+    "new_mesh_reaction_vs_gradient_energy_relative_max": 1e-9
+  }
+}
