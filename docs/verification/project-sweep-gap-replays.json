@@ -1,0 +1,129 @@
+{
+  "plan_sha256": "ac46888b144e9a80a80f75e57cab7d2ddd8deba8be376885fea4c28160eaae08",
+  "source_bundle_sha256": "4d0375e20d1d14977d083c80792ddd9ae737e620e63e33795aff7f017c57dc71",
+  "total_logical_files": 164,
+  "unique_objects": 94,
+  "unique_uncompressed_bytes": 16747772,
+  "replays": {
+    "python": {
+      "cases": [
+        {
+          "index": 0,
+          "coordinates": [
+            0.625
+          ],
+          "arrays": 119,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 3.0141628243170745e-08,
+          "nonidentical_arrays": {
+            "reference-forward-monitors.npz/port1_alpha": 1.016463991021557e-08,
+            "reference-forward-monitors.npz/port1_raw_alpha": 4.574630426044217e-12,
+            "reference-forward-monitors.npz/port1_gauge": 6.2444813972713015e-09,
+            "reference-forward-monitors.npz/port1_ey_anchor": 3.0141628243170745e-08,
+            "reference-forward-monitors.npz/port1_group_velocity": 8.44962988466591e-12,
+            "reference-forward-monitors.npz/port1_electric_l2_fraction": 1.041465852447132e-08,
+            "reference-forward-monitors.npz/port1_edge_intensity_relative_peak": 2.999580176257788e-10,
+            "reference-forward-monitors.npz/port1_mode_neff": 1.1102230246251565e-15,
+            "reference-forward-monitors.npz/port1_signed_mode_neff": 1.1102230246251565e-15,
+            "sparameters.npz/s": 5.439035533829449e-09,
+            "sparameters.npz/incident_amplitude": 1.016463991021557e-08,
+            "sparameters.npz/reference_through": 6.2420861385150214e-09,
+            "sparameters.npz/mode_neff": 1.1102230246251565e-15
+          },
+          "native_solver_seconds": 191.41633757199816,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 1,
+          "coordinates": [
+            0.75
+          ],
+          "arrays": 119,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 9.856864176062813e-11,
+          "nonidentical_arrays": {
+            "device-forward-monitors.npz/port1_alpha": 9.856864176062813e-11,
+            "device-forward-monitors.npz/port1_raw_alpha": 9.431948072025907e-11,
+            "device-forward-monitors.npz/port1_gauge": 2.54827858169001e-12,
+            "device-forward-monitors.npz/port1_ey_anchor": 2.148762722202049e-11,
+            "device-forward-monitors.npz/port1_group_velocity": 1.1008971512183052e-11,
+            "device-forward-monitors.npz/port1_electric_l2_fraction": 2.6563605481921826e-11,
+            "device-forward-monitors.npz/port1_edge_intensity_relative_peak": 3.619786761999144e-13,
+            "device-forward-monitors.npz/port1_signed_mode_neff": 6.217248937900877e-15,
+            "sparameters.npz/s": 1.6448737202808453e-11,
+            "sparameters.npz/outgoing_amplitude": 9.856864176062813e-11
+          },
+          "native_solver_seconds": 231.00208462299997,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        }
+      ]
+    },
+    "notebook": {
+      "cases": [
+        {
+          "index": 0,
+          "coordinates": [
+            0.625
+          ],
+          "arrays": 119,
+          "bitwise_equal": false,
+          "maximum_absolute_difference": 3.0141628243170745e-08,
+          "nonidentical_arrays": {
+            "device-reverse-monitors.npz/port2_alpha": 1.8489216117357464e-10,
+            "device-reverse-monitors.npz/port2_raw_alpha": 1.8489216087683128e-10,
+            "device-reverse-monitors.npz/port2_gauge": 1.4800198699773494e-15,
+            "device-reverse-monitors.npz/port2_ey_anchor": 1.264330008770721e-12,
+            "device-reverse-monitors.npz/port2_group_velocity": 1.6943351721643296e-09,
+            "device-reverse-monitors.npz/port2_electric_l2_fraction": 2.444155988712282e-13,
+            "device-reverse-monitors.npz/port2_edge_intensity_relative_peak": 1.0057059351975539e-14,
+            "device-reverse-monitors.npz/port2_signed_mode_neff": 6.463718449367661e-13,
+            "reference-forward-monitors.npz/port1_alpha": 1.016463991021557e-08,
+            "reference-forward-monitors.npz/port1_raw_alpha": 4.574630426044217e-12,
+            "reference-forward-monitors.npz/port1_gauge": 6.2444813972713015e-09,
+            "reference-forward-monitors.npz/port1_ey_anchor": 3.0141628243170745e-08,
+            "reference-forward-monitors.npz/port1_group_velocity": 8.44962988466591e-12,
+            "reference-forward-monitors.npz/port1_electric_l2_fraction": 1.041465852447132e-08,
+            "reference-forward-monitors.npz/port1_edge_intensity_relative_peak": 2.999580176257788e-10,
+            "reference-forward-monitors.npz/port1_mode_neff": 1.1102230246251565e-15,
+            "reference-forward-monitors.npz/port1_signed_mode_neff": 1.1102230246251565e-15,
+            "sparameters.npz/s": 5.439035533829449e-09,
+            "sparameters.npz/incident_amplitude": 1.016463991021557e-08,
+            "sparameters.npz/reference_through": 6.2420861385150214e-09,
+            "sparameters.npz/mode_neff": 1.1102230246251565e-15
+          },
+          "native_solver_seconds": 168.6501786810004,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 1,
+          "coordinates": [
+            0.75
+          ],
+          "arrays": 119,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "nonidentical_arrays": {},
+          "native_solver_seconds": 186.99319501799982,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        }
+      ],
+      "rendered_plots": 2
+    }
+  }
+}

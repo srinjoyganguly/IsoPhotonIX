@@ -1,0 +1,16 @@
+{
+  "request_id": "91fbec84-195b-4f85-8f33-9ccf821822da",
+  "plan_sha256": "90f0d0a360314081cd50577feb6ef48c7f6214629d60388bc749c620aa558689",
+  "widths_px": [
+    1440,
+    390
+  ],
+  "fully_submitted": true,
+  "distinct_jobs": 32,
+  "recovered_same_jobs_after_upgrade": true,
+  "registered_score": 0.3008424967662762,
+  "failed_adverse_threshold": true,
+  "objective_download_equal": true,
+  "errors": [],
+  "external_requests": []
+}

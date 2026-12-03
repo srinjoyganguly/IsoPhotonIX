@@ -1,5 +1,8 @@
 import {useEffect, useRef, useState} from 'react';
 import {request} from './api';
+import {DesignObjective} from './DesignObjective';
+import './diffraction.css';
+import './sweep.css';
 import type {Project, ProjectStudy} from './projectStore';
 
 type AxisDraft = {parameter:string; objects:string[]; text:string};
@@ -8,7 +11,7 @@ type Plan = {axes:Axis[]; solver:string; device:string; plan_sha256:string; case
 type NativeSample = {wavelength_um:number; valid:boolean; power:number|null; real:number|null; imag:number|null; phase_rad:number|null};
 type Case = {index:number; coordinates:number[]; job_id:string; status:string; error:string|null; channel:string|null; samples:NativeSample[]};
 type Report = {axes:Axis[]; count:number; complete:boolean; fully_submitted:boolean; cases:Case[]};
-type Ticket = {id:string; plan:string};
+type Ticket = {id:string;plan:string;axes?:AxisDraft[];sampling?:string;seed?:string;trials?:string};
 const geom = ['size.x','size.y','size.z','position.x','position.y','position.z','rotation_deg','refractive_index','radius','inner_radius'];
 const numeric:Record<string,string> = {incidence_deg:'Incidence (°)',half_orders:'Fourier half-orders',resolution:'Resolution (cells/µm)',duration_fs:'Duration (fs)',wavelength_um:'Wavelength (µm)',pml_um:'Absorber thickness (µm)',top_index:'Top refractive index',bottom_index:'Bottom refractive index',frequency_points:'Wavelength samples'};
 const pretty:Record<string,string> = {'size.x':'X size (µm)','size.y':'Y size (µm)','size.z':'Z size (µm)','position.x':'X position (µm)','position.y':'Y position (µm)','position.z':'Z position (µm)',rotation_deg:'Rotation (°)',refractive_index:'Refractive index',radius:'Outer radius (µm)',inner_radius:'Inner radius (µm)'};
@@ -23,19 +26,25 @@ export function ParameterSweep({project,study,canQueue}:{project:Project;study:P
   const physical=Object.entries(study.settings).filter(([k,v])=>k in numeric&&typeof v==='number').map(([k])=>k);
   const first=physical.includes('incidence_deg')?'incidence_deg':physical.includes('resolution')?'resolution':physical[0]||geom[0];
   const sourceKey='isophotonix.sweep.'+project.id+'.'+study.id;
-  const [axes,setAxes]=useState<AxisDraft[]>([{parameter:first,objects:geom.includes(first)?[project.geometry.objects[0]?.id].filter(Boolean):[],text:''}]);
-  const [plan,setPlan]=useState<Plan>(),[checked,setChecked]=useState(''),[ticket,setTicket]=useState<Ticket|undefined>(()=>stored(sourceKey));
+  const [prior]=useState(()=>stored(sourceKey));
+  const [axes,setAxes]=useState<AxisDraft[]>(()=>{
+    const saved=prior?.axes;
+    if(saved&&saved.length>0&&saved.length<=2&&saved.every(a=>typeof a.text==='string'&&Array.isArray(a.objects)&&(physical.includes(a.parameter)||geom.includes(a.parameter))))return saved;
+    return [{parameter:first,objects:geom.includes(first)?project.geometry.objects.slice(0,1).map(o=>o.id):[],text:''}];
+  });
+  const [plan,setPlan]=useState<Plan>(),[checked,setChecked]=useState(''),[ticket,setTicket]=useState<Ticket|undefined>(prior);
   const [report,setReport]=useState<Report>(),[error,setError]=useState(''),[pending,setPending]=useState(false);
   const [order,setOrder]=useState(0),[side,setSide]=useState('t'),[channel,setChannel]=useState('S21');
   const [refresh,setRefresh]=useState(0);
+  const [sampling,setSampling]=useState(prior?.sampling==='independent-uniform'?'independent-uniform':'cartesian'),[seed,setSeed]=useState(prior?.seed||'416550'),[trials,setTrials]=useState(prior?.trials||'16');
   const epoch=useRef(0);
   const root='/api/projects/'+encodeURIComponent(study.id)+'/sweep/';
-  const current=JSON.stringify([project,study.id,axes]);
+  const current=JSON.stringify([project,study.id,axes,sampling,seed,trials]);
   const identity=useRef(current); identity.current=current;
   const validated=plan&&checked===current?plan:undefined;
   const periodic=study.settings.study_type==='periodic-te'||study.settings.study_type==='periodic-tm';
   function axisAt(i:number,patch:Partial<AxisDraft>){setAxes(prev=>prev.map((a,j)=>i===j?{...a,...patch}:a));}
-  function body(){return {project,axes:axes.map(a=>{
+  function body(){return {project,...(sampling==='independent-uniform'?{sampling:{kind:sampling,count:Number(trials),seed:Number(seed)}}:{}),axes:axes.map(a=>{
     const tokens=a.text.split(',').map(s=>s.trim());
     if(tokens.some(s=>s===''||!Number.isFinite(Number(s)))) throw new Error('Enter distinct numbers separated by commas.');
     if(geom.includes(a.parameter)&&!a.objects.length) throw new Error('Select one or more solids for the geometry change.');
@@ -48,7 +57,7 @@ export function ParameterSweep({project,study,canQueue}:{project:Project;study:P
   }
   async function queue(){
     if(!validated)return;
-    const run=ticket?.plan===validated.plan_sha256?ticket:{id:crypto.randomUUID(),plan:validated.plan_sha256};
+    const run:Ticket={id:ticket?.plan===validated.plan_sha256?ticket.id:crypto.randomUUID(),plan:validated.plan_sha256,axes,sampling,seed,trials};
     try{localStorage.setItem(sourceKey,JSON.stringify(run));}catch{/* Storage is optional. */}
     setPending(true);setError('');setReport(undefined);
     try{const r=await request<{fully_submitted:boolean;error:unknown}>(root+'queue?request_id='+run.id,body());
@@ -67,6 +76,10 @@ export function ParameterSweep({project,study,canQueue}:{project:Project;study:P
   },[ticket,refresh,order,side,channel]);
   return <details className="studio-card sweep-panel"><summary>Parameter sweep</summary>
     <p>Change one or two parameters across a set of local runs. Each case keeps its editable design and measured results.</p>
+    <label>Sampling method<select value={sampling} onChange={e=>setSampling(e.target.value)}><option value="cartesian">Cartesian grid</option><option value="independent-uniform">Independent uniform tolerance trials</option></select></label>
+    {sampling==='independent-uniform'&&<><p>Enter a lower and upper bound for each physical parameter. Each trial draws independently from those uniform ranges.</p>
+      <label>Number of trials<input type="number" min="4" max="32" value={trials} onChange={e=>setTrials(e.target.value)}/></label>
+      <label>Random seed<input type="number" min="0" max="4294967295" value={seed} onChange={e=>setSeed(e.target.value)}/></label></>}
     {axes.map((a,i)=><fieldset key={i}><legend>Axis {i+1}</legend>
       <label>Parameter<select value={a.parameter} onChange={e=>axisAt(i,{parameter:e.target.value,objects:geom.includes(e.target.value)?a.objects.length?a.objects:project.geometry.objects.slice(0,1).map(o=>o.id):[]})}>
         <optgroup label="Study settings">{physical.map(k=><option key={k} value={k}>{numeric[k]}</option>)}</optgroup>
@@ -84,9 +97,13 @@ export function ParameterSweep({project,study,canQueue}:{project:Project;study:P
       {periodic?<><label>Direction<select value={side} onChange={e=>setSide(e.target.value)}><option value="t">Transmission</option><option value="r">Reflection</option></select></label>
         <label>Signed order<input type="number" min={-63} max={63} value={order} onChange={e=>setOrder(Number(e.target.value))}/></label></>:
         study.settings.study_type==='waveguide-ports-3d'&&<label>Port coefficient<select value={channel} onChange={e=>setChannel(e.target.value)}>{['S11','S21','S12','S22'].map(s=><option key={s}>{s}</option>)}</select></label>}
-      <div className="diffraction-table"><table><caption>Native samples at the recorded wavelengths</caption><thead><tr><th>Parameters</th><th>Channel</th><th>λ (µm)</th><th>Power</th><th>Phase (rad)</th></tr></thead>
-        <tbody>{report.cases.flatMap(c=>c.samples.length?c.samples.map((s,k)=><tr key={c.index+'-'+k}><th>{c.coordinates.join(' × ')}</th><td>{c.channel}</td><td>{display(s.wavelength_um)}</td><td>{display(s.power)}</td><td>{display(s.phase_rad)}</td></tr>):
-          [<tr key={c.index}><th>{c.coordinates.join(' × ')}</th><td colSpan={4}>{c.error||c.status}{c.status==='completed'?' · Individual results in run history':''}</td></tr>])}</tbody></table></div>
+      <div className="diffraction-table" tabIndex={0} role="region" aria-label="Scrollable sweep measurements"><table><caption>Native samples at the recorded wavelengths</caption><thead><tr><th>Parameters</th><th>Channel</th><th>λ (µm)</th><th>Power</th><th>Phase (rad)</th></tr></thead>
+        <tbody>{report.cases.flatMap(c=>c.samples.length?c.samples.map((s,k)=><tr key={c.index+'-'+k}><th title={c.coordinates.join(' × ')}>{c.coordinates.map(display).join(' × ')}</th><td>{c.channel}</td><td>{display(s.wavelength_um)}</td><td>{display(s.power)}</td><td>{display(s.phase_rad)}</td></tr>):
+          [<tr key={c.index}><th title={c.coordinates.join(' × ')}>{c.coordinates.map(display).join(' × ')}</th><td colSpan={4}>{c.error||c.status}{c.status==='completed'?' · Individual results in run history':''}</td></tr>])}</tbody></table></div>
+      {ticket&&report.fully_submitted&&report.cases.every(c=>!['queued','running'].includes(c.status))&&(periodic||study.settings.study_type==='waveguide-ports-3d')&&
+        <DesignObjective id={ticket.id} query={'direction='+side+'&order='+order+'&parameter='+channel} onRefine={next=>{
+          setSampling('cartesian');setAxes(next.map(a=>({parameter:a.parameter,objects:a.objects,text:a.values.join(', ')})));setPlan(undefined);
+        }}/>}
       {report.complete&&<a className="studio-action" href={'/api/analysis/project-sweeps/'+ticket?.id+'/reproduce'} download>Export sweep Python and notebook</a>}
     </>}
   </details>;

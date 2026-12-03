@@ -1,0 +1,44 @@
+# Parameter sweeps and fabrication tolerance
+
+In **Studies & results**, open **Parameter sweep** below the selected study. A sweep changes the physical project for each case and runs its explicitly selected local solver. Before submitting, **Preview sweep** compiles every edited geometry and reports its coordinates. Geometry and execution snapshots are retained for each case. Reopening a completed sweep preserves the original job identities.
+
+## Choose the experiment
+
+- **Cartesian grid** runs every combination of one or two axes, up to sixteen designs. Enter absolute coordinates in the displayed units. For example, select both rails of a two-port gap in **Solids to change together** and vary their y width through `0.625, 0.75` µm. A single incompatible lead fails validation before anything is queued.
+- **Independent uniform tolerance trials** draws 4–32 independent realizations using the entered bounds and seed. Each pair of numbers is a lower and upper bound. Record how the range was chosen. A hypothetical uniform distribution describes a modeled population. Estimating fabricated yield requires justified process data and physical model accuracy.
+- A job with an invalid mode, an unresolved wavelength or an incomplete simulation retains that status. Complex values and their physical native wavelength grid are available in the per-case exports. For signed diffraction orders, phase displays require more than 0.01 of incident normal power. For two-port spectra the underlying modal study's amplitude and settlement masks apply.
+
+For a grating, choose reflected or transmitted power and a signed order. For a finite-height two-port study, select S11, S21, S12 or S22. **Design objective** ranks the cases by the worst wavelength in the measured band. The limiting wavelength accompanies the score. Maximize the minimum for transmission, or minimize the maximum for a bounded reflection specification. **Refine around best measured design** proposes neighboring coordinates within the original sampled bounds. Preview and submit them to start the next physical batch. The search establishes the best sampled point under the chosen objective.
+
+The Cartesian display gives counts of measured cases meeting the threshold. Under the stated independent uniform tolerance model, the interface also gives a two-sided 95% Clopper–Pearson interval for the model's pass probability. With unresolved results, the lower end treats unresolved trials as failures and the upper end treats them as successes. A numerical or manufacturing systematic error is outside this sampling interval.
+
+## Run from Python
+
+```python
+from pathlib import Path
+from uuid import uuid4
+from isophotonix.project import read_project
+from isophotonix.sweeps import plan, submit, report, objective
+
+project = read_project(Path("blazed.json"))
+study = project.studies[0].id
+axes = [
+    {"parameter": "size.x", "objects": ["layer-1"], "values": [0.447, 0.453]},
+    {"parameter": "size.x", "objects": ["layer-2"], "values": [1.395, 1.405]},
+]
+sampling = {"kind": "independent-uniform", "seed": 416550, "count": 32}
+checked = plan(project, study, axes, sampling=sampling)
+request_id = uuid4()  # Persist this ID before submitting. Reuse it for retries.
+queued = submit(project, study, axes, sampling=sampling, request_id=request_id)
+progress = report(request_id, order=-1)
+# Once the runs finish:
+analysis = objective(request_id, order=-1, threshold=0.25)
+```
+
+The local service defaults to port 8000. Pass `port=` to select another loopback port. Use `isophotonix sweep plan --help`, `queue --help`, `report --help` or `objective --help` for the equivalent CLI. The CLI accepts the axes as a JSON file and an explicit `--request-id` for queueing. A job can be cancelled individually in the normal study history. Reusing an ID with different physical settings fails.
+
+## Replay the entire batch
+
+Download **Export sweep Python and notebook** when all cases complete. Extract the ZIP. `python sweep.py --restore-only --output inputs` materializes the editable case projects, original source, requirements and native references. `python sweep.py --output computed` executes the cases in order using their recorded environments. The aggregate notebook runs the same cases and plots their native powers at each recorded wavelength. Use `--case 0` to select a single case. Each destination must be new. Identical source and data files are stored once in the ZIP and checked on restore.
+
+The four-case grating replay produced bitwise-identical Python and Jupyter results. The two finite 3D gap cases both reproduced within their native pointwise physical tolerances; the largest absolute difference across the saved numerical arrays was 3.02×10⁻⁸. Every measured array and quality mask was checked. [Grating replays](verification/project-sweep-grating-replays.json) · [Finite-height gap replays](verification/project-sweep-gap-replays.json) · [Registered tolerance experiment](verification/design-tolerance-protocol.json) · [Measured tolerance results](verification/design-tolerance-results.json)

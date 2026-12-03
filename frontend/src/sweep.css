@@ -1,0 +1,9 @@
+.sweep-panel { margin-block: 1rem; }
+.sweep-panel > summary { cursor: pointer; font-weight: 650; }
+.sweep-panel fieldset { min-inline-size: 0; margin-block: .75rem; padding: .75rem; border: 1px solid var(--line); border-radius: 6px; }
+.sweep-panel label { display: grid; gap: .3rem; margin-block: .45rem; }
+.sweep-panel select, .sweep-panel input { max-width: 100%; min-width: 0; }
+.sweep-panel .diffraction-table { max-height: 24rem; margin-block: .75rem; }
+.sweep-panel .diffraction-table:focus-visible { outline: 2px solid var(--focus, #42638e); }
+.sweep-panel .design-objective { margin-block: 1.25rem; padding-block-start: .7rem; border-top: 1px solid var(--line); }
+.sweep-panel .design-objective .studio-action { display: inline-block; margin: .25rem .5rem .25rem 0; }

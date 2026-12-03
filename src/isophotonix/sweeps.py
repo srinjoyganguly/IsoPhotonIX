@@ -11,15 +11,15 @@ activate_backend()
 from backend.parameter_sweep import preview, sweep_plan
 
 
-def plan(project, study, axes):
+def plan(project, study, axes, *, sampling=None):
     data = project.model_dump() if hasattr(project, 'model_dump') else project
-    return preview(sweep_plan({'project': data, 'axes': axes}, study))
+    return preview(sweep_plan({'project': data, 'axes': axes, 'sampling': sampling}, study))
 
 
-def submit(project, study, axes, *, request_id, port=8000):
+def submit(project, study, axes, *, request_id, port=8000, sampling=None):
     data = project.model_dump() if hasattr(project, 'model_dump') else project
     path = '/api/projects/'+quote(study,safe='')+'/sweep/queue?request_id='+str(UUID(str(request_id)))
-    return call('POST', path, port, {'project': data, 'axes': axes})
+    return call('POST', path, port, {'project': data, 'axes': axes, 'sampling': sampling})
 
 
 def report(request_id, *, port=8000, direction='t', order=0, parameter='S21'):
@@ -27,22 +27,33 @@ def report(request_id, *, port=8000, direction='t', order=0, parameter='S21'):
     return call('GET', '/api/analysis/project-sweeps/'+str(UUID(str(request_id)))+'?'+query, port)
 
 
+def objective(request_id, *, port=8000, direction='t', order=0, parameter='S21',
+              objective='maximize-minimum', threshold=.25):
+    query=urlencode({'direction':direction,'order':order,'parameter':parameter,'objective':objective,'threshold':threshold})
+    return call('GET','/api/analysis/project-sweeps/'+str(UUID(str(request_id)))+'/objective?'+query,port)
+
+
 def add_cli(commands):
     parser = commands.add_parser('sweep', help='scan physical dimensions or solver settings on the selected local target')
     actions = parser.add_subparsers(dest='operation', required=True)
-    for operation in ('plan','queue','report'):
+    for operation in ('plan','queue','report','objective'):
         cmd = actions.add_parser(operation)
         cmd.add_argument('--output','-o', type=Path, help='new JSON file, default stdout')
         if operation in ('plan','queue'):
             cmd.add_argument('project', type=Path)
             cmd.add_argument('--study', required=True)
             cmd.add_argument('--axes', required=True, type=Path, help='JSON list of physical axes and coordinates')
-        if operation in ('queue','report'):
+            cmd.add_argument('--uniform-trials',type=int,metavar='COUNT', help='independent continuous uniform samples from each pair of bounds')
+            cmd.add_argument('--seed',type=int,help='required explicit seed for uniform trials')
+        if operation in ('queue','report','objective'):
             cmd.add_argument('--request-id', type=UUID, required=True)
             cmd.add_argument('--port', type=int, default=8000)
-        if operation == 'report':
+        if operation in ('report','objective'):
             cmd.add_argument('--direction', choices=('t','r'), default='t')
             cmd.add_argument('--order', type=int, default=0)
+            if operation=='objective':
+                cmd.add_argument('--objective',choices=('maximize-minimum','minimize-maximum'),default='maximize-minimum')
+                cmd.add_argument('--threshold',type=float,default=.25)
             cmd.add_argument('--parameter', choices=('S11','S21','S12','S22'), default='S21')
 
 
@@ -52,15 +63,20 @@ def run_cli(args):
         raise FileExistsError('Choose a new output file.')
     if hasattr(args,'port') and not 1 <= args.port <= 65535:
         raise ValueError('Choose a valid loopback port.')
-    if args.operation == 'report':
+    if args.operation == 'objective':
+        value = objective(args.request_id,port=args.port,direction=args.direction,order=args.order,parameter=args.parameter,objective=args.objective,threshold=args.threshold)
+    elif args.operation == 'report':
         value = report(args.request_id, port=args.port, direction=args.direction, order=args.order, parameter=args.parameter)
     else:
         project = read_project(args.project)
         axes = json.loads(args.axes.read_bytes())
+        if (args.uniform_trials is None) != (args.seed is None):
+            raise ValueError('Specify both the uniform trial count and random seed.')
+        sampling = None if args.uniform_trials is None else {'kind':'independent-uniform','count':args.uniform_trials,'seed':args.seed}
         if args.operation == 'plan':
-            value = plan(project, args.study, axes)
+            value = plan(project, args.study, axes, sampling=sampling)
         else:
-            value = submit(project, args.study, axes, request_id=args.request_id, port=args.port)
+            value = submit(project, args.study, axes, request_id=args.request_id, port=args.port, sampling=sampling)
     output = json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False)+'\n'
     if args.output:
         with args.output.open('x') as f:

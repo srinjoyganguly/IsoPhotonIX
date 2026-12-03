@@ -20,7 +20,9 @@ def check(folder, listing):
     for row in summary:
         assert all(row['reproduction'].values())
         case=folder/f"case-{row['index']:02d}"
-        max_delta=0.; exact=True; count=0
+        native=json.loads((case/'computed/metadata.json').read_bytes())
+        physical_check=json.loads((case/'computed/reproduction-check.json').read_bytes())
+        max_delta=0.; exact=True; count=0; differences={}
         for reference in sorted((case/'reference').glob('*.npz')):
             with np.load(reference) as actual,np.load(case/'computed'/reference.name) as replayed:
                 assert set(actual.files)==set(replayed.files)
@@ -29,11 +31,14 @@ def check(folder, listing):
                     assert a.shape==b.shape and a.dtype==b.dtype and np.array_equal(np.isnan(a),np.isnan(b))
                     exact &= bool(np.array_equal(a,b,equal_nan=True))
                     use=np.isfinite(a)
-                    max_delta=max(max_delta,float(np.max(np.abs(a[use].astype(complex)-b[use]),initial=0)))
+                    delta=float(np.max(np.abs(a[use].astype(complex)-b[use]),initial=0))
+                    max_delta=max(max_delta,delta)
+                    if delta: differences[reference.name+'/'+name]=delta
                     count+=1
-        assert count>0 and max_delta<=1e-9
+        assert count>0 and physical_check['physical_results_passed']
+        if native['solver']=='fourier-modal': assert max_delta<=1e-9
         result.append(dict(index=row['index'],coordinates=row['coordinates'],arrays=count,bitwise_equal=exact,
-                           maximum_absolute_difference=max_delta,reproduction=row['reproduction']))
+                           maximum_absolute_difference=max_delta,nonidentical_arrays=differences,native_solver_seconds=native.get('total_seconds'),reproduction=row['reproduction']))
     return result
 
 

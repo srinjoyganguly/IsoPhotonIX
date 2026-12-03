@@ -2,6 +2,7 @@
 from itertools import product
 import hashlib
 import math
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -77,10 +78,18 @@ class Axis(BaseModel):
             target[parts[-1]] = value
 
 
+class UniformTrials(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    kind: Literal['independent-uniform'] = 'independent-uniform'
+    seed: int = Field(ge=0, le=2**32-1)
+    count: int = Field(ge=4, le=32)
+
+
 class SweepRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     project: dict
     axes: list[Axis] = Field(min_length=1, max_length=2)
+    sampling: UniformTrials | None = None
 
 
 def sweep_plan(document, study_id):
@@ -89,10 +98,23 @@ def sweep_plan(document, study_id):
     original = project.compile(study_id)
     axes = request.axes
     affected = [(obj, a.parameter) for a in axes for obj in (a.objects or [None])]
-    if len(set(affected)) != len(affected) or math.prod(len(a.values) for a in axes) > 16:
-        raise ValueError('Use disjoint parameters and at most sixteen physical cases.')
+    if len(set(affected)) != len(affected):
+        raise ValueError('Use disjoint physical parameters on the two axes.')
+    sampling = request.sampling
+    if sampling is None:
+        if math.prod(len(a.values) for a in axes) > 16:
+            raise ValueError('Use at most sixteen Cartesian cases.')
+        points = product(*(a.values for a in axes))
+    else:
+        import numpy as np
+        if any(len(a.values) != 2 or a.values[0] >= a.values[1] or
+               (not a.objects and a.parameter in INTEGRAL) for a in axes):
+            raise ValueError('A continuous uniform tolerance needs increasing lower and upper bounds on each axis.')
+        rng = np.random.Generator(np.random.PCG64(sampling.seed))
+        points = rng.uniform([a.values[0] for a in axes], [a.values[1] for a in axes],
+                             size=(sampling.count,len(axes))).tolist()
     cases, seen = [], set()
-    for coordinates in product(*(axis.values for axis in axes)):
+    for coordinates in points:
         data = project.model_dump()
         selected = next(s for s in data['studies'] if s['id'] == study_id)
         try:
@@ -111,10 +133,13 @@ def sweep_plan(document, study_id):
         cases.append({'index': len(cases), 'coordinates': list(coordinates), 'config_sha256': identity,
                       'project_sha256': digest(case), 'estimate': estimate, 'project': case})
     description = [a.description() for a in axes]
-    identity = digest([study_id, description, [c['project_sha256'] for c in cases],
-                       [c['config_sha256'] for c in cases]])
+    content = [study_id, description, [c['project_sha256'] for c in cases], [c['config_sha256'] for c in cases]]
+    sampling_description = {'kind':'cartesian'} if sampling is None else {**sampling.model_dump(),'generator':'NumPy PCG64'}
+    if sampling is not None:
+        content.append(sampling_description)
+    identity = digest(content)
     return {'schema': 'isophotonix-parameter-sweep-v1', 'study_id': study_id, 'solver': original.solver,
-            'device': original.device, 'plan_sha256': identity, 'axes': description, 'cases': cases}
+            'device': original.device, 'plan_sha256': identity, 'axes': description, 'sampling': sampling_description, 'cases': cases}
 
 
 def preview(plan):

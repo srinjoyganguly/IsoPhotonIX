@@ -20,7 +20,7 @@ def records(manager, request_id):
     indices = [spec['index'] for _, spec in rows]
     if (len(indices) != len(set(indices)) or min(indices) < 0 or max(indices) >= first['count']
             or any(r['plan_sha256'] != first['plan_sha256'] or r['count'] != first['count']
-                   or r['axes'] != first['axes'] for _, r in rows)):
+                   or r['axes'] != first['axes'] or r.get('sampling') != first.get('sampling') for _, r in rows)):
         raise ValueError('The persisted sweep has inconsistent case records.')
     return rows
 
@@ -78,6 +78,6 @@ def result(manager, request_id, direction='t', order=0, parameter='S21'):
             case['channel'], case['samples'] = samples(directory, job['config'], direction, order, parameter)
         cases.append(case)
     return {'request_id': str(request_id), 'plan_sha256': first['plan_sha256'], 'axes': first['axes'],
-            'count': first['count'], 'fully_submitted': len(cases) == first['count'],
+            'sampling': first.get('sampling', {'kind':'cartesian'}), 'count': first['count'], 'fully_submitted': len(cases) == first['count'],
             'complete': len(cases) == first['count'] and all(c['status'] == 'completed' for c in cases),
             'solver': rows[0][0]['config']['solver'], 'device': rows[0][0]['config']['device'], 'cases': cases}

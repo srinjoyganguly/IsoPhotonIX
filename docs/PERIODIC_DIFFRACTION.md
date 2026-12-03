@@ -23,6 +23,10 @@ isophotonix diffraction spectrum /path/to/completed/run -o order-fields.json
 
 Open the generated project in Studio to edit or run it. The Python entry points are `isophotonix.diffraction.SlantedGrating`, `example_periodic_project` and `read_diffraction_result`. NumPy performs the CPU solve. The separate JAX worker implements the explicit NVIDIA route. Consult the device receipts and implementation versions for any coverage or performance claim. Host configuration, layer construction, validation and serialisation are separate from the numerical GPU work.
 
+## Local target measurements
+
+The TE tooth, TM multilevel design and 24-slice optimized slant ran on the RTX 3080 Ti Laptop GPU with complex128 JAX linear algebra. Across all stored arrays the largest absolute CPU–GPU difference was 4.30×10⁻¹³. Each GPU job was rerun through its exported Python and notebook, and all six passed their recorded numerical checks. The three original CUDA-event intervals were 9.400, 10.929 and 10.024 s. Those intervals include first-use compilation and dispatch gaps. For these small jobs the CPU solve took under 0.1 s. Runtime placement and kernel-only performance are different measurements. [GPU targets and replay timings](verification/periodic-gpu-targets.json) · [CPU baselines](verification/periodic-cpu-targets.json)
+
 ## Independent measurements
 
 | Geometry and observable | Published value | IsoPhotonIX | Independent control |
@@ -34,4 +38,3 @@ Open the generated project in Studio to edit or run it. The Python entry points 
 For the two Ansys designs the last calculation used 64 slices and 47 half-orders. Relative to the independent Meep calculation, the largest difference across propagating order powers was 0.0038805 for the initial design and 0.0020881 for the optimized design. The largest eligible phase differences were 0.01519 and 0.02490 rad at matched physical faces. All nine registered checks per design passed. The vendor data used here support power comparison. Those phase numbers compare two local solvers. [Original Ansys design](https://optics.ansys.com/hc/en-us/articles/15249616943123-Surface-Relief-Grating-for-Augmented-Reality-System) · [Registration](verification/periodic-ansys-slant-protocol.json) · [Per-mesh results, durations and source hashes](verification/periodic-ansys-slant.json)
 
 For the Tidy3D comparison, the model includes the entire finite-depth, 1.866 µm period glass profile. The lower face also borders air. The nine power fractions are compared directly without swapping order labels, fitting a scale, shifting the structure or inferring vendor phase. Earlier grid and time-window failures remain in the development record. [Original Tidy3D notebook](https://www.flexcompute.com/tidy3d/examples/notebooks/GratingEfficiency/) · [Pinned inputs](verification/periodic-tm-blazed-protocol.json) · [Fourier and native convergence](verification/periodic-tm-blazed.json)
-

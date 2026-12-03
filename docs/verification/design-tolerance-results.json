@@ -1,0 +1,1912 @@
+{
+  "schema": "isophotonix-measured-design-tolerance-v1",
+  "protocol_sha256": "c9719018812acedd11d5cc1697a42f7be310ea9aa286cb58ff60f47dca0cb4bb",
+  "coarse": {
+    "schema": "isophotonix-measured-design-objective-v1",
+    "request_id": "972a5323-0a88-4294-9211-4eb1c15192c2",
+    "plan_sha256": "8d0fcc3abd78b7e25fce5fae5ffcf85b41d7347c4c467def9c4a74d162c2090f",
+    "sampling": {
+      "kind": "cartesian"
+    },
+    "axes": [
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-1"
+        ],
+        "values": [
+          0.3,
+          0.4,
+          0.5
+        ],
+        "unit": "\u00b5m"
+      },
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-2"
+        ],
+        "values": [
+          1.2,
+          1.4,
+          1.6
+        ],
+        "unit": "\u00b5m"
+      }
+    ],
+    "solver": "fourier-modal",
+    "device": "cpu",
+    "channel": "T order -1",
+    "wavelength_um": [
+      0.406,
+      0.416,
+      0.426
+    ],
+    "objective": "maximize-minimum",
+    "threshold": 0.25,
+    "terminal": true,
+    "count": 9,
+    "passed": 3,
+    "failed": 6,
+    "unresolved": 0,
+    "ranked_case_indices": [
+      7,
+      4,
+      8,
+      1,
+      6,
+      3,
+      5,
+      0,
+      2
+    ],
+    "best_measured": {
+      "index": 7,
+      "job_id": "e564b6630c644622b81f319af764ca12",
+      "coordinates": [
+        0.5,
+        1.4
+      ],
+      "config_sha256": "885dc94f539cdb94707d26e0dc8a712cfeee721793f0e8f929ad1b4c7508990e",
+      "status": "completed",
+      "score": 0.2936858855001876,
+      "met_threshold": true,
+      "limiting_wavelength_um": 0.416
+    },
+    "rows": [
+      {
+        "index": 0,
+        "job_id": "eabd6ec41c534ef39dc17dc75f4e114d",
+        "coordinates": [
+          0.3,
+          1.2
+        ],
+        "config_sha256": "ade3432b3dcfe3a58c1d5d2d47f70e681593d9fe14e8a8ba6c072589ccafc8fd",
+        "status": "completed",
+        "score": 0.21098702995449178,
+        "met_threshold": false,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 1,
+        "job_id": "7b37eb186c934a4bb0e9d985a256622a",
+        "coordinates": [
+          0.3,
+          1.4
+        ],
+        "config_sha256": "1935d72a832e1a08ba7ecfbb575b54047b0cd53b420b2dba39d9d5b808fae6a8",
+        "status": "completed",
+        "score": 0.24724900495036098,
+        "met_threshold": false,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 2,
+        "job_id": "cd2e68a0ce704cd2aca8d1eb50764223",
+        "coordinates": [
+          0.3,
+          1.6
+        ],
+        "config_sha256": "f5175c726438172f5ff698c71291dc4048f18fa1db85bfd5d748199dc3ded694",
+        "status": "completed",
+        "score": 0.19088966629930962,
+        "met_threshold": false,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 3,
+        "job_id": "c6f7e40387ac4f30ac235aed8ea952b4",
+        "coordinates": [
+          0.4,
+          1.2
+        ],
+        "config_sha256": "02ac56789ec7973d4f943c33f96d1d1e87a2d7a4170816f6823e0fd4191d9055",
+        "status": "completed",
+        "score": 0.22771091264553317,
+        "met_threshold": false,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 4,
+        "job_id": "9103dedd024f4a9b81fe5bd04cf42571",
+        "coordinates": [
+          0.4,
+          1.4
+        ],
+        "config_sha256": "a53d1b9126552c6a62491ddf8b92a182f4ff0b8b5c957738fb4bfe4d583f4bf1",
+        "status": "completed",
+        "score": 0.28687561197370587,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 5,
+        "job_id": "b83151749bc74df0abd8e3f85e23063c",
+        "coordinates": [
+          0.4,
+          1.6
+        ],
+        "config_sha256": "3447b2fe4021af483cc57704548cce4c4108f66785811dd4a5cd1c6c409e7ca7",
+        "status": "completed",
+        "score": 0.2223018934996968,
+        "met_threshold": false,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 6,
+        "job_id": "863edefea9ae4cfc944ed305214eaf2e",
+        "coordinates": [
+          0.5,
+          1.2
+        ],
+        "config_sha256": "a1d5eaf6d9bb821a5169da6f09781dc51014d77df756153c36962b43ab2c8657",
+        "status": "completed",
+        "score": 0.2326078861824761,
+        "met_threshold": false,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 7,
+        "job_id": "e564b6630c644622b81f319af764ca12",
+        "coordinates": [
+          0.5,
+          1.4
+        ],
+        "config_sha256": "885dc94f539cdb94707d26e0dc8a712cfeee721793f0e8f929ad1b4c7508990e",
+        "status": "completed",
+        "score": 0.2936858855001876,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 8,
+        "job_id": "a627dc1b2ece49bcb437f597aacadc00",
+        "coordinates": [
+          0.5,
+          1.6
+        ],
+        "config_sha256": "c3ebf9f5c802af76a5d2a6f97ee09a8a2f484c7a9b43e226ef8d2e3c7ada263d",
+        "status": "completed",
+        "score": 0.2505391721568008,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.426
+      }
+    ],
+    "refined_axes": [
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-1"
+        ],
+        "values": [
+          0.4,
+          0.45,
+          0.5
+        ]
+      },
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-2"
+        ],
+        "values": [
+          1.2999999999999998,
+          1.4,
+          1.5
+        ]
+      }
+    ],
+    "process_uncertainty": null
+  },
+  "refined": {
+    "schema": "isophotonix-measured-design-objective-v1",
+    "request_id": "d43e5ef6-1845-4c6f-940d-c11f0fd4edc6",
+    "plan_sha256": "ce29d5cfe89c81d6e3b364d00b845f8c2cb25db9a839485bd6b8c7a53bc1030d",
+    "sampling": {
+      "kind": "cartesian"
+    },
+    "axes": [
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-1"
+        ],
+        "values": [
+          0.4,
+          0.45,
+          0.5
+        ],
+        "unit": "\u00b5m"
+      },
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-2"
+        ],
+        "values": [
+          1.2999999999999998,
+          1.4,
+          1.5
+        ],
+        "unit": "\u00b5m"
+      }
+    ],
+    "solver": "fourier-modal",
+    "device": "cpu",
+    "channel": "T order -1",
+    "wavelength_um": [
+      0.406,
+      0.416,
+      0.426
+    ],
+    "objective": "maximize-minimum",
+    "threshold": 0.25,
+    "terminal": true,
+    "count": 9,
+    "passed": 8,
+    "failed": 1,
+    "unresolved": 0,
+    "ranked_case_indices": [
+      4,
+      7,
+      8,
+      5,
+      1,
+      2,
+      6,
+      3,
+      0
+    ],
+    "best_measured": {
+      "index": 4,
+      "job_id": "6dd2569693994af89bc02b3128bb031e",
+      "coordinates": [
+        0.45,
+        1.4
+      ],
+      "config_sha256": "7658f143dee059a93c9aea0f35ebb039ff39840b83ee540833c4f179bbc9afc4",
+      "status": "completed",
+      "score": 0.30048219545993904,
+      "met_threshold": true,
+      "limiting_wavelength_um": 0.416
+    },
+    "rows": [
+      {
+        "index": 0,
+        "job_id": "7e61bc43b2f04f96a3dc5ec335bb162c",
+        "coordinates": [
+          0.4,
+          1.2999999999999998
+        ],
+        "config_sha256": "f71133270eeb639b3fd75489cc12cbc570338b3d5fb96f06ccb3339f87f476e5",
+        "status": "completed",
+        "score": 0.24480810136056314,
+        "met_threshold": false,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 1,
+        "job_id": "3b06f17483a64f97ba6043eb43bb92f9",
+        "coordinates": [
+          0.4,
+          1.4
+        ],
+        "config_sha256": "a53d1b9126552c6a62491ddf8b92a182f4ff0b8b5c957738fb4bfe4d583f4bf1",
+        "status": "completed",
+        "score": 0.28687561197370587,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 2,
+        "job_id": "5d0925f18ed0428788788f9cb774085a",
+        "coordinates": [
+          0.4,
+          1.5
+        ],
+        "config_sha256": "d4860cebf923e03440e84f7517febdd70edeecbe997b36e1de180504b69fd100",
+        "status": "completed",
+        "score": 0.28286314684635006,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 3,
+        "job_id": "8776c23aea67416496b4f01176d11324",
+        "coordinates": [
+          0.45,
+          1.2999999999999998
+        ],
+        "config_sha256": "b1b878ac665a81352afa72e82898f4c5435ec652b2d314e026eda20d55820ed3",
+        "status": "completed",
+        "score": 0.2550529912021032,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 4,
+        "job_id": "6dd2569693994af89bc02b3128bb031e",
+        "coordinates": [
+          0.45,
+          1.4
+        ],
+        "config_sha256": "7658f143dee059a93c9aea0f35ebb039ff39840b83ee540833c4f179bbc9afc4",
+        "status": "completed",
+        "score": 0.30048219545993904,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 5,
+        "job_id": "4d67e97afab74c0ca10a30b3f29da373",
+        "coordinates": [
+          0.45,
+          1.5
+        ],
+        "config_sha256": "14f4c21300cceefdcf12242c0681cae9c719fb2ba30e6eb83cdb76cf221f17d1",
+        "status": "completed",
+        "score": 0.291534246371042,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 6,
+        "job_id": "032b981f3f194efaa2e87e522bf27bcd",
+        "coordinates": [
+          0.5,
+          1.2999999999999998
+        ],
+        "config_sha256": "9ad685db0eee259e2afbb1765e13bd18156ae5f3c09e87aef782f278eb0fd08d",
+        "status": "completed",
+        "score": 0.27789463668152536,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.426
+      },
+      {
+        "index": 7,
+        "job_id": "c6291425cb264bf1bec6dcb6966f1d09",
+        "coordinates": [
+          0.5,
+          1.4
+        ],
+        "config_sha256": "885dc94f539cdb94707d26e0dc8a712cfeee721793f0e8f929ad1b4c7508990e",
+        "status": "completed",
+        "score": 0.2936858855001876,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 8,
+        "job_id": "00f7f338a6364bb19d3f41c2d1b27aed",
+        "coordinates": [
+          0.5,
+          1.5
+        ],
+        "config_sha256": "da87eae16ed472ee50bd8b3a7a6452bdfd1616c75ff327d0e6c93cac8073ac9d",
+        "status": "completed",
+        "score": 0.29338257471589424,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.426
+      }
+    ],
+    "refined_axes": [
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-1"
+        ],
+        "values": [
+          0.42500000000000004,
+          0.45,
+          0.475
+        ]
+      },
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-2"
+        ],
+        "values": [
+          1.3499999999999999,
+          1.4,
+          1.45
+        ]
+      }
+    ],
+    "process_uncertainty": null
+  },
+  "original_basis": {
+    "31": {
+      "job": "d8b727adff7346fb9343ca5b6eec0d69",
+      "spectrum": [
+        0.2849215731845607,
+        0.2540561756028944,
+        0.22744135693111084
+      ],
+      "worst_band_power": 0.22744135693111084,
+      "config_sha256": "22c570a822dc361aa2a074b2c4f6bf7e54cb1748ca54e854571ca2f4ee9e5a25",
+      "actual_device": "CPU / NumPy",
+      "native_wall_s": 0.1572809050012438
+    },
+    "63": {
+      "job": "0616d8dfbbb14901a2801d06357cf4b5",
+      "spectrum": [
+        0.28495688513653894,
+        0.2540592882320815,
+        0.22743657820777877
+      ],
+      "worst_band_power": 0.22743657820777877,
+      "config_sha256": "de8d18fdbd7636d184f89c974201f5e992194071d9e05127429915a8db423e91",
+      "actual_device": "CPU / NumPy",
+      "native_wall_s": 0.527668206999806
+    }
+  },
+  "selected_basis": {
+    "31": {
+      "job": "028ed6437c7747bd968e322a27af15da",
+      "spectrum": [
+        0.37238701010402153,
+        0.30048466019066283,
+        0.3091863497073442
+      ],
+      "worst_band_power": 0.30048466019066283,
+      "config_sha256": "91438f6a00e47952c27b2f871327141e5275c94b158c476b9ee538ad719ac0a4",
+      "actual_device": "CPU / NumPy",
+      "native_wall_s": 0.16047670999978436
+    },
+    "63": {
+      "job": "be95dab86f7e4857a9ce0008a66f350c",
+      "spectrum": [
+        0.37242253328543756,
+        0.30048491502799823,
+        0.3092379048320076
+      ],
+      "worst_band_power": 0.30048491502799823,
+      "config_sha256": "659ba9d68bbf63fbad409f6dcfed7b969132047dba1a80b085a0e7c3b9e236a3",
+      "actual_device": "CPU / NumPy",
+      "native_wall_s": 0.5265042850005557
+    }
+  },
+  "maximum_target_order_basis_difference": {
+    "original": 3.531195197825632e-05,
+    "selected": 5.155512466337164e-05
+  },
+  "worst_band_power_improvement_at_63": 0.07304833682021947,
+  "basis_gate": true,
+  "improvement_confirmed": true,
+  "tolerance_trials": {
+    "schema": "isophotonix-measured-design-objective-v1",
+    "request_id": "91fbec84-195b-4f85-8f33-9ccf821822da",
+    "plan_sha256": "90f0d0a360314081cd50577feb6ef48c7f6214629d60388bc749c620aa558689",
+    "sampling": {
+      "kind": "independent-uniform",
+      "seed": 416550,
+      "count": 32,
+      "generator": "NumPy PCG64"
+    },
+    "axes": [
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-1"
+        ],
+        "values": [
+          0.447,
+          0.453
+        ],
+        "unit": "\u00b5m"
+      },
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-2"
+        ],
+        "values": [
+          1.395,
+          1.405
+        ],
+        "unit": "\u00b5m"
+      }
+    ],
+    "solver": "fourier-modal",
+    "device": "cpu",
+    "channel": "T order -1",
+    "wavelength_um": [
+      0.406,
+      0.416,
+      0.426
+    ],
+    "objective": "maximize-minimum",
+    "threshold": 0.25,
+    "terminal": true,
+    "count": 32,
+    "passed": 32,
+    "failed": 0,
+    "unresolved": 0,
+    "ranked_case_indices": [
+      4,
+      12,
+      30,
+      2,
+      7,
+      21,
+      11,
+      24,
+      25,
+      20,
+      15,
+      27,
+      13,
+      14,
+      18,
+      22,
+      10,
+      26,
+      16,
+      9,
+      17,
+      29,
+      0,
+      1,
+      5,
+      31,
+      8,
+      19,
+      28,
+      3,
+      23,
+      6
+    ],
+    "best_measured": {
+      "index": 4,
+      "job_id": "054c0efb57ac4f4cb924a32383d3d381",
+      "coordinates": [
+        0.4496373344865442,
+        1.4047688199213353
+      ],
+      "config_sha256": "44208ca89f1ef92a84958d67789bfe76dadba04fbb7bda3f6241ef951809c2b9",
+      "status": "completed",
+      "score": 0.3008424967662762,
+      "met_threshold": true,
+      "limiting_wavelength_um": 0.416
+    },
+    "rows": [
+      {
+        "index": 0,
+        "job_id": "4697fd493eac49aeb2ae4bc915b85f6b",
+        "coordinates": [
+          0.45084014917908233,
+          1.3978800294390699
+        ],
+        "config_sha256": "e4ac72fceef8a33310abc27f1c86747bccb61a373ddb3feb8144bdc73bcffd2e",
+        "status": "completed",
+        "score": 0.30028825317269064,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 1,
+        "job_id": "923d0b51cd7548508f5041c27249604c",
+        "coordinates": [
+          0.45014523450230975,
+          1.397008893797678
+        ],
+        "config_sha256": "3bba8bbea72f2825b0b7193fc6a0a22e428919bab10991f5590cb790922238ae",
+        "status": "completed",
+        "score": 0.30028497292186185,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 2,
+        "job_id": "c608c9df69404758865081b6155ca710",
+        "coordinates": [
+          0.44934323299700063,
+          1.4027494433560987
+        ],
+        "config_sha256": "dc0759a74d5f761bc01a04982e0db0db59d2135ddb8bc8430bd372664be2b525",
+        "status": "completed",
+        "score": 0.30071172551607717,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 3,
+        "job_id": "4ed88802668645379107e99563cce03a",
+        "coordinates": [
+          0.4519750467490519,
+          1.3977083369513537
+        ],
+        "config_sha256": "8e8504d3beba14d2a25eeb3c1eb74e620e59c9d6dfc6f7c8f1fafa9f9f01f492",
+        "status": "completed",
+        "score": 0.30019239380217777,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 4,
+        "job_id": "054c0efb57ac4f4cb924a32383d3d381",
+        "coordinates": [
+          0.4496373344865442,
+          1.4047688199213353
+        ],
+        "config_sha256": "44208ca89f1ef92a84958d67789bfe76dadba04fbb7bda3f6241ef951809c2b9",
+        "status": "completed",
+        "score": 0.3008424967662762,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 5,
+        "job_id": "12e268c24cfc4b78abe413108dba6157",
+        "coordinates": [
+          0.4524909185369261,
+          1.3996855210313948
+        ],
+        "config_sha256": "9005320b9acb2f657650a4fe10aab5776f2735fdccb9496bbde6115cd95e4439",
+        "status": "completed",
+        "score": 0.30028305194386057,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 6,
+        "job_id": "e76a437432dd4f0d9993d06275f2936c",
+        "coordinates": [
+          0.4528765295419073,
+          1.3957504336635425
+        ],
+        "config_sha256": "4422468fb4bc4854546e9f5d170a0a94ce8f34d004130901079da7af297d5a47",
+        "status": "completed",
+        "score": 0.2999992845029099,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 7,
+        "job_id": "f27b07344c29427488e3870869e6cb36",
+        "coordinates": [
+          0.4472617799512448,
+          1.4004898990649557
+        ],
+        "config_sha256": "a80eeb894995746e7f1c6bec9b5dc82c0a8e183a08a391cc465d3cd8ffd0b2a8",
+        "status": "completed",
+        "score": 0.30067480613224745,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 8,
+        "job_id": "fb689b7431d2429fb85ffd11d9c58931",
+        "coordinates": [
+          0.45172779578698435,
+          1.3986204433272011
+        ],
+        "config_sha256": "e14fec4eecfdef5710b9cdb4c01b01c8a38b3d0062d32edf78a86e2db27f6d4e",
+        "status": "completed",
+        "score": 0.3002699114024582,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 9,
+        "job_id": "44eaa5540635435c87af9cc20507f7c0",
+        "coordinates": [
+          0.45049801999161954,
+          1.399093656065079
+        ],
+        "config_sha256": "65965c8b2a1337a1b55d202929dc81a24edac168a5fdeddd49dfa97b5d8612ff",
+        "status": "completed",
+        "score": 0.300389417487485,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 10,
+        "job_id": "c20057c7cef448ec8a3ee9cb1524146b",
+        "coordinates": [
+          0.4506891819723217,
+          1.399794403905603
+        ],
+        "config_sha256": "a5a63d38f0fc3347ffae758ea3d6e4ef04d98342ba2baf3c4d1cb7b3008ad5c9",
+        "status": "completed",
+        "score": 0.3004222141943079,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 11,
+        "job_id": "20fd2d49f860405d8dddcfa74e25f287",
+        "coordinates": [
+          0.44922937232971266,
+          1.4018440459527646
+        ],
+        "config_sha256": "9467a0f4c32f692db476881feb7e01463e74c43f0ef32f44f86531d136618bf5",
+        "status": "completed",
+        "score": 0.3006550110256234,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 12,
+        "job_id": "d215889337eb4b3bb484b07e69f85dda",
+        "coordinates": [
+          0.44974380995331553,
+          1.4048254529574788
+        ],
+        "config_sha256": "7922d43b24cc2ee300a0c719a219d348ac603da7ff1b186ae8e11b441f86e92a",
+        "status": "completed",
+        "score": 0.3008406459023888,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 13,
+        "job_id": "ca13592327d845b18f064366c8323a6e",
+        "coordinates": [
+          0.4475758684871569,
+          1.3986955795274623
+        ],
+        "config_sha256": "16b7cd88f260a47f07c7a1e8dee39e026c8300185ccf14bd4e34702cc537b95d",
+        "status": "completed",
+        "score": 0.3005472128160257,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 14,
+        "job_id": "437a3a920931476984e6d81a4e4dbd56",
+        "coordinates": [
+          0.452880360234392,
+          1.403392750644852
+        ],
+        "config_sha256": "37f8b17db6f8816f1f1c306e0779821c96155a44fc143338a1ca9473687fb149",
+        "status": "completed",
+        "score": 0.30052470330041153,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 15,
+        "job_id": "2eb50ea2f19f4edea542193973148f15",
+        "coordinates": [
+          0.4477423517270722,
+          1.3995861436797914
+        ],
+        "config_sha256": "bc7dd5306ad3e15d73505d79c92764ff02275d7f0cf3956cdfe964fceee57fe9",
+        "status": "completed",
+        "score": 0.3005922432906938,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 16,
+        "job_id": "47a77d2fdd9445999028d685c05e2fb6",
+        "coordinates": [
+          0.45030434422258003,
+          1.3988990392392435
+        ],
+        "config_sha256": "0263b3922ea76ea6ca5cfea8ee26234fc2db3bbc9a045d8a9f2df343a3ac1f4c",
+        "status": "completed",
+        "score": 0.3003902124577164,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 17,
+        "job_id": "bbbe8d22db49411babeaf111a3cc3af8",
+        "coordinates": [
+          0.44969862309313846,
+          1.397851733341796
+        ],
+        "config_sha256": "284bc930f7474f32165a7fc7f75a3478ceed8706af083b415ad6718c227a0c6d",
+        "status": "completed",
+        "score": 0.30036601513370603,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 18,
+        "job_id": "6015972859324e4da5c882cc7574dfa6",
+        "coordinates": [
+          0.45160346668074225,
+          1.4014335268378872
+        ],
+        "config_sha256": "cdcf5f8889246aecb53b2923f2dae0dadb609b698286e955ca7414dadda9a6ef",
+        "status": "completed",
+        "score": 0.3004714299050633,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 19,
+        "job_id": "cb890097d29d410cb9b895cf4d44ff6f",
+        "coordinates": [
+          0.45024971783155104,
+          1.3965713414321765
+        ],
+        "config_sha256": "564f2dbf4de166ce5e888cda75e175f567cd688040218b574ffffa3fe1c2dc80",
+        "status": "completed",
+        "score": 0.300251980509179,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 20,
+        "job_id": "92b59515e06d46a7bf6aeb0cf5c7024b",
+        "coordinates": [
+          0.45207467383484057,
+          1.4036732853851408
+        ],
+        "config_sha256": "578a885099938093e827234d4bf9499ff0ae159a4bd37ea90d248be5dac48e59",
+        "status": "completed",
+        "score": 0.3006041993835213,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 21,
+        "job_id": "1bc0c8277794473691874abb3e2a6bc2",
+        "coordinates": [
+          0.4476858978738312,
+          1.400646529380268
+        ],
+        "config_sha256": "022792ca218da2c743dfee29cfe87781c77885a4f2bb2dd762bf1793d220d3d0",
+        "status": "completed",
+        "score": 0.30066241914525804,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 22,
+        "job_id": "5a2e7e11e9d841fcb018caf7221318f9",
+        "coordinates": [
+          0.4479585052487751,
+          1.3972731215569654
+        ],
+        "config_sha256": "8ba4b09e32c58d96b22f9b11d550a441576383ebe3688decca946f3baf1ad01e",
+        "status": "completed",
+        "score": 0.3004421946893933,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 23,
+        "job_id": "9847502a04784f7fb693d9ebf15f8f6d",
+        "coordinates": [
+          0.45133217976977663,
+          1.3963540057481838
+        ],
+        "config_sha256": "6dcee9c37c15bde847c1c7e47da3b9cbe8ed4c292c837dc78bebdd78032ec4bf",
+        "status": "completed",
+        "score": 0.30015924517736264,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 24,
+        "job_id": "d73ef809f2aa41b383096f76b71be81d",
+        "coordinates": [
+          0.44898632990159365,
+          1.4016322038420073
+        ],
+        "config_sha256": "5f21aa3f710829fa291ee8bd369aa0a9960786c992eddc3fe66f56bbde30a616",
+        "status": "completed",
+        "score": 0.30065479792191224,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 25,
+        "job_id": "850fa973556843f4a8a581cf88efda4d",
+        "coordinates": [
+          0.45004080769710614,
+          1.4019814838373412
+        ],
+        "config_sha256": "246570fe4447cbc5eedaf44904308688e694d5f46a3ee382f1e41d8c82b43124",
+        "status": "completed",
+        "score": 0.3006149366633569,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 26,
+        "job_id": "749319ebcf5b400e9a3f2aa4d378e465",
+        "coordinates": [
+          0.45040391071319175,
+          1.399391701014715
+        ],
+        "config_sha256": "b3796a2105f60b1677d4690180413913da3846839d9422921dd73c311522f351",
+        "status": "completed",
+        "score": 0.30041523770016243,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 27,
+        "job_id": "ed7facfd1e4f4c6b9b080feafa477d85",
+        "coordinates": [
+          0.4526478008744887,
+          1.4037703900980674
+        ],
+        "config_sha256": "36b630909f56b6f41607fecc731a3ac451bef9f75b1df844c94180dbf2cf1c7b",
+        "status": "completed",
+        "score": 0.30057093848284194,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 28,
+        "job_id": "43b5e7f0ee0b4c43aae551b3a964aa9e",
+        "coordinates": [
+          0.45176857955528005,
+          1.3982880732632599
+        ],
+        "config_sha256": "e2971773e9686f07c42498a5b73ab9b1992fb5205231b7ab51d0be03c25452c7",
+        "status": "completed",
+        "score": 0.30024527892252995,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 29,
+        "job_id": "2bf8ded057c343e29839b89f58cb1ed4",
+        "coordinates": [
+          0.4522005939349177,
+          1.400389558144617
+        ],
+        "config_sha256": "aaa3853cc735b404d194c3f9ccad20e139dec0ab10b9ec72dd2ba7da3a562fd3",
+        "status": "completed",
+        "score": 0.30035401941917944,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 30,
+        "job_id": "9723ba679efa4af78f8112c79cd40a4c",
+        "coordinates": [
+          0.4481561365601367,
+          1.4027015637398936
+        ],
+        "config_sha256": "58db4c33763582b5b00f1a3269355f901896882d7a58db2d52a7076ce029075d",
+        "status": "completed",
+        "score": 0.3007747848623487,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      },
+      {
+        "index": 31,
+        "job_id": "e981e7a7a06b49c28993326ecae43730",
+        "coordinates": [
+          0.4513278991949312,
+          1.3982633501339303
+        ],
+        "config_sha256": "29a25ae7a417b0bf91ac309b01436384a67ee76815bb8d52b80f4ed355696d6f",
+        "status": "completed",
+        "score": 0.30027672976683745,
+        "met_threshold": true,
+        "limiting_wavelength_um": 0.416
+      }
+    ],
+    "refined_axes": null,
+    "process_uncertainty": {
+      "assumption": "Independent uniform dimensions over the supplied axis bounds and a deterministic acceptance rule.",
+      "confidence": 0.95,
+      "method": "two-sided equal-tailed Clopper-Pearson",
+      "point_estimate": 1.0,
+      "realized_fraction_bounds": [
+        1.0,
+        1.0
+      ],
+      "confidence_interval": [
+        0.8911188393206471,
+        1.0
+      ]
+    }
+  },
+  "first_draw_refinement": {
+    "31": {
+      "job": "cab13bab6c7e4560b7e516cae5a2417b",
+      "spectrum": [
+        0.37230764929438875,
+        0.30027926348274975,
+        0.30891123776803164
+      ],
+      "worst_band_power": 0.30027926348274975,
+      "config_sha256": "86ee44382f54175ad6b07652e01caf3b0ea584a97c3118af1500716ec7e1389a",
+      "actual_device": "CPU / NumPy",
+      "native_wall_s": 0.14189276000251994
+    },
+    "63": {
+      "job": "9e947dbdd2d64cf897c571eec49d5ba5",
+      "spectrum": [
+        0.3723423429027515,
+        0.30027775605714163,
+        0.308962331904886
+      ],
+      "worst_band_power": 0.30027775605714163,
+      "config_sha256": "33870e33cade2478d026491198d3b643a40a47a90af0fb67c35d0db89019066b",
+      "actual_device": "CPU / NumPy",
+      "native_wall_s": 0.4719681110000238
+    }
+  },
+  "first_draw_near_classification_margin": false,
+  "independent_interval": {
+    "cases": 69,
+    "max_absolute_endpoint_difference": 6.661338147750939e-16,
+    "reference": "scipy.stats.beta.ppf",
+    "scipy": "1.17.1"
+  },
+  "independent_native_input": {
+    "schema": "isophotonix-independent-meep-rectangular-grating",
+    "registered_procedure_sha256": "c9719018812acedd11d5cc1697a42f7be310ea9aa286cb58ff60f47dca0cb4bb",
+    "selected_job": "6dd2569693994af89bc02b3128bb031e",
+    "wavelength_um": [
+      0.406,
+      0.416,
+      0.426
+    ],
+    "cases": [
+      {
+        "id": "selected-grating-tm",
+        "polarization": "TM",
+        "layers": [
+          {
+            "width_um": 0.45,
+            "thickness_um": 0.333,
+            "x_um": -0.6735
+          },
+          {
+            "width_um": 1.4,
+            "thickness_um": 0.281,
+            "x_um": -0.07250000000000001
+          },
+          {
+            "width_um": 1.866,
+            "thickness_um": 1.248,
+            "x_um": 0
+          }
+        ],
+        "period_um": 1.866,
+        "top_index": 1.0,
+        "groove_index": 1.0,
+        "bottom_index": 1.0,
+        "ridge_index": 1.46847
+      }
+    ]
+  },
+  "native": [
+    {
+      "mesh": 128,
+      "window": [
+        320,
+        80
+      ],
+      "sha256": "f24e791e071f79750ed0d69d2201cb365dc4aa880541dc14746c6ae1a5d85ded",
+      "version": "1.35.0",
+      "device": "CPU",
+      "wall_s": 51.52062714599742,
+      "stages": {
+        "reference": {
+          "wall_s": 20.67948315600006,
+          "time_steps": 64024,
+          "time_um_c": 466.6749375,
+          "dft_drift": [
+            5.525600615144466e-15,
+            2.9972738068199656e-15,
+            2.1235276375806847e-15
+          ]
+        },
+        "device": {
+          "wall_s": 30.650918128998455,
+          "time_steps": 64024,
+          "time_um_c": 466.6749375,
+          "dft_drift": [
+            0.00021015414645212164,
+            0.00015626337120040116,
+            0.0005261670196182093
+          ]
+        }
+      },
+      "physical_planes": {
+        "source": -2.055515625,
+        "incident_monitor": -1.42865625,
+        "front": -0.931,
+        "rear": 0.931,
+        "transmission_monitor": 1.42865625
+      },
+      "power_error": 0.0268646317314689,
+      "phase_error_rad": 0.42803743823798,
+      "flux_closure": 3.631064345688273e-05,
+      "maximum_receiver_drift": 0.0005261670196182093,
+      "comparisons": {
+        "r": {
+          "order_power_error": [
+            [
+              0.0018462539331322732,
+              -0.00431192556310995,
+              0.0038869468410866782,
+              -0.0008277090014862623,
+              0.0012949895298356444,
+              0.0009660380280572059,
+              -0.004926211375104069,
+              -2.7540139397944086e-06,
+              0.005581350596138309
+            ],
+            [
+              0.0016357471159848223,
+              -0.0007177314748281413,
+              0.0004653194981758082,
+              0.007473421036979828,
+              0.001454307480907054,
+              0.0018915729204446166,
+              -0.00011709595606863556,
+              0.0003921094731246088,
+              0.0013925476049166056
+            ],
+            [
+              -0.002005825707062197,
+              0.00017938733287758447,
+              0.003164265883337201,
+              -0.007943770223178003,
+              0.004045340976029273,
+              -0.0018476452286189868,
+              8.802040025338541e-05,
+              0.00022634016809062194,
+              -0.0018315695921357622
+            ]
+          ],
+          "maximum_order_power_error": 0.007943770223178003,
+          "eligible_phases": [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ]
+          ],
+          "phase_difference_rad": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              -0.162948570917013,
+              -0.17304671081899195,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              -0.10629571809481071,
+              -0.2466179520807905,
+              -0.20809792129891913,
+              -0.31656412612385104,
+              null,
+              -0.39555573158824814
+            ]
+          ],
+          "maximum_eligible_phase_error_rad": 0.39555573158824814
+        },
+        "t": {
+          "order_power_error": [
+            [
+              -0.009919376455026958,
+              -0.0005292024589128387,
+              0.0074431227563351715,
+              0.008406503248292008,
+              0.009923024119162543,
+              -0.00469344921826538,
+              -0.004457750793023005,
+              -0.003810252060331129,
+              -0.008176053748617934
+            ],
+            [
+              -0.004362714343071717,
+              -6.075655185574849e-05,
+              0.003477365871237814,
+              -0.009333216395593757,
+              0.005867001932440052,
+              -0.0008106159054709801,
+              -0.005191761436808148,
+              -0.01369003516223144,
+              0.007750263932239709
+            ],
+            [
+              -0.0012938310295227476,
+              2.7412877773519927e-05,
+              -0.007040146981608375,
+              -0.010358176391338958,
+              -0.007661746604329556,
+              -0.0012102593809052674,
+              0.010097698871425115,
+              0.0268646317314689,
+              -0.0052051788067602476
+            ]
+          ],
+          "maximum_order_power_error": 0.0268646317314689,
+          "eligible_phases": [
+            [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              false,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true,
+              false
+            ]
+          ],
+          "phase_difference_rad": [
+            [
+              -0.25710391432721325,
+              null,
+              -0.17287838255988744,
+              -0.18383260528375583,
+              -0.19739566424400337,
+              -0.1957383687103443,
+              -0.1278901051778463,
+              -0.09706292302177202,
+              -0.42803743823798
+            ],
+            [
+              -0.1700287527564671,
+              null,
+              -0.13318338652140274,
+              -0.15069691535461616,
+              -0.16584579758505372,
+              -0.19995553470483213,
+              -0.13727664410058282,
+              -0.18236358088471907,
+              -0.21801831136341118
+            ],
+            [
+              0.03794622524660841,
+              null,
+              -0.1421307963562303,
+              -0.1547226120015441,
+              -0.13449329368104967,
+              null,
+              -0.22070763305556607,
+              -0.16879316787325657,
+              null
+            ]
+          ],
+          "maximum_eligible_phase_error_rad": 0.42803743823798
+        }
+      },
+      "checks": {
+        "power": false,
+        "phase": false,
+        "flux": true,
+        "settlement": false
+      }
+    },
+    {
+      "mesh": 128,
+      "window": [
+        640,
+        160
+      ],
+      "sha256": "e73bbbdddea6f6d719c6694e536ca8bd9e9ad10839fe479cf8ed8383dea4f89e",
+      "version": "1.35.0",
+      "device": "CPU",
+      "wall_s": 46.985357648998615,
+      "stages": {
+        "reference": {
+          "wall_s": 21.010114862998307,
+          "time_steps": 118900,
+          "time_um_c": 866.66953125,
+          "dft_drift": [
+            7.527137973130785e-15,
+            7.679469948360324e-15,
+            5.472972623684827e-15
+          ]
+        },
+        "device": {
+          "wall_s": 25.843348918999254,
+          "time_steps": 118900,
+          "time_um_c": 866.66953125,
+          "dft_drift": [
+            2.4551681840059225e-06,
+            1.6378273760899625e-06,
+            4.202546625555622e-06
+          ]
+        }
+      },
+      "physical_planes": {
+        "source": -2.055515625,
+        "incident_monitor": -1.42865625,
+        "front": -0.931,
+        "rear": 0.931,
+        "transmission_monitor": 1.42865625
+      },
+      "power_error": 0.026860109336539872,
+      "phase_error_rad": 0.42803427104205055,
+      "flux_closure": 2.055677641443765e-07,
+      "maximum_receiver_drift": 4.202546625555622e-06,
+      "comparisons": {
+        "r": {
+          "order_power_error": [
+            [
+              0.0018459322436791136,
+              -0.0043071910060018875,
+              0.003884030431843602,
+              -0.0008258418804026908,
+              0.0012954992990426568,
+              0.0009662726987741922,
+              -0.004926116445768311,
+              -3.0614789415833905e-06,
+              0.0055820133085082956
+            ],
+            [
+              0.0016334293604114052,
+              -0.0007213160381786465,
+              0.0004644536394735098,
+              0.0074766276115165,
+              0.00145171743251102,
+              0.0018923821079812738,
+              -0.00011726673006237935,
+              0.00039249279404546884,
+              0.001398508149611533
+            ],
+            [
+              -0.0020037075920634473,
+              0.00017237689528210552,
+              0.003162884718166966,
+              -0.007956382442001687,
+              0.004047190785354135,
+              -0.001853151711251888,
+              9.157118363238917e-05,
+              0.00022758997601748585,
+              -0.001822242474949859
+            ]
+          ],
+          "maximum_order_power_error": 0.007956382442001687,
+          "eligible_phases": [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ]
+          ],
+          "phase_difference_rad": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              -0.1629606937437079,
+              -0.17311234224672722,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              -0.10620230223074452,
+              -0.24691561672595982,
+              -0.20803786772830757,
+              -0.3166131326525112,
+              null,
+              -0.39614035264841013
+            ]
+          ],
+          "maximum_eligible_phase_error_rad": 0.39614035264841013
+        },
+        "t": {
+          "order_power_error": [
+            [
+              -0.009915205311934284,
+              -0.0005288766046886854,
+              0.0074415198705295865,
+              0.008401095576818285,
+              0.00991758188751482,
+              -0.004692475565992046,
+              -0.004457775242885431,
+              -0.0037977617316638373,
+              -0.00815009828633878
+            ],
+            [
+              -0.004371633123104707,
+              -6.0793503902529484e-05,
+              0.003480088251706759,
+              -0.009329918249857794,
+              0.005870227900196673,
+              -0.0008097300333825171,
+              -0.005196068503877979,
+              -0.013709591179358424,
+              0.007739407628429257
+            ],
+            [
+              -0.0012848676042854848,
+              2.7227825872054906e-05,
+              -0.00703879549984196,
+              -0.010362802399431992,
+              -0.007670091593990347,
+              -0.0012077482587563564,
+              0.01008107491366271,
+              0.026860109336539872,
+              -0.0052117636381058315
+            ]
+          ],
+          "maximum_order_power_error": 0.026860109336539872,
+          "eligible_phases": [
+            [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              false,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true,
+              false
+            ]
+          ],
+          "phase_difference_rad": [
+            [
+              -0.2574047147148941,
+              null,
+              -0.1728488946200871,
+              -0.18382962837632194,
+              -0.1973961443833116,
+              -0.19565313765706874,
+              -0.12796906438870995,
+              -0.0971981883414882,
+              -0.42803427104205055
+            ],
+            [
+              -0.1698623176212266,
+              null,
+              -0.1331972058975785,
+              -0.15069618310349725,
+              -0.1658420518008846,
+              -0.20000241258222595,
+              -0.13723047415383074,
+              -0.1823582401867975,
+              -0.2181167364735489
+            ],
+            [
+              0.03718315373290632,
+              null,
+              -0.1420790951256678,
+              -0.15471067950164216,
+              -0.13448104015691387,
+              null,
+              -0.22080086763604911,
+              -0.16910338932620123,
+              null
+            ]
+          ],
+          "maximum_eligible_phase_error_rad": 0.42803427104205055
+        }
+      },
+      "checks": {
+        "power": false,
+        "phase": false,
+        "flux": true,
+        "settlement": true
+      }
+    },
+    {
+      "mesh": 256,
+      "window": [
+        320,
+        80
+      ],
+      "sha256": "0fb755af40659db6042984a95001803d0ef4e5e9d3b501a5dde3fa8beb60c0c9",
+      "version": "1.35.0",
+      "device": "CPU",
+      "wall_s": 740.0119538880026,
+      "stages": {
+        "reference": {
+          "wall_s": 383.03606469499937,
+          "time_steps": 128047,
+          "time_um_c": 466.67129296875,
+          "dft_drift": [
+            5.882297728094996e-15,
+            7.706818711899532e-15,
+            7.608265715453561e-15
+          ]
+        },
+        "device": {
+          "wall_s": 356.3962506079988,
+          "time_steps": 128047,
+          "time_um_c": 466.67129296875,
+          "dft_drift": [
+            0.0004762141483363608,
+            0.00027751812656008086,
+            0.00048476275489995853
+          ]
+        }
+      },
+      "physical_planes": {
+        "source": -2.0482265625,
+        "incident_monitor": -1.42865625,
+        "front": -0.931,
+        "rear": 0.931,
+        "transmission_monitor": 1.42865625
+      },
+      "power_error": 0.005728207557220977,
+      "phase_error_rad": 0.09948329832511663,
+      "flux_closure": 6.997244437489947e-05,
+      "maximum_receiver_drift": 0.00048476275489995853,
+      "comparisons": {
+        "r": {
+          "order_power_error": [
+            [
+              0.0003558984781861789,
+              -0.0007535125938784926,
+              0.0008697265161130667,
+              -8.99501186392461e-05,
+              0.000608182102250562,
+              0.0005945825002675463,
+              -0.0011406666912675244,
+              8.677044900230572e-06,
+              0.0017878416756006172
+            ],
+            [
+              0.0004566670757150653,
+              -0.00027057853585272986,
+              7.756696772755266e-05,
+              0.0021485199452128297,
+              0.0002339527925451241,
+              0.00043235008012529504,
+              -2.0832462353681525e-05,
+              0.0001360833310023945,
+              0.0007628382605220259
+            ],
+            [
+              -0.00023348219756301513,
+              -7.608723339914058e-05,
+              0.0005676591407008666,
+              -0.0014408747068184354,
+              0.00046058150924119245,
+              -0.0008303803606860873,
+              -0.0001274127027194004,
+              2.962512215415585e-05,
+              -0.0009065201128847337
+            ]
+          ],
+          "maximum_order_power_error": 0.0021485199452128297,
+          "eligible_phases": [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ]
+          ],
+          "phase_difference_rad": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              -0.03736491397383117,
+              -0.05490151193745031,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              -0.016948986704970494,
+              -0.06270248307060206,
+              -0.04401593359159985,
+              -0.07181075877381128,
+              null,
+              -0.08904705446696558
+            ]
+          ],
+          "maximum_eligible_phase_error_rad": 0.08904705446696558
+        },
+        "t": {
+          "order_power_error": [
+            [
+              -0.003133542436705921,
+              -0.00011078808954367392,
+              0.001496216323890076,
+              0.0020408813629506084,
+              0.0014818484758784278,
+              -0.0011433648310635522,
+              -0.00043491753160461444,
+              0.0003329663766744595,
+              -0.00332221196051824
+            ],
+            [
+              -0.0016259695426869732,
+              -2.2620303103610916e-06,
+              0.0011181270783980068,
+              -0.0018418936536919173,
+              0.0012678661089015886,
+              -4.207339912596156e-05,
+              -0.001486966709656673,
+              -0.003996770547779638,
+              0.0020852334573582265
+            ],
+            [
+              0.00022139232399022088,
+              1.129367292678099e-06,
+              -0.0016491031371660275,
+              -0.0026409781824601186,
+              -0.0013433095982486598,
+              8.494479312039227e-06,
+              0.0012123629348625709,
+              0.005728207557220977,
+              0.0006481885692986393
+            ]
+          ],
+          "maximum_order_power_error": 0.005728207557220977,
+          "eligible_phases": [
+            [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              false,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true,
+              false
+            ]
+          ],
+          "phase_difference_rad": [
+            [
+              -0.057835093139646805,
+              null,
+              -0.045225947458714014,
+              -0.04690552216155868,
+              -0.04957148678264868,
+              -0.04141055510018705,
+              -0.030664596153319252,
+              -0.021529456143616333,
+              -0.09948329832511663
+            ],
+            [
+              -0.0428018645018562,
+              null,
+              -0.0331772654082019,
+              -0.036831074404280906,
+              -0.0405358543616158,
+              -0.05095575016354328,
+              -0.032555909983591744,
+              -0.04773069363954846,
+              -0.057924775814713635
+            ],
+            [
+              0.002916589376046071,
+              null,
+              -0.03225517221449606,
+              -0.0372020127887223,
+              -0.031693077195172295,
+              null,
+              -0.055377957038275014,
+              -0.049515349591168524,
+              null
+            ]
+          ],
+          "maximum_eligible_phase_error_rad": 0.09948329832511663
+        }
+      },
+      "checks": {
+        "power": true,
+        "phase": false,
+        "flux": true,
+        "settlement": false
+      }
+    }
+  ],
+  "finest_registered_native_checked": false,
+  "finest_available_native_passed": false
+}

@@ -32,7 +32,7 @@ def sweep_router(manager, submit, archive_response):
             variant = normalize_project(case['project'])
             ticket = {key: case[key] for key in ('index', 'coordinates', 'config_sha256', 'project_sha256')}
             ticket.update(request_id=str(request_id), plan_sha256=registered['plan_sha256'],
-                          axes=registered['axes'], count=len(registered['cases']))
+                          axes=registered['axes'], sampling=registered['sampling'], count=len(registered['cases']))
             try:
                 job = submit(variant.compile(study_id), snapshot(variant, study_id),
                              queue_options=('normal', [], case['estimate']), sweep_request=ticket)
@@ -54,6 +54,18 @@ def sweep_router(manager, submit, archive_response):
             raise HTTPException(404, str(error)) from error
         except (ValueError, OSError, TypeError, KeyError) as error:
             raise HTTPException(409, str(error)) from error
+
+    @router.get('/api/analysis/project-sweeps/{request_id}/objective')
+    def objective(request_id: UUID, direction: Literal['t','r']='t', order: int=Query(0,ge=-63,le=63),
+                  parameter: Literal['S11','S21','S12','S22']='S21',
+                  objective: Literal['maximize-minimum','minimize-maximum']='maximize-minimum',
+                  threshold: float=Query(.25,ge=0,allow_inf_nan=False)):
+        from .design_objectives import analyze
+        measured=report(request_id,direction,order,parameter)
+        try:
+            return analyze(measured,objective,threshold)
+        except ValueError as error:
+            raise HTTPException(422,str(error)) from error
 
     @router.get('/api/analysis/project-sweeps/{request_id}/reproduce')
     def reproduce(request_id: UUID):

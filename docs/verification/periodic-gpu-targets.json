@@ -1,0 +1,362 @@
+{
+  "te": {
+    "job": "0ae6cfeb70a5474294c53b763522a896",
+    "project_id": "048be364b07d2ac3ed7c478600cb8b39",
+    "study_type": "periodic-te",
+    "placement": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "versions": {
+      "numpy": "2.4.6",
+      "pydantic": "2.13.4",
+      "jax": "0.10.2",
+      "jaxlib": "0.10.2"
+    },
+    "numerical": {
+      "field_component": "Ey",
+      "field_units": "relative to unit incident Ey amplitude",
+      "field_shape": [
+        52,
+        121
+      ],
+      "frame_count": 0,
+      "requested_duration_fs": null,
+      "actual_duration_fs": null,
+      "precision": "complex128",
+      "timings": {
+        "synchronized_solver_wall_s": 9.793865675001143,
+        "cuda_event_elapsed_seconds": 9.400064453125,
+        "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+      },
+      "study_type": "periodic-te",
+      "dimensions": "2D",
+      "components": [
+        "Ey"
+      ],
+      "retained_fourier_orders": 31,
+      "wavelength_samples": 5,
+      "sampled_field_is_complex": true,
+      "field_omission_reason": null
+    },
+    "timings": {
+      "synchronized_solver_wall_s": 9.793865675001143,
+      "cuda_event_elapsed_seconds": 9.400064453125,
+      "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+    },
+    "duration_including_worker_start_s": 15.793,
+    "sha256": "8abe396eb58435da3ddb76c8dd4b53adfe7af632802232bda466de29278de2da",
+    "maximum_absolute_differences_from_cpu": {
+      "wavelength_um": 0.0,
+      "orders": 0.0,
+      "valid_bin": 0.0,
+      "r": 2.548077955740615e-13,
+      "power_r": 1.1834977442504169e-13,
+      "t": 3.7566412846829707e-13,
+      "power_t": 1.1668443988810395e-13,
+      "x_um": 0.0,
+      "depth_um": 0.0,
+      "epsilon": 0.0,
+      "electric": 1.8333211335730919e-13
+    },
+    "export_replays": {
+      "schema": "isophotonix-periodic-export-replay-v1",
+      "project_id": "048be364b07d2ac3ed7c478600cb8b39",
+      "study_type": "periodic-te",
+      "solver": "fourier-modal",
+      "bundle_sha256": "c09162dd31ce1f49e2f565e36c799e1d8db49371b6004b9e5f459e48a2121d3d",
+      "reference_device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "replays": {
+        "python": {
+          "all_arrays_exact": false,
+          "max_absolute_by_array": {
+            "wavelength_um": 0.0,
+            "orders": 0.0,
+            "valid_bin": 0.0,
+            "r": 0.0,
+            "power_r": 0.0,
+            "t": 0.0,
+            "power_t": 0.0,
+            "x_um": 0.0,
+            "depth_um": 0.0,
+            "epsilon": 0.0,
+            "electric": 2.5918417478740242e-15
+          },
+          "physical_results_passed": true,
+          "source_preserved": true,
+          "versions_match": true,
+          "device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "timings": {
+            "synchronized_solver_wall_s": 8.472095719000208,
+            "cuda_event_elapsed_seconds": 8.131271484375,
+            "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+          }
+        },
+        "notebook": {
+          "all_arrays_exact": false,
+          "max_absolute_by_array": {
+            "wavelength_um": 0.0,
+            "orders": 0.0,
+            "valid_bin": 0.0,
+            "r": 0.0,
+            "power_r": 0.0,
+            "t": 0.0,
+            "power_t": 0.0,
+            "x_um": 0.0,
+            "depth_um": 0.0,
+            "epsilon": 0.0,
+            "electric": 1.7342238036525468e-15
+          },
+          "physical_results_passed": true,
+          "source_preserved": true,
+          "versions_match": true,
+          "device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "timings": {
+            "synchronized_solver_wall_s": 9.536481246999756,
+            "cuda_event_elapsed_seconds": 9.1542021484375,
+            "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+          },
+          "rendered_png_outputs": 1,
+          "executed_code_cells": 6
+        }
+      }
+    }
+  },
+  "tm": {
+    "job": "26c3b171944d442abcce559dc6df5b9d",
+    "project_id": "a2228a5751edb9413d82f72fb1b69c15",
+    "study_type": "periodic-tm",
+    "placement": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "versions": {
+      "numpy": "2.4.6",
+      "pydantic": "2.13.4",
+      "jax": "0.10.2",
+      "jaxlib": "0.10.2"
+    },
+    "numerical": {
+      "field_component": "Hy",
+      "field_units": "relative to unit incident Hy amplitude",
+      "field_shape": [
+        286,
+        249
+      ],
+      "frame_count": 0,
+      "requested_duration_fs": null,
+      "actual_duration_fs": null,
+      "precision": "complex128",
+      "timings": {
+        "synchronized_solver_wall_s": 11.388989767001476,
+        "cuda_event_elapsed_seconds": 10.9294462890625,
+        "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+      },
+      "study_type": "periodic-tm",
+      "dimensions": "2D",
+      "components": [
+        "Hy"
+      ],
+      "retained_fourier_orders": 63,
+      "wavelength_samples": 1,
+      "sampled_field_is_complex": true,
+      "field_omission_reason": null
+    },
+    "timings": {
+      "synchronized_solver_wall_s": 11.388989767001476,
+      "cuda_event_elapsed_seconds": 10.9294462890625,
+      "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+    },
+    "duration_including_worker_start_s": 18.352,
+    "sha256": "e80b93c508b2c2884c2e492051a5a2a6fb581a0a2914518539e8913ca25ade43",
+    "maximum_absolute_differences_from_cpu": {
+      "wavelength_um": 0.0,
+      "orders": 0.0,
+      "valid_bin": 0.0,
+      "r": 1.1213615374858275e-14,
+      "power_r": 9.08995101411847e-16,
+      "t": 1.7061101955465775e-14,
+      "power_t": 1.201816424156732e-14,
+      "x_um": 0.0,
+      "depth_um": 0.0,
+      "epsilon": 0.0,
+      "magnetic": 1.3289332504526721e-13
+    },
+    "export_replays": {
+      "schema": "isophotonix-periodic-export-replay-v1",
+      "project_id": "a2228a5751edb9413d82f72fb1b69c15",
+      "study_type": "periodic-tm",
+      "solver": "fourier-modal",
+      "bundle_sha256": "2b318bef2c2d8a75c368943c4bf85ee93a632b8a4d35c99596d5f19cbfe7707c",
+      "reference_device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "replays": {
+        "python": {
+          "all_arrays_exact": false,
+          "max_absolute_by_array": {
+            "wavelength_um": 0.0,
+            "orders": 0.0,
+            "valid_bin": 0.0,
+            "r": 5.830322762800934e-16,
+            "power_r": 1.1796119636642288e-16,
+            "t": 6.889005246984496e-16,
+            "power_t": 7.216449660063518e-16,
+            "x_um": 0.0,
+            "depth_um": 0.0,
+            "epsilon": 0.0,
+            "magnetic": 3.919338877468061e-15
+          },
+          "physical_results_passed": true,
+          "source_preserved": true,
+          "versions_match": true,
+          "device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "timings": {
+            "synchronized_solver_wall_s": 11.042588701002387,
+            "cuda_event_elapsed_seconds": 10.587990234375,
+            "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+          }
+        },
+        "notebook": {
+          "all_arrays_exact": false,
+          "max_absolute_by_array": {
+            "wavelength_um": 0.0,
+            "orders": 0.0,
+            "valid_bin": 0.0,
+            "r": 0.0,
+            "power_r": 0.0,
+            "t": 0.0,
+            "power_t": 0.0,
+            "x_um": 0.0,
+            "depth_um": 0.0,
+            "epsilon": 0.0,
+            "magnetic": 1.0190492755571723e-15
+          },
+          "physical_results_passed": true,
+          "source_preserved": true,
+          "versions_match": true,
+          "device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "timings": {
+            "synchronized_solver_wall_s": 11.29355656899861,
+            "cuda_event_elapsed_seconds": 10.8482080078125,
+            "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+          },
+          "rendered_png_outputs": 1,
+          "executed_code_cells": 6
+        }
+      }
+    }
+  },
+  "slant": {
+    "job": "33d1643595b54c9e993216358fd8fd5d",
+    "project_id": "7bb196f222015792c7acb03857492246",
+    "study_type": "periodic-te",
+    "placement": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "versions": {
+      "numpy": "2.4.6",
+      "pydantic": "2.13.4",
+      "jax": "0.10.2",
+      "jaxlib": "0.10.2"
+    },
+    "numerical": {
+      "field_component": "Ey",
+      "field_units": "relative to unit incident Ey amplitude",
+      "field_shape": [
+        217,
+        249
+      ],
+      "frame_count": 0,
+      "requested_duration_fs": null,
+      "actual_duration_fs": null,
+      "precision": "complex128",
+      "timings": {
+        "synchronized_solver_wall_s": 10.434294394999597,
+        "cuda_event_elapsed_seconds": 10.0238173828125,
+        "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+      },
+      "study_type": "periodic-te",
+      "dimensions": "2D",
+      "components": [
+        "Ey"
+      ],
+      "retained_fourier_orders": 63,
+      "wavelength_samples": 1,
+      "sampled_field_is_complex": true,
+      "field_omission_reason": null
+    },
+    "timings": {
+      "synchronized_solver_wall_s": 10.434294394999597,
+      "cuda_event_elapsed_seconds": 10.0238173828125,
+      "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+    },
+    "duration_including_worker_start_s": 16.594,
+    "sha256": "061809cc41f9d8487f233e65218607bee06e6d7850b1647545a3193ad5e82aa6",
+    "maximum_absolute_differences_from_cpu": {
+      "wavelength_um": 0.0,
+      "orders": 0.0,
+      "valid_bin": 0.0,
+      "r": 1.400151710850638e-13,
+      "power_r": 2.3109986146963024e-14,
+      "t": 1.281821199742297e-13,
+      "power_t": 3.7816971776294395e-14,
+      "x_um": 0.0,
+      "depth_um": 0.0,
+      "epsilon": 0.0,
+      "electric": 4.2969710283485996e-13
+    },
+    "export_replays": {
+      "schema": "isophotonix-periodic-export-replay-v1",
+      "project_id": "7bb196f222015792c7acb03857492246",
+      "study_type": "periodic-te",
+      "solver": "fourier-modal",
+      "bundle_sha256": "f78b86578f4a7cf8fe88273ea7a1b0a30459979c9480008433da941048fc367d",
+      "reference_device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "replays": {
+        "python": {
+          "all_arrays_exact": true,
+          "max_absolute_by_array": {
+            "wavelength_um": 0.0,
+            "orders": 0.0,
+            "valid_bin": 0.0,
+            "r": 0.0,
+            "power_r": 0.0,
+            "t": 0.0,
+            "power_t": 0.0,
+            "x_um": 0.0,
+            "depth_um": 0.0,
+            "epsilon": 0.0,
+            "electric": 0.0
+          },
+          "physical_results_passed": true,
+          "source_preserved": true,
+          "versions_match": true,
+          "device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "timings": {
+            "synchronized_solver_wall_s": 8.93589450500076,
+            "cuda_event_elapsed_seconds": 8.5861259765625,
+            "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+          }
+        },
+        "notebook": {
+          "all_arrays_exact": false,
+          "max_absolute_by_array": {
+            "wavelength_um": 0.0,
+            "orders": 0.0,
+            "valid_bin": 0.0,
+            "r": 0.0,
+            "power_r": 0.0,
+            "t": 0.0,
+            "power_t": 0.0,
+            "x_um": 0.0,
+            "depth_um": 0.0,
+            "epsilon": 0.0,
+            "electric": 1.4131513575463616e-15
+          },
+          "physical_results_passed": true,
+          "source_preserved": true,
+          "versions_match": true,
+          "device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "timings": {
+            "synchronized_solver_wall_s": 9.249399551998067,
+            "cuda_event_elapsed_seconds": 8.8878271484375,
+            "cuda_event_scope": "Complete synchronized spectral solves and sampled fields, including first-use compilation and host dispatch gaps. Exclusive kernel time is unmeasured."
+          },
+          "rendered_png_outputs": 1,
+          "executed_code_cells": 6
+        }
+      }
+    }
+  }
+}

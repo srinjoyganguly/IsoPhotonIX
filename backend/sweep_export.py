@@ -48,7 +48,7 @@ def sweep_archive(directory, rows, target):
             case = {k: ticket[k] for k in ('index','coordinates','config_sha256','project_sha256')}
             cases.append({**case, 'job_id': job['id'], 'files': files})
         document = {'schema': 'isophotonix-standalone-sweep-v1', 'plan_sha256': first['plan_sha256'],
-                    'axes': first['axes'], 'cases': cases, 'unique_uncompressed_bytes': total,
+                    'axes': first['axes'], 'sampling': first.get('sampling',{'kind':'cartesian'}), 'cases': cases, 'unique_uncompressed_bytes': total,
                     'unique_files': len(sizes)}
         bundle.writestr('sweep.json', json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False)+'\n')
         bundle.writestr('sweep.py', Path(__file__).with_name('sweep_replay.py').read_bytes())
