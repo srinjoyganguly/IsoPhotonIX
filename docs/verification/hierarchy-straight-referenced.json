@@ -1,0 +1,1101 @@
+{
+  "schema": "isophotonix-straight-referenced-circuit-v1",
+  "protocol_sha256": "8d2f3073d81b329048b38050510abd4dd40a43f095c7afc28c84c7bb05afd346",
+  "original_four_port_sha256": "3dc0ae69abe48481fabfc7bc088546ad4d22a85d51f010b81d456c4f6910dfbb",
+  "travelling_phase_sha256": "d30621249bceb3c216665c5165f0807d0bea4349b2741295d618384f7ce52574",
+  "phase_tolerance_rad": 0.12,
+  "straight_references": [
+    {
+      "mesh": 16,
+      "launch": "left_upper",
+      "wavelength_um": 1.5995872033023737,
+      "planes_um": [
+        -9.5,
+        9.5
+      ],
+      "meep_H": [
+        0.9853313599550018,
+        0.1703099820412427
+      ],
+      "fdtdx_H": [
+        0.993782432908952,
+        0.10992793184839417
+      ],
+      "meep_power": 0.9998833788936616,
+      "fdtdx_power": 0.9996876741589007,
+      "measured_meep_late_delta_rad": 5.5312361269128544e-08,
+      "cuda_late_bound_rad": 7.986650369944675e-10,
+      "meep_repeat_incident_power_error": 2.220446049250313e-16,
+      "meep_direct_field_extrapolation_error_rad": 6.980782862892187e-05,
+      "meep_steps": 5633,
+      "meep_wall_seconds": 1171.27692837,
+      "meep_sha256": "ca5840df510a1c1f1dbb776cdd28ee81df0536b944412de050b15bd035e155e7",
+      "fdtdx_sha256": "09b7a3a1ff62f3df946d988d036297d3f8f49c691460fd156ba7a97a4e1056e2",
+      "reference_pass": true
+    },
+    {
+      "mesh": 16,
+      "launch": "left_upper",
+      "wavelength_um": 1.55,
+      "planes_um": [
+        -9.5,
+        9.5
+      ],
+      "meep_H": [
+        -0.6311765062584447,
+        -0.7756337810272298
+      ],
+      "fdtdx_H": [
+        -0.681758308093039,
+        -0.7315755832272022
+      ],
+      "meep_power": 0.9999915443232131,
+      "fdtdx_power": 0.999997224628104,
+      "measured_meep_late_delta_rad": 2.5450664528309945e-09,
+      "cuda_late_bound_rad": 5.88350487265295e-10,
+      "meep_repeat_incident_power_error": 2.220446049250313e-16,
+      "meep_direct_field_extrapolation_error_rad": -0.00010310968529695072,
+      "meep_steps": 5633,
+      "meep_wall_seconds": 1171.27692837,
+      "meep_sha256": "ca5840df510a1c1f1dbb776cdd28ee81df0536b944412de050b15bd035e155e7",
+      "fdtdx_sha256": "09b7a3a1ff62f3df946d988d036297d3f8f49c691460fd156ba7a97a4e1056e2",
+      "reference_pass": true
+    },
+    {
+      "mesh": 16,
+      "launch": "left_upper",
+      "wavelength_um": 1.5033947623666344,
+      "planes_um": [
+        -9.5,
+        9.5
+      ],
+      "meep_H": [
+        -0.02940716250719369,
+        0.9995118227978691
+      ],
+      "fdtdx_H": [
+        0.0442176585632765,
+        0.9990512342058439
+      ],
+      "meep_power": 0.9998886651194435,
+      "fdtdx_power": 1.0000585698970383,
+      "measured_meep_late_delta_rad": 3.1043639442649845e-10,
+      "cuda_late_bound_rad": 8.034804064691095e-10,
+      "meep_repeat_incident_power_error": 0.0,
+      "meep_direct_field_extrapolation_error_rad": -0.00033722349604550946,
+      "meep_steps": 5633,
+      "meep_wall_seconds": 1171.27692837,
+      "meep_sha256": "ca5840df510a1c1f1dbb776cdd28ee81df0536b944412de050b15bd035e155e7",
+      "fdtdx_sha256": "09b7a3a1ff62f3df946d988d036297d3f8f49c691460fd156ba7a97a4e1056e2",
+      "reference_pass": true
+    },
+    {
+      "mesh": 16,
+      "launch": "right_upper",
+      "wavelength_um": 1.5995872033023737,
+      "planes_um": [
+        9.5,
+        -9.5
+      ],
+      "meep_H": [
+        0.9853313326595551,
+        0.1703099593150547
+      ],
+      "fdtdx_H": [
+        0.9937710478355808,
+        0.10992919413233916
+      ],
+      "meep_power": 0.9998833173625503,
+      "fdtdx_power": 0.9996653232388137,
+      "measured_meep_late_delta_rad": -8.675526688588155e-11,
+      "cuda_late_bound_rad": 4.1682729350319284e-10,
+      "meep_repeat_incident_power_error": 0.0,
+      "meep_direct_field_extrapolation_error_rad": 6.979542928256627e-05,
+      "meep_steps": 5633,
+      "meep_wall_seconds": 1172.6236091859973,
+      "meep_sha256": "ddbe35ed62de312e6a0fa2d56c88b2d148e8bac4d8528c079135853765e0d720",
+      "fdtdx_sha256": "6b7be74a1ebc037ed560a3ad581d2dc2ed6244a4ffe68a645d7edd4d04349dba",
+      "reference_pass": true
+    },
+    {
+      "mesh": 16,
+      "launch": "right_upper",
+      "wavelength_um": 1.55,
+      "planes_um": [
+        9.5,
+        -9.5
+      ],
+      "meep_H": [
+        -0.631176685648399,
+        -0.7756336622689394
+      ],
+      "fdtdx_H": [
+        -0.6817580064712159,
+        -0.7315753346504175
+      ],
+      "meep_power": 0.999991586550825,
+      "fdtdx_power": 0.9999964496564768,
+      "measured_meep_late_delta_rad": 3.007086265403154e-10,
+      "cuda_late_bound_rad": 3.070648541138273e-10,
+      "meep_repeat_incident_power_error": 0.0,
+      "meep_direct_field_extrapolation_error_rad": -0.00010332937367377894,
+      "meep_steps": 5633,
+      "meep_wall_seconds": 1172.6236091859973,
+      "meep_sha256": "ddbe35ed62de312e6a0fa2d56c88b2d148e8bac4d8528c079135853765e0d720",
+      "fdtdx_sha256": "6b7be74a1ebc037ed560a3ad581d2dc2ed6244a4ffe68a645d7edd4d04349dba",
+      "reference_pass": true
+    },
+    {
+      "mesh": 16,
+      "launch": "right_upper",
+      "wavelength_um": 1.5033947623666344,
+      "planes_um": [
+        9.5,
+        -9.5
+      ],
+      "meep_H": [
+        -0.02940696020027564,
+        0.9995117085343775
+      ],
+      "fdtdx_H": [
+        0.044222546561563277,
+        0.9990669514843739
+      ],
+      "meep_power": 0.9998884248055311,
+      "fdtdx_power": 1.00009040717267,
+      "measured_meep_late_delta_rad": 3.1042220030235145e-10,
+      "cuda_late_bound_rad": 4.1934588860652006e-10,
+      "meep_repeat_incident_power_error": 0.0,
+      "meep_direct_field_extrapolation_error_rad": -0.00033742816707284625,
+      "meep_steps": 5633,
+      "meep_wall_seconds": 1172.6236091859973,
+      "meep_sha256": "ddbe35ed62de312e6a0fa2d56c88b2d148e8bac4d8528c079135853765e0d720",
+      "fdtdx_sha256": "6b7be74a1ebc037ed560a3ad581d2dc2ed6244a4ffe68a645d7edd4d04349dba",
+      "reference_pass": true
+    },
+    {
+      "mesh": 20,
+      "launch": "left_upper",
+      "wavelength_um": 1.5995872033023737,
+      "planes_um": [
+        -9.5,
+        9.5
+      ],
+      "meep_H": [
+        -0.5533602453383479,
+        0.832891510013131
+      ],
+      "fdtdx_H": [
+        -0.45593690014466903,
+        0.889908883883149
+      ],
+      "meep_power": 0.99991582857287,
+      "fdtdx_power": 0.999816278527682,
+      "measured_meep_late_delta_rad": -2.2317717389407498e-10,
+      "cuda_late_bound_rad": 1.1427166248944218e-08,
+      "meep_repeat_incident_power_error": 0.0,
+      "meep_direct_field_extrapolation_error_rad": 7.744809323129486e-05,
+      "meep_steps": 7041,
+      "meep_wall_seconds": 2825.334496454001,
+      "meep_sha256": "12d6b9c1937144b1bd14eab7c35b230ee312ea9c7baae6d54d27e9d4ef6c84d6",
+      "fdtdx_sha256": "129df08f06a2aebb2ca652a7b1d2d255b0f73c199e6475e8a61be2ddebccc453",
+      "reference_pass": true
+    },
+    {
+      "mesh": 20,
+      "launch": "left_upper",
+      "wavelength_um": 1.55,
+      "planes_um": [
+        -9.5,
+        9.5
+      ],
+      "meep_H": [
+        0.9599015293726977,
+        -0.28031095525363003
+      ],
+      "fdtdx_H": [
+        0.9229830580442747,
+        -0.3848401142601762
+      ],
+      "meep_power": 0.9999851777272466,
+      "fdtdx_power": 0.9999996389805464,
+      "measured_meep_late_delta_rad": 2.3302168471145356e-09,
+      "cuda_late_bound_rad": 8.408989774845063e-09,
+      "meep_repeat_incident_power_error": 0.0,
+      "meep_direct_field_extrapolation_error_rad": -4.837385268874015e-05,
+      "meep_steps": 7041,
+      "meep_wall_seconds": 2825.334496454001,
+      "meep_sha256": "12d6b9c1937144b1bd14eab7c35b230ee312ea9c7baae6d54d27e9d4ef6c84d6",
+      "fdtdx_sha256": "129df08f06a2aebb2ca652a7b1d2d255b0f73c199e6475e8a61be2ddebccc453",
+      "reference_pass": true
+    },
+    {
+      "mesh": 20,
+      "launch": "left_upper",
+      "wavelength_um": 1.5033947623666344,
+      "planes_um": [
+        -9.5,
+        9.5
+      ],
+      "meep_H": [
+        -0.9265461111528894,
+        -0.3761022574030388
+      ],
+      "fdtdx_H": [
+        -0.9622167804915576,
+        -0.2723280179695123
+      ],
+      "meep_power": 0.9999406041162041,
+      "fdtdx_power": 1.0000236820307415,
+      "measured_meep_late_delta_rad": 2.7029978831677057e-10,
+      "cuda_late_bound_rad": 1.1471193189723478e-08,
+      "meep_repeat_incident_power_error": 0.0,
+      "meep_direct_field_extrapolation_error_rad": -0.00016869026949579966,
+      "meep_steps": 7041,
+      "meep_wall_seconds": 2825.334496454001,
+      "meep_sha256": "12d6b9c1937144b1bd14eab7c35b230ee312ea9c7baae6d54d27e9d4ef6c84d6",
+      "fdtdx_sha256": "129df08f06a2aebb2ca652a7b1d2d255b0f73c199e6475e8a61be2ddebccc453",
+      "reference_pass": true
+    },
+    {
+      "mesh": 20,
+      "launch": "right_upper",
+      "wavelength_um": 1.5995872033023737,
+      "planes_um": [
+        9.5,
+        -9.5
+      ],
+      "meep_H": [
+        -0.55336023600435,
+        0.832891549576085
+      ],
+      "fdtdx_H": [
+        -0.4559366872206342,
+        0.8899021549986628
+      ],
+      "meep_power": 0.999915884146042,
+      "fdtdx_power": 0.9998041082249904,
+      "measured_meep_late_delta_rad": -2.2317855925119087e-10,
+      "cuda_late_bound_rad": 1.2785315130757114e-08,
+      "meep_repeat_incident_power_error": 0.0,
+      "meep_direct_field_extrapolation_error_rad": 7.741923133685503e-05,
+      "meep_steps": 7041,
+      "meep_wall_seconds": 2829.886064112001,
+      "meep_sha256": "f9426fe3cc09191fa26e72000f5f78af58fc2ded36f51108519fd7e1d8cb2d6f",
+      "fdtdx_sha256": "fe7bc65a74be7c7432d0d53da0bb0239c83291c7d3ce220f5f6cd0869077f18a",
+      "reference_pass": true
+    },
+    {
+      "mesh": 20,
+      "launch": "right_upper",
+      "wavelength_um": 1.55,
+      "planes_um": [
+        9.5,
+        -9.5
+      ],
+      "meep_H": [
+        0.9599015279393633,
+        -0.2803110973875148
+      ],
+      "fdtdx_H": [
+        0.9229825704131812,
+        -0.3848400059184974
+      ],
+      "meep_power": 0.9999852546589171,
+      "fdtdx_power": 0.9999986554418722,
+      "measured_meep_late_delta_rad": 1.3078782980112802e-10,
+      "cuda_late_bound_rad": 9.408448021338695e-09,
+      "meep_repeat_incident_power_error": 0.0,
+      "meep_direct_field_extrapolation_error_rad": -4.851814527145048e-05,
+      "meep_steps": 7041,
+      "meep_wall_seconds": 2829.886064112001,
+      "meep_sha256": "f9426fe3cc09191fa26e72000f5f78af58fc2ded36f51108519fd7e1d8cb2d6f",
+      "fdtdx_sha256": "fe7bc65a74be7c7432d0d53da0bb0239c83291c7d3ce220f5f6cd0869077f18a",
+      "reference_pass": true
+    },
+    {
+      "mesh": 20,
+      "launch": "right_upper",
+      "wavelength_um": 1.5033947623666344,
+      "planes_um": [
+        9.5,
+        -9.5
+      ],
+      "meep_H": [
+        -0.926546066879969,
+        -0.37610236682440407
+      ],
+      "fdtdx_H": [
+        -0.9622244963348591,
+        -0.27232583490211
+      ],
+      "meep_power": 0.9999406043816585,
+      "fdtdx_power": 1.0000373417020045,
+      "measured_meep_late_delta_rad": 2.7030095837330835e-10,
+      "cuda_late_bound_rad": 1.2834661276734634e-08,
+      "meep_repeat_incident_power_error": 0.0,
+      "meep_direct_field_extrapolation_error_rad": -0.00016857646555880207,
+      "meep_steps": 7041,
+      "meep_wall_seconds": 2829.886064112001,
+      "meep_sha256": "f9426fe3cc09191fa26e72000f5f78af58fc2ded36f51108519fd7e1d8cb2d6f",
+      "fdtdx_sha256": "fe7bc65a74be7c7432d0d53da0bb0239c83291c7d3ce220f5f6cd0869077f18a",
+      "reference_pass": true
+    }
+  ],
+  "ports": [
+    {
+      "incoming": "right_upper",
+      "outgoing": "left_lower",
+      "wavelength_um": 1.5995872033023737,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            0.5997029710142127,
+            -0.053498763421788297
+          ],
+          "straight_referenced_phase_rad": -0.26012754442536723
+        },
+        "fdtdx16": {
+          "signed_device": [
+            0.46071002980915804,
+            -0.4091332962460859
+          ],
+          "straight_referenced_phase_rad": -0.836343550847747
+        },
+        "meep20": {
+          "signed_device": [
+            -0.08732382483758923,
+            0.4867485211707972
+          ],
+          "straight_referenced_phase_rad": -0.40890700089941534
+        },
+        "fdtdx20": {
+          "signed_device": [
+            0.12740953571202585,
+            0.48856224272293475
+          ],
+          "straight_referenced_phase_rad": -0.7285774463235797
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.837283548258913,
+          "straight_referenced_delta_rad": -0.1487794564740481,
+          "eligible": true,
+          "passes": false
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.041866664763656,
+          "straight_referenced_delta_rad": 0.10776610452416738,
+          "eligible": true,
+          "passes": true
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6371999818055392,
+          "straight_referenced_delta_rad": -0.5762160064223798,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.4326168653007962,
+          "straight_referenced_delta_rad": -0.31967044542416434,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "right_upper",
+      "outgoing": "left_upper",
+      "wavelength_um": 1.5995872033023737,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            -0.049909345497204174,
+            -0.7501670077149957
+          ],
+          "straight_referenced_phase_rad": -1.8083837018432887
+        },
+        "fdtdx16": {
+          "signed_device": [
+            -0.4770300359043802,
+            -0.5681940773179288
+          ],
+          "straight_referenced_phase_rad": -2.3793653660897274
+        },
+        "meep20": {
+          "signed_device": [
+            0.8225620853401091,
+            0.14761740044187344
+          ],
+          "straight_referenced_phase_rad": -1.9796469872213072
+        },
+        "fdtdx20": {
+          "signed_device": [
+            0.8045370861853675,
+            -0.2042785920953404
+          ],
+          "straight_referenced_phase_rad": -2.2929244911556492
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.8147997193549426,
+          "straight_referenced_delta_rad": -0.17126328537801846,
+          "eligible": true,
+          "passes": false
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.0205414351735667,
+          "straight_referenced_delta_rad": 0.08644087493407816,
+          "eligible": true,
+          "passes": true
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6319656396295981,
+          "straight_referenced_delta_rad": -0.5709816642464387,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.42622392381097407,
+          "straight_referenced_delta_rad": -0.31327750393434206,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "left_upper",
+      "outgoing": "right_lower",
+      "wavelength_um": 1.5995872033023737,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            0.599708917822973,
+            -0.05348145052271211
+          ],
+          "straight_referenced_phase_rad": -0.2600980435629226
+        },
+        "fdtdx16": {
+          "signed_device": [
+            0.460730948251555,
+            -0.40914507728622285
+          ],
+          "straight_referenced_phase_rad": -0.8363327977315694
+        },
+        "meep20": {
+          "signed_device": [
+            -0.08725187631145385,
+            0.48677058341882146
+          ],
+          "straight_referenced_phase_rad": -0.4090581112865935
+        },
+        "fdtdx20": {
+          "signed_device": [
+            0.12741930565365372,
+            0.4885921297016523
+          ],
+          "straight_referenced_phase_rad": -0.728578353814339
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.8371029489323514,
+          "straight_referenced_delta_rad": -0.14896006772367087,
+          "eligible": true,
+          "passes": false
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.041854631930647,
+          "straight_referenced_delta_rad": 0.10775444391723032,
+          "eligible": true,
+          "passes": true
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6372212540821426,
+          "straight_referenced_delta_rad": -0.5762347541686469,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.4324695710838468,
+          "straight_referenced_delta_rad": -0.31952024252774563,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "left_upper",
+      "outgoing": "right_upper",
+      "wavelength_um": 1.5995872033023737,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            -0.049909304316137396,
+            -0.7501673525046116
+          ],
+          "straight_referenced_phase_rad": -1.8083836344915678
+        },
+        "fdtdx16": {
+          "signed_device": [
+            -0.47707751962434325,
+            -0.5682057339497676
+          ],
+          "straight_referenced_phase_rad": -2.3794017731528427
+        },
+        "meep20": {
+          "signed_device": [
+            0.8225620326274942,
+            0.14761753285091872
+          ],
+          "straight_referenced_phase_rad": -1.9796468497999649
+        },
+        "fdtdx20": {
+          "signed_device": [
+            0.8045410114203887,
+            -0.20428786113278127
+          ],
+          "straight_referenced_phase_rad": -2.292931271507898
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.8147998013476252,
+          "straight_referenced_delta_rad": -0.17126321530839697,
+          "eligible": true,
+          "passes": false
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.0205706896583613,
+          "straight_referenced_delta_rad": 0.08647050164494462,
+          "eligible": true,
+          "passes": true
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6320046385747706,
+          "straight_referenced_delta_rad": -0.5710181386612748,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.42623375026403454,
+          "straight_referenced_delta_rad": -0.31328442170793336,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "right_upper",
+      "outgoing": "left_lower",
+      "wavelength_um": 1.55,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            -0.267047440986896,
+            -0.46159063831620245
+          ],
+          "straight_referenced_phase_rad": 0.1585840981623977
+        },
+        "fdtdx16": {
+          "signed_device": [
+            -0.4958306392218233,
+            -0.22128568252407957
+          ],
+          "straight_referenced_phase_rad": -0.4008648791523347
+        },
+        "meep20": {
+          "signed_device": [
+            0.41127485480389137,
+            -0.10627276998401716
+          ],
+          "straight_referenced_phase_rad": 0.03125303768601915
+        },
+        "fdtdx20": {
+          "signed_device": [
+            0.33678865588301893,
+            -0.2725489178469402
+          ],
+          "straight_referenced_phase_rad": -0.2853258803705285
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.842417682235074,
+          "straight_referenced_delta_rad": -0.12733106047637857,
+          "eligible": true,
+          "passes": false
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.041465214402191,
+          "straight_referenced_delta_rad": 0.1155389987818063,
+          "eligible": true,
+          "passes": true
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6265408650287273,
+          "straight_referenced_delta_rad": -0.5594489773147325,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.42749333286161,
+          "straight_referenced_delta_rad": -0.31657891805654764,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "right_upper",
+      "outgoing": "left_upper",
+      "wavelength_um": 1.55,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            -0.7031906351293677,
+            0.3987917879694638
+          ],
+          "straight_referenced_phase_rad": -1.4036138467091384
+        },
+        "fdtdx16": {
+          "signed_device": [
+            -0.3305571800822016,
+            0.7338853611937338
+          ],
+          "straight_referenced_phase_rad": -1.9682242622614587
+        },
+        "meep20": {
+          "signed_device": [
+            -0.2086942239534913,
+            -0.8475121100104018
+          ],
+          "straight_referenced_phase_rad": -1.5281158719468435
+        },
+        "fdtdx20": {
+          "signed_device": [
+            -0.5385883057278249,
+            -0.6766015563184349
+          ],
+          "straight_referenced_phase_rad": -1.8480709127573216
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.8452467174737472,
+          "straight_referenced_delta_rad": -0.1245020252377051,
+          "eligible": true,
+          "passes": false
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.0460795651245225,
+          "straight_referenced_delta_rad": 0.1201533495041371,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6317023032663155,
+          "straight_referenced_delta_rad": -0.5646104155523204,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.43086945561554063,
+          "straight_referenced_delta_rad": -0.3199550408104782,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "left_upper",
+      "outgoing": "right_lower",
+      "wavelength_um": 1.55,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            -0.26704767445466554,
+            -0.46158649350584785
+          ],
+          "straight_referenced_phase_rad": 0.15857961289563394
+        },
+        "fdtdx16": {
+          "signed_device": [
+            -0.4958309980811946,
+            -0.22128541124616521
+          ],
+          "straight_referenced_phase_rad": -0.4008655535630465
+        },
+        "meep20": {
+          "signed_device": [
+            0.41126011480548996,
+            -0.10634454672453976
+          ],
+          "straight_referenced_phase_rad": 0.031080621959702348
+        },
+        "fdtdx20": {
+          "signed_device": [
+            0.33678884075267734,
+            -0.2725492370533645
+          ],
+          "straight_referenced_phase_rad": -0.2853262723278941
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.8422496745136994,
+          "straight_referenced_delta_rad": -0.12749899093593156,
+          "eligible": true,
+          "passes": false
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.041465635708119,
+          "straight_referenced_delta_rad": 0.11553928123515238,
+          "eligible": true,
+          "passes": true
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6265373194628676,
+          "straight_referenced_delta_rad": -0.5594451664586805,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.42732135826844814,
+          "straight_referenced_delta_rad": -0.3164068942875964,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "left_upper",
+      "outgoing": "right_upper",
+      "wavelength_um": 1.55,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            -0.7031913321013754,
+            0.39879200460511166
+          ],
+          "straight_referenced_phase_rad": -1.4036138686009638
+        },
+        "fdtdx16": {
+          "signed_device": [
+            -0.3305571467892035,
+            0.7338858745574118
+          ],
+          "straight_referenced_phase_rad": -1.9682245107201919
+        },
+        "meep20": {
+          "signed_device": [
+            -0.2086950383774849,
+            -0.8475130676774991
+          ],
+          "straight_referenced_phase_rad": -1.5281166524641336
+        },
+        "fdtdx20": {
+          "signed_device": [
+            -0.5385890447692544,
+            -0.6766018213457601
+          ],
+          "straight_referenced_phase_rad": -1.848071478172829
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.8452458815864612,
+          "straight_referenced_delta_rad": -0.12450278386316972,
+          "eligible": true,
+          "passes": false
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.0460793870203293,
+          "straight_referenced_delta_rad": 0.12015303254736283,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6317027951234152,
+          "straight_referenced_delta_rad": -0.564610642119228,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.4308692896895471,
+          "straight_referenced_delta_rad": -0.31995482570869543,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "right_upper",
+      "outgoing": "left_lower",
+      "wavelength_um": 1.5033947623666344,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            -0.25592369274252036,
+            0.3737550553644569
+          ],
+          "straight_referenced_phase_rad": 0.5709954764501667
+        },
+        "fdtdx16": {
+          "signed_device": [
+            0.015280237978092803,
+            0.4641908012069326
+          ],
+          "straight_referenced_phase_rad": 0.011328843315105102
+        },
+        "meep20": {
+          "signed_device": [
+            -0.22336403652427964,
+            -0.26774272873969984
+          ],
+          "straight_referenced_phase_rad": 0.48991978754171206
+        },
+        "fdtdx20": {
+          "signed_device": [
+            -0.3191406047824243,
+            -0.15279886384984062
+          ],
+          "straight_referenced_phase_rad": 0.17072568829078177
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.845906057138633,
+          "straight_referenced_delta_rad": -0.08107568890845453,
+          "eligible": true,
+          "passes": true
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.0502322599463003,
+          "straight_referenced_delta_rad": 0.1593968449756767,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.633314447020545,
+          "straight_referenced_delta_rad": -0.5596666331350616,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.4289882442128777,
+          "straight_referenced_delta_rad": -0.3191940992509303,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "right_upper",
+      "outgoing": "left_upper",
+      "wavelength_um": 1.5033947623666344,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            0.6968672184782888,
+            0.5040467530582046
+          ],
+          "straight_referenced_phase_rad": -0.974013636032305
+        },
+        "fdtdx16": {
+          "signed_device": [
+            0.8518100557804925,
+            -0.004396445216536947
+          ],
+          "straight_referenced_phase_rad": -1.5317226063171083
+        },
+        "meep20": {
+          "signed_device": [
+            -0.6891514254479577,
+            0.5990586127644942
+          ],
+          "straight_referenced_phase_rad": -1.1011736817602653
+        },
+        "fdtdx20": {
+          "signed_device": [
+            -0.3816434406566977,
+            0.8249374007038356
+          ],
+          "straight_referenced_phase_rad": -1.4132905402759444
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.7998217003191272,
+          "straight_referenced_delta_rad": -0.12716004572796025,
+          "eligible": true,
+          "passes": false
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.0092674810117876,
+          "straight_referenced_delta_rad": 0.11843206604116407,
+          "eligible": true,
+          "passes": true
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6313567841702867,
+          "straight_referenced_delta_rad": -0.5577089702848035,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.4219110034776266,
+          "straight_referenced_delta_rad": -0.3121168585156791,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "left_upper",
+      "outgoing": "right_lower",
+      "wavelength_um": 1.5033947623666344,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            -0.25591997443838493,
+            0.37375774056144484
+          ],
+          "straight_referenced_phase_rad": 0.5709851555359615
+        },
+        "fdtdx16": {
+          "signed_device": [
+            0.015228088834296301,
+            0.4641918273396093
+          ],
+          "straight_referenced_phase_rad": 0.011436950698469905
+        },
+        "meep20": {
+          "signed_device": [
+            -0.22341566589874085,
+            -0.26768654720276047
+          ],
+          "straight_referenced_phase_rad": 0.48970298180749827
+        },
+        "fdtdx20": {
+          "signed_device": [
+            -0.31915785881995434,
+            -0.15283034790734898
+          ],
+          "straight_referenced_phase_rad": 0.17078067939464395
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.845699255406371,
+          "straight_referenced_delta_rad": -0.08128217372846315,
+          "eligible": true,
+          "passes": true
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.0501791572954935,
+          "straight_referenced_delta_rad": 0.15934372869617405,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6331920295256283,
+          "straight_referenced_delta_rad": -0.5595482048374916,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.4287121276365057,
+          "straight_referenced_delta_rad": -0.3189223024128544,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    },
+    {
+      "incoming": "left_upper",
+      "outgoing": "right_upper",
+      "wavelength_um": 1.5033947623666344,
+      "amplitudes": {
+        "meep16": {
+          "signed_device": [
+            0.6968668131625286,
+            0.5040462897864553
+          ],
+          "straight_referenced_phase_rad": -0.9740139951606208
+        },
+        "fdtdx16": {
+          "signed_device": [
+            0.8518483231833857,
+            -0.0043739083607177934
+          ],
+          "straight_referenced_phase_rad": -1.5317001068133884
+        },
+        "meep20": {
+          "signed_device": [
+            -0.6891509669128009,
+            0.5990584252318719
+          ],
+          "straight_referenced_phase_rad": -1.1011737381616524
+        },
+        "fdtdx20": {
+          "signed_device": [
+            -0.38163997536215954,
+            0.8249429200721164
+          ],
+          "straight_referenced_phase_rad": -1.4133007516816902
+        }
+      },
+      "comparisons": {
+        "meep_mesh": {
+          "raw_delta_rad": 1.7998216861338026,
+          "straight_referenced_delta_rad": -0.1271597430010316,
+          "eligible": true,
+          "passes": false
+        },
+        "fdtdx_mesh": {
+          "raw_delta_rad": 2.0092347837310176,
+          "straight_referenced_delta_rad": 0.1183993551316981,
+          "eligible": true,
+          "passes": true
+        },
+        "cross_engine_16": {
+          "raw_delta_rad": -0.6313299363409042,
+          "straight_referenced_delta_rad": -0.5576861116527675,
+          "eligible": true,
+          "passes": false
+        },
+        "cross_engine_20": {
+          "raw_delta_rad": -0.42191683874368907,
+          "straight_referenced_delta_rad": -0.3121270135200378,
+          "eligible": true,
+          "passes": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "meep_mesh": {
+      "eligible": 12,
+      "passing": 2,
+      "maximum_rad": 0.17126328537801846
+    },
+    "fdtdx_mesh": {
+      "eligible": 12,
+      "passing": 8,
+      "maximum_rad": 0.1593968449756767
+    },
+    "cross_engine_16": {
+      "eligible": 12,
+      "passing": 0,
+      "maximum_rad": 0.5762347541686469
+    },
+    "cross_engine_20": {
+      "eligible": 12,
+      "passing": 0,
+      "maximum_rad": 0.3199550408104782
+    }
+  }
+}

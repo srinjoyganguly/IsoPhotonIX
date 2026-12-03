@@ -48,8 +48,9 @@ FILES += tuple('docs/verification/'+name+'.json' for name in
 FILES += tuple('examples/weak-guided-port/'+name for name in
                ('open-r24.json','recovered-r20.json','numerical-sources.json.gz','replay.py','replay.ipynb'))
 FILES += tuple('examples/hierarchical-coupler/'+name for name in
-               ('lead-model.json','lead-source-sha256.json','replay-lead.py','compare-lead.py'))
-FILES += ('docs/verification/hierarchy-travelling-phase.json', 'docs/verification/hierarchy-travelling-phase-protocol.json',
+               ('lead-model.json','lead-source-sha256.json','replay-lead.py','compare-lead.py','review-terminal-phase.py'))
+FILES += ('docs/verification/hierarchy-straight-referenced.json','docs/verification/hierarchy-straight-referenced-protocol.json',
+          'docs/verification/hierarchy-travelling-phase.json', 'docs/verification/hierarchy-travelling-phase-protocol.json',
           'docs/verification/vector-eme-matched-third-r32.json','docs/verification/vector-eme-matched-third-r32-protocol.json',
           'docs/verification/vector-eme-third-meep-straight-460-r32.json',
           'scripts/measure_circuit_lead_phase.py','scripts/qualify_circuit_lead_phase.py')

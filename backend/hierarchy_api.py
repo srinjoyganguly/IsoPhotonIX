@@ -37,6 +37,12 @@ def transverse_port_grid(resolution: float, width_um: float, height_um: float):
         raise HTTPException(422, str(exc)) from exc
 
 
+@router.get('/example/terminal-phase')
+def terminal_phase():
+    from .circuit_lead_evidence import terminal_measurement
+    return terminal_measurement()
+
+
 @router.get('/example/travelling-phase')
 def travelling_phase():
     from .circuit_lead_evidence import measurement

@@ -26,6 +26,14 @@ def measurement():
     return result
 
 
+def terminal_measurement():
+    evidence=json.loads((ROOT / PROOF / 'hierarchy-straight-referenced.json').read_bytes())
+    protocol=(ROOT / PROOF / 'hierarchy-straight-referenced-protocol.json').read_bytes()
+    if evidence['protocol_sha256'] != sha256(protocol).hexdigest():
+        raise ValueError('The measured terminals differ from the registered circuit experiment.')
+    return evidence
+
+
 def bundle():
     reference = measurement()
     seal = json.loads((ROOT / BASE / "lead-source-sha256.json").read_bytes())
@@ -61,6 +69,15 @@ def bundle():
             "print((output / f'r{mesh}-{launch}-comparison.json').read_text())")
     files["guide-phase.ipynb"] = _notebook([_cell("markdown","# Travelling phase in a finite-height circuit lead\n\n"+text,"scope"),
                                             _cell("code",code,"acquire")])
+    files["terminal-measurement.json"] = json.dumps(terminal_measurement(),indent=2,allow_nan=False).encode()
+    files["review-terminal.py"] = (ROOT / BASE / "review-terminal-phase.py").read_bytes()
+    terminal_code = ("import subprocess, sys, json\nfrom pathlib import Path\n"
+                     "subprocess.run([sys.executable, 'review-terminal.py'], check=True)\n"
+                     "json.loads(Path('terminal-recomputed.json').read_text())['summary']")
+    files["terminal-phase.ipynb"] = _notebook([_cell("markdown","# Phase relative to a measured straight\n"
+        "Recalculate the 48 comparisons from measured signed Meep and FDTDX amplitudes and independently acquired 19 µm straight transfers."
+        " The raw phase, relative phase, and original 0.12 rad tolerance are preserved.","scope"),_cell("code",terminal_code,"compare")])
+    text += " Run review-terminal.py or terminal-phase.ipynb to recompute the 48 terminal comparisons from the bundled measured amplitudes."
     files["README.md"] = (text+"\n").encode()
     files["source-sha256.json"] = json.dumps({p:sha256(b).hexdigest() for p,b in files.items()},indent=2).encode()
     out = BytesIO()

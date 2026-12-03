@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {request} from './api';
+import {CircuitTerminalPhase} from './CircuitTerminalPhase';
 import {saveCircuitJson} from './circuitModel';
 
 type Channel = {wavelength_um:number; late_Ey_index:number; embedded_port_indices:number[];
@@ -42,6 +43,7 @@ export function CircuitLeadPhase() {
           <td>{c.independent_FEM_index.toFixed(6)}</td><td>{(1000*c.Ey[0].rms_rad).toFixed(3)}</td><td>{pass?'Passed':'Open'}</td></tr>;
       })}</tbody></table></div>
     {changes.map(row => <p key={row.meshes.join('-')}>{row.meshes.join(' → ')} cells/µm changes the phase across the 19 µm terminal separation by {row.signed_19um_phase_change_rad.toFixed(4)} rad. Mesh tolerance 0.12 rad · {row.within_012_rad?'passed':'open'}.</p>)}
+    <CircuitTerminalPhase launch={launch} wave={Number(wave)}/>
     <div className="mask-tools"><button className="studio-action" type="button" onClick={() => saveCircuitJson(data,'travelling-phase.json')}>Download travelling phase data</button>
       <a className="studio-action" href="/api/hierarchy/example/travelling-phase.zip" download="guide-phase.zip">Export guide phase Python + notebook</a></div>
   </section>;
