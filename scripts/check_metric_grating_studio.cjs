@@ -74,7 +74,7 @@ async function main(){
           const scientific=panel.getByRole('table',{name:'Measured full grating spectrum'});
           const display=scientific.locator('tbody tr');
           assert.equal(await display.count(),5);
-          const fieldEntry=panel.locator('details').filter({has:page.locator('summary').getByText('Inspect the measured 1550 nm full-device field',{exact:true})}).last();
+          const fieldEntry=panel.locator('details').filter({has:page.getByText('Inspect the measured 1550 nm full-device field',{exact:true})}).last();
           await panel.getByText('Inspect the measured 1550 nm full-device field',{exact:true}).click();
           const localField=await (await page.request.get(new URL(`/api/benchmarks/metric-gratings/vendor/${c.id}/field`,url).href)).json();
           assert.equal(localField.source_sha256,c.measured.stages.device.raw_sha256);

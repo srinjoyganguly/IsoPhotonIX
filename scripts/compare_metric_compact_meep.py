@@ -46,12 +46,33 @@ def check_source(s):
                 upper_cubature_um2=float(weights.sum()),upper_x_samples=[float(x[0]),float(x[-1])],upper_y_samples=[float(y[0]),float(y[-1])])
 
 
-def measure(directory,res,modes,neff,fdtdx):
+def cross_method_launch(meep,fdtdx_dir,gold):
+    """Compare independently emitted signed E/H fields over their shared physical aperture."""
+    from scripts.qualify_finite_metric import widths
+    path=fdtdx_dir/'compact-mirror-y-40nm-reference-settling-cpu.npz'
+    if sha(path)!=gold['role']['reference']['raw_sha256']:
+        raise ValueError('The independent FDTDX source field differs from the registered measurement.')
+    with np.load(path,allow_pickle=False) as native:
+        x,y=native['upper_x_edges_um'],native['upper_y_edges_um']
+        fw=widths(x,True)[:,None]*widths(y,True)[None,:]
+        mx,my=meep['upper_x'],meep['upper_y']
+        mask_x=(x[:-1]>=mx[0])&(x[:-1]<=mx[-1]);mask_y=(y[:-1]>=my[0])&(y[:-1]<=my[-1])
+        xx,yy=np.meshgrid(x[:-1][mask_x],y[:-1][mask_y],indexing='ij')
+        weight=fw[mask_x][:,mask_y]
+        f=native['upper'][-1,...,0][:,:,mask_x][:,:,:,mask_y]
+        measured=RegularGridInterpolator((mx,my),meep['upper'][-1].transpose(2,3,0,1),bounds_error=True)((xx,yy)).transpose(2,3,0,1)
+    fit=overlaps(measured,f[:,:3],f[:,3:],weight)
+    return dict(squared_field_overlaps=fit,used_physical_area_um2=float(weight.sum()),
+                registered_area_covered=float(weight.sum()/fw.sum()),fdtdx_source_sha256=sha(path))
+
+
+def measure(directory,res,modes,neff,fdtdx,fdtdx_dir):
     import tidy3d as td
     mr,s=measured(directory,res,'reference');md,d=measured(directory,res,'device')
     if md['reference_sha256']!=mr['raw_sha256'] or mr['worker_sha256']!=md['worker_sha256']:
         raise ValueError('The incident and device do not share an acquisition operator.')
     launch=check_source(s)
+    launch['independent_meep_to_fdtdx_fields']=cross_method_launch(s,fdtdx_dir,fdtdx)
     y,z=d['port_y'],d['port_z'];p=np.sqrt(d['port_weight'])
     yy,zz=np.meshgrid(y,z,indexing='ij')
     if abs(float(d['port_x'][0])+3.465)>1e-7:raise ValueError('Unmatched physical guided plane.')
@@ -98,9 +119,9 @@ def measure(directory,res,modes,neff,fdtdx):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--resolutions',nargs='+',type=int,choices=(18,24),default=[18,24]);a=p.parse_args()
+    p.add_argument('--fdtdx-native',type=Path,required=True);p.add_argument('--resolutions',nargs='+',type=int,choices=(18,24),default=[18,24]);a=p.parse_args()
     original=Path('docs/verification/finite-fiber-metric-portable.json')
-    fdtdx=json.loads(original.read_bytes());modes,neff=receiver();cases=[measure(a.data,r,modes,neff,fdtdx) for r in a.resolutions]
+    fdtdx=json.loads(original.read_bytes());modes,neff=receiver();cases=[measure(a.data,r,modes,neff,fdtdx,a.fdtdx_native) for r in a.resolutions]
     record=dict(scope='Independent finite eight-tooth compact grating. Two local 3D Maxwell engines with separate physical incident fields and independent native modal receivers.',wavelength_um=WAVE.tolist(),fdtdx_receipt_sha256=sha(original),
                 fdtdx_guide_power=fdtdx['guide_power'],cases=cases)
     if a.resolutions==[18,24]:
