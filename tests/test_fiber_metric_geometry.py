@@ -6,6 +6,7 @@ import numpy as np
 from scripts.calibrate_finite_grating import grid, settings, straight_silicon_coverage
 from scripts.finite_grating_metric_grid import area_fractions, mesh, permittivity_planes, validate_grid
 from scripts.qualify_finite_metric import widths
+from scripts.metric_observation_plane import center_observation
 
 
 class PhysicalGrid(unittest.TestCase):
@@ -21,6 +22,16 @@ class PhysicalGrid(unittest.TestCase):
             report=validate_grid(fine)
             self.assertLess(max(report['max_neighbour_ratio']),1.4)
             np.testing.assert_allclose(report['layers_um'],[.10,.16],atol=1e-13,rtol=0)
+
+    def test_native_field_plane_is_exact_and_preserves_hardware_shape(self):
+        for nm in (10,20,40):
+            _,_,outer=mesh(nm)
+            physical,face=center_observation(outer)
+            self.assertEqual(len(physical),len(outer))
+            self.assertAlmostEqual((physical[face]+physical[face+1])/2,.93,places=14)
+            np.testing.assert_array_equal(outer[outer<=.68],physical[physical<=.68])
+            np.testing.assert_array_equal(outer[outer>=1.18],physical[physical>=1.18])
+            self.assertLess(max(abs(np.diff(physical).min()/np.diff(outer).min()-1),0),.11)
 
     def test_isolated_tooth_and_residual_actual_values(self):
         x,y,z=mesh(20)

@@ -54,7 +54,7 @@ def project(base,actual,telemetry,candidate):
     for v in (base,actual,candidate):
         if v['protocol_sha256']!=sha(PROTOCOL) or v['fdtdx_version']!='0.6.3' or v['domain']!='mirror-y' or v['requested_target']!='gpu':
             raise ValueError('The profile uses a different physical protocol, solver, domain or target.')
-        if v['role']!=candidate['role'] or v['worker_sha256']!=candidate['worker_sha256'] or v['grid_implementation_sha256']!=candidate['grid_implementation_sha256']:
+        if v['role']!=candidate['role'] or v['worker_sha256']!=candidate['worker_sha256'] or v['grid_implementation_sha256']!=candidate['grid_implementation_sha256'] or v.get('observation_implementation_sha256')!=candidate.get('observation_implementation_sha256'):
             raise ValueError('Require the same native propagation operator, mesh code and role.')
     if candidate['geometry']=='tidy3d' and candidate['local_tooth_nm']<40 and base['geometry']!='tidy3d':
         raise ValueError('Fine finite-grating admission needs a measured full twenty-tooth baseline.')

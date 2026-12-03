@@ -14,6 +14,7 @@ from scripts.calibrate_finite_grating import settings, WL, sampled_gaussian_fiel
 from scripts.finite_grating_metric_grid import mesh, permittivity_planes
 from scripts.gpu_timing import StageTiming
 from scripts.grating_mirror import positive_count,full_plane
+from scripts.metric_observation_plane import center_observation
 
 C=299792458.
 ROOT=Path(__file__).resolve().parents[1]
@@ -46,7 +47,9 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
         raise ValueError('Metric-aware FDTDX version 0.6.3 is required.')
     m=settings(layout,12)
     axes=mesh(nm,layout)
-    x,y,z=axes
+    x,y,old_z=axes
+    z,upper_i=center_observation(old_z)
+    axes=(x,y,z)
     shape=tuple(len(a)-1 for a in axes)
     mid=shape[1]//2
     mirror=domain=='mirror-y'
@@ -114,7 +117,7 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
         add(fdtdx.PhasorDetector(name=name,partial_grid_shape=dims,wave_characters=freqs,scaling_mode='pulse',
                                 exact_interpolation=True),start)
     add(source,(sx0,yi0,coords(2,m['source_z'])))
-    detector('upper',(sx2,yi0,coords(2,.93)),(sx3-sx2,yi1-yi0,1))
+    detector('upper',(sx2,yi0,upper_i),(sx3-sx2,yi1-yi0,1))
     if role=='device':
         detector('output',(outx,sy0,sz0),(1,sy1-sy0,sz1-sz0))
     key=jax.random.PRNGKey(0)
@@ -149,16 +152,17 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     metadata=dict(geometry=layout,domain=domain,local_tooth_nm=nm,role=role,setup_backend=backend,fdtdx_version=version('fdtdx'),jax_version=jax.__version__,
                   half_y_shape=list(reduced_shape),represented_shape=list(shape),pml=pml,physical_domain_um=[[float(a[0]),float(a[-1])] for a in axes],
                   source_eh_sha256=array_sha(np.stack([e,h])),source_delay_sha256=array_sha(np.stack([np.asarray(actual_native._time_offset_E),np.asarray(actual_native._time_offset_H)])),
-                  source_z_lower_edge_um=float(z[coords(2,m['source_z'])]),upper_z_lower_edge_um=float(z[coords(2,.93)]),
+                  source_z_lower_edge_um=float(z[coords(2,m['source_z'])]),upper_z_lower_edge_um=float(z[upper_i]),upper_z_colocated_um=float((z[upper_i]+z[upper_i+1])/2),
                   output_x_lower_edge_um=float(x[outx]),dt_seconds=cfg.time_step_duration,source_ends_fs=t_off*1e15,
                   epsilon_sha256=eps_sha,protocol_sha256=sha(PROTOCOL),worker_sha256=sha(Path(__file__).resolve()),
-                  grid_implementation_sha256=sha(ROOT/'scripts/finite_grating_metric_grid.py'))
+                  grid_implementation_sha256=sha(ROOT/'scripts/finite_grating_metric_grid.py'),
+                  observation_implementation_sha256=sha(ROOT/'scripts/metric_observation_plane.py'))
     positions=dict(mirror_middle=mid,upper_y_start=yi0,port_y_start=sy0,upper_x_edges_um=x[sx2:sx3+1],upper_y_edges_um=y[yi0:yi1+1],port_y_edges_um=y[sy0:sy1+1],
                    port_z_edges_um=z[sz0:sz1+1],edges_x_um=x,edges_y_um=y,edges_z_um=z,wavelength_um=WL)
     return target,cfg,key,native,arr,metadata,positions
 
 
-def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y'):
+def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_new_windows=None):
     import fdtdx
     import jax
     import jax.numpy as jnp
@@ -184,6 +188,7 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y'):
         return jax.lax.while_loop(lambda s:s[0]<last,lambda s:forward(s,cfg,native,key,record_detectors=True,
                                   record_boundaries=False,simulate_boundaries=True),st)
     m.update(requested_target=device,actual_execution_device=None,measured_stage=stage)
+    checkpoint=None
     output.mkdir(exist_ok=True,parents=True)
     stem=f'{layout}-{domain}-{nm}nm-{role}-{stage}-{device}'
     report=output/(stem+'.json')
@@ -206,46 +211,55 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y'):
             compiled=jax.jit(evolve,donate_argnums=(0,)).lower(state,jnp.array(1,dtype=jnp.int32)).compile()
         ends=([1] if stage=='probe' else [min(math.ceil(t*1e-15/cfg.time_step_duration),cfg.time_steps_total) for t in
               ((60.,100.,150.) if stage=='smoke' else tuple(range(360,2041,120)))])
-        ends=list(dict.fromkeys(ends));samples={}
-        timer.begin_steps()
-        for last in ends:
+        ends=list(dict.fromkeys(ends))
+        def observe(st):
+            samples={}
+            for name in ('upper','output') if role=='device' else ('upper',):
+                p=np.asarray(st[1].detector_states[name]['phasor'])[0]
+                if domain=='mirror-y':
+                    aperture='port' if name=='output' else 'upper'
+                    start=coords[aperture+'_y_start']
+                    count=len(coords[aperture+'_y_edges_um'])-1
+                    p=full_plane(p,3,1,start,count,coords['mirror_middle'])
+                if not np.isfinite(p).all():
+                    raise ValueError('Non-finite native electromagnetic fields.')
+                samples[name]=p
+            return samples
+        if stage=='probe':
+            timer.begin_steps()
             with timer.step():
-                state=compiled(state,jnp.array(last,dtype=jnp.int32))
+                state=compiled(state,jnp.asarray(1,dtype=jnp.int32))
                 jax.block_until_ready(state)
-            if state[1].fields.E.device!=target or int(state[0])!=last:
-                raise ValueError('Native electromagnetic state did not reach the registered device and step.')
-            if stage!='probe':
-                for name in ('upper','output') if role=='device' else ('upper',):
-                    p=np.asarray(state[1].detector_states[name]['phasor'])[0]
-                    if domain=='mirror-y':
-                        key='port' if name=='output' else 'upper'
-                        start=coords[key+'_y_start']
-                        count=len(coords[key+'_y_edges_um'])-1
-                        p=full_plane(p,3,1,start,count,coords['mirror_middle'])
-                    if not np.isfinite(p).all():
-                        raise ValueError('Non-finite native E/H fields.')
-                    samples.setdefault(name,[]).append(p)
-        timer.end_steps()
-        m.update(executed_steps=ends[-1],actual_execution_device=str(target),device_kind=target.device_kind,
-                 native_index_windows=ends,window_fs=[i*cfg.time_step_duration*1e15 for i in ends],
-                 performance=timer.report(shape=shape,steps=ends[-1],dt_seconds=cfg.time_step_duration,
-                 spacing_um=min(np.min(np.diff(coords[k])) for k in ('edges_x_um','edges_y_um','edges_z_um')),pml_cells=m['pml']['thickness_grid_minz']))
-        if samples:
-            arrays={k:np.stack(v) for k,v in samples.items()}
+            timer.end_steps()
+            if state[1].fields.E.device!=target or int(state[0])!=1:
+                raise ValueError('Expected exactly one native CUDA step.')
+            perf=timer.report(shape=shape,steps=1,dt_seconds=cfg.time_step_duration,
+                 spacing_um=min(np.diff(a).min() for k,a in coords.items() if k.startswith('edges_')),pml_cells=m['pml']['thickness_grid_minz'])
+        else:
+            from scripts.finite_metric_evolution import advance
+            m['evolution_implementation_sha256']=sha(ROOT/'scripts/finite_metric_evolution.py')
+            m['restart_implementation_sha256']=sha(ROOT/'scripts/metric_native_checkpoint.py')
+            arrays,perf,checkpoint=advance(compiled,state,target,m,coords,ends,output/(stem+'-resume'),observe,timer.compile_s,max_new_windows)
+            if arrays is None:
+                return 'paused'
             if arrays['upper'].shape[2:]!=(6,len(coords['upper_x_edges_um'])-1,len(coords['upper_y_edges_um'])-1,1):
                 raise ValueError('Unfolded upper detector coordinates differ from the registered aperture.')
             if 'output' in arrays and arrays['output'].shape[2:]!=(6,1,len(coords['port_y_edges_um'])-1,len(coords['port_z_edges_um'])-1):
                 raise ValueError('Unfolded guide detector coordinates differ from the registered aperture.')
+            from scripts.metric_native_checkpoint import write_arrays
             archive=output/(stem+'.npz')
-            with archive.open('xb') as fp:
-                np.savez_compressed(fp,**arrays,**coords)
-            m.update(raw_sha256=sha(archive))
+            m['raw_sha256']=write_arrays(archive,{**arrays,**coords},True)
+        m.update(executed_steps=ends[-1],actual_execution_device=str(target),device_kind=target.device_kind,
+                 native_index_windows=ends,window_fs=[i*cfg.time_step_duration*1e15 for i in ends],performance=perf)
     stats=compiled.memory_analysis()
     m['xla_compiled_live_bytes']=stats.argument_size_in_bytes+stats.output_size_in_bytes-stats.alias_size_in_bytes+stats.temp_size_in_bytes
     with report.open('x') as f:
         json.dump(m,f,indent=2,allow_nan=False)
         f.write('\n')
+    if checkpoint is not None:
+        checkpoint.retire(archive)
     print(stem,shape,m['executed_steps'],m['xla_compiled_live_bytes'],flush=True)
+    return 'complete'
 
 
 if __name__=='__main__':
@@ -254,18 +268,23 @@ if __name__=='__main__':
     p.add_argument('--role',choices=('reference','device'),required=True);p.add_argument('--device',choices=('cpu','gpu'),required=True)
     p.add_argument('--stage',choices=('plan','probe','smoke','run'),required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--admission',type=Path);p.add_argument('--domain',choices=('full','mirror-y'),default='mirror-y')
+    p.add_argument('--max-new-windows',type=int,help='Checkpoint this many new physical intervals, then release the target.')
     a=p.parse_args()
+    if a.max_new_windows is not None and (a.max_new_windows<1 or a.stage not in ('run','smoke')):
+        p.error('Choose a positive window count for a native run or smoke acquisition.')
     if a.device=='gpu':
         import fcntl
         with open(os.environ.get('PHOTONICS_GPU_LOCK','/tmp/photonics-v012-gpu.lock'),'a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
             from scripts.finite_metric_admission import ResourceMonitor
             with ResourceMonitor() as monitor:
-                run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain)
+                result=run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain,a.max_new_windows)
+            if result=='paused':
+                raise SystemExit(0)
             stem=f'{a.geometry}-{a.domain}-{a.mesh_nm}nm-{a.role}-{a.stage}-{a.device}'
             raw=a.output/(stem+'.json')
             with (a.output/(stem+'-telemetry.json')).open('x') as out:
                 json.dump(dict(native_report_sha256=sha(raw),telemetry=monitor.result()),out,indent=2)
                 out.write(chr(10))
     else:
-        run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain)
+        run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain,a.max_new_windows)
