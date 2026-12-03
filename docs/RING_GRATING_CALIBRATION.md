@@ -55,6 +55,24 @@ python3 scripts/restore_ring_numerics.py loaded-ring
 python3 scripts/restore_ring_numerics.py circulation
 ```
 
+For an independent repeat of the full ring, use the FDTDX CUDA Python executable from the registered solver installation in `FDTDX_GPU_PYTHON`. A fresh working directory isolates the repeat and preserves native failures. The campaign measures the GPU memory reserve, acquires four straight references and six devices, then reduces their complex data. Choose a timezone-qualified cutoff for any additional duration check. The ten primary acquisitions always run.
+
+```bash
+root=$(pwd -P)
+replay=$(mktemp -d "$root/datasets/ring-repeat.XXXXXXXX")
+python3 scripts/restore_ring_numerics.py loaded-ring --output "$replay/registered-numerics.zip"
+python3 -m zipfile -e "$replay/registered-numerics.zip" "$replay/source"
+python3 scripts/prepare_loaded_ring_references.py "$replay/public"
+(
+  cd "$replay/source"
+  PYTHONPATH=. "$root/.venv/bin/python" scripts/run_loaded_ring_x_registration.py \
+    --data "$replay/native" --public "$replay/public" --worker "${FDTDX_GPU_PYTHON:?set an absolute solver Python path}" \
+    --output "$replay/measurement.json" --spectra "$replay/spectra.npz" \
+    --memory-plan "$replay/fresh-memory.json" \
+    --extension-cutoff-utc "${RING_EXTENSION_CUTOFF:?set the UTC end of the optional duration check}"
+)
+```
+
 ## Full three-dimensional ring against Ansys
 
 The measured 3D device has a 3.1 µm radius, two 100 nm bus gaps, a 400 × 180 nm silicon core, silica below and air above. It uses a fixed refractive index over the band. Each component of the local four-port comparison uses the same central TE port profile across frequency as the filed Ansys FDTD example. The native fields and the published port plane locations determine the comparison. [Ansys source project and four-port data](https://optics.ansys.com/hc/en-us/articles/360042800213-Ring-resonator-getting-started-Final-parameter-extraction) · [Physics, controls and limits](verification/loaded-ring-x-registration-protocol.json)
