@@ -1,0 +1,32 @@
+{
+  "schema": "isophotonix-fdtdx-passive-lorentz-layout-protocol",
+  "version": 1,
+  "registered_before": "Any new native FDTDX ADE coefficient, time trace or finite-volume field from these cases. Previously measured Meep r16/r24 finite guide data remain historical comparators.",
+  "materials": "Positive isotropic Lorentz poles with finite real epsilon_inf and central-frequency loss. Convert f0 and gamma in cycles/µm and k0 in cycles/µm using 2π c ×1e6 in SI. Native polarization satisfies p[n+1]=c1*p[n]+c2*p[n−1]+c3*E[n]. c1=(2−(ω0dt)²)/(1+γdt/2), c2=(γdt/2−1)/(1+γdt/2), c3=Δε(ω0dt)²/(1+γdt/2). Pinned FDTDX native ADE; no frozen-n or conductivity replacement. Maxwell exp(−iωt) convention.",
+  "controls": {
+    "homogeneous": "Read actual native initialized recurrence values for every represented labelled material in the ordinary finite solver and compare every voxel and cladding individually to independent coefficients for the registered input. Per label and at vacuum λ=1.48,1.55,1.62 µm, independently evolve a local homogeneous driven polarization oscillator for 150 optical periods using those actual recurrence coefficients, starting at zero, sin/cos least-squares fit over the last four periods. Check positive absorption and complex susceptibility both versus exact discrete response and continuous Lorentz. For near-zero strength use magnitude/absolute error instead of unbounded relative error. Repeat both physical mesh time steps.",
+    "finite": "Use existing finite patterned rotated Lorentz polygon with aperture and raised cylinder from causal-layout-protocol.json, identical ordered geometry, epsilon_inf, pole list, cladding, six absorbing faces, 1.55 µm input and common physical source/probe. Full oscillator and weak positive Δε=1e−8 controls. Each source is the native ramped Ey dipole using four startup periods. Probe raw real Ex/Ey/Ez from exact trilinear interpolation of staggered fields at (.75,.15,0) µm after each completed FDTDX step, including initial zeros. Photon-phase calibration uses measured harmonic full/weak ratios within each solver. Do not compare arbitrary native source amplitudes or assert common time origin for unnormalized probes.",
+    "meshes_cells_per_um": [
+      16,
+      24
+    ],
+    "duration_fs": 45,
+    "extension": "If the preregistered 45 fs late-window complex ratio fails settling, preserve the result and use 90 fs full/weak at that mesh. Meep full/weak 45fs r16 may reuse exact full native original and generate missing weak control. A 90fs cross-solver comparison requires matching independently measured long Meep full/weak. If unavailable keep cross-solver gate open.",
+    "resources": "Compute and record actual grid/steps/updates before each run; one native physical CPU worker (JAX_PLATFORMS=cpu and native OMP/BLAS affinity). GPU only by explicit exclusive handoff; verify E, coefficients, receiver and ADE states on requested actual device. Report initialization, synchronized stepping, compile and CUDA event timings on the measured GPU route.",
+    "physics": {
+      "coefficient_max_absolute_error": 0.000003,
+      "relative_discrete_susceptibility": 0.003,
+      "center_wavelength_continuum_relative_susceptibility": 0.025,
+      "passive_positive_imaginary": true,
+      "same_source_ratio": "Least-squares fit Re[A exp(−iωt)] plus DC on two separate late consecutive two-period windows. Full and weak spectra each must have nonvanishing Ey amplitude >1e−7 of peak per component or declare inconclusive. Report each fit residual and denominator. Settling requires max relative change in each of two final complex phasors ≤0.05, ≥8 samples/optical period and fit residual ≤0.08 on both. Cross-solver match only where both full/weak gates pass.",
+      "finite_effect": "Require all final fields and each probe component finite, positive scalar field peak, absolute physical times strictly increasing, label arrays exact on full assigned grid, final physical receiver directly reconstructs from raw Yee fields to float32 tolerance. Distinct guide and inclusion share epsilon_inf but have distinct nonzero ADE strengths. Finite response must change by ≥0.01 relative between full and weak measured Ey complex phasors on each qualified mesh.",
+      "comparison": "At a common qualified duration compare FDTDX finite full/weak complex ratio versus independent Meep full/weak. Predeclare absolute ratio-magnitude discrepancy ≤0.15 and absolute principal phase discrepancy ≤0.18 rad. FDTDX between r16/r24 relative magnitude change ≤0.15 and phase change ≤0.18 rad. These are finite-grid phase and magnitude sensitivities. They cannot establish vendor, continuum or gain accuracy.",
+      "gpu": "If allocated, run r16 full and weak on an explicitly verified NVIDIA GPU at the qualified duration, compare to CPU: identical label/volumetric epsilon grids, coefficient absolute ≤2e−6, relative probe Ey L2 ≤3e−4, normalized final electric field relative L2 ≤3e−4, full/weak ratio relative magnitude and phase ≤3e−4. Actual stage/timing and placement required. No silent platform substitution."
+    }
+  },
+  "sources": [
+    "https://fdtdx.readthedocs.io/en/latest/_modules/fdtdx/dispersion.html",
+    "https://fdtdx.readthedocs.io/en/stable/api/fdtdx.Material.html",
+    "https://meep.readthedocs.io/en/latest/Materials/#material-dispersion"
+  ]
+}
