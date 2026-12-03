@@ -21,6 +21,8 @@
     "vector-eme-open-port-identity.json": "86d3ddab4270ddea0b729a71063bc157621680371cf5af25d3adc1bab135bfea",
     "vector-eme-third-tidy-protocol.json": "f4daab7800890e80b5a47a119d8093b34627077b18bdbca5e229089f45d21376",
     "vector-eme-third-tidy.json": "2ea3b0d7f8d53fba3cfbf5e2318e679ded55f091a48ada34501d9add09a1a89e",
+    "vector-eme-third-meep-source-refinement-protocol.json": "a1c184e6a04854700dcb77d7b81205f863762c6c21c820ac31d817959dd41c2a",
+    "vector-eme-third-meep-source-refinement.json": "f14fe4c7bdd215ff5f30daf471c1a4d2014a1bc6b195726983797530568b9b06",
     "vector-eme-third-meep-source-protocol.json": "d2aeb98945eaf60345cef1f64b86be17afbdde8361600324dfd4cb5217d863c4",
     "vector-eme-third-meep-source-460.json": "8a2d850d074b379f0ea0e5204bd969636b95c9e9e2419a2352da8638aa574904",
     "vector-eme-third-meep-source-500.json": "5fafebabccb2b9d1aa3889d0586757a643e2dbf0f0c320149c677f8319ee54f4",
@@ -216,8 +218,9 @@
           "straight_ok": false
         }
       ],
+      "sourceMeshRows": 8,
       "open_mesh_rows": 4,
-      "archive_members": 35,
+      "archive_members": 37,
       "downloaded": "vector-waveguide-evidence.zip",
       "native_jobs_submitted": 0,
       "page_errors": []
@@ -231,7 +234,7 @@
         "panel_width_px": 330,
         "viewport_width_px": 390,
         "controls_fit": true,
-        "horizontal_tables": 9
+        "horizontal_tables": 10
       },
       "tested": [
         {
@@ -405,8 +408,9 @@
           "straight_ok": false
         }
       ],
+      "sourceMeshRows": 8,
       "open_mesh_rows": 4,
-      "archive_members": 35,
+      "archive_members": 37,
       "downloaded": "vector-waveguide-evidence.zip",
       "native_jobs_submitted": 0,
       "page_errors": []
