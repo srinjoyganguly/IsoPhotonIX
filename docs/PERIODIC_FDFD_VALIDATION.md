@@ -1,0 +1,27 @@
+# Periodic dielectric-cell FDFD validation
+
+The independent comparison covers lossless periodic dielectric cells with the electric field parallel to the invariant bars. The incident field has unit complex amplitude at the front face. Signed reflected and transmitted orders are evaluated on the physical front and rear faces. Power is normalized by incident normal flux. The frequency-domain grid conserves a discrete current. The continuum plane-wave references use physical admittance; the report records both.
+
+| Test | Measured result |
+| --- | --- |
+| Unequal-index film at −25°, 0° and +25° | At 128 cells per period, the complex Fresnel amplitude differed by ≤0.001159 and power by ≤0.000510. In homogeneous material, the transmitted phase error was ≤0.000504 rad. |
+| Two staggered air/glass rows, normal incidence | At 128 cells per period, maximum discrepancy from fresh Meep was 0.001746 in order power and 0.014997 rad in eligible phase. The 64→128 phase change was 0.111677 rad against a 0.06-rad limit. The translated copy showed the same sensitivity. |
+| Same rows under ±20° incidence | At 128 cells per period, comparison to the independent Fourier-modal solver gave ≤0.001992 order-power difference and ≤0.006201 rad phase difference. Translating the whole grating by one eighth of its period preserved power and rotated signed amplitudes by the prescribed order-dependent phase. |
+| Previously measured three-order cell | The 128-cell result missed the 0.08-rad Meep phase criterion at a 1.575 µm reflected order. Its error was +0.089171 rad. The 64→128 maximum power and phase changes were 0.054299 and 0.335394 rad. |
+| Preregistered 160- and 192-cell follow-up | All 20 additional checks passed. For the three-order cell the 192-cell maxima against Meep were 0.004685 power and 0.031512 rad. The highest successive phase change over 128→160→192 was 0.044104 rad, within 0.06 rad. For the staggered grating the 192-cell discrepancies were 0.001095 and 0.008439 rad. |
+
+The original 39 finite-difference configurations covered 123 wavelength samples. **65 of 69 primary checks passed.** Three mesh comparisons and one independent phase comparison failed their registered criteria. The later 20 checks describe the added finer grids. Phase comparisons require both powers to exceed 0.01. Omitted phase values and every weak-channel power difference are preserved in the receipts. [Primary protocol](verification/fdfd-periodic-protocol.json), [primary numerical receipt](verification/fdfd-periodic-independent.json), [refinement protocol](verification/fdfd-periodic-refinement-protocol.json), [additional meshes](verification/fdfd-periodic-refinement.json).
+
+The independent Meep reference used a reference and device time evolution. Signed electric and magnetic field harmonics were measured separately at two exterior planes, separated into forward/backward waves, and de-embedded to the faces. Direct integration of both native time windows reconstructed the newly measured face amplitudes within 5.56 × 10⁻¹⁶. The largest final DFT drift was 1.52 × 10⁻⁸, and independent flux closure error was ≤0.00162. On the historical 1.575 µm reflected order, refining Meep from 128 to 256 cells per period changed the phase by −0.054452 rad. This exceeds the final cross-solver difference of +0.031512 rad. Both grids contribute uncertainty. The calculation establishes sensitivity at the stated meshes, and the record contains no experimental or commercial-device measurement. [Native Meep receiver and order interpretation](https://meep.readthedocs.io/en/latest/Python_Tutorials/Mode_Decomposition/).
+
+## Reproduce the independent comparison
+
+Use a native Meep CPU environment for the time-domain reference and a CPU environment with NumPy, SciPy and the project validation dependencies for the FDFD acquisitions. Use a fresh state directory. The analysis verifies the SHA-256 of the historical 256-cell reference against the published `periodic-te-native.json` record. Both exact native receipts are bundled for a clean checkout. [Signed Meep reference data](verification/fdfd-historical-meep.zip).
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$MEEP_PYTHON" scripts/measure_fdfd_meep.py --state datasets/fdfd-cell-qualification/meep
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$FDFD_PYTHON" scripts/qualify_periodic_fdfd.py --state datasets/fdfd-cell-qualification/native
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$FDFD_PYTHON" scripts/qualify_periodic_fdfd.py --state datasets/fdfd-cell-qualification/native --refinement
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$FDFD_PYTHON" scripts/analyze_periodic_fdfd.py --state datasets/fdfd-cell-qualification --output independent.json
+"$FDFD_PYTHON" scripts/analyze_fdfd_refinement.py --state datasets/fdfd-cell-qualification --output refinement.json
+```
