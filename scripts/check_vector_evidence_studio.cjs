@@ -67,6 +67,13 @@ async function main(){
         assert.deepEqual(await panel.locator('[data-field-status]').allTextContents(),identities);
         guideChecks.push({method,field_overlaps:expected,field_status:identities});
       }
+      if(report.weak_modes?.length){
+        const disclosure=panel.locator('summary').filter({hasText:'Independent near-cutoff port identification'});
+        await disclosure.focus();await page.keyboard.press('Enter');
+        const weak=panel.getByRole('region',{name:'Measured near-cutoff port fields'});
+        assert.deepEqual(await weak.locator('[data-weak-overlap]').allTextContents(),report.weak_modes.map(r=>r.EH_overlap.toFixed(6)));
+        assert.equal(await weak.getByRole('cell',{name:'Withheld',exact:true}).count(),report.weak_modes.filter(r=>r.scattering_phase_status==='Withheld').length);
+      }
       const link=panel.getByRole('link',{name:'Download measured records and offline Python / notebook review'});
       const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);
       const stream=await download.createReadStream(),chunks=[];

@@ -24,6 +24,12 @@ RECORDS = {
     "tensor": "vector-lossy-shared-tensor",
     "p_fine": "vector-lossy-shared-tensor-refinement-protocol",
     "fine": "vector-lossy-shared-tensor-refinement",
+    "p_weak_window": "vector-eme-near-cutoff-window-protocol",
+    "weak_window": "vector-eme-near-cutoff-window",
+    "p_recovery": "vector-eme-open-port-identity-protocol",
+    "recovery": "vector-eme-open-port-identity",
+    "p_weak_tidy": "vector-eme-third-tidy-protocol",
+    "weak_tidy": "vector-eme-third-tidy",
     "p_default": "vector-lossy-default-refinement-protocol",
     "default": "vector-lossy-default-refinement",
     "p_parity": "vector-lossy-parity-protocol",
@@ -31,7 +37,7 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default"}
+OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy"}
 
 
 def read_records(directory):
@@ -142,6 +148,30 @@ def tidy_rows(measurements):
     return rows
 
 
+def weak_port_rows(records):
+    if "recovery" not in records or "weak_tidy" not in records:
+        return []
+    recovered={r["window_um"]:r for r in records["recovery"]["cases"]}
+    rows=[]
+    for independent in records["weak_tidy"]["cases"]:
+        span,width=independent["transverse_window_um"],independent["nominal_width_um"]
+        study=recovered[span]
+        port=next(r for r in study["ports"] if r["side"]=={.5:0,.46:1}[width] and r["ordinal"]==3)
+        if (study["arrays_sha256"]!=independent["sources"]["native_array_sha256"]
+                or study["metadata_sha256"]!=independent["sources"]["native_metadata_sha256"]
+                or port["neff"]!=independent["native_n"]):
+            raise ValueError("The independent near-cutoff field does not refer to the acquired native physical mode.")
+        chosen=independent["selected_candidate"]
+        rows.append(dict(window_um=span,width_um=width,native_n=port["neff"],tidy_n=independent["tidy_n"][chosen],
+                   EH_overlap=independent["field_overlaps"][chosen],margin=independent["identity_margin"],
+                   native_continuity=port["continuity"],relative_index_error=independent["relative_real_index_error"],
+                   absorber_fraction=port["pml_intensity_fraction"],field_identified=all(independent["gates"].values()),
+                   scattering_phase_status="Withheld" if not port["gates"]["continuity"] else "Independent scattering reference required"))
+    if len(rows)!=4 or len({(r["window_um"],r["width_um"]) for r in rows})!=4:
+        raise ValueError("One weak-port validation case was duplicated or missing.")
+    return rows
+
+
 def summarize(measurements):
     for key in ("original", "matched"):
         if not measurements[key]["native"] or len(measurements[key]["protocol_sha256"]) != 64:
@@ -153,7 +183,7 @@ def summarize(measurements):
         flux_calibrated=[dict(mesh=r["mesh"], span_um=r["span_um"],pol=r["polarization"], widths_nm=r["widths_nm"],
                    field_T=r["centered_raw_T"], calibrated_T=r["calibrated_T"], mpb_T=r["independent_MPB_T"]) for r in flux],
         open=open_rows(measurements["open"]) if "open" in measurements else [],
-        tidy=tidy_rows(measurements), single_target_gates=measurements["tidy"]["gates"],
+        tidy=tidy_rows(measurements),weak_modes=weak_port_rows(measurements), single_target_gates=measurements["tidy"]["gates"],
         single_target_mesh=measurements["tidy"]["tidy_40_to_80"], single_target_window=measurements["tidy"]["tidy_3_to_5_um"],
         tracked_mesh=measurements.get("track", {}).get("external_mesh"),
         pending_full_domain_modes=measurements.get("track", {}).get("pending", []),
@@ -185,6 +215,11 @@ def verified_summary(raw, measurements):
                 raise ValueError("The refinement source measurements or registered controls changed.")
     if "default" in measurements and measurements["default"]["native_fine_sha256"]!=hashes[RECORDS["fine"]+".json"]:
         raise ValueError("The binary guide audit lost its original fine native basis.")
+    for study,protocol in (("weak_window","p_weak_window"),("recovery","p_recovery"),("weak_tidy","p_weak_tidy")):
+        if study in measurements and measurements[study]["protocol_sha256"]!=hashes[RECORDS[protocol]+".json"]:
+            raise ValueError("The open-port physics or registration changed.")
+    if "recovery" in measurements and measurements["recovery"]["original_sha256"]!=hashes[RECORDS["weak_window"]+".json"]:
+        raise ValueError("The original unrecovered boundary poles do not match the retained reconstruction.")
     value = summarize(measurements)
     value["source_sha256"] = hashes
     return value
@@ -202,7 +237,9 @@ def bundle(raw, measurements):
             "report = verify_archive(Path.cwd())\n",
             "[(row['pol'], row['mesh'], row['widths_nm'], row['mpb_R'], row['eme_R']) for row in report['periodic'] if row['geometry'] == 'Matched material']"]},
             {"id":"modes","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
-            "[(row['method'], row['mesh'], row['neff'], row['alpha_per_um'], row['identity'], row['field_status']) for row in report['tidy']]"]}]}
+            "[(row['method'], row['mesh'], row['neff'], row['alpha_per_um'], row['identity'], row['field_status']) for row in report['tidy']]"]},
+            {"id":"cutoff","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
+                "[(r['width_um'], r['window_um'], r['native_n'], r['tidy_n'], r['EH_overlap'], r['scattering_phase_status']) for r in report['weak_modes']]"]}]}
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in raw.items():

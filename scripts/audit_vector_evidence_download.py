@@ -56,7 +56,10 @@ nbformat.write(book,'executed.ipynb')
         guides=[(r["method"],r["mesh"],r["neff"],r["alpha_per_um"],r["identity"],r["field_status"]) for r in expected["tidy"]]
         if displayed("review")!=periodic or displayed("modes")!=guides:
             raise ValueError("Executed notebook displays differ from the native measured rows.")
-        return dict(local_endpoint=endpoint, python_summary_equal=True, notebook_signed_step_rows=len(periodic),
+        weak=[(r["width_um"],r["window_um"],r["native_n"],r["tidy_n"],r["EH_overlap"],r["scattering_phase_status"]) for r in expected["weak_modes"]]
+        if displayed("cutoff")!=weak:
+            raise ValueError("The independent weak-mode fields or scattering status changed in notebook replay.")
+        return dict(notebook_weak_mode_rows=len(weak),local_endpoint=endpoint, python_summary_equal=True, notebook_signed_step_rows=len(periodic),
             notebook_independent_mode_rows=len(guides),missing=expected["missing"],source_sha256=expected["source_sha256"],
             python_sha256=hashlib.sha256((folder/"inspect_evidence.py").read_bytes()).hexdigest(),
             notebook_sha256=hashlib.sha256((folder/"inspect.ipynb").read_bytes()).hexdigest())

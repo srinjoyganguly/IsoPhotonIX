@@ -7,7 +7,8 @@ type Direction={pol:string;widths_nm:number[]};
 type Step=Direction&{plane_coefficients:Record<string,number[]>;uncertainty_amplitude:number;signed_through_phase_delta_rad:number;geometry:string;mesh:number;meep_R:number;mpb_R:number;eme_R:number;port_phase_rad:number;junction_phase_rad:number;gates:Gates};
 type OpenStep=Direction&{eme_R:number;apertures:{aperture_um:number;mpb_R:number}[];gates:Gates};
 type Guide={neff_by_extinction:number[][];field_status:string;method:string;mesh:number;span_um:number;offset_cells:number;neff:number;alpha_per_um:number;identity:number|null;loss_error:number|null;index_error:number|null};
-type Evidence={pending_full_domain_modes:{resolution:number;grid_offset_cells:number}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
+type Weak={window_um:number;width_um:number;native_n:number[];tidy_n:number[];EH_overlap:number;native_continuity:number;scattering_phase_status:string};
+type Evidence={weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
   flux_calibrated:(Direction&{mesh:number;span_um:number;field_T:number;calibrated_T:number;mpb_T:number})[]};
 const endpoint='/api/modes/vector-eme/benchmarks';
 const power=(n:number)=>n.toExponential(3);
@@ -89,6 +90,14 @@ export function VectorEmeEvidence(){
         </tr></thead><tbody>{guides.map(r=><tr key={r.mesh+'-'+r.span_um+'-'+r.offset_cells}><th scope="row">{r.mesh}</th><td>{r.span_um}</td><td>{r.offset_cells}</td>
           <td>{power(r.neff_by_extinction[0][1])}</td><td>{power(r.neff_by_extinction[1][1])}</td><td>{r.field_status}</td></tr>)}</tbody></table></div>
       </details>
+      {data.weak_modes?.length>0&&<details><summary>Independent near-cutoff port identification</summary>
+        <p>IsoPhotonIX and local Tidy3D measured the weak third guide mode. The junction continuity check determines whether its scattering phase is qualified.</p>
+        <div role="region" aria-label="Measured near-cutoff port fields" className="vector-evidence-table" tabIndex={0}><table><thead><tr>
+          <th>Core (nm)</th><th>Window (µm)</th><th>IsoPhotonIX nₑff</th><th>Tidy3D nₑff</th><th>E/H overlap</th><th>Continuity error</th><th>Phase</th>
+        </tr></thead><tbody>{data.weak_modes.map(r=><tr key={r.width_um+'-'+r.window_um}><th scope="row">{Math.round(r.width_um*1000)}</th>
+          <td>{r.window_um}</td><td>{complex(r.native_n)}</td><td>{complex(r.tidy_n)}</td><td data-weak-overlap>{r.EH_overlap.toFixed(6)}</td>
+          <td>{percent(r.native_continuity)}</td><td>{r.scattering_phase_status}</td></tr>)}</tbody></table></div>
+      </details>}
       <a href={endpoint+'?archive=true'} download="vector-waveguide-evidence.zip">Download measured records and offline Python / notebook review</a>
     </>}
   </details>;
