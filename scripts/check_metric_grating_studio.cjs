@@ -148,6 +148,32 @@ async function main(){
         }
         checks.push({case:c.id,download_sha256:digest,measured_spectral_bins:c.measured?5:0,transient_field_samples:interior});
       }
+      const timingDownload=page.waitForEvent('download');
+      await panel.getByRole('link',{name:'Download measured grating GPU timings (CSV)'}).click();
+      const timingFile=await timingDownload;
+      assert.equal(timingFile.suggestedFilename(),'grating-gpu-timings.csv');
+      const clock=await fs.readFile(await timingFile.path(),'utf8');
+      const cols=['cells','steps','dt_seconds','observed_fs','elapsed_cuda_seconds','synchronized_seconds','compile_seconds','global_framebuffer_peak_mib','gpu','jax','raw_sha256','telemetry_sha256'];
+      const csvRows=clock.trimEnd().split(/\r?\n/).map(line=>line.split(','));
+      assert.deepEqual(csvRows.shift(),['case','mesh_nm','stage','nx','ny','nz',...cols]);
+      const verifyTiming=[];
+      for(const c of vendors.cases.filter(caseRow=>caseRow.measured)){
+        for(const name of ['reference','device']){
+          const ck=c.measured.stages[name],row=csvRows.shift();
+          assert(row);assert.equal(ck.cells,ck.shape.reduce((a,b)=>a*b,1));
+          assert(ck.elapsed_cuda_seconds>0&&ck.synchronized_seconds>0&&ck.steps>0);
+          assert.match(ck.raw_sha256,/^[a-f0-9]{64}$/);assert.match(ck.telemetry_sha256,/^[a-f0-9]{64}$/);
+          assert.deepEqual(row.slice(0,6),[c.id,String(c.mesh_nm),name,...ck.shape.map(String)]);
+          for(const [i,k] of cols.entries()){
+            if(typeof ck[k]==='number')assert.equal(Number(row[i+6]),ck[k]);
+            else assert.equal(row[i+6],ck[k]);
+          }
+          verifyTiming.push({case:c.id,stage:name,cells:ck.cells,steps:ck.steps,cuda_seconds:ck.elapsed_cuda_seconds});
+        }
+      }
+      assert.equal(csvRows.length,0);
+      data.at(-1).verified_gpu_timing_rows=verifyTiming;
+      data.at(-1).downloaded_timing_csv_sha256=crypto.createHash('sha256').update(clock).digest('hex');
       data.at(-1).full_grating_designs=checks;
       await page.close();
     }
