@@ -1,0 +1,268 @@
+{
+  "schema": "isophotonix-mpb-strip-tensor-covariance",
+  "version": 1,
+  "preregistration_sha256": "68b8357d181d337424762b4b6cf92f0d6d7e4eefb5284ae0cf803f8a42a5d5da",
+  "mpb_version": "1.12.0",
+  "cases": {
+    "48": {
+      "points": 206,
+      "nonbulk_scalar_nodes": 68,
+      "cells_above_1e-8": 0,
+      "max_abs_error": 2.7755575615628914e-17,
+      "rms_error": 1.8232254190921394e-18,
+      "relative_L2": 1.036423254649426e-17,
+      "max_by_component": [
+        [
+          2.7755575615628914e-17,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.7755575615628914e-17
+        ]
+      ],
+      "worst_yz_um": [
+        -0.24999999999999994,
+        -0.041666666666666685
+      ],
+      "worst_original_re_im": [
+        [
+          [
+            0.14083850418265492,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.2766998898997073,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.14083850418265492,
+            0.0
+          ]
+        ]
+      ],
+      "worst_swapped_back_re_im": [
+        [
+          [
+            0.14083850418265495,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.2766998898997073,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.14083850418265495,
+            0.0
+          ]
+        ]
+      ],
+      "hermitian_max_error": 0.0,
+      "min_tensor_eigenvalue": 0.08281118349953986,
+      "max_tensor_eigenvalue": 0.4705885962998701,
+      "center_absolute_error": 0.0,
+      "clad_absolute_error": 0.0,
+      "scalar_transpose_error": 8.881784197001252e-16,
+      "checks": {
+        "hermitian": true,
+        "positive_definite": true,
+        "bulk": true,
+        "tensor_covariant_at_1e-8": true
+      },
+      "raw_sha256": "72e05f855530f77c21f1935a492e22be091a295f2bba8719bec3240d7559882d"
+    },
+    "160": {
+      "points": 698,
+      "nonbulk_scalar_nodes": 232,
+      "cells_above_1e-8": 0,
+      "max_abs_error": 0.0,
+      "rms_error": 0.0,
+      "relative_L2": 0.0,
+      "max_by_component": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "worst_yz_um": [
+        -1.49375,
+        -1.49375
+      ],
+      "worst_original_re_im": [
+        [
+          [
+            0.4705885962998701,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.4705885962998701,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.4705885962998701,
+            0.0
+          ]
+        ]
+      ],
+      "worst_swapped_back_re_im": [
+        [
+          [
+            0.4705885962998701,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.4705885962998701,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4705885962998701,
+            0.0
+          ]
+        ]
+      ],
+      "hermitian_max_error": 0.0,
+      "min_tensor_eigenvalue": 0.08281118349953986,
+      "max_tensor_eigenvalue": 0.4705885962998701,
+      "center_absolute_error": 0.0,
+      "clad_absolute_error": 0.0,
+      "scalar_transpose_error": 0.0,
+      "checks": {
+        "hermitian": true,
+        "positive_definite": true,
+        "bulk": true,
+        "tensor_covariant_at_1e-8": true
+      },
+      "raw_sha256": "3f19fce7bf70fd7af1bb63a39e527e4cecd998c13bd0fa8747e77c1dd8c96800"
+    }
+  }
+}
