@@ -22,7 +22,13 @@ export type FieldStudy = { id: string; name: string; settings: FieldSettings };
 export type ModalStudy = { id: string; name: string; settings: ModalSettings };
 export type PeriodicStudy={id:string;name:string;settings:{schema_version:9;study_type:'periodic-te';solver:'fourier-modal';device:'cpu'|'gpu';
   top_index:number;bottom_index:number;background_index:number;incidence_deg:number;wavelength_um:number[];half_orders:number;field_wavelength_index:number|null}};
-export type ProjectStudy = FieldStudy | ModalStudy | FilmStudy | PeriodicStudy;
+export type RateSettings={sheet_gain_slope_m2_s:number;transparency_m2:number;carrier_lifetime_ns:number;injection_efficiency:number;
+  spontaneous_fraction:number;current_density_a_m2:number[];step_current_density_a_m2:number;step_duration_ns:number;trace_points:number};
+export type DbrStudy={id:string;name:string;settings:{schema_version:10;study_type:'dbr-cavity-1d';core_object_id:string;
+  resolution:64|128|256;sigma_d_per_um:number;solver:'meep';device:'cpu';active_model?:RateSettings}};
+export type ProjectStudy = FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
+export function isDbrStudy(study:ProjectStudy):study is DbrStudy{return study.settings.study_type==='dbr-cavity-1d';}
+export async function dbrStarter(left=3,right=3):Promise<GeometryDocument>{return (await request<Project>('/api/cavities/dbr/example?left_pairs='+left+'&right_pairs='+right)).geometry;}
 export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te';}
 export function isFilmStudy(study:ProjectStudy):study is FilmStudy {return study.settings.study_type==='causal-film-1d';}
 export function isFieldStudy(study:ProjectStudy):study is FieldStudy {return study.settings.study_type==='layout-3d';}

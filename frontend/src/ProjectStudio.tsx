@@ -3,7 +3,7 @@ import { request } from './api';
 import { StudioCommands } from './StudioCommands';
 import { ProjectStorage } from './ProjectStorage';
 import type { MaskContext } from './gdsModel';
-import { finiteStripStarter, gapStarter, filmStarter, causalLayoutStarter, periodicStarter, routedStripStarter, isFieldStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
+import { finiteStripStarter, gapStarter, filmStarter, causalLayoutStarter, dbrStarter, periodicStarter, routedStripStarter, isFieldStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
 import './studio.css';
 
 const GeometryEditor = lazy(() => import('./GeometryEditor').then(module => ({default:module.GeometryEditor})));
@@ -98,6 +98,7 @@ export default function ProjectStudio() {
   const [recents,setRecents] = useState<StoredProject[]>([]);
   const [name,setName] = useState('');
   const [template,setTemplate] = useState('empty');
+  const [frontPairs,setFrontPairs]=useState(3),[rearPairs,setRearPairs]=useState(3);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
   const [warning,setWarning] = useState('');
@@ -129,7 +130,7 @@ export default function ProjectStudio() {
     e.preventDefault(); if(!name.trim()) return;
     setBusy(true);setError('');setWarning('');
     try {
-      const starters: Record<string, typeof finiteStripStarter> = {strip: finiteStripStarter, gap: gapStarter, route: routedStripStarter, film: filmStarter, causal:causalLayoutStarter, periodic:periodicStarter};
+      const starters: Record<string, typeof finiteStripStarter> = {strip: finiteStripStarter, gap: gapStarter, route: routedStripStarter, film: filmStarter, causal:causalLayoutStarter, periodic:periodicStarter, dbr:()=>dbrStarter(frontPairs,rearPairs)};
       const starter = starters[template];
       const geometry = starter ? await starter() : undefined;
       await enter(await request<Project>('/api/projects/new',{name:name.trim(),geometry}));
@@ -159,7 +160,9 @@ export default function ProjectStudio() {
       <main className="studio-home"><h1>Projects</h1>
       <div className="project-actions"><section className="studio-card"><h2>New project</h2><form className="studio-form" onSubmit={create}>
         <label>Project name<input placeholder="Untitled photonic circuit" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
-        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option><option value="film">Dispersive planar film</option><option value="causal">Patterned 3D dispersive guide</option><option value="periodic">Periodic diffraction cell</option></select></label>
+        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option><option value="film">Dispersive planar film</option><option value="dbr">DBR laser cavity</option><option value="causal">Patterned 3D dispersive guide</option><option value="periodic">Periodic diffraction cell</option></select></label>
+        {template==='dbr'&&<div className="field-grid"><label>Front mirror pairs<select value={frontPairs} onChange={e=>setFrontPairs(Number(e.target.value))}><option>2</option><option>3</option></select></label>
+          <label>Rear mirror pairs<select value={rearPairs} onChange={e=>setRearPairs(Number(e.target.value))}><option>2</option><option>3</option></select></label></div>}
         <button className="studio-action primary" disabled={busy || !name.trim()}>Create project</button></form></section>
         <section className="studio-card open-card"><h2>Open project</h2><p>Open a local project file, geometry document, finite-layout field study or two-port study.</p>
         <button className="studio-action" onClick={selectFile} disabled={busy}>Choose file…</button></section></div>
