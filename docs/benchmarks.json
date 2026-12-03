@@ -303,6 +303,136 @@
       "protocol": "verification/pupil-astigmatism-protocol.json",
       "result": "verification/pupil-astigmatism-cpu.json",
       "scope": "Paired ideal and aberrated focal fields, normalized pupil wavefront and separate angular quadrature."
+    },
+    {
+      "id": "spatial-fdfd",
+      "observable": "Signed TE diffraction and pointwise solution of a finite-difference boundary problem",
+      "targets": [
+        "SciPy CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/fdfd-periodic-protocol.json",
+      "result": "verification/fdfd-periodic-independent.json",
+      "scope": "39 lossless periodic calculations with exact discrete exterior boundaries. Four of 69 initial checks failed."
+    },
+    {
+      "id": "spatial-fdfd-refinement",
+      "observable": "Mesh-converged signed power and phase at the physical interfaces",
+      "targets": [
+        "SciPy CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/fdfd-periodic-refinement-protocol.json",
+      "result": "verification/fdfd-periodic-refinement.json",
+      "scope": "20 registered checks at 160 and 192 cells per period, including asymmetric and historical multiorder cells."
+    },
+    {
+      "id": "paired-diffraction",
+      "observable": "Same saved TE physical cell in finite-difference and Fourier-modal solvers",
+      "targets": [
+        "SciPy CPU",
+        "Fourier CPU"
+      ],
+      "protocol": "verification/periodic-pair-protocol.json",
+      "result": "verification/periodic-pair.json",
+      "scope": "Complex power-normalized orders with identical wavelengths and face planes; weak, evanescent, missing and grazing channels are labelled."
+    },
+    {
+      "id": "fourier-basis-cuda",
+      "observable": "GPU/CPU physical-order convergence and reproducible basis recommendations",
+      "targets": [
+        "JAX NVIDIA",
+        "Fourier CPU"
+      ],
+      "protocol": "verification/diffraction-basis-protocol.json",
+      "result": "verification/diffraction-basis-equivalence.json",
+      "scope": "Synchronized native NVIDIA runs at four order counts. Both standalone GPU exports reproduce the same two-pair basis decision."
+    },
+    {
+      "id": "pupil-aberration-cuda",
+      "observable": "Astigmatic pupil compared against the CPU field and independent quadrature",
+      "targets": [
+        "JAX NVIDIA",
+        "NumPy CPU"
+      ],
+      "protocol": "verification/pupil-astigmatism-protocol.json",
+      "result": "verification/pupil-astigmatism-gpu.json",
+      "scope": "Finite sampled scalar pupil, complex fields and guarded Strehl ratio."
+    },
+    {
+      "id": "passive-lorentz-layout",
+      "observable": "Finite native auxiliary polarizations and vector point currents in two 3D materials",
+      "targets": [
+        "FDTDX CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/fdtdx-lorentz-layout-protocol.json",
+      "result": "verification/fdtdx-lorentz-native-source-cpu.json",
+      "scope": "Raw native sources produced incompatible impressed-current amplitudes inside a dispersive solid."
+    },
+    {
+      "id": "passive-lorentz-current",
+      "observable": "Material-normalized impressed current with independent zero-field impulse check",
+      "targets": [
+        "FDTDX CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/fdtdx-fixed-current-protocol.json",
+      "result": "verification/fdtdx-lorentz-fixed-current-cpu.json",
+      "scope": "Magnitude improves at two registered meshes. Finer-grid phase remains outside the 0.18 rad limit."
+    },
+    {
+      "id": "passive-lorentz-phase",
+      "observable": "Time extension and spatial refinement of the fixed-current field ratio",
+      "targets": [
+        "FDTDX CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/fdtdx-lorentz-phase-refinement-protocol.json",
+      "result": "verification/fdtdx-lorentz-phase-refinement.json",
+      "scope": "Both methods retain finite mesh shifts; the 120 fs run did not resolve the phase difference."
+    },
+    {
+      "id": "loaded-ring-registration",
+      "observable": "Reciprocal loaded-ring grid registration and peaks at common physical wavelengths",
+      "targets": [
+        "FDTDX NVIDIA"
+      ],
+      "protocol": "verification/loaded-ring-x-registration-protocol.json",
+      "result": "verification/loaded-ring-x-registration.json",
+      "scope": "Ten native stages. Half-cell shifts expose unresolved sensitivity despite a close peak drop value on one mesh."
+    },
+    {
+      "id": "loaded-ring-direction",
+      "observable": "Signed complex circulating fields on east and west sides of the bus-loaded 3D ring",
+      "targets": [
+        "FDTDX NVIDIA"
+      ],
+      "protocol": "verification/loaded-ring-direction-protocol.json",
+      "result": "verification/loaded-ring-direction.json",
+      "scope": "Six signed source controls and a full native device. Counterpropagation qualifies near the local peak; its generating site remains unresolved."
+    },
+    {
+      "id": "finite-strip-area",
+      "observable": "Full-vector quasi-TE and quasi-TM effective areas on four transverse grids",
+      "targets": [
+        "Tidy3D local CPU",
+        "MPB CPU"
+      ],
+      "protocol": "verification/strip-mode-area-protocol.json",
+      "result": "verification/strip-mode-area.json",
+      "scope": "Historical public scalar comparison, local mode computation, independent field integral, and real-index control."
+    },
+    {
+      "id": "finite-strip-area-fine",
+      "observable": "Two further local grid densities for finite silicon strip effective area",
+      "targets": [
+        "Tidy3D local CPU",
+        "MPB CPU"
+      ],
+      "protocol": "verification/strip-mode-area-refinement-protocol.json",
+      "result": "verification/strip-mode-area-refinement.json",
+      "scope": "120 and 150 cells per material wavelength. Quasi-TM adjacent-mesh and published-area gates remain open."
     }
   ]
 }
