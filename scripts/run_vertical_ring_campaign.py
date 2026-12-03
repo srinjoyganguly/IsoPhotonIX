@@ -18,6 +18,9 @@ def run(data):
     data=data.resolve();frozen=data/"frozen";cert=data/"certificate.json"
     if not cert.exists() or json.loads(cert.read_bytes())["frozen_sources_sha256"]!=digest(frozen/"vertical-manifest.json"):
         raise ValueError("The geometry and frozen numerical program have not been certified.")
+    mesh=json.loads(cert.read_bytes()).get("mesh",24)
+    if mesh not in (20,24):raise ValueError("Only registered r20 and r24 devices are supported.")
+    base_mesh=16 if mesh==20 else 20
     env=dict(os.environ,PYTHONPATH=str(frozen),XLA_PYTHON_CLIENT_PREALLOCATE="false",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
     # The FDTDX CUDA import is responsible for the actual backend and verifies device.platform.
     # Match the archived profile's automatic backend selection, then explicitly select/verify GPU.
@@ -27,11 +30,11 @@ def run(data):
         memory=data/"fresh-memory.json"
         if not memory.exists():
             command=[sys.executable,"scripts/profile_ring_wall_memory.py","--source",str(frozen),"--vendor","lumerical",
-                     "--base-mesh","20","--candidate-mesh","24","--model","reciprocal-wall","--output",str(memory)]
+                     "--base-mesh",str(base_mesh),"--candidate-mesh",str(mesh),"--model","reciprocal-wall","--output",str(memory)]
             with (data/f"memory-{time.time_ns()}.log").open("x") as stream:
                 subprocess.run(command,cwd=frozen,env=env,stdout=stream,stderr=subprocess.STDOUT,check=True)
         for role in ROLES:
-            name=key(24,role);m=data/(name+".json")
+            name=key(mesh,role);m=data/(name+".json")
             if m.exists():
                 old,_=read(data,name)
                 if old["certificate_sha256"]!=digest(cert):raise ValueError("Unrelated checkpoint cannot be reused.")

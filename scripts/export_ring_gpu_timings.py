@@ -36,7 +36,7 @@ def native_times(report, source):
                 if source=="ring-gentle-control.json" and stage=="ref":
                     continue  # Same native ref pulse as the stronger section; verified in rows().
                 yield f"{family}-{stage}", entry, entry["worker_wall_s"], "complete worker process"
-    elif source=="ring-vertical-device.json":
+    elif source in ("ring-vertical-device.json","ring-vertical-r20-device.json"):
         for stage,entry in report["native_timings"].items():
             yield stage,entry,entry["wall_s"],entry["wall_scope"]
     elif source=="ring-phase-holdout.json":
@@ -52,7 +52,7 @@ def rows(base):
     original={}
     sources=["loaded-ring-x-registration.json", "loaded-ring-direction.json", "ring-upper-response.json",
              "ring-smooth-control.json", "ring-gentle-control.json"]
-    sources.extend(v for v in ("ring-phase-holdout.json","ring-vertical-device.json") if (base/v).is_file())
+    sources.extend(v for v in ("ring-phase-holdout.json","ring-vertical-device.json","ring-vertical-r20-device.json") if (base/v).is_file())
     for source in sources:
         report = json.loads((base / source).read_bytes())
         if source in ("ring-smooth-control.json","ring-gentle-control.json"):

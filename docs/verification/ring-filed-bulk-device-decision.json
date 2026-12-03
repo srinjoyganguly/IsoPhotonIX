@@ -1,0 +1,89 @@
+{
+  "protocol_sha256": "78facd7c43ead2975492d7fcc21b572da09d222a2202965f7cce24bf0a9d7201",
+  "parent_result_sha256": "0da1bb67b220c11148d31ea1c7b112f7d2ea79c1d0b0bae2810c5781187f3176",
+  "source_sha256": "061fe60cc4fba365f7f13c29e8bccc8be2f08a4412bd69cc6d8fea3660162546",
+  "geometry_certificate": {
+    "protocol_sha256": "78facd7c43ead2975492d7fcc21b572da09d222a2202965f7cce24bf0a9d7201",
+    "frozen_sources_sha256": "f32566a7db1707c38b77aeee938a61a52907e751d95e8aeb3d62f0d527ef9a72",
+    "previous_geometry_sha256": "beae19f47d6de7d4c257547974b859f6abb523b1d51a831ace9b1ea9dcefd72e",
+    "cases": {
+      "bottom-reference": {
+        "original": {
+          "material_sha256": "9a69fa2d80081748f2b72d23c6f053a34673af77da12cc8c560e0ff74679e871",
+          "port_eps_sha256": "03a6c8e6ebe23cb7e049fd34a1b7c498a06ebf87fe3e344af4c9544aa58f6cfe",
+          "plane_x_um": [
+            -3.875,
+            3.875,
+            -3.875,
+            3.875
+          ]
+        },
+        "0.5": {
+          "material_sha256": "e7a9aa380ddc36171fc04be7fa5cba21b268747c3b42b7c8d771c9a7cc613dad",
+          "port_eps_sha256": "4c1ba7ba0ce10f4decd1fb964d0b4f6fbe297da42bf271fd1f3c5becd0a0609a",
+          "plane_x_um": [
+            -3.875,
+            3.875,
+            -3.875,
+            3.875
+          ]
+        }
+      },
+      "top-reference": {
+        "original": {
+          "material_sha256": "9a69fa2d80081748f2b72d23c6f053a34673af77da12cc8c560e0ff74679e871",
+          "port_eps_sha256": "03a6c8e6ebe23cb7e049fd34a1b7c498a06ebf87fe3e344af4c9544aa58f6cfe",
+          "plane_x_um": [
+            -3.875,
+            3.875,
+            -3.875,
+            3.875
+          ]
+        },
+        "0.5": {
+          "material_sha256": "e7a9aa380ddc36171fc04be7fa5cba21b268747c3b42b7c8d771c9a7cc613dad",
+          "port_eps_sha256": "4c1ba7ba0ce10f4decd1fb964d0b4f6fbe297da42bf271fd1f3c5becd0a0609a",
+          "plane_x_um": [
+            -3.875,
+            3.875,
+            -3.875,
+            3.875
+          ]
+        }
+      },
+      "plus-half": {
+        "original": {
+          "material_sha256": "ab3a183d799df0117be1544a0097e355a09920c6e842453e481f55aba5b49cf2",
+          "port_eps_sha256": "03a6c8e6ebe23cb7e049fd34a1b7c498a06ebf87fe3e344af4c9544aa58f6cfe",
+          "plane_x_um": [
+            -3.875,
+            3.875,
+            -3.875,
+            3.875
+          ]
+        },
+        "0.5": {
+          "material_sha256": "b8a90104b55689792d6ac086a9ce7074a18e35d869a13221f3b7b6662643182f",
+          "port_eps_sha256": "4c1ba7ba0ce10f4decd1fb964d0b4f6fbe297da42bf271fd1f3c5becd0a0609a",
+          "plane_x_um": [
+            -3.875,
+            3.875,
+            -3.875,
+            3.875
+          ]
+        }
+      }
+    }
+  },
+  "decision": {
+    "source_sha256": "18aa59369121f58d73b611effdc6ce76839dccfe2b0e0a270851ecd3db7fd7f4",
+    "conditional_shift_nm": [
+      -1.0199395069117907,
+      -0.9640941961417225
+    ],
+    "worst_case_improvement_nm": -0.40409383750636696,
+    "conditional_gpu_followup": false
+  },
+  "native_filed_bulk_device_executed": false,
+  "reason": "The registered worst-case 0.75 nm improvement gate failed. Previous FDTD and new local material-control results are retained."
+}

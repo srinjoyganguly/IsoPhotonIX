@@ -18,19 +18,25 @@ def complex_pairs(a):
 
 def run(data,public):
     folder=ROOT/"docs"/"verification"
+    certificate=json.loads((data/"certificate.json").read_bytes())
+    mesh=certificate.get("mesh",24)
+    if mesh not in (20,24):raise ValueError("Unexpected matched mesh.")
+    protocol=folder/("ring-vertical-device-protocol.json" if mesh==24 else "ring-vertical-r20-device-protocol.json")
+    if certificate["protocol_sha256"]!=digest(protocol):raise ValueError("Material certificate differs from protocol.")
+    tag=key(mesh,"plus-half")
     prereg=folder/"ring-vertical-registration.json";predict=json.loads(prereg.read_bytes())
     if not predict["schedule_full_r24"]:raise ValueError("The matched physical prediction did not qualify.")
-    base=folder/"loaded-ring-x-registration.json";old=json.loads(base.read_bytes())["cases"]["r24-plus-half-t1"]
-    original,_=archive(24);vpeak=original["vendor_comparison"]["published_drop_resonances"][1]
+    base=folder/"loaded-ring-x-registration.json";old=json.loads(base.read_bytes())["cases"][tag]
+    original,_=archive(mesh);vpeak=original["vendor_comparison"]["published_drop_resonances"][1]
     curve=public/"ansys-four-port.txt";file=public/"ansys-loaded-ring.fsp"
     vendor,phase_inside,inside=optical_sfile(curve,"ring",WAVES)
-    lower=native(data,24,"bottom-reference");upper=native(data,24,"top-reference");device=native(data,24,"plus-half")
+    lower=native(data,mesh,"bottom-reference");upper=native(data,mesh,"top-reference");device=native(data,mesh,"plus-half")
     record=device["receipt"];ref=lower["receipt"];g=record["config"]["geometry"]
     if g["vertical_center_shift_cells"]!=.5 or record["source_reference_id"]!=ref["native"]["performance"]["acquisition_id"]:
         raise ValueError("Device source was not frozen from the matched translated reference.")
     if record["basis_sha256"]!=ref["basis_sha256"] or record["source_and_offsets_sha256"]!=ref["source_and_offsets_sha256"]:
         raise ValueError("Device and matched lower reference use different launch or mode basis.")
-    _,path=read(data,key(24,"bottom-reference"))
+    _,path=read(data,key(mesh,"bottom-reference"))
     with np.load(path) as a:
         basis={"basis_wavelength_um":a.get("projection_wavelengths_um",np.array([1.49,1.52,1.55,1.58,1.61]))}
         for i in range(4):
@@ -38,7 +44,7 @@ def run(data,public):
     # central_overlaps maps the original native silicon center z=0 to filed z=.09.
     # The physical native core now moves +dz/2 along fixed native monitor axes.
     # Translate the filed sampling axes by the same amount before evaluating its field.
-    delta=g["vertical_center_shift_cells"]/24
+    delta=g["vertical_center_shift_cells"]/mesh
     translated=[(f,[ax[0],ax[1],ax[2]+delta],eh) for f,ax,eh in project_modes(file)]
     overlaps=central_overlaps(translated,g,basis)
     basis_ok=all(v["overlap_magnitude"]>=.99 and abs(v["overlap_phase_rad"])<=.02 and v["native_aperture_to_full_filed_power"]>=.95 for v in overlaps)
@@ -50,7 +56,7 @@ def run(data,public):
     new=peaks(row);center=new[1];lc=center["wavelength_um"];before=old["native_peaks"][1]
     movement=1000*(lc-before["wavelength_um"]);target=vpeak["read_peak_um"]
     remaining=1000*(lc-target);gain=1000*abs(before["wavelength_um"]-target)-abs(remaining)
-    low,high=predict["summary"]["24"]["conditional_shift_nm"]
+    low,high=predict["summary"][str(mesh)]["conditional_shift_nm"]
     selected=[]
     for w in sorted(set((before["wavelength_um"],lc,MODE_WAVELENGTH,1.55,EXACT_ANSYS))):
         i=int(np.argmin(abs(WAVES-w)))
@@ -59,7 +65,7 @@ def run(data,public):
             fixed_at_vendor_planes_s=complex_pairs(fixed["s_vendor_planes"][-1,i]),commercial_s=complex_pairs(vendor[i]),
             fixed_power_mask=pmask[i].tolist(),fixed_commercial_phase_mask=phmask[i].tolist(),
             native_phase_floor=row["floor"][i].tolist(),fixed_phase_floor=fixed["floor"][i].tolist(),fractional_window_power_error=row["power_window_error"][i].tolist()))
-    polepath=data/"pole-qa"/(key(24,"plus-half")+"-case.json")
+    polepath=data/"pole-qa"/(key(mesh,"plus-half")+"-case.json")
     pole=json.loads(polepath.read_bytes())
     if pole["acquisition_id"]!=record["native"]["performance"]["acquisition_id"]:
         raise ValueError("Time-domain pole analysis belongs to a different device.")
@@ -71,7 +77,7 @@ def run(data,public):
             if k in p}
     bulkfile=folder/"ring-filed-bulk-registration.json"
     bulk=json.loads(bulkfile.read_bytes())
-    bshift=bulk["meshes"]["24"]["conditional_shift_nm"]
+    bshift=bulk["meshes"][str(mesh)]["conditional_shift_nm"]
     cn=abs(remaining)-max(abs(remaining+s) for s in bshift)
     references=folder/"isolated-ring-vendor-references.json"
     tidyfile=folder/"v014-ring3d-tidy3d-r20-t4800-wall-tensor.json"
@@ -91,18 +97,18 @@ def run(data,public):
     memory=json.loads(memory_path.read_bytes())
     for role,entry in memory["roles"].items():
         pf=entry["performance"]
-        stats["r20-memory-"+role]={k:pf[k] for k in timing_fields}
-        stats["r20-memory-"+role].update(wall_s=pf["stage_through_steps_seconds"],wall_scope="native setup through final step")
+        stats[f"r{memory['baseline_mesh']}-memory-"+role]={k:pf[k] for k in timing_fields}
+        stats[f"r{memory['baseline_mesh']}-memory-"+role].update(wall_s=pf["stage_through_steps_seconds"],wall_scope="native setup through final step")
     for role in ("bottom-reference","top-reference","plus-half"):
-        m,raw=read(data,key(24,role));pf=m["native"]["performance"]
-        telemetry=[json.loads(f.read_bytes()) for f in data.glob(key(24,role)+"-*.telemetry.json")]
-        telemetry=[row for row in telemetry if row["returncode"]==0 and row["stage_sha256"]==digest(data/(key(24,role)+".json"))]
+        m,raw=read(data,key(mesh,role));pf=m["native"]["performance"]
+        telemetry=[json.loads(f.read_bytes()) for f in data.glob(key(mesh,role)+"-*.telemetry.json")]
+        telemetry=[row for row in telemetry if row["returncode"]==0 and row["stage_sha256"]==digest(data/(key(mesh,role)+".json"))]
         if len(telemetry)!=1:raise ValueError("Daily telemetry is not matched uniquely to the actual completed stage.")
         tele=telemetry[0];measure=np.asarray(tele["samples"])
         if tele["fields"][:7]!=["wall_seconds","memory_used_MiB","memory_free_MiB","GPU_utilization_percent","board_power_W","temperature_C","SM_clock_MHz"]:
             raise ValueError("Unknown board sensor ordering.")
         stats[role]={k:pf[k] for k in timing_fields}
-        stats[role].update(field_sha256=digest(raw),receipt_sha256=digest(data/(key(24,role)+".json")),
+        stats[role].update(field_sha256=digest(raw),receipt_sha256=digest(data/(key(mesh,role)+".json")),
             wall_s=m["wall_s_through_field_export"],wall_scope="native through field export",worker_wall_s=tele["wall_s"],
             board_measurement_count=len(measure),peak_observed_board_memory_MiB=float(np.nanmax(measure[:,1])),
             peak_observed_temperature_C=float(np.nanmax(measure[:,5])),peak_observed_board_power_W=float(np.nanmax(measure[:,4])),
@@ -111,7 +117,7 @@ def run(data,public):
     np.savez_compressed(spectrum,wavelength_um=WAVES,channels=CHANNELS,native_s=row["s_native"],common_s=row["s_shared"],
         transported_s=fixed["s_vendor_planes"],vendor_s=vendor,native_power_mask=row["power_valid"],native_phase_mask=row["phase_valid"],
         commercial_fixed_power_mask=pmask,commercial_fixed_phase_mask=phmask,amplitude_floor=row["floor"])
-    return dict(protocol_sha256=digest(folder/"ring-vertical-device-protocol.json"),prediction_sha256=digest(prereg),
+    return dict(resolution=mesh,protocol_sha256=digest(protocol),prediction_sha256=digest(prereg),
         source_sha256=digest(Path(__file__)),geometry_sha256=digest(data/"certificate.json"),baseline_receipt_sha256=digest(base),
         vendor_source_sha256=digest(curve),project_source_sha256=digest(file),vertical_translation_um=delta,
         central=dict(original=before,new=center,published_um=target,published_power=vpeak["read_peak_power"],
@@ -126,9 +132,9 @@ def run(data,public):
         previous_fixed_mode={ch:{k:line[k] for k in ("power_qualified_count","mean_abs_power_residual","rms_power_residual")}
                              for ch,line in old["commercial_fixed_profile_check"]["channels"].items()},
         baseline_filed_consequence=dict(source_sha256=digest(bulkfile),conditional_shift_nm=bshift,
-            worst_case_improvement_nm=cn,conditional_gpu_followup=bool(center["qualified"] and bulk["matched_resolvable"] and cn>=.75)),
+            worst_case_improvement_nm=cn,conditional_gpu_followup=bool(mesh==24 and center["qualified"] and bulk["matched_resolvable"] and cn>=.75)),
         temporal_pole_check=dict(protocol_sha256=pole["pole_protocol_sha256"],native_analysis_sha256=digest(polepath),
-            current=pole_summary(pole),baseline=pole_summary(oldp["cases"]["r24-plus-half-t1"]),
+            current=pole_summary(pole),baseline=pole_summary(oldp["cases"][tag]),
             native_commercial_power_linewidth=oldp["commercial_native"]),
         independent_Tidy3D_reference=dict(receipt_sha256=digest(tidyfile),source_url=tidy["source_url"],
             reference_manifest_sha256=digest(references),geometry=tr["add_drop_geometry"],published_central_nm=tc*1000,
@@ -139,7 +145,7 @@ def run(data,public):
         fresh_memory=dict(receipt_sha256=digest(memory_path),required_MiB=memory["admission_required_mib"],
                           free_at_admission_MiB=memory["free_at_completion_mib"],actual_qualified=memory["admitted_at_measurement"]),
         field_acquisitions_cuda_seconds=sum(stats[k]["cuda_event_elapsed_seconds"] for k in ("bottom-reference","top-reference","plus-half")),
-        capacity_probes_cuda_seconds=sum(stats[k]["cuda_event_elapsed_seconds"] for k in stats if k.startswith("r20-memory-")),
+        capacity_probes_cuda_seconds=sum(stats[k]["cuda_event_elapsed_seconds"] for k in stats if "-memory-" in k),
         dense_local_spectra_sha256=digest(spectrum),native_spectral_grid_count=len(WAVES),
         interpretation="This controlled translation changes the registration of both material interfaces and buses. The workbench measures new fields on unchanged physical probe coordinates using recomputed matched launch and receiver modes. The separate Tidy3D benchmark has different geometry; no X/Y translation or vendor-fit parameter was inferred here.")
 
