@@ -1,0 +1,26 @@
+{
+  "schema": "isophotonix-strip-area-independent-fem-v1",
+  "purpose": "Assess whether an independent conforming Maxwell discretization and interface-resolved area integral support the locally converged quasi-TM mode or the printed Tidy3D number. The vendor has published scalar outputs and the code. Its raw field samples and its numerical operator for these printed results are unavailable.",
+  "waveguide": {
+    "wavelength_um": 1.55,
+    "width_um": 0.5,
+    "height_um": 0.22,
+    "core_epsilon": [
+      12.075663669334666,
+      0
+    ],
+    "cladding_epsilon": [
+      2.1249983698346497,
+      0.0006277085542436616
+    ],
+    "source": "strip-mode-area.json: native_field_records[0].geometry.native_epsilon"
+  },
+  "method": "Second-order curl-conforming vector Maxwell elements. All four dielectric edges coincide with element edges. Integrate |Etransverse|²+|Elongitudinal|² and its square within each physical element, retaining both sides of every interface. Identify quasi-TE and quasi-TM by polarization and field confinement. Integrate full complex fields. Use 8,14,22 elements over the height, 3/4 µm independent transverse windows and reversed element diagonals. Explicitly compare the transverse-only definition, as a different observable. No fitted parameters.",
+  "controls": "Uniform rectangular PEC TE10: exact n_eff²=n²−(λ/(2a))² and A_eff=2ab/3. Require analytic index within 1e−4 and effective area within 0.1%. Require scale and phase invariance and exact 0.110 µm² mathematical silicon area.",
+  "gates": "Last two meshes and independent window each within 1% in full A_eff; independent agreement within 1% against the previous one-sided MPB area. Compare separately with the printed 0.35608204 µm² and finest local Tidy3D estimate. A result outside that same 1% tolerance stays open.",
+  "sources": [
+    "https://www.flexcompute.com/tidy3d/examples/notebooks/WaveguidePluginDemonstration/",
+    "https://github.com/HelgeGehring/femwell",
+    "https://optics.ansys.com/hc/en-us/articles/360034396734-FDE-solver-analysis-Mode-List-and-Deck"
+  ]
+}
