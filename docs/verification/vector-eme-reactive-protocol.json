@@ -1,0 +1,7 @@
+{
+  "schema":"isophotonix-vector-eme-reactive-auxiliary-v1",
+  "motivation":"The 32-mode, two-mesh weak third mode still has about a 12.4 percent native tangential mismatch. Test whether the omitted cutoff and evanescent near fields matter.",
+  "native":"On the same reciprocal real periodic transverse operator, use up to 64 shifted eigenpairs at r24/r32. Positive real-power modes retain unit real flux. For below-cutoff modes choose decaying longitudinal exponential and normalize the absolute reactive flux; never label an evanescent channel an independent unit-power input. Treat near-zero propagation constants or singular self reaction as unresolved.",
+  "controls":"Before interpreting any strip result, test a closed TE harmonic above and below cutoff against its discrete transverse dispersion and unit reactive flux, and an analytic below-cutoff finite-layer tunnelling problem embedded between propagating input/output guides. Compare complex transmission and reflection, reverse incidence and signed power to a separate four-equation continuity solve, 1e-8.",
+  "comparison":"Use 32,48,64 retained modes for the same 0.50 to 0.46 um finite strip, 40 um long, with both reciprocal projection directions. Output only physical incident channels and keep the first three identities. Retain existing 10% native continuity and 2% power/reciprocity/basis thresholds. Finite periodic transverse windows remain a supercell model."
+}
