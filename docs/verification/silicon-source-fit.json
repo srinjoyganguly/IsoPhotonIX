@@ -259,5 +259,48 @@
     "all_python_result_values_equal": true,
     "all_jupyter_result_values_equal": true,
     "executed_cells": 3
-  }
+  },
+  "exploratory_ridge_cpu": {
+    "meep": {
+      "route": "cpu",
+      "actual_device": "CPU",
+      "steps": 450,
+      "grid_shape": [
+        120,
+        100,
+        100
+      ],
+      "seconds": 42.42243710500043,
+      "wavelength_um": 0.79,
+      "resolution_per_um": 50,
+      "peak_by_component": [
+        1.5956593435993325,
+        9.887440454597836,
+        0.09302155606002628
+      ],
+      "probe_samples": 90,
+      "arrays_sha256": "f550185ecbd51729a058d3facb6c19f8bcc27b36bbbb070f2dd3bbf7eb85ee3e"
+    },
+    "fdtdx": {
+      "route": "cpu",
+      "actual_device": "cpu:0",
+      "steps": 393,
+      "grid_shape": [
+        120,
+        100,
+        100
+      ],
+      "seconds": 85.98574825400283,
+      "wavelength_um": 0.79,
+      "resolution_per_um": 50,
+      "peak_by_component": [
+        0.001165670226328075,
+        0.002132265828549862,
+        0.00036778650246560574
+      ],
+      "probe_samples": 394,
+      "arrays_sha256": "599622b73dc0c2afd0230e0d27d81260a6c5cb4ca8ca8cb8b7479e9cf05ff32b"
+    }
+  },
+  "ridge_scope": "Each target executed the explicitly exploratory fixed-dictionary material on its own native grid. These measurements establish execution and finite probe fields. They do not qualify the fitted specimen or common source strength."
 }
