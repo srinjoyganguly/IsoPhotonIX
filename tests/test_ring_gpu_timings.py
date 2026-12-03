@@ -30,8 +30,8 @@ class RingTimingExportTest(unittest.TestCase):
                     if source=="ring-gentle-control.json" and stage=="ref":
                         continue
                     expected[source,f"{family}-{stage}"]=raw["acquisition_id"],raw["cuda_event_elapsed_seconds"]
-        holdout=EVIDENCE/"ring-phase-holdout.json"
-        if holdout.is_file():
+        for holdout in (EVIDENCE/"ring-phase-holdout.json",EVIDENCE/"ring-vertical-device.json"):
+            if not holdout.is_file():continue
             for stage,raw in json.loads(holdout.read_bytes())["native_timings"].items():
                 expected[holdout.name,stage]=raw["acquisition_id"],raw["cuda_event_elapsed_seconds"]
         self.assertEqual(len(rows), len(expected))

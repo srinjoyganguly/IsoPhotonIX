@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import io
 import math
 from pathlib import Path
 import sys
@@ -35,6 +36,9 @@ def native_times(report, source):
                 if source=="ring-gentle-control.json" and stage=="ref":
                     continue  # Same native ref pulse as the stronger section; verified in rows().
                 yield f"{family}-{stage}", entry, entry["worker_wall_s"], "complete worker process"
+    elif source=="ring-vertical-device.json":
+        for stage,entry in report["native_timings"].items():
+            yield stage,entry,entry["wall_s"],entry["wall_scope"]
     elif source=="ring-phase-holdout.json":
         for stage,entry in report["native_timings"].items():
             yield stage,entry,entry["worker_wall_s"],"complete worker process"
@@ -48,8 +52,7 @@ def rows(base):
     original={}
     sources=["loaded-ring-x-registration.json", "loaded-ring-direction.json", "ring-upper-response.json",
              "ring-smooth-control.json", "ring-gentle-control.json"]
-    if (base/"ring-phase-holdout.json").is_file():
-        sources.append("ring-phase-holdout.json")
+    sources.extend(v for v in ("ring-phase-holdout.json","ring-vertical-device.json") if (base/v).is_file())
     for source in sources:
         report = json.loads((base / source).read_bytes())
         if source in ("ring-smooth-control.json","ring-gentle-control.json"):
@@ -72,7 +75,7 @@ def rows(base):
             seen.add(identity)
             yield dict(receipt=source, stage=stage, nx=shape[0], ny=shape[1], nz=shape[2],
                        wall_seconds=wall, wall_scope=scope, million_cell_steps_per_cuda_event_second=cells*steps/elapsed/1e6,
-                       **{k: perf[k] for k in FIELDS if k in perf})
+                       **{k: perf[k] for k in FIELDS if k in perf and k not in ("wall_seconds","wall_scope")})
 
 
 def export(base, stream):
@@ -88,7 +91,8 @@ if __name__ == "__main__":
     parser.add_argument("--evidence", type=Path, default=EVIDENCE)
     args = parser.parse_args()
     if args.output:
-        with args.output.open("w", newline="", encoding="utf-8") as handle:
-            export(args.evidence, handle)
+        buffer=io.StringIO()
+        export(args.evidence,buffer)
+        args.output.write_text(buffer.getvalue(),encoding="utf-8",newline="")
     else:
         export(args.evidence, sys.stdout)
