@@ -68,7 +68,7 @@ export async function dbrStarter(left=3,right=3):Promise<GeometryDocument>{retur
 export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te'||study.settings.study_type==='periodic-tm';}
 export function isFilmStudy(study:ProjectStudy):study is FilmStudy {return study.settings.study_type==='causal-film-1d';}
 export function isFieldStudy(study:ProjectStudy):study is FieldStudy {return study.settings.study_type==='layout-3d';}
-export type StudyTarget = { solver: FieldSettings['solver']; device: FieldSettings['device']; available: boolean; reason?: string; device_name?: string };
+export type StudyTarget = { checked?:boolean; solver: FieldSettings['solver']; device: FieldSettings['device']; available: boolean; reason?: string; device_name?: string };
 export function isModalStudy(study: ProjectStudy): study is ModalStudy {
   return study.settings.study_type === 'waveguide-ports-3d';
 }

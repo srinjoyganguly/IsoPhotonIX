@@ -9,7 +9,7 @@ const fields = [
   ['step_current_density_a_m2','Step current density (A/m²)'],['step_duration_ns','Current step duration (ns)'],['trace_points','Transient samples'],
 ] as const;
 
-export function ProjectDbrStudy({project,study,targets,onApply}:{project:Project;study?:DbrStudy;targets:StudyTarget[];onApply:(s:DbrStudy)=>void}) {
+export function ProjectDbrStudy({project,study,targets,onTargetChange,onApply}:{project:Project;study?:DbrStudy;targets:StudyTarget[];onTargetChange:(route:string)=>void;onApply:(s:DbrStudy)=>void}) {
   const [id]=useState(()=>study?.id??crypto.randomUUID());
   const [name,setName]=useState(study?.name??'DBR cavity loss');
   const [core,setCore]=useState(study?.settings.core_object_id??(project.geometry.objects.find(o=>o.id==='cavity')?.id??''));
@@ -47,8 +47,8 @@ export function ProjectDbrStudy({project,study,targets,onApply}:{project:Project
     <label>Study name<input required value={name} onChange={e=>setName(e.target.value)} maxLength={120}/></label>
     <label>Cavity core<select required value={core} onChange={e=>setCore(e.target.value)}><option value="">Choose the central layer…</option>
       {project.geometry.objects.map(o=><option value={o.id} key={o.id}>{o.name}</option>)}</select></label>
-    <label>Execution target<select required value={route} onChange={e=>setRoute(e.target.value)}><option value="">Choose a local target…</option>
-      <option value="meep/cpu" disabled={!available}>Meep · CPU</option></select></label>
+    <label>Execution target<select required value={route} onChange={e=>{setRoute(e.target.value);onTargetChange(e.target.value);}}><option value="">Choose a local target…</option>
+      <option value="meep/cpu" disabled={targets.some(t=>t.solver==='meep'&&t.checked!==false&&!t.available)}>Meep · CPU</option></select></label>
     <div className="field-grid"><label>Resolution (cells/µm)<select value={res} onChange={e=>setRes(Number(e.target.value) as 64|128|256)}>{[64,128,256].map(n=><option key={n}>{n}</option>)}</select></label>
       <label>Core D conductivity (c/µm)<input type="number" step="any" min={0} max={.1} required value={loss} onChange={e=>setLoss(e.target.value)}/></label></div>
     <label><input type="checkbox" checked={active} onChange={e=>setActive(e.target.checked)}/> Model single-mode carrier and photon dynamics</label>

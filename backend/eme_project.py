@@ -41,7 +41,7 @@ def physical(cfg):
     objects={o['id']:o for o in g['objects']}
     if set(objects)!=set(cfg['section_object_ids']):
         raise ValueError('Bind all solids in the scene; every section contributes to the physical problem.')
-    materials={m['id']:m for m in g['materials']}
+    materials={m['id']:m for m in g.get('materials',[])}
     left_plane,right_plane=cfg['left_plane_x_um'],cfg['right_plane_x_um']
     if not -domain['x']/2<=left_plane<right_plane<=domain['x']/2:
         raise ValueError('Order the two reference planes inside the x domain.')

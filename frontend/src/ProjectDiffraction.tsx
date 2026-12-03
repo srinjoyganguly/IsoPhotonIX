@@ -25,7 +25,7 @@ export function DiffractionAdmission({check}:{check:ReturnType<typeof useDiffrac
     <div className="mesh-scroll"><table><caption>Compiled layers, front to rear</caption><thead><tr><th>Layer</th><th>Depth (µm)</th><th>Fill fraction</th><th>Bar index</th><th>Groove index</th></tr></thead>
       <tbody>{c.layers.map((l,i)=><tr key={i}><th>{i+1}</th><td>{Number(l.thickness_um.toPrecision(7))}</td><td>{Number(l.fill.toPrecision(7))}</td><td>{l.ridge_index}</td><td>{l.groove_index}</td></tr>)}</tbody></table></div></div>;
 }
-type FormProps={project:Project;study?:PeriodicStudy;onApply:(s:PeriodicStudy)=>void};
+type FormProps={preferredPolarization?:'periodic-te'|'periodic-tm';project:Project;study?:PeriodicStudy;onApply:(s:PeriodicStudy)=>void};
 export function ProjectDiffraction(props:FormProps){
   const useExample=!props.study&&props.project.geometry.name==='Multilevel blazed diffraction cell';
   const [preset,setPreset]=useState<PeriodicStudy['settings']>(),[error,setError]=useState(''),[retry,setRetry]=useState(0);
@@ -39,10 +39,10 @@ export function ProjectDiffraction(props:FormProps){
   if(useExample&&!preset)return error?<p role="alert">{error} <button onClick={()=>setRetry(n=>n+1)}>Retry example</button></p>:<p role="status">Reading the multilevel grating settings…</p>;
   return <DiffractionForm {...props} preset={useExample?preset:undefined}/>;
 }
-function DiffractionForm({project,study,onApply,preset}:FormProps&{preset?:PeriodicStudy['settings']}){
+function DiffractionForm({project,study,onApply,preset,preferredPolarization}:FormProps&{preset?:PeriodicStudy['settings']}){
   const s=study?.settings??preset;
   const [id]=useState(()=>study?.id??crypto.randomUUID()),[name,setName]=useState(study?.name??(preset?'Multilevel blazed diffraction':'Periodic diffraction'));
-  const [mode,setMode]=useState<PeriodicStudy['settings']['study_type']>(s?.study_type??'periodic-te');
+  const [mode,setMode]=useState<PeriodicStudy['settings']['study_type']>(study?.settings.study_type??preferredPolarization??preset?.study_type??'periodic-te');
   const [device,setDevice]=useState<'cpu'|'gpu'|''>(study?.settings.device??''),[retry,setRetry]=useState(0);
   const target=useDiffractionTarget(device,retry);
   const [values,setValues]=useState(()=>({top_index:String(s?.top_index??1.44),bottom_index:String(s?.bottom_index??1.44),

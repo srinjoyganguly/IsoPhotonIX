@@ -1,0 +1,6 @@
+.measurement-guide{max-width:58rem}.measurement-guide>label{display:grid;gap:.4rem;font-weight:600;max-width:33rem}
+.measurement-guide select{width:100%;min-width:0;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:.6rem;border-radius:5px;font:inherit}
+.measurement-guide p{line-height:1.5;font-size:.88rem}.measurement-guide .measurement-route{margin:1rem 0;padding:.7rem .9rem;border:1px solid var(--line);border-radius:5px}
+.measurement-route h3{margin:.1rem 0 .4rem;font-size:1.03rem}.measurement-route p{margin:.35rem 0}.measurement-route .route-status{font-weight:600;color:var(--accent)}
+.measurement-route .route-reason{color:var(--danger)}.measurement-route button{margin-top:.5rem}.measurement-guide>button,.measurement-guide details{margin-top:.8rem}
+@media(max-width:650px){.studio .studio-tabs{flex-wrap:wrap;gap:.4rem}.studio-tabs nav{flex-wrap:wrap}.studio-tabs>span{max-width:none}}

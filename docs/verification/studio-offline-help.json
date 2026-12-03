@@ -1,0 +1,40 @@
+{
+  "procedure": "scripts/check_local_studio_help.cjs",
+  "phase": "repaired",
+  "beam_job": "0c229d72750e4717880652236c1281cb",
+  "external_requests": [],
+  "errors": [],
+  "offline_first_run": {
+    "job": "6a07e38dd7dd49a89a79dee0b4d1dc40",
+    "valid_wavelengths": [
+      1.5,
+      1.55,
+      1.6
+    ],
+    "startup_name_preserved": true,
+    "dialog_width_320": 288
+  },
+  "focus_returned": true,
+  "storage_shortcuts": {
+    "open_dialogs": 1,
+    "downloads": 0,
+    "file_choosers": 0
+  },
+  "beamz_dark_header": {
+    "foreground": "rgb(228, 237, 245)",
+    "background": "rgb(33, 51, 67)",
+    "ratio": 10.950144265430746
+  },
+  "before_repair": {
+    "storage_shortcuts": {
+      "open_dialogs": 2,
+      "downloads": 1,
+      "file_choosers": 1
+    },
+    "beamz_dark_header": {
+      "foreground": "rgb(228, 237, 245)",
+      "background": "rgb(237, 243, 244)",
+      "ratio": 1.0562003354582052
+    }
+  }
+}

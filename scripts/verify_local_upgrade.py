@@ -61,6 +61,7 @@ def verify(args):
             "import json,sys;from isophotonix.project import read_project;print(json.dumps(read_project(sys.argv[1]).compile().model_dump()))",new))
         assert native==physical
         result['native_historical_config_preserved']=True
+        result['cleanup_safeguards']=json.loads(run(py,root/'scripts/verify_installed_scratch.py',state,current))
         public=Path(run(py,'-c',"from isophotonix._resources import application_root;print(application_root())").strip())
         with ZipFile(wheels[2]) as archive:
             app=[n for n in archive.namelist() if n.startswith('isophotonix/_app/') and not n.endswith('/')]
@@ -70,6 +71,16 @@ def verify(args):
             names=[n.lower() for n in archive.namelist()]
             assert not any('handoff' in n or n.endswith(('.pem','.key','.docx')) or '/.local/' in n or '/runs/' in n for n in names)
             result['packaged_application_files_verified']=len(app)
+            members=[n for n in archive.namelist() if not n.endswith(('/','.dist-info/RECORD'))]
+            for n in members:
+                entry=public.parents[1]/n
+                assert entry.is_file() and hashlib.sha256(archive.read(n)).hexdigest()==digest(entry),n
+            result['all_non_record_wheel_members_verified']=len(members)
+            local_home=(str(Path.home().resolve())+'/').encode()
+            for name in members:
+                if name.lower().endswith(('.py','.json','.md','.js','.html','.txt','.ipynb')):
+                    assert local_home not in archive.read(name),name
+            result['no_build_host_home_in_text_resources']=True
         assert original=={p.name:digest(p) for p in (saved,protected)}
         result['unchanged_user_files']=original
         result['allocated_bytes_before_install']=stage_before

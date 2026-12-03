@@ -27,7 +27,7 @@ export function FilmAdmission({admission}:{admission:ReturnType<typeof useFilmAd
     <p className="studio-muted">Vacuum on both sides. The solver extends the film uniformly across x and y. Reference and device pulses use the same grid.</p>
   </div>;
 }
-export function FilmForm({project,study,targets,onApply}:{project:Project;study?:FilmStudy;targets:StudyTarget[];onApply:(s:FilmStudy)=>void}) {
+export function FilmForm({project,study,targets,onTargetChange,onApply}:{project:Project;study?:FilmStudy;targets:StudyTarget[];onTargetChange:(route:string)=>void;onApply:(s:FilmStudy)=>void}) {
   const [id]=useState(()=>study?.id??crypto.randomUUID());
   const [name,setName]=useState(study?.name??'Causal film at normal incidence');
   const [solid,setSolid]=useState(study?.settings.film_object_id??project.geometry.objects.find(s=>s.id==='film')?.id??'');
@@ -54,8 +54,8 @@ export function FilmForm({project,study,targets,onApply}:{project:Project;study?
     <label>Film solid<select value={solid} onChange={e=>setSolid(e.target.value)} required><option value="">Choose the slab…</option>
       {solid&&!project.geometry.objects.some(s=>s.id===solid)&&<option value={solid}>Missing · {solid}</option>}
       {project.geometry.objects.map(s=><option key={s.id} value={s.id}>{s.name} · {s.id}</option>)}</select></label>
-    <label>Execution target<select value={route} onChange={e=>setRoute(e.target.value)} required><option value="">Choose a local target…</option>
-      <option value="meep/cpu" disabled={!available}>Meep · CPU{available?'':' · unavailable'}</option></select></label>
+    <label>Execution target<select value={route} onChange={e=>{setRoute(e.target.value);onTargetChange(e.target.value);}} required><option value="">Choose a local target…</option>
+      <option value="meep/cpu" disabled={targets.some(t=>t.solver==='meep'&&t.checked!==false&&!t.available)}>Meep · CPU{route&&targets.some(t=>t.checked&&!t.available)?' · unavailable':''}</option></select></label>
     <div className="field-grid">{fields.map(([k,label,,lo,hi,step])=><label key={k}>{label}<input required type="number" min={lo} max={hi} step={step}
       value={values[k]} onChange={e=>setValues({...values,[k]:e.target.value})}/></label>)}</div>
     <label><input type="checkbox" checked={heating} onChange={e=>setHeating(e.target.checked)}/> Calculate steady film temperature</label>

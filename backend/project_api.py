@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from pydantic import ValidationError
 
+from .study_recommendation import Quantity, recommend
 from .project import MAX_PROJECT_BYTES, NewProjectRequest, new_project, normalize_project, parse_json
 
 router = APIRouter(prefix='/api/projects')
@@ -51,6 +52,11 @@ def create(value=Depends(document)):
 @router.post('/validate')
 def validate(project=Depends(opened)):
     return project.model_dump()
+
+
+@router.post('/recommend')
+def measurement_models(quantity: Quantity, project=Depends(opened)):
+    return recommend(project, quantity)
 
 
 def compiled(study_id: str, project=Depends(opened)):

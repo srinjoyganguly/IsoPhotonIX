@@ -15,7 +15,7 @@ export function WaveAdmission({check}:{check:ReturnType<typeof useWaveAdmission>
 }
 
 const fields=[['wavelength','Vacuum wavelength (µm)'],['index','Medium index'],['nx','Samples along x'],['ny','Samples along y'],['pad','Padding factor']] as const;
-export function ProjectScalarWave({project,study,onApply}:{project:Project;study?:ScalarWaveStudy;onApply:(s:ScalarWaveStudy)=>void}){
+export function ProjectScalarWave({project,study,onApply,bindings}:{project:Project;study?:ScalarWaveStudy;bindings?:{distances_um?:number[];waist_um?:number};onApply:(s:ScalarWaveStudy)=>void}){
  const s=study?.settings;
  const [id]=useState(()=>study?.id??crypto.randomUUID()),[name,setName]=useState(study?.name??'Scalar wave propagation');
  const [target,setTarget]=useState<''|'cpu'|'gpu'>(s?.device??''),[retry,setRetry]=useState(0);
@@ -23,8 +23,8 @@ export function ProjectScalarWave({project,study,onApply}:{project:Project;study
  const [aperture,setAperture]=useState<Settings['aperture']>(s?.aperture??'none');
  const [lens,setLens]=useState(s?.focal_length_um!=null);
  const [v,setV]=useState({wavelength:String(s?.wavelength_um??.6328),index:String(s?.medium_index??1),nx:String(s?.points_x??128),
-   ny:String(s?.points_y??128),pad:String(s?.padding_factor??2),waist:String(s?.waist_um??3),width:String(s?.aperture_width_um??12),
-   height:String(s?.aperture_height_um??16),focal:String(s?.focal_length_um??80),planes:(s?.distances_um??[0,20,45,90]).join(', ')});
+   ny:String(s?.points_y??128),pad:String(s?.padding_factor??2),waist:String(s?.waist_um??bindings?.waist_um??3),width:String(s?.aperture_width_um??12),
+   height:String(s?.aperture_height_um??16),focal:String(s?.focal_length_um??80),planes:(s?.distances_um??bindings?.distances_um??[0,20,45,90]).join(', ')});
  const targetState=useModeTarget(!!target,retry,'/api/wave-optics/target?device='+target);
  function set(key:keyof typeof v,val:string){setV(old=>({...old,[key]:val}));}
  function input(key:keyof typeof v,title:string){return <label key={key}>{title}<input type="number" step="any" value={v[key]} onChange={e=>set(key,e.target.value)}/></label>;}

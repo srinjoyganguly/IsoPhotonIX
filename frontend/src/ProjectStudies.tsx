@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { request } from './api';
+import type {StudyChoice,NewStudyKind} from './StudyRecommendation';
 import {RunInputProvenance} from './RunInputProvenance';
 import {isNativeGuideStudy} from './projectStore';
 import {ProjectNativeGuide,nativeGuideTarget} from './ProjectNativeGuide';
@@ -38,15 +39,16 @@ const MatrixResults = lazy(()=>import('./ModalPorts').then(m=>({default:m.Matrix
 type Job = { id: string; status: string; waiting_for?: string; error?: string; logs?: string; result?: Record<string, unknown>; config?: {study_type:string;distances_um?:number[];resolution?:number;field_probe_um?:{x:number;y:number;z:number}}; project?: { id: string; study_id: string } };
 const targetKey = (t: {solver:string;device:string}) => t.solver + '/' + t.device;
 const targetsLabel = (t: {solver:string;device:string}) => (t.solver==='electrostatic-fvm'?'Electrostatic finite volume':t.solver==='angular-spectrum'?'Angular spectrum':t.solver==='eigenmode-expansion'?'Eigenmode expansion':t.solver === 'beamz' ? 'BeamZ' : t.solver === 'mpb' ? 'MPB' : t.solver === 'fourier-modal' ? 'Fourier modal' : t.solver === 'meep' ? 'Meep' : 'FDTDX') + ' · ' + t.device.toUpperCase();
-export function ProjectStudies({ project, onChange }: { project: Project; onChange: (studies: ProjectStudy[]) => void }) {
-  const [id, setId] = useState(project.studies[0]?.id ?? '');
+export function ProjectStudies({ project, onChange, initialChoice }: { initialChoice?:StudyChoice; project: Project; onChange: (studies: ProjectStudy[]) => void }) {
+  const [id, setId] = useState(initialChoice?(initialChoice.studyId??''):(project.studies[0]?.id??''));
+  const [hint,setHint]=useState(initialChoice);
   const study = project.studies.find(s => s.id === id);
   const [editing, setEditing] = useState(!study);
   const solid=project.geometry.objects.length===1?project.geometry.objects[0]:undefined;
   const causal=hasCausalSolid(project);
   const planar=causal&&solid?.kind==='box'&&solid.size.x===project.geometry.domain.x&&solid.size.y===project.geometry.domain.y;
-  const [newKind,setNewKind]=useState<'field'|'modal'|'film'|'periodic'|'dbr'|'modes'|'eme'|'beamz'|'wave'|'electrostatic'>(()=>
-    project.geometry.name==='Dielectric-loaded electrodes'?'electrostatic':project.geometry.name==='Homogeneous scalar optical bench'?'wave':project.geometry.name.startsWith('Finite-wall dielectric ')?'eme':project.geometry.name==='Planar pulse circuit'?'beamz':project.geometry.name==='Symmetric dielectric slab modes'?'modes':project.geometry.name==='Passive DBR cavity'?'dbr':['Periodic diffraction cell','Multilevel blazed diffraction cell'].includes(project.geometry.name)?'periodic':planar?'film':project.geometry.objects.some(o=>o.id==='core-right')?'modal':'field');
+  const [newKind,setNewKind]=useState<NewStudyKind>(()=>initialChoice?.form??(
+    project.geometry.name==='Dielectric-loaded electrodes'?'electrostatic':project.geometry.name==='Homogeneous scalar optical bench'?'wave':project.geometry.name.startsWith('Finite-wall dielectric ')?'eme':project.geometry.name==='Planar pulse circuit'?'beamz':project.geometry.name==='Symmetric dielectric slab modes'?'modes':project.geometry.name==='Passive DBR cavity'?'dbr':['Periodic diffraction cell','Multilevel blazed diffraction cell'].includes(project.geometry.name)?'periodic':planar?'film':project.geometry.objects.some(o=>o.id==='core-right')?'modal':'field'));
   const electrostatic=study?isElectrostaticStudy(study):newKind==='electrostatic';
   const electroStudy=study&&isElectrostaticStudy(study)?study:undefined;
   const electroValidation=useElectrostaticAdmission(project,editing?undefined:electroStudy);
@@ -84,12 +86,10 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const [circuitOpen,setCircuitOpen]=useState(false);
   const circuitButton=useRef<HTMLButtonElement>(null);
   const compareButton = useRef<HTMLButtonElement>(null);
-  const endpoint=(electrostatic||guideStudy||periodic||modes||eme||beamz||wave)?'':modal?'/api/ports3d/capabilities':'/api/capabilities';
-  const [capability,setCapability]=useState<{endpoint:string;targets:Target[]}>();
-  const candidates=capability?.endpoint===endpoint?capability.targets:[];
-  const targets=film||dbr?candidates.filter(t=>t.solver==='meep'&&t.device==='cpu'):candidates;
-  const [error, setError] = useState('');
-  const [targetError, setTargetError] = useState('');
+  const nativeForm=!(electrostatic||guideStudy||periodic||modes||eme||beamz||wave);
+  const [pickedTarget,setPickedTarget]=useState('');
+  const route=nativeForm?(editing?(pickedTarget||(study?targetKey(study.settings):'')):(study?targetKey(study.settings):'')):'';
+  const [error,setError]=useState('');
   const [jobs, setJobs] = useState<Job[]>([]);
   const [jobId, setJobId] = useState('');
   const [busy, setBusy] = useState(false);
@@ -97,6 +97,14 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const [prerequisite, setPrerequisite] = useState('');
   const [retry, setRetry] = useState(0);
   const electroTarget=useModeTarget(!!electroStudy&&!editing,retry,'/api/electrostatics/target');
+  const [nativeSolver,nativeDevice]=route.split('/');
+  const probed=useModeTarget(!!route,retry,(modal?'/api/ports3d/target':'/api/guide/target')+'?solver='+nativeSolver+'&device='+nativeDevice);
+  const targetError=probed&&!probed.available?probed.reason:'';
+  const targets=useMemo<Target[]>(()=>{
+    const known:Pick<Target,'solver'|'device'>[]=[{solver:'meep',device:'cpu'},{solver:'fdtdx',device:'cpu'},{solver:'fdtdx',device:'gpu'}];
+    return known.filter(t=>!(film||dbr)||t.solver==='meep').map(t=>targetKey(t)===route&&probed?
+      {...t,...probed,checked:true}:{...t,available:false,checked:false});
+  },[film,dbr,route,probed]);
   const guideTarget=useModeTarget(!!guideStudy&&!editing,retry,guideStudy?nativeGuideTarget(guideStudy.settings):'');
   const waveTarget=useModeTarget(!!waveStudy&&!editing,retry,'/api/wave-optics/target?device='+(waveStudy?.settings.device??''));
   const emeTarget=useModeTarget(!!emeStudy&&!editing,retry,'/api/modes/eme/target');
@@ -105,14 +113,6 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const periodicTarget=useDiffractionTarget(editing?'':periodicStudy?.settings.device??'',retry);
   const [pageSize, setPageSize] = useState(0);
   const job = jobs.find(j => j.id === jobId && j.project?.study_id === id);
-  useEffect(() => {
-    let active = true;
-    setTargetError('');
-    if(!endpoint)return;
-    request<{ targets: Target[] }>(endpoint + (retry ? '?refresh=true' : '')).then(r => { if (active) setCapability({endpoint,targets:r.targets}); })
-      .catch(e => { if (active) setTargetError(e.message); });
-    return () => { active = false; };
-  }, [retry,endpoint]);
   useEffect(() => {
     let active = true;
     function refresh() {
@@ -138,7 +138,7 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
     }, 1200);
     return () => { active = false; clearInterval(timer); };
   }, [running]);
-  function select(value: string) { setId(value); setEditing(!value); setError(''); setJobId(''); }
+  function select(value: string) { setHint(undefined); setPickedTarget(''); setId(value); setEditing(!value); setError(''); setJobId(''); }
   function apply(value: ProjectStudy) {
     onChange(study ? project.studies.map(s => s.id === value.id ? value : s) : [...project.studies, value]);
     setId(value.id); setEditing(false); setError('');
@@ -201,6 +201,7 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   </aside><article className="studio-card study-content">
     <h2>{study?.name ?? (electrostatic?'New electrostatic study':wave?'New scalar wave study':eme?'New mode-matching study':beamz?'New planar pulse study':modes?'New guided-mode study':dbr?'New DBR cavity study':periodic?'New diffraction study':film?'New causal-film study':modal?'New two-port study':'New field study')}</h2>
     <p className="studio-muted">{electrostatic ? 'Apply electrode voltages across this y–z dielectric cross-section. Inspect potential, signed electric fields and capacitance per metre along x.' : guideStudy ? 'Excite the finite-height strip with its original Ey sheet or plane. Inspect the actual fields. This source measures neither normalized transmission nor mode purity.' : wave ? 'Propagate a coherent scalar wave in a homogeneous optical bench. Inspect diffraction, phase, power and sampling at each physical observation plane.' : eme ? 'Match both propagation directions across the actual dielectric sections. Inspect the fundamental S matrix, power in other modes and local interface errors.' : beamz ? 'Launch a guided pulse through the current planar circuit. Compare complex transmission, reflection and measured fields to a matched straight guide.' : modes ? 'Solve the guided bands of a symmetric dielectric slab. Inspect propagation and group indices, cutoff and complex modal fields for each wavelength.' : dbr ? 'Measure passive resonance decay, mirror leakage and core absorption in a longitudinal DBR cavity. An optional effective model uses the measured loss rates to predict single-mode emission.' : periodic ? 'Illuminate one periodic cell with a TE or TM plane wave. Inspect the field and the reflected and transmitted power in each diffraction order.' : film ? 'Measure reflection, transmission and absorption of a uniform dispersive film in vacuum. Compare its face-referenced field amplitudes with the analytic slab solution.' : modal ? 'Measure the fundamental guided mode at two physical planes. Each port launches a reference and a device run to determine complex transmission and reflection.' : 'Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.'}</p>
+    {route&&!probed&&<p role="status">Checking the selected execution target…</p>}
     {targetError && <p className="studio-error" role="alert">{targetError}</p>}
     {electroTarget&&!electroTarget.available&&<p role="alert">{electroTarget.reason}</p>}
     {guideTarget&&!guideTarget.available&&<p role="alert">{guideTarget.reason}</p>}
@@ -209,20 +210,20 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
     {beamzTarget&&!beamzTarget.available&&<p role="alert">{beamzTarget.reason}</p>}
     {modeTarget&&!modeTarget.available&&<p role="alert">{modeTarget.reason}</p>}
     {periodicTarget&&!periodicTarget.available&&<p role="alert">{periodicTarget.reason}</p>}
-    {((!electrostatic&&!guideStudy&&!wave&&!eme&&!beamz&&!modes&&!periodic&&(targetError||!targets.some(t=>t.available)))||(electroTarget&&!electroTarget.available)||(guideTarget&&!guideTarget.available)||(waveTarget&&!waveTarget.available)||(emeTarget&&!emeTarget.available)||(beamzTarget&&!beamzTarget.available)||(modeTarget&&!modeTarget.available)||(periodicTarget&&!periodicTarget.available)) && <button className="studio-action" onClick={() => setRetry(n => n + 1)}>Refresh execution targets</button>}
-            {editing || !study ? (electrostatic ? <ProjectElectrostatic key={electroStudy?.id??'new-electrostatic'} project={project} study={electroStudy} onApply={apply}/> : guideStudy ? <ProjectNativeGuide key={guideStudy.id} project={project} study={guideStudy} onApply={apply}/> : wave ? <ProjectScalarWave key={waveStudy?.id??'new-wave'} project={project} study={waveStudy} onApply={apply}/> : eme ? <ProjectEme key={emeStudy?.id??'new-eme'} project={project} study={emeStudy} onApply={apply}/> : beamz
-      ? <ProjectBeamzPlanar key={beamzStudy?.id??'new-beamz'} project={project} study={beamzStudy} onApply={apply}/>
+    {((!electrostatic&&!guideStudy&&!wave&&!eme&&!beamz&&!modes&&!periodic&&targetError)||(electroTarget&&!electroTarget.available)||(guideTarget&&!guideTarget.available)||(waveTarget&&!waveTarget.available)||(emeTarget&&!emeTarget.available)||(beamzTarget&&!beamzTarget.available)||(modeTarget&&!modeTarget.available)||(periodicTarget&&!periodicTarget.available)) && <button className="studio-action" onClick={() => setRetry(n => n + 1)}>Refresh execution targets</button>}
+            {editing || !study ? (electrostatic ? <ProjectElectrostatic key={electroStudy?.id??'new-electrostatic'} project={project} study={electroStudy} onApply={apply}/> : guideStudy ? <ProjectNativeGuide key={guideStudy.id} project={project} study={guideStudy} onApply={apply}/> : wave ? <ProjectScalarWave bindings={hint?.bindings} key={waveStudy?.id??'new-wave'} project={project} study={waveStudy} onApply={apply}/> : eme ? <ProjectEme key={emeStudy?.id??'new-eme'} project={project} study={emeStudy} onApply={apply}/> : beamz
+      ? <ProjectBeamzPlanar bindings={hint?.bindings} key={beamzStudy?.id??'new-beamz'} project={project} study={beamzStudy} onApply={apply}/>
       : modes
       ? <ProjectSlabModes key={modeStudy?.id??'new-modes'} project={project} study={modeStudy} onApply={apply}/>
       : dbr
-      ? <ProjectDbrStudy key={dbrStudy?.id??'new-dbr'} project={project} study={dbrStudy} targets={targets} onApply={apply}/>
+      ? <ProjectDbrStudy key={dbrStudy?.id??'new-dbr'} project={project} study={dbrStudy} targets={targets} onTargetChange={setPickedTarget} onApply={apply}/>
       : periodic
-      ? <ProjectDiffraction key={periodicStudy?.id??'new-periodic'} project={project} study={periodicStudy} onApply={apply}/>
+      ? <ProjectDiffraction preferredPolarization={hint?.studyType==='periodic-tm'?'periodic-tm':hint?.studyType==='periodic-te'?'periodic-te':undefined} key={periodicStudy?.id??'new-periodic'} project={project} study={periodicStudy} onApply={apply}/>
       : film
-      ? <FilmForm key={filmStudy?.id??'new-film'} project={project} study={filmStudy} targets={targets} onApply={apply}/>
+      ? <FilmForm key={filmStudy?.id??'new-film'} project={project} study={filmStudy} targets={targets} onTargetChange={setPickedTarget} onApply={apply}/>
       : modal
-      ? <ProjectModalForm key={modalStudy?.id ?? 'new-modal'} project={project} study={modalStudy} targets={targets} onApply={apply}/>
-      : <ProjectFieldStudy project={project} key={study?.id ?? 'new-field'} study={study && isFieldStudy(study)?study:undefined} targets={targets} onApply={apply}/>) : <>
+      ? <ProjectModalForm bindings={hint?.bindings} key={modalStudy?.id ?? 'new-modal'} project={project} study={modalStudy} targets={targets} onTargetChange={setPickedTarget} onApply={apply}/>
+      : <ProjectFieldStudy project={project} key={study?.id ?? 'new-field'} study={study && isFieldStudy(study)?study:undefined} targets={targets} onTargetChange={setPickedTarget} onApply={apply}/>) : <>
       <dl className="study-summary">{(isElectrostaticStudy(study) ? [['Execution target',targetsLabel(study.settings)],['Bottom electrode',study.settings.bottom_V+' V'],['Top electrode',study.settings.top_V+' V'],['Background εr',String(study.settings.background_epsilon_r)]] : isNativeGuideStudy(study) ? [['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um+' µm'],['Resolution',study.settings.resolution+' cells/µm'],['Duration',study.settings.duration_fs+' fs']] : isScalarWaveStudy(study)
         ? [['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um+' µm'],['Transverse grid',study.settings.points_x+' × '+study.settings.points_y],['Propagation distances',study.settings.distances_um.join(', ')+' µm']]
         : isEmeStudy(study)
@@ -252,7 +253,7 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
       {checkedField&&fieldValidation.error&&<p role="alert" className="studio-error">{fieldValidation.error}</p>}
       {checkedField&&fieldValidation.data!==undefined&&checkedField.settings.field_probe_um&&<p className="studio-muted">Electric-field probe at ({Object.values(checkedField.settings.field_probe_um).join(', ')}) µm · native Meep interpolation</p>}
       <div className="studio-tools"><button className="studio-action primary" disabled={busy || !available || !!running || invalidConfig} onClick={()=>void run()}>{busy ? 'Submitting…' : electrostatic ? 'Run electrostatic study' : guideStudy ? 'Run native waveguide study' : wave ? 'Run scalar wave study' : eme ? 'Run mode-matching study' : beamz ? 'Run planar pulse study' : modes ? 'Run guided-mode study' : dbr ? 'Run cavity study' : periodic ? 'Run diffraction study' : film ? 'Run causal-film study' : modal ? 'Run two-port study' : 'Run field study'}</button>
-        <button className="studio-action" onClick={() => setEditing(true)}>Edit study</button><CodeExport value={project} projectStudyId={study.id} disabled={invalidConfig} /></div>
+        <button className="studio-action" onClick={() => {setPickedTarget('');setEditing(true);}}>Edit study</button><CodeExport value={project} projectStudyId={study.id} disabled={invalidConfig} /></div>
       <details className="studio-queue"><summary>Schedule a study</summary>
         <label>Queue priority<select value={priority} onChange={e=>setPriority(e.target.value)}>
           <option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option>

@@ -16,10 +16,10 @@ export function BeamzAdmission({check}:{check:ReturnType<typeof useBeamzAdmissio
   const n=c.resolution,half=1/(2*n);
   return <p aria-label="Planar propagation geometry check">{Math.round(c.geometry.domain.x*n)} × {Math.round(c.geometry.domain.y*n)} cells · two local evolutions · Ez sampling planes {c.input_plane_x_um}, {c.output_plane_x_um} µm · native modal reference planes {Number((c.input_plane_x_um+half).toPrecision(7))}, {Number((c.output_plane_x_um+half).toPrecision(7))} µm</p>;
 }
-export function ProjectBeamzPlanar({project,study,onApply}:{project:Project;study?:BeamzPlanarStudy;onApply:(s:BeamzPlanarStudy)=>void}){
+export function ProjectBeamzPlanar({project,study,onApply,bindings}:{project:Project;study?:BeamzPlanarStudy;bindings?:{input_core_object_id?:string;output_core_object_id?:string};onApply:(s:BeamzPlanarStudy)=>void}){
   const s=study?.settings,objects=project.geometry.objects;
   const [id]=useState(()=>study?.id??crypto.randomUUID()),[name,setName]=useState(study?.name??'Planar pulse propagation');
-  const [left,setLeft]=useState(s?.input_core_object_id??objects[0]?.id??''),[right,setRight]=useState(s?.output_core_object_id??objects.find(o=>o.id==='receive')?.id??objects[0]?.id??'');
+  const [left,setLeft]=useState(s?.input_core_object_id??bindings?.input_core_object_id??objects[0]?.id??''),[right,setRight]=useState(s?.output_core_object_id??bindings?.output_core_object_id??objects.find(o=>o.id==='receive')?.id??objects[0]?.id??'');
   const [target,setTarget]=useState(s?.device??''),[retry,setRetry]=useState(0);
   const available=useModeTarget(!!target,retry,'/api/beamz/planar/target?device='+target);
   const [values,setValues]=useState(()=>Object.fromEntries(controls.map(([k])=>[k,String(s?.[k]??defaults[k])])) as Record<keyof typeof defaults,string>);

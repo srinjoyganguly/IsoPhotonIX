@@ -5,6 +5,8 @@ import { SlantedGratingFields, type SlantedDesign } from './SlantedGratingFields
 import {EtchedProfileFields} from './EtchedProfileFields';
 import { StudioCommands } from './StudioCommands';
 import {StudioHelp} from './StudioHelp';
+import type {StudyChoice} from './StudyRecommendation';
+const StudyRecommendation=lazy(()=>import('./StudyRecommendation').then(m=>({default:m.StudyRecommendation})));
 import { ProjectStorage } from './ProjectStorage';
 import type { MaskContext } from './gdsModel';
 import { scalarWaveStarter, emeStarter, beamzPlanarStarter, slabModeStarter, finiteStripStarter, gapStarter, filmStarter, causalLayoutStarter, uniaxialLayoutStarter, dbrStarter, periodicStarter, routedStripStarter, isFieldStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
@@ -29,7 +31,8 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility, onHelp }: {
   const [persistError, setPersistError] = useState(initial.revision === 0 ? 'Recent project storage is unavailable. Download a project file to keep your edits.' : '');
   const [fileError, setFileError] = useState('');
   const waveBench=project.geometry.name==='Homogeneous scalar optical bench';
-  const [page, setPage] = useState<'design'|'studies'>(waveBench?'studies':'design');
+  const [page, setPage] = useState<'design'|'studies'|'recommend'>(waveBench?'studies':'design');
+  const [choice,setChoice]=useState<{choice:StudyChoice;revision:number}>();
   const [visited, setVisited] = useState(waveBench);
   const [name, setName] = useState(project.name);
   const [commands, setCommands] = useState(false);
@@ -83,7 +86,7 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility, onHelp }: {
   function studies() { setVisited(true); setPage('studies'); }
   return <>
     {commands && <StudioCommands close={()=>setCommands(false)} commands={[
-      {label:'Open design',run:()=>setPage('design')}, {label:'Configure studies and inspect results',run:studies},
+      {label:'Open design',run:()=>setPage('design')}, {label:'Configure studies and inspect results',run:studies}, {label:'Find a study by measurement',run:()=>setPage('recommend')},
       {label:'Save project file',shortcut:'Ctrl/⌘ S',run:save}, {label:'Open project file',shortcut:'Ctrl/⌘ O',run:onSelectFile,disabled:!canLeave},
       {label:'Studio help',run:onHelp}, {label:'Inspect local storage',run:onUtility}, {label:'Return to recent projects',run:onLeave,disabled:!canLeave},
     ]}/>}
@@ -92,13 +95,16 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility, onHelp }: {
       <div className="head-actions"><button className="studio-action" aria-keyshortcuts="Control+K Meta+K" title="Search commands (Ctrl/⌘+K)" onClick={()=>setCommands(true)}>Commands</button><button className="studio-action" onClick={onUtility}>Storage</button><button className="studio-action" data-studio-help onClick={onHelp}>Help</button><button className="studio-action" disabled={!canLeave} onClick={onSelectFile}>Open file</button>
       <button className="studio-action primary" onClick={save} disabled={fileBusy}>Save project file</button></div></header>
     <main className="studio-main"><div className="studio-tabs"><nav aria-label="Project workspace"><button aria-pressed={page==='design'} onClick={() => setPage('design')}>Design</button>
-      <button aria-pressed={page==='studies'} onClick={studies}>Studies &amp; results</button></nav><span role="status">{saving ? 'Saving in this browser…' : persistError ? 'Download to preserve edits' : 'Saved in this browser'}</span></div>
+      <button aria-pressed={page==='studies'} onClick={studies}>Studies &amp; results</button>
+      <button aria-pressed={page==='recommend'} onClick={()=>setPage('recommend')}>Find a study</button></nav><span role="status">{saving ? 'Saving in this browser…' : persistError ? 'Download to preserve edits' : 'Saved in this browser'}</span></div>
     {(persistError || fileError) && <p className="studio-error" role="alert">{persistError || fileError}</p>}
     <div hidden={page!=='design'}><Suspense fallback={<p role="status">Opening geometry editor…</p>}><GeometryEditor project={{ id:project.id,geometry:project.geometry,theme,mask:{process:project.process,gds_hierarchy:project.gds_hierarchy},
         onCheckMask:async(geometry,mask)=>{await request<Project>('/api/projects/validate',geometryUpdate(geometry,mask));},
         onChange:(geometry,mask)=>update(geometryUpdate(geometry,mask)),onStudy:studies }}
       slabConfig={{length_um:8,height_um:4,core_width_um:.5,core_index:3.48}} onSimulation={studies}/></Suspense></div>
-    {visited && <div hidden={page!=='studies'}><Suspense fallback={<p role="status">Opening studies…</p>}><ProjectStudies project={project} onChange={list=>update({...current.current,schema_version:list.some(s=>!isFieldStudy(s))?2:current.current.schema_version,studies:list})}/></Suspense></div>}
+    {page==='recommend'&&<Suspense fallback={<p role="status">Opening measurement choices…</p>}><StudyRecommendation project={project}
+      onDesign={()=>setPage('design')} onChoose={value=>{setChoice(old=>({choice:value,revision:(old?.revision??0)+1}));studies();}}/></Suspense>}
+    {visited && <div hidden={page!=='studies'}><Suspense fallback={<p role="status">Opening studies…</p>}><ProjectStudies key={choice?.revision??0} initialChoice={choice?.choice} project={project} onChange={list=>update({...current.current,schema_version:list.some(s=>!isFieldStudy(s))?2:current.current.schema_version,studies:list})}/></Suspense></div>}
     <footer className="studio-foot"><span>Length unit · µm</span><a href={legacy}>Reference studies &amp; earlier tools ↗</a></footer></main>
   </>;
 }

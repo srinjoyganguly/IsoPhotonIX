@@ -74,6 +74,7 @@ frontend/src/SpatialPhase.tsx
 frontend/src/StudioCommands.tsx
 frontend/src/StudioHelp.tsx
 frontend/src/Study3DPanel.tsx
+frontend/src/StudyRecommendation.tsx
 frontend/src/ThinFilm.tsx
 frontend/src/api.ts
 frontend/src/calibratedComponents.css
@@ -109,6 +110,7 @@ frontend/src/storageGroups.css
 frontend/src/studio.css
 frontend/src/studioHelp.css
 frontend/src/study3d.css
+frontend/src/studyRecommendation.css
 frontend/src/style.css
 frontend/src/sweep.css
 frontend/src/thinFilm.css

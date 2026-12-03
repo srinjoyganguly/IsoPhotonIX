@@ -14,8 +14,8 @@
     },
     {
       "file": "isophotonix-0.14.0a6-py3-none-any.whl",
-      "bytes": 2944885,
-      "sha256": "73463f138906548d048d61ea858efcd1f2742a6d3c969b59142125755b633167"
+      "bytes": 2962699,
+      "sha256": "98e900d68bbf9164ae3e65eb60362a388d487c83f4071752e40c29649321aeea"
     }
   ],
   "pip_check": [
@@ -26,13 +26,32 @@
   "distribution_version": "0.14.0a6",
   "installed_compatibility_import": "photonics_workbench isophotonix",
   "native_historical_config_preserved": true,
-  "packaged_application_files_verified": 252,
+  "cleanup_safeguards": {
+    "dry_run_eligible_bytes": 122880,
+    "removed_temporary_bytes": 122880,
+    "removed_build_bytes": 122880,
+    "unrecognized_notes_preserved": true,
+    "active_export_lease_preserved": true,
+    "dry_run_statuses": [
+      "active",
+      "eligible",
+      "out-of-scope",
+      "protected"
+    ],
+    "final_statuses": [
+      "protected",
+      "removed"
+    ]
+  },
+  "packaged_application_files_verified": 258,
+  "all_non_record_wheel_members_verified": 289,
+  "no_build_host_home_in_text_resources": true,
   "unchanged_user_files": {
     "historical-waveguide.json": "e3bafa93cdafb91503f298c3ff437f1621ce770c66ca849c7f5d4038e669c3c6",
     "user-notes": "4055a93332c8e832c06707f1c2f100525247d867c72931272f997e2d0c55d8ac"
   },
   "allocated_bytes_before_install": 24576,
-  "allocated_bytes_before_cleanup": 88711168,
+  "allocated_bytes_before_cleanup": 88850432,
   "temporary_install_cleaned": true,
   "allocated_bytes_after_cleanup": 0
 }

@@ -61,18 +61,18 @@ export function ModalAdmission({value}: {value:ReturnType<typeof useModalAdmissi
   </div>;
 }
 
-export function ProjectModalForm({project,study,targets,onApply}:{
-  project:Project;study?:ModalStudy;targets:StudyTarget[];onApply:(s:ModalStudy)=>void;
+export function ProjectModalForm({project,study,targets,onTargetChange,onApply,bindings}:{
+  project:Project;study?:ModalStudy;bindings?:{core_object_ids?:string[];substrate_object_id?:string|null};targets:StudyTarget[];onTargetChange:(route:string)=>void;onApply:(s:ModalStudy)=>void;
 }) {
   const settings=study?.settings;
   const objects=project.geometry.objects;
   const [id]=useState(()=>study?.id??crypto.randomUUID());
   const [name,setName]=useState(study?.name??'Finite-height two-port scattering');
   const [route,setRoute]=useState(settings?settings.solver+'/'+settings.device:'');
-  const [left,setLeft]=useState(settings?.core_object_ids[0]??objects.find(o=>o.id==='core')?.id??'');
-  const [middle,setMiddle]=useState(settings?.core_object_ids.length===3?settings.core_object_ids[1]:'');
-  const [right,setRight]=useState(settings ? (settings.core_object_ids.length>1?settings.core_object_ids[settings.core_object_ids.length-1]:'') : objects.find(o=>o.id==='core-right')?.id??'');
-  const [sub,setSub]=useState(settings ? settings.substrate_object_id??'' : objects.find(o=>o.id==='substrate')?.id??'');
+  const [left,setLeft]=useState(settings?.core_object_ids[0]??bindings?.core_object_ids?.[0]??objects.find(o=>o.id==='core')?.id??'');
+  const [middle,setMiddle]=useState(settings?.core_object_ids.length===3?settings.core_object_ids[1]:bindings?.core_object_ids?.length===3?bindings.core_object_ids[1]:'');
+  const [right,setRight]=useState(settings ? (settings.core_object_ids.length>1?settings.core_object_ids[settings.core_object_ids.length-1]:'') : bindings?.core_object_ids&&bindings.core_object_ids.length>1?bindings.core_object_ids.at(-1)!:objects.find(o=>o.id==='core-right')?.id??'');
+  const [sub,setSub]=useState(settings ? settings.substrate_object_id??'' : bindings?.substrate_object_id??objects.find(o=>o.id==='substrate')?.id??'');
   const [numbers,setNumbers]=useState<Record<Parameter,string>>(()=>Object.fromEntries(fields.map(([k])=>[k,String(settings?.[k]??defaults[k])])) as Record<Parameter,string>);
   const target=targets.find(t=>t.solver+'/'+t.device===route);
   const draft=useMemo<ModalStudy|undefined>(()=>{
@@ -101,8 +101,8 @@ export function ProjectModalForm({project,study,targets,onApply}:{
       <label>Substrate (optional)<select value={sub} onChange={e=>setSub(e.target.value)}><option value="">None</option>{choices(sub)}</select></label>
       <small>Bind every solid in the scene. Use two equal-cross-section rails for one centred gap. For a symmetric pair, bind the middle rail as well and select Meep CPU.</small>
     </fieldset>
-    <label>Execution target<select required value={route} onChange={e=>setRoute(e.target.value)}><option value="">Choose a local target…</option>
-      {targets.map(t=><option key={t.solver+'/'+t.device} value={t.solver+'/'+t.device} disabled={!t.available}>{t.solver==='meep'?'Meep':'FDTDX'} · {t.device==='gpu'?'NVIDIA GPU':'CPU'}{t.available ? t.device_name ? ' · '+t.device_name : '' : ' · unavailable'}</option>)}</select></label>
+    <label>Execution target<select required value={route} onChange={e=>{setRoute(e.target.value);onTargetChange(e.target.value);}}><option value="">Choose a local target…</option>
+      {targets.map(t=><option key={t.solver+'/'+t.device} value={t.solver+'/'+t.device} disabled={t.checked!==false&&!t.available}>{t.solver==='meep'?'Meep':'FDTDX'} · {t.device==='gpu'?'NVIDIA GPU':'CPU'}{t.available ? t.device_name ? ' · '+t.device_name : '' : t.checked===false?'':' · unavailable'}</option>)}</select></label>
     <div className="field-grid">{fields.slice(0,6).map(numberField)}</div>
     <details><summary>Settling controls</summary><div className="field-grid">{fields.slice(6).map(numberField)}</div></details>
     <ModalAdmission value={admission}/>

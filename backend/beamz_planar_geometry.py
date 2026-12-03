@@ -17,7 +17,7 @@ def physical(cfg):
     L,H=domain['x'],domain['y'];nx,ny=round(L*r),round(H*r)
     if max(abs(nx-L*r),abs(ny-H*r))>1e-7:raise ValueError('Choose a resolution that gives integral x and y domain cell counts.')
     if nx*ny>220000 or max(nx,ny)>1000:raise ValueError('This planar run exceeds its supported transverse grid size.')
-    m={a['id']:a for a in g['materials']};d={o['id']:o for o in objects};p=cfg['pml_um'];dx=1/r
+    m={a['id']:a for a in g.get('materials',[])};d={o['id']:o for o in objects};p=cfg['pml_um'];dx=1/r
     if p*r<8:raise ValueError('Resolve the absorbing layer with at least eight cells.')
     ports=[]
     for key,face in [('input_core_object_id',-L/2),('output_core_object_id',L/2)]:

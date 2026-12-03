@@ -386,6 +386,13 @@ def get_example3d():
     return example3d().model_dump()
 
 
+@app.get('/api/ports3d/target')
+def modal_project_target(solver: Literal['meep', 'fdtdx'], device: Literal['cpu', 'gpu'], refresh: bool = False):
+    if solver == 'meep' and device != 'cpu':
+        raise HTTPException(422, 'Meep modal decomposition requires CPU.')
+    return port_capabilities(refresh, target=(solver, device))['targets'][0]
+
+
 @app.get('/api/guide/target')
 def guide_target(solver: Literal['meep', 'fdtdx'], device: Literal['cpu', 'gpu'], refresh: bool = False):
     if solver == 'meep' and device != 'cpu':

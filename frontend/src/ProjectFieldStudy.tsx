@@ -20,7 +20,7 @@ function PointInputs({legend,probe,p,onChange}:{legend:string;probe?:boolean;p:C
   return <fieldset><legend>{legend}</legend><div className="source-grid">{axes.map(k=><label key={k}>{k.toUpperCase()}
     <input name={probe?'probe-'+k:k} aria-label={probe?'Probe '+k.toUpperCase():k.toUpperCase()} type="number" step="any" required value={p[k]} onChange={e=>onChange({...p,[k]:e.target.value})}/></label>)}</div></fieldset>;
 }
-export function ProjectFieldStudy({project,study,targets,onApply}:{project:Project;study?:FieldStudy;targets:StudyTarget[];onApply:(s:FieldStudy)=>void}) {
+export function ProjectFieldStudy({project,study,targets,onTargetChange,onApply}:{project:Project;study?:FieldStudy;targets:StudyTarget[];onTargetChange:(route:string)=>void;onApply:(s:FieldStudy)=>void}) {
   const s=study?.settings,crystal=hasCausalSolid(project,'uniaxial'),causal=crystal||hasCausalSolid(project);
   const [id]=useState(()=>study?.id??crypto.randomUUID());
   const [name,setName]=useState(study?.name??'Finite layout fields');
@@ -43,11 +43,11 @@ export function ProjectFieldStudy({project,study,targets,onApply}:{project:Proje
   const canApply=!!target?.available&&!!draft&&(!needsProbe||!!check.data);
   return <form className="studio-form" onSubmit={e=>{e.preventDefault();if(canApply&&draft)onApply(draft);}}>
     <label>Study name<input name="name" value={name} onChange={e=>setName(e.target.value)} maxLength={120} required/></label>
-    <label>Execution target<select required value={route} onChange={e=>setRoute(e.target.value)}>
+    <label>Execution target<select required value={route} onChange={e=>{setRoute(e.target.value);onTargetChange(e.target.value);}}>
       <option value="">Choose a local target…</option>{targets.map(t=>{
         const compatible=(!causal&&!recordProbe)||t.solver==='meep'&&t.device==='cpu';
-        return <option value={t.solver+'/'+t.device} key={t.solver+'/'+t.device} disabled={!t.available||!compatible}>
-          {t.solver==='meep'?'Meep':'FDTDX'} · {t.device.toUpperCase()}{!compatible?' · unsupported for this study':!t.available?' · unavailable':t.device_name?' · '+t.device_name:''}</option>;
+        return <option value={t.solver+'/'+t.device} key={t.solver+'/'+t.device} disabled={t.checked!==false&&!t.available||!compatible}>
+          {t.solver==='meep'?'Meep':'FDTDX'} · {t.device.toUpperCase()}{!compatible?' · unsupported for this study':t.checked!==false&&!t.available?' · unavailable':t.device_name?' · '+t.device_name:''}</option>;
       })}</select></label>
     <div className="field-grid">{controls.map(([k,title,lo,hi,step])=><label key={k}>{title}
       <input type="number" name={k} required min={lo} max={hi} step={step} value={values[k]} onChange={e=>setValues({...values,[k]:e.target.value})}/></label>)}</div>
