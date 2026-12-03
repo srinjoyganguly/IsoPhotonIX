@@ -68,6 +68,7 @@ def result(manager, request_id, direction='t', order=0, parameter='S21'):
     rows = records(manager, request_id)
     first = rows[0][1]
     cases = []
+    is_strip = rows[0][0]['config']['study_type']=='strip-vector-modes'
     for job, registered in rows:
         if digest(job['config']) != registered['config_sha256']:
             raise ValueError('The run configuration differs from the registered sweep.')
@@ -78,9 +79,27 @@ def result(manager, request_id, direction='t', order=0, parameter='S21'):
         with open_artifact(directory/'project.json') as f:
             check_case_inputs(first['axes'],registered,json.load(f),job['config'],job['project'])
         if job['status'] == 'completed':
-            case['channel'], case['samples'] = samples(directory, job['config'], direction, order, parameter)
+            if is_strip:
+                from .strip_mode_results import read_fields
+                from .strip_sweep import measurement
+                with open_artifact(directory/'metadata.json') as f:metadata=json.load(f)
+                read_fields(directory,job['config'],metadata)
+                case['mode']=measurement(job['config'],metadata)
+            else:
+                case['channel'], case['samples'] = samples(directory, job['config'], direction, order, parameter)
         cases.append(case)
-    return {'request_id': str(request_id), 'plan_sha256': first['plan_sha256'], 'axes': first['axes'],
+    report = {'request_id': str(request_id), 'plan_sha256': first['plan_sha256'], 'axes': first['axes'],
             'sampling': first.get('sampling', {'kind':'cartesian'}), 'count': first['count'], 'fully_submitted': len(cases) == first['count'],
             'complete': len(cases) == first['count'] and all(c['status'] == 'completed' for c in cases),
             'solver': rows[0][0]['config']['solver'], 'device': rows[0][0]['config']['device'], 'cases': cases}
+    if is_strip:
+        from .strip_sweep import mesh_report
+        report['study_type']='strip-vector-modes'
+        criteria=report['sampling'].get('strip_mesh_limits')
+        registered_cases=cases
+        if criteria:
+            available={row['index']:row for row in cases}
+            registered_cases=[available.get(i,{'index':i,'coordinates':[value]})
+                              for i,value in enumerate(first['axes'][0]['values'])]
+        report['mesh_comparison']=mesh_report(registered_cases,criteria,report['complete'])
+    return report

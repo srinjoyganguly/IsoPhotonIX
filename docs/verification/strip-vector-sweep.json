@@ -1,0 +1,313 @@
+{
+  "schema": "isophotonix-native-strip-vector-sweeps",
+  "version": 1,
+  "preregistration_sha256": "89f910715407146f1ca771da230e9dc8d1b34d1cc2b69a07890e5e46eda5de7f",
+  "checks": {
+    "mesh-idempotent": true,
+    "mesh-r48-independent": true,
+    "mesh-r64-independent": true,
+    "mesh-r96-independent": true,
+    "registered-failed-area": true,
+    "mesh-power-objective-refused": true,
+    "physical-idempotent": true,
+    "width-monotonic-guided": true,
+    "physical-no-mesh-conclusion": true,
+    "physical-power-objective-refused": true,
+    "unqualified-idempotent": true,
+    "unqualified-distinct": true,
+    "unqualified-power-objective-refused": true
+  },
+  "passed": true,
+  "sweeps": {
+    "mesh": {
+      "request_id": "d2e4766a-8b4d-5b95-9b92-2132cb482a86",
+      "plan_sha256": "59d16d3576c01985530d843d4b7a7c777c0297af6ad74b21e91d6f16183428b6",
+      "sampling": {
+        "kind": "cartesian",
+        "strip_mesh_limits": {
+          "relative_neff": 0.005,
+          "relative_area": 0.01
+        }
+      },
+      "source_axis": {
+        "parameter": "resolution",
+        "objects": [],
+        "values": [
+          48,
+          64,
+          96
+        ]
+      },
+      "cases": [
+        {
+          "job_id": "bc2ce7d96ae3491784a06b6c2e9446aa",
+          "coordinates": [
+            48.0
+          ],
+          "config_sha256": "2013c9be42044e2381f3cdc35677e2ffcc3357b23b28b8524dc6c8d6be341f5c",
+          "project_sha256": "4bf1a01e33088e9db8cbc4c8fb239b9c50686a6d0b97d10a696449dfb2a1be28",
+          "arrays_sha256": "060a8ff6e8e8dbe2341e7a67382cc75cc92c9cb1a2771929b30772907444b37f",
+          "runtime_sha256": "0faf2bbdd504160e74d0959c55b11bb5721b52b2e3cc62f6437c2d8430b8bcb6",
+          "actual_device": "CPU",
+          "native_timings": {
+            "native_solve_s": 0.37093033700512024,
+            "total_s": 0.4807146590028424
+          },
+          "mode": {
+            "family": "quasi-TM",
+            "wavelength_um": 1.55,
+            "resolution": 48,
+            "n_eff": 1.7809002857838059,
+            "mode_area_um2": 0.3573499024686577,
+            "edge_intensity_fraction": 8.789539633638039e-05,
+            "qualified": true,
+            "qualification_reasons": []
+          }
+        },
+        {
+          "job_id": "514ecaa2f8c94efbb871cb8c9c1ef384",
+          "coordinates": [
+            64.0
+          ],
+          "config_sha256": "51d4dfb93f583fd2ab14fbe1a704c6e382ad935556835c6df00410e73a9631b1",
+          "project_sha256": "03a25876825f76278096b1211b65f602e029a0f599264d03bd41ecf1fcb79899",
+          "arrays_sha256": "e692eb307a52e00e86248c8e9d2eb8bcfa3f5c3b8aa2a682af12c579ba110fa6",
+          "runtime_sha256": "0faf2bbdd504160e74d0959c55b11bb5721b52b2e3cc62f6437c2d8430b8bcb6",
+          "actual_device": "CPU",
+          "native_timings": {
+            "native_solve_s": 0.8729717429960147,
+            "total_s": 1.0369522519977181
+          },
+          "mode": {
+            "family": "quasi-TM",
+            "wavelength_um": 1.55,
+            "resolution": 64,
+            "n_eff": 1.7815381797241001,
+            "mode_area_um2": 0.3578071145095663,
+            "edge_intensity_fraction": 8.79375508325e-05,
+            "qualified": true,
+            "qualification_reasons": []
+          }
+        },
+        {
+          "job_id": "863ec5d913714dcdab167dcc77f317bd",
+          "coordinates": [
+            96.0
+          ],
+          "config_sha256": "6b0dfbf1c117d407719386ef8f33a9f698990bdf53664a1cff6eff256d25af61",
+          "project_sha256": "f77d4c24dbb28c129635d4b7c2b7b0d922c335de79b95cfbf1c3b2dd834ac5b2",
+          "arrays_sha256": "5f07a384cfc0c0c56879ea920e07a469b6cec437add01b09bf981b08a04e78b3",
+          "runtime_sha256": "0faf2bbdd504160e74d0959c55b11bb5721b52b2e3cc62f6437c2d8430b8bcb6",
+          "actual_device": "CPU",
+          "native_timings": {
+            "native_solve_s": 2.119918369993684,
+            "total_s": 2.495805113998358
+          },
+          "mode": {
+            "family": "quasi-TM",
+            "wavelength_um": 1.55,
+            "resolution": 96,
+            "n_eff": 1.78484299869593,
+            "mode_area_um2": 0.3429068708440144,
+            "edge_intensity_fraction": 7.707241484317134e-05,
+            "qualified": true,
+            "qualification_reasons": []
+          }
+        }
+      ],
+      "mesh_comparison": {
+        "criteria": {
+          "relative_neff": 0.005,
+          "relative_area": 0.01
+        },
+        "pairs": [
+          {
+            "coarse_resolution": 48.0,
+            "fine_resolution": 64.0,
+            "coarse_case": 0,
+            "fine_case": 1,
+            "signed_relative_neff": -0.00035805796785843793,
+            "signed_relative_area": -0.0012778170762067686,
+            "status": "within limits"
+          },
+          {
+            "coarse_resolution": 64.0,
+            "fine_resolution": 96.0,
+            "coarse_case": 1,
+            "fine_case": 2,
+            "signed_relative_neff": -0.0018516020592536711,
+            "signed_relative_area": 0.043452741640542775,
+            "status": "exceeds limits"
+          }
+        ],
+        "status": "exceeds limits",
+        "relative_change_convention": "(coarse - fine) / fine"
+      }
+    },
+    "physical": {
+      "request_id": "8a862758-675e-54ce-a262-3c9b007c8549",
+      "plan_sha256": "d680e8b4f3976a90fa0c0b1ffb7557270d353ecf035b452f421e12e1c8150d1a",
+      "sampling": {
+        "kind": "cartesian"
+      },
+      "source_axis": {
+        "parameter": "size.y",
+        "objects": [
+          "strip-core"
+        ],
+        "values": [
+          0.47,
+          0.535
+        ]
+      },
+      "cases": [
+        {
+          "job_id": "a147e2d2ad454a74a133932cc97a54c9",
+          "coordinates": [
+            0.47
+          ],
+          "config_sha256": "9cf83a4d7350bafab90487a3eea2d4389c0b56dc745414626f5cffccba6e49d2",
+          "project_sha256": "54837996bca0a207e8a1efe140ed6e3d04e454812aa14efdf6ad87ac9f5c17ab",
+          "arrays_sha256": "2d1b9ba7e962d9e37c1b13decafb986ed735c5f4fb0d6fc0f7b72bbdf188234c",
+          "runtime_sha256": "0faf2bbdd504160e74d0959c55b11bb5721b52b2e3cc62f6437c2d8430b8bcb6",
+          "actual_device": "CPU",
+          "native_timings": {
+            "native_solve_s": 0.2553849569958402,
+            "total_s": 0.3506786270008888
+          },
+          "mode": {
+            "family": "quasi-TE",
+            "wavelength_um": 1.55,
+            "resolution": 48,
+            "n_eff": 2.391701502474576,
+            "mode_area_um2": 0.1947566521642065,
+            "edge_intensity_fraction": 3.0898753715893668e-06,
+            "qualified": true,
+            "qualification_reasons": []
+          }
+        },
+        {
+          "job_id": "85b5508f95f443ccab33d03e2f724ecb",
+          "coordinates": [
+            0.535
+          ],
+          "config_sha256": "6279ee0bf2de4c9bcd3c468be6963e26b4d6051a105de430680316a63ae258ab",
+          "project_sha256": "e95228cfe9c93dc4fd16ba39a86c954ca761047845111c05e3d6b9707410bd76",
+          "arrays_sha256": "da92a984b2a82b2b52586fe3f839888c18adef7e248e3b269833c7eaf8f41c8f",
+          "runtime_sha256": "0faf2bbdd504160e74d0959c55b11bb5721b52b2e3cc62f6437c2d8430b8bcb6",
+          "actual_device": "CPU",
+          "native_timings": {
+            "native_solve_s": 0.2049466999960714,
+            "total_s": 0.29791170499811415
+          },
+          "mode": {
+            "family": "quasi-TE",
+            "wavelength_um": 1.55,
+            "resolution": 48,
+            "n_eff": 2.493026112918204,
+            "mode_area_um2": 0.18851253084693775,
+            "edge_intensity_fraction": 7.376744614350043e-07,
+            "qualified": true,
+            "qualification_reasons": []
+          }
+        }
+      ],
+      "mesh_comparison": null
+    },
+    "unqualified": {
+      "request_id": "b8e6935c-e54c-5474-88b2-1b2b222c1b93",
+      "plan_sha256": "4593a3f0532496da63596e00c49dda5feef0174b73511af027be0ea6ca75a3f5",
+      "sampling": {
+        "kind": "cartesian",
+        "strip_mesh_limits": {
+          "relative_neff": 0.005,
+          "relative_area": 0.01
+        }
+      },
+      "source_axis": {
+        "parameter": "resolution",
+        "objects": [],
+        "values": [
+          32,
+          48
+        ]
+      },
+      "cases": [
+        {
+          "job_id": "c1e436fd850043928662045e12060bca",
+          "coordinates": [
+            32.0
+          ],
+          "config_sha256": "fa34579ca70a6c3d203ec097ff27bc33dd06db10696b7e0e8963b066c674767e",
+          "project_sha256": "e7e2c641ee5a31f42f3aa4e8630ab6bc57ed854d9164a38964a17d82b865ca84",
+          "arrays_sha256": "381ee1433d9fe219c360d699ea45e04d6bd4b53f7c42fb3f72537e468646bb63",
+          "runtime_sha256": "0faf2bbdd504160e74d0959c55b11bb5721b52b2e3cc62f6437c2d8430b8bcb6",
+          "actual_device": "CPU",
+          "native_timings": {
+            "native_solve_s": 0.02640250200056471,
+            "total_s": 0.03612430200155359
+          },
+          "mode": {
+            "family": "quasi-TM",
+            "wavelength_um": 1.55,
+            "resolution": 32,
+            "n_eff": 1.7798324810313726,
+            "mode_area_um2": 0.397978995316091,
+            "edge_intensity_fraction": 0.02852108047209271,
+            "qualified": false,
+            "qualification_reasons": [
+              "low_supercell_edge_intensity"
+            ]
+          }
+        },
+        {
+          "job_id": "aa171ee22a0f4fc0a811c461f4940ff4",
+          "coordinates": [
+            48.0
+          ],
+          "config_sha256": "f2407b6ba7a20bbca533ce0739c2855dc495fe7932808be643c9767822dfb212",
+          "project_sha256": "03be58a47da091da24ec7088728aa06a90a08ca771f2ec59850f8937c031a36e",
+          "arrays_sha256": "d690c102865f25ce04c370ace5c3e0cb8568ec28ac9189a2756d8dbb097744cc",
+          "runtime_sha256": "0faf2bbdd504160e74d0959c55b11bb5721b52b2e3cc62f6437c2d8430b8bcb6",
+          "actual_device": "CPU",
+          "native_timings": {
+            "native_solve_s": 0.07539878700481495,
+            "total_s": 0.0947102950012777
+          },
+          "mode": {
+            "family": "quasi-TM",
+            "wavelength_um": 1.55,
+            "resolution": 48,
+            "n_eff": 1.7944288822674852,
+            "mode_area_um2": 0.35827241590979036,
+            "edge_intensity_fraction": 0.027557686799831175,
+            "qualified": false,
+            "qualification_reasons": [
+              "low_supercell_edge_intensity"
+            ]
+          }
+        }
+      ],
+      "mesh_comparison": {
+        "criteria": {
+          "relative_neff": 0.005,
+          "relative_area": 0.01
+        },
+        "pairs": [
+          {
+            "coarse_resolution": 32.0,
+            "fine_resolution": 48.0,
+            "coarse_case": 0,
+            "fine_case": 1,
+            "signed_relative_neff": null,
+            "signed_relative_area": null,
+            "status": "inconclusive"
+          }
+        ],
+        "status": "inconclusive",
+        "relative_change_convention": "(coarse - fine) / fine"
+      }
+    }
+  },
+  "mesh_export_sha256": "98b9394350010a16064ee810bfe371b99f83c8011bd0be43e2ad47a0591b3129"
+}

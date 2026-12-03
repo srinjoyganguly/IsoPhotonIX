@@ -1,0 +1,89 @@
+{
+  "schema": "isophotonix-strip-mode-sweep-studio-qualification",
+  "version": 1,
+  "request_id": "89c4bce5-80ef-4da4-b91c-d5ad31f8bbf1",
+  "plan_sha256": "337cd65112bd7d52bb5c8b59540faad52048b63304cdf0bdf9fa7da1e9da8eb6",
+  "threshold_edit_invalidated_preview": true,
+  "axes": [
+    {
+      "parameter": "resolution",
+      "objects": [],
+      "values": [
+        48,
+        64,
+        96
+      ],
+      "unit": "cells/µm"
+    }
+  ],
+  "limits": {
+    "relative_neff": 0.005,
+    "relative_area": 0.01
+  },
+  "mesh_status": "exceeds limits",
+  "jobs": [
+    {
+      "id": "527e1e2b23434a3597cf838d6241aa2d",
+      "mode": {
+        "family": "quasi-TM",
+        "wavelength_um": 1.55,
+        "resolution": 48,
+        "n_eff": 1.7809002857838052,
+        "mode_area_um2": 0.3573499024686572,
+        "edge_intensity_fraction": 0.00008789539633638077,
+        "qualified": true,
+        "qualification_reasons": []
+      }
+    },
+    {
+      "id": "f57bb472988541ab89c038fc8292a2b8",
+      "mode": {
+        "family": "quasi-TM",
+        "wavelength_um": 1.55,
+        "resolution": 64,
+        "n_eff": 1.7815381797241,
+        "mode_area_um2": 0.35780711450953706,
+        "edge_intensity_fraction": 0.0000879375508312897,
+        "qualified": true,
+        "qualification_reasons": []
+      }
+    },
+    {
+      "id": "c4cf8e31e2d341289c4fa78c10f43203",
+      "mode": {
+        "family": "quasi-TM",
+        "wavelength_um": 1.55,
+        "resolution": 96,
+        "n_eff": 1.7848429986959313,
+        "mode_area_um2": 0.3429068708440143,
+        "edge_intensity_fraction": 0.00007707241484316047,
+        "qualified": true,
+        "qualification_reasons": []
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "coarse_resolution": 48,
+      "fine_resolution": 64,
+      "coarse_case": 0,
+      "fine_case": 1,
+      "signed_relative_neff": -0.00035805796785868724,
+      "signed_relative_area": -0.001277817076126509,
+      "status": "within limits"
+    },
+    {
+      "coarse_resolution": 64,
+      "fine_resolution": 96,
+      "coarse_case": 1,
+      "fine_case": 2,
+      "signed_relative_neff": -0.0018516020592545407,
+      "signed_relative_area": 0.0434527416404578,
+      "status": "exceeds limits"
+    }
+  ],
+  "desktop_mobile_matched": true,
+  "archive_sha256": "864e18a46c264f2db4405d596ab9e6e0a3fe870ff394aef712bc890d7e0c991e",
+  "external_requests": 0,
+  "page_errors": []
+}

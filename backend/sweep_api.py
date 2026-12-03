@@ -62,6 +62,8 @@ def sweep_router(manager, submit, archive_response):
                   threshold: float=Query(.25,ge=0,allow_inf_nan=False)):
         from .design_objectives import analyze
         measured=report(request_id,direction,order,parameter)
+        if measured.get('study_type')=='strip-vector-modes':
+            raise HTTPException(422,'Strip eigenmode sweeps measure effective index, area and confinement. No port power objective is defined.')
         try:
             return analyze(measured,objective,threshold)
         except ValueError as error:

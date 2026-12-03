@@ -18,7 +18,7 @@ RECIPE_UNITS = {'component.'+p['key']: p['unit'] or '1'
 OBJECT_UNITS = {**GEOMETRY_UNITS, **RECIPE_UNITS}
 STUDY_UNITS = {'incidence_deg': 'degrees', 'half_orders': 'orders', 'resolution': 'cells/µm',
                'duration_fs': 'fs', 'wavelength_um': 'µm', 'pml_um': 'µm',
-               'top_index': '1', 'bottom_index': '1', 'frequency_points': 'samples'}
+               'top_index': '1', 'bottom_index': '1', 'frequency_points': 'samples','cladding_index':'1'}
 INTEGRAL = {'resolution', 'half_orders', 'frequency_points'}
 
 
@@ -98,11 +98,18 @@ class UniformTrials(BaseModel):
     count: int = Field(ge=4, le=32)
 
 
+class StripMeshLimits(BaseModel):
+    model_config = ConfigDict(extra='forbid',strict=True,allow_inf_nan=False)
+    relative_neff: float = Field(.005, gt=0., le=.1)
+    relative_area: float = Field(.01, gt=0., le=.2)
+
+
 class SweepRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     project: dict
     axes: list[Axis] = Field(min_length=1, max_length=2)
     sampling: UniformTrials | None = None
+    strip_mesh_limits: StripMeshLimits | None = None
 
 
 def sweep_plan(document, study_id):
@@ -114,6 +121,21 @@ def sweep_plan(document, study_id):
     if len(set(affected)) != len(affected):
         raise ValueError('Use disjoint physical parameters on the two axes.')
     sampling = request.sampling
+    is_strip=original.study_type=='strip-vector-modes'
+    pure_strip_mesh=is_strip and sampling is None and len(axes)==1 and axes[0].parameter=='resolution' and not axes[0].objects
+    if request.strip_mesh_limits is not None and not pure_strip_mesh:
+        raise ValueError('Strip mesh limits apply only to a Cartesian resolution-only strip scan.')
+    if is_strip:
+        for axis in axes:
+            if not axis.objects:
+                allowed=axis.parameter in ('resolution','wavelength_um','cladding_index')
+            elif axis.parameter.startswith('component.'):
+                allowed=True
+            else:
+                allowed=axis.objects==[original.core_object_id] and axis.parameter in ('size.y','size.z','refractive_index')
+            if not allowed:
+                raise ValueError('Change the strip core width, height or index, cladding index, wavelength or mesh.')
+
     if sampling is None:
         if math.prod(len(a.values) for a in axes) > 16:
             raise ValueError('Use at most sixteen Cartesian cases.')
@@ -130,6 +152,7 @@ def sweep_plan(document, study_id):
     if project.geometry.get('connections') and any(a.parameter in RECIPE_UNITS for a in axes):
         aligned = {row['id'] for row in connection_status(project.geometry) if row['state'] == 'aligned'}
     cases, seen = [], set()
+    physical_sections=set()
     for coordinates in points:
         data = project.model_dump()
         selected = next(s for s in data['studies'] if s['id'] == study_id)
@@ -142,6 +165,11 @@ def sweep_plan(document, study_id):
             variant = normalize_project(data)
             compiled = variant.compile(study_id)
             estimate = compiled.estimate() if isinstance(compiled, ModalPortStudy) else compiled.layout()
+            if is_strip:
+                signature=tuple(estimate[k] for k in ('width_um','height_um','core_index','cladding_index','span_y_um','span_z_um','wavelength_um','resolution','family'))
+                if signature in physical_sections:
+                    raise ValueError('These edits produce an identical physical strip cross-section and selected study.')
+                physical_sections.add(signature)
             identity = digest(compiled.model_dump())
             if identity in seen:
                 raise ValueError('These edits generate an identical solver configuration. Choose a parameter that affects this study.')
@@ -154,7 +182,9 @@ def sweep_plan(document, study_id):
     description = [a.description() for a in axes]
     content = [study_id, description, [c['project_sha256'] for c in cases], [c['config_sha256'] for c in cases]]
     sampling_description = {'kind':'cartesian'} if sampling is None else {**sampling.model_dump(),'generator':'NumPy PCG64'}
-    if sampling is not None:
+    if pure_strip_mesh:
+        sampling_description['strip_mesh_limits']=(request.strip_mesh_limits or StripMeshLimits()).model_dump()
+    if sampling_description != {'kind':'cartesian'}:
         content.append(sampling_description)
     identity = digest(content)
     return {'schema': 'isophotonix-parameter-sweep-v1', 'study_id': study_id, 'solver': original.solver,

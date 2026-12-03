@@ -11,15 +11,15 @@ activate_backend()
 from backend.parameter_sweep import preview, sweep_plan
 
 
-def plan(project, study, axes, *, sampling=None):
+def plan(project, study, axes, *, sampling=None,strip_mesh_limits=None):
     data = project.model_dump() if hasattr(project, 'model_dump') else project
-    return preview(sweep_plan({'project': data, 'axes': axes, 'sampling': sampling}, study))
+    return preview(sweep_plan({'project': data, 'axes': axes, 'sampling': sampling,'strip_mesh_limits':strip_mesh_limits}, study))
 
 
-def submit(project, study, axes, *, request_id, port=8000, sampling=None):
+def submit(project, study, axes, *, request_id, port=8000, sampling=None,strip_mesh_limits=None):
     data = project.model_dump() if hasattr(project, 'model_dump') else project
     path = '/api/projects/'+quote(study,safe='')+'/sweep/queue?request_id='+str(UUID(str(request_id)))
-    return call('POST', path, port, {'project': data, 'axes': axes, 'sampling': sampling})
+    return call('POST', path, port, {'project': data, 'axes': axes, 'sampling': sampling,'strip_mesh_limits':strip_mesh_limits})
 
 
 def report(request_id, *, port=8000, direction='t', order=0, parameter='S21'):
@@ -51,6 +51,8 @@ def add_cli(commands):
             cmd.add_argument('--axes', required=True, type=Path, help='JSON list of physical axes and coordinates')
             cmd.add_argument('--uniform-trials',type=int,metavar='COUNT', help='independent continuous uniform samples from each pair of bounds')
             cmd.add_argument('--seed',type=int,help='required explicit seed for uniform trials')
+            cmd.add_argument('--strip-relative-neff',type=float,help='registered relative index limit for a pure strip mesh scan (default .005)')
+            cmd.add_argument('--strip-relative-area',type=float,help='registered relative area limit for a pure strip mesh scan (default .01)')
         if operation == 'convergence':
             cmd.add_argument('--absolute-power', type=float, default=.005)
             cmd.add_argument('--phase-rad', type=float, default=.08)
@@ -88,10 +90,11 @@ def run_cli(args):
         if (args.uniform_trials is None) != (args.seed is None):
             raise ValueError('Specify both the uniform trial count and random seed.')
         sampling = None if args.uniform_trials is None else {'kind':'independent-uniform','count':args.uniform_trials,'seed':args.seed}
+        limits={k:v for k,v in [('relative_neff',args.strip_relative_neff),('relative_area',args.strip_relative_area)] if v is not None} or None
         if args.operation == 'plan':
-            value = plan(project, args.study, axes, sampling=sampling)
+            value = plan(project, args.study, axes, sampling=sampling,strip_mesh_limits=limits)
         else:
-            value = submit(project, args.study, axes, request_id=args.request_id, port=args.port, sampling=sampling)
+            value = submit(project, args.study, axes, request_id=args.request_id, port=args.port, sampling=sampling,strip_mesh_limits=limits)
     output = json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False)+'\n'
     if args.output:
         with args.output.open('x') as f:

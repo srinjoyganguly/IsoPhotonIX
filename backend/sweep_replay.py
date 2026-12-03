@@ -18,7 +18,7 @@ def check_plan_identity(plan_hash, study_id, axes, sampling, cases):
     if not cases or [c['index'] for c in cases]!=list(range(len(cases))):
         raise ValueError('A complete sweep requires each ordered case exactly once.')
     identity=[study_id,axes,[c['project_sha256'] for c in cases],[c['config_sha256'] for c in cases]]
-    if sampling.get('kind')!='cartesian':
+    if sampling!={'kind':'cartesian'}:
         identity.append(sampling)
     if _canonical_hash(identity)!=plan_hash:
         raise ValueError('The sweep axes, sampling, study ID or ordered case hashes differ from its registered plan.')
@@ -106,7 +106,75 @@ def run(output, indices=None, restore_only=False):
         (output/'summary.json').write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
     if not restore_only and manifest.get('basis_convergence') and selected == list(range(len(cases))):
         _replay_basis(output, manifest)
+    if not restore_only and manifest.get('strip_modes'):
+        _replay_strip(output,manifest,report)
     return report
+
+
+def _replay_strip(output,manifest,completed):
+    from importlib.util import spec_from_file_location,module_from_spec
+    header=manifest['strip_modes']
+    original_bytes=(ROOT/'recorded-strip-modes.json').read_bytes()
+    kernel=ROOT/'workbench_strip_sweep.py'
+    if hashlib.sha256(original_bytes).hexdigest()!=header['evidence_sha256'] or hashlib.sha256(kernel.read_bytes()).hexdigest()!=header['analysis_sha256']:
+        raise ValueError('The recorded strip results or mesh comparison code changed.')
+    original=json.loads(original_bytes)
+    spec=spec_from_file_location('recorded_strip_sweep',kernel)
+    module=module_from_spec(spec);spec.loader.exec_module(module)
+    registered=manifest['cases']
+    if (len(original['cases'])!=len(registered) or
+        any(c['index']!=r['index'] or c['coordinates']!=r['coordinates']
+            for c,r in zip(registered,original['cases'],strict=True)) or
+        module.mesh_report(original['cases'],manifest['sampling'].get('strip_mesh_limits'),True)!=original['mesh_comparison']):
+        raise ValueError('The recorded strip comparison differs from the immutable plan, case coordinates or limits.')
+    measured=[]
+    for entry in completed:
+        case=manifest['cases'][entry['index']]
+        path=output/f"case-{entry['index']:02d}"
+        config=json.loads((path/'computed/config.json').read_bytes())
+        meta=json.loads((path/'computed/metadata.json').read_bytes())
+        # Read the actual reconstructed E/D/H with this case's immutable saved reader.
+        code=("import sys,json;from pathlib import Path;sys.path.insert(0,str(Path('source').resolve()));"
+              "from backend.strip_mode_results import read_fields;"
+              "p=Path('computed');m=json.loads((p/'metadata.json').read_bytes());"
+              "read_fields(p,json.loads((p/'config.json').read_bytes()),m)")
+        subprocess.run([sys.executable,'-c',code],cwd=path,check=True)
+        mode=module.measurement(config,meta)
+        reference=original['cases'][entry['index']]
+        if reference['index']!=entry['index'] or reference['coordinates']!=case['coordinates']:
+            raise ValueError('The strip reference case is bound to different coordinates.')
+        native=reference['mode']
+        if (any(mode[k]!=native[k] for k in ('qualified','qualification_reasons','wavelength_um','resolution','family'))
+                or any(abs(mode[k]-native[k])>1e-8*max(1.,abs(native[k])) for k in ('n_eff','mode_area_um2','edge_intensity_fraction'))):
+            raise ValueError('A reproduced strip case changed its measured mode or qualification.')
+        measured.append({'index':entry['index'],'coordinates':case['coordinates'],'mode':mode})
+    complete=len(measured)==len(manifest['cases'])
+    # A subset cannot turn omitted mesh intervals into adjacent pairs.
+    by_index={row['index']:row for row in measured}
+    all_rows=[by_index.get(c['index'],{'index':c['index'],'coordinates':c['coordinates']}) for c in manifest['cases']]
+    comparison=module.mesh_report(all_rows,manifest['sampling'].get('strip_mesh_limits'),complete)
+    recorded=original['mesh_comparison']
+    if complete and comparison and (recorded['criteria']!=comparison['criteria'] or recorded['status']!=comparison['status'] or
+        [p['status'] for p in recorded['pairs']]!=[p['status'] for p in comparison['pairs']]):
+        raise ValueError('The replay changed the strip mesh convergence decision.')
+    report={'axes':manifest['axes'],'cases':measured,'mesh_comparison':comparison}
+    (output/'strip-modes.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+
+
+def plot_strip_modes(report):
+    import matplotlib.pyplot as plt
+    rows=sorted(report['cases'],key=lambda c:c['index'])
+    axes=report['axes'];one=len(axes)==1
+    values=[c['coordinates'][0] if one else c['index'] for c in rows]
+    fig,panels=plt.subplots(1,2,figsize=(9,3.5),layout='constrained')
+    for ax,(key,label) in zip(panels,(('n_eff','Effective index'),('mode_area_um2','Mode area (µm²)'))):
+        for ok,marker in ((True,'o'),(False,'x')):
+            chosen=[(v,c['mode'][key]) for v,c in zip(values,rows) if c['mode']['qualified']==ok]
+            if chosen:
+                x,y=zip(*chosen);ax.scatter(x,y,marker=marker,label='qualified' if ok else 'unqualified')
+        ax.set_xlabel((axes[0]['parameter']+' ('+axes[0]['unit']+')') if one else 'Case index')
+        ax.set_ylabel(label);ax.legend()
+    return fig
 
 
 def _replay_basis(output, manifest):

@@ -38,7 +38,7 @@ def check(folder, listing):
         assert count>0 and physical_check['physical_results_passed']
         if native['solver']=='fourier-modal': assert max_delta<=1e-9
         result.append(dict(index=row['index'],coordinates=row['coordinates'],arrays=count,bitwise_equal=exact,
-                           maximum_absolute_difference=max_delta,nonidentical_arrays=differences,native_solver_seconds=native.get('total_seconds'),reproduction=row['reproduction']))
+                           maximum_absolute_difference=max_delta,nonidentical_arrays=differences,native_solver_seconds=native.get('total_seconds',native.get('timings',{}).get('total_s')),reproduction=row['reproduction']))
     return result
 
 
@@ -52,7 +52,7 @@ def replay(bundle,controller,solver):
         mappings=sum(len(c['files']) for c in doc['cases'])
         for route in ('python','notebook'):
             run=Path(scratch)/route;run.mkdir();archive.extractall(run)
-            env={**os.environ,'MEEP_PYTHON':solver,'ISOPHOTONIX_PERIODIC_CPU_PYTHON':solver,'FDTDX_PYTHON':solver,
+            env={**os.environ,'MEEP_PYTHON':solver,'ISOPHOTONIX_PERIODIC_CPU_PYTHON':solver,'FDTDX_PYTHON':solver,'MPB_PYTHON':solver,
                  'PATH':str(Path(controller).parent)+os.pathsep+os.environ['PATH'],
                  'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MPLCONFIGDIR':str(run/'mpl')}
             env.pop('PYTHONPATH',None)
@@ -63,6 +63,37 @@ def replay(bundle,controller,solver):
             r=subprocess.run(cmd,cwd=run,env=env,capture_output=True,text=True,timeout=7200)
             if r.returncode:raise RuntimeError((r.stdout+r.stderr)[-2200:])
             report[route]={'cases':check(run/(route+'-output'),doc)}
+            if doc.get('strip_modes'):
+                reference=json.loads(archive.read('recorded-strip-modes.json'))
+                measured=json.loads((run/(route+'-output')/'strip-modes.json').read_bytes())
+                assert measured['axes']==doc['axes']
+                assert len(measured['cases'])==len(reference['cases'])
+                differences={}
+                for case,original in zip(measured['cases'],reference['cases'],strict=True):
+                    assert case['coordinates']==original['coordinates'] and case['index']==original['index']
+                    for key,value in case['mode'].items():
+                        before=original['mode'][key]
+                        if key in ('n_eff','mode_area_um2','edge_intensity_fraction'):
+                            delta=abs(value-before)
+                            assert delta<=1e-8
+                            differences[key]=max(differences.get(key,0),delta)
+                        else:
+                            assert before==value
+                old,now=reference['mesh_comparison'],measured['mesh_comparison']
+                if old is None:
+                    assert now is None
+                else:
+                    assert (old['status'],old['criteria'])==(now['status'],now['criteria'])
+                    for pair,prior in zip(now['pairs'],old['pairs'],strict=True):
+                        for key,value in pair.items():
+                            if key in ('signed_relative_neff','signed_relative_area') and value is not None:
+                                assert prior[key] is not None and abs(value-prior[key])<=1e-8
+                            else:
+                                assert prior[key]==value
+                report[route]['strip_modes_reproduction']={'maximum_metric_differences':differences,
+                    'criteria':now['criteria'] if now else None,'status':now['status'] if now else None,
+                    'qualification_states':[c['mode']['qualified'] for c in measured['cases']],
+                    'adjacent_pairs':now['pairs'] if now else []}
             if doc.get('basis_convergence'):
                 tracked=json.loads(archive.read('recorded-basis-convergence.json'))
                 checked=json.loads((run/(route+'-output')/'basis-convergence.json').read_bytes())
