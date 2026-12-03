@@ -1,0 +1,131 @@
+"""Periodic two-dimensional TE grating time-domain reference using the registered native Meep CPU."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import time
+
+import meep as mp
+import numpy as np
+
+
+def run(case, n, wavelengths, directory):
+    start = time.perf_counter()
+    period = case['period_um']
+    resolution = n/period
+    dx = 1/resolution
+    span = round(6.4*resolution)/resolution
+    y0 = -(case['etch_um']+case['residual_um'])/2
+    rear = -y0
+    media = [mp.Medium(index=case[k]) for k in ('top_index','ridge_index','groove_index','bottom_index')]
+    host, ridge, groove, rear_host = media
+    if case['top_index'] != case['bottom_index'] or case['top_index'] != case['groove_index']:
+        raise ValueError('The native control assumes one common surrounding dielectric.')
+    source_at, left, right = [-round(v*resolution)/resolution for v in (2.05,1.10,-1.10)]
+    freqs = 1/np.asarray(wavelengths)
+    half_order = int(np.floor(case['top_index']*period/min(wavelengths)))
+    orders = np.arange(-half_order, half_order+1)
+    stages = {}
+    flux_reference = None
+    result = {}
+    for name in ('reference','device'):
+        shapes = []
+        if name == 'device':
+            shapes.append(mp.Block(center=mp.Vector3(0,y0+case['etch_um']/2),
+                          size=mp.Vector3(period*case['fill'],case['etch_um'],mp.inf),material=ridge))
+            if case['residual_um']:
+                shapes.append(mp.Block(center=mp.Vector3(0,rear-case['residual_um']/2),
+                              size=mp.Vector3(mp.inf,case['residual_um'],mp.inf),material=ridge))
+        pulse = mp.GaussianSource(float(np.mean(freqs)),fwidth=.18,cutoff=6)
+        sim = mp.Simulation(cell_size=mp.Vector3(period,span),
+            geometry=shapes, default_material=host, boundary_layers=[mp.PML(.8,direction=mp.Y)],
+            resolution=resolution, k_point=mp.Vector3(), sources=[mp.Source(pulse,mp.Ez,
+            center=mp.Vector3(0,source_at),size=mp.Vector3(period,0))],dimensions=2)
+        # DFT and flux use independent native monitors. Flux reference subtraction happens only on the left.
+        dft = [sim.add_dft_fields([mp.Ez],freqs.tolist(),center=mp.Vector3(0,y),size=mp.Vector3(period,0),
+                                  decimation_factor=1) for y in (left,right)]
+        flux = [sim.add_flux(freqs.tolist(),mp.FluxRegion(center=mp.Vector3(0,y),size=mp.Vector3(period,0),
+                    direction=mp.Y),decimation_factor=1) for y in (left,right)]
+        sim.init_sim()
+        if name=='device':
+            sim.load_minus_flux_data(flux[0],flux_reference)
+        def components():
+            output=[]
+            for monitor in dft:
+                x,_,_,weights = sim.get_array_metadata(dft_cell=monitor)
+                weights=np.asarray(weights).reshape(-1)
+                x=np.asarray(x).reshape(-1)
+                if len(x)!=len(weights):
+                    raise ValueError('Physical quadrature coordinates disagree.')
+                harmonics=np.exp(-2j*np.pi*orders[:,None]*x[None,:]/period)
+                values=np.stack([np.ravel(sim.get_dft_array(monitor,mp.Ez,i)) for i in range(len(freqs))])
+                output.append((values*weights)@harmonics.T / np.sum(weights))
+            return np.stack(output)
+        t0=time.perf_counter()
+        sim.run(until_after_sources=160)
+        before=components()
+        sim.run(until=40)
+        fields=components()
+        if name=='reference':
+            flux_reference=sim.get_flux_data(flux[0])
+        drift=np.max(abs(fields-before),axis=(0,2))/np.maximum(np.max(abs(fields),axis=(0,2)),1e-30)
+        stage={'wall_s':time.perf_counter()-t0,'time_steps':int(sim.fields.t),
+               'time_um_c':float(sim.meep_time()),'dft_drift':drift.tolist()}
+        result[name]={'fields':fields,'flux':np.asarray([mp.get_fluxes(q) for q in flux])}
+        stages[name]=stage
+        sim.reset_meep()
+    a,b=result['reference'],result['device']
+    central=int(np.flatnonzero(orders==0)[0])
+    incident = a['fields'][0,:,central]
+    if min(abs(incident)) < max(abs(incident))*1e-3:
+        raise RuntimeError('Inadequate incident field at one or more native wavelengths.')
+    k = 2*np.pi*freqs*case['top_index']
+    ky = np.sqrt((k[:,None]**2 - (2*np.pi*orders[None,:]/period)**2).astype(complex))
+    r=(b['fields'][0]-a['fields'][0])/incident[:,None]*np.exp(-1j*(k[:,None]+ky)*(y0-left))
+    t=b['fields'][1]/incident[:,None]*np.exp(-1j*(k[:,None]*(y0-left)+ky*(right-rear)))
+    weight=ky.real / k[:,None]
+    power_r=weight*abs(r)**2
+    power_t=weight*abs(t)**2
+    flux_r=-b['flux'][0]/a['flux'][0]
+    flux_t=b['flux'][1]/a['flux'][0]
+    output={'case':case['id'], 'cells_per_period':n,'cells_per_um':resolution,'grid_xy':[n,round(span*resolution)],
+            'meep_version':mp.__version__,'device':'CPU','actual_period_um':period,
+            'physical_planes_um':{'source':source_at,'incident_monitor':left,'front':y0,'rear':rear,'transmission_monitor':right},
+            'orders':orders.tolist(),'wavelength_um':list(wavelengths),'r_real':r.real.tolist(),'r_imag':r.imag.tolist(),
+            't_real':t.real.tolist(),'t_imag':t.imag.tolist(),'order_R':power_r.tolist(),'order_T':power_t.tolist(),
+            'flux_R':flux_r.tolist(),'flux_T':flux_t.tolist(),'stages':stages,
+            'total_wall_s':time.perf_counter()-start,'implementation_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    path = directory/f"{case['id']}-nx{n}.json"
+    temporary = path.with_suffix('.pending')
+    with temporary.open('x') as stream:
+        json.dump(output,stream,indent=2,allow_nan=False)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temporary,path)
+    print(path,flush=True)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('protocol',type=Path)
+    p.add_argument('output',type=Path)
+    p.add_argument('--meshes',nargs='+',type=int,default=[16,32,64])
+    args=p.parse_args()
+    protocol=json.loads(args.protocol.read_bytes())
+    args.output.mkdir(exist_ok=True,parents=True)
+    mp.verbosity(0)
+    for case in protocol['cases']:
+        for n in args.meshes:
+            destination=args.output/f"{case['id']}-nx{n}.json"
+            if destination.is_file():
+                cached=json.loads(destination.read_bytes())
+                if cached['implementation_sha256']!=hashlib.sha256(Path(__file__).read_bytes()).hexdigest():
+                    raise ValueError('Existing result used different numerical source. Choose a new study directory.')
+                continue
+            run(case,n,protocol['wavelength_um'],args.output)
+
+
+if __name__=='__main__':
+    main()
+
