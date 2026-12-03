@@ -1,0 +1,84 @@
+{
+  "request_id": "fc39fe01-45bc-4b05-86d5-50932dd38cbe",
+  "plan_sha256": "5fddc20cec96b424e974da7c04e57e599ee05704280b28d2754bdf6373d0f5a4",
+  "solver": "fourier-modal",
+  "device": "cpu",
+  "case_count": 4,
+  "cases": [
+    {
+      "signed_basis_count": 31,
+      "maximum_exit_entrance_field_projection_error": 5.566100255150393e-15,
+      "maximum_normal_power_projection_error": 3.3306690738754696e-16,
+      "job": "909572f8c76748cc9c65c817c336c9b7",
+      "coordinates": [
+        0.0,
+        0.49
+      ],
+      "cfg": "b5bcd986b4929d91914a58ffc9089dfcf733a8952dbbd2af60af0c15313a0c39",
+      "arrays_sha256": "528ab2f7f31b27b7b896461af07c001e6109f7395e391e0d3433cc5fe84468a6"
+    },
+    {
+      "signed_basis_count": 31,
+      "maximum_exit_entrance_field_projection_error": 5.28166525205177e-15,
+      "maximum_normal_power_projection_error": 3.885780586188048e-16,
+      "vendor": {
+        "name": "Tidy3D",
+        "orders": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "per_order_difference": [
+          7.104290354739175e-05,
+          -0.0003462056253036097,
+          0.000820317502651477,
+          -0.0002669960025163953,
+          0.00021143903677584008,
+          -6.351179305008614e-05,
+          -0.0004025332209915272,
+          -0.00047919606070417203,
+          0.0010041470316009028
+        ],
+        "maximum": 0.0010041470316009028,
+        "rms": 0.0005074803152669126
+      },
+      "job": "3fc492a2eae24a64b882e9f0e6f7827f",
+      "coordinates": [
+        0.0,
+        0.519
+      ],
+      "cfg": "7de65c9f43c981ff12fcfebba4ba2c2e716468d29292618e938631049b34c727",
+      "arrays_sha256": "fcad383c22c4d6c571eaef1e62b53abaaf330c807669ae59f7a0c66c0e8b3e93"
+    },
+    {
+      "signed_basis_count": 31,
+      "maximum_exit_entrance_field_projection_error": 2.802213690862215e-15,
+      "maximum_normal_power_projection_error": 1.8041124150158794e-16,
+      "job": "3ed2b372ab61450ca553c4aa11792ba7",
+      "coordinates": [
+        8.0,
+        0.49
+      ],
+      "cfg": "30e9b9955942afc11bc5fd5f3dc6ab591366a19e340ee22bd4cb53ed8ae1b766",
+      "arrays_sha256": "6a0b93d50cf080843eccd7e80390abef0700ebf020766edf9d4f05b9728ccf38"
+    },
+    {
+      "signed_basis_count": 31,
+      "maximum_exit_entrance_field_projection_error": 2.8213277591140256e-15,
+      "maximum_normal_power_projection_error": 1.6653345369377348e-16,
+      "job": "1dc5eb28aaa94237b17adf6291fa6309",
+      "coordinates": [
+        8.0,
+        0.519
+      ],
+      "cfg": "b8b437ab2fc19fcef3be746be79134123f51348b9bcd0ba2d78cb736da0830a2",
+      "arrays_sha256": "244435e06489856b84770e7fb109a66f602146cda13cad703debd3cdacbccd4d"
+    }
+  ]
+}

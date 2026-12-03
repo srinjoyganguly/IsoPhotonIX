@@ -33,6 +33,7 @@ frontend/src/MaterialEditor.tsx
 frontend/src/MeasuredCircuit.tsx
 frontend/src/ModalMesh.tsx
 frontend/src/ModalPorts.tsx
+frontend/src/ParameterSweep.tsx
 frontend/src/PassiveCavityReference.tsx
 frontend/src/PhaseSensitivity.tsx
 frontend/src/PlanSketch.tsx
@@ -54,6 +55,7 @@ frontend/src/PropagationComparison.tsx
 frontend/src/PublicBenchmarks.tsx
 frontend/src/RunPassport.tsx
 frontend/src/SlabModeResults.tsx
+frontend/src/SlantedGratingFields.tsx
 frontend/src/SpatialComparison.tsx
 frontend/src/SpatialPhase.tsx
 frontend/src/StudioCommands.tsx
@@ -101,6 +103,7 @@ src/isophotonix/beamz_setup.py
 src/isophotonix/cavity.py
 src/isophotonix/circuit.py
 src/isophotonix/cli.py
+src/isophotonix/comparison_export.py
 src/isophotonix/desktop.py
 src/isophotonix/diffraction.py
 src/isophotonix/fdtdx_setup.py
@@ -113,8 +116,11 @@ src/isophotonix/project.py
 src/isophotonix/propagation.py
 src/isophotonix/queue.py
 src/isophotonix/routing.py
+src/isophotonix/sweeps.py
 src/photonics_workbench/__init__.py
+tests/test_parameter_sweep.py
 tests/test_periodic_results.py
+tests/test_periodic_stack.py
 tests/test_periodic_te.py
 tests/test_slab_modes.py
 workbench_build.py

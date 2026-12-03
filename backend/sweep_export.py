@@ -1,0 +1,60 @@
+"""Stream a size-bounded collection of portable cases, storing each unique file once."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+from tempfile import TemporaryFile
+from zipfile import ZipFile, ZIP_DEFLATED
+
+from .archive_io import open_artifact
+from .parameter_sweep import digest
+from .passport import build_passport
+from .reproduce import _cell, _notebook, study_bundle
+
+
+def sweep_archive(directory, rows, target):
+    budget = 2 * 1024**3
+    sizes = {}
+    total = 0
+    cases = []
+    first = rows[0][1]
+    with ZipFile(target, 'w', compression=ZIP_DEFLATED, compresslevel=5) as bundle:
+        for job, ticket in rows:
+            path = directory/job['id']
+            with open_artifact(path/'project.json') as inp:
+                project = inp.read()
+            if digest(json.loads(project)) != ticket['project_sha256'] or digest(job['config']) != ticket['config_sha256']:
+                raise ValueError('Sweep provenance differs from the stored project or solver configuration.')
+            _, manifest = build_passport(job, path)
+            files = {}
+            with TemporaryFile() as single:
+                study_bundle(job['config'], path, project_snapshot=(project, job['project']),
+                             target=single, reference_records=manifest['files'])
+                single.seek(0)
+                with ZipFile(single) as archive:
+                    for member in archive.infolist():
+                        if member.filename in files or member.file_size > budget:
+                            raise ValueError('A native numerical export exceeds the supported sweep archive limits.')
+                        with archive.open(member) as inp:
+                            checksum = hashlib.file_digest(inp, 'sha256').hexdigest()
+                        if checksum not in sizes:
+                            total += member.file_size
+                            if total > budget:
+                                raise ValueError('The sweep exceeds 2 GiB of unique data. Export individual cases.')
+                            sizes[checksum] = member.file_size
+                            with archive.open(member) as inp, bundle.open('objects/'+checksum, 'w', force_zip64=True) as out:
+                                shutil.copyfileobj(inp, out, 1024*1024)
+                        files[member.filename] = checksum
+            case = {k: ticket[k] for k in ('index','coordinates','config_sha256','project_sha256')}
+            cases.append({**case, 'job_id': job['id'], 'files': files})
+        document = {'schema': 'isophotonix-standalone-sweep-v1', 'plan_sha256': first['plan_sha256'],
+                    'axes': first['axes'], 'cases': cases, 'unique_uncompressed_bytes': total,
+                    'unique_files': len(sizes)}
+        bundle.writestr('sweep.json', json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False)+'\n')
+        bundle.writestr('sweep.py', Path(__file__).with_name('sweep_replay.py').read_bytes())
+        bundle.writestr('sweep.ipynb', _notebook([
+            _cell('markdown', '# Reproduce a physical parameter sweep\nRun each measured design using its recorded source, geometry, solver and execution target. Select case indices below to run a subset. Each restored folder also includes the original editable study notebook.', 'intro'),
+            _cell('code', 'import json\nfrom pathlib import Path\nfrom sweep import run\nmanifest = json.loads(Path("sweep.json").read_text())\n[(c["index"], c["coordinates"]) for c in manifest["cases"]]', 'cases'),
+            _cell('code', 'summary = run("notebook-output")\n[(c["index"], c["coordinates"], c["reproduction"]) for c in summary]', 'run'),
+            _cell('code', 'from sweep import plot_power\n# Select another propagating order or port coefficient here.\nfigure = plot_power(\"notebook-output\", order=0, parameter=\"S21\")\nif figure is not None:\n    display(figure)', 'plot')]))
+        bundle.writestr('README.md', '# Reproduce this sweep\n\nExtract this ZIP into a new directory. Use Python 3.11 with the original local solver environments and the controller dependencies named in the per-case requirements. Run `python sweep.py --restore-only --output inputs` to access those requirements, executable studies, notebooks and reference arrays. Each case README describes how to select its solver interpreter. Run `python sweep.py --output computed` from the extracted directory, or open `sweep.ipynb` in the same environment. Use `--case 0` to rerun one case. Each destination must be new. The manifest binds geometry coordinates to checksummed inputs and source.\n')

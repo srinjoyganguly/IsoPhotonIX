@@ -138,7 +138,7 @@ def read_arrays(output,config):
     return a
 
 
-def response(output,expected_config=None):
+def measured_arrays(output,expected_config=None):
     path=Path(output)
     from .archive_io import open_artifact
     with open_artifact(path/'metadata.json') as stream:
@@ -150,7 +150,12 @@ def response(output,expected_config=None):
         with open_artifact(path/'arrays.npz') as stream:
             if hashlib.file_digest(stream,'sha256').hexdigest()!=m['array_sha256']:
                 raise ValueError('The saved diffraction arrays differ from the acquisition checksum.')
-    a=read_arrays(path,cfg)
+    return m,read_arrays(path,cfg)
+
+
+def response(output,expected_config=None):
+    m,a=measured_arrays(output,expected_config)
+    cfg=m['config']
     samples=[]
     for j,w in enumerate(a['wavelength_um']):
         row={'wavelength_um':float(w),'valid':bool(a['valid_bin'][j]),'reason':m['reasons'][j]}

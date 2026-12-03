@@ -1,0 +1,173 @@
+{
+  "plan_sha256": "5fddc20cec96b424e974da7c04e57e599ee05704280b28d2754bdf6373d0f5a4",
+  "request_id": "fc39fe01-45bc-4b05-86d5-50932dd38cbe",
+  "jobs": [
+    {
+      "index": 0,
+      "job_id": "909572f8c76748cc9c65c817c336c9b7",
+      "status": "queued"
+    },
+    {
+      "index": 1,
+      "job_id": "3fc492a2eae24a64b882e9f0e6f7827f",
+      "status": "queued"
+    },
+    {
+      "index": 2,
+      "job_id": "3ed2b372ab61450ca553c4aa11792ba7",
+      "status": "queued"
+    },
+    {
+      "index": 3,
+      "job_id": "1dc5eb28aaa94237b17adf6291fa6309",
+      "status": "queued"
+    }
+  ],
+  "rendered_rows": [
+    "0 × 0.49T order -10.4160.24770541.246052",
+    "0 × 0.519T order -10.4160.25425931.257226",
+    "8 × 0.49T order -10.4160.25160381.574169",
+    "8 × 0.519T order -10.4160.26386521.574397"
+  ],
+  "report": {
+    "request_id": "fc39fe01-45bc-4b05-86d5-50932dd38cbe",
+    "plan_sha256": "5fddc20cec96b424e974da7c04e57e599ee05704280b28d2754bdf6373d0f5a4",
+    "axes": [
+      {
+        "parameter": "incidence_deg",
+        "objects": [],
+        "values": [
+          0,
+          8
+        ],
+        "unit": "degrees"
+      },
+      {
+        "parameter": "size.x",
+        "objects": [
+          "layer-1"
+        ],
+        "values": [
+          0.49,
+          0.519
+        ],
+        "unit": "µm"
+      }
+    ],
+    "count": 4,
+    "fully_submitted": true,
+    "complete": true,
+    "solver": "fourier-modal",
+    "device": "cpu",
+    "cases": [
+      {
+        "index": 0,
+        "coordinates": [
+          0,
+          0.49
+        ],
+        "config_sha256": "b5bcd986b4929d91914a58ffc9089dfcf733a8952dbbd2af60af0c15313a0c39",
+        "project_sha256": "e79207478b09b55ffd8bf932013b8641b954fbbf03d627b220531345a0ef4769",
+        "job_id": "909572f8c76748cc9c65c817c336c9b7",
+        "status": "completed",
+        "error": null,
+        "elapsed_s": 2.4,
+        "channel": "T order -1",
+        "samples": [
+          {
+            "wavelength_um": 0.416,
+            "valid": true,
+            "power": 0.24770544912077383,
+            "real": 0.16083606019968194,
+            "imag": 0.47773651660669725,
+            "phase_valid": true,
+            "phase_rad": 1.2460523513128912
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "coordinates": [
+          0,
+          0.519
+        ],
+        "config_sha256": "7de65c9f43c981ff12fcfebba4ba2c2e716468d29292618e938631049b34c727",
+        "project_sha256": "b25e0613498104081348a81e258278934c9dc76a5769889d18fd32c19ad8cf2d",
+        "job_id": "3fc492a2eae24a64b882e9f0e6f7827f",
+        "status": "completed",
+        "error": null,
+        "elapsed_s": 1.755,
+        "channel": "T order -1",
+        "samples": [
+          {
+            "wavelength_um": 0.416,
+            "valid": true,
+            "power": 0.25425932408831575,
+            "real": 0.15753170176728212,
+            "imag": 0.48580577982822465,
+            "phase_valid": true,
+            "phase_rad": 1.257225832282907
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "coordinates": [
+          8,
+          0.49
+        ],
+        "config_sha256": "30e9b9955942afc11bc5fd5f3dc6ab591366a19e340ee22bd4cb53ed8ae1b766",
+        "project_sha256": "0ace72aaaf72e44291fbb5b6c406b841ed683bcb79f2d0674a5bb0bd5711972b",
+        "job_id": "3ed2b372ab61450ca553c4aa11792ba7",
+        "status": "completed",
+        "error": null,
+        "elapsed_s": 1.768,
+        "channel": "T order -1",
+        "samples": [
+          {
+            "wavelength_um": 0.416,
+            "valid": true,
+            "power": 0.2516038034590828,
+            "real": -0.0016862379592137433,
+            "imag": 0.5000310751005158,
+            "phase_valid": true,
+            "phase_rad": 1.5741685803430407
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "coordinates": [
+          8,
+          0.519
+        ],
+        "config_sha256": "b8b437ab2fc19fcef3be746be79134123f51348b9bcd0ba2d78cb736da0830a2",
+        "project_sha256": "bf1bb9bfaa1e86871f2c281ad8998bb9c51f5e9eca580173e4563ccaea6c1f97",
+        "job_id": "1dc5eb28aaa94237b17adf6291fa6309",
+        "status": "completed",
+        "error": null,
+        "elapsed_s": 1.92,
+        "channel": "T order -1",
+        "samples": [
+          {
+            "wavelength_um": 0.416,
+            "valid": true,
+            "power": 0.263865207751969,
+            "real": -0.0018440263039616392,
+            "imag": 0.5120697395784084,
+            "phase_valid": true,
+            "phase_rad": 1.574397434593955
+          }
+        ]
+      }
+    ]
+  },
+  "retry_same_ids": true,
+  "duplicate_values_rejected": true,
+  "widths_px": [
+    1440,
+    390
+  ],
+  "page_errors": [],
+  "external_requests": []
+}

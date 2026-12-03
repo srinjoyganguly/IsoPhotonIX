@@ -1,0 +1,121 @@
+"""Compile coupled physical parameter changes into bounded, reproducible Cartesian studies."""
+from itertools import product
+import hashlib
+import math
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from .ports3d import ModalPortStudy
+from .project import canonical_bytes, normalize_project
+
+GEOMETRY_UNITS = {f'{group}.{axis}': 'µm' for group in ('size', 'position') for axis in 'xyz'}
+GEOMETRY_UNITS.update(rotation_deg='degrees', refractive_index='1', radius='µm', inner_radius='µm')
+STUDY_UNITS = {'incidence_deg': 'degrees', 'half_orders': 'orders', 'resolution': 'cells/µm',
+               'duration_fs': 'fs', 'wavelength_um': 'µm', 'pml_um': 'µm',
+               'top_index': '1', 'bottom_index': '1', 'frequency_points': 'samples'}
+INTEGRAL = {'resolution', 'half_orders', 'frequency_points'}
+
+
+def digest(value):
+    return hashlib.sha256(canonical_bytes(value)).hexdigest()
+
+
+class Axis(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    parameter: str
+    objects: list[str] = Field(default_factory=list, max_length=64)
+    values: list[float] = Field(min_length=2, max_length=8)
+
+    @field_validator('values', mode='before')
+    @classmethod
+    def finite_coordinates(cls, value):
+        if not isinstance(value, list) or any(type(v) not in (float, int) or not math.isfinite(v) for v in value):
+            raise ValueError('Use a list of finite numerical coordinates.')
+        if len(set(value)) != len(value):
+            raise ValueError('Every coordinate on an axis must be distinct.')
+        return value
+
+    @model_validator(mode='after')
+    def physical(self):
+        units = GEOMETRY_UNITS if self.objects else STUDY_UNITS
+        if self.parameter not in units or len(set(self.objects)) != len(self.objects):
+            raise ValueError('Choose an editable physical parameter and distinct object IDs.')
+        if not self.objects and self.parameter in INTEGRAL and not all(v.is_integer() for v in self.values):
+            raise ValueError('This study parameter requires integer coordinates.')
+        return self
+
+    def description(self):
+        return {**self.model_dump(), 'unit': (GEOMETRY_UNITS if self.objects else STUDY_UNITS)[self.parameter]}
+
+    def assign(self, scene, settings, value):
+        if not self.objects:
+            current = settings.get(self.parameter)
+            if type(current) not in (int, float):
+                raise ValueError(f'{self.parameter} is not a scalar parameter of this study.')
+            settings[self.parameter] = int(value) if self.parameter in INTEGRAL else value
+            return
+        solids = {solid['id']: solid for solid in scene['objects']}
+        for key in self.objects:
+            if key not in solids:
+                raise ValueError(f'Unknown geometry object {key}.')
+            target = solids[key]
+            shape = target['kind']
+            if ((self.parameter in ('size.x','size.y') and shape != 'box')
+                    or (self.parameter == 'radius' and shape not in ('ring','cylinder'))
+                    or (self.parameter == 'inner_radius' and shape != 'ring')
+                    or (self.parameter == 'rotation_deg' and shape in ('ring','cylinder'))):
+                raise ValueError(f'{self.parameter} does not alter the physical {shape} geometry.')
+            if target.get('component_id'):
+                raise ValueError('This solid belongs to a parametric component. Change its recipe to preserve its ports and geometry.')
+            if self.parameter == 'refractive_index' and target.get('material_id'):
+                raise ValueError('Edit the assigned material or choose a solid with an explicit refractive index.')
+            parts = self.parameter.split('.')
+            if len(parts) == 2:
+                target = target.get(parts[0], {})
+            if type(target.get(parts[-1])) not in (int, float):
+                raise ValueError(f'{key} does not expose {self.parameter} as an editable physical parameter.')
+            target[parts[-1]] = value
+
+
+class SweepRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    project: dict
+    axes: list[Axis] = Field(min_length=1, max_length=2)
+
+
+def sweep_plan(document, study_id):
+    request = SweepRequest.model_validate(document)
+    project = normalize_project(request.project)
+    original = project.compile(study_id)
+    axes = request.axes
+    affected = [(obj, a.parameter) for a in axes for obj in (a.objects or [None])]
+    if len(set(affected)) != len(affected) or math.prod(len(a.values) for a in axes) > 16:
+        raise ValueError('Use disjoint parameters and at most sixteen physical cases.')
+    cases, seen = [], set()
+    for coordinates in product(*(axis.values for axis in axes)):
+        data = project.model_dump()
+        selected = next(s for s in data['studies'] if s['id'] == study_id)
+        try:
+            for axis, coordinate in zip(axes, coordinates):
+                axis.assign(data['geometry'], selected['settings'], coordinate)
+            variant = normalize_project(data)
+            compiled = variant.compile(study_id)
+            estimate = compiled.estimate() if isinstance(compiled, ModalPortStudy) else compiled.layout()
+            identity = digest(compiled.model_dump())
+            if identity in seen:
+                raise ValueError('These edits generate an identical solver configuration. Choose a parameter that affects this study.')
+            seen.add(identity)
+        except (ValueError, KeyError, TypeError) as error:
+            raise ValueError(f'Invalid sweep coordinates {list(coordinates)}: {error}') from error
+        case = variant.model_dump()
+        cases.append({'index': len(cases), 'coordinates': list(coordinates), 'config_sha256': identity,
+                      'project_sha256': digest(case), 'estimate': estimate, 'project': case})
+    description = [a.description() for a in axes]
+    identity = digest([study_id, description, [c['project_sha256'] for c in cases],
+                       [c['config_sha256'] for c in cases]])
+    return {'schema': 'isophotonix-parameter-sweep-v1', 'study_id': study_id, 'solver': original.solver,
+            'device': original.device, 'plan_sha256': identity, 'axes': description, 'cases': cases}
+
+
+def preview(plan):
+    return {**plan, 'cases': [{key: value for key, value in c.items() if key != 'project'} for c in plan['cases']]}

@@ -25,6 +25,8 @@ def main(argv=None):
     add_cavity_cli(commands)
     from .materials import add_cli as add_material_cli
     add_material_cli(commands)
+    from .sweeps import add_cli as add_sweep_cli
+    add_sweep_cli(commands)
     from .mesh import add_cli as add_mesh_cli
     add_mesh_cli(commands)
     from .modes import add_cli as add_mode_cli
@@ -132,6 +134,13 @@ def main(argv=None):
             return run_cli(args)
         except (ValueError,KeyError,TypeError,OSError) as exc:
             parser.exit(1, f'Diffraction: {exc}\n')
+    if args.command == 'sweep':
+        from .sweeps import run_cli
+        from http.client import HTTPException
+        try:
+            return run_cli(args)
+        except (ValueError, TypeError, KeyError, OSError, HTTPException) as error:
+            parser.exit(1, f'Parameter sweep: {error}\n')
     if args.command == 'mesh':
         from .mesh import run_cli
         from http.client import HTTPException

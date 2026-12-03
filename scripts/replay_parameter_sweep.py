@@ -1,0 +1,75 @@
+"""Recompute an entire exported sweep via Python and its real Jupyter kernel, checking every native array."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+from zipfile import ZipFile
+
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def check(folder, listing):
+    summary=json.loads((folder/'summary.json').read_bytes())
+    assert [r['coordinates'] for r in summary]==[c['coordinates'] for c in listing['cases']]
+    result=[]
+    for row in summary:
+        assert all(row['reproduction'].values())
+        case=folder/f"case-{row['index']:02d}"
+        max_delta=0.; exact=True; count=0
+        for reference in sorted((case/'reference').glob('*.npz')):
+            with np.load(reference) as actual,np.load(case/'computed'/reference.name) as replayed:
+                assert set(actual.files)==set(replayed.files)
+                for name in actual.files:
+                    a,b=actual[name],replayed[name]
+                    assert a.shape==b.shape and a.dtype==b.dtype and np.array_equal(np.isnan(a),np.isnan(b))
+                    exact &= bool(np.array_equal(a,b,equal_nan=True))
+                    use=np.isfinite(a)
+                    max_delta=max(max_delta,float(np.max(np.abs(a[use].astype(complex)-b[use]),initial=0)))
+                    count+=1
+        assert count>0 and max_delta<=1e-9
+        result.append(dict(index=row['index'],coordinates=row['coordinates'],arrays=count,bitwise_equal=exact,
+                           maximum_absolute_difference=max_delta,reproduction=row['reproduction']))
+    return result
+
+
+def replay(bundle,controller,solver):
+    controller=str(controller.absolute());solver=str(solver.absolute())
+    report={}
+    with ZipFile(bundle) as archive,tempfile.TemporaryDirectory(prefix='isophotonix-sweep-replay-') as scratch:
+        doc=json.loads(archive.read('sweep.json'))
+        assert len(archive.namelist())==len(set(archive.namelist()))
+        assert all('..' not in Path(k).parts and not Path(k).is_absolute() for k in archive.namelist())
+        mappings=sum(len(c['files']) for c in doc['cases'])
+        for route in ('python','notebook'):
+            run=Path(scratch)/route;run.mkdir();archive.extractall(run)
+            env={**os.environ,'MEEP_PYTHON':solver,'ISOPHOTONIX_PERIODIC_CPU_PYTHON':solver,
+                 'PATH':str(Path(controller).parent)+os.pathsep+os.environ['PATH'],
+                 'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MPLCONFIGDIR':str(run/'mpl')}
+            env.pop('PYTHONPATH',None)
+            if route=='python':
+                cmd=[controller,'sweep.py','--output','python-output']
+            else:
+                cmd=[controller,'-c','import sys;sys.path.insert(0,'+repr(str(ROOT/'scripts'))+');from verify_design_exports import execute_notebook;from pathlib import Path;execute_notebook(Path.cwd(),"sweep.ipynb",2400)']
+            r=subprocess.run(cmd,cwd=run,env=env,capture_output=True,text=True,timeout=7200)
+            if r.returncode:raise RuntimeError((r.stdout+r.stderr)[-2200:])
+            report[route]={'cases':check(run/(route+'-output'),doc)}
+            if route=='notebook':
+                cells=json.loads((run/'executed-sweep.ipynb').read_bytes())['cells']
+                report[route]['rendered_plots']=sum('image/png' in o.get('data',{}) for c in cells for o in c.get('outputs',[]))
+    return dict(plan_sha256=doc['plan_sha256'],source_bundle_sha256=hashlib.sha256(bundle.read_bytes()).hexdigest(),
+                total_logical_files=mappings,unique_objects=doc['unique_files'],unique_uncompressed_bytes=doc['unique_uncompressed_bytes'],
+                replays=report)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    for field in ('bundle','controller','solver','output'):p.add_argument(field,type=Path)
+    a=p.parse_args()
+    result=replay(a.bundle,a.controller,a.solver)
+    a.output.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+    print({route:[c['bitwise_equal'] for c in values['cases']] for route,values in result['replays'].items()})

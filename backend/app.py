@@ -24,6 +24,7 @@ from .jobs import JobManager
 from .model import WaveguideConfig
 from .passport import FramesUnavailable, build_passport, passport_html, stored_frames
 from .runtime import ROOT
+from .slanted_grating import SlantedGrating
 from .study3d import Waveguide3DConfig, example3d, parse_study
 from .layout_study import LayoutStudy, example_layout
 from . import project_api
@@ -783,7 +784,7 @@ def submit_project(study_id: str, project=Depends(project_api.opened), config=De
     return submit_checked(config, project_snapshot(project, study_id))
 
 
-def submit_checked(config, snapshot=None, *, queue_options=None, mesh_request=None):
+def submit_checked(config, snapshot=None, *, queue_options=None, mesh_request=None, sweep_request=None):
     if queue_options is not None:
         # Device discovery can allocate GPU memory. Defer computational probes
         # until this job holds the hardware lease.
@@ -793,7 +794,7 @@ def submit_checked(config, snapshot=None, *, queue_options=None, mesh_request=No
         if not executable.is_file() or not os.access(executable, os.X_OK):
             raise HTTPException(409, 'The selected local solver interpreter is unavailable.')
         try:
-            return manager.submit(config.model_dump(), project_snapshot=snapshot, queue_options=queue_options, mesh_request=mesh_request)
+            return manager.submit(config.model_dump(), project_snapshot=snapshot, queue_options=queue_options, mesh_request=mesh_request, sweep_request=sweep_request)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
         except RuntimeError as exc:
@@ -999,6 +1000,20 @@ def periodic_example(polarization: Literal['te','tm']='te'):
     return example_periodic_project(polarization).model_dump()
 
 
+@app.get('/api/periodic/slanted/presets')
+def slanted_presets():
+    return {'optimized':SlantedGrating().model_dump(),
+            'initial':SlantedGrating(fill=.5,height_um=.3,slant_deg=30.).model_dump()}
+
+
+@app.post('/api/periodic/slanted/project')
+def slanted_project(design: SlantedGrating):
+    try:
+        return design.project().model_dump()
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+
+
 @app.get('/api/periodic/target')
 def periodic_target(device: Literal['cpu','gpu']):
     return capabilities(target=('fourier-modal',device))['targets'][0]
@@ -1011,7 +1026,7 @@ def periodic_result(job_id: str):
     if job['config'].get('study_type') not in ('periodic-te','periodic-tm'):
         raise HTTPException(422,'Choose a completed periodic diffraction study.')
     try:
-        return response(output)
+        return response(output,job['config'])
     except (OSError,ValueError,KeyError,TypeError) as exc:
         raise HTTPException(409,'Inconsistent stored diffraction measurements.') from exc
 
@@ -1217,6 +1232,10 @@ def storage_overview():
         return usage(manager.directory.parent)
     except (OSError, ValueError) as error:
         raise HTTPException(409, 'Storage inspection could not complete. Inspect the configured state directory.') from error
+
+
+from .sweep_api import sweep_router
+app.include_router(sweep_router(manager, submit_checked, _archive_response))
 
 
 dist = ROOT/"frontend/dist"

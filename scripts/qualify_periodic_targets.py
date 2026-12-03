@@ -24,19 +24,24 @@ def get(base,route,value=None):
     return json.loads(http(base,route,value))
 
 
-def receipt(base, store, polarization, device, notebook, interpreter):
-    project=get(base,'/api/periodic/example?polarization='+polarization)
+def receipt(base, store, case, device, notebook, interpreter):
+    polarization = 'te' if case == 'slant' else case
+    if case == 'slant':
+        project = get(base, '/api/periodic/slanted/project', {'slices': 24})
+    else:
+        project = get(base, '/api/periodic/example?polarization='+polarization)
     project['studies'][0]['settings']['device']=device
     target=get(base,'/api/periodic/target?device='+device)
     if not target['available'] or target['device']!=device:
         raise RuntimeError(target)
-    saved=store/(polarization+'-'+device+'.json')
+    saved=store/(case+'-'+device+'.json')
     if saved.is_file():
         job=json.loads(saved.read_bytes())
         if job['project']!=project:
             raise ValueError('Previous case used a different physical project.')
     else:
-        result=get(base,'/api/projects/diffraction-1/jobs',project)
+        study_id=project['studies'][0]['id']
+        result=get(base,'/api/projects/'+study_id+'/jobs',project)
         job={'id':result['id'],'project':project}
         with saved.open('x') as stream:
             json.dump(job,stream)
@@ -62,6 +67,10 @@ def receipt(base, store, polarization, device, notebook, interpreter):
             raise ValueError('Study, placement or result checksum differs.')
     with np.load(io.BytesIO(data)) as a:
         arrays={key:a[key] for key in a.files}
+    component, field = ('Hy', 'magnetic') if polarization=='tm' else ('Ey', 'electric')
+    reported=passport['numerical']
+    if reported['field_component']!=component or reported['field_shape']!=list(arrays[field].shape):
+        raise ValueError('Passport and measured field component or dimensions differ.')
     if not np.all(arrays['valid_bin']):
         raise ValueError('A benchmark wavelength was unresolved.')
     result=dict(job=job_id,project_id=project['id'],study_type=config['study_type'],placement=meta['actual_device'],
@@ -70,7 +79,7 @@ def receipt(base, store, polarization, device, notebook, interpreter):
     if device=='gpu':
         if not (meta['timings']['cuda_event_elapsed_seconds']>0 and 'NVIDIA' in meta['actual_device']):
             raise ValueError('Missing GPU timing or hardware evidence.')
-        baseline=store/(polarization+'-cpu.json')
+        baseline=store/(case+'-cpu.json')
         cpu_id=json.loads(baseline.read_bytes())['id']
         raw=http(base,'/api/jobs/'+cpu_id+'/export')
         with ZipFile(io.BytesIO(raw)) as z,np.load(io.BytesIO(z.read('arrays.npz'))) as cpu:
@@ -105,14 +114,20 @@ if __name__=='__main__':
     parser.add_argument('--notebook-python',type=Path)
     parser.add_argument('--solver-python',type=Path)
     parser.add_argument('--receipt',type=Path,required=True)
+    parser.add_argument('--cases',nargs='+',choices=('te','tm','slant'),default=['te','tm','slant'])
     a=parser.parse_args()
     if a.device=='gpu' and (not a.notebook_python or not a.solver_python):
         parser.error('GPU qualification requires both explicitly registered interpreters for code replay.')
     a.store.mkdir(parents=True,exist_ok=True)
     result={}
-    for polarization in ('te','tm'):
-        result[polarization]=receipt(f'http://127.0.0.1:{a.port}',a.store,polarization,a.device,a.notebook_python,a.solver_python)
-        print(polarization,result[polarization]['placement'],result[polarization]['timings'],flush=True)
+    for case in a.cases:
+        measured = receipt(f'http://127.0.0.1:{a.port}',a.store,case,a.device,a.notebook_python,a.solver_python)
+        result[case] = measured
+        checkpoint = a.store/(case+'-'+a.device+'-receipt.json')
+        temporary = checkpoint.with_suffix('.tmp')
+        temporary.write_text(json.dumps(measured, indent=2, allow_nan=False)+'\n')
+        temporary.replace(checkpoint)
+        print(case,measured['placement'],measured['timings'],flush=True)
     with a.receipt.open('x') as stream:
         json.dump(result,stream,allow_nan=False,indent=2)
         stream.write('\n')

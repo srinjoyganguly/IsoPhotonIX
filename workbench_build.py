@@ -1,6 +1,7 @@
 """Copy only explicitly selected application files into release artifacts."""
 from html.parser import HTMLParser
 from pathlib import Path
+import ast
 import gzip
 import json
 import os
@@ -13,9 +14,9 @@ from setuptools.command.build_py import build_py
 from setuptools.command.sdist import sdist
 
 ROOT = Path(__file__).resolve().parent
-MODULES = ('__init__ archive_io storage evidence dataset_catalog app benchmarks calibrated_geometry calibrations calibration_phase calibration_performance calibration_fields planar_port_layout calibration_replay capabilities compare3d causal_layout causal_film cavity_loss laser_rates dbr_cavity dbr_study dbr_results film_heat film_results compact_network circuit_models component_library geometry_draft process_stack mask_drc gds_exchange gds_worker gds_api jobs '
-           'layout_examples layout_grid voxel_material layout_study modal_mesh library_layout mode_benchmarks model passport ports ports3d ports_capabilities ports_probe probe '
-           'reproduce reproduction_runtime runtime solver_environment source_snapshot project project_api periodic slab_modes slab_mode_theory slab_mode_results periodic_project periodic_results propagation routing sparameters spectra study_queue study3d taper_geometry '
+MODULES = ('__init__ archive_io storage evidence dataset_catalog app benchmarks calibrated_geometry calibrations calibration_phase calibration_performance calibration_fields planar_port_layout calibration_replay capabilities compare3d causal_layout causal_film cavity_loss laser_rates dbr_cavity dbr_study dbr_results film_heat film_results compact_network direct_circuit circuit_models component_library geometry_draft process_stack mask_drc gds_exchange gds_worker gds_api jobs '
+           'layout_examples layout_grid voxel_material layout_study modal_mesh parameter_sweep sweep_results sweep_api sweep_export sweep_replay library_layout mode_benchmarks model passport ports ports3d ports_capabilities ports_probe probe '
+           'reproduce reproduction_runtime runtime solver_environment source_snapshot project project_api periodic periodic_scattering slanted_grating slab_modes slab_mode_theory slab_mode_results periodic_project periodic_results propagation routing sparameters spectra study_queue study3d taper_geometry '
            'taper_refinement taper_study taper_ports taper_port_geometry thin_film volume worker').split()
 ADAPTERS = ('fdtdx_adapter fdtdx3d_adapter fdtdx_ports_adapter fdtdx_ports3d_adapter fdtdx_taper fdtdx_layout '
             'meep_causal_film meep_adapter meep3d_adapter meep_ports_adapter meep_ports3d_adapter meep_taper meep_layout').split()
@@ -35,6 +36,11 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/GDSTK-BSL-1.0.txt', 'docs
          'requirements-fdtdx.txt', 'requirements-fdtdx-cuda.txt', 'docs/verification/public-mode-benchmarks.json',
          'docs/verification/public-component-comparisons.json', 'docs/verification/v09-family-fields.json', 'examples/finite-waveguide-3d.json', 'examples/ports-gap.json', 'examples/ports-straight.json',
          'examples/ports3d-gap.json', 'examples/ports3d-straight.json', 'examples/slab-waveguide.json')
+
+
+FILES += tuple('examples/fabricated-circuit/'+name for name in
+               ('template-r16.json','process.json','rules.json','negative-spacing.gds','primitive.gds',
+                'spacer.gds','short_pair.gds','long_pair.gds','measured-network.json','direct-two-gap.json'))
 
 
 class FrontendAssets(HTMLParser):
@@ -141,6 +147,19 @@ def source_files():
         source=ROOT/path
         if source.resolve()!=source or not source.is_file():
             raise ValueError(f'Missing or irregular package source: {name}')
+    allowed=set(paths)
+    for name in paths:
+        if not name.startswith('src/isophotonix/') or not name.endswith('.py'):
+            continue
+        tree=ast.parse((ROOT/name).read_bytes(),filename=name)
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.ImportFrom) or node.level!=1:
+                continue
+            siblings=[node.module.split('.')[0]] if node.module else [entry.name for entry in node.names]
+            for sibling in siblings:
+                dep='src/isophotonix/'+sibling+'.py'
+                if (ROOT/dep).is_file() and dep not in allowed:
+                    raise ValueError(f'{name} imports {dep}; review it for packaging/source-files.txt.')
     return paths
 
 

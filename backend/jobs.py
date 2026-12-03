@@ -153,7 +153,7 @@ class JobManager:
                     job['port_progress'] = {'stage':stage,'message':labels[stage]}
             return job
 
-    def submit(self, config, *, project_snapshot=None, queue_options=None, mesh_request=None):
+    def submit(self, config, *, project_snapshot=None, queue_options=None, mesh_request=None, sweep_request=None):
         with self.lock:
             self._require_active()
             config = json.loads(json.dumps(config))
@@ -171,15 +171,17 @@ class JobManager:
                 priority, after, estimate = queue_options
                 if priority not in study_queue.PRIORITIES or len(after) > 8 or len(set(after)) != len(after):
                     raise ValueError("Choose a valid priority and up to eight distinct dependencies.")
-                if mesh_request is not None:
-                    # One acquisition per resolution in a replayed batch, including after restart.
+                batch = mesh_request if mesh_request is not None else sweep_request
+                batch_kind, case_key = ('mesh_request', 'resolution') if mesh_request is not None else ('sweep_request', 'index')
+                if batch is not None:
                     for previous in self.jobs.values():
-                        prior = previous.get('queue', {}).get('mesh_request')
-                        if prior is None or prior['request_id'] != mesh_request['request_id']:
+                        prior = previous.get('queue', {}).get(batch_kind)
+                        if prior is None or prior['request_id'] != batch['request_id']:
                             continue
-                        if prior['plan_sha256'] != mesh_request['plan_sha256']:
-                            raise ValueError('This request ID already belongs to a different mesh plan.')
-                        if prior['resolution'] == mesh_request['resolution']:
+                        if prior['plan_sha256'] != batch['plan_sha256']:
+                            label = 'mesh' if mesh_request is not None else 'parameter'
+                            raise ValueError(f'This request ID already belongs to a different {label} plan.')
+                        if prior[case_key] == batch[case_key]:
                             return dict(previous)
                 for dependency in after:
                     other = self.jobs.get(dependency)
@@ -191,8 +193,8 @@ class JobManager:
                     raise RuntimeError("The local queue is full.")
                 sequence = 1 + max((j.get('queue', {}).get('sequence', 0) for j in self.jobs.values()), default=0)
                 record = study_queue.make_record(config_bytes, project_snapshot[0], estimate, priority, after, sequence)
-                if mesh_request is not None:
-                    record['mesh_request'] = dict(mesh_request)
+                if batch is not None:
+                    record[batch_kind] = dict(batch)
                 observation = study_queue.capacity(config['device'], self.directory)
                 study_queue.resource_state(record['resources'], observation, config['device'])
             output.mkdir()

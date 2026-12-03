@@ -1,0 +1,138 @@
+{
+  "plan_sha256": "5fddc20cec96b424e974da7c04e57e599ee05704280b28d2754bdf6373d0f5a4",
+  "source_bundle_sha256": "e322666a5e9c1b990cbb9e0194e15cf2201229528913ca0c728febca18f96ffb",
+  "total_logical_files": 296,
+  "unique_objects": 96,
+  "unique_uncompressed_bytes": 1846510,
+  "replays": {
+    "python": {
+      "cases": [
+        {
+          "index": 0,
+          "coordinates": [
+            0.0,
+            0.49
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 1,
+          "coordinates": [
+            0.0,
+            0.519
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 2,
+          "coordinates": [
+            8.0,
+            0.49
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 3,
+          "coordinates": [
+            8.0,
+            0.519
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        }
+      ]
+    },
+    "notebook": {
+      "cases": [
+        {
+          "index": 0,
+          "coordinates": [
+            0.0,
+            0.49
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 1,
+          "coordinates": [
+            0.0,
+            0.519
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 2,
+          "coordinates": [
+            8.0,
+            0.49
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        },
+        {
+          "index": 3,
+          "coordinates": [
+            8.0,
+            0.519
+          ],
+          "arrays": 11,
+          "bitwise_equal": true,
+          "maximum_absolute_difference": 0.0,
+          "reproduction": {
+            "physical_results_passed": true,
+            "versions_match": true,
+            "recorded_implementation_preserved": true
+          }
+        }
+      ],
+      "rendered_plots": 2
+    }
+  }
+}
