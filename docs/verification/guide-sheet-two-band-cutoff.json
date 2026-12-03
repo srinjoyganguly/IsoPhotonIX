@@ -1,0 +1,24 @@
+{
+  "config_sha256": "5f94e96e11ccffc5e69bf1192beab176c139866e86b89decdc18b56a290ff34b",
+  "core_width_um": 0.5,
+  "core_height_um": 0.5,
+  "core_index": 1.75,
+  "cladding_index": 1.44,
+  "native_modes": [
+    {
+      "index": 0,
+      "neff": 1.4477777481079102,
+      "transverse_ey_fraction": 0.9963682293891907
+    },
+    {
+      "index": 1,
+      "neff": 1.3810256719589233,
+      "transverse_ey_fraction": 0.6337404251098633
+    }
+  ],
+  "actual_device": "cpu:0",
+  "product_rejection_reason": "The measured-frequency mode is not a supported lossless guided transverse basis.",
+  "below_cladding_second_mode": true,
+  "physically_rejected": true,
+  "scope": "Real transverse FDTDX eigensolves using the packaged guard; no Maxwell time step was required for the rejected local basis."
+}
