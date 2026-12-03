@@ -52,6 +52,19 @@ class VectorEvidenceTest(unittest.TestCase):
         self.assertAlmostEqual(native['mpb_R'],.0003701,places=6)
         self.assertFalse(native['gates']['reflect_relative'])
 
+    def test_four_field_projection_recovers_a_rotated_target_and_excludes_its_complement(self):
+        import numpy as np
+        from scripts.check_lossy_mode_cluster import projection_bounds
+        basis = np.eye(8,dtype=complex).reshape(8,2,2,2)
+        rotated = (basis[0] + 1j*basis[1])/np.sqrt(2)
+        self.assertLess(max(abs(np.vdot(mode,rotated)) for mode in basis[:4]),.95)
+        for target,expected in ((rotated,1.),(basis[4],0.)):
+            with self.subTest(expected=expected):
+                bounds = projection_bounds(basis[:4],target,np.ones((2,2)))
+                self.assertEqual(bounds["rank"],4)
+                for key in ("SVD_projection","QR_projection","rotated_projection"):
+                    self.assertAlmostEqual(bounds[key],expected,places=13)
+
     def test_candidate_cluster_cannot_change_the_original_field_or_exclusion(self):
         raw, records = read_records(Path(__file__).resolve().parents[1]/"docs"/"verification")
         if "cluster" not in records:

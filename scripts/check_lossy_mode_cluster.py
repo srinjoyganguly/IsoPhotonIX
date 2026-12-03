@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-from check_open_lossy_tidy import POINTS, native, overlap, sha
 
 PROTOCOL = Path("docs/verification/vector-lossy-cluster-protocol.json")
 ACQUISITION = Path("docs/verification/vector-lossy-tidy-tracking-protocol.json")
@@ -34,6 +33,8 @@ def projection_bounds(fields, reference, weights):
 
 
 def measure(raw, native_dir, require_all=True):
+    from check_open_lossy_tidy import POINTS, native, overlap, sha
+
     weights = np.ones(POINTS.shape[:2])
     weights[[0, -1], :] *= .5
     weights[:, [0, -1]] *= .5
