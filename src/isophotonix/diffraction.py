@@ -38,6 +38,8 @@ def compare_periodic_runs(fourier_run, fdfd_run):
 def add_cli(commands):
     sub = commands.add_parser('diffraction', help='create or inspect a one-dimensional periodic diffraction study')
     actions=sub.add_subparsers(dest='operation', required=True)
+    from .vector_cell import add_actions
+    add_actions(actions)
     create=actions.add_parser('example',help='write an editable two-layer periodic tooth project')
     create.add_argument('--polarization',choices=('te','tm'),default='te',help='TE tooth or TM multilevel grating')
     create.add_argument('--device',choices=('cpu','gpu'),required=True)
@@ -62,6 +64,9 @@ def add_cli(commands):
 
 
 def run_cli(args):
+    if args.operation.startswith('vector-'):
+        from .vector_cell import run_cli as run_vector
+        return run_vector(args)
     if args.operation=='fdfd-project':
         from .project import read_project
         project=read_project(args.project)
