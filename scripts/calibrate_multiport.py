@@ -235,11 +235,18 @@ def matrix_diagnostics(s, complete):
 
 
 def measure(case, output, resolution=16, pml_um=.75, aperture_um=2., after_time=80., jobs=1, launch_port=None, minimum_ringdown=0., resume=False, stage='all'):
-    import meep as mp
-    import fcntl
     if resolution not in (16,20,24) or jobs not in (1,2,3,4) or not 40 <= after_time <= 140 or not 0 <= minimum_ringdown <= after_time or stage not in ('all','reference','device'):
         raise ValueError('Unsupported mesh, worker count or ringdown window.')
     model = multiport_model(case,pml_um,aperture_um)
+    return measure_physical_model(model, output, resolution, after_time, jobs, launch_port,
+                                  minimum_ringdown, resume, stage)
+
+
+def measure_physical_model(model, output, resolution, after_time, jobs=1, launch_port=None,
+                           minimum_ringdown=0., resume=False, stage='all'):
+    """Acquire independent references and launches for a prepared physical multiport model."""
+    import fcntl
+    import meep as mp
     names = [p['name'] for p in model['ports']]
     if launch_port is not None and launch_port not in names:
         raise ValueError(f'Choose a launch port from {names}.')
