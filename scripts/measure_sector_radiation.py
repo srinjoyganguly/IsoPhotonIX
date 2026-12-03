@@ -17,15 +17,15 @@ PROTOCOL=Path("docs/verification/vector-eme-mirror-sector-protocol.json")
 PREVIOUS=Path("docs/verification/vector-eme-radiation-completeness.json")
 
 
-def acquire(raw,span):
+def acquire(raw,span,*,protocol=PROTOCOL,folder_name="mirror-radiation",offsets=SHIFTS):
     folder,cfg,spec=original(raw,span)
-    cache=raw/"mirror-radiation"/f"w{span}"
+    cache=raw/folder_name/f"w{span}"
     cache.mkdir(parents=True,exist_ok=True)
     for side,section in enumerate(spec["sections"]):
         geometry={key:section[key] for key in ("size_um","center_um","index")}
-        for offset in SHIFTS:
+        for offset in offsets:
             stamp=cache/f"side{side}-offset{offset}.json";fields=stamp.with_suffix(".npz")
-            binding=dict(protocol_sha256=digest(PROTOCOL),prior_port_fields=digest(folder/"arrays.npz"),
+            binding=dict(protocol_sha256=digest(protocol),prior_port_fields=digest(folder/"arrays.npz"),
                     full_operator_sha256=digest(Path("backend/open_vector_modes.py")),side=side,window_um=span,
                     target_n=cfg["background_index"]-offset,sector=SECTOR,requested_bands=6)
             if stamp.exists():
@@ -51,17 +51,45 @@ def acquire(raw,span):
             print(span,side,offset,report.get("error","six native modes"),round(report["seconds"],2),flush=True)
 
 
-def reduce_window(raw,baseline):
+def previously_added(raw,window):
+    span=window["span_um"];cache=raw/"mirror-radiation"/f"w{span}"
+    expected={(s["side"],s["offset"]):s for s in window["sources"]}
+    added=[[],[]]
+    for side,records in enumerate(window["candidate_measurements"]):
+        arrays={}
+        for r in records:
+            if not r["accepted"]:continue
+            offset,i=r["offset"],r["band"]-1
+            if offset not in arrays:
+                file=cache/f"side{side}-offset{offset}.json";z=file.with_suffix(".npz")
+                if digest(file)!=expected[side,offset]["receipt_sha256"] or digest(z)!=expected[side,offset]["fields_sha256"]:
+                    raise ValueError("A previously admitted symmetry-selected native field changed.")
+                with np.load(z,allow_pickle=False) as native:
+                    arrays[offset]=tuple(native[n] for n in ("E","H","beta"))
+            e,h,beta=arrays[offset]
+            added[side].append(dict(E=e[i],H=h[i],beta=beta[i],dA=1/20**2))
+    return added
+
+
+def reduce_window(raw,baseline,*,previous_sector=None,folder_name="mirror-radiation",offsets=SHIFTS,counts=(2,4,8)):
     span=baseline["span_um"]
     prior,_,_,_=load_bases(raw,span);base=min(map(len,prior))
-    basis=[side[:base] for side in prior];samples=[]
+    basis=[side[:base] for side in prior]
+    independent=[list(side) for side in prior]
+    if previous_sector is not None:
+        physical=previously_added(raw,previous_sector)
+        common=min(map(len,physical))
+        for side in (0,1):
+            basis[side].extend(physical[side][:common]);independent[side].extend(physical[side])
+        base+=common
+    samples=[]
     source=json.loads((raw/"recovered"/f"w{span}-p0.75"/"config.json").read_bytes())
     light=source["background_index"]
-    cache=raw/"mirror-radiation"/f"w{span}"
+    cache=raw/folder_name/f"w{span}"
     sources=[]
     for side in (0,1):
         pool=[]
-        for offset in SHIFTS:
+        for offset in offsets:
             receipt=cache/f"side{side}-offset{offset}.json"
             item=json.loads(receipt.read_bytes());sources.append(dict(side=side,offset=offset,receipt_sha256=digest(receipt),
                 **{k:v for k,v in item.items() if k in ("binding","seconds","error","fields_sha256")}))
@@ -72,7 +100,7 @@ def reduce_window(raw,baseline):
                 for i,desc in enumerate(item["modes"]):
                     pool.append((desc,offset,i,dict(E=a["E"][i],H=a["H"][i],beta=a["beta"][i],dA=1/20**2)))
         # Search independence against all originally admitted physical and radiation fields on this side.
-        templates=[joint(m) for m in prior[side]]
+        templates=[joint(m) for m in independent[side]]
         measured=[]
         for desc,offset,i,field in sorted(pool,key=lambda sample:-sample[0]["n"][0]):
             vec=joint(field);score=float(max(abs(np.vdot(v,vec)) for v in templates))
@@ -84,13 +112,13 @@ def reduce_window(raw,baseline):
             measured.append(dict(**desc,offset=offset,band=i+1,max_overlap=score,accepted=accepted,gates={k:bool(v) for k,v in gates.items()}))
         samples.append(measured)
     max_extra=min(map(len,basis))-base
-    anchor=baseline["steps"][-1]
+    anchor=(previous_sector["measurements"] if previous_sector is not None else baseline["steps"])[-1]
     if anchor.get("error") or anchor["auxiliary"]!=base-3:
         raise ValueError("The previous complete radiation pool is unavailable.")
     h=next(p for p in anchor["planes"] if p["half_length_um"]==20)
     stored=dict(S_re=h["S_re"],S_im=h["S_im"],continuity=[m["reciprocal"] for m in anchor["field_bounds"]])
     steps=[]
-    for count in sorted({0,max_extra,*[k for k in (2,4,8) if k<=max_extra]}):
+    for count in sorted({0,max_extra,*[k for k in counts if k<=max_extra]}):
         try:r=evaluate(basis,base-3+count,span,stored if count==0 else None)
         except (ValueError,RuntimeError,np.linalg.LinAlgError) as exc:
             steps.append(dict(new_modes=count,error=str(exc)));continue
