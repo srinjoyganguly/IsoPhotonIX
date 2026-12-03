@@ -53,8 +53,8 @@ def vendor_index(key="cases"):
 
 
 def observed_asset(relative,digest,ceiling):
-    from .vendor_grating_sources import regular
-    data=regular(ROOT,relative,ceiling)
+    from .vendor_grating_sources import observation_body
+    _,data=observation_body(ROOT,relative,ceiling)
     if sha256(data).hexdigest()!=digest:
         raise ValueError("The registered measured grating asset has changed.")
     return json.loads(data)

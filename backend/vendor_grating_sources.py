@@ -1,5 +1,7 @@
 """Restore the immutable 68-file acquisition used for the two full vendor-grating geometries."""
 from hashlib import sha256
+import gzip
+import io
 import json
 from pathlib import Path, PurePosixPath
 
@@ -75,6 +77,21 @@ def project_files(root=ROOT):
     return paths
 
 
+def observation_body(root, name, limit):
+    """Read one signed observation with the same bounded logical bytes in source and wheel."""
+    packed = name + ".gz"
+    if (root / name).is_file():
+        if (root / packed).exists():
+            raise ValueError("A scientific observation has two competing storage forms.")
+        return name, regular(root,name,limit)
+    encoded = regular(root,packed,limit)
+    with gzip.GzipFile(fileobj=io.BytesIO(encoded)) as stream:
+        data=stream.read(limit+1)
+    if len(data)>limit:
+        raise ValueError("Expanded finite-grating observation exceeds the registered size.")
+    return packed,data
+
+
 def observation_files(root=ROOT):
     """Validate and include exactly the compact, signed full-device results available in this release."""
     index_path='docs/verification/finite-fiber-metric-observations.json'
@@ -91,10 +108,10 @@ def observation_files(root=ROOT):
                      (BASE+'/'+case+'-field.json',row['field_sha256'])] if group=='cases' else
                     [(BASE+'/'+case+'-transient.json',row['export_sha256'])])
             for name,digest in assets:
-                body=regular(root,name,160*1024)
+                stored,body=observation_body(root,name,160*1024)
                 if sha256(body).hexdigest()!=digest:
                     raise ValueError('The compact signed observation changed: '+name)
-                chosen.add(name)
+                chosen.add(stored)
     return chosen
 
 

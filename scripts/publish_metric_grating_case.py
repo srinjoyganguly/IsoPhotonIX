@@ -70,6 +70,14 @@ def register(root,group,case,rows,assets):
         os.replace(tmp,idx)
 
 
+def field_asset(root,case,suffix,body):
+    import gzip
+    name=f'examples/metric-gratings/{case}-{suffix}.json'
+    if (root/name).is_file():
+        return name,body
+    return name+'.gz',gzip.compress(body,compresslevel=9,mtime=0)
+
+
 def register_spectrum(result,native,source,root):
     from scripts.capture_metric_strip_field import capture
     record=publish(result,native,source);g=record['geometry'];nm=record['mesh_nm'];case=f'{g}-{nm}'
@@ -79,7 +87,7 @@ def register_spectrum(result,native,source,root):
     r=(json.dumps(record,indent=2,allow_nan=False)+'\n').encode()
     f=(json.dumps(plane,separators=(',',':'),allow_nan=False)+'\n').encode()
     register(root,'cases',case,dict(result_sha256=hashlib.sha256(r).hexdigest(),field_sha256=hashlib.sha256(f).hexdigest()),
-             [(f'docs/verification/finite-fiber-metric-{g}-{nm}nm.json',r),(f'examples/metric-gratings/{case}-field.json',f)])
+             [(f'docs/verification/finite-fiber-metric-{g}-{nm}nm.json',r),field_asset(root,case,'field',f)])
 
 
 def register_transient(receipt,root):
@@ -90,7 +98,7 @@ def register_transient(receipt,root):
     f=(json.dumps(display(receipt),separators=(',',':'),allow_nan=False)+'\n').encode()
     register(root,'transients',case,dict(export_sha256=hashlib.sha256(f).hexdigest(),state_sha256=row['native_state_sha256'],
                                      completed_steps=row['completed_steps'],detector_sample_fs=row['detector_sample_fs']),
-             [(f'examples/metric-gratings/{case}-transient.json',f)])
+             [field_asset(root,case,'transient',f)])
 
 
 if __name__=="__main__":

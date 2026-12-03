@@ -41,3 +41,19 @@ class FullGratingSources(unittest.TestCase):
             worker.write_bytes(worker.read_bytes().replace(b'parameters',b'parameterX',1))
             with self.assertRaisesRegex(ValueError,'measured source differs'):
                 vendor_export('tidy3d-40',root)
+
+    def test_bounded_lossless_field_series(self):
+        import gzip
+        from backend.vendor_grating_sources import observation_body
+        with TemporaryDirectory() as stage:
+            root=Path(stage)
+            body=b'{"actual_amplitude":-0.33175}'
+            (root/"sample.json.gz").write_bytes(gzip.compress(body,mtime=0))
+            self.assertEqual(observation_body(root,"sample.json",96),("sample.json.gz",body))
+            (root/"sample.json").write_bytes(body)
+            with self.assertRaisesRegex(ValueError,"competing"):
+                observation_body(root,"sample.json",96)
+            (root/"sample.json").unlink()
+            (root/"sample.json.gz").write_bytes(gzip.compress(b"a"*2048))
+            with self.assertRaisesRegex(ValueError,"Expanded"):
+                observation_body(root,"sample.json",96)
