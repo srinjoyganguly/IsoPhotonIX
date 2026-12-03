@@ -1,0 +1,10 @@
+{
+  "schema": "isophotonix-strip-observation-grid-v1",
+  "registered": "2026-12-03 before evaluating crossed observations",
+  "question": "How much of the published quasi-TM area discrepancy can the field readout lattice explain if the actual finite-difference fields are held fixed?",
+  "source": "https://www.flexcompute.com/tidy3d/examples/notebooks/WaveguidePluginDemonstration/",
+  "geometry": "The same 500 × 220 nm silicon guide in silica at 1.55 µm and the exact native material and monitoring bounds of the registered local Tidy3D experiment.",
+  "inputs": "Hold each originally acquired complex three-component electric field from native grid_resolution 15, 30, 60, 90, 120 and 150 fixed. Use each of the six original observation grids, their coordinates and physical integration weights. Separate the two original identified modes. Verify original file hashes before calculating. No eigenvalue or material solve occurs in this diagnostic.",
+  "methods": "Interpolate the complex co-located Cartesian E components bilinearly at each target node, then integrate I=Σ|E|² and I² over the target dual-cell areas. As a conservative control, remap the native piecewise-constant I and I² independently using the exact overlap of every source and target dual cell. Compare separately against a coarse observation that squares the averaged I. This control exposes the loss of information from averaging before the fourth-power integral.",
+  "acceptance": "Both grid-aligned methods must reproduce each of the original 12 vendor local areas to relative 3e-6. Require all conservative remappings to preserve the source effective area to relative 1e-10. Keep the original 1% relative interval around the printed 0.19145485 and 0.35608204 µm². Test the narrow hypothesis that readout alone explains the printed value by requiring the default-15 observation for BOTH independent high-mesh fields (120 and 150) to fall within 1%, with those two apparent areas agreeing within 1%. Off-diagonal agreement on another selected grid cannot qualify the hypothesis. A passing readout-only diagnostic cannot establish the actual operator used for the public notebook."
+}
