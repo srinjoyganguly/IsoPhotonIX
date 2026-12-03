@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-strip-vector-modes-refinement",
+  "version": 1,
+  "parent_sha256": "657b7db450294df909e3e8b0b7e896317da653c259a628883ac63b2d25d649d1",
+  "register_before": "New public project MPB r128 and r160 fields and orientation-refinement cases or numerical interrogation of the transposed native dielectric operator. Existing r96 vector qualification has 44/48 complete gates.",
+  "design": "Keep the same normalized 3 µm × 3 µm supercell, physical 500 × 220 nm strip, λ=1.55 µm and real sampled permittivities. For each family simulate native regular section at r128 and r160 and its ninety-degree transposed rectangle at r160. Observe both original or transposed families. No changed subpixel rule, port, fitted index or post hoc gauge alignment. Latest public budget is 320,000 nodes; 480×480=230,400 fits.",
+  "checks": "Compare 96→128 and 128→160 relative Δn_eff≤0.005, |ΔA|/fine≤.01 with same gates. Independently reconstruct Maxwell D/H, div H, power and field integrals for every case. Check the same signed r160 vendor neff/area thresholds ±1% vs the printed and local examples, retaining r96 results. For both y↔z transposes at r48/r160 compare scalar exported effective permittivity array directly after transpose, including fraction of nodes whose value differs by >1e−8, max absolute difference, relative Frobenius error, interface/bulk separate (both homogeneous permittivities match to absolute 1e−7). If an operator difference occurs only on interfaces it is a plausible contributor, not a proof that it alone produces the mode differences. Check n_eff relative≤1e−6, area relative≤1e−5, and intensity overlap≥.999 independently at r160. Explicitly preserve negative controls and rejected gates."
+}
