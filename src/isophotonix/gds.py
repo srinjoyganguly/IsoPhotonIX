@@ -112,6 +112,11 @@ def mask_to_ports(path, process, rules, template, *, top_cell=None):
 def add_cli(commands):
     parser=commands.add_parser('gds',help='exchange GDSII and OASIS masks with explicit physical process layers')
     sub=parser.add_subparsers(dest='operation',required=True)
+    public=sub.add_parser('ebeam-drc',help='run the complete public SiEPIC EBeam deck in local KLayout')
+    public.add_argument('input',type=Path)
+    public.add_argument('--top-cell',help='cell to check; a unique top cell is selected automatically')
+    public.add_argument('-o','--output',required=True,type=Path)
+    public.add_argument('--bundle',action='store_true',help='write the self-contained Python and notebook replay ZIP')
     lvs=sub.add_parser('lvs',help='compare named physical abutting pins with the schematic')
     lvs.add_argument('input',type=Path)
     lvs.add_argument('--schematic',required=True,type=Path)
@@ -137,6 +142,16 @@ def run_cli(args):
         with path.open('rb') as f:data=f.read(MAX_PROJECT_BYTES+1)
         return parse_json(data)
     if args.output.exists():raise FileExistsError('Output already exists.')
+    if args.operation=='ebeam-drc':
+        from backend.public_mask_rules import check
+        from backend.public_mask_export import bundle
+        with args.input.open('rb') as source:
+            raw=source.read(MAX_GDS_BYTES+1)
+        result=check(raw,args.top_cell)
+        data=bundle(raw,result) if args.bundle else (json.dumps(result,indent=2,allow_nan=False)+chr(10)).encode()
+        with args.output.open('xb') as f:f.write(data)
+        print(result['status'],result['total_markers'],'native markers')
+        return 0 if result['status']=='pass' else 1
     if args.operation=='lvs':
         with args.input.open('rb') as source:raw=source.read(MAX_GDS_BYTES+1)
         if len(raw)>MAX_GDS_BYTES:raise ValueError('Mask exceeds 4 MiB.')

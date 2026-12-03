@@ -3,6 +3,7 @@ import {request} from './api';
 import type {GeometryDocument} from './geometryModel';
 import type {GdsHierarchy,ProcessStack} from './gdsModel';
 import './maskRules.css';
+import {PublicEbeamRules} from './PublicEbeamRules';
 
 type Rule={layer:number;datatype:number;min_width_um:number;min_space_um:number;min_thickness_um?:number;width_ignore_angle_deg?:number;space_ignore_angle_deg?:number};
 type Deck={schema:'isophotonix-mask-rules';schema_version:1;layers:Rule[]};
@@ -100,5 +101,6 @@ export function MaskRules({scene,stack,hierarchy}:{scene:GeometryDocument;stack:
       <div className="mask-tools"><button type="button" onClick={()=>json(result,'mask-drc-report.json')}>Export DRC report</button>
         <button type="button" disabled={busy} onClick={()=>void bundle()}>Export DRC Python + notebook</button></div>
     </section>}
+    <PublicEbeamRules/>
   </details>;
 }

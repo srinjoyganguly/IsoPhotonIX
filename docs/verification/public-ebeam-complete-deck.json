@@ -1,0 +1,162 @@
+{
+  "protocol": "Original public SiEPIC EBeam KLayout rule deck. Separate passing and defective top cells contain one geometrical control for each active category.",
+  "input_generator": "scripts/build_public_ebeam_controls.py",
+  "boundary_control": "Geometry outside the floorplan generates one boundary error.",
+  "threshold_controls": "Width, spacing, overlap and separation controls span the executable thresholds by one nm on each side. Native reports in GDSII and OASIS agreed on every marker coordinate.",
+  "upstream": "https://github.com/SiEPIC/SiEPIC_EBeam_PDK/blob/363fbb52eefa8669100499ab531d3fe7befc4867/klayout/EBeam/drc/SiEPIC_EBeam_DRC.lydrc",
+  "deck_sha256": "341bdbd7c2aa3d67643e1f549a1c6162fdf153ed4831fe2437078b653ccab38b",
+  "runtime": "KLayout 0.30.2",
+  "controls": {
+    "clean": {
+      "top_cell": "GOOD",
+      "total_markers": 0,
+      "categories": {
+        "Boundary": 0,
+        "Si_width": 0,
+        "Si_space": 0,
+        "SiN_width": 0,
+        "SiN_space": 0,
+        "M1_width": 0,
+        "M1_space": 0,
+        "M2_width": 0,
+        "M2_space": 0,
+        "MLOpen_width": 0,
+        "MLOpen_space": 0,
+        "M2_M1_overlap": 0,
+        "DT_Metal_separation": 0
+      },
+      "markers": []
+    },
+    "defective": {
+      "top_cell": "DEFECTS",
+      "total_markers": 13,
+      "categories": {
+        "Boundary": 1,
+        "Si_width": 1,
+        "Si_space": 1,
+        "SiN_width": 1,
+        "SiN_space": 1,
+        "M1_width": 1,
+        "M1_space": 1,
+        "M2_width": 1,
+        "M2_space": 1,
+        "MLOpen_width": 1,
+        "MLOpen_space": 1,
+        "M2_M1_overlap": 1,
+        "DT_Metal_separation": 1
+      },
+      "markers": [
+        {
+          "category": "Boundary",
+          "cell": "DEFECTS",
+          "geometry": [
+            "polygon: (10,110;10,124;24,124;24,110)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "Si_width",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (150,10;130,10)|(130,10.057;150,10.057)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "Si_space",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (250,28;268,28)|(268,28.067;250,28.067)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "SiN_width",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (390,10;370,10)|(370,10.117;390,10.117)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "SiN_space",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (490,28;508,28)|(508,28.117;490,28.117)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "M1_width",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (630,10;610,10)|(610,12.997;630,12.997)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "M1_space",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (730,28;748,28)|(748,30.997;730,30.997)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "M2_width",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (870,10;850,10)|(850,14.997;870,14.997)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "M2_space",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (970,28;988,28)|(988,35.997;970,35.997)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "MLOpen_width",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (1110,10;1090,10)|(1090,19.997;1110,19.997)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "MLOpen_space",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (1210,28;1228,28)|(1228,37.997;1210,37.997)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "M2_M1_overlap",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (1350,28.077;1350,11.923)/(1347.003,12;1347.003,28)"
+          ],
+          "multiplicity": 1
+        },
+        {
+          "category": "DT_Metal_separation",
+          "cell": "DEFECTS",
+          "geometry": [
+            "edge-pair: (1450,28;1468,28)/(1468,47.997;1450,47.997)"
+          ],
+          "multiplicity": 1
+        }
+      ]
+    }
+  },
+  "mask_sha256": {
+    "gds": "ffe7e90bd3d1c3d5d8d0472088c1805a19d614fb7ff0a75fbeb8546a4e929cb4",
+    "oas": "da2a3ec6db2f6cdfbe3bd40b4c340c7436f716890ef71a8b38e005e4d582a0bd"
+  },
+  "unknown_top_rejected": true,
+  "scope": "Public SiEPIC EBeam rule deck. Foundry acceptance depends on the fabrication provider."
+}

@@ -21,7 +21,7 @@ def decode_native_mask(encoded):
 
 @router.post('/{action}')
 async def exchange(action:str,request:Request):
-    if action not in ('stack','validate','import','export','drc','drc-bundle','lvs','import-oasis','export-oasis'):
+    if action not in ('stack','validate','import','export','drc','drc-bundle','lvs','ebeam-drc','ebeam-bundle','import-oasis','export-oasis'):
         raise HTTPException(404,'Unknown GDS action.')
     if request.headers.get('content-type','').partition(';')[0].strip().lower()!='application/json':
         raise HTTPException(415,'Send an application/json GDS request.')
@@ -32,6 +32,22 @@ async def exchange(action:str,request:Request):
     try:
         payload=parse_json(body,max_bytes=MAX_JSON)
         if not isinstance(payload,dict):raise ValueError('GDS request must be an object.')
+        if action in ('ebeam-drc','ebeam-bundle'):
+            from pathlib import Path
+            from .public_mask_rules import check
+            from .public_mask_export import bundle
+            if set(payload) not in ({'example','top_cell'},{'mask_base64','top_cell'}):
+                raise ValueError('Choose the bundled EBeam mask or provide native mask bytes and a top cell.')
+            if 'example' in payload:
+                if payload['example']!='ebeam-controls':
+                    raise ValueError('Unknown public EBeam example.')
+                raw=(Path(__file__).resolve().parents[1]/'examples/ebeam-public/controls.gds').read_bytes()
+            else:
+                raw=decode_native_mask(payload['mask_base64'])
+            result=await run_in_threadpool(check,raw,payload['top_cell'])
+            if action=='ebeam-drc':return result
+            data=await run_in_threadpool(bundle,raw,result)
+            return Response(data,media_type='application/zip',headers={'Content-Disposition':'attachment; filename="public-ebeam-mask.zip"'})
         if action=='lvs':
             if set(payload)!={'mask_base64','schematic'}:
                 raise ValueError('Supply a GDSII or OASIS mask and its abutment schematic.')

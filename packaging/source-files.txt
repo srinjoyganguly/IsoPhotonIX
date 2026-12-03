@@ -305,6 +305,7 @@ frontend/src/ProjectStudio.tsx
 frontend/src/ProjectVectorEme.tsx
 frontend/src/PropagationComparison.tsx
 frontend/src/PublicBenchmarks.tsx
+frontend/src/PublicEbeamRules.tsx
 frontend/src/ResonanceAction.tsx
 frontend/src/ResonanceInspector.tsx
 frontend/src/ResonancePlot.tsx
@@ -389,6 +390,7 @@ scripts/audit_strip_field_cuts.py
 scripts/build_calibration_index.py
 scripts/build_gpu_performance_index.py
 scripts/build_local_release.py
+scripts/build_public_ebeam_controls.py
 scripts/build_spatial_calibration_index.py
 scripts/check_benchmark_manifest.py
 scripts/check_configurable_guide_studio.cjs
@@ -545,6 +547,7 @@ tests/test_periodic_results.py
 tests/test_periodic_stack.py
 tests/test_periodic_te.py
 tests/test_planar_eme.py
+tests/test_public_ebeam.py
 tests/test_public_project_recommendation.py
 tests/test_resonance_inspection.py
 tests/test_ring_gpu_timings.py

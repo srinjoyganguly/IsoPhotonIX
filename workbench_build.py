@@ -40,6 +40,8 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.t
 
 
 
+FILES += ('examples/ebeam-public/controls.gds', 'examples/ebeam-public/SiEPIC_EBeam_DRC.lydrc',
+          'docs/verification/finite-fiber-metric-observations.json')
 FILES += tuple('examples/hierarchical-coupler/'+name for name in
                ('design.gds','network-r16.json','placements.json','schematic.json','swapped-schematic.json','direct-em.json'))
 FILES += ('docs/verification/material-fit-independent-silicon.json',)
@@ -189,7 +191,7 @@ def verify_frontend_identity(root, assets, admitted):
 
 
 ADAPTERS += ['meep_guide_ports','guide_point_readout','fdtdx_guide_probes','fdtdx_guide_planes']
-MODULES += ('ring_refinement_evidence','vendor_grating_sources','metric_grating_api','metric_grating_sources','port_sampling','hierarchy_gpu_evidence','hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
+MODULES += ('public_mask_rules','public_mask_export','ring_refinement_evidence','vendor_grating_sources','metric_grating_api','metric_grating_sources','port_sampling','hierarchy_gpu_evidence','hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
 
 
 def runtime_files():
