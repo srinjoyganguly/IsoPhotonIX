@@ -1,0 +1,446 @@
+{
+  "scope": "Independent finite eight-tooth compact grating. Two local 3D Maxwell engines with separate physical incident fields and independent native modal receivers.",
+  "wavelength_um": [
+    1.5,
+    1.525,
+    1.55,
+    1.575,
+    1.6
+  ],
+  "fdtdx_receipt_sha256": "a2c1da99107e0e74accbaa7b7e369076265ffe691df3c06aaddad3606e4f97cc",
+  "fdtdx_guide_power": [
+    0.18147791891277074,
+    0.2504382229194045,
+    0.27117432805494723,
+    0.26986438519434236,
+    0.2579916602963321
+  ],
+  "cases": [
+    {
+      "mesh_cells_per_um": 18,
+      "roles": {
+        "reference": {
+          "scope": "Independent compact finite Meep control, one native CPU core.",
+          "role": "reference",
+          "mesh_cells_um": 18,
+          "meep": "1.35.0",
+          "threads": 1,
+          "cpu_affinity": [
+            14
+          ],
+          "worker_sha256": "7c5d419fc006a9fdaa28fbaf17c07434af9144434277d5edb35156d5d7da4b4f",
+          "preregistration_sha256": "df2b32f44802eb45fd4c564673b8f6677c45a6694bd8a7bc428a0b43cc1165b8",
+          "raw_sha256": "8999cce5c89a4259888c106b929b709d869e89c3f3d6a5aa068feccc8706f666",
+          "raw_bytes": 9217191,
+          "cpu_propagation_wall_s": [
+            298.28278037199925,
+            161.19371120600044,
+            88.6362837150009
+          ],
+          "init_wall_s": 2.1381124109975644,
+          "total_wall_s": 551.3134575549993,
+          "native_steps": [
+            2591,
+            3886,
+            5181
+          ],
+          "time_fs": [
+            240.07349184955888,
+            360.063909427783,
+            480.05432700600716
+          ],
+          "source_last_fs": 166.78204759907604,
+          "duration_qualified": true,
+          "symmetry": "Ey-even electric mirror about y=0",
+          "grating_teeth": 8,
+          "geometry_extents_um": [
+            [
+              -4.597,
+              -3.097,
+              -3.597
+            ],
+            [
+              6.557,
+              3.097,
+              2.537
+            ]
+          ],
+          "source_beam_direction": [
+            -0.25038000405444144,
+            0,
+            -0.9681476403781077
+          ],
+          "waist_location_um": [
+            1.8,
+            0,
+            1.18
+          ],
+          "source_x_bounds_um": [
+            -1.2496493726797828,
+            4.836
+          ],
+          "source_y_bounds_um": [
+            -2.43,
+            2.43
+          ],
+          "upper_x_bounds_um": [
+            -1.4555729758939298,
+            5.160568122406877
+          ],
+          "upper_y_bounds_um": [
+            -2.43,
+            2.43
+          ],
+          "requested_upper_z_um": 0.93,
+          "requested_guide_x_um": -3.465,
+          "guide_y_bounds_um": [
+            -1.0,
+            1.0
+          ],
+          "guide_z_bounds_um": [
+            -0.65,
+            0.91
+          ],
+          "native_grid_padding": "Meep rounds the requested extent to integer pixels around its origin. DFT planes use native interpolation and their physical cubature is checked.",
+          "reference_sha256": null
+        },
+        "device": {
+          "scope": "Independent compact finite Meep control, one native CPU core.",
+          "role": "device",
+          "mesh_cells_um": 18,
+          "meep": "1.35.0",
+          "threads": 1,
+          "cpu_affinity": [
+            14
+          ],
+          "worker_sha256": "7c5d419fc006a9fdaa28fbaf17c07434af9144434277d5edb35156d5d7da4b4f",
+          "preregistration_sha256": "df2b32f44802eb45fd4c564673b8f6677c45a6694bd8a7bc428a0b43cc1165b8",
+          "raw_sha256": "a3f99587a1dcde2ca7465f4cd8b141a57e4988db40d96d3b66a8120fd144d641",
+          "raw_bytes": 16945800,
+          "cpu_propagation_wall_s": [
+            209.09174783199705,
+            180.17565026699958,
+            210.03475270799754,
+            336.82737509199796,
+            264.6412434039994
+          ],
+          "init_wall_s": 5.543259070000204,
+          "total_wall_s": 1211.3202399660004,
+          "native_steps": [
+            2591,
+            3886,
+            5181,
+            6476,
+            7771
+          ],
+          "time_fs": [
+            240.07349184955888,
+            360.063909427783,
+            480.05432700600716,
+            600.0447445842314,
+            720.0351621624554
+          ],
+          "source_last_fs": 166.78204759907604,
+          "duration_qualified": true,
+          "symmetry": "Ey-even electric mirror about y=0",
+          "grating_teeth": 8,
+          "geometry_extents_um": [
+            [
+              -4.597,
+              -3.097,
+              -3.597
+            ],
+            [
+              6.557,
+              3.097,
+              2.537
+            ]
+          ],
+          "source_beam_direction": [
+            -0.25038000405444144,
+            0,
+            -0.9681476403781077
+          ],
+          "waist_location_um": [
+            1.8,
+            0,
+            1.18
+          ],
+          "source_x_bounds_um": [
+            -1.2496493726797828,
+            4.836
+          ],
+          "source_y_bounds_um": [
+            -2.43,
+            2.43
+          ],
+          "upper_x_bounds_um": [
+            -1.4555729758939298,
+            5.160568122406877
+          ],
+          "upper_y_bounds_um": [
+            -2.43,
+            2.43
+          ],
+          "requested_upper_z_um": 0.93,
+          "requested_guide_x_um": -3.465,
+          "guide_y_bounds_um": [
+            -1.0,
+            1.0
+          ],
+          "guide_z_bounds_um": [
+            -0.65,
+            0.91
+          ],
+          "native_grid_padding": "Meep rounds the requested extent to integer pixels around its origin. DFT planes use native interpolation and their physical cubature is checked.",
+          "reference_sha256": "8999cce5c89a4259888c106b929b709d869e89c3f3d6a5aa068feccc8706f666"
+        }
+      },
+      "native_mpb_guide_power": [
+        0.08969332074444944,
+        0.14467628533133747,
+        0.18049133549663823,
+        0.19934679053934218,
+        0.22039655264054167
+      ],
+      "local_tidy_receiver_power": [
+        0.11850140714496808,
+        0.1888814987537522,
+        0.2319665501013168,
+        0.25266197206831803,
+        0.274829271913654
+      ],
+      "local_tidy_receiver_minus_native_pp": [
+        2.8808086400518644,
+        4.420521342241473,
+        5.147521460467858,
+        5.331518152897585,
+        5.443271927311236
+      ],
+      "native_forward_to_backward_guide_power": [
+        0.0014679291559507688,
+        0.001305605697713717,
+        0.001170759085091363,
+        0.0011005612013512901,
+        0.0010617226928753343
+      ],
+      "native_mpb_minus_fdtdx_pp": [
+        -9.17845981683213,
+        -10.576193758806701,
+        -9.0682992558309,
+        -7.051759465500018,
+        -3.759510765579041
+      ],
+      "common_tidy_receiver_minus_fdtdx_pp": [
+        -6.297651176780265,
+        -6.155672416565228,
+        -3.9207777953630423,
+        -1.720241312602433,
+        1.6837611617321946
+      ],
+      "matched_meep_fdtdx_mpb_power_qualified": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "guide_direction_qualified": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "registered_source_qualified": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "source_shape": {
+        "registered_tilt_eh_overlap": {
+          "electric": [
+            0.9724754711927126,
+            0.9722178157719916,
+            0.9715451346330152,
+            0.9704901463783511,
+            0.9690786221127399
+          ],
+          "magnetic": [
+            0.9727457323427591,
+            0.9724426841683519,
+            0.9717051788683777,
+            0.9705653615340741,
+            0.969049993995878
+          ]
+        },
+        "normal_negative": {
+          "electric": [
+            0.5357592243523516,
+            0.5347594102427964,
+            0.5337433171235227,
+            0.5327101136984048,
+            0.5316530548119042
+          ],
+          "magnetic": [
+            0.5275795961070272,
+            0.5262737270981548,
+            0.5249391449539424,
+            0.5235848737092255,
+            0.5221998440447084
+          ]
+        },
+        "opposite_tilt_negative": {
+          "electric": [
+            0.08392530273993856,
+            0.08723142952513507,
+            0.09051622131345924,
+            0.09377745092254233,
+            0.0970100349869847
+          ],
+          "magnetic": [
+            0.07852406944527374,
+            0.08150721864409541,
+            0.08446953249937361,
+            0.08740702419832096,
+            0.09030858800439799
+          ]
+        },
+        "half_real_colocated_flux_to_native_flux": [
+          0.49583834028629786,
+          0.4959890433303717,
+          0.496132647312727,
+          0.49626941893873505,
+          0.49639974367289175
+        ],
+        "upper_z_um": 0.9299999999999999,
+        "upper_cubature_um2": 32.15444573774191,
+        "upper_x_samples": [
+          -1.492222222222222,
+          5.174444444444445
+        ],
+        "upper_y_samples": [
+          -2.472222222222222,
+          2.472222222222222
+        ],
+        "independent_meep_to_fdtdx_fields": {
+          "squared_field_overlaps": {
+            "electric": [
+              0.9932749590225946,
+              0.9945383498922878,
+              0.99544751410036,
+              0.9960067721536277,
+              0.9962246744576221
+            ],
+            "magnetic": [
+              0.9936467302399452,
+              0.9948866439198476,
+              0.9957061727150518,
+              0.9961575331852317,
+              0.9962866213066585
+            ]
+          },
+          "used_physical_area_um2": 32.15444573774192,
+          "registered_area_covered": 1.0,
+          "fdtdx_source_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279"
+        }
+      },
+      "guide_x_um": -3.4650000000000003,
+      "guide_y_samples": [
+        -1.0277777777777777,
+        1.0277777777777777
+      ],
+      "guide_z_samples": [
+        -0.6688888888888889,
+        0.9422222222222221
+      ],
+      "guide_area_um2": 3.119999999999999,
+      "sdk_neff": [
+        2.6211010593607718,
+        2.5972471848116654,
+        2.5731506899516337,
+        2.548816153697069,
+        2.5242487371976416
+      ],
+      "sdk_s21_common_phase": {
+        "real": [
+          0.011355973184283528,
+          -0.43440498626908386,
+          -0.00979694640938643,
+          0.49906327891094276,
+          0.09183475924371927
+        ],
+        "imag": [
+          -0.3440529741449795,
+          -0.013183575323457904,
+          0.4815294071418364,
+          0.05998179482957028,
+          -0.5161353009708812
+        ]
+      },
+      "reciprocal_s11_common_phase": {
+        "real": [
+          -0.2118557419611992,
+          -0.1133434036078445,
+          0.08085528840993271,
+          0.1217871514206377,
+          0.04632490661424533
+        ],
+        "imag": [
+          0.016091426392054863,
+          0.15602261569609194,
+          0.1329068166058495,
+          -0.01581694337481212,
+          -0.10777117924788762
+        ]
+      },
+      "phase_anchor_40_minus_80_rad": [
+        -9.851573220729762e-05,
+        -9.774878486928043e-05,
+        -9.145803786188063e-05,
+        -9.2183011091413e-05,
+        -7.772230827419914e-05
+      ],
+      "last_three_device_fs": [
+        480.05432700600716,
+        600.0447445842314,
+        720.0351621624554
+      ],
+      "last_two_max_native_power_drift": [
+        4.095111184679312e-05,
+        0.0001600823495152004,
+        0.00031922010120777333,
+        0.000267639029155442,
+        0.00014259750042247554
+      ],
+      "last_two_max_s11_drift": [
+        0.00014698147787540789,
+        0.0001489039242018746,
+        0.00018113985820035703,
+        0.00021302532414862416,
+        0.00023090248517291845
+      ],
+      "last_two_max_incident_flux_relative_drift": [
+        2.787260401170857e-06,
+        3.219688857340723e-05,
+        1.4578205227582466e-05,
+        1.734852361275912e-05,
+        3.973469495227461e-05
+      ],
+      "time_qualified": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "source_convention": "Native Meep complex-point Gaussian fixed at the nominal carrier and driven by its Gaussian time source. FDTDX uses independently normalized projected waist samples and frequency-dependent propagation delays. Matched full physical incident references supply each normalization."
+    }
+  ],
+  "unmeasured_resolutions_cells_um": [
+    24
+  ],
+  "limits": "The 18 cells/\u00b5m guide power disagreement remains when using a common independently solved local receiver. The native Meep and SDK receiver estimators differ on the identical Maxwell field. Both optics and receiver registration are being refined."
+}

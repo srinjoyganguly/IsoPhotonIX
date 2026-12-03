@@ -1,5 +1,61 @@
 {
   "schema": 1,
   "source_tree_sha256": "9fb6cbe57838170d0297cea88b720e0cee9e55562becc9b1edb65662e8721b06",
-  "cases": {}
+  "cases": {},
+  "verified_initial_downloads": {
+    "views": [
+      {
+        "width": 1440,
+        "cases": [
+          {
+            "case": "tidy3d-40",
+            "download_sha256": "8d4aa05647a1dd36314461494653f19948bfc0a2b0bcdaf2d57694844deb6d9b",
+            "measured_spectral_bins": 0
+          },
+          {
+            "case": "tidy3d-20",
+            "download_sha256": "b446d4342c42544f11b0fe4cedd282ef96eb768e86978bbf98de9338226c4129",
+            "measured_spectral_bins": 0
+          },
+          {
+            "case": "lumerical-40",
+            "download_sha256": "cc8053eb9fad36c9024073e60f857f1be20a304686ff4e8ff077092fccbe4d54",
+            "measured_spectral_bins": 0
+          },
+          {
+            "case": "lumerical-20",
+            "download_sha256": "19b7bda57a328bb75d53b3ad90c81aabef1147b8c54081fbc614019918f077fc",
+            "measured_spectral_bins": 0
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "cases": [
+          {
+            "case": "tidy3d-40",
+            "download_sha256": "8d4aa05647a1dd36314461494653f19948bfc0a2b0bcdaf2d57694844deb6d9b",
+            "measured_spectral_bins": 0
+          },
+          {
+            "case": "tidy3d-20",
+            "download_sha256": "b446d4342c42544f11b0fe4cedd282ef96eb768e86978bbf98de9338226c4129",
+            "measured_spectral_bins": 0
+          },
+          {
+            "case": "lumerical-40",
+            "download_sha256": "cc8053eb9fad36c9024073e60f857f1be20a304686ff4e8ff077092fccbe4d54",
+            "measured_spectral_bins": 0
+          },
+          {
+            "case": "lumerical-20",
+            "download_sha256": "19b7bda57a328bb75d53b3ad90c81aabef1147b8c54081fbc614019918f077fc",
+            "measured_spectral_bins": 0
+          }
+        ]
+      }
+    ],
+    "browser_errors": [],
+    "scope": "Desktop and phone UI against the registered 40 and 20 nm designs for each vendor. No full-device spectral row existed at this check."
+  }
 }
