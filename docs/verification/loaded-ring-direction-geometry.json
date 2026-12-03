@@ -1,5 +1,5 @@
 {
-  "protocol_sha256": "12999a6cecb90cca5102053f4be2065e457af481fdbdbb5e207e69a3a55ab64d",
+  "protocol_sha256": "161dbf2b65e80ad8d36fe502f90a9e8347b87fe1a409d43ae01457ed56b0d791",
   "native_full_tensor_sha256": "64a2b2ba007ba71409626848bee24a761af8746c8f47d62d116aad7ed6b51c53",
   "curved": {
     "east": [

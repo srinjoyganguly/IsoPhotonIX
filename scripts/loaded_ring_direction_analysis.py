@@ -176,7 +176,9 @@ def native_control(role,fields,wi,wv,crop):
     q=m['config']['geometry']['case'].startswith('straight')
     checks=dict(index=bool(min(indices)>1.44 and max(indices)<3.48),direction=bool(min(signed)>0),
           incident=bool(min(ii)>.03),return_power=bool(max(ret)<=(.0025 if q else .02)),transfer=bool(min(t)>=.80 and max(t)<=1.05))
-    return dict(gates=checks,qualified=all(checks.values()),axial_signed_index_range=[min(indices),max(indices)],
+    flux_error=np.max(abs(np.asarray(signed).reshape(3,3)-(1-ret)[:,None]))
+    if q:checks['absolute_flux_normalization']=bool(flux_error<=.05)
+    return dict(gates=checks,qualified=all(checks.values()),straight_guided_net_flux_error=float(flux_error) if q else None,axial_signed_index_range=[min(indices),max(indices)],
                 signed_flux_over_incident_range=[min(signed),max(signed)],max_return_power=max(ret),
                 guided_transfer_range=[min(t),max(t)],min_incident_fraction=min(ii))
 
