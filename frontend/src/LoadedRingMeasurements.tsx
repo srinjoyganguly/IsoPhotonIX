@@ -16,7 +16,7 @@ export function LoadedRingMeasurements(){
   const [catalog,setCatalog]=useState<Catalog|null>(null),[error,setError]=useState(''),[id,setId]=useState('');
   useEffect(()=>{
     let live=true;
-    request('/api/calibrations/ring-refinement').then(v=>{if(live){setCatalog(v);setId(v.rows[v.rows.length-1].id);}})
+    request<Catalog>('/api/calibrations/ring-refinement').then(v=>{if(live){setCatalog(v);setId(v.rows[v.rows.length-1].id);}})
       .catch(e=>{if(live)setError(e.message);});
     return ()=>{live=false;};
   },[]);
