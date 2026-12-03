@@ -121,7 +121,12 @@ def run(args):
         mismatches={endpoint:client.get(f"/api/jobs/{job.name}/{endpoint}").status_code for endpoint in ("passport","export","reproduce")}
         if any(code!=409 for code in mismatches.values()):raise ValueError("Altered phase reference was accepted.")
     finally:(snapshot/"metadata.json").write_bytes(saved)
-    return dict(installed_version=version("isophotonix"),job=job.name,implementation_sha256=source,original_arrays_sha256=p["array_sha256"],
+    distribution_records=list(args.install.resolve().glob("isophotonix-*.dist-info/RECORD"))
+    if len(distribution_records)!=1:raise ValueError("Isolated package distribution identity is ambiguous.")
+    installed_files={name:digest((app_root/"backend"/name).read_bytes()) for name in
+                     ("app.py","passport.py","reproduce.py","reproduction_runtime.py")}
+    return dict(installed_version=version("isophotonix"),installed_RECORD_sha256=digest(distribution_records[0].read_bytes()),
+        installed_resource_sha256=installed_files,job=job.name,implementation_sha256=source,original_arrays_sha256=p["array_sha256"],
         project_sha256=digest((job/"project.json").read_bytes()),original_source_files=len(recorded),native_arrays=num["native_arrays"],
         passport_inputs=items,reference_planes_x_um=num["reference_planes_x_um"],stored_phase=num["phase_convention"],passport_limitations=p["limitations"],
         view=dict(section=args.section,channel=args.channel,fraction=args.fraction,x_um=gui["x_um"],field_shape=np.shape(gui["electric_intensity"]),
