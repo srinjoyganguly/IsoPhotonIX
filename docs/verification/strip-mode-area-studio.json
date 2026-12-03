@@ -11,12 +11,16 @@
         {
           "mode": "quasi-TM",
           "finest_area_um2": 0.3405345,
-          "displayed_gates": "Open · two final mesh changes within 0.5%. Open · published area within 1%."
+          "displayed_gates": "Open · two final mesh changes within 0.5%. Open · published area within 1%.",
+          "independent_area_um2": 0.33895576346478234,
+          "printed_one_percent_pass": false
         },
         {
           "mode": "quasi-TE",
           "finest_area_um2": 0.1905601,
-          "displayed_gates": "Passed · two final mesh changes within 0.5%. Passed · published area within 1%."
+          "displayed_gates": "Passed · two final mesh changes within 0.5%. Passed · published area within 1%.",
+          "independent_area_um2": 0.1903830870604036,
+          "printed_one_percent_pass": true
         }
       ],
       "layout": {
@@ -38,12 +42,16 @@
         {
           "mode": "quasi-TM",
           "finest_area_um2": 0.3405345,
-          "displayed_gates": "Open · two final mesh changes within 0.5%. Open · published area within 1%."
+          "displayed_gates": "Open · two final mesh changes within 0.5%. Open · published area within 1%.",
+          "independent_area_um2": 0.33895576346478234,
+          "printed_one_percent_pass": false
         },
         {
           "mode": "quasi-TE",
           "finest_area_um2": 0.1905601,
-          "displayed_gates": "Passed · two final mesh changes within 0.5%. Passed · published area within 1%."
+          "displayed_gates": "Passed · two final mesh changes within 0.5%. Passed · published area within 1%.",
+          "independent_area_um2": 0.1903830870604036,
+          "printed_one_percent_pass": true
         }
       ],
       "layout": {
@@ -58,6 +66,10 @@
     }
   ],
   "measurement_hashes": {
+    "observation_grid": "e25638a07f55deaced057f720fa6d7c17b6b298540860c5ac4b49149deb68bbc",
+    "interface_observation": "91c4b6113d232168fcee43b40b0a38abb43748c04f6433d5ead1de1dc04a9399",
+    "conforming_fem": "800f08ad543a064383e73054f515949de64abbcc1f1d23e855a8594cd27a006f",
+    "fem_protocol": "9631505217b4fc9d8682a1b5e4de2b6de7c0f252e77fa17d9a4009e3f4a384d7",
     "original": "5ad5c3ff60b00f71423310011cadc6452e4a1122c0a750a614ca5471eb19873f",
     "refinement": "72d8c5f552bac508c2c2b426af99f2667e0370d5ea53e6ce9ce40825d0b94dbe",
     "operator_sampling": "87704f12b45813f11af3ca5419e1a678d9647e029385db1a669d1d75c12ba77d",

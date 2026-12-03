@@ -1,0 +1,21 @@
+{
+  "rows": 18,
+  "terminals": 48,
+  "measured_meshes": [
+    16,
+    20,
+    28
+  ],
+  "raw_stages": [
+    "3d9d83502e49fd1eb1414a7df0fd528b82d6a000e791a590e67e7439bc73a592",
+    "cd4fbcf7d752a1549c215f363222998547425e4f1775445889cd2f759380b1d5",
+    "698d3d1636b072c51410ac78cd7ba591f0f459229c5ae7bc10c78c41fd3541ae",
+    "a44d49ed9f338d5ef68f0861e572f6f433d035890380174611122122bb56d3bb",
+    "17170dd945b7557d1c8928479ef0428a73a96076184e6d23968aab2c89e0c174",
+    "ad2e4e420747554c0105f2a35724cde38da2e6198a427e9f631b3c0657edda80"
+  ],
+  "protocol": "9576e76107165e377adc7a236dc66d05268b5e21366af5fc867b6e55a8d4024f",
+  "desktop_width": 1440,
+  "phone_width": 390,
+  "python_notebook_export": true
+}

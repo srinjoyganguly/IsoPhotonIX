@@ -32,6 +32,15 @@ async function main() {
         else await select.selectOption('0');
         const displayed = await evidence.locator('[data-strip-area]').allTextContents();
         assert.deepEqual(displayed.map(Number),report.rows.map(r=>Number(r.area_um2[mode].toPrecision(7))));
+        const observation=evidence.getByRole('region',{name:'Interface observation of the strip'});
+        await observation.waitFor();
+        const rawObservation=report.observation_grid.default_samples;
+        const values=await observation.locator('tbody tr').allTextContents();
+        assert.deepEqual(values,rawObservation.map(row=>String(row.source)+String(Number(row.point_area_um2[mode].toPrecision(7)))+String(Number(row.conserved_area_um2[mode].toPrecision(7)))));
+        const pol=mode===0?'quasi_TE':'quasi_TM';
+        const face=report.interface_observation.modes[pol].observations[0];
+        assert.ok((await observation.innerText()).includes(String(face.boundary_nodes)+' points'));
+        assert.ok((await observation.innerText()).includes(String(Number(face.area_um2.equal_field.toPrecision(7)))));
         const status = await evidence.getByRole('status').innerText();
         assert.ok(status.startsWith(mode === 1 ? 'Open' : 'Passed'));
         const independent=report.conforming_fem[mode===0?'quasi_TE':'quasi_TM'];

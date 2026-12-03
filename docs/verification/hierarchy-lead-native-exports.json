@@ -1,0 +1,56 @@
+{
+  "schema": "isophotonix-native-lead-exports-v1",
+  "geometry_sha256": "65a76344c80d9b43f6d5db278258d3e442ac97af488ab008cd71bd9380b02430",
+  "native_meep_steps": 5633,
+  "mesh_cells_per_um": 16,
+  "source_revision": "995928c",
+  "reference_npz_sha256": "3d9d83502e49fd1eb1414a7df0fd528b82d6a000e791a590e67e7439bc73a592",
+  "runs": {
+    "native_python": {
+      "arrays_checked": 16,
+      "exact_arrays": 15,
+      "nonidentical": {
+        "backward": {
+          "distinct_elements": 1,
+          "max_abs": 2.728480592863239e-11
+        }
+      },
+      "replay": {
+        "mesh": 16,
+        "launch": "left_upper",
+        "expected_array_sha256": "3d9d83502e49fd1eb1414a7df0fd528b82d6a000e791a590e67e7439bc73a592",
+        "measured_array_sha256": "a321ad27af71b62bc1ecf0168ee6b4b4de5408a5febf3006447d2f23a482e0a7",
+        "identical_archive": false,
+        "steps": 5633,
+        "seconds": 1044.1815160880033,
+        "maximum_observable_difference": {
+          "wavelength_um": 0.0,
+          "late_Ey_index": 0.0,
+          "max_backward_to_forward": 0.0,
+          "measured_minus_port": 0.0
+        }
+      }
+    },
+    "executed_jupyter": {
+      "arrays_checked": 16,
+      "exact_arrays": 16,
+      "nonidentical": {},
+      "replay": {
+        "mesh": 16,
+        "launch": "left_upper",
+        "expected_array_sha256": "3d9d83502e49fd1eb1414a7df0fd528b82d6a000e791a590e67e7439bc73a592",
+        "measured_array_sha256": "3d9d83502e49fd1eb1414a7df0fd528b82d6a000e791a590e67e7439bc73a592",
+        "identical_archive": true,
+        "steps": 5633,
+        "seconds": 1039.7936771449968,
+        "maximum_observable_difference": {
+          "wavelength_um": 0.0,
+          "late_Ey_index": 0.0,
+          "max_backward_to_forward": 0.0,
+          "measured_minus_port": 0.0
+        }
+      }
+    }
+  },
+  "notebook_executed_without_errors": true
+}
