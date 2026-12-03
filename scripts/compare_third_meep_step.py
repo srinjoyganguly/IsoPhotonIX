@@ -81,6 +81,16 @@ def evaluate(raw,eme,reference_folder,refinement,matched):
               calibrated_modal_T=T,modal_R=R,EME_t=[et.real,et.imag],EME_r=[er.real,er.imag],EME_continuity=residual,
               signed_phase_error_rad=phase,reflection_floor=floor,aperture_r_change=dr,aperture_t_change=dt,
               criteria=criteria,qualified=all(criteria.values())))
+        axial_budget=[]
+        for aperture in APERTURES:
+            native=fixed[aperture]["step"][direction]
+            forward=native["native_total_transmission"]
+            backward=native["native_coherent_reflected_net"]
+            axial_budget.append(dict(aperture_um=aperture,total_forward_flux=forward,
+                    coherent_backward_flux=backward,uncollected_axial_remainder=1.-forward-backward,
+                    forward_native_MPB_modal_power=native["native_MPB_T"],
+                    backward_native_MPB_modal_power=native["native_MPB_R"]))
+        result[-1]["finite_aperture_axial_flux"]=axial_budget
         if fresh is None:
             result[-1]["matched_r32"]=dict(qualified=False,reason=finer.get("withheld","The registered physical-plane matrix was unavailable."))
         else:
@@ -95,10 +105,14 @@ def evaluate(raw,eme,reference_folder,refinement,matched):
                        reflection_relative=bool(abs(abs(r)-abs(vr))/max(abs(vr),1e-12)<=.25),resolved=criteria["resolved_reflection"])
             result[-1]["matched_r32"]=dict(EME_t=[vt.real,vt.imag],EME_r=[vr.real,vr.imag],native_gate_input=src_gate,
                          native_gate_output=dest_gate,EME_interface_continuity=fresh["continuity"][i],signed_phase_difference_rad=fphase,
+                         coherent_six_port_flux=fresh["signed_flux"][i],
                          absolute_complex_t_difference=float(abs(t-vt)),absolute_complex_r_difference=float(abs(r-vr)),
                          power_difference=T-float(abs(vt)**2),criteria=gates,qualified=all(gates.values()))
     return dict(matched_EME_sha256=digest(matched),source_factorial_sha256=digest(refinement),chosen_native_source=choice,meep=records,open_EME=eme_receipt,
                 signed_reference_planes_um=[-1.25,1.25],angular_frequency_convention="exp(-i omega t)",
+                axial_flux_scope="Actual axial Poynting flux at finite collection planes, normalized by the matched straight. "
+                    "The signed uncollected remainder includes transverse radiation, finite aperture and numerical uncertainty. "
+                    "The simulation has no independent closed-surface radiation monitor.",
                 native_straights=straights,apertures=fixed,third_channel=result,
                 limitation="The independently sampled physical source, finite transverse mesh and local EME junction controls each retain their own qualification.")
 
