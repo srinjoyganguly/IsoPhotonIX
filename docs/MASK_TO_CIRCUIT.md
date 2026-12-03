@@ -132,6 +132,17 @@ At 1.55 µm, light entering the left lower port gives powers of 0.64786 at the r
 
 Open **Independent four-port NVIDIA simulation** in the measured hierarchical circuit, select the physical input and output, and download its Python and Jupyter archive. By default both display saved measurements. The Python program accepts an explicit GPU target for a fresh full acquisition using the enclosed sources and GDS. Each resumed stage verifies the identities of the original geometry, physical basis and CPU control. [Archive replay verification](verification/hierarchy-fdtdx-replay.json)
 
+### Two meshes and relative output phase
+
+At 20 cells/µm, the same mask occupied 470 × 140 × 80 cells. Eight independently acquired NVIDIA stages took 540.633 synchronized stepping seconds for 46,760 real time steps, with 17.250 seconds of compilation and 540.771 seconds of CUDA-event time. The CPU recomputed the signed amplitudes from all eight saved field archives to a maximum difference of 3.89 × 10⁻¹⁰. All 12 finite-aperture checks passed. The summed fundamental power was 93.57–95.14% and the integrated net flux over the four apertures was 96.26–97.11% of the reference modal power. [Native measurements](verification/hierarchy-fdtdx-refinement.json) · [Signed flux](verification/hierarchy-port-flux-r20.json)
+
+At the finer mesh, all 48 FDTDX–Meep power differences were within the predeclared 0.035 tolerance. The largest was 0.01397. For lower-left incidence at 1550 nm, the lower-right and upper-right output powers were 0.74787 and 0.18771 in FDTDX, compared with 0.76184 and 0.18044 in Meep. In both solvers, just 24 of 48 individual powers passed the change from 16 to 20 cells/µm. The 24 weak complex coefficients passed cross-solver tolerance. All 24 strong complex coefficients failed and all 48 absolute port phases remain withheld.
+
+The relative phase of the cross output against the through output passed for all four inputs at all three wavelengths. Its largest changes between meshes were 0.04097 rad in FDTDX and 0.04608 rad in Meep. The largest cross-solver difference on the fine mesh was 0.00708 rad, against the registered 0.12 rad limit. Sharing the incident phase reference cancels any common rotation of both transmitted coefficients. The R20 export includes all 48 signed coefficients, 1,920 signed transverse-field samples and the 24 original acquisition source files with checksums. [Relative-phase protocol](verification/hierarchy-relative-port-phase-protocol.json) · [Python and Jupyter verification](verification/hierarchy-fdtdx-refinement-replay.json)
+
+![Measured through powers, signed-matrix changes and relative output phase across the two meshes](verification/hierarchy-fdtdx-refinement.png)
+
+
 ### Native port-grid and physical guide dispersion
 
 At 1550 nm, the original Meep lead indices were 2.494685 at 16 cells/µm and 2.547224 at 20. The short 500 × 250 nm rectangular prism recovers the complete circuit reference indices within 3.9 × 10⁻¹³ at all three wavelengths. Independent second-order finite elements give 2.551061 at the center wavelength. Their largest index change with window or mesh is 0.000039. Refining only the eigensolver to 64 cells/µm on the original 20-cell Yee geometry makes the center index worse, 2.427064. The nominal 20→28 grid change corresponds to as much as 0.16654 rad over a 19 µm straight section, exceeding the 0.12 rad screen.

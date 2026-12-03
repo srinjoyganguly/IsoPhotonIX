@@ -1,0 +1,18 @@
+{
+  "field_csv_samples": 1920,
+  "notebook_field_samples": 40,
+  "endpoint": "/api/hierarchy/example/fdtdx",
+  "acquisition_sources_checked": 24,
+  "checksummed_archive_members": 37,
+  "mask_sha256": "60dd4c4be5542f0b0308dc3e720985aa723d07f42506ba0c719d02a6ca4fcef5",
+  "native_nvidia_stage_count": 8,
+  "python_equal_rows": 48,
+  "notebook_equal_rows": 16,
+  "counts": {
+    "pass": 24,
+    "fail": 24
+  },
+  "python_sha256": "6e306fe7756745b31c30254b87221f50dad5cb55170ace4f747ff641061e911a",
+  "notebook_sha256": "424c6639f547d7cf882eb8b4a5565565665065f9964ffd338c9ef6ac0bfb50a2",
+  "result_sha256": "3dc0ae69abe48481fabfc7bc088546ad4d22a85d51f010b81d456c4f6910dfbb"
+}
