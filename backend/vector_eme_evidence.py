@@ -51,6 +51,7 @@ RECORDS = {
     "straight_500": "vector-eme-third-meep-straight-500",
     "p_radiation": "vector-eme-open-radiation-basis-protocol",
     "radiation": "vector-eme-open-radiation-basis",
+    "weak_reciprocity": "vector-eme-third-reciprocity",
     "p_complete_radiation": "vector-eme-radiation-completeness-protocol",
     "complete_radiation": "vector-eme-radiation-completeness",
     "p_junction_bound": "vector-eme-junction-lower-bound-protocol",
@@ -67,7 +68,7 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"p_complete_radiation", "complete_radiation", "p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
+OPTIONAL = {"weak_reciprocity", "p_complete_radiation", "complete_radiation", "p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
 
 
 def read_records(directory):
@@ -335,6 +336,26 @@ def junction_bound_rows(records,hashes):
     return rows
 
 
+def reciprocity_rows(records,hashes):
+    study=records.get("weak_reciprocity")
+    if study is None:
+        return []
+    if (study["step_sha256"]!=hashes[RECORDS["fine_weak_step"]+".json"] or
+            study["matched_EME_sha256"]!=hashes[RECORDS["matched_weak"]+".json"] or
+            study["reference_planes_um"]!=[-1.25,1.25]):
+        raise ValueError("Lorentz reciprocity refers to a different port, plane or native device.")
+    rows=[]
+    for item in [*study["native_apertures"],study["EME"]]:
+        left,right,t,back=[complex(*item[k]) for k in ("C500","C460","forward_t","reverse_t")]
+        a,b=right*t,left*back
+        weighted=abs(a-b)/max(abs(a),abs(b))
+        if not math.isclose(weighted,item["relative_complex_CS_asymmetry"],abs_tol=1e-12):
+            raise ValueError("The reciprocal transfer differs from its signed unconjugated electric/magnetic flux.")
+        rows.append(dict(method="Meep" if "aperture_um" in item else "EME",aperture_um=item.get("aperture_um"),
+                         raw_complex_difference=abs(t-back),weighted_relative_difference=weighted,weighted_phase_rad=cmath.phase(a/b)))
+    return rows
+
+
 def refined_weak_rows(records, hashes):
     """Bind each independent straight and signed step to its native source, basis and planes."""
     straights=[]
@@ -402,7 +423,7 @@ def refined_weak_rows(records, hashes):
                     eme_T=power(match["EME_t"]),meep_R=power(direction["Meep_r"]),eme_R=power(match["EME_r"]),
                     reflection_floor=direction["reflection_floor"],signed_phase_difference_rad=phase,
                     qualified=match["qualified"],criteria=match["criteria"]))
-    return dict(straights=straights,junction=junction,scattering=scattering,lower_bounds=junction_bound_rows(records,hashes))
+    return dict(straights=straights,junction=junction,scattering=scattering,lower_bounds=junction_bound_rows(records,hashes),reciprocity=reciprocity_rows(records,hashes))
 
 
 def weak_port_rows(records):

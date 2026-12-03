@@ -12,6 +12,7 @@ type RadiationRow={window_um:number;auxiliary:number;third_left:number|null;thir
 type LaunchRow={width_nm:number;real_n:number;overlap:number;admitted:boolean;straight_purity:number|null;straight_through:number|null;straight_ok:boolean|null};
 type SourceMesh={width_nm:number;mesh:number;span_um:number;aperture_um:number;real_n:number;light_line_surplus:number;E_H_overlap:number;admitted:boolean};
 type RefinedWeak={
+  reciprocity?:{method:string;aperture_um:number|null;raw_complex_difference:number;weighted_relative_difference:number;weighted_phase_rad:number}[];
   lower_bounds?:{mesh:number;span_um:number;pml_um:number;auxiliary:number;bounds:number[];outer_cladding:number[];pml_fraction:number[];matching_weak_sector?:(number|null)[]}[];
   straights:{width_nm:number;steps:number;cpu_seconds:number;through_power:number;native_purity:number;qualified:boolean}[];
   junction:{half_length_um:number;width_nm:number;continuity:number;complex_through_mesh_change:number;continuity_pass:boolean}[];
@@ -162,6 +163,14 @@ export function VectorEmeEvidence(){
             <td>{percent(r.meep_T)}</td><td>{percent(r.eme_T)}</td><td>{power(r.meep_R)}</td><td>{power(r.eme_R)}</td>
             <td>{power(r.reflection_floor)}</td><td>{decimal(r.signed_phase_difference_rad,5)}</td><td data-fine-scattering>{r.qualified?'Passed':'Withheld'}</td></tr>)}</tbody>
         </table></div>}
+        {Boolean(data.refined_weak!.reciprocity?.length)&&<details><summary>Forward and reverse transmission in reciprocal port units</summary>
+          <p>Each direction is weighted by the unconjugated electric and magnetic surface integral of its output mode. The relative difference is invariant under independent port-phase changes.</p>
+          <div role="region" aria-label="Measured reciprocal transmission" className="vector-evidence-table" tabIndex={0}><table>
+            <thead><tr><th>Method</th><th>Aperture (µm)</th><th>Raw |Δt|</th><th>Weighted relative difference</th><th>Weighted Δphase (rad)</th></tr></thead>
+            <tbody>{data.refined_weak!.reciprocity!.map(r=><tr key={r.method+'-'+r.aperture_um}><th scope="row">{r.method}</th><td>{r.aperture_um??'Full grid'}</td>
+              <td>{power(r.raw_complex_difference)}</td><td data-reciprocal-residual>{power(r.weighted_relative_difference)}</td><td>{decimal(r.weighted_phase_rad,5)}</td></tr>)}</tbody>
+          </table></div>
+        </details>}
       </details>}
       <a href={endpoint+'?archive=true'} download="vector-waveguide-evidence.zip">Download measured records and offline Python / notebook review</a>
     </>}
