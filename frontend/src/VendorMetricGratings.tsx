@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { request } from './api';
+import { NonuniformStripField } from './NonuniformStripField';
 
 type Complex = { real:number[]; imag:number[] };
 type NativeStage = { cells:number; steps:number; elapsed_cuda_seconds:number; global_framebuffer_peak_mib:number };
@@ -59,6 +60,7 @@ export function VendorMetricGratings(){
       {active.measured?physicalResult(active.measured):
         active.id==='tidy3d-40'?<p>The registered incident field reached {data.initial_reference.observed_fs.toFixed(1)} fs in {data.initial_reference.reached_step.toLocaleString()} steps and {data.initial_reference.elapsed_cuda_seconds.toFixed(2)} s CUDA. Its measured electric-field overlap with the independently sampled tilted Gaussian is at least {(100*Math.min(...data.initial_source_check.matching_source.matched_vector_overlap.electric)).toFixed(2)}%. Guided power and return await the device pair.</p>:
         <p>{active.admission.length===2&&active.admission.every(r=>r.cuda_profile_passed)?'Both registered GPU memory checks passed.':'The physical geometry and source are defined.'} A completed optical spectrum for this local mesh is pending.</p>}
+      {active.measured&&<NonuniformStripField key={active.id} endpoint={`/api/benchmarks/metric-gratings/vendor/${active.id}/field`} title="Inspect the measured 1550 nm full-device field"/>}
       <a className="button secondary compact" href={`/api/benchmarks/metric-gratings/vendor/${active.id}/replay.zip`} download>Download full grating Python and notebook</a>
       <small>SHA-256 <code className="wrap">{active.export_sha256}</code></small>
     </>}

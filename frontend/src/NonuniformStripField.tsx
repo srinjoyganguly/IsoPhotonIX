@@ -21,7 +21,7 @@ function nearest(v:number[],x:number){
 
 function Plot({plane}:{plane:Plane}){
   const values=useMemo(()=>decoded(plane),[plane]);
-  const [wave,chooseWave]=useState(2),[part,choosePart]=useState(0);
+  const [wave,chooseWave]=useState(()=>nearest(plane.wavelength_um,1.55)),[part,choosePart]=useState(0);
   const [yi,chooseY]=useState(()=>nearest(plane.sample_y_um,0)),[zi,chooseZ]=useState(()=>nearest(plane.sample_z_um,.13));
   const canvas=useRef<HTMLCanvasElement>(null);
   const ny=plane.sample_y_um.length,nz=plane.sample_z_um.length,stride=ny*nz;
@@ -87,15 +87,15 @@ function Plot({plane}:{plane:Plane}){
   </>;
 }
 
-export function NonuniformStripField(){
+export function NonuniformStripField({endpoint='/api/benchmarks/metric-gratings/compact-40/field',title='Inspect the signed output-strip field'}:{endpoint?:string;title?:string}={}){
   const [plane,setPlane]=useState<Plane|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
   async function load(){
     if(plane||busy)return;setBusy(true);setError('');
-    try{setPlane(await request<Plane>('/api/benchmarks/metric-gratings/compact-40/field'));}
+    try{setPlane(await request<Plane>(endpoint));}
     catch(e){setError(e instanceof Error?e.message:String(e));}finally{setBusy(false);}
   }
   return <details className="fiber-field" onToggle={e=>{if(e.currentTarget.open)void load();}}>
-    <summary>Inspect the signed output-strip field</summary>
+    <summary>{title}</summary>
     {busy&&<p role="status">Loading native field samples…</p>}
     {error&&<p role="alert">{error} <button type="button" onClick={()=>void load()}>Retry</button></p>}
     {plane&&<Plot plane={plane}/>}

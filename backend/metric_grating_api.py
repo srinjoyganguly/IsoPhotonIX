@@ -76,3 +76,19 @@ def export_vendor(case:str):
         raise HTTPException(404,"Unknown registered finite grating.")
     return Response(vendor_export(case),media_type="application/zip",
                     headers={"Content-Disposition":f'attachment; filename="{case}-grating-python-notebook.zip"'})
+
+@router.get("/vendor/{case}/field")
+def vendor_field(case:str):
+    from .vendor_grating_sources import CASES
+    if case not in CASES:
+        raise HTTPException(404,"Unknown finite-grating field.")
+    record=next(r for r in vendor_measurements()["cases"] if r["id"]==case)["measured"]
+    if record is None:
+        raise HTTPException(404,"This finite-device acquisition has no completed fields.")
+    path=ROOT/BASE/(case+"-field.json")
+    if not path.is_file() or path.stat().st_size>160*1024:
+        raise ValueError("Missing or oversized signed finite-device strip field.")
+    field=json.loads(path.read_bytes())
+    if field["source_sha256"]!=record["stages"]["device"]["raw_sha256"] or field["wavelength_um"]!=[1.55]:
+        raise ValueError("The signed finite-device strip field differs from the measured source.")
+    return field
