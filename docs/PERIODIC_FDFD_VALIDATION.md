@@ -16,7 +16,7 @@ The independent Meep reference used a reference and device time evolution. Signe
 
 ## Reproduce the independent comparison
 
-Use a native Meep CPU environment for the time-domain reference and a CPU environment with NumPy, SciPy and the project validation dependencies for the FDFD acquisitions. Use a fresh state directory. The analysis verifies the SHA-256 of the historical 256-cell reference against the published `periodic-te-native.json` record. Both exact native receipts are bundled for a clean checkout. [Signed Meep reference data](verification/fdfd-historical-meep.zip).
+Use a native Meep CPU environment for the time-domain reference and a CPU environment with NumPy, SciPy and the project validation dependencies for the FDFD acquisitions. Use a fresh state directory. The analysis verifies the SHA-256 of the historical 256-cell reference against the published `periodic-te-native.json` record. The original receivers are retained in the local dataset. A full Git checkout also recovers both from commit `847635a` and verifies their exact hashes. A source archive without Git history needs those two registered receiver files for this historical comparison.
 
 ```sh
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$MEEP_PYTHON" scripts/measure_fdfd_meep.py --state datasets/fdfd-cell-qualification/meep

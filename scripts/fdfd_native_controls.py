@@ -2,6 +2,8 @@
 from pathlib import Path
 import hashlib
 import json
+import io
+import subprocess
 import zipfile
 import numpy as np
 from qualify_fabricated_circuit import ROOT,load,sha
@@ -88,8 +90,16 @@ def references(base,protocol_path):
 
 def historic(mesh):
     p=ROOT/f'datasets/periodic-te/multiorder-fine/multiorder-nx{mesh}.json'
-    with zipfile.ZipFile(ROOT/'docs/verification/fdfd-historical-meep.zip') as z:raw=z.read(p.name)
-    if p.exists() and p.read_bytes()!=raw:raise ValueError('Local historical raw receiver differs from its public reference.')
+    if p.is_file():
+        raw=p.read_bytes()
+    else:
+        spec='847635a6e9aac9844095917613d93f210555ee5a:docs/verification/fdfd-historical-meep.zip'
+        archive=subprocess.run(['git','show',spec],cwd=ROOT,capture_output=True)
+        if archive.returncode:
+            raise FileNotFoundError(f'Place the registered historical receiver at {p} or run from a full project checkout.')
+        if hashlib.sha256(archive.stdout).hexdigest()!='f7725bdb9662b2f8d450dd79aa9d17b7b564f7c915a7941ab6e5a825bcae71a0':
+            raise ValueError('Historical two-mesh receiver archive failed verification.')
+        with zipfile.ZipFile(io.BytesIO(archive.stdout)) as z:raw=z.read(p.name)
     d=json.loads(raw)
     index=load(ROOT/'docs/verification/periodic-te-native.json')['studies']['multiorder']['registered_refinement']['native']
     row=next(r for r in index if r['file']==p.name)
