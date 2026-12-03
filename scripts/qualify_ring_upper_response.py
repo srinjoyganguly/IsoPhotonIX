@@ -241,6 +241,16 @@ def run(data,prior,baseline,certificate,output):
         complex_encoding='[real,imaginary]; rows and columns ordered east, west. Incoming +y, outgoing -y on both upper-facing ports.',
         external_scope='Actual outgoing guided phasor divided by the incoming projection at the driven lower port, with native 1550-centered wavelength-interpolated basis; launch-side outgoing includes the residual background return.',
         local_details=dict(name=detailed.name,bytes=detailed.stat().st_size,sha256=digest(detailed)),observations=results)
+    # Keep every complex diagnostic and fitted field locally. The public receipt keeps every gate,
+    # both native matrices, timing, empirical error levels and external observed coefficients.
+    complete=data/'upper-network-complete.json'
+    complete.write_text(json.dumps(serial(evidence),separators=(',',':'),allow_nan=False)+'\n')
+    evidence['local_complete_receipt']=dict(name=complete.name,bytes=complete.stat().st_size,sha256=digest(complete))
+    for row in results:
+        for family in row['families'].values():
+            family.pop('primary_holdout',None)
+        for family in row['reciprocity'].values():
+            family.pop('full_final_reaction_pairs',None)
     output.write_text(json.dumps(serial(evidence),separators=(',',':'),allow_nan=False)+'\n')
     print('Qualified upper interventions',sum(v['comparison']['qualified'] for v in results),'of',len(results))
 

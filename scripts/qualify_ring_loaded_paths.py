@@ -90,6 +90,25 @@ def measurements(point,name,drive,side):
     return rows
 
 
+PATH_COLUMNS=("drive","side","eligible","classification","weaker_direction_all_windows","output_resolved",
+    "worst_prediction_error","same_cut_complex","opposite_cut_complex","measured_outgoing_complex",
+    "coherent_interference_power","fixed_input_change_resolved","fixed_input_bare_complex",
+    "fixed_input_change_complex","fixed_input_interference_power","fixed_input_minimum_margin")
+
+
+def compact(summary):
+    records=[]
+    for drives in summary.values():
+        for drive,sides in drives.items():
+            for side,r in sides.items():
+                v=r.get("primary",{});f=v.get("fixed_input",{})
+                records.append([drive,side,r["eligible"],r["classification"],r.get("weaker_direction_in_all_windows"),
+                    r.get("actual_output_resolved"),r.get("worst_observed_error"),v.get("same_cut"),v.get("opposite_cut"),
+                    v.get("measured"),v.get("interference"),r.get("fixed_input_change_resolved"),f.get("bare"),f.get("change"),
+                    f.get("interference"),r.get("minimum_change_minus_threshold")])
+    return records
+
+
 def run(receipt,detail,output,raw):
     main=json.loads(receipt.read_bytes())
     if digest(detail)!=main["local_details"]["sha256"]:
@@ -111,19 +130,19 @@ def run(receipt,detail,output,raw):
                                   row["comparison"]["qualified"],max(floors.values())) for side,vals in sides.items()}
                            for drive,sides in grouped.items()}
             full[key][name]=grouped
-        public.append({"wavelength_nm":row["wavelength_nm"],"by_family_drive_side":summary})
+        public.append({"wavelength_nm":row["wavelength_nm"],"paths":compact(summary)})
     raw.write_text(json.dumps(full,separators=(",",":"),allow_nan=False)+"\n")
     result={"schema":"isophotonix-phase-coherent-loaded-upper-paths-v1","protocol_sha256":digest(PROTOCOL),
         "primary_receipt_sha256":digest(receipt),"source_sha256":digest(Path(__file__)),
         "per_fit_inputs_sha256":digest(detail),"private_detailed_results":{"name":raw.name,"bytes":raw.stat().st_size,"sha256":digest(raw)},
         "normalization":"Actual complex tangent input vector normalized to unit norm. Both upper input directions +y. Complex terms carry native measured phase. All power terms use squared amplitude in the same returning reference state at each specified cut.",
-        "observations":public}
+        "path_columns":PATH_COLUMNS,"observations":public}
     output.write_text(json.dumps(result,separators=(",",":"),allow_nan=False)+"\n")
     counts={}
     for r in public:
-        for family in r["by_family_drive_side"].values():
-            for drive in family.values():
-                for v in drive.values():counts[v["classification"]]=counts.get(v["classification"],0)+1
+        for path in r["paths"]:
+            label=path[PATH_COLUMNS.index("classification")]
+            counts[label]=counts.get(label,0)+1
     print("All 108 signed pathways:",counts)
 
 
