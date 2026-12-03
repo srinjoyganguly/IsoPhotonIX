@@ -1,0 +1,111 @@
+{
+  "schema": "isophotonix-fabricated-circuit-qualification",
+  "version": 1,
+  "registered_before_acquisition": true,
+  "scope": "Prospective comparison of a physical two-gap mask and its single-mode compact circuit in Meep CPU. All devices are new, ideal masks. No simulated fabrication variation or experimental claim.",
+  "dimensions_um": {
+    "width": 0.75,
+    "height": 0.5,
+    "z_center": 0,
+    "core_index": 2,
+    "cladding_index": 1,
+    "transverse_cell": [
+      3.25,
+      3.25
+    ],
+    "pml": 0.75,
+    "gap": 0.5,
+    "mask_layer": 7,
+    "datatype": 0,
+    "dbu": 0.001
+  },
+  "native": {
+    "solver": "meep",
+    "device": "cpu",
+    "meshes": [
+      16,
+      20
+    ],
+    "wavelength_range_um": [
+      1.45,
+      1.65
+    ],
+    "native_frequency_points": 5,
+    "max_after_sources_fs": 600,
+    "energy_decay": 1e-7,
+    "spectrum_tolerance": 0.0001,
+    "stages": [
+      "reference_forward",
+      "device_forward",
+      "reference_reverse",
+      "device_reverse"
+    ]
+  },
+  "devices": {
+    "primitive": {
+      "length_um": 8,
+      "gap_centers_um": [
+        0
+      ],
+      "ports_x_um": [
+        -1.75,
+        1.75
+      ]
+    },
+    "spacer": {
+      "length_um": 6.5,
+      "gap_centers_um": [],
+      "ports_x_um": [
+        -1,
+        1
+      ]
+    },
+    "short_pair": {
+      "length_um": 11.5,
+      "gap_centers_um": [
+        -1.75,
+        1.75
+      ],
+      "ports_x_um": [
+        -3.5,
+        3.5
+      ]
+    },
+    "long_pair": {
+      "length_um": 13.5,
+      "gap_centers_um": [
+        -2.75,
+        2.75
+      ],
+      "ports_x_um": [
+        -4.5,
+        4.5
+      ]
+    }
+  },
+  "mask_controls": {
+    "bare_gds_no_sidecar": true,
+    "maximum_boundary_error_dbu": 1,
+    "maximum_area_error_dbu2": 1,
+    "minimum_width_um": 0.6,
+    "minimum_spacing_um": 0.4,
+    "minimum_thickness_um": 0.45,
+    "negative_spacing_control": "A sub-0.40 um separation must fail and prevent project creation."
+  },
+  "comparison": {
+    "short_pair": "Two measured primitive copies, right-to-left joined with zero additional length.",
+    "long_pair": "Two measured primitive copies separated by an independently measured straight 2 um between its original planes. Compare also to analytic positive propagation phase at the modal index.",
+    "orientation": "Use original signed fundamental-Ey mode coefficients and reference-plane phase from native monitors. No fitted phase offset. Native frequencies only.",
+    "native_valid_count_per_channel": 5,
+    "maximum_direct_singular_value": 1.015,
+    "maximum_native_reciprocity_absolute": 0.003,
+    "maximum_absolute_power_difference": 0.035,
+    "maximum_complex_modulus_difference": 0.06,
+    "phase_cutoff_both_powers_greater_than": 0.02,
+    "maximum_wrapped_phase_difference_rad": 0.12,
+    "maximum_weak_complex_difference": 0.04,
+    "maximum_complex_residual_change_across_meshes": 0.04,
+    "independent_multiple_reflection_network_maximum": 1e-10
+  },
+  "failure_handling": "Keep failed jobs and failed science gates. Unresolved mandatory native bins are inconclusive and never treated as passing zeros. Report eligible and weak counts separately, including zero eligible counts. No inferred vendor, experimental or absolute continuum accuracy."
+}
