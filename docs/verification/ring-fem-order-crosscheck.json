@@ -1,0 +1,131 @@
+{
+  "protocol_sha256": "72d68790792b727a4e91127c8e5f6baf61a5192d11e443cf7c41f658fbca2c58",
+  "original_receipt_sha256": "f5565be0cdb6540243a96f148c8ec43d0f3482de80b6dec06f9e30db7ef3ea01",
+  "source_sha256": "eb205219182c4e454ab64c3e326103e0c84d7612dd1a3655df770c443801813a",
+  "solver_sha256": "6ab4f12fe09018588d7a159d0525f7d54c4106cc327197475bedb50041dfba4c",
+  "new_cases": {
+    "24": {
+      "order": 1,
+      "over_height": 24,
+      "span_um": 3,
+      "flipped": false,
+      "actual_element_areas_um2": [
+        0.072,
+        4.23,
+        4.6979999999999995
+      ],
+      "expected_areas_um2": [
+        0.072,
+        4.2299999999999995,
+        4.698000000000001
+      ],
+      "elapsed_seconds": 25.27667456800009,
+      "modes": [
+        {
+          "neff": 1.9123365976577975,
+          "imag": 0.0,
+          "te": 0.9410247750356316
+        },
+        {
+          "neff": 1.4139629700060463,
+          "imag": 0.0,
+          "te": 0.028118577120478522
+        },
+        {
+          "neff": 1.3531921971678573,
+          "imag": 0.0,
+          "te": 0.9977771162173062
+        }
+      ],
+      "tracked": true,
+      "tracked_neff": 1.9123365976577975,
+      "elements": 11036,
+      "dofs": 22375,
+      "peak_RSS_MiB": 271.60546875
+    },
+    "32": {
+      "order": 1,
+      "over_height": 32,
+      "span_um": 3,
+      "flipped": false,
+      "actual_element_areas_um2": [
+        0.07200000000000001,
+        4.23,
+        4.698
+      ],
+      "expected_areas_um2": [
+        0.072,
+        4.2299999999999995,
+        4.698000000000001
+      ],
+      "elapsed_seconds": 28.80621252600031,
+      "modes": [
+        {
+          "neff": 1.9127422372375777,
+          "imag": 0.0,
+          "te": 0.9411937714640407
+        },
+        {
+          "neff": 1.4139099487706954,
+          "imag": 0.0,
+          "te": 0.028032947733129712
+        },
+        {
+          "neff": 1.3532073348581952,
+          "imag": 0.0,
+          "te": 0.9976965901068939
+        }
+      ],
+      "tracked": true,
+      "tracked_neff": 1.9127422372375777,
+      "elements": 15696,
+      "dofs": 31755,
+      "peak_RSS_MiB": 351.875
+    }
+  },
+  "n14_n24_n32_order1_errors": [
+    0.003915166330157538,
+    0.0021876247998249276,
+    0.0017819852200446906
+  ],
+  "crosscheck_pass": false,
+  "high_order_finite_range": [
+    1.9145242224576224,
+    1.9146299433541452
+  ],
+  "coarse_comparison": {
+    "20": {
+      "continuous": {
+        "half_cell_error_reduction_range": [
+          -0.003252685886699025,
+          -0.003252685886699025
+        ],
+        "ranking": "unresolved"
+      },
+      "full": {
+        "half_cell_error_reduction_range": [
+          -0.003310436353342494,
+          -0.003310436353342494
+        ],
+        "ranking": "unresolved"
+      }
+    },
+    "24": {
+      "continuous": {
+        "half_cell_error_reduction_range": [
+          -0.0013138437386548407,
+          -0.0011024019456093992
+        ],
+        "ranking": "unresolved"
+      },
+      "full": {
+        "half_cell_error_reduction_range": [
+          -0.014670846128686188,
+          -0.014459404335640746
+        ],
+        "ranking": "unresolved"
+      }
+    }
+  },
+  "scope": "Local straight phase index only, with the original unchanged physical mesh thresholds."
+}

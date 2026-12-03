@@ -1,0 +1,4 @@
+{
+  "origin": "The original 14-element first-order consistency and the subsequent 24/32 pair failed their combined gate. The errors of 14,24,32 were 0.003915,0.002188,0.001782. The original high-order and box tests pass. Retain both failures.",
+  "final_pair": "Independently measure 40 and 48 elements over the same 180 nm height with the identical first-order 3 um geometry-conforming operator, identical TE branch, materials and solver. Require the 32,40,48 errors relative to the original 14-element second-order result to decrease monotonically and each to remain <=0.002. Preserve high-order/box/analytic checks. Do not call a continuum exact result. This is the final extension in this checkpoint and a failure remains open."
+}
