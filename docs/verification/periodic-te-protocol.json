@@ -1,0 +1,80 @@
+{
+  "schema": "isophotonix-periodic-te-qualification",
+  "schema_version": 1,
+  "contract": "Plane-wave, one-dimensionally periodic, scalar TE (electric field parallel to straight bars), isotropic lossless indices. Physical length in um, exp(-i omega t), forward depth increases from illuminated to rear face, report complex amplitudes at outer interfaces, incident E=1. Dense Fourier-modal boundary matching versus independent periodic Meep time-domain flux and electric Fourier components.",
+  "cases": [
+    {
+      "id": "tidy-tooth",
+      "source": "https://www.flexcompute.com/tidy3d/examples/notebooks/GratingCoupler/",
+      "period_um": 0.62,
+      "fill": 0.8,
+      "ridge_index": 3.47,
+      "groove_index": 1.44,
+      "etch_um": 0.16,
+      "residual_um": 0.1,
+      "top_index": 1.44,
+      "bottom_index": 1.44,
+      "scope": "Derived local planar tooth using the published etched cross-section. Oxide on both exterior sides. Finite taper, substrate cavity and Gaussian/fiber receiver are excluded. No numerical comparison of this cell's zero-order power with the published full-coupler efficiency."
+    },
+    {
+      "id": "ansys-tooth",
+      "source": "https://optics.ansys.com/hc/en-us/articles/360042305334-Grating-coupler",
+      "period_um": 0.6713,
+      "fill": 0.3992,
+      "ridge_index": 3.4763795526495227,
+      "groove_index": 1.4440023011779028,
+      "etch_um": 0.1,
+      "residual_um": 0.12,
+      "top_index": 1.4440023011779028,
+      "bottom_index": 1.4440023011779028,
+      "scope": "Local straightening of a curved tooth in the filed grating. Matched wavelength-independent index at the comparison anchor. Integrated chip/fiber efficiencies are distinct observables."
+    },
+    {
+      "id": "multiorder",
+      "period_um": 2.5,
+      "fill": 0.4,
+      "ridge_index": 2.2,
+      "groove_index": 1,
+      "etch_um": 0.3,
+      "residual_um": 0,
+      "top_index": 1,
+      "bottom_index": 1,
+      "scope": "Plane-wave finite depth grating with three propagating orders per exterior at normal incidence; tests symmetry and weak reflections."
+    }
+  ],
+  "wavelength_um": [
+    1.5,
+    1.525,
+    1.55,
+    1.575,
+    1.6
+  ],
+  "incidence_deg": 0,
+  "fourier_half_orders": [
+    3,
+    7,
+    15,
+    31
+  ],
+  "time_domain": "Three meshes 16,32,64 cells per period per case. At each mesh hold period exact, use baseline plus structure, flux subtraction on input, signed transverse DFT of Ez and Hx fields. Recover zeroth r at front and t at rear with continuum host phase; disclose any Yee phase accumulation. Match at five specific wavelengths, using same normal incident polarization, monitors and phase origin. Additional resolutions may be prospectively registered and earlier failures retained.",
+  "independent_controls": [
+    "Uniform films against transfer matrix including complex r/t and oblique incidence",
+    "No contrast eliminates scattering and reproduces uniform propagation",
+    "Normal-incidence symmetry for +/-m, unit power balance for every wavelength",
+    "Translation phase of nonzero diffraction orders with unchanged power",
+    "Continuation under Fourier-order increase and actual Meep spatial refinement"
+  ],
+  "gates": {
+    "continuum_energy_balance_absolute": 1e-10,
+    "uniform_film_complex_amplitude": 1e-10,
+    "fourier_15_to_31_power_absolute": 0.002,
+    "fourier_15_to_31_phase_rad": 0.02,
+    "meep_finest_total_R_and_T_absolute": 0.02,
+    "meep_finest_order_power_absolute": 0.02,
+    "meep_finest_phase_rad": 0.08,
+    "phase_min_power": 0.01,
+    "meep_independent_flux_closure_absolute": 0.005,
+    "meep_max_final_dft_relative_change": 0.0001
+  },
+  "limits": "Only amplitudes whose two powers exceed the floor have a phase comparison. Evanescent orders have no normal power. Wavevector cutoff singularities are explicitly reported. No adjustment to phases or material parameters against the measured outputs."
+}
