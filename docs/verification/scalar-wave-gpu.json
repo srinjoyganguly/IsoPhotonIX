@@ -1,0 +1,812 @@
+{
+  "schema": "isophotonix-scalar-propagation-qualification",
+  "schema_version": 1,
+  "protocol_sha256": "16ebf58b33ebe79e58c2b3f08e3babb851f83749b0e2bd1804731c2fbfd87ee0",
+  "device": "gpu",
+  "cases": {
+    "gaussian-coarse-gpu": {
+      "job": "c7a464afb9714802bbfd005592633cc5",
+      "raw_sha256": "fd14e7990a8f53602a76fd415d212702bb472ce12464a92d5ba23a7c65a45e7d",
+      "config_sha256": "74e0677b84e5ffdf582834b58046f8ccea0ef3defe63ae5ffdf7100ffe481fda",
+      "project_sha256": "579694abbca3b015846a40ef3ac5f8b04035e28bddff247a4a141518e731bd0d",
+      "source_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
+      "preview_axes": [
+        63,
+        63
+      ],
+      "actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "native_seconds": 1.750173596003151,
+      "grid_xy": [
+        128,
+        128
+      ],
+      "padded_grid_xy": [
+        256,
+        256
+      ],
+      "timings": {
+        "forward_fft_seconds": 0.27967594899746473,
+        "per_plane_wall_seconds": [
+          2.4080000002868474e-06,
+          0.29584163800245733,
+          0.008775788002822082,
+          0.006721941997966496
+        ],
+        "synchronized_fft_batches": 4,
+        "cuda_event_seconds": 0.5487248175144196,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.5728110459967866,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback."
+      },
+      "per_plane_diagnostics": [
+        {
+          "distance_um": 0.0,
+          "scene_z_um": -50.0,
+          "qualified": true,
+          "near_nyquist_fraction": 2.420448919727408e-27,
+          "undersampled_transfer_fraction": 0.0,
+          "padded_edge_fraction": 0.0,
+          "launch_edge_fraction": 5.050313578679067e-21,
+          "evanescent_spectral_fraction": 3.2541539545196986e-27,
+          "full_integrated_intensity": 14.137166941154069,
+          "cropped_integrated_intensity": 14.137166941154069,
+          "captured_fraction": 1.0,
+          "normalized_cropped_intensity": 1.0,
+          "axial_scalar_flux": 14.121216087679013,
+          "relative_axial_flux_drift": 0.0,
+          "centroid_xy_um": [
+            1.5706442871424773e-17,
+            -1.5706442871424773e-17
+          ],
+          "second_moment_radius_xy_um": [
+            2.9999999999999996,
+            3.0
+          ],
+          "moments_qualified": true
+        },
+        {
+          "distance_um": 20.0,
+          "scene_z_um": -30.0,
+          "qualified": true,
+          "near_nyquist_fraction": 2.420448919727408e-27,
+          "undersampled_transfer_fraction": 2.214803977509862e-27,
+          "padded_edge_fraction": 1.9635811420433976e-27,
+          "launch_edge_fraction": 5.050313578679067e-21,
+          "evanescent_spectral_fraction": 3.2541539545196986e-27,
+          "full_integrated_intensity": 14.13716694115407,
+          "cropped_integrated_intensity": 14.13716694115407,
+          "captured_fraction": 1.0,
+          "normalized_cropped_intensity": 1.0000000000000002,
+          "axial_scalar_flux": 14.12121608767901,
+          "relative_axial_flux_drift": -2.5158694950502885e-16,
+          "centroid_xy_um": [
+            -7.067899292141147e-17,
+            -3.1412885742849545e-17
+          ],
+          "second_moment_radius_xy_um": [
+            3.288071272978127,
+            3.2880712729781267
+          ],
+          "moments_qualified": true
+        },
+        {
+          "distance_um": 45.0,
+          "scene_z_um": -5.0,
+          "qualified": true,
+          "near_nyquist_fraction": 2.420448919727408e-27,
+          "undersampled_transfer_fraction": 7.250539920809812e-27,
+          "padded_edge_fraction": 3.6822461959231956e-27,
+          "launch_edge_fraction": 5.050313578679067e-21,
+          "evanescent_spectral_fraction": 3.2541539545196986e-27,
+          "full_integrated_intensity": 14.13716694115407,
+          "cropped_integrated_intensity": 14.137166941152227,
+          "captured_fraction": 0.9999999999998695,
+          "normalized_cropped_intensity": 0.9999999999998697,
+          "axial_scalar_flux": 14.12121608767901,
+          "relative_axial_flux_drift": -2.5158694950502885e-16,
+          "centroid_xy_um": [
+            -4.3800066409208234e-13,
+            -4.3795354476346805e-13
+          ],
+          "second_moment_radius_xy_um": [
+            4.2626607622896975,
+            4.2626607622896975
+          ],
+          "moments_qualified": true
+        },
+        {
+          "distance_um": 90.0,
+          "scene_z_um": 40.0,
+          "qualified": true,
+          "near_nyquist_fraction": 2.420448919727408e-27,
+          "undersampled_transfer_fraction": 8.337619691106599e-23,
+          "padded_edge_fraction": 1.5288838186317088e-16,
+          "launch_edge_fraction": 5.050313578679067e-21,
+          "evanescent_spectral_fraction": 3.2541539545196986e-27,
+          "full_integrated_intensity": 14.13716694115407,
+          "cropped_integrated_intensity": 14.137095847782199,
+          "captured_fraction": 0.9999949711726425,
+          "normalized_cropped_intensity": 0.9999949711726426,
+          "axial_scalar_flux": 14.121216087679011,
+          "relative_axial_flux_drift": -1.2579347475251442e-16,
+          "centroid_xy_um": [
+            -7.0965452140425e-06,
+            -7.096545213961987e-06
+          ],
+          "second_moment_radius_xy_um": [
+            6.758581346969105,
+            6.758581346969106
+          ],
+          "moments_qualified": true
+        }
+      ],
+      "distance_um": [
+        0.0,
+        20.0,
+        45.0,
+        90.0
+      ],
+      "gates": {
+        "all_planes_qualified": true,
+        "forward_flux_conservation": true,
+        "phase_mask_respects_dark_samples": true,
+        "independent_scalar_integral": true,
+        "gaussian_radius": true,
+        "gaussian_complex": true,
+        "gaussian_phase": true,
+        "identity_plane": true
+      },
+      "direct_rayleigh_sommerfeld": [
+        {
+          "xy_um": [
+            0.0,
+            0.0
+          ],
+          "native_re_im": [
+            0.4239188681280327,
+            0.13321408953298874
+          ],
+          "independent_re_im": [
+            0.42391886812805396,
+            0.13321408953298453
+          ],
+          "complex_error_relative_to_peak": 4.8779037262015654e-14
+        },
+        {
+          "xy_um": [
+            1.5,
+            0.0
+          ],
+          "native_re_im": [
+            0.3888898054343287,
+            0.16618856067277274
+          ],
+          "independent_re_im": [
+            0.3888898054343397,
+            0.16618856067277227
+          ],
+          "complex_error_relative_to_peak": 2.4757862881936186e-14
+        },
+        {
+          "xy_um": [
+            -1.5,
+            2.0
+          ],
+          "native_re_im": [
+            0.3238649171221269,
+            0.21243253126483155
+          ],
+          "independent_re_im": [
+            0.32386491712213283,
+            0.21243253126483258
+          ],
+          "complex_error_relative_to_peak": 1.3565258346422528e-14
+        },
+        {
+          "xy_um": [
+            3.0,
+            1.5
+          ],
+          "native_re_im": [
+            0.2414287086370553,
+            0.24927959624431134
+          ],
+          "independent_re_im": [
+            0.24142870863705226,
+            0.24927959624432017
+          ],
+          "complex_error_relative_to_peak": 2.0997470492129976e-14
+        },
+        {
+          "xy_um": [
+            5.0,
+            -3.0
+          ],
+          "native_re_im": [
+            -0.04919804927146902,
+            0.20484098580022791
+          ],
+          "independent_re_im": [
+            -0.049198049271462874,
+            0.2048409858002338
+          ],
+          "complex_error_relative_to_peak": 1.9151223035346926e-14
+        },
+        {
+          "xy_um": [
+            7.0,
+            0.0
+          ],
+          "native_re_im": [
+            -0.11868192002791134,
+            0.09445383283120368
+          ],
+          "independent_re_im": [
+            -0.11868192002789965,
+            0.09445383283119962
+          ],
+          "complex_error_relative_to_peak": 2.78330468753356e-14
+        },
+        {
+          "xy_um": [
+            0.0,
+            7.0
+          ],
+          "native_re_im": [
+            -0.11868192002791136,
+            0.09445383283120362
+          ],
+          "independent_re_im": [
+            -0.11868192002789965,
+            0.09445383283119962
+          ],
+          "complex_error_relative_to_peak": 2.7851473999444212e-14
+        }
+      ],
+      "gaussian": {
+        "rayleigh_range_um": 44.68131144486115,
+        "analytic_width_um": [
+          3.0,
+          3.2868264550854374,
+          4.25779784493852,
+          6.746507982167694
+        ],
+        "native_width_um": [
+          [
+            2.9999999999999996,
+            3.0
+          ],
+          [
+            3.288071272978127,
+            3.2880712729781267
+          ],
+          [
+            4.2626607622896975,
+            4.2626607622896975
+          ],
+          [
+            6.758581346969105,
+            6.758581346969106
+          ]
+        ],
+        "maximum_relative_width_error": 0.0017895724474534802,
+        "maximum_relative_center_complex_error": 0.0011269474277653703,
+        "maximum_center_phase_difference_rad": 0.0005597196051101279
+      }
+    },
+    "circle-coarse-gpu": {
+      "job": "504c2a7a2870461fb87aa46330e4417c",
+      "raw_sha256": "ebb2ce2db544f725e2a59c7295a56b9ae35dec7391ad21181ee6b0b79310fe8c",
+      "config_sha256": "a0c2a2a70fc535f408980ae7c5a663b68624c6b9da3076c75f8c0d40b591e017",
+      "project_sha256": "44585dad2750d2d531fcde106845e1a61bae6b7dac9181e8b696904167a5e1e7",
+      "source_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
+      "preview_axes": [
+        63,
+        63
+      ],
+      "actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "native_seconds": 1.8809636779988068,
+      "grid_xy": [
+        192,
+        192
+      ],
+      "padded_grid_xy": [
+        576,
+        576
+      ],
+      "timings": {
+        "forward_fft_seconds": 0.28543724400151405,
+        "per_plane_wall_seconds": [
+          2.043998392764479e-06,
+          0.3906225919999997,
+          0.010269786002027104
+        ],
+        "synchronized_fft_batches": 3,
+        "cuda_event_seconds": 0.6337351777553559,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.6624011659987445,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback."
+      },
+      "per_plane_diagnostics": [
+        {
+          "distance_um": 0.0,
+          "scene_z_um": -50.0,
+          "qualified": true,
+          "near_nyquist_fraction": 0.000777777921836362,
+          "undersampled_transfer_fraction": 0.0,
+          "padded_edge_fraction": 0.0,
+          "launch_edge_fraction": 0.0,
+          "evanescent_spectral_fraction": 0.0017488605803921253,
+          "full_integrated_intensity": 111.4710693359375,
+          "cropped_integrated_intensity": 111.4710693359375,
+          "captured_fraction": 1.0,
+          "normalized_cropped_intensity": 1.0,
+          "axial_scalar_flux": 110.55054776247071,
+          "relative_axial_flux_drift": 0.0,
+          "centroid_xy_um": [
+            0.0,
+            0.0
+          ],
+          "second_moment_radius_xy_um": [
+            5.9577431880244145,
+            5.9577431880244145
+          ],
+          "moments_qualified": true
+        },
+        {
+          "distance_um": 40.0,
+          "scene_z_um": -10.0,
+          "qualified": true,
+          "near_nyquist_fraction": 0.000777777921836362,
+          "undersampled_transfer_fraction": 0.0008673539015752063,
+          "padded_edge_fraction": 0.0004388571045198875,
+          "launch_edge_fraction": 0.0,
+          "evanescent_spectral_fraction": 0.0017488605803921253,
+          "full_integrated_intensity": 111.27612336032914,
+          "cropped_integrated_intensity": 110.5352269158293,
+          "captured_fraction": 0.993341820130625,
+          "normalized_cropped_intensity": 0.991604616106374,
+          "axial_scalar_flux": 110.55054776247071,
+          "relative_axial_flux_drift": 0.0,
+          "centroid_xy_um": [
+            -0.0009489960713763386,
+            -0.0009489960713763544
+          ],
+          "second_moment_radius_xy_um": [
+            5.409376979626823,
+            5.409376979626822
+          ],
+          "moments_qualified": true
+        },
+        {
+          "distance_um": 80.0,
+          "scene_z_um": 30.0,
+          "qualified": true,
+          "near_nyquist_fraction": 0.000777777921836362,
+          "undersampled_transfer_fraction": 0.003199953533050928,
+          "padded_edge_fraction": 0.0014896194087735124,
+          "launch_edge_fraction": 0.0,
+          "evanescent_spectral_fraction": 0.0017488605803921253,
+          "full_integrated_intensity": 111.27612205550355,
+          "cropped_integrated_intensity": 109.03162415400945,
+          "captured_fraction": 0.9798294741042956,
+          "normalized_cropped_intensity": 0.9781158896522616,
+          "axial_scalar_flux": 110.55054776247071,
+          "relative_axial_flux_drift": 0.0,
+          "centroid_xy_um": [
+            -0.002007654944987167,
+            -0.0020076549449872783
+          ],
+          "second_moment_radius_xy_um": [
+            6.792844584367927,
+            6.792844584367931
+          ],
+          "moments_qualified": false
+        }
+      ],
+      "distance_um": [
+        0.0,
+        40.0,
+        80.0
+      ],
+      "gates": {
+        "all_planes_qualified": true,
+        "forward_flux_conservation": true,
+        "phase_mask_respects_dark_samples": true,
+        "independent_scalar_integral": true,
+        "first_diffraction_minima": true,
+        "normalized_diffraction_profile": true
+      },
+      "direct_rayleigh_sommerfeld": [
+        {
+          "xy_um": [
+            0.0,
+            0.0
+          ],
+          "native_re_im": [
+            1.0449228361710468,
+            1.9591045183500262
+          ],
+          "independent_re_im": [
+            1.0451654605532665,
+            1.9675120613494956
+          ],
+          "complex_error_relative_to_peak": 0.0037881608685499577
+        },
+        {
+          "xy_um": [
+            1.5,
+            0.0
+          ],
+          "native_re_im": [
+            0.65214995579295,
+            1.7793990245890863
+          ],
+          "independent_re_im": [
+            0.6506551406613412,
+            1.7837474435529432
+          ],
+          "complex_error_relative_to_peak": 0.0020709237918372604
+        },
+        {
+          "xy_um": [
+            -1.5,
+            2.0
+          ],
+          "native_re_im": [
+            0.14582259184427418,
+            1.3888871297754755
+          ],
+          "independent_re_im": [
+            0.14409356902794024,
+            1.387151920534646
+          ],
+          "complex_error_relative_to_peak": 0.0011032431166955914
+        },
+        {
+          "xy_um": [
+            3.0,
+            1.5
+          ],
+          "native_re_im": [
+            -0.17765340653043485,
+            0.8708711078286304
+          ],
+          "independent_re_im": [
+            -0.18099734101514564,
+            0.8733740934804807
+          ],
+          "complex_error_relative_to_peak": 0.0018812082845940806
+        },
+        {
+          "xy_um": [
+            5.0,
+            -3.0
+          ],
+          "native_re_im": [
+            0.1874534016595037,
+            0.0017983011052917174
+          ],
+          "independent_re_im": [
+            0.18359180703484157,
+            0.00499267639646421
+          ],
+          "complex_error_relative_to_peak": 0.002257113148206839
+        },
+        {
+          "xy_um": [
+            7.0,
+            0.0
+          ],
+          "native_re_im": [
+            0.16920243657137365,
+            0.23643270135109223
+          ],
+          "independent_re_im": [
+            0.17007332597300656,
+            0.23762743583539167
+          ],
+          "complex_error_relative_to_peak": 0.000665867203411027
+        },
+        {
+          "xy_um": [
+            0.0,
+            7.0
+          ],
+          "native_re_im": [
+            0.16920243657137554,
+            0.23643270135109212
+          ],
+          "independent_re_im": [
+            0.17007332597300662,
+            0.2376274358353916
+          ],
+          "complex_error_relative_to_peak": 0.0006658672034105511
+        }
+      ],
+      "focal_profiles": [
+        {
+          "axis": "x",
+          "analytic_first_dark_um": 5.14538071462296,
+          "native_first_dark_um": 5.175473971279432,
+          "relative_location_error": 0.005848596697800801,
+          "maximum_two_lobe_intensity_error": 0.008437245294159568
+        },
+        {
+          "axis": "y",
+          "analytic_first_dark_um": 5.14538071462296,
+          "native_first_dark_um": 5.175473971279435,
+          "relative_location_error": 0.005848596697801467,
+          "maximum_two_lobe_intensity_error": 0.008437245294158346
+        }
+      ]
+    },
+    "slit-coarse-gpu": {
+      "job": "9d8f46c2f1464fb09c51c46821bf451f",
+      "raw_sha256": "3863c7fc85bcaf9b164f813b09a89d6416f2fb1eb1ec651b83141cfd897435c0",
+      "config_sha256": "93d99fc0a9f2a0fe87d027ea24319db43e169cb6682f05fd85611a39037a413d",
+      "project_sha256": "a833cb19baff6081a4c58cbe1c7bacdf0034be6da08a02da408b869c6f972e76",
+      "source_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
+      "preview_axes": [
+        63,
+        63
+      ],
+      "actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "native_seconds": 1.7543816569996125,
+      "grid_xy": [
+        192,
+        192
+      ],
+      "padded_grid_xy": [
+        576,
+        576
+      ],
+      "timings": {
+        "forward_fft_seconds": 0.06721736899999087,
+        "per_plane_wall_seconds": [
+          1.4890028978697956e-06,
+          0.4099442660008208,
+          0.011113289001514204
+        ],
+        "synchronized_fft_batches": 3,
+        "cuda_event_seconds": 0.44309515738487243,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.462335827996867,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback."
+      },
+      "per_plane_diagnostics": [
+        {
+          "distance_um": 0.0,
+          "scene_z_um": -50.0,
+          "qualified": true,
+          "near_nyquist_fraction": 9.70167825044824e-05,
+          "undersampled_transfer_fraction": 0.0,
+          "padded_edge_fraction": 0.0,
+          "launch_edge_fraction": 0.0,
+          "evanescent_spectral_fraction": 0.00023598811083846912,
+          "full_integrated_intensity": 125.015625,
+          "cropped_integrated_intensity": 125.015625,
+          "captured_fraction": 1.0,
+          "normalized_cropped_intensity": 1.0,
+          "axial_scalar_flux": 124.15432720058787,
+          "relative_axial_flux_drift": 0.0,
+          "centroid_xy_um": [
+            0.0,
+            0.0
+          ],
+          "second_moment_radius_xy_um": [
+            4.5495508238080715,
+            9.166869479980182
+          ],
+          "moments_qualified": true
+        },
+        {
+          "distance_um": 40.0,
+          "scene_z_um": -10.0,
+          "qualified": true,
+          "near_nyquist_fraction": 9.70167825044824e-05,
+          "undersampled_transfer_fraction": 0.0005082873820800368,
+          "padded_edge_fraction": 0.00015789144902130748,
+          "launch_edge_fraction": 0.0,
+          "evanescent_spectral_fraction": 0.00023598811083846912,
+          "full_integrated_intensity": 124.98612356799987,
+          "cropped_integrated_intensity": 124.19333093254485,
+          "captured_fraction": 0.993656954765673,
+          "normalized_cropped_intensity": 0.9934224696516524,
+          "axial_scalar_flux": 124.15432720058787,
+          "relative_axial_flux_drift": 0.0,
+          "centroid_xy_um": [
+            -0.002254561048596207,
+            -0.0002706221149684099
+          ],
+          "second_moment_radius_xy_um": [
+            5.639994585225878,
+            5.811465510672873
+          ],
+          "moments_qualified": true
+        },
+        {
+          "distance_um": 80.0,
+          "scene_z_um": 30.0,
+          "qualified": true,
+          "near_nyquist_fraction": 9.70167825044824e-05,
+          "undersampled_transfer_fraction": 0.002634242192014031,
+          "padded_edge_fraction": 0.0012548658244427614,
+          "launch_edge_fraction": 0.0,
+          "evanescent_spectral_fraction": 0.00023598811083846912,
+          "full_integrated_intensity": 124.98612282993564,
+          "cropped_integrated_intensity": 122.3094610311166,
+          "captured_fraction": 0.9785843280980795,
+          "normalized_cropped_intensity": 0.9783533940746735,
+          "axial_scalar_flux": 124.15432720058787,
+          "relative_axial_flux_drift": 0.0,
+          "centroid_xy_um": [
+            -0.005596337152950922,
+            -0.001411803518157607
+          ],
+          "second_moment_radius_xy_um": [
+            7.948829964999931,
+            5.467806079549632
+          ],
+          "moments_qualified": false
+        }
+      ],
+      "distance_um": [
+        0.0,
+        40.0,
+        80.0
+      ],
+      "gates": {
+        "all_planes_qualified": true,
+        "forward_flux_conservation": true,
+        "phase_mask_respects_dark_samples": true,
+        "independent_scalar_integral": true,
+        "first_diffraction_minima": true,
+        "normalized_diffraction_profile": true
+      },
+      "direct_rayleigh_sommerfeld": [
+        {
+          "xy_um": [
+            0.0,
+            0.0
+          ],
+          "native_re_im": [
+            1.1787585781024268,
+            2.2254653325595575
+          ],
+          "independent_re_im": [
+            1.1848086131533606,
+            2.221787755971187
+          ],
+          "complex_error_relative_to_peak": 0.0028113772983844295
+        },
+        {
+          "xy_um": [
+            1.5,
+            0.0
+          ],
+          "native_re_im": [
+            0.7828536757451575,
+            2.1574815933302687
+          ],
+          "independent_re_im": [
+            0.7881864676393854,
+            2.151857627916574
+          ],
+          "complex_error_relative_to_peak": 0.003077524237362741
+        },
+        {
+          "xy_um": [
+            -1.5,
+            2.0
+          ],
+          "native_re_im": [
+            0.10812611656829993,
+            1.0645340032475847
+          ],
+          "independent_re_im": [
+            0.11110076972022609,
+            1.0590403421989967
+          ],
+          "complex_error_relative_to_peak": 0.002480699413935863
+        },
+        {
+          "xy_um": [
+            3.0,
+            1.5
+          ],
+          "native_re_im": [
+            -0.23327023555234405,
+            1.1114769852770296
+          ],
+          "independent_re_im": [
+            -0.23000909359762495,
+            1.1092940785041336
+          ],
+          "complex_error_relative_to_peak": 0.0015582721723953901
+        },
+        {
+          "xy_um": [
+            5.0,
+            -3.0
+          ],
+          "native_re_im": [
+            -0.034532497671012505,
+            -0.002912500008771811
+          ],
+          "independent_re_im": [
+            -0.03569697106048477,
+            -0.0057128020467519525
+          ],
+          "complex_error_relative_to_peak": 0.0012042607087803566
+        },
+        {
+          "xy_um": [
+            7.0,
+            0.0
+          ],
+          "native_re_im": [
+            0.12489030236995148,
+            0.18332129517878237
+          ],
+          "independent_re_im": [
+            0.12684758249550587,
+            0.18088099381781758
+          ],
+          "complex_error_relative_to_peak": 0.001242178773915518
+        },
+        {
+          "xy_um": [
+            0.0,
+            7.0
+          ],
+          "native_re_im": [
+            -0.1257154708721576,
+            -0.1610853160175062
+          ],
+          "independent_re_im": [
+            -0.12516249660358836,
+            -0.16417687109491552
+          ],
+          "complex_error_relative_to_peak": 0.0012470863221154546
+        }
+      ],
+      "focal_profiles": [
+        {
+          "axis": "x",
+          "analytic_first_dark_um": 6.328,
+          "native_first_dark_um": 6.374797981808809,
+          "relative_location_error": 0.007395382713149434,
+          "maximum_two_lobe_intensity_error": 0.003873412434260204
+        },
+        {
+          "axis": "y",
+          "analytic_first_dark_um": 3.164,
+          "native_first_dark_um": 3.1973087620113283,
+          "relative_location_error": 0.010527421621785216,
+          "maximum_two_lobe_intensity_error": 0.004472081585166876
+        }
+      ]
+    }
+  },
+  "mesh_changes": {},
+  "all_acquired_gates_passed": true
+}

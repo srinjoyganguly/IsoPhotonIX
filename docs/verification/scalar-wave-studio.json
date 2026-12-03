@@ -1,0 +1,56 @@
+{
+  "schema": "isophotonix-scalar-wave-installed-studio",
+  "version": 1,
+  "passed": true,
+  "job": "776a5ed3c7ce48afbb21dbafc9a48c38",
+  "project_id": "ce639a1be0624c8ebc4173f903ffffeb",
+  "explicit_target_required": true,
+  "subgrid_pupil_refused": true,
+  "actual_target": "CPU / NumPy",
+  "transverse_grid": [
+    192,
+    192
+  ],
+  "physical_pupil_diameter_um": 12,
+  "recorded_distances_um": [
+    0,
+    40,
+    80
+  ],
+  "focus_sampling_qualified": true,
+  "center": {
+    "xy_um": [
+      0,
+      0
+    ],
+    "field_re_im": [
+      1.0578179819381945,
+      1.961794125320775
+    ]
+  },
+  "keyboard_neighbor": {
+    "xy_um": [
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "field_re_im": [
+      1.0388489349860377,
+      1.9625358794290586
+    ]
+  },
+  "dark_phase_withheld": true,
+  "full_resolution_json_shape": [
+    192,
+    192
+  ],
+  "download_sha256": {
+    "results": "275b6257955cebb781282860269a32eb8d51f20bfc70c29ede597cb38a9d4cbe",
+    "python_and_notebook": "a878efd248270db9564bb1fc8dd07c844b5eae95f34ce95e90b1c3850d3da7cc"
+  },
+  "desktop_canvas_px": [
+    540,
+    540
+  ],
+  "mobile_canvas_px": 330,
+  "browser_errors": []
+}

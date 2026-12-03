@@ -1,0 +1,185 @@
+{
+  "schema": "isophotonix-scalar-wave-cpu-gpu",
+  "schema_version": 1,
+  "protocol_sha256": "16ebf58b33ebe79e58c2b3f08e3babb851f83749b0e2bd1804731c2fbfd87ee0",
+  "cases": {
+    "gaussian-coarse": {
+      "passed": true,
+      "cpu_job": "7b08ff7f26524e519f38db626402019f",
+      "gpu_job": "c7a464afb9714802bbfd005592633cc5",
+      "same_numerical_sources_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
+      "cpu_arrays_sha256": "b5665c0a22e9a7a7b5ef9174c4a9011b9b81eb003bfcd3208d294c870bd6442f",
+      "gpu_arrays_sha256": "fd14e7990a8f53602a76fd415d212702bb472ce12464a92d5ba23a7c65a45e7d",
+      "actual_gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "gpu_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "grid_xy": [
+        128,
+        128
+      ],
+      "padded_grid_xy": [
+        256,
+        256
+      ],
+      "distances_um": [
+        0.0,
+        20.0,
+        45.0,
+        90.0
+      ],
+      "maximum_complex_error_relative_to_peak": 2.482534153247273e-16,
+      "per_plane_error_relative_to_plane_peak": [
+        0.0,
+        2.7216048485612605e-16,
+        3.3694974172846054e-16,
+        4.060051163399343e-16
+      ],
+      "maximum_relative_forward_flux_difference": 2.220446049250313e-16,
+      "bitwise_identical_axes_pupil_and_masks": {
+        "phase_valid": true,
+        "x_um": true,
+        "y_um": true,
+        "distance_um": true,
+        "pupil_amplitude": true,
+        "plane_qualified": true
+      },
+      "gpu_stage_timings": {
+        "forward_fft_seconds": 0.27967594899746473,
+        "per_plane_wall_seconds": [
+          2.4080000002868474e-06,
+          0.29584163800245733,
+          0.008775788002822082,
+          0.006721941997966496
+        ],
+        "synchronized_fft_batches": 4,
+        "cuda_event_seconds": 0.5487248175144196,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.5728110459967866,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback."
+      },
+      "cpu_native_wall_seconds": 0.08516869399682037,
+      "gpu_native_wall_seconds": 1.750173596003151
+    },
+    "circle-coarse": {
+      "passed": true,
+      "cpu_job": "ea79739132ee40d99d09f6014c47d008",
+      "gpu_job": "504c2a7a2870461fb87aa46330e4417c",
+      "same_numerical_sources_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
+      "cpu_arrays_sha256": "33942164d83f2f6243534b45c0ab15850ef4b04c1b4963f79fe984c15145a383",
+      "gpu_arrays_sha256": "ebb2ce2db544f725e2a59c7295a56b9ae35dec7391ad21181ee6b0b79310fe8c",
+      "actual_gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "gpu_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "grid_xy": [
+        192,
+        192
+      ],
+      "padded_grid_xy": [
+        576,
+        576
+      ],
+      "distances_um": [
+        0.0,
+        40.0,
+        80.0
+      ],
+      "maximum_complex_error_relative_to_peak": 5.555631842025785e-16,
+      "per_plane_error_relative_to_plane_peak": [
+        0.0,
+        5.555631842025785e-16,
+        5.22037900490499e-16
+      ],
+      "maximum_relative_forward_flux_difference": 2.220446049250313e-16,
+      "bitwise_identical_axes_pupil_and_masks": {
+        "phase_valid": true,
+        "x_um": true,
+        "y_um": true,
+        "distance_um": true,
+        "pupil_amplitude": true,
+        "plane_qualified": true
+      },
+      "gpu_stage_timings": {
+        "forward_fft_seconds": 0.28543724400151405,
+        "per_plane_wall_seconds": [
+          2.043998392764479e-06,
+          0.3906225919999997,
+          0.010269786002027104
+        ],
+        "synchronized_fft_batches": 3,
+        "cuda_event_seconds": 0.6337351777553559,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.6624011659987445,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback."
+      },
+      "cpu_native_wall_seconds": 0.22396763600045233,
+      "gpu_native_wall_seconds": 1.8809636779988068
+    },
+    "slit-coarse": {
+      "passed": true,
+      "cpu_job": "cb3469f2a669444fa9bd3b55d34e58e6",
+      "gpu_job": "9d8f46c2f1464fb09c51c46821bf451f",
+      "same_numerical_sources_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
+      "cpu_arrays_sha256": "0441a32a768951a4178d3150c565bc5e2e5085867db0553fc77e745d5971fab4",
+      "gpu_arrays_sha256": "3863c7fc85bcaf9b164f813b09a89d6416f2fb1eb1ec651b83141cfd897435c0",
+      "actual_gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "gpu_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "grid_xy": [
+        192,
+        192
+      ],
+      "padded_grid_xy": [
+        576,
+        576
+      ],
+      "distances_um": [
+        0.0,
+        40.0,
+        80.0
+      ],
+      "maximum_complex_error_relative_to_peak": 5.576367139321299e-16,
+      "per_plane_error_relative_to_plane_peak": [
+        0.0,
+        4.826419821875708e-16,
+        5.576367139321299e-16
+      ],
+      "maximum_relative_forward_flux_difference": 0.0,
+      "bitwise_identical_axes_pupil_and_masks": {
+        "phase_valid": true,
+        "x_um": true,
+        "y_um": true,
+        "distance_um": true,
+        "pupil_amplitude": true,
+        "plane_qualified": true
+      },
+      "gpu_stage_timings": {
+        "forward_fft_seconds": 0.06721736899999087,
+        "per_plane_wall_seconds": [
+          1.4890028978697956e-06,
+          0.4099442660008208,
+          0.011113289001514204
+        ],
+        "synchronized_fft_batches": 3,
+        "cuda_event_seconds": 0.44309515738487243,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.462335827996867,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback."
+      },
+      "cpu_native_wall_seconds": 0.17024698900058866,
+      "gpu_native_wall_seconds": 1.7543816569996125
+    }
+  },
+  "all_passed": true
+}

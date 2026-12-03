@@ -1,0 +1,185 @@
+{
+  "schema": "isophotonix-scalar-external-gaussian",
+  "version": 1,
+  "protocol_sha256": "674de48cb6e9fd8852faebdea2225d87f046e565ad2aff17093a643d189b4585",
+  "reference_scope": "Ansys reports the input beam parameters and derived Rayleigh range in an OpticStudio tutorial. Lumerical documents its scalar Gaussian waist definition. Tidy3D provides the matching open analytical beam-source profile. These accessible quantities are the references; no commercial FDTD or singlet-lens result is implied.",
+  "sources": {
+    "ansys": "https://optics.ansys.com/hc/en-us/articles/11076041042067-How-to-model-laser-beam-propagation-in-OpticStudio-Part-1-Gaussian-beam-theory-and-ray-based-approach",
+    "lumerical": "https://optics.ansys.com/hc/en-us/articles/360034382854-Plane-wave-and-beam-source-Simulation-object",
+    "tidy3d": "https://docs.flexcompute.com/projects/tidy3d/en/v2.12.0/_modules/tidy3d/components/beam.html"
+  },
+  "published_observables": {
+    "rayleigh_range_um": 1383,
+    "divergence_mrad": 9
+  },
+  "archives": [
+    {
+      "samples_xy": [
+        128,
+        128
+      ],
+      "project_sha256": "22833908a44e73f0cddd936e67629c0e13ded3dcd1abfbac9397775e3c19efc3",
+      "arrays_sha256": "4257500149b783b7a0866a805cf8991760fb33975400ea63c7f8ae22a77f83b9",
+      "target": "CPU / NumPy",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "native_seconds": 0.08531142399806413,
+      "widths_at_recorded_z_xy_um": [
+        [
+          12.499999999993642,
+          12.499999999993644
+        ],
+        [
+          12.70267760431345,
+          12.70267760431345
+        ],
+        [
+          13.292180907395784,
+          13.292180907395784
+        ],
+        [
+          14.220483983933892,
+          14.220483983933892
+        ],
+        [
+          15.426544927214378,
+          15.426544927214378
+        ]
+      ],
+      "fitted_rayleigh_range_xy_um": [
+        1382.6867713686768,
+        1382.6867713686775
+      ],
+      "extrapolated_divergence_xy_mrad": [
+        9.040369994731561,
+        9.040369994731558
+      ],
+      "tidy3d_source_analytical_profile": [
+        {
+          "z_um": 0.0,
+          "eligible_phase_samples": 2009,
+          "max_complex_error_relative_to_plane_peak": 0.0,
+          "max_wrapped_phase_difference_rad": 0.0
+        },
+        {
+          "z_um": 250.0,
+          "eligible_phase_samples": 2077,
+          "max_complex_error_relative_to_plane_peak": 7.148145295930692e-06,
+          "max_wrapped_phase_difference_rad": 7.572680050807519e-06
+        },
+        {
+          "z_um": 500.0,
+          "eligible_phase_samples": 2253,
+          "max_complex_error_relative_to_plane_peak": 1.3016482352137086e-05,
+          "max_wrapped_phase_difference_rad": 1.513092625494664e-05
+        },
+        {
+          "z_um": 750.0,
+          "eligible_phase_samples": 2593,
+          "max_complex_error_relative_to_plane_peak": 1.709970887637025e-05,
+          "max_wrapped_phase_difference_rad": 2.1242744156170862e-05
+        },
+        {
+          "z_um": 1000.0,
+          "eligible_phase_samples": 3061,
+          "max_complex_error_relative_to_plane_peak": 1.9404602695641393e-05,
+          "max_wrapped_phase_difference_rad": 2.3471968647161243e-05
+        }
+      ],
+      "gates": {
+        "measured_radius_moments": true,
+        "rayleigh_length": true,
+        "far_field_slope": true,
+        "tidy3d_source_amplitude": true,
+        "tidy3d_eligible_source_phase": true
+      }
+    },
+    {
+      "samples_xy": [
+        256,
+        256
+      ],
+      "project_sha256": "1855d654b6848f61b6fde5e517b6589040fbb9f73990623974c2f39710e40eba",
+      "arrays_sha256": "729c209ebdcb7b39e616dd8f0b16f438bf4369e3c6bb5e85413c3361493dfc4e",
+      "target": "CPU / NumPy",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "native_seconds": 0.2838408650022757,
+      "widths_at_recorded_z_xy_um": [
+        [
+          12.499999999993939,
+          12.499999999993939
+        ],
+        [
+          12.702677604315213,
+          12.70267760431521
+        ],
+        [
+          13.292180907402544,
+          13.292180907402544
+        ],
+        [
+          14.220483984076635,
+          14.220483984076635
+        ],
+        [
+          15.426544930341796,
+          15.426544930341796
+        ]
+      ],
+      "fitted_rayleigh_range_xy_um": [
+        1382.6867707642741,
+        1382.6867707642743
+      ],
+      "extrapolated_divergence_xy_mrad": [
+        9.040369998683518,
+        9.040369998683516
+      ],
+      "tidy3d_source_analytical_profile": [
+        {
+          "z_um": 0.0,
+          "eligible_phase_samples": 8037,
+          "max_complex_error_relative_to_plane_peak": 0.0,
+          "max_wrapped_phase_difference_rad": 0.0
+        },
+        {
+          "z_um": 250.0,
+          "eligible_phase_samples": 8301,
+          "max_complex_error_relative_to_plane_peak": 7.159718165283101e-06,
+          "max_wrapped_phase_difference_rad": 7.640363415709469e-06
+        },
+        {
+          "z_um": 500.0,
+          "eligible_phase_samples": 9085,
+          "max_complex_error_relative_to_plane_peak": 1.3014067833288416e-05,
+          "max_wrapped_phase_difference_rad": 1.5288040168379216e-05
+        },
+        {
+          "z_um": 750.0,
+          "eligible_phase_samples": 10405,
+          "max_complex_error_relative_to_plane_peak": 1.7098568406905468e-05,
+          "max_wrapped_phase_difference_rad": 2.1613280595917315e-05
+        },
+        {
+          "z_um": 1000.0,
+          "eligible_phase_samples": 12257,
+          "max_complex_error_relative_to_plane_peak": 1.9394159002731084e-05,
+          "max_wrapped_phase_difference_rad": 2.382712710618925e-05
+        }
+      ],
+      "gates": {
+        "measured_radius_moments": true,
+        "rayleigh_length": true,
+        "far_field_slope": true,
+        "tidy3d_source_amplitude": true,
+        "tidy3d_eligible_source_phase": true
+      }
+    }
+  ],
+  "normalized_complex_mesh_difference": 4.377293430839454e-08,
+  "passed": true
+}

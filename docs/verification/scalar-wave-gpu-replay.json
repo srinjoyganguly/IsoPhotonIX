@@ -1,0 +1,98 @@
+{
+  "schema": "isophotonix-scalar-wave-native-replay-v1",
+  "job": "504c2a7a2870461fb87aa46330e4417c",
+  "case": "circle-coarse-gpu",
+  "target": "gpu",
+  "passed": true,
+  "executions": {
+    "python": {
+      "source_bundle_sha256": "afd60c92b1fffe385d69e253f3f6bdcde19e8dd7a7a769004577078d89846d14",
+      "reference_actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "replay_actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "wall_seconds": 3.5018540839992056,
+      "timings": {
+        "forward_fft_seconds": 0.06017743399934261,
+        "per_plane_wall_seconds": [
+          2.6170018827542663e-06,
+          0.3548435070006235,
+          0.009505104000709252
+        ],
+        "synchronized_fft_batches": 3,
+        "cuda_event_seconds": 0.3843513116836548,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.4010090659976413,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback."
+      },
+      "relative_max_complex_difference": 0.0,
+      "bitwise_identical_arrays": {
+        "field_complex": true,
+        "phase_valid": true,
+        "x_um": true,
+        "y_um": true,
+        "distance_um": true,
+        "pupil_amplitude": true,
+        "plane_qualified": true
+      },
+      "native_audit": {
+        "all_arrays_exact": true,
+        "physical_results_passed": true,
+        "actual_target_preserved": true,
+        "versions_match": true,
+        "recorded_implementation_preserved": true
+      },
+      "passed": true
+    },
+    "notebook": {
+      "source_bundle_sha256": "afd60c92b1fffe385d69e253f3f6bdcde19e8dd7a7a769004577078d89846d14",
+      "reference_actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "replay_actual_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2"
+      },
+      "wall_seconds": 7.437715411000681,
+      "timings": {
+        "forward_fft_seconds": 0.061544297997897957,
+        "per_plane_wall_seconds": [
+          2.2469976102001965e-06,
+          0.35819544900004985,
+          0.011736469001334626
+        ],
+        "synchronized_fft_batches": 3,
+        "cuda_event_seconds": 0.39089561557769775,
+        "cuda_clock_note": null,
+        "synchronized_fft_wall_seconds": 0.40702341699943645,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback."
+      },
+      "relative_max_complex_difference": 0.0,
+      "bitwise_identical_arrays": {
+        "field_complex": true,
+        "phase_valid": true,
+        "x_um": true,
+        "y_um": true,
+        "distance_um": true,
+        "pupil_amplitude": true,
+        "plane_qualified": true
+      },
+      "native_audit": {
+        "all_arrays_exact": true,
+        "physical_results_passed": true,
+        "actual_target_preserved": true,
+        "versions_match": true,
+        "recorded_implementation_preserved": true
+      },
+      "executed_code_cells": 6,
+      "all_executed": true,
+      "plotted_field": true,
+      "passed": true
+    }
+  }
+}
