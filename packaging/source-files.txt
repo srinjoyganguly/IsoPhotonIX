@@ -261,6 +261,7 @@ frontend/src/MaterialFitFields.tsx
 frontend/src/MaterialFitOrigin.tsx
 frontend/src/MaterialTableComparison.tsx
 frontend/src/MeasuredCircuit.tsx
+frontend/src/MetricGratingControl.tsx
 frontend/src/ModalMesh.tsx
 frontend/src/ModalPorts.tsx
 frontend/src/ParameterSweep.tsx
