@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEven
 import { request } from './api';
 import { StudioCommands } from './StudioCommands';
 import { ProjectStorage } from './ProjectStorage';
-import { finiteStripStarter, gapStarter, isModalStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
+import { finiteStripStarter, gapStarter, routedStripStarter, isModalStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
 import './studio.css';
 
 const GeometryEditor = lazy(() => import('./GeometryEditor').then(module => ({default:module.GeometryEditor})));
@@ -122,7 +122,9 @@ export default function ProjectStudio() {
     e.preventDefault(); if(!name.trim()) return;
     setBusy(true);setError('');setWarning('');
     try {
-      const geometry = template==='strip' ? await finiteStripStarter() : template==='gap' ? await gapStarter() : undefined;
+      const starters: Record<string, typeof finiteStripStarter> = {strip: finiteStripStarter, gap: gapStarter, route: routedStripStarter};
+      const starter = starters[template];
+      const geometry = starter ? await starter() : undefined;
       await enter(await request<Project>('/api/projects/new',{name:name.trim(),geometry}));
     }
     catch(e) {setError((e as Error).message);}
@@ -150,7 +152,7 @@ export default function ProjectStudio() {
       <main className="studio-home"><h1>Projects</h1>
       <div className="project-actions"><section className="studio-card"><h2>New project</h2><form className="studio-form" onSubmit={create}>
         <label>Project name<input placeholder="Untitled photonic circuit" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
-        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option></select></label>
+        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option></select></label>
         <button className="studio-action primary" disabled={busy || !name.trim()}>Create project</button></form></section>
         <section className="studio-card open-card"><h2>Open project</h2><p>Open a local project file, geometry document, finite-layout field study or two-port study.</p>
         <button className="studio-action" onClick={selectFile} disabled={busy}>Choose file…</button></section></div>

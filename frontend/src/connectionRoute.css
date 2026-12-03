@@ -1,0 +1,25 @@
+.connection-route {margin-top:14px;border-top:1px solid #3b525d;padding:16px 0 2px}
+.connection-route form {display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.connection-route form label {display:grid;gap:5px;font-size:13px}
+.connection-route input {max-width:175px;padding:6px 8px;border:1px solid #788b95;border-radius:4px;font:inherit;background:#10202b;color:#e7f4f6}
+.connection-route button:focus-visible,.connection-route input:focus-visible {outline:2px solid #87efdc;outline-offset:3px}
+.route-candidate {max-width:660px}
+.route-candidate h4 {margin:16px 0 8px;font-size:15px;color:inherit}
+.route-figure {margin:0}
+.route-figure svg {width:100%;height:180px;display:block;background:#101e2a;border:1px solid #405765;border-radius:5px}
+.route-figure g[data-route-solid] > :not(title) {vector-effect:non-scaling-stroke;stroke-width:1}
+.route-figure g[data-route-solid=existing] {fill:#5e718c;stroke:#b3c1d5}
+.route-figure g[data-route-solid=candidate] {fill:#56d4b7;stroke:#adf5e2}
+.route-figure .route-joint {fill:#fff;stroke:#122c39;stroke-width:1;vector-effect:non-scaling-stroke}
+.route-figure figcaption {display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;font-size:12px;line-height:1.5;margin-top:5px}
+.route-figure figcaption span {display:inline-flex;align-items:center;gap:5px}
+.route-swatch {width:10px;height:10px;border:1px solid #526671;border-radius:2px}
+.route-swatch.candidate {background:#56d4b7}.route-swatch.existing {background:#70849f}
+.connection-route .route-error {color:#ffb8aa}
+.connection-route .route-proof {margin:6px 0 12px}
+@media(max-width:580px){.route-figure svg{height:135px}.connection-route form{align-items:stretch}.connection-route input{max-width:100%;width:100%}}
+@media(min-width:960px){
+  .connection-body:has(.connection-route) {grid-template-columns:minmax(255px,.65fr) minmax(0,1fr)}
+  .connection-body .connection-list:has(.connection-route) {max-height:none}
+  .connection-body:has(.connection-route) .port-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

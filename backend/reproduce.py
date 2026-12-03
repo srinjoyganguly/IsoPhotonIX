@@ -63,7 +63,7 @@ def _base_files():
 
 def _design_sources():
     files={f'design_source/{module}.py':(ROOT/'backend'/f'{module}.py').read_bytes()
-           for module in ('component_library','geometry_draft','library_layout')}
+           for module in ('component_library','geometry_draft','library_layout','routing')}
     files['design_source/__init__.py']=b'"""Parametric geometry and circuit connections."""\n'
     return files
 

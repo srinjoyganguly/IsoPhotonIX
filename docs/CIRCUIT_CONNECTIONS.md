@@ -15,7 +15,15 @@ The two strips above are 5 µm apart with a 90° facing error. **Align connectio
 5. Select **Disconnect** to remove the saved link. The solids retain their positions. Deleting an instance also removes its attached links. Undo restores the instance and the links together.
 6. Export the design as JSON, Python or a Jupyter notebook. The stand-alone geometry program and notebook reproduce the saved geometry and connections. The notebook displays each pair’s current alignment.
 
-**What the field solver sees.** Both Meep and FDTDX use the materials and physical solids. A gap remains a gap until geometry changes. The alignment check measures positions, directions and widths. A mode mismatch, radiation loss or manufacturing violation needs its own study. Automatic bend routing, hierarchy, process layers, Boolean operations, GDS round-trips and fabrication design-rule checks remain in the [product checklist](NEXT_CHUNKS.md).
+**What the field solver sees.** Both Meep and FDTDX use the materials and physical solids. A gap remains a gap until geometry changes. The alignment check measures positions, directions and widths. A mode mismatch, radiation loss or manufacturing violation needs its own study. General obstacle-avoiding routing, hierarchy, process layers, Boolean operations, GDS round-trips and fabrication design-rule checks remain in the [product checklist](NEXT_CHUNKS.md).
+
+## Insert a physical route
+
+Choose the offset-waveguides starter in Studio. In the component connections panel, select the planned link and set a minimum centreline radius in µm. **Preview route** displays the generated mask, actual terminal positions, guide width and height, arc length and minimum radius. **Insert waveguide** adds the accepted component and two aligned links as one undoable edit. An intervening solid, insufficient radius, incompatible port or out-of-domain route prevents insertion and preserves the design. [Measured browser preview](verification/circuit-route-studio.png)
+
+This operation supports opposing coplanar ports with matching physical rectangular faces, widths, heights and material. A zero transverse offset gives a strip. For longitudinal span L and signed transverse offset d, the smooth centreline is y = d[1 − cos(πx/L)]/2. Its minimum centreline radius is 2L²/(π²|d|). Collision checks use the polygon that reaches the solver and all overlapping physical solids, including hidden objects. Process clearance and foundry design rules need their own checks.
+
+A 6 µm longitudinal span with a 2 µm offset produces 6.3921998016 µm centreline length and 3.6475626111 µm minimum radius. Two real Meep field studies compared this routed geometry with the same two separated access guides. Both used the same current, 197 × 109 × 41 grid, 624 steps and 65 fs duration. The route changed 3,775 dielectric cells. At the recorded final time the output-window peak |Ey| was 0.392227 with the route and 0.116953 without it (arbitrary source units). These are dipole field snapshots. Normalized port transmission needs a separate modal study. [Full field comparison](verification/circuit-route-field.json)
 
 ## Measured fields of a connected pair
 

@@ -1,5 +1,5 @@
 import { request } from './api';
-import type { GeometryDocument, Vec3 } from './geometryModel';
+import type { ComponentInstance, GeometryDocument, Vec3 } from './geometryModel';
 
 export type FieldSettings = {
   schema_version: 6; study_type: 'layout-3d'; solver: 'meep' | 'fdtdx'; device: 'cpu' | 'gpu';
@@ -38,6 +38,20 @@ export async function gapStarter(): Promise<GeometryDocument> {
   const native = await request<unknown>('/api/ports3d/example?kind=gap');
   const migrated = await request<Project>('/api/projects/validate', native);
   return migrated.geometry;
+}
+
+export async function routedStripStarter(): Promise<GeometryDocument> {
+  const strip = {component_id: 'strip', parameters: {length_um: 2, width_um: .5, height_um: .22}};
+  type Placed = {geometry: GeometryDocument; component: ComponentInstance};
+  const left = await request<Placed>('/api/library/build', {...strip, placement: {x: -4}});
+  const right = await request<Placed>('/api/library/place', {
+    ...strip, geometry: left.geometry, placement: {x: 4, y: 2}, material_id: left.component.material_id, fit_domain: true,
+  });
+  const linked = await request<{geometry: GeometryDocument}>('/api/library/connect', {
+    geometry: right.geometry, moving_component: left.component.id, moving_port: 'out',
+    fixed_component: right.component.id, fixed_port: 'in', align: false,
+  });
+  return {...linked.geometry, name: 'Offset strip waveguides'};
 }
 
 let connection: Promise<IDBDatabase> | undefined;

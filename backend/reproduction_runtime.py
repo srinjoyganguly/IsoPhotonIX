@@ -311,7 +311,7 @@ def _design_module(name):
     import importlib.util
     folder = BUNDLE / 'design_source'
     identity = hashlib.sha256(b''.join((folder / (part + '.py')).read_bytes()
-        for part in ('component_library', 'geometry_draft', 'library_layout'))).hexdigest()[:16]
+        for part in ('component_library', 'geometry_draft', 'library_layout', 'routing'))).hexdigest()[:16]
     package = 'photonics_design_' + identity
     if package not in sys.modules:
         spec = importlib.util.spec_from_file_location(package, folder / '__init__.py', submodule_search_locations=[str(folder)])
@@ -349,6 +349,13 @@ def connect_ports(geometry, moving_component, moving_port, fixed_component, fixe
     check_bundle()
     return _design_module('library_layout').connect_ports(
         geometry,moving_component,moving_port,fixed_component,fixed_port,align,fit_domain)['geometry']
+
+
+def route_ports(geometry, moving_component, moving_port, fixed_component, fixed_port, *, min_radius_um=2.):
+    """Physically insert a route between fixed ports and return its geometry and metrics."""
+    check_bundle()
+    return _design_module('routing').route_ports(
+        geometry,moving_component,moving_port,fixed_component,fixed_port,min_radius_um)
 
 
 def disconnect_ports(geometry, connection_id):

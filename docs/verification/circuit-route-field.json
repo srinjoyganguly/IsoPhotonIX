@@ -1,0 +1,91 @@
+{
+  "schema": "isophotonix-circuit-route-field-v1",
+  "route": {
+    "family": "s_bend",
+    "length_um": 6.3921998015858525,
+    "forward_span_um": 6.0,
+    "signed_offset_um": 2.0,
+    "min_radius_um": 3.64756261112416,
+    "requested_min_radius_um": 2.0,
+    "material_id": "generic-core",
+    "width_um": 0.5,
+    "height_um": 0.22
+  },
+  "wavelength_um": 1.55,
+  "resolution": 16,
+  "duration_fs": 65.0,
+  "dipole_um": [
+    -4,
+    0,
+    0
+  ],
+  "reference": "The same fixed access strips separated by empty cladding on the identical grid.",
+  "final_time_relative_l2_threshold": 0.001,
+  "measured": {
+    "lead_samples": 512,
+    "output_lead_peak_routed": 0.392227441072464,
+    "output_lead_peak_empty": 0.11695310473442078,
+    "relative_l2_final_time_lead_difference": 1.0026236772537231,
+    "material_cells_changed": 3775
+  },
+  "runs": {
+    "routed": {
+      "job": "53c31c15db0c48b2ae080db9fa75a40a",
+      "sha256": {
+        "project.json": "54f30ec1edc8092417c115b1842f248507afd6673bdeed41162ef6c709f25d67",
+        "config.json": "bb04fe81d5bc89dbf24ce802043753b0e1d7800828a4c060b2f27b2d8da604e5",
+        "arrays.npz": "ff4bdf7de64087131f948169509aad2e226f5bb6b6edd544d2817834a8f9349c",
+        "metadata.json": "2c1e5efd38ab436f5b19466ed32f388b24f68572aee49fd295e94755b7f0d200",
+        "implementation.zip": "9cab60706636279112c566d7013027929be8072fc749b2ce72f7996e578c75fe"
+      },
+      "native_worker_seconds": 17.940594224999586,
+      "grid_xyz": [
+        197,
+        109,
+        41
+      ],
+      "time_steps": 624,
+      "actual_device": "CPU",
+      "field_shape_zyx": [
+        41,
+        109,
+        197
+      ],
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      }
+    },
+    "gap": {
+      "job": "2fa7bb7820614610a91cb7e61962c701",
+      "sha256": {
+        "project.json": "88b1bfd99d7649b6d5190d54495dba6bdde8b24927e5133cd664e24cf0aa0f3f",
+        "config.json": "fffb3a575c4d0c834a358353972e0ecc5a6d23ec713f7a7c1708408727cbede9",
+        "arrays.npz": "1b4f78e7ecd7cbef97e01ca545fdf6a929b176c1d965df3be896b849dca6b36c",
+        "metadata.json": "364c0f3a7ff7bb27724b7038a719538b6963c6c2d10a92adad6fb45c96cfac75",
+        "implementation.zip": "9cab60706636279112c566d7013027929be8072fc749b2ce72f7996e578c75fe"
+      },
+      "native_worker_seconds": 22.692229004998808,
+      "grid_xyz": [
+        197,
+        109,
+        41
+      ],
+      "time_steps": 624,
+      "actual_device": "CPU",
+      "field_shape_zyx": [
+        41,
+        109,
+        197
+      ],
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      }
+    }
+  },
+  "passed": true,
+  "scope": "Ey snapshot comparison at one time and one mesh. No modal transmission, loss or phase qualification."
+}

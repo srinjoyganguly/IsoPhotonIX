@@ -15,7 +15,7 @@ Use **Studies & results → Compare propagation** to check measured guide indice
 The tested development platform is Ubuntu 24.04 under WSL2 with Python 3.11. From a checkout with the frontend built, or from a built source distribution, install the application in a Python environment. A wheel includes the compiled interface.
 
 ```bash
-python -m pip install /path/to/isophotonix-0.14.0a3-py3-none-any.whl
+python -m pip install /path/to/isophotonix-0.14.0a4-py3-none-any.whl
 isophotonix doctor
 isophotonix web
 ```
@@ -29,7 +29,7 @@ Open the local address printed by the launcher. Use `isophotonix desktop` for a 
 | Finite 3D layout | Meep CPU or FDTDX CPU/CUDA. Inspect signed electric-field components, dielectric samples and an immutable run snapshot. The dipole amplitude is arbitrary. | [3D layout and component guide](docs/LAYOUT_FIELDS.md) |
 | Guided ports | Dedicated modal studies measure complex amplitudes at specified port planes. Phase, settling and mesh checks belong to each case. | [Ports and S-parameters](docs/3D_PORTS.md) |
 | Calibrated components | Coupler, splitter, multimode joint, ring and grating presets. GPU execution, numerical convergence and agreement with a commercial reference each have their own evidence. Absolute ring powers and grating mesh gates remain open. | [Calibration checklist](docs/CALIBRATED_COMPONENTS.md) · [Commercial comparisons](docs/CALIBRATED_VENDOR_CHECKS.md) |
-| Circuit layout | Place, connect, move and delete instances, use undo/redo, and check named-port alignment. | [Connections and limits](docs/CIRCUIT_CONNECTIONS.md) |
+| Circuit layout | Place, connect, move and delete instances, preview and insert a radius-checked strip or S-bend, and inspect both aligned port connections. | [Connections and limits](docs/CIRCUIT_CONNECTIONS.md) |
 | Mode, cavity and propagation references | Scoped MPB, passive Meep and BeamZ reference workflows are available in the reference workspace. | [Passive cavity](docs/PASSIVE_CAVITY.md) · [BeamZ](docs/BEAMZ_REFERENCE.md) |
 
 ## Results, reference data and storage

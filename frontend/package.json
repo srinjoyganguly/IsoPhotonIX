@@ -1,6 +1,6 @@
 {
   "name": "isophotonix-ui",
-  "version": "0.14.0-preview.3",
+  "version": "0.14.0-preview.4",
   "private": true,
   "type": "module",
   "scripts": {

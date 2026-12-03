@@ -53,7 +53,7 @@ async def lifespan(app):
         manager.shutdown()
 
 
-app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.3", lifespan=lifespan)
+app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.4", lifespan=lifespan)
 
 app.include_router(project_api.router)
 
@@ -85,7 +85,7 @@ async def propagation_analysis(request: Request, format: Literal['json', 'csv'] 
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "version": "0.14.0-preview.3", "compute": "local"}
+    return {"status": "ok", "version": "0.14.0-preview.4", "compute": "local"}
 
 
 class LibraryPlacement(BaseModel):
@@ -145,6 +145,25 @@ class PortAlignment(BaseModel):
     fixed_component: str = Field(min_length=1, max_length=80)
     fixed_port: str = Field(min_length=1, max_length=80)
     fit_domain: bool = False
+
+
+class PortRoute(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    geometry: dict
+    moving_component: str = Field(min_length=1, max_length=80)
+    moving_port: str = Field(min_length=1, max_length=80)
+    fixed_component: str = Field(min_length=1, max_length=80)
+    fixed_port: str = Field(min_length=1, max_length=80)
+    min_radius_um: float = Field(default=2., gt=0, le=1000, allow_inf_nan=False)
+
+
+@app.post('/api/library/route')
+def library_route(request: PortRoute):
+    from .routing import route_ports
+    try:
+        return route_ports(**request.model_dump())
+    except (ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 @app.post('/api/library/align')

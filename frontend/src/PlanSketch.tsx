@@ -21,7 +21,7 @@ const format = (n: number) => Number(n.toFixed(5)).toString();
 function path(points: Vec2[], closed = false) {
   return points.length ? points.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ') + (closed ? ' Z' : '') : '';
 }
-function footprint(object: GeometryObject) {
+export function geometryFootprint(object: GeometryObject) {
   if (object.kind === 'polygon') return <path fillRule="evenodd" d={[object.vertices!, ...object.holes!].map(p => path(p, true)).join(' ')}/>;
   if (object.kind === 'box') return <rect x={-object.size.x / 2} y={-object.size.y / 2} width={object.size.x} height={object.size.y}/>;
   if (object.kind === 'cylinder') return <circle r={object.radius}/>;
@@ -254,7 +254,7 @@ function PlanSketch({scene, selectedId, onSelect, onApply}: Props) {
           const d = offset && moved.has(object.id) ? offset : {x:0,y:0};
           return <g key={object.id} className={`plan-object ${object.id===selectedId?'current':member && object.component_id===member.id?'member':''} ${object.refractive_index<=1.6?'background':''}`}
             data-plan-object={object.id} transform={`translate(${object.position.x+d.x} ${object.position.y+d.y}) rotate(${object.rotation_deg})`}
-            onPointerDown={e=>beginMove(e,object)}>{footprint(object)}</g>;
+            onPointerDown={e=>beginMove(e,object)}>{geometryFootprint(object)}</g>;
         })}
         {tool !== 'move' && <g pointerEvents="none">
           {preview.length >= 3 && <path className="plan-preview" d={path(preview,true)}/>}

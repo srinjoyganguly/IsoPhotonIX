@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { request } from './api';
+import { ConnectionRoute } from './ConnectionRoute';
 import {
   connectedPorts, portRelation, validateGeometryDocument,
   type CircuitConnection, type ComponentInstance, type GeometryDocument, type LayoutPort, type PortEndpoint,
@@ -23,6 +24,8 @@ function matches(end: PortEndpoint, component: ComponentInstance, port: LayoutPo
 }
 
 export function PortAlignment({ scene, selected, selectedId, names, onApply }: Props) {
+  const [routeId, setRouteId] = useState<string | null>(null);
+  const [initiallyOpen] = useState(() => connectedPorts(scene).some(row => !row.relation.aligned));
   const [sourceId, setSourceId] = useState('');
   const [targetId, setTargetId] = useState('');
   const [sourcePort, setSourcePort] = useState('');
@@ -82,7 +85,7 @@ export function PortAlignment({ scene, selected, selectedId, names, onApply }: P
   const occupied = !!(sourceOwner || targetOwner) && !existing;
   const sameWidth = pair && portRelation(pair.from, pair.to).widthsMatch;
 
-  return <details className="port-alignment" onChange={() => setFeedback(null)}>
+  return <details className="port-alignment" open={initiallyOpen} onChange={() => setFeedback(null)}>
     <summary>Component connections{rows.length > 0 && <span className="connection-count">{rows.length}</span>}</summary>
     <div className="connection-body">
     {pair ? <fieldset disabled={busy}>
@@ -123,10 +126,13 @@ export function PortAlignment({ scene, selected, selectedId, names, onApply }: P
           <div><dt>Width difference</dt><dd>{quantity(relation.widthDifference)} µm</dd></div>
         </dl>
         <div className="connection-actions">
+          {!relation.aligned && relation.widthsMatch && <button type="button" className="button primary compact" disabled={busy}
+            aria-expanded={routeId === edge.id} onClick={() => setRouteId(routeId === edge.id ? null : edge.id)}>Route waveguide</button>}
           {!relation.aligned && relation.widthsMatch && <button type="button" className="button secondary compact" disabled={busy}
             onClick={() => void join(first, a, second, b, 'snap')}>Align connection</button>}
           <button type="button" className="button secondary compact" disabled={busy} onClick={() => void disconnect(edge)}>Disconnect</button>
         </div>
+        {!relation.aligned && routeId === edge.id && <ConnectionRoute key={edge.id} scene={scene} edge={edge} onInsert={onApply}/>}
       </li>)}
     </ul>}
     </div>
