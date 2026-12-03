@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from backend.dataset_catalog import catalog, fetch
+from backend.dataset_catalog import cache_path, catalog, fetch
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = 'docs/verification/component-library-mobile.png'
@@ -31,6 +31,20 @@ class DatasetCatalogTests(unittest.TestCase):
         row = catalog(ROOT)[ID]
         self.assertEqual(row['bytes'], 612338)
         self.assertIn('/' + row['revision'] + '/' + ID, row['url'])
+
+    def test_historical_support_membership_cache_types_and_preserved_timing_sources(self):
+        import hashlib
+        rows=[r for r in catalog(ROOT).values() if r.get('collection')=='historical-validation-support']
+        proof=json.loads((ROOT/'docs/verification/historical-support-recovery.json').read_bytes())
+        names=sorted(r['path'] for r in rows)
+        self.assertEqual(hashlib.sha256(('\n'.join(names)+'\n').encode()).hexdigest(),proof['cohort_list_sha256'])
+        self.assertEqual(sum(r['bytes'] for r in rows),proof['original_bytes'])
+        ledger=json.loads((ROOT/'docs/verification/v014-gpu-performance.json').read_bytes())['source_sha256']
+        for row in rows:
+            name=Path(row['path'])
+            self.assertNotIn(name.name,ledger)
+            folder='archived-figures' if name.suffix=='.svg' else 'archived-receipts'
+            self.assertEqual(cache_path(ROOT,row),ROOT/'datasets'/folder/(row['sha256']+name.suffix))
 
     def test_concurrent_readers_recover_verified_file_without_second_download(self):
         source = self.root / 'source'

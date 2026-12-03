@@ -60,7 +60,7 @@ maximum forward phase difference was 0.102 radians. Refining from 16 to 20
 cells/µm changed forward phase by up to 0.054 radians in Meep and 0.064 radians
 in FDTDX.
 These differences help assess each observable separately.
-[Browser comparison](verification/v09-taper-ports-comparison.json) ·
+[Browser comparison](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-taper-ports-comparison.json) ·
 [FDTDX native checks and refinement](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-taper-ports.json).
 
 All six taper-port replays from the browser downloads (Python and notebook on

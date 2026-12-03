@@ -199,7 +199,7 @@ and an adiabatic cross fraction of 0.039901. The latter excludes radiation and
 reflection and does not reproduce this finite circuit's cross fraction.
 On the separately matched Ansys SOI geometry at 80 cells/µm, the computed
 full-transfer length was 12.9732 µm versus 12.8827 µm published (0.702%
-difference). [MPB modes, mesh and quadrature controls](verification/v011-multiport-mpb.json).
+difference). [MPB modes, mesh and quadrature controls](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-multiport-mpb.json).
 
 At the same wavelength, the centre-left splitter launch delivered 0.4041365
 and 0.3887955 to the lower and upper fundamental modes. The normalized split
@@ -232,7 +232,7 @@ mesh and the physical x planes. For a routed off-lane output the straight
 path defines a longitudinal baseline, not a path along the device bends.
 The physical S matrix and its phase are retained separately. This comparison
 uses neither a fitted phase shift nor a static eigenmode estimate of
-propagation. [Measured straight/physical/excess phases](verification/v011-multiport-excess-phase.json).
+propagation. [Measured straight/physical/excess phases](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-multiport-excess-phase.json).
 
 At 1.55 µm in the splitter, FDTDX's legacy CUDA sampling and Meep differed by
 2.2346 and 2.2390 radians in the two forward device phases (FDTDX minus Meep);
@@ -290,7 +290,7 @@ fraction and 0.95431 dB excess loss. Its nominal values were 50.967% and
 matrices remain the measured 16-cell results; these refinements bound the
 observed sensitivity of the two tested columns. Two mesh points do not
 establish a converged continuum scattering phase.
-[Native control matrices, convergence checks and numerical digests](verification/v011-meep-multiport-sensitivities.json).
+[Native control matrices, convergence checks and numerical digests](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-meep-multiport-sensitivities.json).
 
 ### Supplementary 24-cell incident columns
 
@@ -315,8 +315,8 @@ material assignment breaks mirror symmetry at four transverse interface
 coordinates across its parallel region, affecting 1,152 sampled voxels. The
 matched physical density does not guarantee matching material discretization
 or convergence to a continuum phase. The receipts retain every complex
-coefficient for the excited column. [Coupler](verification/v011-multiport-refined-coupler24.json) ·
-[Splitter](verification/v011-multiport-refined-splitter24.json) ·
+coefficient for the excited column. [Coupler](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-multiport-refined-coupler24.json) ·
+[Splitter](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-multiport-refined-splitter24.json) ·
 [CUDA interface audit](verification/v011-fdtdx-coupler-boundary-ties.json).
 At 16 cells/µm the lower-port power was 0.40414 for Meep versus 0.36595
 for the corrected FDTDX run.

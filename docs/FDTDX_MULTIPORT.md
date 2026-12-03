@@ -100,7 +100,7 @@ with `legacy-x` measured +0.6685. Their measured 9.5 µm phases were
 +99.4040 and +101.6066 radians, respectively. The independent short spacing
 accounts for the 2.2026-radian difference within 0.001 radians at this
 wavelength. It does not establish agreement on a device or correct its
-phases. [Measured near/far phase and sampling positions](verification/v011-multiport-phase-audit.json).
+phases. [Measured near/far phase and sampling positions](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-multiport-phase-audit.json).
 
 Repeating that control with `yee-aligned` gave +0.65375 radians per cell
 and +99.37049 radians over 9.5 µm. Against the same Meep reference the

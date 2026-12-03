@@ -81,7 +81,7 @@ qualify the sampled excitation and field recording of each preset. [Meep runs](h
   six executions. [Replay record](verification/v09-layout-exports.json)
 - An exported hand-drawn scene with a substrate, ring, bus and edited contours
   completed a separate Meep run at 3 µm. Its saved geometry matched the
-  browser export exactly. [Sketch solve](verification/v09-sketch-field.json) · [Sketch interaction](verification/v09-sketch-browser.json)
+  browser export exactly. [Sketch solve](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-sketch-field.json) · [Sketch interaction](verification/v09-sketch-browser.json)
 - All 20 original v0.7 generators matched archived geometry in 60 comparisons.
   All 27 families opened in the browser and reproduced their geometry in
   standalone design code. [Compatibility](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-legacy-library-audit.json) · [Design replays](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-library-exports.json)
@@ -95,7 +95,7 @@ The seven additions were also run on FDTDX CPU and NVIDIA using the same
 configurations as their Meep cases. All seven input material digests matched.
 CPU/GPU native material arrays and coordinates matched exactly. The largest
 electric-field relative L2 difference across the seven was 2.81 × 10⁻⁶ on
-the displayed grid. [FDTDX CPU cases](verification/v09-new-family-fields-fdtdx-cpu.json)
+the displayed grid. [FDTDX CPU cases](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-new-family-fields-fdtdx-cpu.json)
 · [NVIDIA cases and comparisons](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-new-family-fields-fdtdx-gpu.json).
 
 ## Sampling dielectric boundaries

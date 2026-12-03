@@ -59,4 +59,4 @@ steps and sampled a 100 × 200 electric-field plane. The propagated peak was
 1.14091158 on CPU and 1.14091170 on CUDA in source-relative units. The
 simulated permittivity spanned 1 to 4 on both. A separate check hid the GPU
 and confirmed explicit CUDA execution failed. The 92 wheel hashes were checked
-against their published PyPI release records. [Installation evidence](verification/v010-managed-fdtdx.json).
+against their published PyPI release records. [Installation evidence](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-managed-fdtdx.json).

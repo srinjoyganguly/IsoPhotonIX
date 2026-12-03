@@ -48,7 +48,7 @@ Quantitative accuracy requires refinement of the chosen geometry and observable.
   matched the expected taper and leads. CPU/GPU field relative L2 difference
   was 1.77 × 10⁻⁶ on identical coordinate and material grids. Changing to a
   straight guide changed 6,752 material voxels. A masked GPU failed explicitly.
-  [Native cases and device record](verification/fdtdx-taper.json)
+  [Native cases and device record](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/fdtdx-taper.json)
 - **Browser.** An edited taper completed on all three explicit targets.
   Pixel samples in all nine plane/component combinations were checked against
   saved solver samples. Editing the design after the solve preserved the run

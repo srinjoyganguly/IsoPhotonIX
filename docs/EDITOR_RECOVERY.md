@@ -50,6 +50,6 @@ from workbench_runtime import align_ports
 geometry = align_ports(geometry, moving_id, "lower_in", fixed_id, "out", fit_domain=True)
 ```
 
-[Browser commands and refresh recovery](verification/v010-edit-history-browser.json) · [Point editing checks](verification/v010-sketch-history-browser.json) · [Nine real field runs](verification/v010-edit-fields.json) · [Six numerical Python/notebook replays](verification/v010-edited-run-exports.json).
+[Browser commands and refresh recovery](verification/v010-edit-history-browser.json) · [Point editing checks](verification/v010-sketch-history-browser.json) · [Nine real field runs](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-edit-fields.json) · [Six numerical Python/notebook replays](verification/v010-edited-run-exports.json).
 
 ![Editing a joined directional coupler in the 3D viewport](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-editor-commands.png)

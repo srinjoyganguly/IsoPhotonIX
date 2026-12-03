@@ -308,8 +308,8 @@ exercise real Meep CPU and FDTDX CPU/GPU pairs and compare the plotted samples
 and downloaded data against their saved results:
 
 - [Meep CPU browser journey](verification/ports-browser-meep-cpu.json)
-- [FDTDX CPU browser journey](verification/ports-browser-fdtdx-cpu.json)
-- [FDTDX NVIDIA browser journey](verification/ports-browser-fdtdx-gpu.json)
+- [FDTDX CPU browser journey](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/ports-browser-fdtdx-cpu.json)
+- [FDTDX NVIDIA browser journey](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/ports-browser-fdtdx-gpu.json)
 - [Existing 2D/3D API and export regression](verification/ports-legacy-regression.json)
 - [Original 2D browser journey](verification/ports-legacy-2d-browser.json) and
   [3D slices/comparison regression](verification/ports-legacy-3d-browser.json)

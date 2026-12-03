@@ -1,0 +1,40 @@
+{
+  "schema": "isophotonix-historical-support-recovery",
+  "version": 1,
+  "baseline_commit": "8ecd616d66708f1648ddde8626545b02729bbd2e",
+  "audited_checkout": "0935bf45dd0c20840a111d4dbe885d7bf87c8982",
+  "collection": "historical-validation-support",
+  "file_count": 73,
+  "scientific_reports": 72,
+  "vector_figures": 1,
+  "original_bytes": 1129426,
+  "original_allocated_bytes_into_cache": 1294336,
+  "documentation_links_retargeted": 86,
+  "cohort_list_sha256": "a1f6bed4d09bae4c5af73859e616ff8cb330534f5749d34b14beeddd3391d6eb",
+  "proof": {
+    "public_remote": "all signed-out pinned raw files length/SHA-256 matched historical Git blob and original working copy",
+    "restored_without_network": 73,
+    "offline_source": "Fresh checkout, source bytes absent and empty archive cache; normal CLI restored each original from local Git. Network calls disabled by test.",
+    "runtime_exclusions": "Protected full-rate and failed field datasets, six declared fixtures, entire GPU ledger source set, runtime and package data, current campaign measurements, historical wave and grating mesh-source families. Historical documents with recorded compute or kernel timing fields were also excluded.",
+    "active_timing_reports_retained": 13,
+    "source_recipes": "Prospective selective removal in isolated full-history checkout. Verified all 89 optional native input arrays independently against catalogued hashes. Six files restored through ordinary --regression; remaining 83 provided as read-only inputs using hard links to the verified local cache.",
+    "derived_results_exact": {
+      "gpu_source_reports": 84,
+      "gpu_ledger_stage_uses": 218,
+      "gpu_csv_and_json": true,
+      "spatial_gallery_groups": 5,
+      "planar_calibrated_groups": 6,
+      "grating_mesh_routes": 5,
+      "historical_raw_archive_hashes_verified": 24
+    },
+    "regression_tests_native_scipy": {
+      "native_runtime": "3.11.18",
+      "count": 60,
+      "passed": 60,
+      "skips": [],
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "method": "Original files moved at the same filesystem inode to the local content-addressed cache. An ordinary restore refuses unrelated or mismatched user data. The pinned baseline continues to contain the full public originals; no Git history was rewritten."
+}

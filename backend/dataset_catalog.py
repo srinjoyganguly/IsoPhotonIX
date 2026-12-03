@@ -135,7 +135,7 @@ def calibration_rows(root):
 
 def cache_path(checkout,row):
     suffix = Path(row['path']).suffix
-    directory = {'.npz': 'calibration-arrays', '.png': 'archived-figures'}.get(suffix, 'archived-receipts')
+    directory = {'.npz': 'calibration-arrays', '.png': 'archived-figures', '.svg': 'archived-figures'}.get(suffix, 'archived-receipts')
     return Path(checkout) / 'datasets' / directory / (row['sha256'] + suffix)
 
 

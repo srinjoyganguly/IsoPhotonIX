@@ -42,6 +42,13 @@ isophotonix datasets restore --id docs/verification/meep-ports3d.json --checkout
 isophotonix datasets restore --id docs/journey-blender.png --checkout .
 ```
 
+The historical validation collection contains 72 reports and one vector figure from the same published revision. These supporting files include saved interface checks, mesh investigations and independent reference comparisons. Each original can be restored by its exact path. The GPU timing sources, grating and ring mesh qualifications, current evidence and full gallery spectra remain available offline. The larger grating-mesh and spatial-index regeneration checks also require the pinned optional numerical archives. [Offline restoration and independent index checks](../verification/historical-support-recovery.json)
+
+```bash
+isophotonix datasets restore --id docs/verification/v014-ring-bent-modes.json --checkout .
+isophotonix datasets restore --id docs/verification/public-mode-convergence.svg --checkout .
+```
+
 ## Inspect and clean
 
 ```bash

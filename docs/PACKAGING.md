@@ -18,7 +18,7 @@ The v0.12.0a2 accuracy update includes the measured ring dispersion and direct-g
 
 The two larger 14-cell archives contain the original local full-geometry programs, native reference/device fields and published comparison inputs. The [curved Lumerical grating export](https://github.com/srinjoyganguly/IsoPhotonIX/releases/download/v0.12.0a1/grating-lumerical-3d-gpu-r14-v0.12.0a1.zip) uses the tilted fiber; the [Tidy3D uniform grating export](https://github.com/srinjoyganguly/IsoPhotonIX/releases/download/v0.12.0a1/grating-tidy3d-3d-gpu-r14-v0.12.0a1.zip) uses the incident Gaussian and finite taper. [Archive and numerical checks](verification/v012-vendor-grating-exports.json).
 
-The [v0.11.0a3 release](https://github.com/srinjoyganguly/IsoPhotonIX/releases/tag/v0.11.0a3) includes the wheel, source and twelve runnable example exports. The [calibration checklist](CALIBRATED_COMPONENTS.md) tracks measured results and remaining work. [Clean install and CPU/CUDA runs](verification/v011-a3-wheel-install.json) · [Signed-out download checks](verification/v011-a3-release.json). The [v0.10 verification summary](verification/v010-checks.json) records the preceding preview. The [v0.9 wheel check](verification/v09-wheel-install.json) records a fresh
+The [v0.11.0a3 release](https://github.com/srinjoyganguly/IsoPhotonIX/releases/tag/v0.11.0a3) includes the wheel, source and twelve runnable example exports. The [calibration checklist](CALIBRATED_COMPONENTS.md) tracks measured results and remaining work. [Clean install and CPU/CUDA runs](verification/v011-a3-wheel-install.json) · [Signed-out download checks](verification/v011-a3-release.json). The [v0.10 verification summary](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-checks.json) records the preceding preview. The [v0.9 wheel check](verification/v09-wheel-install.json) records a fresh
 offline installation, an installed CLI run of the Lumerical comparison, and
 real simulations of the photonic-crystal line-defect layout on CPU and NVIDIA.
 The installed NVIDIA field bytes and material digest matched the corresponding
@@ -77,7 +77,7 @@ On first launch, the new default store takes precedence if it exists. Otherwise 
 
 The v0.13.0a1 and earlier study downloads keep their original asset names, numerical source and checksums. The v0.13.0a1 release contains the original measured GPU programs. [Historical study archives](https://github.com/srinjoyganguly/IsoPhotonIX/releases/tag/v0.13.0a1).
 
-The tested upgrade reopened a completed 3D study from v0.13.0a1 with identical field data and the same registered solver locations. The new source archive also rebuilt the published wheel byte-for-byte. [Upgrade, clean-install and public download checks](verification/isophotonix-rename.json).
+The tested upgrade reopened a completed 3D study from v0.13.0a1 with identical field data and the same registered solver locations. The new source archive also rebuilt the published wheel byte-for-byte. [Upgrade, clean-install and public download checks](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/isophotonix-rename.json).
 
 ## Run or export a calibrated preset
 

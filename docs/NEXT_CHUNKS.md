@@ -2,7 +2,7 @@
 
 This historical backlog records the GPU mesh-refinement campaign. For current priorities, see [Development status](../DEVELOPMENT_STATUS.md). For each piece, the
 release gate describes a result that a user could independently reproduce.
-Previous evidence for the [27-family library](verification/v09-checks.json),
+Previous evidence for the [27-family library](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-checks.json),
 [finite-layout fields](LAYOUT_FIELDS.md) and [taper ports](TAPER_PORTS.md) has
 a narrower scope than commercial coverage.
 

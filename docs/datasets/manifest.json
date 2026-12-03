@@ -109,6 +109,17 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/component-library-browser.json",
+      "bytes": 6772,
+      "sha256": "96b4494813f45e43ede62d881623d344676b63ce9e1b11559992d205c89f7550",
+      "git_blob": "ec4c69a93f57d9d23e44ec5ed20d8d035935fb4d",
+      "title": "component library browser",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/component-library-exports.json",
       "title": "component library exports",
       "bytes": 11086,
@@ -179,6 +190,28 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/fdtdx-taper.json",
+      "bytes": 8059,
+      "sha256": "155bf983b7e4dde4b76d9cea64b5baab5d7bb48b5e4fc2ef9d61ea02bd60df21",
+      "git_blob": "021dfb89f2f76391d36267dbf1fd1f99e7bced73",
+      "title": "fdtdx taper",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/isophotonix-rename.json",
+      "bytes": 5067,
+      "sha256": "6af27c0a78c0d70c6b9b5e61bd1b58811ade27c8b0eb40aad492570a0233b5a7",
+      "git_blob": "de31ce76f8e7a785748c72d1d489e3bfe4836367",
+      "title": "isophotonix rename",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/meep-ports.json",
       "title": "meep ports",
       "bytes": 28129,
@@ -209,6 +242,50 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/ports-browser-fdtdx-cpu-final.json",
+      "bytes": 6398,
+      "sha256": "de9eff6b5e00862f3f84de4fbf457cb2f15ea599b90be6fa2e86ea48e3d53c67",
+      "git_blob": "3b9edd31f3311d510aa560cd2f2ee54d857ea234",
+      "title": "ports browser fdtdx cpu final",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/ports-browser-fdtdx-cpu.json",
+      "bytes": 6545,
+      "sha256": "c70fbed3c5cc4cdd0daa6de5d625a8b22c533acfdfd4ba0094cf0fe2676dc88d",
+      "git_blob": "7178d1581d6c42e08e75e427637dc2a3105d78d9",
+      "title": "ports browser fdtdx cpu",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/ports-browser-fdtdx-gpu-final.json",
+      "bytes": 6397,
+      "sha256": "7ffa2742c65eabce682fb79ca2e65fbe6bdf4c98063033c978bd93a92ea05982",
+      "git_blob": "ec1851fff2ddeee99132e2094657c592b382333b",
+      "title": "ports browser fdtdx gpu final",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/ports-browser-fdtdx-gpu.json",
+      "bytes": 6544,
+      "sha256": "0c8f97470227a8544175808c57bdf1888e56899d4c4b491a25d99e27e7ff62dd",
+      "git_blob": "af3cb82d33ff45d4a7920a52830e2920a29405b8",
+      "title": "ports browser fdtdx gpu",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/ports3d-complex-phase.png",
       "title": "Finite-height two-port phase diagnostic",
       "bytes": 141993,
@@ -219,6 +296,17 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/public-links-v0.2.json",
+      "bytes": 5260,
+      "sha256": "2ca8c96d40b32dd0c91f038b408cf47401ddd0b986c445711b7d7df40603a3a4",
+      "git_blob": "e8bb19eaf40b5a03621de156405f3f9e7ec96622",
+      "title": "public links v0.2",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/public-mode-convergence.png",
       "title": "Published mode convergence figure",
       "bytes": 247578,
@@ -227,6 +315,17 @@
       "role": "archived scientific figure",
       "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/public-mode-convergence.svg",
+      "bytes": 133754,
+      "sha256": "7519b98b8ef07b135e66b17a7f7ae39901f7b194040c3f8fbeb0e5b904e27261",
+      "git_blob": "14a00db1077b72cfd855de9627d73070bf8401cc",
+      "title": "public mode convergence",
+      "role": "archived scientific figure",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/public-slab-propagation.json",
@@ -247,6 +346,17 @@
       "role": "archived scientific receipt",
       "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/run-passport.json",
+      "bytes": 5785,
+      "sha256": "aa311d1139d8c42b7aebbd8af6968d973f874fd15199cc3a62205f2527eaf18c",
+      "git_blob": "6f1d2f8516d827585a39499757eaf383f4dcca3b",
+      "title": "run passport",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/taper-exports.json",
@@ -299,6 +409,17 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v010-checks.json",
+      "bytes": 5149,
+      "sha256": "ad1187751529e34ff7fcc02173913d0f74e9cd94a8b8860952ce5f19bd1d8d28",
+      "git_blob": "51ce75067105501f2dfbf9d736805e9f427376ef",
+      "title": "v010 checks",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v010-desktop-window.png",
       "bytes": 293560,
       "sha256": "b63a10a328231b57e5943842e463d1870de833786b90475af8edbd5f3c3fca3d",
@@ -310,6 +431,17 @@
       ],
       "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v010-edit-fields.json",
+      "bytes": 6511,
+      "sha256": "dcf271072de37d259753919607fac2dd43c91c54890e8e5b4733acf9db9bc6ef",
+      "git_blob": "e3c536260d30346375b9d4ba6622477da6d80487",
+      "title": "v010 edit fields",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v010-editor-commands.png",
@@ -325,6 +457,17 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v010-editor-regressions.json",
+      "bytes": 6532,
+      "sha256": "7b3344a5882f1b357cb8252a8cb64ccb7a8493423cea14bed868fc1f5abf62f8",
+      "git_blob": "b16d16279172c6193bcb87d0a639c39d26c554f8",
+      "title": "v010 editor regressions",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v010-legacy-library-audit.json",
       "title": "v010 legacy library audit",
       "bytes": 14302,
@@ -333,6 +476,17 @@
       "role": "archived scientific receipt",
       "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v010-managed-fdtdx.json",
+      "bytes": 5230,
+      "sha256": "50e19d73aecf1dc573fbb033492503b21e9195f68b0d29431644942588eb142f",
+      "git_blob": "8fe83735810262af57c50606b888f7a0c93819c1",
+      "title": "v010 managed fdtdx",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v010-passive-cavity-traces.npz",
@@ -353,6 +507,17 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v010-taper-mesh-browser-download.json",
+      "bytes": 7310,
+      "sha256": "d38668450dd4520641155e5726d9c4c3c2952529e8ffcb969d2348440e2ed6dc",
+      "git_blob": "8c56ace923ff3b549ef4e50c54de878f7dedd086",
+      "title": "v010 taper mesh browser download",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v010-taper-mesh-browser.png",
       "bytes": 34129,
       "sha256": "1cad97574832082f001c7dc774e6550f1ffdeba7829710b76147f30fda25d7a8",
@@ -366,6 +531,28 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v010-taper-mesh-fdtdx-gpu.json",
+      "bytes": 7253,
+      "sha256": "d61853eba10245be09cf1238cb33f45f02a8094bf2d90db3bd3567a10b1e9b6c",
+      "git_blob": "33237c317715b02cb5ea8208c1a97ddc30a5fd21",
+      "title": "v010 taper mesh fdtdx gpu",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v010-taper-mesh-meep-cpu.json",
+      "bytes": 7195,
+      "sha256": "269349aabfcf7daac3a497897d38d42e8522683a6afad576ac8eb55b57655ba6",
+      "git_blob": "c41cd8820e093e8457314239c3b3dade02a41921",
+      "title": "v010 taper mesh meep cpu",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v010-thin-film-meep.json",
       "title": "v010 thin film meep",
       "bytes": 21674,
@@ -376,6 +563,17 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v011-a3-example-exports.json",
+      "bytes": 20787,
+      "sha256": "97a0a5c8496c1df7e2afe8d2081e036323b2bc6c52f7124ef7c23fcf4341dae1",
+      "git_blob": "2047ee30ba47de613067da48ac7e001742ded830",
+      "title": "v011 a3 example exports",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v011-calibrated-grating.png",
       "title": "Historical calibrated grating diagnostic",
       "bytes": 105456,
@@ -384,6 +582,17 @@
       "role": "archived scientific figure",
       "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-example-exports.json",
+      "bytes": 4974,
+      "sha256": "6efa8e0c73dcfad8b2f90b0f5ba9e46da58117e9e7f2de254482c8929fe7c87f",
+      "git_blob": "e9e6eb1f15b2be6cf53cdfef5acb992df43d06d6",
+      "title": "v011 example exports",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v011-grating-ansys-article-r28-arrays.npz",
@@ -487,6 +696,17 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v011-meep-multiport-sensitivities.json",
+      "bytes": 35738,
+      "sha256": "5dc678e6a8d2d0ad45d2d1ed2c75dfd52ae6b8340ff7c3520b09a6eaa637e6d7",
+      "git_blob": "7e6871a6df3ec6bce9fcda19b92111f2a226a1c4",
+      "title": "v011 meep multiport sensitivities",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v011-multimode-finite.npz",
       "bytes": 14358,
       "sha256": "621f797a75969f159f75938d12b313fdb13bbc3d2842e6a4ea222bc6bd0d0ae9",
@@ -501,6 +721,61 @@
       "git_blob": "be77de93a6fde4ef654e46c6e1cc80016c057b4b",
       "role": "Historical numerical arrays",
       "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-multiport-excess-phase.json",
+      "bytes": 31445,
+      "sha256": "9fe7f319a717690a85ebd30fedda4ba9708786c5acad1a7a6ac175fbe67b6665",
+      "git_blob": "f460dcf68c5dfa749d143841099e30f6cb54a5b0",
+      "title": "v011 multiport excess phase",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v011-multiport-mpb.json",
+      "bytes": 21927,
+      "sha256": "4d97058df28a96edd4a9b5c4c1eba6f467c3781192d1fbeddd8f927cb588c06f",
+      "git_blob": "e4187f7dd700ecbfae2c29c83e8b2456a0ade44d",
+      "title": "v011 multiport mpb",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v011-multiport-phase-audit.json",
+      "bytes": 8949,
+      "sha256": "484457568ba4e778c8ac2328417fe8623050339e9d8744a78c61b168e3627159",
+      "git_blob": "721e21d6dbaab93b571f63ff3dd95a4aaca20bb5",
+      "title": "v011 multiport phase audit",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v011-multiport-refined-coupler24.json",
+      "bytes": 9205,
+      "sha256": "a1f4562dbaf615cd6f2431dd13fee24d7b299c90b62021df97192e8760dbb9cf",
+      "git_blob": "be755e6e5e9baaa7e69770332a6acb8f7eaeb749",
+      "title": "v011 multiport refined coupler24",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v011-multiport-refined-splitter24.json",
+      "bytes": 6904,
+      "sha256": "38c2e19955eec937c02e39ccbac3b6e66b8067dd9c52f4733a924ae953b33855",
+      "git_blob": "da638122250e9c7dc50a0bc4ef227c882a610a06",
+      "title": "v011 multiport refined splitter24",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v011-published-splitter.npz",
@@ -595,6 +870,17 @@
       "role": "archived scientific figure",
       "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-vendor-port-modes.json",
+      "bytes": 7336,
+      "sha256": "a2290a00b3434f4b99fd25f1940cc0cb72822fdd2c4a67e03db1612ac8ddf486",
+      "git_blob": "99757fa9ac0a78c982fa63ad8f0b342ab0c9d10f",
+      "title": "v011 vendor port modes",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v012-coupler-cuda28-arrays.npz",
@@ -819,6 +1105,39 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v013-accuracy-gates.json",
+      "bytes": 6560,
+      "sha256": "ef83dc9105095f7cbaf656d63d67491284041b0e74a2eedb9aafd2349d2fd7ae",
+      "git_blob": "73fb3e8a2bb89fb420059b1dbcf605638f024317",
+      "title": "v013 accuracy gates",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v013-checks.json",
+      "bytes": 10503,
+      "sha256": "27e252c45503449077d3523e5a45863098b0b7209f6113d3dfd23bc78a47ddc7",
+      "git_blob": "3f2a43a4882edd4896188842aa1c4e6a0dd3e66a",
+      "title": "v013 checks",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v013-grating-dense-comparison.json",
+      "bytes": 14514,
+      "sha256": "c86c567977831d3ab2bb505dc831be4688a8f3a55861b1b1fe6c6b26823e625e",
+      "git_blob": "0e37ac0d2d05ed1d8b84f71667e7f2cdc4765536",
+      "title": "v013 grating dense comparison",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v013-grating-dense-spectra.png",
       "title": "Dense measured grating spectra",
       "bytes": 119597,
@@ -835,6 +1154,39 @@
       "git_blob": "1dcde1290c8d8cea107f287f3d302bcd7ade3837",
       "role": "Historical numerical arrays",
       "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-grating-notebook-replays.json",
+      "bytes": 13008,
+      "sha256": "85eec4ef80bb85e892df3faa3f08b3fb6d964c86d39c095ab1724278d033c5ad",
+      "git_blob": "f48d09bcf5d62ae0084fa3d2c28ebf5944d3f363",
+      "title": "v013 grating notebook replays",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v013-grating-port-basis.json",
+      "bytes": 4601,
+      "sha256": "63b21df390ec480bc102baf4d11fbcb260ece2e03250c3899b6becf64e92cb9a",
+      "git_blob": "148f02dad935e0a95e64ac1bdb4fe091d9f5ac9c",
+      "title": "v013 grating port basis",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v013-grating-power-mismatch.json",
+      "bytes": 12214,
+      "sha256": "44c71aa6aa63b7ddb9eb429ce8261acc152293695cd542111a888c5bbf6431f8",
+      "git_blob": "42e7e21a4891cf834426cf223aa3fd85abf04034",
+      "title": "v013 grating power mismatch",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v013-grating3d-lumerical-dense-direct-yee-r12-arrays.npz",
@@ -893,6 +1245,17 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v013-palik-slab.json",
+      "bytes": 12916,
+      "sha256": "07108b0c538a774afcc908496ff0db7420ad768e3d2eded1fee43197d6022806",
+      "git_blob": "4bef9b5c420e622de2a069cc0a5b8aa81f8a6060",
+      "title": "v013 palik slab",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v013-power-controls.png",
       "bytes": 268725,
       "sha256": "c726fae9a00edf68cd453f9f025489f98441abba613ed992a62f52f5bdac175d",
@@ -904,6 +1267,61 @@
       ],
       "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-receipt-audit.json",
+      "bytes": 5341,
+      "sha256": "da7ba3912c858ea74ad9d28631ae25c4cec7fb254cd8354456d46978044e0795",
+      "git_blob": "ababf7548c10eb12fc8cad72dccd700ed17f9955",
+      "title": "v013 receipt audit",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v013-ring-bend-phase.json",
+      "bytes": 16512,
+      "sha256": "ecd38682d77814bd30eea81ac2f1432cc37a7e1480a7745d88ce2f37cfc42b37",
+      "git_blob": "1ae474e01fae9a5d99d712c920ba6543a38f6749",
+      "title": "v013 ring bend phase",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v013-ring-interface-comparison.json",
+      "bytes": 14000,
+      "sha256": "f3fe2f031dc4003fee2d6d78ab2a19d8d3f47a1d1dd4a318d128cc7b8cd90360",
+      "git_blob": "e8e60f30fcd7f1e3a7b85342c44739cf09b136f1",
+      "title": "v013 ring interface comparison",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v013-ring-ports-mpb.json",
+      "bytes": 5909,
+      "sha256": "7734abd22426dd14268b362fa99b37f6ab78ffd734da39015ca8edd52c57bca4",
+      "git_blob": "8c6db4166f1a9c9a7a91e63808fed9e399f5d140",
+      "title": "v013 ring ports mpb",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v013-ring-ports-tidy3d.json",
+      "bytes": 5907,
+      "sha256": "972d1bda355c141735bb0deef7942479bd0fbce6b9d6441a04496247e41b4a94",
+      "git_blob": "c3fb78e775396ddeafa8bdbe557ac31ed3d69468",
+      "title": "v013 ring ports tidy3d",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area-arrays.npz",
@@ -936,6 +1354,17 @@
       "git_blob": "0ce1c5488d5f3c5ee6ceb9ba0ca770727ed2c9a5",
       "role": "Historical numerical arrays",
       "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-study-export-audit.json",
+      "bytes": 13775,
+      "sha256": "e63a1ba1d155ee68a44652e759645474b778e3c7c398a292de75099b6faa0dad",
+      "git_blob": "eb27158236649168731dc2aaa8407c9a58b0ea61",
+      "title": "v013 study export audit",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v014-coupler-polygon-cuda16-arrays.npz",
@@ -978,6 +1407,39 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v014-coupler-uniform-lead-planes.json",
+      "bytes": 7925,
+      "sha256": "1812fb6a15ad00f1b22d360b03227ec478bb939b5859869e4a28c6a2b98d0ddf",
+      "git_blob": "a111d2a8023e110d0d3a0307e8691f2043d6022f",
+      "title": "v014 coupler uniform lead planes",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-grating-etch-modes.json",
+      "bytes": 7131,
+      "sha256": "cb3071569a8e944a4b0d2390db01eb88f4a38dedcae5d120f6b5e7258f988966",
+      "git_blob": "15197b694f6bf997bc284df756a582b111fd8842",
+      "title": "v014 grating etch modes",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-grating-mirror-materials.json",
+      "bytes": 4772,
+      "sha256": "5b81210976026b7a9a53b623dd065beb9ad483507ee8e7afb1b7668e7868dd95",
+      "git_blob": "b054266f11394599e68b779e204186ffc88f77b8",
+      "title": "v014 grating mirror materials",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v014-grating-refinement.png",
       "bytes": 255611,
       "sha256": "f73762d325fe8a8dff239445a1859ff78aebd533d86ea945155e0f3846e2e941",
@@ -989,6 +1451,17 @@
       ],
       "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating-registered-guide.json",
+      "bytes": 5453,
+      "sha256": "899c577bbf8028a8ba794d0d0b4496205d6d08924e1b4bb2a04f1801e1169481",
+      "git_blob": "0555b8f4ac1ab5dfa38ffd3bc701eac50f421e7e",
+      "title": "v014 grating registered guide",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v014-grating3d-compact-narrow-return-windows-r12-arrays.npz",
@@ -1071,6 +1544,61 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v014-original-wall-all-stability.json",
+      "bytes": 7445,
+      "sha256": "de72bfa19b691ab9a9887df9863f4a582af16a930e8386f8704e001236327759",
+      "git_blob": "824465463804ef7c5a9dbf7960cef8d47d527392",
+      "title": "v014 original wall all stability",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-polygon-discrete-projection.json",
+      "bytes": 17212,
+      "sha256": "1c312aa969e90eb61d5184bb55e2035e7e908a2e0014113df438a36fc4706ed2",
+      "git_blob": "5bcb1a98a6144f6976c35251f5d7e6d68ee3e709",
+      "title": "v014 polygon discrete projection",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-polygon-lead-dispersion.json",
+      "bytes": 12955,
+      "sha256": "a534b8ece5358fcca5f715ba14bb48e17bb8d1db41f6c9dffb3baff18451a4de",
+      "git_blob": "1bd8a969dcd009014489f6e0bf08918417c3711e",
+      "title": "v014 polygon lead dispersion",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-receipt-audit.json",
+      "bytes": 8427,
+      "sha256": "31313a758b60e320aaebad964edaef582ea507d7a5e91cdc50c1767fb756db22",
+      "git_blob": "fad4adaa1d236931267e1ad52a22cf4bfc2a38f6",
+      "title": "v014 receipt audit",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-reciprocal-ring-excess-through-phase.json",
+      "bytes": 27886,
+      "sha256": "70f2d3e9518f4606230356377c1ea0b78b6baba28efc914f9fed9c6931b26a2b",
+      "git_blob": "7dd54ec12f9b30023be2ed8cba9f88c453dd86e7",
+      "title": "v014 reciprocal ring excess through phase",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v014-reciprocal-ring-power.png",
       "title": "Reciprocal ring power stability",
       "bytes": 150703,
@@ -1091,6 +1619,83 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v014-reciprocal-ring-straight-forecast.json",
+      "bytes": 32318,
+      "sha256": "4fd370d32314c05ffa173c29e8cfb5624d195f86d778a3effafd7adc59bf7f45",
+      "git_blob": "8e6d12287c60e2a92ac5acd580afed00eecb4d9b",
+      "title": "v014 reciprocal ring straight forecast",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-reciprocal-ring20-return-band.json",
+      "bytes": 42175,
+      "sha256": "52645fa30d7d486a6870c1e86bfdb8de6023d55e9c2120f1b0b9d7ca224002f8",
+      "git_blob": "ffe44f58c05eaf65335ce87b1c4945434256909f",
+      "title": "v014 reciprocal ring20 return band",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-reciprocal-ring20-return-resonance.json",
+      "bytes": 41961,
+      "sha256": "b1b08af42fa2ff1b77d3eca8bbea497ecb6373d7a98baa331647b3e9eec7e1d5",
+      "git_blob": "eb4d4a931ffa31e7bb7a3b5954bc585eba96a3cc",
+      "title": "v014 reciprocal ring20 return resonance",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-reciprocal-ring24-return-band.json",
+      "bytes": 43084,
+      "sha256": "7c5f1712077bbf65884321bc7599e79a759e05e187b09d7206837e05a676605c",
+      "git_blob": "67f91f6d2c2a5219a3d899afd0e686a97a0ea761",
+      "title": "v014 reciprocal ring24 return band",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-reciprocal-ring24-return-resonance.json",
+      "bytes": 41736,
+      "sha256": "1e53f48cb3b26749d0df264edb8e3a59a22e5c9197b64ae6dafeb61fda89586e",
+      "git_blob": "28b802a0145c1c3c195f11e54ecaca886bcf1be3",
+      "title": "v014 reciprocal ring24 return resonance",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-reciprocal-wall-meshes.json",
+      "bytes": 7975,
+      "sha256": "a4b49e62aa29de0d1625ea82e2cef744f6c175d54cf4ba06a705ddc962d4fdeb",
+      "git_blob": "3cbce9472bbd1ec45b43bd376a4a38a24d1232ab",
+      "title": "v014 reciprocal wall meshes",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-ring-bent-modes.json",
+      "bytes": 53938,
+      "sha256": "39002284555ab3d46fc0086ed4e733e5b03f7cc7eab57295c0939c3606d81193",
+      "git_blob": "942fa72c145309f5c52d66f9fe40c5cc814a63f9",
+      "title": "v014 ring bent modes",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v014-ring-registered-phase.png",
       "title": "Ring phase at registered reference planes",
       "bytes": 207960,
@@ -1101,6 +1706,28 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v014-ring-wall-comparison.json",
+      "bytes": 29984,
+      "sha256": "c643272f4a564b14f085baaf862bd2f50f57c1e19617fddb4b851b28fc1e61a7",
+      "git_blob": "eda0c8ecabaa834954ff8de44d1794d15cdd99c1",
+      "title": "v014 ring wall comparison",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-ring-wall-meshes.json",
+      "bytes": 15854,
+      "sha256": "be6278cf5aa7b0f34ba2969ac92f0396ee75690294cddf6d9e34097019c0110f",
+      "git_blob": "167d862684e0ce31391a855f0715ffb326244f2a",
+      "title": "v014 ring wall meshes",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v014-ring-wall-power.png",
       "title": "Ring wall transmitted and dropped power",
       "bytes": 243495,
@@ -1109,6 +1736,39 @@
       "role": "archived scientific figure",
       "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring-wall-wave.json",
+      "bytes": 78361,
+      "sha256": "07972511e06b31df560d950a0874e0d9f981bd15cdf853a21e459713cad078e4",
+      "git_blob": "b40a3e413dad888a492fade6d946a69aec693dc5",
+      "title": "v014 ring wall wave",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-ring20-return-band.json",
+      "bytes": 42646,
+      "sha256": "d01a950b34c855469bea796d9e44eeb6c42741768e54f8276fd2a2586eae8046",
+      "git_blob": "96412b9de27f78e27e2a0c348cc086c393637bcb",
+      "title": "v014 ring20 return band",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v014-ring20-wall-update-phase-control.json",
+      "bytes": 6532,
+      "sha256": "d5905b0101903feacd885353213980c0d745a519f5987617fa9d69bf47d2d07d",
+      "git_blob": "d7c3327691f27104c815f6607748137c0943edcf",
+      "title": "v014 ring20 wall update phase control",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v014-ring3d-lumerical-r16-t3200-wall-tensor-arrays.npz",
@@ -1215,6 +1875,17 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v014-splitter-uniform-lead-planes.json",
+      "bytes": 6761,
+      "sha256": "25cd88583f5cfed52e04a218c3b609346a696024ea8739680fe04e8c30113e49",
+      "git_blob": "22d88652fb1af0ffe13c9c6de2fe6f36677e78bb",
+      "title": "v014 splitter uniform lead planes",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v015-circuit-aligned.png",
       "bytes": 201622,
       "sha256": "e4238364db40def1c0c66a4f52d027ba9826fcfa9d4a657be2181fcd684ef3c9",
@@ -1226,6 +1897,17 @@
       ],
       "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v015-circuit-browser.json",
+      "bytes": 5356,
+      "sha256": "18d2c88d590dd7966b1194420073a1ad22351a4834f58b1761192764f34e161e",
+      "git_blob": "ec9c9f1954295a469cff87ad500bafeb9c0840dc",
+      "title": "v015 circuit browser",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v015-circuit-fields.png",
@@ -1254,6 +1936,28 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v07-checks.json",
+      "bytes": 5050,
+      "sha256": "7dc900591b8073bc18efcf9d37cff337ce3c5abd40d443b5075c67ffbdc37ef6",
+      "git_blob": "9f12d1618f10ddb714b7860588c79df725302c33",
+      "title": "v07 checks",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v08-library-regression.json",
+      "bytes": 6772,
+      "sha256": "77ec745a4fbfebb1d65bcef0acd7ac7bc1dbab0b5de9437ebc03bf2db1aca496",
+      "git_blob": "fdebbc5748b6ba4b2d3bee0718fd782d50ce7281",
+      "title": "v08 library regression",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v08-taper-field.png",
       "title": "v08 taper field",
       "bytes": 43971,
@@ -1275,6 +1979,17 @@
       ],
       "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v09-checks.json",
+      "bytes": 4631,
+      "sha256": "736b4d292d5fe084b1b345f509dce6fe7ba1664c2fa3a123787fe9095b9ca013",
+      "git_blob": "e55bf247ff87509b8afbceb457b0a286452e3eac",
+      "title": "v09 checks",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v09-component-catalog.json",
@@ -1310,6 +2025,17 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v09-library-browser.json",
+      "bytes": 9135,
+      "sha256": "83fec92c8d5bc080e5d6b768628eeac39da4c4b52a0eb72c89860236e24877cf",
+      "git_blob": "3cfdc33c65ad107a242bc3bd4c7739150a0c9307",
+      "title": "v09 library browser",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v09-library-exports.json",
       "title": "v09 library exports",
       "bytes": 14640,
@@ -1340,6 +2066,17 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v09-new-family-fields-fdtdx-cpu.json",
+      "bytes": 6119,
+      "sha256": "582db52d16f994587e563c5bd5a21846f9b67fbc75b000cf707e7c53aa044884",
+      "git_blob": "b19299f39156eed8ae14e5a4d9958635a23318a1",
+      "title": "v09 new family fields fdtdx cpu",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
       "path": "docs/verification/v09-new-family-fields-fdtdx-gpu.json",
       "title": "v09 new family fields fdtdx gpu",
       "bytes": 14151,
@@ -1348,6 +2085,17 @@
       "role": "archived scientific receipt",
       "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v09-sketch-field.json",
+      "bytes": 4447,
+      "sha256": "875af3a163b78f56e6f4eca18c6654a822779a9d81cdd8464cd5333dd546848d",
+      "git_blob": "3803d998723a3001190ed58f94732bb02a9a37e3",
+      "title": "v09 sketch field",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v09-sketch-mobile.png",
@@ -1384,6 +2132,61 @@
       "role": "archived scientific receipt",
       "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v09-taper-ports-browser-fdtdx-cpu.json",
+      "bytes": 5511,
+      "sha256": "21e2679880a8bc636918cc5019fe42cce524ed861adfa818eae4329d433c13fb",
+      "git_blob": "3db26f5c27068e976905d1572bb375c37b610298",
+      "title": "v09 taper ports browser fdtdx cpu",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v09-taper-ports-browser-fdtdx-gpu.json",
+      "bytes": 5546,
+      "sha256": "a0b6b820334b87e051c81c7ea0446ad7e14f53da0c903abd86a4d84d749a23bd",
+      "git_blob": "5031080c18370a1095d8d32bb186d0d5a96a7a04",
+      "title": "v09 taper ports browser fdtdx gpu",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v09-taper-ports-browser-meep-cpu-initial.json",
+      "bytes": 5539,
+      "sha256": "40756eae308d504bc1a6bba6404447f558e5e0ba8d4edfc70b3972ebf06c1956",
+      "git_blob": "7dc8e77e065251f2d31f0ff75e2cab8d7a9b8470",
+      "title": "v09 taper ports browser meep cpu initial",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v09-taper-ports-browser-meep-cpu.json",
+      "bytes": 5539,
+      "sha256": "1a22a0579d95369b8182b2504d99a803d74fa194300ba4d0c41f795788f74567",
+      "git_blob": "fa48c3753d06cfcdbbc08735d96673fa85410ffc",
+      "title": "v09 taper ports browser meep cpu",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/v09-taper-ports-comparison.json",
+      "bytes": 4464,
+      "sha256": "da234aa4bde382e94faef4fd7d7e408b0be1db7b16adb35f3aa49e998f2e181a",
+      "git_blob": "a1fca69191648f0b09f05bc97cc51578cdd2e638",
+      "title": "v09 taper ports comparison",
+      "role": "archived scientific receipt",
+      "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
+      "retrieval_checked": "2026-12-03",
+      "collection": "historical-validation-support"
     },
     {
       "path": "docs/verification/v09-taper-ports-meep-phase.png",

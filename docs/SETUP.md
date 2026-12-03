@@ -63,7 +63,7 @@ locally:
 The v0.10 application suite collected 196 tests. The application interpreter
 passed 190 and skipped six checks that require native Meep. All 11 tests
 in the separate Meep suite passed, including those six. The frontend passed 28 unit
-tests and the production TypeScript build. [Verification summary](verification/v010-checks.json).
+tests and the production TypeScript build. [Verification summary](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-checks.json).
 Actual solver checks are recorded separately in the relevant study guides.
 The API wheelhouse is a local cache and is not committed.
 

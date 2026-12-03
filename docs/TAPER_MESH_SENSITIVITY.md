@@ -79,8 +79,8 @@ Forward transmitted power changes relatively little over these samples,
 while weak reflected phase is highly mesh sensitive. These records qualify
 this two-port analysis on Meep CPU and FDTDX NVIDIA. External reference
 comparisons have their own matched geometries and observables.
-[Meep report](verification/v010-taper-mesh-meep-cpu.json) ·
-[FDTDX NVIDIA report](verification/v010-taper-mesh-fdtdx-gpu.json) ·
+[Meep report](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-taper-mesh-meep-cpu.json) ·
+[FDTDX NVIDIA report](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-taper-mesh-fdtdx-gpu.json) ·
 [Commercial example comparisons](COMPONENT_REFERENCE_CHECKS.md).
 
 A separate fresh four-stage Meep run at 20 cells/µm was registered through
@@ -89,4 +89,4 @@ The browser displayed all four entries, rejected a coarse run from a
 different numerical implementation, and downloaded JSON equal to its API
 response. All power and phase entries matched the installed CLI report.
 [Browser checks](verification/v010-taper-mesh-browser.json) ·
-[Actual browser download](verification/v010-taper-mesh-browser-download.json).
+[Actual browser download](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-taper-mesh-browser-download.json).
