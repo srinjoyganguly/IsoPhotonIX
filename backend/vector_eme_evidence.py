@@ -51,6 +51,8 @@ RECORDS = {
     "straight_500": "vector-eme-third-meep-straight-500",
     "p_radiation": "vector-eme-open-radiation-basis-protocol",
     "radiation": "vector-eme-open-radiation-basis",
+    "p_junction_bound": "vector-eme-junction-lower-bound-protocol",
+    "junction_bound": "vector-eme-junction-lower-bound",
     "p_matched_weak": "vector-eme-matched-third-r32-protocol",
     "matched_weak": "vector-eme-matched-third-r32",
     "fine_straight_460": "vector-eme-third-meep-straight-460-r32",
@@ -63,7 +65,7 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
+OPTIONAL = {"p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
 
 
 def read_records(directory):
@@ -268,6 +270,35 @@ def source_mesh_rows(records, hashes):
     return rows
 
 
+def junction_bound_rows(records,hashes):
+    study=records.get("junction_bound")
+    if study is None:
+        return []
+    for key,filename in (("protocol_sha256","p_junction_bound"),("matched_EME_sha256","matched_weak"),("radiation_basis_sha256","radiation")):
+        if study[key]!=hashes[RECORDS[filename]+".json"]:
+            raise ValueError("The field-space lower bound uses a different outgoing basis or protocol.")
+    rows=[]
+    for case in study["cases"]:
+        if (case["rank"]!=case["columns"] or case["max_QR_SVD_error"]>1e-9 or
+            case["max_relative_orthogonality_error"]>1e-10 or len(case["physical_inputs"])!=6):
+            raise ValueError("The independently computed full-rank field-space bound failed verification.")
+        for port in case["physical_inputs"]:
+            if port["best_possible"]>port["reciprocal"]+1e-9 or port["gate_attainable"]!=(port["best_possible"]<=.10):
+                raise ValueError("The reported lower bound contradicts its attainable continuity.")
+        weak=[p for p in case["physical_inputs"] if p["mode"]==3]
+        if [p["input_width_nm"] for p in weak]!=[500,460]:
+            raise ValueError("The lower bound is missing a physical weak input.")
+        for port in weak:
+            for part in port["irreducible_mismatch"].values():
+                if min(part.values())<0 or not math.isclose(sum(part.values()),1.,abs_tol=1e-9):
+                    raise ValueError("The irreducible field residual is missing a physical component or region.")
+        rows.append(dict(mesh=case["mesh"],span_um=case["window_um"],pml_um=case["PML_um"],auxiliary=case["auxiliary"],
+                         bounds=[g["best_possible"] for g in weak],
+                         outer_cladding=[g["irreducible_mismatch"]["by_region"]["outer_cladding"] for g in weak],
+                         pml_fraction=[g["irreducible_mismatch"]["by_region"]["PML"] for g in weak]))
+    return rows
+
+
 def refined_weak_rows(records, hashes):
     """Bind each independent straight and signed step to its native source, basis and planes."""
     straights=[]
@@ -335,7 +366,7 @@ def refined_weak_rows(records, hashes):
                     eme_T=power(match["EME_t"]),meep_R=power(direction["Meep_r"]),eme_R=power(match["EME_r"]),
                     reflection_floor=direction["reflection_floor"],signed_phase_difference_rad=phase,
                     qualified=match["qualified"],criteria=match["criteria"]))
-    return dict(straights=straights,junction=junction,scattering=scattering)
+    return dict(straights=straights,junction=junction,scattering=scattering,lower_bounds=junction_bound_rows(records,hashes))
 
 
 def weak_port_rows(records):

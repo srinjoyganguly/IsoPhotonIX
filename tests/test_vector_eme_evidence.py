@@ -140,3 +140,12 @@ class VectorEvidenceTest(unittest.TestCase):
             with patch.dict(case,{"signed_phase_difference_rad":case["signed_phase_difference_rad"]+.1}):
                 with self.assertRaisesRegex(ValueError,"signed field phase"):
                     verified_summary(raw,records)
+
+    def test_lower_bound_cannot_qualify_a_port_above_its_continuity_limit(self):
+        raw,records=read_records(Path(__file__).resolve().parents[1]/"docs"/"verification")
+        if "junction_bound" not in records:
+            self.skipTest("Mode-space lower bounds are unavailable in this checkpoint.")
+        weak=records["junction_bound"]["cases"][0]["physical_inputs"][2]
+        with patch.dict(weak,{"gate_attainable":not weak["gate_attainable"]}):
+            with self.assertRaisesRegex(ValueError,"attainable continuity"):
+                verified_summary(raw,records)

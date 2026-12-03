@@ -100,6 +100,10 @@ async function main(){
         assert.deepEqual(await panel.locator('[data-fine-through]').allTextContents(),refined.straights.map(r=>(100*r.through_power).toFixed(2)+'%'));
         assert.deepEqual(await panel.locator('[data-fine-continuity]').allTextContents(),refined.junction.map(r=>(100*r.continuity).toFixed(2)+'%'));
         assert.deepEqual(await panel.locator('[data-fine-scattering]').allTextContents(),refined.scattering.map(r=>r.qualified?'Passed':'Withheld'));
+        if(refined.lower_bounds?.length){
+          await panel.locator('summary').filter({hasText:'Smallest possible field mismatch in each basis'}).click();
+          assert.deepEqual(await panel.locator('[data-basis-lower-left]').allTextContents(),refined.lower_bounds.map(r=>(100*r.bounds[0]).toFixed(2)+'%'));
+        }
       }
       const link=panel.getByRole('link',{name:'Download measured records and offline Python / notebook review'});
       const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);

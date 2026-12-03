@@ -12,6 +12,7 @@ type RadiationRow={window_um:number;auxiliary:number;third_left:number|null;thir
 type LaunchRow={width_nm:number;real_n:number;overlap:number;admitted:boolean;straight_purity:number|null;straight_through:number|null;straight_ok:boolean|null};
 type SourceMesh={width_nm:number;mesh:number;span_um:number;aperture_um:number;real_n:number;light_line_surplus:number;E_H_overlap:number;admitted:boolean};
 type RefinedWeak={
+  lower_bounds?:{mesh:number;span_um:number;pml_um:number;auxiliary:number;bounds:number[];outer_cladding:number[];pml_fraction:number[]}[];
   straights:{width_nm:number;steps:number;cpu_seconds:number;through_power:number;native_purity:number;qualified:boolean}[];
   junction:{half_length_um:number;width_nm:number;continuity:number;complex_through_mesh_change:number;continuity_pass:boolean}[];
   scattering:{input_width_nm:number;meep_T:number;eme_T:number;meep_R:number;eme_R:number;reflection_floor:number;signed_phase_difference_rad:number;qualified:boolean;criteria:Gates}[];
@@ -146,6 +147,15 @@ export function VectorEmeEvidence(){
           <tbody>{data.refined_weak!.junction.map(r=><tr key={r.width_nm+'-'+r.half_length_um}><th scope="row">{r.width_nm}</th>
             <td>{r.half_length_um}</td><td>{decimal(r.complex_through_mesh_change,5)}</td><td data-fine-continuity>{percent(r.continuity)}</td></tr>)}</tbody>
         </table></div>}
+        {Boolean(data.refined_weak!.lower_bounds?.length)&&<details><summary>Smallest possible field mismatch in each basis</summary>
+          <p>Two independent matrix calculations give the smallest discontinuity possible with the measured outgoing fields. A result above 10% means that changing their amplitudes alone cannot qualify the port.</p>
+          <div role="region" aria-label="Measured lower bounds on field mismatch" className="vector-evidence-table" tabIndex={0}><table>
+            <thead><tr><th>Cells/µm</th><th>Window (µm)</th><th>Extra modes</th><th>500 nm input</th><th>460 nm input</th><th>Outer cladding share (500 / 460 nm)</th></tr></thead>
+            <tbody>{data.refined_weak!.lower_bounds!.map(r=><tr key={r.mesh+'-'+r.span_um+'-'+r.auxiliary}><th scope="row">{r.mesh}</th><td>{r.span_um}</td>
+              <td>{r.auxiliary}</td><td data-basis-lower-left>{percent(r.bounds[0])}</td><td>{percent(r.bounds[1])}</td>
+              <td>{percent(r.outer_cladding[0])} / {percent(r.outer_cladding[1])}</td></tr>)}</tbody>
+          </table></div>
+        </details>}
         {Boolean(data.refined_weak!.scattering.length)&&<div role="region" aria-label="Bilateral third-mode measurements" className="vector-evidence-table" tabIndex={0}><table>
           <thead><tr><th>Input width (nm)</th><th>Meep T</th><th>EME T</th><th>Meep R</th><th>EME R</th><th>Reflection amplitude floor</th><th>Diagnostic Δphase (rad)</th><th>Qualification</th></tr></thead>
           <tbody>{data.refined_weak!.scattering.map(r=><tr key={r.input_width_nm}><th scope="row">{r.input_width_nm}</th>
