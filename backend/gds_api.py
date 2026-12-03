@@ -11,7 +11,7 @@ router=APIRouter(prefix='/api/gds')
 
 @router.post('/{action}')
 async def exchange(action:str,request:Request):
-    if action not in ('stack','validate','import','export','drc','drc-bundle','import-oasis','export-oasis'):
+    if action not in ('stack','validate','import','export','drc','drc-bundle','lvs','import-oasis','export-oasis'):
         raise HTTPException(404,'Unknown GDS action.')
     if request.headers.get('content-type','').partition(';')[0].strip().lower()!='application/json':
         raise HTTPException(415,'Send an application/json GDS request.')
@@ -22,6 +22,15 @@ async def exchange(action:str,request:Request):
     try:
         payload=parse_json(body,max_bytes=MAX_JSON)
         if not isinstance(payload,dict):raise ValueError('GDS request must be an object.')
+        if action=='lvs':
+            import base64
+            if set(payload)!={'mask_base64','schematic'} or not isinstance(payload['mask_base64'],str):
+                raise ValueError('Supply a GDSII or OASIS mask and its abutment schematic.')
+            raw=base64.b64decode(payload['mask_base64'],validate=True)
+            if len(raw)>4*1024*1024 or not raw.startswith((b'%SEMI-OASIS',b'\x00\x06\x00\x02')):
+                raise ValueError('Choose a native GDSII or OASIS mask up to 4 MiB.')
+            native='lvs-oasis' if raw.startswith(b'%SEMI-OASIS') else 'lvs'
+            return await run_in_threadpool(dispatch,native,payload)
         if action=='validate':
             if set(payload)!={'process'}:raise ValueError('Supply one process document.')
             return await run_in_threadpool(validate_process,payload['process'])

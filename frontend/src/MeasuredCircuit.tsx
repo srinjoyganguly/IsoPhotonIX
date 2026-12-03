@@ -1,3 +1,4 @@
+import {HierarchicalCircuit} from './HierarchicalCircuit';
 import {useEffect,useRef,useState} from 'react';
 import {request} from './api';
 import {CircuitResults} from './CircuitResults';
@@ -44,6 +45,7 @@ function ModelSource({position,jobs,value,onChange,disabled}:ModelProps) {
 
 export function MeasuredCircuit({onClose}:{onClose:()=>void}) {
   const dialog=useRef<HTMLDialogElement>(null);
+  const [hierarchy,setHierarchy]=useState(false);
   const [jobs,setJobs]=useState<Job[]>([]),[jobsError,setJobsError]=useState('');
   const [a,setA]=useState<Loaded>(),[b,setB]=useState<Loaded>();
   const [name,setName]=useState('Two-component circuit'),[length,setLength]=useState('0');
@@ -91,6 +93,9 @@ export function MeasuredCircuit({onClose}:{onClose:()=>void}) {
   }
   return <dialog ref={dialog} className="storage-dialog circuit-dialog" aria-labelledby="circuit-title" onCancel={onClose}>
     <div className="studio-row"><h2 id="circuit-title">Measured optical circuit</h2><button className="studio-action" onClick={onClose}>Close</button></div>
+    <div className="studio-tools" aria-label="Circuit workspace"><button className="studio-action" aria-pressed={!hierarchy} disabled={busy} onClick={()=>setHierarchy(false)}>Two-component circuit</button>
+      <button className="studio-action" aria-pressed={hierarchy} disabled={busy} onClick={()=>setHierarchy(true)}>Hierarchical circuit</button></div>
+    {hierarchy?<HierarchicalCircuit/>:<>
     <p>Connect measured scattering matrices at their physical port planes. The circuit solver accounts for repeated internal reflections.</p>
     {jobsError&&<p className="studio-error" role="alert">Saved run list unavailable · {jobsError}</p>}
     <div className="circuit-fields"><label>Circuit file name<input maxLength={80} value={name} onChange={e=>setName(e.target.value)}/></label>
@@ -117,5 +122,6 @@ export function MeasuredCircuit({onClose}:{onClose:()=>void}) {
       <div className="studio-tools"><button className="studio-action" disabled={busy} onClick={()=>saveCircuitJson(result.input,basename+'.json')}>Save circuit input</button>
         <button className="studio-action" disabled={busy} onClick={()=>saveCircuitJson(result.report,basename+'-response.json')}>Export circuit response</button>
         <button className="studio-action" disabled={busy} onClick={()=>void exportCode()}>Export circuit Python + notebook</button></div></>}
+    </>}
   </dialog>;
 }

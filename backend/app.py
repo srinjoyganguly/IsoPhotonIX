@@ -59,6 +59,8 @@ app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.7", lifespan=lifespan
 
 from .gds_api import router as gds_router
 app.include_router(gds_router)
+from .hierarchy_api import router as hierarchy_router
+app.include_router(hierarchy_router)
 from .etch_api import router as etch_profile_router
 app.include_router(etch_profile_router)
 app.include_router(project_api.router)

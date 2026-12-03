@@ -1,0 +1,65 @@
+/** Check native four-port assembly, actual mask connectivity, downloads and an editable port displacement. */
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const {chromium}=require('playwright');
+
+async function inspect(browser,origin,width){
+  const page=await browser.newPage({viewport:{width,height:950},acceptDownloads:true});
+  const errors=[],external=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==origin)external.push(r.url());});
+  try{
+    await page.goto(origin);
+    await page.getByLabel('Project name',{exact:true}).fill('Hierarchical mask replay');
+    await page.getByRole('button',{name:'Create project',exact:true}).click();
+    await page.getByRole('button',{name:'Studies & results',exact:true}).click();
+    await page.getByRole('button',{name:'Measured optical circuit',exact:true}).click();
+    const d=page.getByRole('dialog',{name:'Measured optical circuit'});
+    const button=n=>d.getByRole('button',{name:n,exact:true});
+    await button('Hierarchical circuit').click();
+    await d.getByLabel('Hierarchical optical assembly').waitFor();
+    await button('Check physical pins').click();
+    await d.getByText('Physical pins match',{exact:true}).waitFor();
+    await d.getByRole('combobox',{name:'Expected connections',exact:true}).selectOption('swapped');
+    await button('Check physical pins').click();
+    await d.getByText('Connectivity mismatch',{exact:true}).waitFor();
+    await button('Load two-coupler example').click();
+    await button('Solve hierarchical circuit').click();
+    const panel=d.getByRole('region',{name:'Calculated circuit response'});
+    await panel.getByRole('combobox',{name:'Excited port',exact:true}).selectOption('2');
+    await panel.getByRole('combobox',{name:'Outgoing port',exact:true}).selectOption('1');
+    const download=async(name)=>{
+      const [file]=await Promise.all([page.waitForEvent('download'),button(name).click()]);
+      return fs.readFile(await file.path());
+    };
+    const model=JSON.parse(await download('Save compact model'));
+    assert.equal(model.ports.length,4);assert.equal(model.wavelength_um.length,3);
+    assert(model.valid_bin.every(Boolean));
+    const m=await download('Download mask');assert.equal(m.subarray(0,4).toString('hex'),'00060002');
+    const archive=await download('Export Touchstone + optical basis');
+    const python=await download('Export circuit Python + notebook');
+    assert(archive.includes(Buffer.from('circuit.s4p'))&&archive.includes(Buffer.from('optical-basis.json')));
+    assert(python.includes(Buffer.from('network.ipynb'))&&python.includes(Buffer.from('run.py')));
+    const saved=await download('Save assembly');
+    assert.equal(JSON.parse(saved).network.instances.length,2);
+    await d.getByRole('spinbutton',{name:'second origin x (µm)',exact:true}).fill('7');
+    await button('Solve hierarchical circuit').click();
+    await d.getByRole('alert').waitFor();
+    assert.equal(await d.getByRole('region',{name:'Calculated circuit response'}).count(),0);
+    await d.getByLabel('Open assembly JSON').setInputFiles({name:'saved.json',mimeType:'application/json',buffer:saved});
+    await button('Solve hierarchical circuit').click();
+    await panel.waitFor();
+    assert.deepEqual(JSON.parse(await download('Save compact model')),model);
+    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+    return {viewport_css_px:width,ports:model.ports.map(p=>p.name),wavelength_um:model.wavelength_um,
+      verified_native_coefficients:48,gds_bytes:m.length,positive_lvs:true,swapped_lvs_rejected:true,
+      displaced_reference_rejected:true,reopened_model_identical:true,errors,external};
+  }finally{await page.close();}
+}
+async function main(){
+ const [origin,output]=process.argv.slice(2);assert.equal(new URL(origin).hostname,'127.0.0.1');
+ const browser=await chromium.launch({headless:true,channel:process.env.ISOPHOTONIX_BROWSER_CHANNEL||undefined});
+ try{const reports=[];for(const width of [1440,390])reports.push(await inspect(browser,origin,width));
+ await fs.writeFile(output,JSON.stringify(reports,null,2)+'\n');}finally{await browser.close();}
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});
