@@ -16,7 +16,7 @@ async function main() {
       await page.goto(base);
       await page.getByLabel('Project name').fill('Jellison measured film');
       await page.getByLabel('Starting geometry').selectOption('fit');
-      await page.getByLabel('Optical table',{exact:true}).selectOption('jellison-room-temperature');
+      await page.getByRole('combobox',{name:/^Optical table/i}).selectOption('jellison-room-temperature');
       await page.getByText(/21 wavelengths/).waitFor();
       await page.getByLabel('Pole frequencies').selectOption('continuous-variable-projection');
       await page.getByLabel('Absorption weighting').selectOption('absolute-and-relative');

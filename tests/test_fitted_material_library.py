@@ -56,6 +56,19 @@ class MeasuredLibraryTests(unittest.TestCase):
             with self.subTest(kwargs=kwargs),self.assertRaises(ValueError):
                 ridge_from_fit(self.source,**kwargs)
 
+    def test_jellison_ridge_requires_explicit_override_and_samples_the_fit(self):
+        inputs = {'table': example_table('jellison-room-temperature')}
+        for target in ('meep/cpu', 'fdtdx/cpu', 'fdtdx/gpu'):
+            with self.subTest(target=target):
+                with self.assertRaisesRegex(ValueError, 'held-out'):
+                    ridge_from_fit(inputs, target=target, wavelength_um=.79)
+                project = ridge_from_fit(inputs, target=target, wavelength_um=.79, allow_failed_fit=True)
+                study = project.compile()
+                self.assertEqual(study.resolution, 50)
+                self.assertAlmostEqual(study.wavelength_um, .79)
+                self.assertTrue(project.material_library[0].exploratory_override)
+                self.assertEqual(study.solver + '/' + study.device, target)
+
     def test_two_independent_origins_and_legacy_solid_promotion(self):
         scene=deepcopy(self.geometry)
         scene['schema_version']=1

@@ -302,5 +302,43 @@
       "arrays_sha256": "599622b73dc0c2afd0230e0d27d81260a6c5cb4ca8ca8cb8b7479e9cf05ff32b"
     }
   },
-  "ridge_scope": "Each target executed the explicitly exploratory fixed-dictionary material on its own native grid. These measurements establish execution and finite probe fields. They do not qualify the fitted specimen or common source strength."
+  "ridge_scope": "Each target executed the explicitly exploratory fixed-dictionary material on its own native grid. These measurements establish execution and finite probe fields. They do not qualify the fitted specimen or common source strength.",
+  "studio_export_check": {
+    "viewports": [
+      {
+        "width": 1440,
+        "samples": 21,
+        "held_out": 7,
+        "fit_qualified": false,
+        "explicit_override_required": true,
+        "second_source": "Schinke, 295 K",
+        "download": "measured-material.zip"
+      },
+      {
+        "width": 390,
+        "samples": 21,
+        "held_out": 7,
+        "fit_qualified": false,
+        "explicit_override_required": true,
+        "second_source": "Schinke, 295 K",
+        "download": "measured-material.zip"
+      }
+    ],
+    "identical_archive_members": 13,
+    "member_content_sha256": {
+      "inputs.json": "cd06031b536f60d1eecd5a32dc30a964953ee6f2b6f9ff412f559402d679d555",
+      "reference.json": "5aacbbe2d80a78188247dd8235a6f1318fb9fbffe9bdcdf3c7ad108fa291ee7f",
+      "samples.csv": "f253369afa7c87c8fbd182fe3b7b0c2324cd225a87fa7da0fd8eec944f2a3d6e",
+      "backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "requirements.txt": "811977e3d67e3233b2f2c4880815c1147eeed5e64b57944fcb2d7f9346505a9b",
+      "LICENSE": "285e1388f8e1cd037d258a74a6397acbaab5644c9a7b8cf2a71d584a829bb5b3",
+      "backend/material_fit.py": "babf7439ef07003a3b4e7fd2c958dae801b16379bcfe67be167fbcd29bb04f50",
+      "backend/material_fit_refinement.py": "9d7bd61a0d1bb1c4795f536a99ca37f1d162588b80c369740d88a45e59b4947b",
+      "backend/geometry_draft.py": "980b3a6559651f8e72f9523289bdf6311a8317e1872a9a1086068b29457e8dbb",
+      "replay.py": "ab885ce423c3b06a1c7f26430d53469cd56f8a82fc0474eb530f08d11fc57dc1",
+      "replay.ipynb": "5f132571d866879a8e48d8dd515248ce91d50af0de517a1f0420a427e28a6a3a",
+      "README.md": "b5eab5099be2f717040305ab973ef66a01ede25ee7b178a04819c73f948575b0",
+      "manifest.json": "063913e54704c03b0d5ad393808da61f4a3b3319eceba0f7211b87fc7e550d40"
+    }
+  }
 }
