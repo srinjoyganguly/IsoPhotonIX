@@ -1,0 +1,119 @@
+{
+  "sources": {
+    "protocol": "d2aeb98945eaf60345cef1f64b86be17afbdde8361600324dfd4cb5217d863c4",
+    "script": "05c5ed911f39e0d223c5c9e551ed812ff4e9244b0bbc624d4bb9b1a1a1af5618",
+    "EME_reference": [
+      "ec0be5fba3a6d0b457df3032f808258aa022243f2ae985d7f64d4b6a648a10bd",
+      "ec8cc03aa78ed2da93087e24b206d0bfca8b5ff887fc676714b5973a4081a9ea"
+    ],
+    "geometry_source": "33510e3236c9dc19b7c6dd7f4a75fa7490a28ab2983dac8c81a2e58197acddf0",
+    "meep": "1.35.0",
+    "width_um": 0.5
+  },
+  "window_um": 6.0,
+  "source_aperture_um": 5.0,
+  "reference_positions_um": [
+    -1.25,
+    -1.0,
+    1.0,
+    1.25
+  ],
+  "measured_mirror_expectations": [
+    0.9999999999999989,
+    0.9999999999999993
+  ],
+  "mirror_signs": [
+    1,
+    1
+  ],
+  "candidates": [
+    {
+      "band": 1,
+      "group_velocity": 0.45652196804061895,
+      "frequency": 0.6451612903225806,
+      "real_n": 1.486785972513045,
+      "overlap": [
+        [
+          2.67153122910599e-07,
+          2.1614724646411517e-05,
+          0.9917169555473777
+        ],
+        [
+          2.618235443032352e-07,
+          2.2417862288004043e-05,
+          0.9922581090960123
+        ]
+      ],
+      "field_gauge_angles_rad": [
+        [
+          1.570795575733367,
+          -3.0081121693227457,
+          -0.00012529825185390127
+        ],
+        [
+          1.5707955749125972,
+          -3.026881040110606,
+          -3.137806348945128e-05
+        ]
+      ],
+      "field_controls": [
+        {
+          "matched": true,
+          "unique": true,
+          "margin": 0.9853934689579638
+        },
+        {
+          "matched": true,
+          "unique": true,
+          "margin": 0.986216052668197
+        }
+      ],
+      "admitted": true
+    },
+    {
+      "band": 2,
+      "group_velocity": -0.6698881913099582,
+      "frequency": 0.6451612903225806,
+      "real_n": -1.4247033857282165,
+      "overlap": [
+        [
+          1.2397804158181313e-08,
+          8.124171812907432e-07,
+          0.006323486589413963
+        ],
+        [
+          1.2263928722027901e-08,
+          8.49384406609849e-07,
+          0.006042056427815278
+        ]
+      ],
+      "field_gauge_angles_rad": [
+        [
+          -1.5708012403240978,
+          -0.08536912371335927,
+          0.0018709329688596482
+        ],
+        [
+          -1.5708011025292845,
+          -0.07306208988534262,
+          0.0019158176203739295
+        ]
+      ],
+      "field_controls": [
+        {
+          "matched": false,
+          "unique": false,
+          "margin": -0.9853934689579638
+        },
+        {
+          "matched": false,
+          "unique": false,
+          "margin": -0.986216052668197
+        }
+      ],
+      "admitted": false
+    }
+  ],
+  "fields_sha256": "7f24d1f7a05d894fb5f6b38095bdb0600be10c805e3f625480dddf34d8d40fea",
+  "actual_cpu_wall_s": 86.67662941099843
+}
