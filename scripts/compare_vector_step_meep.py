@@ -122,7 +122,18 @@ def observations(raw, mesh, span, polarization):
              MPB_terminal_neff_delta=(mpb_device-mpb_reference).tolist(),
              material_samples=rec["epsilon_probe"],cpu_wall_s=rec["cpu_wall_s"],
              archive_sha256=rec["archive_sha256"],actual_steps=rec["actual_steps"],full_grid_cells=rec["mesh_cells"]))
-    return dict(mesh=mesh,span_um=span,polarization=polarization,straight=controls,step=rows)
+    # Reciprocity makes the two off-diagonal entries equal in a common port gauge.
+    # For true orthonormal power modes a passive restricted S must also be contractive.
+    bilateral=[]
+    for index in range(2):
+        a,b=[row["planes"][index] for row in rows]
+        for gauge,rkey,tkey in (("matched ports","r","t"),("junction","r_local","t_local")):
+            matrix=np.array([[complex(*a[rkey]),complex(*b[tkey])],[complex(*a[tkey]),complex(*b[rkey])]])
+            bilateral.append(dict(plane_um=a["plane_um"],gauge=gauge,
+                 complex_reciprocity_error=float(abs(matrix[0,1]-matrix[1,0])),
+                 singular_values=np.linalg.svd(matrix,compute_uv=False).tolist(),
+                 max_incident_coherent_output_power=float(np.linalg.norm(matrix,2)**2)))
+    return dict(mesh=mesh,span_um=span,polarization=polarization,straight=controls,step=rows,bilateral=bilateral)
 
 
 def simulated(root, mesh):
@@ -163,8 +174,10 @@ def compare(measurements, basis):
     by_case={(m["mesh"],m["span_um"],m["polarization"]):m for m in measurements}
     rows=[]
     for mesh in (24,32):
+        if not any((mesh,3.,pol) in by_case for pol in ("TE","TM")): continue
         prediction=simulated(basis,mesh)
         for pol in ("TE","TM"):
+            if (mesh,3.,pol) not in by_case:continue
             m=by_case[mesh,3.,pol]
             for rev,step in enumerate(m["step"]):
                 plane=step["planes"][0];eme=prediction[pol,rev,1.25];eme0=prediction[pol,rev,0.]
@@ -174,15 +187,17 @@ def compare(measurements, basis):
                     alt=other["step"][rev]["planes"][0]
                     return dict(complex_t=float(abs(t-complex(*alt["t"]))),complex_r=float(abs(r-complex(*alt["r"]))),
                                 junction_t=float(abs(t0-complex(*alt["t_local"]))),junction_r=float(abs(r0-complex(*alt["r_local"]))))
-                mesh_change=sensitivities(by_case[56-mesh,3.,pol])
-                window_change=sensitivities(by_case[24,4.5,pol]) if mesh==24 else None
-                window24=by_case[24,4.5,pol]["step"][rev]["planes"][0];small24=by_case[24,3.,pol]["step"][rev]["planes"][0]
-                measured_window_delta=abs(complex(*window24["t"])-complex(*small24["t"]))
+                mesh_change=sensitivities(by_case[56-mesh,3.,pol]) if (56-mesh,3.,pol) in by_case else None
+                window_change=sensitivities(by_case[24,4.5,pol]) if mesh==24 and (24,4.5,pol) in by_case else None
+                measured_window_delta=None
+                if (24,4.5,pol) in by_case and (24,3.,pol) in by_case:
+                    window24=by_case[24,4.5,pol]["step"][rev]["planes"][0];small24=by_case[24,3.,pol]["step"][rev]["planes"][0]
+                    measured_window_delta=abs(complex(*window24["t"])-complex(*small24["t"]))
                 p_error=abs(abs(et)**2-abs(t)**2);phase_err=abs(np.angle(t/et))
                 r_error=abs(r-er);r_relative=abs(abs(r)-abs(er))/max(abs(r),1e-15)
                 floor=step["weak_r_repeatability_floor"]
                 gates=dict(straight=all(abs(v["straight_T"]-1)<=.02 and v["backward_fraction_amplitude"]<=.02 for v in m["straight"]),
-                     late=max(plane["drift_t"],plane["drift_r"])<=.005,mesh_and_window=mesh_change["complex_t"]<=.03 and measured_window_delta<=.03,
+                     late=max(plane["drift_t"],plane["drift_r"])<=.005,mesh_and_window=(mesh_change["complex_t"]<=.03 and measured_window_delta<=.03) if mesh_change is not None and measured_window_delta is not None else None,
                      through_power=p_error<=.02,through_phase=phase_err<=.08,reflect_resolved=abs(r)>3*floor,
                      reflect_complex=r_error<=.01,reflect_relative=r_relative<=.25)
                 rows.append(dict(mesh=mesh,polarization=pol,widths_nm=step["widths_nm"],EME_neff=eme["effective_indices"],
@@ -192,14 +207,22 @@ def compare(measurements, basis):
                      junction_phase_rad=float(abs(np.angle(t0/et0))),reflection_complex_delta=float(r_error),
                      reflection_junction_complex_delta=float(abs(r0-er0)),reflection_relative_magnitude_delta=float(r_relative),
                      uncertainty_floor=floor,mesh_change=mesh_change,window_change=window_change,
-                     eme_interface_continuity=eme["interface_continuity"],gates={k:bool(v) for k,v in gates.items()}))
+                     eme_interface_continuity=eme["interface_continuity"],gates={k:bool(v) if v is not None else None for k,v in gates.items()}))
     return rows
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("raw",type=Path);p.add_argument("basis",type=Path)
-    p.add_argument("output",type=Path);args=p.parse_args();os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
-    rows=[observations(args.raw,r,s,pol) for r,s in ((24,3.),(32,3.),(24,4.5)) for pol in ("TE","TM")]
+    p.add_argument("output",type=Path);p.add_argument("--partial",action="store_true",help="Publish only complete four-stage bilateral groups.")
+    p.add_argument("--material-description",default="Original native prism step and rectangular Block references. Terminal material-equivalence check failed on the 460 nm lead.")
+    args=p.parse_args();os.sched_setaffinity(0,{min(os.sched_getaffinity(0))});rows=[];pending=[]
+    for r,s in ((24,3.),(32,3.),(24,4.5)):
+        for pol in ("TE","TM"):
+            complete=all((args.raw/f"r{r}-w{s}-{pol}-{a}-{b}"/"receipt.json").is_file() for a,b in ((500,500),(460,460),(500,460),(460,500)))
+            if not complete and args.partial:
+                pending.append(dict(mesh=r,span_um=s,polarization=pol));continue
+            rows.append(observations(args.raw,r,s,pol))
+    if not rows:raise ValueError("No complete four-stage bilateral experiment is available.")
     receipt=dict(protocol_sha256=checksum(Path("docs/verification/vector-eme-meep-step-protocol.json")),
-                 native=rows,comparison=compare(rows,args.basis),excluded_port="Third near-light-line channel; unresolved junction continuity and open-boundary dependence.")
+                 native=rows,comparison=compare(rows,args.basis),pending_groups=pending,material_representation=args.material_description,excluded_port="Third near-light-line channel; unresolved junction continuity and open-boundary dependence.")
     args.output.write_text(json.dumps(receipt,separators=(",",":"),allow_nan=False)+"\n")
