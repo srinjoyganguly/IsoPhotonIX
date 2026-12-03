@@ -1,10 +1,11 @@
 import {useEffect, useState} from 'react';
 import {request} from './api';
 import './vectorEmeEvidence.css';
+import {HierarchyPortField, type PortCuts} from './HierarchyPortField';
 
 type Sample={wavelength_um:number;incoming:string;outgoing:string;fdtdx:number[];meep_serial:number[];
   power_fdtdx:number;power_meep:number;reported_phase_difference_rad:number|null;phase_withheld_reason:string|null;status:string};
-type Evidence={ports:{name:string}[];samples:Sample[];counts:Record<string,number>;gpu_mesh_count:number;
+type Evidence={field_cuts:PortCuts;ports:{name:string}[];samples:Sample[];counts:Record<string,number>;gpu_mesh_count:number;
   synchronized_gpu_seconds:number;gpu_compile_seconds:number;solver:{device_name:string};stages:{performance:{cells:number;steps:number}}[]};
 const url='/api/hierarchy/example/fdtdx';
 const label=(name:string)=>name.replaceAll('_',' ');
@@ -29,6 +30,7 @@ export function HierarchyGpuEvidence(){
           <th scope="row">{r.wavelength_um.toFixed(6)}</th><td data-gpu-s>{pair(r.fdtdx)}</td><td>{pair(r.meep_serial)}</td>
           <td>{r.power_fdtdx.toPrecision(5)} / {r.power_meep.toPrecision(5)}</td><td data-gpu-phase>{r.reported_phase_difference_rad===null?'Withheld':r.reported_phase_difference_rad.toFixed(5)}</td>
           <td>{r.status}{r.phase_withheld_reason&&<small> · {r.phase_withheld_reason}</small>}</td></tr>)}</tbody></table></div>
+      <HierarchyPortField cuts={data.field_cuts} input={input} output={output}/>
       <p>{data.solver.device_name} · {data.stages[0].performance.cells.toLocaleString()} cells · {Math.min(...stages).toLocaleString()}–{Math.max(...stages).toLocaleString()} steps per run.
         {' '}{data.synchronized_gpu_seconds.toFixed(1)} s synchronized stepping and {data.gpu_compile_seconds.toFixed(1)} s compilation across eight native stages.</p>
       <p>This independent GPU comparison uses one mesh. A further GPU refinement is required to establish phase convergence.</p>

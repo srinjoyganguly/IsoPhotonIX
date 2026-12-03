@@ -30,12 +30,27 @@ async function main(){
         assert.deepEqual(await panel.locator('[data-gpu-s]').allTextContents(),rows.map(r=>complex(r.fdtdx)));
         assert.deepEqual(await panel.locator('[data-gpu-phase]').allTextContents(),rows.map(r=>r.reported_phase_difference_rad===null?'Withheld':r.reported_phase_difference_rad.toFixed(5)));
       }
+      const fieldPanel=panel.getByRole('region',{name:'Measured transverse port field'});
+      const cut=q.field_cuts.rows.find(r=>r.incoming===q.ports.at(-1).name&&r.outgoing===q.ports.at(-1).name);
+      for(const band of [0,1,2]){
+        await fieldPanel.getByLabel('Field wavelength').selectOption(String(band));
+        for(const [key,index] of [['Home',0],['End',cut.y_um.length-1]]){
+          const inspect=fieldPanel.getByLabel('Inspect field sample');
+          await inspect.focus();await page.keyboard.press(key);
+          const value=cut.Ey_relative[band][index];
+          assert.equal(await fieldPanel.locator('[data-port-field-sample]').textContent(),'y '+cut.y_um[index].toFixed(5)+' µm · Re '+value[0].toPrecision(6)+' · Im '+value[1].toPrecision(6));
+        }
+        for(const part of ['real','imaginary']){
+          const points=await fieldPanel.locator('polyline[data-field-curve="'+part+'"]').getAttribute('points');
+          assert.equal(points.split(' ').length,cut.y_um.length);
+        }
+      }
       const [download]=await Promise.all([page.waitForEvent('download'),panel.getByRole('link').click()]);
       const b=await fs.readFile(await download.path());
       for(const name of ['design.gds','hierarchy-fdtdx-gpu.json','replay.py','replay.ipynb','environment-fdtdx-cuda12-linux-64.lock'])assert.ok(b.includes(Buffer.from(name)));
       assert.deepEqual(errors,[]);assert.deepEqual(jobs,[]);assert.deepEqual(external,[]);
       const fits=await panel.evaluate(el=>{const b=el.getBoundingClientRect();return [...el.querySelectorAll('select')].every(x=>x.getBoundingClientRect().right<=b.right+1);});
-      assert.ok(fits);tested.push({viewport,matched_native_samples:48,withheld_phases:q.samples.filter(r=>r.reported_phase_difference_rad===null).length,
+      assert.ok(fits);tested.push({viewport,matched_native_samples:48,field_wavelengths:3,selected_complex_field_samples:6,withheld_phases:q.samples.filter(r=>r.reported_phase_difference_rad===null).length,
         controls_fit:fits,download:download.suggestedFilename(),archive_bytes:b.length,mask_sha256:q.mask.mask_sha256,errors,external,native_jobs_launched:jobs.length});
       await page.close();
     }

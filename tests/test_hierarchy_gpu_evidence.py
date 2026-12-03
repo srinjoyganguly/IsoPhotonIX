@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from backend.hierarchy_gpu_evidence import NATIVE_FILES, RESULT, verified_result
+from backend.hierarchy_gpu_evidence import CAPSULE, CUT16, NATIVE_FILES, RESULT, verified_result
 
 
 class HierarchyEvidenceTests(unittest.TestCase):
@@ -20,10 +20,26 @@ class HierarchyEvidenceTests(unittest.TestCase):
         self.assertEqual(set(result["transported_source_sha256"]),{*NATIVE_FILES,"scripts/__init__.py"})
         self.assertTrue(all(s["performance"]["synchronized_step_seconds"]>0 for s in result["stages"]))
 
+    def test_immutable_sources_survive_future_solver_edits(self):
+        with tempfile.TemporaryDirectory() as where:
+            root=Path(where)
+            names={CAPSULE,CUT16,RESULT,"examples/hierarchical-coupler/design.gds","examples/hierarchical-coupler/direct-em.json",
+                   "docs/verification/hierarchy-fdtdx-protocol.json","backend/adapters/fdtdx3d_adapter.py"}
+            for name in names:
+                (root/name).parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(self.root/name,root/name)
+            (root/"backend/adapters/fdtdx3d_adapter.py").write_text("future solver revision\n")
+            self.assertEqual(len(verified_result(root)["field_cuts"]["rows"]),16)
+            frozen=json.loads((root/CAPSULE).read_bytes())
+            frozen["members"]["backend/adapters/fdtdx3d_adapter.py"]["text"]+="changed"
+            (root/CAPSULE).write_text(json.dumps(frozen))
+            with self.assertRaisesRegex(ValueError,"immutable"):
+                verified_result(root)
+
     def test_phase_and_source_tampering_fail_closed(self):
         with tempfile.TemporaryDirectory() as where:
             root=Path(where)
-            for name in (*NATIVE_FILES,RESULT):
+            for name in (*NATIVE_FILES,RESULT,CUT16,CAPSULE):
                 (root/name).parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(self.root/name,root/name)
             result=json.loads((root/RESULT).read_bytes())

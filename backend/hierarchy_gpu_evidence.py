@@ -9,6 +9,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 RESULT="docs/verification/hierarchy-fdtdx-gpu.json"
 PREFLIGHT="docs/verification/hierarchy-fdtdx-preflight.json"
+CAPSULE="examples/hierarchical-coupler/gpu-acquisition-sources.json"
+CUT16="docs/verification/hierarchy-fdtdx-ports-r16.json"
 NATIVE_FILES=(
     "scripts/qualify_fdtdx_hierarchy.py","scripts/calibrate_fdtdx_multiport.py","scripts/calibration_checkpoint.py",
     "scripts/phase_polygon_material.py","scripts/gpu_timing.py","backend/__init__.py","backend/calibrated_geometry.py",
@@ -20,10 +22,63 @@ NATIVE_FILES=(
 )
 
 
-def source_files(root):
-    files={path:(root/path).read_bytes() for path in NATIVE_FILES}
+FINE_NATIVE=("scripts/refine_fdtdx_hierarchy.py","docs/verification/hierarchy-fdtdx-refinement-protocol.json")
+
+
+def source_files(root, refined=False):
+    names={*NATIVE_FILES,"scripts/__init__.py"}
+    allowed=names|set(FINE_NATIVE)
+    if refined:
+        names=allowed
+    capsule=root/CAPSULE
+    if capsule.is_file():
+        if capsule.stat().st_size>320*1024:
+            raise ValueError("Frozen acquisition sources exceed their registered size.")
+        contents=json.loads(capsule.read_bytes())
+        entries=contents["members"]
+        if contents["schema"]!=1 or set(entries)!=allowed:
+            raise ValueError("Frozen native acquisition inputs differ from the declared allowlist.")
+        files={}
+        for name in sorted(names):
+            entry=entries[name]
+            if not isinstance(entry["bytes"],int) or not 0<=entry["bytes"]<=64*1024:
+                raise ValueError("An acquisition member has an invalid size.")
+            if name=="examples/hierarchical-coupler/design.gds":
+                path=root/name
+                if path.stat().st_size!=entry["bytes"]:
+                    raise ValueError("The native GDS size differs from its acquisition.")
+                data=path.read_bytes()
+            else:
+                data=entry["text"].encode("utf-8")
+            if len(data)!=entry["bytes"] or sha256(data).hexdigest()!=entry["sha256"]:
+                raise ValueError("An immutable acquisition source member changed.")
+            files[name]=data
+        if sum(map(len,files.values()))>256*1024:
+            raise ValueError("Complete acquisition source exceeds its registered size.")
+        return files
+    # The standalone download unpacks these exact members at their native paths.
+    files={path:(root/path).read_bytes() for path in names if path!="scripts/__init__.py"}
     files["scripts/__init__.py"]=b""
     return files
+
+
+def read_field_cuts(root, file, stages, mask, ports, wavelengths, resolution):
+    cuts=json.loads((root/file).read_bytes())
+    archive={s["name"]:s["archive_sha256"] for s in stages}
+    if (cuts["mask_sha256"]!=mask or cuts["resolution"]!=resolution or cuts["ports"]!=ports or cuts["wavelength_um"]!=wavelengths
+            or cuts["component"]!="Ey" or cuts["reference_sha256"]!={p:archive[p+"-reference"] for p in ports}):
+        raise ValueError("The plotted GPU field data do not identify the measured source, mask or wavelengths.")
+    if {(r["incoming"],r["outgoing"]) for r in cuts["rows"]}!={(a,b) for a in ports for b in ports} or len(cuts["rows"])!=16:
+        raise ValueError("The physical field cut is missing a launched or receiving port.")
+    if len(cuts["common_reference_peak"])!=3 or not all(math.isfinite(q) and q>0 for q in cuts["common_reference_peak"]):
+        raise ValueError("The shared straight-reference field normalization is missing.")
+    for row in cuts["rows"]:
+        if (row["archive_sha256"]!=archive[row["incoming"]+"-device"] or len(row["y_um"])!=2*resolution
+                or len(row["Ey_relative"])!=3 or not math.isclose(row["z_um"],.5/resolution)
+                or any(len(f)!=len(row["y_um"]) for f in row["Ey_relative"])
+                or any(len(pair)!=2 or not all(math.isfinite(v) for v in pair) for f in row["Ey_relative"] for pair in f)):
+            raise ValueError("A signed native field cut has a mismatched scale, grid or source.")
+    return cuts
 
 
 def verified_result(root):
@@ -76,6 +131,7 @@ def verified_result(root):
     for path,digest in result["transported_source_sha256"].items():
         if sha256(sources[path]).hexdigest()!=digest:
             raise ValueError("The measured native source does not match this replay.")
+    result["field_cuts"]=read_field_cuts(root,CUT16,stages,result["mask"]["mask_sha256"],ports,waves,16)
     return result
 
 
@@ -93,9 +149,19 @@ parser=argparse.ArgumentParser(description='Inspect saved fields, or explicitly 
 parser.add_argument('--target',choices=('review','gpu'),default='review')
 parser.add_argument('--geometry-python',default=sys.executable,help='Interpreter with gdstk and KLayout')
 parser.add_argument('--solver-python',default=sys.executable,help='Interpreter with the pinned FDTDX CUDA stack')
+parser.add_argument('--field-csv',type=Path,help='Save all native transverse Ey cuts as a CSV file')
 parser.add_argument('--output',type=Path,default=Path('new-hierarchy-measurement'))
 args=parser.parse_args()
 old=verified_result(root)
+if args.field_csv:
+    import csv
+    with args.field_csv.open('w',newline='') as stream:
+        writer=csv.writer(stream)
+        writer.writerow(['input','output','wavelength_um','x_um','y_um','z_um','Ey_real_over_reference','Ey_imag_over_reference'])
+        cuts=old['field_cuts']
+        for r in cuts['rows']:
+            for wavelength,values in zip(cuts['wavelength_um'],r['Ey_relative']):
+                writer.writerows([r['incoming'],r['outgoing'],wavelength,r['x_um'],y,r['z_um'],*value] for y,value in zip(r['y_um'],values))
 if args.target=='review':
     print(json.dumps({'mask_sha256':old['mask']['mask_sha256'],'counts':old['counts'],'samples':old['samples']},indent=2))
 else:
@@ -121,7 +187,7 @@ else:
 def replay_bundle(root):
     result=verified_result(root)
     files=source_files(root)
-    for path in (RESULT,PREFLIGHT):
+    for path in (RESULT,PREFLIGHT,CUT16):
         files[path]=(root/path).read_bytes()
     files["review.py"]=Path(__file__).read_bytes()
     files["replay.py"]=REPLAY.encode()
@@ -129,6 +195,9 @@ def replay_bundle(root):
       cells=[dict(id="scope",cell_type="markdown",metadata={},source=["# Two-coupler four-port CUDA study\n","Review the eight measured native stages and their matched Meep comparisons. The final cell can rerun the local GPU study."]),
              dict(id="review",cell_type="code",metadata={},execution_count=None,outputs=[],source=["from pathlib import Path\n","from review import verified_result\n",
                  "study = verified_result(Path.cwd())\n","[(r['channel'], r['fdtdx'], r['meep_serial'], r['reported_phase_difference_rad'], r['status']) for r in study['samples'] if abs(r['wavelength_um']-1.55)<1e-10]"]),
+             dict(id="fields",cell_type="code",metadata={},execution_count=None,outputs=[],source=[
+                 "cuts = study['field_cuts']\n","trace = next(r for r in cuts['rows'] if r['incoming']=='left_lower' and r['outgoing']=='right_lower')\n",
+                 "for y, (real, imag) in zip(trace['y_um'], trace['Ey_relative'][1]):\n","    print(y, real, imag)"]),
              dict(id="gpu",cell_type="code",metadata={},execution_count=None,outputs=[],source=["import subprocess, sys\n","run_local_cuda = False\n",
                  "if run_local_cuda:\n","    subprocess.run([sys.executable, 'replay.py', '--target', 'gpu'], check=True)"])])
     files["replay.ipynb"]=json.dumps(book,indent=2).encode()
@@ -136,7 +205,7 @@ def replay_bundle(root):
         "To repeat all native CPU gates and eight CUDA stages use python replay.py --target gpu --geometry-python /path/to/gds-python --solver-python /path/to/fdtdx-python. "
         "The geometry interpreter needs gdstk 1.0.0 and KLayout 0.30.2. The recorded CUDA dependency lock and the original source are included. "
         "The native GPU/CPU identity is verified in the acquisition. Measured archives remain under the explicit output folder. Reusing that folder resumes completed stages after rechecking the original CPU controls.\n"
-        "Each complex pair is [real, imaginary]. Phase comparisons for weak or unqualified samples are withheld.\n").encode()
+        "Use python replay.py --field-csv ey.csv to save all measured native transverse field cuts. Each complex pair is [real, imaginary]. Phase comparisons for weak or unqualified samples are withheld.\n").encode()
     files["manifest.json"]=json.dumps({name:sha256(value).hexdigest() for name,value in files.items()},indent=2).encode()
     stream=BytesIO()
     with ZipFile(stream,"w",ZIP_DEFLATED) as archive:
