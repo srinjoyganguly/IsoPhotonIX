@@ -1,0 +1,43 @@
+{
+  "procedure": "scripts/check_sheet_probe_studio.cjs",
+  "requested_target": "fdtdx/gpu",
+  "coordinates_um": [
+    [
+      -1,
+      0.09,
+      -0.06
+    ],
+    [
+      1,
+      0.09,
+      -0.06
+    ]
+  ],
+  "validation_prevented_invalid_submission": true,
+  "project_round_trip": true,
+  "sheet_source": {
+    "x_um": 0,
+    "component": "Ey",
+    "amplitude": -0.5,
+    "direction": "-"
+  },
+  "modal_rows": 8,
+  "flow_rows": 6,
+  "field_rows": 12,
+  "displayed_row_sha256": [
+    "0c8b4732db247c94d150637b8cfdf38c91a69bbebfb9b262694515457228d97d",
+    "bf81e5f73742e03d89b871938ab0b2f7b1b455a2d886ff649b5afb9ffdaf4065"
+  ],
+  "exports": {
+    "results": {
+      "bytes": 9825977,
+      "sha256": "1e1a55bca05417ccaeb959ba79ad86c66bb417f245e5ab61e17f234fa1371f6f"
+    },
+    "python_and_notebook": {
+      "bytes": 10172369,
+      "sha256": "54ab6a026feac74965819b612043b3b40c9fea1fc53d4010fbf38307c82899f6"
+    }
+  },
+  "page_errors": [],
+  "external_requests": []
+}

@@ -8,6 +8,8 @@
         "complex_poynting_vector_from_signed_native_fields": true,
         "point_probes_independent_signed_dft": true,
         "explicit_requested_native_device": true,
+        "four_distinct_native_executions": true,
+        "same_native_backend_and_positive_step_clock": true,
         "python_and_jupyter_replays": true
       },
       "actual_device": "cpu:0",
@@ -136,6 +138,62 @@
           "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
           "stage_through_steps_seconds": 64.1016452920012,
           "million_cell_steps_per_second": 12.860156124321346
+        },
+        "exported_python": {
+          "schema": 1,
+          "acquisition_id": "70cd35f38cc34ec9b93c2bf35fcbe943",
+          "platform": "cpu",
+          "device": "cpu:0",
+          "device_kind": "cpu",
+          "grid_shape": [
+            112,
+            56,
+            56
+          ],
+          "cells": 351232,
+          "spacing_um": 0.07142857142857142,
+          "pml_cells": 10,
+          "steps": 734,
+          "dt_seconds": 1.3618391925221467e-16,
+          "simulated_time_fs": 99.95899673112557,
+          "compile_seconds": 4.1899672289982846,
+          "synchronized_step_seconds": 30.10007084999961,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": null,
+          "cuda_event_note": "CPU execution",
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 66.23454574599964,
+          "million_cell_steps_per_second": 8.564906351375027
+        },
+        "exported_notebook": {
+          "schema": 1,
+          "acquisition_id": "323343dbcf25422a8dcc7b7bd016669a",
+          "platform": "cpu",
+          "device": "cpu:0",
+          "device_kind": "cpu",
+          "grid_shape": [
+            112,
+            56,
+            56
+          ],
+          "cells": 351232,
+          "spacing_um": 0.07142857142857142,
+          "pml_cells": 10,
+          "steps": 734,
+          "dt_seconds": 1.3618391925221467e-16,
+          "simulated_time_fs": 99.95899673112557,
+          "compile_seconds": 3.167829397996684,
+          "synchronized_step_seconds": 23.83784059899699,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": null,
+          "cuda_event_note": "CPU execution",
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 52.11102443799973,
+          "million_cell_steps_per_second": 10.814917858409016
         }
       },
       "portable": {
@@ -156,8 +214,234 @@
           "local_max_abs_difference": {}
         }
       }
+    },
+    "gpu": {
+      "checks": {
+        "observers_preserved_original_fields_bitwise": true,
+        "negative_half_amplitude_modal_scaling": true,
+        "complex_poynting_vector_from_signed_native_fields": true,
+        "point_probes_independent_signed_dft": true,
+        "explicit_requested_native_device": true,
+        "four_distinct_native_executions": true,
+        "same_native_backend_and_positive_step_clock": true,
+        "python_and_jupyter_replays": true
+      },
+      "actual_device": "cuda:0",
+      "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "qualified": true,
+      "numerical_version": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "signed_source": {
+        "type": "finite uniform E/H plane directed -x; not an eigenmode",
+        "component": "Ey",
+        "direction": "-",
+        "amplitude": -0.5,
+        "requested_x_um": 0.0,
+        "x_um": 0.0,
+        "grid_start_xyz": [
+          56,
+          23,
+          24
+        ],
+        "grid_shape_xyz": [
+          1,
+          10,
+          7
+        ],
+        "wavelength_um": 1.55,
+        "temporal_profile": "continuous sinusoid, linear turn-on over four periods",
+        "normalization": "unit electric polarization scaled by the signed drive amplitude; no energy normalization"
+      },
+      "native_coordinates_um": [
+        -1.0,
+        -0.5,
+        0.5,
+        1.0
+      ],
+      "point_coordinates_um": [
+        [
+          -1.0,
+          0.09,
+          -0.06
+        ],
+        [
+          1.0,
+          0.09,
+          -0.06
+        ]
+      ],
+      "untouched_observer_free_arrays": {
+        "field": true,
+        "fields": true,
+        "epsilon": true,
+        "raw_fields": true,
+        "raw_epsilon": true,
+        "x_um": true,
+        "y_um": true,
+        "z_um": true,
+        "raw_x_um": true,
+        "raw_y_um": true,
+        "raw_z_um": true
+      },
+      "signed_half_drive_modal_complex_error": 7.75290533375556e-07,
+      "independent_poynting_relative_l2": 0.0,
+      "local_signed_x_flow": [
+        -0.11643784665336818,
+        0.00017531314811249153
+      ],
+      "source_frequency_max_phase_residual_rad": 2.114153006887167e-06,
+      "numerical_archive_sha256": "ee60bfc60f0f57ea2e1b5ad8e2db36987723449344b90346afb076d170364371",
+      "observer_free_archive_sha256": "035b4b6d73fd3e938407a10059bbc38ff60ef905c599e8483286c4af04e34ec7",
+      "measured_stage_timings": {
+        "with_observers": {
+          "schema": 1,
+          "acquisition_id": "9dfb70a8cecb42cb8a99ca1eddba41f2",
+          "platform": "gpu",
+          "device": "cuda:0",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            112,
+            56,
+            56
+          ],
+          "cells": 351232,
+          "spacing_um": 0.07142857142857142,
+          "pml_cells": 10,
+          "steps": 734,
+          "dt_seconds": 1.3618391925221467e-16,
+          "simulated_time_fs": 99.95899673112557,
+          "compile_seconds": 4.265261290998751,
+          "synchronized_step_seconds": 0.730915959997219,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": 0.7289098510742188,
+          "cuda_event_note": null,
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 37.06417846499971,
+          "million_cell_steps_per_second": 352.71399464444704
+        },
+        "without_observers": {
+          "schema": 1,
+          "acquisition_id": "145910f26aac418f849fbe1fab1cc75e",
+          "platform": "gpu",
+          "device": "cuda:0",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            112,
+            56,
+            56
+          ],
+          "cells": 351232,
+          "spacing_um": 0.07142857142857142,
+          "pml_cells": 10,
+          "steps": 734,
+          "dt_seconds": 1.3618391925221467e-16,
+          "simulated_time_fs": 99.95899673112557,
+          "compile_seconds": 2.473584432998905,
+          "synchronized_step_seconds": 0.739729516000807,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": 0.7437150268554688,
+          "cuda_event_note": null,
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 34.35556508599984,
+          "million_cell_steps_per_second": 348.51156054143274
+        },
+        "exported_python": {
+          "schema": 1,
+          "acquisition_id": "b1707e1497314f72b0fb7922882bfc4e",
+          "platform": "gpu",
+          "device": "cuda:0",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            112,
+            56,
+            56
+          ],
+          "cells": 351232,
+          "spacing_um": 0.07142857142857142,
+          "pml_cells": 10,
+          "steps": 734,
+          "dt_seconds": 1.3618391925221467e-16,
+          "simulated_time_fs": 99.95899673112557,
+          "compile_seconds": 4.726152404000459,
+          "synchronized_step_seconds": 0.7794927879986062,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": 0.7834439697265625,
+          "cuda_event_note": null,
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 33.70445291800206,
+          "million_cell_steps_per_second": 330.7333845408984
+        },
+        "exported_notebook": {
+          "schema": 1,
+          "acquisition_id": "6d19c9ebfa70473bbe81cf957f6a1448",
+          "platform": "gpu",
+          "device": "cuda:0",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            112,
+            56,
+            56
+          ],
+          "cells": 351232,
+          "spacing_um": 0.07142857142857142,
+          "pml_cells": 10,
+          "steps": 734,
+          "dt_seconds": 1.3618391925221467e-16,
+          "simulated_time_fs": 99.95899673112557,
+          "compile_seconds": 4.169009771001583,
+          "synchronized_step_seconds": 0.78835613100091,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": 0.7889407958984375,
+          "cuda_event_note": null,
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 36.87965691199861,
+          "million_cell_steps_per_second": 327.01500992031026
+        }
+      },
+      "portable": {
+        "python": {
+          "all_arrays_exact": true,
+          "passed": true,
+          "arrays": 29,
+          "physical_clock_preserved": true,
+          "actual_device": "cuda:0",
+          "local_max_abs_difference": {}
+        },
+        "notebook": {
+          "all_arrays_exact": true,
+          "passed": true,
+          "arrays": 29,
+          "physical_clock_preserved": true,
+          "actual_device": "cuda:0",
+          "local_max_abs_difference": {}
+        }
+      }
     }
   },
   "classification": "Actual fields and fundamental source-frequency projections; calibrated S parameters require a separate incident/reference run.",
-  "qualified": true
+  "qualified": true,
+  "cpu_gpu_relative_l2": {
+    "fields": 1.8847890714823734e-06,
+    "raw_fields": 2.111039520968916e-06,
+    "probe_synchronized_fields": 1.3999447965257294e-06,
+    "probe_native_dft": 7.817961370054899e-07,
+    "probe_spectral_poynting": 6.02617912755168e-08,
+    "monitor_phasors": 7.9784780382397e-07,
+    "modal_amplitudes": 7.750630076264023e-07,
+    "receiver_mode_e": 1.434102618823854e-07,
+    "receiver_mode_h": 1.4166698603593119e-07
+  },
+  "cpu_gpu_gate": true
 }
