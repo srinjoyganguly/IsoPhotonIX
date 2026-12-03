@@ -1,6 +1,8 @@
 """Single-frequency fundamental receive planes for a finite-height straight guide."""
 from __future__ import annotations
 
+from importlib.metadata import version
+
 import numpy as np
 
 from .fdtdx_ports3d_adapter import modal_amplitudes, port_basis
@@ -47,6 +49,9 @@ def readout(config, layout, arrays, dt):
     f = np.array([1/config["wavelength_um"]])
     ep = arrays.inv_permittivities[:,indices[0]:indices[0]+1,p:ny-p,p:nz-p]
     basis, detail = port_basis(ep, f, f*299792458e6, dx, dt, clad, objects["core"]["refractive_index"])
+    detail.update(mode_solver="Installed FDTDX compute_mode using the local Tidy3D mode solver",
+                  tidy3d_version=version("tidy3d"),mode_preparation_device="Local CPU callback",
+                  maxwell_time_evolution_device=config["device"])
     ec, hc = basis["mode_e"], basis["mode_h"]
     fields, coefficients, reports = [], [], []
     coords = (np.asarray(indices) - nx/2) * dx
