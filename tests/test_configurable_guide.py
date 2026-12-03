@@ -97,6 +97,22 @@ class GuideExperimentTest(unittest.TestCase):
                 Waveguide3DConfig.model_validate(dict(cfg,**patch))
         self.assertNotIn("sheet_mode_count",example3d().model_dump(by_alias=True))
 
+    def test_final_optical_cycle_admission_and_native_clock(self):
+        from scripts.prepare_sheet_two_band import config
+        from backend.adapters.fdtdx_guide_planes import final_cycle_window
+        cfg=config(18,2,"+")
+        dt=.1058e-15
+        self.assertIsNone(final_cycle_window(cfg,1039,dt))
+        late=Waveguide3DConfig.model_validate(dict(cfg,sheet_window_cycles=10)).model_dump(by_alias=True)
+        window=final_cycle_window(late,1039,dt)
+        self.assertEqual(window["stop_step_exclusive"],1039)
+        self.assertEqual(window["samples"],1039-window["first_step"])
+        self.assertAlmostEqual(window["actual_cycles"],10.,delta=.5*dt/(1.55e-6/299792458.))
+        self.assertGreater(window["first_sample_fs"],4*1.55/.299792458)
+        for patch in ({"sheet_window_cycles":24},{"sheet_window_cycles":0},{"sheet_modal_x_um":[],"sheet_window_cycles":3}):
+            with self.subTest(patch=patch),self.assertRaises(ValidationError):
+                Waveguide3DConfig.model_validate(dict(cfg,**patch))
+
     def test_odd_mode_uses_the_positive_lobe_instead_of_its_center_node(self):
         import numpy as np
         from backend.adapters.fdtdx_ports3d_adapter import canonical_source_profile

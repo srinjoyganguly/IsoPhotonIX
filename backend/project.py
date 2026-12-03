@@ -68,6 +68,7 @@ class ProjectWaveguideSettings(StrictModel):
     experiment: GuideExperiment | None = Field(default=None,exclude_if=lambda value:value is None)
     sheet_modal_x_um: list[float] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
     sheet_mode_count: Literal[1,2] = Field(default=1,exclude_if=lambda value:value==1)
+    sheet_window_cycles: int | None = Field(default=None,ge=2,le=24,exclude_if=lambda value:value is None)
     sheet_source: GuideSheetSource | None = Field(default=None,exclude_if=lambda value:value is None)
     sheet_probes_um: list[GuidePoint] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
 

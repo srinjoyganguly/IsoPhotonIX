@@ -23,15 +23,31 @@ def plane_indices(requested, layout):
     return indices
 
 
-def detectors(fdtdx, config, layout):
+def final_cycle_window(config, steps, dt):
+    cycles=config.get("sheet_window_cycles")
+    if cycles is None:return None
+    period=config["wavelength_um"]*1e-6/299792458.
+    count=round(cycles*period/dt)
+    if count<2 or count>=steps:
+        raise ValueError("The requested final optical cycles exceed the actual detector time lattice.")
+    return dict(requested_cycles=cycles,first_step=steps-count,stop_step_exclusive=steps,samples=count,
+                dt_seconds=float(dt),first_sample_fs=(steps-count)*dt*1e15,last_sample_fs=(steps-1)*dt*1e15,
+                interval_fs=count*dt*1e15,actual_cycles=count*dt/period)
+
+
+def detectors(fdtdx, config, layout, simulation):
     monitors, constraints = [], []
     p = layout["pml_cells"]
     _, ny, nz = layout["shape"]
     indices = plane_indices(config.get("sheet_modal_x_um", []), layout)
+    window=final_cycle_window(config,simulation.time_steps_total,simulation.time_step_duration)
+    active={}
+    if window is not None:
+        active["switch"]=fdtdx.OnOffSwitch(fixed_on_time_steps=list(range(window["first_step"],window["stop_step_exclusive"])))
     for j, ix in enumerate(indices):
         detector = fdtdx.PhasorDetector(name=f"sheet_modal_{j}", partial_grid_shape=(1, ny-2*p, nz-2*p),
                       wave_characters=(fdtdx.WaveCharacter(wavelength=config["wavelength_um"]*1e-6),),
-                      components=COMPONENTS, exact_interpolation=True, scaling_mode="continuous", plot=False)
+                      components=COMPONENTS, exact_interpolation=True, scaling_mode="continuous", plot=False,**active)
         monitors.append(detector)
         constraints.append(detector.set_grid_coordinates(axes=(0,1,2), sides=("-","-","-"), coordinates=(ix,p,p)))
     return monitors, constraints

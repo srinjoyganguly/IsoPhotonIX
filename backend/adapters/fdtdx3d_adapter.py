@@ -148,7 +148,7 @@ def run(config: dict, output_dir: Path) -> dict:
     key = jax.random.PRNGKey(0)
     receivers, placements = detectors(fdtdx, config, layout)
     constraints.extend(placements)
-    mode_planes, mode_placements = modal_detectors(fdtdx, config, layout)
+    mode_planes, mode_placements = modal_detectors(fdtdx, config, layout, sim)
     receivers.extend(mode_planes)
     constraints.extend(mode_placements)
     objects, arrays, params, sim, _ = fdtdx.place_objects(
@@ -222,6 +222,18 @@ def run(config: dict, output_dir: Path) -> dict:
     output_dir = Path(output_dir); output_dir.mkdir(parents=True, exist_ok=True)
     probe_arrays, probe_meta = readout(config, layout, final_arrays.detector_states, int(final_step), sim.time_step_duration)
     plane_arrays, plane_meta = modal_readout(config, layout, final_arrays, sim.time_step_duration, prepared)
+    if config.get("sheet_window_cycles") is not None:
+        from .fdtdx_guide_planes import final_cycle_window
+        window=final_cycle_window(config,int(final_step),sim.time_step_duration)
+        native_indices=np.arange(window["first_step"],window["stop_step_exclusive"])
+        for index in range(len(config["sheet_modal_x_um"])):
+            placed=objects[f"sheet_modal_{index}"]
+            if (placed.num_time_steps_recorded!=window["samples"] or
+                    not np.array_equal(np.flatnonzero(placed._calculate_on_list()),native_indices)):
+                raise RuntimeError("The native switched detector did not use the requested time-step window.")
+        plane_meta["modal_time_window"]=dict(**window,normalization="2 / actual number of native active time steps")
+        plane_arrays["modal_sample_step"]=native_indices
+        plane_arrays["modal_sample_time_fs"]=native_indices*sim.time_step_duration*1e15
     np.savez_compressed(output_dir / "arrays.npz", field=fields[1], fields=fields, epsilon=epsilon,
         raw_fields=raw_fields, raw_epsilon=raw_epsilon, **axes, **raw_axes, **probe_arrays, **plane_arrays)
     peaks = {name: float(np.max(np.abs(values))) for name, values in zip(("Ex", "Ey", "Ez"), fields)}

@@ -59,6 +59,7 @@ class Waveguide3DConfig(StrictModel):
     experiment: GuideExperiment | None = Field(default=None,exclude_if=lambda value:value is None)
     sheet_modal_x_um: list[float] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
     sheet_mode_count: Literal[1,2] = Field(default=1,exclude_if=lambda value:value==1)
+    sheet_window_cycles: int | None = Field(default=None,ge=2,le=24,exclude_if=lambda value:value is None)
     sheet_source: GuideSheetSource | None = Field(default=None,exclude_if=lambda value:value is None)
     sheet_probes_um: list[GuidePoint] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
 
@@ -117,6 +118,12 @@ class Waveguide3DConfig(StrictModel):
             raise ValueError("Each 3D PML must span at least eight grid cells.")
         if domain.x - 2 * self.pml_um < 4:
             raise ValueError("Leave at least 4 µm of propagation length between X PML layers.")
+        if self.sheet_window_cycles is not None:
+            if not self.sheet_modal_x_um:
+                raise ValueError("A final-cycle interval requires a modal receiver.")
+            period_fs=self.wavelength_um/.299792458
+            if self.duration_fs<(self.sheet_window_cycles+4)*period_fs:
+                raise ValueError("Leave the four source turn-on periods before the final receive window or choose fewer cycles.")
         if self.sheet_mode_count==2 and not self.sheet_modal_x_um:
             raise ValueError("Select at least one modal receiver for the two-band readout.")
         if self.sheet_source and self.sheet_source.mode_band and self.solver!="fdtdx":

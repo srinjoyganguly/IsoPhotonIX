@@ -163,6 +163,7 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
     return () => { active = false; };
   }, [job.id, volume, plane, component, selectedIndex, retry]);
   const metadata = volume?.metadata ?? job.result ?? {};
+  const receiveWindow=metadata.modal_time_window as {requested_cycles:number;actual_cycles:number;samples:number;first_sample_fs:number;last_sample_fs:number}|undefined;
   const time = metadata.actual_duration_fs ?? metadata.simulated_time_fs;
   const performance=metadata.performance as {cells:number;steps:number;synchronized_step_seconds:number;cuda_event_elapsed_seconds:number|null}|undefined;
   // React renders before its fetch effect runs. Never pair old samples with a
@@ -181,6 +182,8 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
     {volume && axis && <div className="slice3d-position"><label htmlFor={`slice-${job.id}`}>Slice position <strong>{plane === 'xy' ? 'z' : plane === 'xz' ? 'y' : 'x'} = {axis[selectedIndex]?.toFixed(4)} µm</strong></label><input id={`slice-${job.id}`} aria-label="3D slice index" type="range" min="0" max={axis.length - 1} step="1" value={selectedIndex} onChange={event => setIndex(Number(event.target.value))}/><span>{selectedIndex + 1} / {axis.length}</span></div>}
     {loading || (!matchingSlice && !error) ? <div className="slice3d-loading"><span className="spinner"/>Reading actual solver samples…</div> : matchingSlice && !error ? <SliceCanvas key={`${plane}:${component}:${selectedIndex}:${material}`} slice={matchingSlice} material={material} peak={volume?.field_peaks_by_component?.[matchingSlice.component] ?? volume?.field_peak_abs ?? 0}/> : null}
     {error && <div className="frame-error" role="alert"><span>3D results unavailable: {error}</span><button onClick={() => setRetry(value => value + 1)}>Retry 3D results</button></div>}
+    {receiveWindow&&<p aria-label="Modal receive interval">Modal receive interval {receiveWindow.first_sample_fs.toFixed(2)}–{receiveWindow.last_sample_fs.toFixed(2)} fs.
+      {' '}{receiveWindow.samples} native samples, {receiveWindow.actual_cycles.toFixed(3)} optical cycles.</p>}
     <GuidePortResults data={metadata.monitor_ports}/>
     <GuidePointResults rows={metadata.point_probes} times={metadata.point_probe_preview_bounds_fs}/>
     {volume && <p className="slice3d-note">Volume: {volume.shape[2]} × {volume.shape[1]} × {volume.shape[0]} samples (x × y × z). Field scale is fixed across slices of each component. Final-time samples only; no synthesized time evolution. Permittivity shows the solver's stored material sampling.{typeof metadata.field_sampling === 'string' ? ` ${metadata.field_sampling}` : ''}</p>}

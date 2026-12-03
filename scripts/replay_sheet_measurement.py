@@ -42,7 +42,8 @@ def execute(directory,solver_python):
     saved=directory/"executed-local.ipynb"
     if not saved.exists():
         notebook=nbformat.read(directory/"study.ipynb",4)
-        NotebookClient(notebook,timeout=300,kernel_name="python3",resources={"metadata":{"path":str(directory)}}).execute()
+        cell_timeout=1200 if config.get("sheet_mode_count",1)==2 else 300
+        NotebookClient(notebook,timeout=cell_timeout,kernel_name="python3",resources={"metadata":{"path":str(directory)}}).execute()
         nbformat.write(notebook,saved)
     matches=list((directory/"output").glob("*/reproduction-check.json"))
     if len(matches)!=1:
