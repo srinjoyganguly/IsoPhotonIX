@@ -42,7 +42,7 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.t
 
 FILES += tuple('examples/hierarchical-coupler/'+name for name in
                ('design.gds','network-r16.json','placements.json','schematic.json','swapped-schematic.json'))
-FILES += ('docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
+FILES += ('docs/verification/finite-fiber-field-crops.json','docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
           'docs/verification/multiport-layout-interchange.json')
 FILES += ('examples/finite-guide-multimode.json','examples/ebeam-optical-mask-rules.json','docs/licenses/SIEPIC-EBEAM-MIT.txt','scripts/grating_residual_depth.py','docs/verification/finite-fiber-research-routes.json')
 
