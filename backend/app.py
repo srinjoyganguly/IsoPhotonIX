@@ -1,6 +1,8 @@
 from uuid import UUID
 import io
 import json
+import tomllib
+from importlib.metadata import version as installed_version
 import zipfile
 from pathlib import Path
 from contextlib import asynccontextmanager
@@ -55,7 +57,18 @@ async def lifespan(app):
         manager.shutdown()
 
 
-app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.7", lifespan=lifespan)
+def product_version():
+    # A checkout can be newer than its installed launcher. A wheel carries its version in distribution metadata.
+    descriptor = Path(__file__).resolve().parents[1]/"pyproject.toml"
+    if descriptor.is_file():
+        with descriptor.open("rb") as stream:
+            project = tomllib.load(stream).get("project", {})
+        if project.get("name", "").casefold() == "isophotonix" and project.get("version"):
+            return project["version"]
+    return installed_version("IsoPhotonIX")
+
+
+app = FastAPI(title="IsoPhotonIX", version=product_version(), lifespan=lifespan)
 
 from .gds_api import router as gds_router
 app.include_router(gds_router)
@@ -99,7 +112,7 @@ async def propagation_analysis(request: Request, format: Literal['json', 'csv'] 
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "version": "0.14.0-preview.7", "compute": "local"}
+    return {"status": "ok", "version": app.version, "compute": "local"}
 
 
 class LibraryPlacement(BaseModel):
