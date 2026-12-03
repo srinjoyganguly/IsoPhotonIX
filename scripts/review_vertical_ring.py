@@ -16,7 +16,7 @@ def complex_pairs(a):
     return np.stack((a.real,a.imag),axis=-1).tolist()
 
 
-def run(data,public,*,matched_wall=False):
+def run(data,public,*,matched_wall=False,duration_scale=1):
     folder=ROOT/"docs"/"verification"
     certificate=json.loads((data/"certificate.json").read_bytes())
     mesh=certificate.get("mesh",24)
@@ -31,6 +31,13 @@ def run(data,public,*,matched_wall=False):
             prior=json.loads((folder/"ring-matched-wall-device.json").read_bytes())
             if not prior["matched_wall_comparison"]["r20_registered_structural_remedy_pass"]:
                 raise ValueError("The first optical wall test did not qualify a confirmation.")
+    if duration_scale!=certificate.get("duration_scale",1):
+        raise ValueError("Duration label differs from the frozen native pulse.")
+    if duration_scale==2:
+        if mesh!=24 or not matched_wall:raise ValueError("Unknown extended ring experiment.")
+        protocol=folder/"ring-r24-duration-protocol.json"
+    def native_key(role):
+        return key(mesh,role,duration_scale if role=="plus-half" else 1)
     if certificate["protocol_sha256"]!=digest(protocol):raise ValueError("Material certificate differs from protocol.")
     tag=key(mesh,"plus-half")
     prereg=folder/"ring-vertical-registration.json";predict=json.loads(prereg.read_bytes())
@@ -39,7 +46,7 @@ def run(data,public,*,matched_wall=False):
     original,_=archive(mesh);vpeak=original["vendor_comparison"]["published_drop_resonances"][1]
     curve=public/"ansys-four-port.txt";file=public/"ansys-loaded-ring.fsp"
     vendor,phase_inside,inside=optical_sfile(curve,"ring",WAVES)
-    lower=native(data,mesh,"bottom-reference");upper=native(data,mesh,"top-reference");device=native(data,mesh,"plus-half")
+    lower=native(data,mesh,"bottom-reference");upper=native(data,mesh,"top-reference");device=native(data,mesh,"plus-half",duration_scale)
     record=device["receipt"];ref=lower["receipt"];g=record["config"]["geometry"]
     if g["vertical_center_shift_cells"]!=.5 or record["source_reference_id"]!=ref["native"]["performance"]["acquisition_id"]:
         raise ValueError("Device source was not frozen from the matched translated reference.")
@@ -74,7 +81,7 @@ def run(data,public,*,matched_wall=False):
             fixed_at_vendor_planes_s=complex_pairs(fixed["s_vendor_planes"][-1,i]),commercial_s=complex_pairs(vendor[i]),
             fixed_power_mask=pmask[i].tolist(),fixed_commercial_phase_mask=phmask[i].tolist(),
             native_phase_floor=row["floor"][i].tolist(),fixed_phase_floor=fixed["floor"][i].tolist(),fractional_window_power_error=row["power_window_error"][i].tolist()))
-    polepath=data/"pole-qa"/(key(mesh,"plus-half")+"-case.json")
+    polepath=data/"pole-qa"/(native_key("plus-half")+"-case.json")
     pole=json.loads(polepath.read_bytes())
     if pole["acquisition_id"]!=record["native"]["performance"]["acquisition_id"]:
         raise ValueError("Time-domain pole analysis belongs to a different device.")
@@ -109,15 +116,15 @@ def run(data,public,*,matched_wall=False):
         stats[f"r{memory['baseline_mesh']}-memory-"+role]={k:pf[k] for k in timing_fields}
         stats[f"r{memory['baseline_mesh']}-memory-"+role].update(wall_s=pf["stage_through_steps_seconds"],wall_scope="native setup through final step")
     for role in ("bottom-reference","top-reference","plus-half"):
-        m,raw=read(data,key(mesh,role));pf=m["native"]["performance"]
-        telemetry=[json.loads(f.read_bytes()) for f in data.glob(key(mesh,role)+"-*.telemetry.json")]
-        telemetry=[row for row in telemetry if row["returncode"]==0 and row["stage_sha256"]==digest(data/(key(mesh,role)+".json"))]
+        m,raw=read(data,native_key(role));pf=m["native"]["performance"]
+        telemetry=[json.loads(f.read_bytes()) for f in data.glob(native_key(role)+"-*.telemetry.json")]
+        telemetry=[row for row in telemetry if row["returncode"]==0 and row["stage_sha256"]==digest(data/(native_key(role)+".json"))]
         if len(telemetry)!=1:raise ValueError("Daily telemetry is not matched uniquely to the actual completed stage.")
         tele=telemetry[0];measure=np.asarray(tele["samples"])
         if tele["fields"][:7]!=["wall_seconds","memory_used_MiB","memory_free_MiB","GPU_utilization_percent","board_power_W","temperature_C","SM_clock_MHz"]:
             raise ValueError("Unknown board sensor ordering.")
         stats[role]={k:pf[k] for k in timing_fields}
-        stats[role].update(field_sha256=digest(raw),receipt_sha256=digest(data/(key(mesh,role)+".json")),
+        stats[role].update(field_sha256=digest(raw),receipt_sha256=digest(data/(native_key(role)+".json")),
             wall_s=m["wall_s_through_field_export"],wall_scope="native through field export",worker_wall_s=tele["wall_s"],
             board_measurement_count=len(measure),peak_observed_board_memory_MiB=float(np.nanmax(measure[:,1])),
             peak_observed_temperature_C=float(np.nanmax(measure[:,5])),peak_observed_board_power_W=float(np.nanmax(measure[:,4])),

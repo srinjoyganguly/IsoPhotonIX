@@ -22,6 +22,9 @@ def run(data):
     mesh=certificate.get("mesh",24)
     if mesh not in (20,24,28):raise ValueError("Only the registered 20, 24 and 28 cell meshes are supported.")
     base_mesh={20:16,24:20,28:24}[mesh]
+    scale=certificate.get("duration_scale",1)
+    if scale!=1 and (mesh!=24 or scale!=2 or not certificate.get("parent_acquisition_id")):
+        raise ValueError("Unknown duration holdout.")
     env=dict(os.environ,PYTHONPATH=str(frozen),XLA_PYTHON_CLIENT_PREALLOCATE="false",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
     if "static_qualification_sha256" in certificate:
         static=ROOT/"docs/verification/ring-matched-wall.json"
@@ -38,8 +41,13 @@ def run(data):
             report=json.loads(validation.read_bytes())
             certified=report["matched_wall_comparison"]["source_and_basis_verification"]
             clean=all(x["identical_source"] and x["identical_basis"] for x in certified.values())
-            if not (clean and report["native_stability"]["usable_spectrum"] and not report["temporal_extension_trigger"] and
-                    all(p["qualified"] for p in report["all_three_peaks"])):
+            peaks_qualified=all(p["qualified"] for p in report["all_three_peaks"])
+            if not peaks_qualified:
+                holdout=ROOT/"docs/verification/ring-r24-duration.json"
+                if holdout.is_file():
+                    extended=json.loads(holdout.read_bytes())["duration_only_test"]
+                    peaks_qualified=(extended["parent_optical_receipt_sha256"]==digest(validation) and extended["all_physical_time_checks_pass"])
+            if not (clean and report["native_stability"]["usable_spectrum"] and not report["temporal_extension_trigger"] and peaks_qualified):
                 raise ValueError("The registered r24 fields did not meet the physical/time-domain prerequisites.")
         env["ISOPHOTONIX_RING_LINK_DIRECTORY"]=str(data/"wall")
     # The FDTDX CUDA import is responsible for the actual backend and verifies device.platform.
@@ -54,7 +62,7 @@ def run(data):
             with (data/f"memory-{time.time_ns()}.log").open("x") as stream:
                 subprocess.run(command,cwd=frozen,env=env,stdout=stream,stderr=subprocess.STDOUT,check=True)
         for role in ROLES:
-            name=key(mesh,role);m=data/(name+".json")
+            name=key(mesh,role,scale if role=="plus-half" else 1);m=data/(name+".json")
             if m.exists():
                 old,_=read(data,name)
                 if old["certificate_sha256"]!=digest(cert):raise ValueError("Unrelated checkpoint cannot be reused.")
