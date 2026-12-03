@@ -6,6 +6,8 @@ import json
 import os
 from pathlib import Path,PurePosixPath
 import subprocess
+import shutil
+import time
 import tempfile
 from zipfile import ZipFile
 
@@ -73,6 +75,42 @@ def complete(data,case,stage,geometry):
     return True
 
 
+def device_sample():
+    fields=('memory.used','memory.free','utilization.gpu','power.draw','temperature.gpu','clocks.sm')
+    binary=shutil.which('nvidia-smi') or '/usr/lib/wsl/lib/nvidia-smi'
+    out=subprocess.check_output([binary,'--query-gpu='+','.join(fields),'--format=csv,noheader,nounits'],
+                                text=True,timeout=3,stderr=subprocess.DEVNULL)
+    rows=out.strip().splitlines()
+    if len(rows)!=1:raise ValueError('The campaign monitors exactly one physical GPU.')
+    values=[]
+    for v in rows[0].split(','):
+        try:values.append(float(v.strip()))
+        except ValueError:values.append(None)
+    if len(values)!=len(fields):raise ValueError('Unexpected NVIDIA telemetry fields.')
+    return values
+
+
+def observed_run(cmd,stage,env,stream,record):
+    start=time.monotonic();samples=[];errors=[]
+    with subprocess.Popen(cmd,cwd=stage,env=env,stdout=stream,stderr=subprocess.STDOUT) as worker:
+        try:
+            while True:
+                try:samples.append([time.monotonic()-start,*device_sample()])
+                except (ValueError,OSError,subprocess.SubprocessError) as exc:errors.append(str(exc))
+                try:code=worker.wait(timeout=5)
+                except subprocess.TimeoutExpired:continue
+                break
+        except BaseException:
+            if worker.poll() is None:worker.terminate()
+            worker.wait()
+            raise
+    with record.open('x') as f:
+        json.dump(dict(fields=['wall_seconds','memory_used_MiB','memory_free_MiB','GPU_utilization_percent','board_power_W','temperature_C','SM_clock_MHz'],
+             samples=samples,returncode=code,errors=errors,wall_s=time.monotonic()-start,
+             scope='Approximately five-second whole-board NVIDIA samples include the desktop and other driver use. Maxima bound observed samples only; native CUDA event timing is recorded independently.'),f,separators=(',',':'),allow_nan=False)
+    if code:raise subprocess.CalledProcessError(code,cmd)
+
+
 def run(data,worker,geometry,expected):
     stage=verified_source(data,expected)
     if digest(stage/PROTOCOL)!=digest(ROOT/PROTOCOL):raise ValueError('The frozen native acquisition protocol differs from the current request.')
@@ -89,7 +127,7 @@ def run(data,worker,geometry,expected):
                  '--directory',str(data),'--geometry',str(geometry)]
             with log.open('x') as stream:
                 print('Starting',case,flush=True)
-                subprocess.run(cmd,cwd=stage,env=env,check=True,stdout=stream,stderr=subprocess.STDOUT)
+                observed_run(cmd,stage,env,stream,log.with_suffix('.telemetry.json'))
             if not complete(data,case,stage,geometry):raise ValueError('Missing native stage outputs: '+case)
             record=json.loads((data/(case+'.json')).read_bytes())
             print(case,record['performance']['cuda_event_elapsed_seconds'],record['performance']['steps'],flush=True)

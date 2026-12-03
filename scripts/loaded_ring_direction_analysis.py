@@ -136,11 +136,22 @@ def stage_data(data):
         a['external']=external_ports(m,a) if role!='ring' else {}
         all_data[role]=(m,a)
         ids={'stage':digest(mp),'field':m['arrays_sha256'],'resource':digest(res),'material':m['material_sha256']}
+        traces=[]
+        for path in sorted(data.glob(role+'*.telemetry.json')):
+            info=json.loads(path.read_bytes())
+            if info['returncode']==0:traces.append((path,info))
+        if len(traces)!=1:raise ValueError('Missing or ambiguous completed telemetry record: '+role)
+        trace_path,trace=traces[0];ids['sampled_hardware']=digest(trace_path)
+        sample_summary={}
+        for i,name in enumerate(trace['fields'][1:],1):
+            x=[row[i] for row in trace['samples'] if row[i] is not None]
+            sample_summary[name]=[min(x),max(x)] if x else None
         identities[role]=ids
         perf=m['performance']
         timing[role]={'id':perf['acquisition_id'],'cuda_s':perf['cuda_event_elapsed_seconds'],
              'wall_s':m['wall_s'],'cells':perf['cells'],'steps':perf['steps'],'device':perf['device_kind'],
-             'pre_run_MiB':r['pre_run_MiB'],'post_run_MiB':r['post_run_MiB']}
+             'pre_run_MiB':r['pre_run_MiB'],'post_run_MiB':r['post_run_MiB'],'sampled_board_ranges':sample_summary,
+             'hardware_samples':len(trace['samples']),'telemetry_errors':trace['errors']}
     if len(implementations)!=1:raise ValueError('Mixed numerical implementations, devices or installations.')
     if len({v['id'] for v in timing.values()})!=len(ORDER):raise ValueError('A native acquisition ID is duplicated.')
     return all_data,identities,timing
