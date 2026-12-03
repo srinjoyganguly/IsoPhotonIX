@@ -1,6 +1,7 @@
 """Strict bare-mask admission and physically matched native circuit comparisons."""
 import copy
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -55,7 +56,9 @@ class NativePairTests(unittest.TestCase):
         with self.assertRaises(ValueError):normalize_project(doc).compile()
 
 
-@unittest.skipUnless(os.environ.get('ISOPHOTONIX_DRC_PYTHON'),'Requires explicit installed gdstk/KLayout worker.')
+@unittest.skipUnless(os.environ.get('ISOPHOTONIX_DRC_PYTHON') or
+                     (importlib.util.find_spec('gdstk') and importlib.util.find_spec('klayout')),
+                     'Requires the installed gdstk/KLayout extra or an explicit worker.')
 class PhysicalMaskTests(unittest.TestCase):
     def test_original_masks_reconstruct_the_three_rails_and_exact_dbu_area(self):
         stack=read(EXAMPLES/'process.json');rules=read(EXAMPLES/'rules.json');template=read(EXAMPLES/'template-r16.json')
