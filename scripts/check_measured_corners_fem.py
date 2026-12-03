@@ -23,8 +23,9 @@ def grid_axis(feature, span, count):
     return np.r_[-np.asarray(exterior)[::-1], inner, exterior]
 
 
-def solve(base, height, count, span, flip, order):
-    top = base - 2 * height / math.tan(math.radians(85))
+def solve(base, height, count, span, flip, order, *, top=None, wavelength=1.55, core=3.48, cladding=1.44, guess=2.35):
+    if top is None:
+        top = base - 2 * height / math.tan(math.radians(85))
     horizontal = grid_axis(base, span, round(count * base / height))
     vertical = grid_axis(height, span, count)
     reference = MeshTri.init_tensor(horizontal, vertical)
@@ -44,11 +45,11 @@ def solve(base, height, count, span, flip, order):
     exact = (base + top) * height / 2
     if not math.isclose(area, exact, abs_tol=1e-13, rel_tol=1e-12):
         raise ValueError("Mesh does not reproduce the specified silicon area.")
-    epsilon = np.where(inside, 3.48 ** 2, 1.44 ** 2)
+    epsilon = np.where(inside, core ** 2, cladding ** 2)
     start = monotonic()
-    mode = compute_modes(basis, epsilon, 1.55, metallic_boundaries=True, n_guess=2.35, order=order)[0]
+    mode = compute_modes(basis, epsilon, wavelength, metallic_boundaries=True, n_guess=guess, order=order)[0]
     index = complex(mode.n_eff)
-    if abs(index.imag) > 1e-8 or not 1.44 < index.real < 3.48:
+    if abs(index.imag) > 1e-8 or not cladding < index.real < core:
         raise ValueError("Expected a guided, lossless mode.")
     return dict(neff=index.real, elapsed_s=monotonic() - start, elements=int(mesh.nelements),
                 vector_dofs=int(mode.basis.N), core_area_um2=area, analytic_area_um2=exact,
