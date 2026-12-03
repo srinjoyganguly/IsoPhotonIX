@@ -1,0 +1,15 @@
+{
+  "schema": "isophotonix-beamz-planar-device-protocol-v1",
+  "registration": "After CPU mesh and independent Meep controls. No planar GPU device probe, field, spectrum or replay was seen before this specification.",
+  "case": "Unchanged stock 0.125 µm cladding gap in an 8 × 6 µm cell at 24 cells/µm, wavelengths [1.5,1.55,1.6] µm, initially 180 fs and finally 220 fs. Compare identical native BeamZ 0.6.2 inputs except for the requested JAX device. Seek explicit NVIDIA placement of each evolving Ez, Hx and Hy array.",
+  "checks": {
+    "wavelengths_coordinates_and_materials": "exactly equal",
+    "qualification_and_phase_masks": "exactly equal",
+    "max_absolute_error_in_signed_complex_r_or_t": 0.002,
+    "max_wrapped_phase_error_for_qualified_nonweak_coefficients_rad": 0.01,
+    "max_relative_L2_per_snapshot_with_reference_norm_above_1e-6_of_largest": 0.002,
+    "max_absolute_field_error_at_weaker_snapshots_as_fraction_of_global_peak": 0.00001
+  },
+  "timing": "Log cells, steps, time per step, mesh, two separate native stages and GPU-event elapsed intervals including dispatch and idle gaps. Synchronize the returned fields. Exclusive kernel-active seconds are unavailable.",
+  "replay": "Start an ordinary installed project job; replay its unmodified Python and notebook in fresh processes on that same selected device and compare every recorded array to the embedded reference. GPU + CPU acquisitions are serial, with the existing GPU queue owner granting the hardware slot."
+}
