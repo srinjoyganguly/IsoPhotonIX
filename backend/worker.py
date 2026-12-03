@@ -8,7 +8,7 @@ from pathlib import Path
 def main():
     config_path, output = map(Path, sys.argv[1:3])
     config = json.loads(config_path.read_text())
-    if config["solver"] not in ("meep", "fdtdx"):
+    if config["solver"] not in ("meep", "fdtdx", "fourier-modal"):
         raise ValueError("Unknown solver")
     from .source_snapshot import capture_implementation, verify_implementation
     implementation = capture_implementation(output)
@@ -21,6 +21,48 @@ def main():
     isports = config.get("schema_version") == 3 and config.get("study_type") == "waveguide-ports-2d"
     suffix = {1: "_adapter", 2: "3d_adapter", 3: "_ports_adapter", 4: "_ports3d_adapter", 5: "_taper", 6: "_layout", 7: "_ports3d_adapter"}
     version = config.get("schema_version", 1)
+    if config['solver']=='fourier-modal' or version==9:
+        if version!=9 or config['solver']!='fourier-modal' or config.get('study_type') not in ('periodic-te','periodic-tm'):
+            raise ValueError('Unknown periodic solver version or type.')
+        from .periodic_results import acquire, read_arrays
+        metadata=acquire(config,output)
+        read_arrays(output,config)
+        verify_implementation(output,implementation)
+        metadata.update(config=config,requested_solver=config['solver'],requested_device=config['device'],
+                        implementation_snapshot=implementation)
+        (output/'metadata.json').write_text(json.dumps(metadata,indent=2,allow_nan=False))
+        print('Periodic solve complete; physical diffraction coefficients and sampled fields saved.',flush=True)
+        return
+    if version==10 and config.get('study_type')=='dbr-cavity-1d':
+        import numpy as np
+        import time
+        started=time.perf_counter()
+        from .dbr_cavity import compile_scene,acquire
+        from .dbr_results import analyze_dbr
+        cfg=compile_scene(config);arrays,meta=acquire(cfg)
+        audit=analyze_dbr(arrays,config)
+        if config.get('active_model'):
+            if audit['qualified']:
+                from .laser_rates import measured_model
+                solving=time.perf_counter()
+                active,meta['active_model']=measured_model(config['active_model'],audit)
+                meta['active_model']['compute_seconds']=time.perf_counter()-solving
+                arrays.update(active)
+            else:
+                meta['active_model']={'qualified':False,'reasons':audit['reasons']}
+        np.savez_compressed(output/'arrays.npz',**arrays)
+        import hashlib
+        meta['arrays_sha256']=hashlib.sha256((output/'arrays.npz').read_bytes()).hexdigest()
+        meta.update(config=config,requested_solver=config['solver'],requested_device=config['device'],device='cpu',
+            device_name='CPU',dimensions=1,field_shape=list(arrays['field'].shape),field_units='Arbitrary source units',
+            actual_duration_fs=float(arrays['time_um_c'][-1]/.299792458),time_step_fs=.5/config['resolution']/.299792458,
+            total_seconds=time.perf_counter()-started,versions={k:meta[v] for k,v in [('meep','version'),('numpy','numpy'),('python','python')]},
+            implementation_snapshot=implementation,loss_accounting=audit)
+        if config.get('active_model') and audit['qualified']:meta['versions']['scipy']=meta['active_model']['scipy_version']
+        verify_implementation(output,implementation)
+        (output/'metadata.json').write_text(json.dumps(meta,indent=2,allow_nan=False))
+        print('Passive DBR free-field decay, native energies and both leakage channels saved.',flush=True)
+        return
     if version==8 and config.get('study_type')=='causal-film-1d':
         from .adapters.meep_causal_film import run
         metadata=run(config,output)

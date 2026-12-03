@@ -111,8 +111,9 @@ def study_bundle(config, output=None, *, project_snapshot=None, target=None, ref
             raise ValueError('Saved project differs from the project at submission.')
         files['project.json'] = payload
         files['project-origin.json'] = _json(origin)
-    notice='docs/licenses/FDTDX-MIT.txt' if config['solver']=='fdtdx' else 'docs/licenses/MEEP-GPL-2.0.txt'
-    files[notice]=(ROOT/notice).read_bytes()
+    notice={'fdtdx':'docs/licenses/FDTDX-MIT.txt','meep':'docs/licenses/MEEP-GPL-2.0.txt'}.get(config['solver'])
+    if notice is not None:
+        files[notice]=(ROOT/notice).read_bytes()
     versions = {}
     implementation = None
     snapshot_origin = 'export_time'
@@ -156,7 +157,7 @@ def study_bundle(config, output=None, *, project_snapshot=None, target=None, ref
         files.update(_design_sources())
     for name in ('environment-meep.yml', 'environment-meep-linux-64.lock', 'requirements-fdtdx.txt', 'requirements-fdtdx-cuda.txt'):
         if (ROOT / name).is_file(): files[name] = (ROOT / name).read_bytes()
-    pip_names = {'fdtdx', 'jax', 'jaxlib', 'numpy', 'tidy3d', 'equinox'}
+    pip_names = {'scipy','fdtdx', 'jax', 'jaxlib', 'numpy', 'tidy3d', 'equinox', 'pydantic'}
     observed = ['# Install in the selected solver environment after its base requirements.',
                 '# Only package versions actually recorded by the GUI worker appear here.']
     for name, version in sorted(versions.items()):

@@ -838,6 +838,10 @@ def field(job_id: str):
     job = get_job(job_id)
     if job["status"] != "completed":
         raise HTTPException(409, "Results are available only after successful completion.")
+    if job['config'].get('study_type')=='dbr-cavity-1d':
+        raise HTTPException(422,'Use the cavity-loss result for the measured 1D field and energy traces.')
+    if job['config'].get('study_type') in ('periodic-te','periodic-tm'):
+        raise HTTPException(422,'Use the periodic result for the reconstructed complex periodic field.')
     if job['config'].get('study_type')=='causal-film-1d':
         raise HTTPException(422,'Use the causal-film result for the actual one-dimensional Ex field profile.')
     if job["config"].get("study_type") == "calibrated-component":
@@ -958,11 +962,58 @@ def layout_field_probe(job_id: str):
         raise HTTPException(409,'Stored point-probe measurement is inconsistent.') from exc
 
 
+@app.get('/api/cavities/dbr/active-example')
+def active_dbr_example():
+    from .dbr_study import example_active_dbr
+    from .project import normalize_project
+    return normalize_project(example_active_dbr().model_dump()).model_dump()
+
+
+@app.get('/api/cavities/dbr/example')
+def dbr_example(left_pairs: int=3,right_pairs: int=3):
+    from .dbr_study import example_dbr
+    from .project import normalize_project
+    try:return normalize_project(example_dbr(left_pairs,right_pairs).model_dump()).model_dump()
+    except ValueError as exc:raise HTTPException(422,str(exc)) from exc
+
+
+@app.get('/api/jobs/{job_id}/cavity-loss')
+def recorded_cavity_loss(job_id: str):
+    from .dbr_results import response
+    job,output=completed_output(job_id)
+    if job['config'].get('study_type')!='dbr-cavity-1d':raise HTTPException(422,'Choose a measured passive DBR run.')
+    try:return response(output,job['config'])
+    except (ValueError,KeyError,TypeError,OSError,zipfile.BadZipFile) as exc:raise HTTPException(409,'Stored cavity records disagree.') from exc
+
+
 @app.get('/api/materials/film-heat/example')
 def film_heat_example():
     from .causal_film import example_film_heat
     from .project import normalize_project
     return normalize_project(example_film_heat().model_dump()).model_dump()
+
+
+@app.get('/api/periodic/example')
+def periodic_example(polarization: Literal['te','tm']='te'):
+    from .periodic_project import example_periodic_project
+    return example_periodic_project(polarization).model_dump()
+
+
+@app.get('/api/periodic/target')
+def periodic_target(device: Literal['cpu','gpu']):
+    return capabilities(target=('fourier-modal',device))['targets'][0]
+
+
+@app.get('/api/jobs/{job_id}/periodic')
+def periodic_result(job_id: str):
+    from .periodic_results import response
+    job,output=completed_output(job_id)
+    if job['config'].get('study_type') not in ('periodic-te','periodic-tm'):
+        raise HTTPException(422,'Choose a completed periodic diffraction study.')
+    try:
+        return response(output)
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        raise HTTPException(409,'Inconsistent stored diffraction measurements.') from exc
 
 
 @app.get('/api/materials/causal-film/example')
@@ -1083,6 +1134,13 @@ def export(job_id: str):
                           if job["config"].get("study_type") in ("waveguide-3d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d") else
                           "2D arrays: field and epsilon[y,x], x_um/y_um, plus any frames/times_fs. Field is signed Ez. The final snapshot may be later than the last recorded frame. ")
             measurement_note = 'Fields use arbitrary source amplitude, not normalized transmission. '
+            if job['config'].get('study_type') in ('periodic-te','periodic-tm'):
+                array_note='Complex TE r/t and normal diffraction power are stored per wavelength and transverse order. '
+                measurement_note='The reconstructed complex electric[depth,x] field uses unit incident amplitude and the two exterior face phase references. '
+
+            if job['config'].get('study_type')=='dbr-cavity-1d':
+                array_note='1D cavity. arrays.npz includes final Ex, epsilon, physical z, source-free Ex/time, energy, synchronized outward port power and core absorption. '
+                measurement_note='Positive energy decay kappa gives Q=omega/kappa. See the recorded comparison windows and qualifications. '
             if job['config'].get('study_type')=='causal-film-1d':
                 array_note='arrays.npz contains final Ex(z), high-frequency permittivity, physical z coordinates, complex electric amplitudes, flux measurements and validity arrays. '
                 measurement_note='Complex r and t use the physical film faces at normal incidence in vacuum; raw broadband DFT fields and independent reference/film fluxes are retained. '

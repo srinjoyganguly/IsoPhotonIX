@@ -197,7 +197,7 @@ def run(config, *, output=None, solver_python=None, timeout_seconds=1800, compar
     env.update(PYTHONUNBUFFERED='1', OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2',
                XLA_PYTHON_CLIENT_PREALLOCATE='false', MPLCONFIGDIR=str(output / '.matplotlib'),
                MPLBACKEND='Agg', PYTHONPATH=str(source))
-    if solver == 'fdtdx':
+    if solver in ('fdtdx','fourier-modal'):
         env['JAX_PLATFORMS'] = 'cuda' if device == 'gpu' else 'cpu'
     command = [str(executable), '-m', 'backend.worker', str(output / 'config.json'), str(output)]
     print(f'Running {solver} on explicitly selected {device}; results: {output}', flush=True)
@@ -241,7 +241,44 @@ def plot_results(output):
     import matplotlib.pyplot as plt
     output = Path(output)
     with np.load(output / 'arrays.npz', allow_pickle=False) as arrays:
+        if 'power_r' in arrays and 'orders' in arrays:
+            fig,axes=plt.subplots(1,2,figsize=(10,4))
+            mask=arrays['valid_bin'];wl=arrays['wavelength_um']
+            for key,label in [('power_r','Reflected'),('power_t','Transmitted')]:
+                axes[0].plot(wl,np.where(mask,arrays[key].sum(axis=1),np.nan),'.-',label=label)
+            axes[0].set(xlabel='Wavelength (µm)',ylabel='Normal power / incident power')
+            axes[0].legend()
+            field_key='magnetic' if 'magnetic' in arrays else 'electric'
+            if field_key in arrays:
+                x=arrays['x_um'];z=arrays['depth_um']
+                im=axes[1].pcolormesh(x,z,np.abs(arrays[field_key]),shading='auto')
+                axes[1].invert_yaxis();fig.colorbar(im,ax=axes[1],label='|Hy| / incident |H|' if field_key=='magnetic' else '|Ey| / incident |E|')
+                axes[1].set(xlabel='Transverse x (µm)',ylabel='Depth from front face (µm)')
+            else:
+                axes[1].text(.5,.5,'Selected field wavelength is unresolved',ha='center')
+                axes[1].set_axis_off()
+            fig.tight_layout()
+            return fig
         field, material = arrays['field'], arrays['epsilon']
+        if 'time_after_source_um_c' in arrays and 'escape_front' in arrays:
+            if 'rate_current_a_m2' in arrays:
+                fig,grid=plt.subplots(2,2,figsize=(11,7));axes=grid.flat
+                for port in ('left','right'):
+                    axes[2].plot(arrays['rate_current_a_m2']/1e7,arrays['rate_'+port+'_steady_w_m2'],'.-',label=port)
+                axes[2].set(xlabel='Current density (kA/cm²)',ylabel='Output (W/m²)',title='Modeled light–current relation')
+                axes[2].legend()
+                axes[3].plot(arrays['rate_time_s']*1e9,arrays['rate_photons_m2'])
+                axes[3].set(xlabel='Time after current step (ns)',ylabel='Photons/m²',title='Modeled single-mode turn-on')
+            else:
+                fig,axes=plt.subplots(1,2,figsize=(11,4))
+            t=arrays['time_after_source_um_c']
+            axes[0].plot(t,arrays['probe_ex'])
+            axes[0].set(xlabel='Time after source (µm/c)',ylabel='Ex (a.u.)',title='Measured free cavity decay')
+            for key,label in [('escape_front','Front leakage'),('escape_rear','Rear leakage'),('absorbed_core','Core absorption')]:
+                axes[1].plot(t,arrays[key],label=label)
+            axes[1].set(xlabel='Time after source (µm/c)',ylabel='Outward or dissipated power (a.u.)',title='Native power channels')
+            axes[1].legend();fig.tight_layout()
+            return fig
         if field.ndim==1 and 'reference_dft_final' in arrays:
             heat='heat_generation_w_m3' in arrays
             if heat:

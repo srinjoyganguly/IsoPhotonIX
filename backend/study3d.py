@@ -155,6 +155,12 @@ def example3d():
 def parse_study(value):
     # Preserve the v1 slab format and reject unknown versions, never downgrade.
     from .model import WaveguideConfig
+    if value.get("schema_version") == 10:
+        from .dbr_study import DbrStudy
+        return DbrStudy.model_validate(value)
+    if value.get("schema_version") == 9:
+        from .periodic import PeriodicTE
+        return PeriodicTE.model_validate(value)
     if value.get("schema_version") == 8:
         from .causal_film import FilmStudy
         return FilmStudy.model_validate(value)

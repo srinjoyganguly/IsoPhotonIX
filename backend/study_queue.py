@@ -27,17 +27,21 @@ def implementation_id():
 
 
 def make_record(config_bytes, project_bytes, estimate, priority, after, sequence):
-    cells = estimate['cells']
-    steps = estimate.get('maximum_steps_per_stage', estimate.get('estimated_steps'))
-    stages = estimate.get('stage_count', 1)
-    if not all(type(v) is int and v > 0 for v in (cells, stages, steps)):
-        raise ValueError('A queued study requires a physical size and timestep estimate.')
+    if estimate.get('work_type') == 'spectral-boundary':
+        resources = {key:estimate[key] for key in ('work_type','orders','unknowns_per_wavelength','wavelengths','planning_memory_mib')}
+        resources['planning_disk_mib']=32
+    else:
+        cells = estimate['cells']
+        steps = estimate.get('maximum_steps_per_stage', estimate.get('estimated_steps'))
+        stages = estimate.get('stage_count', 1)
+        if not all(type(v) is int and v > 0 for v in (cells, stages, steps)):
+            raise ValueError('A queued study requires a physical size and timestep estimate.')
+        resources={'cells':cells,'steps_per_stage':steps,'stages':stages,
+                   'planning_memory_mib':max(1,int(estimate['planning_memory_mib'])),
+                   'planning_disk_mib':max(32,math.ceil(cells*128/MIB))}
     return {'version': 1, 'sequence': sequence, 'priority': priority, 'after': list(after),
             'config_sha256': digest(config_bytes), 'project_sha256': digest(project_bytes),
-            'implementation_sha256': implementation_id(),
-            'resources': {'cells': cells, 'steps_per_stage': steps, 'stages': stages,
-                          'planning_memory_mib': max(1, int(estimate['planning_memory_mib'])),
-                          'planning_disk_mib': max(32, math.ceil(cells*128/MIB))}}
+            'implementation_sha256': implementation_id(), 'resources':resources}
 
 
 def check_inputs(job, output):

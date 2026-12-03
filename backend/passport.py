@@ -76,6 +76,8 @@ def build_passport(job, output):
                 pass
     config = json.loads((output / "config.json").read_text())
     metadata = json.loads((output / "metadata.json").read_text())
+    isperiodic=config.get('study_type') in ('periodic-te','periodic-tm')
+    iscavity=config.get('study_type')=='dbr-cavity-1d'
     isfilm=config.get('study_type')=='causal-film-1d'
     ismodal = config.get('study_type') in ('waveguide-ports-3d','taper-ports-3d')
     istaper = config.get("study_type") == "taper-3d"
@@ -83,11 +85,22 @@ def build_passport(job, output):
     is3d = islayout or ismodal or istaper or config.get("study_type") == "waveguide-3d"
     isports = config.get("study_type") == "waveguide-ports-2d"
     snapshot_ok = metadata.get("config") == config and job["config"] == config
-    if (isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
+    if (iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
         raise ValueError("Result configuration differs between saved files and the run snapshot.")
-    if isfilm:
-        from .film_results import validate_arrays
-        film=validate_arrays(output,config)
+    if isperiodic:
+        from .periodic_results import read_arrays
+        spectral=read_arrays(output,config)
+        field=spectral.get('electric',np.empty((0,0),dtype=complex))
+        component='Ey'; finite=bool(np.isfinite(field).all()); shape_ok=True
+        frame_count=0; nonzero=bool(np.any(field))
+        coordinate_detail=f"{field.size} spectral field samples at the selected wavelength"
+    elif isfilm or iscavity:
+        if iscavity:
+            from .dbr_results import validate_dbr_arrays
+            film=validate_dbr_arrays(output,config,metadata)
+        else:
+            from .film_results import validate_arrays
+            film=validate_arrays(output,config)
         field=film['field']
         component='Ex';finite=True;shape_ok=True;nonzero=bool(np.any(field));frame_count=0
         coordinate_detail=f"{len(film['z_um'])} physical z samples"
@@ -224,6 +237,19 @@ def build_passport(job, output):
     if is3d:
         passport["numerical"].update(dimensions="3D", components=["Ex", "Ey", "Ez"],
                                       array_order="component,z,y,x", field_sampling=metadata.get("field_sampling"))
+    if isperiodic:
+        mask=spectral['valid_bin']
+        errors=np.abs(1-spectral['power_r'][mask].sum(axis=1)-spectral['power_t'][mask].sum(axis=1))
+        passport['title']='Periodic diffraction run passport'
+        passport['numerical'].update(study_type=config['study_type'],dimensions='2D',components=[metadata['field_component']],
+            retained_fourier_orders=len(spectral['orders']),wavelength_samples=len(mask),sampled_field_is_complex=True)
+        passport['checks'][1]={'label':'Resolved diffraction samples','passed':bool(mask.all()),
+            'detail':f'{int(mask.sum())} of {len(mask)} wavelengths furnished a resolved scattering matrix column.'}
+        passport['checks'].append({'label':'Lossless normal power balance','passed':bool(mask.all() and np.all(errors<1e-9)),
+            'detail':'Sum all propagating reflected and transmitted order powers. Evanescent waves carry no net normal flux.'})
+        passport['limitations']=['One-dimensional lateral periodicity, real constant refractive indices, pure TE or TM incidence.',
+            'Field is the complex spectral solution sampled inside the stack. Overall finite-device or fiber efficiency requires a separate model.',
+            'Power conservation alone does not establish convergence with Fourier order.']
     if isfilm:
         passport['title']='Passive Lorentz film run passport'
         passport['source']={'field_component':'Ex','z_um':metadata['source_z_um'],'incident_medium':'vacuum'}
@@ -239,6 +265,17 @@ def build_passport(job, output):
         passport['limitations']=['Infinite, uniform, isotropic film at normal incidence with vacuum on each side.',
             'A sampled Lorentz model is evaluated over its declared band. Agreement with analytical Maxwell theory does not validate an experimental material fit.',
             'Measured powers, phase and absorption are subject to interface registration, grid, boundary and time convergence.']
+    if iscavity:
+        from .dbr_results import analyze_dbr,matches_record
+        audit=analyze_dbr(film,config)
+        if not matches_record(audit,metadata['loss_accounting']):raise ValueError('Saved DBR loss report disagrees with native traces.')
+        if config.get('active_model') and audit['qualified']:
+            from .laser_rates import validate_rate_arrays
+            validate_rate_arrays(film,config['active_model'],audit,metadata['active_model'])
+            passport['numerical']['active_carrier_photon_model']=metadata['active_model']
+        passport['title']='DBR cavity loss and effective sheet laser passport' if config.get('active_model') else 'Passive DBR cavity loss passport'
+        passport['numerical'].update(study_type='dbr-cavity-1d',dimensions='1D',components=['Ex'],loss_accounting=audit)
+        passport['limitations']=[audit['limitations']]
     if islayout:
         passport['title'] = 'Finite-layout electric field passport'
         passport['numerical'].update(study_type='layout-3d', physical_layout=metadata['geometry_translation'])

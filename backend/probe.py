@@ -5,6 +5,20 @@ import sys
 
 
 def probe(solver, target):
+    if solver == 'fourier-modal':
+        if target == 'cpu':
+            import numpy as np
+            if not np.allclose(np.linalg.solve([[2.,0.],[0.,3.]],[2.,3.]),[1.,1.]):
+                raise RuntimeError('Native spectral linear algebra probe failed.')
+            return {'version':np.__version__,'device_name':'CPU / NumPy','actual_platform':'cpu'}
+        import jax
+        import jax.numpy as jnp
+        device=jax.devices('cuda')[0]
+        with jax.enable_x64(),jax.default_device(device):
+            answer=jnp.linalg.solve(jnp.diag(jnp.array([2.,3.])),jnp.array([2.,3.])).block_until_ready()
+        if answer.devices()!={device} or device.platform!='gpu' or list(answer)!=[1.,1.]:
+            raise RuntimeError('The complex128-capable NVIDIA linear solve is unavailable.')
+        return {'version':jax.__version__,'device_name':device.device_kind,'actual_platform':'gpu'}
     if solver == "meep":
         if target != "cpu":
             raise RuntimeError("Meep GPU is unsupported.")
