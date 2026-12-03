@@ -1,0 +1,132 @@
+{
+  "schema": "isophotonix-modal-mesh-studio-verification-v1",
+  "procedure": "scripts/check_modal_mesh_studio.cjs",
+  "native_jobs": [
+    {
+      "id": "c8ef5206fb374256a9198ef630076de6",
+      "resolution": 14,
+      "actual_device": "CPU",
+      "native_wall_s": 52.88900771800036
+    },
+    {
+      "id": "54829e324cce4709b8066e3f135d3f61",
+      "resolution": 16,
+      "actual_device": "CPU",
+      "native_wall_s": 76.27407116299946
+    },
+    {
+      "id": "15fbe6e0b11a45ae82331fc14bad96de",
+      "resolution": 18,
+      "actual_device": "CPU",
+      "native_wall_s": 121.31301870099924
+    },
+    {
+      "id": "94c63459acaf43fa82d26329eabff89d",
+      "resolution": 20,
+      "actual_device": "CPU",
+      "native_wall_s": 166.74899049600026
+    }
+  ],
+  "thresholds": {
+    "absolute_power": 0.02,
+    "absolute_phase_rad": 0.1,
+    "minimum_power_for_phase": 0.01
+  },
+  "pairs": [
+    {
+      "resolutions": [
+        14,
+        16
+      ],
+      "outcome": "fail",
+      "matched_planes": true,
+      "power": {
+        "pass": 14,
+        "fail": 6,
+        "unresolved": 0
+      },
+      "phase": {
+        "pass": 2,
+        "fail": 18,
+        "unresolved": 0
+      }
+    },
+    {
+      "resolutions": [
+        16,
+        18
+      ],
+      "outcome": "pass",
+      "matched_planes": true,
+      "power": {
+        "pass": 20,
+        "fail": 0,
+        "unresolved": 0
+      },
+      "phase": {
+        "pass": 20,
+        "fail": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "resolutions": [
+        18,
+        20
+      ],
+      "outcome": "pass",
+      "matched_planes": true,
+      "power": {
+        "pass": 20,
+        "fail": 0,
+        "unresolved": 0
+      },
+      "phase": {
+        "pass": 20,
+        "fail": 0,
+        "unresolved": 0
+      }
+    }
+  ],
+  "planned_max_cell_updates": 95076339712,
+  "inspected_native_entry_wavelength_rows": 60,
+  "repeated_delivery_same_uuid": true,
+  "actual_quarter_micrometre_gap_batch": {
+    "request_id": "91f7dc1f-eefa-4578-b69a-26b62d3dabe9",
+    "jobs": [
+      "8f406622b9604b6d9b067c864aa62bf0",
+      "de2e619434f342d99bad0b4fa1da4c7b"
+    ],
+    "case_count_after_retry": 2,
+    "runs": [
+      {
+        "resolution": 16,
+        "actual_device": "CPU",
+        "native_wall_s": 79.62196480900093
+      },
+      {
+        "resolution": 18,
+        "actual_device": "CPU",
+        "native_wall_s": 122.24803737299953
+      }
+    ],
+    "pair": {
+      "outcome": "pass",
+      "power": {
+        "pass": 20,
+        "fail": 0,
+        "unresolved": 0
+      },
+      "phase": {
+        "pass": 20,
+        "fail": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "queue_test_scope": "Real two-run queue submission. Its first successful HTTP reply was deliberately dropped; retrying the same UUID returned the original job identities. Comparison also exercised four independently recorded 0.375 µm gap runs.",
+  "downloaded_report_sha256": "670eb61173d20e0b38ce70405d403cf6eeeede27646d82d3d86faf9055ea6342",
+  "screenshot_sha256": "db0a4aaf5342aabb53fe00ef1ff65c39ec15d9a2c4b43d435041ca5c168fad27",
+  "mobile_width_px": 390,
+  "desktop_width_px": 1440
+}

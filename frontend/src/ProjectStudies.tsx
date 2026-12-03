@@ -12,9 +12,10 @@ const LayoutProbe=lazy(()=>import('./LayoutProbe').then(m=>({default:m.LayoutPro
 const FilmResults=lazy(()=>import('./FilmResults').then(m=>({default:m.FilmResults})));
 
 const MeasuredCircuit = lazy(()=>import('./MeasuredCircuit').then(m=>({default:m.MeasuredCircuit})));
+const ModalMesh=lazy(()=>import('./ModalMesh').then(m=>({default:m.ModalMesh})));
 const MatrixResults = lazy(()=>import('./ModalPorts').then(m=>({default:m.MatrixResults})));
 
-type Job = { id: string; status: string; waiting_for?: string; error?: string; logs?: string; result?: Record<string, unknown>; config?: {study_type:string;field_probe_um?:{x:number;y:number;z:number}}; project?: { id: string; study_id: string } };
+type Job = { id: string; status: string; waiting_for?: string; error?: string; logs?: string; result?: Record<string, unknown>; config?: {study_type:string;resolution?:number;field_probe_um?:{x:number;y:number;z:number}}; project?: { id: string; study_id: string } };
 const targetKey = (t: Pick<Target, 'solver' | 'device'>) => t.solver + '/' + t.device;
 const targetsLabel = (t: Pick<Target, 'solver' | 'device'>) => (t.solver === 'meep' ? 'Meep' : 'FDTDX') + ' · ' + t.device.toUpperCase();
 export function ProjectStudies({ project, onChange }: { project: Project; onChange: (studies: ProjectStudy[]) => void }) {
@@ -171,6 +172,9 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
         <button className="studio-action" disabled={busy || !available || invalidConfig}
           onClick={()=>void run(true)}>Add to local queue</button>
       </details>
+      {modalStudy&&<Suspense fallback={<p role="status">Reading mesh controls…</p>}><ModalMesh key={modalStudy.id} project={project} study={modalStudy} jobs={jobs} canQueue={available&&!invalidConfig}
+        onQueued={rows=>setJobs(old=>[...old.filter(j=>!rows.some(r=>r.id===j.id)),...rows.map(r=>({id:r.id,status:r.status,
+          project:{id:project.id,study_id:modalStudy.id},config:{study_type:modalStudy.settings.study_type,resolution:r.resolution}}))])}/></Suspense>}
       {!available && <p className="studio-muted">The selected execution target must be available to run.</p>}
     </>}
     {error && <p className="studio-error" role="alert">{error}</p>}

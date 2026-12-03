@@ -1,0 +1,7 @@
+.modal-mesh{margin:14px 0;border-block:1px solid var(--line);padding:10px 0}
+.modal-mesh summary{cursor:pointer;font-weight:600}.modal-mesh>p,.mesh-report>p{font-size:13px;line-height:1.55}
+.modal-mesh label{display:grid;gap:4px;font-size:13px;margin:10px 0;min-width:0}
+.modal-mesh input,.modal-mesh select,.modal-mesh textarea{width:100%;max-width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:7px}
+.mesh-scroll{overflow-x:auto;margin:8px 0}.mesh-scroll table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.mesh-scroll caption{text-align:left;font-weight:600}.mesh-scroll th,.mesh-scroll td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}
+.modal-mesh code{overflow-wrap:anywhere}.modal-mesh h3{margin:14px 0 6px}
