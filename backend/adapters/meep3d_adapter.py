@@ -66,7 +66,7 @@ def run(config: dict, output_dir: Path) -> dict:
         ))
     experiment=config.get("experiment")
     if experiment:
-        from .meep_guide_ports import setup,detectors,readout
+        from .meep_guide_ports import GuidePointSampler,setup,detectors,readout
         sources,layers,aperture=setup(mp,config)
     else:
         sources=[mp.Source(mp.CustomSource(source_profile,start_time=0,center_frequency=1/wavelength),
@@ -78,10 +78,14 @@ def run(config: dict, output_dir: Path) -> dict:
         default_material=mp.Medium(index=float(config["cladding_index"])),geometry=material_objects,
         boundary_layers=layers,sources=sources)
     monitors=detectors(mp,sim,config,aperture) if experiment else []
+    probes=GuidePointSampler(mp,sim,config) if experiment and experiment.get("field_probes_um") else None
     sim.init_sim()
     initialized = time.perf_counter()
     print("Meep 3D: evolving the full vector Maxwell fields", flush=True)
-    sim.run(until=duration)
+    if probes:
+        sim.run(probes.sample,until=duration)
+    else:
+        sim.run(until=duration)
     solved = time.perf_counter()
     volume = mp.Volume(center=mp.Vector3(), size=cell)
     fields = np.stack([
@@ -101,6 +105,10 @@ def run(config: dict, output_dir: Path) -> dict:
     actual_time = float(sim.meep_time() / C_UM_PER_FS)
     time_steps = int(sim.timestep())
     arrays,observations=readout(mp,sim,config,monitors) if experiment else ({},{})
+    if probes:
+        point_arrays,point_metadata=probes.finish()
+        arrays.update(point_arrays)
+        observations.update(point_metadata)
     np.savez_compressed(output_dir / "arrays.npz", **arrays, field=fields[1], fields=fields,
                         epsilon=epsilon, x_um=x_um, y_um=y_um, z_um=z_um)
     sim.reset_meep()

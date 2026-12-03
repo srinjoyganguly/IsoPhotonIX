@@ -29,15 +29,25 @@ class GuideSource(GuideModel):
         return self
 
 
+class GuidePoint(GuideModel):
+    x_um: float
+    y_um: float
+    z_um: float
+
+
 class GuideExperiment(GuideModel):
     sources: list[GuideSource]=Field(min_length=1,max_length=4)
     monitor_x_um: list[float]=Field(min_length=1,max_length=4)
     bands: list[int]=Field(min_length=1,max_length=4)
+    field_probes_um: list[GuidePoint]=Field(default_factory=list,max_length=4,exclude_if=lambda v:not v)
     y_boundary: Literal["pml","periodic"]="pml"
     z_boundary: Literal["pml","periodic"]="pml"
 
     @model_validator(mode="after")
     def distinct(self):
+        coords=[(p.x_um,p.y_um,p.z_um) for p in self.field_probes_um]
+        if len(set(coords))!=len(coords):
+            raise ValueError("Select distinct 3D field-probe locations.")
         if len(set(self.monitor_x_um))!=len(self.monitor_x_um):
             raise ValueError("Use distinct monitor planes.")
         if sorted(set(self.bands))!=self.bands or min(self.bands)<1 or max(self.bands)>4:
@@ -54,6 +64,8 @@ class GuideExperiment(GuideModel):
                 for k,b in (("x","pml"),("y",self.y_boundary),("z",self.z_boundary))}
         if any(abs(getattr(s,k+"_um"))>bound for s in self.sources for k,bound in limits.items()):
             raise ValueError("Move every source into the physical domain, at least one cell from its boundary or absorber.")
+        if any(abs(getattr(p,k+"_um"))>bound for p in self.field_probes_um for k,bound in limits.items()):
+            raise ValueError("Move each field probe at least one cell inside the nonabsorbing region.")
         if any(abs(x)>limits["x"] for x in self.monitor_x_um):
             raise ValueError("Modal monitors must lie at least one cell inside the nonabsorbing region.")
         if any(abs(x-y)<guard for i,x in enumerate(self.monitor_x_um) for y in self.monitor_x_um[i+1:]):

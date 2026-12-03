@@ -64,6 +64,18 @@
       2
     ],
     "y_boundary": "pml",
-    "z_boundary": "pml"
+    "z_boundary": "pml",
+    "field_probes_um": [
+      {
+        "x_um": -0.5,
+        "y_um": 0.09,
+        "z_um": 0.05
+      },
+      {
+        "x_um": 0.52,
+        "y_um": -0.13,
+        "z_um": 0.11
+      }
+    ]
   }
 }

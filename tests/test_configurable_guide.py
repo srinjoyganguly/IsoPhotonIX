@@ -22,6 +22,18 @@ class GuideExperimentTest(unittest.TestCase):
         project=normalize_project(current)
         self.assertEqual(project.studies[0].settings.experiment.model_dump(),current["experiment"])
 
+    def test_point_positions_survive_round_trip_and_old_studies_omit_them(self):
+        base=Waveguide3DConfig.model_validate(self.cfg).model_dump(by_alias=True)
+        self.assertNotIn("field_probes_um",base["experiment"])
+        points=[dict(x_um=.37,y_um=.09,z_um=-.13)]
+        base["experiment"]["field_probes_um"]=points
+        project=normalize_project(base)
+        self.assertEqual(project.studies[0].settings.experiment.model_dump()["field_probes_um"],points)
+        for invalid in (points+points,[dict(x_um=.37,y_um=.09,z_um=15.)],points*5):
+            base["experiment"]["field_probes_um"]=invalid
+            with self.subTest(invalid=invalid),self.assertRaises(ValidationError):
+                Waveguide3DConfig.model_validate(base)
+
     def test_reject_invalid_physics_before_worker_start(self):
         for changes in ({"monitor_x_um":[-1.5]}, {"monitor_x_um":[.01,.02]}, {"bands":[2,1]}, {"bands":[5]},
                         {"sources":[{"kind":"electric-dipole","component":"Ez","x_um":0.,"y_um":10.,"z_um":0.}]},
