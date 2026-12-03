@@ -1,0 +1,7 @@
+{
+  "schema":"isophotonix-vector-eme-weak-mode-window-v1",
+  "reason":"The third terminal state in the 460 nm-wide section lies close to the exterior light line. Its high interface residual may reflect the supercell continuum rather than a localized waveguide port.",
+  "controls":"At 1.55 um, keep the same 500/460 by 220 nm core, indices and 24 cells per um. Repeat the weak-mode search in 3.0, 4.5 and 6.0 um square windows, using a 0.5 um coordinate-stretched absorber and a matched zero-absorber periodic control. Keep predeclared shifts 1.51 and 1.465 for the two widths. Capture the nearest four eigenpairs when admitted. If a non-forward or cutoff pair prevents the multi-mode acquisition, repeat a single nearest pair and record that narrower search and original failure.",
+  "identity":"Track the initial third-mode dominant polarization and signed mirror parity. Compare on the shared physical central 2 by 1.2 um aperture using a normalized complex-field overlap after interpolation to common Yee coordinates. Mark an individual port unresolved when overlap <0.7 or ambiguous (<0.05 margin), PML share >0.5%, or index drift >0.5%, or Re(n_eff) does not exceed the exterior light line. Never choose a mode solely by agreement with expected power.",
+  "observable":"Report core-side field confinement, PML contribution, complex n_eff and both physical aperture overlaps; retain all candidates and failures. Do not interpret small signed boundary error as real absorption."
+}
