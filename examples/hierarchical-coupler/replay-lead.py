@@ -31,10 +31,12 @@ def run(mesh, launch, output):
     if target.with_suffix(".json").exists() or target.with_suffix(".npz").exists():
         raise FileExistsError("Choose a fresh output directory to preserve the earlier acquisition.")
     native = os.environ.get("MEEP_PYTHON", sys.executable)
+    # A notebook kernel may select an interactive renderer missing from the independent Meep environment.
+    native_environment = {**os.environ, "MPLBACKEND":"Agg"}
     subprocess.run([native,"-m","scripts.measure_circuit_lead_phase",str(BASE/"model.json"),str(output),str(mesh),launch],
-                   cwd=BASE, check=True)
+                   cwd=BASE, env=native_environment, check=True)
     # The reduction requires NumPy from the same local Meep interpreter.
-    subprocess.run([native, str(BASE/"compare.py"), str(target), str(mesh), launch], cwd=BASE, check=True)
+    subprocess.run([native, str(BASE/"compare.py"), str(target), str(mesh), launch], cwd=BASE, env=native_environment, check=True)
 
 
 if __name__ == "__main__":
