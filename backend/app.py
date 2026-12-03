@@ -1309,6 +1309,28 @@ def scalar_wave_result(job_id:str,plane:int=Query(0,ge=0),samples:int=Query(128,
     except (ValueError,KeyError,TypeError,OSError) as exc:raise HTTPException(409,'Stored scalar-wave measurements are inconsistent.') from exc
 
 
+@app.get('/api/periodic/vector-cell/example')
+def vector_cell_example():
+    from .project import normalize_project
+    from .vector_cell_project import starter
+    return normalize_project(starter().model_dump()).model_dump()
+
+
+@app.get('/api/periodic/vector-cell/target')
+def vector_cell_target(refresh:bool=False):
+    return capabilities(refresh=refresh,target=('meep','cpu'))['targets'][0]
+
+
+@app.get('/api/jobs/{job_id}/vector-cell')
+def vector_cell_response(job_id:str,polarization:Literal['x','y']='x',component:Literal['x','y']='y'):
+    from .vector_cell_results import response
+    job,folder=completed_output(job_id)
+    if job['config'].get('study_type')!='vector-periodic-cell':
+        raise HTTPException(422,'Select a completed doubly periodic polarization study.')
+    try:return response(folder,polarization,component)
+    except (OSError,ValueError,KeyError) as exc:raise HTTPException(409,str(exc)) from exc
+
+
 @app.get('/api/modes/vector-eme/example')
 def vector_eme_example(kind:Literal['step','uniform','lossy']='step'):
     from .vector_eme_project import vector_example

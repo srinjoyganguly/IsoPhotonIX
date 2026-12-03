@@ -14,6 +14,7 @@ from .dbr_study import DbrSettings,DbrStudy
 from .electrostatic_project import ElectrostaticSettings, ElectrostaticStudy
 from .eme_project import EmeSettings,EmeStudy
 from .vector_eme_project import VectorEmeSettings,VectorEmeStudy
+from .vector_cell_project import VectorCellSettings,VectorCellStudy
 from .beamz_planar import BeamzPlanarSettings,BeamzPlanarStudy
 from .scalar_wave import ScalarWaveSettings,ScalarWaveStudy
 from .slab_modes import SlabModeSettings,SlabModeStudy
@@ -99,7 +100,7 @@ def _native_waveguide(scene, settings):
 class ProjectStudy(StrictModel):
     id: ID
     name: Name
-    settings: Annotated[LayoutSettings | ProjectWaveguideSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | FdfdProjectSettings | SlabModeSettings | StripModeSettings | ElectrostaticSettings | EmeSettings | VectorEmeSettings | BeamzPlanarSettings | ScalarWaveSettings, Field(discriminator='study_type')]
+    settings: Annotated[LayoutSettings | ProjectWaveguideSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | FdfdProjectSettings | SlabModeSettings | StripModeSettings | ElectrostaticSettings | EmeSettings | VectorEmeSettings | VectorCellSettings | BeamzPlanarSettings | ScalarWaveSettings, Field(discriminator='study_type')]
 
     @field_validator('settings', mode='before')
     @classmethod
@@ -245,7 +246,7 @@ class Project(StrictModel):
     def unique_studies(self):
         if len({s.id for s in self.studies}) != len(self.studies):
             raise ValueError('Study IDs must be unique within a project.')
-        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectWaveguideSettings, ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, FdfdProjectSettings, SlabModeSettings, StripModeSettings, ElectrostaticSettings, EmeSettings, VectorEmeSettings, BeamzPlanarSettings, ScalarWaveSettings)) for s in self.studies):
+        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectWaveguideSettings, ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, FdfdProjectSettings, SlabModeSettings, StripModeSettings, ElectrostaticSettings, EmeSettings, VectorEmeSettings, VectorCellSettings, BeamzPlanarSettings, ScalarWaveSettings)) for s in self.studies):
             raise ValueError('Specialized optical studies require project schema version 2.')
         if (self.process is not None or self.gds_hierarchy is not None) and self.schema_version < 2:
             raise ValueError('Process mappings and GDS hierarchy require project version 2.')
@@ -279,6 +280,8 @@ class Project(StrictModel):
                     return ScalarWaveStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings, ElectrostaticSettings):
                     return ElectrostaticStudy(geometry=self.geometry, **study.settings.model_dump())
+                if isinstance(study.settings,VectorCellSettings):
+                    return VectorCellStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings,VectorEmeSettings):
                     return VectorEmeStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings,EmeSettings):
@@ -353,6 +356,9 @@ def normalize_project(value):
         studies.append({'id': 'electrostatic-1', 'name': 'Dielectric capacitance',
                         'settings': native.model_dump(exclude={'geometry'})})
         version = 2
+    elif value.get('study_type')=='vector-periodic-cell':
+        native=VectorCellStudy.model_validate(value);geometry=native.geometry
+        studies.append({'id':'vector-cell-1','name':'Doubly periodic polarization','settings':native.model_dump(exclude={'geometry'})});version=2
     elif value.get('study_type')=='vector-eme':
         native=VectorEmeStudy.model_validate(value);geometry=native.geometry
         studies.append({'id':'vector-eme-1','name':'Full-vector mode expansion','settings':native.model_dump(exclude={'geometry'})});version=2

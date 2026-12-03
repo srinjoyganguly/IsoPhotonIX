@@ -251,6 +251,20 @@ def plot_results(output):
     import matplotlib.pyplot as plt
     output = Path(output)
     with np.load(output / 'arrays.npz', allow_pickle=False) as arrays:
+        if 'transmitted_e_x' in arrays and 'transmitted_e_y' in arrays:
+            import matplotlib.pyplot as plt
+            field=abs(arrays['transmitted_e_x'][1]).T
+            fig,axes=plt.subplots(1,2,figsize=(9,4),constrained_layout=True)
+            image=axes[0].pcolormesh(arrays['x_um'],arrays['y_um'],field,shading='nearest',cmap='viridis')
+            fig.colorbar(image,ax=axes[0],label='|Ey / E incident|')
+            axes[0].set(xlabel='x (µm)',ylabel='y (µm)',aspect='equal',title='Transmitted field · x incidence')
+            powers=abs(arrays['t'])**2
+            image=axes[1].imshow(powers,vmin=0,vmax=1,cmap='viridis')
+            fig.colorbar(image,ax=axes[1],label='Power fraction')
+            axes[1].set(xticks=[0,1],xticklabels=['x','y'],yticks=[0,1],yticklabels=['x','y'],
+                        xlabel='Incident polarization',ylabel='Received polarization',title='Zero-order transmission')
+            return fig
+
         if 'forward_left' in arrays and 'backward_right' in arrays and 'power_rt' in arrays:
             config=json.loads((output/'config.json').read_text())
             by_id={q['id']:q for q in config['geometry']['objects']}

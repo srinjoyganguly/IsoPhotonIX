@@ -35,7 +35,22 @@ def validated(spec):
     return spec
 
 
-def _fields(spec,structure,polarization):
+def physical_spec(geometry,post_id,wavelength,resolution):
+    if len(geometry['objects'])!=1 or geometry['objects'][0]['id']!=post_id:
+        raise ValueError('This cell supports one explicitly selected finite rectangular post.')
+    post=geometry['objects'][0];dom=geometry['domain']
+    if post['kind']!='box' or any(abs(v)>1e-10 for v in post['position'].values()) or abs(dom['x']-dom['y'])>1e-8:
+        raise ValueError('Use a centred rectangular post in a square lateral period.')
+    if post.get('material_id'):
+        mat=next((m for m in geometry.get('materials',[]) if m['id']==post['material_id']),None)
+        if mat is None or mat['model']!='constant-nk' or mat['k']!=0 or abs(mat['n']-post['refractive_index'])>1e-8:
+            raise ValueError('Select a declared lossless constant-index material.')
+    return validated(dict(example(),period_um=dom['x'],width_um=post['size']['x'],length_um=post['size']['y'],
+                       height_um=post['size']['z'],index=post['refractive_index'],rotation_deg=post['rotation_deg'],
+                       resolution=resolution,wavelength_um=wavelength))
+
+
+def _fields(spec,structure,polarization,captured=None):
     import meep as mp
     import numpy as np
     mp.verbosity(0)
@@ -62,12 +77,17 @@ def _fields(spec,structure,polarization):
     prior=np.array([sample(m) for m in monitors])
     sim.run(until=12*w)
     final=np.array([sample(m) for m in monitors])
+    if captured is not None:
+        monitor=monitors[1]
+        x,y,_,weights=sim.get_array_metadata(dft_cell=monitor)
+        captured.update(x_um=np.asarray(x),y_um=np.asarray(y),weights=np.asarray(weights),
+                        sampled_e=np.stack([sim.get_dft_array(monitor,c,0) for c in (mp.Ex,mp.Ey)]))
     steps=int(sim.fields.t)
     sim.reset_meep()
     return final,prior,steps
 
 
-def measure(spec):
+def measure(spec,field_planes=None):
     import meep as mp
     import numpy as np
     validated(spec)
@@ -77,7 +97,8 @@ def measure(spec):
     for j in range(2):
         start=time.monotonic()
         ref,old_ref,nref=_fields(spec,'empty',j)
-        obs,old_obs,ndev=_fields(spec,spec['structure'],j)
+        captured={} if field_planes is not None else None
+        obs,old_obs,ndev=_fields(spec,spec['structure'],j,captured)
         scale=abs(ref[:,j]).min()
         if scale<1e-15:
             raise ValueError('Insufficient reference excitation.')
@@ -85,6 +106,9 @@ def measure(spec):
         # Move the backward wave to the incident film face; transmission is relative to an empty cell.
         rmat[:,j]=(obs[0]-ref[0])/ref[0,j]*np.exp(-4j*np.pi*.32)
         tmat[:,j]=obs[1]/ref[1,j]
+        if captured is not None:
+            field_planes.update({k:captured[k] for k in ('x_um','y_um','weights')})
+            field_planes['transmitted_e_'+'xy'[j]]=captured['sampled_e']/ref[1,j]
         stages.append(dict(polarization='xy'[j],reference_steps=nref,device_steps=ndev,
                            late_field_change_over_incident=late,cpu_worker_elapsed_s=time.monotonic()-start))
     def pack(matrix):

@@ -174,6 +174,9 @@ def parse_study(value):
     if value.get('schema_version')==13:
         from .scalar_wave import ScalarWaveStudy
         return ScalarWaveStudy.model_validate(value)
+    if value.get('schema_version')==24:
+        from .vector_cell_project import VectorCellStudy
+        return VectorCellStudy.model_validate(value)
     if value.get('schema_version')==23:
         from .vector_eme_project import VectorEmeStudy
         return VectorEmeStudy.model_validate(value)

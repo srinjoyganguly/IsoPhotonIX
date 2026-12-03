@@ -80,6 +80,9 @@ def build_passport(job, output):
                 pass
     config = json.loads((output / "config.json").read_text())
     metadata = json.loads((output / "metadata.json").read_text())
+    new_vector_types = {'vector-periodic-cell', 'vector-eme'}
+    isvectorcell = config.get('study_type') == 'vector-periodic-cell'
+    isvectoreme = config.get('study_type') == 'vector-eme'
     isfdfd = config.get('study_type')=='periodic-fdfd'
     isstatic = config.get('study_type') == 'electrostatic-capacitance'
     iswave=config.get('study_type')=='scalar-angular-spectrum'
@@ -96,9 +99,23 @@ def build_passport(job, output):
     is3d = islayout or ismodal or istaper or config.get("study_type") == "waveguide-3d"
     isports = config.get("study_type") == "waveguide-ports-2d"
     snapshot_ok = metadata.get("config") == config and job["config"] == config
-    if (isstrip or job['config'].get('study_type')=='strip-vector-modes' or isfdfd or job['config'].get('study_type')=='periodic-fdfd' or isstatic or job['config'].get('study_type') == 'electrostatic-capacitance' or iswave or job['config'].get('study_type')=='scalar-angular-spectrum' or iseme or job['config'].get('study_type')=='planar-eme' or isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
+    if (config.get('study_type') in new_vector_types or job['config'].get('study_type') in new_vector_types or isstrip or job['config'].get('study_type')=='strip-vector-modes' or isfdfd or job['config'].get('study_type')=='periodic-fdfd' or isstatic or job['config'].get('study_type') == 'electrostatic-capacitance' or iswave or job['config'].get('study_type')=='scalar-angular-spectrum' or iseme or job['config'].get('study_type')=='planar-eme' or isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
         raise ValueError("Result configuration differs between saved files and the run snapshot.")
-    if isfdfd:
+    if isvectorcell:
+        from .vector_cell_results import read_arrays
+        vector_data = read_arrays(output, metadata)
+        component = 'Ex,Ey'
+        field = vector_data['transmitted_e_x']
+        finite, shape_ok, nonzero, frame_count = True, True, bool(np.any(field)), 0
+        coordinate_detail = f"{len(vector_data['x_um'])} x and {len(vector_data['y_um'])} y samples"
+    elif isvectoreme:
+        from .vector_eme_results import read_arrays
+        vector_data = read_arrays(output, config, metadata)
+        component = 'E,H'
+        field = vector_data['E']
+        finite, shape_ok, nonzero, frame_count = True, True, bool(np.any(field)), 0
+        coordinate_detail = f"{field.shape[-2]} transverse y and {field.shape[-1]} z samples"
+    elif isfdfd:
         from .fdfd_results import read_arrays
         diffraction=read_arrays(output,config,metadata)
         fields=diffraction['grid_field'][diffraction['valid_bin']]
@@ -298,6 +315,30 @@ def build_passport(job, output):
     if is3d:
         passport["numerical"].update(dimensions="3D", components=["Ex", "Ey", "Ez"],
                                       array_order="component,z,y,x", field_sampling=metadata.get("field_sampling"))
+    if isvectorcell or isvectoreme:
+        passport['checks'][0].update(detail='The native complex fields, modal response and spatial sampling passed their numerical consistency checks.')
+        passport['checks'][1].update(label='Nonzero complex electric field',detail='At least one native electric field sample has nonzero magnitude.')
+        passport['checks'][2].update(label='Consistent native sampling',detail=coordinate_detail)
+        passport['numerical'].update(field_component=component,study_type=config['study_type'])
+    if isvectorcell:
+        native=metadata['result']
+        passport['title']='Doubly periodic polarization passport'
+        passport['source']={'polarizations':['x','y'],'normal_incidence':True,'reference':'independent empty cell'}
+        passport['boundaries']={'x':'periodic','y':'periodic','z':'PML'}
+        passport['numerical'].update(dimensions='3D',components=['Ex','Ey'],zero_order_power_sum=native['zero_order_power_sum'],
+                                     stages=native['stages'],reference=native['reference'])
+        passport['checks'].append({'label':'Late field change below 0.001','passed':native['settled'],
+                                   'detail':'Both polarizations are checked against their own incident reference.'})
+        passport['limitations']=['One centred lossless rectangular post in a square subwavelength lattice in air.',
+                                 'This measurement covers normally incident zero-order scattering only.']
+    if isvectoreme:
+        passport['title']='Finite-height full-vector modal expansion passport'
+        passport['numerical'].update(dimensions='3D piecewise uniform',reference_planes_x_um=metadata['reference_planes_x_um'],
+                                     mode_count=config['mode_count'],auxiliary_mode_count=config.get('auxiliary_mode_count',0))
+        passport['checks'].append({'label':'Native eigenmode and junction checks','passed':metadata['qualified'],
+                                   'detail':'Per-wavelength overlap, absorption and interface checks are recorded in metadata.'})
+        passport['limitations']=['Piecewise uniform sections and a finite transverse mode basis.',
+                                 'Consult the per-input tangential-field and transverse-window residuals before using a weak channel.']
     if isfdfd:
         passport['title']='Finite-difference diffraction passport'
         passport['numerical'].update(study_type='periodic-fdfd',dimensions='2D TE periodic cell',field_component='Ey',

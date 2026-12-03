@@ -55,6 +55,15 @@ def main():
         (output/'metadata.json').write_text(json.dumps(metadata,indent=2,allow_nan=False))
         print('Recorded complex scalar fields, sampling masks, conserved axial flux and padded-window diagnostics.',flush=True)
         return
+    if version==24:
+        if (config.get('study_type'),config['solver'],config['device'])!=('vector-periodic-cell','meep','cpu'):
+            raise ValueError('Select the native Meep CPU vector-cell study.')
+        from .vector_cell_results import acquire, read_arrays
+        metadata=acquire(config,output)
+        metadata.update(config=config,requested_solver='meep',requested_device='cpu',implementation_snapshot=implementation)
+        read_arrays(output,metadata);verify_implementation(output,implementation)
+        (output/'metadata.json').write_text(json.dumps(metadata,indent=2,allow_nan=False))
+        return
     if version==23 or config['solver']=='vector-eme':
         if (version,config.get('study_type'),config['solver'],config['device'])!=(23,'vector-eme','vector-eme','cpu'):
             raise ValueError('Full-vector EME requires its explicit local CPU target.')

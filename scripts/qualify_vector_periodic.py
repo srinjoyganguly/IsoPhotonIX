@@ -90,7 +90,54 @@ def run_reference(out):
         stream.write('\n')
 
 
+def assess(root):
+    limits=json.loads((Path(__file__).resolve().parents[1]/'docs/verification/vector-periodic-cell-protocol.json').read_bytes())['limits']
+    ref=json.loads((root/'grcwa.json').read_bytes())
+    records={}
+    cases=('positive','negative','aligned','film','empty')
+    for name in cases:
+        records[name]={r:json.loads((root/f'{name}-r{r}-result.json').read_bytes()) for r in (25,50)}
+    checks=[]
+    def upper(label,value,limit):
+        checks.append(dict(check=label,value=float(value),limit=float(limit),passed=bool(value<=limit)))
+    sign=np.diag([1.,-1.])
+    for name in cases:
+        coarse,fine=records[name][25],records[name][50]
+        for k,v in compare(coarse,fine).items():upper(name+' time-domain mesh '+k,v,limits['mesh_change_complex'])
+        reference=ref['cases'][name]
+        for a,b,label in [('51-192','101-192','Fourier order'),('101-96','101-192','raster')]:
+            for k,v in compare(reference[a],reference[b]).items():
+                upper(name+' '+label+' '+k,v,limits['mesh_change_complex'])
+        for k,v in compare(fine,reference['101-192']).items():
+            upper(name+' independent '+k,v,limits['fine_cross_method_complex'])
+        for r,row in records[name].items():
+            upper(f'{name} r{r} late field',max(s['late_field_change_over_incident'] for s in row['stages']),.001)
+            upper(f'{name} r{r} energy',max(abs(np.array(row['zero_order_power_sum'])-1)),limits['lossless_energy'])
+            for k in ('r','t'):
+                m=unpack(row,k)
+                upper(f'{name} r{r} reciprocity '+k,abs(m-m.T).max(),limits['reciprocity_transposed_complex'])
+                if name in ('aligned','film','empty'):
+                    upper(f'{name} r{r} forbidden cross '+k,abs(m-np.diag(np.diag(m))).max(),limits['symmetry_forbidden_cross_amplitude'])
+                if name=='positive':
+                    upper(f'r{r} mirror sign '+k,abs(unpack(records['negative'][r],k)-sign@m@sign).max(),limits['mirror_cross_sign_complex'])
+                if name=='film':
+                    upper(f'r{r} analytic film '+k,abs(m-unpack(ref['analytic_film'],k)).max(),limits['analytic_uniform_complex'])
+    cross=float(abs(unpack(records['positive'][50],'t')[1,0]))
+    checks.append(dict(check='demonstrated transmitted cross amplitude',value=cross,minimum=limits['minimum_demonstrated_cross_amplitude'],passed=cross>=limits['minimum_demonstrated_cross_amplitude']))
+    return dict(schema='isophotonix-vector-periodic-qualification-v1',protocol='vector-periodic-cell-protocol.json',
+                limits=limits,qualification='pass' if all(c['passed'] for c in checks) else 'fail',checks=checks,
+                methods={'time_domain':records['positive'][50]['version'],'Fourier_modal':ref['version']},
+                fine_rotated_response=records['positive'][50],analytic_film=ref['analytic_film'],
+                actual_Fourier_orders=[ref['cases']['positive'][k]['actual_orders'] for k in ['51-192','101-192']],
+                total_Meep_worker_elapsed_s=sum(row['elapsed_s'] for group in records.values() for row in group.values()),
+                Fourier_worker_elapsed_s=ref['elapsed_s'])
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
-    run_reference(parser.parse_args().output)
+    parser.add_argument('--assess',type=Path,help='score all stored native and Fourier-modal records against the frozen protocol')
+    args=parser.parse_args()
+    if args.assess:
+        with args.output.open('x') as f:json.dump(assess(args.assess),f,allow_nan=False,indent=2);f.write('\n')
+    else:run_reference(args.output)

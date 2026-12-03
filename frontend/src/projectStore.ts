@@ -41,7 +41,10 @@ export type SlabModeStudy = {id:string; name:string; settings:{schema_version:11
   core_object_id:string; cladding_index:number; polarization:'TE'|'TM'; wavelength_um:number[]; mode_count:number; resolution:number}};
 export function isSlabModeStudy(s:ProjectStudy):s is SlabModeStudy {return s.settings.study_type==='slab-modes';}
 export async function slabModeStarter():Promise<GeometryDocument>{return (await request<Project>('/api/modes/slab/example')).geometry;}
-export type VectorEmeStudy={id:string;name:string;settings:{schema_version:23;study_type:'vector-eme';solver:'vector-eme';device:'cpu';section_object_ids:string[];background_index:number;background_k:number;wavelength_um:number[];resolution:number;mode_count:number;guess_index:number;pml_um:number;field_wavelength_index:number}};
+export type VectorCellStudy={id:string;name:string;settings:{schema_version:24;study_type:'vector-periodic-cell';solver:'meep';device:'cpu';post_id:string;resolution:number;wavelength_um:number}};
+export const isVectorCellStudy=(study:ProjectStudy):study is VectorCellStudy=>study.settings.study_type==='vector-periodic-cell';
+export async function vectorCellStarter():Promise<GeometryDocument>{return (await request<Project>('/api/periodic/vector-cell/example')).geometry;}
+export type VectorEmeStudy={id:string;name:string;settings:{schema_version:23;study_type:'vector-eme';solver:'vector-eme';device:'cpu';section_object_ids:string[];background_index:number;background_k:number;wavelength_um:number[];resolution:number;mode_count:number;auxiliary_mode_count?:number;guess_index:number;pml_um:number;field_wavelength_index:number}};
 export const isVectorEmeStudy=(s:ProjectStudy):s is VectorEmeStudy=>s.settings.study_type==='vector-eme';
 export async function vectorEmeStarter(kind:'step'|'lossy'):Promise<GeometryDocument>{return (await request<Project>('/api/modes/vector-eme/example?kind='+kind)).geometry;}
 export type EmeStudy={id:string;name:string;settings:{schema_version:14;study_type:'planar-eme';solver:'eigenmode-expansion';device:'cpu';
@@ -76,7 +79,7 @@ export type FdfdStudy={id:string;name:string;settings:{
   top_index:number;bottom_index:number;background_index:number;incidence_deg:number;wavelength_um:number[];field_wavelength_index:number;
 }};
 export const isFdfdStudy=(s:ProjectStudy):s is FdfdStudy=>s.settings.study_type==='periodic-fdfd';
-export type ProjectStudy = StripModeStudy | FdfdStudy | ElectrostaticStudy | NativeGuideStudy | ScalarWaveStudy | EmeStudy | VectorEmeStudy | BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
+export type ProjectStudy = StripModeStudy | FdfdStudy | ElectrostaticStudy | NativeGuideStudy | ScalarWaveStudy | EmeStudy | VectorEmeStudy | VectorCellStudy | BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
 export function isDbrStudy(study:ProjectStudy):study is DbrStudy{return study.settings.study_type==='dbr-cavity-1d';}
 export async function dbrStarter(left=3,right=3):Promise<GeometryDocument>{return (await request<Project>('/api/cavities/dbr/example?left_pairs='+left+'&right_pairs='+right)).geometry;}
 export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te'||study.settings.study_type==='periodic-tm';}

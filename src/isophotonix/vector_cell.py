@@ -34,9 +34,22 @@ def vector_cell_bundle(spec, reference=None):
     code="""from pathlib import Path
 import json
 import numpy as np
-from vector_periodic_cell import measure
+import os
+import subprocess
+import tempfile
+from importlib.util import find_spec
 design=json.loads(Path('design.json').read_bytes())
-measurement=measure(design)
+if find_spec('meep') is not None:
+    from vector_periodic_cell import measure
+    measurement=measure(design)
+else:
+    native=os.environ.get('MEEP_PYTHON')
+    if not native:raise RuntimeError('Select a Meep CPU kernel or set MEEP_PYTHON to its local interpreter.')
+    with tempfile.TemporaryDirectory() as temp:
+        output=Path(temp)/'measurement.json'
+        subprocess.run([native,'vector_periodic_cell.py','design.json',str(output)],check=True,
+                       env={**os.environ,'MPLBACKEND':'Agg'})
+        measurement=json.loads(output.read_bytes())
 reference_path=Path('reference.json')
 if reference_path.exists():
     expected=json.loads(reference_path.read_bytes())
@@ -60,10 +73,10 @@ fig.tight_layout()
 plt.show()
 """
     encode=lambda v:(json.dumps(v,indent=2,allow_nan=False)+'\n').encode()
-    book=_notebook([_cell('markdown','# Vector diffraction from a doubly periodic dielectric cell\n\nEdit design.json and run the cells in the local Meep CPU environment. The electric-field amplitudes use fixed x and y lab polarizations.','intro'),
+    book=_notebook([_cell('markdown','# Vector diffraction from a doubly periodic dielectric cell\n\nEdit design.json and run the cells with a local Meep CPU kernel, or set MEEP_PYTHON to the local Meep interpreter. The electric-field amplitudes use fixed x and y lab polarizations.','intro'),
                     _cell('code',code,'solve'),_cell('code',chart,'power')])
     content={'design.json':encode(spec),'vector_periodic_cell.py':module.read_bytes(),'run.py':code.encode(),
-             'vector-cell.ipynb':book,'README.md':b'Use the local conda-forge pymeep 1.35.0 CPU environment with NumPy. Run python run.py or execute vector-cell.ipynb. The notebook also uses matplotlib and an IPython kernel. Each run repeats two independent polarizations and their empty-cell references.\n',
+             'vector-cell.ipynb':book,'README.md':b'Use the local conda-forge pymeep 1.35.0 CPU environment with NumPy. Run python run.py or execute vector-cell.ipynb. Set MEEP_PYTHON to the local Meep interpreter when using a separate notebook kernel. The notebook also uses matplotlib and an IPython kernel. Each run repeats two independent polarizations and their empty-cell references.\n',
              'LICENSE':(module.parent.parent/'LICENSE').read_bytes()}
     if reference is not None:content['reference.json']=encode(reference)
     dest=io.BytesIO()
