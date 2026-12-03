@@ -1,0 +1,91 @@
+{
+  "schema": "isophotonix-scalar-wave-qualification",
+  "version": 1,
+  "registration": "Prospective protocol before acquiring the new scalar/angular-spectrum solver results.",
+  "physics": "Scalar coherent harmonic with exp(-iωt), propagation toward +z in an unbounded homogeneous positive-index medium. Native 2D FFT in x,y and exp(i k_z z); propagating components preserve their phase, evanescent components decay. Ideal scalar amplitude pupil and optional paraxial thin-lens transmission at z=0. No vector interface, waveguide, polarization, absorption or rated optical power.",
+  "sources": [
+    "https://interactivetextbooks.tudelft.nl/interactive-optics/content/Chap6_Diffraction/DiffractiveOptics_2022_01Clean.html",
+    "https://doi.org/10.1364/OE.17.019662"
+  ],
+  "validation": {
+    "gaussian": {
+      "wavelength_um": 0.6328,
+      "medium_index": 1,
+      "window_um": [
+        32,
+        32
+      ],
+      "waist_1_over_e_field_radius_um": 3,
+      "mesh_xy": [
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "padding": 2,
+      "z_um": [
+        0,
+        20,
+        45,
+        90
+      ],
+      "reference": "Analytic paraxial Gaussian with Rayleigh range π n w0²/λ, complex on-axis amplitude including carrier and Gouy phase, second-moment beam radius.",
+      "gates": {
+        "maximum_relative_radius_error": 0.02,
+        "maximum_complex_center_error_relative_to_analytic": 0.03,
+        "maximum_wrapped_center_phase_error_rad": 0.025
+      }
+    },
+    "diffraction": {
+      "wavelength_um": 0.6328,
+      "medium_index": 1,
+      "window_um": [
+        48,
+        48
+      ],
+      "meshes_xy": [
+        [
+          192,
+          192
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "padding": 3,
+      "focus_um": 80,
+      "apertures": [
+        {
+          "type": "circle",
+          "diameter_um": 12
+        },
+        {
+          "type": "slit",
+          "width_um": 8,
+          "height_um": 16
+        }
+      ],
+      "illumination": "Unit plane wave restricted to the finite pupil; thin lens focal length 80 µm, evaluated at its focal plane. Native complex fields, power, source area, centroid and signal masks retained.",
+      "reference": "Analytic Fraunhofer Airy intensity for the circular pupil and separable sinc² for the rectangular slit. Estimate first on-axis minimum with a local 3 sample interpolation; compare intensity around principal maximum on both axes. Independent exact-scalar non-FFT Rayleigh-Sommerfeld area quadrature at fixed physical focal-plane points. No fitted focusing or phase offsets.",
+      "gates": {
+        "maximum_relative_first_minimum_location_error": 0.055,
+        "maximum_absolute_normalized_intensity_difference_over_first_two_lobes": 0.055,
+        "maximum_direct_complex_error_relative_to_peak": 0.035
+      }
+    },
+    "invariants": {
+      "maximum_input_recovery_error": 1e-11,
+      "maximum_relative_forward_axial_flux_drift": 1e-10,
+      "max_waist_or_focus_mesh_refinement_intensity_change": 0.02,
+      "mask_phase_below_local_relative_intensity": 1e-8
+    },
+    "controls": "A deliberately long unpadded Gaussian must be flagged by transfer alias or output-boundary energy checks. A sub-four-cell aperture must be rejected. Near-zero-intensity sample must keep an invalid phase mask. Phase of homogeneous plane wave is also verified in an exact Fourier-bin limit.",
+    "runtime": "Measuring native CPU first. Only after explicit GPU coordination, acquire NVIDIA/JAX complex128 and verify actual device, native arrays, per-plane timings, CUDA/CPU tolerance and both exports (max abs complex difference relative to peak 1e-9). Unavailable GPU must fail explicitly."
+  },
+  "scope": "Validation of these scalar tests does not imply vector Maxwell, far-field experimental or vendor agreement."
+}
