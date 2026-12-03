@@ -1,0 +1,950 @@
+{
+  "protocol_sha256": "25b9e588a8c471e074f07112fec8f0026acde15e955cd2d4a968016fd27a7221",
+  "method_sha256": "5e1026b182660a6b70ba19451a10df44f8ec57f42a81bc2651ecf99b8c3edba7",
+  "whole_window": {
+    "r18-b1-positive": {
+      "mode_band": 1,
+      "direction": "+",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        0.5,
+        1.5
+      ],
+      "native_power": [
+        0.0022216928912389376,
+        0.0018251788531614644
+      ],
+      "ratio": 0.821526170587711,
+      "native_fraction": [
+        0.9999999432758866,
+        0.9999999521215313
+      ],
+      "forward_over_reverse": [
+        7671718.749130253,
+        7748213.659407957
+      ],
+      "phase_error_rad": 0.10977423253324751,
+      "mpb_group_velocity_over_c": 0.380081574195979,
+      "mpb_beta_per_um": 9.01990630953905,
+      "predicted_full_window_ratio": 0.8243423663958473,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.229461908340454,
+        2.067035675048828
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "8a5c9ba733ed49f193546ed94ca42f52",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 4.515743455998745,
+        "synchronized_step_seconds": 64.78084469999885,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 102.57902234100038,
+        "million_cell_steps_per_second": 10.10206623625597
+      },
+      "window": null,
+      "field_sha256": "81b03bc59948e0e9c2e37ab15f66c309ca80c72d662cac5de9694ee0d9e6b6aa",
+      "absolute_prediction_error": 0.0028161958081363014
+    },
+    "r18-b1-negative": {
+      "mode_band": 1,
+      "direction": "-",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        -0.5,
+        -1.5
+      ],
+      "native_power": [
+        0.002218642261804121,
+        0.0018224820315545928
+      ],
+      "ratio": 0.8214402397945016,
+      "native_fraction": [
+        0.9999999425795533,
+        0.9999999517092879
+      ],
+      "forward_over_reverse": [
+        8448667.340672204,
+        7995243.135629756
+      ],
+      "phase_error_rad": 0.10976569675427394,
+      "mpb_group_velocity_over_c": 0.380081574195979,
+      "mpb_beta_per_um": 9.01990630953905,
+      "predicted_full_window_ratio": 0.8243423663958473,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.229461908340454,
+        2.067035675048828
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "d942570ea7084f3392b0c68b69024efb",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 10.797332643000118,
+        "synchronized_step_seconds": 165.14693107600033,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 212.34131426100066,
+        "million_cell_steps_per_second": 3.9626554349885974
+      },
+      "window": null,
+      "field_sha256": "4e71d9ffbafed46b25a97a954a90f73a36e98bc4b81d58abe640c3dc4ed82488",
+      "absolute_prediction_error": 0.0029021266013457003
+    },
+    "r18-b2-positive": {
+      "mode_band": 2,
+      "direction": "+",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        0.5,
+        1.5
+      ],
+      "native_power": [
+        0.0022102959488899646,
+        0.00176629122736379
+      ],
+      "ratio": 0.7991197867646825,
+      "native_fraction": [
+        0.9999999430060169,
+        0.9999999518783774
+      ],
+      "forward_over_reverse": [
+        2103477.0462491955,
+        1599294.1299588887
+      ],
+      "phase_error_rad": 0.10101437393792351,
+      "mpb_group_velocity_over_c": 0.3567744386112797,
+      "mpb_beta_per_um": 8.352819678708093,
+      "predicted_full_window_ratio": 0.8129234572298172,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.229461908340454,
+        2.067035675048828
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "6d514f5363bd4371aef5e9c5a4d0edb0",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 3.232263100999262,
+        "synchronized_step_seconds": 146.9583083590005,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 180.77355894799985,
+        "million_cell_steps_per_second": 4.453102320702644
+      },
+      "window": null,
+      "field_sha256": "414c8fab0942640cb4cb3aecc9917c8ec949865bdbeedeb552b2952c4d538adc",
+      "absolute_prediction_error": 0.013803670465134643
+    },
+    "r18-b2-negative": {
+      "mode_band": 2,
+      "direction": "-",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        -0.5,
+        -1.5
+      ],
+      "native_power": [
+        0.002207452849226831,
+        0.0017638523020463348
+      ],
+      "ratio": 0.799044157461452,
+      "native_fraction": [
+        0.9999999423472128,
+        0.999999951598424
+      ],
+      "forward_over_reverse": [
+        1999291.308003095,
+        1654025.4229003363
+      ],
+      "phase_error_rad": 0.10103577372876424,
+      "mpb_group_velocity_over_c": 0.3567744386112797,
+      "mpb_beta_per_um": 8.352819678708093,
+      "predicted_full_window_ratio": 0.8129234572298172,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.229461908340454,
+        2.067035675048828
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "b8c2da376f59452b8921ab407ebf736e",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 11.012511210999946,
+        "synchronized_step_seconds": 183.92848687199876,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 234.6496667149986,
+        "million_cell_steps_per_second": 3.5580153739612417
+      },
+      "window": null,
+      "field_sha256": "d359f87b29eb5e40e12c3a8905f2fa08f460d2cf2f4843a2639858c4a3659891",
+      "absolute_prediction_error": 0.013879299768365216
+    },
+    "r20-b1-positive": {
+      "mode_band": 1,
+      "direction": "+",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        0.5,
+        1.5
+      ],
+      "native_power": [
+        0.0018148808759969155,
+        0.0014935295276935607
+      ],
+      "ratio": 0.822935294236964,
+      "native_fraction": [
+        0.9999999564291576,
+        0.9999999633605895
+      ],
+      "forward_over_reverse": [
+        15891919.283074588,
+        16398384.915067682
+      ],
+      "phase_error_rad": 0.10399011688091928,
+      "mpb_group_velocity_over_c": 0.3807386241851085,
+      "mpb_beta_per_um": 9.00497708145482,
+      "predicted_full_window_ratio": 0.8245699479917834,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.228684663772583,
+        2.0660016536712646
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "5f88c12d83644121920d579f84f680c3",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          120,
+          90,
+          80
+        ],
+        "cells": 864000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1154,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 110.00936997193902,
+        "compile_seconds": 36.528069111998775,
+        "synchronized_step_seconds": 551.8232630519997,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 702.5576531369989,
+        "million_cell_steps_per_second": 1.8068393755013639
+      },
+      "window": null,
+      "field_sha256": "ca9600c1a69cb7ab351b97cfe6dc451218b18be40a322bc435891c2475808872",
+      "absolute_prediction_error": 0.001634653754819415
+    },
+    "r20-b1-negative": {
+      "mode_band": 1,
+      "direction": "-",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        -0.5,
+        -1.5
+      ],
+      "native_power": [
+        0.001812703628180372,
+        0.0014915960388703462
+      ],
+      "ratio": 0.8228570935049322,
+      "native_fraction": [
+        0.9999999559142664,
+        0.9999999630528732
+      ],
+      "forward_over_reverse": [
+        16354380.534874825,
+        15208561.464490432
+      ],
+      "phase_error_rad": 0.10398339525126157,
+      "mpb_group_velocity_over_c": 0.3807386241851085,
+      "mpb_beta_per_um": 9.00497708145482,
+      "predicted_full_window_ratio": 0.8245699479917834,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.228684663772583,
+        2.0660016536712646
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "c3c7095483894e1c98832cb1b6d95eb6",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          120,
+          90,
+          80
+        ],
+        "cells": 864000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1154,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 110.00936997193902,
+        "compile_seconds": 11.26868717600155,
+        "synchronized_step_seconds": 268.4172277710022,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 322.7742539139981,
+        "million_cell_steps_per_second": 3.7145752837095447
+      },
+      "window": null,
+      "field_sha256": "97c8423ddcd2ca87b9746d02a7c12a26beccbb9475e4f107ab751adbed13459b",
+      "absolute_prediction_error": 0.0017128544868512119
+    },
+    "r20-b2-positive": {
+      "mode_band": 2,
+      "direction": "+",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        0.5,
+        1.5
+      ],
+      "native_power": [
+        0.0018069130985956462,
+        0.0014464997062270458
+      ],
+      "ratio": 0.8005363995375772,
+      "native_fraction": [
+        0.9999999562281272,
+        0.9999999632956278
+      ],
+      "forward_over_reverse": [
+        2680145.3752092174,
+        2029977.3410346026
+      ],
+      "phase_error_rad": 0.10106242722308953,
+      "mpb_group_velocity_over_c": 0.35743021418069926,
+      "mpb_beta_per_um": 8.335441327187045,
+      "predicted_full_window_ratio": 0.8131859672228446,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.228684663772583,
+        2.0660016536712646
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "72594e7bd9fe4cef99fd112d20b749e2",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          120,
+          90,
+          80
+        ],
+        "cells": 864000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1154,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 110.00936997193902,
+        "compile_seconds": 6.7255761829983385,
+        "synchronized_step_seconds": 201.62082407999696,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 236.55505818799793,
+        "million_cell_steps_per_second": 4.945203475631062
+      },
+      "window": null,
+      "field_sha256": "f91ffb557c2502e0196c4f9d5dec570284e55b0059e3c6e36a88cfcbf4c3e4a5",
+      "absolute_prediction_error": 0.012649567685267482
+    },
+    "r20-b2-negative": {
+      "mode_band": 2,
+      "direction": "-",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        -0.5,
+        -1.5
+      ],
+      "native_power": [
+        0.0018048708816773664,
+        0.0014447369509440655
+      ],
+      "ratio": 0.8004655433309399,
+      "native_fraction": [
+        0.9999999557534889,
+        0.9999999630798098
+      ],
+      "forward_over_reverse": [
+        2576504.0711041535,
+        2108277.681079319
+      ],
+      "phase_error_rad": 0.1010780113556298,
+      "mpb_group_velocity_over_c": 0.35743021418069926,
+      "mpb_beta_per_um": 8.335441327187045,
+      "predicted_full_window_ratio": 0.8131859672228446,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.228684663772583,
+        2.0660016536712646
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "206df71455b249118e4cab6626beb2b0",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          120,
+          90,
+          80
+        ],
+        "cells": 864000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1154,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 110.00936997193902,
+        "compile_seconds": 8.325015602000349,
+        "synchronized_step_seconds": 176.79050794299837,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 216.41926883500128,
+        "million_cell_steps_per_second": 5.639759801592263
+      },
+      "window": null,
+      "field_sha256": "ec8378c95d3ae3b521393ce7857d088772f9b76c8a644acc7391a2667ebc6186",
+      "absolute_prediction_error": 0.012720423891904753
+    }
+  },
+  "late_window": {
+    "r18-b1-positive-final10": {
+      "mode_band": 1,
+      "direction": "+",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        0.5,
+        1.5
+      ],
+      "native_power": [
+        0.002949596911933794,
+        0.0029503505538594796
+      ],
+      "ratio": 1.0002555067516636,
+      "native_fraction": [
+        0.9999999379977884,
+        0.9999999384754452
+      ],
+      "forward_over_reverse": [
+        7496657.617759839,
+        7782506.758206404
+      ],
+      "phase_error_rad": 0.10762433458612283,
+      "mpb_group_velocity_over_c": 0.380081574195979,
+      "mpb_beta_per_um": 9.01990630953905,
+      "predicted_full_window_ratio": 0.8243423663958473,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.229461908340454,
+        2.067035675048828
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "c0ab99359efd47b7800f604cb033b38f",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 6.183149131000391,
+        "synchronized_step_seconds": 146.79230899200047,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 176.73419196800387,
+        "million_cell_steps_per_second": 4.4581380897528025
+      },
+      "window": {
+        "requested_cycles": 10,
+        "first_step": 551,
+        "stop_step_exclusive": 1039,
+        "samples": 488,
+        "dt_seconds": 1.0592082608505587e-16,
+        "first_sample_fs": 58.362375172865775,
+        "last_sample_fs": 109.94581747628798,
+        "interval_fs": 51.689363129507264,
+        "actual_cycles": 9.997471758096488,
+        "normalization": "2 / actual number of native active time steps",
+        "independently_checked": true
+      },
+      "field_sha256": "22c362c998d56ed904157da4a7e1509986036838d7349d30c51f052f83735376",
+      "unchanged_native_arrays": {
+        "raw_epsilon": true,
+        "raw_fields": true,
+        "fields": true,
+        "receiver_mode_e": true,
+        "receiver_mode_h": true,
+        "receiver_neff": true
+      },
+      "whole_to_late_bias_reduction": 698.5092497565068
+    },
+    "r18-b2-positive-final10": {
+      "mode_band": 2,
+      "direction": "+",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        0.5,
+        1.5
+      ],
+      "native_power": [
+        0.002944310953649519,
+        0.002945940851003423
+      ],
+      "ratio": 1.0005535751418795,
+      "native_fraction": [
+        0.9999999377840507,
+        0.999999937254636
+      ],
+      "forward_over_reverse": [
+        25566317.336197432,
+        21290654.91591983
+      ],
+      "phase_error_rad": 0.09603425661629349,
+      "mpb_group_velocity_over_c": 0.3567744386112797,
+      "mpb_beta_per_um": 8.352819678708093,
+      "predicted_full_window_ratio": 0.8129234572298172,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.229461908340454,
+        2.067035675048828
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "3375c5d0e9a244ceb3b89562b1380107",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 11.738382221999927,
+        "synchronized_step_seconds": 212.39093025799957,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 259.8100705100005,
+        "million_cell_steps_per_second": 3.0812068255694816
+      },
+      "window": {
+        "requested_cycles": 10,
+        "first_step": 551,
+        "stop_step_exclusive": 1039,
+        "samples": 488,
+        "dt_seconds": 1.0592082608505587e-16,
+        "first_sample_fs": 58.362375172865775,
+        "last_sample_fs": 109.94581747628798,
+        "interval_fs": 51.689363129507264,
+        "actual_cycles": 9.997471758096488,
+        "normalization": "2 / actual number of native active time steps",
+        "independently_checked": true
+      },
+      "field_sha256": "bc507edf368b35ed92a08b791fcf26c4718870acc570694a890bae827fdf5364",
+      "unchanged_native_arrays": {
+        "raw_epsilon": true,
+        "raw_fields": true,
+        "fields": true,
+        "receiver_mode_e": true,
+        "receiver_mode_h": true,
+        "receiver_neff": true
+      },
+      "whole_to_late_bias_reduction": 362.87795104616737
+    },
+    "r18-b2-negative-final10": {
+      "mode_band": 2,
+      "direction": "-",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        -0.5,
+        -1.5
+      ],
+      "native_power": [
+        0.0029442949718183646,
+        0.0029459432817049887
+      ],
+      "ratio": 1.000559831777183,
+      "native_fraction": [
+        0.9999999378199377,
+        0.9999999372881544
+      ],
+      "forward_over_reverse": [
+        25030157.189479344,
+        27914099.407006357
+      ],
+      "phase_error_rad": 0.09603220572445292,
+      "mpb_group_velocity_over_c": 0.3567744386112797,
+      "mpb_beta_per_um": 8.352819678708093,
+      "predicted_full_window_ratio": 0.8129234572298172,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.229461908340454,
+        2.067035675048828
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "01a333f3b1da4731a872d1f6b53d63ef",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 8.26445726199745,
+        "synchronized_step_seconds": 105.46985182100616,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 141.95052750000468,
+        "million_cell_steps_per_second": 6.204809930999265
+      },
+      "window": {
+        "requested_cycles": 10,
+        "first_step": 551,
+        "stop_step_exclusive": 1039,
+        "samples": 488,
+        "dt_seconds": 1.0592082608505587e-16,
+        "first_sample_fs": 58.362375172865775,
+        "last_sample_fs": 109.94581747628798,
+        "interval_fs": 51.689363129507264,
+        "actual_cycles": 9.997471758096488,
+        "normalization": "2 / actual number of native active time steps",
+        "independently_checked": true
+      },
+      "field_sha256": "c827de95d8445ab5f89d5cb23d2ac19b20da74f5b6450013098b5d1435aa1397",
+      "unchanged_native_arrays": {
+        "raw_epsilon": true,
+        "raw_fields": true,
+        "fields": true,
+        "receiver_mode_e": true,
+        "receiver_mode_h": true,
+        "receiver_neff": true
+      },
+      "whole_to_late_bias_reduction": 358.9575489081618
+    },
+    "r20-b2-positive-final10": {
+      "mode_band": 2,
+      "direction": "+",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        0.5,
+        1.5
+      ],
+      "native_power": [
+        0.0024060741046593673,
+        0.0024097932745751156
+      ],
+      "ratio": 1.0015457420486535,
+      "native_fraction": [
+        0.9999999521465458,
+        0.9999999518227277
+      ],
+      "forward_over_reverse": [
+        61942484.92970141,
+        53167126.114259824
+      ],
+      "phase_error_rad": 0.09615663483711549,
+      "mpb_group_velocity_over_c": 0.35743021418069926,
+      "mpb_beta_per_um": 8.335441327187045,
+      "predicted_full_window_ratio": 0.8131859672228446,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.228684663772583,
+        2.0660016536712646
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "b40c0521477340ecab3e067172318c4a",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          120,
+          90,
+          80
+        ],
+        "cells": 864000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1154,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 110.00936997193902,
+        "compile_seconds": 5.468226039003639,
+        "synchronized_step_seconds": 140.92967969999881,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 169.4501494549986,
+        "million_cell_steps_per_second": 7.074847556046835
+      },
+      "window": {
+        "requested_cycles": 10,
+        "first_step": 612,
+        "stop_step_exclusive": 1154,
+        "samples": 542,
+        "dt_seconds": 9.532874347655028e-17,
+        "first_sample_fs": 58.341191007648774,
+        "last_sample_fs": 109.91404122846248,
+        "interval_fs": 51.668178964290256,
+        "actual_cycles": 9.993374433605466,
+        "normalization": "2 / actual number of native active time steps",
+        "independently_checked": true
+      },
+      "field_sha256": "d60e3f665341ede601c5beafc9811a38026f73ebef4c36dcd4d3b8b60944d47a",
+      "unchanged_native_arrays": {
+        "raw_epsilon": true,
+        "raw_fields": true,
+        "fields": true,
+        "receiver_mode_e": true,
+        "receiver_mode_h": true,
+        "receiver_neff": true
+      },
+      "whole_to_late_bias_reduction": 129.04067702380917
+    },
+    "r18-b2-positive-final8": {
+      "mode_band": 2,
+      "direction": "+",
+      "source_x_um": 0.0,
+      "actual_x_um": [
+        0.5,
+        1.5
+      ],
+      "native_power": [
+        0.0029438905906059567,
+        0.002951701171995184
+      ],
+      "ratio": 1.002653149343984,
+      "native_fraction": [
+        0.9999999377678276,
+        0.999999937262827
+      ],
+      "forward_over_reverse": [
+        25572657.33572438,
+        21277518.774569396
+      ],
+      "phase_error_rad": 0.09737698543915498,
+      "mpb_group_velocity_over_c": 0.3567744386112797,
+      "mpb_beta_per_um": 8.352819678708093,
+      "predicted_full_window_ratio": 0.8129234572298172,
+      "wavelength_um": 1.55,
+      "native_mode_neff": [
+        2.229461908340454,
+        2.067035675048828
+      ],
+      "drive_turn_on_fs": 20.68097390228543,
+      "native_clock": {
+        "schema": 1,
+        "acquisition_id": "674ecb28577540fba5c07be25d89cce4",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          108,
+          81,
+          72
+        ],
+        "cells": 629856,
+        "spacing_um": 0.05555555555555555,
+        "pml_cells": 14,
+        "steps": 1039,
+        "dt_seconds": 1.0592082608505587e-16,
+        "simulated_time_fs": 110.05173830237305,
+        "compile_seconds": 3.995586070996069,
+        "synchronized_step_seconds": 72.66388649700093,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 89.68257391999941,
+        "million_cell_steps_per_second": 9.006129668373987
+      },
+      "window": {
+        "requested_cycles": 8,
+        "first_step": 649,
+        "stop_step_exclusive": 1039,
+        "samples": 390,
+        "dt_seconds": 1.0592082608505587e-16,
+        "first_sample_fs": 68.74261612920125,
+        "last_sample_fs": 109.94581747628798,
+        "interval_fs": 41.309122173171794,
+        "actual_cycles": 7.989782757495144,
+        "normalization": "2 / actual number of native active time steps",
+        "independently_checked": true
+      },
+      "field_sha256": "730dd3e5510651ece8fe91400604a7e7e2aca482611529530ebb75600624b06d",
+      "unchanged_native_arrays": {
+        "raw_epsilon": true,
+        "raw_fields": true,
+        "fields": true,
+        "receiver_mode_e": true,
+        "receiver_mode_h": true,
+        "receiver_neff": true
+      },
+      "whole_to_late_bias_reduction": 75.71387328451966
+    }
+  },
+  "independent_8_vs_10_relative_power": [
+    0.0001427712799971781,
+    0.001955341700020652
+  ],
+  "independent_8_vs_10_phase_rad": 0.0013427288228614889,
+  "gates": {
+    "r18-b1-positive-prediction": true,
+    "r18-b1-negative-prediction": true,
+    "r18-b2-positive-prediction": true,
+    "r18-b2-negative-prediction": true,
+    "r20-b1-positive-prediction": true,
+    "r20-b1-negative-prediction": true,
+    "r20-b2-positive-prediction": true,
+    "r20-b2-negative-prediction": true,
+    "r18-b1-positive-final10": true,
+    "r18-b2-positive-final10": true,
+    "r18-b2-negative-final10": true,
+    "r20-b2-positive-final10": true,
+    "r18-b2-positive-final8": true,
+    "eight_vs_ten_cycles": true
+  },
+  "all_optical_checks_pass": true,
+  "scope": "Finite-lossless straight guide; late phasor plateau compared with a no-fit signed source-arrival prediction. Device scattering and power loss require separate physical controls."
+}
