@@ -16,8 +16,16 @@ def estimate(base,observed,refined,idle_used_mib,free_before_mib,observed_global
         raise ValueError('Memory planning arrays must have been allocated on the host.')
     if base['executed_fdtd_steps'] or refined['executed_fdtd_steps'] or observed['executed_fdtd_steps']!=1:
         raise ValueError('Expected two shape-only plans and one bounded native measurement.')
-    if base['geometry']!=refined['geometry'] or observed['geometry']!=base['geometry'] or base['resolution'] not in (12,14) or observed['resolution']!=base['resolution']:
+    if any(observed.get(k)!=base.get(k) or refined.get(k)!=base.get(k) for k in
+           ('geometry','stage','grating_domain','grating_material_model','grating_spectrum','gpu')) or observed['resolution']!=base['resolution']:
         raise ValueError('Compare one physical geometry against its own measured baseline.')
+    if base['resolution'] not in (12,14):
+        completed=observed.get('prior_completed_baseline',{})
+        admission=completed.get('admission',{})
+        if (len(completed.get('arrays_sha256',''))!=64 or not completed.get('receipt')
+            or admission.get('required_free_with_reserve_mib',0)<=0
+            or admission.get('available_mib',0)<admission['required_free_with_reserve_mib']):
+            raise ValueError('A finer profiling baseline requires its matched completed native run and live reserve.')
     for setting in ('grating_material_model', 'grating_spectrum', 'grating_domain', 'stage'):
         values = {run[setting] for run in (base, observed, refined) if setting in run}
         if len(values) > 1:
