@@ -1,0 +1,16 @@
+.electro-results {display:grid;gap:.9rem;min-width:0}
+.electro-results h4,.electro-map {margin:0}
+.electro-switch,.electro-sample label {display:grid;gap:.35rem}
+.electro-switch {max-width:25rem}
+.electro-map {display:grid;gap:.65rem}
+.electro-map figcaption {font-weight:650}
+.electro-imageframe {width:100%;justify-self:start}
+.electro-imageframe canvas {display:block;width:100%;height:auto;cursor:crosshair}
+.electro-edge,.electro-endpoints,.electro-legend {font-size:.82rem;font-variant-numeric:tabular-nums}
+.electro-edge {padding:.25rem 0}
+.electro-endpoints,.electro-legend {display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.electro-legend {max-width:34rem}
+.electro-legend span:nth-child(2){height:.65rem;flex:1;border:1px solid #748084;border-radius:.15rem}
+.electro-sample {display:flex;align-items:end;flex-wrap:wrap;gap:.65rem}
+.electro-sample input {width:6rem}
+.electro-sample output {align-self:center;font-variant-numeric:tabular-nums}
