@@ -1,0 +1,73 @@
+{
+  "source_sha256": "a12bf90b4a85cf43af405ba45c196478cd0815e4cb5244a1d3f91f5af92cc301",
+  "prediction_sha256": "cb8b9bc23a2a8b83fee8401386cc4f90871a614936150223acc2734b42309580",
+  "original_protocol_sha256": "9da67ba2320e6bf71c9b4747dfbbb0f0ce43b90f4d45385dcffeaad541b397c2",
+  "wavelength_um": 1.5483870967741937,
+  "references": {
+    "bottom-reference": {
+      "matched_x_um": [
+        -3.875,
+        3.875
+      ],
+      "length_um": 7.75,
+      "native_field_identifiers": [
+        "5e916309e72c4f9ca4d64fda93069a4e",
+        "b5e993dfd4584a058a95e12122dba05a"
+      ],
+      "stored_arrays_sha256": [
+        "829678a81c5c66b318357f83bc07d25e398e5b52fd8f5e421ae341dae2f31a5e",
+        "e8b2229b6246cbdaff811cd47c49f0d1ff5b7f2a996d2469ad34d147b1d712ce"
+      ],
+      "delta_neff_at_80_90_100_percent": [
+        0.018940140104548014,
+        0.018940140929847808,
+        0.01894014140247216
+      ],
+      "measured_phase_change_rad": [
+        0.5956418647396197,
+        0.5956418906941852,
+        0.5956419055575838
+      ],
+      "predicted_delta_neff": [
+        0.018940423666830464,
+        0.01894037874017873
+      ],
+      "maximum_index_residual": 2.8356228244999504e-07,
+      "reference_valid": true,
+      "qualified_under_existing_yee_threshold": true
+    },
+    "top-reference": {
+      "matched_x_um": [
+        -3.875,
+        3.875
+      ],
+      "length_um": 7.75,
+      "native_field_identifiers": [
+        "3788cace19584155a702ea07c7b35f82",
+        "5df6e80228ea404995f3f22f28659998"
+      ],
+      "stored_arrays_sha256": [
+        "acb8e2415358d361245781f45023eafc7cc2b1b4ee1ccf168c7ae2442d998e73",
+        "5133a0eb34ecae81068da82e6a1e18482f63f5d19cbba5f695cbfa5c281019fd"
+      ],
+      "delta_neff_at_80_90_100_percent": [
+        0.018940139223250538,
+        0.018940140092642423,
+        0.018940140561203984
+      ],
+      "measured_phase_change_rad": [
+        0.5956418370240025,
+        0.5956418643652048,
+        0.5956418791008341
+      ],
+      "predicted_delta_neff": [
+        0.018940423666830464,
+        0.01894037874017873
+      ],
+      "maximum_index_residual": 2.844435799259637e-07,
+      "reference_valid": true,
+      "qualified_under_existing_yee_threshold": true
+    }
+  },
+  "scope": "Actual FDTDX reference-port phase before and after translating the entire guide stack. This checks the straight numerical operator independently of full-ring phase."
+}
