@@ -1,0 +1,63 @@
+"""Public source materials and compact, safe benchmark-source expansion."""
+import hashlib
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from scripts.check_benchmark_manifest import include_sdist_evidence
+from scripts.check_sdist_contents import audit_tree
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def scenario(root, rows=None):
+    evidence=root/'docs/verification'
+    evidence.mkdir(parents=True,exist_ok=True)
+    p=evidence/'slab-protocol.json';p.write_text('{"physical":"passive slab"}\n')
+    q=evidence/'slab-native.json';q.write_text(json.dumps({'passed':True,'protocol_sha256':hashlib.sha256(p.read_bytes()).hexdigest()}))
+    row={'id':'slab-mode','observable':'Effective index','targets':['CPU'],'protocol':'verification/slab-protocol.json',
+         'result':'verification/slab-native.json','scope':'Independent mode control'}
+    index=root/'docs/benchmarks.json'
+    index.write_text(json.dumps({'schema':'isophotonix-benchmark-index-v1','entries':rows or [row]}))
+    return index,row
+
+
+class DistributionGovernance(unittest.TestCase):
+    def test_required_public_materials_and_benchmark_index(self):
+        result=audit_tree(ROOT)
+        self.assertGreaterEqual(result['benchmark_entries'],22)
+        self.assertGreater(result['protocol_digests_verified'],0)
+        self.assertIn('scripts/check_installed_studio.cjs',result['ci_programs'])
+        self.assertEqual(result['checkout_only_targets'],['DEVELOPMENT_STATUS.md'])
+
+    def test_only_registered_files_and_exact_protocol_identities_are_included(self):
+        with TemporaryDirectory() as temp:
+            root=Path(temp).resolve();src=root/'src';stage=root/'out';stage.mkdir()
+            index,row=scenario(src)
+            (src/'docs/verification/local-extra.json').write_text('{"extra":true}')
+            (stage/'docs').mkdir();(stage/'docs/benchmarks.json').write_bytes(index.read_bytes())
+            self.assertEqual(include_sdist_evidence(src,stage),(1,1))
+            self.assertEqual({f.name for f in (stage/'docs/verification').iterdir()},{'slab-protocol.json','slab-native.json'})
+            (src/'docs/verification/slab-protocol.json').write_text('{"changed":true}')
+            with self.assertRaisesRegex(ValueError,'different preregistered protocol'):
+                include_sdist_evidence(src,stage)
+
+    def test_refuses_unreviewed_parent_and_unsafe_evidence_paths(self):
+        with TemporaryDirectory() as temp:
+            root=Path(temp).resolve();src=root/'src';stage=root/'out';stage.mkdir()
+            index,row=scenario(src);(stage/'docs').mkdir()
+            for value in ('../private.json','verification/../../private.json','verification/raw.npz'):
+                bad={**row,'result':value}
+                (stage/'docs/benchmarks.json').write_text(json.dumps({'schema':'isophotonix-benchmark-index-v1','entries':[bad]}))
+                with self.assertRaisesRegex(ValueError,'Invalid benchmark evidence path'):
+                    include_sdist_evidence(src,stage)
+            (stage/'docs/benchmarks.json').write_bytes(index.read_bytes())
+            (src/'docs/verification').rename(root/'elsewhere')
+            (src/'docs/verification').symlink_to(root/'elsewhere',target_is_directory=True)
+            with self.assertRaisesRegex(ValueError,'regular, reviewed'):
+                include_sdist_evidence(src,stage)
+
+
+if __name__=='__main__':
+    unittest.main()

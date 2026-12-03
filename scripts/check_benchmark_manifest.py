@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,7 +48,7 @@ def verify(index):
             raise ValueError(f'{key}: duplicated or self-referential comparison.')
         pairs.add(pair)
         claimed = []
-        for field in ('protocol_sha256','registered_protocol_sha256'):
+        for field in ('protocol_sha256','registered_protocol_sha256','preregistered_protocol_sha256'):
             if field not in result:
                 continue
             value = result[field]
@@ -65,6 +66,24 @@ def verify(index):
             raise ValueError(f'{key}: native receipt refers to a different preregistered protocol.')
         verified += bool(claimed)
     return len(ids), verified
+
+
+def include_sdist_evidence(source_root, destination):
+    """Admit exactly the small, regular protocol/result JSON named in the staged index."""
+    catalog = destination/'docs/benchmarks.json'
+    rows = json.loads(catalog.read_bytes())['entries']
+    expected = {row[k] for row in rows for k in ('protocol','result')}
+    for relative in sorted(expected):
+        if not isinstance(relative,str) or not re.fullmatch(r'verification/[A-Za-z0-9._-]+[.]json',relative):
+            raise ValueError('Invalid benchmark evidence path in source archive.')
+        source = source_root/'docs'/relative
+        if source.resolve()!=source or not source.is_file() or source.stat().st_size>1024*1024:
+            raise ValueError('A registered source benchmark must be a regular, reviewed JSON file up to 1 MiB: '+relative)
+        target = destination/'docs'/relative
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(source,target)
+    # Verify the bytes actually staged, including signed evidence where the producer recorded its protocol hash.
+    return verify(catalog)
 
 
 if __name__ == '__main__':

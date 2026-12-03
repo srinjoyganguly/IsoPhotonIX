@@ -1,0 +1,74 @@
+{
+  "required_files": 143,
+  "benchmark_entries": 29,
+  "benchmark_evidence_files": 57,
+  "protocol_digests_verified": 26,
+  "ci_programs": [
+    "scripts/build_local_release.py",
+    "scripts/check_benchmark_manifest.py",
+    "scripts/check_dependency_advisories.py",
+    "scripts/check_guide_links.py",
+    "scripts/check_installed_studio.cjs",
+    "scripts/check_size_budget.py"
+  ],
+  "direct_guides": [
+    "README.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
+    "docs/ARCHITECTURE.md",
+    "docs/PACKAGING.md",
+    "docs/PROJECT_FILE.md",
+    "docs/SPECTRAL_RESONANCES.md",
+    "docs/SOURCE_DISTRIBUTION.md"
+  ],
+  "checkout_only_targets": [
+    "DEVELOPMENT_STATUS.md"
+  ],
+  "archive_file_count": 588,
+  "archive_members": 614,
+  "archive_bytes": 3868373,
+  "archive_sha256": "204f086f28b2a2a95c2366b6f451dfc4683d96b7c3e6d5bee64c034d3c988e38",
+  "reference_wheel_bytes": 3061543,
+  "reference_wheel_sha256": "5f4fbfc4a53e7427a732bd21595124bded0159d403ce6ca59537b09bfdbe8cb6",
+  "source_tests": {
+    "collected": 53,
+    "passed": 47,
+    "skipped": 6,
+    "skip_evidence": [
+      "'Native BeamZ qualification dataset unavailable.'",
+      "'requires native SciPy'",
+      "'requires native SciPy'",
+      "'requires native SciPy'",
+      "'requires native SciPy'",
+      "'Optional native MPB unavailable.'"
+    ]
+  },
+  "wheel_from_sdist": {
+    "identical_uncompressed_files": 315,
+    "bytes": 3061543,
+    "sha256": "5aea123f65846ab5c3e0537397a31c1e384f0711c908813808c3ddda7b690bb3",
+    "archive_byte_identical": false
+  },
+  "normal_entrypoints": {
+    "pip_check": true,
+    "native_worker_execution_requested": false,
+    "new_and_validate_local_project": true,
+    "inspected_real_ring_samples": 1081
+  },
+  "temporary_allocated_bytes_before": 4096,
+  "temporary_allocated_bytes_before_cleanup": 157470720,
+  "temporary_allocated_bytes_after_cleanup": 0,
+  "scope": "Frozen installed 18963 backend/Studio and its original direct wheel, changing only source distribution governance, offline guides, compact benchmark inclusion and associated source tests. Fresh extracted sources rebuilt and installed without network.",
+  "before_source_bytes": 3109803,
+  "after_source_bytes": 3868373,
+  "prior_suite": {
+    "collected": 43,
+    "passed": 37,
+    "native_skips": 6
+  },
+  "source_before_sha256": "753c22a0e141d2a9c4fb9ff36aa0d2d75c520a67b77d220cc7091ed3ae9909b1",
+  "outer_allocated_bytes_before_cleanup": 18968576,
+  "outer_allocated_bytes_after_cleanup": 0
+}

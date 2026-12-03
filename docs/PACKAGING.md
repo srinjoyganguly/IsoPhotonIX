@@ -1,5 +1,7 @@
 # Install IsoPhotonIX locally
 
+The buildable source archive includes the public project policies, CI workflow, offline tests and registered benchmark evidence. [Source distribution contents and checks](SOURCE_DISTRIBUTION.md)
+
 The **IsoPhotonIX 0.13.0a2 wheel** contains the local service, the compiled React interface,
 27 component families, solver adapters, examples and dependency notices. The
 wheel installs the pinned application dependencies through pip. The tested
