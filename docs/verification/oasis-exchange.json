@@ -1,0 +1,47 @@
+{
+  "schema": "isophotonix-oasis-studio-v1",
+  "gds": {
+    "passed": true,
+    "layer": "42/7",
+    "width_px": [
+      1440,
+      390
+    ],
+    "area_um2": 5.195782,
+    "source_components": 3,
+    "restored_joints": 2,
+    "cells": 3,
+    "references": 3,
+    "stream_format": "GDS",
+    "stream_bytes": 1524,
+    "identity_rejection": true,
+    "bare_mask_xor_um2": {
+      "42/7": 0
+    },
+    "project_undo_and_reopen": true,
+    "legacy": true,
+    "solver_jobs": 0
+  },
+  "oas": {
+    "passed": true,
+    "layer": "42/7",
+    "width_px": [
+      1440,
+      390
+    ],
+    "area_um2": 5.195782,
+    "source_components": 3,
+    "restored_joints": 2,
+    "cells": 3,
+    "references": 3,
+    "stream_format": "OASIS",
+    "stream_bytes": 714,
+    "identity_rejection": true,
+    "bare_mask_xor_um2": {
+      "42/7": 0
+    },
+    "project_undo_and_reopen": true,
+    "legacy": true,
+    "solver_jobs": 0
+  }
+}

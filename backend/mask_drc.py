@@ -104,10 +104,11 @@ def inspect_gds(raw, process, rules, top_cell):
         layer['status'] = 'empty' if region.is_empty() else 'fail' if any(r['violations'] for r in layer['checks'].values()) else 'pass'
         layers.append(layer)
     status = 'fail' if total_errors else 'inconclusive' if any(r['status']=='empty' for r in layers) else 'pass'
+    hash_key = 'oasis_sha256' if raw.startswith(b'%SEMI-OASIS') else 'gds_sha256'
     return {'schema':'isophotonix-mask-drc','schema_version':1,'engine':'KLayout','version':importlib.metadata.version('klayout'),
             'status':status,'top_cell':top.name,'precision_um':dbu,'cell_count':layout.cells(),
             'reference_count':sum(1 for cell in layout.each_cell() for _ in cell.each_inst()),
-            'gds_sha256':hashlib.sha256(raw).hexdigest(),'process_sha256':canonical_sha(stack),'rules_sha256':canonical_sha(deck),
+            hash_key:hashlib.sha256(raw).hexdigest(),'process_sha256':canonical_sha(stack),'rules_sha256':canonical_sha(deck),
             'rules':deck,'layers':layers,'total_violations':total_errors,'markers':markers,'marker_limit':MAX_MARKERS,
             'scope':'Merged drawn masks; native Euclidean edge-pair width and within-layer spacing with KLayout default angle and shielding, including notches and holes. Common-edge joins are continuous material. Point contacts retain minimum coherence. Grid rounding can create acute corners with zero-distance width markers. Thickness comes from the declared process z interval.',
             'source':'https://www.klayout.de/doc/code/class_Region.html'}

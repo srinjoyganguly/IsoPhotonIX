@@ -8,7 +8,7 @@ import './maskExchange.css';
 
 const fileLimit = 4*1024*1024;
 const numeric = (n:number) => Number.isFinite(n) ? n : '';
-type Output = {report:MaskReport;sidecar:unknown;gds_base64:string};
+type Output = {report:MaskReport;sidecar:unknown} & ({gds_base64:string}|{oasis_base64:string});
 type Input = {report:MaskReport;geometry:GeometryDocument;process:ProcessStack;hierarchy:GdsHierarchy};
 type Props = {scene:GeometryDocument;context:MaskContext;
   apply:(context:MaskContext, imported?:GeometryDocument)=>Promise<void>};
@@ -22,7 +22,7 @@ function jsonDownload(value:unknown, filename:string) {
   save(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'}),filename);
 }
 async function readMask(file:File) {
-  if (file.size>fileLimit) throw Error('Choose a GDS file no larger than 4 MiB.');
+  if (file.size>fileLimit) throw Error('Choose a GDSII or OASIS file no larger than 4 MiB.');
   const bytes=new Uint8Array(await file.arrayBuffer());
   const chunks=[];
   for(let i=0;i<bytes.length;i+=32768) chunks.push(String.fromCharCode(...bytes.subarray(i,i+32768)));
@@ -53,6 +53,7 @@ function MaskPreview({scene}:{scene:GeometryDocument}) {
 
 export function MaskExchange({scene,context,apply}:Props) {
   const [draft,setDraft]=useState<ProcessStack>();
+  const [format,setFormat]=useState<'gds'|'oasis'>('gds');
   const [stackFile,setStackFile]=useState<File>(),[mask,setMask]=useState<File>(),[sidecar,setSidecar]=useState<File>();
   const [top,setTop]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const [prepared,setPrepared]=useState<{scene:GeometryDocument;stack:ProcessStack;output?:Output;input?:Input}>();
@@ -89,13 +90,14 @@ export function MaskExchange({scene,context,apply}:Props) {
   async function prepareExport() {
     if(!active)return;
     setPrepared(undefined);
-    const output=await request<Output>('/api/gds/export',{geometry:scene,process:active,hierarchy:context.gds_hierarchy});
+    const output=await request<Output>(format==='oasis'?'/api/gds/export-oasis':'/api/gds/export',{geometry:scene,process:active,hierarchy:context.gds_hierarchy});
     assertCurrent();setPrepared({scene,stack:active,output});
   }
   async function prepareImport() {
     if(!active||!mask)return;
     setPrepared(undefined);
-    const input=await request<Input>('/api/gds/import',{gds_base64:await readMask(mask),process:active,
+    const oasis=/\.(oas|oasis)$/i.test(mask.name) || await mask.slice(0,11).text()==='%SEMI-OASIS';
+    const input=await request<Input>(oasis?'/api/gds/import-oasis':'/api/gds/import',{[oasis?'oasis_base64':'gds_base64']:await readMask(mask),process:active,
       sidecar:sidecar?await readJson(sidecar):undefined,top_cell:top.trim()||undefined});
     assertCurrent();setPrepared({scene,stack:active,input:{...input,geometry:validateGeometryDocument(input.geometry)}});
   }
@@ -128,16 +130,18 @@ export function MaskExchange({scene,context,apply}:Props) {
     </fieldset>
     {active&&!draft&&<MaskRules key={JSON.stringify(active.layers)} scene={scene} stack={active} hierarchy={context.gds_hierarchy}/>}
     <fieldset disabled={busy || !!draft || !active}><legend>Export this design</legend>
-      {control('Prepare GDS export',prepareExport,!active || !!draft)}
+      <label>Mask format <select aria-label="Mask format" value={format} onChange={e=>{setFormat(e.target.value as 'gds'|'oasis');setPrepared(undefined);}}>
+        <option value="gds">GDSII</option><option value="oasis">OASIS</option></select></label>
+      {control(format==='oasis'?'Prepare OASIS export':'Prepare GDS export',prepareExport,!active || !!draft)}
       {current?.output && <><Report report={current.output.report}/><div className="mask-tools">
-        <button type="button" onClick={()=>save(new Blob([Uint8Array.from(atob(current.output!.gds_base64),s=>s.charCodeAt(0))],{type:'application/octet-stream'}),base+'.gds')}>Download GDS</button>
+        <button type="button" onClick={()=>save(new Blob([Uint8Array.from(atob('oasis_base64' in current.output! ? current.output.oasis_base64 : current.output!.gds_base64),s=>s.charCodeAt(0))],{type:'application/octet-stream'}),base+(format==='oasis'?'.oas':'.gds'))}>Download {format==='oasis'?'OASIS':'GDS'}</button>
         <button type="button" onClick={()=>jsonDownload(current.output!.sidecar,base+'-identity.json')}>Download identity sidecar</button></div></>}
     </fieldset>
     <fieldset disabled={busy || !!draft || !active}><legend>Import a layout</legend>
-      <div className="mask-files"><label>GDS file<input type="file" accept=".gds,.gdsii,.strm" onChange={e=>setFile(e,setMask)}/></label>
+      <div className="mask-files"><label>GDS file or OASIS file<input type="file" accept=".gds,.gdsii,.strm,.oas,.oasis" onChange={e=>setFile(e,setMask)}/></label>
         <label>Identity sidecar (optional)<input type="file" accept=".json" onChange={e=>setFile(e,setSidecar)}/></label>
         <label>Top cell (optional)<input maxLength={32} value={top} onChange={e=>{setTop(e.target.value);setPrepared(undefined);}}/></label></div>
-      {control('Preview GDS import',prepareImport,!mask || !active || !!draft)}
+      {control(mask && /\.(oas|oasis)$/i.test(mask.name)?'Preview OASIS import':'Preview GDS import',prepareImport,!mask || !active || !!draft)}
       {current?.input && <><MaskPreview scene={current.input.geometry}/><Report report={current.input.report}/>
         <details><summary>Cell hierarchy</summary><ul>{current.input.hierarchy.cells.map(cell=><li key={cell.name}><strong>{cell.name}</strong> · {cell.polygons.length} polygons · {cell.references.length} references</li>)}</ul></details>
         <p>{current.input.report.identity_restored?'Verified sidecar restored the original solids, components and ports.':'Imported masks use the reviewed layer map for material and height.'}</p>

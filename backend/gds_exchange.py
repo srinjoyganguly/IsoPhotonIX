@@ -132,16 +132,22 @@ def _verify_masks(expected,observed,grid,tolerance_um2=0.):
     return differences
 
 
-def _stream(lib):
+def _stream(lib, stream_format="gds"):
     with tempfile.TemporaryDirectory(prefix='isophotonix-gds-') as tmp:
         path=Path(tmp)/'mask.gds'
-        lib.write_gds(path,max_points=199,timestamp=datetime(2000,1,1))
+        if stream_format == 'oasis':
+            path = path.with_suffix('.oas')
+            lib.write_oas(path, compression_level=6, validation='crc32')
+        elif stream_format == 'gds':
+            lib.write_gds(path,max_points=199,timestamp=datetime(2000,1,1))
+        else:
+            raise ValueError('Choose GDSII or OASIS exchange.')
         if path.stat().st_size>MAX_GDS_BYTES:
             raise ValueError('GDS exchange is limited to 4 MiB.')
         return path.read_bytes()
 
 
-def _decode(data,top_cell=None):
+def _read_gds(data):
     gd=_native()
     if not isinstance(data,bytes) or not 6<=len(data)<=MAX_GDS_BYTES:
         raise ValueError('Expected a GDS file between 6 bytes and 4 MiB.')
@@ -169,6 +175,35 @@ def _decode(data,top_cell=None):
         path=Path(tmp)/'input.gds';path.write_bytes(data)
         native_units=gd.gds_units(path)
         lib=gd.read_gds(path,unit=1e-6)
+    return lib, native_units
+
+
+def _decode(data, top_cell=None, stream_format='gds'):
+    if stream_format == 'gds':
+        lib, native_units = _read_gds(data)
+    elif stream_format == 'oasis':
+        if not isinstance(data, bytes) or len(data) > MAX_GDS_BYTES or not data.startswith(b'%SEMI-OASIS\r\n'):
+            raise ValueError('Expected an OASIS stream up to 4 MiB.')
+        gd = _native()
+        with tempfile.TemporaryDirectory(prefix='isophotonix-oasis-') as tmp:
+            path = Path(tmp) / 'mask.oas'
+            path.write_bytes(data)
+            valid, _ = gd.oas_validate(path)
+            if valid is False:
+                raise ValueError('OASIS validation signature does not match the file.')
+            native_units = (1e-6, gd.oas_precision(path))
+            lib = gd.read_oas(path, unit=1e-6)
+        # These standard writer hints describe layout bounds, table offsets and storage.
+        # gdstk and KLayout regenerate them. Physical and custom properties require mapping.
+        library_hints = {'S_TOP_CELL', 'S_PATH_MAX_VERTICES', 'S_POLYGON_MAX_VERTICES',
+                         'S_MAX_STRING_LENGTH', 'S_MAX_UNSIGNED_INTEGER_WIDTH',
+                         'S_MAX_SIGNED_INTEGER_WIDTH', 'S_BOUNDING_BOXES_AVAILABLE'}
+        cell_hints = {'S_CELL_OFFSET', 'S_BOUNDING_BOX'}
+        if (any(p[0] not in library_hints for p in lib.properties) or
+                any(p[0] not in cell_hints for cell in lib.cells for p in cell.properties)):
+            raise ValueError('OASIS custom library or cell properties need a separate metadata mapping.')
+    else:
+        raise ValueError('Choose GDSII or OASIS exchange.')
     roots=[c.name for c in lib.top_level()]
     if top_cell is None:
         if len(roots)!=1:raise ValueError('Select one GDS top cell explicitly: '+', '.join(roots[:20]))
@@ -176,19 +211,38 @@ def _decode(data,top_cell=None):
     by={c.name:c for c in lib.cells}
     if len(by)!=len(lib.cells) or top_cell not in by:raise ValueError('Choose a unique existing GDS cell.')
     cells=[];seen=set();pending=[top_cell]
+    total_vertices = 0
     while pending:
         name=pending.pop()
         if name in seen:continue
         if name not in by:raise ValueError('Unresolved GDS cell reference.')
         seen.add(name);cell=by[name]
         if cell.labels or cell.paths:raise ValueError('Convert labels and paths explicitly before importing.')
-        refs=[]
+        refs, polygons = [], []
         for ref in cell.references:
-            if ref.repetition.size:raise ValueError('Cell arrays require expansion before import.')
-            refs.append(dict(cell=ref.cell_name,origin=list(ref.origin),rotation_rad=ref.rotation,
-                              magnification=ref.magnification,x_reflection=ref.x_reflection))
+            if ref.properties:
+                raise ValueError('Reference properties require explicit metadata mapping.')
+            repetitions = ref.repetition.size
+            if repetitions and stream_format == 'gds':
+                raise ValueError('Cell arrays require expansion before import.')
+            if len(refs) + max(1, repetitions) > 4096:
+                raise ValueError('The reference array exceeds the supported hierarchy budget.')
+            offsets = ref.repetition.get_offsets() if repetitions else [(0., 0.)]
+            for dx, dy in offsets:
+                refs.append(dict(cell=ref.cell_name, origin=[float(ref.origin[0]+dx), float(ref.origin[1]+dy)],
+                                 rotation_rad=ref.rotation, magnification=ref.magnification, x_reflection=ref.x_reflection))
             pending.append(ref.cell_name)
-        cells.append(dict(name=name,polygons=[_polygon_record(p) for p in cell.polygons],references=refs))
+        for poly in cell.polygons:
+            if poly.properties:
+                raise ValueError('Polygon properties require explicit metadata mapping.')
+            repetitions = poly.repetition.size
+            total_vertices += max(1, repetitions)*poly.size
+            if len(polygons) + max(1, repetitions) > 4096 or total_vertices > 80000:
+                raise ValueError('The polygon repetition exceeds the supported mask budget.')
+            base = poly.copy()
+            copies = base.apply_repetition() if repetitions else []
+            polygons.extend(_polygon_record(p) for p in [base, *copies])
+        cells.append(dict(name=name,polygons=polygons,references=refs))
     h=validate_hierarchy(dict(schema='isophotonix-gds-hierarchy',schema_version=1,top_cell=top_cell,
                               precision_um=native_units[1]*1e6,cells=cells))
     return h,by[top_cell],native_units[0]*1e6
@@ -204,7 +258,7 @@ def _report(h,cell,process,unit,restored):
         'layer_polygon_counts':{f'{t[0]}/{t[1]}':len(polys) for t,polys in groups.items()}}
 
 
-def export_mask(geometry,process,hierarchy=None):
+def export_mask(geometry,process,hierarchy=None,*,stream_format='gds'):
     scene=validate_geometry(geometry);stack=validate_process(process)
     precision=validate_hierarchy(hierarchy)['precision_um'] if hierarchy is not None else DBU
     generated=scene_hierarchy(scene,stack,precision)
@@ -222,13 +276,15 @@ def export_mask(geometry,process,hierarchy=None):
         lib,chosen=_library(h)
         _,a=_unions(original,stack,precision);_,b=_unions(chosen,stack,precision)
         _verify_masks(a,b,precision)
-    data=_stream(lib)
-    h,stored,unit=_decode(data,h['top_cell'])
+    data=_stream(lib,stream_format)
+    h,stored,unit=_decode(data,h['top_cell'],stream_format)
     report=_report(h,stored,stack,unit,False)
-    sidecar={'schema':'isophotonix-gds-identity','schema_version':1,'gds_sha256':hashlib.sha256(data).hexdigest(),
+    if stream_format == 'oasis':
+        report['stream_format'] = 'OASIS'
+    sidecar={'schema':f'isophotonix-{stream_format}-identity','schema_version':1,stream_format+'_sha256':hashlib.sha256(data).hexdigest(),
              'geometry_sha256':canonical_sha(scene),'process_sha256':canonical_sha(stack),'top_cell':h['top_cell'],
              'geometry':scene}
-    return {'gds_base64':base64.b64encode(data).decode(),'sidecar':sidecar,'report':report}
+    return {stream_format+'_base64':base64.b64encode(data).decode(),'sidecar':sidecar,'report':report}
 
 def _simple_boundaries(poly,precision):
     """Canonical draft contours must be simple. Split GDS keyhole bridges into filled vertical slabs."""
@@ -280,30 +336,32 @@ def _scene(cell,h,stack):
                              units='um',domain=domain,materials=list(materials.values()),components=[],objects=objects))
 
 
-def import_mask(gds_base64,process,sidecar=None,top_cell=None):
+def import_mask(gds_base64,process,sidecar=None,top_cell=None,*,stream_format='gds'):
     import binascii
     if not isinstance(gds_base64,str) or len(gds_base64)>4*((MAX_GDS_BYTES+2)//3):
         raise ValueError('GDS base64 exceeds the 4 MiB raw-file limit.')
     try:data=base64.b64decode(gds_base64,validate=True)
     except (ValueError,binascii.Error) as exc:raise ValueError('The GDS upload is not valid base64.') from exc
     stack=validate_process(process)
-    h,cell,unit=_decode(data,top_cell)
+    h,cell,unit=_decode(data,top_cell,stream_format)
     report=_report(h,cell,stack,unit,sidecar is not None)
+    if stream_format == 'oasis':
+        report['stream_format'] = 'OASIS'
     if sidecar is None:
         scene=_scene(cell,h,stack)
         _,rebuilt=_library(scene_hierarchy(scene,stack,h['precision_um']))
     else:
-        if not isinstance(sidecar,dict) or set(sidecar)!={'schema','schema_version','gds_sha256','process_sha256','geometry_sha256','geometry','top_cell'}:
+        if not isinstance(sidecar,dict) or set(sidecar)!={'schema','schema_version',stream_format+'_sha256','process_sha256','geometry_sha256','geometry','top_cell'}:
             raise ValueError('Expected the complete versioned identity sidecar.')
-        if (sidecar['schema']!='isophotonix-gds-identity' or type(sidecar['schema_version']) is not int or
+        if (sidecar['schema']!=f'isophotonix-{stream_format}-identity' or type(sidecar['schema_version']) is not int or
             sidecar['schema_version']!=1 or sidecar['top_cell']!=h['top_cell'] or
-            sidecar['gds_sha256']!=hashlib.sha256(data).hexdigest() or sidecar['process_sha256']!=canonical_sha(stack)):
-            raise ValueError('Identity sidecar does not match this GDS, process stack or top cell.')
+            sidecar[stream_format+'_sha256']!=hashlib.sha256(data).hexdigest() or sidecar['process_sha256']!=canonical_sha(stack)):
+            raise ValueError('Identity sidecar does not match this mask, process stack or top cell.')
         scene=validate_geometry(sidecar['geometry'])
         if sidecar['geometry_sha256']!=canonical_sha(scene):raise ValueError('Sidecar geometry checksum differs.')
         # Compare the original editable contours after exactly the same DBU quantization as export.
         native,_=_library(scene_hierarchy(scene,stack,h['precision_um']))
-        _,rebuilt,_=_decode(_stream(native))
+        _,rebuilt,_=_decode(_stream(native,stream_format),stream_format=stream_format)
     _,expected=_unions(cell,stack,h['precision_um']);_,actual=_unions(rebuilt,stack,h['precision_um'])
     report['geometry_sha256']=canonical_sha(scene)
     report['geometry_xor_area_um2']=_verify_masks(expected,actual,h['precision_um'])

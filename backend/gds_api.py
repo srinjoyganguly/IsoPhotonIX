@@ -11,7 +11,7 @@ router=APIRouter(prefix='/api/gds')
 
 @router.post('/{action}')
 async def exchange(action:str,request:Request):
-    if action not in ('stack','validate','import','export','drc','drc-bundle'):
+    if action not in ('stack','validate','import','export','drc','drc-bundle','import-oasis','export-oasis'):
         raise HTTPException(404,'Unknown GDS action.')
     if request.headers.get('content-type','').partition(';')[0].strip().lower()!='application/json':
         raise HTTPException(415,'Send an application/json GDS request.')

@@ -20,10 +20,12 @@ def export_gds(geometry,process,path,*,sidecar_path=None,hierarchy=None):
         raise ValueError('Choose distinct mask and identity filenames.')
     if mask.exists() or (identity is not None and identity.exists()):
         raise FileExistsError('A selected GDS or identity output already exists.')
-    result=dispatch('export',{'geometry':geometry,'process':process,'hierarchy':hierarchy})
+    oasis = mask.suffix.lower() in ('.oas', '.oasis')
+    key = 'oasis_base64' if oasis else 'gds_base64'
+    result=dispatch('export-oasis' if oasis else 'export',{'geometry':geometry,'process':process,'hierarchy':hierarchy})
     created=[]
     try:
-        for target,data in [(mask,base64.b64decode(result['gds_base64'],validate=True)),
+        for target,data in [(mask,base64.b64decode(result[key],validate=True)),
                             (identity,json.dumps(result['sidecar'],indent=2,allow_nan=False).encode()+b'\n')]:
             if target is None:continue
             with target.open('xb') as stream:
@@ -39,7 +41,9 @@ def import_gds(path,process,*,sidecar=None,top_cell=None):
     """Read bounded GDS data using an explicit process stack; sidecar is a parsed JSON document."""
     with Path(path).open('rb') as stream:data=stream.read(MAX_GDS_BYTES+1)
     if len(data)>MAX_GDS_BYTES:raise ValueError('GDS file exceeds 4 MiB.')
-    return dispatch('import',{'gds_base64':base64.b64encode(data).decode(),'process':process,
+    oasis = data.startswith(b'%SEMI-OASIS\r\n') or Path(path).suffix.lower() in ('.oas', '.oasis')
+    key = 'oasis_base64' if oasis else 'gds_base64'
+    return dispatch('import-oasis' if oasis else 'import',{key:base64.b64encode(data).decode(),'process':process,
                               'sidecar':sidecar,'top_cell':top_cell})
 
 def check_mask_drc(geometry, process, rules, *, hierarchy=None):
@@ -66,7 +70,9 @@ def mask_to_ports(path, process, rules, template, *, top_cell=None):
         raw=stream.read(MAX_GDS_BYTES+1)
     if len(raw)>MAX_GDS_BYTES:
         raise ValueError('GDS file exceeds 4 MiB.')
-    imported=dispatch('physical-mask',dict(gds_base64=base64.b64encode(raw).decode(),process=process,rules=rules,top_cell=top_cell))
+    fmt = 'oasis' if raw.startswith(b'%SEMI-OASIS') or Path(path).suffix.lower() in ('.oasis','.oas') else 'gds'
+    action = 'physical-oasis-mask' if fmt == 'oasis' else 'physical-mask'
+    imported = dispatch(action,{fmt+'_base64':base64.b64encode(raw).decode(),'process':process,'rules':rules,'top_cell':top_cell})
     scene,stack,drc=imported['geometry'],imported['process'],imported['drc']
     if len(stack['layers'])!=1 or len(drc['layers'])!=1 or 'thickness' not in drc['layers'][0]['checks']:
         raise ValueError('Provide one physical core layer and explicit width, spacing and thickness rules.')
@@ -91,24 +97,24 @@ def mask_to_ports(path, process, rules, template, *, top_cell=None):
     scene['domain']={**document.geometry['domain'],'x':xmax-xmin}
     settings=selected.settings.model_dump()
     settings.update(core_object_ids=[o['id'] for o in rails], substrate_object_id=None)
-    identity=hashlib.sha256(canonical_bytes([drc['gds_sha256'],drc['rules_sha256'],drc['process_sha256'],document.model_dump(),imported['report']['top_cell']])).hexdigest()[:32]
+    identity=hashlib.sha256(canonical_bytes([drc[fmt+'_sha256'],drc['rules_sha256'],drc['process_sha256'],document.model_dump(),imported['report']['top_cell']])).hexdigest()[:32]
     project=normalize_project(dict(schema='isophotonix-project',schema_version=2,id=identity,name=scene['name'],
         geometry=scene,process=stack,gds_hierarchy=imported['hierarchy'],studies=[{'id':selected.id,'name':selected.name,'settings':settings}]))
     compiled=project.compile()
     receipt={'schema':'isophotonix-mask-to-ports','schema_version':1,'project_sha256':hashlib.sha256(canonical_bytes(project.model_dump())).hexdigest(),
              'template_sha256':hashlib.sha256(canonical_bytes(document.model_dump())).hexdigest(),
              'native_config_sha256':hashlib.sha256(canonical_bytes(compiled.model_dump())).hexdigest(),
-             'gds_import':imported['report'],'drc':drc,'device_kind':compiled.device_kind,'reference_planes':compiled.layout(),
+             fmt+'_import':imported['report'],'drc':drc,'device_kind':compiled.device_kind,'reference_planes':compiled.layout(),
              'rail_bounds_um':[[r['position']['x']-r['size']['x']/2,r['position']['x']+r['size']['x']/2] for r in rails]}
     return project.model_dump(),receipt
 
 
 def add_cli(commands):
-    parser=commands.add_parser('gds',help='exchange local GDSII masks with explicit physical process layers')
+    parser=commands.add_parser('gds',help='exchange GDSII and OASIS masks with explicit physical process layers')
     sub=parser.add_subparsers(dest='operation',required=True)
     for action in ('stack','export','import','drc','to-ports'):
         command=sub.add_parser(action)
-        command.add_argument('input',type=Path,help='GDS file for import or to-ports; editable project or geometry JSON otherwise')
+        command.add_argument('input',type=Path,help='GDSII or OASIS file for import or to-ports; editable project or geometry JSON otherwise')
         command.add_argument('--output','-o',type=Path,required=True,help='new output file, never overwrites')
         if action!='stack':
             command.add_argument('--process',type=Path,required=True,help='reviewed version-1 process mapping JSON')

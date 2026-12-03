@@ -11,15 +11,35 @@ MAX_JSON = 12*1024*1024
 
 def execute(action,payload):
     from .gds_exchange import export_mask,import_mask
+    if action == 'export-oasis':
+        return export_mask(**payload, stream_format='oasis')
+    if action in ('import-oasis', 'physical-oasis-mask'):
+        import resource
+        # Bound decompression in this disposable WSL worker. Import native dependencies
+        # before setting the limit so the reservation describes geometry processing.
+        import gdstk
+        if action == 'physical-oasis-mask':
+            import klayout.db
+        with open('/proc/self/status') as status:
+            current_kib = next(int(line.split()[1]) for line in status if line.startswith('VmSize:'))
+        soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+        limit = current_kib*1024 + 512*1024*1024
+        caps = [v for v in (soft, hard, limit) if v != resource.RLIM_INFINITY]
+        resource.setrlimit(resource.RLIMIT_AS, (min(caps), hard))
+        if action == 'import-oasis':
+            return import_mask(payload['oasis_base64'], payload['process'], top_cell=payload.get('top_cell'),
+                               sidecar=payload.get('sidecar'), stream_format='oasis')
     if action=='export':
         return export_mask(**payload)
     if action=='import':
         return import_mask(**payload)
-    if action=='physical-mask':
+    if action in ('physical-mask', 'physical-oasis-mask'):
         import base64
         from .mask_drc import inspect_gds
-        mask = import_mask(payload['gds_base64'], payload['process'], top_cell=payload.get('top_cell'))
-        raw = base64.b64decode(payload['gds_base64'], validate=True)
+        fmt = 'oasis' if action == 'physical-oasis-mask' else 'gds'
+        encoded = payload[fmt+'_base64']
+        mask = import_mask(encoded, payload['process'], top_cell=payload.get('top_cell'), stream_format=fmt)
+        raw = base64.b64decode(encoded, validate=True)
         mask['drc'] = inspect_gds(raw, mask['process'], payload['rules'], mask['report']['top_cell'])
         return mask
     if action=='drc':
@@ -31,9 +51,9 @@ def execute(action,payload):
 def dispatch(action,payload):
     """Use an installed optional extra or the explicitly registered local GDS/FDTDX environment."""
     import importlib.util
-    if action in ('drc','physical-mask') and os.environ.get('ISOPHOTONIX_DRC_PYTHON'):
+    if action in ('drc','physical-mask','physical-oasis-mask') and os.environ.get('ISOPHOTONIX_DRC_PYTHON'):
         chosen=os.environ['ISOPHOTONIX_DRC_PYTHON']
-    elif action in ('drc','physical-mask') and all(importlib.util.find_spec(module) is not None for module in ('gdstk','klayout')):
+    elif action in ('drc','physical-mask','physical-oasis-mask') and all(importlib.util.find_spec(module) is not None for module in ('gdstk','klayout')):
         chosen=sys.executable
     elif os.environ.get('ISOPHOTONIX_GDS_PYTHON'):
         chosen=os.environ['ISOPHOTONIX_GDS_PYTHON']
