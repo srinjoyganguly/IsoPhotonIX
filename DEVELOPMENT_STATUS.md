@@ -1,5 +1,19 @@
 # IsoPhotonIX development status
 
+## Items 1–5 · 3 December 2026, morning checkpoint
+
+Public development branch `feat/validated-optics-and-layout` starts from the previously tested local work. Last installed wheel remains 0.14.0a7. The following are development measurements; the prior closed checkpoint and its reproduction instructions follow below.
+
+| Item | Measured or implemented since entry | Next acceptance check |
+| --- | --- | --- |
+| 1 · Loaded ring | Registered matched smooth phase-shifter controls, independent closed flux surfaces, and a weaker index change. The first shifter yielded −0.955 rad on the straight guide near 1545.675 nm. The isolated bend exceeded its added reflection and off-guide power limits. See `b435465`, `02766f0` and `a4bfff2`. | Qualify the weaker shifter on the isolated bend before spending GPU time on two independent upper-ring structures. The 4.892 nm resonance error is open. |
+| 2 · Fiber grating | Finite etched straight-grating Yee cells now use direct silicon fractions. Independent aperture integrations were repeated over 150 bins (`cd4c1a6`). The first 12 cells/µm trial gave about 4.57% at 1550 nm against about 38.02% read from the Tidy3D example. | Complete the finer mesh under the measured GPU memory guard and compare fixed-receiver power, phase and return with both references. |
+| 3 · Modes and materials | Registered independent window, mesh, physical interface, silicon absorption and absorber controls, including a one-sided Maxwell field quadrature (`821c69d`, `f6584b7`, `8f29b77`). | Check independent analytic limits and retain the direct-solver and printed mode-area comparisons separately. Complete native material-phase and absorber checks. |
+| 4 · General optics | Existing planar and named finite-height capabilities are recorded below. | Wider 3D sources, monitors, boundaries, multimode ports, full-vector long-component propagation and polarization mixing in two periodic directions require separate tests. |
+| 5 · Circuits and masks | New four-port unit and full double-coupler fixtures read the actual hierarchical mask and share physical port planes. Zero per-layer XOR is required. The first four native Meep port excitations completed at 16 cells/µm. See `a3f9e24` and `bd77d7b`. | Finish the independent monolithic simulation, second mesh, compact-composition comparison and swapped-wire negative control. OASIS, interchange, layout-versus-schematic and measured process corners are under development. |
+
+**Storage and dependencies.** Entry checkout allocation was 8,262,402,048 bytes, including 1,094,045,696 bytes for the 93 original runs. At the checkpoint during acquisition it was 9,175,769,088 bytes. Six earlier interface screenshots were removed from the default review bundle after verifying byte-exact recovery by revision over signed-out HTTPS. The retained source measured 25,543,751 bytes after that cleanup (`5d5534e`). Native solver environments and original data were reused. Live work and retained raw measurements contribute to the checkout allocation.
+
 ## Local 0.14.0a7 checkpoint · 08:01 London, 3 December 2026
 
 **Resume here.** The timed session began at 23:41:55 London on 2 December in the physical WSL2 checkout `~/Deep-Tech-Science-Lab/photonics-workbench`. Entry baseline `d54196e`; experimental registration `af600a8`. The installed private wheel is 0.14.0a7 on branch `feat/layout-fields-and-sketching`. The corrected reproducible distribution comes from `cc69749`. Product and scientific acceptance are recorded in `79a4db0`, `ef720b9`, `23e1b8a` and `deaddb7`. The app is shut and the GPU has been released. The public repository and release were left at their previous published state under the private execution specification.
