@@ -608,6 +608,17 @@ def ring_refinement_measurements():
         raise HTTPException(409, "The local ring measurement catalog failed verification.") from exc
 
 
+@app.get('/api/calibrations/ring-refinement/spectrum')
+def ring_spectrum_measurements(port: str = 'drop', observable: str = 'power'):
+    from .ring_refinement_evidence import measured_ring_spectrum
+    if port not in ('reflection', 'through', 'drop', 'add_side') or observable not in ('power', 'phase'):
+        raise HTTPException(422, "Select a measured ring port and power or phase.")
+    try:
+        return measured_ring_spectrum(ROOT, port, observable)
+    except (OSError, ValueError) as exc:
+        raise HTTPException(409, "The local ring spectrum failed verification.") from exc
+
+
 @app.get('/api/calibrations/performance')
 def calibrated_performance(case: str | None = None):
     ledger = json.loads((ROOT/'docs/verification/v014-gpu-performance.json').read_text())

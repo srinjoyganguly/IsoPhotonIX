@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from backend.ring_refinement_evidence import measured_ring_catalog
+from backend.ring_refinement_evidence import measured_ring_catalog, measured_ring_spectrum
 
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -34,3 +34,28 @@ class RingRefinementCatalogTest(unittest.TestCase):
             (d/"ring-workbench-measurements.json").write_text('{"schema":1,"rows":[{}]}')
             with self.assertRaisesRegex(ValueError,"verified receipt"):
                 measured_ring_catalog(root)
+
+
+class RingSpectrumTests(unittest.TestCase):
+    def test_original_masks_and_exact_filed_samples(self):
+        current=measured_ring_catalog(ROOT)
+        spectra=measured_ring_spectrum(ROOT,"drop","power")
+        i=spectra["wavelength_nm"].index(current["lumerical"]["wavelength_nm"])
+        for curve,row in zip(spectra["runs"],current["rows"],strict=True):
+            self.assertEqual(len(curve["values"]),1003)
+            self.assertEqual(curve["steps"],row["clock"]["steps"])
+            self.assertAlmostEqual(curve["values"][i],row["vendor_selected_bin_native_power"][2],14)
+            self.assertEqual(curve["accepted"],sum(x is not None for x in curve["values"]))
+        phase=measured_ring_spectrum(ROOT,"reflection","phase")
+        self.assertEqual([row["accepted"] for row in phase["runs"]],[125,24,76,105])
+        self.assertIsNone(phase["runs"][-1]["values"][i])
+
+    def test_unknown_quantity_and_changed_fields_are_refused(self):
+        with self.assertRaises(ValueError):
+            measured_ring_spectrum(ROOT,"drop","phase-unmasked")
+        with tempfile.TemporaryDirectory() as out:
+            root=Path(out);d=root/"docs/verification";d.mkdir(parents=True)
+            (d/"ring-workbench-measurements.json").write_bytes((ROOT/"docs/verification/ring-workbench-measurements.json").read_bytes())
+            (d/"ring-plotted-spectra.json.gz").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError,"measured data"):
+                measured_ring_spectrum(root,"through","power")

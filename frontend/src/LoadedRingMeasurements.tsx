@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {request} from './api';
+import {RingSpectra} from './RingSpectra';
 
 type Peak={wavelength_nm:number;drop_power:number;stable:boolean;window_power_span:number};
 type Row={id:string;label:string;peaks:Peak[];source_url:string;central_error_nm:number;central_drop_error:number;
@@ -50,6 +51,7 @@ export function LoadedRingMeasurements(){
         {' '}Device and both reference runs used {data.field_and_two_references_cuda_seconds.toFixed(2)} CUDA seconds.</p>
       <a href={data.source_url} target="_blank" rel="noreferrer">Full native measurement receipt</a>
     </details>
+    <RingSpectra selected={id} filedNm={catalog.lumerical.wavelength_nm} filedPower={catalog.lumerical.drop_power}/>
     <p>{catalog.note} Its central wavelength difference was {signed(catalog.tidy3d.central_difference_nm,2)} nm,
       with {catalog.tidy3d.stable_bins}/{catalog.tidy3d.total_bins} stable bins. <a href={catalog.tidy3d.source_url} target="_blank" rel="noreferrer">Tidy3D reference</a></p>
   </section>;
