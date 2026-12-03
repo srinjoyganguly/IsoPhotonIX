@@ -48,6 +48,13 @@ The calibrated spectra are local scientific data. A fresh checkout can rebuild t
 python3 scripts/prepare_loaded_ring_references.py datasets/loaded-ring-x-registration-preflight
 ```
 
+The exact native source archives can also be recovered from tracked Git history, including the files that were being developed at acquisition time. These commands reconstruct their complete bytes offline from the identified commits. They validate every archive against the SHA-256 from its physical acquisition and preserve any existing file. Add `--verify-only` for a read-only reconstruction check. [Exact source members and revisions](verification/ring-source-locator.json)
+
+```bash
+python3 scripts/restore_ring_numerics.py loaded-ring
+python3 scripts/restore_ring_numerics.py circulation
+```
+
 ## Full three-dimensional ring against Ansys
 
 The measured 3D device has a 3.1 µm radius, two 100 nm bus gaps, a 400 × 180 nm silicon core, silica below and air above. It uses a fixed refractive index over the band. Each component of the local four-port comparison uses the same central TE port profile across frequency as the filed Ansys FDTD example. The native fields and the published port plane locations determine the comparison. [Ansys source project and four-port data](https://optics.ansys.com/hc/en-us/articles/360042800213-Ring-resonator-getting-started-Final-parameter-extraction) · [Physics, controls and limits](verification/loaded-ring-x-registration-protocol.json)
