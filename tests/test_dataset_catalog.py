@@ -27,6 +27,23 @@ class DatasetCatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'immutable'):
             catalog(self.root)
 
+    def test_original_studio_images_use_the_registered_evidence_folder(self):
+        path = self.root / 'docs/datasets/manifest.json'
+        document = json.loads(path.read_bytes())
+        row = document['external_entries'][0]
+        for name, allowed in (('frontend/evidence/guide-profile.png', True),
+                              ('frontend/src/guide-profile.png', False),
+                              ('frontend/evidence/../guide-profile.png', False),
+                              ('frontend/evidence/guide-profile.js', False)):
+            with self.subTest(name=name):
+                row['path'] = name
+                path.write_text(json.dumps(document))
+                if allowed:
+                    self.assertEqual(catalog(self.root)[name]['path'], name)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'identity'):
+                        catalog(self.root)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

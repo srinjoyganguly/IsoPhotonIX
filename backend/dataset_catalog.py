@@ -22,7 +22,7 @@ def catalog(root):
     rows = {}
     for item in [*manifest['entries'], *manifest.get('external_entries', [])]:
         name = item['path']
-        if (not re.fullmatch(r'docs/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+', name)
+        if (not re.fullmatch(r'(?:docs/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+|frontend/evidence/[A-Za-z0-9_-]+\.png)', name)
                 or '..' in Path(name).parts or name in rows or not re.fullmatch('[0-9a-f]{64}', item['sha256'])
                 or type(item['bytes']) is not int or item['bytes'] <= 0):
             raise ValueError('Invalid identity, size or checksum in the dataset catalog.')
