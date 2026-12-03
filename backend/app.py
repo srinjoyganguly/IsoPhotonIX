@@ -55,7 +55,7 @@ async def lifespan(app):
         manager.shutdown()
 
 
-app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.6", lifespan=lifespan)
+app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.7", lifespan=lifespan)
 
 from .gds_api import router as gds_router
 app.include_router(gds_router)
@@ -95,7 +95,7 @@ async def propagation_analysis(request: Request, format: Literal['json', 'csv'] 
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "version": "0.14.0-preview.6", "compute": "local"}
+    return {"status": "ok", "version": "0.14.0-preview.7", "compute": "local"}
 
 
 class LibraryPlacement(BaseModel):

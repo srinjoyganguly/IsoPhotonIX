@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import ast
 import gzip
+import hashlib
 import json
 import os
 import tarfile
@@ -14,13 +15,13 @@ from setuptools.command.build_py import build_py
 from setuptools.command.sdist import sdist
 
 ROOT = Path(__file__).resolve().parent
-MODULES = ('__init__ archive_io storage evidence dataset_catalog app benchmarks calibrated_geometry calibrations calibration_phase calibration_performance calibration_fields planar_port_layout calibration_replay capabilities compare3d causal_layout causal_film cavity_loss laser_rates dbr_cavity dbr_study dbr_results film_heat film_results compact_network direct_circuit circuit_models component_library geometry_draft process_stack etch_profile etch_api mask_drc gds_exchange gds_worker gds_api jobs '
-           'layout_examples layout_grid voxel_material layout_study modal_mesh polarization polarization_export parameter_sweep design_objectives sweep_results sweep_api sweep_export sweep_replay library_layout mode_benchmarks model passport ports ports3d ports_capabilities ports_probe probe '
-           'reproduce reproduction_runtime runtime solver_environment source_snapshot project project_api study_recommendation periodic periodic_scattering slanted_grating electrostatic_model electrostatic_project electrostatic_results electrostatic_solver eme_project eme_engine eme_results beamz_planar beamz_planar_geometry beamz_planar_solver beamz_planar_results scalar_wave scalar_wave_model scalar_wave_solver scalar_wave_results slab_modes slab_mode_theory slab_mode_results periodic_project periodic_results propagation routing sparameters spectra study_queue study3d taper_geometry '
+MODULES = ('__init__ archive_io storage evidence dataset_catalog app benchmarks calibrated_geometry calibrations calibration_phase calibration_performance calibration_fields planar_port_layout calibration_replay capabilities compare3d ade_evidence diffraction_pair causal_layout causal_film material_fit material_fit_refinement material_fit_api material_fit_export cavity_loss laser_rates dbr_cavity dbr_study dbr_results film_heat film_results fdfd_project fdfd_geometry fdfd_periodic fdfd_results fdfd_api compact_network resonance resonance_api resonance_io direct_circuit circuit_models component_library geometry_draft process_stack etch_profile etch_api mask_drc gds_exchange gds_worker gds_api jobs '
+           'layout_examples layout_grid voxel_material layout_study modal_mesh polarization polarization_export parameter_sweep design_objectives sweep_results basis_convergence basis_math sweep_api sweep_export sweep_replay library_layout mode_benchmarks mode_area strip_area_evidence strip_modes strip_mode_geometry strip_mode_solver strip_mode_results strip_sweep model passport ports ports3d ports_capabilities ports_probe probe '
+           'reproduce reproduction_runtime runtime solver_environment source_snapshot project project_api study_recommendation periodic periodic_scattering slanted_grating electrostatic_model electrostatic_project electrostatic_results electrostatic_solver eme_project eme_engine eme_results beamz_planar beamz_planar_geometry beamz_planar_solver beamz_planar_results scalar_wave scalar_wave_model scalar_wave_solver scalar_wave_results pupil_aberration slab_modes slab_mode_theory slab_mode_results periodic_project periodic_results propagation routing sparameters spectra study_queue study3d taper_geometry '
            'taper_refinement taper_study taper_ports taper_port_geometry thin_film volume worker').split()
-ADAPTERS = ('fdtdx_adapter fdtdx3d_adapter fdtdx_ports_adapter fdtdx_ports3d_adapter fdtdx_taper fdtdx_layout '
+ADAPTERS = ('fdtdx_adapter fdtdx3d_adapter fdtdx_ports_adapter fdtdx_ports3d_adapter fdtdx_taper fdtdx_layout fdtdx_dispersive_layout '
             'meep_causal_film meep_adapter meep3d_adapter meep_ports_adapter meep_ports3d_adapter meep_taper meep_layout').split()
-FILES = ('docs/datasets/manifest.json', 'docs/licenses/GDSTK-BSL-1.0.txt', 'docs/licenses/KLAYOUT-GPL-3.0.txt', 'examples/process-mask-project.json', 'examples/measured-gap-network.json', 'LICENSE', 'CREDITS.md', 'frontend/THIRD_PARTY_NOTICES.txt', 'frontend/dist/index.html',
+FILES = ('docs/datasets/manifest.json', 'docs/licenses/GDSTK-BSL-1.0.txt', 'docs/licenses/KLAYOUT-GPL-3.0.txt', 'examples/process-mask-project.json', 'examples/measured-gap-network.json', 'examples/measured-ring-powers.json', 'LICENSE', 'CREDITS.md', 'frontend/THIRD_PARTY_NOTICES.txt', 'frontend/dist/index.html',
          'docs/licenses/FDTDX-MIT.txt','docs/licenses/MEEP-GPL-2.0.txt', 'docs/licenses/MPB-GPL-2.0.txt', 'docs/licenses/BEAMZ-APACHE-2.0.txt',
          'docs/verification/v014-ring-wall-stability.json','docs/verification/v014-ring-meshes.json',
          'scripts/reciprocal_ring_wall.py','scripts/run_reciprocal_ring3d.py',
@@ -38,9 +39,18 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/GDSTK-BSL-1.0.txt', 'docs
          'examples/ports3d-gap.json', 'examples/ports3d-straight.json', 'examples/slab-waveguide.json')
 
 
+FILES += tuple('examples/material-fit/'+name for name in ('silicon-295K.json','green-control.json'))
+
+FILES += tuple('examples/etched-profile/'+name for name in ('recipe.json','process.json','protected-strip.gds'))
+
 FILES += tuple('examples/fabricated-circuit/'+name for name in
                ('template-r16.json','process.json','rules.json','negative-spacing.gds','primitive.gds',
                 'spacer.gds','short_pair.gds','long_pair.gds','measured-network.json','direct-two-gap.json'))
+
+
+FILES += tuple('docs/verification/'+name+'.json' for name in (
+    'strip-mode-area','strip-mode-area-protocol','strip-mode-area-refinement',
+    'strip-mode-area-refinement-protocol','strip-operator-sampling'))
 
 
 class FrontendAssets(HTMLParser):
@@ -91,14 +101,52 @@ def frontend_files(dist):
     return selected | {'frontend/dist/.vite/manifest.json'}
 
 
+def build_fingerprint(root, names):
+    checksum = hashlib.sha256()
+    for name in sorted(names):
+        path = root/name
+        if not path.is_file() or path.resolve() != path:
+            raise ValueError('Missing or indirect Studio build input: '+name)
+        content = hashlib.sha256(path.read_bytes()).hexdigest()
+        checksum.update((name+'\0'+content+'\n').encode())
+    return {'files':len(names), 'sha256':checksum.hexdigest()}
+
+
+def verify_frontend_identity(root, assets, admitted):
+    root = root.resolve()
+    source = root/'frontend'
+    files = [p.relative_to(source).as_posix() for p in (source/'src').rglob('*') if p.is_file()]
+    files.extend(['index.html','package.json','pnpm-lock.yaml','tsconfig.json','vite.config.ts'])
+    if set('frontend/'+n for n in files) - set(admitted):
+        raise ValueError('A compiled Studio input is missing from the source distribution allowlist.')
+    outputs = {'index.html', *(p.removeprefix('frontend/dist/') for p in assets)}
+    path = source/'dist/.vite/build-identity.json'
+    if not path.is_file() or path.is_symlink():
+        raise ValueError('Rebuild Studio with pnpm run build to record its source and compiled asset identities.')
+    actual = json.loads(path.read_bytes())
+    expected = dict(schema='isophotonix-studio-build-v1', inputs=build_fingerprint(source,files),
+                    outputs=build_fingerprint(source/'dist',outputs))
+    if actual != expected:
+        raise ValueError('The compiled Studio or its TypeScript inputs changed. Rebuild the interface before packaging.')
+    return 'frontend/dist/.vite/build-identity.json'
+
+
 MODULES += ('help_guides',)
 
 
 def runtime_files():
     from backend.help_guides import guide_assets
     assets = frontend_files(ROOT / 'frontend/dist')
+    receipt = verify_frontend_identity(ROOT, assets, source_files())
+    assets.add(receipt)
     selected = {*FILES, *assets, *guide_assets(), *(f'backend/{m}.py' for m in MODULES),
                 *(f'backend/adapters/{m}.py' for m in ADAPTERS)}
+    # The standalone worker can dynamically dispatch any adapter. Its complete
+    # numerical import closure must be available even in the lightest wheel.
+    from backend.source_snapshot import source_files as numerical_sources
+    missing={name.removeprefix('source/') for name in numerical_sources(ROOT)}-selected
+    if missing:
+        raise ValueError('Required numerical worker source missing from the package: '+', '.join(sorted(missing)))
     for row in json.loads((ROOT/'docs/verification/v014-ring-meshes.json').read_bytes())['qualified']:
         if row['geometry'] not in ('lumerical','tidy3d'):
             raise ValueError('Unexpected reciprocal ring geometry.')
@@ -212,6 +260,8 @@ class ApplicationSdist(sdist):
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(ROOT/name,target)
         copy_payload(destination)
+        from scripts.check_benchmark_manifest import include_sdist_evidence
+        include_sdist_evidence(ROOT, destination)
         self.distribution.metadata.write_pkg_info(base_dir)
 
     def make_distribution(self):

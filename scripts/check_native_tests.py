@@ -15,7 +15,7 @@ import unittest
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('log', type=Path)
-    parser.add_argument('--worker', choices=('meep', 'fdtdx'), required=True)
+    parser.add_argument('--worker', choices=('meep', 'fdtdx', 'gds'), required=True)
     parser.add_argument('--controller-site', type=Path, required=True)
     parser.add_argument('--list', action='store_true')
     args = parser.parse_args()
@@ -31,7 +31,9 @@ def main():
         parser.error('Supply the complete successful verbose unittest log with native skips.')
     selected = []
     for case, reason in cases:
-        if 'meep' in case.split('.')[0].lower() or 'meep' in reason.lower():
+        if 'gdstk/klayout' in reason.lower():
+            worker = 'gds'
+        elif 'meep' in case.split('.')[0].lower() or 'meep' in reason.lower():
             worker = 'meep'
         elif any(token in reason.lower() for token in ('scipy', 'fdtdx', 'numerical environment', 'scientific worker')):
             worker = 'fdtdx'
@@ -46,7 +48,7 @@ def main():
         parser.error('No matching native tests.')
     root = Path(__file__).resolve().parents[1]
     os.chdir(root)
-    sys.path[:0] = [str(root), str(root/'tests')]
+    sys.path[:0] = [str(root), str(root/'src'), str(root/'tests')]
     sys.path.append(str(controller_site))
     if args.worker == 'fdtdx':
         os.environ['JAX_PLATFORMS'] = 'cpu'
