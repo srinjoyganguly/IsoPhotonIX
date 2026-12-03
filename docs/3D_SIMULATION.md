@@ -239,3 +239,13 @@ converged device performance, or equality between Meep and FDTDX source
 amplitudes. The tests reused existing qualified environments and do not establish
 fresh installation on another machine. Planned mode studies, broader geometry,
 desktop packaging and managed installation remain in [ROADMAP.md](ROADMAP.md).
+
+### Launch and inspect two guided bands
+
+Open [the finite-height wide guide](../examples/finite-guide-two-band.json) in Studio. Under **Studies & results → Edit study**, choose an FDTDX target. **Launch profile** selects the even or odd quasi-TE field. Both accept a signed source amplitude and either propagation direction. **Receiver modes** selects the single fundamental or the even/odd pair. Each sampled plane displays the complex amplitude, signed effective index and power in both directions for each selected band. The native worker checks confinement, effective-index separation, field symmetry and reciprocal overlap before accepting two modes. [FDTDX mode source](https://fdtdx.readthedocs.io/en/stable/api/fdtdx.ModePlaneSource.html) · [Meep mode decomposition](https://meep.readthedocs.io/en/stable/Mode_Decomposition/).
+
+![Signed downstream fields from even and odd FDTDX mode launches beside the corresponding independently solved MPB fields](verification/guide-sheet-two-band.webp)
+
+The 1.50 × 0.50 µm lossless core has index 2.50 and cladding index 1.44. At 18 cells/µm the two signed fields matched independently solved MPB bands 1 and 3, with full transverse electric/magnetic overlaps of 0.9951 and 0.9934. MPB band 2 has a different polarization. The dashed box outlines the sampled core. Each image uses its own peak and the same field gauge. The FDTDX column shows the measured plane at X = +0.5 µm. The full-run powers depend on the source turn-on and propagation delay. Compare signed phase and projected power at the recorded planes.
+
+The CPU Studio example ran 1,039 Maxwell steps. All 16 displayed directional results matched the native values, and independent exported Python and Jupyter executions reproduced all 23 numerical arrays and sampling clocks bit-for-bit. On the single CPU core used for validation, Studio took 299.757 s wall time, including 197.302 s of propagation. The ordinary Studio job limit is 300 s. [Native Studio and replay receipt](verification/guide-sheet-two-band-product.json) · [Scientific acceptance criteria](verification/guide-sheet-two-band-protocol.json).

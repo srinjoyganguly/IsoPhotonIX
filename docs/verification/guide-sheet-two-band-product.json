@@ -1,0 +1,196 @@
+{
+  "procedure_sha256": "f00ba8ca4a4e7cbb2bb7787cbfe3a7c24a971f0f1385e0ac4e41ac51c905b5d9",
+  "browser": {
+    "procedure": "scripts/check_two_band_studio.cjs",
+    "requested_target": "fdtdx/cpu",
+    "imported_wide_example": true,
+    "unsupported_solver_change_rejected": true,
+    "saved_mode_band": 2,
+    "saved_receiver_count": 2,
+    "modal_rows": 16,
+    "tables": [
+      {
+        "x_um": -1.5,
+        "powers": [
+          4.331e-17,
+          3.388e-14,
+          9.904e-15,
+          9.608e-10
+        ]
+      },
+      {
+        "x_um": -0.5,
+        "powers": [
+          5.537e-16,
+          4.117e-14,
+          7.691e-14,
+          1.24e-09
+        ]
+      },
+      {
+        "x_um": 0.5,
+        "powers": [
+          1.26e-10,
+          6.496e-13,
+          0.00221,
+          1.051e-09
+        ]
+      },
+      {
+        "x_um": 1.5,
+        "powers": [
+          8.5e-11,
+          4.71e-13,
+          0.001766,
+          1.104e-09
+        ]
+      }
+    ],
+    "native_values_crosschecked": true,
+    "external_requests": [],
+    "page_errors": [],
+    "exports": {
+      "results": {
+        "bytes": 17461598,
+        "sha256": "d846c753c7e2f3c2233bb2c87f44de56a3eb2c8e2dbeb5018925123f1a848a13"
+      },
+      "python_and_notebook": {
+        "bytes": 17811021,
+        "sha256": "dc91482f936931bad195b68973b8ad5ef7a9a413086369c7080f7cf27453a21c"
+      }
+    }
+  },
+  "independent_native_archive_sha256": "414c8fab0942640cb4cb3aecc9917c8ec949865bdbeedeb552b2952c4d538adc",
+  "gui_fields_sha256": "414c8fab0942640cb4cb3aecc9917c8ec949865bdbeedeb552b2952c4d538adc",
+  "independent_matching_arrays": {
+    "field": true,
+    "fields": true,
+    "epsilon": true,
+    "raw_fields": true,
+    "raw_epsilon": true,
+    "x_um": true,
+    "y_um": true,
+    "z_um": true,
+    "raw_x_um": true,
+    "raw_y_um": true,
+    "raw_z_um": true,
+    "monitor_x_um": true,
+    "monitor_requested_x_um": true,
+    "monitor_plane_y_um": true,
+    "monitor_plane_z_um": true,
+    "monitor_plane_area_um2": true,
+    "monitor_phasors": true,
+    "modal_bands": true,
+    "modal_amplitudes": true,
+    "receiver_mode_e": true,
+    "receiver_mode_h": true,
+    "receiver_neff": true,
+    "receiver_basis_power": true
+  },
+  "independent_relative_l2_for_nonidentical_arrays": {},
+  "native_timings": {
+    "studio": {
+      "schema": 1,
+      "acquisition_id": "36f7727a1d484408959e6e9f2404c09f",
+      "platform": "cpu",
+      "device": "cpu:0",
+      "device_kind": "cpu",
+      "grid_shape": [
+        108,
+        81,
+        72
+      ],
+      "cells": 629856,
+      "spacing_um": 0.05555555555555555,
+      "pml_cells": 14,
+      "steps": 1039,
+      "dt_seconds": 1.0592082608505587e-16,
+      "simulated_time_fs": 110.05173830237305,
+      "compile_seconds": 14.048634678998496,
+      "synchronized_step_seconds": 197.30239054399863,
+      "step_batches": 1,
+      "cuda_event_elapsed_seconds": null,
+      "cuda_event_note": "CPU execution",
+      "kernel_active_seconds": null,
+      "kernel_count": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "stage_through_steps_seconds": 253.2105747179994,
+      "million_cell_steps_per_second": 3.316839609472768
+    },
+    "exported_python": {
+      "schema": 1,
+      "acquisition_id": "45277a469c6d49e2b6709802ad96dc5a",
+      "platform": "cpu",
+      "device": "cpu:0",
+      "device_kind": "cpu",
+      "grid_shape": [
+        108,
+        81,
+        72
+      ],
+      "cells": 629856,
+      "spacing_um": 0.05555555555555555,
+      "pml_cells": 14,
+      "steps": 1039,
+      "dt_seconds": 1.0592082608505587e-16,
+      "simulated_time_fs": 110.05173830237305,
+      "compile_seconds": 14.559746767001343,
+      "synchronized_step_seconds": 207.8055427090003,
+      "step_batches": 1,
+      "cuda_event_elapsed_seconds": null,
+      "cuda_event_note": "CPU execution",
+      "kernel_active_seconds": null,
+      "kernel_count": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "stage_through_steps_seconds": 267.2786293670033,
+      "million_cell_steps_per_second": 3.1491960005918376
+    },
+    "exported_notebook": {
+      "schema": 1,
+      "acquisition_id": "9fc92fe8844f4c8d99c1552294c895fc",
+      "platform": "cpu",
+      "device": "cpu:0",
+      "device_kind": "cpu",
+      "grid_shape": [
+        108,
+        81,
+        72
+      ],
+      "cells": 629856,
+      "spacing_um": 0.05555555555555555,
+      "pml_cells": 14,
+      "steps": 1039,
+      "dt_seconds": 1.0592082608505587e-16,
+      "simulated_time_fs": 110.05173830237305,
+      "compile_seconds": 8.670293646999198,
+      "synchronized_step_seconds": 177.9506164580016,
+      "step_batches": 1,
+      "cuda_event_elapsed_seconds": null,
+      "cuda_event_note": "CPU execution",
+      "kernel_active_seconds": null,
+      "kernel_count": null,
+      "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+      "stage_through_steps_seconds": 220.6367207080002,
+      "million_cell_steps_per_second": 3.6775392916632614
+    }
+  },
+  "portable_replay": {
+    "python": {
+      "all_arrays_exact": true,
+      "passed": true,
+      "arrays": 23,
+      "physical_clock_preserved": true,
+      "actual_device": "cpu:0",
+      "local_max_abs_difference": {}
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "passed": true,
+      "arrays": 23,
+      "physical_clock_preserved": true,
+      "actual_device": "cpu:0",
+      "local_max_abs_difference": {}
+    }
+  },
+  "all_product_checks_pass": true
+}
