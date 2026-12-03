@@ -36,7 +36,18 @@ def forensic(data,mode_ref,platform):
         resolved_phase=max(p["dft_max_resolved_phase_residual_rad"] for p in met["point_probes"])
         checks["point_probes_independent_signed_dft"]=all(p["dft_check_qualified"] for p in met["point_probes"])
         checks["explicit_requested_native_device"]=all(m["requested_device"]==platform and m["performance"]["platform"]==platform for m in (met,base))
-        repeat=read(data/("export-"+platform)/"replay-checks.json")
+        export=data/("export-"+platform)
+        repeat=read(export/"replay-checks.json")
+        notebook_runs=list((export/"output").glob("*/metadata.json"))
+        if len(notebook_runs)!=1:
+            raise ValueError("Expected one native notebook execution.")
+        timings={"with_observers":met["performance"],"without_observers":base["performance"],
+                 "exported_python":read(export/"executed-python/metadata.json")["performance"],
+                 "exported_notebook":read(notebook_runs[0])["performance"]}
+        checks["four_distinct_native_executions"]=len({row["acquisition_id"] for row in timings.values()})==4
+        checks["same_native_backend_and_positive_step_clock"]=all(row["platform"]==platform and
+            row["synchronized_step_seconds"]>0 and (platform=="cpu" or row["cuda_event_elapsed_seconds"]>0)
+            for row in timings.values())
         checks["python_and_jupyter_replays"]=all(r["passed"] and r["physical_clock_preserved"] for r in repeat.values())
         result=dict(checks=checks,actual_device=met["actual_device"],device_name=met["device_name"],qualified=bool(all(checks.values())),
             numerical_version=met["versions"],signed_source=met["source"],native_coordinates_um=observed["monitor_x_um"].tolist(),
@@ -44,7 +55,7 @@ def forensic(data,mode_ref,platform):
             signed_half_drive_modal_complex_error=sign_error,independent_poynting_relative_l2=flow_error,
             local_signed_x_flow=flow[:,0].real.tolist(),source_frequency_max_phase_residual_rad=resolved_phase,
             numerical_archive_sha256=sha(root/"arrays.npz"),observer_free_archive_sha256=sha(control/"arrays.npz"),
-            measured_stage_timings={"with_observers":met["performance"],"without_observers":base["performance"]},
+            measured_stage_timings=timings,
             portable=repeat)
     return result
 
