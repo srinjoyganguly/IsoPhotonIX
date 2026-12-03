@@ -15,7 +15,8 @@ async function main(){
     const api=await page.request.get(origin+'/api/calibrations/ring-refinement');assert.equal(api.status(),200);const expected=await api.json();
     const btn=name=>page.getByRole('button',{name,exact:true});
     const runs=[];
-    for(const workspace of ['studio','reference']){
+    for(const width of [1440,390])for(const workspace of ['studio','reference']){
+      await page.setViewportSize({width,height:920});
       await page.goto(workspace==='studio'?origin:origin+'/?workspace=legacy');
       if(workspace==='studio'){
         await btn('Help').click();await btn('Ring measurements').click();
@@ -37,7 +38,7 @@ async function main(){
         assert((await details.innerText()).includes(r.clock.cuda_event_elapsed_seconds.toFixed(2)));
         assert.equal(await details.locator('tbody tr').count(),4);
         assert.equal(await panel.getByRole('link',{name:'Full native measurement receipt'}).getAttribute('href'),r.source_url);
-        runs.push({workspace,mesh:r.id,central_power:r.peaks[1].drop_power,
+        runs.push({workspace,width,mesh:r.id,central_power:r.peaks[1].drop_power,
           phase_channel_count:4,elapsed_cuda_seconds:r.clock.cuda_event_elapsed_seconds});
       }
     }
