@@ -1,0 +1,225 @@
+{
+  "protocol_sha256": "5657b2c1853d33bc7b7263dbdcfc53f9366d965fd85de7d2cbebc8b9eebe4b17",
+  "cpu_control_sha256": "0acdb5b2b05ce6a4bbe57f72cc3e4de14664288ef9f05665449b66a6e6319165",
+  "cases": [
+    {
+      "mesh": 24,
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "checks": {
+        "wavelength_um_exact": true,
+        "valid_bin_exact": true,
+        "reflection_phase_valid_exact": true,
+        "transmission_phase_valid_exact": true,
+        "device_x_um_exact": true,
+        "device_y_um_exact": true,
+        "reference_epsilon_exact": true,
+        "device_epsilon_exact": true,
+        "device_frame_times_fs_exact": true,
+        "physical_planes_equal": true,
+        "all_bins_qualified": true,
+        "weak_phase_withheld": true,
+        "transmission_complex": true,
+        "transmission_power": true,
+        "reflection_complex": true,
+        "reflection_power": true,
+        "meep_reflection_magnitude": true,
+        "weak_detection_above_existing_noise": true
+      },
+      "versions": {
+        "beamz": "0.6.2",
+        "jax": "0.9.0",
+        "jaxlib": "0.9.0",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+      },
+      "arrays_sha256": "c70966656b6e80fe4fac0bc9f5b31c145259b120267e667a19c421d1b61af46f",
+      "cpu_arrays_sha256": "cad6925ddc956b5e6363253618b5f0eddabb3b1571fa87046aad04cca70b7b9b",
+      "configured_target": "gpu",
+      "actual_device": "GPU / BeamZ JAX",
+      "reflection_amplitude_cuda": [
+        0.008050390768530228,
+        0.007182215476035911,
+        0.0062409450836251375
+      ],
+      "reflection_amplitude_meep": [
+        0.007240484855969187,
+        0.006367147589085078,
+        0.0054339295153471405
+      ],
+      "errors": {
+        "transmission": {
+          "complex_abs": [
+            1.0656755027718775e-07,
+            3.076392974851967e-08,
+            2.8630937241655208e-08
+          ],
+          "power_abs": [
+            1.9484755320320346e-07,
+            4.0446607063593376e-08,
+            1.26080408335838e-08
+          ]
+        },
+        "reflection": {
+          "complex_abs": [
+            5.593719338822285e-08,
+            4.3909468046409216e-08,
+            2.9255827012766952e-08
+          ],
+          "power_abs": [
+            8.943924912073768e-10,
+            6.303751853259485e-10,
+            4.6440199816667575e-11
+          ]
+        }
+      },
+      "stages": {
+        "reference": {
+          "acquisition_id": "88f0c51afa2f462bb07011291b18851e",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            192,
+            144
+          ],
+          "cells": 27648,
+          "steps": 2799,
+          "dt_seconds": 7.862181122498946e-17,
+          "simulated_time_fs": 220.06244961874552,
+          "cuda_event_elapsed_seconds": 69.438958984375,
+          "synchronized_step_seconds": 70.96255500599909,
+          "stage_through_steps_seconds": 72.6889432579992,
+          "kernel_active_seconds": null
+        },
+        "device": {
+          "acquisition_id": "94097fa63ed14509b8889e6f900102a5",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            192,
+            144
+          ],
+          "cells": 27648,
+          "steps": 2799,
+          "dt_seconds": 7.862181122498946e-17,
+          "simulated_time_fs": 220.06244961874552,
+          "cuda_event_elapsed_seconds": 27.808890625000004,
+          "synchronized_step_seconds": 28.416558811999494,
+          "stage_through_steps_seconds": 29.926387161000093,
+          "kernel_active_seconds": null
+        }
+      }
+    },
+    {
+      "mesh": 48,
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "checks": {
+        "wavelength_um_exact": true,
+        "valid_bin_exact": true,
+        "reflection_phase_valid_exact": true,
+        "transmission_phase_valid_exact": true,
+        "device_x_um_exact": true,
+        "device_y_um_exact": true,
+        "reference_epsilon_exact": true,
+        "device_epsilon_exact": true,
+        "device_frame_times_fs_exact": true,
+        "physical_planes_equal": true,
+        "all_bins_qualified": true,
+        "weak_phase_withheld": true,
+        "transmission_complex": true,
+        "transmission_power": true,
+        "reflection_complex": true,
+        "reflection_power": true,
+        "meep_reflection_magnitude": true,
+        "weak_detection_above_existing_noise": true
+      },
+      "versions": {
+        "beamz": "0.6.2",
+        "jax": "0.9.0",
+        "jaxlib": "0.9.0",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+      },
+      "arrays_sha256": "549c145dee30d483e9f92ee2e0da984266454fe913d0fdeb899c3e01fcf1c1d9",
+      "cpu_arrays_sha256": "e123408e35b616243d1e670b050c5b694d55a9aa929dbb0074daaa0ac37f3127",
+      "configured_target": "gpu",
+      "actual_device": "GPU / BeamZ JAX",
+      "reflection_amplitude_cuda": [
+        0.008155479461400807,
+        0.007250865706120955,
+        0.006278681398256818
+      ],
+      "reflection_amplitude_meep": [
+        0.007946710966521936,
+        0.007042094995721448,
+        0.006071775316518688
+      ],
+      "errors": {
+        "transmission": {
+          "complex_abs": [
+            4.9832834732267805e-08,
+            5.210699978352225e-08,
+            3.5222072390091434e-08
+          ],
+          "power_abs": [
+            5.343943709767984e-08,
+            9.069711637277322e-08,
+            4.887859006430517e-08
+          ]
+        },
+        "reflection": {
+          "complex_abs": [
+            6.326183131599366e-08,
+            1.7340371664344627e-08,
+            6.418918580301363e-09
+          ],
+          "power_abs": [
+            2.878403706791516e-10,
+            2.2945015328110652e-10,
+            5.6162419672018717e-11
+          ]
+        }
+      },
+      "stages": {
+        "reference": {
+          "acquisition_id": "c2e4fe2ce23e4412b50fe9be9e74dd28",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            384,
+            288
+          ],
+          "cells": 110592,
+          "steps": 5597,
+          "dt_seconds": 3.931090561249473e-17,
+          "simulated_time_fs": 220.02313871313302,
+          "cuda_event_elapsed_seconds": 67.9456572265625,
+          "synchronized_step_seconds": 69.53419090900024,
+          "stage_through_steps_seconds": 71.49138334799864,
+          "kernel_active_seconds": null
+        },
+        "device": {
+          "acquisition_id": "14a406db135d4d50a29219510d3b073a",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            384,
+            288
+          ],
+          "cells": 110592,
+          "steps": 5597,
+          "dt_seconds": 3.931090561249473e-17,
+          "simulated_time_fs": 220.02313871313302,
+          "cuda_event_elapsed_seconds": 29.780768554687498,
+          "synchronized_step_seconds": 30.447406971999953,
+          "stage_through_steps_seconds": 32.3117026209984,
+          "kernel_active_seconds": null
+        }
+      }
+    }
+  ],
+  "passed": true
+}
