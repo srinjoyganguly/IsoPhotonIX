@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-periodic-te-refinement",
+  "original_protocol": "periodic-te-protocol.json",
+  "observed": "Tidy-design tooth DFT drift reached 4.81183e-4 on the finest original mesh above the stated 1e-4 limit. Retain original measurements at every wavelength.",
+  "change": "Repeat only the Tidy-design tooth at all three resolutions with first DFT window 320 um/c after source end and a further 80 um/c. Keep geometry, planes, source, wavelengths, same Fourier and native tolerances. If any chosen bin still fails leave it unqualified.",
+  "registration": "No new long-duration Tidy tooth measurements existed when registered.",
+  "additional_grid_readback": "Read actual native cell counts and spacings from Meep fields.gv. Independently verify physical width matches the requested period before claiming mesh comparability."
+}
