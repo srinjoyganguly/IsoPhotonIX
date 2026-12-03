@@ -1,0 +1,200 @@
+{
+  "installed_version": "0.14.0a8",
+  "installed_RECORD_sha256": "fafe9f0bcfa0f3a4bf5f0e6d9cbe773c114eff9832f932038343daaf6819f43e",
+  "installed_resource_sha256": {
+    "app.py": "ba1e613393811b6ab07941116472b0c53cf0e050d545e935ab97ecbca115b326",
+    "passport.py": "d9e67464ca138dfbb4808069df2a2ce236a3848f5c277daeea21eb510c5a1d12",
+    "reproduce.py": "6b7416e7f5acf5fdc59b086e75be96357fb685247b6a0533c4787d3cbd9d84ef",
+    "reproduction_runtime.py": "704c453c1f9b2cbb903c16cf7f3e54a8c76aa0b1698555cb899df3705d02341b"
+  },
+  "job": "97b96fcb63484a92811f5bc42df6ea74",
+  "implementation_sha256": "14aa2d8d926f3e8c419ebc0fa55d2b5a477793c8245aac35344bc9e7d8e11169",
+  "original_arrays_sha256": "5c6ba9114770e2600af8a56059681485e34f6669f322ac926d5858bca16b10cc",
+  "project_sha256": "9bfe3df832383d85b08bc1e764da7fb30609c964e5e6bc74ad384d369d379058",
+  "original_source_files": 98,
+  "native_arrays": {
+    "E": {
+      "shape": [
+        2,
+        1,
+        3,
+        60,
+        60
+      ],
+      "dtype": "complex128"
+    },
+    "H": {
+      "shape": [
+        2,
+        1,
+        3,
+        60,
+        60
+      ],
+      "dtype": "complex128"
+    },
+    "forward_left": {
+      "shape": [
+        2,
+        1,
+        2
+      ],
+      "dtype": "complex128"
+    },
+    "backward_right": {
+      "shape": [
+        2,
+        1,
+        2
+      ],
+      "dtype": "complex128"
+    },
+    "S": {
+      "shape": [
+        1,
+        2,
+        2
+      ],
+      "dtype": "complex128"
+    },
+    "power_rt": {
+      "shape": [
+        1,
+        2,
+        2
+      ],
+      "dtype": "float64"
+    },
+    "beta": {
+      "shape": [
+        1,
+        2,
+        1
+      ],
+      "dtype": "complex128"
+    },
+    "wavelength_um": {
+      "shape": [
+        1
+      ],
+      "dtype": "float64"
+    }
+  },
+  "passport_inputs": [
+    {
+      "input_index": 0,
+      "side": "left",
+      "mode_number": 1,
+      "interface_residuals": [
+        0.22709918286512412
+      ],
+      "checks": {
+        "field_continuity": false,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 0.014604851649691454,
+      "total_reflected_power": 2.466224286770838e-05,
+      "total_transmitted_power": 0.5252777019407675,
+      "same_mode_r": {
+        "real": 0.001993556987602929,
+        "imag": -0.004548403390739207
+      },
+      "same_mode_t": {
+        "real": -0.6318805080929987,
+        "imag": 0.35497144312310736
+      }
+    },
+    {
+      "input_index": 1,
+      "side": "right",
+      "mode_number": 1,
+      "interface_residuals": [
+        0.23553057147678155
+      ],
+      "checks": {
+        "field_continuity": false,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 0.04201618136242302,
+      "total_reflected_power": 1.23045233164116e-05,
+      "total_transmitted_power": 0.5127076248515251,
+      "same_mode_r": {
+        "real": 0.0034828813511984576,
+        "imag": -0.00041720595619622997
+      },
+      "same_mode_t": {
+        "real": -0.6396574392677705,
+        "imag": 0.32178562000332395
+      }
+    }
+  ],
+  "open_port_identities": [],
+  "reference_planes_x_um": [
+    -20.0,
+    20.0
+  ],
+  "stored_phase": "Forward E/H power normalized on their native Yee locations. exp(i beta x - i omega t).",
+  "passport_limitations": [
+    "The finite transverse basis and window limit discontinuity and radiation accuracy. Review each input and repeat over basis sizes, meshes and transverse windows.",
+    "The signed scattering matrix is referenced to the stated planes. Phase near a zero coefficient is sensitive to numerical error.",
+    "Passing internal checks does not establish scattering agreement with independent time-domain or commercial solvers. A power remainder can include truncation and radiation."
+  ],
+  "view": {
+    "section": 1,
+    "channel": 1,
+    "fraction": 0.75,
+    "x_um": 15.0,
+    "field_shape": [
+      60,
+      60
+    ],
+    "matches_GUI_intensity_coordinates_and_signed_coefficients": true,
+    "rendered_notebook_images": 1
+  },
+  "transverse_mirror_sector": "even-even",
+  "mirror_controls": [
+    {
+      "wavelength_um": 1.55,
+      "section": 1,
+      "mode": 1,
+      "sector": "even-even",
+      "full_unknowns": 7200,
+      "solved_unknowns": 1860,
+      "full_operator_invariance_error": 9.388017565618867e-16
+    },
+    {
+      "wavelength_um": 1.55,
+      "section": 2,
+      "mode": 1,
+      "sector": "even-even",
+      "full_unknowns": 7200,
+      "solved_unknowns": 1860,
+      "full_operator_invariance_error": 9.492958174169754e-16
+    }
+  ],
+  "maximum_stored_EH_parity_residual": 9.226776560842442e-16,
+  "replay": {
+    "python": {
+      "all_arrays_bitwise": true,
+      "source_bound": true,
+      "actual_device": "CPU",
+      "identical_open_port_identities": 0
+    },
+    "notebook": {
+      "all_arrays_bitwise": true,
+      "source_bound": true,
+      "actual_device": "CPU",
+      "identical_open_port_identities": 0
+    }
+  },
+  "altered_plane_status": {
+    "passport": 409,
+    "export": 409,
+    "reproduce": 409
+  },
+  "archive_manifest_hashes_checked": 121,
+  "result_archive_sha256": "a6f66fb82ee5e84ddd13f962bbdf0fa6cdcbcff3f5ed65c7469a0ccbce90ac1e",
+  "code_archive_sha256": "30a28b46f4d30697205db15036844dd07a8efbed73408e834e45d16938f581d7"
+}

@@ -1,0 +1,107 @@
+{
+  "step_sha256": "e746f7f0202c2975b6144917528599834f2678e3287e5807373cd48430a06d2c",
+  "matched_EME_sha256": "5d8c79d6dd19eb962b5e1cf04a0f04c6be542cfdf0a084e724a6781f736cd03b",
+  "wavelength_um": 1.55,
+  "reference_planes_um": [
+    -1.25,
+    1.25
+  ],
+  "native_apertures": [
+    {
+      "aperture_um": 3.0,
+      "C500": [
+        0.9944431219956316,
+        -0.004983873478750426
+      ],
+      "C460": [
+        0.9913401134095265,
+        -0.004408337296912781
+      ],
+      "forward_t": [
+        -0.7968897363529326,
+        0.5727249407697851
+      ],
+      "reverse_t": [
+        -0.8193564875749589,
+        0.5333999299147261
+      ],
+      "raw_complex_delta": 0.045290301271055065,
+      "relative_complex_CS_asymmetry": 0.04551103304876567,
+      "weighted_phase_difference_rad": -0.04552482761760826,
+      "weighted_magnitude_difference": 0.0006003189274397247
+    },
+    {
+      "aperture_um": 4.0,
+      "C500": [
+        0.9915192918623137,
+        -0.007234614054704234
+      ],
+      "C460": [
+        0.9894191029505987,
+        -0.0029954533791897563
+      ],
+      "forward_t": [
+        -0.7873161206985597,
+        0.577344908901346
+      ],
+      "reverse_t": [
+        -0.815351850666144,
+        0.5290232495830328
+      ],
+      "raw_complex_delta": 0.055865775874773566,
+      "relative_complex_CS_asymmetry": 0.052896066712038975,
+      "weighted_phase_difference_rad": -0.05291222818066972,
+      "weighted_magnitude_difference": 0.0022692573356938306
+    },
+    {
+      "aperture_um": 5.0,
+      "C500": [
+        0.9910289053455894,
+        -0.007242284463339965
+      ],
+      "C460": [
+        0.9871971711843859,
+        0.00037574678907313554
+      ],
+      "forward_t": [
+        -0.7880939054858185,
+        0.5774014770413446
+      ],
+      "reverse_t": [
+        -0.8166717041479508,
+        0.5299690193897894
+      ],
+      "raw_complex_delta": 0.05537624594751752,
+      "relative_complex_CS_asymmetry": 0.04897863251475093,
+      "weighted_phase_difference_rad": -0.04899164769017584,
+      "weighted_magnitude_difference": -0.0003830425405936255
+    }
+  ],
+  "EME": {
+    "C500": [
+      0.9999701279127821,
+      0.0002922867238020967
+    ],
+    "C460": [
+      0.9983597888561817,
+      0.010557686938495802
+    ],
+    "forward_t": [
+      -0.8231957081968849,
+      0.5676841737229117
+    ],
+    "reverse_t": [
+      -0.8277004606463209,
+      0.5583206132967335
+    ],
+    "raw_complex_delta": 0.010390816064457518,
+    "relative_complex_CS_asymmetry": 4.973155034232666e-16,
+    "weighted_phase_difference_rad": 9.220821485388161e-17,
+    "weighted_magnitude_difference": 5.551115123125783e-16,
+    "maximum_relative_offdiagonal_C": 8.126035189762857e-15,
+    "full_relative_CS_frobenius_asymmetry": 9.104795167470936e-15
+  },
+  "normalization": "Raw field-projected t in the registered real-power-normalized port gauge. Each positive-x C is one half of the unconjugated native E-cross-H surface integral. Finite-aperture FDTD uses the actually propagated single mode at each port. Full EME additionally checks all three modes on each side.",
+  "source": "https://doi.org/10.1103/PhysRevA.87.013838",
+  "limitation": "Diagnostic for these measured port spaces. The finite-aperture scalar projection excludes other guided or radiation fields. Original power, reflection and interface limits remain in place."
+}
