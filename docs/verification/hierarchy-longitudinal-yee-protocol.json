@@ -1,0 +1,9 @@
+{
+  "schema": "isophotonix-circuit-longitudinal-yee-v1",
+  "registered": "2026-12-03 after the 16/20/28 spatial-phase measurements, before evaluating the predicted longitudinal differences",
+  "question": "How much of the measured 19 µm phase difference can the known longitudinal space and time increments explain with fixed physical cross-section?",
+  "geometry": "Original 500 by 250 nm rectangular silicon guide, n_core=3.48, n_clad=1.45. Compare native bidirectional field slopes at 16, 20 and 28 cells/µm, three original wavelengths and Courant C=0.5.",
+  "derivation": "For grid step h and temporal step dt=C*h in c=1 units, f_eff=sin(pi*f*dt)/(pi*dt). Obtain a fresh conforming FEM beta=2*pi*f_eff*n_FEM(f_eff) at each shifted frequency. The longitudinal central difference gives k_yee=2*asin(h*beta/2)/h. The predicted reported index is k_yee/(2*pi*f). This retains the observed temporal clock and homogeneous longitudinal difference while omitting transverse Yee material/interface sampling. No distance or effective index is fitted to the measured circuit.",
+  "controls": "Run actual independent one-dimensional homogeneous Meep pulses at n=2 and n=3.48, all three meshes. Measure the slope of unwrapped complex E across 3 µm. The exact homogeneous Yee solution must predict every phase index within 1e-4 and be closer than the nondispersive continuum prediction. Use 14 elements across the physical height and 4 µm FEM window. Independently repeat at 18 on the 1550 nm data. Treat 0.12 rad over 19 µm as the circuit gate; measure every phase residual and retain failures.",
+  "output": "The corrected model is a diagnostic. The original signed S-matrices and native field phase remain the reported values."
+}
