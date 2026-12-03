@@ -66,7 +66,8 @@ class TestStripArea(unittest.TestCase):
     def test_unbound_record_cannot_be_served(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
-            for file in (*VERIFICATION.glob("strip-mode-area*.json"), VERIFICATION / "strip-operator-sampling.json"):
+            for file in (*VERIFICATION.glob("strip-mode-area*.json"), *VERIFICATION.glob("strip-area-independent-fem*.json"),
+                         VERIFICATION / "strip-operator-sampling.json"):
                 shutil.copyfile(file, folder / file.name)
             path = folder / "strip-mode-area.json"
             document = json.loads(path.read_bytes())
