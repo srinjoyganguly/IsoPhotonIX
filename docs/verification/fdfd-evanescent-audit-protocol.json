@@ -1,0 +1,14 @@
+{
+  "scope": "Scalar TE, lossless periodic 2D FDFD. Plane wave at both signs of incidence. Preregistered before acquiring these cases.",
+  "wavelength_um": 1.55,
+  "period_um": 0.8,
+  "thickness_um": 0.23,
+  "angles_deg": [-41, 41],
+  "meshes": [32, 64, 128],
+  "media_front_layer_rear": {"TIR": [2.25, 2.25, 1], "tunnelling": [2.25, 1, 2.25]},
+  "analytic": "Separate discrete 4 by 4 two-interface matching at adjacent cell centers and quadratic outgoing lattice root, full native complex field through exterior ghost samples, compared with continuum TE Airy coefficient at physical front and rear planes. Conserved Bloch momentum set independently.",
+  "limits": {"max_lattice_amplitude_or_field": 1e-9, "max_energy_error": 1e-10, "max_signed_angle_difference": 1e-10, "max_TIR_transmitted_flux": 1e-9, "min_TIR_transmitted_amplitude": 0.1, "frustrated_TIR_open_power_interval": [0.01, 1], "max_fine_continuum_complex_error": 0.01, "min_error_reduction_per_refinement": 2},
+  "grazing_controls": "Incident transverse index 1.0 and 1.0001, front/layer/rear 2.25/2.25/1, meshes 32/64/128. Independently derive each channel classification; reject bin if orders disagree or reach cutoff. Every masked spectral and field value must stay undefined, including the API response.",
+  "archive_controls": "Compare true archived native result at exact physical planes and consumer response. Independently alter one record at a time with its own correct payload hash: weak positive evanescent flux, small negative outward propagating flux, nonzero CUDA event on a CPU-only result, and negative CPU elapsed time. Each must be rejected. Preserve incorrect behavior measurements before repair.",
+  "limitations": "Analytical checks use homogeneous layers, real isotropic nondispersive indices and TE fields. They do not validate general diffraction, TM or 3D resonator physics."
+}
