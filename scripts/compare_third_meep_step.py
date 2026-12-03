@@ -108,7 +108,9 @@ def evaluate(raw,eme,reference_folder,refinement,matched):
                          coherent_six_port_flux=fresh["signed_flux"][i],
                          absolute_complex_t_difference=float(abs(t-vt)),absolute_complex_r_difference=float(abs(r-vr)),
                          power_difference=T-float(abs(vt)**2),criteria=gates,qualified=all(gates.values()))
-    return dict(matched_EME_sha256=digest(matched),source_factorial_sha256=digest(refinement),chosen_native_source=choice,meep=records,open_EME=eme_receipt,
+    return dict(reduction_source_sha256={name:digest(Path("scripts")/name) for name in
+                    ("compare_third_meep_step.py","compare_open_vector_step.py","compare_vector_step_meep.py","analyze_third_meep_straight.py")},
+                matched_EME_sha256=digest(matched),source_factorial_sha256=digest(refinement),chosen_native_source=choice,meep=records,open_EME=eme_receipt,
                 signed_reference_planes_um=[-1.25,1.25],angular_frequency_convention="exp(-i omega t)",
                 axial_flux_scope="Actual axial Poynting flux at finite collection planes, normalized by the matched straight. "
                     "The signed uncollected remainder includes transverse radiation, finite aperture and numerical uncertainty. "

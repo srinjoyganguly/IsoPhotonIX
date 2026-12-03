@@ -152,3 +152,14 @@ The complete frozen radiation candidate pool was then included. At 7.5 µm, all 
 The top panels show the full measured 6 µm cross-section with the absorber's inner edge dotted. The lower panels expand the 500 nm silicon outline (cyan) and 460 nm outline (dashed white). Each display cell sums the squared residual of its four native staggered field samples and divides by cell area. The color scale integrates to one independently for each incident mode.
 
 ![Measured transverse location of the irreducible field mismatch for 500 and 460 nm incidence](verification/vector-eme-third-junction-mismatch.png)
+
+### Independent bidirectional 3D step at matched mesh
+
+Meep propagated each admitted third mode across the physical silicon width change at 32 cells/µm with its own same-grid straight reference. Both 192³ devices advanced 6,197 steps, taking 2,080.542 and 1,989.126 CPU wall seconds. Their sampled permittivity at all six material checks matched the corresponding uniform guide exactly. The input and output reference planes were −1.25 and +1.25 µm, with tangential field phases anchored to the independently measured native port profiles.
+
+| Input → output | Meep modal T | EME modal T | Meep modal R | EME modal R | Meep − EME through phase | Total forward Meep flux |
+|---|---:|---:|---:|---:|---:|---:|
+| 500 → 460 nm | 0.932330 | 0.999916 | 0.00006157 | 0.00036602 | −0.02859 rad | 0.997829 |
+| 460 → 500 nm | 0.926299 | 0.996810 | 0.00003846 | 0.00036515 | +0.01781 rad | 0.993673 |
+
+Both signed reflection amplitudes exceeded their aperture and repeatability floors by factors of 28.1 and 35.1. Their absolute complex disagreements with EME, 0.02694 and 0.02509, miss the 0.01 limit. The through-phase discrepancies meet the 0.08 rad comparison limit but the through-power differences exceed 0.02. Together with the independently established interface mismatch, these results keep both third-channel scattering qualifications open. Meep's total forward flux includes power outside the selected guided mode, and the finite axial collection planes do not form a closed radiation surface. The source record includes both native MPB and anchored field extractions, three physical monitor apertures, successive duration checks, incident-field subtraction, and signed EME matrices. [Independent native fields, flux and both signed-direction comparisons](verification/vector-eme-third-meep-step-r32.json)
