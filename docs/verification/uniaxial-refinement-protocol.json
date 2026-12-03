@@ -1,0 +1,15 @@
+{
+  "schema": "isophotonix-uniaxial-slab-refinement",
+  "version": 1,
+  "registered_after": "All primary 48, 96 and 144 cells/µm data acquired and primary finest gate failed for four of five cases.",
+  "basis_sha256": "d70b80fe0e64ee04a085793f7ed0291fcfbede9ce6049eb75158684a91bc3e22",
+  "physical_question": "At fixed 1 µm vacuum-clad slab geometry and native sampling, does spatial refinement reduce the remaining complex and phase discrepancies for the aligned and rotated transverse Jones channels?",
+  "meshes_cells_per_um": [
+    288,
+    432
+  ],
+  "frozen": "Use the already frozen coefficient builder and native acquire function; exact same physical faces, monitors, de-embedding, pulse, source, constants, tensors and validity masks. Run all five cases and both polarizations, including isotropic, at both meshes.",
+  "gates": "Apply every original native-source, complex, power, eligible phase, flux, reciprocity and ±45° condition at each extra mesh. Supplemental qualification requires all finest-mesh gates. Report all coarser outcomes and keep the original r144 primary failure.",
+  "diagnostic": "Measure the actual native inverse dielectric on exact transverse Yee nodes around each sharp interface at the original r48, r96 and r144 and supplemental meshes for aligned ordinary/extraordinary indices. Compare inferred constitutive occupancy against requested 1 µm and report exact sampled spatial coordinates. This diagnostic may explain first-order variation; it cannot change raw phase or amplitudes.",
+  "scope": "Numerical comparison with independent continuous Jones transfer, no fit to phase, no experiment or commercial numerical baseline."
+}
