@@ -100,6 +100,10 @@ async function main(){
         assert.deepEqual(await panel.locator('[data-fine-through]').allTextContents(),refined.straights.map(r=>(100*r.through_power).toFixed(2)+'%'));
         assert.deepEqual(await panel.locator('[data-fine-continuity]').allTextContents(),refined.junction.map(r=>(100*r.continuity).toFixed(2)+'%'));
         assert.deepEqual(await panel.locator('[data-fine-scattering]').allTextContents(),refined.scattering.map(r=>r.qualified?'Passed':'Withheld'));
+        if(refined.sector_radiation?.length){
+          await panel.locator('summary').filter({hasText:'Additional measured modes with the weak port symmetry'}).click();
+          assert.deepEqual(await panel.locator('[data-targeted-residual]').allTextContents(),refined.sector_radiation.map(r=>r.residual.map(x=>(100*x).toFixed(2)+'%').join(' / ')));
+        }
         if(refined.reciprocity?.length){
           await panel.locator('summary').filter({hasText:'Forward and reverse transmission in reciprocal port units'}).click();
           assert.deepEqual(await panel.locator('[data-reciprocal-residual]').allTextContents(),refined.reciprocity.map(r=>r.weighted_relative_difference.toExponential(3)));

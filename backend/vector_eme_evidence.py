@@ -51,6 +51,8 @@ RECORDS = {
     "straight_500": "vector-eme-third-meep-straight-500",
     "p_radiation": "vector-eme-open-radiation-basis-protocol",
     "radiation": "vector-eme-open-radiation-basis",
+    "p_sector_radiation": "vector-eme-mirror-sector-protocol",
+    "sector_radiation": "vector-eme-mirror-sector",
     "weak_reciprocity": "vector-eme-third-reciprocity",
     "p_complete_radiation": "vector-eme-radiation-completeness-protocol",
     "complete_radiation": "vector-eme-radiation-completeness",
@@ -68,7 +70,7 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"weak_reciprocity", "p_complete_radiation", "complete_radiation", "p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
+OPTIONAL = {"p_sector_radiation", "sector_radiation", "weak_reciprocity", "p_complete_radiation", "complete_radiation", "p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
 
 
 def read_records(directory):
@@ -336,6 +338,36 @@ def junction_bound_rows(records,hashes):
     return rows
 
 
+def sector_radiation_rows(records,hashes):
+    study=records.get("sector_radiation")
+    if study is None:
+        return []
+    if (study["protocol_sha256"]!=hashes[RECORDS["p_sector_radiation"]+".json"] or
+            study["previous_pool_sha256"]!=hashes[RECORDS["complete_radiation"]+".json"]):
+        raise ValueError("The symmetry-targeted fields no longer reference their original native radiation pool.")
+    rows=[]
+    for window in study["windows"]:
+        admitted=[]
+        for side in window["candidate_measurements"]:
+            for state in side:
+                computed=dict(below_light=state["n"][0]<records["launch_mesh"]["cladding_index"],positive=state["native_power"]>0,
+                    eigen=state["full_eigen_residual"]<=1e-7,pml=state["pml"]<=.5,passive=-state["n"][1]*2*math.pi/1.55*20<=1e-5,
+                    novel=state["max_overlap"]<.99,parity=min(state["physical_parity"])>=.95,
+                    invariant=state["operator"]["full_operator_invariance_error"]<=1e-10)
+                if computed!=state["gates"] or state["accepted"]!=all(computed.values()):
+                    raise ValueError("A targeted radiation admission differs from its signed field, flux or full Maxwell residual.")
+            admitted.append(sum(v["accepted"] for v in side))
+        if admitted!=window["new_admitted_per_side"]:
+            raise ValueError("Missing accepted physical radiation states.")
+        for step in window["measurements"]:
+            if "field_bounds" not in step:continue
+            ports=[r for r in step["field_bounds"] if r["mode"]==3]
+            rows.append(dict(span_um=window["span_um"],admitted=admitted,new_modes=step["new_modes"],
+                   residual=[r["reciprocal"] for r in ports],bound=[r["best_possible"] for r in ports],
+                   original_auxiliary=window["original_common_auxiliary"]))
+    return rows
+
+
 def reciprocity_rows(records,hashes):
     study=records.get("weak_reciprocity")
     if study is None:
@@ -423,7 +455,7 @@ def refined_weak_rows(records, hashes):
                     eme_T=power(match["EME_t"]),meep_R=power(direction["Meep_r"]),eme_R=power(match["EME_r"]),
                     reflection_floor=direction["reflection_floor"],signed_phase_difference_rad=phase,
                     qualified=match["qualified"],criteria=match["criteria"]))
-    return dict(straights=straights,junction=junction,scattering=scattering,lower_bounds=junction_bound_rows(records,hashes),reciprocity=reciprocity_rows(records,hashes))
+    return dict(straights=straights,junction=junction,scattering=scattering,lower_bounds=junction_bound_rows(records,hashes),reciprocity=reciprocity_rows(records,hashes),sector_radiation=sector_radiation_rows(records,hashes))
 
 
 def weak_port_rows(records):
