@@ -1,0 +1,7 @@
+{
+  "schema": "isophotonix-circuit-port-alignment-v1",
+  "prior": "hierarchy-port-dispersion-protocol.json",
+  "hypothesis": "The 0.250 µm symmetric silicon thickness spans an even number of complete cells at 16, 24, 32, 40, 48 and 64 cells per µm, with a boundary on the same relative grid coordinate. At 20 it spans five cells and gives a distinctly different port index. Test additional odd cell counts at exactly the same physical geometry before choosing more expensive full 3D meshes.",
+  "fixed": "Rectangular 500 × 250 nm guide, identical center, index, cladding, three wavelengths and physical port aperture. Use the verified short Meep port experiment unchanged. 12, 28, 36, 44, 52, 60 cells/µm correspond to 3, 7, 9, 11, 13, 15 cells over the height. Compare against the conforming finite-element solutions and original two native full-device source profiles.",
+  "decision": "As a necessary straight-guide phase screening criterion before attributing coherent phase to a new whole-device mesh, evaluate maxλ 2π(19 µm)|n28−n20|/λ against the existing 0.12 rad strong-port tolerance. This is a conditional straight length: the actual device contains two couplers and bends. No rephasing of acquired S-parameters."
+}
