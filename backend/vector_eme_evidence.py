@@ -30,6 +30,8 @@ RECORDS = {
     "recovery": "vector-eme-open-port-identity",
     "p_weak_tidy": "vector-eme-third-tidy-protocol",
     "weak_tidy": "vector-eme-third-tidy",
+    "p_radiation": "vector-eme-open-radiation-basis-protocol",
+    "radiation": "vector-eme-open-radiation-basis",
     "p_default": "vector-lossy-default-refinement-protocol",
     "default": "vector-lossy-default-refinement",
     "p_parity": "vector-lossy-parity-protocol",
@@ -37,7 +39,7 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy"}
+OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation"}
 
 
 def read_records(directory):
@@ -148,6 +150,26 @@ def tidy_rows(measurements):
     return rows
 
 
+def radiation_rows(records):
+    measured=records.get("radiation")
+    if measured is None:
+        return []
+    recovered={r["window_um"]:r["arrays_sha256"] for r in records["recovery"]["cases"]}
+    rows=[]
+    for window in measured["measured"]:
+        span=window["window_um"]
+        if window["external_fields_sha256"]!=recovered[span] or [r["auxiliary"] for r in window["steps"]]!=[0,2,4,8]:
+            raise ValueError("The radiation study requires its original physical terminal fields and registered basis sizes.")
+        for sample in window["steps"]:
+            residual=sample.get("continuity")
+            if residual is not None and len(residual)!=6:
+                raise ValueError("The measured interface needs exactly six physical inputs.")
+            rows.append(dict(window_um=span,auxiliary=sample["auxiliary"],
+                third_left=residual[2] if residual else None,third_right=residual[5] if residual else None,
+                status=sample.get("unavailable") or ("Pass" if all(sample["gates"][p]["continuity"] for p in (2,5)) else "Continuity failed")))
+    return rows
+
+
 def weak_port_rows(records):
     if "recovery" not in records or "weak_tidy" not in records:
         return []
@@ -183,7 +205,7 @@ def summarize(measurements):
         flux_calibrated=[dict(mesh=r["mesh"], span_um=r["span_um"],pol=r["polarization"], widths_nm=r["widths_nm"],
                    field_T=r["centered_raw_T"], calibrated_T=r["calibrated_T"], mpb_T=r["independent_MPB_T"]) for r in flux],
         open=open_rows(measurements["open"]) if "open" in measurements else [],
-        tidy=tidy_rows(measurements),weak_modes=weak_port_rows(measurements), single_target_gates=measurements["tidy"]["gates"],
+        tidy=tidy_rows(measurements),weak_modes=weak_port_rows(measurements),radiation=radiation_rows(measurements), single_target_gates=measurements["tidy"]["gates"],
         single_target_mesh=measurements["tidy"]["tidy_40_to_80"], single_target_window=measurements["tidy"]["tidy_3_to_5_um"],
         tracked_mesh=measurements.get("track", {}).get("external_mesh"),
         pending_full_domain_modes=measurements.get("track", {}).get("pending", []),
@@ -239,7 +261,9 @@ def bundle(raw, measurements):
             {"id":"modes","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
             "[(row['method'], row['mesh'], row['neff'], row['alpha_per_um'], row['identity'], row['field_status']) for row in report['tidy']]"]},
             {"id":"cutoff","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
-                "[(r['width_um'], r['window_um'], r['native_n'], r['tidy_n'], r['EH_overlap'], r['scattering_phase_status']) for r in report['weak_modes']]"]}]}
+                "[(r['width_um'], r['window_um'], r['native_n'], r['tidy_n'], r['EH_overlap'], r['scattering_phase_status']) for r in report['weak_modes']]"]},
+            {"id":"radiation","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
+                "[(r['window_um'],r['auxiliary'],r['third_left'],r['third_right'],r['status']) for r in report['radiation']]"]}]}
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in raw.items():

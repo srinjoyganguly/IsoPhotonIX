@@ -8,7 +8,8 @@ type Step=Direction&{plane_coefficients:Record<string,number[]>;uncertainty_ampl
 type OpenStep=Direction&{eme_R:number;apertures:{aperture_um:number;mpb_R:number}[];gates:Gates};
 type Guide={neff_by_extinction:number[][];field_status:string;method:string;mesh:number;span_um:number;offset_cells:number;neff:number;alpha_per_um:number;identity:number|null;loss_error:number|null;index_error:number|null};
 type Weak={window_um:number;width_um:number;native_n:number[];tidy_n:number[];EH_overlap:number;native_continuity:number;scattering_phase_status:string};
-type Evidence={weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
+type RadiationRow={window_um:number;auxiliary:number;third_left:number|null;third_right:number|null;status:string};
+type Evidence={radiation?:RadiationRow[];weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
   flux_calibrated:(Direction&{mesh:number;span_um:number;field_T:number;calibrated_T:number;mpb_T:number})[]};
 const endpoint='/api/modes/vector-eme/benchmarks';
 const power=(n:number)=>n.toExponential(3);
@@ -97,6 +98,14 @@ export function VectorEmeEvidence(){
         </tr></thead><tbody>{data.weak_modes.map(r=><tr key={r.width_um+'-'+r.window_um}><th scope="row">{Math.round(r.width_um*1000)}</th>
           <td>{r.window_um}</td><td>{complex(r.native_n)}</td><td>{complex(r.tidy_n)}</td><td data-weak-overlap>{r.EH_overlap.toFixed(6)}</td>
           <td>{percent(r.native_continuity)}</td><td>{r.scattering_phase_status}</td></tr>)}</tbody></table></div>
+      </details>}
+      {Boolean(data.radiation?.length)&&<details><summary>Radiation basis and third-mode continuity</summary>
+        <p>Three physical terminal modes were fixed while additional computed modes were included at the junction. The continuity limit is 10% for each incident direction.</p>
+        <div role="region" aria-label="Measured radiation basis convergence" className="vector-evidence-table" tabIndex={0}><table>
+          <thead><tr><th>Window (µm)</th><th>Extra modes</th><th>Left incidence</th><th>Right incidence</th><th>Result</th></tr></thead>
+          <tbody>{data.radiation!.map(r=><tr key={r.window_um+'-'+r.auxiliary}><th scope="row">{r.window_um}</th><td>{r.auxiliary}</td>
+            <td data-radiation-left>{r.third_left===null?'—':percent(r.third_left)}</td><td>{r.third_right===null?'—':percent(r.third_right)}</td><td>{r.status}</td></tr>)}</tbody>
+        </table></div>
       </details>}
       <a href={endpoint+'?archive=true'} download="vector-waveguide-evidence.zip">Download measured records and offline Python / notebook review</a>
     </>}

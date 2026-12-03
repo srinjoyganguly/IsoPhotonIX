@@ -1,4 +1,5 @@
 {
+  "notebook_radiation_rows": 8,
   "notebook_weak_mode_rows": 4,
   "local_endpoint": "/api/modes/vector-eme/benchmarks",
   "python_summary_equal": true,
@@ -27,11 +28,13 @@
     "vector-eme-open-port-identity.json": "86d3ddab4270ddea0b729a71063bc157621680371cf5af25d3adc1bab135bfea",
     "vector-eme-third-tidy-protocol.json": "f4daab7800890e80b5a47a119d8093b34627077b18bdbca5e229089f45d21376",
     "vector-eme-third-tidy.json": "2ea3b0d7f8d53fba3cfbf5e2318e679ded55f091a48ada34501d9add09a1a89e",
+    "vector-eme-open-radiation-basis-protocol.json": "9a893f47431c7def9d82ebee305954541ba457f15932c41e7a1455499bd6b83f",
+    "vector-eme-open-radiation-basis.json": "274cfb245cc977c91bfe106a0b120677e1427106f4c7b7e1792b670f6cb9e987",
     "vector-lossy-default-refinement-protocol.json": "16582f853b0ff8213eacb27f21f7ab063cfd3cd5c3a1fa69daaa287aaf5acea9",
     "vector-lossy-default-refinement.json": "cd4ab20502970c245af986229f0b1d12cb990b3a9162b394c0582d1a776f4c4f",
     "vector-lossy-parity-protocol.json": "f27966cde3d8102fbb6bf7a7ac9053e98949efa87ebfbb38489c5479d37c1910",
     "vector-lossy-parity.json": "18a8e4c25b5ca40d99b24d945d8ddf7d16aa1ccd1e2ca181919144cb8764b621"
   },
-  "python_sha256": "c2b344e8145895080927932c080196a4dd6e70d941002c17f36486e605492c6c",
-  "notebook_sha256": "96fdedb3224f3757fddea82181c0cdc1ca42ba4d9212a0aaac3ba4a252095488"
+  "python_sha256": "bfe1815da7deb889088ed9bc132b03e864a1e52f6a1979482ec90c2ad1c6c6c2",
+  "notebook_sha256": "bc60ef3e1ee932d0f2824cf2952241e6c1406968a706d8bc0bc96983e5e7fcf5"
 }

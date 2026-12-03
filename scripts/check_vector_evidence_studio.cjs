@@ -76,6 +76,14 @@ async function main(){
         assert.equal(await weak.getByRole('cell',{name:'Withheld',exact:true}).count(),report.weak_modes.filter(r=>r.scattering_phase_status==='Withheld').length);
         weakPortChecks=report.weak_modes.map(r=>({width_um:r.width_um,window_um:r.window_um,EH_overlap:r.EH_overlap,phase:r.scattering_phase_status}));
       }
+      const radiationChecks=[];
+      if(report.radiation?.length){
+        await panel.locator('summary').filter({hasText:'Radiation basis and third-mode continuity'}).click();
+        const radiation=panel.getByRole('region',{name:'Measured radiation basis convergence'});
+        const expected=report.radiation.map(r=>r.third_left===null?'—':(100*r.third_left).toFixed(2)+'%');
+        assert.deepEqual(await radiation.locator('[data-radiation-left]').allTextContents(),expected);
+        radiationChecks.push(...report.radiation.map(r=>({window_um:r.window_um,auxiliary:r.auxiliary,status:r.status})));
+      }
       const link=panel.getByRole('link',{name:'Download measured records and offline Python / notebook review'});
       const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);
       const stream=await download.createReadStream(),chunks=[];
@@ -94,7 +102,7 @@ async function main(){
           horizontal_tables:[...el.querySelectorAll('.vector-evidence-table')].filter(t=>t.scrollWidth>t.clientWidth+1).length};
       });
       assert.ok(layout.controls_fit);assert.deepEqual(errors,[]);assert.deepEqual(launches,[]);assert.deepEqual(external,[]);
-      views.push({viewport,layout,tested,guideChecks,weakPortChecks,open_mesh_rows:report.open.length,archive_members:entries.size,
+      views.push({viewport,layout,tested,guideChecks,weakPortChecks,radiationChecks,open_mesh_rows:report.open.length,archive_members:entries.size,
                  downloaded:download.suggestedFilename(),native_jobs_submitted:launches.length,page_errors:errors});
       await page.close();
     }
