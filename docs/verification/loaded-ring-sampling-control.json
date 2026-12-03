@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "protocol_sha256": "6f0819e2e614ee62388111f54682aace70fece3c6b8e346c028ee7df205d209f",
+  "meshes": {
+    "20": {
+      "source_archives": {
+        "historical_native": "3df5cd665236045d46adb3124acfd83031a9a5e7bbc6e3d1b04ab740db752b73",
+        "historical_record": "c2ff363adb6c85dd332d330b2efe9b3f3b71d7da529795e07eacdb3de79cd46b",
+        "corrected_native": "526a2357780c3510c2ac8bacd499a022cadae355852a5b728c0d2de2a5bd55df",
+        "corrected_incident": "367e37fa18d4f7d9ae74b6e1386a7bcba0a1922e3a26b951f91d8547c324d678"
+      },
+      "independent_spatial_matches": {
+        "reference": {
+          "material_sha256": true,
+          "source_E_sha256": true,
+          "source_H_sha256": true
+        },
+        "device": {
+          "material_sha256": true,
+          "source_E_sha256": true,
+          "source_H_sha256": true
+        }
+      },
+      "old_published_and_raw_coarse": {
+        "wavelength_um": 1.5455,
+        "drop_power": 0.662640764931684,
+        "loaded_q_half_max": null
+      },
+      "old_max_coarse_spacing_nm": 0.500000000000167,
+      "matched_dense_spacing_nm": 0.02500000000016378,
+      "old_8sigma_dense_windows": [
+        {
+          "peak_um": 1.545675,
+          "peak_power": 0.6880263897787328,
+          "sample_count": 1081,
+          "q": 931.760052877464,
+          "eligible": true,
+          "fwhm_nm": 1.6589156902349078,
+          "crossing_um": [
+            1.5448639502281367,
+            1.5465228659183716
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.54485,
+              1.544875
+            ],
+            [
+              1.5465,
+              1.546525
+            ]
+          ],
+          "halfwidth_ratio": 0.9565778671948199,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.007523144160471809,
+            0.011042623695969587
+          ],
+          "sampling_within_line": 66,
+          "monotonic_to_both_half_power_crossings": true
+        },
+        {
+          "peak_um": 1.545675,
+          "peak_power": 0.6889939366992687,
+          "sample_count": 1081,
+          "q": 932.7089954485107,
+          "eligible": true,
+          "fwhm_nm": 1.6572303363271423,
+          "crossing_um": [
+            1.5448659279242045,
+            1.5465231582605317
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.54485,
+              1.544875
+            ],
+            [
+              1.5465,
+              1.546525
+            ]
+          ],
+          "halfwidth_ratio": 0.9539164015075985,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.007476205979206226,
+            0.011070702080454088
+          ],
+          "sampling_within_line": 66,
+          "monotonic_to_both_half_power_crossings": true
+        },
+        {
+          "peak_um": 1.545675,
+          "peak_power": 0.6902594385905902,
+          "sample_count": 1081,
+          "q": 932.7093563484882,
+          "eligible": true,
+          "fwhm_nm": 1.657230862283532,
+          "crossing_um": [
+            1.5448664719837586,
+            1.5465237028460421
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.54485,
+              1.544875
+            ],
+            [
+              1.5465,
+              1.546525
+            ]
+          ],
+          "halfwidth_ratio": 0.952663255474814,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.007454405557048628,
+            0.011057293038002063
+          ],
+          "sampling_within_line": 66,
+          "monotonic_to_both_half_power_crossings": true
+        }
+      ],
+      "new_12sigma_dense_windows": [
+        {
+          "peak_um": 1.545675,
+          "peak_power": 0.6879721597548332,
+          "sample_count": 1081,
+          "q": 931.7205616733572,
+          "eligible": true,
+          "fwhm_nm": 1.658985896845877,
+          "crossing_um": [
+            1.5448638653266902,
+            1.546522851223536
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.54485,
+              1.544875
+            ],
+            [
+              1.5465,
+              1.546525
+            ]
+          ],
+          "halfwidth_ratio": 0.956694583663773,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.007521953000401931,
+            0.01104210047228352
+          ],
+          "sampling_within_line": 66,
+          "monotonic_to_both_half_power_crossings": true
+        },
+        {
+          "peak_um": 1.545675,
+          "peak_power": 0.6889319973589242,
+          "sample_count": 1081,
+          "q": 932.7061508229219,
+          "eligible": true,
+          "fwhm_nm": 1.6572354224777541,
+          "crossing_um": [
+            1.5448659402242546,
+            1.5465231756467324
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.54485,
+              1.544875
+            ],
+            [
+              1.5465,
+              1.546525
+            ]
+          ],
+          "halfwidth_ratio": 0.9538823460236787,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.0074786367731978255,
+            0.011071971190031376
+          ],
+          "sampling_within_line": 66,
+          "monotonic_to_both_half_power_crossings": true
+        },
+        {
+          "peak_um": 1.545675,
+          "peak_power": 0.6902360267161015,
+          "sample_count": 1081,
+          "q": 932.7142108261293,
+          "eligible": true,
+          "fwhm_nm": 1.657222251046253,
+          "crossing_um": [
+            1.5448664828703187,
+            1.546523705121365
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.54485,
+              1.544875
+            ],
+            [
+              1.5465,
+              1.546525
+            ]
+          ],
+          "halfwidth_ratio": 0.9526478741884128,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.00745329636590309,
+            0.011058549826711957
+          ],
+          "sampling_within_line": 66,
+          "monotonic_to_both_half_power_crossings": true
+        }
+      ],
+      "old_dense_minus_coarse_peak_height": 0.027618673658906245,
+      "corrected_minus_old_dense_peak_height": -2.3411874488732387e-05,
+      "corrected_minus_old_dense_peak_position_nm": 0.0,
+      "max_dense_absolute_power_difference_by_window": [
+        6.363074248716405e-05,
+        6.605545182247763e-05,
+        2.358428106574717e-05
+      ],
+      "matched_final_max_height_and_position_below_sensitivity": true
+    },
+    "24": {
+      "source_archives": {
+        "historical_native": "54bc09034fd81e6795d580062517bc5f11947585e3a97a2b44c6008e0d817bda",
+        "historical_record": "6123d0f6028b887397706a3f1ca33a5d5815fd278ceea416f357d2c13adef7f6",
+        "corrected_native": "d109167b39f7ff61b064bac174b0e220eb2d0d2e098bfae970cad988e82ce9a7",
+        "corrected_incident": "829678a81c5c66b318357f83bc07d25e398e5b52fd8f5e421ae341dae2f31a5e"
+      },
+      "independent_spatial_matches": {
+        "reference": {
+          "material_sha256": true,
+          "source_E_sha256": true,
+          "source_H_sha256": true
+        },
+        "device": {
+          "material_sha256": true,
+          "source_E_sha256": true,
+          "source_H_sha256": true
+        }
+      },
+      "old_published_and_raw_coarse": {
+        "wavelength_um": 1.545,
+        "drop_power": 0.5702844546692633,
+        "loaded_q_half_max": null
+      },
+      "old_max_coarse_spacing_nm": 0.500000000000167,
+      "matched_dense_spacing_nm": 0.02500000000016378,
+      "old_8sigma_dense_windows": [
+        {
+          "peak_um": 1.544775,
+          "peak_power": 0.5965748608821442,
+          "sample_count": 1081,
+          "q": 833.5250640987014,
+          "eligible": true,
+          "fwhm_nm": 1.853391206670718,
+          "crossing_um": [
+            1.5438850940865092,
+            1.54573848529318
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.543875,
+              1.5439
+            ],
+            [
+              1.545725,
+              1.54575
+            ]
+          ],
+          "halfwidth_ratio": 0.9236320676507054,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.00858239910395361,
+            0.01160020960759998
+          ],
+          "sampling_within_line": 74,
+          "monotonic_to_both_half_power_crossings": true
+        },
+        {
+          "peak_um": 1.544775,
+          "peak_power": 0.5946220560882779,
+          "sample_count": 1081,
+          "q": 833.2033073524541,
+          "eligible": true,
+          "fwhm_nm": 1.854105218848101,
+          "crossing_um": [
+            1.5438840254032533,
+            1.5457381306221014
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.543875,
+              1.5439
+            ],
+            [
+              1.545725,
+              1.54575
+            ]
+          ],
+          "halfwidth_ratio": 0.9250817867287049,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.008353577904103581,
+            0.011622789966366339
+          ],
+          "sampling_within_line": 74,
+          "monotonic_to_both_half_power_crossings": true
+        },
+        {
+          "peak_um": 1.544775,
+          "peak_power": 0.5924100208713525,
+          "sample_count": 1081,
+          "q": 834.5984647835323,
+          "eligible": true,
+          "fwhm_nm": 1.8510063626646645,
+          "crossing_um": [
+            1.5438858079271047,
+            1.5457368142897694
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.543875,
+              1.5439
+            ],
+            [
+              1.545725,
+              1.54575
+            ]
+          ],
+          "halfwidth_ratio": 0.9244945540458653,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.008615572845309439,
+            0.011714172745284383
+          ],
+          "sampling_within_line": 74,
+          "monotonic_to_both_half_power_crossings": true
+        }
+      ],
+      "new_12sigma_dense_windows": [
+        {
+          "peak_um": 1.544775,
+          "peak_power": 0.5965561668809463,
+          "sample_count": 1081,
+          "q": 833.5243460760331,
+          "eligible": true,
+          "fwhm_nm": 1.853392731884007,
+          "crossing_um": [
+            1.5438850635878412,
+            1.5457384563197252
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.543875,
+              1.5439
+            ],
+            [
+              1.545725,
+              1.54575
+            ]
+          ],
+          "halfwidth_ratio": 0.9236914989697779,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.008582335045924322,
+            0.011601540933217809
+          ],
+          "sampling_within_line": 74,
+          "monotonic_to_both_half_power_crossings": true
+        },
+        {
+          "peak_um": 1.544775,
+          "peak_power": 0.5945301205397712,
+          "sample_count": 1081,
+          "q": 833.2238440613037,
+          "eligible": true,
+          "fwhm_nm": 1.8540595341607347,
+          "crossing_um": [
+            1.543884054055735,
+            1.5457381135898958
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.543875,
+              1.5439
+            ],
+            [
+              1.545725,
+              1.54575
+            ]
+          ],
+          "halfwidth_ratio": 0.9250683965132359,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.00836065747378139,
+            0.011631503650731286
+          ],
+          "sampling_within_line": 74,
+          "monotonic_to_both_half_power_crossings": true
+        },
+        {
+          "peak_um": 1.544775,
+          "peak_power": 0.5923869778673941,
+          "sample_count": 1081,
+          "q": 834.598563325311,
+          "eligible": true,
+          "fwhm_nm": 1.851006151593504,
+          "crossing_um": [
+            1.5438858111534122,
+            1.5457368173050057
+          ],
+          "native_crossing_bracket_um": [
+            [
+              1.543875,
+              1.5439
+            ],
+            [
+              1.545725,
+              1.54575
+            ]
+          ],
+          "halfwidth_ratio": 0.9244883014270625,
+          "near_peak_local_maxima": 1,
+          "blue_red_baseline_fraction": [
+            0.008613521047954749,
+            0.011712948443062237
+          ],
+          "sampling_within_line": 74,
+          "monotonic_to_both_half_power_crossings": true
+        }
+      ],
+      "old_dense_minus_coarse_peak_height": 0.022125566202089275,
+      "corrected_minus_old_dense_peak_height": -2.304300395838954e-05,
+      "corrected_minus_old_dense_peak_position_nm": 0.0,
+      "max_dense_absolute_power_difference_by_window": [
+        3.612957577558973e-05,
+        9.756656166448607e-05,
+        3.5316541279473146e-05
+      ],
+      "matched_final_max_height_and_position_below_sensitivity": true
+    }
+  },
+  "scope": "Unshifted devices only. Sampling effect holds the exact same historical raw field fixed. The matched-grid difference is the entire old/new numerical difference; shared spatial identities alone cannot establish a unique temporal cause."
+}
