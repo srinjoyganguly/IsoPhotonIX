@@ -1,0 +1,11 @@
+{
+  "schema": "isophotonix-mpb-strip-native-tensor-covariance",
+  "version": 1,
+  "registered_before": "Any material-only sampling of the native inverse dielectric tensor on these two coordinate orderings. The earlier scalar archive is identical under y/z transpose to below 1e−15.",
+  "geometry": "Same public real material strip, original/90-degree transposed dimensions, y/z 3 µm, r48 and 160, mesh_size=3. Initialize native MPB once per rectangular profile and grid. Use get_epsilon_inverse_tensor_point at every original non-bulk scalar dielectric cell and its transpose, all eight periodic nearest-neighbour positions around them, plus the center and far cladding as cold controls.",
+  "method": "For every selected physical sample compare A=ε^-1(y,z) and P ε_swapped^-1(z,y) P^T with the y/z permutation P (all 9 complex tensor elements). Record absolute max, per-component max, RMS, normalized difference, number above 1e−8; verify Hermitian, positive eigenvalues and homogeneous limits. Report worst locations and tensors and retain scalar checks. Archive source check, physical location count, exact y/z coordinates, and raw tensor samples with private SHA.",
+  "hypothesis": "If an interface tensor differs by more than 1e−8 at physical centers while bulk and scalar trace agree, native interface direction is a measured difference and can be a mechanism for small broken transverse covariance. Verify this does not explain the full TM area discrepancy by itself. If none differ, report that this sampled material representation supplies no evidence for the mismatch; possible Fourier/eigensolver/finite grid factors remain unresolved. No altered production solver or fitted postprocessing.",
+  "sources": [
+    "https://mpb.readthedocs.io/en/latest/Python_User_Interface/#loading-and-manipulating-the-current-field"
+  ]
+}
