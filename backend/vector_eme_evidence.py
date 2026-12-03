@@ -12,8 +12,14 @@ import zipfile
 # even when a developer updates the checkout while an existing service is live.
 REVIEWER_SOURCE = Path(__file__).read_bytes()
 PORTABLE_ROOT = Path(__file__).resolve().parents[1]/"examples"/"weak-guided-port"
-PORTABLE_FILES = ("open-r24.json","recovered-r20.json","numerical-sources.json.gz","replay.py","replay.ipynb")
-PORTABLE_CAPSULE_SHA = "a65fb197bb64b04db384b484150380af4b654490191e073bee267a0a1d30fdbc"
+PORTABLE_HASHES = {
+    "numerical-sources.json.gz": "a65fb197bb64b04db384b484150380af4b654490191e073bee267a0a1d30fdbc",
+    "open-r24.json": "6a4855106765fcaeeb5e952c1e6cbb5dd801642b8880185762bb14b7d3ee927c",
+    "recovered-r20.json": "f1109fb9eae0cf9d47bc00631218faafb3de5087998e894ddd5668b305f5aba6",
+    "replay.ipynb": "fc02d37ad0c1d2f7918077f97cffaed3a14604c47777b4b365a833d83247fd90",
+    "replay.py": "55a86a40483abb8b905e4f598953198395fedc3205204333481aec33edbe9669"
+}
+PORTABLE_FILES = tuple(PORTABLE_HASHES)
 
 RECORDS = {
     "p0": "vector-eme-meep-step-protocol",
@@ -441,20 +447,19 @@ def bundle(raw, measurements):
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in raw.items():
             archive.writestr("measurements/"+name, data)
-        if PORTABLE_ROOT.is_dir():
-            files={n:(PORTABLE_ROOT/n).read_bytes() for n in PORTABLE_FILES}
-            hashes={n:hashlib.sha256(b).hexdigest() for n,b in files.items()}
-            if hashes["numerical-sources.json.gz"]!=PORTABLE_CAPSULE_SHA:
-                raise ValueError("The portable original weak-guide numerical source changed.")
-            for name,contents in files.items():
-                archive.writestr("weak-guided-port/"+name,contents)
-            archive.writestr("weak-guided-port/manifest.json",json.dumps(hashes,sort_keys=True))
+        files={n:(PORTABLE_ROOT/n).read_bytes() for n in PORTABLE_FILES}
+        hashes={n:hashlib.sha256(b).hexdigest() for n,b in files.items()}
+        if hashes!=PORTABLE_HASHES:
+            raise ValueError("An original portable waveguide project or numerical source changed.")
+        for name,contents in files.items():
+            archive.writestr("weak-guided-port/"+name,contents)
+        archive.writestr("weak-guided-port/manifest.json",json.dumps(hashes,sort_keys=True))
         archive.writestr("inspect_evidence.py", REVIEWER_SOURCE)
         archive.writestr("inspect.ipynb", json.dumps(notebook, indent=2))
         archive.writestr("summary.json", json.dumps(summary, sort_keys=True, indent=2, allow_nan=False))
         archive.writestr("README.txt", "Run python inspect_evidence.py after extracting the archive, or open inspect.ipynb.\n"
             "The measurements directory contains solver-derived reports and preregistered controls. The script verifies their SHA-256 hashes and reconstructs the stored comparison.\n"
-            "When weak-guided-port is present, both editable Studio projects and their checksum-bound Python and Jupyter replay are enclosed. "
+            "Both editable Studio projects and their checksum-bound Python and Jupyter replay are enclosed. "
             "To inspect them, run python weak-guided-port/replay.py. The ports stage reruns the two original six-port guides. "
             "The sources stage adds independent Meep/MPB launch solves; straight also runs a fresh 500 nm three-dimensional guide. "
             "Choose your local solver with --solver-python and an empty --output directory. Exact native versions are recorded in numerical-sources.json.gz. "
@@ -469,12 +474,13 @@ def verify_archive(folder):
     if review != recorded:
         raise ValueError("Saved output or measured source bytes differ from the recorded review.")
     physical=folder/"weak-guided-port"
-    if physical.is_dir():
-        manifest=json.loads((physical/"manifest.json").read_bytes())
-        if set(manifest)!=set(PORTABLE_FILES) or manifest["numerical-sources.json.gz"]!=PORTABLE_CAPSULE_SHA:
-            raise ValueError("Unexpected portable waveguide study or solver source.")
-        if any(hashlib.sha256((physical/name).read_bytes()).hexdigest()!=manifest[name] for name in PORTABLE_FILES):
-            raise ValueError("An exported physical waveguide project, notebook or measured numerical source changed.")
+    if not (physical/"manifest.json").is_file():
+        raise ValueError("The original editable waveguide projects and acquisition source are missing.")
+    manifest=json.loads((physical/"manifest.json").read_bytes())
+    if manifest!=PORTABLE_HASHES:
+        raise ValueError("Unexpected portable waveguide study or solver source.")
+    if any(hashlib.sha256((physical/name).read_bytes()).hexdigest()!=manifest[name] for name in PORTABLE_FILES):
+        raise ValueError("An exported physical waveguide project, notebook or measured numerical source changed.")
     return review
 
 

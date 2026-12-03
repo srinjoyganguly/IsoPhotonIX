@@ -68,7 +68,9 @@ nbformat.write(book,'executed.ipynb')
         grid=[(r["width_nm"],r["mesh"],r["aperture_um"],r["light_line_surplus"],r["admitted"]) for r in expected["source_mesh"]]
         if displayed("source-mesh")!=grid:
             raise ValueError("The signed light-line surpluses changed in the independent source mesh notebook.")
-        return dict(notebook_source_mesh_rows=len(grid),notebook_independent_launches=len(launches),notebook_radiation_rows=len(radiation),notebook_weak_mode_rows=len(weak),local_endpoint=endpoint, python_summary_equal=True, notebook_signed_step_rows=len(periodic),
+        if displayed("fine-step")!=expected["refined_weak"]:
+            raise ValueError("The bilateral junction and signed-plane controls changed in the notebook.")
+        return dict(notebook_refined_weak_counts={k:len(v) for k,v in expected["refined_weak"].items()},notebook_source_mesh_rows=len(grid),notebook_independent_launches=len(launches),notebook_radiation_rows=len(radiation),notebook_weak_mode_rows=len(weak),local_endpoint=endpoint, python_summary_equal=True, notebook_signed_step_rows=len(periodic),
             notebook_independent_mode_rows=len(guides),missing=expected["missing"],source_sha256=expected["source_sha256"],
             python_sha256=hashlib.sha256((folder/"inspect_evidence.py").read_bytes()).hexdigest(),
             notebook_sha256=hashlib.sha256((folder/"inspect.ipynb").read_bytes()).hexdigest())

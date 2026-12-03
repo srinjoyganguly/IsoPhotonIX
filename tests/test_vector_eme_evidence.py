@@ -85,6 +85,16 @@ class VectorEvidenceTest(unittest.TestCase):
             self.assertEqual(done.returncode,0,done.stderr)
             self.assertEqual({k:v['signed_arrays'] for k,v in json.loads(done.stdout)['projects'].items()},
                              {'open-r24':8,'recovered-r20':8})
+            manifest=project/'manifest.json'
+            original=manifest.read_bytes()
+            manifest.unlink()
+            with self.assertRaisesRegex(ValueError,'acquisition source are missing'):
+                verify_archive(root)
+            altered=json.loads(original);altered['replay.py']='0'*64
+            manifest.write_text(json.dumps(altered))
+            with self.assertRaisesRegex(ValueError,'Unexpected portable waveguide'):
+                verify_archive(root)
+            manifest.write_bytes(original)
             cp=project/'numerical-sources.json.gz';cp.write_bytes(cp.read_bytes()+b' ')
             with self.assertRaisesRegex(ValueError,'numerical source changed'):
                 verify_archive(root)
