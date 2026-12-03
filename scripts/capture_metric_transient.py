@@ -45,8 +45,10 @@ def capture(directory,output):
     scientific=Path(__file__).resolve().parent
     for name,key in [('finite_grating_metric_grid','grid_implementation_sha256'),('metric_observation_plane','observation_implementation_sha256')]:
         if sha(scientific/(name+'.py'))!=b[key]:raise ValueError('The native physical grid definition has changed.')
-    if b['geometry']=='lumerical' and sha(scientific/'metric_focusing_grating.py')!=b['curved_geometry_sha256']:
-        raise ValueError('The focusing geometry no longer matches the state.')
+    if b['geometry']=='lumerical':
+        for module,key in (('metric_focusing_grating','curved_geometry_sha256'),('metric_focusing_setup','fiber_implementation_sha256')):
+            if sha(scientific/(module+'.py'))!=b[key]:
+                raise ValueError('The focusing material or fiber differs from the registered state.')
     model,(x,y,z)=axes(b)
     near=(len(y)-1)//2
     y_at=(y[near]+y[near+1])/2

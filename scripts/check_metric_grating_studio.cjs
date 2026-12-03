@@ -96,7 +96,26 @@ async function main(){
         }else{
           assert.equal(await panel.getByRole('table',{name:'Measured full grating spectrum'}).count(),0);
         }
-        checks.push({case:c.id,download_sha256:digest,measured_spectral_bins:c.measured?5:0});
+        let interior=0;
+        if(c.has_transient){
+          const title='Follow the signed field along the grating and taper';
+          const entry=panel.locator('details').filter({has:page.getByText(title,{exact:true})}).last();
+          await panel.getByText(title,{exact:true}).click();
+          const cut=await (await page.request.get(new URL(`/api/benchmarks/metric-gratings/vendor/${c.id}/transient`,url).href)).json();
+          const canvas=entry.getByRole('img',{name:/Signed instantaneous Ey/});await canvas.waitFor();
+          let xi=closest(cut.sample_x_um,0),zi=closest(cut.sample_z_um,.13);
+          const bytes=Buffer.from(cut.payload,'base64'),nz=cut.shape[3];
+          for(const key of ['ArrowRight','ArrowUp']){
+            await canvas.press(key);
+            if(key==='ArrowRight')xi=Math.min(xi+1,cut.shape[2]-1);
+            else zi=Math.min(zi+1,nz-1);
+            const sample=bytes.readFloatLE(4*(xi*nz+zi));
+            assert((await entry.getByLabel('Measured longitudinal field sample').innerText()).includes(sample.toExponential(6)));
+            interior++;
+          }
+          assert((await entry.innerText()).includes(cut.source_sha256));
+        }
+        checks.push({case:c.id,download_sha256:digest,measured_spectral_bins:c.measured?5:0,transient_field_samples:interior});
       }
       data.at(-1).full_grating_designs=checks;
       await page.close();
