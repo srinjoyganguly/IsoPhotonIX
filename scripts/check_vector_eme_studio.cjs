@@ -38,9 +38,20 @@ async function main(){
   assert.equal(raw.section,expected.section,'Browser download URL '+download.url()+' versus selected '+href);assert.equal(raw.section,1);assert.equal(raw.input_channel,2);assert.equal(raw.x_um,15);
   assert.equal(raw.S_re[0].length,4);assert.equal(raw.S_im[0].length,4);assert(raw.power_rt[0][2][1]>0);
   assert(raw.electric_intensity.flat().every(x=>Number.isFinite(x)&&x>=0));assert(Math.max(...raw.electric_intensity.flat())>0);
+  const signed=region.locator('details[aria-label="Signed scattering amplitudes"]');
+  await signed.locator(':scope > summary').click();
+  assert.deepEqual(raw.reference_planes_x_um,[-20,20]);
+  const selected=signed.getByRole('combobox',{name:'Outgoing channel'});
+  for(const out of [0,2,3]){
+    await selected.selectOption(String(out));
+    const real=raw.S_re[0][out][raw.input_channel],imag=raw.S_im[0][out][raw.input_channel];
+    assert.equal(await signed.locator('[data-s-real]').first().textContent(),real.toPrecision(8));
+    assert.equal(await signed.locator('[data-s-imag]').first().textContent(),imag.toPrecision(8));
+    assert.equal(await signed.locator('[data-s-phase]').first().textContent(),real===0&&imag===0?'Undefined':Math.atan2(imag,real).toFixed(7));
+  }
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await fs.writeFile(receipt,JSON.stringify({job:id,physical_x_um:raw.x_um,mode_channels:4,field_grid:[raw.y_um.length,raw.z_um.length],
-      right_input_power:raw.power_rt[0][2],native_qualification:raw.qualified,errors,external},null,2)+'\n');
+      right_input_power:raw.power_rt[0][2],signed_output_channels:[0,2,3],reference_planes_x_um:raw.reference_planes_x_um,native_qualification:raw.qualified,errors,external},null,2)+'\n');
  }finally{await browser.close();}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

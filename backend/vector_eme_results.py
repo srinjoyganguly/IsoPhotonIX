@@ -64,6 +64,8 @@ def read_arrays(folder,cfg,meta):
     shapes=dict(E=(ns,k,3,ny,nz),H=(ns,k,3,ny,nz),forward_left=(ns,k,2*p),backward_right=(ns,k,2*p),
                 S=(nw,2*p,2*p),power_rt=(nw,2*p,2),beta=(nw,ns,k),wavelength_um=(nw,))
     if meta.get('config')!=cfg or meta.get('actual_device')!='CPU':raise ValueError('Stored vector run configuration or target changed.')
+    if meta.get('reference_planes_x_um') != [spec['sections'][0]['x0'],spec['sections'][-1]['x1']]:
+        raise ValueError('Recorded modal reference planes differ from the physical terminal faces.')
     with open_artifact(Path(folder)/'arrays.npz') as stream:
         import zipfile
         with zipfile.ZipFile(stream) as z:
@@ -111,5 +113,6 @@ def response(folder,section=0,channel=0,fraction=.5,*,expected_config=None):
     return dict(wavelength_um=a['wavelength_um'].tolist(),S_re=a['S'].real.tolist(),S_im=a['S'].imag.tolist(),
                 power_rt=a['power_rt'].tolist(),effective_indices=[[[[v.real,v.imag] for v in row] for row in (values*w/(2*np.pi))] for w,values in zip(a['wavelength_um'],a['beta'])],
                 status=meta['wavelengths'],tracking=meta['tracking'],qualified=meta['qualified'],section=section,input_channel=channel,
+                reference_planes_x_um=meta['reference_planes_x_um'],field_reference=meta['field_reference'],
                 x_um=spec['sections'][section]['x0']+fraction*length,y_um=((np.arange(ny)/ny-.5)*ly).tolist(),
                 z_um=((np.arange(nz)/nz-.5)*lz).tolist(),electric_intensity=np.sum(abs(e)**2,axis=0).T.tolist())
