@@ -1,0 +1,1372 @@
+{
+  "resolution": 28,
+  "protocol_sha256": "66316907f245c29dc4d94116cc553a32522b6349f549f1f94c3a7ffe6c0e5b87",
+  "source_sha256": "0eeaaccd64da84567e3ea98e2d0fa02f89774a7d87394ba19a1a712875788855",
+  "geometry_receipt_sha256": "80ceb3edc8c31e907b7efbd55dffe755f9027221a5950db2dc0638ced78ad904",
+  "material_certificate": {
+    "mesh": 28,
+    "protocol_sha256": "66316907f245c29dc4d94116cc553a32522b6349f549f1f94c3a7ffe6c0e5b87",
+    "frozen_sources_sha256": "36005031a910220aefaa53274e7f8248537f0f6b64c84f12e5f6b32c216969d4",
+    "static_qualification_sha256": "1934fc4ea978b45e98de1d22433bc2787230e237096e80b8b60b3299354b6e1f",
+    "admission_device_operator_sha256": "385e92b0a138f30100ffd6d3e08341e24ab0c14623451aed236ec9805ea3d31f",
+    "cases": {
+      "bottom-reference": {
+        "0.5": {
+          "material_sha256": "74a40cf8a09359369bfa31beaba0af911f71bff9b15b73c4232a017c6fbe8a2a",
+          "port_eps_sha256": "b0c26491904d63f0c81267adf295b8fe8748a807c629bede1ad88ab736741ba3",
+          "plane_x_um": [
+            -3.8571428571428568,
+            3.8571428571428568,
+            -3.8571428571428568,
+            3.8571428571428568
+          ],
+          "time_steps": 7344,
+          "native_dt_um_over_c": 0.020413455946347484
+        }
+      },
+      "top-reference": {
+        "0.5": {
+          "material_sha256": "74a40cf8a09359369bfa31beaba0af911f71bff9b15b73c4232a017c6fbe8a2a",
+          "port_eps_sha256": "b0c26491904d63f0c81267adf295b8fe8748a807c629bede1ad88ab736741ba3",
+          "plane_x_um": [
+            -3.8571428571428568,
+            3.8571428571428568,
+            -3.8571428571428568,
+            3.8571428571428568
+          ],
+          "time_steps": 7344,
+          "native_dt_um_over_c": 0.020413455946347484
+        }
+      },
+      "plus-half": {
+        "0.5": {
+          "material_sha256": "085b216bce890c848c56a843ee5ab1697a899ef80c6ac5183f999058de10562c",
+          "port_eps_sha256": "b0c26491904d63f0c81267adf295b8fe8748a807c629bede1ad88ab736741ba3",
+          "plane_x_um": [
+            -3.8571428571428568,
+            3.8571428571428568,
+            -3.8571428571428568,
+            3.8571428571428568
+          ],
+          "time_steps": 156753,
+          "native_dt_um_over_c": 0.020413455946347484,
+          "area_um2": 7.79114978090043,
+          "analytic_area_um2": 7.791149780902687,
+          "new_links_sha256": "9247a26c3b4c2470a672e4d85a4e204213439dfde8d5759c2fc2917eb5db3e5c",
+          "operator": {
+            "inverse_lower": 0.08257365570088519,
+            "inverse_upper": 1.0,
+            "active_candidate_links": 44976,
+            "links_limited": 20696,
+            "legacy_max_transpose_discrepancy": 0.06347917020320892,
+            "construction": "Each stored xy edge pair is shared by the forward and transpose actions.",
+            "method": "local Maxwell tangential-E and normal-D constrained reciprocal links",
+            "original_links_sha256": "01ed7f717c44df13aa16dd6d4b49025196712eabcd9f4e2b5c2a5529ccc30e5e",
+            "new_links_sha256": "9247a26c3b4c2470a672e4d85a4e204213439dfde8d5759c2fc2917eb5db3e5c",
+            "original_midplane_links_sha256": "c00f2afe456364495e051e17bd4bb1775ad862cfaa6b5de9fe0d11e70cd37662",
+            "new_midplane_links_sha256": "82c89fef6052f67a74b1940768599f38b947c860c4c7582c08ae880908f83d0c",
+            "changed_links": 27120,
+            "max_changed_inverse_epsilon": 0.11004149913787842,
+            "source_and_port_max_change": 0.0,
+            "worst_rounded_pair_determinant_margin": -1.3293782075152194e-08,
+            "unique_slice_fits": [
+              {
+                "unknowns": 7512,
+                "success": true,
+                "iterations": 12314,
+                "fixed_objective_RMS": 0.027523986533961747,
+                "final_objective_RMS": 0.0015286498438456632,
+                "largest_bounds_excess": 0.0,
+                "scaled_projected_gradient": 3.342881414736265e-08,
+                "projected_iterations": 0,
+                "minimizer": "column-scaled bounded quadratic"
+              },
+              {
+                "unknowns": 3592,
+                "success": true,
+                "iterations": 445,
+                "fixed_objective_RMS": 0.09928458447481836,
+                "final_objective_RMS": 0.06077033611965022,
+                "largest_bounds_excess": 0.0,
+                "scaled_projected_gradient": 1.8587636069211655e-08,
+                "projected_iterations": 0,
+                "minimizer": "column-scaled bounded quadratic"
+              },
+              {
+                "unknowns": 5552,
+                "success": true,
+                "iterations": 3002,
+                "fixed_objective_RMS": 0.04175092509296345,
+                "final_objective_RMS": 0.006840082040884915,
+                "largest_bounds_excess": 0.0,
+                "scaled_projected_gradient": 1.6159589119602025e-06,
+                "projected_iterations": 0,
+                "minimizer": "column-scaled bounded quadratic"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "parent_receipt_sha256": [
+    "a3dbb06c298285a110abf231ce681a8fee78754431cf046dd4ab0e1699fab8c6",
+    "dba10fa4ed3f35a65e7917449239dad1f1476f3f71f7ce5cef0ac2c4547c0610"
+  ],
+  "all_three_peaks": [
+    {
+      "wavelength_um": 1.5198,
+      "drop_power": 0.5614492372305399,
+      "window_peak_um": [
+        1.5198,
+        1.5198,
+        1.5198
+      ],
+      "window_peak_power": [
+        0.567593673630812,
+        0.5662727552360662,
+        0.5614492372305399
+      ],
+      "qualified": true,
+      "window_position_span_nm": 0.0,
+      "window_power_span": 0.00614443640027218
+    },
+    {
+      "wavelength_um": 1.5464,
+      "drop_power": 0.7699397834592652,
+      "window_peak_um": [
+        1.5464,
+        1.5464,
+        1.5464
+      ],
+      "window_peak_power": [
+        0.7625198406464494,
+        0.7674170237587696,
+        0.7699397834592652
+      ],
+      "qualified": true,
+      "window_position_span_nm": 0.0,
+      "window_power_span": 0.007419942812815772
+    },
+    {
+      "wavelength_um": 1.5739,
+      "drop_power": 0.6275916429093906,
+      "window_peak_um": [
+        1.5739,
+        1.5739,
+        1.5739
+      ],
+      "window_peak_power": [
+        0.6284352432753494,
+        0.6281433307072496,
+        0.6275916429093906
+      ],
+      "qualified": true,
+      "window_position_span_nm": 0.0,
+      "window_power_span": 0.0008436003659587632
+    }
+  ],
+  "native_FSR_nm": [
+    26.59999999999996,
+    27.500000000000078
+  ],
+  "vendor_all_peaks": [
+    {
+      "published_nominal_peak_um": 1.52463718,
+      "read_peak_um": 1.5246371801131047,
+      "read_peak_power": 0.316344378025,
+      "loaded_q_half_max": null,
+      "fwhm_nm": 2.176488661230991,
+      "largest_sample_interval_nm": 0.2014686202820304,
+      "number_of_peaks_above_half_height": 2,
+      "nearest_local_peak_um": 1.5185,
+      "nearest_wavelength_difference_nm": -6.137180113104712,
+      "local_qualified_loaded_q": null
+    },
+    {
+      "published_nominal_peak_um": 1.55009208,
+      "read_peak_um": 1.5500920771652973,
+      "read_peak_power": 0.7153218182890001,
+      "loaded_q_half_max": 1090.9476500617614,
+      "fwhm_nm": 1.4208675155746864,
+      "largest_sample_interval_nm": 0.20060404892752182,
+      "number_of_peaks_above_half_height": 1,
+      "nearest_local_peak_um": 1.545,
+      "nearest_wavelength_difference_nm": -5.0920771652973595,
+      "local_qualified_loaded_q": null
+    },
+    {
+      "published_nominal_peak_um": 1.57724075,
+      "read_peak_um": 1.57724074834012,
+      "read_peak_power": 0.6629167548089999,
+      "loaded_q_half_max": 751.8385347623616,
+      "fwhm_nm": 2.097845049720215,
+      "largest_sample_interval_nm": 0.20775134860939737,
+      "number_of_peaks_above_half_height": 1,
+      "nearest_local_peak_um": 1.572,
+      "nearest_wavelength_difference_nm": -5.240748340120005,
+      "local_qualified_loaded_q": 780.5716983000211
+    }
+  ],
+  "central": {
+    "new": {
+      "wavelength_um": 1.5464,
+      "drop_power": 0.7699397834592652,
+      "window_peak_um": [
+        1.5464,
+        1.5464,
+        1.5464
+      ],
+      "window_peak_power": [
+        0.7625198406464494,
+        0.7674170237587696,
+        0.7699397834592652
+      ],
+      "qualified": true,
+      "window_position_span_nm": 0.0,
+      "window_power_span": 0.007419942812815772
+    },
+    "published_um": 1.5500920771652973,
+    "published_power": 0.7153218182890001,
+    "new_minus_published_nm": -3.6920771652972917,
+    "peak_drop_residual": 0.05461796517026507,
+    "commercial_central_position_and_height_pass": false
+  },
+  "r24_to_r28_local": {
+    "position_change_nm": -5.2999999999999545,
+    "height_change": 0.11622264745658939,
+    "passed": false
+  },
+  "all_three_meshes": {
+    "wavelength_nm": [
+      1549.1999999999998,
+      1551.7,
+      1546.4
+    ],
+    "successive_changes_nm": [
+      2.5000000000002274,
+      -5.2999999999999545
+    ],
+    "monotonic_nonzero": false,
+    "apparent_order": null,
+    "extrapolated_wavelength_nm": null,
+    "remaining_fine_bias_nm": null,
+    "registered_asymptotic_pass": false
+  },
+  "three_central_heights": [
+    0.7465330000935111,
+    0.6537171360026758,
+    0.7699397834592652
+  ],
+  "common_plane_x_um": [
+    -3.85,
+    3.85,
+    -3.85,
+    3.85
+  ],
+  "native_planes_x_um": [
+    -3.8571428571428568,
+    3.8571428571428568,
+    -3.8571428571428568,
+    3.8571428571428568
+  ],
+  "same_absolute_bins_vs_earlier_meshes": {
+    "r20": {
+      "reflection": {
+        "power": {
+          "eligible": 1003,
+          "within_limit": 934,
+          "limit": 0.02,
+          "median": 9.62600803292283e-06,
+          "rms": 0.021710647253402174,
+          "p95": 0.03416235149498999,
+          "maximum": 0.19206076640516886
+        },
+        "phase": {
+          "eligible": 45,
+          "within_limit": 0,
+          "limit": 0.1,
+          "median": 2.2051171043183717,
+          "rms": 2.328264825195062,
+          "p95": 3.0464200487029363,
+          "maximum": 3.0975416970333174
+        }
+      },
+      "through": {
+        "power": {
+          "eligible": 997,
+          "within_limit": 631,
+          "limit": 0.02,
+          "median": 0.008677950100483334,
+          "rms": 0.23106075173259408,
+          "p95": 0.6970518657581416,
+          "maximum": 0.9227461047579465
+        },
+        "phase": {
+          "eligible": 997,
+          "within_limit": 22,
+          "limit": 0.1,
+          "median": 0.902422844916736,
+          "rms": 0.9135975044315507,
+          "p95": 1.2239257838924635,
+          "maximum": 1.5798679042744
+        }
+      },
+      "drop": {
+        "power": {
+          "eligible": 1003,
+          "within_limit": 664,
+          "limit": 0.02,
+          "median": 0.0067372251571346095,
+          "rms": 0.15776497007776696,
+          "p95": 0.44635152993225,
+          "maximum": 0.7238148084243544
+        },
+        "phase": {
+          "eligible": 961,
+          "within_limit": 0,
+          "limit": 0.1,
+          "median": 0.9205660336279339,
+          "rms": 1.260502837009871,
+          "p95": 2.5795882689111305,
+          "maximum": 3.134335719306747
+        }
+      },
+      "add_side": {
+        "power": {
+          "eligible": 1003,
+          "within_limit": 934,
+          "limit": 0.02,
+          "median": 1.0074466191834785e-05,
+          "rms": 0.021669341766776436,
+          "p95": 0.033926125081085654,
+          "maximum": 0.19149032137858527
+        },
+        "phase": {
+          "eligible": 47,
+          "within_limit": 0,
+          "limit": 0.1,
+          "median": 2.202352552549073,
+          "rms": 2.2978304576601487,
+          "p95": 3.0320512390713517,
+          "maximum": 3.11371555029761
+        }
+      }
+    },
+    "r24": {
+      "reflection": {
+        "power": {
+          "eligible": 1002,
+          "within_limit": 946,
+          "limit": 0.02,
+          "median": 1.7382296058371053e-05,
+          "rms": 0.01650806978509008,
+          "p95": 0.02487288946543797,
+          "maximum": 0.18115856662114124
+        },
+        "phase": {
+          "eligible": 0,
+          "within_limit": 0,
+          "limit": 0.1,
+          "median": null,
+          "rms": null,
+          "p95": null,
+          "maximum": null
+        }
+      },
+      "through": {
+        "power": {
+          "eligible": 972,
+          "within_limit": 523,
+          "limit": 0.02,
+          "median": 0.01677076719379078,
+          "rms": 0.2550250403876161,
+          "p95": 0.763792149816723,
+          "maximum": 0.9779426690132155
+        },
+        "phase": {
+          "eligible": 969,
+          "within_limit": 32,
+          "limit": 0.1,
+          "median": 0.9364607328877466,
+          "rms": 0.9352583683725019,
+          "p95": 1.3206641930299443,
+          "maximum": 1.793930380806965
+        }
+      },
+      "drop": {
+        "power": {
+          "eligible": 993,
+          "within_limit": 561,
+          "limit": 0.02,
+          "median": 0.013575500462401751,
+          "rms": 0.18021019548651118,
+          "p95": 0.5100521802901072,
+          "maximum": 0.7575879614101954
+        },
+        "phase": {
+          "eligible": 899,
+          "within_limit": 0,
+          "limit": 0.1,
+          "median": 0.979194227783767,
+          "rms": 1.491045962256082,
+          "p95": 2.9564733769157723,
+          "maximum": 3.140365744038365
+        }
+      },
+      "add_side": {
+        "power": {
+          "eligible": 1002,
+          "within_limit": 946,
+          "limit": 0.02,
+          "median": 2.6037083945886627e-05,
+          "rms": 0.01645943489352261,
+          "p95": 0.024769038982206375,
+          "maximum": 0.1811545646250793
+        },
+        "phase": {
+          "eligible": 0,
+          "within_limit": 0,
+          "limit": 0.1,
+          "median": null,
+          "rms": null,
+          "p95": null,
+          "maximum": null
+        }
+      }
+    }
+  },
+  "fixed_basis_overlaps": [
+    {
+      "file_port": 1,
+      "wavelength_um": 1.5483870967741937,
+      "port_x_um": -4.199999999999999,
+      "native_aperture_to_full_filed_power": 0.9819799741062367,
+      "overlap_magnitude": 1.0000114597192982,
+      "overlap_phase_rad": -4.693133296804408e-09,
+      "file_Ey_peak_phase_rad": 0.0
+    },
+    {
+      "file_port": 3,
+      "wavelength_um": 1.5483870967741937,
+      "port_x_um": 4.199999999999999,
+      "native_aperture_to_full_filed_power": 0.9819799741062364,
+      "overlap_magnitude": 1.0000114597192982,
+      "overlap_phase_rad": -4.693133296804408e-09,
+      "file_Ey_peak_phase_rad": 0.0
+    },
+    {
+      "file_port": 2,
+      "wavelength_um": 1.5483870967741937,
+      "port_x_um": -4.199999999999999,
+      "native_aperture_to_full_filed_power": 0.9819799210960004,
+      "overlap_magnitude": 1.0000114582315405,
+      "overlap_phase_rad": 0.0,
+      "file_Ey_peak_phase_rad": 0.0
+    },
+    {
+      "file_port": 4,
+      "wavelength_um": 1.5483870967741937,
+      "port_x_um": 4.199999999999999,
+      "native_aperture_to_full_filed_power": 0.9819799210960009,
+      "overlap_magnitude": 1.000011458231541,
+      "overlap_phase_rad": 0.0,
+      "file_Ey_peak_phase_rad": 0.0
+    }
+  ],
+  "fixed_basis_qualified": true,
+  "commercial_fixed_mode": {
+    "reflection": {
+      "power": {
+        "eligible": 1003,
+        "within_limit": 945,
+        "limit": 0.02,
+        "median": 5.808931503709467e-05,
+        "rms": 0.02247467220972985,
+        "p95": 0.028319272265009555,
+        "maximum": 0.19393347450176102
+      },
+      "phase": {
+        "eligible": 25,
+        "within_limit": 0,
+        "limit": 0.1,
+        "median": 1.7170392932793934,
+        "rms": 2.0304462295315364,
+        "p95": 3.0233760494380384,
+        "maximum": 3.0642756617477347
+      }
+    },
+    "through": {
+      "power": {
+        "eligible": 1003,
+        "within_limit": 580,
+        "limit": 0.02,
+        "median": 0.012799172336204201,
+        "rms": 0.24399569873748314,
+        "p95": 0.7267904845912059,
+        "maximum": 0.9484922437012046
+      },
+      "phase": {
+        "eligible": 1003,
+        "within_limit": 0,
+        "limit": 0.1,
+        "median": 1.297675193513994,
+        "rms": 1.2851452016120535,
+        "p95": 1.6276306141010524,
+        "maximum": 2.022016442309258
+      }
+    },
+    "drop": {
+      "power": {
+        "eligible": 1003,
+        "within_limit": 623,
+        "limit": 0.02,
+        "median": 0.009321176771320456,
+        "rms": 0.16519438841418108,
+        "p95": 0.4728050415584369,
+        "maximum": 0.7462282817123432
+      },
+      "phase": {
+        "eligible": 993,
+        "within_limit": 0,
+        "limit": 0.1,
+        "median": 1.3328273885292659,
+        "rms": 1.6305822884526355,
+        "p95": 2.8284893165708724,
+        "maximum": 3.1388170584639554
+      }
+    },
+    "add_side": {
+      "power": {
+        "eligible": 1003,
+        "within_limit": 945,
+        "limit": 0.02,
+        "median": 4.138741320140873e-05,
+        "rms": 0.022308298037120092,
+        "p95": 0.02826426439687576,
+        "maximum": 0.1913091777754384
+      },
+      "phase": {
+        "eligible": 27,
+        "within_limit": 0,
+        "limit": 0.1,
+        "median": 1.8589947748284539,
+        "rms": 2.048897764982119,
+        "p95": 3.010207227225342,
+        "maximum": 3.065388081844635
+      }
+    }
+  },
+  "selected": [
+    {
+      "wavelength_um": 1.5198,
+      "native_common_S": [
+        [
+          0.21661412218588796,
+          0.27185913808686923
+        ],
+        [
+          0.22292174498624726,
+          -0.11628837249608538
+        ],
+        [
+          -0.6070325918515076,
+          0.4392728874635685
+        ],
+        [
+          0.21659169120172858,
+          0.27152702188356237
+        ]
+      ],
+      "common_power": [
+        0.12082906889169827,
+        0.06321708996550177,
+        0.5614492372305399,
+        0.12063888431058153
+      ],
+      "native_power_valid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "native_phase_valid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "native_phase_floor": [
+        0.04918534898423372,
+        0.02,
+        0.02,
+        0.04917526326542443
+      ],
+      "transported_S": [
+        [
+          0.33576797446316836,
+          0.09075532525935652
+        ],
+        [
+          0.11112564369575018,
+          -0.22558590845959145
+        ],
+        [
+          -0.22898384274365668,
+          0.7140207938229612
+        ],
+        [
+          0.33556542751687146,
+          0.0904921787344149
+        ]
+      ],
+      "filed_S": [
+        [
+          0.002906135332739853,
+          -0.006342483488676644
+        ],
+        [
+          0.9920000725863595,
+          -0.02157546601582589
+        ],
+        [
+          -0.0030472761550289786,
+          -0.10048700653440788
+        ],
+        [
+          -0.00039978679369426717,
+          -0.008239311334597349
+        ]
+      ],
+      "commercial_phase_valid": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "commercial_power_valid": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "wavelength_um": 1.5464,
+      "native_common_S": [
+        [
+          -0.004364971662930795,
+          -0.11236829673197313
+        ],
+        [
+          -0.11874121251762434,
+          -0.06118418697591677
+        ],
+        [
+          -0.8772218324568681,
+          -0.020533877380559385
+        ],
+        [
+          0.004312612978353866,
+          0.11226979823166178
+        ]
+      ],
+      "common_power": [
+        0.012645687088062948,
+        0.017842980286059577,
+        0.7699397834592652,
+        0.012623106225679115
+      ],
+      "native_power_valid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "native_phase_valid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "native_phase_floor": [
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "transported_S": [
+        [
+          -0.08799132530071328,
+          -0.07003223931117841
+        ],
+        [
+          -0.12384796781056945,
+          0.049998853865967065
+        ],
+        [
+          -0.5881146978558959,
+          0.6512399223176973
+        ],
+        [
+          0.08788359138977117,
+          0.07000948199138719
+        ]
+      ],
+      "filed_S": [
+        [
+          -0.00022178145296750102,
+          -0.00395676156395445
+        ],
+        [
+          -0.9313327352803332,
+          -0.31456284652701083
+        ],
+        [
+          0.04522503213647954,
+          -0.14737282317443498
+        ],
+        [
+          -0.0002813815777960511,
+          0.005106548641692355
+        ]
+      ],
+      "commercial_phase_valid": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "commercial_power_valid": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "wavelength_um": 1.55,
+      "native_common_S": [
+        [
+          -0.000550329673364984,
+          0.00602280881886601
+        ],
+        [
+          -0.9766459220345008,
+          0.07322427792218486
+        ],
+        [
+          0.01192278084457472,
+          0.18533545938314688
+        ],
+        [
+          0.0009484014996527597,
+          -0.0057450851348457566
+        ]
+      ],
+      "common_power": [
+        3.6577088817996203e-05,
+        0.9591990519038458,
+        0.03449138520782983,
+        3.390546861116928e-05
+      ],
+      "native_power_valid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "native_phase_valid": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "native_phase_floor": [
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "transported_S": [
+        [
+          0.004331600186890142,
+          0.004218883172296626
+        ],
+        [
+          -0.558058041261356,
+          0.8048404269108147
+        ],
+        [
+          0.15148454212267076,
+          0.1074338037396897
+        ],
+        [
+          -0.0038659292585791955,
+          -0.004353043748949419
+        ]
+      ],
+      "filed_S": [
+        [
+          0.023261458746715487,
+          -0.013939390020332032
+        ],
+        [
+          -0.23801545689169182,
+          0.1615449614743795
+        ],
+        [
+          -0.7715088154925084,
+          -0.2801184452904951
+        ],
+        [
+          -0.0237145305333754,
+          0.015301482833667215
+        ]
+      ],
+      "commercial_phase_valid": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "commercial_power_valid": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "wavelength_um": 1.5500920771652973,
+      "native_common_S": [
+        [
+          -0.00021859603075378775,
+          0.00554043080202715
+        ],
+        [
+          -0.9765658354134468,
+          0.08601783321696989
+        ],
+        [
+          0.014022591440981268,
+          0.1810590725482204
+        ],
+        [
+          0.0005427188959621563,
+          -0.00551786960204004
+        ]
+      ],
+      "common_power": [
+        3.074415769671252e-05,
+        0.9610798985281059,
+        0.03297902082274242,
+        3.0741428745151906e-05
+      ],
+      "native_power_valid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "native_phase_valid": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "native_phase_floor": [
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "transported_S": [
+        [
+          0.004168477247623643,
+          0.0036542117775482425
+        ],
+        [
+          -0.5474458688123612,
+          0.8132533396277478
+        ],
+        [
+          0.14956317349710788,
+          0.1029953921083667
+        ],
+        [
+          -0.003947827112575714,
+          -0.0038917620257323264
+        ]
+      ],
+      "filed_S": [
+        [
+          0.02063303089225724,
+          -0.024247266085255025
+        ],
+        [
+          -0.16857882453796696,
+          0.08813984806770063
+        ],
+        [
+          -0.8261421616599655,
+          -0.18113792263576242
+        ],
+        [
+          -0.02088728741042237,
+          0.025684793110407007
+        ]
+      ],
+      "commercial_phase_valid": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "commercial_power_valid": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "wavelength_um": 1.5739,
+      "native_common_S": [
+        [
+          -0.18552914323873734,
+          0.18614250560496196
+        ],
+        [
+          0.1521858505523338,
+          0.13909993324827274
+        ],
+        [
+          -0.5690674936837606,
+          -0.5511386672534179
+        ],
+        [
+          -0.18497370434721347,
+          0.1853702918308759
+        ]
+      ],
+      "common_power": [
+        0.06907009538379322,
+        0.042509324538011206,
+        0.6275916429093906,
+        0.06857741639339442
+      ],
+      "native_power_valid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "native_phase_valid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "native_phase_floor": [
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "transported_S": [
+        [
+          0.0781106101760711,
+          0.25086909317450856
+        ],
+        [
+          0.1945514475211854,
+          -0.06978528503437334
+        ],
+        [
+          -0.7529758305138766,
+          0.2460568177577485
+        ],
+        [
+          0.07772481554379727,
+          0.25002764570041286
+        ]
+      ],
+      "filed_S": [
+        [
+          -0.0021631607665167857,
+          -0.0025626760236661414
+        ],
+        [
+          0.7579026692861851,
+          0.5885145491663248
+        ],
+        [
+          0.1321762272386026,
+          -0.18898966819939725
+        ],
+        [
+          0.0007511610009331483,
+          -0.0019423852799742328
+        ]
+      ],
+      "commercial_phase_valid": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "commercial_power_valid": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "vendor_mode_source_sha256": "6132a406d16606f4a20122eb362e7a5895a3a9ad91492e035789b8d1698634b4",
+  "vendor_s_source_sha256": "497d0ed797b82d5887bd67ee1630712fb5ac38de0eee6a7b99d55e63fc938bd8",
+  "temporal_extension_trigger": false,
+  "native_stability": {
+    "usable_spectrum": true,
+    "screen_checked": true,
+    "reason": "No joint severe post-pulse growth and widespread passivity failure.",
+    "first_to_fourth_quarter_probe_peak_abs_Hz": [
+      [
+        0.1693461835384369,
+        0.13936880230903625,
+        0.15847375988960266
+      ],
+      [
+        0.02904215082526207,
+        0.03287801519036293,
+        0.03534954413771629
+      ],
+      [
+        0.00775234866887331,
+        0.00896618701517582,
+        0.009674830362200737
+      ],
+      [
+        0.003434829181060195,
+        0.00299839093349874,
+        0.002975177252665162
+      ]
+    ],
+    "fourth_to_first_half_peak_per_probe": [
+      0.02028288508952777,
+      0.021514075487641136,
+      0.01877394247942218
+    ],
+    "passivity_failed_bins": 0,
+    "max_collected_power": 1.0028728300266225
+  },
+  "independent_Tidy3D_reference": {
+    "receipt_sha256": "b27b2ae725b591e12ab1a83294d564416fecbf2e78305bb7cd5ab6bf342023da",
+    "source_url": "https://www.flexcompute.com/tidy3d/examples/notebooks/RingResonator/",
+    "reference_manifest_sha256": "0e0a6d6b689bd5424c541ec5ebd0c126482baf7e603b7b885781c91d275ccd2c",
+    "geometry": {
+      "radius_um": 5,
+      "width_um": 0.43,
+      "height_um": 0.22,
+      "edge_gap_um": 0.1,
+      "materials": "Dispersive cSi and SiO2. Pinned notebook cell 7 selects Palik_Lossless for both. The current example uses the newer Palik_LowLoss name. Both claddings are oxide.",
+      "source_xyz_um": [
+        -5,
+        5.53,
+        0
+      ],
+      "through_xyz_um": [
+        5,
+        5.53,
+        0
+      ],
+      "drop_xyz_um": [
+        -5,
+        -5.53,
+        0
+      ]
+    },
+    "published_central_nm": 1547.01,
+    "measured_central_nm": 1550.0,
+    "central_difference_nm": 2.990000000000048,
+    "measured_central_power": 0.8368245113026413,
+    "stable_bins": 240,
+    "total_bins": 241,
+    "scope": "Separate radius-5 um Si/oxide ring, original published digitized spectrum. No newly measured 3D FDTD or absolute vendor phase for this separate structure."
+  },
+  "temporal_pole_check": {
+    "acquisition_id": "ae903743041a4eae9e3659f47a0c901a",
+    "verified_single_temporal_pole": false,
+    "window_DFT_half_max": [
+      {
+        "peak_um": 1.546375,
+        "peak_power": 0.7638584732104459,
+        "sample_count": 1081,
+        "q": 1029.3303133212376,
+        "eligible": true,
+        "fwhm_nm": 1.5022974302785208,
+        "crossing_um": [
+          1.5456166760079062,
+          1.5471189734381847
+        ],
+        "native_crossing_bracket_um": [
+          [
+            1.5456,
+            1.545625
+          ],
+          [
+            1.5471,
+            1.547125
+          ]
+        ],
+        "halfwidth_ratio": 1.0192890675562407,
+        "near_peak_local_maxima": 1,
+        "blue_red_baseline_fraction": [
+          0.005927521008337106,
+          0.009531662954049856
+        ],
+        "sampling_within_line": 60,
+        "monotonic_to_both_half_power_crossings": true
+      },
+      {
+        "peak_um": 1.54635,
+        "peak_power": 0.768987023945447,
+        "sample_count": 1081,
+        "q": 1038.828385967553,
+        "eligible": true,
+        "fwhm_nm": 1.4885877365149458,
+        "crossing_um": [
+          1.5456244829881014,
+          1.5471130707246163
+        ],
+        "native_crossing_bracket_um": [
+          [
+            1.5456,
+            1.545625
+          ],
+          [
+            1.5471,
+            1.547125
+          ]
+        ],
+        "halfwidth_ratio": 0.9507860654242246,
+        "near_peak_local_maxima": 1,
+        "blue_red_baseline_fraction": [
+          0.006000397838217885,
+          0.009547977332047975
+        ],
+        "sampling_within_line": 60,
+        "monotonic_to_both_half_power_crossings": true
+      },
+      {
+        "peak_um": 1.54635,
+        "peak_power": 0.7716372674340067,
+        "sample_count": 1081,
+        "q": 1041.073684515518,
+        "eligible": true,
+        "fwhm_nm": 1.485377793122744,
+        "crossing_um": [
+          1.5456263553292406,
+          1.5471117331223634
+        ],
+        "native_crossing_bracket_um": [
+          [
+            1.545625,
+            1.54565
+          ],
+          [
+            1.5471,
+            1.547125
+          ]
+        ],
+        "halfwidth_ratio": 0.9499976428935303,
+        "near_peak_local_maxima": 1,
+        "blue_red_baseline_fraction": [
+          0.005871362143378471,
+          0.009548154702354546
+        ],
+        "sampling_within_line": 59,
+        "monotonic_to_both_half_power_crossings": true
+      }
+    ],
+    "central_candidates": [],
+    "standalone_FWHM_qualified": false,
+    "loaded_Q_optical_time_and_frequency_qualified": false
+  },
+  "native_timings": {
+    "r24-memory-reference": {
+      "acquisition_id": "a3d4e2ec6fae4b52a5811f3bb5da5630",
+      "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        284,
+        262,
+        84
+      ],
+      "cells": 6250272,
+      "steps": 840,
+      "dt_seconds": 7.94406195637919e-17,
+      "spacing_um": 0.041666666666666664,
+      "simulated_time_fs": 66.73012043358518,
+      "cuda_event_elapsed_seconds": 9.83290380859375,
+      "synchronized_step_seconds": 9.809360387007473,
+      "compile_seconds": 9.156568064001476,
+      "kernel_active_seconds": null,
+      "stage_through_steps_seconds": 56.670468897998944,
+      "setup_seconds": 37.47634690399718,
+      "wall_s": 56.670468897998944,
+      "wall_scope": "native setup through final step"
+    },
+    "r24-memory-device": {
+      "acquisition_id": "501cf8c776eb4a378cbda319212b80e2",
+      "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        284,
+        262,
+        84
+      ],
+      "cells": 6250272,
+      "steps": 840,
+      "dt_seconds": 7.94406195637919e-17,
+      "spacing_um": 0.041666666666666664,
+      "simulated_time_fs": 66.73012043358518,
+      "cuda_event_elapsed_seconds": 9.733803771972656,
+      "synchronized_step_seconds": 9.67654599400339,
+      "compile_seconds": 6.698762867999903,
+      "kernel_active_seconds": null,
+      "stage_through_steps_seconds": 36.651510060000874,
+      "setup_seconds": 20.09625358300036,
+      "wall_s": 36.651510060000874,
+      "wall_scope": "native setup through final step"
+    },
+    "bottom-reference": {
+      "acquisition_id": "6d865ebc81604b7e9f7045d57796d52b",
+      "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        332,
+        306,
+        96
+      ],
+      "cells": 9752832,
+      "steps": 7344,
+      "dt_seconds": 6.809195962610734e-17,
+      "spacing_um": 0.03571428571428571,
+      "simulated_time_fs": 500.06735149413225,
+      "cuda_event_elapsed_seconds": 123.73902099609376,
+      "synchronized_step_seconds": 123.7061340749824,
+      "compile_seconds": 2.318782256999839,
+      "kernel_active_seconds": null,
+      "stage_through_steps_seconds": 149.65215905500008,
+      "setup_seconds": 23.191460404999816,
+      "wall_s": 166.06172150199927,
+      "wall_scope": "native through field export",
+      "worker_wall_s": 172.93396607199975,
+      "field_sha256": "62bb9df9b32104b3751577aed6f314d5a5ab85083f2f293cd68f5b1d9f9785de",
+      "source_hashes": {
+        "source_E": "24a1f3303b490bfff96d538efe91991b20c347d430d80c8ee5be3fa1993245cc",
+        "source_H": "041f23f3bfc2686ae69d8ba28f14910ca242c112104d5de7f6303050d1168a9b",
+        "source_offset_E": "5e5529b328d9c1ef83276390d43d1a8439aec76151f4d98a9752920e28d8d499",
+        "source_offset_H": "794d162eb492d3f3bece2c8aad3d72b6bc8d7a21959a076d77e0cdcd9305c69d"
+      },
+      "mode_hashes": {
+        "basis_E_0": "af97d2e59e574ff7732d27867017749626f2dc889585668056d484a87a199bb0",
+        "basis_H_0": "b2fa0cff2035ded2df49f28b93fc975dc46a167fca8d97671bfea3814624567a",
+        "basis_E_1": "af97d2e59e574ff7732d27867017749626f2dc889585668056d484a87a199bb0",
+        "basis_H_1": "b2fa0cff2035ded2df49f28b93fc975dc46a167fca8d97671bfea3814624567a",
+        "basis_E_2": "d5f65f8ee52ab41abe8c6b05f68920a04a4fd744b462262749e7221fa6f816d8",
+        "basis_H_2": "211272141d2824f8715646391a099cb6f7b3814964422f256a71d869a62f54ce",
+        "basis_E_3": "d5f65f8ee52ab41abe8c6b05f68920a04a4fd744b462262749e7221fa6f816d8",
+        "basis_H_3": "211272141d2824f8715646391a099cb6f7b3814964422f256a71d869a62f54ce"
+      },
+      "admitted_required_free_mib": 11690.556456295022,
+      "free_at_stage_launch_mib": 13316
+    },
+    "top-reference": {
+      "acquisition_id": "ed39338f26e44b018d125283d0412d84",
+      "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        332,
+        306,
+        96
+      ],
+      "cells": 9752832,
+      "steps": 7344,
+      "dt_seconds": 6.809195962610734e-17,
+      "spacing_um": 0.03571428571428571,
+      "simulated_time_fs": 500.06735149413225,
+      "cuda_event_elapsed_seconds": 130.48752124023437,
+      "synchronized_step_seconds": 130.4721675690016,
+      "compile_seconds": 3.0704274119998445,
+      "kernel_active_seconds": null,
+      "stage_through_steps_seconds": 163.06453139100267,
+      "setup_seconds": 28.95006486100101,
+      "wall_s": 182.1727381799974,
+      "wall_scope": "native through field export",
+      "worker_wall_s": 191.26402758900076,
+      "field_sha256": "12a3b1504ef07a6cc89452e4aa69dd004cbc8331c0d68ed03e1631aed4f1fd14",
+      "source_hashes": {
+        "source_E": "f5026eb4857716f66ef2ce19b6ec0b49b1be001fef30185ebd0b3263c96d790c",
+        "source_H": "de8ba01e9eefc8cc404861a25b98695d894efbe0354219e95df27b8c70f6ca75",
+        "source_offset_E": "5e5529b328d9c1ef83276390d43d1a8439aec76151f4d98a9752920e28d8d499",
+        "source_offset_H": "794d162eb492d3f3bece2c8aad3d72b6bc8d7a21959a076d77e0cdcd9305c69d"
+      },
+      "mode_hashes": {
+        "basis_E_0": "d5f65f8ee52ab41abe8c6b05f68920a04a4fd744b462262749e7221fa6f816d8",
+        "basis_H_0": "211272141d2824f8715646391a099cb6f7b3814964422f256a71d869a62f54ce",
+        "basis_E_1": "d5f65f8ee52ab41abe8c6b05f68920a04a4fd744b462262749e7221fa6f816d8",
+        "basis_H_1": "211272141d2824f8715646391a099cb6f7b3814964422f256a71d869a62f54ce",
+        "basis_E_2": "af97d2e59e574ff7732d27867017749626f2dc889585668056d484a87a199bb0",
+        "basis_H_2": "b2fa0cff2035ded2df49f28b93fc975dc46a167fca8d97671bfea3814624567a",
+        "basis_E_3": "af97d2e59e574ff7732d27867017749626f2dc889585668056d484a87a199bb0",
+        "basis_H_3": "b2fa0cff2035ded2df49f28b93fc975dc46a167fca8d97671bfea3814624567a"
+      },
+      "admitted_required_free_mib": 11690.556456295022,
+      "free_at_stage_launch_mib": 13325
+    },
+    "plus-half": {
+      "acquisition_id": "ae903743041a4eae9e3659f47a0c901a",
+      "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "grid_shape": [
+        332,
+        306,
+        96
+      ],
+      "cells": 9752832,
+      "steps": 156753,
+      "dt_seconds": 6.809195962610734e-17,
+      "spacing_um": 0.03571428571428571,
+      "simulated_time_fs": 10673.618947271203,
+      "cuda_event_elapsed_seconds": 3013.8064514160174,
+      "synchronized_step_seconds": 3012.8237560250273,
+      "compile_seconds": 16.608161559997825,
+      "kernel_active_seconds": null,
+      "stage_through_steps_seconds": 3096.140572471999,
+      "setup_seconds": 56.47754827599783,
+      "wall_s": 3125.701072721,
+      "wall_scope": "native through field export",
+      "worker_wall_s": 3143.406373056998,
+      "field_sha256": "844bed76fed2e82b94f80ea0476d53129a2014b53f0d9b37d1dae865dd1addad",
+      "source_hashes": {
+        "source_E": "24a1f3303b490bfff96d538efe91991b20c347d430d80c8ee5be3fa1993245cc",
+        "source_H": "041f23f3bfc2686ae69d8ba28f14910ca242c112104d5de7f6303050d1168a9b",
+        "source_offset_E": "5e5529b328d9c1ef83276390d43d1a8439aec76151f4d98a9752920e28d8d499",
+        "source_offset_H": "794d162eb492d3f3bece2c8aad3d72b6bc8d7a21959a076d77e0cdcd9305c69d"
+      },
+      "mode_hashes": {
+        "basis_E_0": "af97d2e59e574ff7732d27867017749626f2dc889585668056d484a87a199bb0",
+        "basis_H_0": "b2fa0cff2035ded2df49f28b93fc975dc46a167fca8d97671bfea3814624567a",
+        "basis_E_1": "af97d2e59e574ff7732d27867017749626f2dc889585668056d484a87a199bb0",
+        "basis_H_1": "b2fa0cff2035ded2df49f28b93fc975dc46a167fca8d97671bfea3814624567a",
+        "basis_E_2": "d5f65f8ee52ab41abe8c6b05f68920a04a4fd744b462262749e7221fa6f816d8",
+        "basis_H_2": "211272141d2824f8715646391a099cb6f7b3814964422f256a71d869a62f54ce",
+        "basis_E_3": "d5f65f8ee52ab41abe8c6b05f68920a04a4fd744b462262749e7221fa6f816d8",
+        "basis_H_3": "211272141d2824f8715646391a099cb6f7b3814964422f256a71d869a62f54ce"
+      },
+      "admitted_required_free_mib": 11690.556456295022,
+      "free_at_stage_launch_mib": 13309
+    }
+  },
+  "dense_local_spectra_sha256": "502c9459c50a54c9229969d29de86e37b49224418c98da35b193693ae2a34f14",
+  "spectral_bins": 1003,
+  "scope": "Independent 28-cell finite-height model. Every wavelength and complex phase uses its own two measured straight references and the registered physical planes. The three-mesh fit, local convergence, weak phases and commercial line comparison have independent outcomes."
+}
