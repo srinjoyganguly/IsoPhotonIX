@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -60,14 +61,28 @@ def grating_research_routes(*,with_measurements=True):
         stages=[case['stages'][role] for role in ('reference','device')]
         pair=next((p for p in proof['mesh_pairs'] if p['geometry']==r['geometry'] and
                    p['material']==r['material'] and p['meshes'][1]==r['resolution']),None)
+        planes = case['planes']
+        port_phases = []
+        for i, (valid, available) in enumerate(zip(case['valid_bins'], case['phase_qualified'], strict=True)):
+            port_phases.append([
+                math.atan2(case['native_S11_S21_imag'][i][j], case['native_S11_S21_real'][i][j])
+                if (valid and available[j] and (j == 1 or case['return_time_windows'] is not None)
+                    and case['native_S11_S21_power'][i][j] >= .02 ** 2) else None
+                for j in range(2)
+            ])
+        ports = dict(real=case['native_S11_S21_real'], imag=case['native_S11_S21_imag'], phase_rad=port_phases,
+                     guide_x_um=planes['target_guide_x_um'], input_z_um=planes.get('target_fiber_z_um', planes.get('target_beam_z_um')),
+                     phase_convention=planes['phase_convention'])
         external=case.get('vendor_S11_S21_spectral_phase_increments')
         r['measured']=dict(wavelength_um=case['wavelength_um'],local_power=[s[1] for s in case['native_S11_S21_power']],
             vendor_power=case['vendor_S21_power'],delta_pp=case['vendor_delta_percentage_points'],
             valid_bins=case['valid_bins'],vendor_power_pass=case['vendor_power_pass'],mean_abs_pp=case['vendor_mean_abs_pp'],
             cells=stages[1]['cells'],steps=[s['steps'] for s in stages],cuda_seconds=[s['cuda_event_elapsed_seconds'] for s in stages],
-            crop_pass=case['all_aperture_crops_pass'],field_crop=crops.get(case['arrays_sha256']),
+            ports=ports,crop_pass=case['all_aperture_crops_pass'],field_crop=crops.get(case['arrays_sha256']),
             vendor_guide_increment_rms_rad=external['guide']['rms'] if external else None,
             mesh_pair=dict(coarse=pair['meshes'][0],power_pass=pair['power_pass'],reflection_pass=pair['S11_difference_pass'],
+                           power_delta_pp=pair['power_delta_pp'], reflection_difference=pair['S11_complex_difference'],
+                           phase_delta_rad=pair['S11_S21_phase_delta_rad'], phase_pass=pair['S11_S21_phase_pass'],
                            guide_phase_pass=[s[1] for s in pair['S11_S21_phase_pass']]) if pair else None)
     return routes
 

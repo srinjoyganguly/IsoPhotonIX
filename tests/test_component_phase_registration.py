@@ -77,6 +77,9 @@ class PhaseRegistrationTests(unittest.TestCase):
         windows=grating_return_windows(report,archive,transfer,final)
         registered=np.asarray(windows['registered_real'])+1j*np.asarray(windows['registered_imag'])
         np.testing.assert_allclose(registered,samples*transfer)
+        without_windows=grating_phase_flags(archive,np.column_stack((final,np.ones(2))),None)
+        np.testing.assert_array_equal(without_windows[:,0],[False,False])
+        np.testing.assert_array_equal(without_windows[:,1],[True,True])
         flags=grating_phase_flags(archive,np.column_stack((final,np.ones(2))),windows)
         np.testing.assert_array_equal(flags,[[True,True],[False,True]])
         dev['return_reference_arrays_sha256']='different'

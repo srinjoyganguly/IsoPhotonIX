@@ -33,6 +33,29 @@ async function main(){
         assert.deepEqual(values,[String(Math.round(d.wavelength_um[i]*1000)),(100*d.local_power[i]).toFixed(2)+'%',
           (100*d.vendor_power[i]).toFixed(2)+'%',(d.delta_pp[i]>0?'+':'')+d.delta_pp[i].toFixed(2)]);
       }
+      await panel.getByText('Inspect complex port measurements',{exact:true}).click();
+      const signed=value=>(value>0?'+':'')+value.toFixed(5);
+      const gate=value=>value===null?'Unresolved':value?'Within limit':'Outside limit';
+      for(let i=0;i<d.wavelength_um.length;i++){
+        await panel.getByLabel('Port wavelength').selectOption(String(i));
+        for(const [j,key] of ['S11','S21'].entries()){
+          const real=d.ports.real[i][j],imag=d.ports.imag[i][j],phase=d.ports.phase_rad[i][j];
+          const complex=d.valid_bins[i]?real.toFixed(6)+' '+(imag<0?'−':'+')+' '+Math.abs(imag).toFixed(6)+'i':'Unresolved';
+          assert.equal(await panel.getByLabel(key+' complex amplitude').innerText(),complex);
+          assert.equal(await panel.getByLabel(key+' local phase').innerText(),phase===null?'Unresolved':signed(phase)+' rad');
+          if(d.mesh_pair){
+            const pair=d.mesh_pair,delta=pair.phase_delta_rad[i][j];
+            assert.equal(await panel.getByLabel(key+' mesh phase change').innerText(),
+              delta===null?'Unresolved':signed(delta)+' rad · '+gate(pair.phase_pass[i][j]));
+          }
+        }
+        if(d.mesh_pair){
+          const pass=d.mesh_pair.reflection_pass[i];
+          assert.equal(await panel.getByLabel('Weak return mesh difference').innerText(),
+            pass===null?'Unresolved':d.mesh_pair.reflection_difference[i].toFixed(6)+' · '+gate(pass));
+        }
+      }
+      await panel.getByText('Inspect complex port measurements',{exact:true}).click();
       if(d.field_crop){
         await panel.getByText('Inspect measured Ey field',{exact:true}).click();
         const field=panel.getByRole('region',{name:'Measured field plane'});
@@ -64,9 +87,15 @@ async function main(){
     const table=panel.getByRole('table');
     const bounds=await table.evaluate(el=>{const box=el.getBoundingClientRect();return [box.left,box.right,innerWidth];});
     assert.ok(bounds[0]>=-1 && bounds[1]<=bounds[2]+1,JSON.stringify(bounds));
+    await panel.getByText('Inspect complex port measurements',{exact:true}).click();
+    await panel.getByLabel('Port wavelength').selectOption('2');
+    const card=panel.getByRole('region',{name:'S21 port measurement'});
+    assert(await card.isVisible());
+    const portBounds=await card.evaluate(el=>{const box=el.getBoundingClientRect();return [box.left,box.right,innerWidth]});
+    assert.ok(portBounds[0]>=-1 && portBounds[1]<=portBounds[2]+1,JSON.stringify(portBounds));
     assert.deepEqual(errors,[]);
     await fs.writeFile(output,JSON.stringify({cases,desktop_px:1440,mobile_px:390,all_values_matched:true,
-      selected_mesh_and_geometry:true,explicit_target_still_required:true,page_errors:errors},null,2)+'\n',{flag:'wx'});
+      complex_ports_all_bins:true,signed_mesh_deltas:true,selected_mesh_and_geometry:true,explicit_target_still_required:true,page_errors:errors},null,2)+'\n',{flag:'wx'});
   }finally{await browser.close();}
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

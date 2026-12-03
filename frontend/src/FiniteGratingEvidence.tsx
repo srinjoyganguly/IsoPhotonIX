@@ -9,7 +9,14 @@ type Comparison = {
   wavelength_um:number[]; local_power:number[]; vendor_power:number[]; delta_pp:number[];
   valid_bins:boolean[]; vendor_power_pass:boolean[]; mean_abs_pp:number;
   cells:number; steps:number[]; cuda_seconds:number[]; crop_pass:boolean[];
-  mesh_pair:null|{coarse:number;power_pass:boolean[];reflection_pass:(boolean|null)[];guide_phase_pass:(boolean|null)[]};
+  ports:{
+    real:number[][]; imag:number[][]; phase_rad:(number|null)[][];
+    guide_x_um:number; input_z_um:number; phase_convention:string;
+  };
+  mesh_pair:null|{
+    coarse:number;power_pass:boolean[];reflection_pass:(boolean|null)[];guide_phase_pass:(boolean|null)[];
+    power_delta_pp:number[];reflection_difference:number[];phase_delta_rad:(number|null)[][];phase_pass:(boolean|null)[][];
+  };
   vendor_guide_increment_rms_rad:number|null; field_crop?:FieldCrop|null;
 };
 
@@ -42,6 +49,34 @@ function RecordedGratingField({crop}:{crop:FieldCrop}) {
   </details>;
 }
 
+function GratingPorts({data,source}:{data:Comparison;source:string}) {
+  const [index,setIndex]=useState(()=>Math.max(0,data.wavelength_um.indexOf(1.55)));
+  const {ports,mesh_pair:pair}=data;
+  const signed=(v:number,places=5)=>(v>0?'+':'')+v.toFixed(places);
+  const verdict=(v:boolean|null)=>v===null?'Unresolved':v?'Within limit':'Outside limit';
+  return <details className="fiber-field fiber-ports">
+    <summary>Inspect complex port measurements</summary>
+    <p>Incident power normalizes both amplitudes. The input reference is at z = {ports.input_z_um.toFixed(4)} µm and the guide reference is at x = {ports.guide_x_um.toFixed(4)} µm. {ports.phase_convention}</p>
+    <label>Port wavelength <select value={index} onChange={e=>setIndex(Number(e.target.value))}>
+      {data.wavelength_um.map((wave,i)=><option key={wave} value={i}>{Math.round(wave*1000)} nm</option>)}
+    </select></label>
+    <div className="fiber-port-grid">{['S11','S21'].map((channel,j)=>{
+      const real=ports.real[index][j],imag=ports.imag[index][j],phase=ports.phase_rad[index][j];
+      const delta=pair?.phase_delta_rad[index][j];
+      return <section key={channel} aria-label={channel+' port measurement'}>
+        <h4>{channel} · {j===0?'Return to input':'Output guide'}</h4>
+        <dl>
+          <dt>Complex amplitude</dt><dd><output aria-label={channel+' complex amplitude'}>{data.valid_bins[index]?real.toFixed(6)+' '+(imag<0?'−':'+')+' '+Math.abs(imag).toFixed(6)+'i':'Unresolved'}</output></dd>
+          <dt>Local phase</dt><dd><output aria-label={channel+' local phase'}>{phase===null?'Unresolved':signed(phase)+' rad'}</output></dd>
+          {pair&&<><dt>Mesh phase change</dt><dd><output aria-label={channel+' mesh phase change'}>{delta==null?'Unresolved':signed(delta)+' rad · '+verdict(pair.phase_pass[index][j])}</output></dd></>}
+        </dl>
+      </section>;
+    })}</div>
+    {pair&&<p>Compared with {pair.coarse} cells/µm, the guide power changes by {signed(pair.power_delta_pp[index],3)} percentage points. The complex return difference |ΔS11| is <output aria-label="Weak return mesh difference">{pair.reflection_pass[index]===null?'Unresolved':pair.reflection_difference[index].toFixed(6)+' · '+verdict(pair.reflection_pass[index])}</output>.</p>}
+    <p>Local phases require a qualified time window and amplitude of at least 0.02. Mesh limits are 0.10 rad for phase, 0.005 for |ΔS11| and 1 percentage point for guide power. {source==='Tidy3D'?'The published Tidy3D spectrum supplies guide power only.':'The published Ansys reference supports comparisons of phase increments.'}</p>
+  </details>;
+}
+
 export function FiniteGratingEvidence({routes,onConfigure}:{routes:FiniteGratingRoute[];onConfigure:(r:FiniteGratingRoute)=>void}) {
   const [selected,setSelected]=useState('');
   if (!routes.length) return null;
@@ -67,6 +102,7 @@ export function FiniteGratingEvidence({routes,onConfigure}:{routes:FiniteGrating
     <p>{data.vendor_guide_increment_rms_rad===null?'Tidy3D publishes a guide-power figure with ±0.08 dB digitization uncertainty here. External phase and reflection are unavailable.':
       `The RMS difference between successive guide-phase increments is ${data.vendor_guide_increment_rms_rad.toFixed(3)} rad. The filed Ansys fiber mode is flagged unverified, so its absolute phase is unresolved.`} <a href={source.url} target="_blank" rel="noreferrer">Published {source.name} example</a></p>
     <p>{data.cells.toLocaleString()} cells · {data.steps.map(n=>n.toLocaleString()).join(' + ')} reference and device steps · {data.cuda_seconds.map(n=>n.toFixed(2)).join(' + ')} elapsed CUDA seconds. Aperture checks passed at {counted(data.crop_pass)} wavelengths.</p>
+    <GratingPorts key={route.arrays_sha256} data={data} source={source.name}/>
     {data.field_crop&&<RecordedGratingField key={route.arrays_sha256} crop={data.field_crop}/>}
     <button type="button" className="button secondary compact" onClick={()=>onConfigure(route)}>Use these grating settings</button>
   </section>;

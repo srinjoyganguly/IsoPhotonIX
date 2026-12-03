@@ -1,6 +1,7 @@
 import base64
 import hashlib
 import json
+import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -27,6 +28,16 @@ class MeasuredGratingRoutes(unittest.TestCase):
                 self.assertTrue(all(native['valid_bins']))
                 measured=r['measured']
                 self.assertEqual(measured['local_power'],[v[1] for v in native['native_S11_S21_power']])
+                ports = measured['ports']
+                self.assertEqual(ports['real'],native['native_S11_S21_real'])
+                self.assertEqual(ports['imag'],native['native_S11_S21_imag'])
+                for i,mask in enumerate(native['phase_qualified']):
+                    for j,qualified in enumerate(mask):
+                        z=complex(ports['real'][i][j],ports['imag'][i][j])
+                        if qualified and abs(z)>=.02 and native['valid_bins'][i] and (j==1 or native['return_time_windows']):
+                            self.assertAlmostEqual(ports['phase_rad'][i][j],math.atan2(z.imag,z.real))
+                        else:
+                            self.assertIsNone(ports['phase_rad'][i][j])
                 self.assertEqual(measured['vendor_power'],native['vendor_S21_power'])
                 self.assertEqual(measured['steps'],[native['stages'][k]['steps'] for k in ('reference','device')])
                 crop=measured['field_crop']

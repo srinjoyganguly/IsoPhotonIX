@@ -214,7 +214,9 @@ def grating_phase_flags(a, s, returns=None):
         raise ValueError('Need three final guided-mode observations to test temporal phase.')
     np.testing.assert_allclose(history[-1],a['output_mode'],rtol=1e-7)
     flags = abs(s)>=S_FLOOR
-    if returns is not None:
+    if returns is None:
+        flags[:,0] = False
+    else:
         flags[:,0] &= np.asarray(returns['qualification']['phase_qualified'])
     flags[:,1] &= np.all(abs(np.angle(history[-2:]*history[-3:-1].conj()))<=.05,axis=0)
     return flags
