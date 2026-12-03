@@ -106,3 +106,19 @@
 .storage-dialog [aria-label="Historical numerical archives"] label{display:grid;gap:.35rem;margin:.7rem 0;font-size:.9rem}
 .storage-dialog [aria-label="Historical numerical archives"] select,.storage-dialog [aria-label="Historical numerical archives"] input{max-width:100%;min-width:0}
 .storage-dialog .archive-command,.storage-dialog .archive-digest{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.strip-mode-map{margin:1rem 0;max-width:32rem}
+.strip-mode-map figcaption{font-weight:600;margin-bottom:.5rem}
+.strip-mode-map canvas{display:block;width:min(100%,440px);height:auto;image-rendering:pixelated;cursor:crosshair}
+.strip-mode-map .strip-mode-legend{width:min(100%,440px);margin:.5rem 0 1rem}
+.strip-mode-legend>div:first-child{height:.8rem;border:1px solid var(--border,#8995a4)}
+.strip-mode-legend>div:last-child{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+
+.strip-map-frame{position:relative;width:min(100%,440px)}
+.strip-map-frame canvas{width:100%}
+.strip-core-outline{position:absolute;border:1px dashed white;box-shadow:0 0 0 1px #2d3034;pointer-events:none}
+.strip-native-cut{margin:.8rem 0}
+.strip-native-cut summary{cursor:pointer;font-weight:600}
+.strip-native-cut select{margin:.7rem .35rem}
+.strip-cut-chart svg{width:100%;height:auto;color:var(--accent,#416a87);border-bottom:1px solid currentColor;border-left:1px solid currentColor}
+.strip-cut-chart p{font-variant-numeric:tabular-nums}

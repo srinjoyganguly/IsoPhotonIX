@@ -1355,8 +1355,28 @@ def strip_example(family:Literal['quasi-TE','quasi-TM']='quasi-TE',resolution:in
     return strip_project(family=family,resolution=resolution).model_dump()
 
 
+@app.get('/api/jobs/{job_id}/strip-mode/cut')
+def strip_mode_cut(job_id:str,axis:Literal['y','z'],at_um:float,
+                   quantity:str=Query('intensity',pattern=r'^(?:intensity|power_x|epsilon|[EHD][xyz]_(?:real|imag|abs|phase))$'),
+                   format:Literal['json','csv']='json'):
+    from .strip_mode_results import CutCoordinateError, native_cut, cut_csv
+    job,folder=completed_output(job_id)
+    if job['config'].get('study_type')!='strip-vector-modes':
+        raise HTTPException(422,'Choose a completed finite strip vector mode.')
+    try:
+        cut=native_cut(folder,job['config'],quantity,axis,at_um)
+    except CutCoordinateError as exc:
+        raise HTTPException(422,str(exc)) from exc
+    except (ValueError,KeyError,TypeError,OSError) as exc:
+        raise HTTPException(409,'The saved native mode is inconsistent with its physical project or fields.') from exc
+    if format=='csv':
+        return Response(cut_csv(cut),media_type='text/csv',headers={
+            'Content-Disposition':f'attachment; filename="strip-{job_id[:8]}-{quantity}-along-{axis}.csv"'})
+    return cut
+
+
 @app.get('/api/jobs/{job_id}/strip-mode')
-def strip_mode_result(job_id:str,quantity:str=Query('intensity',pattern=r'^(?:intensity|power_x|epsilon|[EHD][xyz]_(?:real|imag))$')):
+def strip_mode_result(job_id:str,quantity:str=Query('intensity',pattern=r'^(?:intensity|power_x|epsilon|[EHD][xyz]_(?:real|imag|abs|phase))$')):
     from .strip_mode_results import response
     job,folder=completed_output(job_id)
     if job['config'].get('study_type')!='strip-vector-modes':

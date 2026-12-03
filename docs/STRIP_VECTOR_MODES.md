@@ -40,3 +40,13 @@ A qualified single-grid mode passes its frequency, polarization, symmetry, physi
 ## Offline replay
 
 The installed Studio’s quasi-TM result was exported and run independently as a standalone Python script and an executed Jupyter notebook. Both recomputed all seven arrays using the saved native code and the same MPB CPU versions. The two replay archives were byte-identical to each other. Relative to the original GUI job, the axes and epsilon were exact, the largest field difference was 2.46 × 10⁻¹³ in D, the effective index changed by 6.66 × 10⁻¹⁶ and the area by 5.00 × 10⁻¹⁶ µm². The notebook executed six code cells and rendered the measured mode. The reader independently checks the reported propagation constant against the sampled H and D fields through Maxwell’s curl equation. [Executable export verification](verification/strip-vector-modes-replays.json).
+
+## Inspect fields and export native profiles
+
+In **Studies & results**, choose electric intensity, signed forward power, permittivity, or the real part, imaginary part, magnitude or phase of any E, D or H component. The numerical cursor reports the native value at its physical y–z sample. Grey phase samples fall at or below 0.0001 of the peak magnitude of the entire corresponding vector field. The full native complex samples are retained in the run and its Python and notebook export. The phase zero is the dominant electric component at its amplitude maximum. Individual modes have their own phase gauge.
+
+**Fixed across runs** keeps a positive scale maximum for that physical quantity in the local browser. Signed data use equal positive and negative limits and phase uses a fixed cyclic range from −π to π. Turn on **Show designed core boundary** to overlay the physical rectangle on the measured field. Use **Inspect a full-resolution line cut** at the cursor to inspect or export every native sample along y or z, including when the displayed map has been subsampled. The CSV includes physical coordinates, units, qualification and a resolved-value flag. Unresolved phase samples have an empty value.
+
+```sh
+isophotonix guided-modes vector-cut strip-result --quantity Ez_phase --axis y --at-um 0 --format csv --output strip-y.csv
+```

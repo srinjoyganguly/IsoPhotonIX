@@ -9,7 +9,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "test:project": "node browser-project-studio.cjs",
     "test:browser": "node browser-smoke.cjs",
-    "test:geometry": "node --test geometry-model.test.mjs sketch-geometry.test.mjs",
+    "test:geometry": "node --test geometry-model.test.mjs sketch-geometry.test.mjs field-palette.test.mjs",
     "test:geometry:browser": "node browser-geometry-smoke.cjs",
     "test:sketch:browser": "node browser-sketch-smoke.cjs",
     "test:library:browser": "node browser-library-smoke.cjs",

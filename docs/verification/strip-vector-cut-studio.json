@@ -1,0 +1,130 @@
+{
+  "schema": "isophotonix-strip-vector-studio-v1",
+  "procedure": "scripts/check_strip_vector_studio.cjs",
+  "job_id": "fc9d6387bc1749b8925f7305bb51792d",
+  "hashes": {
+    "project": "a5bbe91326e5d59bfc67926f1414a510dc6608425c8f1fc53eb8fd666e9c1d6c",
+    "export": "1fd03d2c7073e5634844ca7855d01ad97ba6aa612aeef85bc0bf8e1e7b564a2a"
+  },
+  "native_grid": [
+    144,
+    144
+  ],
+  "scientific_colour_scales": true,
+  "family": "quasi-TM",
+  "actual_device": "CPU",
+  "mode_metrics": {
+    "n_eff": 1.7809002857838052,
+    "beta_rad_per_um": 7.219178393024988,
+    "frequency_per_um": 0.6451612903225763,
+    "relative_frequency_residual": 6.661338147750939e-15,
+    "mode_area_um2": 0.3573499024686572,
+    "power_integral": 1,
+    "electric_component_fraction": [
+      0.3097232255044876,
+      0.029487627080465345,
+      0.6607891474150469
+    ],
+    "edge_intensity_fraction": 0.00008789539633638077,
+    "dominant_even_overlap_y": 0.9999999999999979,
+    "dominant_even_overlap_z": 0.9999999999999983,
+    "native_group_velocity_over_c": 0.2773800622674292,
+    "energy_velocity_over_c": 0.27738006226742107,
+    "point_max_relative_field_error": 1.7865615558821628e-16,
+    "point_max_dielectric_error": 0,
+    "native_power_before_normalization": 0.13869003113371045,
+    "anchor_yz_index": [
+      72,
+      66
+    ],
+    "qualified": true,
+    "qualification_reasons": []
+  },
+  "samples": [
+    {
+      "quantity": "intensity",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": 3.551018070722847
+    },
+    {
+      "quantity": "epsilon",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": 12.075663669334666
+    },
+    {
+      "quantity": "power_x",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": 8.644072810618319
+    },
+    {
+      "quantity": "Ex_imag",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": 0.5507360103206385
+    },
+    {
+      "quantity": "Ez_real",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": 1.8020516638095547
+    },
+    {
+      "quantity": "Hx_imag",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": 0.3979431765654639
+    },
+    {
+      "quantity": "Hz_real",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": 0.012743668488185898
+    },
+    {
+      "quantity": "Dz_real",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": 21.76096980692913
+    },
+    {
+      "quantity": "Ez_abs",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": 1.8020516638095547
+    },
+    {
+      "quantity": "Ez_phase",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": -3.012288581323991e-13
+    },
+    {
+      "quantity": "Ex_phase",
+      "y_um": 0.02083333333333326,
+      "z_um": -0.02083333333333326,
+      "sample": 1.5709190990087485
+    }
+  ],
+  "cuts": [
+    {
+      "axis": "y",
+      "rows": 144,
+      "fixed_um": 0,
+      "sha256": "e3cb9fd714cf6dc1842ddd6bdce9eaed52246b5ab8287b93e0b14782fe000eab"
+    },
+    {
+      "axis": "z",
+      "rows": 144,
+      "fixed_um": 0,
+      "sha256": "a359d62a587d208130ebfe58878d82db4e5815627a590ecc507f0e568689c1eb"
+    }
+  ],
+  "explicit_target": true,
+  "invalid_mesh_rejected": true,
+  "mobile_fit": true,
+  "page_errors": [],
+  "remote_requests": []
+}

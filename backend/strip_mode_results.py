@@ -1,10 +1,12 @@
 """Read persisted full-vector MPB fields and reconstruct modal observables from the samples."""
 import json
+import zipfile
 from pathlib import Path
 
 import numpy as np
 
 from .strip_mode_geometry import strip_spec
+from .archive_io import open_artifact
 
 
 def read_fields(directory,config,metadata):
@@ -12,11 +14,16 @@ def read_fields(directory,config,metadata):
     if (metadata.get('config')!=config or metadata.get('solver')!='mpb' or metadata.get('device')!='cpu'
             or metadata.get('actual_device')!='CPU' or metadata.get('dimensions')!='2D cross-section'):
         raise ValueError('Stored strip mode has a different physical project, device or field dimension.')
-    with np.load(Path(directory)/'arrays.npz',allow_pickle=False) as raw:
-        names={'y_um','z_um','epsilon','electric','displacement','magnetic','power_x'}
-        if set(raw.files)!=names:
-            raise ValueError('The transverse mode requires complete complex E, D and H fields.')
-        arrays={k:raw[k] for k in names}
+    names = {'y_um', 'z_um', 'epsilon', 'electric', 'displacement', 'magnetic', 'power_x'}
+    with open_artifact(Path(directory)/'arrays.npz') as source:
+        with zipfile.ZipFile(source) as archive:
+            members = archive.infolist()
+            if (len(members) != len(names) or {m.filename for m in members} != {k+'.npy' for k in names}
+                    or any(m.file_size > 3*400_000*16+4096 for m in members)):
+                raise ValueError('The native archive must contain exactly the seven bounded physical arrays.')
+        source.seek(0)
+        with np.load(source, allow_pickle=False) as raw:
+            arrays = {k:raw[k] for k in names}
     y,z=arrays['y_um'],arrays['z_um'];shape=(len(y),len(z))
     eps=arrays['epsilon'];e,h,d=[arrays[k] for k in ('electric','magnetic','displacement')]
     sy,sz=spec['span_y_um'],spec['span_z_um']
@@ -119,19 +126,82 @@ def read_fields(directory,config,metadata):
     return arrays
 
 
-def response(directory,config,quantity='intensity'):
-    metadata=json.loads((Path(directory)/'metadata.json').read_bytes())
-    a=read_fields(directory,config,metadata)
-    fields={'intensity':lambda:np.sum(abs(a['electric'])**2,axis=0),'power_x':lambda:a['power_x'],
-            'epsilon':lambda:a['epsilon']}
-    if quantity in fields:
-        v=fields[quantity]()
-    elif len(quantity)==7 and quantity[0] in 'EHD' and quantity[1] in 'xyz' and quantity[2:] in ('_real','_imag'):
-        raw=a[{'E':'electric','H':'magnetic','D':'displacement'}[quantity[0]]]['xyz'.index(quantity[1])]
-        v=raw.real if quantity.endswith('real') else raw.imag
+def _quantity(directory, config, quantity):
+    with open_artifact(Path(directory)/'metadata.json') as source:
+        metadata = json.load(source)
+    arrays = read_fields(directory, config, metadata)
+    phase = None
+    supported = None
+    if quantity == 'intensity':
+        values = np.sum(abs(arrays['electric'])**2, axis=0)
+    elif quantity in ('epsilon', 'power_x'):
+        values = arrays[quantity]
     else:
-        raise ValueError('Choose intensity, power_x, epsilon, or a real or imaginary vector component.')
-    stride_y=max(1,(len(a['y_um'])+191)//192);stride_z=max(1,(len(a['z_um'])+191)//192)
-    return dict(metadata=metadata,quantity=quantity,y_um=a['y_um'][::stride_y].tolist(),z_um=a['z_um'][::stride_z].tolist(),
-                field=v[::stride_y,::stride_z].T.tolist(),display_order='z,y',display_stride=[stride_y,stride_z],
-                native_min=float(v.min()),native_max=float(v.max()))
+        component, separator, part = quantity.partition('_')
+        if (not separator or len(component) != 2 or component[0] not in 'EHD'
+                or component[1] not in 'xyz' or part not in ('real', 'imag', 'abs', 'phase')):
+            raise ValueError('Choose intensity, power_x, epsilon, or a complex field component.')
+        fields = arrays[{'E':'electric','H':'magnetic','D':'displacement'}[component[0]]]
+        vector = fields['xyz'.index(component[1])]
+        if part == 'phase':
+            # Display convention only. Weak samples remain intact in the native archive.
+            peak = float(np.sqrt(np.sum(abs(fields)**2, axis=0)).max())
+            supported = abs(vector) > 1e-4 * peak
+            values = np.angle(vector)
+            phase = {'relative_amplitude_floor': 1e-4, 'absolute_amplitude_floor': 1e-4 * peak,
+                     'reference': 'maximum native vector magnitude', 'resolved_nodes':int(supported.sum()),
+                     'total_nodes':int(supported.size)}
+        else:
+            values = {'real':lambda:vector.real, 'imag':lambda:vector.imag, 'abs':lambda:abs(vector)}[part]()
+
+    return metadata, arrays['y_um'], arrays['z_um'], values, phase, supported
+
+
+def response(directory, config, quantity='intensity'):
+    metadata, y, z, values, phase, supported = _quantity(directory, config, quantity)
+    stride_y, stride_z = max(1,(len(y)+191)//192), max(1,(len(z)+191)//192)
+    view = values[::stride_y,::stride_z].T
+    domain = values if phase is None else values[supported]
+    if phase is not None:
+        view = np.where(supported[::stride_y,::stride_z].T, view.astype(object), None)
+    return dict(metadata=metadata, quantity=quantity, y_um=y[::stride_y].tolist(), z_um=z[::stride_z].tolist(),
+                field=view.tolist(), display_order='z,y', display_stride=[stride_y,stride_z],
+                native_min=float(domain.min()) if domain.size else None,
+                native_max=float(domain.max()) if domain.size else None, phase_support=phase)
+
+class CutCoordinateError(ValueError):
+    """The requested physical plane has no coordinate in the measured interval."""
+
+
+def native_cut(directory, config, quantity, axis, at_um):
+    """Read every physical sample along an axis at the nearest measured orthogonal node."""
+    metadata, y, z, values, phase, supported = _quantity(directory, config, quantity)
+    if axis not in ('y', 'z'):
+        raise CutCoordinateError('Choose the varying physical axis y or z.')
+    varying, fixed = (y, z) if axis == 'y' else (z, y)
+    if not np.isfinite(at_um) or at_um < fixed[0] or at_um > fixed[-1]:
+        raise CutCoordinateError(f'Choose a fixed coordinate within the sampled interval [{fixed[0]:g}, {fixed[-1]:g}] µm.')
+    index = int(np.argmin(abs(fixed - at_um)))
+    selector = (slice(None), index) if axis == 'y' else (index, slice(None))
+    selected = values[selector]
+    if supported is not None:
+        selected = np.where(supported[selector], selected.astype(object), None)
+    unit = ('rad' if phase is not None else 'dimensionless' if quantity=='epsilon'
+            else 'normalized power/um^2' if quantity=='power_x' else 'unit-forward-power normalization')
+    return dict(quantity=quantity, unit=unit, axis=axis, fixed_axis='z' if axis=='y' else 'y',
+                requested_um=at_um, sampled_um=float(fixed[index]), coordinate_um=varying.tolist(),
+                values=selected.tolist(), phase_support=phase, wavelength_um=config['wavelength_um'],
+                family=config['family'], mode_qualified=metadata['metrics']['qualified'])
+
+
+def cut_csv(cut):
+    import csv
+    import io
+    output = io.StringIO(newline='')
+    writer = csv.writer(output, lineterminator='\n')
+    writer.writerow(('y_um','z_um','quantity','value','unit','resolved','family','wavelength_um','mode_qualified'))
+    for coordinate, value in zip(cut['coordinate_um'],cut['values'],strict=True):
+        yz = (coordinate,cut['sampled_um']) if cut['axis']=='y' else (cut['sampled_um'],coordinate)
+        writer.writerow((*yz,cut['quantity'],value,cut['unit'],int(value is not None),cut['family'],
+                         cut['wavelength_um'],int(cut['mode_qualified'])))
+    return output.getvalue()

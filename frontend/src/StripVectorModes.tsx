@@ -1,4 +1,5 @@
-import {useEffect,useRef,useState,useMemo} from 'react';
+import {StripFieldMap} from './StripFieldMap';
+import {useEffect,useState,useMemo} from 'react';
 import {request} from './api';
 import type {Project,StripModeStudy} from './projectStore';
 import {useStudyAdmission} from './ProjectModalStudy';
@@ -38,46 +39,26 @@ export function StripModeForm({project,study,onApply}:{project:Project;study?:St
   </form>;
 }
 
-type Result={quantity:string;field:number[][];y_um:number[];z_um:number[];native_min:number;native_max:number;display_stride:number[];
+export type StripFieldResult={quantity:string;field:(number|null)[][];y_um:number[];z_um:number[];native_min:number|null;native_max:number|null;phase_support:{relative_amplitude_floor:number;resolved_nodes:number;total_nodes:number}|null;display_stride:number[];
   metadata:{config:Config;actual_device:string;grid_shape_yz:number[];metrics:{qualified:boolean;qualification_reasons:string[];n_eff:number;
     mode_area_um2:number;power_integral:number;energy_velocity_over_c:number;edge_intensity_fraction:number;relative_frequency_residual:number}}};
 const labels:Record<string,string>={intensity:'Electric intensity |E|²',power_x:'Signed forward power density',epsilon:'Relative permittivity'};
-for(const k of ['E','H','D'])for(const a of ['x','y','z'])for(const part of ['real','imag'])labels[k+a+'_'+part]=k+a+' · '+(part==='real'?'real':'imaginary');
-function StripMap({data}:{data:Result}){
-  const canvas=useRef<HTMLCanvasElement>(null),[iy,setY]=useState(Math.floor(data.y_um.length/2)),[iz,setZ]=useState(Math.floor(data.z_um.length/2));
-  const nx=data.y_um.length,nz=data.z_um.length;const y=Math.min(iy,nx-1),z=Math.min(iz,nz-1);
-  useEffect(()=>{
-    const ctx=canvas.current?.getContext('2d');if(!ctx)return;
-    const img=ctx.createImageData(nx,nz),signed=data.native_min<0&&data.quantity!=='epsilon'&&data.quantity!=='intensity';
-    const peak=Math.max(Math.abs(data.native_min),Math.abs(data.native_max),Number.MIN_VALUE);
-    for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
-      const v=data.field[j][i],t=signed?v/peak:(v-data.native_min)/(data.native_max-data.native_min||1);
-      const rgb=signed?(t<0?[242+201*t,244+158*t,246+57*t]:[242-50*t,244-189*t,246-153*t]):
-        [19+210*t*t,34+182*t,65+96*Math.sin(Math.PI*t/2)];
-      const k=4*((nz-1-j)*nx+i);for(let c=0;c<3;c++)img.data[k+c]=rgb[c];img.data[k+3]=255;
-    }
-    ctx.putImageData(img,0,0);
-  },[data,nx,nz]);
-  return <figure style={{margin:'1rem 0'}}><figcaption>{labels[data.quantity]} · y horizontal, z vertical</figcaption>
-    <canvas ref={canvas} width={nx} height={nz} role="img" aria-label={'Measured transverse '+labels[data.quantity]}
-      style={{display:'block',width:'min(100%, 440px)',height:'auto',aspectRatio:String(data.metadata.config.geometry.domain.y/data.metadata.config.geometry.domain.z),imageRendering:'pixelated',cursor:'crosshair'}}
-      onPointerDown={e=>{const r=e.currentTarget.getBoundingClientRect();setY(Math.max(0,Math.min(nx-1,Math.floor((e.clientX-r.left)/r.width*nx))));setZ(Math.max(0,Math.min(nz-1,nz-1-Math.floor((e.clientY-r.top)/r.height*nz))));}}/>
-    <p>Native range {fmt(data.native_min)} to {fmt(data.native_max)}. Display stride y × z · {data.display_stride.join(' × ')}.</p>
-    <div className="field-grid"><label>y sample<input type="range" min={0} max={nx-1} value={y} onChange={e=>setY(Number(e.target.value))}/></label>
-    <label>z sample<input type="range" min={0} max={nz-1} value={z} onChange={e=>setZ(Number(e.target.value))}/></label></div>
-    <output aria-label="Physical field sample" data-value={data.field[z][y]}>y {fmt(data.y_um[y])} µm · z {fmt(data.z_um[z])} µm · {fmt(data.field[z][y])}</output></figure>;
+for(const k of ['E','H','D'])for(const a of ['x','y','z']){
+  for(const [part,title] of Object.entries({real:'real',imag:'imaginary',abs:'magnitude',phase:'phase'})){
+    labels[k+a+'_'+part]=k+a+' · '+title;
+  }
 }
 export function StripModeResults({id}:{id:string}){
-  const [quantity,setQuantity]=useState('intensity'),[result,setResult]=useState<Result>(),[error,setError]=useState('');
+  const [quantity,setQuantity]=useState('intensity'),[result,setResult]=useState<StripFieldResult>(),[error,setError]=useState('');
   useEffect(()=>{let live=true;setResult(undefined);setError('');
-    request<Result>('/api/jobs/'+id+'/strip-mode?quantity='+quantity).then(r=>{if(live)setResult(r);}).catch(e=>{if(live)setError(e.message);});
+    request<StripFieldResult>('/api/jobs/'+id+'/strip-mode?quantity='+quantity).then(r=>{if(live)setResult(r);}).catch(e=>{if(live)setError(e.message);});
     return()=>{live=false;};},[id,quantity]);
   const m=result?.metadata.metrics;
   return <section className="studio-card" aria-label="Measured rectangular strip mode"><h3>Transverse vector mode</h3>
     <label>Displayed physical quantity<select value={quantity} onChange={e=>setQuantity(e.target.value)}>{Object.entries(labels).map(([k,s])=><option key={k} value={k}>{s}</option>)}</select></label>
     {error?<p role="alert">{error}</p>:result&&m?<><p><strong>{result.metadata.config.family} · n_eff {fmt(m.n_eff)}</strong> · mode area {fmt(m.mode_area_um2)} µm²</p>
       <p role="status">{m.qualified?'Native mode checks passed':'Qualification withheld · '+m.qualification_reasons.join(', ')}</p>
-      <StripMap data={result}/><p>{result.metadata.grid_shape_yz.join(' × ')} native samples · edge intensity {fmt(100*m.edge_intensity_fraction)}% ·
+      <StripFieldMap key={quantity} data={result} label={labels[quantity]} job={id}/><p>{result.metadata.grid_shape_yz.join(' × ')} native samples · edge intensity {fmt(100*m.edge_intensity_fraction)}% ·
       frequency residual {m.relative_frequency_residual.toExponential(2)} · normalized forward power {fmt(m.power_integral)}.</p>
       <p>The area integrates all three electric components. This model extends the core uniformly along x. Refine the transverse grid and cladding window to check convergence.</p></>:<p role="status">Reading the native vector field…</p>}
   </section>;

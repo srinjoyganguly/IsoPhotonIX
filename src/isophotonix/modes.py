@@ -5,7 +5,7 @@ from pathlib import Path
 from .project import normalize_project, save_project
 from backend.mode_area import dual_widths, electric_mode_area
 from backend.strip_modes import strip_project
-from backend.strip_mode_results import response as _strip_response
+from backend.strip_mode_results import response as _strip_response, native_cut, cut_csv
 from backend.slab_modes import SlabModeStudy, example_modes
 from backend.slab_mode_results import response as read_mode_result
 
@@ -27,6 +27,11 @@ def read_strip_mode(run,quantity='intensity'):
     return _strip_response(root,json.loads((root/'config.json').read_bytes()),quantity)
 
 
+def read_strip_cut(run, quantity, axis, at_um):
+    root=Path(run)
+    return native_cut(root,json.loads((root/'config.json').read_bytes()),quantity,axis,at_um)
+
+
 def add_cli(commands):
     cmd=commands.add_parser('guided-modes',help='create or inspect a saved symmetric dielectric slab mode study')
     operations=cmd.add_subparsers(dest='operation',required=True)
@@ -42,6 +47,13 @@ def add_cli(commands):
     field.add_argument('run',type=Path)
     field.add_argument('--quantity',default='intensity')
     field.add_argument('--output','-o',type=Path)
+    cut=operations.add_parser('vector-cut',help='export a full-resolution physical line of the saved strip mode')
+    cut.add_argument('run',type=Path)
+    cut.add_argument('--axis',choices=['y','z'],required=True,help='axis along which samples vary')
+    cut.add_argument('--at-um',type=float,required=True,help='coordinate on the other transverse axis')
+    cut.add_argument('--quantity',default='intensity')
+    cut.add_argument('--format',choices=['json','csv'],default='json')
+    cut.add_argument('--output','-o',type=Path)
     evidence=operations.add_parser('strip-area',help='inspect measured native strip mode areas, grid sensitivity and the published comparison')
     evidence.add_argument('--output','-o',type=Path)
     read=operations.add_parser('spectrum',help='inspect modal dispersion and a selected physical field')
@@ -58,6 +70,14 @@ def run_cli(args):
     else:
         if args.operation=='strip-area':result=strip_area_evidence()
         elif args.operation=='vector-field':result=read_strip_mode(args.run,args.quantity)
+        elif args.operation=='vector-cut':
+            result=read_strip_cut(args.run,args.quantity,args.axis,args.at_um)
+            if args.format=='csv':
+                data=cut_csv(result)
+                if args.output is None:print(data,end='')
+                else:
+                    with args.output.open('x',newline='') as f:f.write(data)
+                return 0
         else:result=read_mode_result(args.run,args.sample,args.order)
         if args.output is not None:
             with args.output.open('x') as f:json.dump(result,f,allow_nan=False)

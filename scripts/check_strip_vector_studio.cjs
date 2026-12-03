@@ -32,18 +32,45 @@ async function main(){
     const panel=page.getByRole('region',{name:'Measured rectangular strip mode'});
     await panel.waitFor({timeout:240000});const sample=panel.getByLabel('Physical field sample');
     const metrics=[],hashes={project:projectHash};
-    for(const quantity of ['intensity','epsilon','power_x','Ex_imag','Ez_real','Hx_imag','Hz_real','Dz_real']){
+    for(const quantity of ['intensity','epsilon','power_x','Ex_imag','Ez_real','Hx_imag','Hz_real','Dz_real','Ez_abs','Ez_phase','Ex_phase']){
       const control=select('Displayed physical quantity');
       if(quantity!=='intensity')await control.selectOption(quantity);
       const expectedMap=await (await page.request.get(origin+'/api/jobs/'+job+'/strip-mode?quantity='+quantity)).json();
       assert.equal(expectedMap.quantity,quantity);await panel.locator('canvas').waitFor();
       // A quantity change replaces the canvas and resets its coordinate cursor.
       const y=Math.floor(expectedMap.y_um.length/2),z=Math.floor(expectedMap.z_um.length/2);
-      await page.waitForFunction(v=>Number(document.querySelector('[aria-label="Physical field sample"]')?.dataset.value)===v,expectedMap.field[z][y]);
+      await page.waitForFunction(v=>document.querySelector('[aria-label="Physical field sample"]')?.dataset.value===v,
+        String(expectedMap.field[z][y]??'unresolved'));
       await label('y sample').focus();await page.keyboard.press('ArrowRight');
       await label('z sample').focus();await page.keyboard.press('ArrowLeft');
-      assert.equal(Number(await sample.getAttribute('data-value')),expectedMap.field[z-1][y+1]);
+      assert.equal(await sample.getAttribute('data-value'),String(expectedMap.field[z-1][y+1]??'unresolved'));
+      if(quantity==='Ez_abs'){
+        await select('Colour scale').selectOption('fixed');await label('Scale maximum').fill('3.5');
+        assert.equal(await sample.getAttribute('data-value'),String(expectedMap.field[z-1][y+1]));
+        assert((await panel.getByLabel('Field colour scale').innerText()).includes('3.5'));
+      }
+      if(quantity.endsWith('_phase')){
+        assert.equal(await select('Colour scale').count(),0);
+        assert.equal(expectedMap.phase_support.relative_amplitude_floor,1e-4);
+        assert((await panel.getByLabel('Field colour scale').innerText()).includes('3.14159'));
+      }
       metrics.push({quantity,y_um:expectedMap.y_um[y+1],z_um:expectedMap.z_um[z-1],sample:expectedMap.field[z-1][y+1]});
+    }
+    await select('Displayed physical quantity').selectOption('Ez_abs');
+    await page.getByLabel('Scale maximum').waitFor();assert.equal(await page.getByLabel('Scale maximum').inputValue(),'3.5');
+    await label('Show designed core boundary').check();assert.equal(await panel.locator('.strip-core-outline').count(),1);
+    await panel.getByText('Inspect a full-resolution line cut',{exact:true}).click();
+    const cuts=[];
+    for(const axis of ['y','z']){
+      await select('Line-cut axis').selectOption(axis);
+      const link=panel.getByRole('link',{name:'Download native line CSV'});await link.waitFor();
+      await page.waitForFunction(a=>document.querySelector('a[download][href*="/strip-mode/cut"]')?.href.includes('axis='+a),axis);
+      const url=await link.getAttribute('href'),csv=await download(link,'cut-'+axis+'.csv');
+      const raw=await (await page.request.get(origin+url.replace('&format=csv',''))).json();
+      const lines=(await fs.readFile(path.join(out,'cut-'+axis+'.csv'),'utf8')).trimEnd().split('\n');
+      assert.equal(lines.length,raw.coordinate_um.length+1);
+      assert.deepEqual(lines.slice(1).map(line=>Number(line.split(',')[3])),raw.values);
+      cuts.push({axis,rows:raw.values.length,fixed_um:raw.sampled_um,sha256:csv});
     }
     const result=await (await page.request.get(origin+'/api/jobs/'+job+'/strip-mode')).json();
     assert.equal(result.metadata.actual_device,'CPU');assert.equal(result.metadata.config.family,'quasi-TM');
@@ -54,8 +81,8 @@ async function main(){
     const box=await panel.boundingBox();assert(box.x>=-1&&box.x+box.width<=391);
     await panel.screenshot({path:path.join(out,'mobile.png')});assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
     const record={schema:'isophotonix-strip-vector-studio-v1',procedure:'scripts/check_strip_vector_studio.cjs',job_id:job,
-      hashes,native_grid:result.metadata.grid_shape_yz,family:result.metadata.config.family,actual_device:result.metadata.actual_device,
-      mode_metrics:result.metadata.metrics,samples:metrics,explicit_target:true,invalid_mesh_rejected:true,mobile_fit:true,page_errors:errors,remote_requests:remote};
+      hashes,native_grid:result.metadata.grid_shape_yz,scientific_colour_scales:true,family:result.metadata.config.family,actual_device:result.metadata.actual_device,
+      mode_metrics:result.metadata.metrics,samples:metrics,cuts,explicit_target:true,invalid_mesh_rejected:true,mobile_fit:true,page_errors:errors,remote_requests:remote};
     await fs.writeFile(receipt,JSON.stringify(record,null,2)+'\n');console.log(job,record.native_grid,record.mode_metrics.n_eff);
   } finally{await browser.close();}
 }
