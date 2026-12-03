@@ -68,7 +68,7 @@ def predict(folder):
 
 def compare(prediction, spectrum):
     r=json.loads(spectrum.read_bytes());m=r['mesh_comparison']
-    use=np.asarray(m['phase_available'],dtype=bool) if 'phase_available' in m else np.asarray(r['phase_anchor_qualified'],dtype=bool)
+    use=np.asarray(m['guide_phase_available'],dtype=bool)
     actual=np.asarray(m['guide_phase_delta_rad'])
     predicted=np.asarray(prediction['predicted_principal_delta_rad'])
     residue=np.angle(np.exp(1j*(actual-predicted)))
