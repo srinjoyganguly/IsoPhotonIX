@@ -587,7 +587,7 @@ def plot_geometry(geometry, *, show_hidden=False):
 
 def main(config):
     parser = argparse.ArgumentParser(description='Reproduce an exported local photonics study with the bundled solver implementation.')
-    parser.add_argument('--solver-python', help='Interpreter containing the selected solver; defaults to SOLVER_PYTHON or this Python.')
+    parser.add_argument('--solver-python', help='Interpreter containing the selected solver. Defaults to its configured environment (for example, BEAMZ_PYTHON).')
     parser.add_argument('--output', type=Path, help='New output directory; never overwrites a previous run.')
     parser.add_argument('--timeout', type=int, default=1800, help='Wall-clock cap in seconds; does not alter physical simulation time.')
     args = parser.parse_args()

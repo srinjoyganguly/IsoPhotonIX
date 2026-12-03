@@ -1330,10 +1330,12 @@ def eme_result(job_id:str,port:int=Query(0,ge=0,le=1),component:Literal['Ez','Hx
 
 
 @app.get('/api/beamz/planar/example')
-def beamz_planar_example(kind:Literal['gap','straight']='gap'):
+def beamz_planar_example(kind:Literal['gap','straight','wide-gap','weak-insert']='gap'):
     from .beamz_planar import example_planar
     from .project import normalize_project
-    return normalize_project(example_planar(.125 if kind=='gap' else 0.).model_dump()).model_dump()
+    gap,width,index={'gap':(.125,1.,None),'straight':(0.,1.,None),
+                     'wide-gap':(.125,1.5,None),'weak-insert':(.5,1.5,1.98)}[kind]
+    return normalize_project(example_planar(gap,width=width,insert_index=index).model_dump()).model_dump()
 
 
 @app.get('/api/beamz/planar/target')

@@ -49,7 +49,7 @@ export type BeamzPlanarStudy={id:string;name:string;settings:{schema_version:12;
   input_core_object_id:string;output_core_object_id:string;cladding_index:number;source_x_um:number;input_plane_x_um:number;output_plane_x_um:number;
   aperture_um:number;wavelength_um:number[];resolution:number;pml_um:number;duration_fs:number}};
 export function isBeamzPlanarStudy(s:ProjectStudy):s is BeamzPlanarStudy{return s.settings.study_type==='beamz-planar';}
-export async function beamzPlanarStarter():Promise<GeometryDocument>{return (await request<Project>('/api/beamz/planar/example')).geometry;}
+export async function beamzPlanarStarter(kind:'gap'|'wide-gap'|'weak-insert'='gap'):Promise<GeometryDocument>{return (await request<Project>(`/api/beamz/planar/example?kind=${kind}`)).geometry;}
 export type ScalarWaveStudy={id:string;name:string;settings:{schema_version:13;study_type:'scalar-angular-spectrum';solver:'angular-spectrum';device:'cpu'|'gpu';
   wavelength_um:number;medium_index:number;points_x:number;points_y:number;padding_factor:number;distances_um:number[];
   source_type:'gaussian'|'uniform';waist_um:number|null;aperture:'none'|'circle'|'slit';

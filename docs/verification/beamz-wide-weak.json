@@ -1,0 +1,621 @@
+{
+  "protocol_sha256": "a29874a471dced338b3746c439617aae7a269c7be85b3e7904d618281cf8bd1e",
+  "complete_qualification_sha256": "b8bb3401ba85429b3a4a73e95203902672d23021f87077317b57afc350e7b146",
+  "scope": "Finite, lossless, scalar xy waveguides invariant along z. The backward phase floor is 0.001 in power. Cartesian projections can detect weaker amplitudes after control and independently measured time-window floors.",
+  "all_registered_checks_pass": true,
+  "mesh_pairs": {
+    "wide-gap": {
+      "max_abs_power_change": 0.0028339415211433433,
+      "through_phase_delta_rad": [
+        -0.054262045538329765,
+        -0.04892670081802172,
+        -0.04424890557374495
+      ],
+      "pass_mesh": true
+    },
+    "weak": {
+      "max_abs_power_change": 2.437379068365164e-05,
+      "through_phase_delta_rad": [
+        -0.05460435475169221,
+        -0.04918604855254754,
+        -0.04444322827333768
+      ],
+      "pass_mesh": true
+    },
+    "null": {
+      "max_abs_power_change": 2.045958202456788e-05,
+      "through_phase_delta_rad": [
+        -0.05505973267162558,
+        -0.04959688310830808,
+        -0.044814772749281896
+      ],
+      "pass_mesh": true
+    }
+  },
+  "rows": [
+    {
+      "design": "wide-gap",
+      "cells_per_um": 24,
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "cells": 27648,
+      "native_arrays_sha256": "abd111fe1d987ae1aa326f14a45a566566d8f4a76ffd682d1e9037cb1bd3581d",
+      "config_sha256": "a2c546899908f40cbf78a9fbce63801a5a61d5449988484aa092e7f84b351375",
+      "T_BeamZ": [
+        0.9447539285961204,
+        0.9475701851637789,
+        0.9502883231197803
+      ],
+      "T_Meep": [
+        0.9449615550387894,
+        0.9475787113729951,
+        0.9501614295528058
+      ],
+      "abs_r_BeamZ": [
+        0.23016206077357326,
+        0.22385028178557437,
+        0.21779987517298874
+      ],
+      "abs_r_Meep": [
+        0.2167854142927753,
+        0.2117107767628709,
+        0.2067100678861698
+      ],
+      "through_phase_delta_rad": [
+        -0.001619786204701638,
+        -0.0013941780520872525,
+        -0.0012400614403130083
+      ],
+      "reflection_phase_delta_rad": [
+        -0.0007459019729644745,
+        -0.0005835691903532057,
+        -0.0005399895908585787
+      ],
+      "backward_phase_mask": [
+        true,
+        true,
+        true
+      ],
+      "late_BeamZ": [
+        3.476831766637409e-06,
+        2.3169426677983765e-06,
+        1.7956189372591171e-06
+      ],
+      "modal_fit_residual": [
+        0.050003198664434284,
+        0.03986995022085106,
+        0.03808258942669831
+      ],
+      "native_projection_valid": [
+        true,
+        true,
+        true
+      ],
+      "checks": {
+        "both_time_windows": true,
+        "eligible_modes": true,
+        "power_vs_meep": true,
+        "through_phase_vs_meep": true
+      },
+      "independent_Meep": {
+        "straight_receipt": {
+          "sha256": "6c49a289d43bb2e78bfba7225945433cc91ea0728523319f47120ae18fd71443",
+          "meep": "1.35.0",
+          "wall_s": 2.4829085669998676,
+          "gap_um": 0.0,
+          "width_um": 1.5,
+          "fill_index": null
+        },
+        "gap_receipt": {
+          "sha256": "4dde4368423475762fe2dcfd272c6e6f94446181e05f41a5b405a86ff8fc1016",
+          "meep": "1.35.0",
+          "wall_s": 2.0889260439998907,
+          "gap_um": 0.125,
+          "width_um": 1.5,
+          "fill_index": null
+        }
+      },
+      "native_BeamZ_wall_seconds": {
+        "reference": 25.1199759000001,
+        "device": 6.274043208999956
+      }
+    },
+    {
+      "design": "weak",
+      "cells_per_um": 24,
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "cells": 27648,
+      "native_arrays_sha256": "cad6925ddc956b5e6363253618b5f0eddabb3b1571fa87046aad04cca70b7b9b",
+      "config_sha256": "37adadbf2f8103496fd970999bdcf5ad0b2e32bbf571beea109d4664e3f2f7a9",
+      "T_BeamZ": [
+        0.9999300817806033,
+        0.999932929577759,
+        0.9999406131705643
+      ],
+      "T_Meep": [
+        1.0001760467284004,
+        0.9999941548943403,
+        0.9998580765838198
+      ],
+      "abs_r_BeamZ": [
+        0.008050446317970696,
+        0.007182171591449512,
+        0.006240948804230378
+      ],
+      "abs_r_Meep": [
+        0.007240484855969187,
+        0.006367147589085078,
+        0.0054339295153471405
+      ],
+      "through_phase_delta_rad": [
+        -0.0022244626735571883,
+        -0.0020532183447094865,
+        -0.0019052613621782296
+      ],
+      "reflection_phase_delta_rad": [
+        null,
+        null,
+        null
+      ],
+      "backward_phase_mask": [
+        false,
+        false,
+        false
+      ],
+      "late_BeamZ": [
+        4.6474469091736165e-07,
+        4.889713691580033e-07,
+        3.327002286798838e-07
+      ],
+      "modal_fit_residual": [
+        0.010455796738344488,
+        0.005767355808238052,
+        0.007108707529596476
+      ],
+      "native_projection_valid": [
+        true,
+        true,
+        true
+      ],
+      "checks": {
+        "both_time_windows": true,
+        "eligible_modes": true,
+        "power_vs_meep": true,
+        "through_phase_vs_meep": true,
+        "weak_abs_r_matches": true,
+        "BeamZ_weak_detection": true,
+        "Meep_weak_detection": true
+      },
+      "BeamZ_five_times_noise_floor": [
+        2.3237234545868084e-06,
+        2.4448568457900168e-06,
+        1.663501143399419e-06
+      ],
+      "Meep_five_times_noise_floor": [
+        0.0017259315306727124,
+        0.002148921001225583,
+        0.002527448511454653
+      ],
+      "independent_Meep": {
+        "straight_receipt": {
+          "sha256": "6c49a289d43bb2e78bfba7225945433cc91ea0728523319f47120ae18fd71443",
+          "meep": "1.35.0",
+          "wall_s": 2.1916755930001273,
+          "gap_um": 0.0,
+          "width_um": 1.5,
+          "fill_index": null
+        },
+        "gap_receipt": {
+          "sha256": "29ff8fd06e9f7c82baefd239b4c7d9da78dbef084253cfa9beb0c4f01bf17475",
+          "meep": "1.35.0",
+          "wall_s": 2.1603294729998197,
+          "gap_um": 0.5,
+          "width_um": 1.5,
+          "fill_index": 1.98
+        }
+      },
+      "native_BeamZ_wall_seconds": {
+        "reference": 1.1374810699999216,
+        "device": 5.599252463000084
+      }
+    },
+    {
+      "design": "null",
+      "cells_per_um": 24,
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "cells": 27648,
+      "native_arrays_sha256": "43a2f70d00966cbabbcea8376f3da58212d16ddae57f8c40c973bc8ee565b576",
+      "config_sha256": "04faff29965062b1293ab01e8b5324835bb7be9c14a860e1e4abbc8e2e673d79",
+      "T_BeamZ": [
+        1.000024597701056,
+        1.0000049914146645,
+        0.9999839773755695
+      ],
+      "T_Meep": [
+        1.0002828861512636,
+        1.0000752029066082,
+        0.9999001569015433
+      ],
+      "abs_r_BeamZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abs_r_Meep": [
+        0.00034518630613454245,
+        0.0004297842002451166,
+        0.0005054897022909306
+      ],
+      "through_phase_delta_rad": [
+        -0.002251472523233798,
+        -0.002084899835360242,
+        -0.0019436202369548991
+      ],
+      "reflection_phase_delta_rad": [
+        null,
+        null,
+        null
+      ],
+      "backward_phase_mask": [
+        false,
+        false,
+        false
+      ],
+      "late_BeamZ": [
+        3.616603377770861e-07,
+        4.889713691580033e-07,
+        3.327002286798838e-07
+      ],
+      "modal_fit_residual": [
+        0.010455796738344488,
+        0.0031229241277286844,
+        0.006375349833476149
+      ],
+      "native_projection_valid": [
+        true,
+        true,
+        true
+      ],
+      "checks": {
+        "both_time_windows": true,
+        "eligible_modes": true,
+        "power_vs_meep": true,
+        "through_phase_vs_meep": true,
+        "null_r_floor": true
+      },
+      "independent_Meep": {
+        "straight_receipt": {
+          "sha256": "a76cdacd7dc8d6ff8b2661bb820d43b44d94988d9059f9a5b85ca4cfc58dcb9b",
+          "meep": "1.35.0",
+          "wall_s": 2.218995664999966,
+          "gap_um": 0.0,
+          "width_um": 1.5,
+          "fill_index": null
+        },
+        "gap_receipt": {
+          "sha256": "02c4b24f6279e328f9ee3a1e1c4a090111d1bcae5cca63c9875fad3804858d8d",
+          "meep": "1.35.0",
+          "wall_s": 2.359561519000181,
+          "gap_um": 0.5,
+          "width_um": 1.5,
+          "fill_index": 2.0
+        }
+      },
+      "native_BeamZ_wall_seconds": {
+        "reference": 1.2144110200001705,
+        "device": 5.383868223000263
+      }
+    },
+    {
+      "design": "wide-gap",
+      "cells_per_um": 48,
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "cells": 110592,
+      "native_arrays_sha256": "09b077d578f2bf388fe4852a18b83574f5035b7facf5d95910fce329de36c5fe",
+      "config_sha256": "3b229013cca49fc22506dada92d34ccabee8b725f415769edd18018b148dc3a4",
+      "T_BeamZ": [
+        0.9475589415198437,
+        0.9500733974445182,
+        0.9525301064433753
+      ],
+      "T_Meep": [
+        0.947737263238194,
+        0.9501226127424148,
+        0.9524663354791719
+      ],
+      "abs_r_BeamZ": [
+        0.22392104121407325,
+        0.21816255147542027,
+        0.21260353628234024
+      ],
+      "abs_r_Meep": [
+        0.2206609658966037,
+        0.2151914785039089,
+        0.20988751252413104
+      ],
+      "through_phase_delta_rad": [
+        -0.0005078622967677413,
+        -0.0003760559506173141,
+        -0.0002640091684679059
+      ],
+      "reflection_phase_delta_rad": [
+        -0.00022561568076505265,
+        -0.00022267918149332228,
+        -0.00023946506956760812
+      ],
+      "backward_phase_mask": [
+        true,
+        true,
+        true
+      ],
+      "late_BeamZ": [
+        1.3496209462712667e-06,
+        8.91593550577276e-07,
+        1.1961548807937903e-06
+      ],
+      "modal_fit_residual": [
+        0.04690313182325213,
+        0.04010226483808368,
+        0.038422990181568084
+      ],
+      "native_projection_valid": [
+        true,
+        true,
+        true
+      ],
+      "checks": {
+        "both_time_windows": true,
+        "eligible_modes": true,
+        "power_vs_meep": true,
+        "through_phase_vs_meep": true,
+        "straight_phase": true,
+        "straight_power": true,
+        "straight_Ez_vs_mode": true
+      },
+      "independent_Meep": {
+        "straight_receipt": {
+          "sha256": "9f32dd19ca9ae1a33c698368adc54463598d81bbf2661cb60fa42a2d3e20a99f",
+          "meep": "1.35.0",
+          "wall_s": 33.37056942599975,
+          "gap_um": 0.0,
+          "width_um": 1.5,
+          "fill_index": null
+        },
+        "gap_receipt": {
+          "sha256": "141faee2568cbefeaf908a94de16750380dde2c3c89cd6492bbd16bd26077375",
+          "meep": "1.35.0",
+          "wall_s": 32.61537535299976,
+          "gap_um": 0.125,
+          "width_um": 1.5,
+          "fill_index": null
+        }
+      },
+      "native_BeamZ_wall_seconds": {
+        "reference": 27.804122146999816,
+        "device": 22.433928511999966
+      }
+    },
+    {
+      "design": "weak",
+      "cells_per_um": 48,
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "cells": 110592,
+      "native_arrays_sha256": "e123408e35b616243d1e670b050c5b694d55a9aa929dbb0074daaa0ac37f3127",
+      "config_sha256": "8e051bdaafad768ebc9cde5dc82ad80e925d2ef57f824b3cb3bcf48843602818",
+      "T_BeamZ": [
+        0.9999057079899196,
+        0.9999244720249704,
+        0.9999488186923464
+      ],
+      "T_Meep": [
+        1.0001762597601882,
+        0.9999919729094516,
+        0.9998265296453156
+      ],
+      "abs_r_BeamZ": [
+        0.008155497108435578,
+        0.00725084988384449,
+        0.006278685870724531
+      ],
+      "abs_r_Meep": [
+        0.007946710966521936,
+        0.007042094995721448,
+        0.006071775316518688
+      ],
+      "through_phase_delta_rad": [
+        -0.0006633151589922308,
+        -0.0005350708174571608,
+        -0.00042523130854632817
+      ],
+      "reflection_phase_delta_rad": [
+        null,
+        null,
+        null
+      ],
+      "backward_phase_mask": [
+        false,
+        false,
+        false
+      ],
+      "late_BeamZ": [
+        2.0771574753675598e-07,
+        1.9627598714764855e-07,
+        4.0746490333316407e-07
+      ],
+      "modal_fit_residual": [
+        0.009366315189459674,
+        0.005611066222475065,
+        0.007792189798060793
+      ],
+      "native_projection_valid": [
+        true,
+        true,
+        true
+      ],
+      "checks": {
+        "both_time_windows": true,
+        "eligible_modes": true,
+        "power_vs_meep": true,
+        "through_phase_vs_meep": true,
+        "straight_phase": true,
+        "straight_power": true,
+        "straight_Ez_vs_mode": true,
+        "weak_abs_r_matches": true,
+        "BeamZ_weak_detection": true,
+        "Meep_weak_detection": true
+      },
+      "BeamZ_five_times_noise_floor": [
+        1.03857873768378e-06,
+        9.813799357382428e-07,
+        2.0373245166658204e-06
+      ],
+      "Meep_five_times_noise_floor": [
+        0.0004529169855168414,
+        0.0005594801871559859,
+        0.0006542387203044715
+      ],
+      "independent_Meep": {
+        "straight_receipt": {
+          "sha256": "c902fa15c7856413acaa4f530fdaa50966e7c413d6457153a34b7b2bf25e7457",
+          "meep": "1.35.0",
+          "wall_s": 49.29484107999997,
+          "gap_um": 0.0,
+          "width_um": 1.5,
+          "fill_index": null
+        },
+        "gap_receipt": {
+          "sha256": "c1069f111487fd88de995ef7af216458a188bdfd349c34fc93023e39d7276216",
+          "meep": "1.35.0",
+          "wall_s": 35.069399115000124,
+          "gap_um": 0.5,
+          "width_um": 1.5,
+          "fill_index": 1.98
+        }
+      },
+      "native_BeamZ_wall_seconds": {
+        "reference": 12.772913765999874,
+        "device": 19.391001664000214
+      }
+    },
+    {
+      "design": "null",
+      "cells_per_um": 48,
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "cells": 110592,
+      "native_arrays_sha256": "b3acd1b63d9116cbea48a72293c3fe834e9181689a23b0aa7cc59139b6966b28",
+      "config_sha256": "6095f8630b33c3a5a24c8f4cb9eeb988b3126dd9e22a6373110970ad05d27559",
+      "T_BeamZ": [
+        1.0000041381190314,
+        0.9999999534156908,
+        0.9999955360528946
+      ],
+      "T_Meep": [
+        1.0002879924861163,
+        1.0000712606521749,
+        0.9998622605385757
+      ],
+      "abs_r_BeamZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abs_r_Meep": [
+        9.058339710336828e-05,
+        0.00011189603743119718,
+        0.0001308477440608943
+      ],
+      "through_phase_delta_rad": [
+        -0.000667235153600525,
+        -0.0005424395827751868,
+        -0.0004370628232715931
+      ],
+      "reflection_phase_delta_rad": [
+        null,
+        null,
+        null
+      ],
+      "backward_phase_mask": [
+        false,
+        false,
+        false
+      ],
+      "late_BeamZ": [
+        1.9409194575691785e-07,
+        8.546826580045581e-08,
+        4.0746490333316407e-07
+      ],
+      "modal_fit_residual": [
+        0.00830949033809572,
+        0.0006649986231965837,
+        0.00732395635389725
+      ],
+      "native_projection_valid": [
+        true,
+        true,
+        true
+      ],
+      "checks": {
+        "both_time_windows": true,
+        "eligible_modes": true,
+        "power_vs_meep": true,
+        "through_phase_vs_meep": true,
+        "straight_phase": true,
+        "straight_power": true,
+        "straight_Ez_vs_mode": true,
+        "null_r_floor": true
+      },
+      "independent_Meep": {
+        "straight_receipt": {
+          "sha256": "34c78ee18c82e4e620920bcb7e9a30107138e9030abda2b2c573fdd449e7bde6",
+          "meep": "1.35.0",
+          "wall_s": 26.743642674000057,
+          "gap_um": 0.0,
+          "width_um": 1.5,
+          "fill_index": null
+        },
+        "gap_receipt": {
+          "sha256": "b657e54fe3a17d841e82c3e2ba4405d8c40509661d53d91514d326434e79d2f4",
+          "meep": "1.35.0",
+          "wall_s": 24.38685290300009,
+          "gap_um": 0.5,
+          "width_um": 1.5,
+          "fill_index": 2.0
+        }
+      },
+      "native_BeamZ_wall_seconds": {
+        "reference": 9.287074984000355,
+        "device": 14.394558626000162
+      }
+    }
+  ],
+  "versions": {
+    "beamz": "0.6.2",
+    "jax": "0.9.0",
+    "jaxlib": "0.9.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  }
+}
