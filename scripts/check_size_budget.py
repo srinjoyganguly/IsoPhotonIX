@@ -66,6 +66,11 @@ def check(wheel=None):
     problems = []
     tracked = {name for name, _ in entries}
     problems.extend(f'verified external file is still tracked: {name}' for name in sorted(relocated.keys() & tracked))
+    # Optional archived evidence may be absent from a clone. All protocols and results
+    # promised by the offline benchmark catalog must already be in its Git index.
+    benchmarks = json.loads(git('show', ':docs/benchmarks.json'))['entries']
+    official = {'docs/' + row[key] for row in benchmarks for key in ('result', 'protocol')}
+    problems.extend(f'registered offline benchmark is untracked: {path}' for path in sorted(official-tracked))
     missing = exceptions.keys() - tracked
     problems.extend(f'protected file removed without verified relocation: {name}' for name in sorted(missing))
     source = protected = 0
