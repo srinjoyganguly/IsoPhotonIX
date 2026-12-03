@@ -75,6 +75,10 @@ def reflected(raw, mesh, span, pol, widths):
     sim=mp.Simulation(cell_size=mp.Vector3(6.,span,span),resolution=mesh,Courant=.5,k_point=mp.Vector3(),
         default_material=mp.Medium(epsilon=native.CLAD),geometry=[native.connected_strip(src,dst)],eps_averaging=True,
         symmetries=[mp.Mirror(mp.Y,phase=-1 if te else 1),mp.Mirror(mp.Z,phase=1 if te else -1)],boundary_layers=[mp.PML(.625,direction=mp.X)])
+    # Allocate electromagnetic fields in the matching 3D parity subspace. Restoring the full
+    # saved DFT arrays below replaces any contribution from this zero-duration setup.
+    sim.change_sources([mp.Source(mp.GaussianSource(native.FREQ,fwidth=.22,cutoff=3.5),component=mp.Ey if te else mp.Ez,
+                                  center=mp.Vector3(-1.875))])
     probe=sim.add_flux(native.FREQ,0,1,mp.FluxRegion(center=mp.Vector3(-1.25),size=mp.Vector3(0,span,span),direction=mp.X))
     try:
         sim.run(until=0);expected=sim.get_flux_data(probe);out=[]
