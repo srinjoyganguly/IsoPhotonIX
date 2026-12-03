@@ -88,3 +88,5 @@ The archived isolated-bend and curved-coupler native spectra remain byte-for-byt
 isophotonix datasets restore --id docs/verification/isolated-ring-bend.json --checkout . --download
 isophotonix datasets restore --id docs/verification/curved-ring-coupler-spectrum.json --checkout . --download
 ```
+
+Fourteen more historical study figures are individually recoverable. For example, use `isophotonix datasets restore --id docs/verification/ring-substructure-comparison.png --checkout . --download`. Their file sizes, original byte hashes and verified public revisions appear in the same catalog.

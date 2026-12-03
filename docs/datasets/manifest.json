@@ -2402,6 +2402,160 @@
       "role": "archived native ring substructure measurement",
       "licensing": "Project numerical evidence; see associated protocol and upstream references.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/ring-substructure-comparison.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "ring substructure comparison",
+      "bytes": 246050,
+      "sha256": "85e31e79e2b1a28bab156ef4c658945408115068d3287a8c1dfbb6b2278d6001",
+      "git_blob": "9fcacf910e373b210d56949466353604d3c6520a",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/causal-film-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "causal film studio",
+      "bytes": 62664,
+      "sha256": "33153cee58976634c72d36f075ed7fc84c5e9b500daa06a88045c078ce3ac688",
+      "git_blob": "7c3ca878a3b4542b5ad598fbbc474e1a3cf8263b",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/project-sweep-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "project sweep studio",
+      "bytes": 50180,
+      "sha256": "2cb10c45537682ef4bea8a4c8b041f82a1a29967aebcc1639bac593f8f91f3cf",
+      "git_blob": "fca12112b3b6d41eb88ce8f2df58f57badde9f27",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/gds-process-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "gds process studio",
+      "bytes": 48849,
+      "sha256": "72ddb51c855a7d11c1cfcf68f3d190a38eff120dbd2785ba7f054a29cdbb3c65",
+      "git_blob": "4003e746bde47a12e54e76a462099950eae677dc",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/measured-circuit-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "measured circuit studio",
+      "bytes": 46831,
+      "sha256": "afef8a572bc0911123e4d0acf12cecbd566b4a513a24ef3aaaa91b80a25eba47",
+      "git_blob": "971a371c52972986009425a6b013578975f574dd",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/component-recipe-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "component recipe studio",
+      "bytes": 43434,
+      "sha256": "f35746952ed51efa761586a5e7756fcd05eb8691cc230f90546e6eaabcf02f24",
+      "git_blob": "9828271b4984b4fe7649cbb230d31c56ea911998",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/modal-mesh-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "modal mesh studio",
+      "bytes": 37111,
+      "sha256": "db0a4aaf5342aabb53fe00ef1ff65c39ec15d9a2c4b43d435041ca5c168fad27",
+      "git_blob": "39ae0250afc74f3da6ca203a0bfa351a6845d127",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/mask-drc-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "mask drc studio",
+      "bytes": 31953,
+      "sha256": "286be6088ab98fc324ff35aff2dcc6fd54d9f2fcb706a6f381cbfd31a156a1e2",
+      "git_blob": "e53326ebafe4ddb60f0ab18db405a75d16a5036e",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/film-heat-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "film heat studio",
+      "bytes": 29849,
+      "sha256": "5bf3fddecdd9baaf5e56b1c4f1a87f8b2f58dec35d8af71f78d5578cf5661eab",
+      "git_blob": "7d9931d41a61b0a66c8277e0c737a218ca29d4ad",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/causal-layout-probe-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "causal layout probe studio",
+      "bytes": 26815,
+      "sha256": "8e0e9a84284b57e4381b668f5643dc07dfc58d419db2463f15d2e3a92bcc011a",
+      "git_blob": "2e1695e0d4149dcd2bebc1da4595dc98f2ae083a",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/dbr-loss-studio-asymmetric.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "dbr loss studio asymmetric",
+      "bytes": 25382,
+      "sha256": "811c04097a40099afb26d2a0c4e81aba9b7ba5ed4b6a6d70488e46607fdf402e",
+      "git_blob": "4e8fc3e37ed3560e49cb34a82ca211847f6184bf",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/dbr-loss-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "dbr loss studio",
+      "bytes": 25268,
+      "sha256": "ac8dcd8665a43e390c6eaa37cb49c78464a461caa7ed91541c629224f5ba92ae",
+      "git_blob": "5da1636c9bab852d5dafc0c315cc2d398982bfc5",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/design-tolerance-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "design tolerance studio",
+      "bytes": 21537,
+      "sha256": "3795ec91c2687e16aaf4c2d7e75a63602fe7a0c2bf35f4a1de8bfc779325be2c",
+      "git_blob": "50564c557522ae94905c657446c3b82bf9694b1f",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/pupil-astigmatism-studio.png",
+      "revision": "4194115dab24ad80b5ee28886853b1013af87946",
+      "title": "pupil astigmatism studio",
+      "bytes": 11157,
+      "sha256": "a9bad77b024c001599e211940e03b171257ada90f63ca0911396eb440a988c08",
+      "git_blob": "907375ad0be69d89678afc772e07c20730e1d9d5",
+      "role": "archived scientific figure",
+      "licensing": "Original project figure. See CREDITS.md and the associated study for data provenance.",
+      "retrieval_checked": "2026-12-03"
     }
   ],
   "calibration_arrays": {

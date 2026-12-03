@@ -164,3 +164,19 @@ test-results/
 # Original native substructure spectra remain individually recoverable by their catalog IDs.
 /docs/verification/curved-ring-coupler-spectrum.json
 /docs/verification/isolated-ring-bend.json
+
+# Earlier study figures remain recoverable by their immutable catalog identity.
+/docs/verification/ring-substructure-comparison.png
+/docs/verification/causal-film-studio.png
+/docs/verification/project-sweep-studio.png
+/docs/verification/gds-process-studio.png
+/docs/verification/measured-circuit-studio.png
+/docs/verification/component-recipe-studio.png
+/docs/verification/modal-mesh-studio.png
+/docs/verification/mask-drc-studio.png
+/docs/verification/film-heat-studio.png
+/docs/verification/causal-layout-probe-studio.png
+/docs/verification/dbr-loss-studio-asymmetric.png
+/docs/verification/dbr-loss-studio.png
+/docs/verification/design-tolerance-studio.png
+/docs/verification/pupil-astigmatism-studio.png
