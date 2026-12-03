@@ -8,11 +8,13 @@ import meep as mp
 import numpy as np
 
 
-def stage(mesh, gap, folder, extended=False):
+def stage(mesh, gap, folder, extended=False, *, width=1., fill_index=None):
     waves=np.array([1.5,1.55,1.6]);f=1/waves
     core=mp.Medium(index=2.)
-    solids=[mp.Block(center=mp.Vector3(),size=mp.Vector3(mp.inf,1,mp.inf),material=core)]
-    if gap:solids=[mp.Block(center=mp.Vector3(s*(2+gap/4),0),size=mp.Vector3(4-gap/2,1,mp.inf),material=core) for s in (-1,1)]
+    solids=[mp.Block(center=mp.Vector3(),size=mp.Vector3(mp.inf,width,mp.inf),material=core)]
+    if gap:solids=[mp.Block(center=mp.Vector3(s*(2+gap/4),0),size=mp.Vector3(4-gap/2,width,mp.inf),material=core) for s in (-1,1)]
+    if gap and fill_index is not None:
+        solids.append(mp.Block(center=mp.Vector3(),size=mp.Vector3(gap,width,mp.inf),material=mp.Medium(index=fill_index)))
     positions=(-2.,2.) if extended else (-1.,1.)
     src=mp.EigenModeSource(mp.GaussianSource(frequency=1/1.55,fwidth=.16/1.55,cutoff=4),center=mp.Vector3(-2.75 if extended else -2.5,0),size=mp.Vector3(0,4.5),
                  direction=mp.X,eig_band=1,eig_parity=mp.ODD_Z,eig_match_freq=True,eig_resolution=mesh)
@@ -31,7 +33,7 @@ def stage(mesh, gap, folder, extended=False):
     file=folder/('meep-'+('gap' if gap else 'straight')+'-r'+str(mesh)+'.npz')
     np.savez_compressed(file,wavelength_um=waves,plane_x_um=positions,time_um_over_c=ts,coefficients=a,center_ez=dft)
     sim.reset_meep()
-    m=dict(mesh=mesh,gap_um=gap,sha256=hashlib.sha256(file.read_bytes()).hexdigest(),wall_s=time.perf_counter()-t0,meep=mp.__version__,time_um_over_c=ts)
+    m=dict(mesh=mesh,gap_um=gap,width_um=width,fill_index=fill_index,sha256=hashlib.sha256(file.read_bytes()).hexdigest(),wall_s=time.perf_counter()-t0,meep=mp.__version__,time_um_over_c=ts)
     file.with_suffix('.json').write_text(json.dumps(m,indent=2)+chr(10));print(m,flush=True)
 
 
