@@ -63,3 +63,5 @@ isophotonix compare-propagation comparison.json --format csv --output results.cs
 ```
 
 From Python or a notebook, `from isophotonix.propagation import read_propagation, compare_propagation` exposes the same calculation. `read_propagation("comparison.json")` evaluates a file. `compare_propagation(document)` accepts its decoded object. The local Studio posts the same JSON to `/api/analysis/propagation`. Inputs use schema `isophotonix-propagation-comparison`, integer version 1 and a `comparisons` list. Each row carries `id`, `propagation_length_um`, `phase_tolerance_rad`, `case` and `reference`. Each measurement carries its `name`, `guide_id`, `mode_id`, `wavelength_um`, `n_eff` and boolean `qualified`. An unqualified measurement may have a null index and an explanatory `reason`.
+
+Download the [120 measured comparison inputs](verification/straight-registration-comparison-input.json) and open the file in **Compare propagation**. The paired results use actual orthogonal, mesh and fractional-position waveguide runs. Each row gives its path length and tolerance. [Studio view](../frontend/evidence/propagation-comparison.png)
