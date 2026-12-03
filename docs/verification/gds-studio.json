@@ -1,0 +1,33 @@
+{
+  "schema": "isophotonix-studio-gds-browser-verification-v1",
+  "entrypoint": "scripts/check_gds_studio.cjs <isolated-local-origin> [preview.png]",
+  "browser": "Headless Google Chrome via Playwright; local production frontend and local gdstk worker, no simulation submitted.",
+  "viewport_widths_px": [
+    390,
+    1440
+  ],
+  "case": "Three actual library components: two fixed generic-dielectric access strips and an inserted 130-vertex cosine S-bend. 0.50 µm width and 0.22 µm height. Reviewed map 42/7.",
+  "observed": {
+    "raw_gds_bytes": 1524,
+    "stream_verified_against_download": true,
+    "mask_union_um2": 5.195782,
+    "cell_count": 3,
+    "references": 3,
+    "restored_connections": 2,
+    "bare_reimport_symmetric_difference_um2": {
+      "42/7": 0
+    },
+    "tampered_identity_rejected_without_design_change": true,
+    "project_file_reopen_preserved_process_and_hierarchy": true,
+    "normal_edit_discarded_stale_hierarchy": true,
+    "undo_restored_scene_and_hierarchy": true,
+    "redo_reapplied_bare_mask_import": true,
+    "legacy_editor_export_agreed": true,
+    "solver_jobs_submitted": 0,
+    "browser_runtime_errors": 0
+  },
+  "bytes_sha256": {
+    "docs/verification/gds-process-studio.png": "72ddb51c855a7d11c1cfcf68f3d190a38eff120dbd2785ba7f054a29cdbb3c65",
+    "scripts/check_gds_studio.cjs": "6a0476b10158fc81b1880239b5105faad9d48de757ace9af19371d72966c2285"
+  }
+}

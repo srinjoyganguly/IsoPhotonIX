@@ -1,0 +1,56 @@
+{
+  "schema": "isophotonix-gds-interoperability-v1",
+  "gdstk": "1.0.0",
+  "klayout": {
+    "version": "KLayout 0.30.2",
+    "dbu_um": 0.001,
+    "top_cell": "TOP",
+    "cell_count": 3,
+    "reference_count": 3,
+    "area_um2": {
+      "7/3": 2.0,
+      "30/1": 11.280391999999999
+    },
+    "reexport_xor_um2": {
+      "7/3": 0.0,
+      "30/1": 0.0
+    }
+  },
+  "isophotonix": {
+    "gdstk_version": "1.0.0",
+    "top_cell": "TOP",
+    "cell_count": 3,
+    "reference_count": 3,
+    "precision_um": 0.001,
+    "unit_um": 1.0,
+    "identity_restored": false,
+    "layer_areas_um2": {
+      "7/3": 2.0,
+      "30/1": 11.280392
+    },
+    "layer_summed_polygon_areas_um2": {
+      "7/3": 2.0,
+      "30/1": 11.280391999999999
+    },
+    "layer_polygon_counts": {
+      "7/3": 2,
+      "30/1": 5
+    }
+  },
+  "max_area_error_um2": 1.7763568394002505e-15,
+  "one_dbu_squared_um2": 1e-06,
+  "geometry_sha256": "b7ba2e6ae28b8d1663aaadb29c664b4ebfe436d7c50c989b4a189b2b45810852",
+  "stream_sha256": "c256b3341122e505bed06b0c935a35666434fd44bac56250cd4ff4f540342b66",
+  "reexport_stream_sha256": "4dfd04a15290ec128652034432d8d4397aa9bf8ed76d0cc1d22833ce8fb4badd",
+  "gates": {
+    "identical_editor_scene_with_sidecar": true,
+    "bare_gds_has_no_fabricated_ports": true,
+    "dbu_um_equal": true,
+    "identical_pairs": true,
+    "top_and_hierarchy_match": true,
+    "occupied_area_within_one_dbu_squared": true,
+    "independent_reexport_xor_zero": true
+  },
+  "passed": true,
+  "case": "Two repeated, rotated strips on layer 7/3 and a separate finite-height ring and bus mask on 30/1."
+}

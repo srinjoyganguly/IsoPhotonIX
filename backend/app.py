@@ -55,6 +55,8 @@ async def lifespan(app):
 
 app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.4", lifespan=lifespan)
 
+from .gds_api import router as gds_router
+app.include_router(gds_router)
 app.include_router(project_api.router)
 
 @app.middleware("http")

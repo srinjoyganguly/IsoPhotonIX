@@ -1,0 +1,17 @@
+.mask-exchange{margin:12px 0;padding:11px 14px;border:1px solid #516572;border-radius:6px;background:#142732;color:#e1ebef;font-size:14px}
+.mask-exchange>summary{cursor:pointer;font-weight:600}
+.mask-exchange fieldset{min-width:0;margin:16px 0 0;border:0;border-top:1px solid #536573;padding:9px 0}
+.mask-exchange legend{padding:0 8px 0 0;font-weight:600}
+.mask-exchange p{line-height:1.5}
+.mask-exchange button{color:#17303a;background:#eef4f5;border:1px solid #8fabb6;border-radius:4px;padding:6px 10px;font:inherit;cursor:pointer}
+.mask-exchange button:disabled{opacity:.55;cursor:default}
+.mask-exchange input,.mask-exchange select{max-width:100%;min-width:0;color:inherit;background:#18323f;border:1px solid #78949e;border-radius:4px;padding:5px;font:inherit}
+.mask-tools,.mask-files{display:flex;gap:10px 14px;align-items:flex-end;flex-wrap:wrap;margin:6px 0}
+.mask-exchange label{display:grid;gap:4px;min-width:0;font-size:13px}
+.mask-table{overflow:auto;margin:10px 0}.mask-exchange table{border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.mask-exchange th,.mask-exchange td{padding:6px;border-bottom:1px solid #44606b;font-size:13px}
+.mask-exchange td input[type=number]{width:6em}.mask-exchange caption{text-align:left;font-weight:600;padding:5px}
+.mask-error{color:#ffc0ae}.mask-footprints{width:100%;max-width:650px;height:145px;display:block;background:#0d1d26;border:1px solid #65828d;border-radius:4px;margin-top:12px;fill:#7ccab8;stroke:#ddf6ec;stroke-width:.002}
+.studio .mask-exchange{color:var(--ink);background:var(--paper);border-color:var(--line)}.studio .mask-exchange fieldset,.studio .mask-exchange th,.studio .mask-exchange td{border-color:var(--line)}
+.studio .mask-exchange input,.studio .mask-exchange select,.studio .mask-exchange button{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.studio .mask-error{color:var(--danger)}

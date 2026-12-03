@@ -9,6 +9,8 @@ import { CodeExport } from './CodeExport';
 import { ComponentLibrary } from './ComponentLibrary';
 import { PortAlignment } from './PortAlignment';
 import { MaterialEditor } from './MaterialEditor';
+import { MaskExchange } from './MaskExchange';
+import type { MaskContext } from './gdsModel';
 import { PolygonEditor } from './PolygonEditor';
 import { createGeometryObject, createGeometryTemplate, createSlabPreview, parseGeometryDocument, detachComponent, upgradeToV2, GEOMETRY_LIMITS,
   serializeGeometryDocument, validateGeometryDocument, type GeometryDocument, type GeometryObject, type Vec3 } from './geometryModel';
@@ -65,7 +67,9 @@ function TextInput({ label, value, onCommit }: { label: string; value: string; o
 }
 
 type ProjectGeometry = {
-  id: string; geometry: GeometryDocument; onChange: (geometry: GeometryDocument) => void;
+  id: string; geometry: GeometryDocument; mask: MaskContext;
+  onChange: (geometry: GeometryDocument, mask: MaskContext) => void;
+  onCheckMask: (geometry: GeometryDocument, mask: MaskContext) => Promise<void>;
   theme: 'light' | 'dark'; onStudy: () => void;
 };
 export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConfig: SlabConfig; onSimulation: () => void; project?: ProjectGeometry }) {
@@ -159,11 +163,17 @@ export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConf
     saveCheckpoint();
   }, [history]);
 
+  const [maskContext,setMaskContext] = useState<MaskContext>(()=>project?.mask??{});
+  const maskByDocument = useRef(new WeakMap<GeometryDocument,MaskContext>());
+  const maskRef = useRef(maskContext);
   const published = useRef(scene);
   useLayoutEffect(() => {
-    if (!project || published.current === scene) return;
+    if (published.current === scene) return;
+    maskByDocument.current.set(published.current,maskRef.current);
     published.current = scene;
-    project.onChange(scene);
+    const next=maskByDocument.current.get(scene)??{process:maskRef.current.process};
+    maskRef.current=next;setMaskContext(next);
+    project?.onChange(scene,next);
   }, [scene, project]);
 
   useEffect(() => {
@@ -200,6 +210,19 @@ export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConf
       setError(''); setMessage(text);
       return true;
     } catch (reason) { setError((reason as Error).message); return false; }
+  }
+  async function applyMask(next:MaskContext, imported?:GeometryDocument) {
+    const candidate=imported ? validateGeometryDocument(imported) : scene;
+    await project?.onCheckMask(candidate,next);
+    if(published.current!==scene || maskRef.current!==maskContext) throw Error('The design or layer map changed while checking the file.');
+    if(!imported || serializeGeometryDocument(scene)===serializeGeometryDocument(candidate)) {
+      maskByDocument.current.set(scene,next);maskRef.current=next;setMaskContext(next);project?.onChange(scene,next);
+    } else {
+      maskByDocument.current.set(candidate,next);changed.current=true;
+      setHistory(old=>commitDesign(old,candidate,initialSelection(candidate)));
+      setResetKey(key=>key+1);
+    }
+    setMessage(imported?'GDS import applied to this design.':'Reviewed process layer map applied.');
   }
   function applyLayout(document: GeometryDocument, text: string, selection: string | null, fit: boolean) {
     if (!apply(document, text, selection)) return false;
@@ -301,6 +324,7 @@ export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConf
     {autosavePaused && <div className="geo-message error-banner" role="alert"><span>Another tab changed the saved draft. Your current design is still open. Export it or choose Save this draft to resume saving.</span><button className="button secondary compact" onClick={resumeSaving}>Save this draft</button></div>}
     {error && <div className="geo-message error-banner" role="alert"><span>{error} The last valid geometry is retained.</span><button aria-label="Dismiss geometry error" onClick={() => setError('')}>×</button></div>}
     <PortAlignment scene={scene} selected={component} selectedId={selectedId} names={familyNames} onApply={applyLayout}/>
+    <MaskExchange scene={scene} context={maskContext} apply={applyMask}/>
     {project && <details className="panel-controls"><summary>Workspace panels</summary><div>
       <label><input type="checkbox" checked={sceneOpen} onChange={e=>setSceneOpen(e.target.checked)}/> Scene</label>
       <label>Scene width <input type="range" min={170} max={340} step={10} value={sceneWidth} onChange={e=>setSceneWidth(Number(e.target.value))} disabled={!sceneOpen}/></label>

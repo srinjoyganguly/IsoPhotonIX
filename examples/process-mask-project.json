@@ -1,0 +1,290 @@
+{
+  "schema": "isophotonix-project",
+  "schema_version": 2,
+  "id": "6b6ee5cc1d7fa5e55b4b7fdc0353fa17",
+  "name": "Two-layer GDS mask example",
+  "geometry": {
+    "schema": "isophotonix-geometry",
+    "schema_version": 2,
+    "units": "um",
+    "name": "Two-layer GDS mask example",
+    "mode": "draft-3d",
+    "domain": {
+      "x": 10.5,
+      "y": 6.4,
+      "z": 2.22
+    },
+    "objects": [
+      {
+        "id": "western-strip-solid-1",
+        "name": "Strip core",
+        "visible": true,
+        "kind": "box",
+        "position": {
+          "x": -3.0,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "x": 2.0,
+          "y": 0.5,
+          "z": 0.22
+        },
+        "radius": 1.0,
+        "inner_radius": 0.6,
+        "rotation_deg": 0,
+        "refractive_index": 2.0,
+        "material_id": "generic-core",
+        "component_id": "western-strip"
+      },
+      {
+        "id": "rotated-strip-solid-1",
+        "name": "Strip core",
+        "visible": true,
+        "kind": "box",
+        "position": {
+          "x": 1.0,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "x": 2.0,
+          "y": 0.5,
+          "z": 0.22
+        },
+        "radius": 1.0,
+        "inner_radius": 0.6,
+        "rotation_deg": 90.0,
+        "refractive_index": 2.0,
+        "material_id": "generic-core",
+        "component_id": "rotated-strip"
+      },
+      {
+        "id": "upper-ring-and-bus-solid-1",
+        "name": "Ring core",
+        "visible": true,
+        "kind": "ring",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0.6
+        },
+        "size": {
+          "x": 1.0,
+          "y": 0.5,
+          "z": 0.22
+        },
+        "radius": 2.25,
+        "inner_radius": 1.75,
+        "rotation_deg": 0,
+        "refractive_index": 3.48,
+        "material_id": "silicon-reference",
+        "component_id": "upper-ring-and-bus"
+      },
+      {
+        "id": "upper-ring-and-bus-solid-2",
+        "name": "Bus guide",
+        "visible": true,
+        "kind": "box",
+        "position": {
+          "x": 0,
+          "y": -2.7,
+          "z": 0.6
+        },
+        "size": {
+          "x": 10.0,
+          "y": 0.5,
+          "z": 0.22
+        },
+        "radius": 1.0,
+        "inner_radius": 0.6,
+        "rotation_deg": 0,
+        "refractive_index": 3.48,
+        "material_id": "silicon-reference",
+        "component_id": "upper-ring-and-bus"
+      }
+    ],
+    "materials": [
+      {
+        "id": "generic-core",
+        "name": "Generic dielectric \u00b7 n = 2",
+        "model": "constant-nk",
+        "reference_wavelength_um": 1.55,
+        "source": "Original IsoPhotonIX design preset.",
+        "notes": "Illustrative lossless constant index, not a measured material dataset.",
+        "n": 2.0,
+        "k": 0
+      },
+      {
+        "id": "silicon-reference",
+        "name": "Silicon approximation \u00b7 n = 3.48",
+        "model": "constant-nk",
+        "reference_wavelength_um": 1.55,
+        "source": "https://www.flexcompute.com/tidy3d/examples/notebooks/ModeSolverFemwellBenchmark/",
+        "notes": "Constant core index used in a public 1.55 \u00b5m strip benchmark; no dispersion or absorption model.",
+        "n": 3.48,
+        "k": 0
+      }
+    ],
+    "components": [
+      {
+        "id": "western-strip",
+        "family": "strip",
+        "generator_version": 1,
+        "parameters": {
+          "length_um": 2.0,
+          "width_um": 0.5,
+          "height_um": 0.22
+        },
+        "object_ids": [
+          "western-strip-solid-1"
+        ],
+        "placement": {
+          "x": -3.0,
+          "y": 0,
+          "z": 0,
+          "rotation_deg": 0
+        },
+        "material_id": "generic-core",
+        "ports": [
+          {
+            "name": "in",
+            "x": -4.0,
+            "y": 0,
+            "z": 0,
+            "angle_deg": 180.0,
+            "width_um": 0.5
+          },
+          {
+            "name": "out",
+            "x": -2.0,
+            "y": 0,
+            "z": 0,
+            "angle_deg": 0,
+            "width_um": 0.5
+          }
+        ]
+      },
+      {
+        "id": "rotated-strip",
+        "family": "strip",
+        "generator_version": 1,
+        "parameters": {
+          "length_um": 2.0,
+          "width_um": 0.5,
+          "height_um": 0.22
+        },
+        "object_ids": [
+          "rotated-strip-solid-1"
+        ],
+        "placement": {
+          "x": 1.0,
+          "y": 0,
+          "z": 0,
+          "rotation_deg": 90.0
+        },
+        "material_id": "generic-core",
+        "ports": [
+          {
+            "name": "in",
+            "x": 0.9999999999999999,
+            "y": -1.0,
+            "z": 0,
+            "angle_deg": 270.0,
+            "width_um": 0.5
+          },
+          {
+            "name": "out",
+            "x": 1.0,
+            "y": 1.0,
+            "z": 0,
+            "angle_deg": 90.0,
+            "width_um": 0.5
+          }
+        ]
+      },
+      {
+        "id": "upper-ring-and-bus",
+        "family": "ring_bus",
+        "generator_version": 1,
+        "parameters": {
+          "radius_um": 2.0,
+          "length_um": 10.0,
+          "width_um": 0.5,
+          "gap_um": 0.2,
+          "height_um": 0.22
+        },
+        "object_ids": [
+          "upper-ring-and-bus-solid-1",
+          "upper-ring-and-bus-solid-2"
+        ],
+        "placement": {
+          "x": 0,
+          "y": 0,
+          "z": 0.6,
+          "rotation_deg": 0
+        },
+        "material_id": "silicon-reference",
+        "ports": [
+          {
+            "name": "bus_left",
+            "x": -5.0,
+            "y": -2.7,
+            "z": 0.6,
+            "angle_deg": 180.0,
+            "width_um": 0.5
+          },
+          {
+            "name": "bus_right",
+            "x": 5.0,
+            "y": -2.7,
+            "z": 0.6,
+            "angle_deg": 0,
+            "width_um": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "studies": [],
+  "process": {
+    "schema": "isophotonix-process",
+    "schema_version": 1,
+    "layers": [
+      {
+        "name": "Generic dielectric \u00b7 n = 2 layer 1",
+        "layer": 7,
+        "datatype": 3,
+        "z_min_um": -0.11,
+        "z_max_um": 0.11,
+        "material": {
+          "id": "generic-core",
+          "name": "Generic dielectric \u00b7 n = 2",
+          "model": "constant-nk",
+          "reference_wavelength_um": 1.55,
+          "source": "Original IsoPhotonIX design preset.",
+          "notes": "Illustrative lossless constant index, not a measured material dataset.",
+          "n": 2.0,
+          "k": 0
+        }
+      },
+      {
+        "name": "Silicon approximation \u00b7 n = 3.48 layer 2",
+        "layer": 30,
+        "datatype": 1,
+        "z_min_um": 0.49,
+        "z_max_um": 0.71,
+        "material": {
+          "id": "silicon-reference",
+          "name": "Silicon approximation \u00b7 n = 3.48",
+          "model": "constant-nk",
+          "reference_wavelength_um": 1.55,
+          "source": "https://www.flexcompute.com/tidy3d/examples/notebooks/ModeSolverFemwellBenchmark/",
+          "notes": "Constant core index used in a public 1.55 \u00b5m strip benchmark; no dispersion or absorption model.",
+          "n": 3.48,
+          "k": 0
+        }
+      }
+    ]
+  }
+}

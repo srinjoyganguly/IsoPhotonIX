@@ -1,0 +1,54 @@
+"""One bounded GDS operation in a local interpreter; never imports or starts a field solver."""
+import json
+import os
+import subprocess
+import sys
+
+from .runtime import ROOT, interpreter
+
+MAX_JSON = 12*1024*1024
+
+
+def execute(action,payload):
+    from .gds_exchange import export_mask,import_mask
+    if action=='export':
+        return export_mask(**payload)
+    if action=='import':
+        return import_mask(**payload)
+    raise ValueError('Unknown mask action.')
+
+
+def dispatch(action,payload):
+    """Use an installed optional extra or the explicitly registered local GDS/FDTDX environment."""
+    import importlib.util
+    if os.environ.get('ISOPHOTONIX_GDS_PYTHON'):
+        chosen=os.environ['ISOPHOTONIX_GDS_PYTHON']
+    elif importlib.util.find_spec('gdstk') is not None:
+        chosen=sys.executable
+    else:
+        chosen=interpreter('fdtdx','gpu')
+    blob=json.dumps(payload,allow_nan=False).encode()
+    if len(blob)>MAX_JSON:raise ValueError('GDS exchange exceeds the 12 MiB JSON request budget.')
+    try:
+        worker=subprocess.run([chosen,'-m','backend.gds_worker',action],input=blob,capture_output=True,
+                    cwd=ROOT,env={**os.environ,'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1'},timeout=90)
+    except (OSError,subprocess.TimeoutExpired) as exc:
+        raise ValueError('The local GDS worker could not finish; install IsoPhotonIX[gds] or set ISOPHOTONIX_GDS_PYTHON.') from exc
+    if worker.returncode:
+        raise ValueError((worker.stderr.decode(errors='replace').strip()[-900:] or 'GDS worker failed.'))
+    if len(worker.stdout)>MAX_JSON:
+        raise ValueError('GDS result exceeds the 12 MiB exchange budget.')
+    return json.loads(worker.stdout)
+
+
+if __name__=='__main__':
+    try:
+        incoming=sys.stdin.buffer.read(MAX_JSON+1)
+        if len(incoming)>MAX_JSON:raise ValueError('GDS request too large.')
+        result=execute(sys.argv[1],json.loads(incoming))
+        output=json.dumps(result,allow_nan=False,separators=(',',':')).encode()
+        if len(output)>MAX_JSON:raise ValueError('GDS result exceeds the 12 MiB exchange budget.')
+        sys.stdout.buffer.write(output)
+    except (ValueError,KeyError,TypeError,RuntimeError,OverflowError) as exc:
+        print(str(exc),file=sys.stderr)
+        raise SystemExit(1)

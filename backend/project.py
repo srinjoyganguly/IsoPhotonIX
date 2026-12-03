@@ -11,6 +11,7 @@ from pydantic import Field, StringConstraints, field_validator, model_validator
 
 from .geometry_draft import SOLID_KEYS, validate_geometry
 from .layout_study import LayoutSettings, LayoutStudy
+from .process_stack import validate_process, validate_hierarchy
 from .ports3d import ModalPortSettings, ModalPortStudy
 from .study3d import StrictModel
 
@@ -144,6 +145,19 @@ class Project(StrictModel):
     name: Name
     geometry: dict
     studies: list[ProjectStudy] = Field(max_length=64)
+    process: dict | None = Field(default=None, exclude_if=lambda v: v is None)
+    gds_hierarchy: dict | None = Field(default=None, exclude_if=lambda v: v is None)
+
+    @field_validator('process')
+    @classmethod
+    def check_process(cls, value):
+        return validate_process(value) if value is not None else None
+
+    @field_validator('gds_hierarchy')
+    @classmethod
+    def check_hierarchy(cls, value):
+        return validate_hierarchy(value) if value is not None else None
+
 
     @field_validator('schema_version', mode='before')
     @classmethod
@@ -163,6 +177,10 @@ class Project(StrictModel):
             raise ValueError('Study IDs must be unique within a project.')
         if self.schema_version == 1 and any(isinstance(s.settings, ProjectPortSettings) for s in self.studies):
             raise ValueError('Modal studies require project schema version 2.')
+        if (self.process is not None or self.gds_hierarchy is not None) and self.schema_version < 2:
+            raise ValueError('Process mappings and GDS hierarchy require project version 2.')
+        if self.gds_hierarchy is not None and self.process is None:
+            raise ValueError('A GDS cell hierarchy requires an explicit process mapping.')
         encoded = canonical_bytes(self.model_dump())
         if len(encoded) > MAX_PROJECT_BYTES:
             raise ValueError('Normalized project exceeds 4 MiB.')
@@ -225,9 +243,9 @@ def normalize_project(value):
                    name=geometry['name'], geometry=geometry, studies=studies)
 
 
-def parse_json(raw):
-    if len(raw) > MAX_PROJECT_BYTES:
-        raise ValueError('Project JSON exceeds 4 MiB.')
+def parse_json(raw, *, max_bytes=MAX_PROJECT_BYTES):
+    if len(raw) > max_bytes:
+        raise ValueError(f'JSON exceeds {max_bytes // (1024*1024)} MiB.')
 
     def unique_pairs(items):
         result = {}

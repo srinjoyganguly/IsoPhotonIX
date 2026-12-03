@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEven
 import { request } from './api';
 import { StudioCommands } from './StudioCommands';
 import { ProjectStorage } from './ProjectStorage';
+import type { MaskContext } from './gdsModel';
 import { finiteStripStarter, gapStarter, routedStripStarter, isModalStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
 import './studio.css';
 
@@ -37,6 +38,10 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility }: {
       catch(e) { setPersistError((e as Error).message); }
       finally { if (current.current === next) setSaving(false); }
     });
+  }
+  function geometryUpdate(geometry:Project['geometry'],mask:MaskContext):Project {
+    const {process: _process,gds_hierarchy: _hierarchy,...base}=current.current;
+    return {...base,geometry,...mask,schema_version:mask.process?2:base.schema_version};
   }
   function rename() {
     const trimmed = name.trim();
@@ -79,7 +84,9 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility }: {
     <main className="studio-main"><div className="studio-tabs"><nav aria-label="Project workspace"><button aria-pressed={page==='design'} onClick={() => setPage('design')}>Design</button>
       <button aria-pressed={page==='studies'} onClick={studies}>Studies &amp; results</button></nav><span role="status">{saving ? 'Saving in this browser…' : persistError ? 'Download to preserve edits' : 'Saved in this browser'}</span></div>
     {(persistError || fileError) && <p className="studio-error" role="alert">{persistError || fileError}</p>}
-    <div hidden={page!=='design'}><Suspense fallback={<p role="status">Opening geometry editor…</p>}><GeometryEditor project={{ id:project.id,geometry:project.geometry,theme,onChange:geometry=>update({...current.current,geometry}),onStudy:studies }}
+    <div hidden={page!=='design'}><Suspense fallback={<p role="status">Opening geometry editor…</p>}><GeometryEditor project={{ id:project.id,geometry:project.geometry,theme,mask:{process:project.process,gds_hierarchy:project.gds_hierarchy},
+        onCheckMask:async(geometry,mask)=>{await request<Project>('/api/projects/validate',geometryUpdate(geometry,mask));},
+        onChange:(geometry,mask)=>update(geometryUpdate(geometry,mask)),onStudy:studies }}
       slabConfig={{length_um:8,height_um:4,core_width_um:.5,core_index:3.48}} onSimulation={studies}/></Suspense></div>
     {visited && <div hidden={page!=='studies'}><Suspense fallback={<p role="status">Opening studies…</p>}><ProjectStudies project={project} onChange={list=>update({...current.current,schema_version:list.some(isModalStudy)?2:current.current.schema_version,studies:list})}/></Suspense></div>}
     <footer className="studio-foot"><span>Length unit · µm</span><a href={legacy}>Reference studies &amp; earlier tools ↗</a></footer></main>

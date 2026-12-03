@@ -1,4 +1,5 @@
 import { request } from './api';
+import type { MaskContext } from './gdsModel';
 import type { ComponentInstance, GeometryDocument, Vec3 } from './geometryModel';
 
 export type FieldSettings = {
@@ -20,7 +21,7 @@ export type StudyTarget = { solver: FieldSettings['solver']; device: FieldSettin
 export function isModalStudy(study: ProjectStudy): study is ModalStudy {
   return study.settings.study_type === 'waveguide-ports-3d';
 }
-export type Project = {
+export type Project = MaskContext & {
   schema: 'isophotonix-project'; schema_version: 1 | 2; id: string; name: string;
   geometry: GeometryDocument; studies: ProjectStudy[];
 };
