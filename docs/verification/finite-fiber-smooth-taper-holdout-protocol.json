@@ -1,0 +1,22 @@
+{
+  "scope": "Blind extrapolation of the existing Ansys smooth-taper modal integral from a verified r20\u219222 comparison to a coarser r12\u219220 held-out mesh pair. Before opening held-out finite-device fields, freeze the width-dependent phase prediction.",
+  "components": {
+    "path": "finite-fiber-smooth-taper-protocol.json",
+    "sha256": "207dd0334f809cef965e800c14930dc7e9e1aadce5f672ecaacb5801c27e1055"
+  },
+  "field_constraints": {
+    "path": "finite-fiber-taper-field-protocol.json",
+    "sha256": "32eede4c2adabf34e4fdc6adb0f780aa94a3b11c191177a634097f3e49509afd"
+  },
+  "inputs": [
+    {
+      "path": "v014-grating3d-lumerical-mirror-control-r12.json",
+      "sha256": "85b95c869d3322887b37888765a3d03b3226fe645821407d33edfa50e0f4951e"
+    },
+    {
+      "path": "v014-grating3d-lumerical-mirror-r20-return-windows.json",
+      "sha256": "cf20625c97ae73d8b2ceff8c104db87d6fca9afe93cc65e5e94aa08657b6d556"
+    }
+  ],
+  "constraints": "Compare wrapped phases at the same seven physical planes relative to the 98% plane; require the original squared-coherence, strength, cross-quadrature, terminal \u0394neff \u22640.08 and fine quadrature \u22640.01 rad gates. A failed or withheld phase remains open. Do not change the surrogate, fit phase, or alter the gauges after opening the archive. A failure limits generalization to coarser meshes. No commercial finite-device power claim."
+}
