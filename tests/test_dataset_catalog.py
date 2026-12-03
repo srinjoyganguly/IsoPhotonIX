@@ -13,6 +13,20 @@ ID = 'docs/verification/component-library-mobile.png'
 
 
 class DatasetCatalogTests(unittest.TestCase):
+    def test_per_entry_revision_selects_published_optics_checkpoint(self):
+        path = self.root / 'docs/datasets/manifest.json'
+        document = json.loads(path.read_bytes())
+        row = document['external_entries'][0]
+        row['revision'] = '2' * 40
+        path.write_text(json.dumps(document))
+        selected = catalog(self.root)[row['path']]
+        self.assertEqual(selected['revision'], row['revision'])
+        self.assertTrue(selected['url'].endswith('/' + row['revision'] + '/' + row['path']))
+        row['revision'] = 'main'
+        path.write_text(json.dumps(document))
+        with self.assertRaisesRegex(ValueError, 'immutable'):
+            catalog(self.root)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

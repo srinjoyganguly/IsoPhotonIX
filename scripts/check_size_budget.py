@@ -20,19 +20,27 @@ def git(*args, input=None):
 def published_tree(manifest):
     """Check the published identity/length of every catalog entry in one immutable Git tree."""
     from urllib.request import Request,urlopen
-    revision=manifest['baseline_commit']
-    url='https://api.github.com/repos/srinjoyganguly/IsoPhotonIX/git/trees/'+revision+'?recursive=1'
-    req=Request(url,headers={'Accept':'application/vnd.github+json','User-Agent':'IsoPhotonIX-reference-audit'})
-    with urlopen(req,timeout=45) as response:
-        tree=json.load(response)
-    if tree.get('truncated') or tree['sha']!=revision:
-        raise ValueError('The published catalog baseline response was incomplete or had another identity.')
-    objects={r['path']:r for r in tree['tree'] if r['type']=='blob'}
-    for r in manifest['entries']+manifest.get('external_entries',[]):
-        actual=objects[r['path']]
-        if (actual['sha'],actual['size'])!=(r['git_blob'],r['bytes']):
-            raise ValueError('Published Git identity differs for '+r['path'])
-    return url
+    groups = {}
+    for row in manifest['entries'] + manifest.get('external_entries', []):
+        revision = row.get('revision', manifest['baseline_commit'])
+        if not isinstance(revision, str) or len(revision) != 40 or any(c not in '0123456789abcdef' for c in revision):
+            raise ValueError('Expected an immutable dataset revision.')
+        groups.setdefault(revision, []).append(row)
+    urls = []
+    for revision, rows in groups.items():
+        url = 'https://api.github.com/repos/srinjoyganguly/IsoPhotonIX/git/trees/' + revision + '?recursive=1'
+        req = Request(url, headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'IsoPhotonIX-reference-audit'})
+        with urlopen(req, timeout=45) as response:
+            tree = json.load(response)
+        if tree.get('truncated') or tree['sha'] != revision:
+            raise ValueError('The published catalog tree was incomplete or had another identity.')
+        objects = {r['path']: r for r in tree['tree'] if r['type'] == 'blob'}
+        for row in rows:
+            item = objects.get(row['path'], {})
+            if (item.get('sha'), item.get('size')) != (row['git_blob'], row['bytes']):
+                raise ValueError('Published Git identity differs for ' + row['path'])
+        urls.append(url)
+    return ', '.join(urls)
 
 
 def check(wheel=None):

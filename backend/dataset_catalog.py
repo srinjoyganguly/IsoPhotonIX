@@ -26,8 +26,11 @@ def catalog(root):
                 or '..' in Path(name).parts or name in rows or not re.fullmatch('[0-9a-f]{64}', item['sha256'])
                 or type(item['bytes']) is not int or item['bytes'] <= 0):
             raise ValueError('Invalid identity, size or checksum in the dataset catalog.')
-        rows[name] = {**item, 'revision': revision,
-                      'url': f'https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/{revision}/{name}'}
+        source_revision = item.get('revision', revision)
+        if not isinstance(source_revision, str) or not re.fullmatch('[0-9a-f]{40}', source_revision):
+            raise ValueError('Dataset entry must identify an immutable Git revision.')
+        rows[name] = {**item, 'revision': source_revision,
+                      'url': f'https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/{source_revision}/{name}'}
     return rows
 
 

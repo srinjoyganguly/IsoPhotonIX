@@ -79,3 +79,5 @@ The published planar ring spectra, grating power controls, two successive full-d
 isophotonix datasets restore --id docs/verification/v011-ring.json --checkout .
 isophotonix datasets restore --id docs/verification/v013-grating-notebook-replays-tidy3d.ipynb --checkout . --download
 ```
+
+Six earlier Studio optical-study screenshots can be restored individually from their original published revision. For example, run `isophotonix datasets restore --id docs/verification/planar-eme-studio.png --checkout .`. The catalog records their original PNG bytes, file sizes and SHA-256 digests.

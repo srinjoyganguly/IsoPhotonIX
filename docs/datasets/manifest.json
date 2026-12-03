@@ -99,6 +99,17 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/beamz-planar-studio.png",
+      "title": "beamz planar studio screenshot",
+      "bytes": 109198,
+      "sha256": "18aa2168fa230337c03f64397ce2eb67c436771f183377d61939ab30802a7606",
+      "git_blob": "eca0e0b245516be154dfd7bdb21eab2038dfb21d",
+      "revision": "deaddb7e55598de647075782c2ea54c665cda590",
+      "role": "archived scientific figure",
+      "licensing": "Original IsoPhotonIX Studio screenshot; see LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
       "path": "docs/verification/component-library-3d-layout.png",
       "title": "component library 3d layout",
       "bytes": 67558,
@@ -242,6 +253,50 @@
       "retrieval_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/periodic-ansys-studio.png",
+      "title": "periodic ansys studio screenshot",
+      "bytes": 130141,
+      "sha256": "a1ae93a260f1afcb25dcadb1044a8a11c390d5c418500d782407fc902dea8d52",
+      "git_blob": "4bcdc7ad520a0ae6d4e295c8dfd67acd8f7e6752",
+      "revision": "deaddb7e55598de647075782c2ea54c665cda590",
+      "role": "archived scientific figure",
+      "licensing": "Original IsoPhotonIX Studio screenshot; see LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/periodic-studio.png",
+      "title": "periodic studio screenshot",
+      "bytes": 65887,
+      "sha256": "a7da648f495eb8d5bf9b64f9c82caf20643a22505650ccad564cfd36ac86b367",
+      "git_blob": "90649f7f2fee2500d3e6615f5748cd9eaa5f222b",
+      "revision": "deaddb7e55598de647075782c2ea54c665cda590",
+      "role": "archived scientific figure",
+      "licensing": "Original IsoPhotonIX Studio screenshot; see LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/periodic-tm-studio.png",
+      "title": "periodic tm studio screenshot",
+      "bytes": 173967,
+      "sha256": "2d12ef2bc52ae2a69181007db587f9323dbe1d84e269faab447edbdaa477f26e",
+      "git_blob": "04a73ec71b57b4f5428da9cd531c75f4f059168d",
+      "revision": "deaddb7e55598de647075782c2ea54c665cda590",
+      "role": "archived scientific figure",
+      "licensing": "Original IsoPhotonIX Studio screenshot; see LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/planar-eme-studio.png",
+      "title": "planar eme studio screenshot",
+      "bytes": 83649,
+      "sha256": "43db09dcdbc8f49d54bc2484a0232940baf667c3e412a72a6ca72b598470d91e",
+      "git_blob": "b5cb6cd0a6980d1acac76b8babd5362eb502ec14",
+      "revision": "deaddb7e55598de647075782c2ea54c665cda590",
+      "role": "archived scientific figure",
+      "licensing": "Original IsoPhotonIX Studio screenshot; see LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
       "path": "docs/verification/ports-browser-fdtdx-cpu-final.json",
       "bytes": 6398,
       "sha256": "de9eff6b5e00862f3f84de4fbf457cb2f15ea599b90be6fa2e86ea48e3d53c67",
@@ -357,6 +412,17 @@
       "licensing": "Project evidence; see baseline LICENSE, CREDITS.md and original sources in the associated guide.",
       "retrieval_checked": "2026-12-03",
       "collection": "historical-validation-support"
+    },
+    {
+      "path": "docs/verification/slab-modes-studio.png",
+      "title": "slab modes studio screenshot",
+      "bytes": 71474,
+      "sha256": "5f2d1be64cab8bc6927c4c676549987e7c516cb64662b2c78c7dd6c2f09c25d7",
+      "git_blob": "21721c89d1d9236ac3f14f144a2aeb911b0bcf65",
+      "revision": "deaddb7e55598de647075782c2ea54c665cda590",
+      "role": "archived scientific figure",
+      "licensing": "Original IsoPhotonIX Studio screenshot; see LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
     },
     {
       "path": "docs/verification/taper-exports.json",
