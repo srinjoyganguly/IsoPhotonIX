@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "Finite-height 0.375 µm centered gap, n=2 rectangular 0.75 × 0.50 µm cores in air. Reference planes x=±1.75 µm. Frozen project 3b11062cc6974a6fbf21dc1076759e17, five native bins. Change resolution only, reuse the registered Meep CPU worker. FDTDX GPU later only if acquired with the identical config, material and measured planes.",
+  "resolutions_cells_per_um": [
+    14,
+    16,
+    18,
+    20
+  ],
+  "baseline_r16_job": "3b11062cc6974a6fbf21dc1076759e17",
+  "comparisons": "All adjacent meshes, every channel S11 S12 S21 S22 and each native wavelength. No fitted gauge, no extrapolation. Report native coordinate registration and source qualification before interpreting phase. Require same continuous geometry, port orientation and requested nominal planes; physical monitor shifts, where known, must be disclosed. Keep invalid bins and report why.",
+  "gates": {
+    "maximum_absolute_power_difference": 0.02,
+    "maximum_wrapped_phase_difference_rad": 0.1,
+    "minimum_power_for_phase": 0.01,
+    "minimum_jointly_resolved_bins_for_full_band": 5,
+    "compare_same_solver_r16_array_to_saved_baseline": true
+  },
+  "timing": "Save actual elapsed process and native solver times for each mesh, cell count, stage steps and selected target. CPU elapsed times are not GPU timings. No convergence claim for unresolved bins or parameters varied in addition to mesh."
+}
