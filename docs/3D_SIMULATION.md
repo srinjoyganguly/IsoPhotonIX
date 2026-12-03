@@ -57,6 +57,12 @@ Select **Add field probe** for each physical coordinate, apply the settings and 
 
 The figure shows two independent FDTDX CPU calculations on a 160 × 80 × 80 grid. A central Ez sheet drives opposite directions in the same finite-height dielectric guide. The Ez slices share a scale and recording time. The two point receivers lie at x = ±1 µm, y = 0.09 µm and z = −0.06 µm. At 14 cells/µm the complex-mirror residual was 6.35%, above the 5% criterion. At 20 cells/µm the residual fell to 4.38%. The negative half-amplitude experiment and both polarizations passed their independent signed-field tests. [Source controls](verification/guide-sheet-source-controls.json) · [Two-mesh result](verification/guide-sheet-source-mesh.json).
 
+### Measure guided power at several X planes
+
+For a straight finite-height FDTDX study, choose **Add modal receiver** to place up to four planes. The run solves the fundamental quasi-TE mode on the actual local material section, records the six complex field components across each nonabsorbing YZ aperture, and projects them onto the same power-normalized forward and backward basis. The displayed X coordinate is the sampled grid plane. Exports include the requested and sampled positions, the transverse coordinates, basis fields, effective index, complex amplitudes and signed total flux. Meep's custom-source option can separately resolve several MPB bands.
+
+In the bundled guide at 1550 nm, receivers 0.5 µm apart measured propagation-phase errors within 0.0465 rad of an independent MPB calculation at 14 cells/µm and 0.0222 rad at 20 cells/µm. Forward and reversed launches gave downstream guided powers within 0.16% on matching planes. These checks use a finite uniform excitation. The dedicated two-port study supplies the matched incident acquisition used for complex S parameters. [Two-mesh validation](verification/guide-sheet-modal-receivers.json) · [Independent propagation constants](verification/guide-sheet-independent-mode.json) · [Python and notebook replays](verification/guide-sheet-combined.json).
+
 ## Supported physical model
 
 The runnable example has a centred rectangular dielectric core on a substrate:
