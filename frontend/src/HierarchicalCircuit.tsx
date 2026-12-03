@@ -8,7 +8,7 @@ type Workspace={schema:'isophotonix-hierarchy-workspace-v1';network:Circuit;plac
   schematic:Record<string,unknown>;mask_base64:string};
 type NativeCase={qualification_counts:{pass:number;fail:number;inconclusive:number};max_abs_delta_power:number;
   max_abs_delta_complex:number;max_abs_delta_phase_rad:number};
-type Example=Workspace&{swapped_schematic:Workspace['schematic'];benchmark:{meshes:Record<string,{correct:NativeCase}>}};
+type Example=Workspace&{swapped_schematic:Workspace['schematic'];benchmark:{meshes:Record<string,{correct:NativeCase}>;cross_mesh?:NativeCase|null}};
 type PinPath=[string,string][];
 type Checks={status:'pass'|'fail';issues:unknown[];verified_pin_count:number;dbu_um:number;top_cell:string;
   material_continuity?:{actual_top_material_paths:PinPath[];expected_top_material_paths:PinPath[]}};
@@ -137,6 +137,11 @@ export function HierarchicalCircuit(){
         <tbody>{Object.entries(example.benchmark.meshes).map(([mesh,{correct:c}])=><tr key={mesh}><td>{mesh}</td><td>{c.qualification_counts.pass} / {Object.values(c.qualification_counts).reduce((a,b)=>a+b,0)}</td>
         <td>{(100*c.max_abs_delta_power).toFixed(3)} pp</td><td>{c.max_abs_delta_phase_rad==null?'—':c.max_abs_delta_phase_rad.toFixed(4)+' rad'}</td></tr>)}</tbody></table>
       <p>Each sample checks one input, one output and one wavelength at matched port planes.</p>
+      {example.benchmark.cross_mesh&&<div aria-label="Independent mesh refinement">
+        <h4>Same mask at 16 and 20 cells per µm</h4>
+        <p>{example.benchmark.cross_mesh.qualification_counts.pass} of {Object.values(example.benchmark.cross_mesh.qualification_counts).reduce((a,b)=>a+b,0)} direct samples met the mesh tolerances.
+          The largest power change was {(100*example.benchmark.cross_mesh.max_abs_delta_power).toFixed(2)} percentage points and the largest strong-channel phase change was {example.benchmark.cross_mesh.max_abs_delta_phase_rad.toFixed(3)} rad.</p>
+      </div>}
       <HierarchicalField/>
       <a className="studio-action" href="/api/hierarchy/example/fullwave" download="four-port-meep.zip">Export direct Meep CPU simulation</a></section>}
     <details><summary>Import Touchstone with its optical basis</summary><fieldset className="circuit-fields" disabled={busy}>

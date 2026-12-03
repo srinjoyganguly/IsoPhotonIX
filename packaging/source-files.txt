@@ -185,6 +185,7 @@ docs/verification/v08-managed-install.json
 docs/verification/v08-wheel-browser.json
 docs/verification/v08-wheel-install.json
 docs/verification/v09-wheel-install.json
+docs/verification/vector-lossy-shared-tensor.json
 examples/hierarchical-coupler/direct-em.json
 examples/material-fit/silicon-disjoint-control.json
 examples/parametric-gap.isophotonix.json
@@ -383,6 +384,7 @@ scripts/curved_ring_coupler.py
 scripts/export_ring_gpu_timings.py
 scripts/format_spectral_evidence.py
 scripts/freeze_loaded_ring_x_registration.py
+scripts/grating_tooth_depth.py
 scripts/inspect_tidy3d_strip.py
 scripts/isolated_ring_bend_material.py
 scripts/loaded_ring_direction.py

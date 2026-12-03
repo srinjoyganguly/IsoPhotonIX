@@ -1,0 +1,163 @@
+{
+  "source": "independent-sem-index-protocol.json",
+  "conditions": "Sampled SEM width and height endpoints. The middle width has no printed uncertainty. Sidewall decrement in the outer devices follows the measured middle slope. These are deterministic samples of a geometry range, not probabilities or a fit.",
+  "cases": [
+    {
+      "width_label_nm": 470,
+      "sampled_corners": [
+        {
+          "base_nm": 466.0,
+          "top_nm": 444.40284360189577,
+          "height_nm": 210.0,
+          "neff": 2.3248156584732476,
+          "ng": 4.259490303480294
+        },
+        {
+          "base_nm": 466.0,
+          "top_nm": 444.1971563981043,
+          "height_nm": 212.0,
+          "neff": 2.3326355146600966,
+          "ng": 4.262924264070777
+        },
+        {
+          "base_nm": 474.0,
+          "top_nm": 452.4028436018957,
+          "height_nm": 210.0,
+          "neff": 2.341077821215153,
+          "ng": 4.2443343315872
+        },
+        {
+          "base_nm": 474.0,
+          "top_nm": 452.19715639810426,
+          "height_nm": 212.0,
+          "neff": 2.3488918658784224,
+          "ng": 4.247592788000632
+        }
+      ],
+      "comparison": {
+        "neff": {
+          "sampled_range": [
+            2.3248156584732476,
+            2.3488918658784224
+          ],
+          "measured_interval": [
+            2.353,
+            2.3569999999999998
+          ],
+          "intervals_overlap": false
+        },
+        "ng": {
+          "sampled_range": [
+            4.2443343315872,
+            4.262924264070777
+          ],
+          "measured_interval": [
+            4.2697,
+            4.2781
+          ],
+          "intervals_overlap": false
+        }
+      }
+    },
+    {
+      "width_label_nm": 606.7,
+      "sampled_corners": [
+        {
+          "base_nm": 606.7,
+          "top_nm": 585.0,
+          "height_nm": 210.0,
+          "neff": 2.5252874020444014,
+          "ng": 4.044471237833708
+        },
+        {
+          "base_nm": 606.7,
+          "top_nm": 585.0,
+          "height_nm": 212.0,
+          "neff": 2.533016132685419,
+          "ng": 4.046670414624207
+        }
+      ],
+      "comparison": {
+        "neff": {
+          "sampled_range": [
+            2.5252874020444014,
+            2.533016132685419
+          ],
+          "measured_interval": [
+            2.5305,
+            2.5374999999999996
+          ],
+          "intervals_overlap": true
+        },
+        "ng": {
+          "sampled_range": [
+            4.044471237833708,
+            4.046670414624207
+          ],
+          "measured_interval": [
+            4.0408,
+            4.0498
+          ],
+          "intervals_overlap": true
+        }
+      }
+    },
+    {
+      "width_label_nm": 805,
+      "sampled_corners": [
+        {
+          "base_nm": 801.0,
+          "top_nm": 779.4028436018958,
+          "height_nm": 210.0,
+          "neff": 2.6484051631001346,
+          "ng": 3.8948447049313426
+        },
+        {
+          "base_nm": 801.0,
+          "top_nm": 779.1971563981043,
+          "height_nm": 212.0,
+          "neff": 2.6558377742631447,
+          "ng": 3.8972043376019507
+        },
+        {
+          "base_nm": 809.0,
+          "top_nm": 787.4028436018958,
+          "height_nm": 210.0,
+          "neff": 2.651655231814251,
+          "ng": 3.890813367913705
+        },
+        {
+          "base_nm": 809.0,
+          "top_nm": 787.1971563981043,
+          "height_nm": 212.0,
+          "neff": 2.6590821055929776,
+          "ng": 3.893178605799201
+        }
+      ],
+      "comparison": {
+        "neff": {
+          "sampled_range": [
+            2.6484051631001346,
+            2.6590821055929776
+          ],
+          "measured_interval": [
+            2.666,
+            2.674
+          ],
+          "intervals_overlap": false
+        },
+        "ng": {
+          "sampled_range": [
+            3.890813367913705,
+            3.8972043376019507
+          ],
+          "measured_interval": [
+            3.8852,
+            3.8952
+          ],
+          "intervals_overlap": true
+        }
+      }
+    }
+  ]
+}
