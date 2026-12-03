@@ -20,6 +20,8 @@ from scripts.ring_upper_response import configuration as upper_config, material 
 from scripts.ring_wall_tensor import in_plane_inverse
 
 PROTOCOL = Path("docs/verification/ring-smooth-control-protocol.json")
+GENTLE = Path("docs/verification/ring-gentle-control-protocol.json")
+GENTLE_RUNS = ("straight-gentle","bend-gentle","dual-gentle","bare-gentle")
 RUNS = ("straight-ref", "straight-phase", "bend-ref", "bend-phase", "dual-phase", "bare-phase")
 ROOT = Path(__file__).resolve().parents[1]
 EXTRA = ("scripts/ring_smooth_control.py", "scripts/ring_upper_response.py", "scripts/loaded_ring_direction.py",
@@ -28,7 +30,7 @@ PROFILE = json.loads((ROOT / PROTOCOL).read_bytes())["profile"]
 
 
 def configuration(case):
-    if case not in RUNS:
+    if case not in RUNS+GENTLE_RUNS:
         raise ValueError("Unknown registered phase-section stage.")
     family = case.split("-")[0]
     if family in ("dual", "bare"):
@@ -39,7 +41,13 @@ def configuration(case):
         cfg = original_config("straight-plus" if family == "straight" else "east-plus")
     cfg["study"] = "smooth-lower-index-control"
     cfg["geometry"]["smooth_case"] = case
-    cfg["smooth_protocol_sha256"] = digest(ROOT / PROTOCOL)
+    protocol = GENTLE if case.endswith("gentle") else PROTOCOL
+    if protocol==GENTLE:
+        settings=json.loads((ROOT/GENTLE).read_bytes())
+        if settings["parent_sha256"]!=digest(ROOT/PROTOCOL):
+            raise ValueError("The weaker section must use the original registered geometry and acceptance limits.")
+        cfg["geometry"]["phase_delta_n"]=settings["delta_index"]
+    cfg["smooth_protocol_sha256"] = digest(ROOT / protocol)
     cfg["enclosure"] = faces(cfg["geometry"]) if family in ("straight", "bend") else []
     return cfg
 
@@ -75,7 +83,7 @@ def material(g, role):
             nx = np.divide(x, rr, out=np.zeros_like(s), where=rr>0)
             ny = np.divide(y, rr, out=np.zeros_like(s), where=rr>0)
         inside = (abs(s) < half_length) & (fill>0) & (x>0)
-        local = g["silicon_index"] + PROFILE["delta_index"]*(1+np.cos(np.pi*s[inside]/half_length))/2
+        local = g["silicon_index"] + g.get("phase_delta_n",PROFILE["delta_index"])*(1+np.cos(np.pi*s[inside]/half_length))/2
         fraction, nx, ny = fill[inside], nx[inside], ny[inside]
         slab = np.clip((np.minimum(zs+dx/2, height/2) - np.maximum(zs-dx/2, -height/2))/dx, 0., 1.)
         below = np.clip((-height/2-(zs-dx/2))/dx, 0., 1.)
@@ -146,15 +154,15 @@ class EnclosedFields(SurfaceDFT):
         return out
 
 
-def certify():
+def certify(cases=RUNS):
     certified = {}
-    for case in RUNS:
+    for case in cases:
         cfg=configuration(case)
         g=cfg["geometry"]
         same=dict(g,smooth_case=case.split("-")[0]+"-ref")
         a,b=material(same,cfg["role"]),material(g,cfg["role"])
         x,y,z=np.where(np.any(a!=b,axis=0))
-        phase=case.endswith("phase")
+        phase=case.endswith(("phase","gentle"))
         if bool(x.size)!=phase:
             raise ValueError("Expected a strictly localized, nonempty phase intervention.")
         apertures = list(cfg["ports"]) + [dict(start=cfg["source_grid_start"],size=cfg["ports"][0]["size"])]
@@ -189,7 +197,7 @@ def acquire(case, data, certificate):
         cfg["observer_ports"],origin=cfg["geometry"]["origin_um"],dx=.05)
     def wave(native, _):
         return {n:fingerprint(np.asarray(getattr(native,"_"+n))) for n in ("E","H","time_offset_E","time_offset_H")}
-    m=acquire_config(cfg,case,data,material,extra_sources=EXTRA,field_observer=observer,waveform_probe=wave)
+    m=acquire_config(cfg,case,data,material,extra_sources=EXTRA+((str(GENTLE),) if case.endswith("gentle") else ()),field_observer=observer,waveform_probe=wave)
     if m["material_sha256"]!=certificate["cases"][case]["material_sha256"] or not m["performance"]["cuda_event_elapsed_seconds"]:
         raise ValueError("Native material or physical GPU clock verification failed.")
     resources=data/(case+"-resource.json")
@@ -224,15 +232,17 @@ def launch(cases, data, certificate):
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task",choices=("certify","acquire","controls","closed"))
+    parser.add_argument("task",choices=("certify","acquire","controls","closed","certify-gentle","controls-gentle","closed-gentle"))
     parser.add_argument("directory",type=Path)
-    parser.add_argument("--case",choices=RUNS)
+    parser.add_argument("--case",choices=RUNS+GENTLE_RUNS)
     args=parser.parse_args()
     data=args.directory.resolve()
     data.mkdir(parents=True,exist_ok=True)
     path=data/"geometry.json"
-    if args.task=="certify":
-        cert=dict(protocol_sha256=digest(ROOT/PROTOCOL),cases=certify())
+    gentle=args.task.endswith("-gentle")
+    protocol=GENTLE if gentle else PROTOCOL
+    if args.task.startswith("certify"):
+        cert=dict(protocol_sha256=digest(ROOT/protocol),cases=certify(GENTLE_RUNS if gentle else RUNS))
         if path.exists() and json.loads(path.read_bytes())!=cert:
             raise ValueError("Refusing to replace a different certificate.")
         if not path.exists():
@@ -240,8 +250,10 @@ if __name__ == "__main__":
     elif args.task=="acquire":
         acquire(args.case,data,json.loads(path.read_bytes()))
     else:
-        if args.task=="closed":
+        if args.task.startswith("closed"):
             review=json.loads((data/"control-result.json").read_bytes())
-            if not review["qualified"] or review["protocol_sha256"]!=digest(ROOT/PROTOCOL):
+            if not review["qualified"] or review["protocol_sha256"]!=digest(ROOT/protocol):
                 raise ValueError("Closed holdouts require an approved matching control result.")
-        launch(RUNS[:4] if args.task=="controls" else RUNS[4:],data,path)
+        cases=(GENTLE_RUNS[:2] if args.task=="controls-gentle" else GENTLE_RUNS[2:]) if gentle else (
+            RUNS[:4] if args.task=="controls" else RUNS[4:])
+        launch(cases,data,path)

@@ -1,6 +1,8 @@
 """Compare measured smooth-section scattering, direct enclosing power and tangent-mode residuals."""
 import argparse
 import json
+import subprocess
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +10,7 @@ import numpy as np
 from scripts.loaded_ring_direction import WAVELENGTHS
 from scripts.loaded_ring_direction_analysis import direction_result, modes, regions
 from scripts.loaded_ring_x_registration import digest
-from scripts.ring_smooth_control import PROTOCOL, ROOT, RUNS, configuration
+from scripts.ring_smooth_control import PROTOCOL, ROOT, GENTLE, configuration
 
 
 def native(data, case):
@@ -20,8 +22,15 @@ def native(data, case):
         or res["stage_sha256"]!=digest(mp) or m["performance"]["platform"]!="gpu"
         or not m["performance"]["cuda_event_elapsed_seconds"]>0):
         raise ValueError("Native stage integrity or timed NVIDIA placement failed for "+case)
-    if any(digest(ROOT/name)!=value for name,value in m["sources"].items()):
-        raise ValueError("Restore the acquisition source before analyzing native fields.")
+    for name,value in m["sources"].items():
+        if digest(ROOT/name)==value:
+            continue
+        # The four first-stage acquisitions precede the second registered profile.
+        if case.endswith("gentle"):
+            raise ValueError("Restore the matching gentle-profile implementation for this source.")
+        saved=subprocess.check_output(["git","show","1db7ecb0fd5d945e23341f3d0b804f3f854fb6ef:"+name],cwd=ROOT)
+        if hashlib.sha256(saved).hexdigest()!=value:
+            raise ValueError("The original native source cannot be reconstructed from its registered commit.")
     with np.load(path,allow_pickle=False) as stream:
         arrays=dict(stream)
     arrays["sides"]=m["config"]["observer_sides"]
@@ -96,9 +105,11 @@ def curved_control(data, arrays):
     return field,flux
 
 
-def metrics(data, prior, family, gates):
+def metrics(data, prior, family, gates, gentle_data=None):
     ref,a,res_a=native(data,family+"-ref")
-    dev,b,res_b=native(data,family+"-phase")
+    trial_data=gentle_data or data
+    trial="gentle" if gentle_data is not None else "phase"
+    dev,b,res_b=native(trial_data,family+"-"+trial)
     for key in ("source_material_hash","source_profile_hash","source_waveform","plane_material_hash","versions","device_name"):
         if ref[key]!=dev[key]:
             raise ValueError("Matched-control ports or source changed: "+key)
@@ -154,20 +165,20 @@ def metrics(data, prior, family, gates):
              signed_offguide_device=float(off2[-1,i].sum()/pin[-1,i]),
              checks={name:bool(v[i]) for name,v in checks.items()},limits_observed={name:float(v[i]) for name,v in values.items()}))
     timing={}
-    for name,stage,resources in (("ref",ref,res_a),("phase",dev,res_b)):
+    for name,stage,resources in (("ref",ref,res_a),(trial,dev,res_b)):
         tm=stage["performance"]
         timing[name]={k:tm[k] for k in ("acquisition_id","device_kind","grid_shape","spacing_um","cells","dt_seconds","steps",
             "simulated_time_fs","compile_seconds","synchronized_step_seconds","cuda_event_elapsed_seconds","kernel_active_seconds")}
         timing[name].update(worker_wall_s=resources["worker_wall_s"],field_sha256=stage["arrays_sha256"],
-                            full_timing_receipt_sha256=digest(data/(family+"-"+name+".json")))
+                            full_timing_receipt_sha256=digest((data if name=="ref" else trial_data)/(family+"-"+name+".json")))
     return dict(qualified=all(v.all() for v in checks.values()),wavelengths=rows,timing=timing)
 
 
-def evaluate(data, prior):
+def evaluate(data, prior, gentle_data=None):
     protocol=json.loads((ROOT/PROTOCOL).read_bytes())
-    result={f:metrics(data,prior,f,protocol["gates"]) for f in ("straight","bend")}
-    report=dict(schema="isophotonix-smooth-lower-ring-controls-v1",protocol_sha256=digest(ROOT/PROTOCOL),
-                geometry_sha256=digest(data/"geometry.json"),evaluation_sha256=digest(Path(__file__)),
+    result={f:metrics(data,prior,f,protocol["gates"],gentle_data) for f in ("straight","bend")}
+    report=dict(schema="isophotonix-smooth-lower-ring-controls-v1",protocol_sha256=digest(ROOT/(GENTLE if gentle_data else PROTOCOL)),
+                geometry_sha256=digest((gentle_data or data)/"geometry.json"),evaluation_sha256=digest(Path(__file__)),
                 qualified=all(r["qualified"] for r in result.values()),families=result)
     return report
 
@@ -177,8 +188,9 @@ if __name__=="__main__":
     parser.add_argument("--data",required=True,type=Path)
     parser.add_argument("--prior",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
+    parser.add_argument("--gentle-data",type=Path)
     args=parser.parse_args()
-    result=evaluate(args.data,args.prior)
+    result=evaluate(args.data,args.prior,args.gentle_data)
     text=json.dumps(result,separators=(",",":"),allow_nan=False)+"\n"
     if args.output.exists() and args.output.read_text()!=text:
         raise ValueError("Use a different file to preserve an existing measurement.")
