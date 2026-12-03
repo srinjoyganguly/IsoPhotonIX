@@ -20,10 +20,12 @@ RECORDS = {
     "tidy": "vector-lossy-tidy",
     "p_track": "vector-lossy-tidy-tracking-protocol",
     "track": "vector-lossy-tidy-tracking",
+    "p_tensor": "vector-lossy-shared-tensor-protocol",
+    "tensor": "vector-lossy-shared-tensor",
 }
-# The three campaigns can be absent from an intermediate checkpoint. Their
+# Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"flux", "open", "track"}
+OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor"}
 
 
 def read_records(directory):
@@ -93,6 +95,14 @@ def tidy_rows(measurements):
             alpha_per_um=group["incremental_power_attenuation_per_um"], identity=row["overlaps"][i],
             index_error=group.get("relative_real_index_error"), loss_error=group.get("relative_attenuation_error"),
             margin=row["margin"], branch=i+1, material_grid=row["material_grid"]))
+    for group in measurements.get("tensor", {}).get("cases", []):
+        row = group["measurements"][0]
+        i = row["selected_candidate"]
+        rows.append(dict(method="Shared interface tensor", mesh=group["resolution"], span_um=3, offset_cells=0,
+            neff=group["real_index"], alpha_per_um=group["incremental_power_attenuation_per_um"],
+            identity=row["overlap"][i], index_error=group["relative_real_index_error"],
+            loss_error=group["relative_attenuation_error"], margin=row["margin"], branch=i+1,
+            material_grid=row["port_tensor"]))
     return rows
 
 
@@ -110,6 +120,7 @@ def summarize(measurements):
         tidy=tidy_rows(measurements), single_target_gates=measurements["tidy"]["gates"],
         single_target_mesh=measurements["tidy"]["tidy_40_to_80"], single_target_window=measurements["tidy"]["tidy_3_to_5_um"],
         tracked_mesh=measurements.get("track", {}).get("external_mesh"),
+        shared_tensor_mesh=measurements.get("tensor", {}).get("mesh"),
         missing=[name+".json" for key,name in RECORDS.items() if key not in measurements],
         excluded_port=measurements["matched"]["excluded_port"])
 
@@ -125,6 +136,8 @@ def verified_summary(raw, measurements):
         raise ValueError("The recorded periodic acquisition protocol differs from the supplied protocol.")
     if "track" in measurements and measurements["track"]["protocol_sha256"] != hashes[RECORDS["p_track"]+".json"]:
         raise ValueError("The saved tracking measurements reference a different protocol.")
+    if "tensor" in measurements and measurements["tensor"]["protocol_sha256"] != hashes[RECORDS["p_tensor"]+".json"]:
+        raise ValueError("The shared-tensor comparison references a different protocol.")
     value = summarize(measurements)
     value["source_sha256"] = hashes
     return value

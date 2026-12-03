@@ -64,15 +64,14 @@ export function VectorEmeEvidence(){
         </>:<p>The independent absorber and aperture comparison is awaiting a published measurement.</p>}
       <p>{data.excluded_port}</p>
       <h4>Absorption in the open silicon guide</h4>
-      <p>The local Tidy3D CPU mode solver used the same 500 × 220 nm core and 0.4 µm absorbers. The material-induced power attenuation α compares core extinction coefficients of 0 and 0.001. The local solver used point-sampled dielectric boundaries.</p>
-      <label>Mode selection<select value={method} onChange={e=>setMethod(e.target.value)}><option>Single index target</option>
-        {data.tidy.some(r=>r.method==='Field tracking')&&<option>Field tracking</option>}</select></label>
+      <p>The local Tidy3D CPU mode solver used the same 500 × 220 nm core and 0.4 µm absorbers. The material-induced power attenuation α compares core extinction coefficients of 0 and 0.001. The default local geometry used point-sampled dielectric boundaries.</p>
+      <label>Mode selection<select value={method} onChange={e=>setMethod(e.target.value)}>{Array.from(new Set(data.tidy.map(r=>r.method))).map(m=><option key={m}>{m}</option>)}</select></label>
       <div className="vector-evidence-table" role="region" aria-label="Local Tidy3D measurements" tabIndex={0}><table>
         <caption>Quasi-TM comparison · normalized E/H overlap must reach 0.95</caption>
         <thead><tr><th>Cells/µm</th><th>Cell (µm)</th><th>Grid offset (cells)</th><th>Re(nₑff)</th><th>α (µm⁻¹)</th><th>E/H overlap</th><th>Native Δn / Δα</th></tr></thead>
         <tbody>{guides.map(r=><tr key={r.mesh+'-'+r.span_um+'-'+r.offset_cells}><th scope="row">{r.mesh}</th><td>{r.span_um}</td><td>{r.offset_cells}</td><td>{decimal(r.neff,6)}</td>
           <td>{decimal(r.alpha_per_um,7)}</td><td data-field-overlap>{decimal(r.identity)}</td><td>{percent(r.index_error)} / {percent(r.loss_error)}</td></tr>)}</tbody></table></div>
-      <p>{method==='Single index target'?'The 28-cell/µm index-targeted solution is orthogonal to the native quasi-TM field. Its index and loss differences compare different modes.':'Tracking ranks four independently solved modes by measured field overlap. Grid offsets move the sampling lines while the physical silicon dimensions stay fixed.'} A dash indicates an unavailable same-mesh comparison or field-identity test.</p>
+      <p>{method==='Single index target'?'The 28-cell/µm index-targeted solution is orthogonal to the native quasi-TM field. Its index and loss differences compare different modes.':method==='Shared interface tensor'?'The two independent Maxwell solvers use the same analytical subcell material rule. Every complex diagonal permittivity sample was verified before propagation. This control isolates numerical solver differences.':'Tracking ranks four independently solved modes by measured field overlap. Grid offsets move the sampling lines while the physical silicon dimensions stay fixed.'} A dash indicates an unavailable same-mesh comparison or field-identity test.</p>
       <a href={endpoint+'?archive=true'} download="vector-waveguide-evidence.zip">Download measured records and offline Python / notebook review</a>
     </>}
   </details>;
