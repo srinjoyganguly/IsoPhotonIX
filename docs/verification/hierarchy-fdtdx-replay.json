@@ -3,7 +3,7 @@
   "notebook_field_samples": 32,
   "endpoint": "/api/hierarchy/example/fdtdx",
   "acquisition_sources_checked": 22,
-  "checksummed_archive_members": 29,
+  "checksummed_archive_members": 31,
   "mask_sha256": "60dd4c4be5542f0b0308dc3e720985aa723d07f42506ba0c719d02a6ca4fcef5",
   "native_nvidia_stage_count": 8,
   "python_equal_rows": 48,

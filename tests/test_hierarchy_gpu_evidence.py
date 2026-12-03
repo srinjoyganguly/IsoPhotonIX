@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from backend.hierarchy_gpu_evidence import CAPSULE, CUT16, NATIVE_FILES, RESULT, verified_result
+from backend.hierarchy_gpu_evidence import CAPSULE, CUT16, FLUX, FLUX_PROTOCOL, NATIVE_FILES, RESULT, verified_result
 
 
 class HierarchyEvidenceTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class HierarchyEvidenceTests(unittest.TestCase):
     def test_immutable_sources_survive_future_solver_edits(self):
         with tempfile.TemporaryDirectory() as where:
             root=Path(where)
-            names={CAPSULE,CUT16,RESULT,"examples/hierarchical-coupler/design.gds","examples/hierarchical-coupler/direct-em.json",
+            names={CAPSULE,CUT16,FLUX[16],FLUX_PROTOCOL,RESULT,"examples/hierarchical-coupler/design.gds","examples/hierarchical-coupler/direct-em.json",
                    "docs/verification/hierarchy-fdtdx-protocol.json","backend/adapters/fdtdx3d_adapter.py"}
             for name in names:
                 (root/name).parent.mkdir(parents=True,exist_ok=True)
@@ -39,7 +39,7 @@ class HierarchyEvidenceTests(unittest.TestCase):
     def test_phase_and_source_tampering_fail_closed(self):
         with tempfile.TemporaryDirectory() as where:
             root=Path(where)
-            for name in (*NATIVE_FILES,RESULT,CUT16,CAPSULE):
+            for name in (*NATIVE_FILES,RESULT,CUT16,CAPSULE,FLUX[16],FLUX_PROTOCOL):
                 (root/name).parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(self.root/name,root/name)
             result=json.loads((root/RESULT).read_bytes())

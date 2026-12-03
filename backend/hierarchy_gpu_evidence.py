@@ -14,6 +14,8 @@ CUT16="docs/verification/hierarchy-fdtdx-ports-r16.json"
 CUT20="docs/verification/hierarchy-fdtdx-ports-r20.json"
 FINE="docs/verification/hierarchy-fdtdx-refinement.json"
 RELATIVE_PROTOCOL="docs/verification/hierarchy-relative-port-phase-protocol.json"
+FLUX_PROTOCOL="docs/verification/hierarchy-port-flux-protocol.json"
+FLUX={res:f"docs/verification/hierarchy-port-flux-r{res}.json" for res in (16,20)}
 NATIVE_FILES=(
     "scripts/qualify_fdtdx_hierarchy.py","scripts/calibrate_fdtdx_multiport.py","scripts/calibration_checkpoint.py",
     "scripts/phase_polygon_material.py","scripts/gpu_timing.py","backend/__init__.py","backend/calibrated_geometry.py",
@@ -82,6 +84,29 @@ def read_field_cuts(root, file, stages, mask, ports, wavelengths, resolution):
     return cuts
 
 
+def read_flux(root, resolution, data, ports, waves, mask):
+    flux=json.loads((root/FLUX[resolution]).read_bytes())
+    source={s["name"]:s["archive_sha256"] for s in data["stages"]}
+    if (flux["mask_sha256"]!=mask or flux["resolution"]!=resolution or flux["port_order"]!=ports
+            or flux["protocol_sha256"]!=sha256((root/FLUX_PROTOCOL).read_bytes()).hexdigest()
+            or {(r["input"],r["wavelength_um"]) for r in flux["rows"]}!={(p,w) for p in ports for w in waves} or len(flux["rows"])!=12):
+        raise ValueError("The independently integrated physical port power lacks its original mesh, source or aperture.")
+    rows={(s["incoming"],s["outgoing"],s["wavelength_um"]):s for s in data["samples"]}
+    for r in flux["rows"]:
+        for kind in ("reference","device"):
+            if r["native_field_sha256"][kind]!=source[r["input"]+"-"+kind]:
+                raise ValueError("The finite-aperture flux originates from a different native field archive.")
+        guided=[rows[r["input"],p,r["wavelength_um"]]["power_fdtdx"] for p in ports]
+        if any(not math.isclose(v,w,abs_tol=1e-10) for v,w in zip(guided,r["fundamental_power"],strict=True)):
+            raise ValueError("The four-port power balance differs from the signed matrix.")
+        if (not math.isclose(sum(r["aperture_power_over_modal_incident"]),r["sum_net_aperture_over_modal"],abs_tol=1e-10)
+                or not math.isclose(sum(guided),r["sum_guided"],abs_tol=1e-10)
+                or r["passed_entrance"]!=(abs(r["straight_net_over_incident"]-1)<=.02)
+                or r["passed_through"]!=(abs(r["straight_far_over_near"]-1)<=.02)):
+            raise ValueError("Net port-power normalization or control status changed.")
+    return flux
+
+
 def _verified_coarse(root):
     result=json.loads((root/RESULT).read_bytes())
     if result["mask"]["mask_sha256"]!=sha256((root/"examples/hierarchical-coupler/design.gds").read_bytes()).hexdigest():
@@ -133,6 +158,7 @@ def _verified_coarse(root):
         if sha256(sources[path]).hexdigest()!=digest:
             raise ValueError("The measured native source does not match this replay.")
     result["field_cuts"]=read_field_cuts(root,CUT16,stages,result["mask"]["mask_sha256"],ports,waves,16)
+    result["net_flux"]=read_flux(root,16,result,ports,waves,result["mask"]["mask_sha256"])
     return result
 
 
@@ -192,6 +218,7 @@ def verified_result(root, resolution=16):
                 wavelength_um=waves,solver={"device_name":fine["device"],"versions":fine["version"]},
                 synchronized_gpu_seconds=fine["resources"]["synchronized_gpu_seconds"],gpu_compile_seconds=fine["resources"]["compile_seconds"],
                 field_cuts=read_field_cuts(root,CUT20,fine["stages"],fine["mask_sha256"],ports,waves,20))
+    fine["net_flux"]=read_flux(root,20,fine,ports,waves,fine["mask_sha256"])
     return fine
 
 
@@ -278,7 +305,9 @@ else:
 def replay_bundle(root,resolution=16):
     verified_result(root,resolution)
     files=source_files(root,refined=resolution==20)
-    resources=(RESULT,PREFLIGHT,CUT16,FINE,CUT20,RELATIVE_PROTOCOL) if resolution==20 else (RESULT,PREFLIGHT,CUT16)
+    resources=(RESULT,PREFLIGHT,CUT16,FLUX_PROTOCOL,FLUX[16])
+    if resolution==20:
+        resources+=(FINE,CUT20,RELATIVE_PROTOCOL,FLUX[20])
     for path in resources:
         files[path]=(root/path).read_bytes()
     files["review.py"]=Path(__file__).read_bytes()
