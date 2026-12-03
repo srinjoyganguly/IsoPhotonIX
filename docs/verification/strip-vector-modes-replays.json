@@ -1,0 +1,125 @@
+{
+  "schema": "isophotonix-strip-vector-export-verification",
+  "version": 1,
+  "input_job": "b70d38f0c03f4728835e738e33938dd8",
+  "bundle_sha256": "298a91c6b9afc9bd76b94e22c4a0a4aa1c4395f994ee19ebe788ec21a6f435eb",
+  "original_arrays_sha256": "9bbcaa1db0065bc46a7307ae673419ad3f8cf4b54b6b60876aba1918e6b80a3b",
+  "replays": {
+    "python": {
+      "metrics_signed_differences": {
+        "n_eff": 6.661338147750939e-16,
+        "beta_rad_per_um": 2.6645352591003757e-15,
+        "mode_area_um2": 4.996003610813204e-16,
+        "native_group_velocity_over_c": -1.6653345369377348e-15,
+        "energy_velocity_over_c": -1.1102230246251565e-15
+      },
+      "array_max_absolute_error": {
+        "y_um": 0.0,
+        "z_um": 0.0,
+        "epsilon": 0.0,
+        "electric": 7.860572507317133e-14,
+        "magnetic": 3.7357668315268717e-14,
+        "displacement": 2.460314837866612e-13,
+        "power_x": 8.704148513061227e-14
+      },
+      "exact_native_arrays": false,
+      "actual_device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "gates": {
+        "native_artifacts": true,
+        "requested_target": true,
+        "same_native_versions": true,
+        "implementation": true,
+        "same_project": true,
+        "physical_reproduction": true,
+        "native_fields": true,
+        "native_metrics": true
+      },
+      "timings": {
+        "native_solve_s": 0.33032086599996546,
+        "total_s": 0.4226870489947032
+      },
+      "arrays_sha256": "060a8ff6e8e8dbe2341e7a67382cc75cc92c9cb1a2771929b30772907444b37f",
+      "independent": {
+        "unit_forward_power": 0.9999999999999933,
+        "pointwise_power_max_error": 0.0,
+        "mode_area_um2": 0.3573499024686553,
+        "total_native_energy": 3.605161783531151,
+        "nondispersive_energy_over_peak_area_um2": 0.1022570358477804,
+        "electric_fraction": [
+          0.30972322550448905,
+          0.0294876270804657,
+          0.6607891474150452
+        ],
+        "low_harmonics_curl_H_vs_D_relative_L2": 2.6928208297616682e-15,
+        "low_harmonics_curl_E_vs_H_relative_L2_diagnostic": 0.00033759811273273096,
+        "low_harmonics_div_H_relative_L2": 1.5587524229590246e-15
+      }
+    },
+    "notebook": {
+      "metrics_signed_differences": {
+        "n_eff": 6.661338147750939e-16,
+        "beta_rad_per_um": 2.6645352591003757e-15,
+        "mode_area_um2": 4.996003610813204e-16,
+        "native_group_velocity_over_c": -1.6653345369377348e-15,
+        "energy_velocity_over_c": -1.1102230246251565e-15
+      },
+      "array_max_absolute_error": {
+        "y_um": 0.0,
+        "z_um": 0.0,
+        "epsilon": 0.0,
+        "electric": 7.860572507317133e-14,
+        "magnetic": 3.7357668315268717e-14,
+        "displacement": 2.460314837866612e-13,
+        "power_x": 8.704148513061227e-14
+      },
+      "exact_native_arrays": false,
+      "actual_device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "gates": {
+        "native_artifacts": true,
+        "requested_target": true,
+        "same_native_versions": true,
+        "implementation": true,
+        "same_project": true,
+        "physical_reproduction": true,
+        "native_fields": true,
+        "native_metrics": true,
+        "figures_rendered": true
+      },
+      "timings": {
+        "native_solve_s": 0.3313650430063717,
+        "total_s": 0.42767711100168526
+      },
+      "arrays_sha256": "060a8ff6e8e8dbe2341e7a67382cc75cc92c9cb1a2771929b30772907444b37f",
+      "independent": {
+        "unit_forward_power": 0.9999999999999933,
+        "pointwise_power_max_error": 0.0,
+        "mode_area_um2": 0.3573499024686553,
+        "total_native_energy": 3.605161783531151,
+        "nondispersive_energy_over_peak_area_um2": 0.1022570358477804,
+        "electric_fraction": [
+          0.30972322550448905,
+          0.0294876270804657,
+          0.6607891474150452
+        ],
+        "low_harmonics_curl_H_vs_D_relative_L2": 2.6928208297616682e-15,
+        "low_harmonics_curl_E_vs_H_relative_L2_diagnostic": 0.00033759811273273096,
+        "low_harmonics_div_H_relative_L2": 1.5587524229590246e-15
+      },
+      "executed_code_cells": 6,
+      "rendered_native_figures": 1
+    }
+  },
+  "passed": true
+}

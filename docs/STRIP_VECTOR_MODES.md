@@ -1,0 +1,42 @@
+# Finite-width, finite-height strip modes
+
+A straight, uniform rectangular core supports three-component electric, magnetic and electric-displacement fields. IsoPhotonIX uses the local MPB CPU eigensolver to find the first guided branch in the selected mirror-symmetry family at a specified vacuum wavelength. The propagation axis is x. The core width is its y extent and the height is its z extent. The transverse editor domain sets the periodic simulation supercell. The physical model extends the selected section uniformly along x. A finite coupling gap, bend, film stack or radiating termination requires a different study. [MPB inverse eigenproblem and field conventions](https://mpb.readthedocs.io/en/latest/Python_User_Interface/).
+
+## Run a local study
+
+With the IsoPhotonIX package and registered MPB CPU environment, these commands create a canonical project, simulate it and extract the actual forward power density. The output file and run directory must be new.
+
+```sh
+isophotonix guided-modes vector-example --family quasi-TE --resolution 48 --output strip.json
+isophotonix run strip.json --output strip-result
+isophotonix guided-modes vector-field strip-result --quantity power_x --output power.json
+```
+
+The starter uses a 500 × 220 nm silicon cross-section in silica at 1.55 µm. Edit the rectangular core dimensions, core and cladding indices, wavelength, transverse domain and mesh. Select quasi-TE for the Ey-even family or quasi-TM for the Ez-even family. Inspect the intensity, signed forward power density, dielectric, or real and imaginary components of E, H and D. Each exported complex array has axes component, y, z. Position axes are in µm.
+
+## Interpret the fields
+
+The propagation constant is β = 2π n_eff/λ₀. The stored phase convention is exp(iβx−iωt), with the cross-section at x = 0. Both fields and displacement share a single phase reference. The largest sample of the selected dominant electric component has positive real amplitude. The area integral of ½ Re(E × H*) along x is one in the solver’s power units. Electric intensity is I = |Ex|² + |Ey|² + |Ez|². The effective mode area is (∫I dA)²/∫I² dA. The transverse mesh has no duplicated periodic endpoint.
+
+The Ansys MODE FDE Mode List uses the same effective area formula. The separate Ansys FDTD analysis-group example divides integrated electromagnetic energy density by its peak. Our independent receipt also evaluates that second quantity for this lossless, nondispersive medium using E, physical displacement D and H. The two quantities can differ substantially for a high-contrast strip. We compared numerical fields and effective areas against the published Tidy3D silicon strip and our independent local Tidy3D calculation. The Ansys sources document observable definitions; we have no matching Ansys numerical result for this geometry in this comparison. [Ansys MODE area and polarization definitions](https://optics.ansys.com/hc/en-us/articles/360034396734-FDE-solver-analysis-Mode-List-and-Deck), [Ansys FDTD energy-density analysis group](https://optics.ansys.com/hc/en-us/articles/360034395354-Calculating-the-effective-mode-area-of-a-waveguide-mode), [Tidy3D published example](https://www.flexcompute.com/tidy3d/examples/notebooks/WaveguidePluginDemonstration/).
+
+## Measured qualification
+
+The two fields below use the actual 160-cell/µm MPB results. The white outline marks the core. The graph retains every registered mesh and the shaded ±1% acceptance interval for the published area.
+
+![MPB quasi-TE and quasi-TM intensity maps and mesh-dependent differences from the published Tidy3D mode areas](verification/strip-vector-modes.png)
+
+| Family, 160 cells/µm | Local n_eff | Printed Tidy3D n_eff | Local area (µm²) | Printed Tidy3D area (µm²) | Area difference vs printed | Area difference vs local Tidy3D r150 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| quasi-TE | 2.447395 | 2.446245 | 0.190493 | 0.191455 | −0.502% | −0.035% |
+| quasi-TM | 1.784695 | 1.789569 | 0.342447 | 0.356082 | −3.829% | +0.562% |
+
+Each of 19 acquired native studies passed independent checks on signed forward power, field area and fractions, projected curl H versus D, and divergence of H. The 1.4 µm quasi-TM supercell had 2.85% of its intensity in the edge strips and was correctly marked unqualified. The limit is 0.5%. The larger 3 µm and 4 µm windows passed the registered domain-sensitivity criteria.
+
+The primary campaign passed 44 of 48 gates and the higher-mesh campaign passed 29 of 34. The quasi-TM area changed 1.32% and 1.48% between 96→128 and 128→160 cells/µm, exceeding the 1% convergence limit. The published quasi-TM area remains unresolved. Interchanging y and z at r160 passed the strict index and area symmetry checks for quasi-TM. Quasi-TE retained a 0.00127% index and 0.01169% area difference at near-identical intensity overlap. The complete sampled inverse dielectric tensors agreed under that interchange within 3 × 10⁻¹⁷ at 206 physical r48 and 698 physical r160 core, cladding and interface-neighbour sites. That check supplies no evidence for a direction-dependent material tensor on those sites. [Primary protocol](verification/strip-vector-modes-protocol.json), [primary results](verification/strip-vector-modes.json), [refinement protocol](verification/strip-vector-modes-refinement-protocol.json), [refined results](verification/strip-vector-modes-refinement.json), [native tensor control](verification/strip-vector-inverse-tensor.json), [independent Tidy3D fields](verification/strip-mode-area-refinement.json).
+
+A qualified single-grid mode passes its frequency, polarization, symmetry, physical sample, energy velocity and edge-intensity tests. Component fractions include the longitudinal Ex contribution. The energy velocity check uses a lossless, frequency-independent dielectric. Wavelength derivatives of measured material dispersion, group delay in a dispersive silicon guide, loss, Q, and exact cutoff are outside this study. For design decisions that depend on area or weak confinement, compare adjacent grids and at least one larger transverse supercell for the actual geometry.
+
+## Offline replay
+
+The installed Studio’s quasi-TM result was exported and run independently as a standalone Python script and an executed Jupyter notebook. Both recomputed all seven arrays using the saved native code and the same MPB CPU versions. The two replay archives were byte-identical to each other. Relative to the original GUI job, the axes and epsilon were exact, the largest field difference was 2.46 × 10⁻¹³ in D, the effective index changed by 6.66 × 10⁻¹⁶ and the area by 5.00 × 10⁻¹⁶ µm². The notebook executed six code cells and rendered the measured mode. The reader independently checks the reported propagation constant against the sampled H and D fields through Maxwell’s curl equation. [Executable export verification](verification/strip-vector-modes-replays.json).
