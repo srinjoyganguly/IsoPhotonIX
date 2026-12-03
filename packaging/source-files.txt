@@ -150,6 +150,7 @@ frontend/field-palette.test.mjs
 frontend/index.html
 frontend/package.json
 frontend/pnpm-lock.yaml
+frontend/pnpm-workspace.yaml
 frontend/src/App.tsx
 frontend/src/BasisConvergence.tsx
 frontend/src/BeamZReference.tsx
@@ -385,6 +386,7 @@ src/isophotonix/queue.py
 src/isophotonix/resonances.py
 src/isophotonix/routing.py
 src/isophotonix/sweeps.py
+src/isophotonix/vector_cell.py
 src/isophotonix/wave_optics.py
 src/photonics_workbench/__init__.py
 tests/test_ade_evidence.py

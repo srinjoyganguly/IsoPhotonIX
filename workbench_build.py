@@ -116,7 +116,7 @@ def verify_frontend_identity(root, assets, admitted):
     root = root.resolve()
     source = root/'frontend'
     files = [p.relative_to(source).as_posix() for p in (source/'src').rglob('*') if p.is_file()]
-    files.extend(['index.html','package.json','pnpm-lock.yaml','tsconfig.json','vite.config.ts'])
+    files.extend(['index.html','package.json','pnpm-lock.yaml','pnpm-workspace.yaml','tsconfig.json','vite.config.ts'])
     if set('frontend/'+n for n in files) - set(admitted):
         raise ValueError('A compiled Studio input is missing from the source distribution allowlist.')
     outputs = {'index.html', *(p.removeprefix('frontend/dist/') for p in assets)}
@@ -131,7 +131,7 @@ def verify_frontend_identity(root, assets, admitted):
     return 'frontend/dist/.vite/build-identity.json'
 
 
-MODULES += ('help_guides',)
+MODULES += ('help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell')
 
 
 def runtime_files():

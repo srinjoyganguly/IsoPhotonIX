@@ -1,0 +1,3 @@
+# Vite's native bundler verifies and prepares its pinned platform binary on install.
+allowBuilds:
+  esbuild@0.28.2: true

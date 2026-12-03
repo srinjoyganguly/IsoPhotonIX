@@ -22,7 +22,7 @@ function fingerprint(root:string, names:string[]) {
 }
 
 function inputs(root:string) {
-  return fingerprint(root,[...regularFiles(root,'src'),'index.html','package.json','pnpm-lock.yaml','tsconfig.json','vite.config.ts']);
+  return fingerprint(root,[...regularFiles(root,'src'),'index.html','package.json','pnpm-lock.yaml','pnpm-workspace.yaml','tsconfig.json','vite.config.ts']);
 }
 
 export default defineConfig({
