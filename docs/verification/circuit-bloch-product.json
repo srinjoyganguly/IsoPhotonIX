@@ -1,0 +1,127 @@
+{
+  "schema": "isophotonix-circuit-bloch-product-evidence-v1",
+  "tested_build": "daa0931",
+  "browser": {
+    "rows": 18,
+    "terminals": 48,
+    "dispersionRows": 18,
+    "blochRows": 6,
+    "verticalRows": 3,
+    "measured_meshes": [
+      16,
+      20,
+      28
+    ],
+    "raw_stages": [
+      "3d9d83502e49fd1eb1414a7df0fd528b82d6a000e791a590e67e7439bc73a592",
+      "cd4fbcf7d752a1549c215f363222998547425e4f1775445889cd2f759380b1d5",
+      "698d3d1636b072c51410ac78cd7ba591f0f459229c5ae7bc10c78c41fd3541ae",
+      "a44d49ed9f338d5ef68f0861e572f6f433d035890380174611122122bb56d3bb",
+      "17170dd945b7557d1c8928479ef0428a73a96076184e6d23968aab2c89e0c174",
+      "ad2e4e420747554c0105f2a35724cde38da2e6198a427e9f631b3c0657edda80"
+    ],
+    "protocol": "9576e76107165e377adc7a236dc66d05268b5e21366af5fc867b6e55a8d4024f",
+    "desktop_width": 1440,
+    "phone_width": 390,
+    "translated_index_rightmost_visible_at_both_widths": true,
+    "python_notebook_export": true
+  },
+  "native_replays": {
+    "nominal_python": {
+      "mesh": 16,
+      "k_cycles_per_um": 1.675,
+      "role": "nominal",
+      "native_steps": 6272,
+      "solver": "Meep 1.35.0",
+      "actual_cpu": "CPU3",
+      "elapsed_seconds": 2.118932921002852,
+      "frequency": 0.6474382040065917,
+      "reference_frequency": 0.6474382040065917,
+      "error": 0.0,
+      "tolerance": 2e-05,
+      "gates": {
+        "window": true,
+        "probe": true,
+        "phase": true,
+        "envelope": true,
+        "finite": true,
+        "polarization": true,
+        "symmetry": true,
+        "confinement": true
+      },
+      "raw_bitwise_equal": true,
+      "qualified": true
+    },
+    "translated_y_notebook": {
+      "mesh": 20,
+      "k_cycles_per_um": 1.675,
+      "role": "shifted",
+      "native_steps": 7840,
+      "solver": "Meep 1.35.0",
+      "actual_cpu": "CPU3",
+      "elapsed_seconds": 3.997304680997331,
+      "frequency": 0.6443203038237914,
+      "reference_frequency": 0.6443203038237914,
+      "error": 0.0,
+      "tolerance": 2e-05,
+      "gates": {
+        "window": true,
+        "probe": true,
+        "phase": true,
+        "envelope": true,
+        "finite": true,
+        "polarization": true,
+        "symmetry": true,
+        "confinement": true
+      },
+      "raw_bitwise_equal": true,
+      "qualified": true
+    },
+    "translated_z_python": {
+      "mesh": 16,
+      "k_cycles_per_um": 1.675,
+      "role": "vertical-shifted",
+      "native_steps": 6272,
+      "solver": "Meep 1.35.0",
+      "actual_cpu": "CPU3",
+      "elapsed_seconds": 5.111505667002348,
+      "frequency": 0.6387992509218652,
+      "reference_frequency": 0.6387992509218652,
+      "error": 0.0,
+      "tolerance": 2e-05,
+      "gates": {
+        "window": true,
+        "probe": true,
+        "phase": true,
+        "envelope": true,
+        "finite": true,
+        "polarization": true,
+        "symmetry": true,
+        "confinement": true
+      },
+      "raw_bitwise_equal": true,
+      "qualified": true
+    }
+  },
+  "download_members": 37,
+  "download_members_match_tested_export": true,
+  "solver_input_sha256": "65a76344c80d9b43f6d5db278258d3e442ac97af488ab008cd71bd9380b02430",
+  "one_lag_frequency_crosscheck": {
+    "qualified": {
+      "count": 45,
+      "max_frequency_difference_per_um": 1.164625680893927e-06
+    },
+    "failed_original_homogeneous": {
+      "count": 6,
+      "max_frequency_difference_per_um": 0.06787515737625122
+    }
+  },
+  "failed_qualification": "The first notebook launch inherited an inline Matplotlib backend from Jupyter that was unavailable in the separate Meep environment. No Maxwell steps completed for this launch. The fixed source-sealed runner selects Agg only for the solver subprocess; the fresh notebook qualified.",
+  "cleanup": {
+    "files": 282,
+    "bytes_before": 4030464,
+    "bytes_after": 3133440,
+    "identical_payloads_hardlinked": 65,
+    "original_fields_preserved": true
+  }
+}

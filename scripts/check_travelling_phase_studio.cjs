@@ -80,8 +80,20 @@ async function main() {
       await page.setViewportSize({width,height:850});
       const bounds=await panel.evaluate(e=>{const r=e.getBoundingClientRect();return [r.left,r.right,innerWidth];});
       assert.ok(bounds[0]>=-1 && bounds[1]<=bounds[2]+1,JSON.stringify(bounds));
+      for(const [table,expected] of [[bloch,result.bloch_comparison.rows[2].half_y_cell_index_change],
+                                     [vertical,result.vertical_comparison.rows[2].half_z_cell_change]]) {
+        const right=table.locator('tbody tr').last().locator('td').last();
+        await right.scrollIntoViewIfNeeded();
+        assert.equal(await right.innerText(), expected.toFixed(7));
+        assert.ok(await right.evaluate(cell=>{
+          const bounds=cell.getBoundingClientRect();
+          const viewport=cell.closest('.circuit-table').getBoundingClientRect();
+          return bounds.left>=viewport.left-1 && bounds.right<=viewport.right+1;
+        }));
+      }
+
     }
-    assert.deepEqual(errors,[]);await fs.writeFile(prefix+'.json',JSON.stringify({rows,terminals,dispersionRows,blochRows,verticalRows,measured_meshes:[...new Set(result.stages.map(s=>s.mesh))],raw_stages:result.stages.map(s=>s.raw_sha256),protocol:result.protocol_sha256,desktop_width:1440,phone_width:390,python_notebook_export:true},null,2)+'\n');
+    assert.deepEqual(errors,[]);await fs.writeFile(prefix+'.json',JSON.stringify({rows,terminals,dispersionRows,blochRows,verticalRows,measured_meshes:[...new Set(result.stages.map(s=>s.mesh))],raw_stages:result.stages.map(s=>s.raw_sha256),protocol:result.protocol_sha256,desktop_width:1440,phone_width:390,translated_index_rightmost_visible_at_both_widths:true,python_notebook_export:true},null,2)+'\n');
     console.log(rows,'directional wavelength rows matched');
   } finally {await browser.close();}
 }
