@@ -1,0 +1,45 @@
+/** Check all four input/output selections against measured independent GPU evidence. */
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const {chromium}=require('playwright');
+const complex=v=>v[0].toPrecision(5)+(v[1]<0?' − ':' + ')+Math.abs(v[1]).toPrecision(5)+'i';
+
+async function main(){
+  const [origin,output]=process.argv.slice(2);assert.equal(new URL(origin).hostname,'127.0.0.1');
+  const browser=await chromium.launch({headless:true,channel:process.env.ISOPHOTONIX_BROWSER_CHANNEL||'chrome'});
+  const tested=[];
+  try{
+    for (const viewport of [{width:1440,height:900},{width:390,height:844}]){
+      const page=await browser.newPage({viewport,acceptDownloads:true});
+      const errors=[],jobs=[],external=[];page.on('pageerror',e=>errors.push(e.message));
+      page.on('request',r=>{if(r.method()==='POST'&&/\/jobs(?:$|\?)/.test(r.url()))jobs.push(r.url());
+        if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==origin)external.push(r.url());});
+      await page.goto(origin);await page.getByLabel('Project name',{exact:true}).fill('Independent mask evidence');
+      for(const name of ['Create project','Studies & results','Measured optical circuit','Hierarchical circuit'])
+        await page.getByRole('button',{name,exact:true}).click();
+      const panel=page.locator('details[aria-label="Independent GPU hierarchy evidence"]');
+      await panel.locator(':scope > summary').focus();await page.keyboard.press('Enter');
+      const res=await page.request.get(origin+'/api/hierarchy/example/fdtdx');assert.ok(res.ok());
+      const q=await res.json();assert.equal(q.samples.length,48);
+      await panel.getByRole('region',{name:'Matched GPU and Meep measurements'}).waitFor();
+      for (const src of q.ports)for(const out of q.ports){
+        await panel.getByLabel('GPU benchmark input').selectOption(src.name);
+        await panel.getByLabel('GPU benchmark output').selectOption(out.name);
+        const rows=q.samples.filter(r=>r.incoming===src.name&&r.outgoing===out.name);
+        assert.equal(rows.length,3);
+        assert.deepEqual(await panel.locator('[data-gpu-s]').allTextContents(),rows.map(r=>complex(r.fdtdx)));
+        assert.deepEqual(await panel.locator('[data-gpu-phase]').allTextContents(),rows.map(r=>r.reported_phase_difference_rad===null?'Withheld':r.reported_phase_difference_rad.toFixed(5)));
+      }
+      const [download]=await Promise.all([page.waitForEvent('download'),panel.getByRole('link').click()]);
+      const b=await fs.readFile(await download.path());
+      for(const name of ['design.gds','hierarchy-fdtdx-gpu.json','replay.py','replay.ipynb','environment-fdtdx-cuda12-linux-64.lock'])assert.ok(b.includes(Buffer.from(name)));
+      assert.deepEqual(errors,[]);assert.deepEqual(jobs,[]);assert.deepEqual(external,[]);
+      const fits=await panel.evaluate(el=>{const b=el.getBoundingClientRect();return [...el.querySelectorAll('select')].every(x=>x.getBoundingClientRect().right<=b.right+1);});
+      assert.ok(fits);tested.push({viewport,matched_native_samples:48,withheld_phases:q.samples.filter(r=>r.reported_phase_difference_rad===null).length,
+        controls_fit:fits,download:download.suggestedFilename(),archive_bytes:b.length,mask_sha256:q.mask.mask_sha256,errors,external,native_jobs_launched:jobs.length});
+      await page.close();
+    }
+  }finally{await browser.close();}
+  await fs.writeFile(output,JSON.stringify({views:tested},null,2)+'\n');
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});
