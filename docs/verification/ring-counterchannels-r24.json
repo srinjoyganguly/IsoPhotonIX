@@ -1,0 +1,313 @@
+{
+  "protocol_sha256": "970b4e1878a6ceebd6bb62246c92fce52e8c5cae7991f0d4dbf52ea106748e70",
+  "source_sha256": "eef77b4e5a03231e8efdd55874ebc5db66c679c971e33b732a6944196fe51d99",
+  "loaded_receipt_sha256": "0da1bb67b220c11148d31ea1c7b112f7d2ea79c1d0b0bae2810c5781187f3176",
+  "mesh": 24,
+  "common_planes_um": [
+    -3.85,
+    3.85,
+    -3.85,
+    3.85
+  ],
+  "channel_order": [
+    "reflection",
+    "through",
+    "drop",
+    "add_side"
+  ],
+  "original": {
+    "native_sha256": "5d58a3088ead412a9b77a28d3b30d8d3138f44cab656c0c7b433abb26549f454",
+    "wavelength_um": 1.5452,
+    "FWHM_nm": 1.545854472914332,
+    "measured": {
+      "reflection": {
+        "windows": {
+          "peak": {
+            "samples": 15,
+            "amplitude_min": 0.08744248963499021,
+            "amplitude_median": 0.1576148445950226,
+            "amplitude_max": 0.18794915965354542,
+            "median_lower_envelope": 0.1376148445950226,
+            "max_upper_envelope": 0.2079491596535454
+          },
+          "blue": {
+            "samples": 31,
+            "amplitude_min": 0.002102167478185503,
+            "amplitude_median": 0.0034672795680298655,
+            "amplitude_max": 0.0060024299215158386,
+            "median_lower_envelope": 0.0,
+            "max_upper_envelope": 0.02600242992151584
+          },
+          "red": {
+            "samples": 32,
+            "amplitude_min": 3.827337366659626e-05,
+            "amplitude_median": 0.0005811669854965119,
+            "amplitude_max": 0.0010625680346705892,
+            "median_lower_envelope": 0.0,
+            "max_upper_envelope": 0.02106256803467059
+          }
+        },
+        "minimum_peak_over_shoulder_margin": 0.11161241467350676,
+        "resonant_excess": true
+      },
+      "add_side": {
+        "windows": {
+          "peak": {
+            "samples": 15,
+            "amplitude_min": 0.08733583340094307,
+            "amplitude_median": 0.15677481345822833,
+            "amplitude_max": 0.18671514187631177,
+            "median_lower_envelope": 0.13677481345822834,
+            "max_upper_envelope": 0.20671514187631176
+          },
+          "blue": {
+            "samples": 31,
+            "amplitude_min": 0.004234554505853309,
+            "amplitude_median": 0.005414922370087021,
+            "amplitude_max": 0.007771401185635834,
+            "median_lower_envelope": 0.0,
+            "max_upper_envelope": 0.027771401185635834
+          },
+          "red": {
+            "samples": 32,
+            "amplitude_min": 0.00015825106974174416,
+            "amplitude_median": 0.0005146005089560913,
+            "amplitude_max": 0.0014154416772056279,
+            "median_lower_envelope": 0.0,
+            "max_upper_envelope": 0.02141544167720563
+          }
+        },
+        "minimum_peak_over_shoulder_margin": 0.1090034122725925,
+        "resonant_excess": true
+      }
+    },
+    "paired_common_plane_outputs": {
+      "joint_phase_samples": 15,
+      "magnitude_min": 0.9934343001080272,
+      "magnitude_max": 1.0000698235420407,
+      "magnitude_median": 0.9947261136008544,
+      "circular_mean_phase_rad": 3.1410596955241434,
+      "phase_max_deviation_rad": 0.013189674689388337
+    },
+    "power_accounting": {
+      "native_central": {
+        "wavelength_um": 1.5452,
+        "native": [
+          0.03523384067397866,
+          0.022375930924840984,
+          0.7217034010925211,
+          0.034779938875912846
+        ],
+        "commercial": [
+          7.96332874257875e-06,
+          0.977719522034556,
+          0.014063956531427065,
+          2.2558545706173032e-05
+        ],
+        "native_sum": 0.8140931115672535,
+        "commercial_sum": 0.9918140004404319,
+        "native_unobserved_fraction": 0.1859068884327465,
+        "commercial_unobserved_fraction": 0.008185999559568113,
+        "native_background_straight_reflection_amplitudes": [
+          5.861263408148765e-05,
+          5.8707492575307866e-05
+        ],
+        "native_amplitude_floor": [
+          0.02,
+          0.02,
+          0.02,
+          0.02
+        ],
+        "phase_qualified": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "published_central": {
+        "wavelength_um": 1.5500920771652973,
+        "native": [
+          1.6065758865376377e-07,
+          0.9755578687977063,
+          0.019854599092783018,
+          7.673952784865806e-07
+        ],
+        "commercial": [
+          0.00101365187641,
+          0.03618745290000001,
+          0.7153218182889999,
+          0.00109598737249
+        ],
+        "native_sum": 0.9954133959433564,
+        "commercial_sum": 0.7536189104378999,
+        "native_unobserved_fraction": 0.004586604056643573,
+        "commercial_unobserved_fraction": 0.24638108956210014,
+        "native_background_straight_reflection_amplitudes": [
+          7.614486858159763e-05,
+          7.61743616369232e-05
+        ],
+        "native_amplitude_floor": [
+          0.02,
+          0.02,
+          0.02,
+          0.02
+        ],
+        "phase_qualified": [
+          false,
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "translated": {
+    "native_sha256": "3cd6ef43b042fcb4f3eacfc146252cb6ece22e31d4e9949aac2bc3609f02a3b6",
+    "wavelength_um": 1.550375,
+    "FWHM_nm": 1.561595280312078,
+    "measured": {
+      "reflection": {
+        "windows": {
+          "peak": {
+            "samples": 17,
+            "amplitude_min": 0.10788934480641298,
+            "amplitude_median": 0.19848218873622378,
+            "amplitude_max": 0.2401704517334721,
+            "median_lower_envelope": 0.17416091291528868,
+            "max_upper_envelope": 0.26470298779116813
+          },
+          "blue": {
+            "samples": 31,
+            "amplitude_min": 0.0021303850503890482,
+            "amplitude_median": 0.0035365642585923366,
+            "amplitude_max": 0.006191739791779061,
+            "median_lower_envelope": 0.0,
+            "max_upper_envelope": 0.02619173979177906
+          },
+          "red": {
+            "samples": 31,
+            "amplitude_min": 0.0001902772188594553,
+            "amplitude_median": 0.0006210803266923652,
+            "amplitude_max": 0.001684953674290065,
+            "median_lower_envelope": 0.0,
+            "max_upper_envelope": 0.021684953674290065
+          }
+        },
+        "minimum_peak_over_shoulder_margin": 0.14796917312350963,
+        "resonant_excess": true
+      },
+      "add_side": {
+        "windows": {
+          "peak": {
+            "samples": 17,
+            "amplitude_min": 0.10811794622320038,
+            "amplitude_median": 0.197549299664194,
+            "amplitude_max": 0.23880539171585208,
+            "median_lower_envelope": 0.17360783766206572,
+            "max_upper_envelope": 0.2633215640978671
+          },
+          "blue": {
+            "samples": 31,
+            "amplitude_min": 0.00423149704119298,
+            "amplitude_median": 0.005539301604318312,
+            "amplitude_max": 0.007854963111585666,
+            "median_lower_envelope": 0.0,
+            "max_upper_envelope": 0.027854963111585668
+          },
+          "red": {
+            "samples": 31,
+            "amplitude_min": 7.228575664314e-05,
+            "amplitude_median": 0.0011751773045778483,
+            "amplitude_max": 0.002472996701979616,
+            "median_lower_envelope": 0.0,
+            "max_upper_envelope": 0.022472996701979615
+          }
+        },
+        "minimum_peak_over_shoulder_margin": 0.14575287455048005,
+        "resonant_excess": true
+      }
+    },
+    "paired_common_plane_outputs": {
+      "joint_phase_samples": 17,
+      "magnitude_min": 0.9939754172039457,
+      "magnitude_max": 1.0021188507280085,
+      "magnitude_median": 0.9966181895670897,
+      "circular_mean_phase_rad": -3.1410520883563953,
+      "phase_max_deviation_rad": 0.012694068892152036
+    },
+    "power_accounting": {
+      "native_central": {
+        "wavelength_um": 1.5504,
+        "native": [
+          0.05719775472209256,
+          0.03296579468185052,
+          0.6748327234662125,
+          0.0565106455306535
+        ],
+        "commercial": [
+          0.0017649731446655625,
+          0.10683180530035029,
+          0.6591494847401246,
+          0.0018171787530933752
+        ],
+        "native_sum": 0.8215069184008091,
+        "commercial_sum": 0.7695634419382338,
+        "native_unobserved_fraction": 0.17849308159919086,
+        "commercial_unobserved_fraction": 0.23043655806176622,
+        "native_background_straight_reflection_amplitudes": [
+          5.8417777467704263e-05,
+          5.842636189262995e-05
+        ],
+        "native_amplitude_floor": [
+          0.024568253798450124,
+          0.02,
+          0.02,
+          0.024446573350879526
+        ],
+        "phase_qualified": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "published_central": {
+        "wavelength_um": 1.5500920771652973,
+        "native": [
+          0.04893143478210366,
+          0.14102307930330868,
+          0.6010642595488722,
+          0.04853349108149211
+        ],
+        "commercial": [
+          0.00101365187641,
+          0.03618745290000001,
+          0.7153218182889999,
+          0.00109598737249
+        ],
+        "native_sum": 0.8395522647157766,
+        "commercial_sum": 0.7536189104378999,
+        "native_unobserved_fraction": 0.1604477352842234,
+        "commercial_unobserved_fraction": 0.24638108956210014,
+        "native_background_straight_reflection_amplitudes": [
+          5.9303236693188525e-05,
+          5.9315219602814825e-05
+        ],
+        "native_amplitude_floor": [
+          0.024305577310517412,
+          0.02,
+          0.02,
+          0.02450088945919649
+        ],
+        "phase_qualified": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  },
+  "interpretation": "The empirical envelopes contain the measured straight-port background and finite-window uncertainty. A pair of elevated counterpropagating outputs can originate from different physical scatterers fed by the same cavity. Their relative phase at fixed planes is measurable where both clear their local floor."
+}
