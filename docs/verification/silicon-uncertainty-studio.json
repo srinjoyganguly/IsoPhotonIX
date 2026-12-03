@@ -1,0 +1,61 @@
+{
+  "schema": "isophotonix-independent-silicon-studio-v2",
+  "browser": [
+    {
+      "width": 1440,
+      "samples": 5,
+      "disjoint_nm": [
+        810,
+        830
+      ],
+      "native_film_absorption_at_810": [
+        0.1260988137226583,
+        0.162607303922782
+      ],
+      "published_uncertainty_rows": 5,
+      "required_jellison_halfwidth": [
+        0.00018325086850064405,
+        0.0016459706972746955,
+        8.211175408460048e-05,
+        0.0014868708891498435,
+        0
+      ],
+      "thickness_response_verified": true,
+      "errors": [],
+      "external": []
+    },
+    {
+      "width": 390,
+      "samples": 5,
+      "disjoint_nm": [
+        810,
+        830
+      ],
+      "native_film_absorption_at_810": [
+        0.1260988137226583,
+        0.162607303922782
+      ],
+      "published_uncertainty_rows": 5,
+      "required_jellison_halfwidth": [
+        0.00018325086850064405,
+        0.0016459706972746955,
+        8.211175408460048e-05,
+        0.0014868708891498435,
+        0
+      ],
+      "thickness_response_verified": true,
+      "errors": [],
+      "external": []
+    }
+  ],
+  "python_and_executed_jupyter_identical": true,
+  "matched_full_reference": true,
+  "calculated_sha256": "4c7c6dbf540eb4395f78889809e8ea9920a4bead5bde9613692902ecd9d0755a",
+  "source_pair": [
+    "https://isfh.de/en/datensaetze",
+    "https://doi.org/10.1016/0925-3467(92)90015-F"
+  ],
+  "source_sha256": "05e76904268bc66e40c5f2afe81599d65b57a09d5da85101b65cc85edd56e086",
+  "uncertainty_samples": 5,
+  "original_source_archive_sha256": "6ccc2bf1e94d85330e1d9873b452d7f13b392743257dc0664a8a9bacfec62ecd"
+}

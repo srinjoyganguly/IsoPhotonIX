@@ -150,6 +150,7 @@ docs/verification/ring-upper-source-halos.json
 docs/verification/silicon-experimental-uncertainty-protocol.json
 docs/verification/silicon-experimental-uncertainty.json
 docs/verification/silicon-table-feasibility.json
+docs/verification/silicon-uncertainty-studio.json
 docs/verification/slab-modes-fdtd.json
 docs/verification/slab-modes-local-tidy.json
 docs/verification/slab-modes-studio.json
