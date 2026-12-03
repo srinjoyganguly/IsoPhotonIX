@@ -193,3 +193,9 @@ test-results/
 /docs/verification/ring-vertical-device.png
 /docs/verification/strip-vector-modes.png
 /docs/verification/project-modal-studio.png
+
+# Published historical native ring receipts available for exact offline restoration.
+/docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area-palik-ade.json
+/docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area.json
+/docs/verification/v013-ring3d-lumerical-r20-t3200-exact-area.json
+/docs/verification/v013-ring3d-tidy3d-r16-t4800-exact-area.json

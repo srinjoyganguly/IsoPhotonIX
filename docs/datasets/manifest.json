@@ -2690,6 +2690,50 @@
       ],
       "decoded_rgba_sha256": "ae03fd6871925f9013abd9be021d08617cb8e107ddb1a24c56b40b4f5443b4b3",
       "preview_bytes": 31038
+    },
+    {
+      "path": "docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area-palik-ade.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v013-ring3d-lumerical-r16-t3200-exact-area-palik-ade",
+      "bytes": 237365,
+      "sha256": "680d2945a27917262e3792902ebd8e9adc3790d8072202710f3a53e9404ece13",
+      "git_blob": "8d1deb3a628f69312a104a7ccb467c7ee43b0ea6",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v013-ring3d-lumerical-r16-t3200-exact-area",
+      "bytes": 229042,
+      "sha256": "76165fd74e0d29dfe8ffbd4439347fbe34c7a2f2ef28b8a0d1662c0b5eefe30e",
+      "git_blob": "32c728be0aee5a1ff223a6b20148cba6dfc58d20",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-ring3d-lumerical-r20-t3200-exact-area.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v013-ring3d-lumerical-r20-t3200-exact-area",
+      "bytes": 229306,
+      "sha256": "c130c36f38d2739475dfc122a3e1d226eb94a9b2ea9dc9d993882b552051f3f0",
+      "git_blob": "af15a12b9c4153096cf53355bbbfe4adad1e350d",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-ring3d-tidy3d-r16-t4800-exact-area.json",
+      "revision": "505aa76fdcd521e21251dfd8cc53912094bcd7f3",
+      "title": "v013-ring3d-tidy3d-r16-t4800-exact-area",
+      "bytes": 205348,
+      "sha256": "419d252779eabcf2f3920984ffaad18777e5fb52007d923f1af6ecf6cdaa1d3b",
+      "git_blob": "2601639141fc971b6b1070f3fefa541e002066df",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
     }
   ],
   "calibration_arrays": {

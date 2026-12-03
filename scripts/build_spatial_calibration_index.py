@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from backend.dataset_catalog import analysis_archive, historical_report_bytes
+from backend.dataset_catalog import analysis_archive, catalog, historical_report_bytes
 from tempfile import NamedTemporaryFile
 
 from backend.calibration_fields import field_plane
@@ -97,12 +97,16 @@ def spatial_index():
     if gates and gates['diagnosis_sha256'] != hashlib.sha256(diagnostics_data).hexdigest():
         raise ValueError('Accuracy gates belong to a different power comparison.')
     paths = {*BASE.glob('v012-*.json'), *BASE.glob('v013-ring3d-*.json'), *BASE.glob('v013-grating3d-*.json'), *BASE.glob('v014-ring3d-*.json'), *BASE.glob('v014-grating3d-*.json')}
+    archived = {ROOT / name for name, row in catalog(ROOT).items()
+                if row.get('role') == 'historical native ring measurement'}
+    paths.update(archived)
     stability_path=BASE/'v014-ring-wall-stability.json'
     stability=json.loads(stability_path.read_bytes())
     for path in sorted(paths):
         if path.name == 'v012-calibrated-index.json':
             continue
-        data = json.loads(path.read_text())
+        receipt = historical_report_bytes(path) if path in archived else path.read_bytes()
+        data = json.loads(receipt)
         if not isinstance(data,dict):
             continue
         case = {'loaded-ring-3d':'ring-3d','finite-grating-3d':'grating-3d'}.get(data.get('case_id'), data.get('case'))
@@ -121,7 +125,7 @@ def spatial_index():
                 raise ValueError(f'Numerical archive changed for {path.name}')
             if case=='ring-3d':
                 if path.name==stability['source_receipt'] and stability['usable_spectrum'] is False:
-                    if (stability['source_report_sha256']!=hashlib.sha256(path.read_bytes()).hexdigest()
+                    if (stability['source_report_sha256']!=hashlib.sha256(receipt).hexdigest()
                             or stability['source_arrays_sha256']!=data['arrays_sha256']):
                         raise ValueError('Invalid whole-run stability rejection.')
                     model=data['physical_model']
@@ -183,7 +187,7 @@ def spatial_index():
                     best_grating[geometry]=(key,data)
             detail = diagnostics.get(path.name)
             if detail:
-                if (detail['source_report_sha256'] != hashlib.sha256(path.read_bytes()).hexdigest() or
+                if (detail['source_report_sha256'] != hashlib.sha256(receipt).hexdigest() or
                         detail['native_arrays_sha256'] != data['arrays_sha256']):
                     raise ValueError(f'Regenerate power diagnostics for {path.name}.')
                 panel['power_diagnostic'] = {key:value for key,value in detail.items() if key!='additional_spectra'}

@@ -38,6 +38,8 @@ The native Tidy3D guide phase can change substantially across a long propagation
 To reproduce from the repository root, download the original attachments linked above and use the registered FDTDX environment for scientific postprocessing.
 
 ```bash
+isophotonix datasets restore --id docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area.json --checkout . --download
+isophotonix datasets restore --id docs/verification/v013-ring3d-lumerical-r20-t3200-exact-area.json --checkout . --download
 python -m scripts.phase_component_comparison --component ring \
   --vendor-sfile FDTDtoINTERCONNECT.txt --vendor-ring-project ring_resonator.fsp \
   --output ring-phase.json \
