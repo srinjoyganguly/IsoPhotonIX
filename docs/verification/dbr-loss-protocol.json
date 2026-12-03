@@ -1,0 +1,113 @@
+{
+  "schema": "isophotonix-passive-dbr-loss-v1",
+  "stage": "Pre-registered passive one-dimensional optical control. This is a longitudinal normal-incidence cavity benchmark. It cannot establish finite-width on-chip ring loss, gain or lasing.",
+  "geometry": {
+    "design_wavelength_um": 1.5,
+    "n_high": 3,
+    "n_low": 1.5,
+    "core_thickness_um": 0.25,
+    "layers_outward_from_core": "L,H quarter-wave pairs; L thickness 0.25 µm, H thickness 0.125 µm. Outside mirrors homogeneous n=1.5.",
+    "mirror_pairs_left_right": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "cladding_index": 1.5,
+    "cell_z_um": 6,
+    "pml_um": 0.75,
+    "integration_surfaces_z_um": [
+      -1.625,
+      1.625
+    ],
+    "source": "localized Ex current near the cavity center, Gaussian f0=1/1.5 cycles/µm fwidth=0.13, cutoff 4, native synchronized E/H after source turnoff",
+    "material": "Conductivity only in the central cavity (positive sigma_D=0.04 in c/µm), constant real dielectric eps=9. Native dissipated power 2*sigma_D*U_electric(core). Control sigma_D=0."
+  },
+  "runs": {
+    "meshes": [
+      64,
+      128,
+      256
+    ],
+    "mirror_pairs_lossy": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "mirror_pairs_lossless": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "lossless_meshes": [
+      128,
+      256
+    ],
+    "after_source_um_c": 110,
+    "source_free_window_limits_um_c": [
+      [
+        15,
+        55
+      ],
+      [
+        25,
+        75
+      ],
+      [
+        35,
+        90
+      ]
+    ],
+    "regular_trace_interval_um_c": 0.125,
+    "estimated_campaign_native_cpu_minutes": [
+      1,
+      5
+    ]
+  },
+  "method": "Extract decaying complex pole from measured real Ex independently of the analytic cavity frequency. Integrate true electromagnetic energy U between the fixed two exterior observation planes, signed outward Poynting flux on each plane and conductivity loss over the core. Angular omega and positive energy decay kappa define Q=omega/kappa, with kappa_i=<P_i>/<U>. An independent complex outgoing transfer-matrix pole uses the full DBR layers and exact narrow-band conductivity epsilon(f).",
+  "acceptance": {
+    "fine_relative_pole_frequency_vs_characteristic_matrix_max": 0.01,
+    "fine_relative_pole_q_vs_characteristic_matrix_max": 0.05,
+    "within_trace_relative_window_q_span_max": 0.025,
+    "fine_relative_window_poynting_balance_max": 0.05,
+    "sum_partial_kappas_vs_ringdown_relative_max": 0.05,
+    "fine_vs_medium_q_relative_max": 0.05,
+    "lossless_sigma_absorbed_power_exact_zero": true,
+    "conductive_source_reduces_loaded_q": true,
+    "greater_mirror_strength_reduces_its_escape_channel": true,
+    "mirror_reversal_relative_q_max": 0.02,
+    "mirror_reversal_swapped_escape_fraction_abs_max": 0.04,
+    "all_retained_modes_positive_energy_decay": true
+  },
+  "report": "Record failed acquisitions, candidate poles, physical energy and all output channels. If any required fine gate fails, publish its cause and defer any active model. Passive device output is separate from laser threshold, pump, carriers, electrical or thermal design."
+}

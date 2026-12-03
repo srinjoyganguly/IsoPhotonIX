@@ -1,0 +1,25 @@
+{
+  "schema": "isophotonix-dbr-artifact-negative-controls-v1",
+  "original_job": "db939abc84ce4fcea5c86e5697f4b73b",
+  "statuses": {
+    "untouched": 200,
+    "missing_job": 404,
+    "missing_arrays": 409,
+    "corrupt_npz": 409,
+    "mismatched_optical_trace": 409,
+    "different_physical_config": 409,
+    "changed_measured_escape": 409,
+    "changed_active_normalization": 409,
+    "restored_copy": 200
+  },
+  "unchanged_original_artifacts": {
+    "config.json": "34640b8daa33d147a1602145d417ae6cb8381f7f002cafec5f8b7bf303e9525d",
+    "job.json": "d8b669857ef9ed1a28f8d37aeccdb86544e4f692123721698d403888764888c7",
+    "project.json": "3f6c10db092336c407129afc5f92436146e9f72f1f93cf4ec9465f62e25e1f29",
+    "implementation.zip": "b6ff247bd21e360c16b60967862ff234522ec04de7112b05a2b5ffc9a3f4e124",
+    "worker.log": "c53dac7013415ba960e246a49528d35f05305de5606e9b061e5307eab3b83d8c",
+    "metadata.json": "c4b494c29036cb54f28fc02410eee58f65d5190e2e5b2de96fa2fef4d588a491",
+    "arrays.npz": "6e2ca917ce24248c474f7f010d07054390f390eb22bd45a90c756bf6bb7f1d9b"
+  },
+  "temporary_copy_cleaned": true
+}

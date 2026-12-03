@@ -1,0 +1,193 @@
+{
+  "schema": "isophotonix-effective-sheet-laser-qualification-v1",
+  "protocol_sha256": "ddda5d381c541624084209dcf73d5584a0450b4b22e911ac398fa24a19290d57",
+  "cases": [
+    {
+      "job": "add50c8588e646e6b806a3900357dc3d",
+      "current_density_a_m2": 15000000.0,
+      "current_over_threshold": 0.4634979786273544,
+      "passive_qualified": true,
+      "threshold_current_density_a_m2": 32362600.6836586,
+      "photon_lifetime_s": 8.117782837089748e-14,
+      "measured_partial_rates_s": {
+        "left": 3232140888783.955,
+        "right": 3232140109739.049,
+        "absorption": 5854353535909.841
+      },
+      "carrier_density_at_threshold_m2": 1.6159317267216422e+17,
+      "positive": true,
+      "max_steady_balance": 6.661338147750939e-16,
+      "max_bracket_vs_steady": 1.1102230246251565e-16,
+      "zero_beta_limit": true,
+      "independent_bdf_max_scaled": 4.625371752275953e-10,
+      "endpoint_vs_algebra_scaled": 2.847040429021508e-06,
+      "max_port_ratio_error": 2.220446049250313e-16,
+      "peak_photons_m2": 431981303.9582776,
+      "steady_right_w_m2": [
+        0.0,
+        95.70120335781823,
+        346.2038794756826,
+        2701.810830064947,
+        460713.4691826734,
+        1326430.8830950318,
+        4795448.779555428,
+        8265016.566355859
+      ],
+      "current_sweep_a_m2": [
+        0.0,
+        10000000.0,
+        20000000.0,
+        30000000.0,
+        35000000.0,
+        40000000.0,
+        60000000.0,
+        80000000.0
+      ],
+      "passive_meep_seconds": 1.4743829409999307,
+      "active_model_seconds": 0.11126485600107117,
+      "worker_seconds": 2.2237446130002354,
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18",
+        "scipy": "1.17.1"
+      },
+      "hashes": {
+        "config.json": "29a6ddd8c408ace6aae88b79404bcf692cd5a0e72878b2b80ea00b2aff3705fe",
+        "project.json": "116c05468db0de4245c72df41172e233aa47ec7079d43a90ebea1bfe3bb7500d",
+        "implementation.zip": "b6ff247bd21e360c16b60967862ff234522ec04de7112b05a2b5ffc9a3f4e124",
+        "metadata.json": "c2f809f3fdd3cf9bcfdb3b77100c02d2438a62563d1d05c6b7d8153b1d47387d",
+        "arrays.npz": "81fc751bfe863005c6dec80dfc88b51df7cef8faf061567f80442350dbb8ecec"
+      }
+    },
+    {
+      "job": "4dcc1c23e7ba46e3b045bb233c087320",
+      "current_density_a_m2": 32000000.0,
+      "current_over_threshold": 0.9887956877383561,
+      "passive_qualified": true,
+      "threshold_current_density_a_m2": 32362600.6836586,
+      "photon_lifetime_s": 8.117782837089748e-14,
+      "measured_partial_rates_s": {
+        "left": 3232140888783.955,
+        "right": 3232140109739.049,
+        "absorption": 5854353535909.841
+      },
+      "carrier_density_at_threshold_m2": 1.6159317267216422e+17,
+      "positive": true,
+      "max_steady_balance": 6.661338147750939e-16,
+      "max_bracket_vs_steady": 1.1102230246251565e-16,
+      "zero_beta_limit": true,
+      "independent_bdf_max_scaled": 7.985196948112616e-10,
+      "endpoint_vs_algebra_scaled": 1.2515481223607239e-06,
+      "max_port_ratio_error": 2.220446049250313e-16,
+      "peak_photons_m2": 35663895730.2746,
+      "steady_right_w_m2": [
+        0.0,
+        95.70120335781823,
+        346.2038794756826,
+        2701.810830064947,
+        460713.4691826734,
+        1326430.8830950318,
+        4795448.779555428,
+        8265016.566355859
+      ],
+      "current_sweep_a_m2": [
+        0.0,
+        10000000.0,
+        20000000.0,
+        30000000.0,
+        35000000.0,
+        40000000.0,
+        60000000.0,
+        80000000.0
+      ],
+      "passive_meep_seconds": 1.5393418180010485,
+      "active_model_seconds": 0.189326820000133,
+      "worker_seconds": 2.3850446120013657,
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18",
+        "scipy": "1.17.1"
+      },
+      "hashes": {
+        "config.json": "26b097ada19297df06995c9db4a65236b608cb694215dc4b808552ccc17a101d",
+        "project.json": "d87f8f22b0c3266919ff9b803a9b0da26dc2854367eac881826cff66607c5826",
+        "implementation.zip": "b6ff247bd21e360c16b60967862ff234522ec04de7112b05a2b5ffc9a3f4e124",
+        "metadata.json": "af12ef55cf6a10e68088677b09c54f5328e823a74574fa2ad19220968d455517",
+        "arrays.npz": "13bfc278bb59958497e3addbbe55c78078323277b37f631800ce7d83ea0b31e4"
+      }
+    },
+    {
+      "job": "db939abc84ce4fcea5c86e5697f4b73b",
+      "current_density_a_m2": 60000000.0,
+      "current_over_threshold": 1.8539919145094177,
+      "passive_qualified": true,
+      "threshold_current_density_a_m2": 32362600.6836586,
+      "photon_lifetime_s": 8.117782837089748e-14,
+      "measured_partial_rates_s": {
+        "left": 3232140888783.955,
+        "right": 3232140109739.049,
+        "absorption": 5854353535909.841
+      },
+      "carrier_density_at_threshold_m2": 1.6159317267216422e+17,
+      "positive": true,
+      "max_steady_balance": 6.661338147750939e-16,
+      "max_bracket_vs_steady": 1.1102230246251565e-16,
+      "zero_beta_limit": true,
+      "independent_bdf_max_scaled": 1.6259098001292216e-07,
+      "endpoint_vs_algebra_scaled": 4.440892098500626e-16,
+      "max_port_ratio_error": 2.220446049250313e-16,
+      "peak_photons_m2": 55238338809300.38,
+      "steady_right_w_m2": [
+        0.0,
+        95.70120335781823,
+        346.2038794756826,
+        2701.810830064947,
+        460713.4691826734,
+        1326430.8830950318,
+        4795448.779555428,
+        8265016.566355859
+      ],
+      "current_sweep_a_m2": [
+        0.0,
+        10000000.0,
+        20000000.0,
+        30000000.0,
+        35000000.0,
+        40000000.0,
+        60000000.0,
+        80000000.0
+      ],
+      "passive_meep_seconds": 1.482924506000927,
+      "active_model_seconds": 3.936492270000599,
+      "worker_seconds": 6.059917337001025,
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18",
+        "scipy": "1.17.1"
+      },
+      "hashes": {
+        "config.json": "34640b8daa33d147a1602145d417ae6cb8381f7f002cafec5f8b7bf303e9525d",
+        "project.json": "3f6c10db092336c407129afc5f92436146e9f72f1f93cf4ec9465f62e25e1f29",
+        "implementation.zip": "b6ff247bd21e360c16b60967862ff234522ec04de7112b05a2b5ffc9a3f4e124",
+        "metadata.json": "c4b494c29036cb54f28fc02410eee58f65d5190e2e5b2de96fa2fef4d588a491",
+        "arrays.npz": "6e2ca917ce24248c474f7f010d07054390f390eb22bd45a90c756bf6bb7f1d9b"
+      }
+    }
+  ],
+  "gates": {
+    "passive": true,
+    "nonnegative": true,
+    "steady_balance": true,
+    "independent_steady": true,
+    "zero_spontaneous_limit": true,
+    "independent_transient": true,
+    "settled_step": true,
+    "emission_split": true,
+    "exported_replay": true
+  },
+  "scope": "Effective longitudinal single-mode sheet-density rate equations. Passive electromagnetic losses/frequency are measured. All gain, transparency, injection and recombination constants are synthetic specified inputs. Gain confinement is included in the effective sheet gain slope. No experimental threshold, transistor driver, transverse modal area, first-principles carrier transport or thermal feedback.",
+  "replay_sha256": "f796352f9d41f53c4254a83ead55ebacd83050d16ddcc28c2520a57f23390c7f"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "isophotonix-causal-dbr-export-qualification-v1",
+  "input_job": "6bd3fb57f1a24427baa730758966b031",
+  "bundle_sha256": "5f23d209d2763dc0fe0ba04ce148744a90b09672cc47d3accb65db58b9144847",
+  "replays": {
+    "python": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 1.409335184000156,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "e83fe425a4e4012baccedc72452633ea874d8dfb6beb09a167c163da5b215825"
+    },
+    "notebook": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 1.4254959460013197,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "e83fe425a4e4012baccedc72452633ea874d8dfb6beb09a167c163da5b215825",
+      "executed_code_cells": 6,
+      "physical_plot_rendered": true
+    }
+  },
+  "passed": true
+}

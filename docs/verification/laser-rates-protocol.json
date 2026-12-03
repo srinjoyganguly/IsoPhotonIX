@@ -1,0 +1,44 @@
+{
+  "schema": "isophotonix-laser-rate-qualification-v1",
+  "prerequisite": "Observed, positive native passive DBR decay and closed escape/absorption accounting. Prior passive gate 13/13 from 16 acquired cavities. The integrated-ring loss gate is separate.",
+  "scope": "Effective longitudinal single-mode sheet-density rate equations. Passive electromagnetic losses/frequency are measured. All gain, transparency, injection and recombination constants are synthetic specified inputs. Gain confinement is included in the effective sheet gain slope. No experimental threshold, transistor driver, transverse modal area, first-principles carrier transport or thermal feedback.",
+  "units": "N and S per m²; current density J A/m²; time s; g(N)=g_sheet*(N−Ntr) s^-1, g_sheet m²/s; kappa from sum of native boundary and core power divided by integrated U, in s^-1. Outputs each facet h*f*kappa_facet*S in W/m².",
+  "parameters": {
+    "sheet_gain_slope_m2_s": 0.0002,
+    "transparency_m2": 100000000000000000,
+    "carrier_lifetime_ns": 1,
+    "injection_efficiency": 0.8,
+    "spontaneous_fraction": 0.0001,
+    "drive_a_m2": [
+      0,
+      10000000,
+      20000000,
+      30000000,
+      35000000,
+      40000000,
+      60000000,
+      80000000
+    ],
+    "step_currents_a_m2": [
+      15000000,
+      32000000,
+      60000000
+    ],
+    "step_duration_ns": 12,
+    "trace_points": 2401
+  },
+  "model": "dN/dt=eta*J/e−N/tau−g(N)S; dS/dt=(g(N)−kappa)S+beta_eff*N/tau. beta_eff is the fraction of TOTAL linear carrier recombination reaching the selected mode; other recombination exits the sheet model. Initial step begins in the dark with zero carriers and photons. Report the beta→0 gain-equals-loss threshold convention separately from smooth finite-beta emission.",
+  "independent": "Original closed-form positive steady-state root vs a direct bracketed carrier balance; native SciPy Radau time integration vs independent BDF integration, endpoint vs distinct algebra solution and exact zero-seed dark control, check outward rates/cavity energy normalization and per-facet output.",
+  "gates": {
+    "passive_job_qualified": true,
+    "steady_scaled_residual_max": 1e-8,
+    "steady_vs_independent_scaled_max": 1e-8,
+    "zero_beta_below_and_above_threshold_check": true,
+    "nonnegative_finite_all": true,
+    "temporal_methods_scaled_linf_max": 0.00001,
+    "terminal_vs_steady_scaled_max": 0.001,
+    "mirror_output_ratio_error_max": 1e-10,
+    "python_and_notebook_replay_scaled_max": 1e-8
+  },
+  "bibliography": "https://courses.cit.cornell.edu/ece533/Lectures/handout11.pdf"
+}

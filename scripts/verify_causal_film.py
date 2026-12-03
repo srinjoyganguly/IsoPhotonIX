@@ -107,8 +107,8 @@ def analyze(state,receipt):
 
 
 def replay(state,receipt,notebook_python,*,case='film'):
-    if case not in ('film','layout','heat'):raise ValueError('Unknown causal replay benchmark.')
-    marker='guide-r24.json' if case=='layout' else 'r192.json'
+    if case not in ('film','layout','heat','dbr','laser'):raise ValueError('Unknown causal replay benchmark.')
+    marker={'layout':'guide-r24.json','dbr':'cavity.json','laser':'current-2.json'}.get(case,'r192.json')
     import subprocess,tempfile
     from backend.runtime import interpreter
     from fastapi.testclient import TestClient
@@ -144,6 +144,8 @@ def replay(state,receipt,notebook_python,*,case='film'):
             m=json.loads((output/'metadata.json').read_bytes())
             with np.load(folder/'arrays.npz') as a,np.load(output/'arrays.npz') as b:
                 keys=('r','t','R','T','A','field') if case=='film' else ('fields','epsilon','design_epsilon','probe_electric','probe_times_fs')
+                if case=='laser':keys=('probe_ex','rate_carriers_m2','rate_photons_m2','rate_left_steady_w_m2','rate_right_trace_w_m2')
+                if case=='dbr':keys=('field','probe_ex','energy','escape_front','escape_rear','absorbed_core')
                 if case=='heat':keys=('heat_dft_final','heat_generation_w_m3','heat_face_temperature_k','heat_mid_temperature_k','heat_flux_plus_z_w_m2')
                 error=max(float(np.max(abs(a[k]-b[k]))) for k in keys)
             reports[name]={'physical_results_passed':check['physical_results_passed'],'all_arrays_exact':check['all_arrays_exact'],

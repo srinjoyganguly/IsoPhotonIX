@@ -1,0 +1,57 @@
+{
+  "schema": "isophotonix-dbr-studio-verification-v1",
+  "rows": [
+    {
+      "job": "c7280c97cfcb46a7996b4675e5dd06dc",
+      "active": false,
+      "actual_device": "CPU",
+      "front_pairs": 3,
+      "rear_pairs": 3,
+      "q": 101.9354084350148,
+      "reference_q": 101.42049384178347,
+      "loss_shares": {
+        "left": 0.2623781783402639,
+        "right": 0.2623781150990902,
+        "absorption": 0.4752437065606458
+      },
+      "threshold_a_m2": null,
+      "measured_seconds": 1.7533165109998663,
+      "model_seconds": null,
+      "result_sha256": "9914c5a2b41f257eaf1553acc49305f87384180ac4c754c2e1ddb4b2974a234d",
+      "code_sha256": "c2bbab70d4b44c2185f88ae2ea0dd3788ac0f4f16bbb2c72a50805b3051a5b04",
+      "result_bundle_sha256": "7f7a4558c2f9c8c110a00a654dbef613fe73e7be2f42c78b113bdfb4ca028b6d"
+    },
+    {
+      "job": "c7fb2aa915034b769a182c2150783f3f",
+      "active": true,
+      "actual_device": "CPU",
+      "front_pairs": 3,
+      "rear_pairs": 3,
+      "q": 101.9354084350148,
+      "reference_q": 101.42049384178347,
+      "loss_shares": {
+        "left": 0.2623781783402639,
+        "right": 0.2623781150990902,
+        "absorption": 0.4752437065606458
+      },
+      "threshold_a_m2": 32362600.6836586,
+      "measured_seconds": 2.0221833049999987,
+      "model_seconds": 4.3839602890002425,
+      "result_sha256": "d100f73c109187ba4576d1fb2161f1ac8a3c64f2ca5e85a0e4495b48cde69e2f",
+      "code_sha256": "766522791bbd86130aee20441b526e28b5e3fe9b3b2b8603fb508760a368f20a",
+      "result_bundle_sha256": "f3884c28367de7f552a71a879c5eb496a233beee2a91aabb7ab0e087ec543234"
+    }
+  ],
+  "explicit_target": true,
+  "invalid_geometry_settings_rejected": true,
+  "native_energy_plots": true,
+  "all_three_fit_windows": true,
+  "invalid_active_currents_rejected": true,
+  "accessible_plot_and_form_labels": true,
+  "results_and_code_downloads": true,
+  "mobile_width_px": 390,
+  "desktop_width_px": 1440,
+  "missing_http_status": 404,
+  "pair_selector_present": false,
+  "screenshot_sha256": "ac8dcd8665a43e390c6eaa37cb49c78464a461caa7ed91541c629224f5ba92ae"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "isophotonix-causal-laser-export-qualification-v1",
+  "input_job": "db939abc84ce4fcea5c86e5697f4b73b",
+  "bundle_sha256": "c308db2091baa83e2c5b552f4aa9928da1b7f36e5473571ad51ab022795ff2c4",
+  "replays": {
+    "python": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 6.069986569000321,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "6e2ca917ce24248c474f7f010d07054390f390eb22bd45a90c756bf6bb7f1d9b"
+    },
+    "notebook": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 6.118944919000569,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "6e2ca917ce24248c474f7f010d07054390f390eb22bd45a90c756bf6bb7f1d9b",
+      "executed_code_cells": 6,
+      "physical_plot_rendered": true
+    }
+  },
+  "passed": true
+}

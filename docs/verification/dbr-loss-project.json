@@ -1,0 +1,143 @@
+{
+  "schema": "isophotonix-cavity-project-v1",
+  "job": "6bd3fb57f1a24427baa730758966b031",
+  "measured": {
+    "qualified": true,
+    "reasons": [],
+    "windows": [
+      {
+        "window_um_c": [
+          15,
+          55
+        ],
+        "samples": 321,
+        "frequency_per_um": 0.6666136820358874,
+        "kappa_energy_per_um_c": 0.041089081736035225,
+        "q": 101.93601598206283,
+        "single_pole_probe_relative_residual": 5.884731625521919e-05,
+        "integrated_energy_drop": 0.3917463163578471,
+        "integrated_outward_energy": 0.39187241749492474,
+        "integrated_energy_time": 9.568133951794128,
+        "boundary_balance_relative": 0.00032189488914664724,
+        "poynting_vs_pole_rate_relative": 0.003239053777434298,
+        "partial_kappa_per_um_c": {
+          "left": 0.010675125956263513,
+          "right": 0.010675136773269214,
+          "absorption": 0.019605729261094086
+        },
+        "partial_q": {
+          "left": 392.35670939088465,
+          "right": 392.3563118198884,
+          "absorption": 213.63435334407134
+        },
+        "energy_loss_fractions": {
+          "left": 0.2606486972335238,
+          "right": 0.26064896134642096,
+          "absorption": 0.4787023414200553
+        },
+        "positive_amplitude_decay_per_um_c": 0.020544540868017613
+      },
+      {
+        "window_um_c": [
+          25,
+          75
+        ],
+        "samples": 401,
+        "frequency_per_um": 0.6666142766179958,
+        "kappa_energy_per_um_c": 0.0410893632811908,
+        "q": 101.93540843500155,
+        "single_pole_probe_relative_residual": 5.124688326164574e-05,
+        "integrated_energy_drop": 0.2817556144209456,
+        "integrated_outward_energy": 0.28175346426542947,
+        "integrated_energy_time": 6.856893381003058,
+        "boundary_balance_relative": 7.63127833513803e-06,
+        "poynting_vs_pole_rate_relative": 2.8682468237613993e-05,
+        "partial_kappa_per_um_c": {
+          "left": 0.01078126151120171,
+          "right": 0.010781258912587617,
+          "absorption": 0.01952802140175868
+        },
+        "partial_q": {
+          "left": 388.49452116995184,
+          "right": 388.4946148090478,
+          "absorption": 214.4846598757378
+        },
+        "energy_loss_fractions": {
+          "left": 0.2623781783402639,
+          "right": 0.2623781150990902,
+          "absorption": 0.4752437065606458
+        },
+        "positive_amplitude_decay_per_um_c": 0.0205446816405954
+      },
+      {
+        "window_um_c": [
+          35,
+          90
+        ],
+        "samples": 441,
+        "frequency_per_um": 0.6666145861462596,
+        "kappa_energy_per_um_c": 0.04109059722119764,
+        "q": 101.9323946711841,
+        "single_pole_probe_relative_residual": 6.790326704003363e-05,
+        "integrated_energy_drop": 0.19263316219396143,
+        "integrated_outward_energy": 0.19256611971764764,
+        "integrated_energy_time": 4.670679861651413,
+        "boundary_balance_relative": 0.0003480318526167296,
+        "poynting_vs_pole_rate_relative": 0.0033612511894284616,
+        "partial_kappa_per_um_c": {
+          "left": 0.010765957264563805,
+          "right": 0.010765960121885375,
+          "absorption": 0.019696795653532544
+        },
+        "partial_q": {
+          "left": 389.0469625968257,
+          "right": 389.0468593424698,
+          "absorption": 212.64692221521798
+        },
+        "energy_loss_fractions": {
+          "left": 0.26112765766235463,
+          "right": 0.2611277269665206,
+          "absorption": 0.4777446153711247
+        },
+        "positive_amplitude_decay_per_um_c": 0.02054529861059882
+      }
+    ],
+    "reference": {
+      "frequency_per_um": 0.6666625748190148,
+      "imag_frequency_per_um": -0.003286626546401027,
+      "q": 101.42049384178347,
+      "kappa_energy_per_um_c": 0.04130096725306664,
+      "pole_residual": 1.3629615386009635e-15
+    },
+    "left_pairs": 3,
+    "right_pairs": 3,
+    "planes_z_um": [
+      -1.625,
+      1.625
+    ],
+    "energy_rate_units": "per \u00b5m/c",
+    "convention": "Positive kappa is the energy decay rate. The amplitude decay is kappa/2. Q = omega/kappa.",
+    "limitations": "Normal-incidence longitudinal DBR with no lateral degrees of freedom. Core conductivity is a narrow-band material input. Mode lifetime and branching ratios refer to the stated observation planes."
+  },
+  "reference_trace_comparison": {
+    "time_um_c": 0.0,
+    "time_after_source_um_c": 0.0,
+    "probe_ex": 0.0,
+    "energy": 0.0,
+    "escape_front": 0.0,
+    "escape_rear": 0.0,
+    "absorbed_core": 0.0
+  },
+  "independent_primary_trace_sha256": "1585e35f99ed805b5468417166d35829870887192c02b8f71e10a331b373aa05",
+  "verified_reference_trace_parity": true,
+  "checksums": {
+    "config.json": "ab91993220cf0337ae89b20468176da13e11a463ab39ccf0b15bf79ff3f1c05b",
+    "project.json": "ae941b3c08ab6f107d625484c374439fdfb7d82728bd2751eecb162519a5417a",
+    "arrays.npz": "e83fe425a4e4012baccedc72452633ea874d8dfb6beb09a167c163da5b215825",
+    "metadata.json": "d6733e3d74e8ee8b4a556e1e3e39587dd8e9b386bcb3ecbc07044dfd167801e4",
+    "implementation.zip": "e193b272a24b2396f28e394730998dbd4c503ac1ee05957612f4aec033dda9b6"
+  },
+  "actual_device": "CPU",
+  "native_seconds": 1.3935816060002253,
+  "steps": 87828
+}

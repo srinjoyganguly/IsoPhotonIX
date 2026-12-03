@@ -1,0 +1,13 @@
+{
+  "schema": "isophotonix-dbr-cli-verification-v1",
+  "stored_project": "3f6c10db092336c407129afc5f92436146e9f72f1f93cf4ec9465f62e25e1f29",
+  "native_expected_job": "db939abc84ce4fcea5c86e5697f4b73b",
+  "actual_device": "CPU",
+  "matched_arrays": 20,
+  "maximum_absolute_difference": 0.0,
+  "threshold_current_density_a_m2": 32362600.6836586,
+  "native_seconds": 1.7996055630010233,
+  "active_seconds": 4.63056168500043,
+  "failed_unregistered_default": "Ordinary per-user state had no Meep interpreter and failed. The existing source checkout runtime registry was explicitly selected for successful acquisition.",
+  "registered_worker_option": "ISOPHOTONIX_DATA_DIR=<prepared checkout>"
+}
