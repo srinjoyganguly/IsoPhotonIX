@@ -1,0 +1,78 @@
+/** Exercise coordinate editing, physical execution, actual signed charts and both local exports. */
+const fs = require('node:fs/promises');
+const crypto = require('node:crypto');
+const assert = require('node:assert/strict');
+const {chromium} = require('playwright');
+
+async function main() {
+  const [origin, fixture, output, platform='cpu'] = process.argv.slice(2);
+  assert(['cpu','gpu'].includes(platform));
+  assert(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
+  const points = [[-.317, .089, -.043], [.693, -.107, .073]];
+  const browser = await chromium.launch({headless:true, channel:process.env.ISOPHOTONIX_BROWSER_CHANNEL || undefined});
+  try {
+    const page = await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
+    const errors = [], external = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('request', r => {if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== origin) external.push(r.url());});
+    const button = name => page.getByRole('button',{name,exact:true});
+    await page.goto(origin);
+    await page.getByLabel('Open project file',{exact:true}).setInputFiles({
+      name:'finite-guide.json',mimeType:'application/json',buffer:await fs.readFile(fixture),
+    });
+    await button('Studies & results').click();
+    await button('Edit study').click();
+    await page.getByLabel('Execution target',{exact:true}).selectOption('fdtdx/'+platform);
+    await button('Add field probe').click();
+    await page.getByLabel('Probe 1 X (µm)',{exact:true}).fill('10');
+    await page.getByRole('alert').filter({hasText:/probe.*nonabsorbing/i}).waitFor();
+    assert(await button('Apply settings').isDisabled());
+    await button('Remove field probe 1').click();
+    for (const [i,point] of points.entries()) {
+      await button('Add field probe').click();
+      for (const [j,axis] of ['X','Y','Z'].entries()) {
+        await page.getByLabel('Probe '+(i+1)+' '+axis+' (µm)',{exact:true}).fill(String(point[j]));
+      }
+    }
+    await button('Apply settings').click();
+    const download = page.waitForEvent('download');
+    await button('Save project file').click();
+    const saved = JSON.parse(await fs.readFile(await (await download).path()));
+    const settings = saved.studies[0].settings;
+    assert.equal(settings.solver,'fdtdx');
+    assert.equal(settings.device,platform);
+    assert.deepEqual(settings.sheet_probes_um.map(p=>[p.x_um,p.y_um,p.z_um]),points);
+    const worker = page.waitForResponse(r=>r.request().method()==='POST' && r.url().endsWith('/jobs') && r.ok());
+    await button('Run native waveguide study').click();
+    const id = (await (await worker).json()).id;
+    const heading = page.getByRole('heading',{name:'Measured point fields',exact:true});
+    await heading.waitFor({timeout:420000});
+    const section = page.locator('section').filter({has:heading}).last();
+    assert.equal(await section.locator('tbody tr').count(),12);
+    const hashes = [];
+    for (const [i,point] of points.entries()) {
+      const card = section.locator('details').nth(i);
+      assert((await card.locator('summary').textContent()).includes(point.join(', ')));
+      await card.getByRole('combobox',{name:'Trace component'}).selectOption('5');
+      assert.equal(await card.getByRole('img',{name:'Measured Hz signed time envelope'}).count(),1);
+      assert((await card.textContent()).includes('comparison passed'));
+      hashes.push(crypto.createHash('sha256').update(await card.locator('tbody').innerText()).digest('hex'));
+    }
+    const exports = {};
+    for (const [name,endpoint] of [['results','export'],['python_and_notebook','reproduce']]) {
+      const response = await page.request.get(origin+'/api/jobs/'+id+'/'+endpoint);
+      assert.equal(response.status(),200);
+      const body = await response.body();
+      assert.equal(body.subarray(0,2).toString(),'PK');
+      exports[name]={bytes:body.length,sha256:crypto.createHash('sha256').update(body).digest('hex')};
+    }
+    assert.equal(errors.length,0);
+    assert.equal(external.length,0);
+    await fs.writeFile(output,JSON.stringify({procedure:'scripts/check_sheet_probe_studio.cjs',requested_target:'fdtdx/'+platform,
+      private_job_id:id,coordinates_um:points,validation_prevented_invalid_submission:true,
+      project_round_trip:true,field_rows:12,displayed_row_sha256:hashes,exports,page_errors:errors,external_requests:external},null,2)+'\n');
+  } finally {
+    await browser.close();
+  }
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

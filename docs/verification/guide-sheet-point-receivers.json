@@ -1,0 +1,227 @@
+{
+  "procedure": "scripts/review_sheet_probes.py",
+  "native_runs": {
+    "meep": {
+      "solver": "meep",
+      "requested_device": "cpu",
+      "actual_device": "CPU",
+      "device_name": "CPU",
+      "solver_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "grid_shape": [
+        112,
+        56,
+        56
+      ],
+      "steps": 378,
+      "recorded_time_steps": 378,
+      "time_step_fs": 0.11913003399934002,
+      "coordinates_um": [
+        [
+          -0.317,
+          0.089,
+          -0.043
+        ],
+        [
+          0.693,
+          -0.107,
+          0.073
+        ]
+      ],
+      "original_arrays_unperturbed": {
+        "field": true,
+        "fields": true,
+        "epsilon": true,
+        "x_um": true,
+        "y_um": true,
+        "z_um": true
+      },
+      "signed_trace_shape": [
+        378,
+        2,
+        6
+      ],
+      "dft_relative_residuals": [
+        3.7087605690061534e-16,
+        3.766012809067097e-16
+      ],
+      "max_resolved_phase_rad": [
+        4.860422614886272e-16,
+        3.5292402161042516e-16
+      ],
+      "final_raw_yee_electric_field_relative_residual": [],
+      "point_field_peaks": [
+        [
+          0.041877365785397164,
+          0.22276477914962028,
+          0.0023691008932616676,
+          0.024688910794253727,
+          0.003893559657248678,
+          0.46478209942593374
+        ],
+        [
+          0.04040684516795905,
+          0.18262694816150166,
+          0.0030225403689999914,
+          0.05968422406291522,
+          0.014294572779400263,
+          0.36823929391704857
+        ]
+      ],
+      "step_clock_increasing": true,
+      "qualified": true,
+      "performance": null,
+      "config_sha256": "008f1538ad6920acff211eb3e7bc5cd6ece57c5fd44375823c9d9b31a29414c9",
+      "observed_archive_sha256": "0de59c5d580c60639dc8e6885780b761399ce5be93cc1fa2a57c9c571d72ced3",
+      "observer_free_sha256": "78762ef266bf535325096114eadf55177061f1d5508cf5d50baf97a82dfa9e25",
+      "python": {
+        "passed": true,
+        "arrays": 14,
+        "exact": true,
+        "actual_device": "CPU",
+        "check_sha256": "65be93e9f04dbe2bd1b9a4c027a9814c1fc8f1ffaf799265d0063a28e9f5bd59"
+      },
+      "notebook": {
+        "passed": true,
+        "arrays": 14,
+        "exact": true,
+        "actual_device": "CPU",
+        "check_sha256": "65be93e9f04dbe2bd1b9a4c027a9814c1fc8f1ffaf799265d0063a28e9f5bd59"
+      }
+    },
+    "fdtdx": {
+      "solver": "fdtdx",
+      "requested_device": "cpu",
+      "actual_device": "cpu:0",
+      "device_name": "cpu",
+      "solver_versions": {
+        "fdtdx": "0.6.2",
+        "jax": "0.10.2",
+        "jaxlib": "0.10.2",
+        "numpy": "2.4.6"
+      },
+      "grid_shape": [
+        112,
+        56,
+        56
+      ],
+      "steps": 330,
+      "recorded_time_steps": 330,
+      "time_step_fs": 0.13618391925221468,
+      "coordinates_um": [
+        [
+          -0.317,
+          0.089,
+          -0.043
+        ],
+        [
+          0.693,
+          -0.107,
+          0.073
+        ]
+      ],
+      "original_arrays_unperturbed": {
+        "field": true,
+        "fields": true,
+        "epsilon": true,
+        "raw_fields": true,
+        "raw_epsilon": true,
+        "x_um": true,
+        "y_um": true,
+        "z_um": true,
+        "raw_x_um": true,
+        "raw_y_um": true,
+        "raw_z_um": true
+      },
+      "signed_trace_shape": [
+        330,
+        2,
+        6
+      ],
+      "dft_relative_residuals": [
+        1.2389610382334982e-06,
+        1.4331230282077878e-06
+      ],
+      "max_resolved_phase_rad": [
+        1.3663654219752223e-06,
+        1.625748849598627e-06
+      ],
+      "final_raw_yee_electric_field_relative_residual": [
+        9.524988786651115e-09,
+        1.7607392076690554e-08
+      ],
+      "point_field_peaks": [
+        [
+          0.1923571093822605,
+          0.7581368271278054,
+          0.019854247578111456,
+          0.24985293459617713,
+          0.024975036952208974,
+          1.531495523015384
+        ],
+        [
+          0.11601872344527746,
+          0.5712935440139133,
+          0.01145987844258597,
+          0.41495785405005425,
+          0.0499326176610084,
+          1.142000124184622
+        ]
+      ],
+      "step_clock_increasing": true,
+      "qualified": true,
+      "performance": {
+        "schema": 1,
+        "acquisition_id": "90bf1baeef5b4eee8a9e5ee1cd8196ad",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          112,
+          56,
+          56
+        ],
+        "cells": 351232,
+        "spacing_um": 0.07142857142857142,
+        "pml_cells": 10,
+        "steps": 330,
+        "dt_seconds": 1.3618391925221467e-16,
+        "simulated_time_fs": 44.94069335323084,
+        "compile_seconds": 1.3928695040012826,
+        "synchronized_step_seconds": 4.668024089001847,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 16.00666760799868,
+        "million_cell_steps_per_second": 24.829897573382926
+      },
+      "config_sha256": "13aca712ccd82d6ae77335341826e9eb0b8b09140736c987ebe9406e3969e637",
+      "observed_archive_sha256": "b91f0525cc55b88e973d05bd1b0bbbf68fe2a88314e0600a618bb4b0ecc5e9a4",
+      "observer_free_sha256": "483be2aca3092f3f1fe29a76490668b4bfb9f5fd0e8597454ab458d96a8504f1",
+      "python": {
+        "passed": true,
+        "arrays": 16,
+        "exact": true,
+        "actual_device": "cpu:0",
+        "check_sha256": "5218807b8c2db92727e2ed8da828f33a70e12839a5d6de79908d2bfdef8aefcb"
+      },
+      "notebook": {
+        "passed": true,
+        "arrays": 16,
+        "exact": true,
+        "actual_device": "cpu:0",
+        "check_sha256": "5218807b8c2db92727e2ed8da828f33a70e12839a5d6de79908d2bfdef8aefcb"
+      }
+    }
+  },
+  "observables": "Two fractional-cell spatial probes, signed H/E traces with per-solver clocks, an independent offline frequency transform of the history and native frequency-domain measurements. FDTDX also checks the final electric sample against direct interpolation of the untouched raw Yee field.",
+  "qualification": "Original field and geometry arrays must be bit-exact after adding observers. Positive-frequency complex relative residual <=0.01, resolved component phase difference <=0.05 rad and final FDTDX raw volume sample <=2e-6 relative.",
+  "commercial_comparison": "The Meep current sheet and FDTDX directed E/H plane have different drives. The control tests the accuracy and noninterference of each physical receiver.",
+  "qualified": true
+}
