@@ -15,17 +15,27 @@ async function main(){
   await page.getByRole('combobox',{name:'Execution target',exact:true}).selectOption('cpu');
   await page.getByText('The solver accepts the finite sections and transverse boundaries.',{exact:true}).waitFor({timeout:90000});
   await button('Add study').click();
-  const [response]=await Promise.all([page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname.endsWith('/jobs')),button('Run full-vector expansion').click()]);
-  assert(response.ok(),await response.text());const {id}=await response.json();
+  let id;
+  for(let attempt=0;attempt<4&&!id;attempt++){
+   await page.waitForFunction(async()=>{const jobs=await (await fetch('/api/jobs')).json();return !jobs.some(j=>['running','starting'].includes(j.status));},null,{timeout:360000,polling:2000});
+   const [response]=await Promise.all([page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname.endsWith('/jobs')),button('Run full-vector expansion').click()]);
+   if(response.status()===409&&(await response.text()).includes('already active'))continue;
+   assert(response.ok(),await response.text());id=(await response.json()).id;
+  }
+  assert(id,'Test solve could not obtain a free local slot.');
   const status=page.getByText(/^Run status · (completed|failed|interrupted|cancelled)$/);
   await status.waitFor({timeout:360000});assert.equal(await status.innerText(),'Run status · completed');
   const region=page.getByLabel('Full-vector scattering results');await region.getByLabel('Native vector-mode electric intensity').waitFor();
-  await region.getByLabel('Field section').selectOption('1');await region.getByLabel('Incident channel').selectOption('2');
-  await region.getByLabel('Position along section').selectOption('0.75');
+  await region.getByLabel('Field section').selectOption({value:'1'});await region.getByLabel('Incident channel').selectOption({value:'2'});
+  await region.getByLabel('Position along section').selectOption({value:'0.75'});
   const link=region.getByRole('link',{name:'Download complex scattering and field data'});
+  await page.waitForFunction(()=>{const a=document.querySelector('a[download="full-vector-response.json"]');if(!a)return false;const q=new URL(a.href).searchParams;
+    return q.get('section')==='1'&&q.get('channel')==='2'&&q.get('fraction')==='0.75'&&document.querySelector('section[aria-label="Full-vector scattering results"] figcaption')?.textContent.includes('15.000');},{},{timeout:90000});
+  const href=await link.getAttribute('href');
+  const expected=await (await page.request.get(origin+href)).json();
   const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);
   const raw=JSON.parse(await fs.readFile(await download.path()));
-  assert.equal(raw.section,1);assert.equal(raw.input_channel,2);assert.equal(raw.x_um,15);
+  assert.equal(raw.section,expected.section,'Browser download URL '+download.url()+' versus selected '+href);assert.equal(raw.section,1);assert.equal(raw.input_channel,2);assert.equal(raw.x_um,15);
   assert.equal(raw.S_re[0].length,4);assert.equal(raw.S_im[0].length,4);assert(raw.power_rt[0][2][1]>0);
   assert(raw.electric_intensity.flat().every(x=>Number.isFinite(x)&&x>=0));assert(Math.max(...raw.electric_intensity.flat())>0);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);

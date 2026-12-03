@@ -18,6 +18,7 @@ class VectorEmeSettings(BaseModel):
     wavelength_um:list[float]=Field(min_length=1,max_length=13)
     resolution:int=Field(ge=8,le=128)
     mode_count:int=Field(ge=1,le=32)
+    auxiliary_mode_count:int=Field(default=0,ge=0,le=63,exclude_if=lambda value:value==0)
     guess_index:float=Field(gt=0,le=10)
     pml_um:float=Field(ge=0.,le=3.)
     field_wavelength_index:int=Field(default=0,ge=0,le=12)
@@ -40,13 +41,13 @@ class VectorEmeStudy(VectorEmeSettings):
         return self
 
     def layout(self):
-        spec=vector_spec(self.model_dump());ny,nz=spec['grid'];k=self.mode_count
+        spec=vector_spec(self.model_dump());ny,nz=spec['grid'];k=self.mode_count+self.auxiliary_mode_count
         return dict(work_type='full-vector mode expansion',cells=ny*nz,stage_count=len(self.wavelength_um)*len(spec['sections']),
                     planning_memory_mib=256+math.ceil((4600+96*k*len(spec['sections']))*ny*nz/2**20),
                     modes=k,sections=len(spec['sections']),fields='all six native staggered E/H components')
 
 
-def vector_example(kind='step',resolution=24,modes=2):
+def vector_example(kind='step',resolution=24,modes=2,auxiliary_modes=0):
     if kind not in ('step','uniform','lossy'):raise ValueError('Choose a step, uniform strip or absorbing guide.')
     from .eme_project import example_eme
     # Reuse the editable box geometry and portable project format of the finite-wall guide.
@@ -63,5 +64,5 @@ def vector_example(kind='step',resolution=24,modes=2):
         mat=validate_material(dict(id='silicon-control',name='Lossy silicon control',model='constant-nk',n=12.075663669334666**.5,k=.001,reference_wavelength_um=1.55,source='Synthetic passive loss control',notes='Constant k for local verification.'))
         seed['materials']=[mat];seed['objects'][0]['material_id']=mat['id']
     return VectorEmeStudy(solver='vector-eme',device='cpu',section_object_ids=ids,background_index=2.1249983698346497**.5,
-                        wavelength_um=[1.55],resolution=resolution,mode_count=modes,guess_index=3.50,
+                        wavelength_um=[1.55],resolution=resolution,mode_count=modes,auxiliary_mode_count=auxiliary_modes,guess_index=3.50,
                         pml_um=.4 if kind=='lossy' else 0.,geometry=seed)

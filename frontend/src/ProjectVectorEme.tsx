@@ -3,8 +3,8 @@ import {useStudyAdmission} from './ProjectModalStudy';
 import {useModeTarget} from './ProjectSlabModes';
 import type {Project,VectorEmeStudy} from './projectStore';
 
-const numeric={resolution:24,mode_count:2,guess_index:3.50,pml_um:0,background_index:1.4577374,background_k:0};
-const labels:Record<keyof typeof numeric,string>={resolution:'Transverse cells per µm',mode_count:'Retained modes per section',guess_index:'Effective index shift',
+const numeric={resolution:24,mode_count:2,auxiliary_mode_count:0,guess_index:3.50,pml_um:0,background_index:1.4577374,background_k:0};
+const labels:Record<keyof typeof numeric,string>={resolution:'Transverse cells per µm',mode_count:'Excitable modes per end',auxiliary_mode_count:'Additional unexcited matching modes',guess_index:'Effective index shift',
   pml_um:'Absorbing layer thickness (µm, zero for periodic edges)',background_index:'Background refractive index',background_k:'Background extinction coefficient'};
 
 export function ProjectVectorEme({project,study,onApply}:{project:Project;study?:VectorEmeStudy;onApply:(s:VectorEmeStudy)=>void}){
@@ -31,7 +31,7 @@ export function ProjectVectorEme({project,study,onApply}:{project:Project;study?
     <label>Vacuum wavelengths (µm)<input value={waves} onChange={e=>setWaves(e.target.value)} required/></label>
     <label>Field wavelength<select value={field} onChange={e=>setField(Number(e.target.value))}>{list.map((v,i)=><option key={i} value={i}>{String(v)} µm</option>)}</select></label>
     <div className="field-grid">{(Object.keys(numeric) as (keyof typeof numeric)[]).map(k=><label key={k}>{labels[k]}
-      <input type="number" step={k==='resolution'||k==='mode_count'?1:'any'} value={values[k]} onChange={e=>setValues({...values,[k]:e.target.value})} required/></label>)}</div>
+      <input type="number" step={k==='resolution'||k==='mode_count'||k==='auxiliary_mode_count'?1:'any'} value={values[k]} onChange={e=>setValues({...values,[k]:e.target.value})} required/></label>)}</div>
     <p>Mode matching uses all tangential electric and magnetic components at each shared section face. Edit the finite core width, height, position or material in Design.</p>
     {check.error?<p role="alert">{check.error}</p>:check.data?<p role="status">The solver accepts the finite sections and transverse boundaries.</p>:null}
     <button className="studio-action primary" disabled={!draft||!check.data||!native?.available}>{study?'Apply settings':'Add study'}</button>

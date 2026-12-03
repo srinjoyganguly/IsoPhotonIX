@@ -49,6 +49,19 @@ class VectorNetworkTests(unittest.TestCase):
         self.assertEqual(match['ambiguous'],[True,True]);np.testing.assert_allclose(match['subspace_cosines'],1.,atol=1e-12)
 
     @unittest.skipUnless(importlib.util.find_spec('scipy'),'Native SciPy sparse worker required')
+    def test_complete_degenerate_reactive_shell_has_no_real_port_power(self):
+        n=16;k0=2*np.pi/1.55;expected=np.sqrt((2*n*np.sin(np.pi/n))**2-k0**2)
+        modes=solve_vector_section(dict(index=[1.,0.],size_um=[None,None]),span_um=[1.,1.],grid=[n,n],
+              wavelength_um=1.55,background_index=[1.,0.],pml_um=0.,guess_index=1.01,mode_count=10,allow_reactive=True)
+        decaying=[m for m in modes if m['reactive']]
+        self.assertEqual(len(decaying),8)
+        for m in decaying:
+            e,h=m['E'],m['H'];flux=.5*m['dA']*np.sum(e[1]*h[2].conj()-e[2]*h[1].conj())
+            self.assertAlmostEqual(m['beta'].imag,expected,places=10)
+            self.assertAlmostEqual(flux.real,0.,places=12);self.assertAlmostEqual(abs(flux.imag),1.,places=12)
+            self.assertLess(m['residual'],1e-8)
+
+    @unittest.skipUnless(importlib.util.find_spec('scipy'),'Native SciPy sparse worker required')
     def test_uniform_complex_native_eigenpairs(self):
         n=1.7+.002j
         found=solve_vector_section({'index':[n.real,n.imag],'size_um':[None,None]},span_um=[2.,2.],grid=[16,16],
@@ -78,4 +91,5 @@ class VectorProjects(unittest.TestCase):
         s=vector_example('lossy').model_dump()
         self.assertGreater(s['pml_um'],0);self.assertEqual(s['geometry']['materials'][0]['k'],.001)
         with self.assertRaises(ValueError):VectorEmeStudy.model_validate(s|dict(device='gpu'))
+        with self.assertRaisesRegex(ValueError,'lossless periodic'):VectorEmeStudy.model_validate(s|dict(auxiliary_mode_count=2))
         with self.assertRaisesRegex(ValueError,'three grid cells'):VectorEmeStudy.model_validate(s|dict(pml_um=.01))

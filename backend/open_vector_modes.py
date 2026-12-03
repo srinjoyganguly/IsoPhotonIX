@@ -36,12 +36,34 @@ def _permittivity(y,z,dy,dz,section,background,normal):
     return background+(core-background)*ny*nz
 
 
-def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,pml_um,guess_index,mode_count):
+def _uniform_eigenpairs(ny,nz,dy,dz,epsilon,k0,guess,count):
+    """Complete repeated spatial harmonics analytically on the actual periodic Yee grid."""
+    ky=2*np.pi*np.fft.fftfreq(ny,dy);kz=2*np.pi*np.fft.fftfreq(nz,dz)
+    sy=2*np.sin(ky*dy/2)/dy;sz=2*np.sin(kz*dz/2)/dz
+    eigen=epsilon*k0**2-sy[:,None]**2-sz[None,:]**2
+    ordered=np.argsort(abs(eigen-(k0*guess)**2),axis=None,kind='stable')
+    values=[];vectors=[]
+    yy=np.arange(ny)[:,None]*dy;zz=np.arange(nz)[None,:]*dz
+    for flat in ordered[:(count+1)//2]:
+        i,j=np.unravel_index(flat,(ny,nz));magnitude=np.hypot(sy[i],sz[j])
+        pol=[(1.,0.),(0.,1.)] if magnitude==0 else [(-sz[j]/magnitude,sy[i]/magnitude),(sy[i]/magnitude,sz[j]/magnitude)]
+        for y,z in pol:
+            phase=ky[i]*yy+kz[j]*zz
+            vectors.append(np.r_[(y*np.exp(1j*(phase+ky[i]*dy/2))).ravel(),(z*np.exp(1j*(phase+kz[j]*dz/2))).ravel()])
+            values.append(eigen[i,j])
+            if len(values)==count:break
+    return np.asarray(values),np.column_stack(vectors)
+
+
+def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,pml_um,guess_index,mode_count,allow_reactive=False,closed_complex_pairs=False):
     """Return all requested local vector eigenpairs nearest a declared real index shift."""
     from scipy.sparse import bmat,diags,eye,kron
     from scipy.sparse.linalg import eigs
     ly,lz=span_um;ny,nz=grid;dy,dz=ly/ny,lz/nz
-    if not (12<=ny<=300 and 12<=nz<=300 and ny*nz<=24_000 and 1<=mode_count<=32 and ny*nz*mode_count<=400_000):
+    if closed_complex_pairs and (not allow_reactive or pml_um or background_index[1] or section['index'][1]):
+        raise ValueError('Complex auxiliary pairs require the lossless real periodic operator.')
+    limit,work=(64,700_000) if allow_reactive else (32,400_000)
+    if not (12<=ny<=300 and 12<=nz<=300 and ny*nz<=24_000 and 1<=mode_count<=limit and ny*nz*mode_count<=work):
         raise ValueError('Use 12–300 cells per transverse axis, at most 24000 sites and 1–32 modes within 400000 mode-sites.')
     width,height=section['size_um'];cy,cz=section.get('center_um',[0.,0.])
     if any(v is not None and (v<=0 or abs(center)+v/2>span/2-pml_um+1e-12)
@@ -66,19 +88,35 @@ def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,p
             [k0*diags(ey.ravel())+zb@zf/k0,-zb@yf/k0]],format='csr')
     op=(A@B).tocsc()
     if not pml_um and not np.any(op.data.imag):op=op.real
-    seed=np.random.default_rng(2603).standard_normal(op.shape[0])
-    vals,vectors=eigs(op,k=mode_count,sigma=(k0*guess_index)**2,v0=seed,tol=1e-10,maxiter=1800)
-    ix=np.argsort(np.sqrt(vals.astype(complex)).real)[::-1]
+    if not pml_um and np.all(ex==ex.flat[0]) and np.all(ey==ex.flat[0]) and np.all(ez==ex.flat[0]):
+        vals,vectors=_uniform_eigenpairs(ny,nz,dy,dz,ex.flat[0],k0,guess_index,mode_count)
+    else:
+        seed=np.random.default_rng(2603).standard_normal(op.shape[0])
+        vals,vectors=eigs(op,k=mode_count,sigma=(k0*guess_index)**2,v0=seed,tol=1e-10,maxiter=1800)
+    # Deterministic descending propagation eigenvalue order, then decreasing evanescent decay length.
+    ix=np.lexsort((np.abs(np.sqrt(vals.astype(complex)).imag),-np.where(vals.real>0,np.sqrt(np.maximum(vals.real,0)),0.)))
     N=ny*nz
     result=[]
     for j in ix:
-        beta=np.sqrt(complex(vals[j]));eflat=vectors[:,j].astype(complex);hflat=B@eflat/beta
+        beta=np.sqrt(complex(vals[j]))
+        reactive=bool(allow_reactive and np.isrealobj(op.data) and vals[j].real<0 and abs(vals[j].imag)<=1e-8*abs(vals[j]))
+        complex_pair=bool(closed_complex_pairs and np.isrealobj(op.data) and abs(beta.imag)>1e-6*k0 and not reactive)
+        if reactive:beta=1j*np.sqrt(-vals[j].real)
+        elif complex_pair and beta.imag<0:beta=-beta
+        if abs(beta)<1e-8*k0:raise ValueError('A near-cutoff auxiliary mode has unresolved characteristic impedance.')
+        eflat=vectors[:,j].astype(complex);hflat=B@eflat/beta
         residual=float(np.linalg.norm(op@eflat-vals[j]*eflat)/(abs(vals[j])*np.linalg.norm(eflat)))
         et1,et2=eflat[:N],eflat[N:];ht1,ht2=hflat[:N],hflat[N:]
         el=(1j/k0)*(yb@ht2-zb@ht1)/ex.ravel()
         hl=(-1j/k0)*(yf@et2-zf@et1)
-        power=float(.5*dy*dz*np.sum((et1*ht2.conj()-et2*ht1.conj()).real))
-        if not np.isfinite(power) or power<=1e-14:raise ValueError('A selected mode lacks resolvable forward power.')
+        complex_flux=.5*dy*dz*np.sum(et1*ht2.conj()-et2*ht1.conj())
+        power=abs(complex_flux.imag) if reactive else complex_flux.real
+        if complex_pair:
+            energy=.25*dy*dz*(np.sum(abs(eflat)**2)+np.sum(abs(hflat)**2))
+            if abs(complex_flux.real)>1e-7*energy:raise ValueError('A closed complex auxiliary carries unresolved real power.')
+            power=energy
+        if not np.isfinite(power) or power<=1e-14:
+            raise ValueError(f'Unresolved forward or reactive flux for beta={beta}, flux={complex_flux}, eigen residual={residual}.')
         anchor=eflat[int(np.argmax(np.abs(eflat)))]
         factor=np.exp(-1j*np.angle(anchor))/np.sqrt(power)
         E=np.stack([el,et1,et2]).reshape(3,ny,nz)*factor
@@ -87,6 +125,6 @@ def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,p
         masks=[((np.abs(y[:,None])>=ly/2-pml_um)|(np.abs(z[None,:])>=lz/2-pml_um)) if pml_um else np.zeros((ny,nz),bool)
                for y,z in [(yn,zn),(yh,zn),(yn,zh)]]
         tail=float(sum(a[m].sum() for a,m in zip(intensity,masks))/intensity.sum())
-        result.append(dict(beta=beta,n_eff=beta/k0,E=E,H=H,residual=residual,pml_fraction=tail,
+        result.append(dict(beta=beta,n_eff=beta/k0,E=E,H=H,residual=residual,pml_fraction=tail,reactive=reactive or complex_pair,complex_auxiliary=complex_pair,
                            eps=np.stack([ex,ey,ez]),dA=dy*dz,transverse_Ez_fraction=float(intensity[2].sum()/intensity[1:].sum())))
     return result

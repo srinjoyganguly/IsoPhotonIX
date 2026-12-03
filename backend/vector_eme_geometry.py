@@ -29,7 +29,9 @@ def vector_spec(cfg):
         if lower< -domain['x']/2-1e-8 or upper>domain['x']/2+1e-8 or (sections and abs(lower-sections[-1]['x1'])>1e-8):
             raise ValueError('Keep ordered section faces touching and inside the longitudinal domain.')
         sections.append(dict(id=key,x0=lower,x1=upper,length_um=size['x'],size_um=[size['y'],size['z']],center_um=[pos['y'],pos['z']],index=index))
-    k=cfg['mode_count'];nw=len(cfg['wavelength_um'])
-    if ny*nz*k>400_000 or ny*nz*k*len(sections)>1_800_000 or ny*nz*k*len(sections)*nw>8_000_000:
+    aux=cfg.get('auxiliary_mode_count',0);k=cfg['mode_count']+aux;nw=len(cfg['wavelength_um'])
+    if aux and (pml or cfg['background_k']!=0 or any(s['index'][1] for s in sections)):
+        raise ValueError('Extra closed-guide channels require a lossless periodic transverse window.')
+    if k>64 or ny*nz*k>(700_000 if aux else 400_000) or ny*nz*k*len(sections)>1_800_000 or ny*nz*k*len(sections)*nw>8_000_000:
         raise ValueError('Reduce the number of sections, wavelengths, modes or transverse cells to fit the local solver budget.')
     return dict(sections=sections,span_um=[domain['y'],domain['z']],grid=[ny,nz],background_index=[cfg['background_index'],cfg['background_k']])

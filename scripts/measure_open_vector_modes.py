@@ -15,10 +15,14 @@ CLAD=2.1249983698346497**.5
 def acquire(root,key,guide,params):
     dest=root/key;dest.mkdir(exist_ok=True)
     arrays=dest/'fields.npz';marker=dest/'receipt.json'
+    import scipy,sys
+    fingerprint={name:hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in
+                 ('backend/open_vector_modes.py','scripts/measure_open_vector_modes.py')}
     inputs=dict(section=guide,params=params)
     if marker.is_file():
         row=json.loads(marker.read_bytes())
-        if row['inputs']!=inputs:raise ValueError('Stored sample is from another study.')
+        if row['inputs']!=inputs or row.get('sources')!=fingerprint or hashlib.sha256(arrays.read_bytes()).hexdigest()!=row['array_sha256']:
+            raise ValueError('Stored acquisition or native source has changed; choose a fresh capture directory.')
         return row
     t=perf_counter();modes=solve_vector_section(guide,**params);wall=perf_counter()-t
     np.savez_compressed(arrays,E=np.array([m['E'] for m in modes]),H=np.array([m['H'] for m in modes]),
@@ -28,7 +32,7 @@ def acquire(root,key,guide,params):
         power=.5*m['dA']*np.sum((m['E'][1]*m['H'][2].conj()-m['E'][2]*m['H'][1].conj()).real)
         rows.append(dict(n_eff=[m['n_eff'].real,m['n_eff'].imag],residual=m['residual'],
                          pml_fraction=m['pml_fraction'],Ez_fraction=m['transverse_Ez_fraction'],power=power))
-    row=dict(inputs=inputs,modes=rows,array_sha256=hashlib.sha256(arrays.read_bytes()).hexdigest(),actual_cpu_wall_s=wall)
+    row=dict(inputs=inputs,modes=rows,sources=fingerprint,versions=dict(numpy=np.__version__,scipy=scipy.__version__,python=sys.version.split()[0]),array_sha256=hashlib.sha256(arrays.read_bytes()).hexdigest(),actual_cpu_wall_s=wall)
     marker.write_text(json.dumps(row,indent=2)+'\n');print(key,rows[0]['n_eff'],wall,flush=True)
     return row
 

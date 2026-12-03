@@ -112,10 +112,12 @@ def port_power(modes,weights):
     return float(.5*modes[0]['dA']*np.sum((e[1]*h[2].conj()-e[2]*h[1].conj()).real))
 
 
+def port_powers_for_drive(bases,S,drive):
+    k=len(bases[0])
+    left=port_power(bases[0],S[:k,drive]);right=port_power(bases[-1],S[k:,drive])
+    reflection,transmission=(left,right) if drive<k else (right,left)
+    return dict(reflection=reflection,transmission=transmission,unaccounted=1-reflection-transmission)
+
+
 def port_powers(bases,S):
-    k=len(bases[0]);rows=[]
-    for drive in range(2*k):
-        left=port_power(bases[0],S[:k,drive]);right=port_power(bases[-1],S[k:,drive])
-        reflection,transmission=(left,right) if drive<k else (right,left)
-        rows.append(dict(reflection=reflection,transmission=transmission,unaccounted=1-reflection-transmission))
-    return rows
+    return [port_powers_for_drive(bases,S,drive) for drive in range(len(S))]

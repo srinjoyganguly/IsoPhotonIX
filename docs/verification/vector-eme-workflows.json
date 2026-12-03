@@ -1,0 +1,87 @@
+{
+  "schema": "isophotonix-full-vector-ui-replay-v1",
+  "native_and_controller_regressions": 7,
+  "real_CPU_Studio": {
+    "physical_x_um": 15,
+    "mode_channels": 4,
+    "field_grid": [
+      72,
+      72
+    ],
+    "right_input_power": [
+      5.77283106223248e-09,
+      0.9999999942271689
+    ],
+    "native_qualification": true,
+    "errors": [],
+    "external": []
+  },
+  "completed_python_and_notebook_exports": {
+    "step": {
+      "bundle_sha256": "498546293273b3f2e88266dcc2c8060f03eb89203d824e6d58d6a41c454f32a9",
+      "results": {
+        "python": {
+          "native_arrays": 8,
+          "bitwise_equal": true,
+          "reference_passed": true,
+          "differences": {}
+        },
+        "notebook": {
+          "native_arrays": 8,
+          "bitwise_equal": true,
+          "reference_passed": true,
+          "differences": {}
+        }
+      }
+    },
+    "lossy": {
+      "bundle_sha256": "310fb8f93754ec56d9ca70b7365a016394cf18fdd6d02ee8c41e0aa0a93d1d2d",
+      "results": {
+        "python": {
+          "native_arrays": 8,
+          "bitwise_equal": true,
+          "reference_passed": true,
+          "differences": {}
+        },
+        "notebook": {
+          "native_arrays": 8,
+          "bitwise_equal": true,
+          "reference_passed": true,
+          "differences": {}
+        }
+      }
+    },
+    "three_physical_ports_and_61_auxiliary_per_end": {
+      "bundle_sha256": "ee70ccf65a501b75882c2a467bcf6bd90c7df86df1c76a0c6ede041decb08654",
+      "results": {
+        "python": {
+          "native_arrays": 8,
+          "bitwise_equal": true,
+          "reference_passed": true,
+          "differences": {}
+        },
+        "notebook": {
+          "native_arrays": 8,
+          "bitwise_equal": true,
+          "reference_passed": true,
+          "differences": {}
+        }
+      }
+    }
+  },
+  "raw_private_allocated_bytes_before_cleanup": 558186496,
+  "raw_private_allocated_bytes_after_cleanup": 445890560,
+  "byte_verified_duplicate_replacements": 28,
+  "temporary_sealed_source_allocated_bytes_retired": 7929856,
+  "scenarios": {
+    "two_physical_ports_each_side": [
+      "periodic 40 um step",
+      "open lossy 40 um guide"
+    ],
+    "six_power_channels": "500 to 460 nm step, 64 internal modes, 3 excited/output power modes per side"
+  },
+  "limitations": [
+    "The weak third port exceeds the preregistered 10 percent field continuity gate.",
+    "Fourier-degenerate uniform controls, a Fresnel interface and an analytic tunnelling layer are independent benchmarks; the custom step has no matched vendor scattering capture."
+  ]
+}
