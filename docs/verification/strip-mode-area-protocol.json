@@ -1,0 +1,51 @@
+{
+  "schema": "isophotonix-strip-mode-area-protocol-v1",
+  "question": "Does the 3.82% quasi-TM integrated-area discrepancy persist when the same example is solved at multiple native grid densities and the field integrals are reconstructed?",
+  "source": "https://www.flexcompute.com/tidy3d/examples/notebooks/WaveguidePluginDemonstration/",
+  "references": {
+    "published_neff": [
+      2.44624476,
+      1.7895686
+    ],
+    "published_area_um2": [
+      0.19145485,
+      0.35608204
+    ],
+    "historical_mpb": "public-component-comparisons.json",
+    "order": [
+      "quasi-TE",
+      "quasi-TM"
+    ]
+  },
+  "geometry": {
+    "core_width_um": 0.5,
+    "core_thickness_um": 0.22,
+    "wavelength_um": 1.55,
+    "core": "cSi/Li1993_293K",
+    "cladding": "SiO2/Horiba"
+  },
+  "local_method": "Tidy3D 2.11.2 local RectangularDielectric on CPU, no paid/cloud service; retain the nonuniform grid, full three-component colocated E, physical coordinates, original materials and default transverse window. Compare each result to fixed published values and independent earlier MPB r256. Archive presence/absence of optional subpixel module and selected solver.",
+  "grids": [
+    15,
+    30,
+    60,
+    90
+  ],
+  "controls": [
+    "Default plugin at 15 with group_index_step=True, both polarizations as published. At other densities solve center frequency for same area observable.",
+    "Uniform electric field on nonuniform transverse coordinates gives the physical aperture area. Global complex scaling leaves area invariant. Separate independent modal area computed using dual-cell widths and three electric components.",
+    "Use unchanged real permittivity samples on the finest grid as a loss-removal control. Report the complex-versus-lossless difference; do not fit loss, mesh or domain to the answer.",
+    "Recompute historical MPB area from verified raw E for each saved grid and wider domain. Compare on each solver native grid; different field normalizations do not affect area."
+  ],
+  "gates": {
+    "analytical_relative": 1e-12,
+    "reconstructed_solver_relative": 0.000003,
+    "relative_to_published": 0.01,
+    "last_two_adjacent_mesh_relative": 0.005,
+    "mpb_vs_finest_relative": 0.01
+  },
+  "limits": [
+    "A failed mesh, installed-release difference or absent subpixel averaging remains visible. Agreement in area does not validate local field magnitude, all optics, or commercial solver parity.",
+    "Vendor published real data are six scalar samples. Complex source, raw fields and exact example package version of that printed run were not supplied."
+  ]
+}
