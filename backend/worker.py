@@ -8,7 +8,7 @@ from pathlib import Path
 def main():
     config_path, output = map(Path, sys.argv[1:3])
     config = json.loads(config_path.read_text())
-    if config["solver"] not in ("meep", "fdtdx", "fourier-modal","mpb","eigenmode-expansion","electrostatic-fvm","beamz","angular-spectrum"):
+    if config["solver"] not in ("meep", "fdtdx", "fourier-modal","fdfd","mpb","eigenmode-expansion","electrostatic-fvm","beamz","angular-spectrum"):
         raise ValueError("Unknown solver")
     from .source_snapshot import capture_implementation, verify_implementation
     implementation = capture_implementation(output)
@@ -21,6 +21,17 @@ def main():
     isports = config.get("schema_version") == 3 and config.get("study_type") == "waveguide-ports-2d"
     suffix = {1: "_adapter", 2: "3d_adapter", 3: "_ports_adapter", 4: "_ports3d_adapter", 5: "_taper", 6: "_layout", 7: "_ports3d_adapter"}
     version = config.get("schema_version", 1)
+    if version==16 or config['solver']=='fdfd':
+        if (version,config.get('study_type'),config['solver'],config['device'])!=(16,'periodic-fdfd','fdfd','cpu'):
+            raise ValueError('The periodic frequency-domain solver requires an explicit CPU target and TE study.')
+        from .fdfd_results import acquire,read_arrays
+        metadata=acquire(config,output)
+        metadata.update(config=config,requested_solver='fdfd',requested_device='cpu',implementation_snapshot=implementation)
+        read_arrays(output,config,metadata)
+        verify_implementation(output,implementation)
+        (output/'metadata.json').write_text(json.dumps(metadata,indent=2,allow_nan=False))
+        print('Recorded finite-difference grid fields, residuals and complex outgoing diffraction orders.',flush=True)
+        return
     if version == 15 or config['solver'] == 'electrostatic-fvm':
         if (version, config.get('study_type'), config['solver'], config['device']) != (15, 'electrostatic-capacitance', 'electrostatic-fvm', 'cpu'):
             raise ValueError('Unsupported electrostatic study or execution target.')
@@ -147,6 +158,9 @@ def main():
             if islayout and config.get('field_probe_um'):
                 from .causal_layout import probe_arrays
                 probe_arrays(data,metadata)
+                if config['solver']=='fdtdx':
+                    from .ade_evidence import validate_ade
+                    validate_ade(data,metadata,config)
         elif data["field"].ndim != 2 or data["field"].shape != data["epsilon"].shape:
             raise RuntimeError("Field and permittivity must be matching 2D arrays.")
         if not is3d and data["field"].shape != (len(data["y_um"]), len(data["x_um"])):

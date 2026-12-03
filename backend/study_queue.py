@@ -29,6 +29,8 @@ def implementation_id():
 def make_record(config_bytes, project_bytes, estimate, priority, after, sequence):
     if estimate.get('work_type')=='angular-spectrum':
         resources={k:estimate[k] for k in ('work_type','cells','planes','fft_count','planning_memory_mib','planning_disk_mib')}
+    elif estimate.get('work_type')=='periodic-fdfd':
+        resources={key:estimate[key] for key in ('work_type','cells','unknowns_per_wavelength','wavelengths','planning_memory_mib','planning_disk_mib')}
     elif estimate.get('work_type') == 'electrostatic-capacitance':
         resources = {k:estimate[k] for k in ('work_type','cells','ny','nz','planning_memory_mib','planning_disk_mib')}
     elif estimate.get('work_type')=='planar-propagation':

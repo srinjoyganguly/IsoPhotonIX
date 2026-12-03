@@ -62,6 +62,8 @@ app.include_router(gds_router)
 from .etch_api import router as etch_profile_router
 app.include_router(etch_profile_router)
 app.include_router(project_api.router)
+from .material_fit_api import router as material_fit_router
+app.include_router(material_fit_router)
 
 @app.middleware("http")
 async def local_browser_only(request: Request, call_next):
@@ -857,6 +859,8 @@ def field(job_id: str):
         raise HTTPException(409, "Results are available only after successful completion.")
     if job['config'].get('study_type')=='dbr-cavity-1d':
         raise HTTPException(422,'Use the cavity-loss result for the measured 1D field and energy traces.')
+    if job['config'].get('study_type')=='periodic-fdfd':
+        raise HTTPException(422,'Use the FDFD result for the native complex field.')
     if job['config'].get('study_type') in ('periodic-te','periodic-tm'):
         raise HTTPException(422,'Use the periodic result for the reconstructed complex periodic field.')
     if job['config'].get('study_type')=='causal-film-1d':
@@ -1198,6 +1202,8 @@ def export(job_id: str):
                 array_note='Complex TE r/t and normal diffraction power are stored per wavelength and transverse order. '
                 measurement_note='The reconstructed complex electric[depth,x] field uses unit incident amplitude and the two exterior face phase references. '
 
+            if job['config'].get('study_type')=='periodic-fdfd':
+                array_note='grid_field[wavelength,depth,x] includes one exterior row at each end. Interior Ey uses depth_um and x_um cell centers. Signed discrete order power is normalized by incident normal flux.'
             if job['config'].get('study_type') == 'electrostatic-capacitance':
                 array_note = 'arrays.npz stores potential, relative static permittivity, signed electric fields and face displacement on the y-z cross section. '
                 measurement_note = 'Electrode charges and energy determine capacitance per metre of the invariant x extrusion. '
@@ -1278,7 +1284,7 @@ def electrostatic_result(job_id: str, field: Literal['potential_V', 'Ey_V_per_m'
 
 
 @app.get('/api/wave-optics/example')
-def scalar_wave_example(kind:Literal['gaussian','circle','slit']='gaussian'):
+def scalar_wave_example(kind:Literal['gaussian','circle','slit','astigmatism']='gaussian'):
     from .scalar_wave import example_wave
     from .project import normalize_project
     return normalize_project(example_wave(kind).model_dump()).model_dump()
@@ -1381,6 +1387,11 @@ def storage_overview():
 
 from .sweep_api import sweep_router
 app.include_router(sweep_router(manager, submit_checked, _archive_response))
+from .fdfd_api import router as fdfd_router
+app.include_router(fdfd_router(completed_output,capabilities))
+
+from .resonance_api import resonance_router
+app.include_router(resonance_router(completed_output))
 
 
 dist = ROOT/"frontend/dist"

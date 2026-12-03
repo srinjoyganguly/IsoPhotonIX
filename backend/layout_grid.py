@@ -32,15 +32,16 @@ def layout_spec(config):
             largest_index=max(largest_index,model['n_ordinary'],model['n_extraordinary'])
             uses_tensor=True
         elif model and model['model'] == 'lorentz':
-            if (config['solver'],config['device']) != ('meep','cpu'):
-                raise ValueError('Finite causal Lorentz solids require explicit Meep CPU execution.')
+            if (config['solver'],config['device']) not in (('meep','cpu'),('fdtdx','cpu'),('fdtdx','gpu')):
+                raise ValueError('Choose Meep CPU or an explicit FDTDX CPU/NVIDIA target for passive Lorentz solids.')
             if not config.get('field_probe_um'):
                 raise ValueError('For a causal solid, select an explicit field probe in the finite layout.')
             if config.get('interface_sampling','cell-center') != 'cell-center':
                 raise ValueError('Causal solids require the labelled cell-center material grid.')
             nk = evaluate_material(model, config['wavelength_um'])
             largest_index = max(largest_index, nk['n'], nk['k'], math.sqrt(model['epsilon_inf']))
-            if any(max(p['resonance_per_um'],p['gamma_per_um'])*.5/resolution > .1 for p in model['poles']):
+            courant=.5 if config['solver']=='meep' else .99/math.sqrt(3)
+            if any(max(p['resonance_per_um'],p['gamma_per_um'])*courant/resolution > .1 for p in model['poles']):
                 raise ValueError('Refine the time step to resolve every Lorentz pole.')
             uses_lorentz = True
         else:
@@ -72,8 +73,8 @@ def layout_spec(config):
             raise ValueError('Place the dipole at least one grid cell inside all absorbing layers.')
     probe = config.get('field_probe_um')
     if probe:
-        if config['solver'] != 'meep' or config['device'] != 'cpu':
-            raise ValueError('The native interpolated point-probe recorder requires Meep CPU.')
+        if config['solver']=='fdtdx' and not uses_lorentz:
+            raise ValueError('The FDTDX point-probe route requires a finite passive Lorentz material.')
         if any(abs(probe[a])+pml+1/resolution >= domain[a]/2 for a in AXES):
             raise ValueError('Place the field probe at least one grid cell inside all absorbing layers.')
     courant = .5 if config['solver']=='meep' else .99 / math.sqrt(3)
@@ -89,6 +90,11 @@ def layout_spec(config):
         spec['native_uniaxial']=True
     if uses_lorentz:
         spec['native_lorentz'] = True
+        if config['solver']=='fdtdx':
+            poles=max(len(materials[obj['material_id']]['poles']) for obj in objects
+                      if materials.get(obj.get('material_id'),{}).get('model')=='lorentz')
+            spec['auxiliary_poles_per_cell']=poles
+            spec['planning_memory_mib']+=math.ceil(cells*72*poles/2**20)
     if probe:
         spec['field_probe_um'] = dict(probe)
     return spec
@@ -182,6 +188,10 @@ def rasterize(config, *, include_labels=False):
         counts = np.bincount(labels.ravel(),minlength=1+len(records))
         for i,(record,obj) in enumerate(zip(records,config['geometry']['objects']),1):
             record.update(label=i,material_id=obj.get('material_id'),assigned_cells=int(counts[i]))
+        if (spec.get('native_lorentz') and config['solver']=='fdtdx' and not any(
+                counts[i] and materials.get(obj.get('material_id'),{}).get('model')=='lorentz'
+                for i,obj in enumerate(config['geometry']['objects'],1))):
+            raise ValueError('The occupied material grid has no passive Lorentz cells. Later solids cover all dispersive solids.')
         if spec.get('native_lorentz') or spec.get('native_uniaxial'):
             spec['native_cuboids'] = len(cuboid_ranges(labels))
             spec['label_xyz_sha256'] = hashlib.sha256(labels.tobytes(order='C')).hexdigest()

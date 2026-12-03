@@ -155,6 +155,9 @@ def example3d():
 def parse_study(value):
     # Preserve the v1 slab format and reject unknown versions, never downgrade.
     from .model import WaveguideConfig
+    if value.get('schema_version') == 16:
+        from .fdfd_project import FdfdStudy
+        return FdfdStudy.model_validate(value)
     if value.get('schema_version') == 15:
         from .electrostatic_project import ElectrostaticStudy
         return ElectrostaticStudy.model_validate(value)

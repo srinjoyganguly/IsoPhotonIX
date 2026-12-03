@@ -34,6 +34,17 @@ def probe(solver, target):
         if answer.devices()!={device} or device.platform!='gpu' or list(answer)!=[1.,1.]:
             raise RuntimeError('The complex128-capable NVIDIA linear solve is unavailable.')
         return {'version':jax.__version__,'device_name':device.device_kind,'actual_platform':'gpu'}
+    if solver=='fdfd':
+        if target!='cpu':raise ValueError('Choose the CPU frequency-domain worker.')
+        import numpy as np
+        import scipy
+        from scipy.sparse import csc_matrix
+        from scipy.sparse.linalg import spsolve
+        system=csc_matrix([[2.+1j,1.],[1.,3.-1j]])
+        expected=np.array([1.+.5j,-.3j])
+        if not np.allclose(spsolve(system,system@expected),expected,rtol=1e-13,atol=1e-13):
+            raise ValueError('The native sparse complex linear solve failed.')
+        return {'version':scipy.__version__,'device_name':'CPU / SciPy sparse complex128','actual_platform':'cpu'}
     if solver == 'electrostatic-fvm':
         if target != 'cpu':
             raise ValueError('Choose CPU for the electrostatic sparse solve.')

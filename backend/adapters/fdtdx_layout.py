@@ -13,6 +13,11 @@ from scripts.gpu_timing import StageTiming
 def run(config, output_dir):
     if (config.get('schema_version'),config.get('study_type'),config.get('solver')) != (6,'layout-3d','fdtdx'):
         raise ValueError('Select an FDTDX target for a finite-layout field study.')
+    objects=config['geometry']['objects']
+    active={o.get('material_id') for o in objects}
+    if any(m['model']=='lorentz' and m['id'] in active for m in config['geometry'].get('materials',[])):
+        from .fdtdx_dispersive_layout import run as run_dispersive
+        return run_dispersive(config,output_dir)
     started = time.perf_counter()
     spec, axes, epsilon = rasterize(config)
     jax,jnp,fdtdx,target = _runtime(config['device'])

@@ -42,7 +42,10 @@ class NativeCausalLayout(unittest.TestCase):
 
     def test_material_target_sampling_band_and_monitor_admission(self):
         native=example_causal_layout().model_dump()
-        for changed,message in [({'solver':'fdtdx','device':'gpu'},'Meep CPU'),({'field_probe_um':None},'probe'),
+        for device in ('cpu','gpu'):
+            case=LayoutStudy.model_validate({**native,'solver':'fdtdx','device':device})
+            self.assertGreater(case.layout()['auxiliary_poles_per_cell'],0)
+        for changed,message in [({'field_probe_um':None},'probe'),
                     ({'field_probe_um':{'x':2.,'y':0.,'z':0.}},'absorbing'),({'wavelength_um':1.8},'band'),
                     ({'interface_sampling':'yee-average'},'cell-center')]:
             with self.assertRaisesRegex(ValueError,message):LayoutStudy.model_validate({**native,**changed})

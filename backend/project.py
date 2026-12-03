@@ -19,6 +19,7 @@ from .slab_modes import SlabModeSettings,SlabModeStudy
 from .geometry_draft import SOLID_KEYS, validate_geometry
 from .layout_study import LayoutSettings, LayoutStudy
 from .periodic_project import PeriodicSettings, compile_periodic, project_from_config
+from .fdfd_project import FdfdProjectSettings, compile_fdfd, fdfd_project_from_config
 from .process_stack import validate_process, validate_hierarchy
 from .ports3d import ModalPortSettings, ModalPortStudy
 from .study3d import StrictModel, Waveguide3DConfig
@@ -94,7 +95,7 @@ def _native_waveguide(scene, settings):
 class ProjectStudy(StrictModel):
     id: ID
     name: Name
-    settings: Annotated[LayoutSettings | ProjectWaveguideSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | SlabModeSettings | ElectrostaticSettings | EmeSettings | BeamzPlanarSettings | ScalarWaveSettings, Field(discriminator='study_type')]
+    settings: Annotated[LayoutSettings | ProjectWaveguideSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | FdfdProjectSettings | SlabModeSettings | ElectrostaticSettings | EmeSettings | BeamzPlanarSettings | ScalarWaveSettings, Field(discriminator='study_type')]
 
     @field_validator('settings', mode='before')
     @classmethod
@@ -208,6 +209,7 @@ class Project(StrictModel):
     name: Name
     geometry: dict
     studies: list[ProjectStudy] = Field(max_length=64)
+    material_library:list[FitOrigin]=Field(default_factory=list,max_length=32,exclude_if=lambda v:not v)
     material_fit: FitOrigin | None = Field(default=None, exclude_if=lambda v: v is None)
     process: dict | None = Field(default=None, exclude_if=lambda v: v is None)
     gds_hierarchy: dict | None = Field(default=None, exclude_if=lambda v: v is None)
@@ -239,11 +241,16 @@ class Project(StrictModel):
     def unique_studies(self):
         if len({s.id for s in self.studies}) != len(self.studies):
             raise ValueError('Study IDs must be unique within a project.')
-        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectWaveguideSettings, ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, SlabModeSettings, ElectrostaticSettings, EmeSettings, BeamzPlanarSettings, ScalarWaveSettings)) for s in self.studies):
+        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectWaveguideSettings, ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, FdfdProjectSettings, SlabModeSettings, ElectrostaticSettings, EmeSettings, BeamzPlanarSettings, ScalarWaveSettings)) for s in self.studies):
             raise ValueError('Specialized optical studies require project schema version 2.')
         if (self.process is not None or self.gds_hierarchy is not None) and self.schema_version < 2:
             raise ValueError('Process mappings and GDS hierarchy require project version 2.')
-        if self.material_fit is not None and self.schema_version < 2:
+        material_ids=[entry.material_id for entry in self.material_library]
+        if self.material_fit is not None:
+            material_ids.append(self.material_fit.material_id)
+        if len(material_ids)!=len(set(material_ids)):
+            raise ValueError('Each fitted material in a project library needs a unique ID.')
+        if material_ids and self.schema_version < 2:
             raise ValueError('A measured material provenance record requires project version 2.')
         if self.gds_hierarchy is not None and self.process is None:
             raise ValueError('A GDS cell hierarchy requires an explicit process mapping.')
@@ -274,6 +281,8 @@ class Project(StrictModel):
                     return BeamzPlanarStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings,SlabModeSettings):
                     return SlabModeStudy(geometry=self.geometry,**study.settings.model_dump())
+                if isinstance(study.settings, FdfdProjectSettings):
+                    return compile_fdfd(self.geometry,study.settings)
                 if isinstance(study.settings, PeriodicSettings):
                     return compile_periodic(self.geometry, study.settings)
                 if isinstance(study.settings,DbrSettings):
@@ -320,6 +329,9 @@ def normalize_project(value):
         geometry, study = _import_modal(ModalPortStudy.model_validate(value))
         studies.append(study)
         version = 2
+    elif value.get('study_type')=='periodic-fdfd':
+        geometry,study=fdfd_project_from_config(value)
+        studies.append(study);version=2
     elif value.get('study_type') in ('periodic-te','periodic-tm'):
         geometry, study = project_from_config(value)
         studies.append(study)

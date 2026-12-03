@@ -21,7 +21,7 @@ class PeriodicSettings(_Strict):
     field_wavelength_index: int | None = Field(default=None,ge=0)
 
 
-def compile_periodic(scene, settings):
+def periodic_layers(scene, background_index):
     """Physical, non-overlapping horizontal layers; the z-high exterior is the illuminated side."""
     period = scene['domain']['x']
     solids = sorted(scene['objects'], key=lambda v:-v['position']['z'])
@@ -51,8 +51,8 @@ def compile_periodic(scene, settings):
             if gap < -1e-9:
                 raise ValueError('Periodic bars overlap in depth without sharing a complete layer.')
             if gap>1e-9:
-                layers.append(dict(thickness_um=gap,ridge_index=settings.background_index,
-                                   groove_index=settings.background_index,fill=1.,centre_fraction=0.))
+                layers.append(dict(thickness_um=gap,ridge_index=background_index,
+                                   groove_index=background_index,fill=1.,centre_fraction=0.))
         previous_bottom=bottom
         intervals=sorted(segments)
         start,stop,index=intervals[0]
@@ -70,10 +70,15 @@ def compile_periodic(scene, settings):
                 raise ValueError('Disconnected internal bars require a multi-ridge Fourier material model.')
         width=stop-start
         centre=((start+stop)/(2*period)+.5)%1-.5
-        layers.append(dict(thickness_um=top-bottom,ridge_index=index,groove_index=settings.background_index,
+        layers.append(dict(thickness_um=top-bottom,ridge_index=index,groove_index=background_index,
                            fill=min(width/period,1.),centre_fraction=0. if abs(width-period)<=1e-12 else centre))
     if not layers:
         raise ValueError('Add at least one rectangular bar spanning the y extent of the periodic cell.')
+    return period,layers
+
+
+def compile_periodic(scene, settings):
+    period,layers=periodic_layers(scene,settings.background_index)
     return PeriodicTE(**settings.model_dump(exclude={'background_index'}),period_um=period,layers=layers)
 
 

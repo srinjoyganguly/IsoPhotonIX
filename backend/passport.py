@@ -80,6 +80,7 @@ def build_passport(job, output):
                 pass
     config = json.loads((output / "config.json").read_text())
     metadata = json.loads((output / "metadata.json").read_text())
+    isfdfd = config.get('study_type')=='periodic-fdfd'
     isstatic = config.get('study_type') == 'electrostatic-capacitance'
     iswave=config.get('study_type')=='scalar-angular-spectrum'
     iseme=config.get('study_type')=='planar-eme'
@@ -94,9 +95,16 @@ def build_passport(job, output):
     is3d = islayout or ismodal or istaper or config.get("study_type") == "waveguide-3d"
     isports = config.get("study_type") == "waveguide-ports-2d"
     snapshot_ok = metadata.get("config") == config and job["config"] == config
-    if (isstatic or job['config'].get('study_type') == 'electrostatic-capacitance' or iswave or job['config'].get('study_type')=='scalar-angular-spectrum' or iseme or job['config'].get('study_type')=='planar-eme' or isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
+    if (isfdfd or job['config'].get('study_type')=='periodic-fdfd' or isstatic or job['config'].get('study_type') == 'electrostatic-capacitance' or iswave or job['config'].get('study_type')=='scalar-angular-spectrum' or iseme or job['config'].get('study_type')=='planar-eme' or isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
         raise ValueError("Result configuration differs between saved files and the run snapshot.")
-    if isstatic:
+    if isfdfd:
+        from .fdfd_results import read_arrays
+        diffraction=read_arrays(output,config,metadata)
+        fields=diffraction['grid_field'][diffraction['valid_bin']]
+        field=fields[:,1:-1];component='Ey'
+        finite,shape_ok,nonzero,frame_count=True,True,bool(np.any(field)),0
+        coordinate_detail=f"{len(diffraction['x_um'])} transverse and {len(diffraction['depth_um'])} depth cell centers"
+    elif isstatic:
         from .electrostatic_results import read_arrays
         static = read_arrays(output, config, metadata)
         field = static['potential_V']
@@ -284,6 +292,13 @@ def build_passport(job, output):
     if is3d:
         passport["numerical"].update(dimensions="3D", components=["Ex", "Ey", "Ez"],
                                       array_order="component,z,y,x", field_sampling=metadata.get("field_sampling"))
+    if isfdfd:
+        passport['title']='Finite-difference diffraction passport'
+        passport['numerical'].update(study_type='periodic-fdfd',dimensions='2D TE periodic cell',field_component='Ey',
+            grid_shape=metadata['grid_shape'],cell_pitch_um=metadata['cell_pitch_um'],relative_residual=metadata['relative_residual'],
+            flux_imbalance=metadata['flux_imbalance'],reference_planes=metadata['reference_planes'])
+        passport['limitations']=['Periodic lossless rectangular layers, electric field along invariant bars.',
+            'Unresolved exterior thresholds withhold the bin. Same-mesh residual and flux closure do not establish mesh convergence.']
     if isstatic:
         passport['title'] = 'Electrostatic capacitance passport'
         passport['numerical'].update(study_type='electrostatic-capacitance', dimensions='2D static y-z cross section',
@@ -379,6 +394,10 @@ def build_passport(job, output):
             passport['numerical']['point_probe']=metadata['field_probe']
         if metadata['geometry_translation'].get('native_lorentz'):
             passport['numerical']['native_material_probes']=metadata['material_probes']
+            if config['solver']=='fdtdx':
+                from .ade_evidence import validate_ade
+                with np.load(output/'arrays.npz',allow_pickle=False) as raw:
+                    passport['numerical']['auxiliary_polarization_check']=validate_ade(raw,metadata,config)
         if any(m['model']=='uniaxial' for m in config['geometry'].get('materials',[])):
             from .causal_layout import tensor_records
             with np.load(output/'arrays.npz',allow_pickle=False) as raw:

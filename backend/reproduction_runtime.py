@@ -327,9 +327,13 @@ def plot_results(output):
             axes[0].set(xlabel='Wavelength (µm)',ylabel='Normal power / incident power')
             axes[0].legend()
             field_key='magnetic' if 'magnetic' in arrays else 'electric'
-            if field_key in arrays:
+            field=arrays[field_key] if field_key in arrays else None
+            if 'grid_field' in arrays:
+                index=json.loads((output/'metadata.json').read_bytes())['field_wavelength_index']
+                field=arrays['grid_field'][index,1:-1] if mask[index] else None
+            if field is not None:
                 x=arrays['x_um'];z=arrays['depth_um']
-                im=axes[1].pcolormesh(x,z,np.abs(arrays[field_key]),shading='auto')
+                im=axes[1].pcolormesh(x,z,np.abs(field),shading='auto')
                 axes[1].invert_yaxis();fig.colorbar(im,ax=axes[1],label='|Hy| / incident |H|' if field_key=='magnetic' else '|Ey| / incident |E|')
                 axes[1].set(xlabel='Transverse x (µm)',ylabel='Depth from front face (µm)')
             else:

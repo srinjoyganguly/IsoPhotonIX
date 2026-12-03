@@ -124,6 +124,10 @@ def probe_response(output):
     with np.load(path/'arrays.npz',allow_pickle=False) as data:
         times,fields=probe_arrays(data,metadata)
         tensors=tensor_records(data,metadata)
-    return dict(**({'dielectric_tensors':tensors} if tensors else {}),times_fs=times.tolist(),electric=fields.tolist(),field_components=probe['components'],
+        ade=None
+        if cfg['solver']=='fdtdx':
+            from .ade_evidence import validate_ade
+            ade=validate_ade(data,metadata,cfg)
+    return dict(**({'dispersive_check':ade} if ade else {}),**({'dielectric_tensors':tensors} if tensors else {}),times_fs=times.tolist(),electric=fields.tolist(),field_components=probe['components'],
                 position_um=probe['position_um'],source_um=metadata['source']['position_um'],
                 wavelength_um=cfg['wavelength_um'],metadata=metadata)
