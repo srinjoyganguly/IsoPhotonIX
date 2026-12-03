@@ -1,0 +1,267 @@
+"""Native FDTDX 0.6.3 physical mesh, signed field planes, and memory admission for a finite straight grating."""
+import argparse
+import hashlib
+from importlib.metadata import version
+import json
+import math
+import os
+from pathlib import Path
+import time
+
+import numpy as np
+
+from scripts.calibrate_finite_grating import settings, WL, sampled_gaussian_fields
+from scripts.finite_grating_metric_grid import mesh, permittivity_planes
+from scripts.gpu_timing import StageTiming
+from scripts.grating_mirror import positive_count,full_plane
+
+C=299792458.
+ROOT=Path(__file__).resolve().parents[1]
+PROTOCOL=ROOT/'docs/verification/finite-fiber-rectilinear-device-protocol.json'
+
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
+
+def array_sha(arr):
+    return hashlib.sha256(np.ascontiguousarray(arr).tobytes()).hexdigest()
+
+
+def indices(arr,low,high):
+    lo,hi=int(np.argmin(abs(arr-low))),int(np.argmin(abs(arr-high)))
+    if not lo<hi:
+        raise ValueError('Physical detector aperture was lost.')
+    return lo,hi
+
+
+def make(layout,nm,role,backend,stage,domain='mirror-y'):
+    import fdtdx
+    import jax
+    import jax.numpy as jnp
+    from fdtdx.core.jax.pytrees import autoinit,frozen_field
+    from fdtdx.objects.object import RealCoordinateConstraint
+    if version('fdtdx')!='0.6.3':
+        raise ValueError('Metric-aware FDTDX version 0.6.3 is required.')
+    m=settings(layout,12)
+    axes=mesh(nm,layout)
+    x,y,z=axes
+    shape=tuple(len(a)-1 for a in axes)
+    mid=shape[1]//2
+    mirror=domain=='mirror-y'
+    native_axes=(x,y[mid:] if mirror else y,z)
+    native_shape=tuple(len(a)-1 for a in native_axes)
+    target=jax.devices(backend)[0]
+    if target.platform!=backend:
+        raise RuntimeError('Unavailable requested execution target.')
+    grid=fdtdx.RectilinearGrid(**{f'{a}_edges':jax.device_put(np.asarray(v*1e-6,dtype=np.float32),target)
+                                  for a,v in zip('xyz',native_axes,strict=True)})
+    bandwidth=.5*C*1e6*(1/WL[0]-1/WL[-1])
+    if layout=='compact':
+        bandwidth=.18*C*1e6/1.55
+    t_off=12/(2*np.pi*bandwidth)
+    time_limit=2e-12 if layout=='tidy3d' else 160.e-15
+    cfg=fdtdx.SimulationConfig(time=time_limit,grid=grid,backend=backend,courant_factor=.96,dtype=jnp.float32,
+                               symmetry=(0,0,0))
+    if cfg.backend!=backend:
+        raise RuntimeError('Native target selection changed.')
+    block=fdtdx.SimulationVolume(name='domain',partial_grid_shape=native_shape,material=fdtdx.Material(permittivity=1.))
+    pml={}
+    interior=[]
+    for axis,edges in enumerate(axes):
+        lo,hi=indices(edges,edges[0]+m['pml'],edges[-1]-m['pml'])
+        interior.append((lo,hi))
+        pml['thickness_grid_min'+'xyz'[axis]]=lo
+        pml['thickness_grid_max'+'xyz'[axis]]=len(edges)-1-hi
+    bc_args=dict(pml)
+    if mirror:
+        bc_args.update(boundary_type_miny='pec',thickness_grid_miny=1)
+        pml['thickness_grid_miny']=0
+    bounds,cons=fdtdx.boundary_objects_from_config(fdtdx.BoundaryConfig(**bc_args),block)
+    objs=[block,*bounds.values()];cons=list(cons)
+    def coords(key,value):
+        return int(np.argmin(abs(axes[key][:-1]-value)))
+    xin0,xin1=interior[0];yi0,yi1=interior[1]
+    def clipx(c,hw):
+        return max(xin0,coords(0,c-hw)),min(xin1,coords(0,c+hw)+1)
+    sx0,sx1=clipx(m['beam_x'],2*m['waist'])
+    sx2,sx3=clipx(m['beam_x'],2.2*m['waist'])
+    sy0,sy1=indices(y,-1,1)
+    sz0,sz1=indices(z,.13-.78,.13+.78)
+    outx=coords(0,-m['taper']-m['buffer']/2)
+    @autoinit
+    class RegisteredSheet(fdtdx.UniformPlaneSource):
+        horizontal_center_m:float=frozen_field()
+        vertical_center_m:float=frozen_field()
+        def _get_center(self,key):
+            # Native reduction starts at the original y=0 plane. Tilted phase origin stays at physical beam center.
+            return jnp.asarray([self.horizontal_center_m,self.vertical_center_m],dtype=self._config.dtype)
+    wave=fdtdx.WaveCharacter(wavelength=1.55e-6)
+    freqs=tuple(fdtdx.WaveCharacter(wavelength=float(w)*1e-6) for w in WL)
+    source=RegisteredSheet(name='beam',partial_grid_shape=(sx1-sx0,yi1-(mid if mirror else yi0),1),direction='-',wave_character=wave,
+                  horizontal_center_m=float((m['beam_x']-x[sx0])*1e-6),vertical_center_m=0. if mirror else float(-y[yi0]*1e-6),fixed_E_polarization_vector=(0.,1.,0.),
+                  azimuth_angle=m['angle_deg'],normalize_by_energy=False,
+                  temporal_profile=fdtdx.GaussianPulseProfile(spectral_width=fdtdx.WaveCharacter(frequency=bandwidth),center_wave=wave),
+                  switch=fdtdx.OnOffSwitch(end_time=t_off))
+    def add(obj,start):
+        objs.append(obj)
+        cons.append(RealCoordinateConstraint(object=obj.name,axes=(0,1,2),sides=('-','-','-'),
+                     coordinates=tuple(float((max(0.,y[i]) if mirror and k==1 else axes[k][i])*1e-6) for k,i in enumerate(start))))
+    def detector(name,start,dims):
+        if mirror:
+            dims=(dims[0],positive_count(start[1],dims[1],mid),dims[2])
+        add(fdtdx.PhasorDetector(name=name,partial_grid_shape=dims,wave_characters=freqs,scaling_mode='pulse',
+                                exact_interpolation=True),start)
+    add(source,(sx0,yi0,coords(2,m['source_z'])))
+    detector('upper',(sx2,yi0,coords(2,.93)),(sx3-sx2,yi1-yi0,1))
+    if role=='device':
+        detector('output',(outx,sy0,sz0),(1,sy1-sy0,sz1-sz0))
+    key=jax.random.PRNGKey(0)
+    native,arr,params,cfg,_=fdtdx.place_objects(object_list=objs,config=cfg,constraints=cons,key=key)
+    redges=tuple(np.asarray(cfg.resolved_grid.edges(k),dtype=float)/1e-6 for k in range(3))
+    for aa,actual in zip(native_axes,redges,strict=True):
+        np.testing.assert_allclose(aa,actual,atol=1e-5,rtol=0)
+    reduced_shape=native_shape
+    if arr.fields.E.shape!=(3,*reduced_shape):
+        raise ValueError('The native electric symmetry wall differs from requested physical topology.')
+    if role=='device':
+        inv=np.empty((3,*reduced_shape),dtype=np.float32)
+        for component in range(3):
+            for k,v in enumerate(permittivity_planes(native_axes,component,layout)):
+                inv[component,:,:,k]=v
+        eps_sha=array_sha(inv)
+        arr=arr.aset('inv_permittivities',jax.device_put(inv,target))
+        del inv
+    else:
+        eps_sha=array_sha(np.asarray(arr.inv_permittivities))
+    arr,native,_=fdtdx.apply_params(arr,native,params,key)
+    if arr.fields.E.device!=target:
+        raise ValueError('Allocated electromagnetic arrays left the requested target.')
+    actual_native=native['beam']
+    xx=.5*(x[sx0:sx1]+x[sx0+1:sx1+1]); yy=.5*(y[yi0:yi1]+y[yi0+1:yi1+1])
+    e,h=sampled_gaussian_fields(xx,yy,m['beam_x'],m['waist'],m['angle_deg'])
+    offset=mid-yi0 if mirror else 0
+    if actual_native._E.shape!=e[:,:,offset:,:].shape:
+        raise ValueError('Source mirror and physical aperture do not agree.')
+    actual_native=actual_native.aset('_E',jax.device_put(e[:,:,offset:,:],target)).aset('_H',jax.device_put(h[:,:,offset:,:],target))
+    native=native.aset('object_list',[actual_native if o.name=='beam' else o for o in native.object_list])
+    metadata=dict(geometry=layout,domain=domain,local_tooth_nm=nm,role=role,setup_backend=backend,fdtdx_version=version('fdtdx'),jax_version=jax.__version__,
+                  half_y_shape=list(reduced_shape),represented_shape=list(shape),pml=pml,physical_domain_um=[[float(a[0]),float(a[-1])] for a in axes],
+                  source_eh_sha256=array_sha(np.stack([e,h])),source_delay_sha256=array_sha(np.stack([np.asarray(actual_native._time_offset_E),np.asarray(actual_native._time_offset_H)])),
+                  source_z_lower_edge_um=float(z[coords(2,m['source_z'])]),upper_z_lower_edge_um=float(z[coords(2,.93)]),
+                  output_x_lower_edge_um=float(x[outx]),dt_seconds=cfg.time_step_duration,source_ends_fs=t_off*1e15,
+                  epsilon_sha256=eps_sha,protocol_sha256=sha(PROTOCOL),worker_sha256=sha(Path(__file__).resolve()),
+                  grid_implementation_sha256=sha(ROOT/'scripts/finite_grating_metric_grid.py'))
+    positions=dict(mirror_middle=mid,upper_y_start=yi0,port_y_start=sy0,upper_x_edges_um=x[sx2:sx3+1],upper_y_edges_um=y[yi0:yi1+1],port_y_edges_um=y[sy0:sy1+1],
+                   port_z_edges_um=z[sz0:sz1+1],edges_x_um=x,edges_y_um=y,edges_z_um=z,wavelength_um=WL)
+    return target,cfg,key,native,arr,metadata,positions
+
+
+def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y'):
+    import fdtdx
+    import jax
+    import jax.numpy as jnp
+    from fdtdx.fdtd.forward import forward
+
+    if stage in ('plan','probe') and device!='gpu':
+        raise ValueError('CUDA memory admission explicitly requires the GPU.')
+    if stage=='smoke' and layout!='compact':
+        raise ValueError('Use the compact demonstrator for bounded physics smoke tests.')
+    if stage=='run' and layout=='tidy3d':
+        if device!='gpu' or admission is None:
+            raise ValueError('Full three-dimensional propagation requires an admitted NVIDIA target.')
+        from scripts.finite_metric_admission import accept
+        accept(admission,nm,role)
+    if stage=='probe' and (layout!='compact' or nm!=40):
+        from scripts.finite_metric_admission import accept
+        accept(admission,nm,role)
+    target=jax.devices(device)[0]
+    host=jax.devices('cpu')[0]
+    setup=host if stage=='plan' else target
+    with jax.default_device(setup):
+        _,cfg,key,native,arrays,m,coords=make(layout,nm,role,setup.platform,stage,domain)
+        state=(jnp.array(0,dtype=jnp.int32),arrays)
+    shape=m['half_y_shape']
+    def evolve(st,last):
+        return jax.lax.while_loop(lambda s:s[0]<last,lambda s:forward(s,cfg,native,key,record_detectors=True,
+                                  record_boundaries=False,simulate_boundaries=True),st)
+    m.update(requested_target=device,actual_execution_device=None,measured_stage=stage)
+    output.mkdir(exist_ok=True,parents=True)
+    stem=f'{layout}-{domain}-{nm}nm-{role}-{stage}-{device}'
+    report=output/(stem+'.json')
+    if report.exists():
+        raise FileExistsError(report)
+    if stage=='plan':
+        from jax.sharding import SingleDeviceSharding
+        sharding=SingleDeviceSharding(target)
+        def abstract(a):
+            a=jnp.asarray(a)
+            return jax.ShapeDtypeStruct(a.shape,a.dtype,sharding=sharding,weak_type=a.weak_type)
+        spec=jax.tree.map(abstract,state)
+        last=jax.ShapeDtypeStruct((),jnp.int32,sharding=sharding)
+        with jax.default_device(target):
+            compiled=jax.jit(evolve,donate_argnums=(0,)).lower(spec,last).compile()
+        m.update(executed_steps=0,cuda_device_kind=target.device_kind)
+    else:
+        timer=StageTiming(target)
+        with timer.compile():
+            compiled=jax.jit(evolve,donate_argnums=(0,)).lower(state,jnp.array(1,dtype=jnp.int32)).compile()
+        ends=([1] if stage=='probe' else [min(math.ceil(t*1e-15/cfg.time_step_duration),cfg.time_steps_total) for t in
+              ((60.,100.,150.) if stage=='smoke' else tuple(range(360,2041,120)))])
+        ends=list(dict.fromkeys(ends));samples={}
+        timer.begin_steps()
+        for last in ends:
+            with timer.step():
+                state=compiled(state,jnp.array(last,dtype=jnp.int32))
+                jax.block_until_ready(state)
+            if state[1].fields.E.device!=target or int(state[0])!=last:
+                raise ValueError('Native electromagnetic state did not reach the registered device and step.')
+            if stage!='probe':
+                for name in ('upper','output') if role=='device' else ('upper',):
+                    p=np.asarray(state[1].detector_states[name]['phasor'])[0]
+                    if domain=='mirror-y':
+                        key='port' if name=='output' else 'upper'
+                        start=coords[key+'_y_start']
+                        count=len(coords[key+'_y_edges_um'])-1
+                        p=full_plane(p,3,1,start,count,coords['mirror_middle'])
+                    if not np.isfinite(p).all():
+                        raise ValueError('Non-finite native E/H fields.')
+                    samples.setdefault(name,[]).append(p)
+        timer.end_steps()
+        m.update(executed_steps=ends[-1],actual_execution_device=str(target),device_kind=target.device_kind,
+                 native_index_windows=ends,window_fs=[i*cfg.time_step_duration*1e15 for i in ends],
+                 performance=timer.report(shape=shape,steps=ends[-1],dt_seconds=cfg.time_step_duration,
+                 spacing_um=min(np.min(np.diff(coords[k])) for k in ('edges_x_um','edges_y_um','edges_z_um')),pml_cells=m['pml']['thickness_grid_minz']))
+        if samples:
+            arrays={k:np.stack(v) for k,v in samples.items()}
+            if arrays['upper'].shape[2:]!=(6,len(coords['upper_x_edges_um'])-1,len(coords['upper_y_edges_um'])-1,1):
+                raise ValueError('Unfolded upper detector coordinates differ from the registered aperture.')
+            if 'output' in arrays and arrays['output'].shape[2:]!=(6,1,len(coords['port_y_edges_um'])-1,len(coords['port_z_edges_um'])-1):
+                raise ValueError('Unfolded guide detector coordinates differ from the registered aperture.')
+            archive=output/(stem+'.npz')
+            with archive.open('xb') as fp:
+                np.savez_compressed(fp,**arrays,**coords)
+            m.update(raw_sha256=sha(archive))
+    stats=compiled.memory_analysis()
+    m['xla_compiled_live_bytes']=stats.argument_size_in_bytes+stats.output_size_in_bytes-stats.alias_size_in_bytes+stats.temp_size_in_bytes
+    with report.open('x') as f:
+        json.dump(m,f,indent=2,allow_nan=False)
+        f.write('\n')
+    print(stem,shape,m['executed_steps'],m['xla_compiled_live_bytes'],flush=True)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--geometry',required=True,choices=('compact','tidy3d'));p.add_argument('--mesh-nm',required=True,type=int,choices=[40,20,10])
+    p.add_argument('--role',choices=('reference','device'),required=True);p.add_argument('--device',choices=('cpu','gpu'),required=True)
+    p.add_argument('--stage',choices=('plan','probe','smoke','run'),required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--admission',type=Path);p.add_argument('--domain',choices=('full','mirror-y'),default='mirror-y')
+    a=p.parse_args()
+    if a.device=='gpu':
+        import fcntl
+        with open(os.environ.get('PHOTONICS_GPU_LOCK','/tmp/photonics-v012-gpu.lock'),'a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain)
+    else:
+        run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain)
