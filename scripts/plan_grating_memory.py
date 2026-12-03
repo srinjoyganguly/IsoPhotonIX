@@ -39,7 +39,7 @@ def measured_baseline(model, free_mib):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--geometry',choices=['compact','tidy3d','lumerical'],required=True)
-    p.add_argument('--resolution',type=int,choices=(12,13,14,15,16,18,20,22,24),required=True)
+    p.add_argument('--resolution',type=int,choices=(12,13,14,15,16,17,18,20,22,24),required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--grating-spectrum',choices=('standard','dense'),default='standard')
     p.add_argument('--grating-material-model',choices=('volume-average','direct-yee','residual-depth-only'),default='volume-average')

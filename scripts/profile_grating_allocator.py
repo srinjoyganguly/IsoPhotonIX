@@ -76,7 +76,7 @@ def profile(geometry, mesh, base_mesh, domain, model=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--geometry", choices=("lumerical", "tidy3d"), required=True)
-    parser.add_argument("--resolution", type=int, choices=(15,16,18,20,22,24), required=True)
+    parser.add_argument("--resolution", type=int, choices=(15,16,17,18,20,22,24), required=True)
     parser.add_argument("--baseline-resolution", type=int, choices=(12,14,16,18,20,22), default=14)
     parser.add_argument("--domain", choices=("full","mirror-y"), default="full")
     parser.add_argument("--output", type=Path, required=True)

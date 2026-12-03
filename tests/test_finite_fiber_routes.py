@@ -89,6 +89,18 @@ class MeasuredGratingRoutes(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'matching grating'):
             measured_baseline(dict(model,resolution=13),15000)
 
+    def test_intermediate_mesh_is_scoped_to_the_registered_research_case(self):
+        m = settings('tidy3d', 17, 'direct-yee', grating_domain='mirror-y', resolve_weak_return=True)
+        self.assertEqual(m['grating_allocator'], 'platform')
+        for geometry, material, domain in (
+            ('tidy3d', 'direct-yee', 'full'),
+            ('tidy3d', 'volume-average', 'mirror-y'),
+            ('lumerical', 'direct-yee', 'mirror-y'),
+        ):
+            with self.subTest(geometry=geometry, material=material, domain=domain):
+                with self.assertRaises(ValueError):
+                    settings(geometry, 17, material, grating_domain=domain)
+
     def test_unmeasured_full_width_direct_route_remains_unavailable(self):
         with self.assertRaises(ValueError):
             Calibration(case='grating-3d',solver='fdtdx',device='gpu',geometry_3d='tidy3d',

@@ -72,6 +72,8 @@ def settings(name, resolution, grating_material_model='volume-average', grating_
         return model
     matched = name == 'tidy3d'
     allowed=((12,14,16,18,20) if mirrors else (12,14,16)) if matched else (12,16)
+    if matched and mirrors and grating_material_model == 'direct-yee':
+        allowed = (*allowed, 17)
     if name not in ('tidy3d', 'compact', 'compact-narrow', 'compact-radiation') or resolution not in allowed:
         raise ValueError('Choose a supported grating and mesh.')
     model = dict(geometry=name, resolution=resolution, period=.62, fill=.8, teeth=20 if matched else 8,
@@ -892,7 +894,7 @@ def run(m, output, cache):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device',choices=['gpu'],required=True)
-    parser.add_argument('--resolution',type=int,choices=(12,14,16,18,20,22,24),default=12)
+    parser.add_argument('--resolution',type=int,choices=(12,14,16,17,18,20,22,24),default=12)
     parser.add_argument('--geometry',choices=('compact','compact-narrow','tidy3d','lumerical','compact-radiation'),default='compact')
     parser.add_argument('--grating-material-model',choices=('volume-average','direct-yee','residual-depth-only'),default='volume-average',
                         help='Default volume averaging, full direct-cell integration, or the isolated residual-depth control.')

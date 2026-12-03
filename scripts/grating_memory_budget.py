@@ -16,9 +16,12 @@ def estimate(base,observed,refined,idle_used_mib,free_before_mib,observed_global
         raise ValueError('Memory planning arrays must have been allocated on the host.')
     if base['executed_fdtd_steps'] or refined['executed_fdtd_steps'] or observed['executed_fdtd_steps']!=1:
         raise ValueError('Expected two shape-only plans and one bounded native measurement.')
-    if any(observed.get(k)!=base.get(k) or refined.get(k)!=base.get(k) for k in
-           ('geometry','stage','grating_domain','grating_material_model','grating_spectrum','gpu')) or observed['resolution']!=base['resolution']:
-        raise ValueError('Compare one physical geometry against its own measured baseline.')
+    for setting in ('geometry', 'stage', 'grating_domain', 'grating_material_model', 'grating_spectrum', 'gpu'):
+        baseline_setting = base.get(setting)
+        if observed.get(setting) != baseline_setting or refined.get(setting) != baseline_setting:
+            raise ValueError(f'Memory profiles disagree on {setting}.')
+    if observed['resolution'] != base['resolution']:
+        raise ValueError('The bounded observation must use the baseline resolution.')
     if base['resolution'] not in (12,14):
         completed=observed.get('prior_completed_baseline',{})
         admission=completed.get('admission',{})
@@ -26,14 +29,8 @@ def estimate(base,observed,refined,idle_used_mib,free_before_mib,observed_global
             or admission.get('required_free_with_reserve_mib',0)<=0
             or admission.get('available_mib',0)<admission['required_free_with_reserve_mib']):
             raise ValueError('A finer profiling baseline requires its matched completed native run and live reserve.')
-    for setting in ('grating_material_model', 'grating_spectrum', 'grating_domain', 'stage'):
-        values = {run[setting] for run in (base, observed, refined) if setting in run}
-        if len(values) > 1:
-            raise ValueError(f'Memory profiles disagree on {setting}.')
     if refined['resolution'] < base['resolution']:
         raise ValueError('A finer-mesh estimate needs a candidate at or above its baseline.')
-    if base['gpu']!=refined['gpu'] or observed['gpu']!=base['gpu']:
-        raise ValueError('GPU device models differ.')
     reference_live=base['compiled_live_bytes']/MIB
     measured_live=observed['actual_compiled_live_bytes']/MIB
     # A shape-only plan must be close enough to the actual device executable to make a comparison.
