@@ -11,6 +11,8 @@ RESULT="docs/verification/hierarchy-fdtdx-gpu.json"
 PREFLIGHT="docs/verification/hierarchy-fdtdx-preflight.json"
 CAPSULE="examples/hierarchical-coupler/gpu-acquisition-sources.json"
 CUT16="docs/verification/hierarchy-fdtdx-ports-r16.json"
+CUT20="docs/verification/hierarchy-fdtdx-ports-r20.json"
+FINE="docs/verification/hierarchy-fdtdx-refinement.json"
 NATIVE_FILES=(
     "scripts/qualify_fdtdx_hierarchy.py","scripts/calibrate_fdtdx_multiport.py","scripts/calibration_checkpoint.py",
     "scripts/phase_polygon_material.py","scripts/gpu_timing.py","backend/__init__.py","backend/calibrated_geometry.py",
@@ -81,7 +83,7 @@ def read_field_cuts(root, file, stages, mask, ports, wavelengths, resolution):
     return cuts
 
 
-def verified_result(root):
+def _verified_coarse(root):
     result=json.loads((root/RESULT).read_bytes())
     if result["mask"]["mask_sha256"]!=sha256((root/"examples/hierarchical-coupler/design.gds").read_bytes()).hexdigest():
         raise ValueError("The independently simulated mask bytes have changed.")
@@ -135,6 +137,53 @@ def verified_result(root):
     return result
 
 
+def verified_result(root, resolution=16):
+    original=_verified_coarse(root)
+    if resolution==16:
+        original["available_meshes"]=[16,20] if (root/FINE).is_file() and (root/CUT20).is_file() else [16]
+        return original
+    if resolution!=20:
+        raise ValueError("Supported measured GPU grids are 16 and 20 cells per micrometre.")
+    fine=json.loads((root/FINE).read_bytes())
+    sources=source_files(root,refined=True)
+    if (fine["coarse_sha256"]!=sha256((root/RESULT).read_bytes()).hexdigest() or fine["mask_sha256"]!=original["mask"]["mask_sha256"]
+            or {p:sha256(b).hexdigest() for p,b in sources.items()}!=fine["transported_source_sha256"]
+            or fine["source"]["transported_source_sha256"]!=fine["transported_source_sha256"]):
+        raise ValueError("The refined GPU evidence refers to a different source or coarser measurement.")
+    if not isinstance(fine["native_gates"],bool) or not all(isinstance(v,bool) for v in fine["native_checks"].values()):
+        raise ValueError("The finer native controls must retain explicit measured outcomes.")
+    ports=[p["name"] for p in original["ports"]]; waves=original["wavelength_um"]
+    old={(r["wavelength_um"],r["outgoing"],r["incoming"]):r for r in original["samples"]}
+    rows=fine["samples"]
+    if (len(rows)!=48 or {(r["wavelength_um"],r["outgoing"],r["incoming"]) for r in rows}!=set(old)
+            or len(fine["stages"])!=8 or any(s["performance"]["grid_shape"]!=[470,140,80] for s in fine["stages"])):
+        raise ValueError("The finer physical ports or native stages are incomplete.")
+    for r in rows:
+        orig=old[r["wavelength_um"],r["outgoing"],r["incoming"]]
+        if orig["fdtdx"]!=r["fdtdx_r16"] or orig["meep_serial"]!=r["meep_serial_r16"] or orig["channel"]!=r["channel"]:
+            raise ValueError("The finer comparison altered an original signed coefficient.")
+        for key,a,b in (("gpu_mesh","fdtdx","fdtdx_r16"),("meep_mesh","meep_serial","meep_serial_r16"),("cross_engine","fdtdx","meep_serial")):
+            comparison=r[key]
+            x,y=complex(*r[a]),complex(*r[b])
+            if (not math.isclose(abs(x-y),comparison["complex_difference"],abs_tol=1e-10)
+                    or not math.isclose(abs(x)**2,comparison["power_a"],abs_tol=1e-10)
+                    or not math.isclose(abs(y)**2,comparison["power_b"],abs_tol=1e-10)):
+                raise ValueError("A reported finer power or complex comparison differs from its original signed fields.")
+        cross=r["cross_engine"]
+        phase=r["reported_phase_difference_rad"]
+        if phase!=cross["phase_difference_rad"] or (phase is not None and not(fine["native_gates"] and cross["strong"] and r["gpu_mesh"]["strong"] and r["meep_mesh"]["strong"] and r["gpu_mesh"]["status"]==r["meep_mesh"]["status"]=="pass")):
+            raise ValueError("A mesh-sensitive or weak channel has an unqualified phase.")
+        r.update(power_fdtdx=cross["power_a"],power_meep=cross["power_b"],signed_power_difference=cross["signed_power_difference"],
+                 status=cross["status"],tests=cross["tests"],strong=cross["strong"])
+    if any(dict(Counter(r[key]["status"] for r in rows))!=fine["results"][key] for key in ("gpu_mesh","meep_mesh","cross_engine")):
+        raise ValueError("The finer mesh outcome counts disagree with their individual channels.")
+    fine.update(available_meshes=[16,20],gpu_mesh_count=2,counts=fine["results"]["cross_engine"],mask=original["mask"],
+                wavelength_um=waves,solver={"device_name":fine["device"],"versions":fine["version"]},
+                synchronized_gpu_seconds=fine["resources"]["synchronized_gpu_seconds"],gpu_compile_seconds=fine["resources"]["compile_seconds"],
+                field_cuts=read_field_cuts(root,CUT20,fine["stages"],fine["mask_sha256"],ports,waves,20))
+    return fine
+
+
 REPLAY="""import argparse
 from hashlib import sha256
 import json
@@ -150,9 +199,10 @@ parser.add_argument('--target',choices=('review','gpu'),default='review')
 parser.add_argument('--geometry-python',default=sys.executable,help='Interpreter with gdstk and KLayout')
 parser.add_argument('--solver-python',default=sys.executable,help='Interpreter with the pinned FDTDX CUDA stack')
 parser.add_argument('--field-csv',type=Path,help='Save all native transverse Ey cuts as a CSV file')
-parser.add_argument('--output',type=Path,default=Path('new-hierarchy-measurement'))
+parser.add_argument('--output',type=Path,help='Per-resolution directory for local native arrays and checkpoints')
 args=parser.parse_args()
-old=verified_result(root)
+resolution=ARCHIVE_RESOLUTION
+old=verified_result(root,resolution)
 if args.field_csv:
     import csv
     with args.field_csv.open('w',newline='') as stream:
@@ -165,11 +215,32 @@ if args.field_csv:
 if args.target=='review':
     print(json.dumps({'mask_sha256':old['mask']['mask_sha256'],'counts':old['counts'],'samples':old['samples']},indent=2))
 else:
-    where=args.output.resolve()
+    where=(args.output or Path(f'new-hierarchy-r{resolution}')).resolve()
+    other=20 if resolution==16 else 16
+    if (where/f'gpu-r{other}/run.json').is_file():
+        raise ValueError('Use a separate output folder for each resolution so the original CPU and source evidence remains bound.')
     env=os.environ.copy()
-    env.update(PYTHONPATH=os.pathsep.join([str(root),str(root/'scripts')]),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
-    prereqs=((args.geometry_python,'mask'),(args.solver_python,'modes'),(args.solver_python,'cpu-through'))
-    previous=where/'gpu-r16/run.json'
+    native=root
+    worker='scripts/qualify_fdtdx_hierarchy.py'
+    fine='scripts/refine_fdtdx_hierarchy.py'
+    if resolution==20:
+        native=where/'transported-source'
+        expected=old['transported_source_sha256']
+        for name,h in expected.items():
+            data=(root/name).read_bytes()
+            if sha256(data).hexdigest()!=h:
+                raise ValueError('Refined acquisition source changed.')
+            target=native/name
+            target.parent.mkdir(exist_ok=True,parents=True)
+            if target.exists() and target.read_bytes()!=data:
+                raise ValueError('Refined resumption source changed.')
+            target.write_bytes(data)
+        (native/'native-source-sha256.json').write_text(json.dumps(expected,indent=2)+chr(10))
+    env.update(PYTHONPATH=os.pathsep.join([str(native),str(native/'scripts')]),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
+    prereqs=((args.geometry_python,worker,'mask'),(args.solver_python,worker,'modes'),(args.solver_python,worker,'cpu-through'))
+    if resolution==20:
+        prereqs=((args.geometry_python,worker,'mask'),(args.solver_python,fine,'cpu'))
+    previous=where/f'gpu-r{resolution}/run.json'
     if previous.is_file():
         plan=json.loads(previous.read_bytes())
         binding=plan['model']['physical_provenance']
@@ -178,23 +249,25 @@ else:
             if sha256((where/name).read_bytes()).hexdigest()!=binding[key]:
                 raise ValueError(f'Resumption requires the CPU evidence used for the saved GPU plan: {name}')
         prereqs=()
-    for interpreter,stage in (*prereqs,(args.solver_python,'gpu')):
-        subprocess.run([interpreter,str(root/'scripts/qualify_fdtdx_hierarchy.py'),stage,str(where)],cwd=root,env=env,check=True)
-    print(where/'gpu-r16/report.json')
+    gpu_worker=worker if resolution==16 else fine
+    for interpreter,script,stage in (*prereqs,(args.solver_python,gpu_worker,'gpu')):
+        subprocess.run([interpreter,str(native/script),stage,str(where)],cwd=native,env=env,check=True)
+    print(where/f'gpu-r{resolution}/report.json')
 """
 
 
-def replay_bundle(root):
-    result=verified_result(root)
-    files=source_files(root)
-    for path in (RESULT,PREFLIGHT,CUT16):
+def replay_bundle(root,resolution=16):
+    verified_result(root,resolution)
+    files=source_files(root,refined=resolution==20)
+    resources=(RESULT,PREFLIGHT,CUT16,FINE,CUT20) if resolution==20 else (RESULT,PREFLIGHT,CUT16)
+    for path in resources:
         files[path]=(root/path).read_bytes()
     files["review.py"]=Path(__file__).read_bytes()
-    files["replay.py"]=REPLAY.encode()
+    files["replay.py"]=REPLAY.replace("ARCHIVE_RESOLUTION",str(resolution)).encode()
     book=dict(nbformat=4,nbformat_minor=5,metadata={"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},
       cells=[dict(id="scope",cell_type="markdown",metadata={},source=["# Two-coupler four-port CUDA study\n","Review the eight measured native stages and their matched Meep comparisons. The final cell can rerun the local GPU study."]),
              dict(id="review",cell_type="code",metadata={},execution_count=None,outputs=[],source=["from pathlib import Path\n","from review import verified_result\n",
-                 "study = verified_result(Path.cwd())\n","[(r['channel'], r['fdtdx'], r['meep_serial'], r['reported_phase_difference_rad'], r['status']) for r in study['samples'] if abs(r['wavelength_um']-1.55)<1e-10]"]),
+                 f"study = verified_result(Path.cwd(), {resolution})\n","[(r['channel'], r['fdtdx'], r['meep_serial'], r['reported_phase_difference_rad'], r['status']) for r in study['samples'] if abs(r['wavelength_um']-1.55)<1e-10]"]),
              dict(id="fields",cell_type="code",metadata={},execution_count=None,outputs=[],source=[
                  "cuts = study['field_cuts']\n","trace = next(r for r in cuts['rows'] if r['incoming']=='left_lower' and r['outgoing']=='right_lower')\n",
                  "for y, (real, imag) in zip(trace['y_um'], trace['Ey_relative'][1]):\n","    print(y, real, imag)"]),

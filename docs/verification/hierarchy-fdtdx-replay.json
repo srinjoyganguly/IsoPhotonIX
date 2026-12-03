@@ -12,7 +12,7 @@
     "pass": 24,
     "fail": 24
   },
-  "python_sha256": "b6b2af3efbcb6fb39890fa1235c8fc11154530a93f1bb48c7c5b144b14095f61",
-  "notebook_sha256": "68780fba132d8e84bb93046ab9ddae4052f2f9345d37bab6ff0ca36aa12cac27",
+  "python_sha256": "590074a17714ffca2e76aa22b18f65560d35bcbca8529e339914216c37ef8afa",
+  "notebook_sha256": "0bba5719e2b34ac952cda6efda1b0c1325eea4c883a78db20223cc51160476aa",
   "result_sha256": "b28b5c95b60cd275c391bbcace2642fa7d224bbf9b1d3c345d4f57bfe3ad2d93"
 }

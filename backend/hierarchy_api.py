@@ -48,13 +48,16 @@ def example_field():
 
 
 @router.get('/example/fdtdx')
-def independent_gpu(archive: bool=False):
+def independent_gpu(archive: bool=False, resolution: int=16):
     from .hierarchy_gpu_evidence import replay_bundle, verified_result
+    if resolution not in (16,20):
+        raise HTTPException(422,'Available independent GPU resolutions are 16 and 20.')
     try:
         if archive:
-            return Response(replay_bundle(ROOT),media_type='application/zip',
-                headers={'Content-Disposition':'attachment; filename="four-port-fdtdx.zip"'})
-        return verified_result(ROOT)
+            return Response(replay_bundle(ROOT,resolution),media_type='application/zip',
+                headers={'Content-Disposition': 'attachment; filename="four-port-fdtdx.zip"' if resolution==16 else
+                         'attachment; filename="four-port-fdtdx-r20.zip"'})
+        return verified_result(ROOT,resolution)
     except FileNotFoundError as exc:
         raise HTTPException(404,'Measured independent GPU evidence is unavailable in this build.') from exc
     except (KeyError, ValueError, OSError) as exc:

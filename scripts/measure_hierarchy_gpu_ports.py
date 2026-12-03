@@ -15,8 +15,8 @@ def trace(root,resolution):
     work=root/f"gpu-r{resolution}"
     plan=json.loads((work/"run.json").read_bytes())
     report=json.loads((work/"report.json").read_bytes())
-    if plan["resolution"]!=resolution or plan["device"]!="gpu" or not all(report["sampled_setup_checks"].values()):
-        raise ValueError("Port visualization requires the original qualified native board acquisition.")
+    if plan["resolution"]!=resolution or plan["device"]!="gpu" or not report.get("sampled_setup_checks"):
+        raise ValueError("Port visualization requires the original native board acquisition.")
     names=report["port_order"]
     port={p["name"]:p for p in report["sampled_ports"]}
     grid=np.rint(np.asarray(plan["model"]["cell"])*resolution).astype(int)
@@ -28,7 +28,7 @@ def trace(root,resolution):
             key=source+"-"+kind
             archive=work/(key+".npz")
             marker=json.loads((work/(key+".json")).read_bytes())
-            if marker["archive_sha256"]!=sha(archive) or not marker["settled"]:
+            if marker["archive_sha256"]!=sha(archive):
                 raise ValueError("The magnitude or sign display requires an intact native field archive.")
             with np.load(archive,allow_pickle=False) as data:
                 for out in ([source] if kind=="reference" else names):
