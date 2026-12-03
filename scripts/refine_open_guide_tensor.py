@@ -23,7 +23,7 @@ def native_stage(root,res):
     folder.mkdir(parents=True,exist_ok=True)
     n=3*res
     config=dict(wavelength_um=1.55,background_index=[CLAD,0.],pml_um=.4,
-                guess_index=1.8,mode_count=1,span_um=[3.,3.],grid=[n,n])
+                guess_index=1.8,mode_count=1,single_mode_refinement=True,span_um=[3.,3.],grid=[n,n])
     for k in (0.,.001):
         acquire(folder,f"r{res}-w3.0-p0.4-k{k}",dict(size_um=[.5,.22],index=[CORE,k]),config)
 

@@ -55,7 +55,7 @@ def _uniform_eigenpairs(ny,nz,dy,dz,epsilon,k0,guess,count):
     return np.asarray(values),np.column_stack(vectors)
 
 
-def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,pml_um,guess_index,mode_count,allow_reactive=False,closed_complex_pairs=False):
+def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,pml_um,guess_index,mode_count,allow_reactive=False,closed_complex_pairs=False,single_mode_refinement=False):
     """Return all requested local vector eigenpairs nearest a declared real index shift."""
     from scipy.sparse import bmat,diags,eye,kron
     from scipy.sparse.linalg import eigs
@@ -63,8 +63,13 @@ def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,p
     if closed_complex_pairs and (not allow_reactive or pml_um or background_index[1] or section['index'][1]):
         raise ValueError('Complex auxiliary pairs require the lossless real periodic operator.')
     limit,work=(64,700_000) if allow_reactive else (32,400_000)
-    if not (12<=ny<=300 and 12<=nz<=300 and ny*nz<=24_000 and 1<=mode_count<=limit and ny*nz*mode_count<=work):
-        raise ValueError('Use 12–300 cells per transverse axis, at most 24000 sites and 1–32 modes within 400000 mode-sites.')
+    if single_mode_refinement and (mode_count != 1 or allow_reactive or closed_complex_pairs):
+        raise ValueError('Extended transverse refinement supports one directly excited mode.')
+    # Native research acquisition explicitly opts into larger single-mode matrices.
+    # Studio and existing solver callers keep their regular memory admission limit.
+    site_limit = 57_600 if single_mode_refinement else 24_000
+    if not (12<=ny<=300 and 12<=nz<=300 and ny*nz<=site_limit and 1<=mode_count<=limit and ny*nz*mode_count<=work):
+        raise ValueError(f'Use 12–300 cells per transverse axis, at most {site_limit} sites, and a mode count within the local budget.')
     width,height=section['size_um'];cy,cz=section.get('center_um',[0.,0.])
     if any(v is not None and (v<=0 or abs(center)+v/2>span/2-pml_um+1e-12)
            for v,center,span in [(width,cy,ly),(height,cz,lz)]):

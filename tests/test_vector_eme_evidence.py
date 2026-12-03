@@ -15,6 +15,22 @@ from backend.vector_eme_evidence import RECORDS, read_records, verified_summary,
 
 
 class VectorEvidenceTest(unittest.TestCase):
+    def test_large_unqualified_modal_grids_remain_outside_default_admission(self):
+        from backend.open_vector_modes import solve_vector_section
+        try:
+            import scipy
+        except ImportError:
+            self.skipTest("Run the native admission check in the SciPy solver environment.")
+        params=dict(span_um=[3.,3.],grid=[168,168],wavelength_um=1.55,
+                    background_index=[1.45,0.],pml_um=.4,guess_index=1.8,mode_count=1)
+        section=dict(size_um=[.5,.22],index=[3.48,0.])
+        with self.assertRaisesRegex(ValueError,"24000 sites"):
+            solve_vector_section(section,**params)
+        with self.assertRaisesRegex(ValueError,"one directly excited mode"):
+            solve_vector_section(section,**dict(params,mode_count=2,single_mode_refinement=True))
+        with self.assertRaisesRegex(ValueError,"57600 sites"):
+            solve_vector_section(section,**dict(params,grid=[241,241],single_mode_refinement=True))
+
     def test_real_signed_sources_and_wrong_mode_are_preserved(self):
         client=TestClient(app)
         response=client.get('/api/modes/vector-eme/benchmarks')
