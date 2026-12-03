@@ -6,11 +6,16 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from .component_library import get_catalog, INTEGER_PARAMETERS
+from .library_layout import apply_recipe_parameter, connection_status
 from .ports3d import ModalPortStudy
 from .project import canonical_bytes, normalize_project
 
 GEOMETRY_UNITS = {f'{group}.{axis}': 'µm' for group in ('size', 'position') for axis in 'xyz'}
 GEOMETRY_UNITS.update(rotation_deg='degrees', refractive_index='1', radius='µm', inner_radius='µm')
+RECIPE_UNITS = {'component.'+p['key']: p['unit'] or '1'
+                for c in get_catalog()['components'] for p in c['parameters']}
+OBJECT_UNITS = {**GEOMETRY_UNITS, **RECIPE_UNITS}
 STUDY_UNITS = {'incidence_deg': 'degrees', 'half_orders': 'orders', 'resolution': 'cells/µm',
                'duration_fs': 'fs', 'wavelength_um': 'µm', 'pml_um': 'µm',
                'top_index': '1', 'bottom_index': '1', 'frequency_points': 'samples'}
@@ -38,15 +43,19 @@ class Axis(BaseModel):
 
     @model_validator(mode='after')
     def physical(self):
-        units = GEOMETRY_UNITS if self.objects else STUDY_UNITS
+        units = OBJECT_UNITS if self.objects else STUDY_UNITS
         if self.parameter not in units or len(set(self.objects)) != len(self.objects):
             raise ValueError('Choose an editable physical parameter and distinct object IDs.')
-        if not self.objects and self.parameter in INTEGRAL and not all(v.is_integer() for v in self.values):
+        if self.is_integral() and not all(v.is_integer() for v in self.values):
             raise ValueError('This study parameter requires integer coordinates.')
         return self
 
+    def is_integral(self):
+        return (not self.objects and self.parameter in INTEGRAL) or (
+            self.parameter.startswith('component.') and self.parameter.split('.',1)[1] in INTEGER_PARAMETERS)
+
     def description(self):
-        return {**self.model_dump(), 'unit': (GEOMETRY_UNITS if self.objects else STUDY_UNITS)[self.parameter]}
+        return {**self.model_dump(), 'unit': (OBJECT_UNITS if self.objects else STUDY_UNITS)[self.parameter]}
 
     def assign(self, scene, settings, value):
         if not self.objects:
@@ -54,6 +63,10 @@ class Axis(BaseModel):
             if type(current) not in (int, float):
                 raise ValueError(f'{self.parameter} is not a scalar parameter of this study.')
             settings[self.parameter] = int(value) if self.parameter in INTEGRAL else value
+            return
+        if self.parameter in RECIPE_UNITS:
+            for component in self.objects:
+                apply_recipe_parameter(scene, component, self.parameter.split('.',1)[1], value)
             return
         solids = {solid['id']: solid for solid in scene['objects']}
         for key in self.objects:
@@ -108,11 +121,14 @@ def sweep_plan(document, study_id):
     else:
         import numpy as np
         if any(len(a.values) != 2 or a.values[0] >= a.values[1] or
-               (not a.objects and a.parameter in INTEGRAL) for a in axes):
+               a.is_integral() for a in axes):
             raise ValueError('A continuous uniform tolerance needs increasing lower and upper bounds on each axis.')
         rng = np.random.Generator(np.random.PCG64(sampling.seed))
         points = rng.uniform([a.values[0] for a in axes], [a.values[1] for a in axes],
                              size=(sampling.count,len(axes))).tolist()
+    aligned = set()
+    if project.geometry.get('connections') and any(a.parameter in RECIPE_UNITS for a in axes):
+        aligned = {row['id'] for row in connection_status(project.geometry) if row['state'] == 'aligned'}
     cases, seen = [], set()
     for coordinates in points:
         data = project.model_dump()
@@ -120,6 +136,9 @@ def sweep_plan(document, study_id):
         try:
             for axis, coordinate in zip(axes, coordinates):
                 axis.assign(data['geometry'], selected['settings'], coordinate)
+            if aligned and any(edge['id'] in aligned and edge['state'] != 'aligned'
+                               for edge in connection_status(data['geometry'])):
+                raise ValueError('This change breaks a previously aligned port connection. Sweep connected components together or revise the route.')
             variant = normalize_project(data)
             compiled = variant.compile(study_id)
             estimate = compiled.estimate() if isinstance(compiled, ModalPortStudy) else compiled.layout()

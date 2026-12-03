@@ -1,0 +1,20 @@
+{
+  "plan_sha256": "bf86010f13196ada8c63816ecd687974a554b96caf45295866106bde6cf1f276",
+  "request_id": "6d029d73-c49b-406d-9da9-64555c5fac2f",
+  "components": [
+    "strip-core",
+    "strip-core-right"
+  ],
+  "invalid_width_rejected": true,
+  "widths_px": [
+    1440,
+    390
+  ],
+  "export_downloaded": true,
+  "native_jobs": [
+    "0fe2d7b284034b0b94dd3977ea44411e",
+    "93b061ef22554107856f83eec05f8b83"
+  ],
+  "errors": [],
+  "external": []
+}

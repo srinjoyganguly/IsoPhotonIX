@@ -1,0 +1,96 @@
+{
+  "schema": "isophotonix-parametric-component-sweep-v1",
+  "plan_sha256": "bf86010f13196ada8c63816ecd687974a554b96caf45295866106bde6cf1f276",
+  "axes": [
+    {
+      "parameter": "component.width_um",
+      "objects": [
+        "strip-core",
+        "strip-core-right"
+      ],
+      "values": [
+        0.625,
+        0.75
+      ],
+      "unit": "\u00b5m"
+    }
+  ],
+  "cases": [
+    {
+      "width_um": 0.625,
+      "job": "0fe2d7b284034b0b94dd3977ea44411e",
+      "previous_direct_solid_job": "c559583cbfec4106bed17fd8b205d720",
+      "scientific_config_equal_except_scene_name": true,
+      "config_sha256": "aab17ccc2fbad5ee3334ce0d65ea39b031fe2ac645163897758ba973e8a62b98",
+      "device": "CPU",
+      "native_worker_wall_s": 105.6587036369965,
+      "array_sha256": "babc6f261e30e80a4d60d6f54f72e7c88bd252f4d4a65d02c4fb40d5ff71eb99",
+      "wavelengths_um": [
+        1.45,
+        1.4953125,
+        1.5435483870967743,
+        1.5950000000000002,
+        1.6500000000000004
+      ],
+      "through_power": [
+        0.6752517402806943,
+        0.6884522218943274,
+        0.706268934983345,
+        0.7296883429523285,
+        0.7579913441527656
+      ],
+      "through_phase_rad": [
+        2.475058626221546,
+        1.4356585375459268,
+        0.39861909383615024,
+        -0.6323232389018446,
+        -1.6521928310722431
+      ],
+      "valid_bins": 5,
+      "maximum_direct_solid_complex_difference": 5.439035533829449e-09,
+      "field_volume_and_material_equal": true,
+      "member_identifiers": [
+        "core",
+        "core-right"
+      ]
+    },
+    {
+      "width_um": 0.75,
+      "job": "93b061ef22554107856f83eec05f8b83",
+      "previous_direct_solid_job": "f13f45d6647b4a2c93cb640fb7f2b15e",
+      "scientific_config_equal_except_scene_name": true,
+      "config_sha256": "8af905f56a230b751fd372e4c1950d0210f406d82d8c41278e4ed75eb2a6d8c8",
+      "device": "CPU",
+      "native_worker_wall_s": 101.50188590800099,
+      "array_sha256": "5fd6084daf88fd8adc7f459ba59c4b74e09eed1577cc488712aad0e4cd720690",
+      "wavelengths_um": [
+        1.45,
+        1.4953125,
+        1.5435483870967743,
+        1.5950000000000002,
+        1.6500000000000004
+      ],
+      "through_power": [
+        0.6600343989671599,
+        0.6699766330925627,
+        0.6803165135026081,
+        0.6932836318155395,
+        0.710410124806629
+      ],
+      "through_phase_rad": [
+        -2.5397847854324973,
+        2.7178772824297504,
+        1.6896382016959506,
+        0.6601963563221662,
+        -0.3685267555436274
+      ],
+      "valid_bins": 5,
+      "maximum_direct_solid_complex_difference": 0.0,
+      "field_volume_and_material_equal": true,
+      "member_identifiers": [
+        "core",
+        "core-right"
+      ]
+    }
+  ]
+}

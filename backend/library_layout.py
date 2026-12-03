@@ -112,6 +112,37 @@ def place_component(geometry, component_id, parameters=None, placement=None,
     return {'geometry': candidate, 'component': candidate['components'][-1]}
 
 
+def apply_recipe_parameter(scene, instance_id, parameter, value):
+    """Regenerate a placed component without invalidating study and mask references."""
+    instance = next((c for c in scene.get('components', []) if c['id'] == instance_id), None)
+    if instance is None or parameter not in instance['parameters']:
+        raise ValueError(f'Component {instance_id} does not expose the recipe parameter {parameter}.')
+    params = instance['parameters']
+    def generate(parameters):
+        return build_component(instance['family'], parameters, instance['placement'])
+    before = generate(params)
+    after = generate({**params, parameter:value})
+    original = before['geometry']['objects']
+    replacement = after['geometry']['objects']
+    identities = instance['object_ids']
+    if (len(original) != len(identities) or len(replacement) != len(original)
+            or [(s['id'],s['kind'],s['name']) for s in original] != [(s['id'],s['kind'],s['name']) for s in replacement]):
+        raise ValueError('This recipe change alters the member topology. Choose values that preserve bound solids.')
+    current = {s['id']:s for s in scene['objects']}
+    if instance['ports'] != before['component']['ports']:
+        raise ValueError('The saved ports differ from the generating recipe. Reconcile the component before sweeping it.')
+    # Keep instance IDs, material assignments, display labels and visibility from the actual project.
+    retained = {'id','component_id','name','visible','material_id','refractive_index'}
+    for old_id, prior, next_solid in zip(identities,original,replacement,strict=True):
+        target = current[old_id]
+        shape = {k:v for k,v in target.items() if k not in retained}
+        if shape != {k:v for k,v in prior.items() if k not in retained}:
+            raise ValueError('A member solid was edited independently. Reconcile its recipe before sweeping this component.')
+        target.update({k:v for k,v in next_solid.items() if k not in retained})
+    instance['parameters'] = after['component']['parameters']
+    instance['ports'] = after['component']['ports']
+
+
 def _fit_domain(geometry):
     bounds = [geometry_bounds(item) for item in geometry['objects']]
     ports = [port for component in geometry['components'] for port in component['ports']]

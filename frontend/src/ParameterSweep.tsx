@@ -23,14 +23,38 @@ function stored(key:string):Ticket|undefined {
 }
 
 export function ParameterSweep({project,study,canQueue}:{project:Project;study:ProjectStudy;canQueue:boolean}){
+  const components=project.geometry.components??[];
+  const solids=project.geometry.objects.filter(s=>!s.component_id);
+  const [catalog,setCatalog]=useState<{id:string;parameters:{key:string;label:string;unit:string}[]}[]>([]);
+  const hasComponents=components.length>0;
+  useEffect(()=>{
+    if(!hasComponents)return;
+    let current=true;
+    request<{components:typeof catalog}>('/api/library').then(data=>{if(current)setCatalog(data.components);}).catch(()=>{});
+    return ()=>{current=false;};
+  },[hasComponents]);
+  const recipeKeys=[...new Set(components.flatMap(c=>Object.keys(c.parameters)))].sort();
+  function members(parameter:string){
+    const key=parameter.slice('component.'.length);
+    return components.filter(c=>Object.hasOwn(c.parameters,key));
+  }
+  function recipeLabel(key:string){
+    const family=catalog.find(f=>components.some(c=>c.family===f.id)&&f.parameters.some(p=>p.key===key));
+    const entry=family?.parameters.find(p=>p.key===key);
+    return entry?entry.label+(entry.unit?' ('+entry.unit+')':''):key.replaceAll('_',' ');
+  }
+  function targets(parameter:string){
+    if(parameter.startsWith('component.'))return members(parameter).slice(0,1).map(c=>c.id);
+    return geom.includes(parameter)?solids.slice(0,1).map(s=>s.id):[];
+  }
   const physical=Object.entries(study.settings).filter(([k,v])=>k in numeric&&typeof v==='number').map(([k])=>k);
   const first=physical.includes('incidence_deg')?'incidence_deg':physical.includes('resolution')?'resolution':physical[0]||geom[0];
   const sourceKey='isophotonix.sweep.'+project.id+'.'+study.id;
   const [prior]=useState(()=>stored(sourceKey));
   const [axes,setAxes]=useState<AxisDraft[]>(()=>{
     const saved=prior?.axes;
-    if(saved&&saved.length>0&&saved.length<=2&&saved.every(a=>typeof a.text==='string'&&Array.isArray(a.objects)&&(physical.includes(a.parameter)||geom.includes(a.parameter))))return saved;
-    return [{parameter:first,objects:geom.includes(first)?project.geometry.objects.slice(0,1).map(o=>o.id):[],text:''}];
+    if(saved&&saved.length>0&&saved.length<=2&&saved.every(a=>typeof a.text==='string'&&Array.isArray(a.objects)&&(physical.includes(a.parameter)||geom.includes(a.parameter)||recipeKeys.some(k=>'component.'+k===a.parameter))))return saved;
+    return [{parameter:first,objects:targets(first),text:''}];
   });
   const [plan,setPlan]=useState<Plan>(),[checked,setChecked]=useState(''),[ticket,setTicket]=useState<Ticket|undefined>(prior);
   const [report,setReport]=useState<Report>(),[error,setError]=useState(''),[pending,setPending]=useState(false);
@@ -47,6 +71,7 @@ export function ParameterSweep({project,study,canQueue}:{project:Project;study:P
   function body(){return {project,...(sampling==='independent-uniform'?{sampling:{kind:sampling,count:Number(trials),seed:Number(seed)}}:{}),axes:axes.map(a=>{
     const tokens=a.text.split(',').map(s=>s.trim());
     if(tokens.some(s=>s===''||!Number.isFinite(Number(s)))) throw new Error('Enter distinct numbers separated by commas.');
+    if(a.parameter.startsWith('component.')&&!a.objects.length) throw new Error('Select the component instances to change.');
     if(geom.includes(a.parameter)&&!a.objects.length) throw new Error('Select one or more solids for the geometry change.');
     return {parameter:a.parameter,objects:a.objects,values:tokens.map(Number)};
   })};}
@@ -81,13 +106,15 @@ export function ParameterSweep({project,study,canQueue}:{project:Project;study:P
       <label>Number of trials<input type="number" min="4" max="32" value={trials} onChange={e=>setTrials(e.target.value)}/></label>
       <label>Random seed<input type="number" min="0" max="4294967295" value={seed} onChange={e=>setSeed(e.target.value)}/></label></>}
     {axes.map((a,i)=><fieldset key={i}><legend>Axis {i+1}</legend>
-      <label>Parameter<select value={a.parameter} onChange={e=>axisAt(i,{parameter:e.target.value,objects:geom.includes(e.target.value)?a.objects.length?a.objects:project.geometry.objects.slice(0,1).map(o=>o.id):[]})}>
+      <label>Parameter<select value={a.parameter} onChange={e=>axisAt(i,{parameter:e.target.value,objects:targets(e.target.value)})}>
         <optgroup label="Study settings">{physical.map(k=><option key={k} value={k}>{numeric[k]}</option>)}</optgroup>
-        <optgroup label="Geometry">{geom.map(k=><option key={k} value={k}>{pretty[k]}</option>)}</optgroup></select></label>
-      {geom.includes(a.parameter)&&<label>Solids to change together<select multiple value={a.objects} onChange={e=>axisAt(i,{objects:Array.from(e.target.selectedOptions,o=>o.value)})}>{project.geometry.objects.map(o=><option key={o.id} value={o.id}>{o.name} · {o.id}</option>)}</select></label>}
+        <optgroup label="Geometry">{geom.map(k=><option key={k} value={k}>{pretty[k]}</option>)}</optgroup>
+        {recipeKeys.length>0&&<optgroup label="Component recipes">{recipeKeys.map(k=><option key={k} value={'component.'+k}>{recipeLabel(k)}</option>)}</optgroup>}</select></label>
+      {geom.includes(a.parameter)&&<label>Solids to change together<select multiple value={a.objects} onChange={e=>axisAt(i,{objects:Array.from(e.target.selectedOptions,o=>o.value)})}>{solids.map(o=><option key={o.id} value={o.id}>{o.name} · {o.id}</option>)}</select></label>}
+      {a.parameter.startsWith('component.')&&<label>Components to change together<select multiple value={a.objects} onChange={e=>axisAt(i,{objects:Array.from(e.target.selectedOptions,o=>o.value)})}>{members(a.parameter).map(c=><option key={c.id} value={c.id}>{c.family.replaceAll('_',' ')} · {c.id}</option>)}</select></label>}
       <label>Values, separated by commas<input value={a.text} onChange={e=>axisAt(i,{text:e.target.value})}/></label>
     </fieldset>)}
-    <div className="studio-tools"><button className="studio-action" onClick={()=>axes.length===2?setAxes(axes.slice(0,1)):setAxes([...axes,{parameter:'size.x',objects:project.geometry.objects.slice(0,1).map(o=>o.id),text:''}])}>{axes.length===2?'Remove second parameter':'Add second parameter'}</button>
+    <div className="studio-tools"><button className="studio-action" onClick={()=>axes.length===2?setAxes(axes.slice(0,1)):setAxes([...axes,{parameter:'size.x',objects:targets('size.x'),text:''}])}>{axes.length===2?'Remove second parameter':'Add second parameter'}</button>
       <button className="studio-action" disabled={pending} onClick={()=>void preview()}>Preview sweep</button></div>
     {validated&&<><p>{validated.cases.length} validated configurations · {validated.solver} / {validated.device}</p>
       <ol>{validated.cases.map(c=><li key={c.index}>{c.coordinates.map((v,i)=>display(v)+' '+validated.axes[i].unit).join(' × ')}</li>)}</ol>

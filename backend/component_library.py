@@ -10,6 +10,7 @@ from copy import deepcopy
 import math
 
 GENERATOR_VERSION = 1
+INTEGER_PARAMETERS = frozenset({'periods','mirror_periods','rows','columns','row_pairs'})
 PIC_REFERENCE = 'https://www.flexcompute.com/tidy3d/examples/notebooks/PICComponents/'
 MATERIAL_REFERENCE = 'https://www.flexcompute.com/tidy3d/examples/notebooks/ModeSolverFemwellBenchmark/'
 
@@ -152,7 +153,7 @@ def _parameters(recipe, supplied):
     result = dict(recipe['defaults'])
     for item in recipe['parameters']:
         value = _number(supplied.get(item['key'],item['default']),item['min'],item['max'],item['label'])
-        if item['key'] in ('periods','mirror_periods','rows','columns','row_pairs'):
+        if item['key'] in INTEGER_PARAMETERS:
             if not value.is_integer():
                 raise ValueError(f"{item['label']} must be an integer.")
             value = int(value)
