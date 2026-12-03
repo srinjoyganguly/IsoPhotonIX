@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {request} from './api';
+import {CircuitLeadPhase} from './CircuitLeadPhase';
 import {saveCircuitJson} from './circuitModel';
 
 type Bound={cells:number;aperture_um:number};
@@ -41,6 +42,7 @@ export function PortSampling(){
         <button className="studio-action" onClick={()=>saveCircuitJson(grid,'port-grid.json')}>Download port grid</button></>}
       {evidence&&<><p>For the measured 500 × 250 nm circuit lead at 1550 nm and 52 cells/µm, adjusting the port aperture changed the mode index from {evidence.native_indices['native-52-52'][1].toFixed(6)} to {evidence.native_indices['aperture-52-100-128'][1].toFixed(6)}. Independent finite elements gave {evidence.independent_fem['fem-14-4.0'][1].toFixed(6)}.</p>
         <button className="studio-action" onClick={()=>saveCircuitJson(evidence,'measured-lead-dispersion.json')}>Download measured guide modes</button></>}
+      <CircuitLeadPhase/>
     </section>}
   </details>;
 }

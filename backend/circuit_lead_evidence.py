@@ -1,0 +1,70 @@
+"""Portable acquisition and measured guide-phase evidence for the hierarchical circuit."""
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+from .reproduce import _cell, _notebook
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "examples/hierarchical-coupler/"
+PROOF = "docs/verification/"
+SOURCES = ("backend/__init__.py","scripts/measure_circuit_lead_phase.py",
+           "scripts/calibrate_multiport.py","scripts/calibration_checkpoint.py","backend/calibrated_geometry.py",
+           "scripts/qualify_circuit_lead_phase.py")
+
+
+def measurement():
+    result = json.loads((ROOT / PROOF / "hierarchy-travelling-phase.json").read_bytes())
+    model = (ROOT / BASE / "lead-model.json").read_bytes()
+    protocol = (ROOT / PROOF / "hierarchy-travelling-phase-protocol.json").read_bytes()
+    if result["protocol_sha256"] != sha256(protocol).hexdigest() or not all(
+        s["model_sha256"] == sha256(model).hexdigest() for s in result["stages"]
+    ):
+        raise ValueError("The measured waveguide differs from the bundled protocol or geometry.")
+    return result
+
+
+def bundle():
+    reference = measurement()
+    seal = json.loads((ROOT / BASE / "lead-source-sha256.json").read_bytes())
+    if set(seal) != set(SOURCES):
+        raise ValueError("The acquisition source inventory changed.")
+    files = {name: (ROOT / name).read_bytes() for name in SOURCES}
+    if any(sha256(body).hexdigest() != seal[name] for name,body in files.items()):
+        raise ValueError("A numerical source differs from the measured acquisition.")
+    files.update({
+        "scripts/__init__.py": b"",
+        "model.json": (ROOT / BASE / "lead-model.json").read_bytes(),
+        "design.gds": (ROOT / BASE / "design.gds").read_bytes(),
+        "reference.json": json.dumps(reference,indent=2,allow_nan=False).encode(),
+        "protocol.json": (ROOT / PROOF / "hierarchy-travelling-phase-protocol.json").read_bytes(),
+        "run.py": (ROOT / BASE / "replay-lead.py").read_bytes(),
+        "compare.py": (ROOT / BASE / "compare-lead.py").read_bytes(),
+        "environment-meep-linux-64.lock": (ROOT / "environment-meep-linux-64.lock").read_bytes(),
+        "LICENSE": (ROOT / "LICENSE").read_bytes(),
+        "MEEP-GPL-2.0.txt": (ROOT / "docs/licenses/MEEP-GPL-2.0.txt").read_bytes(),
+        "MPB-GPL-2.0.txt": (ROOT / "docs/licenses/MPB-GPL-2.0.txt").read_bytes(),
+    })
+    text = ("Run python run.py or execute guide-phase.ipynb from this extracted directory. "
+            "The default reproduces the measured 16-cell upper-left launch in real 3D Meep. "
+            "Choose a registered mesh, launch and fresh output directory to repeat a different observation. "
+            "Use the supplied Linux Meep lock or select the native interpreter with MEEP_PYTHON. "
+            "Each run acquires complex electric and magnetic fields at two times and measures three signed "
+            "mode planes. The output includes physical coordinates, all numerical arrays and a comparison "
+            "with the measured reference. CPU wall times depend on the host.")
+    code = ("import os, subprocess, sys\nfrom pathlib import Path\n\n"
+            "mesh = 16\nlaunch = 'left_upper'\noutput = Path('notebook-measurement')\n"
+            "subprocess.run([sys.executable, 'run.py', '--mesh', str(mesh), '--launch', launch, "
+            "'--output', str(output)], check=True)\n"
+            "print((output / f'r{mesh}-{launch}-comparison.json').read_text())")
+    files["guide-phase.ipynb"] = _notebook([_cell("markdown","# Travelling phase in a finite-height circuit lead\n\n"+text,"scope"),
+                                            _cell("code",code,"acquire")])
+    files["README.md"] = (text+"\n").encode()
+    files["source-sha256.json"] = json.dumps({p:sha256(b).hexdigest() for p,b in files.items()},indent=2).encode()
+    out = BytesIO()
+    with ZipFile(out,"w",ZIP_DEFLATED) as archive:
+        for name,body in files.items():
+            archive.writestr(name,body)
+    return out.getvalue()

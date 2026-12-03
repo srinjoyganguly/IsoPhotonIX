@@ -40,6 +40,14 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.t
 
 
 
+FILES += tuple('examples/weak-guided-port/'+name for name in
+               ('open-r24.json','recovered-r20.json','numerical-sources.json.gz','replay.py','replay.ipynb'))
+FILES += tuple('examples/hierarchical-coupler/'+name for name in
+               ('lead-model.json','lead-source-sha256.json','replay-lead.py','compare-lead.py'))
+FILES += ('docs/verification/hierarchy-travelling-phase.json', 'docs/verification/hierarchy-travelling-phase-protocol.json',
+          'docs/verification/vector-eme-matched-third-r32.json','docs/verification/vector-eme-matched-third-r32-protocol.json',
+          'docs/verification/vector-eme-third-meep-straight-460-r32.json',
+          'scripts/measure_circuit_lead_phase.py','scripts/qualify_circuit_lead_phase.py')
 FILES += ('examples/ebeam-public/controls.gds', 'examples/ebeam-public/SiEPIC_EBeam_DRC.lydrc',
           'docs/verification/finite-fiber-metric-observations.json')
 FILES += tuple('examples/hierarchical-coupler/'+name for name in
@@ -191,7 +199,7 @@ def verify_frontend_identity(root, assets, admitted):
 
 
 ADAPTERS += ['meep_guide_ports','guide_point_readout','fdtdx_guide_probes','fdtdx_guide_planes']
-MODULES += ('public_mask_rules','public_mask_export','ring_refinement_evidence','vendor_grating_sources','metric_grating_api','metric_grating_sources','port_sampling','hierarchy_gpu_evidence','hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
+MODULES += ('circuit_lead_evidence','public_mask_rules','public_mask_export','ring_refinement_evidence','vendor_grating_sources','metric_grating_api','metric_grating_sources','port_sampling','hierarchy_gpu_evidence','hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
 
 
 def runtime_files():

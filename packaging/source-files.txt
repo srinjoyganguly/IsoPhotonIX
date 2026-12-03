@@ -234,6 +234,7 @@ frontend/src/BeamzPlanarResults.tsx
 frontend/src/CalibratedComponents.tsx
 frontend/src/CalibrationField.tsx
 frontend/src/CalibrationMeasurement.tsx
+frontend/src/CircuitLeadPhase.tsx
 frontend/src/CircuitResults.tsx
 frontend/src/CodeExport.tsx
 frontend/src/ComponentComparisons.tsx

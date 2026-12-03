@@ -37,6 +37,19 @@ def transverse_port_grid(resolution: float, width_um: float, height_um: float):
         raise HTTPException(422, str(exc)) from exc
 
 
+@router.get('/example/travelling-phase')
+def travelling_phase():
+    from .circuit_lead_evidence import measurement
+    return measurement()
+
+
+@router.get('/example/travelling-phase.zip')
+def travelling_phase_code():
+    from .circuit_lead_evidence import bundle
+    return Response(bundle(),media_type='application/zip',
+                    headers={'Content-Disposition':'attachment; filename="guide-phase.zip"'})
+
+
 @router.get('/example/lead-modes')
 def reference_lead_modes():
     return json.loads((ROOT/'docs/verification/hierarchy-port-dispersion.json').read_bytes())

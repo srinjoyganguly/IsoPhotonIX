@@ -1,0 +1,48 @@
+import {useEffect, useState} from 'react';
+import {request} from './api';
+import {saveCircuitJson} from './circuitModel';
+
+type Channel = {wavelength_um:number; late_Ey_index:number; embedded_port_indices:number[];
+  independent_FEM_index:number; Ey:{rms_rad:number}[]; Hz:{index:number}[]; port_pairs:{phase_error_rad:number}[]};
+type Lead = {stages:{mesh:number;launch:string;settled:boolean;channels:Channel[]}[];
+  qualification:Record<string,{wavelength_um:number;qualified:boolean}[]>;
+  mesh_change:{meshes:number[];wavelength_um:number;signed_19um_phase_change_rad:number;within_012_rad:boolean}[]};
+
+export function CircuitLeadPhase() {
+  const [data,setData] = useState<Lead>();
+  const [error,setError] = useState('');
+  const [launch,setLaunch] = useState('left_upper');
+  const [wave,setWave] = useState('1.55');
+  useEffect(() => {
+    let active = true;
+    request<Lead>('/api/hierarchy/example/travelling-phase').then(v => {if (active) setData(v);})
+      .catch(e => {if (active) setError(e.message);});
+    return () => {active = false;};
+  },[]);
+  if (error) return <p role="alert">{error}</p>;
+  if (!data) return <p role="status">Loading measured lead phases…</p>;
+  const stages = data.stages.filter(row => row.launch === launch);
+  const changes = data.mesh_change.filter(row => String(row.wavelength_um) === wave);
+  return <section aria-label="Measured travelling phase">
+    <h4>Travelling phase in the circuit lead</h4>
+    <p>Inspect the phase accumulated by measured electric and magnetic fields along 12 µm of straight guide. The embedded port mode and independent finite-element solution provide separate index estimates.</p>
+    <div className="circuit-fields">
+      <label>Lead launch<select value={launch} onChange={e => setLaunch(e.target.value)}>
+        <option value="left_upper">Left upper</option><option value="right_upper">Right upper</option></select></label>
+      <label>Lead wavelength<select value={wave} onChange={e => setWave(e.target.value)}>
+        {stages[0].channels.map(c => <option key={c.wavelength_um} value={String(c.wavelength_um)}>{(1000*c.wavelength_um).toFixed(2)} nm</option>)}</select></label>
+    </div>
+    <div className="circuit-table" tabIndex={0}><table aria-label="Independent guide phase indices"><thead><tr>
+      <th>Cells/µm</th><th>Travelling E<sub>y</sub></th><th>Travelling H<sub>z</sub></th><th>Port mode</th><th>Finite elements</th><th>Fit RMS (mrad)</th><th>Local checks</th></tr></thead>
+      <tbody>{stages.map(stage => {
+        const c = stage.channels.find(row => String(row.wavelength_um) === wave)!;
+        const pass = data.qualification[String(stage.mesh)].find(row => String(row.wavelength_um) === wave)?.qualified;
+        return <tr key={stage.mesh}><th>{stage.mesh}</th><td>{c.late_Ey_index.toFixed(6)}</td>
+          <td>{c.Hz[0].index.toFixed(6)}</td><td>{c.embedded_port_indices[1].toFixed(6)}</td>
+          <td>{c.independent_FEM_index.toFixed(6)}</td><td>{(1000*c.Ey[0].rms_rad).toFixed(3)}</td><td>{pass?'Passed':'Open'}</td></tr>;
+      })}</tbody></table></div>
+    {changes.map(row => <p key={row.meshes.join('-')}>{row.meshes.join(' → ')} cells/µm changes the phase across the 19 µm terminal separation by {row.signed_19um_phase_change_rad.toFixed(4)} rad. Mesh tolerance 0.12 rad · {row.within_012_rad?'passed':'open'}.</p>)}
+    <div className="mask-tools"><button className="studio-action" type="button" onClick={() => saveCircuitJson(data,'travelling-phase.json')}>Download travelling phase data</button>
+      <a className="studio-action" href="/api/hierarchy/example/travelling-phase.zip" download="guide-phase.zip">Export guide phase Python + notebook</a></div>
+  </section>;
+}
