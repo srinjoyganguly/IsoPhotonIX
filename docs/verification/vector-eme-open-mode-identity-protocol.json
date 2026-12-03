@@ -1,0 +1,5 @@
+{
+  "question":"Are the two incoming Meep open-device fields identifiable as the same physical channels as the independent open EME eigenmodes?",
+  "data":"Before looking at the open FDTD output, compare the late-time downstream straight-reference tangential E/H on the 5 um aperture with all three 6 um open EME terminal candidates for the same width. Interpolate Ey and Hz from their y-half/z-node locations and Ez and Hy from their y-node/z-half locations to the Meep DFT samples.",
+  "measure":"Use fixed common physical aperture |y|<=1 um, |z|<=0.6 um. Apply native area quadrature and normalize E and H separately, then take the modulus of the average of their complex overlaps. Require the expected TE1 or TM1 candidate to score >=0.95 and exceed the next candidate by >=0.05. Retain all scores, measured phase slope, terminal effective indices and EME absorber participation. Keep the third weak channel unqualified."
+}
