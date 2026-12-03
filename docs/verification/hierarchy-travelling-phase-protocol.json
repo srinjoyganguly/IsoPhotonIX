@@ -1,0 +1,22 @@
+{
+  "schema": "isophotonix-straight-circuit-field-phase-v1",
+  "question": "Does the phase accumulated by actual 3D Maxwell fields on a 500 × 250 nm straight lead agree with the embedded MPB port eigenvalue, the conforming continuum reference, and the phase change seen on the complete four-port mask?",
+  "fixed": {
+    "model": "cascaded-four-port/mask-2/model.json",
+    "column": "left_upper or right_upper mirrored",
+    "source": "same launch, polarization, absorption boundaries, material indices and monitored aperture as the direct four-port circuit",
+    "mesh_cells_per_um": [
+      16,
+      20,
+      28
+    ],
+    "wave_um": "same three native monitor frequencies as original",
+    "record": "native complex Ey and Hz along a centred 16 µm straight line, plus forward and backward fundamental amplitudes at x = −6, 0, +6 µm. Save raw complex values, physical coordinates and point-interpolation weights.",
+    "time": "Original whole-cell energy and increment stopping limits; minimum 48 after the source and max 240. Also compare data after a further 16 Meep time units. Reinitialize each launch."
+  },
+  "analysis": [
+    "Split the direct native spatial samples at −6, −2, +2, +6 µm. Unwrap the measured phase on native samples with no continuum-index guess. Use linear least squares in each third and over the complete central interval. Fit Ey and Hz independently. Require min/max field ratio above 0.85, RMS residual below 0.05 rad, max independent component or segment index discrepancy 0.003, and forward/reverse agreement within 0.003 to qualify a propagation estimate. Report every failed gate.",
+    "Compare the directly fitted slope with signed mode amplitudes over 6 and 12 µm at the measured reference planes. Require circular phase difference below 0.05 rad and power drift below 0.02. Retain the backward/forward amplitude ratio, including source and receiver leakage. Require late-window change below 0.002 rad for phase differences on each receiver pair. Keep field, port-eigenmode and continuum FEM results distinct.",
+    "Mesh convergence criterion remains 0.12 rad projected over 19 µm for the full three wavelength set. No correction of existing coupled-device matrices, no new commercial agreement claim. Preregister both 16/20 meshes and directions; run 28 if admitted by available memory and CPU time."
+  ]
+}
