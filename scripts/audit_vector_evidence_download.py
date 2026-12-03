@@ -23,7 +23,7 @@ def audit(kernel_python, scratch):
     actual.raise_for_status()
     expected = source.json()
     with tempfile.TemporaryDirectory(dir=scratch) as temporary:
-        folder = Path(temporary)
+        folder = Path(temporary).resolve()
         with zipfile.ZipFile(io.BytesIO(actual.content)) as archive:
             archive.extractall(folder)
         result = subprocess.run([sys.executable,"-I",str(folder/"inspect_evidence.py")],
