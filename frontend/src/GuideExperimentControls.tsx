@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 
 type Source = {
   kind:'guided-mode'|'electric-dipole'; x_um:number; y_um:number; z_um:number; amplitude:number;
@@ -15,6 +15,10 @@ export const basicExperiment=():GuideExperiment=>({
 
 function Numbers({label,values,change}:{label:string;values:number[];change:(v:number[])=>void}){
   const [text,setText]=useState(values.join(', '));
+  useEffect(()=>{
+    const represented=text.split(',').map(p=>p.trim()===''?NaN:Number(p));
+    if(values.length!==represented.length||values.some((v,i)=>!Object.is(v,represented[i])))setText(values.join(', '));
+  },[values,text]);
   return <label>{label}<input value={text} onChange={e=>{
     const value=e.target.value;setText(value);const pieces=value.split(',');
     change(pieces.map(p=>p.trim()===''?NaN:Number(p)));

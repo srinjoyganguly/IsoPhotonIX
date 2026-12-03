@@ -34,7 +34,7 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
     <div className="field-grid">{fields.map(([key,title,min,max,step])=><label key={key}>{title}
       <input type="number" required min={min} max={max} step={step} value={parameters[key]} onChange={e=>setParameters({...parameters,[key]:e.target.value})}/></label>)}</div>
     {target==='meep/cpu'&&<><label>Excitation and readout<select value={experiment?'custom':'sheet'} onChange={e=>{
-      if(e.target.value==='custom'){setExperiment(basicExperiment());if(Number(parameters.duration_fs)<100)setParameters({...parameters,duration_fs:'120'});}
+      if(e.target.value==='custom'){setExperiment(current=>current??basicExperiment());if(Number(parameters.duration_fs)<100)setParameters({...parameters,duration_fs:'120'});}
       else setExperiment(undefined);
     }}><option value="sheet">Sheet source and final field</option><option value="custom">Custom sources and modal planes</option></select></label>
       {experiment&&<GuideExperimentControls value={experiment} onChange={setExperiment}/>}</>}
