@@ -1,0 +1,286 @@
+{
+  "schema": "isophotonix-native-meep-lorentz-current-support",
+  "version": 1,
+  "preregistration_sha256": "6f658d01fd06e215bf4cfe007b45af14cfbe7a058bec4c9548570196e9a1c5ea",
+  "meep_version": "1.35.0",
+  "cases": {
+    "r16-original": {
+      "grid_xyz": [
+        68,
+        52,
+        39
+      ],
+      "requested_native_um": [
+        -0.8125,
+        -0.15625,
+        0.03125
+      ],
+      "dielectric_to_ey_shift_um": [
+        -0.03125,
+        0.0,
+        -0.03125
+      ],
+      "nonzero_sites": 2,
+      "normalized_weights": [
+        0.5,
+        0.5
+      ],
+      "native_sites_um": [
+        [
+          -0.8125,
+          -0.15625,
+          0.0
+        ],
+        [
+          -0.8125,
+          -0.15625,
+          0.0625
+        ]
+      ],
+      "weighted_centroid_um": [
+        -0.8125,
+        -0.15625,
+        0.03125
+      ],
+      "rms_support_um": [
+        0.0,
+        0.0,
+        0.03125
+      ],
+      "centroid_error_um": 0.0,
+      "dominant_fraction": 0.5,
+      "native_centroid_agreement": true,
+      "single_site": false
+    },
+    "r24-original": {
+      "grid_xyz": [
+        101,
+        77,
+        58
+      ],
+      "requested_native_um": [
+        -0.8125,
+        -0.16666666666666666,
+        0.0
+      ],
+      "dielectric_to_ey_shift_um": [
+        -0.020833333333333037,
+        0.0,
+        -0.02083333333333326
+      ],
+      "nonzero_sites": 4,
+      "normalized_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "native_sites_um": [
+        [
+          -0.833333333333333,
+          -0.18749999999999997,
+          5.551115123125783e-17
+        ],
+        [
+          -0.833333333333333,
+          -0.14583333333333331,
+          5.551115123125783e-17
+        ],
+        [
+          -0.7916666666666663,
+          -0.18749999999999997,
+          5.551115123125783e-17
+        ],
+        [
+          -0.7916666666666663,
+          -0.14583333333333331,
+          5.551115123125783e-17
+        ]
+      ],
+      "weighted_centroid_um": [
+        -0.8124999999999996,
+        -0.16666666666666663,
+        5.551115123125783e-17
+      ],
+      "rms_support_um": [
+        0.02083333333333337,
+        0.02083333333333333,
+        0.0
+      ],
+      "centroid_error_um": 4.440892098500626e-16,
+      "dominant_fraction": 0.25,
+      "native_centroid_agreement": true,
+      "single_site": false
+    },
+    "r28-original": {
+      "grid_xyz": [
+        118,
+        90,
+        68
+      ],
+      "requested_native_um": [
+        -0.7857142857142857,
+        -0.16071428571428573,
+        0
+      ],
+      "dielectric_to_ey_shift_um": [
+        -0.017857142857143238,
+        0.0,
+        -0.017857142857142794
+      ],
+      "nonzero_sites": 1,
+      "normalized_weights": [
+        1.0
+      ],
+      "native_sites_um": [
+        [
+          -0.785714285714286,
+          -0.1607142857142857,
+          5.551115123125783e-17
+        ]
+      ],
+      "weighted_centroid_um": [
+        -0.785714285714286,
+        -0.1607142857142857,
+        5.551115123125783e-17
+      ],
+      "rms_support_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "centroid_error_um": 3.3306690738754696e-16,
+      "dominant_fraction": 1.0,
+      "native_centroid_agreement": true,
+      "single_site": true
+    },
+    "r20-original": {
+      "grid_xyz": [
+        84,
+        64,
+        48
+      ],
+      "requested_native_um": [
+        -0.8,
+        -0.175,
+        0
+      ],
+      "dielectric_to_ey_shift_um": [
+        -0.02499999999999991,
+        0.0,
+        -0.025000000000000133
+      ],
+      "nonzero_sites": 1,
+      "normalized_weights": [
+        1.0
+      ],
+      "native_sites_um": [
+        [
+          -0.8,
+          -0.175,
+          -1.3877787807814457e-16
+        ]
+      ],
+      "weighted_centroid_um": [
+        -0.8,
+        -0.175,
+        -1.3877787807814457e-16
+      ],
+      "rms_support_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "centroid_error_um": 1.3877787807814457e-16,
+      "dominant_fraction": 1.0,
+      "native_centroid_agreement": true,
+      "single_site": true
+    },
+    "r20-common": {
+      "grid_xyz": [
+        84,
+        64,
+        48
+      ],
+      "requested_native_um": [
+        -0.75,
+        -0.125,
+        0
+      ],
+      "dielectric_to_ey_shift_um": [
+        -0.02499999999999991,
+        0.0,
+        -0.025000000000000133
+      ],
+      "nonzero_sites": 1,
+      "normalized_weights": [
+        1.0
+      ],
+      "native_sites_um": [
+        [
+          -0.75,
+          -0.125,
+          -1.3877787807814457e-16
+        ]
+      ],
+      "weighted_centroid_um": [
+        -0.75,
+        -0.125,
+        -1.3877787807814457e-16
+      ],
+      "rms_support_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "centroid_error_um": 1.3877787807814457e-16,
+      "dominant_fraction": 1.0,
+      "native_centroid_agreement": true,
+      "single_site": true
+    },
+    "r28-common": {
+      "grid_xyz": [
+        118,
+        90,
+        68
+      ],
+      "requested_native_um": [
+        -0.75,
+        -0.125,
+        0
+      ],
+      "dielectric_to_ey_shift_um": [
+        -0.017857142857143238,
+        0.0,
+        -0.017857142857142794
+      ],
+      "nonzero_sites": 1,
+      "normalized_weights": [
+        1.0
+      ],
+      "native_sites_um": [
+        [
+          -0.7500000000000004,
+          -0.125,
+          5.551115123125783e-17
+        ]
+      ],
+      "weighted_centroid_um": [
+        -0.7500000000000004,
+        -0.125,
+        5.551115123125783e-17
+      ],
+      "rms_support_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "centroid_error_um": 4.440892098500626e-16,
+      "dominant_fraction": 1.0,
+      "native_centroid_agreement": true,
+      "single_site": true
+    }
+  },
+  "checked_native_centroids": true,
+  "all_single_site": false
+}
