@@ -21,7 +21,7 @@ MODULES = ('__init__ archive_io storage evidence dataset_catalog app benchmarks 
            'taper_refinement taper_study taper_ports taper_port_geometry thin_film volume worker').split()
 ADAPTERS = ('fdtdx_adapter fdtdx3d_adapter fdtdx_ports_adapter fdtdx_ports3d_adapter fdtdx_taper fdtdx_layout fdtdx_dispersive_layout '
             'meep_causal_film meep_adapter meep3d_adapter meep_ports_adapter meep_ports3d_adapter meep_taper meep_layout').split()
-FILES = ('docs/datasets/manifest.json', 'docs/licenses/GDSTK-BSL-1.0.txt', 'docs/licenses/KLAYOUT-GPL-3.0.txt', 'examples/process-mask-project.json', 'examples/measured-gap-network.json', 'examples/measured-ring-powers.json', 'LICENSE', 'CREDITS.md', 'frontend/THIRD_PARTY_NOTICES.txt', 'frontend/dist/index.html',
+FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.txt', 'docs/licenses/GDSTK-BSL-1.0.txt', 'docs/licenses/KLAYOUT-GPL-3.0.txt', 'examples/process-mask-project.json', 'examples/measured-gap-network.json', 'examples/measured-ring-powers.json', 'LICENSE', 'CREDITS.md', 'frontend/THIRD_PARTY_NOTICES.txt', 'frontend/dist/index.html',
          'docs/licenses/FDTDX-MIT.txt','docs/licenses/MEEP-GPL-2.0.txt', 'docs/licenses/MPB-GPL-2.0.txt', 'docs/licenses/BEAMZ-APACHE-2.0.txt',
          'docs/verification/v014-ring-wall-stability.json','docs/verification/v014-ring-meshes.json',
          'scripts/reciprocal_ring_wall.py','scripts/run_reciprocal_ring3d.py',
