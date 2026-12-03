@@ -1,0 +1,89 @@
+{
+  "schema": "isophotonix-etched-profile-qualification",
+  "version": 1,
+  "registration": "Prospective geometry, native propagation and modal controls before solving this finite etched coupon.",
+  "physics": "Wafer vertical is scene +y; longitudinal extrusion +z, lateral +x. The mask is defined at the top of a lossless film. Positive sidewall angle from vertical widens the base. End facets are flat and normal to z. The unetched slab extends across an explicitly finite width.",
+  "references": [
+    "https://docs.flexcompute.com/projects/tidy3d/en/stable/_modules/tidy3d/plugins/waveguide/rectangular_dielectric.html",
+    "https://optics.ansys.com/hc/en-us/articles/360034382234-Waveguide-Simulation-Object",
+    "https://mpb.readthedocs.io/en/latest/Python_User_Interface/"
+  ],
+  "fixed": {
+    "n_core": 3.48,
+    "n_cladding": 1.44,
+    "wavelength_um": 1.55,
+    "film_height_um": 0.4,
+    "etch_depth_um": 0.25,
+    "slab_width_um": 1.5,
+    "mask_width_um": 0.625,
+    "side_bias_um": 0.01,
+    "length_um": 2,
+    "sidewall_angles_deg": [
+      -12,
+      0,
+      15
+    ],
+    "source_xyz_um": [
+      0,
+      0.08,
+      -0.6
+    ],
+    "probe_xyz_um": [
+      0.125,
+      0.08,
+      0.45
+    ],
+    "pml_um": 0.5,
+    "duration_fs": 35
+  },
+  "geometry": {
+    "cross_section": "With top Wt=Wmask+2b and bottom Wb=Wt+2d tan θ, retained area=wafer_width*(H-d)+sum[d*(Wt+Wb)/2]. At height above film bottom v>=H-d, protected lateral half-width=Wt/2+(H-v)tan θ. Endpoints and volume evaluated analytically and separately using polygon shoelace and sampled binary regions.",
+    "gates": {
+      "exact_polygon_relative_volume_error": 1e-12,
+      "native_design_grid_membership": "All 3D input voxel classifications must match independent world-coordinate analytic inclusion, with 1e-10 µm boundary tie.",
+      "maximum_fine_relative_occupied_volume_error": 0.08,
+      "normal_native_sampled_material_relative_l1_vs_binary": 0.09
+    },
+    "negative": "Reject pinched undercuts, bottom mergers, collapsed top, oversize width, negative residual, disjoint GDS longitudinal spans and unsupported nonrectangular mask; fully etched stripe omits floor."
+  },
+  "modes": {
+    "algorithms": "MPB infinite-z vector eigenmode of the exact finite XY polygon and slab; independent Tidy3D local ModeSolver with its own native top-reference PolySlab, evaluated on CPU only; no cloud or paid solver.",
+    "cross_section_window_um": 3.5,
+    "meshes_per_um": [
+      40,
+      64
+    ],
+    "polarization": "Highest-index bound quasi-TE: x lateral electric transverse fraction > 0.60.",
+    "gates": {
+      "largest_fine_absolute_index_disagreement": 0.04,
+      "maximum_MPB_coarse_to_fine_change": 0.025,
+      "maximum_Tidy3D_coarse_to_fine_change": 0.035,
+      "wide_base_higher_effective_index": true,
+      "fine_increasing_angle_ordering": true
+    }
+  },
+  "three_dimensional": {
+    "cases": [
+      {
+        "angle_deg": 0,
+        "resolution": 24
+      },
+      {
+        "angle_deg": 15,
+        "resolution": 24
+      },
+      {
+        "angle_deg": 15,
+        "resolution": 32
+      }
+    ],
+    "target": "Meep CPU, native finite Ey dipole; save Ex, Ey, Ez volumes plus true interpolated E(t) probe. Compare 0 and +15 degree optical response on common native mesh. Do not identify a finite dipole ratio with guided n_eff.",
+    "gates": {
+      "finite_nonzero_complex_or_real_optical_fields": true,
+      "minimum_same_mesh_output_change_relative_L2": 0.005,
+      "point_probe_mesh_difference": "Report complete time series/synchronized harmonic difference; a quantitative phase claim requires 3 late stable cycles and <=0.10 rad between resolved mesh probes. Otherwise leave inconclusive.",
+      "python_notebook": "At +15 degrees, coarse mesh, both exported controllers must regenerate every stored numerical array within the ordinary offline comparison and exact categorical masks/axes."
+    }
+  },
+  "scope": "Lumerical documents the trapezoid geometry; a matched native Lumerical field/eigenmode is not published for this coupon. This qualification covers uniform finite-length rail masks, scalar materials, one etch and vertical end facets. It does not infer curved-path, longitudinal endwall, multiphysics or foundry process agreement."
+}
