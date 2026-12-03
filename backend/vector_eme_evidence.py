@@ -141,6 +141,7 @@ def summarize(measurements):
         tidy=tidy_rows(measurements), single_target_gates=measurements["tidy"]["gates"],
         single_target_mesh=measurements["tidy"]["tidy_40_to_80"], single_target_window=measurements["tidy"]["tidy_3_to_5_um"],
         tracked_mesh=measurements.get("track", {}).get("external_mesh"),
+        pending_full_domain_modes=measurements.get("track", {}).get("pending", []),
         shared_tensor_mesh=measurements.get("tensor", {}).get("mesh"),
         shared_tensor_fine=measurements.get("fine", {}).get("changes"),
         parity_invariance=measurements.get("parity", {}).get("neutral_symmetry_control"),
