@@ -67,12 +67,14 @@ async function main(){
         assert.deepEqual(await panel.locator('[data-field-status]').allTextContents(),identities);
         guideChecks.push({method,field_overlaps:expected,field_status:identities});
       }
+      let weakPortChecks=[];
       if(report.weak_modes?.length){
         const disclosure=panel.locator('summary').filter({hasText:'Independent near-cutoff port identification'});
         await disclosure.focus();await page.keyboard.press('Enter');
         const weak=panel.getByRole('region',{name:'Measured near-cutoff port fields'});
         assert.deepEqual(await weak.locator('[data-weak-overlap]').allTextContents(),report.weak_modes.map(r=>r.EH_overlap.toFixed(6)));
         assert.equal(await weak.getByRole('cell',{name:'Withheld',exact:true}).count(),report.weak_modes.filter(r=>r.scattering_phase_status==='Withheld').length);
+        weakPortChecks=report.weak_modes.map(r=>({width_um:r.width_um,window_um:r.window_um,EH_overlap:r.EH_overlap,phase:r.scattering_phase_status}));
       }
       const link=panel.getByRole('link',{name:'Download measured records and offline Python / notebook review'});
       const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);
@@ -92,7 +94,7 @@ async function main(){
           horizontal_tables:[...el.querySelectorAll('.vector-evidence-table')].filter(t=>t.scrollWidth>t.clientWidth+1).length};
       });
       assert.ok(layout.controls_fit);assert.deepEqual(errors,[]);assert.deepEqual(launches,[]);assert.deepEqual(external,[]);
-      views.push({viewport,layout,tested,guideChecks,open_mesh_rows:report.open.length,archive_members:entries.size,
+      views.push({viewport,layout,tested,guideChecks,weakPortChecks,open_mesh_rows:report.open.length,archive_members:entries.size,
                  downloaded:download.suggestedFilename(),native_jobs_submitted:launches.length,page_errors:errors});
       await page.close();
     }

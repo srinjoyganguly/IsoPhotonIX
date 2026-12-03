@@ -122,6 +122,32 @@
           ]
         }
       ],
+      "weakPortChecks": [
+        {
+          "width_um": 0.5,
+          "window_um": 6,
+          "EH_overlap": 0.9979214571629674,
+          "phase": "Withheld"
+        },
+        {
+          "width_um": 0.46,
+          "window_um": 6,
+          "EH_overlap": 0.9991606055319584,
+          "phase": "Withheld"
+        },
+        {
+          "width_um": 0.5,
+          "window_um": 7.5,
+          "EH_overlap": 0.9979213326444009,
+          "phase": "Withheld"
+        },
+        {
+          "width_um": 0.46,
+          "window_um": 7.5,
+          "EH_overlap": 0.9991699422495314,
+          "phase": "Withheld"
+        }
+      ],
       "open_mesh_rows": 4,
       "archive_members": 29,
       "downloaded": "vector-waveguide-evidence.zip",
@@ -221,6 +247,32 @@
             "Identified",
             "Identified"
           ]
+        }
+      ],
+      "weakPortChecks": [
+        {
+          "width_um": 0.5,
+          "window_um": 6,
+          "EH_overlap": 0.9979214571629674,
+          "phase": "Withheld"
+        },
+        {
+          "width_um": 0.46,
+          "window_um": 6,
+          "EH_overlap": 0.9991606055319584,
+          "phase": "Withheld"
+        },
+        {
+          "width_um": 0.5,
+          "window_um": 7.5,
+          "EH_overlap": 0.9979213326444009,
+          "phase": "Withheld"
+        },
+        {
+          "width_um": 0.46,
+          "window_um": 7.5,
+          "EH_overlap": 0.9991699422495314,
+          "phase": "Withheld"
         }
       ],
       "open_mesh_rows": 4,
