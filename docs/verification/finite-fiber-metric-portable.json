@@ -240,5 +240,27 @@
       }
     ],
     "browser_errors": []
+  },
+  "studio_signed_nonuniform_ey": {
+    "views": [
+      {
+        "width": 1440,
+        "scientific_rows": 5,
+        "signed_coefficients": 10,
+        "native_signed_field_samples": 10,
+        "archive_bytes": 166755,
+        "archive_sha256": "fe1a821312a925d95771815e2a2525e30a14c9bbb2b3688e17102ab350ae3589"
+      },
+      {
+        "width": 390,
+        "scientific_rows": 5,
+        "signed_coefficients": 10,
+        "native_signed_field_samples": 10,
+        "archive_bytes": 166755,
+        "archive_sha256": "fe1a821312a925d95771815e2a2525e30a14c9bbb2b3688e17102ab350ae3589"
+      }
+    ],
+    "browser_errors": [],
+    "field_samples_sha256": "2e03c3cdd3122dcae80afc4703c7dc93ea553ae936f8fd33f6fc524536e7bca9"
   }
 }
