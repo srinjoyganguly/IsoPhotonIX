@@ -17,6 +17,8 @@ isophotonix run migrated.isophotonix.json --study field-1 --output my-field-run
 
 The new command creates a blank scene. An imported finite-layout configuration includes one study named `field-1`. Importing an earlier geometry draft preserves its objects, material assignments, component IDs, port connections and geometry schema, with an empty studies list. Repeating an import of the same normalized input gives the same project ID. An imported finite-height straight/gap modal configuration becomes a version 2 project with the `ports-1` study. The earlier native `waveguide-3d` file becomes a `guide-1` study. It keeps its original lossless guide, optional substrate, excitation, boundary conditions and selected Meep/FDTDX target. The saved configuration can still run directly through `isophotonix run`. For this model, Meep uses a finite Ey current sheet and FDTDX uses a directed E/H plane. The amplitudes of these sources have separate normalizations. A file containing multiple studies requires an explicit study ID for execution.
 
+A saved finite-height two-port result can inspect its measured S-parameter powers for sampled peaks, dips, linewidths and spectral Q. The same inspector opens recorded ring spectra from Studies & results. [Measurement and standalone export](SPECTRAL_RESONANCES.md)
+
 ## Choose a physical measurement
 
 Open **Find a study** from any project and choose the quantity you need. The check reads the actual scene, bound solids, materials and settings. A saved study that passes its native input validator opens directly in **Studies & results**. A rejected one shows the original validation reason. **Return to design** keeps the current scene available for editing.

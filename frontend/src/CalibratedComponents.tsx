@@ -158,7 +158,7 @@ export function CalibratedComponents({active}:{active:boolean}) {
         {evidence.recorded?.length ? <><label>Recorded result<select value={record} onChange={e=>setRecord(+e.target.value)}>
           {evidence.recorded.map((r,i)=><option key={r.receipt} value={i}>{r.label}</option>)}</select></label>
           {evidence.recorded[record]?.qualification && <p>{evidence.recorded[record].qualification}</p>}
-          <CalibrationMeasurement key={'measurement'+key+record} value={evidence.recorded[record]?.report}/>
+          <CalibrationMeasurement key={'measurement'+key+record} value={evidence.recorded[record]?.report} sourceId={evidence.recorded[record]?.receipt}/>
           <SpatialComparison key={'compare'+key+record} value={evidence.recorded[record]?.report}/>
           {evidence.recorded[record]?.field && <CalibrationField key={'field'+key+record} field={evidence.recorded[record].field!}/>}
           <a href={'https://github.com/srinjoyganguly/IsoPhotonIX/blob/main/docs/verification/'+evidence.recorded[record]?.receipt}
@@ -239,7 +239,7 @@ export function CalibratedComponents({active}:{active:boolean}) {
         {job.status==='failed' && job.config.case==='ring-3d' && measuredDiagnostic && <p><a href={'/api/calibrations/jobs/'+job.id+'/export'}>Export diagnostic spectrum, validity mask and replay</a></p>}
         {job.status==='completed'&&<p><a href={'/api/calibrations/jobs/'+job.id+'/export'}>Export Python, notebook and measured arrays</a></p>}
         {rejection && <p role="alert">Spectrum rejected. {rejection}</p>}
-        {report!=null && !rejection && <CalibrationMeasurement key={'measurement'+job.id} value={report}/>}
+        {report!=null && !rejection && <CalibrationMeasurement key={'measurement'+job.id} value={report} sourceId={job.id}/>}
         {report!=null && !rejection && <SpatialComparison key={'compare'+job.id} value={report}/>}
         {job.config.device==='gpu' && report!=null && <GpuPerformance key={job.id} preset={key} job={job.id}/>}
         {localField && !rejection && <CalibrationField key={'field'+job.id} field={localField}/>}

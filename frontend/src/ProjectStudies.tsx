@@ -31,6 +31,7 @@ const DiffractionResults=lazy(()=>import('./DiffractionResults').then(m=>({defau
 const LayoutProbe=lazy(()=>import('./LayoutProbe').then(m=>({default:m.LayoutProbe})));
 const FilmResults=lazy(()=>import('./FilmResults').then(m=>({default:m.FilmResults})));
 
+import {ResonanceAction} from './ResonanceAction';
 const MeasuredCircuit = lazy(()=>import('./MeasuredCircuit').then(m=>({default:m.MeasuredCircuit})));
 const ParameterSweep=lazy(()=>import('./ParameterSweep').then(m=>({default:m.ParameterSweep})));
 const ModalMesh=lazy(()=>import('./ModalMesh').then(m=>({default:m.ModalMesh})));
@@ -193,7 +194,7 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
     <button className="studio-action" disabled={(!id&&newKind==='beamz')||busy||project.studies.length>=64} onClick={()=>{setNewKind('beamz');select('');}}>New planar pulse study</button>
     <button className="studio-action" disabled={(!id&&electrostatic)||busy||project.studies.length>=64} onClick={()=>{setNewKind('electrostatic');select('');}}>New electrostatic study</button>
     <div className="study-analysis"><h3>Analysis</h3><button className="studio-action" ref={compareButton} onClick={() => setCompareOpen(true)}>Compare propagation</button>
-      <button className="studio-action" ref={circuitButton} onClick={()=>setCircuitOpen(true)}>Measured optical circuit</button></div>
+      <button className="studio-action" ref={circuitButton} onClick={()=>setCircuitOpen(true)}>Measured optical circuit</button><ResonanceAction/></div>
     {circuitOpen&&<Suspense fallback={<p role="status">Opening circuit analysis…</p>}><MeasuredCircuit onClose={()=>{
       setCircuitOpen(false);requestAnimationFrame(()=>circuitButton.current?.focus());
     }}/></Suspense>}

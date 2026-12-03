@@ -19,6 +19,8 @@ def main(argv=None):
     add_queue_commands(commands)
     from .gds import add_cli as add_gds_cli
     add_gds_cli(commands)
+    from .resonances import add_cli as add_resonances_cli
+    add_resonances_cli(commands)
     from .circuit import add_cli as add_circuit_cli
     add_circuit_cli(commands)
     from .cavity import add_cli as add_cavity_cli
@@ -204,6 +206,12 @@ def main(argv=None):
             return run_cli(args)
         except (OSError,ValueError,KeyError,TypeError) as exc:
             parser.exit(2, f'{exc}\n')
+    if args.command == 'resonances':
+        from .resonances import run_cli
+        try:
+            return run_cli(args)
+        except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
+            parser.exit(2, str(exc)+chr(10))
     if args.command == 'circuit':
         from .circuit import run_cli
         try:

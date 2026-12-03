@@ -1,0 +1,1632 @@
+{
+  "schema_version": 1,
+  "protocol_sha256": "a3cd2ac864ae41a445ec5e35fd120bb1bef69ee0863bd8ea06a25f4aa42c0bf1",
+  "sampling_control_sha256": "d170cbdb08d4a8a98ab200529186669ce91e5bb2a67635187e1c8cd4a874d4be",
+  "implementation_sha256": "58f65052330a427f8047aa7a631663b936f11deb45be85beca0140f429f35c12",
+  "scipy_version": "1.17.1",
+  "method": "Scipy peak prominence and half-width in sample coordinates, independently mapped onto the native wavelength grid. Classical 3 dB linewidth is distinct when local background is finite.",
+  "native_scope": "These are native IsoPhotonIX FDTDX GPU outputs at public geometries. Fine frequency evaluation on an existing finite time record increases only the sampling density. Missing per-bin masks remain unknown; the producer has separate nearest-peak and duration gates.",
+  "commercial_power_evidence": {
+    "ansys": {
+      "published_source": {
+        "url": "https://optics.ansys.com/hc/en-us/article_attachments/50334805245587",
+        "sha256": "497d0ed797b82d5887bd67ee1630712fb5ac38de0eee6a7b99d55e63fc938bd8",
+        "bytes": 247803
+      },
+      "quantity": "Published magnitude squared on the vendor frequency grid, inside the same vacuum-wavelength band as our dense data. No vendor phase is compared. The attachment provides no per-sample qualification mask.",
+      "measurement": {
+        "count": 134,
+        "valid": 0,
+        "unknown": 134,
+        "extrema": 7,
+        "interior_features_checked": 5,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 75,
+          "wavelength_um": 1.5500920771652975,
+          "frequency_thz": 193.403,
+          "power": 0.7153218182890001,
+          "plateau_um": [
+            1.5500920771652975,
+            1.5500920771652975
+          ],
+          "center_neighbors_um": [
+            1.5498917323241723,
+            1.5502924738077757
+          ],
+          "segment_indices": [
+            0,
+            133
+          ],
+          "prominence": 0.7087210520149901,
+          "width": {
+            "level": 0.36096129228150503,
+            "left": {
+              "indices": [
+                71,
+                72
+              ],
+              "wavelength_um": 1.5494867258192102,
+              "bracket_um": [
+                1.5492910084081386,
+                1.5494911979656603
+              ]
+            },
+            "right": {
+              "indices": [
+                78,
+                79
+              ],
+              "wavelength_um": 1.5508931153364025,
+              "bracket_um": [
+                1.5506934225771745,
+                1.5508939747443133
+              ]
+            },
+            "wavelength_nm": 1.4063895171922969,
+            "bracket_width_nm": [
+              1.2022246115142021,
+              1.6029663361747382
+            ],
+            "frequency_thz": 0.1754513020080953,
+            "q_estimate": 1102.3172685893,
+            "max_spacing_nm": 0.2005521671388788,
+            "spacings": 7.012586985501868,
+            "side_spacings": [
+              3.0184233594848497,
+              3.994163626017018
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "unverified-bins"
+          ],
+          "base_indices": [
+            6,
+            132
+          ],
+          "base_power": [
+            0.00365672974681,
+            0.00660076627401
+          ],
+          "status": "unresolved"
+        }
+      }
+    },
+    "tidy3d": {
+      "article": "https://www.flexcompute.com/tidy3d/examples/notebooks/RingResonator/",
+      "power_provenance": "published full-band figure digitization",
+      "notebook_sha256": "b1dac0b3a47518cc5461c5457511748f5435eaea53703d9fdff1236adbd24908",
+      "figure_wavelength_per_pixel_nm": 0.22172949002217296,
+      "recorded_figure_peak_um": 1.54701,
+      "qualified_width": null,
+      "reason": "The pinned notebook figure supplies a digitized power trace only. Pixels are not native frequency samples. The separately bundled IsoPhotonIX run on this geometry uses its own measured wavelengths and masks."
+    }
+  },
+  "analytic": [
+    {
+      "count": 2501,
+      "valid": 2501,
+      "unknown": 0,
+      "extrema": 1,
+      "interior_features_checked": 1,
+      "maximum_scipy_crossing_difference_um": 0.0,
+      "maximum_scipy_prominence_difference": 0.0,
+      "principal_feature": {
+        "index": 1222,
+        "wavelength_um": 1.553561246371276,
+        "frequency_thz": 192.97112276727998,
+        "power": 0.9349988514600421,
+        "plateau_um": [
+          1.553561246371276,
+          1.553561246371276
+        ],
+        "center_neighbors_um": [
+          1.5535240948218254,
+          1.553598399697681
+        ],
+        "segment_indices": [
+          0,
+          2500
+        ],
+        "prominence": 0.8897495424940738,
+        "width": {
+          "level": 0.49012408021300524,
+          "left": {
+            "indices": [
+              1201,
+              1202
+            ],
+            "wavelength_um": 1.552800791006725,
+            "bracket_um": [
+              1.552781436796982,
+              1.5528185528341016
+            ]
+          },
+          "right": {
+            "indices": [
+              1242,
+              1243
+            ],
+            "wavelength_um": 1.5543207152916476,
+            "bracket_um": [
+              1.5543046506903195,
+              1.554341839582599
+            ]
+          },
+          "wavelength_nm": 1.5199242849226469,
+          "bracket_width_nm": [
+            1.486097856217894,
+            1.5604027856168656
+          ],
+          "frequency_thz": 0.18879316981312994,
+          "q_estimate": 1022.1297886903718,
+          "max_spacing_nm": 0.037188892279438335,
+          "spacings": 40.87038337958267,
+          "side_spacings": [
+            20.44845430826407,
+            20.4219290713186
+          ]
+        },
+        "qualified_q": 1022.1297886903718,
+        "unbounded_valley_alert": false,
+        "flags": [],
+        "base_indices": [
+          0,
+          2500
+        ],
+        "base_power": [
+          0.04524930896596837,
+          0.04522792750082054
+        ],
+        "status": "qualified"
+      },
+      "kind": "peak",
+      "irregular": false,
+      "analytic_f0_thz": 192.97123,
+      "analytic_gamma_thz": 0.18879,
+      "analytic_q": 1022.1475184066951,
+      "relative_q_error": -1.734555531762716e-05,
+      "relative_width_error": 1.6790153768431182e-05
+    },
+    {
+      "count": 2501,
+      "valid": 2501,
+      "unknown": 0,
+      "extrema": 1,
+      "interior_features_checked": 1,
+      "maximum_scipy_crossing_difference_um": 0.0,
+      "maximum_scipy_prominence_difference": 0.0,
+      "principal_feature": {
+        "index": 1222,
+        "wavelength_um": 1.553561246371276,
+        "frequency_thz": 192.97112276727998,
+        "power": 0.06500114853995786,
+        "plateau_um": [
+          1.553561246371276,
+          1.553561246371276
+        ],
+        "center_neighbors_um": [
+          1.5535240948218254,
+          1.553598399697681
+        ],
+        "segment_indices": [
+          0,
+          2500
+        ],
+        "prominence": 0.8897495424940738,
+        "width": {
+          "level": 0.5098759197869948,
+          "left": {
+            "indices": [
+              1201,
+              1202
+            ],
+            "wavelength_um": 1.552800791006725,
+            "bracket_um": [
+              1.552781436796982,
+              1.5528185528341016
+            ]
+          },
+          "right": {
+            "indices": [
+              1242,
+              1243
+            ],
+            "wavelength_um": 1.5543207152916476,
+            "bracket_um": [
+              1.5543046506903195,
+              1.554341839582599
+            ]
+          },
+          "wavelength_nm": 1.5199242849226469,
+          "bracket_width_nm": [
+            1.486097856217894,
+            1.5604027856168656
+          ],
+          "frequency_thz": 0.18879316981312994,
+          "q_estimate": 1022.1297886903718,
+          "max_spacing_nm": 0.037188892279438335,
+          "spacings": 40.87038337958267,
+          "side_spacings": [
+            20.44845430826407,
+            20.4219290713186
+          ]
+        },
+        "qualified_q": 1022.1297886903718,
+        "unbounded_valley_alert": false,
+        "flags": [],
+        "base_indices": [
+          0,
+          2500
+        ],
+        "base_power": [
+          0.9547506910340317,
+          0.9547720724991795
+        ],
+        "status": "qualified"
+      },
+      "kind": "dip",
+      "irregular": false,
+      "analytic_f0_thz": 192.97123,
+      "analytic_gamma_thz": 0.18879,
+      "analytic_q": 1022.1475184066951,
+      "relative_q_error": -1.734555531762716e-05,
+      "relative_width_error": 1.6790153768431182e-05
+    },
+    {
+      "count": 2501,
+      "valid": 2501,
+      "unknown": 0,
+      "extrema": 1,
+      "interior_features_checked": 1,
+      "maximum_scipy_crossing_difference_um": 0.0,
+      "maximum_scipy_prominence_difference": 0.0,
+      "principal_feature": {
+        "index": 1222,
+        "wavelength_um": 1.553554992026283,
+        "frequency_thz": 192.9718996358052,
+        "power": 0.9349552134608123,
+        "plateau_um": [
+          1.553554992026283,
+          1.553554992026283
+        ],
+        "center_neighbors_um": [
+          1.5535261485301828,
+          1.5535868592757816
+        ],
+        "segment_indices": [
+          0,
+          2500
+        ],
+        "prominence": 0.8897059044747218,
+        "width": {
+          "level": 0.49010226122345146,
+          "left": {
+            "indices": [
+              1201,
+              1202
+            ],
+            "wavelength_um": 1.5528008378060674,
+            "bracket_um": [
+              1.5527932568926472,
+              1.5528293420526185
+            ]
+          },
+          "right": {
+            "indices": [
+              1242,
+              1243
+            ],
+            "wavelength_um": 1.5543208379408087,
+            "bracket_um": [
+              1.5542946271476386,
+              1.554338737774654
+            ]
+          },
+          "wavelength_nm": 1.520000134741295,
+          "bracket_width_nm": [
+            1.4652850950200857,
+            1.545480882006789
+          ],
+          "frequency_thz": 0.1888025706991074,
+          "q_estimate": 1022.0830093640112,
+          "max_spacing_nm": 0.045632169636489195,
+          "spacings": 33.30983704806896,
+          "side_spacings": [
+            16.526810498455465,
+            16.78302654961349
+          ]
+        },
+        "qualified_q": 1022.0830093640112,
+        "unbounded_valley_alert": false,
+        "flags": [],
+        "base_indices": [
+          0,
+          2500
+        ],
+        "base_power": [
+          0.04524930898609064,
+          0.04522792750082054
+        ],
+        "status": "qualified"
+      },
+      "kind": "peak",
+      "irregular": true,
+      "analytic_f0_thz": 192.97123,
+      "analytic_gamma_thz": 0.18879,
+      "analytic_q": 1022.1475184066951,
+      "relative_q_error": -6.311128435199098e-05,
+      "relative_width_error": 6.658561951056186e-05
+    },
+    {
+      "count": 2501,
+      "valid": 2501,
+      "unknown": 0,
+      "extrema": 1,
+      "interior_features_checked": 1,
+      "maximum_scipy_crossing_difference_um": 0.0,
+      "maximum_scipy_prominence_difference": 0.0,
+      "principal_feature": {
+        "index": 1222,
+        "wavelength_um": 1.553554992026283,
+        "frequency_thz": 192.9718996358052,
+        "power": 0.06504478653918766,
+        "plateau_um": [
+          1.553554992026283,
+          1.553554992026283
+        ],
+        "center_neighbors_um": [
+          1.5535261485301828,
+          1.5535868592757816
+        ],
+        "segment_indices": [
+          0,
+          2500
+        ],
+        "prominence": 0.8897059044747218,
+        "width": {
+          "level": 0.5098977387765485,
+          "left": {
+            "indices": [
+              1201,
+              1202
+            ],
+            "wavelength_um": 1.5528008378060674,
+            "bracket_um": [
+              1.5527932568926472,
+              1.5528293420526185
+            ]
+          },
+          "right": {
+            "indices": [
+              1242,
+              1243
+            ],
+            "wavelength_um": 1.5543208379408087,
+            "bracket_um": [
+              1.5542946271476386,
+              1.554338737774654
+            ]
+          },
+          "wavelength_nm": 1.520000134741295,
+          "bracket_width_nm": [
+            1.4652850950200857,
+            1.545480882006789
+          ],
+          "frequency_thz": 0.1888025706991074,
+          "q_estimate": 1022.0830093640112,
+          "max_spacing_nm": 0.045632169636489195,
+          "spacings": 33.30983704806896,
+          "side_spacings": [
+            16.526810498455465,
+            16.78302654961349
+          ]
+        },
+        "qualified_q": 1022.0830093640112,
+        "unbounded_valley_alert": false,
+        "flags": [],
+        "base_indices": [
+          0,
+          2500
+        ],
+        "base_power": [
+          0.9547506910139094,
+          0.9547720724991795
+        ],
+        "status": "qualified"
+      },
+      "kind": "dip",
+      "irregular": true,
+      "analytic_f0_thz": 192.97123,
+      "analytic_gamma_thz": 0.18879,
+      "analytic_q": 1022.1475184066951,
+      "relative_q_error": -6.311128435199098e-05,
+      "relative_width_error": 6.658561951056186e-05
+    }
+  ],
+  "historical": {
+    "20": {
+      "native_archive_sha256": "3df5cd665236045d46adb3124acfd83031a9a5e7bbc6e3d1b04ab740db752b73",
+      "native_record_sha256": "c2ff363adb6c85dd332d330b2efe9b3f3b71d7da529795e07eacdb3de79cd46b",
+      "coarse_8sigma": {
+        "count": 55,
+        "valid": 55,
+        "unknown": 0,
+        "extrema": 2,
+        "interior_features_checked": 1,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 21,
+          "wavelength_um": 1.5455,
+          "frequency_thz": 193.97764995147202,
+          "power": 0.662640764931684,
+          "plateau_um": [
+            1.5455,
+            1.5455
+          ],
+          "center_neighbors_um": [
+            1.545,
+            1.546
+          ],
+          "segment_indices": [
+            0,
+            54
+          ],
+          "prominence": 0.6550010695439548,
+          "width": {
+            "level": 0.3351402301597066,
+            "left": {
+              "indices": [
+                19,
+                20
+              ],
+              "wavelength_um": 1.544805839638127,
+              "bracket_um": [
+                1.5445,
+                1.545
+              ]
+            },
+            "right": {
+              "indices": [
+                23,
+                24
+              ],
+              "wavelength_um": 1.5465630592426802,
+              "bracket_um": [
+                1.5465,
+                1.5470000000000002
+              ]
+            },
+            "wavelength_nm": 1.7572196045532174,
+            "bracket_width_nm": [
+              1.5000000000000568,
+              2.5000000000001688
+            ],
+            "frequency_thz": 0.22049828084937262,
+            "q_estimate": 879.7240921981726,
+            "max_spacing_nm": 0.500000000000167,
+            "spacings": 3.514439209105261,
+            "side_spacings": [
+              1.388320723745709,
+              2.126118485359552
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": false,
+          "flags": [
+            "coarse"
+          ],
+          "base_indices": [
+            0,
+            46
+          ],
+          "base_power": [
+            0.005145473794833995,
+            0.007639695387729191
+          ],
+          "status": "unresolved"
+        }
+      },
+      "same_fields_dense_8sigma": {
+        "count": 1081,
+        "valid": 0,
+        "unknown": 1081,
+        "extrema": 5,
+        "interior_features_checked": 4,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 427,
+          "wavelength_um": 1.545675,
+          "frequency_thz": 193.95568796803988,
+          "power": 0.6902594385905902,
+          "plateau_um": [
+            1.545675,
+            1.545675
+          ],
+          "center_neighbors_um": [
+            1.54565,
+            1.5457
+          ],
+          "segment_indices": [
+            0,
+            1080
+          ],
+          "prominence": 0.6826270377058473,
+          "width": {
+            "level": 0.3489459197376666,
+            "left": {
+              "indices": [
+                394,
+                395
+              ],
+              "wavelength_um": 1.544874820261593,
+              "bracket_um": [
+                1.54485,
+                1.544875
+              ]
+            },
+            "right": {
+              "indices": [
+                460,
+                461
+              ],
+              "wavelength_um": 1.5465148853325639,
+              "bracket_um": [
+                1.5465,
+                1.546525
+              ]
+            },
+            "wavelength_nm": 1.6400650709709197,
+            "bracket_width_nm": [
+              1.6249999999999876,
+              1.674999999999871
+            ],
+            "frequency_thz": 0.20579479348990434,
+            "q_estimate": 942.4713068727599,
+            "max_spacing_nm": 0.02500000000016378,
+            "spacings": 65.60260283840701,
+            "side_spacings": [
+              32.00718953606866,
+              33.59541330233835
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "unverified-bins"
+          ],
+          "base_indices": [
+            0,
+            948
+          ],
+          "base_power": [
+            0.005145473794834962,
+            0.007632400884742946
+          ],
+          "status": "unresolved"
+        }
+      }
+    },
+    "24": {
+      "native_archive_sha256": "54bc09034fd81e6795d580062517bc5f11947585e3a97a2b44c6008e0d817bda",
+      "native_record_sha256": "6123d0f6028b887397706a3f1ca33a5d5815fd278ceea416f357d2c13adef7f6",
+      "coarse_8sigma": {
+        "count": 55,
+        "valid": 55,
+        "unknown": 0,
+        "extrema": 2,
+        "interior_features_checked": 1,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 20,
+          "wavelength_um": 1.545,
+          "frequency_thz": 194.04042588996765,
+          "power": 0.5702844546692633,
+          "plateau_um": [
+            1.545,
+            1.545
+          ],
+          "center_neighbors_um": [
+            1.5445,
+            1.5455
+          ],
+          "segment_indices": [
+            0,
+            54
+          ],
+          "prominence": 0.5633443727798552,
+          "width": {
+            "level": 0.28861226827933567,
+            "left": {
+              "indices": [
+                17,
+                18
+              ],
+              "wavelength_um": 1.5438277232202278,
+              "bracket_um": [
+                1.5435,
+                1.544
+              ]
+            },
+            "right": {
+              "indices": [
+                21,
+                22
+              ],
+              "wavelength_um": 1.545794115095577,
+              "bracket_um": [
+                1.5455,
+                1.546
+              ]
+            },
+            "wavelength_nm": 1.9663918753491938,
+            "bracket_width_nm": [
+              1.5000000000000568,
+              2.4999999999999467
+            ],
+            "frequency_thz": 0.24702464793411247,
+            "q_estimate": 785.5103833271043,
+            "max_spacing_nm": 0.500000000000167,
+            "spacings": 3.9327837506970744,
+            "side_spacings": [
+              2.344553559543544,
+              1.5882301911535304
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": false,
+          "flags": [
+            "coarse"
+          ],
+          "base_indices": [
+            0,
+            45
+          ],
+          "base_power": [
+            0.00510395168910834,
+            0.006940081889408137
+          ],
+          "status": "unresolved"
+        }
+      },
+      "same_fields_dense_8sigma": {
+        "count": 1081,
+        "valid": 0,
+        "unknown": 1081,
+        "extrema": 4,
+        "interior_features_checked": 3,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 391,
+          "wavelength_um": 1.544775,
+          "frequency_thz": 194.06868832030554,
+          "power": 0.5924100208713525,
+          "plateau_um": [
+            1.544775,
+            1.544775
+          ],
+          "center_neighbors_um": [
+            1.54475,
+            1.5448
+          ],
+          "segment_indices": [
+            0,
+            1080
+          ],
+          "prominence": 0.585470427550828,
+          "width": {
+            "level": 0.2996748070959385,
+            "left": {
+              "indices": [
+                355,
+                356
+              ],
+              "wavelength_um": 1.5438943568248007,
+              "bracket_um": [
+                1.543875,
+                1.5439
+              ]
+            },
+            "right": {
+              "indices": [
+                429,
+                430
+              ],
+              "wavelength_um": 1.5457276375719964,
+              "bracket_um": [
+                1.545725,
+                1.54575
+              ]
+            },
+            "wavelength_nm": 1.833280747195687,
+            "bracket_width_nm": [
+              1.8249999999999655,
+              1.874999999999849
+            ],
+            "frequency_thz": 0.2303027525017017,
+            "q_estimate": 842.6676894314216,
+            "max_spacing_nm": 0.02500000000016378,
+            "spacings": 73.33122988734706,
+            "side_spacings": [
+              35.22572700774178,
+              38.10550287960529
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "unverified-bins"
+          ],
+          "base_indices": [
+            0,
+            901
+          ],
+          "base_power": [
+            0.005103951689108423,
+            0.0069395933205245505
+          ],
+          "status": "unresolved"
+        }
+      }
+    }
+  },
+  "corrected": {
+    "r20-zero-t1": {
+      "raw_spectra_sha256": "d06827ec0c6860629e631fd299bb8634d41665831c6654dd8e60010616242ebd",
+      "native_record_sha256": "0f777e3dfb3431c22c031f299056ed8365a9ab305c946db28fd5bd6280857820",
+      "measurement": {
+        "count": 1081,
+        "valid": 0,
+        "unknown": 1081,
+        "extrema": 5,
+        "interior_features_checked": 4,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 427,
+          "wavelength_um": 1.545675,
+          "frequency_thz": 193.95568796803988,
+          "power": 0.6902360267161015,
+          "plateau_um": [
+            1.545675,
+            1.545675
+          ],
+          "center_neighbors_um": [
+            1.54565,
+            1.5457
+          ],
+          "segment_indices": [
+            0,
+            1080
+          ],
+          "prominence": 0.6826030172224699,
+          "width": {
+            "level": 0.3489345181048666,
+            "left": {
+              "indices": [
+                394,
+                395
+              ],
+              "wavelength_um": 1.544874831936246,
+              "bracket_um": [
+                1.54485,
+                1.544875
+              ]
+            },
+            "right": {
+              "indices": [
+                460,
+                461
+              ],
+              "wavelength_um": 1.5465148872055763,
+              "bracket_um": [
+                1.5465,
+                1.546525
+              ]
+            },
+            "wavelength_nm": 1.6400552693303094,
+            "bracket_width_nm": [
+              1.6249999999999876,
+              1.674999999999871
+            ],
+            "frequency_thz": 0.20579356177902997,
+            "q_estimate": 942.476947730265,
+            "max_spacing_nm": 0.02500000000016378,
+            "spacings": 65.6022107727826,
+            "side_spacings": [
+              32.00672254994778,
+              33.595488222834824
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "unverified-bins"
+          ],
+          "base_indices": [
+            0,
+            948
+          ],
+          "base_power": [
+            0.005144533669538508,
+            0.007633009493631694
+          ],
+          "status": "unresolved"
+        }
+      },
+      "whole_time_record_um_c": [
+        0.17147302994931884,
+        3199.858211884239
+      ],
+      "original_absolute_half_maximum_width_nm": 1.657222251046253,
+      "finite_record_fourier_spacing_nm": 0.7466303340416355,
+      "producer_native_nearest_peak_mask_wavelength_um": 1.5457,
+      "producer_temporal_pole_qualified": false,
+      "producer_standalone_width_qualified": true
+    },
+    "r20-plus-half-t1": {
+      "raw_spectra_sha256": "3ca8693499173b5a8b619260e85c6beb93b4d52db358b0c00ed96a29e247a203",
+      "native_record_sha256": "ab0ae7ff1470d53c76716ef857372317ab10314c5537b025fe36580dc03c9319",
+      "measurement": {
+        "count": 1081,
+        "valid": 0,
+        "unknown": 1081,
+        "extrema": 5,
+        "interior_features_checked": 4,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 403,
+          "wavelength_um": 1.545075,
+          "frequency_thz": 194.03100690904972,
+          "power": 0.6432540108143776,
+          "plateau_um": [
+            1.545075,
+            1.545075
+          ],
+          "center_neighbors_um": [
+            1.54505,
+            1.5451
+          ],
+          "segment_indices": [
+            0,
+            1080
+          ],
+          "prominence": 0.6357294173656777,
+          "width": {
+            "level": 0.32538930213153877,
+            "left": {
+              "indices": [
+                369,
+                370
+              ],
+              "wavelength_um": 1.5442312562355416,
+              "bracket_um": [
+                1.544225,
+                1.54425
+              ]
+            },
+            "right": {
+              "indices": [
+                438,
+                439
+              ],
+              "wavelength_um": 1.545961138528609,
+              "bracket_um": [
+                1.54595,
+                1.545975
+              ]
+            },
+            "wavelength_nm": 1.729882293067364,
+            "bracket_width_nm": [
+              1.7000000000000348,
+              1.7500000000001403
+            ],
+            "frequency_thz": 0.21723327264081957,
+            "q_estimate": 893.1919339532614,
+            "max_spacing_nm": 0.02500000000016378,
+            "spacings": 69.19529172224125,
+            "side_spacings": [
+              33.749750578114636,
+              35.445541144126615
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "unverified-bins"
+          ],
+          "base_indices": [
+            0,
+            904
+          ],
+          "base_power": [
+            0.005299510662192479,
+            0.0075245934486999335
+          ],
+          "status": "unresolved"
+        }
+      },
+      "whole_time_record_um_c": [
+        0.17147302994931884,
+        3199.858211884239
+      ],
+      "original_absolute_half_maximum_width_nm": 1.7481143308009095,
+      "finite_record_fourier_spacing_nm": 0.7460507927378637,
+      "producer_native_nearest_peak_mask_wavelength_um": 1.5451,
+      "producer_temporal_pole_qualified": false,
+      "producer_standalone_width_qualified": true
+    },
+    "r24-zero-t1": {
+      "raw_spectra_sha256": "ea88ea660b1f1e32f3f36d235ef7dc6f303ac92ef30c9fb30ec2e9391dc273db",
+      "native_record_sha256": "eb4644c4b83cc4723d99d0d79a7f28476b57e2f00757a3501b38e3f30743d1e3",
+      "measurement": {
+        "count": 1081,
+        "valid": 0,
+        "unknown": 1081,
+        "extrema": 4,
+        "interior_features_checked": 3,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 391,
+          "wavelength_um": 1.544775,
+          "frequency_thz": 194.06868832030554,
+          "power": 0.5923869778673941,
+          "plateau_um": [
+            1.544775,
+            1.544775
+          ],
+          "center_neighbors_um": [
+            1.54475,
+            1.5448
+          ],
+          "segment_indices": [
+            0,
+            1080
+          ],
+          "prominence": 0.5854483797372919,
+          "width": {
+            "level": 0.2996627879987482,
+            "left": {
+              "indices": [
+                355,
+                356
+              ],
+              "wavelength_um": 1.5438943596985792,
+              "bracket_um": [
+                1.543875,
+                1.5439
+              ]
+            },
+            "right": {
+              "indices": [
+                429,
+                430
+              ],
+              "wavelength_um": 1.545727642629519,
+              "bracket_um": [
+                1.545725,
+                1.54575
+              ]
+            },
+            "wavelength_nm": 1.8332829309397614,
+            "bracket_width_nm": [
+              1.8249999999999655,
+              1.874999999999849
+            ],
+            "frequency_thz": 0.23030302564859012,
+            "q_estimate": 842.6666900000998,
+            "max_spacing_nm": 0.02500000000016378,
+            "spacings": 73.33131723711004,
+            "side_spacings": [
+              35.22561205659984,
+              38.105705180510206
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "unverified-bins"
+          ],
+          "base_indices": [
+            0,
+            901
+          ],
+          "base_power": [
+            0.005102537702395103,
+            0.006938598130102238
+          ],
+          "status": "unresolved"
+        }
+      },
+      "whole_time_record_um_c": [
+        0.19052558883257648,
+        3199.877264443122
+      ],
+      "original_absolute_half_maximum_width_nm": 1.851006151593504,
+      "finite_record_fourier_spacing_nm": 0.7457566660889712,
+      "producer_native_nearest_peak_mask_wavelength_um": 1.5448,
+      "producer_temporal_pole_qualified": false,
+      "producer_standalone_width_qualified": true
+    }
+  },
+  "bundled_native": {
+    "ansys-r20": {
+      "peak": {
+        "count": 241,
+        "valid": 241,
+        "unknown": 0,
+        "extrema": 10,
+        "interior_features_checked": 10,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 59,
+          "wavelength_um": 1.5195,
+          "frequency_thz": 197.29678051990786,
+          "power": 0.7783164342448847,
+          "plateau_um": [
+            1.5195,
+            1.5195
+          ],
+          "center_neighbors_um": [
+            1.5190000000000001,
+            1.52
+          ],
+          "segment_indices": [
+            0,
+            240
+          ],
+          "prominence": 0.7739784841270273,
+          "width": {
+            "level": 0.3913271921813711,
+            "left": {
+              "indices": [
+                57,
+                58
+              ],
+              "wavelength_um": 1.518937289739657,
+              "bracket_um": [
+                1.5185,
+                1.5190000000000001
+              ]
+            },
+            "right": {
+              "indices": [
+                60,
+                61
+              ],
+              "wavelength_um": 1.52008942749599,
+              "bracket_um": [
+                1.52,
+                1.5205
+              ]
+            },
+            "wavelength_nm": 1.1521377563330493,
+            "bracket_width_nm": [
+              0.9999999999998899,
+              2.0000000000000018
+            ],
+            "frequency_thz": 0.1495946732065638,
+            "q_estimate": 1318.8757078768165,
+            "max_spacing_nm": 0.500000000000167,
+            "spacings": 2.304275512665329,
+            "side_spacings": [
+              1.1254205206859396,
+              1.1788549919793894
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "coarse"
+          ],
+          "base_indices": [
+            31,
+            83
+          ],
+          "base_power": [
+            0.002527809678434927,
+            0.0043379501178574765
+          ],
+          "status": "unresolved"
+        }
+      },
+      "dip": {
+        "count": 241,
+        "valid": 241,
+        "unknown": 0,
+        "extrema": 25,
+        "interior_features_checked": 24,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 59,
+          "wavelength_um": 1.5195,
+          "frequency_thz": 197.29678051990786,
+          "power": 0.01372220510001895,
+          "plateau_um": [
+            1.5195,
+            1.5195
+          ],
+          "center_neighbors_um": [
+            1.5190000000000001,
+            1.52
+          ],
+          "segment_indices": [
+            0,
+            240
+          ],
+          "prominence": 0.9809012213941299,
+          "width": {
+            "level": 0.504172815797084,
+            "left": {
+              "indices": [
+                57,
+                58
+              ],
+              "wavelength_um": 1.5189725006724986,
+              "bracket_um": [
+                1.5185,
+                1.5190000000000001
+              ]
+            },
+            "right": {
+              "indices": [
+                60,
+                61
+              ],
+              "wavelength_um": 1.5200526666929257,
+              "bracket_um": [
+                1.52,
+                1.5205
+              ]
+            },
+            "wavelength_nm": 1.0801660204271535,
+            "bracket_width_nm": [
+              0.9999999999998899,
+              2.0000000000000018
+            ],
+            "frequency_thz": 0.1402499344812653,
+            "q_estimate": 1406.7513204169297,
+            "max_spacing_nm": 0.500000000000167,
+            "spacings": 2.1603320408535853,
+            "side_spacings": [
+              1.054998655002673,
+              1.1053333858509125
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "coarse"
+          ],
+          "base_indices": [
+            33,
+            81
+          ],
+          "base_power": [
+            0.9984319007122182,
+            0.9946234264941489
+          ],
+          "status": "unresolved"
+        }
+      }
+    },
+    "ansys-r24": {
+      "peak": {
+        "count": 241,
+        "valid": 241,
+        "unknown": 0,
+        "extrema": 11,
+        "interior_features_checked": 11,
+        "maximum_scipy_crossing_difference_um": 2.220446049250313e-16,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 57,
+          "wavelength_um": 1.5185,
+          "frequency_thz": 197.42670925255186,
+          "power": 0.7478184174136207,
+          "plateau_um": [
+            1.5185,
+            1.5185
+          ],
+          "center_neighbors_um": [
+            1.518,
+            1.5190000000000001
+          ],
+          "segment_indices": [
+            0,
+            240
+          ],
+          "prominence": 0.7439274725952597,
+          "width": {
+            "level": 0.3758546811159908,
+            "left": {
+              "indices": [
+                55,
+                56
+              ],
+              "wavelength_um": 1.5177566098951585,
+              "bracket_um": [
+                1.5175,
+                1.518
+              ]
+            },
+            "right": {
+              "indices": [
+                57,
+                58
+              ],
+              "wavelength_um": 1.5189254986356944,
+              "bracket_um": [
+                1.5185,
+                1.5190000000000001
+              ]
+            },
+            "wavelength_nm": 1.1688887405358894,
+            "bracket_width_nm": [
+              0.49999999999994493,
+              1.5000000000000568
+            ],
+            "frequency_thz": 0.15200408955742614,
+            "q_estimate": 1298.8249844288916,
+            "max_spacing_nm": 0.500000000000167,
+            "spacings": 2.337777481070998,
+            "side_spacings": [
+              1.486780209682462,
+              0.8509972713885361
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "coarse"
+          ],
+          "base_indices": [
+            29,
+            82
+          ],
+          "base_power": [
+            0.0021621864732454615,
+            0.0038909448183609076
+          ],
+          "status": "unresolved"
+        }
+      },
+      "dip": {
+        "count": 241,
+        "valid": 241,
+        "unknown": 0,
+        "extrema": 31,
+        "interior_features_checked": 31,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 57,
+          "wavelength_um": 1.5185,
+          "frequency_thz": 197.42670925255186,
+          "power": 0.0729994450866141,
+          "plateau_um": [
+            1.5185,
+            1.5185
+          ],
+          "center_neighbors_um": [
+            1.518,
+            1.5190000000000001
+          ],
+          "segment_indices": [
+            0,
+            240
+          ],
+          "prominence": 0.9222831028427809,
+          "width": {
+            "level": 0.5341409965080046,
+            "left": {
+              "indices": [
+                55,
+                56
+              ],
+              "wavelength_um": 1.5177629359679414,
+              "bracket_um": [
+                1.5175,
+                1.518
+              ]
+            },
+            "right": {
+              "indices": [
+                57,
+                58
+              ],
+              "wavelength_um": 1.5189156158303732,
+              "bracket_um": [
+                1.5185,
+                1.5190000000000001
+              ]
+            },
+            "wavelength_nm": 1.152679862431727,
+            "bracket_width_nm": [
+              0.49999999999994493,
+              1.5000000000000568
+            ],
+            "frequency_thz": 0.14989661264249782,
+            "q_estimate": 1317.0858618627556,
+            "max_spacing_nm": 0.500000000000167,
+            "spacings": 2.305359724862684,
+            "side_spacings": [
+              1.4741280641165717,
+              0.8312316607461123
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "coarse"
+          ],
+          "base_indices": [
+            28,
+            80
+          ],
+          "base_power": [
+            0.9984464943818593,
+            0.9952825479293951
+          ],
+          "status": "unresolved"
+        }
+      }
+    },
+    "tidy-r20": {
+      "peak": {
+        "count": 241,
+        "valid": 240,
+        "unknown": 0,
+        "extrema": 9,
+        "interior_features_checked": 7,
+        "maximum_scipy_crossing_difference_um": 2.220446049250313e-16,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 85,
+          "wavelength_um": 1.5325,
+          "frequency_thz": 195.6231373572594,
+          "power": 0.9373683402601356,
+          "plateau_um": [
+            1.5325,
+            1.5325
+          ],
+          "center_neighbors_um": [
+            1.532,
+            1.533
+          ],
+          "segment_indices": [
+            19,
+            240
+          ],
+          "prominence": 0.9328666291658597,
+          "width": {
+            "level": 0.47093502567720574,
+            "left": {
+              "indices": [
+                84,
+                85
+              ],
+              "wavelength_um": 1.5321096192800163,
+              "bracket_um": [
+                1.532,
+                1.5325
+              ]
+            },
+            "right": {
+              "indices": [
+                85,
+                86
+              ],
+              "wavelength_um": 1.5328745065720368,
+              "bracket_um": [
+                1.5325,
+                1.533
+              ]
+            },
+            "wavelength_nm": 0.7648872920205108,
+            "bracket_width_nm": [
+              0,
+              0.9999999999998899
+            ],
+            "frequency_thz": 0.09763863689045431,
+            "q_estimate": 2003.5422819015675,
+            "max_spacing_nm": 0.49999999999994493,
+            "spacings": 1.52977458404119,
+            "side_spacings": [
+              0.7807614399673896,
+              0.7490131440738005
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": false,
+          "flags": [
+            "coarse"
+          ],
+          "base_indices": [
+            32,
+            102
+          ],
+          "base_power": [
+            0.0025901402244319764,
+            0.0045017110942758365
+          ],
+          "status": "unresolved"
+        }
+      },
+      "dip": {
+        "count": 241,
+        "valid": 240,
+        "unknown": 0,
+        "extrema": 10,
+        "interior_features_checked": 9,
+        "maximum_scipy_crossing_difference_um": 2.220446049250313e-16,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 85,
+          "wavelength_um": 1.5325,
+          "frequency_thz": 195.6231373572594,
+          "power": 0.0028242493556634098,
+          "plateau_um": [
+            1.5325,
+            1.5325
+          ],
+          "center_neighbors_um": [
+            1.532,
+            1.533
+          ],
+          "segment_indices": [
+            19,
+            240
+          ],
+          "prominence": 0.9919822096206768,
+          "width": {
+            "level": 0.4988153541660018,
+            "left": {
+              "indices": [
+                84,
+                85
+              ],
+              "wavelength_um": 1.5321155972653056,
+              "bracket_um": [
+                1.532,
+                1.5325
+              ]
+            },
+            "right": {
+              "indices": [
+                85,
+                86
+              ],
+              "wavelength_um": 1.532871399494916,
+              "bracket_um": [
+                1.5325,
+                1.533
+              ]
+            },
+            "wavelength_nm": 0.7558022296103584,
+            "bracket_width_nm": [
+              0,
+              0.9999999999998899
+            ],
+            "frequency_thz": 0.09647873859841803,
+            "q_estimate": 2027.6295088342608,
+            "max_spacing_nm": 0.49999999999994493,
+            "spacings": 1.5116044592208833,
+            "side_spacings": [
+              0.7688054693889294,
+              0.7427989898319539
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": false,
+          "flags": [
+            "coarse"
+          ],
+          "base_indices": [
+            38,
+            102
+          ],
+          "base_power": [
+            0.9990274490401281,
+            0.9948064589763402
+          ],
+          "status": "unresolved"
+        }
+      }
+    },
+    "ansys-r20-dense": {
+      "peak": {
+        "count": 1081,
+        "valid": 0,
+        "unknown": 1081,
+        "extrema": 5,
+        "interior_features_checked": 4,
+        "maximum_scipy_crossing_difference_um": 0.0,
+        "maximum_scipy_prominence_difference": 0.0,
+        "principal_feature": {
+          "index": 427,
+          "wavelength_um": 1.545675,
+          "frequency_thz": 193.95568796803988,
+          "power": 0.6902360267161015,
+          "plateau_um": [
+            1.545675,
+            1.545675
+          ],
+          "center_neighbors_um": [
+            1.54565,
+            1.5457
+          ],
+          "segment_indices": [
+            0,
+            1080
+          ],
+          "prominence": 0.6826030172224699,
+          "width": {
+            "level": 0.3489345181048666,
+            "left": {
+              "indices": [
+                394,
+                395
+              ],
+              "wavelength_um": 1.544874831936246,
+              "bracket_um": [
+                1.54485,
+                1.544875
+              ]
+            },
+            "right": {
+              "indices": [
+                460,
+                461
+              ],
+              "wavelength_um": 1.5465148872055763,
+              "bracket_um": [
+                1.5465,
+                1.546525
+              ]
+            },
+            "wavelength_nm": 1.6400552693303094,
+            "bracket_width_nm": [
+              1.6249999999999876,
+              1.674999999999871
+            ],
+            "frequency_thz": 0.20579356177902997,
+            "q_estimate": 942.476947730265,
+            "max_spacing_nm": 0.02500000000016378,
+            "spacings": 65.6022107727826,
+            "side_spacings": [
+              32.00672254994778,
+              33.595488222834824
+            ]
+          },
+          "qualified_q": null,
+          "unbounded_valley_alert": true,
+          "flags": [
+            "unverified-bins"
+          ],
+          "base_indices": [
+            0,
+            948
+          ],
+          "base_power": [
+            0.005144533669538508,
+            0.007633009493631694
+          ],
+          "status": "unresolved"
+        }
+      },
+      "dip": null
+    }
+  }
+}

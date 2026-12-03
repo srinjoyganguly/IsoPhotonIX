@@ -1,0 +1,62 @@
+{
+  "ring-bundle.zip": {
+    "zip_sha256": "afe128623a032cedc9a9d17f08219b67b8e9d2461f1799db62dac1c31f778a3b",
+    "pure_python_sha256": "58f65052330a427f8047aa7a631663b936f11deb45be85beca0140f429f35c12",
+    "input_sha256": "5249dd3a781acd0cd244f30d622138550214b919b9f81c8a2744281a963850b5",
+    "source": {
+      "label": "Ansys ring geometry · 20 cells/µm · 12σ pulse · dense DFT",
+      "solver": "IsoPhotonIX FDTDX on NVIDIA CUDA",
+      "receipt": "r20-zero-t1-case.json",
+      "receipt_sha256": "0f777e3dfb3431c22c031f299056ed8365a9ab305c946db28fd5bd6280857820",
+      "raw_sha256": "d06827ec0c6860629e631fd299bb8634d41665831c6654dd8e60010616242ebd",
+      "fourier_resolution": "Approximate finite-record Fourier spacing 0.7466 nm at the sampled line.",
+      "qualification": "Every DFT frequency uses the same finite time trace. Source power was qualified at the nearest registered 0.1 nm peak bin; per-bin masks across the dense grid are unavailable. Independent time-domain pole agreement remains open.",
+      "channel": "drop"
+    },
+    "routes": {
+      "python": {
+        "identical_full_result": true,
+        "features": 5,
+        "sample_count": 1081,
+        "output_sha256": "633bfe0af4cff17e8613cad3de25393e4d57ad2d82313487b66e859ac54a9333"
+      },
+      "notebook": {
+        "identical_full_result": true,
+        "features": 5,
+        "sample_count": 1081,
+        "output_sha256": "633bfe0af4cff17e8613cad3de25393e4d57ad2d82313487b66e859ac54a9333"
+      }
+    }
+  },
+  "modal-bundle.zip": {
+    "zip_sha256": "c15e6a4ea45c73f156d6a8a06e4acf769d2b26d58e45c2dc94eea80fba19fc2f",
+    "pure_python_sha256": "58f65052330a427f8047aa7a631663b936f11deb45be85beca0140f429f35c12",
+    "input_sha256": "6357bfb7480f88dca2e525b6cee417f94531203c29cfca9202bb26a00b2e3ddb",
+    "source": {
+      "kind": "native-job",
+      "label": "meep cpu finite-height two-port",
+      "job_id": "3b11062cc6974a6fbf21dc1076759e17",
+      "config_sha256": "76c4f95519f8e10b0367e5668bf50c2d580ee50af1acac992ae08dc89181acfb",
+      "metadata_sha256": "e8e33b07d986b57f13c54d8ed4270b9b1a718d09ea961466bf45c96ef236ff52",
+      "sparameters_sha256": "64ed02ae4892dfcee5e9d47f004aa983d558a1d354c48daac442e8827988dbec",
+      "implementation_sha256": "c813df7abb9bccf68bb912f418ceecd996c2fb84a99b16e4a1150bb600e9294e",
+      "project_sha256": "96282f6a6fbff47e53d6feb20af7b2e020ad4720c7a746a46f4bab32bcd77349",
+      "channel": "S21",
+      "qualification": "Certified modal S power and propagation mask from the native run."
+    },
+    "routes": {
+      "python": {
+        "identical_full_result": true,
+        "features": 1,
+        "sample_count": 5,
+        "output_sha256": "08f784a341e89c0b8378b97c9ff38eba665edfa63709b91c70d56e20890a4e8f"
+      },
+      "notebook": {
+        "identical_full_result": true,
+        "features": 1,
+        "sample_count": 5,
+        "output_sha256": "08f784a341e89c0b8378b97c9ff38eba665edfa63709b91c70d56e20890a4e8f"
+      }
+    }
+  }
+}

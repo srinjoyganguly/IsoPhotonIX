@@ -1,3 +1,4 @@
+import {ResonanceAction} from './ResonanceAction';
 import { useEffect, useRef, useState } from 'react';
 import { request } from './api';
 import { GeometryViewport } from './GeometryViewport';
@@ -122,6 +123,7 @@ export function MatrixResults({job}:{job:{id:string;config:{study_type:Study['st
   return <div className="modal-results" data-run-id={job.id}>
     <h3>Measured complex S-matrix</h3><p>{data.valid_bin.filter(Boolean).length} / {xs.length} qualified samples · {data.metadata.device_name||data.metadata.actual_device} · {data.metadata.actual_device}</p>
     <p>Physical reference planes: port 1 at {String(data.metadata.ports.port_1_x_um)} µm, port 2 at {String(data.metadata.ports.port_2_x_um)} µm. Rows are outgoing ports; columns are excited ports.</p>
+    {job.config.study_type==='waveguide-ports-3d'&&<ResonanceAction jobId={job.id}/>}
     <label className="modal-metric">Plot quantity<select aria-label="S-parameter plot quantity" value={metric} onChange={e=>setMetric(e.target.value as Metric)}><option value="power">Modal power |S|²</option><option value="magnitude">Amplitude |S|</option><option value="phase_unwrapped_rad">Unwrapped phase (rad)</option><option value="real">Real part</option><option value="imag">Imaginary part</option></select></label>
     <div className="modal-legend">{entries.map((e,i)=><span key={e} style={{color:colors[i]}}>{e} · {e==='S21'?'1 → 2':e==='S12'?'2 → 1':'reflection'}</span>)}</div>
     <svg className="modal-chart" viewBox="0 0 750 310" role="img" aria-label="Actual complex S-parameter samples, without amplitude or phase fitting" data-metric={metric}>

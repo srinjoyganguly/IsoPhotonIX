@@ -1,0 +1,12 @@
+.resonance-dialog{width:min(46rem,calc(100% - 1.25rem));max-height:90dvh;overflow:auto;box-sizing:border-box;padding:clamp(.75rem,3vw,1.5rem);border:1px solid #41606b;border-radius:.8rem;background:#152431;color:#e4eef1;overflow-wrap:anywhere}
+.resonance-dialog::backdrop{background:#07131cbd}
+.resonance-dialog header,.resonance-actions{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
+.resonance-dialog h2,.resonance-dialog h3{color:#eef5f5;margin:.3rem 0}
+.resonance-dialog fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem;margin:.8rem 0;padding:.8rem;border:1px solid #405a68;min-width:0}
+.resonance-dialog label{display:grid;gap:.3rem;min-width:0;color:#c8dade}
+.resonance-dialog input,.resonance-dialog select{max-width:100%;min-width:0;width:100%;font:inherit;box-sizing:border-box;color:#ecf3f5;background:#10202c;border:1px solid #496573;padding:.4rem}
+.resonance-dialog dl{display:grid;grid-template-columns:minmax(6em,auto) minmax(0,1fr);gap:.3rem .8rem;margin:.65rem 0}
+.resonance-dialog dl>div{display:contents}.resonance-dialog dd{margin:0}.resonance-dialog dt,.resonance-dialog summary{color:#b4d9d0}
+.resonance-dialog summary{cursor:pointer;margin:.55rem 0}.resonance-dialog .resonance-flags{padding-left:1.2rem;color:#f0cf9f}
+.resonance-plot{width:100%;height:auto;background:#0d1b25;border-radius:.3rem;margin-top:.65rem}
+.resonance-actions{justify-content:flex-start;margin-top:.8rem}

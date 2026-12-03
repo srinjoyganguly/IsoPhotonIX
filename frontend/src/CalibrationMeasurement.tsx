@@ -1,3 +1,4 @@
+import {ResonanceAction} from './ResonanceAction';
 import { useState, type MouseEvent } from 'react';
 
 type Complex = [number, number];
@@ -11,10 +12,10 @@ type GratingRow = {wavelength_um:number[];beam_to_guide?:number[];guide_to_beam?
 type RingRow = {wavelength_um:number[];through:number[];drop:number[];reflection:number[];add_side?:number[];valid_bins?:boolean[]};
 type Report = MatrixReport & {case_id?:string;vendor?:string;result?:GratingRow;series?:Record<string,RingRow>;studies?:Record<string,Record<string,GratingRow>>;compact_tidy_domain?:GratingRow;isolated_finite_height_ring?:Record<string,{measured_bare_ring_fsr_nm:number;published_loaded_ring_fsr_nm:number}>};
 
-export function Spectrum({wavelengths, series, inspect = false}: {
+export function Spectrum({wavelengths, series, inspect = false, ringSource, mask}: {
   wavelengths: number[];
   series: Series[];
-  inspect?: boolean;
+  inspect?: boolean; ringSource?:Record<string,string>; mask?:boolean[];
 }) {
   const [line, setLine] = useState(0);
   const [sample, setSample] = useState(() => Math.floor(wavelengths.length / 2));
@@ -76,6 +77,7 @@ export function Spectrum({wavelengths, series, inspect = false}: {
           <text x="453" y="146">{hi.toFixed(3)} µm</text>
         </g>
       </svg>}
+    {ringSource && <ResonanceAction trace={{schema:'isophotonix-power-spectrum',schema_version:1,wavelength_um:wavelengths,power:data.values,valid_bin:mask,source:{...ringSource,channel:data.label}}}/>}
     {inspect && <div className="cal-sample">
       <label>Wavelength sample<select value={index} onChange={e => setSample(Number(e.target.value))}>
         {wavelengths.map((w, i) => <option value={i} key={i}>{w.toFixed(5)} µm</option>)}
@@ -87,7 +89,7 @@ export function Spectrum({wavelengths, series, inspect = false}: {
   </div>;
 }
 
-export function CalibrationMeasurement({value}:{value:unknown}) {
+export function CalibrationMeasurement({value,sourceId}:{value:unknown;sourceId?:string}) {
   const [launch,setLaunch]=useState(0),[wavelength,setWavelength]=useState(0),[vendor,setVendor]=useState('tidy3d');
   if(!value || typeof value!=='object')return null;
   const r=value as Report;
@@ -126,7 +128,7 @@ export function CalibrationMeasurement({value}:{value:unknown}) {
     grating?{wavelengths:grating.wavelength_um,series:[...(grating.beam_to_guide?[{label:fiber?'Fiber to TE guide':'Gaussian to TE guide',values:qualified(grating.beam_to_guide,grating.valid_beam_bins)}]:[]),...(grating.guide_to_beam?[{label:'TE guide to Gaussian',values:qualified(grating.guide_to_beam,grating.valid_energy_bins)}]:[]),...(grating.direct_output_fraction?[{label:'Total output aperture flux',values:qualified(grating.direct_output_fraction,grating.valid_direct_bins)}]:[]),...(grating.guide_radiation_up?[{label:'Upward radiation fraction',values:qualified(grating.guide_radiation_up,grating.valid_energy_bins)}]:[]),...(grating.guide_radiation_down?[{label:'Downward radiation fraction',values:qualified(grating.guide_radiation_down,grating.valid_energy_bins)}]:[])]}:null;
   return spectrum && <section aria-label="Measured spectrum"><h3>Measured spectrum</h3>
     <label>Reference geometry<select value={selected} onChange={e=>setVendor(e.target.value)}>{options.map(v=><option key={v}>{v}</option>)}</select></label>
-    <Spectrum key={selected} {...spectrum} inspect/>
+    <Spectrum key={selected} {...spectrum} inspect mask={ring?.valid_bins} ringSource={ring?{label:'Recorded loaded ring · '+selected,receipt:sourceId??'Current local calibration',qualification:ring.valid_bins?'Native per-bin port power mask.':'Per-bin qualification unavailable.'}:undefined}/>
     {pole && <p>Finite-height isolated-ring mode spacing {pole.measured_bare_ring_fsr_nm.toFixed(3)} nm.
       The published loaded-ring spacing is {pole.published_loaded_ring_fsr_nm.toFixed(3)} nm.</p>}
     </section>;
