@@ -1,0 +1,19 @@
+{
+  "protocol_sha256": "aa9cbb7469f238e7392ba2acd9c5d6d155a0b87ded41745d46884cdfc8a927fe",
+  "scope": "Independent symmetric TE ridge/film phase matching using each actual z origin, temporal/longitudinal grid dispersion and fixed commercial pitch/angle. Screening hypothesis only: compare the predicted sign with the five-bin, trapezoid-weighted 1500-1600 nm guided-power centroid shift if both spectra qualify. This finite-band centroid and the slab root need not match in magnitude.",
+  "meshes": {
+    "16": {
+      "mesh_cells_per_um": 16,
+      "rib_te_neff_1550": 3.0065420824530933,
+      "film_te_neff_1550": 2.209964579337835,
+      "estimated_first_order_wavelength_um": 1.5950344485381356
+    },
+    "17": {
+      "mesh_cells_per_um": 17,
+      "rib_te_neff_1550": 3.016439272581969,
+      "film_te_neff_1550": 2.1885811585641624,
+      "estimated_first_order_wavelength_um": 1.597004638934326
+    }
+  },
+  "predicted_shift_nm": 1.9701903961903966
+}
