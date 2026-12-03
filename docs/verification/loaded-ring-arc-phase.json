@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "source_sha256": "96d5bbaf5db1c041be222f87b126f6b1dd05bc8adb59ec2677d8d9fba67faf67",
+  "differential_receipt_sha256": "e4653591501b11e6c6eec93a9d92b9dea34fe0fa8b57ba28403fb467eb93ffe9",
+  "loaded_linewidth_receipts_sha256": [
+    "0f777e3dfb3431c22c031f299056ed8365a9ab305c946db28fd5bd6280857820",
+    "eb4644c4b83cc4723d99d0d79a7f28476b57e2f00757a3501b38e3f30743d1e3"
+  ],
+  "geometric_controls": {
+    "r20": [
+      {
+        "angle": 90,
+        "common_cell_count": 5488,
+        "native_material_sha256": "061fe95fb36b655438a9a075f0edf0d78906207107526a82341e4a79d0a4d968",
+        "loaded_native_material_sha256": "64a2b2ba007ba71409626848bee24a761af8746c8f47d62d116aad7ed6b51c53",
+        "dt_s": 9.532874347655028e-17,
+        "tensor": {
+          "samples": 49392,
+          "equal": 49013,
+          "max_abs_by_component": [
+            0.0,
+            6.821210263296962e-13,
+            0.0,
+            1.4551915228366852e-11,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.960464477539063e-08
+          ]
+        },
+        "links": {
+          "samples": 21952,
+          "equal": 21932,
+          "max_abs_by_component": [
+            8.526512829121202e-14,
+            1.4210854715202004e-13,
+            1.1368683772161603e-13,
+            1.4210854715202004e-13
+          ]
+        }
+      },
+      {
+        "angle": 270,
+        "common_cell_count": 16464,
+        "native_material_sha256": "5f269b4d06ebb8344f1e1295b2092c91e362264021bef69ee858c75c3f5113c6",
+        "loaded_native_material_sha256": "64a2b2ba007ba71409626848bee24a761af8746c8f47d62d116aad7ed6b51c53",
+        "dt_s": 9.532874347655028e-17,
+        "tensor": {
+          "samples": 148176,
+          "equal": 147034,
+          "max_abs_by_component": [
+            0.0,
+            7.275957614183426e-12,
+            0.0,
+            1.4551915228366852e-11,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.960464477539063e-08
+          ]
+        },
+        "links": {
+          "samples": 65856,
+          "equal": 65780,
+          "max_abs_by_component": [
+            9.094947017729282e-13,
+            9.094947017729282e-13,
+            1.4210854715202004e-13,
+            9.094947017729282e-13
+          ]
+        }
+      }
+    ],
+    "r24": [
+      {
+        "angle": 90,
+        "common_cell_count": 9720,
+        "native_material_sha256": "d7c352f8e477887a0ecfcc9c3ee005c112a02210185cd3164fb44934ec4dc6a2",
+        "loaded_native_material_sha256": "e92bc9898d4a6c5480506aec2f99696643173794ff89f6f3e00afe132e5fb241",
+        "dt_s": 7.94406195637919e-17,
+        "tensor": {
+          "samples": 87480,
+          "equal": 85512,
+          "max_abs_by_component": [
+            0.0,
+            2.9103830456733704e-11,
+            0.0,
+            1.1641532182693481e-10,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.960464477539063e-08
+          ]
+        },
+        "links": {
+          "samples": 38880,
+          "equal": 38870,
+          "max_abs_by_component": [
+            3.637978807091713e-12,
+            1.4551915228366852e-11,
+            3.637978807091713e-12,
+            1.4551915228366852e-11
+          ]
+        }
+      },
+      {
+        "angle": 270,
+        "common_cell_count": 29160,
+        "native_material_sha256": "0891504f3a91237410d3dd654b331b714cad67574638a7218e8ee3cf3b9b27de",
+        "loaded_native_material_sha256": "e92bc9898d4a6c5480506aec2f99696643173794ff89f6f3e00afe132e5fb241",
+        "dt_s": 7.94406195637919e-17,
+        "tensor": {
+          "samples": 262440,
+          "equal": 256543,
+          "max_abs_by_component": [
+            0.0,
+            2.9103830456733704e-11,
+            0.0,
+            1.1641532182693481e-10,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.960464477539063e-08
+          ]
+        },
+        "links": {
+          "samples": 116640,
+          "equal": 116616,
+          "max_abs_by_component": [
+            1.4551915228366852e-11,
+            1.4551915228366852e-11,
+            1.4551915228366852e-11,
+            1.4551915228366852e-11
+          ]
+        }
+      }
+    ]
+  },
+  "constitutive_absolute_gate": 3e-07,
+  "shared_constitutive_gate": true,
+  "shared_volume": "Within 2 mesh cells of the annulus and both horizontal interfaces, beyond 0.75 \u00b5m from either tangent plane and at least 3 cells from the nearer bus core. Signed reciprocal edges and all nine Yee rows tested against actual whole-grid native material identities on every mesh.",
+  "peak_wavelengths_nm_by_mesh_and_window": [
+    [
+      1545.675,
+      1545.675,
+      1545.675
+    ],
+    [
+      1544.775,
+      1544.775,
+      1544.775
+    ]
+  ],
+  "observed_loaded_mesh_displacement_nm": [
+    -0.8999999999999009,
+    -0.8999999999999009
+  ],
+  "per_placement": {
+    "nominal": {
+      "equivalent_peak_displacement_nm": [
+        -0.8803485902755259,
+        -0.8715327241057835
+      ],
+      "full_roundtrip_phase_change_rad": [
+        -0.20509303808394802,
+        -0.20275457901078506
+      ],
+      "n": 108
+    },
+    "moved": {
+      "equivalent_peak_displacement_nm": [
+        -0.8772306222177839,
+        -0.8629460206481809
+      ],
+      "full_roundtrip_phase_change_rad": [
+        -0.20435342738641546,
+        -0.20103575724164524
+      ],
+      "n": 54
+    }
+  },
+  "evaluations": {
+    "valid": 162
+  },
+  "raw_peak_neighbor_wavelength_brackets_nm": [
+    [
+      1545.6499999999999,
+      1545.7
+    ],
+    [
+      1544.75,
+      1544.8
+    ]
+  ],
+  "continuous_peak_location_assumption": "A smooth single local maximum lies between the two adjacent lower-power samples. The true maximum is not required to lie within half a grid step.",
+  "equivalent_fine_wavelength_over_coarse_neighbors_and_both_strides_nm": [
+    1544.769407571756,
+    1544.8372518972437
+  ],
+  "fine_measured_minus_predicted_with_neighbor_and_interpolation_controls_nm": [
+    -0.08725189724373195,
+    0.03059242824406283
+  ],
+  "bend_qualified_at_both_bracketing_wavelengths": [
+    {
+      "wavelength_nm": 1544.5,
+      "local": true,
+      "mesh": false
+    },
+    {
+      "wavelength_nm": 1545.0,
+      "local": true,
+      "mesh": false
+    },
+    {
+      "wavelength_nm": 1545.5,
+      "local": true,
+      "mesh": false
+    },
+    {
+      "wavelength_nm": 1546.0,
+      "local": true,
+      "mesh": false
+    }
+  ],
+  "all_bend_local_masks_and_tensor_checks": true,
+  "signed_observed_minus_uncoupled_prediction_nm": [
+    -0.037053979351719946,
+    -0.019651409724374957
+  ],
+  "scope": "Secondary diagnostic devised after viewing the two unshifted loaded peak wavelengths. Interpolate unwrapped measured phase linearly in vacuum wavenumber over a fixed \u00b13.5 nm interval, gated on the original arc winding, loss, time and termination controls. Find the finer wavelength with the same two-half-circle phase as the coarser peak. The registered raw traces and independent finite windows determine the envelope. Bus loading, radiation, exact external coupling phase, and position of a power maximum relative to its pole are absent from the phase-only predictor. Differences cannot be attributed uniquely to any of them. Half-cell devices have another azimuthal material registration and are excluded."
+}

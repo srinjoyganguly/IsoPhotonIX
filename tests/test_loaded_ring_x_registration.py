@@ -60,3 +60,23 @@ class RegisteredLoadedRingTests(unittest.TestCase):
         self.assertTrue(all(x['qualified'] for x in first))
         p[0,:,2]=np.exp(-((WAVES-1.547)/.0005)**2)
         self.assertFalse(peaks({'power':p,'power_valid':valid})[1]['qualified'])
+
+    def test_equal_phase_wavelength_follows_optical_path_and_signed_group_delay(self):
+        from scripts.compare_loaded_ring_arc_phase import WAVES as waves, equivalent_phase
+        k = 2*np.pi/waves
+        length = np.pi*3.1
+        indices = (2.4, 2.3986)
+        coarse, fine = [np.exp(1j*n*k*length) for n in indices]
+        usable = np.ones(len(waves), dtype=bool)
+        w0 = 1.545675
+        expected = 1000*w0*(indices[1]/indices[0]-1)
+        for stride, origin in ((1,0), (2,0), (2,1)):
+            root, reason = equivalent_phase(coarse, fine, w0, usable, stride, origin)
+            self.assertEqual(reason, 'valid')
+            self.assertAlmostEqual(root[0], expected, places=9)
+        self.assertEqual(equivalent_phase(coarse.conj(), fine, w0, usable)[1],
+                         'nonpositive_group_delay_or_unresolved_increment')
+        self.assertEqual(equivalent_phase(coarse, np.exp(1j*2.42*k*length), w0, usable)[1],
+                         'no_equal_phase_root_in_band')
+        usable[np.argmin(abs(waves-w0))] = False
+        self.assertEqual(equivalent_phase(coarse, fine, w0, usable)[1], 'local_or_winding_mask')
