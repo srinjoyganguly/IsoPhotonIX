@@ -1,5 +1,7 @@
 """Read both counter-propagating states at the unshifted ring's east and west tangents."""
 import argparse
+import importlib.metadata
+import sys
 import json
 from pathlib import Path
 import time
@@ -173,6 +175,7 @@ def acquire(case,directory,geometry):
     if not receipt.exists():
         receipt.write_text(json.dumps(dict(case=case,stage_sha256=loaded.digest(dirpath/(case+'.json')),
                   geometry_certificate_sha256=loaded.digest(geometry),pre_run_MiB=before,post_run_MiB=dict(zip(before,memory())),
+                  python=sys.version.split()[0],versions={k:importlib.metadata.version(k) for k in ('numpy','scipy','fdtdx','jax','jaxlib','tidy3d','jax-cuda12-plugin')},
                   worker_wall_s=time.monotonic()-started),indent=2)+'\n')
     print(case,m['performance']['cuda_event_elapsed_seconds'],m['performance']['steps'],flush=True)
 

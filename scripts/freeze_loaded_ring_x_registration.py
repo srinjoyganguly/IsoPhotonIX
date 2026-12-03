@@ -11,12 +11,14 @@ from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 def sha(content):return hashlib.sha256(content).hexdigest()
 
 
-def inputs(root):
+def inputs(root, direction=False):
     from scripts.ring_stage_provenance import RING_SOURCE_FILES
     stack=set(Path(p) for p in RING_SOURCE_FILES)
     stack.update(Path('scripts')/(name+'.py') for name in ('run_loaded_ring_x_registration',
         'loaded_ring_x_registration','qualify_loaded_ring_x_registration','loaded_ring_x_spectra',
         'freeze_loaded_ring_x_registration','reciprocal_ring_wall','grating_cuda_identity','profile_ring_wall_memory'))
+    if direction:
+        stack.update(Path('scripts')/(n+'.py') for n in ('loaded_ring_direction','loaded_ring_direction_analysis'))
     root_modules={'backend','scripts','isophotonix'}
     seen=set()
     while stack:
@@ -48,13 +50,14 @@ def inputs(root):
         p=docs/(n+'.json')
         if not p.is_file():raise FileNotFoundError(p)
         seen.add(p.relative_to(root))
+    if direction:seen.add(Path('docs/verification/loaded-ring-direction-protocol.json'))
     return sorted(seen)
 
 
-def freeze(root,directory):
+def freeze(root,directory,direction=False):
     directory.mkdir(parents=True,exist_ok=True);zip_path=directory/'registered-numerics.zip';stage=directory/'frozen-source'
     if zip_path.exists() or stage.exists():raise FileExistsError('Use the existing verified freeze or choose a new directory.')
-    stage.mkdir();files=inputs(root);hashes={}
+    stage.mkdir();files=inputs(root,direction);hashes={}
     with ZipFile(zip_path,'x',compression=ZIP_DEFLATED) as z:
         for p in files:
             b=(root/p).read_bytes();hashes[p.as_posix()]=sha(b)
@@ -73,4 +76,5 @@ def freeze(root,directory):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--directory',required=True,type=Path)
-    a=p.parse_args();freeze(Path(__file__).resolve().parents[1],a.directory.resolve())
+    p.add_argument('--directional',action='store_true',help='Also freeze the matched internal ring observers and signed-field analysis.')
+    a=p.parse_args();freeze(Path(__file__).resolve().parents[1],a.directory.resolve(),a.directional)

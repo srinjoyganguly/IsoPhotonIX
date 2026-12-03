@@ -111,12 +111,15 @@ def healthy(result):
 
 
 def stage_data(data):
-    all_data={};identities={};timing={}
+    all_data={};identities={};timing={};implementations=set()
     for role in ORDER:
         mp=data/(role+'.json');npz=data/(role+'.npz');res=data/(role+'-resource.json')
         m=json.loads(mp.read_bytes());r=json.loads(res.read_bytes())
         if m['config']!=configuration(role) or digest(npz)!=m['arrays_sha256'] or r['stage_sha256']!=digest(mp):
             raise ValueError('Stage geometry, raw data, or resource receipt differs: '+role)
+        implementations.add(json.dumps([m['sources'],m['versions'],r['versions'],r['python'],m['device_name'],r['geometry_certificate_sha256']],sort_keys=True))
+        if m['performance']['platform']!='gpu' or 'NVIDIA' not in m['device_name']:
+            raise ValueError('Expected native NVIDIA CUDA execution for '+role)
         with np.load(npz,allow_pickle=False) as f:a=dict(f)
         count=len(a['time_um_c'])
         if (not np.array_equal(a['surface_wavelength_um'],WAVELENGTHS) or not np.array_equal(a['surface_window_fraction'],FRACTIONS)
@@ -132,6 +135,7 @@ def stage_data(data):
         timing[role]={'id':perf['acquisition_id'],'cuda_s':perf['cuda_event_elapsed_seconds'],
              'wall_s':m['wall_s'],'cells':perf['cells'],'steps':perf['steps'],'device':perf['device_kind'],
              'pre_run_MiB':r['pre_run_MiB'],'post_run_MiB':r['post_run_MiB']}
+    if len(implementations)!=1:raise ValueError('Mixed numerical implementations, devices or installations.')
     if len({v['id'] for v in timing.values()})!=len(ORDER):raise ValueError('A native acquisition ID is duplicated.')
     return all_data,identities,timing
 
