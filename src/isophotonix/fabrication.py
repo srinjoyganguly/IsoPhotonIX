@@ -6,11 +6,11 @@ from tempfile import NamedTemporaryFile
 from pathlib import Path
 from ._resources import activate_backend
 activate_backend()
-from backend.etch_profile import prepare_profile,example_profile
+from backend.etch_profile import prepare_profile,example_profile,measured_die_corner
 from backend.gds_exchange import MAX_GDS_BYTES
 from backend.project import parse_json
 
-__all__=['example_profile','fabricate_profile']
+__all__=['example_profile','fabricate_profile','measured_die_corner']
 
 
 def fabricate_profile(recipe,*,target,mask=None,process=None,top_cell=None,resolution=24,duration_fs=35.,wavelength_um=1.55):
@@ -53,6 +53,10 @@ def _publish(documents):
 def add_cli(commands):
     sub=commands.add_parser('fabricate',help='make a finite 3D etched strip or rib cross-section from a protected mask')
     actions=sub.add_subparsers(dest='operation',required=True)
+    corner=actions.add_parser('measured-corner',help='derive an etched recipe from paired measured die means')
+    corner.add_argument('--die',required=True,choices=('center','edge'))
+    corner.add_argument('--record',type=Path,required=True,help='new measurement and assumption receipt')
+    corner.add_argument('-o','--output',type=Path,required=True)
     example=actions.add_parser('example');example.add_argument('-o','--output',type=Path,required=True)
     build=actions.add_parser('build');build.add_argument('recipe',type=Path);build.add_argument('--target',choices=['meep/cpu'],required=True)
     build.add_argument('--mask',type=Path);build.add_argument('--process',type=Path);build.add_argument('--top-cell')
@@ -62,6 +66,11 @@ def add_cli(commands):
 
 
 def run_cli(args):
+    if args.operation=='measured-corner':
+        if args.output.resolve()==args.record.resolve():raise ValueError('Choose distinct recipe and record files.')
+        recipe,record=measured_die_corner(args.die)
+        _publish([(args.output,recipe),(args.record,record)])
+        return 0
     if args.operation=='example':_publish([(args.output,example_profile())]);return 0
     if args.record and args.record.resolve()==args.output.resolve():raise ValueError('Choose two distinct new files.')
     result=fabricate_profile(_document(args.recipe),target=args.target,mask=args.mask,

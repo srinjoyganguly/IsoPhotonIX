@@ -23,10 +23,22 @@ export function EtchedProfileFields({change}:{change:(p:Project|null)=>void}){
   const [base,setBase]=useState<Recipe>(),[values,setValues]=useState<Record<string,string>>({});
   const [target,setTarget]=useState(''),[mesh,setMesh]=useState('24'),[mask,setMask]=useState<File>(),[stack,setStack]=useState<File>();
   const [preview,setPreview]=useState<Preview>(),[error,setError]=useState(''),[busy,setBusy]=useState(false),[retry,setRetry]=useState(0);
+  const [preset,setPreset]=useState('example');
+  const [measurement,setMeasurement]=useState<{source:string;optically_extracted_mean_base_width_nm:number;optically_extracted_mean_height_nm:number}>();
   const revision=useRef(0);
   function invalidate(){revision.current++;setBusy(false);setPreview(undefined);setError('');change(null);}
-  useEffect(()=>{let alive=true;request<Recipe>('/api/fabrication/etch-profile/example').then(r=>{if(alive){setBase(r);setError('');}})
-    .catch(e=>{if(alive)setError(e.message);});return()=>{alive=false;revision.current++;change(null);};},[change,retry]);
+  useEffect(()=>{
+    let alive=true;
+    if(preset==='example'){
+      request<Recipe>('/api/fabrication/etch-profile/example').then(r=>{if(alive){setBase(r);setMeasurement(undefined);}})
+        .catch(e=>{if(alive)setError(e.message);});
+    } else {
+      request<{recipe:Recipe;measurement:NonNullable<typeof measurement>}>('/api/fabrication/etch-profile/measured/'+preset)
+        .then(v=>{if(alive){setBase(v.recipe);setMeasurement(v.measurement);}})
+        .catch(e=>{if(alive)setError(e.message);});
+    }
+    return()=>{alive=false;revision.current++;change(null);};
+  },[change,retry,preset]);
   async function review(){
     if(!base || !target)return;
     const sequence=++revision.current;setBusy(true);setPreview(undefined);setError('');change(null);
@@ -49,11 +61,16 @@ export function EtchedProfileFields({change}:{change:(p:Project|null)=>void}){
   function download(){
     if(!preview)return;
     const {recipe,report,mask_provenance,estimate}=preview;
-    const url=URL.createObjectURL(new Blob([JSON.stringify({recipe,report,mask_provenance,estimate},null,2)],{type:'application/json'}));
+    const url=URL.createObjectURL(new Blob([JSON.stringify({recipe,report,mask_provenance,estimate,starting_measurement:measurement},null,2)],{type:'application/json'}));
     const a=document.createElement('a');a.href=url;a.download='etched-fabrication-record.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   if(!base)return <p role={error?'alert':'status'}>{error||'Reading etch recipe…'} {error&&<button type="button" onClick={()=>setRetry(n=>n+1)}>Retry</button>}</p>;
   return <fieldset><legend>Protected mask and etch</legend>
+    <label>Starting process <select aria-label="Starting process" value={preset} onChange={e=>{invalidate();setBase(undefined);setValues({});setMask(undefined);setStack(undefined);setPreset(e.target.value);}}>
+      <option value="example">Example etch</option><option value="center">Xing et al. · wafer centre die</option>
+      <option value="edge">Xing et al. · wafer edge die</option></select></label>
+    {measurement&&<p>Optically extracted die means for the 450 nm mask: base width {measurement.optically_extracted_mean_base_width_nm} nm,
+      {' '}film height {measurement.optically_extracted_mean_height_nm} nm. <a href={measurement.source} target="_blank" rel="noreferrer">Published measurements, Table 4</a></p>}
     <p>Wafer height runs along +y. Light propagates along +z. A positive angle widens each rail at its base.</p>
     <details><summary>Use a local GDS mask</summary><p>Choose straight protected rectangles along GDS x on one process layer. Their width, length and film height come from the files.</p>
       <label>Protected GDS mask<input type="file" accept=".gds,.gdsii" onChange={e=>{invalidate();setMask(e.target.files?.[0]);}}/></label>

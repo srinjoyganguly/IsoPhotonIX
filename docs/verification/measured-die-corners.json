@@ -1,0 +1,624 @@
+{
+  "schema": "isophotonix-paired-measured-die-means-v1",
+  "citation": "https://doi.org/10.1364/PRJ.6.001008",
+  "published_input": "Table 4 paired width/height means and uncertainties, Fig. 2/Section 6 sidewall assumption.",
+  "published_source_sha256": "98f6a56bdc99006801a8ba0692da8c17243138831cd09c9e39b130aff06fa4df",
+  "conditions": {
+    "wavelength_um": 1.55,
+    "core_index": 3.48,
+    "cladding_index": 1.44,
+    "sidewall_from_wafer_deg": 85
+  },
+  "independent_analytic_guide": [
+    {
+      "analytic_neff": 2.4151396037404456,
+      "measured_neff": 2.4151627258787562,
+      "absolute_error": 2.312213831068277e-05,
+      "a_um": 1.2,
+      "b_um": 0.6,
+      "index": 2.5,
+      "wavelength_um": 1.55,
+      "element_order": 1
+    },
+    {
+      "analytic_neff": 2.4151396037404456,
+      "measured_neff": 2.4151396032455508,
+      "absolute_error": 4.948947918137492e-10,
+      "a_um": 1.2,
+      "b_um": 0.6,
+      "index": 2.5,
+      "wavelength_um": 1.55,
+      "element_order": 2
+    }
+  ],
+  "results": {
+    "center": {
+      "measurement": {
+        "schema": "isophotonix-extracted-die-mean-v1",
+        "die_xy": [
+          0,
+          0
+        ],
+        "nominal_mask_nm": 450.0,
+        "optically_extracted_mean_base_width_nm": 469.34,
+        "optically_extracted_mean_height_nm": 211.58,
+        "within_die_std_width_nm": 1.26,
+        "within_die_std_height_nm": 0.3,
+        "extraction_error_nm": {
+          "width": 0.37,
+          "height": 0.26
+        },
+        "sidewall_angle_from_wafer_plane_deg": 85.0,
+        "derived_top_width_nm": 432.31829714236994,
+        "source": "https://doi.org/10.1364/PRJ.6.001008",
+        "source_location": "Table 4, Sec. 6 and Fig. 2(a)",
+        "scope": "One oxide-clad process and mask width. Each corner preserves both means from the same die."
+      },
+      "conforming_fem": [
+        {
+          "neff": 2.325295428717076,
+          "elapsed_s": 13.710293256999648,
+          "elements": 3800,
+          "vector_dofs": 26953,
+          "core_area_um2": 0.09538643125469133,
+          "analytic_area_um2": 0.09538643125469132,
+          "span_um": 3.0,
+          "cells_over_height": 10,
+          "flipped_diagonal": false,
+          "element_order": 2,
+          "quasi_te_fraction": 0.9752289522450985,
+          "die": "center",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46934,
+          "height_um": 0.21158000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.3211914003450915,
+          "elapsed_s": 1.9513678690000233,
+          "elements": 4620,
+          "vector_dofs": 9435,
+          "core_area_um2": 0.09538643125469133,
+          "analytic_area_um2": 0.09538643125469132,
+          "span_um": 3.0,
+          "cells_over_height": 12,
+          "flipped_diagonal": false,
+          "die": "center",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46934,
+          "height_um": 0.21158000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.325261592198424,
+          "elapsed_s": 28.06070999900021,
+          "elements": 5612,
+          "vector_dofs": 39713,
+          "core_area_um2": 0.09538643125469133,
+          "analytic_area_um2": 0.09538643125469132,
+          "span_um": 3.0,
+          "cells_over_height": 14,
+          "flipped_diagonal": false,
+          "element_order": 2,
+          "quasi_te_fraction": 0.9752164262576583,
+          "die": "center",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46934,
+          "height_um": 0.21158000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.325261540833961,
+          "elapsed_s": 31.031949088000147,
+          "elements": 6968,
+          "vector_dofs": 49253,
+          "core_area_um2": 0.09538643125469133,
+          "analytic_area_um2": 0.09538643125469132,
+          "span_um": 4.0,
+          "cells_over_height": 14,
+          "flipped_diagonal": true,
+          "element_order": 2,
+          "quasi_te_fraction": 0.9752164385035431,
+          "die": "center",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46934,
+          "height_um": 0.21158000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.3229099729326528,
+          "elapsed_s": 2.9600175870000385,
+          "elements": 7488,
+          "vector_dofs": 15225,
+          "core_area_um2": 0.09538643125469132,
+          "analytic_area_um2": 0.09538643125469132,
+          "span_um": 3.0,
+          "cells_over_height": 18,
+          "flipped_diagonal": false,
+          "die": "center",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46934,
+          "height_um": 0.21158000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.3229094814801954,
+          "elapsed_s": 5.05779712399999,
+          "elements": 9048,
+          "vector_dofs": 18369,
+          "core_area_um2": 0.09538643125469132,
+          "analytic_area_um2": 0.09538643125469132,
+          "span_um": 4.0,
+          "cells_over_height": 18,
+          "flipped_diagonal": true,
+          "die": "center",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46934,
+          "height_um": 0.21158000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.325368106712563,
+          "elapsed_s": 7.1332146249997095,
+          "elements": 2368,
+          "vector_dofs": 16853,
+          "core_area_um2": 0.09538643125469132,
+          "analytic_area_um2": 0.09538643125469132,
+          "span_um": 3.0,
+          "cells_over_height": 6,
+          "flipped_diagonal": false,
+          "element_order": 2,
+          "quasi_te_fraction": 0.975242837982643,
+          "die": "center",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46934,
+          "height_um": 0.21158000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.317495422039802,
+          "elapsed_s": 1.331038633999924,
+          "elements": 3168,
+          "vector_dofs": 6497,
+          "core_area_um2": 0.09538643125469132,
+          "analytic_area_um2": 0.09538643125469132,
+          "span_um": 3.0,
+          "cells_over_height": 8,
+          "flipped_diagonal": false,
+          "die": "center",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46934,
+          "height_um": 0.21158000000000002,
+          "wavelength_um": 1.55
+        }
+      ],
+      "mpb": [
+        {
+          "die": "center",
+          "mesh": 64,
+          "bottom_width_um": 0.46934,
+          "top_width_um": 0.43231829714236997,
+          "height_um": 0.21158000000000002,
+          "neff": 2.334752973057287,
+          "elapsed_cpu_worker_s": 3.4386844139999084,
+          "electric_y_fraction": 0.7440781360206923,
+          "computed_frequency_per_um": 0.6451612903220679,
+          "group_velocity": 0.24226393437426536,
+          "grid_shape": [
+            192,
+            192
+          ]
+        },
+        {
+          "die": "center",
+          "mesh": 96,
+          "bottom_width_um": 0.46934,
+          "top_width_um": 0.43231829714236997,
+          "height_um": 0.21158000000000002,
+          "neff": 2.359177844045742,
+          "elapsed_cpu_worker_s": 8.401561769999716,
+          "electric_y_fraction": 0.7532653304850762,
+          "computed_frequency_per_um": 0.6451612903188155,
+          "group_velocity": 0.24335635808011272,
+          "grid_shape": [
+            288,
+            288
+          ]
+        },
+        {
+          "die": "center",
+          "mesh": 128,
+          "bottom_width_um": 0.46934,
+          "top_width_um": 0.43231829714236997,
+          "height_um": 0.21158000000000002,
+          "neff": 2.3481469299979048,
+          "elapsed_cpu_worker_s": 13.544762960000298,
+          "electric_y_fraction": 0.7487684146224782,
+          "computed_frequency_per_um": 0.6451612903223826,
+          "group_velocity": 0.24261244236100935,
+          "grid_shape": [
+            384,
+            384
+          ]
+        },
+        {
+          "die": "center",
+          "mesh": 192,
+          "bottom_width_um": 0.46934,
+          "top_width_um": 0.43231829714236997,
+          "height_um": 0.21158000000000002,
+          "neff": 2.351208955131316,
+          "elapsed_cpu_worker_s": 27.074600058000215,
+          "electric_y_fraction": 0.7499411005402302,
+          "computed_frequency_per_um": 0.6451612903218233,
+          "group_velocity": 0.24279690996449366,
+          "grid_shape": [
+            576,
+            576
+          ]
+        },
+        {
+          "die": "center",
+          "mesh": 256,
+          "bottom_width_um": 0.46934,
+          "top_width_um": 0.43231829714236997,
+          "height_um": 0.21158000000000002,
+          "neff": 2.3538262127903673,
+          "elapsed_cpu_worker_s": 55.37634239700037,
+          "electric_y_fraction": 0.7510408919189444,
+          "computed_frequency_per_um": 0.6451612903219838,
+          "group_velocity": 0.2429617579678906,
+          "grid_shape": [
+            768,
+            768
+          ]
+        }
+      ],
+      "local_tidy3d": [
+        {
+          "die": "center",
+          "resolution": 48,
+          "neff": 2.3912217368279376,
+          "neff_imag": 0.0,
+          "seconds": 7.097849878999114,
+          "mode_index": 0,
+          "tidy3d_version": "2.11.2",
+          "backend": "local CPU mode solver"
+        },
+        {
+          "die": "center",
+          "resolution": 80,
+          "neff": 2.331224412410622,
+          "neff_imag": 0.0,
+          "seconds": 21.621450049000487,
+          "mode_index": 0,
+          "tidy3d_version": "2.11.2",
+          "backend": "local CPU mode solver"
+        }
+      ],
+      "meep_field": {
+        "shape": [
+          128,
+          80,
+          112
+        ],
+        "steps": 672,
+        "duration_fs": 35.02422999580597,
+        "measured_components": [
+          "Ex",
+          "Ey",
+          "Ez"
+        ],
+        "native_sha256": "ec97329a8593c544b62abbdf9ce9e1897a119bbbb7224a615171eb2f5dd43aa6"
+      },
+      "fem_neff": 2.325261592198424,
+      "magnitude_change_10_to_14": 3.383651865229709e-05,
+      "magnitude_change_larger_window_flipped_mesh": 5.136446290521235e-08,
+      "highest_mpb_minus_fem": 0.028564620591943424,
+      "highest_local_tidy3d_minus_fem": 0.005962820212197961
+    },
+    "edge": {
+      "measurement": {
+        "schema": "isophotonix-extracted-die-mean-v1",
+        "die_xy": [
+          -2,
+          2
+        ],
+        "nominal_mask_nm": 450.0,
+        "optically_extracted_mean_base_width_nm": 463.88,
+        "optically_extracted_mean_height_nm": 212.86,
+        "within_die_std_width_nm": 1.18,
+        "within_die_std_height_nm": 0.42,
+        "extraction_error_nm": {
+          "width": 0.37,
+          "height": 0.26
+        },
+        "sidewall_angle_from_wafer_plane_deg": 85.0,
+        "derived_top_width_nm": 426.6343261637436,
+        "source": "https://doi.org/10.1364/PRJ.6.001008",
+        "source_location": "Table 4, Sec. 6 and Fig. 2(a)",
+        "scope": "One oxide-clad process and mask width. Each corner preserves both means from the same die."
+      },
+      "conforming_fem": [
+        {
+          "neff": 2.3182661783345075,
+          "elapsed_s": 19.98280123800032,
+          "elements": 3800,
+          "vector_dofs": 26953,
+          "core_area_um2": 0.09477743973360725,
+          "analytic_area_um2": 0.09477743973360724,
+          "span_um": 3.0,
+          "cells_over_height": 10,
+          "flipped_diagonal": false,
+          "element_order": 2,
+          "quasi_te_fraction": 0.9744013693964689,
+          "die": "edge",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46388,
+          "height_um": 0.21286000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.314110967120916,
+          "elapsed_s": 1.5107352850000098,
+          "elements": 4536,
+          "vector_dofs": 9265,
+          "core_area_um2": 0.09477743973360725,
+          "analytic_area_um2": 0.09477743973360724,
+          "span_um": 3.0,
+          "cells_over_height": 12,
+          "flipped_diagonal": false,
+          "die": "edge",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46388,
+          "height_um": 0.21286000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.3182312722963667,
+          "elapsed_s": 21.950954967000143,
+          "elements": 5612,
+          "vector_dofs": 39713,
+          "core_area_um2": 0.09477743973360724,
+          "analytic_area_um2": 0.09477743973360724,
+          "span_um": 3.0,
+          "cells_over_height": 14,
+          "flipped_diagonal": false,
+          "element_order": 2,
+          "quasi_te_fraction": 0.9743879787404955,
+          "die": "edge",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46388,
+          "height_um": 0.21286000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.318231220164164,
+          "elapsed_s": 27.92949300300006,
+          "elements": 6968,
+          "vector_dofs": 49253,
+          "core_area_um2": 0.09477743973360724,
+          "analytic_area_um2": 0.09477743973360724,
+          "span_um": 4.0,
+          "cells_over_height": 14,
+          "flipped_diagonal": true,
+          "element_order": 2,
+          "quasi_te_fraction": 0.9743879911183195,
+          "die": "edge",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46388,
+          "height_um": 0.21286000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.315870037660632,
+          "elapsed_s": 2.950572245999865,
+          "elements": 7384,
+          "vector_dofs": 15015,
+          "core_area_um2": 0.09477743973360725,
+          "analytic_area_um2": 0.09477743973360724,
+          "span_um": 3.0,
+          "cells_over_height": 18,
+          "flipped_diagonal": false,
+          "die": "edge",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46388,
+          "height_um": 0.21286000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.3158695149785973,
+          "elapsed_s": 5.9510615290000715,
+          "elements": 8932,
+          "vector_dofs": 18135,
+          "core_area_um2": 0.09477743973360725,
+          "analytic_area_um2": 0.09477743973360724,
+          "span_um": 4.0,
+          "cells_over_height": 18,
+          "flipped_diagonal": true,
+          "die": "edge",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46388,
+          "height_um": 0.21286000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.31834166368539,
+          "elapsed_s": 7.062261521000437,
+          "elements": 2368,
+          "vector_dofs": 16853,
+          "core_area_um2": 0.09477743973360725,
+          "analytic_area_um2": 0.09477743973360724,
+          "span_um": 3.0,
+          "cells_over_height": 6,
+          "flipped_diagonal": false,
+          "element_order": 2,
+          "quasi_te_fraction": 0.9744178378131582,
+          "die": "edge",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46388,
+          "height_um": 0.21286000000000002,
+          "wavelength_um": 1.55
+        },
+        {
+          "neff": 2.3102708738488205,
+          "elapsed_s": 1.2752001809994908,
+          "elements": 3096,
+          "vector_dofs": 6351,
+          "core_area_um2": 0.09477743973360725,
+          "analytic_area_um2": 0.09477743973360724,
+          "span_um": 3.0,
+          "cells_over_height": 8,
+          "flipped_diagonal": false,
+          "die": "edge",
+          "femwell": "0.1.12",
+          "skfem": "12.0.2",
+          "bottom_width_um": 0.46388,
+          "height_um": 0.21286000000000002,
+          "wavelength_um": 1.55
+        }
+      ],
+      "mpb": [
+        {
+          "die": "edge",
+          "mesh": 64,
+          "bottom_width_um": 0.46388,
+          "top_width_um": 0.42663432616374364,
+          "height_um": 0.21286000000000002,
+          "neff": 2.335601529933314,
+          "elapsed_cpu_worker_s": 2.9015715840005214,
+          "electric_y_fraction": 0.7424426688327987,
+          "computed_frequency_per_um": 0.6451612903220915,
+          "group_velocity": 0.24189113001389229,
+          "grid_shape": [
+            192,
+            192
+          ]
+        },
+        {
+          "die": "edge",
+          "mesh": 96,
+          "bottom_width_um": 0.46388,
+          "top_width_um": 0.42663432616374364,
+          "height_um": 0.21286000000000002,
+          "neff": 2.3287671796595264,
+          "elapsed_cpu_worker_s": 8.397438011000304,
+          "electric_y_fraction": 0.7395004366831748,
+          "computed_frequency_per_um": 0.6451612903215345,
+          "group_velocity": 0.24138965254430234,
+          "grid_shape": [
+            288,
+            288
+          ]
+        },
+        {
+          "die": "edge",
+          "mesh": 128,
+          "bottom_width_um": 0.46388,
+          "top_width_um": 0.42663432616374364,
+          "height_um": 0.21286000000000002,
+          "neff": 2.3514127662403475,
+          "elapsed_cpu_worker_s": 12.387654662000386,
+          "electric_y_fraction": 0.7482308027242727,
+          "computed_frequency_per_um": 0.645161290321655,
+          "group_velocity": 0.24240878753748504,
+          "grid_shape": [
+            384,
+            384
+          ]
+        },
+        {
+          "die": "edge",
+          "mesh": 192,
+          "bottom_width_um": 0.46388,
+          "top_width_um": 0.42663432616374364,
+          "height_um": 0.21286000000000002,
+          "neff": 2.3554037674078803,
+          "elapsed_cpu_worker_s": 25.644058417999986,
+          "electric_y_fraction": 0.7497640263362984,
+          "computed_frequency_per_um": 0.6451612903215941,
+          "group_velocity": 0.24257433162128605,
+          "grid_shape": [
+            576,
+            576
+          ]
+        },
+        {
+          "die": "edge",
+          "mesh": 256,
+          "bottom_width_um": 0.46388,
+          "top_width_um": 0.42663432616374364,
+          "height_um": 0.21286000000000002,
+          "neff": 2.3437639585660133,
+          "elapsed_cpu_worker_s": 65.26191040699996,
+          "electric_y_fraction": 0.7451662727485494,
+          "computed_frequency_per_um": 0.645161290321359,
+          "group_velocity": 0.24201034340137864,
+          "grid_shape": [
+            768,
+            768
+          ]
+        }
+      ],
+      "local_tidy3d": [
+        {
+          "die": "edge",
+          "resolution": 48,
+          "neff": 2.3825658597257586,
+          "neff_imag": 0.0,
+          "seconds": 5.486319252000612,
+          "mode_index": 0,
+          "tidy3d_version": "2.11.2",
+          "backend": "local CPU mode solver"
+        },
+        {
+          "die": "edge",
+          "resolution": 80,
+          "neff": 2.3210301491731173,
+          "neff_imag": 0.0,
+          "seconds": 22.096490853000432,
+          "mode_index": 0,
+          "tidy3d_version": "2.11.2",
+          "backend": "local CPU mode solver"
+        }
+      ],
+      "meep_field": {
+        "shape": [
+          128,
+          80,
+          112
+        ],
+        "steps": 672,
+        "duration_fs": 35.02422999580597,
+        "measured_components": [
+          "Ex",
+          "Ey",
+          "Ez"
+        ],
+        "native_sha256": "6e88f327221b69b652bc9f783c965bbda2dcd9601d8d311bfce905d76815d58c"
+      },
+      "fem_neff": 2.3182312722963667,
+      "magnitude_change_10_to_14": 3.4906038140825046e-05,
+      "magnitude_change_larger_window_flipped_mesh": 5.21322025548443e-08,
+      "highest_mpb_minus_fem": 0.025532686269646554,
+      "highest_local_tidy3d_minus_fem": 0.0027988768767506222
+    }
+  },
+  "edge_minus_center_predicted_neff": -0.007030319902057158,
+  "interpretation": "Geometry measurements come from the publication; the indices and optical fields are local predictions. The conforming FEM has explicit boundary/mesh checks. Native MPB and staircase Tidy3D differences are retained. These two die means do not determine a wafer yield or foundry validation."
+}

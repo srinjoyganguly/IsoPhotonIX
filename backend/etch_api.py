@@ -1,6 +1,6 @@
 """Local finite etched-profile authoring. Building a project does not launch a solver."""
 from fastapi import APIRouter,HTTPException,Request
-from .etch_profile import example_profile, prepare_profile
+from .etch_profile import example_profile, prepare_profile, measured_die_corner
 from .project_api import validation_error
 from .project import parse_json
 
@@ -11,6 +11,15 @@ BODY_LIMIT=6*1024**2
 @router.get('/example')
 def example():
     return example_profile()
+
+
+@router.get('/measured/{die}')
+def measured(die:str):
+    try:
+        recipe,record=measured_die_corner(die)
+        return {'recipe':recipe,'measurement':record}
+    except ValueError as exc:
+        raise validation_error(exc) from exc
 
 
 @router.post('')

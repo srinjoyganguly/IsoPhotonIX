@@ -101,6 +101,29 @@ def build_profile(value):
     return {'recipe':canonical,'geometry':scene,'report':report}
 
 
+def measured_die_corner(die):
+    """Construct Xing et al. Table 4 die means for the nominal 450 nm fully etched silicon strip."""
+    import math
+    samples = {'center':([0,0],469.34,211.58,1.26,.30),'edge':([-2,2],463.88,212.86,1.18,.42)}
+    if die not in samples:
+        raise ValueError('Choose the measured center or edge die from the 2018 200 mm wafer.')
+    location,width,height,sigma_width,sigma_height = samples[die]
+    top_nm = width-2*height*math.tan(math.radians(5.))
+    recipe = example_profile()
+    recipe.update(rails=[{'center_um':0.,'mask_width_um':.450}],film_height_um=height/1000,
+                  etch_depth_um=height/1000,sidewall_angle_deg=5.,side_bias_um=(top_nm-450)/2000,
+                  cladding_index=1.44)
+    recipe['material'].update(n=3.48,k=0.,reference_wavelength_um=1.55)
+    record = dict(schema='isophotonix-extracted-die-mean-v1',die_xy=location,nominal_mask_nm=450.,
+                  optically_extracted_mean_base_width_nm=width,optically_extracted_mean_height_nm=height,
+                  within_die_std_width_nm=sigma_width,within_die_std_height_nm=sigma_height,
+                  extraction_error_nm={'width':.37,'height':.26},sidewall_angle_from_wafer_plane_deg=85.,
+                  derived_top_width_nm=top_nm,source='https://doi.org/10.1364/PRJ.6.001008',
+                  source_location='Table 4, Sec. 6 and Fig. 2(a)',
+                  scope='One oxide-clad process and mask width. Each corner preserves both means from the same die.')
+    return recipe,record
+
+
 def profile_project(value,*,target,resolution=24,duration_fs=35.,wavelength_um=1.55):
     if target!='meep/cpu':
         raise ValueError('The qualified finite etched-profile study requires explicit Meep CPU.')
