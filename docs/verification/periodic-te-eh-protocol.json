@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-grating-complex-eh-control",
+  "original_protocol": "periodic-te-protocol.json",
+  "discovered": "Initial native field receiver sampled E only and used a separately integrated signed Poynting flux. The original plan specified both E and H. Keep these E-only results and remeasure the complete E/H receiver.",
+  "quantity": "Acquire native DFT Ez and colocated Hx on both planes; use 0.5*(Ez +/- Hx/q) for order-separated forward and backward waves, q=ky/k0, and normalize to the independently measured incident forward wave. Keep E-only cross-check, actual period, applied position, source and signed reflected flux.",
+  "campaign": "All three geometries at 16,32,64 cells/period. Tidy tooth uses already registered long settling windows 320+80 um/c. Other geometries continue with 160+40 um/c. Two stages per acquisition, five native wavelengths. Same primary gates. Report directional versus E-only amplitudes, background return and flux closure. No fit or realignment.",
+  "registered_before_native_eh_acquisition": true
+}
