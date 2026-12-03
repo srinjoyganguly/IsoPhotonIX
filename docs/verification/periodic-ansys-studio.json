@@ -1,0 +1,35 @@
+{
+  "schema": "isophotonix-slanted-studio",
+  "job": "967eafd6d25049e5a7dd5df06103141b",
+  "requested_slices": 24,
+  "editable_solids": 30,
+  "device": "CPU / NumPy",
+  "native_order_minus_one": 0.9471116671051846,
+  "reference": 0.9469049454004812,
+  "balance": 9.992007221626409e-16,
+  "field_shape": [
+    217,
+    249
+  ],
+  "source_sha256": "30e6c0346559d26921132ec88970fa6d4196c2c6f8ec7442d2c71406fd6a8be1",
+  "viewports": [
+    [
+      1440,
+      1000
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "verified_project_json": true,
+  "verified_result_api": true,
+  "native_coordinates": [
+    "Ey"
+  ],
+  "solver_timings": {
+    "synchronized_solver_wall_s": 0.20673694099968998,
+    "cuda_event_elapsed_seconds": null,
+    "cuda_event_scope": null
+  }
+}

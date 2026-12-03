@@ -1,5 +1,6 @@
 """Persist and independently check native Fourier coefficients, order powers and reconstructed fields."""
 from importlib.metadata import version
+import hashlib
 import json
 from pathlib import Path
 
@@ -35,11 +36,13 @@ def acquire(config, output):
                       epsilon=np.array(profile['epsilon']))
         arrays[field_key]=np.array(profile[field_key+'_real'])+1j*np.array(profile[field_key+'_imag'])
     np.savez_compressed(output/'arrays.npz',**arrays)
+    with (output/'arrays.npz').open('rb') as stream:
+        array_hash=hashlib.file_digest(stream,'sha256').hexdigest()
     versions={'numpy':version('numpy'),'pydantic':version('pydantic')}
     if spec.device=='gpu':
         versions.update(jax=version('jax'),jaxlib=version('jaxlib'))
     return {'solver':'fourier-modal','device':spec.device,'actual_device':result['actual_device'],
-            'device_name':result['actual_device'],'versions':versions,'dimensions':'2D',
+            'device_name':result['actual_device'],'array_sha256':array_hash,'versions':versions,'dimensions':'2D',
             'precision':'complex128','field_component':component,'field_units':f'relative to unit incident {component} amplitude',
             'field_wavelength_index':field_index,'field_reason':rows[field_index].get('field_reason') or rows[field_index].get('reason'),'field_sampling':'Complex Fourier expansion sampled within the physical stack.',
             'source':{'type':'unit-amplitude monochromatic plane wave per wavelength','incidence_deg':spec.incidence_deg,
@@ -135,12 +138,18 @@ def read_arrays(output,config):
     return a
 
 
-def response(output):
+def response(output,expected_config=None):
     path=Path(output)
     from .archive_io import open_artifact
     with open_artifact(path/'metadata.json') as stream:
         m=json.load(stream)
     cfg=m['config']
+    if expected_config is not None and expected_config!=cfg:
+        raise ValueError('The saved diffraction metadata has different settings from the run record.')
+    if m.get('array_sha256'):
+        with open_artifact(path/'arrays.npz') as stream:
+            if hashlib.file_digest(stream,'sha256').hexdigest()!=m['array_sha256']:
+                raise ValueError('The saved diffraction arrays differ from the acquisition checksum.')
     a=read_arrays(path,cfg)
     samples=[]
     for j,w in enumerate(a['wavelength_um']):

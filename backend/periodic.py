@@ -36,22 +36,30 @@ class PeriodicTE(_Strict):
     wavelength_um: list[float] = Field(min_length=1, max_length=65)
     half_orders: int = Field(ge=1, le=63)
     field_wavelength_index: int | None = Field(default=None, ge=0)
-    layers: list[GratingLayer] = Field(min_length=1, max_length=10)
+    layers: list[GratingLayer] = Field(min_length=1, max_length=64)
     device: Literal['cpu','gpu']
 
     def layout(self):
         orders=2*self.half_orders+1
         unknowns=2*(len(self.layers)+1)*orders
+        cascaded=self.cascaded()
+        working_bytes=(32+10*len(self.layers))*16*orders**2 if cascaded else 12*16*unknowns**2
         return {'work_type':'spectral-boundary','orders':orders,'unknowns_per_wavelength':unknowns,
-                'wavelengths':len(self.wavelength_um),'planning_memory_mib':256+math.ceil(12*16*unknowns**2/2**20),
+                'boundary_method':'layer-scattering' if cascaded else 'dense-boundary',
+                'largest_linear_system':2*orders if cascaded else unknowns,
+                'layers':len(self.layers),'wavelengths':len(self.wavelength_um),
+                'planning_memory_mib':256+math.ceil(working_bytes/2**20),
                 'maximum_field_samples':160000}
+
+    def cascaded(self):
+        return len(self.layers)>6 or (2*self.half_orders+1)*(len(self.layers)+1)>512
 
     @model_validator(mode='after')
     def domain(self):
         if any(not .1 <= x <= 20 for x in self.wavelength_um) or self.wavelength_um != sorted(set(self.wavelength_um)):
             raise ValueError('Use distinct increasing wavelengths from 0.1 to 20 micrometres.')
-        if (2*self.half_orders+1)*(len(self.layers)+1)>512:
-            raise ValueError('This dense boundary-matching solver supports at most 1024 complex unknowns.')
+        if len(self.layers)>10 and len(self.layers)*(2*self.half_orders+1)**3*len(self.wavelength_um)>500_000_000:
+            raise ValueError('Split this large multilayer spectrum into smaller wavelength groups.')
         if self.field_wavelength_index is not None and self.field_wavelength_index >= len(self.wavelength_um):
             raise ValueError('The field wavelength index must select a native wavelength.')
         tangential = self.top_index*abs(math.sin(math.radians(self.incidence_deg)))
@@ -148,21 +156,10 @@ def _modes(layer, matrices, kx, xp):
     return vectors,q,(f@vectors)*q
 
 
-def _one(spec, wavelength, orders, dielectrics, xp, *, capture=False):
-    # A forward amplitude is defined at the illuminated face of its layer and
-    # a backward amplitude at the opposite face. Evanescent propagation thus decays both ways.
-    k0 = 2*np.pi/wavelength
-    kx = xp.asarray(spec.top_index*np.sin(np.deg2rad(spec.incidence_deg)) + orders*wavelength/spec.period_um)
-    n = len(orders)
-    eye = xp.eye(n,dtype=xp.complex128)
-    q0 = _root(spec.top_index**2-kx**2,max(spec.top_index**2,float(xp.max(kx**2))),xp)
-    qs = _root(spec.bottom_index**2-kx**2,max(spec.bottom_index**2,float(xp.max(kx**2))),xp)
-    tm=spec.study_type=='periodic-tm'
-    adm_top=q0/spec.top_index**2 if tm else q0
-    adm_bottom=qs/spec.bottom_index**2 if tm else qs
-    media=[_modes(layer,matrices,kx,xp) for layer,matrices in zip(spec.layers,dielectrics)]
+def _dense_boundary(layers,k0,media,eye,adm_top,adm_bottom,incident,xp):
+    """Independent all-interface system for small stacks and cascade cross-checks."""
     ends = []
-    for layer,(v,q,h) in zip(spec.layers,media):
+    for layer,(v,q,h) in zip(layers,media):
         d = xp.exp(1j*k0*q*layer.thickness_um)
         ends.append(((v,v*d,h,-h*d),(v*d,v,h*d,-h)))
     blocks = 2*len(ends)+2
@@ -170,7 +167,6 @@ def _one(spec, wavelength, orders, dielectrics, xp, *, capture=False):
     zero=xp.zeros_like(eye)
     rows=[]
     rhs=[]
-    incident=eye[:,spec.half_orders]
     for interface in range(len(ends)+1):
         left = [(0,eye,-eye*adm_top)] if interface == 0 else [
             (2*interface-1,ends[interface-1][1][0],ends[interface-1][1][2]),
@@ -188,9 +184,31 @@ def _one(spec, wavelength, orders, dielectrics, xp, *, capture=False):
     matrix=xp.concatenate(rows,axis=0)
     forcing=xp.concatenate(rhs)
     sol=xp.linalg.solve(matrix,forcing)
+    return sol,float(xp.linalg.norm(matrix@sol-forcing)/xp.linalg.norm(forcing))
+
+
+def _one(spec, wavelength, orders, dielectrics, xp, *, capture=False):
+    # A forward amplitude is defined at the illuminated face of its layer and
+    # a backward amplitude at the opposite face. Evanescent propagation thus decays both ways.
+    k0 = 2*np.pi/wavelength
+    kx = xp.asarray(spec.top_index*np.sin(np.deg2rad(spec.incidence_deg)) + orders*wavelength/spec.period_um)
+    n = len(orders)
+    eye = xp.eye(n,dtype=xp.complex128)
+    q0 = _root(spec.top_index**2-kx**2,max(spec.top_index**2,float(xp.max(kx**2))),xp)
+    qs = _root(spec.bottom_index**2-kx**2,max(spec.bottom_index**2,float(xp.max(kx**2))),xp)
+    tm=spec.study_type=='periodic-tm'
+    adm_top=q0/spec.top_index**2 if tm else q0
+    adm_bottom=qs/spec.bottom_index**2 if tm else qs
+    media=[_modes(layer,matrices,kx,xp) for layer,matrices in zip(spec.layers,dielectrics)]
+    incident=eye[:,spec.half_orders]
+    if spec.cascaded():
+        from .periodic_scattering import solve_stack
+        advances=[xp.exp(1j*k0*q*layer.thickness_um) for layer,(_,q,_) in zip(spec.layers,media)]
+        sol,residual=solve_stack(media,advances,incident,adm_top,adm_bottom,xp)
+    else:
+        sol,residual=_dense_boundary(spec.layers,k0,media,eye,adm_top,adm_bottom,incident,xp)
     if xp is not np and (len(sol.devices()) != 1 or next(iter(sol.devices())).platform != 'gpu'):
         raise RuntimeError('The spectral solve did not execute on the selected NVIDIA GPU.')
-    residual=float(xp.linalg.norm(matrix@sol-forcing)/xp.linalg.norm(forcing))
     if not math.isfinite(residual) or residual>1e-9:
         raise ValueError('Boundary solve did not resolve tangential field continuity.')
     r,t=np.asarray(sol[:n]),np.asarray(sol[-n:])

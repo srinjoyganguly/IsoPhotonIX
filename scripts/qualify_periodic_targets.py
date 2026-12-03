@@ -4,7 +4,6 @@ import hashlib
 import io
 import json
 from pathlib import Path
-import re
 import tempfile
 import time
 from urllib.request import Request, urlopen
@@ -117,4 +116,3 @@ if __name__=='__main__':
     with a.receipt.open('x') as stream:
         json.dump(result,stream,allow_nan=False,indent=2)
         stream.write('\n')
-

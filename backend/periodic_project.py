@@ -26,29 +26,52 @@ def compile_periodic(scene, settings):
     period = scene['domain']['x']
     solids = sorted(scene['objects'], key=lambda v:-v['position']['z'])
     materials = {m['id']:m for m in scene.get('materials',[])}
-    layers=[]
-    bottom=None
+    slices=[]
     for solid in solids:
-        size, pos=solid['size'],solid['position']
-        if solid['kind'] != 'box' or abs(solid['rotation_deg']) > 1e-9:
-            raise ValueError('The periodic diffraction solver requires axis-aligned rectangular bars or uniform films.')
-        if not math.isclose(size['y'],scene['domain']['y'],abs_tol=1e-9,rel_tol=0) or abs(pos['y'])>1e-9:
+        size,pos=solid['size'],solid['position']
+        if solid['kind']!='box' or abs(solid['rotation_deg'])>1e-9:
+            raise ValueError('Each periodic layer requires axis-aligned bars or a uniform film.')
+        if abs(size['y']-scene['domain']['y'])>1e-9 or abs(pos['y'])>1e-9:
             raise ValueError('Each bar must span the full invariant y extent.')
         if 'material_id' in solid:
             mat=materials[solid['material_id']]
             if mat['model']!='constant-nk' or mat['k']!=0:
-                raise ValueError('Periodic diffraction currently requires lossless, wavelength-independent indices.')
-        top=pos['z']+size['z']/2
-        if bottom is not None:
-            gap=bottom-top
+                raise ValueError('Periodic diffraction requires lossless, wavelength-independent indices.')
+        top,bottom=pos['z']+size['z']/2,pos['z']-size['z']/2
+        interval=(pos['x']-size['x']/2,pos['x']+size['x']/2,solid['refractive_index'])
+        if slices and abs(top-slices[-1][0])<=1e-10 and abs(bottom-slices[-1][1])<=1e-10:
+            slices[-1][2].append(interval)
+        else:
+            slices.append((top,bottom,[interval]))
+    layers=[]
+    previous_bottom=None
+    for top,bottom,segments in slices:
+        if previous_bottom is not None:
+            gap=previous_bottom-top
             if gap < -1e-9:
-                raise ValueError('Periodic solids overlap in z. Each horizontal layer permits one rectangular bar.')
+                raise ValueError('Periodic bars overlap in depth without sharing a complete layer.')
             if gap>1e-9:
                 layers.append(dict(thickness_um=gap,ridge_index=settings.background_index,
                                    groove_index=settings.background_index,fill=1.,centre_fraction=0.))
-        bottom=pos['z']-size['z']/2
-        layers.append(dict(thickness_um=size['z'],ridge_index=solid['refractive_index'],groove_index=settings.background_index,
-                           fill=min(size['x']/period,1.),centre_fraction=pos['x']/period))
+        previous_bottom=bottom
+        intervals=sorted(segments)
+        start,stop,index=intervals[0]
+        for left,right,material in intervals[1:]:
+            if material!=index:
+                raise ValueError('A horizontal layer supports one ridge index and one groove index.')
+            if left<stop-1e-10:
+                raise ValueError('Periodic bars overlap within a horizontal layer.')
+            if abs(left-stop)<=1e-10:
+                stop=right
+            elif len(intervals)==2 and abs(start+period/2)<=1e-10 and abs(right-period/2)<=1e-10:
+                # Two displayed pieces form one bar through the periodic seam.
+                start,stop=left,stop+period
+            else:
+                raise ValueError('Disconnected internal bars require a multi-ridge Fourier material model.')
+        width=stop-start
+        centre=((start+stop)/(2*period)+.5)%1-.5
+        layers.append(dict(thickness_um=top-bottom,ridge_index=index,groove_index=settings.background_index,
+                           fill=min(width/period,1.),centre_fraction=0. if abs(width-period)<=1e-12 else centre))
     if not layers:
         raise ValueError('Add at least one rectangular bar spanning the y extent of the periodic cell.')
     return PeriodicTE(**settings.model_dump(exclude={'background_index'}),period_um=period,layers=layers)
@@ -69,12 +92,23 @@ def project_from_config(config):
         n=layer.groove_index if layer.fill==0. else layer.ridge_index
         fractional=0. if uniform else layer.centre_fraction
         width=spec.period_um*(1. if uniform else layer.fill)
-        if abs(fractional)*spec.period_um+width/2 > spec.period_um/2+1e-9:
-            raise ValueError('A bar crossing the periodic display seam cannot be opened as one editable box.')
-        solids.append(dict(id=f'layer-{j+1}',name=('Uniform film' if uniform else 'Periodic bar')+f' {j+1}',
-            kind='box',visible=True,rotation_deg=0.,radius=.1,inner_radius=.05,refractive_index=n,
-            position=dict(x=fractional*spec.period_um,y=0.,z=z-layer.thickness_um/2),
-            size=dict(x=width,y=1.,z=layer.thickness_um)))
+        name=('Uniform film' if uniform else 'Periodic bar')+f' {j+1}'
+        centre=fractional*spec.period_um
+        left,right=centre-width/2,centre+width/2
+        half=spec.period_um/2
+        intervals=[(left,right)]
+        if left < -half-1e-12:
+            intervals=[(-half,right),(left+spec.period_um,half)]
+        elif right > half+1e-12:
+            intervals=[(left,half),(-half,right-spec.period_um)]
+        for i,(start,stop) in enumerate(intervals):
+            if stop-start<.001-1e-12:
+                raise ValueError('A displayed periodic fragment is smaller than the 1 nm editable geometry limit. Adjust the slice count or bar registration.')
+            suffix=f'-part-{i+1}' if len(intervals)>1 else ''
+            solids.append(dict(id=f'layer-{j+1}'+suffix,name=name+suffix,kind='box',visible=True,
+                rotation_deg=0.,radius=.1,inner_radius=.05,refractive_index=n,
+                position=dict(x=(start+stop)/2,y=0.,z=z-layer.thickness_um/2),
+                size=dict(x=stop-start,y=1.,z=layer.thickness_um)))
         z-=layer.thickness_um
     geometry=dict(schema='isophotonix-geometry',schema_version=2,name='Multilevel blazed diffraction cell' if spec.study_type=='periodic-tm' and spec.layers==example_blazed().layers and spec.period_um==1.866 else 'Periodic diffraction cell',
         units='um',mode='draft-3d',domain=dict(x=spec.period_um,y=1.,z=max(2.,total+.2)),
