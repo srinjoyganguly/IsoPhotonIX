@@ -1,0 +1,15 @@
+{
+  "scope": "Focusing Si grating and tilted LP01 fiber from the public Ansys 3D FDTD project. Keep its own measured S11, S21 and physical planes. The straight Tidy3D mesh/receiver and Gaussian cannot stand in for this case.",
+  "gold": "v012-grating-commercial-references.json",
+  "registered_before_native_results": true,
+  "geometry": "Use 38 radial periods, radius 25 µm, aperture 15 µm, pitch 671.3 nm, unetched fraction 0.3992 and groove-first order. Solid film height is 120 nm; the etched band is 100 nm tall. Keep the filed FDTD box, 500 nm output and superlinear taper. Intersect true analytic annular sectors and smooth taper with each staggered physical rectangle. Test against independent high-accuracy quadrature, isolated disk-sector areas, material bounds and mirror symmetry. Restrict claims to the part of the nominal grating inside the filed FDTD domain.",
+  "geometry_gate": "For registered coarse and fine sampled rectangles, max absolute difference to independent adaptive integration <=2e-6 of cell area; full 38-sector ridge and film area match analytic integrals to 2e-7 relative. A shifted ridge-to-groove order negative must be distinguishable by at least half of a tested central ridge cell.",
+  "fiber": "Retain the physical core and cladding radii and fixed example central indices, LP01 impedance, 10° tilt and independent matched incident propagation in fiber. Compare Bessel dispersion residual, continuity and numerical radial power to the analytic integral (<=1e-6 relative); inspect filed center against the reconstructed fiber axis. Deep-cladding and overfilled-air assumptions must be visible.",
+  "planes": "Preserve the pre-existing published fiber-plane and output-strip gauge/deembedding for the r22 result. State physical solver bounds, true field colocation, independent frequency-resolved output mode, fitted material or fixed-central approximation explicitly.",
+  "resource": "The Tidy3D memory ladder supplies no admission for the curved-fiber role: measure compact same-operator actual and abstract CUDA and bounded same-geometry full baseline, check the same 20% and 1024 MiB reserve, and independently test native background, launch field and signed mirror before a full acquisition. Retain prior measured r22 regardless of refinement availability.",
+  "references": [
+    "https://optics.ansys.com/hc/en-us/articles/360042305334-Grating-coupler",
+    "docs/verification/finite-fiber-ansys-refinement.json",
+    "docs/verification/v014-grating-vendor-mesh.json"
+  ]
+}
