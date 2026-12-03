@@ -29,6 +29,9 @@ def native_pair(directory,geometry,mesh,device,stage,domain):
         stem=f'{geometry}-{domain}-{mesh}nm-{role}-{stage}-{device}'
         path=directory/(stem+'.json'); row=json.loads(path.read_bytes())
         archive=directory/(stem+'.npz')
+        scope=(row['geometry'],row['domain'],row['local_tooth_nm'],row['role'],row['measured_stage'])
+        if scope!=(geometry,domain,mesh,role,stage):
+            raise ValueError('Native field receipt differs from its selected geometry, role, mesh or stage.')
         if sha(archive)!=row['raw_sha256'] or row['requested_target']!=device or row['performance']['platform']!=device:
             raise ValueError('Native field archive or selected device does not match its acquisition.')
         with np.load(archive,allow_pickle=False) as raw:
@@ -39,6 +42,10 @@ def native_pair(directory,geometry,mesh,device,stage,domain):
               'output_x_lower_edge_um','represented_shape','dt_seconds','grid_implementation_sha256','fdtdx_version','protocol_sha256'):
         if ref[k]!=dev[k]:
             raise ValueError('Incident and device disagree on '+k)
+    for k in ('worker_sha256','upper_z_colocated_um','observation_implementation_sha256','curved_geometry_sha256','fiber_implementation_sha256',
+              'evolution_implementation_sha256','restart_implementation_sha256','duration_implementation_sha256'):
+        if ref.get(k)!=dev.get(k):
+            raise ValueError('Incident and device use different physical sources or acquisition programs at '+k)
     common=min(len(ref['native_index_windows']),len(dev['native_index_windows']))
     if ref['native_index_windows'][:common]!=dev['native_index_windows'][:common]:
         raise ValueError('Reference and device use different physical sampling schedules.')

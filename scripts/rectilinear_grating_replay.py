@@ -81,30 +81,36 @@ def run(output):
             ladder.append((geometry, 40, geometry, 20))
         for g0, n0, g1, n1 in ladder:
             execute("profile_finite_metric", "--data", profiles, "--base", g0, n0, "--candidate", g1, n1)
-    for role in ("reference", "device"):
-        stem = f"{geometry}-mirror-y-{mesh}nm-{role}-{stage}-{target}"
-        report, data = results / (stem + ".json"), results / (stem + ".npz")
-        if report.exists():
-            record = json.loads(report.read_bytes())
-            if record["raw_sha256"] != digest(data) or record["worker_sha256"] != digest(root / "source/scripts/measure_finite_metric.py"):
-                raise ValueError("Existing native checkpoint differs from the selected export.")
-            continue
-        args = ["--geometry", geometry, "--mesh-nm", mesh, "--role", role, "--stage", stage, "--device", target, "--output", results]
-        if target == "gpu":
-            args += ["--admission", profiles / f"{geometry}-{mesh}nm-{role}-admission.json"]
-        execute("measure_finite_metric", *args)
-    summary = output / "spectrum.json"
     import tempfile
-    with tempfile.TemporaryDirectory(dir=output) as temp:
-        checked = Path(temp) / "spectrum.json"
-        if geometry == "compact":
-            execute("summarize_metric_settling", "--data", results, "--output", checked)
-        else:
-            execute("reduce_finite_metric_device", "--geometry",geometry,"--data", results, "--mesh-nm", mesh, "--output", checked)
-        if summary.exists() and json.loads(summary.read_bytes()) != json.loads(checked.read_bytes()):
-            raise ValueError("The stored spectrum differs from the independently reduced native fields.")
-        if not summary.exists():
-            checked.replace(summary)
+    previous=None
+    for current in ([40,20] if mesh==20 else [mesh]):
+        for role in ("reference", "device"):
+            stem = f"{geometry}-mirror-y-{current}nm-{role}-{stage}-{target}"
+            report, data = results / (stem + ".json"), results / (stem + ".npz")
+            if report.exists():
+                record = json.loads(report.read_bytes())
+                if record["raw_sha256"] != digest(data) or record["worker_sha256"] != digest(root / "source/scripts/measure_finite_metric.py"):
+                    raise ValueError("Existing native checkpoint differs from the selected export.")
+                continue
+            args = ["--geometry", geometry, "--mesh-nm", current, "--role", role, "--stage", stage, "--device", target, "--output", results]
+            if target == "gpu":
+                args += ["--admission", profiles / f"{geometry}-{current}nm-{role}-admission.json"]
+            execute("measure_finite_metric", *args)
+        summary = output / ("spectrum.json" if current==mesh else f"spectrum-{current}nm.json")
+        with tempfile.TemporaryDirectory(dir=output) as temp:
+            checked = Path(temp) / "spectrum.json"
+            if geometry == "compact":
+                execute("summarize_metric_settling", "--data", results, "--output", checked)
+            else:
+                args=["--geometry",geometry,"--data",results,"--mesh-nm",current,"--output",checked]
+                if previous is not None:
+                    args+=["--previous",previous]
+                execute("reduce_finite_metric_device",*args)
+            if summary.exists() and json.loads(summary.read_bytes()) != json.loads(checked.read_bytes()):
+                raise ValueError("The stored spectrum differs from the independently reduced native fields.")
+            if not summary.exists():
+                checked.replace(summary)
+        previous=summary
     return json.loads(summary.read_bytes())
 
 

@@ -57,7 +57,8 @@ for wave, value in zip(report["wavelength_um"], power, strict=True):
 """),
              cell("code", "field", """import numpy as np
 import matplotlib.pyplot as plt
-archive, = (output / "native").glob("*-device-*.npz")
+selected_mesh = report.get("mesh_nm", 40)
+archive, = (output / "native").glob(f"*-{selected_mesh}nm-device-*.npz")
 with np.load(archive, allow_pickle=False) as fields:
     i = np.argmin(abs(fields["wavelength_um"] - 1.55))
     y = fields["port_y_edges_um"][:-1]
@@ -109,7 +110,7 @@ def create(geometry, mesh, wheel=None, *, source=None, acquired=None):
 
 Extract this entire archive on Linux or WSL2. In a separate Python 3.11 environment install `python -m pip install -r requirements.txt`. Alternatively set the FDTDX_WHEEL environment variable to a locally downloaded official 0.6.3 wheel to use an existing FDTDX environment without replacing its installation. The checked wheel takes precedence in the replay directory. The tested wheel SHA-256 is `""" + WHEEL_DIGEST + """`. GPU designs require an accessible NVIDIA CUDA 12 device. Each machine measures its own resource admission before propagation.
 
-Run `python run.py` or open `grating.ipynb` from the extracted directory. Set `FDTDX_PYTHON` if the notebook and solver use different Python environments. The solver produces separate, SHA-256-identified incident and device fields, Yee coordinates, lockstep snapshots and measured propagation timings. Reusing an output directory continues the captured design. Choose a new `--output` directory to repeat the physical acquisitions.
+Run `python run.py` or open `grating.ipynb` from the extracted directory. Set `FDTDX_PYTHON` if the notebook and solver use different Python environments. The solver produces separate, SHA-256-identified incident and device fields, Yee coordinates, lockstep snapshots and measured propagation timings. Reusing an output directory continues the captured design. Choose a new `--output` directory to repeat the physical acquisitions. A 20 nm design also acquires the full 40 nm source and device, then compares both complex spectra with the same physical ports.
 
 The compact eight-tooth, 3 µm-taper design is a local self-check. The full twenty-tooth, 50 µm-taper design reproduces the straight Tidy3D example. Its commercial reference is published guided power at five wavelengths. The Ansys comparison concerns a different focusing grating with a physical fiber and independent four-coefficient reference data.
 """).encode()
