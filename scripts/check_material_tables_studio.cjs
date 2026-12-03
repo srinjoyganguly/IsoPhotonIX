@@ -17,6 +17,13 @@ async function inspect(browser,origin,width,output) {
     const button=name=>s.getByRole('button',{name,exact:true});
     await button('Compare measurements').click();
     await s.getByText('2 of 5 wavelengths have no common acceptable extinction coefficient after rounding.').waitFor();
+    await s.getByText('Published experimental uncertainty',{exact:true}).click();
+    const measured=s.getByRole('table',{name:'Schinke and Jellison experimental uncertainty'});
+    assert.equal(await measured.getByRole('row').count(),6);
+    const measuredAt=nm=>measured.getByRole('row').filter({has:page.getByRole('cell',{name:String(nm),exact:true})});
+    assert((await measuredAt(810).innerText()).includes('0.001646'));
+    assert((await measuredAt(830).innerText()).includes('0.001487'));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
     const table=s.getByRole('table',{name:'Independent extinction and film absorption'});
     const at=nm=>table.getByRole('row').filter({has:page.getByRole('cell',{name:String(nm),exact:true})});
     assert((await at(810).innerText()).includes('12.61%'));
@@ -24,6 +31,7 @@ async function inspect(browser,origin,width,output) {
     for(const nm of [810,830])assert((await at(nm).innerText()).includes('Disjoint'));
     async function file(name){const [d]=await Promise.all([page.waitForEvent('download'),button(name).click()]);return fs.readFile(await d.path());}
     const original=JSON.parse(await file('Download measurement comparison'));
+    assert.equal(original.published_uncertainty.rows.length,5);
     const bundle=await file('Export comparison Python + notebook');
     assert(bundle.includes(Buffer.from('compare.ipynb'))&&bundle.includes(Buffer.from('compare.py')));
     if(width===1440)await fs.writeFile(output+'.zip',bundle);
@@ -37,7 +45,7 @@ async function inspect(browser,origin,width,output) {
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     return {width,samples:original.rows.length,disjoint_nm:original.rows.filter(r=>!r.rounded_k.joint_interval).map(r=>r.wavelength_um*1000),
             native_film_absorption_at_810:[original.rows.find(r=>r.wavelength_um===.81).film_flux_left.A,
-            original.rows.find(r=>r.wavelength_um===.81).film_flux_right.A],thickness_response_verified:true,errors,external};
+            original.rows.find(r=>r.wavelength_um===.81).film_flux_right.A],published_uncertainty_rows:original.published_uncertainty.rows.length,required_jellison_halfwidth:original.published_uncertainty.rows.map(r=>r.minimum_jellison_halfwidth_for_overlap_293_to_303K),thickness_response_verified:true,errors,external};
   }finally{await page.close();}
 }
 async function main(){

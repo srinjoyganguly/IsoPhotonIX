@@ -69,7 +69,7 @@ export function MaterialTableComparison({left,defaultStep}:{left:OpticalTable;de
         <p>Ranges use the stated tolerance and printed precision of k. Film absorptions are calculated for a free-standing film in air.</p>
         {result.published_uncertainty&&<details aria-label="Published experimental uncertainty"><summary>Published experimental uncertainty</summary>
           <p>Schinke et al. report expanded uncertainties at 295 K with a coverage factor of two. The last column gives the minimum uncertainty around each Jellison value needed for overlap anywhere from 293 to 303 K, holding the relative Schinke uncertainty fixed.</p>
-          <div className="studio-table-scroll"><table><thead><tr><th>λ (nm)</th><th>Schinke k interval at 295 K</th><th>Jellison k</th><th>Required Jellison half-width</th></tr></thead>
+          <div className="circuit-table" tabIndex={0}><table aria-label="Schinke and Jellison experimental uncertainty"><thead><tr><th>λ (nm)</th><th>Schinke k interval at 295 K</th><th>Jellison k</th><th>Required Jellison half-width</th></tr></thead>
           <tbody>{result.published_uncertainty.rows.map(r=><tr key={r.wavelength_nm}><td>{r.wavelength_nm}</td><td>{r.schinke_k_interval_295K.map(n=>n.toPrecision(4)).join(' to ')}</td>
             <td>{r.jellison_central_k.toPrecision(3)}</td><td>{r.minimum_jellison_halfwidth_for_overlap_293_to_303K.toPrecision(4)}</td></tr>)}</tbody></table></div>
           <p>The paired Jellison transcription supplies central values only. The Schinke interval uses the published experimental uncertainty.</p></details>}
