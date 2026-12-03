@@ -1,0 +1,7 @@
+{
+  "question": "Does using one continuous stepped Meep silicon prism give the same native transverse material distribution in its uniform leads as the independent straight-block references?",
+  "independence": "This supplemental static geometry check is registered before acquiring material maps. Existing dynamic controls have checked five pure-material points. A boundary mismatch is possible even with those correct.",
+  "test": "Native Meep at the original 24 and 32 cells/um in a 3 um transverse periodic cell. Export the solver's finite-grid dielectric map at x=-1.875,-1.25,-1,1,1.25 um for both prism orientations and both straight controls. Compare every sampled transverse point against the appropriate width's actual straight map. Record absolute mean and maximum effective epsilon discrepancy and affected points. Do not use this test to rescale scattering data.",
+  "threshold": "For physically equivalent straight leads require max absolute difference <= 1e-6 in sampled relative epsilon. Keep full maps private and report failures with the numerical consequences for coherent subtraction.",
+  "scope": "Meep get_array(Dielectric) reports an effective scalar at sampled points. It need not uniquely identify each entry in a tensor-valued subpixel Yee update."
+}
