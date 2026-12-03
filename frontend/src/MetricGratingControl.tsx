@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { request } from './api';
 import { NonuniformStripField } from './NonuniformStripField';
+import { VendorMetricGratings } from './VendorMetricGratings';
 
 type Complex = { real:number[]; imag:number[] };
 type Stage = { raw_sha256:string;cells:number; steps:number; synchronized_step_seconds:number; bitwise_equal_arrays:number; upper_z_colocated_um:number;output_x_lower_edge_um:number };
@@ -43,6 +44,7 @@ export function MetricGratingControl(){
       <a className="button secondary compact" href="/api/benchmarks/metric-gratings/compact-40/replay.zip" download>Download compact Python and notebook</a>
       <h4>Curved Ansys geometry</h4>
       <p>The focusing device uses a tilted step-index fiber and {data.focusing.nominal_radial_periods} nominal radial periods. The filed nonabsorbing simulation region contains {data.focusing.centerline_periods_inside_filed_nonabsorbing_domain.toFixed(2)} centerline periods. Independent integration checked the silicon areas at {data.focusing.quadrature.map(row=>row.nm).join(' and ')} nm. The recorded Ansys power and signed phase comparisons remain in the grating selector above.</p>
+      <VendorMetricGratings/>
     </>}
   </details>;
 }

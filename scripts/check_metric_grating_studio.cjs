@@ -58,6 +58,34 @@ async function main(){
       await download.saveAs(archive+'.'+width);
       const bytes=await fs.readFile(archive+'.'+width);
       data.push({width,scientific_rows:5,signed_coefficients:10,native_signed_field_samples:10,archive_bytes:bytes.length,archive_sha256:crypto.createHash('sha256').update(bytes).digest('hex')});
+      await panel.getByText('Full-device GPU designs and measurements',{exact:true}).click();
+      const vendors=await (await page.request.get(new URL('/api/benchmarks/metric-gratings/vendor',url).href)).json();
+      const checks=[];
+      for(const c of vendors.cases){
+        await panel.getByLabel('Full grating design and mesh').selectOption(c.id);
+        const link=panel.getByRole('link',{name:'Download full grating Python and notebook'});
+        assert((await link.getAttribute('href')).includes(c.id));
+        const handler=page.waitForEvent('download');
+        await link.click();
+        const dl=await handler;
+        const digest=crypto.createHash('sha256').update(await fs.readFile(await dl.path())).digest('hex');
+        assert.equal(digest,c.export_sha256);
+        if(c.measured){
+          const scientific=panel.getByRole('table',{name:'Measured full grating spectrum'});
+          const display=scientific.locator('tbody tr');
+          assert.equal(await display.count(),5);
+          for(let i=0;i<5;i++){
+            const cells=await display.nth(i).locator('th,td').allTextContents();
+            assert.equal(cells[1],(100*c.measured.native_power[i]).toFixed(3)+'%');
+            assert.equal(cells[4],signed(c.measured.s11.real[i],c.measured.s11.imag[i]));
+            assert.equal(cells[5],signed(c.measured.s21.real[i],c.measured.s21.imag[i]));
+          }
+        }else{
+          assert.equal(await panel.getByRole('table',{name:'Measured full grating spectrum'}).count(),0);
+        }
+        checks.push({case:c.id,download_sha256:digest,measured_spectral_bins:c.measured?5:0});
+      }
+      data.at(-1).full_grating_designs=checks;
       await page.close();
     }
   }finally{await browser.close();}
