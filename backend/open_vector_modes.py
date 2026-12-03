@@ -133,3 +133,52 @@ def solve_vector_section(section,*,span_um,grid,wavelength_um,background_index,p
         result.append(dict(beta=beta,n_eff=beta/k0,E=E,H=H,residual=residual,pml_fraction=tail,reactive=reactive or complex_pair,complex_auxiliary=complex_pair,
                            eps=np.stack([ex,ey,ez]),dA=dy*dz,transverse_Ez_fraction=float(intensity[2].sum()/intensity[1:].sum())))
     return result
+
+
+def guided_vector_section(section, **settings):
+    """Recover physical external channels when an open-domain eigensolve returns a PML pole."""
+    modes=solve_vector_section(section,**settings)
+    if not settings["pml_um"] or not any(m["pml_fraction"]>.5 for m in modes):
+        return modes
+    if settings.get("allow_reactive"):
+        raise ValueError("Open auxiliary modes need a separately defined radiation basis.")
+    seeds=solve_vector_section(section,**{**settings,"pml_um":0.})
+    rejected=[{"n_eff":[m["n_eff"].real,m["n_eff"].imag],"pml_intensity_fraction":m["pml_fraction"]}
+              for m in modes if m["pml_fraction"]>.5]
+    candidates=[m for m in modes if m["pml_fraction"]<=.5 and not m["reactive"]]
+
+    def field(mode):
+        normalized=[]
+        for component in ("E","H"):
+            a=mode[component][1:].ravel()
+            normalized.append(a/np.linalg.norm(a))
+        return np.concatenate(normalized)/np.sqrt(2)
+
+    templates=np.stack([field(m) for m in seeds]).conj()
+    def identity(candidate,seed):
+        overlaps=templates@field(candidate)
+        magnitudes=np.abs(overlaps)
+        alternatives=np.delete(magnitudes,seed)
+        runner=float(alternatives.max()) if alternatives.size else 0.
+        return float(magnitudes[seed]),float(magnitudes[seed]-runner),float(np.angle(overlaps[seed]))
+
+    accepted=[]
+    for index,seed in enumerate(seeds):
+        eligible=[(identity(q,index),q) for q in candidates]
+        eligible=[(metrics,q) for metrics,q in eligible if metrics[0]>=.95 and metrics[1]>=.05]
+        if not eligible:
+            shift=float(seed["n_eff"].real)+.001
+            fresh=solve_vector_section(section,**{**settings,"guess_index":shift,"mode_count":1})[0]
+            metrics=identity(fresh,index)
+            if fresh["pml_fraction"]>.5 or fresh["reactive"] or metrics[0]<.95 or metrics[1]<.05:
+                raise ValueError("An external physical mode could not be identified apart from an absorbing-boundary pole. "
+                                 "Reduce the exposed ports or increase the transverse window.")
+            eligible=[(metrics,fresh)]
+        (score,margin,rotation),physical=max(eligible,key=lambda row:row[0][0])
+        gauge=np.exp(-1j*rotation)
+        accepted.append(dict(physical,E=physical["E"]*gauge,H=physical["H"]*gauge,
+            open_port_identity={"reference":"same material and transverse grid, periodic physical seed",
+                                "periodic_seed_n_eff":[seed["n_eff"].real,seed["n_eff"].imag],
+                                "tangential_EH_overlap":score,"margin_over_other_seeds":margin,
+                                "gauge_rotation_rad":-rotation,"rejected_initial_poles":rejected}))
+    return accepted

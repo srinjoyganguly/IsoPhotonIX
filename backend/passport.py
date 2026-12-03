@@ -417,6 +417,12 @@ def build_passport(job, output):
                             'channel_order':[f'{side} mode {mode+1}' for side in ('left','right') for mode in range(ports)]}
         passport['source_assumptions']=['At the initial wavelength the largest transverse electric sample defines a real-positive modal gauge. Wavelength tracking aligns later modes by overlap.',
             'Backward waves have the same tangential electric field and opposite tangential magnetic field. The saved reference planes set propagation phase.']
+        recovered=[dict(wavelength_um=w['wavelength_um'],section=i+1,mode=j+1,**m['open_port_identity'])
+                   for w in metadata['wavelengths'] for i,group in enumerate(w['modes']) for j,m in enumerate(group)
+                   if 'open_port_identity' in m]
+        if recovered:
+            passport['numerical']['open_port_identities']=recovered
+            passport['source_assumptions'].append('After rejecting an absorbing-layer pole, the open eigenfield gauge is aligned to the same-material periodic seed using its signed tangential electric and magnetic field overlap.')
         thickness=config['pml_um']
         passport['boundaries']={'x':'Analytic modal terminals at the saved reference planes.',
             'y,z':'Periodic outer grid with stretched-coordinate absorbing layers.' if thickness else 'Periodic transverse supercell.',

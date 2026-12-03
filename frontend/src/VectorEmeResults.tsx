@@ -1,9 +1,10 @@
 import {VectorEmeEvidence} from './VectorEmeEvidence';
 import {useEffect,useRef,useState} from 'react';
 import {request} from './api';
+type NativePort={residual:number;pml_intensity_fraction:number;open_port_identity?:{tangential_EH_overlap:number;rejected_initial_poles:unknown[]}};
 type Data={x_um:number;y_um:number[];z_um:number[];electric_intensity:number[][];wavelength_um:number[];power_rt:number[][][];
   input_channel:number;reference_planes_x_um:number[];field_reference:string;S_re:number[][][];S_im:number[][][];effective_indices:number[][][][];qualified:boolean;
-  status:{wavelength_um:number;gates:Record<string,boolean>;native_continuity_residuals:number[][]}[]};
+  tracking?:{ambiguous:boolean[]}[][];status:{wavelength_um:number;gates:Record<string,boolean>;native_continuity_residuals:number[][];modes:NativePort[][]}[]};
 
 export function VectorEmeResults({id}:{id:string}){
   const [section,setSection]=useState(0),[channel,setChannel]=useState(0),[fraction,setFraction]=useState(.5);
@@ -41,9 +42,16 @@ export function VectorEmeResults({id}:{id:string}){
             const count=data.S_re[i].length,out=chosenOutput??(channel+count/2)%count;
             const real=data.S_re[i][out][channel],imag=data.S_im[i][out][channel],p=real*real+imag*imag;
             const residual=Math.max(0,...data.status[i].native_continuity_residuals.map(r=>r[channel]));
+            const waveData=data.status[i],pcount=count/2;
+            const endpoint=(c:number)=>{const terminal=c<pcount?0:waveData.modes.length-1,index=c%pcount;
+              const mode=waveData.modes[terminal][index],tracked=data.tracking?.[i]?.[terminal]?.ambiguous[index];
+              return {mode,ok:mode.residual<=1e-7&&mode.pml_intensity_fraction<=.005&&!tracked};};
+            const src=endpoint(channel),dst=endpoint(out);
+            const qualified=residual<=.10&&src.ok&&dst.ok;
             return <tr key={wave}><th scope="row">{wave}</th><td data-s-real>{real.toPrecision(8)}</td><td data-s-imag>{imag.toPrecision(8)}</td>
-              <td>{p.toPrecision(6)}</td><td data-s-phase>{p===0?'Undefined':Math.atan2(imag,real).toFixed(7)}</td><td>{(100*residual).toFixed(3)}%</td></tr>;
-          })}</tbody></table></div><p>{data.field_reference}</p>
+              <td>{p.toPrecision(6)}</td><td data-s-phase>{p===0?'Undefined':qualified?Math.atan2(imag,real).toFixed(7):'Withheld'}</td><td>{(100*residual).toFixed(3)}%</td></tr>;
+          })}</tbody></table></div><p>{data.field_reference} Phase is withheld when the selected input fails interface continuity or either selected port fails its native field checks.</p>
+        {data.status.some(w=>w.modes.some(section=>section.some(mode=>mode.open_port_identity)))&&<p>Absorbing-boundary poles were rejected. The open terminal fields were identified by overlap with physical modes independently computed on the same material grid. The downloadable results include overlaps and rejected indices.</p>}
       </details>
       <a href={'/api/jobs/'+id+'/vector-eme?section='+section+'&channel='+channel+'&fraction='+fraction} download="full-vector-response.json">Download complex scattering and field data</a>
     </>:!error&&<p role="status">Reading measured modes and scattering…</p>}
