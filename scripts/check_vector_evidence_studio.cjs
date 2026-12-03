@@ -63,7 +63,9 @@ async function main(){
         await panel.getByLabel('Mode selection').selectOption(method);
         const expected=report.tidy.filter(r=>r.method===method).map(r=>r.identity===null?'—':r.identity.toFixed(4));
         assert.deepEqual(await panel.locator('[data-field-overlap]').allTextContents(),expected);
-        guideChecks.push({method,field_overlaps:expected});
+        const identities=report.tidy.filter(r=>r.method===method).map(r=>r.field_status);
+        assert.deepEqual(await panel.locator('[data-field-status]').allTextContents(),identities);
+        guideChecks.push({method,field_overlaps:expected,field_status:identities});
       }
       const link=panel.getByRole('link',{name:'Download measured records and offline Python / notebook review'});
       const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);

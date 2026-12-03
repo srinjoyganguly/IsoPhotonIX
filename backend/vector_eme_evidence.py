@@ -22,10 +22,14 @@ RECORDS = {
     "track": "vector-lossy-tidy-tracking",
     "p_tensor": "vector-lossy-shared-tensor-protocol",
     "tensor": "vector-lossy-shared-tensor",
+    "p_fine": "vector-lossy-shared-tensor-refinement-protocol",
+    "fine": "vector-lossy-shared-tensor-refinement",
+    "p_parity": "vector-lossy-parity-protocol",
+    "parity": "vector-lossy-parity",
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor"}
+OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity"}
 
 
 def read_records(directory):
@@ -86,7 +90,8 @@ def tidy_rows(measurements):
             offset_cells=0, neff=result["n_eff"][0], alpha_per_um=group["incremental_power_attenuation_per_um"],
             identity=checks[0]["field_overlap"] if checks else None,
             index_error=checks[0]["relative_real_index_error"] if checks else None,
-            loss_error=group.get("relative_attenuation_error"), margin=None, branch=None))
+            loss_error=group.get("relative_attenuation_error"), margin=None, branch=None,
+            field_status=("Identified" if min(c["field_overlap"] for c in checks) >= .95 else "Withheld") if checks else "Unverified"))
     for group in measurements.get("track", {}).get("cases", []):
         row = group["measurements"][0]
         i = row["selected_candidate"]
@@ -94,7 +99,8 @@ def tidy_rows(measurements):
             offset_cells=group["grid_offset_cells"], neff=group["real_index"],
             alpha_per_um=group["incremental_power_attenuation_per_um"], identity=row["overlaps"][i],
             index_error=group.get("relative_real_index_error"), loss_error=group.get("relative_attenuation_error"),
-            margin=row["margin"], branch=i+1, material_grid=row["material_grid"]))
+            margin=row["margin"], branch=i+1, material_grid=row["material_grid"],
+            field_status="Identified" if group["identity_pass"] else "Withheld"))
     for group in measurements.get("tensor", {}).get("cases", []):
         row = group["measurements"][0]
         i = row["selected_candidate"]
@@ -102,7 +108,24 @@ def tidy_rows(measurements):
             neff=group["real_index"], alpha_per_um=group["incremental_power_attenuation_per_um"],
             identity=row["overlap"][i], index_error=group["relative_real_index_error"],
             loss_error=group["relative_attenuation_error"], margin=row["margin"], branch=i+1,
-            material_grid=row["port_tensor"]))
+            material_grid=row["port_tensor"], field_status="Identified" if group["gates"]["identity"] else "Withheld"))
+    for group in measurements.get("fine", {}).get("cases", []):
+        if "measurements" not in group:
+            continue
+        source = group["measurements"][0]["vendor"]
+        i = source["selected_candidate"]
+        rows.append(dict(method="Shared interface tensor", mesh=group["resolution"], span_um=3, offset_cells=0,
+            neff=group["real_index"], alpha_per_um=group["incremental_power_attenuation_per_um"],
+            identity=source["overlap"][i], index_error=group["relative_real_index_error"],
+            loss_error=group["relative_attenuation_error"], margin=source["margin"], branch=i+1,
+            material_grid=source["port_tensor"],field_status="Identified" if group["gates"]["identity"] else "Withheld"))
+    for group in measurements.get("parity", {}).get("cases", []):
+        source = group["measurements"][0]
+        i = source["selected_candidate"]
+        rows.append(dict(method="Mirror-symmetry tracking", mesh=group["resolution"], span_um=3, offset_cells=group["grid_offset_cells"],
+            neff=group["real_index"], alpha_per_um=group["incremental_power_attenuation_per_um"], identity=source["overlaps"][i],
+            index_error=group["relative_real_index_error"],loss_error=group["relative_attenuation_error"], margin=source["margin"],
+            branch=i+1, field_status="Identified" if group["identity_pass"] else "Withheld"))
     return rows
 
 
@@ -121,6 +144,8 @@ def summarize(measurements):
         single_target_mesh=measurements["tidy"]["tidy_40_to_80"], single_target_window=measurements["tidy"]["tidy_3_to_5_um"],
         tracked_mesh=measurements.get("track", {}).get("external_mesh"),
         shared_tensor_mesh=measurements.get("tensor", {}).get("mesh"),
+        shared_tensor_fine=measurements.get("fine", {}).get("changes"),
+        parity_invariance=measurements.get("parity", {}).get("neutral_symmetry_control"),
         missing=[name+".json" for key,name in RECORDS.items() if key not in measurements],
         excluded_port=measurements["matched"]["excluded_port"])
 
@@ -138,6 +163,11 @@ def verified_summary(raw, measurements):
         raise ValueError("The saved tracking measurements reference a different protocol.")
     if "tensor" in measurements and measurements["tensor"]["protocol_sha256"] != hashes[RECORDS["p_tensor"]+".json"]:
         raise ValueError("The shared-tensor comparison references a different protocol.")
+    for child, parent, protocol in (("fine","tensor","p_fine"),("parity","track","p_parity")):
+        if child in measurements:
+            digest = measurements[child].get("coarse_source_sha256", measurements[child].get("full_domain_sha256"))
+            if digest != hashes[RECORDS[parent]+".json"] or measurements[child]["protocol_sha256"] != hashes[RECORDS[protocol]+".json"]:
+                raise ValueError("The refinement source measurements or registered controls changed.")
     value = summarize(measurements)
     value["source_sha256"] = hashes
     return value
@@ -155,7 +185,7 @@ def bundle(raw, measurements):
             "report = verify_archive(Path.cwd())\n",
             "[(row['pol'], row['mesh'], row['widths_nm'], row['mpb_R'], row['eme_R']) for row in report['periodic'] if row['geometry'] == 'Matched material']"]},
             {"id":"modes","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
-            "[(row['method'], row['mesh'], row['neff'], row['alpha_per_um'], row['identity']) for row in report['tidy']]"]}]}
+            "[(row['method'], row['mesh'], row['neff'], row['alpha_per_um'], row['identity'], row['field_status']) for row in report['tidy']]"]}]}
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in raw.items():

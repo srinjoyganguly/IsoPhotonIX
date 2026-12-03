@@ -6,7 +6,7 @@ type Gates=Record<string,boolean|null>;
 type Direction={pol:string;widths_nm:number[]};
 type Step=Direction&{geometry:string;mesh:number;meep_R:number;mpb_R:number;eme_R:number;port_phase_rad:number;junction_phase_rad:number;gates:Gates};
 type OpenStep=Direction&{eme_R:number;apertures:{aperture_um:number;mpb_R:number}[];gates:Gates};
-type Guide={method:string;mesh:number;span_um:number;offset_cells:number;neff:number;alpha_per_um:number;identity:number|null;loss_error:number|null;index_error:number|null};
+type Guide={field_status:string;method:string;mesh:number;span_um:number;offset_cells:number;neff:number;alpha_per_um:number;identity:number|null;loss_error:number|null;index_error:number|null};
 type Evidence={periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
   flux_calibrated:(Direction&{mesh:number;span_um:number;field_T:number;calibrated_T:number;mpb_T:number})[]};
 const endpoint='/api/modes/vector-eme/benchmarks';
@@ -68,10 +68,10 @@ export function VectorEmeEvidence(){
       <label>Mode selection<select value={method} onChange={e=>setMethod(e.target.value)}>{Array.from(new Set(data.tidy.map(r=>r.method))).map(m=><option key={m}>{m}</option>)}</select></label>
       <div className="vector-evidence-table" role="region" aria-label="Local Tidy3D measurements" tabIndex={0}><table>
         <caption>Quasi-TM comparison · normalized E/H overlap must reach 0.95</caption>
-        <thead><tr><th>Cells/µm</th><th>Cell (µm)</th><th>Grid offset (cells)</th><th>Re(nₑff)</th><th>α (µm⁻¹)</th><th>E/H overlap</th><th>Native Δn / Δα</th></tr></thead>
+        <thead><tr><th>Cells/µm</th><th>Cell (µm)</th><th>Grid offset (cells)</th><th>Candidate Re(nₑff)</th><th>α (µm⁻¹)</th><th>E/H overlap</th><th>Field identity</th><th>Native Δn / Δα</th></tr></thead>
         <tbody>{guides.map(r=><tr key={r.mesh+'-'+r.span_um+'-'+r.offset_cells}><th scope="row">{r.mesh}</th><td>{r.span_um}</td><td>{r.offset_cells}</td><td>{decimal(r.neff,6)}</td>
-          <td>{decimal(r.alpha_per_um,7)}</td><td data-field-overlap>{decimal(r.identity)}</td><td>{percent(r.index_error)} / {percent(r.loss_error)}</td></tr>)}</tbody></table></div>
-      <p>{method==='Single index target'?'The 28-cell/µm index-targeted solution is orthogonal to the native quasi-TM field. Its index and loss differences compare different modes.':method==='Shared interface tensor'?'The two independent Maxwell solvers use the same analytical subcell material rule. Every complex diagonal permittivity sample was verified before propagation. This control isolates numerical solver differences.':'Tracking ranks four independently solved modes by measured field overlap. Grid offsets move the sampling lines while the physical silicon dimensions stay fixed.'} A dash indicates an unavailable same-mesh comparison or field-identity test.</p>
+          <td>{r.field_status==='Withheld'?'Withheld':decimal(r.alpha_per_um,7)}</td><td data-field-overlap>{decimal(r.identity)}</td><td data-field-status>{r.field_status}</td><td>{r.field_status==='Withheld'?'Withheld':percent(r.index_error)+' / '+percent(r.loss_error)}</td></tr>)}</tbody></table></div>
+      <p>{method==='Single index target'?'The 28-cell/µm index-targeted solution is orthogonal to the native quasi-TM field. Its index and loss differences compare different modes.':method==='Mirror-symmetry tracking'?'The solver uses the physical quasi-TM mirror symmetries of the centered core. The neutral-grid control checks its mode against the full-domain solution.':method==='Shared interface tensor'?'The two independent Maxwell solvers use the same analytical subcell material rule. Every complex diagonal permittivity sample was verified before propagation. This control isolates numerical solver differences.':'Tracking ranks four independently solved modes by measured field overlap. Grid offsets move the sampling lines while the physical silicon dimensions stay fixed.'} A dash indicates an unavailable same-mesh comparison or field-identity test.</p>
       <a href={endpoint+'?archive=true'} download="vector-waveguide-evidence.zip">Download measured records and offline Python / notebook review</a>
     </>}
   </details>;
