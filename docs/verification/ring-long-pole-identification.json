@@ -1,0 +1,418 @@
+{
+  "protocol_sha256": "02b89e765fff9361ed9ff0adaf84f74ebcb48529c857020f651168c8896fd4ff",
+  "field_sha256": "762cf0c42786e6c5da0aeb4cb5ea30911eecde6359dd4dba954b20551cfc79b3",
+  "reference_sha256": "e8b2229b6246cbdaff811cd47c49f0d1ff5b7f2a996d2469ad34d147b1d712ce",
+  "native_id": "a0b50bfac9fa4885822eb0fd2fca9a3f",
+  "physical_native_planes_x_um": [
+    -3.875,
+    3.875,
+    -3.875,
+    3.875
+  ],
+  "signed_channel_order": [
+    "Hz0",
+    "Hz1",
+    "Hz2",
+    "through",
+    "drop"
+  ],
+  "ring_Hz_probe_xyz_grid": [
+    [
+      216,
+      131,
+      42
+    ],
+    [
+      142,
+      57,
+      42
+    ],
+    [
+      142,
+      205,
+      42
+    ]
+  ],
+  "ring_Hz_angles_rad": [
+    0.006756653935785245,
+    -1.5707963267948966,
+    1.5707963267948966
+  ],
+  "training_windows": [
+    [
+      350,
+      1800
+    ],
+    [
+      600,
+      2400
+    ],
+    [
+      1100,
+      3100
+    ],
+    [
+      1600,
+      4000
+    ]
+  ],
+  "test_window": [
+    4750,
+    5750
+  ],
+  "raw_late_to_matched_reference_rms": [
+    4003974.748811125,
+    155278.81798128155,
+    3795470.228042884,
+    1427.429723721279,
+    2574686.7251577433
+  ],
+  "filtered_support_um_over_c": 240.82434428433407,
+  "number_of_models": 192,
+  "forecast_only_count": 192,
+  "signal_and_forecast_count": 192,
+  "qualified_doublet_count": 192,
+  "modeled_central_counts_all": {
+    "2": 192
+  },
+  "modeled_central_counts_when_forecasts_pass": {
+    "2": 192
+  },
+  "conditioned_pair_branches": [
+    {
+      "wavelength_range_nm": [
+        1551.490559021172,
+        1551.4941132799247
+      ],
+      "wavelength_span_nm": 0.003554258752728856,
+      "q_range": [
+        1152.986467375123,
+        1156.647379260202
+      ],
+      "q_relative_span": 0.0031696394159927907,
+      "relative_signed_phase_spread_rad": [
+        0.05589539376607138,
+        0.06097030374295065,
+        0.06183087491877001,
+        0.00268569740559688,
+        0.0
+      ],
+      "signed_phase_eligible_views": [
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "circular_mean_phase_relative_to_drop_rad": [
+        2.49232904114608,
+        2.4899910752606744,
+        2.4938775661435386,
+        2.816599270306106,
+        0.0
+      ],
+      "stable_hz_phases": 3
+    },
+    {
+      "wavelength_range_nm": [
+        1551.9273332880166,
+        1551.9513658605665
+      ],
+      "wavelength_span_nm": 0.02403257254991331,
+      "q_range": [
+        1189.8890911682674,
+        1224.4265392549325
+      ],
+      "q_relative_span": 0.02866058256439078,
+      "relative_signed_phase_spread_rad": [
+        0.049951171032272916,
+        null,
+        null,
+        0.00300032959516591,
+        0.0
+      ],
+      "signed_phase_eligible_views": [
+        192,
+        0,
+        0,
+        192,
+        192
+      ],
+      "circular_mean_phase_relative_to_drop_rad": [
+        -2.1970119244398076,
+        null,
+        null,
+        2.816828692554801,
+        0.0
+      ],
+      "stable_hz_phases": 1
+    }
+  ],
+  "conditioned_separation_range_nm": [
+    0.4352988576729331,
+    0.4608068393945359
+  ],
+  "model_group_coverage": {
+    "group": {
+      "all": 24,
+      "internal-only": 24,
+      "omit-Hz0": 24,
+      "omit-Hz1": 24,
+      "omit-Hz2": 24,
+      "omit-drop": 24,
+      "omit-through": 24,
+      "ports-only": 24
+    },
+    "train": {
+      "[1100, 3100]": 48,
+      "[1600, 4000]": 48,
+      "[350, 1800]": 48,
+      "[600, 2400]": 48
+    },
+    "rank": {
+      "10": 64,
+      "12": 64,
+      "8": 64
+    },
+    "depth": {
+      "48": 96,
+      "72": 96
+    }
+  },
+  "full_reconstructible_view_records_sha256": "77dc2fdcab413f817cb2ddf28ee72509ad33cb91a4fc6480feb20e0b8180ce33",
+  "all_views_example": {
+    "group": "omit-drop",
+    "train": [
+      1600,
+      4000
+    ],
+    "depth": 72,
+    "rank": 12,
+    "joint": 3.676395439114089e-05,
+    "per_channel": [
+      5.584213157935546e-05,
+      3.0443434381720223e-05,
+      3.0666174457182764e-05,
+      2.3342092444338545e-05,
+      2.293422295496292e-05
+    ],
+    "forecast_pass": true,
+    "central_poles": [
+      {
+        "nm": 1551.4914121255758,
+        "q": 1154.9931550667254,
+        "phase_relative_to_drop_rad": [
+          2.4924457486906113,
+          2.4902389326727765,
+          2.494191843034227,
+          2.8166145478161755,
+          0.0
+        ],
+        "normalized_anchor_magnitudes": [
+          0.9114655073171338,
+          1.0032735594019073,
+          1.0237072972696084,
+          0.6649229385787331,
+          0.6899389791174668
+        ]
+      },
+      {
+        "nm": 1551.9299452403864,
+        "q": 1205.0526638814706,
+        "phase_relative_to_drop_rad": [
+          -2.1974283061193782,
+          null,
+          null,
+          2.816806098394787,
+          0.0
+        ],
+        "normalized_anchor_magnitudes": [
+          0.16515051756994822,
+          3.277922917876079e-07,
+          1.0281452303429663e-07,
+          0.7166176591142652,
+          0.7436011742228764
+        ]
+      }
+    ]
+  },
+  "synthetic_tests": [
+    {
+      "known_central_modes": 1,
+      "cases": [
+        {
+          "group": "all",
+          "found": 1,
+          "errors": [
+            {
+              "error_nm": 8.446932042716071e-09,
+              "relative_q": 2.2352406703340932e-08,
+              "maximum_signed_phase_rad": 2.8882303659827357e-08
+            }
+          ],
+          "forecast_pass": true,
+          "passed": true
+        },
+        {
+          "group": "omit-drop",
+          "found": 1,
+          "errors": [
+            {
+              "error_nm": 1.129888005380053e-08,
+              "relative_q": 2.1359648272323284e-08,
+              "maximum_signed_phase_rad": 2.9077153795853405e-08
+            }
+          ],
+          "forecast_pass": true,
+          "passed": true
+        },
+        {
+          "group": "omit-through",
+          "found": 1,
+          "errors": [
+            {
+              "error_nm": 2.218257577624172e-09,
+              "relative_q": 1.1052301407410425e-08,
+              "maximum_signed_phase_rad": 3.176503815538467e-08
+            }
+          ],
+          "forecast_pass": true,
+          "passed": true
+        },
+        {
+          "group": "internal-only",
+          "found": 1,
+          "errors": [
+            {
+              "error_nm": 4.149569576838985e-10,
+              "relative_q": 8.714064914094877e-09,
+              "maximum_signed_phase_rad": 3.266524162270912e-08
+            }
+          ],
+          "forecast_pass": true,
+          "passed": true
+        },
+        {
+          "group": "ports-only",
+          "found": 1,
+          "errors": [
+            {
+              "error_nm": 1.14964677777607e-08,
+              "relative_q": 5.45270727458913e-08,
+              "maximum_signed_phase_rad": 3.1436678982199595e-08
+            }
+          ],
+          "forecast_pass": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "known_central_modes": 2,
+      "cases": [
+        {
+          "group": "all",
+          "found": 2,
+          "errors": [
+            {
+              "error_nm": 3.601030584832188e-08,
+              "relative_q": 7.577506799805178e-08,
+              "maximum_signed_phase_rad": 7.020447378991435e-08
+            },
+            {
+              "error_nm": 7.367361831711605e-09,
+              "relative_q": 5.3615141215601625e-09,
+              "maximum_signed_phase_rad": 1.2871065074859803e-07
+            }
+          ],
+          "forecast_pass": true,
+          "passed": true
+        },
+        {
+          "group": "omit-drop",
+          "found": 2,
+          "errors": [
+            {
+              "error_nm": 9.801624401006848e-09,
+              "relative_q": 1.7495013415746996e-07,
+              "maximum_signed_phase_rad": 1.8779792299028486e-07
+            },
+            {
+              "error_nm": 1.1192696547368541e-08,
+              "relative_q": 5.5053702041618635e-08,
+              "maximum_signed_phase_rad": 2.977578341667453e-07
+            }
+          ],
+          "forecast_pass": true,
+          "passed": true
+        },
+        {
+          "group": "omit-through",
+          "found": 2,
+          "errors": [
+            {
+              "error_nm": 3.7298832467058674e-08,
+              "relative_q": 1.649237879597365e-08,
+              "maximum_signed_phase_rad": 9.259323441312972e-08
+            },
+            {
+              "error_nm": 2.584715730336029e-08,
+              "relative_q": 1.7523805517782876e-08,
+              "maximum_signed_phase_rad": 8.66692966283722e-08
+            }
+          ],
+          "forecast_pass": true,
+          "passed": true
+        },
+        {
+          "group": "internal-only",
+          "found": 2,
+          "errors": [
+            {
+              "error_nm": 2.986826075357385e-08,
+              "relative_q": 1.2451775088795358e-07,
+              "maximum_signed_phase_rad": 1.9955578700603382e-07
+            },
+            {
+              "error_nm": 4.7215280574164353e-08,
+              "relative_q": 5.948402492794713e-08,
+              "maximum_signed_phase_rad": 1.8982824501190265e-07
+            }
+          ],
+          "forecast_pass": true,
+          "passed": true
+        },
+        {
+          "group": "ports-only",
+          "found": 2,
+          "errors": [
+            {
+              "error_nm": 3.219952304789331e-07,
+              "relative_q": 2.4922012742401023e-07,
+              "maximum_signed_phase_rad": 5.08790530151515e-07
+            },
+            {
+              "error_nm": 4.2178430703643244e-07,
+              "relative_q": 4.76407806537793e-08,
+              "maximum_signed_phase_rad": 4.2784557452435474e-07
+            }
+          ],
+          "forecast_pass": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "fixed_gates": {
+    "noise": true,
+    "enough_stable_pair_views": true,
+    "all_groups_represented": true,
+    "branch_positions": true,
+    "pair_separation": true,
+    "branch_q": true,
+    "signed_internal_phase": false
+  },
+  "unique_signed_doublet_qualified": false
+}
