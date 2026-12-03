@@ -1,4 +1,9 @@
 {
+  "notebook_refined_weak_counts": {
+    "straights": 2,
+    "junction": 8,
+    "scattering": 0
+  },
   "notebook_source_mesh_rows": 8,
   "notebook_independent_launches": 2,
   "notebook_radiation_rows": 8,
@@ -7,7 +12,9 @@
   "python_summary_equal": true,
   "notebook_signed_step_rows": 8,
   "notebook_independent_mode_rows": 16,
-  "missing": [],
+  "missing": [
+    "vector-eme-third-meep-step-r32.json"
+  ],
   "source_sha256": {
     "vector-eme-meep-step-protocol.json": "d0b52545c5e39d8dc8eb8aaa470df4edf6834cd78ad142976b396d7c8a62cf1a",
     "vector-eme-meep-step.json": "ccefd39af6df282be371c8d8715a677030cf63476ecae1011072d9a9bc8cd777",
@@ -38,11 +45,15 @@
     "vector-eme-third-meep-straight-500.json": "60045a6069d291278c4496bc0f9ad5f8d733ef3c210bd1ddc1c6c9976a2dc503",
     "vector-eme-open-radiation-basis-protocol.json": "9a893f47431c7def9d82ebee305954541ba457f15932c41e7a1455499bd6b83f",
     "vector-eme-open-radiation-basis.json": "274cfb245cc977c91bfe106a0b120677e1427106f4c7b7e1792b670f6cb9e987",
+    "vector-eme-matched-third-r32-protocol.json": "86977aca0ba3331afce8343d78a935acf65066704f87ef8861899eadcfbaf085",
+    "vector-eme-matched-third-r32.json": "5d8c79d6dd19eb962b5e1cf04a0f04c6be542cfdf0a084e724a6781f736cd03b",
+    "vector-eme-third-meep-straight-460-r32.json": "0eb32e3d27883cff866f4668f657b2f9f2062cb5f5fe2f637495acf3a012fb4b",
+    "vector-eme-third-meep-straight-500-r32.json": "48909e83d35011216d56e4b8bd73dbff00ee91335198d493bbb5b6326b2a4a3f",
     "vector-lossy-default-refinement-protocol.json": "16582f853b0ff8213eacb27f21f7ab063cfd3cd5c3a1fa69daaa287aaf5acea9",
     "vector-lossy-default-refinement.json": "cd4ab20502970c245af986229f0b1d12cb990b3a9162b394c0582d1a776f4c4f",
     "vector-lossy-parity-protocol.json": "f27966cde3d8102fbb6bf7a7ac9053e98949efa87ebfbb38489c5479d37c1910",
     "vector-lossy-parity.json": "0fe140b1d33dd8537e52e91d9acb793cc4e51f2e84b1d94cf45be680d6aaca16"
   },
-  "python_sha256": "3fe19c87bfb8a167762cefe2974845f3f24f7db096a703ddfe67c0430380bc3e",
-  "notebook_sha256": "d49d82e695aa2095c63f6d00cc2e62706fa23f7c9dd7559847a96ed124695d0d"
+  "python_sha256": "b17101746d778c19b10a5eadc39dc09e400f9064252509502d4af2567e8189a2",
+  "notebook_sha256": "db11adb3ab9972688edf4594e4b89d0eac2c52a27e5a2082d598a5c64668eacc"
 }

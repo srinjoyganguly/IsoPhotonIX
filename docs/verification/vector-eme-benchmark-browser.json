@@ -29,6 +29,10 @@
     "vector-eme-third-meep-straight-500.json": "60045a6069d291278c4496bc0f9ad5f8d733ef3c210bd1ddc1c6c9976a2dc503",
     "vector-eme-open-radiation-basis-protocol.json": "9a893f47431c7def9d82ebee305954541ba457f15932c41e7a1455499bd6b83f",
     "vector-eme-open-radiation-basis.json": "274cfb245cc977c91bfe106a0b120677e1427106f4c7b7e1792b670f6cb9e987",
+    "vector-eme-matched-third-r32-protocol.json": "86977aca0ba3331afce8343d78a935acf65066704f87ef8861899eadcfbaf085",
+    "vector-eme-matched-third-r32.json": "5d8c79d6dd19eb962b5e1cf04a0f04c6be542cfdf0a084e724a6781f736cd03b",
+    "vector-eme-third-meep-straight-460-r32.json": "0eb32e3d27883cff866f4668f657b2f9f2062cb5f5fe2f637495acf3a012fb4b",
+    "vector-eme-third-meep-straight-500-r32.json": "48909e83d35011216d56e4b8bd73dbff00ee91335198d493bbb5b6326b2a4a3f",
     "vector-lossy-default-refinement-protocol.json": "16582f853b0ff8213eacb27f21f7ab063cfd3cd5c3a1fa69daaa287aaf5acea9",
     "vector-lossy-default-refinement.json": "cd4ab20502970c245af986229f0b1d12cb990b3a9162b394c0582d1a776f4c4f",
     "vector-lossy-parity-protocol.json": "f27966cde3d8102fbb6bf7a7ac9053e98949efa87ebfbb38489c5479d37c1910",
@@ -219,8 +223,115 @@
         }
       ],
       "sourceMeshRows": 8,
+      "refinedWeak": {
+        "straights": [
+          {
+            "width_nm": 460,
+            "steps": 6197,
+            "cpu_seconds": 1990.063813353001,
+            "physical_planes_um": [
+              -1.25,
+              -1,
+              1,
+              1.25
+            ],
+            "through_power": 1.0052764098075802,
+            "native_purity": 0.985587004513981,
+            "qualified": true
+          },
+          {
+            "width_nm": 500,
+            "steps": 6197,
+            "cpu_seconds": 2044.3849829460014,
+            "physical_planes_um": [
+              -1.25,
+              -1,
+              1,
+              1.25
+            ],
+            "through_power": 1.01022130971083,
+            "native_purity": 0.9847614029505984,
+            "qualified": true
+          }
+        ],
+        "junction": [
+          {
+            "half_length_um": 0,
+            "width_nm": 500,
+            "continuity": 0.27572619301791573,
+            "complex_through_mesh_change": 0.0003579069437015724,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 0,
+            "width_nm": 460,
+            "continuity": 0.2842797516961798,
+            "complex_through_mesh_change": 0.00036420029339499863,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 1,
+            "width_nm": 500,
+            "continuity": 0.27572619301791573,
+            "complex_through_mesh_change": 0.011869920764803286,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 1,
+            "width_nm": 460,
+            "continuity": 0.2842797516961798,
+            "complex_through_mesh_change": 0.012519424888913777,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 1.25,
+            "width_nm": 500,
+            "continuity": 0.27572619301791573,
+            "complex_through_mesh_change": 0.014924722134887764,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 1.25,
+            "width_nm": 460,
+            "continuity": 0.2842797516961798,
+            "complex_through_mesh_change": 0.015568789388060993,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 20,
+            "width_nm": 500,
+            "continuity": 0.27572619301791573,
+            "complex_through_mesh_change": 0.2411217200190492,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 20,
+            "width_nm": 460,
+            "continuity": 0.2842797516961798,
+            "complex_through_mesh_change": 0.24137839002146944,
+            "continuity_pass": false
+          }
+        ],
+        "scattering": []
+      },
+      "portableGeometries": [
+        {
+          "name": "open-r24.json",
+          "mesh": 24,
+          "modes": 3,
+          "absorber_um": 0.5,
+          "solids": 2
+        },
+        {
+          "name": "recovered-r20.json",
+          "mesh": 20,
+          "modes": 3,
+          "absorber_um": 0.75,
+          "solids": 2
+        }
+      ],
       "open_mesh_rows": 4,
-      "archive_members": 37,
+      "archive_members": 47,
       "downloaded": "vector-waveguide-evidence.zip",
       "native_jobs_submitted": 0,
       "page_errors": []
@@ -234,7 +345,7 @@
         "panel_width_px": 330,
         "viewport_width_px": 390,
         "controls_fit": true,
-        "horizontal_tables": 10
+        "horizontal_tables": 11
       },
       "tested": [
         {
@@ -409,8 +520,115 @@
         }
       ],
       "sourceMeshRows": 8,
+      "refinedWeak": {
+        "straights": [
+          {
+            "width_nm": 460,
+            "steps": 6197,
+            "cpu_seconds": 1990.063813353001,
+            "physical_planes_um": [
+              -1.25,
+              -1,
+              1,
+              1.25
+            ],
+            "through_power": 1.0052764098075802,
+            "native_purity": 0.985587004513981,
+            "qualified": true
+          },
+          {
+            "width_nm": 500,
+            "steps": 6197,
+            "cpu_seconds": 2044.3849829460014,
+            "physical_planes_um": [
+              -1.25,
+              -1,
+              1,
+              1.25
+            ],
+            "through_power": 1.01022130971083,
+            "native_purity": 0.9847614029505984,
+            "qualified": true
+          }
+        ],
+        "junction": [
+          {
+            "half_length_um": 0,
+            "width_nm": 500,
+            "continuity": 0.27572619301791573,
+            "complex_through_mesh_change": 0.0003579069437015724,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 0,
+            "width_nm": 460,
+            "continuity": 0.2842797516961798,
+            "complex_through_mesh_change": 0.00036420029339499863,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 1,
+            "width_nm": 500,
+            "continuity": 0.27572619301791573,
+            "complex_through_mesh_change": 0.011869920764803286,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 1,
+            "width_nm": 460,
+            "continuity": 0.2842797516961798,
+            "complex_through_mesh_change": 0.012519424888913777,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 1.25,
+            "width_nm": 500,
+            "continuity": 0.27572619301791573,
+            "complex_through_mesh_change": 0.014924722134887764,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 1.25,
+            "width_nm": 460,
+            "continuity": 0.2842797516961798,
+            "complex_through_mesh_change": 0.015568789388060993,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 20,
+            "width_nm": 500,
+            "continuity": 0.27572619301791573,
+            "complex_through_mesh_change": 0.2411217200190492,
+            "continuity_pass": false
+          },
+          {
+            "half_length_um": 20,
+            "width_nm": 460,
+            "continuity": 0.2842797516961798,
+            "complex_through_mesh_change": 0.24137839002146944,
+            "continuity_pass": false
+          }
+        ],
+        "scattering": []
+      },
+      "portableGeometries": [
+        {
+          "name": "open-r24.json",
+          "mesh": 24,
+          "modes": 3,
+          "absorber_um": 0.5,
+          "solids": 2
+        },
+        {
+          "name": "recovered-r20.json",
+          "mesh": 20,
+          "modes": 3,
+          "absorber_um": 0.75,
+          "solids": 2
+        }
+      ],
       "open_mesh_rows": 4,
-      "archive_members": 37,
+      "archive_members": 47,
       "downloaded": "vector-waveguide-evidence.zip",
       "native_jobs_submitted": 0,
       "page_errors": []
