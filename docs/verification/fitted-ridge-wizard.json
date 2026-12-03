@@ -1,0 +1,59 @@
+{
+  "schema": "isophotonix-fitted-ridge-studio",
+  "procedure": "scripts/check_fitted_ridge_studio.cjs",
+  "fit_band_um": [
+    0.8,
+    0.96
+  ],
+  "rejected_wavelength_um": 1.55,
+  "rejection": {
+    "status": 422,
+    "message": "Configuration: Value error, Wavelength is outside the declared causal material band."
+  },
+  "accepted_wavelength_um": 0.95,
+  "default_target": "",
+  "requested_target": "meep/cpu",
+  "native_device": "CPU",
+  "job_id": "e936d613d99842f688ff29a9ff3be7b0",
+  "project_sha256": "c2e6fc8f2e21dfc4bfc06f4030210f4cb290db7a39a1db5839f104fdd96e0cb8",
+  "original_material_sha256": "c7be0dcc9c8f9e5a1c8f14ced2bb67cf8bfd7733257a3b5c858c7ae44a079fff",
+  "dimension_um": {
+    "x": 0.55,
+    "y": 0.2,
+    "z": 0.17
+  },
+  "grid": [
+    96,
+    80,
+    80
+  ],
+  "source_um": {
+    "x": -0.175,
+    "y": 0.0125,
+    "z": 0
+  },
+  "probe_um": {
+    "x": 0.18,
+    "y": 0.025,
+    "z": 0.015
+  },
+  "measured_samples": 72,
+  "maximum_abs_e_xyz": [
+    1.4091991826505605,
+    2.4944859291631776,
+    0.038525455589260627
+  ],
+  "export_sha256": "78babd69c56a406941bd85ff3fe6a68d999710fc907e5498633a1990ca905e38",
+  "reopened_fit_matches": true,
+  "external_requests": 0,
+  "native_jobs": 1,
+  "initial_viewport_px": [
+    1440,
+    940
+  ],
+  "narrow_viewport_px": [
+    390,
+    844
+  ],
+  "page_errors": 0
+}

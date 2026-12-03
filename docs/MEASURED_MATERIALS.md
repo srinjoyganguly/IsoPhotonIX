@@ -1,6 +1,6 @@
-# From measured silicon to a simulated film
+# Simulate measured silicon films and finite ridges
 
-Studio fits a passive dielectric to a local table of refractive index *n* and extinction coefficient *k*. Start with **Measured material · planar film**. Choose a published silicon table or load a JSON table containing a name, source, strictly increasing vacuum wavelengths in µm and paired *n* and *k*. Positive *k* means absorption for exp(−iωt). Each bundled table identifies its publication, transcription revision and license.
+Studio fits a passive dielectric to a local table of refractive index *n* and extinction coefficient *k*. Choose the measured-material starter in **New project**. Choose a published silicon table or load a JSON table containing a name, source, strictly increasing vacuum wavelengths in µm and paired *n* and *k*. Positive *k* means absorption for exp(−iωt). Each bundled table identifies its publication, transcription revision and license.
 
 1. Choose fixed candidate frequencies or continuous refinement and evaluate the held-out wavelengths. The remaining wavelengths determine at most two damped Lorentz oscillators. The plot distinguishes measured, fitted and withheld values. Relative absorption checks use a *k* floor of 10⁻⁴.
 2. Inspect the peak held-out errors and parameter diagnostics. Using a failed fit for an exploratory film requires explicit selection.
@@ -26,3 +26,24 @@ For the 295 K table, the original fixed-frequency model missed the 15% held-out 
 Meep ordinarily smooths the instantaneous part of the dielectric at a material interface. In this one-dimensional study, Ex lies tangent to both faces. Integrating the instantaneous permittivity and each Lorentz strength over the same electric-field cells preserves the represented thickness. For the original fit at 256 cells/µm this reduced maximum signed complex-amplitude error against its own analytical slab from 0.08450 to 0.00785. Against the separate prediction from interpolated measured optical constants, maximum R/T error fell from 0.05246 to 0.00758, and eligible phase error from 0.08729 to 0.01420 rad. Higher resolution alone did not reliably improve the original treatment. [Registered test](verification/material-film-interface-protocol.json) · [Ten native acquisitions](verification/material-film-interfaces.json) · [Meep interface documentation](https://meep.readthedocs.io/en/latest/Subpixel_Smoothing/#what-about-dispersive-materials)
 
 With the continuously refined model at 256 cells/µm, the corresponding maximum discrepancies against the source-table slab solution were 0.006394 in R/T, 0.007761 in complex amplitude, 0.001196 in absorptance and 0.009354 rad in eligible phase. This comparison includes material-fit and numerical scattering errors. The laboratory measurements provide optical constants. The film transmission and reflection are simulated. [Original native-block failures](verification/measured-material-film.json) · [Refined native-block comparison](verification/measured-material-refined-film.json) · [Installed Studio measurement](verification/measured-material-studio.json) · [Python and notebook replays](verification/measured-material-film-replays.json)
+
+## Finite silicon ridge with an electric-field probe
+
+In the measured-material starter, choose **Refine continuous frequencies** and **Absolute and relative error**, then evaluate the held-out wavelengths. Set **Study geometry** to **Finite 3D ridge with a field probe**. The original 295 K measurements span 0.80–0.96 µm. Studio rejects 1.55 µm because that would extrapolate the fitted model. At 0.95 µm, choose an execution target, prepare the ridge, and create the project. The fitted material, 550 × 200 × 170 nm solid, source and point probe are editable. Under **Studies & results**, compare the current material with its original fit, run the field study and open the measured Ex, Ey and Ez traces.
+
+```sh
+isophotonix material fit-ridge --example silicon-295K --method continuous-variable-projection --weighting absolute-and-relative --wavelength 0.95 --target meep/cpu -o ridge.json
+isophotonix project validate ridge.json
+isophotonix run ridge.json --output ridge-run
+```
+
+The same starter accepts `fdtdx/cpu` and `fdtdx/gpu`. Each target plays the fixed impressed Ey current on its native grid. In the measured 25 nm grid, the current was placed at (−0.175, 0.0125, 0) µm and the electric field was sampled at (0.18, 0.025, 0.015) µm. Meep returned 72 native probe samples over 15.0104 fs. Both the downloaded Python and notebook reproduced all 13 saved arrays exactly. Preparing the same physical ridge by importing a fitted material into an existing solid also reproduced all 13 arrays. [Installed ridge wizard](verification/fitted-ridge-wizard.json) · [Meep source and notebook verification](verification/material-library-meep-replays.json)
+
+The matched FDTDX run advanced 614,400 cells through 315 steps and recorded 316 probe samples over 15.0143 fs. Its CPU and RTX 3080 Ti Laptop GPU runs used the same solver versions, source, material labels, permittivity, time axis and oscillator coefficients. The largest relative L2 difference over native final-field components was 2.82 × 10⁻⁶. The largest across the three probe traces was 3.31 × 10⁻⁶. Across all three probe components the largest difference in phase of the finite observation at 0.95 µm was 3.38 × 10⁻⁷ rad. These are same-solver device comparisons. Meep uses a different time step and field interpolation, and the material fit's external absorption uncertainty still applies. [Comparison criteria](verification/fitted-ridge-target-protocol.json) · [Paired signed field data](verification/fitted-ridge-native-targets.json)
+
+| FDTDX target | Compilation (s) | Synchronized stepping (s) | CUDA event (s) |
+| --- | ---: | ---: | ---: |
+| CPU | 0.571 | 9.597 | — |
+| NVIDIA GPU | 0.624 | 1.006 | 0.998 |
+
+These timings cover one geometry and one acquisition per target. The saved CPU and GPU Python/notebook replays also retain each route's raw numerical arrays. [CPU reruns](verification/material-library-cpu-replays.json) · [GPU reruns](verification/material-library-gpu-replays.json)

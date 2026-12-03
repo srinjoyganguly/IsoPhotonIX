@@ -1,0 +1,186 @@
+{
+  "schema": "isophotonix-fitted-ridge-native-targets",
+  "version": 1,
+  "protocol_sha256": "a3e52de535fcd7a8e0ab36c2645916a71d8946ec4d353c4eb6377705fd723941",
+  "material_fit_sha256": "c7be0dcc9c8f9e5a1c8f14ced2bb67cf8bfd7733257a3b5c858c7ae44a079fff",
+  "wavelength_um": 0.95,
+  "grid_xyz": [
+    96,
+    80,
+    80
+  ],
+  "cell_count": 614400,
+  "time_steps": 315,
+  "duration_fs": 15.01427709755667,
+  "requested_source_um": {
+    "x": -0.18,
+    "y": 0.02,
+    "z": 0.0
+  },
+  "actual_source_um": {
+    "x": -0.175,
+    "y": 0.0125,
+    "z": 0.0
+  },
+  "probe_um": {
+    "x": 0.18,
+    "y": 0.025,
+    "z": 0.015
+  },
+  "native_samples": 316,
+  "cpu": {
+    "job_id": "628209748b4141de9f8cf20facd95847",
+    "native_arrays_sha256": "09c3f1e7aebd696413cfd6bfd3e6b5b23446857ac3bc98caa18847c447c15be9",
+    "completed_bundle_sha256": "301ebc94b9bec7e61322dce91dc72fd7dd25ccde377e76ed5a78bd8d9e551240",
+    "actual_device": "cpu:0",
+    "hardware": "cpu",
+    "versions": {
+      "fdtdx": "0.6.2",
+      "jax": "0.10.2",
+      "jaxlib": "0.10.2",
+      "numpy": "2.4.6"
+    },
+    "compile_s": 0.5714439020011923,
+    "synchronized_evolution_s": 9.596856144002231,
+    "cuda_event_elapsed_s": null
+  },
+  "gpu": {
+    "job_id": "6de5c386a57540939281bd64f8277584",
+    "native_arrays_sha256": "77f32901b906e1e70d29389862594eaa892285367ba8d576077d789c8ece74a4",
+    "completed_bundle_sha256": "25dc99dca7e5a1846a44b1f3829b45b80582ad883d02be76b0ad4578a8b7373b",
+    "actual_device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "versions": {
+      "fdtdx": "0.6.2",
+      "jax": "0.10.2",
+      "jaxlib": "0.10.2",
+      "numpy": "2.4.6"
+    },
+    "compile_s": 0.6243511739994574,
+    "synchronized_evolution_s": 1.0064311120004277,
+    "cuda_event_elapsed_s": 0.9983529052734375
+  },
+  "geometry_material_coordinates_and_timestamps_bitwise_equal": [
+    "epsilon",
+    "raw_epsilon",
+    "x_um",
+    "y_um",
+    "z_um",
+    "raw_x_um",
+    "raw_y_um",
+    "raw_z_um",
+    "probe_times_fs",
+    "design_object_labels",
+    "design_epsilon",
+    "ade_c1_c2_c3_by_label",
+    "design_x_um",
+    "design_y_um",
+    "design_z_um"
+  ],
+  "field_differences": {
+    "field": {
+      "max_absolute": 1.9371509552001953e-07,
+      "peak_cpu": 0.04595533758401871,
+      "relative_to_cpu_peak": 4.215290447292576e-06,
+      "relative_l2": 2.383348506809931e-06
+    },
+    "fields/Ex": {
+      "max_absolute": 7.636845111846924e-08,
+      "peak_cpu": 0.025896094739437103,
+      "relative_to_cpu_peak": 2.949033508213418e-06,
+      "relative_l2": 1.750648600043987e-06
+    },
+    "fields/Ey": {
+      "max_absolute": 1.9371509552001953e-07,
+      "peak_cpu": 0.04595533758401871,
+      "relative_to_cpu_peak": 4.215290447292576e-06,
+      "relative_l2": 2.383348506809931e-06
+    },
+    "fields/Ez": {
+      "max_absolute": 7.82310962677002e-08,
+      "peak_cpu": 0.02467784471809864,
+      "relative_to_cpu_peak": 3.170094356348948e-06,
+      "relative_l2": 2.3922177022667347e-06
+    },
+    "raw_fields/Ex": {
+      "max_absolute": 2.2351741790771484e-07,
+      "peak_cpu": 0.06885644048452377,
+      "relative_to_cpu_peak": 3.246136691569945e-06,
+      "relative_l2": 2.465756901896657e-06
+    },
+    "raw_fields/Ey": {
+      "max_absolute": 4.917383193969727e-07,
+      "peak_cpu": 0.1273292750120163,
+      "relative_to_cpu_peak": 3.8619423486905615e-06,
+      "relative_l2": 2.809504347144849e-06
+    },
+    "raw_fields/Ez": {
+      "max_absolute": 2.1606683731079102e-07,
+      "peak_cpu": 0.06783592700958252,
+      "relative_to_cpu_peak": 3.1851387138893134e-06,
+      "relative_l2": 2.8174512843303374e-06
+    },
+    "probe/Ex": {
+      "max_absolute": 1.2223608791828156e-09,
+      "peak_cpu": 0.0011491993209347129,
+      "relative_to_cpu_peak": 1.0636630712491163e-06,
+      "relative_l2": 6.391586438666742e-07
+    },
+    "probe/Ey": {
+      "max_absolute": 1.4551915228366852e-09,
+      "peak_cpu": 0.0009301960235461593,
+      "relative_to_cpu_peak": 1.5643923280698414e-06,
+      "relative_l2": 8.955921639878041e-07
+    },
+    "probe/Ez": {
+      "max_absolute": 1.775333657860756e-09,
+      "peak_cpu": 0.0002759264607448131,
+      "relative_to_cpu_peak": 6.434082664883125e-06,
+      "relative_l2": 3.3014880295839006e-06
+    }
+  },
+  "probe_fourier_integral_arbitrary_field_fs": {
+    "Ex": {
+      "cpu_integral": [
+        -0.002363630515078609,
+        0.0009095307405624841
+      ],
+      "gpu_integral": [
+        -0.0023636305200028323,
+        0.0009095302395160536
+      ],
+      "phase_valid": true,
+      "gpu_minus_cpu_phase_rad": 1.8533961707855225e-07
+    },
+    "Ey": {
+      "cpu_integral": [
+        0.0007571867567601982,
+        -0.002763657198390476
+      ],
+      "gpu_integral": [
+        0.0007571873576410271,
+        -0.0027636564913617466
+      ],
+      "phase_valid": true,
+      "gpu_minus_cpu_phase_rad": 2.6743956620577017e-07
+    },
+    "Ez": {
+      "cpu_integral": [
+        -9.147879922074644e-05,
+        -0.0006357004843381071
+      ],
+      "gpu_integral": [
+        -9.1478589215974e-05,
+        -0.0006357005462069398
+      ],
+      "phase_valid": true,
+      "gpu_minus_cpu_phase_rad": 3.3737064202062214e-07
+    }
+  },
+  "gates": {
+    "all_raw_probe_and_display_components_l2": true,
+    "all_raw_probe_and_display_components_peak_error": true,
+    "eligible_probe_phases": true
+  },
+  "passed_all": true
+}

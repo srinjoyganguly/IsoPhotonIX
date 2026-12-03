@@ -60,5 +60,88 @@
       "rendered_png_outputs": 1,
       "executed_code_cells": 6
     }
+  },
+  "reference_job_id": "5a69c6b67b91417e8c1a7a2f08f7680f",
+  "wizard_authored_study": {
+    "schema": "isophotonix-layout-field-export-replay-v1",
+    "project_id": "0cb6facd-33e8-4038-81ab-6370f380035b",
+    "study_type": "layout-3d",
+    "solver": "meep",
+    "bundle_sha256": "78babd69c56a406941bd85ff3fe6a68d999710fc907e5498633a1990ca905e38",
+    "reference_device": "CPU",
+    "replays": {
+      "python": {
+        "all_arrays_exact": true,
+        "max_absolute_by_array": {
+          "field": 0.0,
+          "fields": 0.0,
+          "epsilon": 0.0,
+          "x_um": 0.0,
+          "y_um": 0.0,
+          "z_um": 0.0,
+          "probe_times_fs": 0.0,
+          "probe_electric": 0.0,
+          "design_object_labels": 0.0,
+          "design_epsilon": 0.0,
+          "design_x_um": 0.0,
+          "design_y_um": 0.0,
+          "design_z_um": 0.0
+        },
+        "physical_results_passed": true,
+        "source_preserved": true,
+        "versions_match": true,
+        "device": "CPU",
+        "timings": {
+          "initialization_s": 0.5591618470061803,
+          "total_s": 13.07319581900083
+        }
+      },
+      "notebook": {
+        "all_arrays_exact": true,
+        "max_absolute_by_array": {
+          "field": 0.0,
+          "fields": 0.0,
+          "epsilon": 0.0,
+          "x_um": 0.0,
+          "y_um": 0.0,
+          "z_um": 0.0,
+          "probe_times_fs": 0.0,
+          "probe_electric": 0.0,
+          "design_object_labels": 0.0,
+          "design_epsilon": 0.0,
+          "design_x_um": 0.0,
+          "design_y_um": 0.0,
+          "design_z_um": 0.0
+        },
+        "physical_results_passed": true,
+        "source_preserved": true,
+        "versions_match": true,
+        "device": "CPU",
+        "timings": {
+          "initialization_s": 0.5275692329960293,
+          "total_s": 11.705774046000442
+        },
+        "rendered_png_outputs": 1,
+        "executed_code_cells": 6
+      }
+    },
+    "reference_job_id": "e936d613d99842f688ff29a9ff3be7b0",
+    "native_arrays_sha256": "b55baabf82c93343e3468bbfc2885c5e01df347a7cebdf36f16930078f9e723b",
+    "geometry_editor_job_same_arrays": "5a69c6b67b91417e8c1a7a2f08f7680f",
+    "arrays_exact_between_import_assignment_and_wizard": [
+      "design_epsilon",
+      "design_object_labels",
+      "design_x_um",
+      "design_y_um",
+      "design_z_um",
+      "epsilon",
+      "field",
+      "fields",
+      "probe_electric",
+      "probe_times_fs",
+      "x_um",
+      "y_um",
+      "z_um"
+    ]
   }
 }
