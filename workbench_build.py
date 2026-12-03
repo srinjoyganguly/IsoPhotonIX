@@ -220,6 +220,14 @@ def runtime_files():
     from backend.vendor_grating_sources import observation_files, project_files as vendor_grating_files
     selected.update(vendor_grating_files(ROOT))
     selected.update(observation_files(ROOT))
+    from backend.vector_eme_evidence import OPTIONAL, PACKED_MEASUREMENTS, RECORDS
+    for key, stem in RECORDS.items():
+        record = stem + '.json'
+        name = 'docs/verification/' + record
+        if record in PACKED_MEASUREMENTS:
+            name += '.gz'
+        if key not in OPTIONAL or (ROOT / name).is_file():
+            selected.add(name)
     # The standalone worker can dynamically dispatch any adapter. Its complete
     # numerical import closure must be available even in the lightest wheel.
     from backend.source_snapshot import source_files as numerical_sources

@@ -1,6 +1,7 @@
 {
   "rows": 18,
   "terminals": 48,
+  "dispersionRows": 18,
   "measured_meshes": [
     16,
     20,
