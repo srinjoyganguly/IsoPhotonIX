@@ -23,6 +23,15 @@ def archive_equal(reference, result):
             a[k].tobytes()==b[k].tobytes() for k in a.files)
 
 
+def recovered_ports(metadata):
+    return [
+        dict(wavelength_um=sample["wavelength_um"],section=side+1,mode=mode+1,**native["open_port_identity"])
+        for sample in metadata["wavelengths"]
+        for side,terminal in enumerate(sample["modes"])
+        for mode,native in enumerate(terminal) if "open_port_identity" in native
+    ]
+
+
 def run(args):
     job=args.job.resolve();root=args.work.resolve()
     root.mkdir(parents=True,exist_ok=False)
@@ -44,6 +53,9 @@ def run(args):
     original=json.loads((job/"metadata.json").read_bytes());cfg=original["config"]
     for key in ("reference_planes_x_um","implementation_snapshot"):
         if num[key]!=original[key]:raise ValueError("Packaged passport changed original phase planes or source identity.")
+    identities=recovered_ports(original)
+    if identities!=num.get("open_port_identities",[]):
+        raise ValueError("The packaged passport lost the actual physical-port identities or rejected open poles.")
     source=digest((job/"implementation.zip").read_bytes())
     if source!=num["implementation_snapshot"]["sha256"]:raise ValueError("Unbound original implementation.")
     items=num["wavelength_status"][0]["inputs"];selected=items[args.channel]
@@ -107,7 +119,11 @@ def run(args):
         exact=archive_equal(job/"arrays.npz",path/"arrays.npz")
         if not (replay["passed"] and replay["recorded_implementation_preserved"] and replay["all_arrays_exact"] and exact):
             raise ValueError("Original signed complex arrays or source failed to reproduce.")
-        checks[name]=dict(all_arrays_bitwise=exact,source_bound=True,actual_device=json.loads((path/"metadata.json").read_bytes())["actual_device"])
+        solved=json.loads((path/"metadata.json").read_bytes())
+        if recovered_ports(solved)!=identities:
+            raise ValueError("The replay changed the physical port identities, numerical gauge or rejected open poles.")
+        checks[name]=dict(all_arrays_bitwise=exact,source_bound=True,actual_device=solved["actual_device"],
+                          identical_open_port_identities=len(identities))
     with np.load(export/"audited-view.npz",allow_pickle=False) as v:
         for key in ("x_um","y_um","z_um"):np.testing.assert_array_equal(v[key],gui[key])
         np.testing.assert_array_equal(v["intensity"],gui["electric_intensity"])
@@ -128,7 +144,7 @@ def run(args):
     return dict(installed_version=version("isophotonix"),installed_RECORD_sha256=digest(distribution_records[0].read_bytes()),
         installed_resource_sha256=installed_files,job=job.name,implementation_sha256=source,original_arrays_sha256=p["array_sha256"],
         project_sha256=digest((job/"project.json").read_bytes()),original_source_files=len(recorded),native_arrays=num["native_arrays"],
-        passport_inputs=items,reference_planes_x_um=num["reference_planes_x_um"],stored_phase=num["phase_convention"],passport_limitations=p["limitations"],
+        passport_inputs=items,open_port_identities=identities,reference_planes_x_um=num["reference_planes_x_um"],stored_phase=num["phase_convention"],passport_limitations=p["limitations"],
         view=dict(section=args.section,channel=args.channel,fraction=args.fraction,x_um=gui["x_um"],field_shape=np.shape(gui["electric_intensity"]),
                   matches_GUI_intensity_coordinates_and_signed_coefficients=True,rendered_notebook_images=len(images)),
         replay=checks,altered_plane_status=mismatches,archive_manifest_hashes_checked=len(manifest["files"]),result_archive_sha256=digest(result),code_archive_sha256=digest(bundle))

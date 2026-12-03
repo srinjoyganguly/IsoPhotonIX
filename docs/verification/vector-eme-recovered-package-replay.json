@@ -1,0 +1,407 @@
+{
+  "installed_version": "0.14.0a8",
+  "installed_RECORD_sha256": "df1740f00b2af36549fab57794a572c1ceb9536b1b1bc1af5e6bbaf75a9f2d84",
+  "installed_resource_sha256": {
+    "app.py": "c42cf1a7e8af89599a84d96792881614ec8e80ab6938de9f5d6c7c261adbfeaf",
+    "passport.py": "c3322f348e53f49ac3864a3efe813ad730e3220c92d0d2828ffa73462fba30ea",
+    "reproduce.py": "6b7416e7f5acf5fdc59b086e75be96357fb685247b6a0533c4787d3cbd9d84ef",
+    "reproduction_runtime.py": "704c453c1f9b2cbb903c16cf7f3e54a8c76aa0b1698555cb899df3705d02341b"
+  },
+  "job": "1a3bb0e8344f4a51915bc3653dfe8421",
+  "implementation_sha256": "199bbceb5203d73b92bb8d7da86ec4427bf336fe56f88463b5ad00ad5089dd5c",
+  "original_arrays_sha256": "ec8cc03aa78ed2da93087e24b206d0bfca8b5ff887fc676714b5973a4081a9ea",
+  "project_sha256": "586c665d53df56dff67d83bf108b1755795c679a2448f058b1400dac20fbbdd1",
+  "original_source_files": 98,
+  "native_arrays": {
+    "E": {
+      "shape": [
+        2,
+        3,
+        3,
+        120,
+        120
+      ],
+      "dtype": "complex128"
+    },
+    "H": {
+      "shape": [
+        2,
+        3,
+        3,
+        120,
+        120
+      ],
+      "dtype": "complex128"
+    },
+    "forward_left": {
+      "shape": [
+        2,
+        3,
+        6
+      ],
+      "dtype": "complex128"
+    },
+    "backward_right": {
+      "shape": [
+        2,
+        3,
+        6
+      ],
+      "dtype": "complex128"
+    },
+    "S": {
+      "shape": [
+        1,
+        6,
+        6
+      ],
+      "dtype": "complex128"
+    },
+    "power_rt": {
+      "shape": [
+        1,
+        6,
+        2
+      ],
+      "dtype": "float64"
+    },
+    "beta": {
+      "shape": [
+        1,
+        2,
+        3
+      ],
+      "dtype": "complex128"
+    },
+    "wavelength_um": {
+      "shape": [
+        1
+      ],
+      "dtype": "float64"
+    }
+  },
+  "passport_inputs": [
+    {
+      "input_index": 0,
+      "side": "left",
+      "mode_number": 1,
+      "interface_residuals": [
+        0.09896855382839011
+      ],
+      "checks": {
+        "field_continuity": true,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 1.4309626249890688e-15,
+      "total_reflected_power": 6.543615660983959e-06,
+      "total_transmitted_power": 0.9999934563843198,
+      "same_mode_r": {
+        "real": 0.002551875475878804,
+        "imag": -0.00017761536136350238
+      },
+      "same_mode_t": {
+        "real": 0.9195468067549395,
+        "imag": -0.39297217022470404
+      }
+    },
+    {
+      "input_index": 1,
+      "side": "left",
+      "mode_number": 2,
+      "interface_residuals": [
+        0.056172715200893966
+      ],
+      "checks": {
+        "field_continuity": true,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 3.825087241443372e-09,
+      "total_reflected_power": 6.352805774963473e-06,
+      "total_transmitted_power": 0.99999364362631,
+      "same_mode_r": {
+        "real": 5.412300346813691e-05,
+        "imag": -0.0025198961239422278
+      },
+      "same_mode_t": {
+        "real": -0.7115918921167634,
+        "imag": 0.7025885159180976
+      }
+    },
+    {
+      "input_index": 2,
+      "side": "left",
+      "mode_number": 3,
+      "interface_residuals": [
+        0.327139648499204
+      ],
+      "checks": {
+        "field_continuity": false,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 0.0003184528487278045,
+      "total_reflected_power": 0.0009620176900524887,
+      "total_transmitted_power": 0.9654098572230975,
+      "same_mode_r": {
+        "real": -0.020961435839011385,
+        "imag": -0.02286123132334516
+      },
+      "same_mode_t": {
+        "real": 0.9668369856841408,
+        "imag": -0.17503171237322157
+      }
+    },
+    {
+      "input_index": 3,
+      "side": "right",
+      "mode_number": 1,
+      "interface_residuals": [
+        0.09810432722533445
+      ],
+      "checks": {
+        "field_continuity": true,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 6.522630384169847e-15,
+      "total_reflected_power": 6.543615660983303e-06,
+      "total_transmitted_power": 0.9999934563843202,
+      "same_mode_r": {
+        "real": -0.0018920784253350484,
+        "imag": 0.0017215269075343976
+      },
+      "same_mode_t": {
+        "real": 0.9195468067549397,
+        "imag": -0.3929721702247041
+      }
+    },
+    {
+      "input_index": 4,
+      "side": "right",
+      "mode_number": 2,
+      "interface_residuals": [
+        0.05613137551748561
+      ],
+      "checks": {
+        "field_continuity": true,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 8.783273718481253e-09,
+      "total_reflected_power": 6.352805751319277e-06,
+      "total_transmitted_power": 0.9999936434718829,
+      "same_mode_r": {
+        "real": -0.0025203809728660985,
+        "imag": 2.203413111099785e-05
+      },
+      "same_mode_t": {
+        "real": -0.7115918921711658,
+        "imag": 0.7025885157530994
+      }
+    },
+    {
+      "input_index": 5,
+      "side": "right",
+      "mode_number": 3,
+      "interface_residuals": [
+        0.3392538765553915
+      ],
+      "checks": {
+        "field_continuity": false,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 0.010545796326841883,
+      "total_reflected_power": 0.0008936670399161679,
+      "total_transmitted_power": 0.9580744994190666,
+      "same_mode_r": {
+        "real": 0.021347367841221744,
+        "imag": -0.020927420437496347
+      },
+      "same_mode_t": {
+        "real": 0.9637573799972944,
+        "imag": -0.17101523885261666
+      }
+    }
+  ],
+  "open_port_identities": [
+    {
+      "wavelength_um": 1.55,
+      "section": 1,
+      "mode": 1,
+      "reference": "same material and transverse grid, periodic physical seed",
+      "periodic_seed_n_eff": [
+        2.4408214386023435,
+        0.0
+      ],
+      "tangential_EH_overlap": 1.000000000000005,
+      "margin_over_other_seeds": 0.9999999999999097,
+      "gauge_rotation_rad": 1.732076488978608e-16,
+      "rejected_initial_poles": [
+        {
+          "n_eff": [
+            3.1808810503590763,
+            1.3804913691260166
+          ],
+          "pml_intensity_fraction": 0.9999993939292257
+        }
+      ]
+    },
+    {
+      "wavelength_um": 1.55,
+      "section": 1,
+      "mode": 2,
+      "reference": "same material and transverse grid, periodic physical seed",
+      "periodic_seed_n_eff": [
+        1.8116949416235892,
+        0.0
+      ],
+      "tangential_EH_overlap": 0.9999999999679575,
+      "margin_over_other_seeds": 0.9999999999674185,
+      "gauge_rotation_rad": -9.211200968114564e-12,
+      "rejected_initial_poles": [
+        {
+          "n_eff": [
+            3.1808810503590763,
+            1.3804913691260166
+          ],
+          "pml_intensity_fraction": 0.9999993939292257
+        }
+      ]
+    },
+    {
+      "wavelength_um": 1.55,
+      "section": 1,
+      "mode": 3,
+      "reference": "same material and transverse grid, periodic physical seed",
+      "periodic_seed_n_eff": [
+        1.515097907695814,
+        0.0
+      ],
+      "tangential_EH_overlap": 0.9999871644717191,
+      "margin_over_other_seeds": 0.9999871644717166,
+      "gauge_rotation_rad": -9.222529693471715e-05,
+      "rejected_initial_poles": [
+        {
+          "n_eff": [
+            3.1808810503590763,
+            1.3804913691260166
+          ],
+          "pml_intensity_fraction": 0.9999993939292257
+        }
+      ]
+    },
+    {
+      "wavelength_um": 1.55,
+      "section": 2,
+      "mode": 1,
+      "reference": "same material and transverse grid, periodic physical seed",
+      "periodic_seed_n_eff": [
+        2.35919711036648,
+        0.0
+      ],
+      "tangential_EH_overlap": 1.000000000000003,
+      "margin_over_other_seeds": 0.9999999999992879,
+      "gauge_rotation_rad": 1.8654555418337623e-16,
+      "rejected_initial_poles": [
+        {
+          "n_eff": [
+            3.1808810503585465,
+            1.3804913691260996
+          ],
+          "pml_intensity_fraction": 0.9999993939292249
+        }
+      ]
+    },
+    {
+      "wavelength_um": 1.55,
+      "section": 2,
+      "mode": 2,
+      "reference": "same material and transverse grid, periodic physical seed",
+      "periodic_seed_n_eff": [
+        1.782446084954082,
+        0.0
+      ],
+      "tangential_EH_overlap": 0.9999999999082478,
+      "margin_over_other_seeds": 0.9999999999072025,
+      "gauge_rotation_rad": -6.124229300943133e-11,
+      "rejected_initial_poles": [
+        {
+          "n_eff": [
+            3.1808810503585465,
+            1.3804913691260996
+          ],
+          "pml_intensity_fraction": 0.9999993939292249
+        }
+      ]
+    },
+    {
+      "wavelength_um": 1.55,
+      "section": 2,
+      "mode": 3,
+      "reference": "same material and transverse grid, periodic physical seed",
+      "periodic_seed_n_eff": [
+        1.4663387036396864,
+        0.0
+      ],
+      "tangential_EH_overlap": 0.9988424152467805,
+      "margin_over_other_seeds": 0.9988424152467759,
+      "gauge_rotation_rad": -0.008569126602345522,
+      "rejected_initial_poles": [
+        {
+          "n_eff": [
+            3.1808810503585465,
+            1.3804913691260996
+          ],
+          "pml_intensity_fraction": 0.9999993939292249
+        }
+      ]
+    }
+  ],
+  "reference_planes_x_um": [
+    -20.0,
+    20.0
+  ],
+  "stored_phase": "Forward E/H power normalized on their native Yee locations. exp(i beta x - i omega t).",
+  "passport_limitations": [
+    "The finite transverse basis and window limit discontinuity and radiation accuracy. Review each input and repeat over basis sizes, meshes and transverse windows.",
+    "The signed scattering matrix is referenced to the stated planes. Phase near a zero coefficient is sensitive to numerical error.",
+    "Passing internal checks does not establish scattering agreement with independent time-domain or commercial solvers. A power remainder can include truncation and radiation."
+  ],
+  "view": {
+    "section": 1,
+    "channel": 5,
+    "fraction": 0.75,
+    "x_um": 15.0,
+    "field_shape": [
+      120,
+      120
+    ],
+    "matches_GUI_intensity_coordinates_and_signed_coefficients": true,
+    "rendered_notebook_images": 1
+  },
+  "replay": {
+    "python": {
+      "all_arrays_bitwise": true,
+      "source_bound": true,
+      "actual_device": "CPU",
+      "identical_open_port_identities": 6
+    },
+    "notebook": {
+      "all_arrays_bitwise": true,
+      "source_bound": true,
+      "actual_device": "CPU",
+      "identical_open_port_identities": 6
+    }
+  },
+  "altered_plane_status": {
+    "passport": 409,
+    "export": 409,
+    "reproduce": 409
+  },
+  "archive_manifest_hashes_checked": 121,
+  "result_archive_sha256": "358ca414645180ad109617ed946658e209a2f461ed469a7471e6312afc05943e",
+  "code_archive_sha256": "2a0268a95d20160a7805948312c38eb9a188aca8834aef61660a0df2df76e05d"
+}
