@@ -1,0 +1,392 @@
+{
+  "schema": "isophotonix-sem-study-replay-v1",
+  "browser_presets": [
+    {
+      "die": "center",
+      "width_nm": 469.34,
+      "height_nm": 211.58,
+      "top_width_nm": 432.31829714236994
+    },
+    {
+      "die": "edge",
+      "width_nm": 463.88,
+      "height_nm": 212.86,
+      "top_width_nm": 426.6343261637436
+    },
+    {
+      "die": "sem-470",
+      "width_nm": 470,
+      "height_nm": 211,
+      "top_width_nm": 448.3
+    },
+    {
+      "die": "sem-607",
+      "width_nm": 606.7,
+      "height_nm": 211,
+      "top_width_nm": 585
+    },
+    {
+      "die": "sem-805",
+      "width_nm": 805,
+      "height_nm": 211,
+      "top_width_nm": 783.3
+    }
+  ],
+  "native": {
+    "sem-470": {
+      "solver": "meep",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "device": "CPU",
+      "native_grid_xyz": [
+        84,
+        60,
+        96
+      ],
+      "steps": 504,
+      "field_peak": 30.186134338378906,
+      "elapsed_solver_seconds": [
+        48.296435871998256,
+        11.270871991000604,
+        12.714053134997812
+      ],
+      "arrays": {
+        "field": {
+          "shape": [
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "e172991dab299a2a58e098e8f809e0f5f0ee18bdb2f67bdd9fa5fc3185969f6b"
+        },
+        "fields": {
+          "shape": [
+            3,
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "8d20120e87c06ebab50102fd73b8e9327937d3816e6694b0786e7d3bb4da147b"
+        },
+        "epsilon": {
+          "shape": [
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "d2ae4f0b10ba5117b6e3b03b796fe9800978f714b8deb62d3f12b79360f73c55"
+        },
+        "x_um": {
+          "shape": [
+            84
+          ],
+          "dtype": "float64",
+          "sha256": "4639c3bf76ff4652b191cb845a18d401481eee4d7258121ae1a79ea38a4dff23"
+        },
+        "y_um": {
+          "shape": [
+            60
+          ],
+          "dtype": "float64",
+          "sha256": "64268f975ecb30d6147cc1d4b8a83215eb7105f7e40582b654bf06e474ed24b6"
+        },
+        "z_um": {
+          "shape": [
+            96
+          ],
+          "dtype": "float64",
+          "sha256": "03232a8311046bf80fe035c984be2cc01c26ee3879e30ce50fdb01d04de4d5ea"
+        },
+        "probe_times_fs": {
+          "shape": [
+            100
+          ],
+          "dtype": "float64",
+          "sha256": "dd5e8466f14f64344f92cb5ab925aae8bfb3ba6e44a7450d1a33c54dc03711f9"
+        },
+        "probe_electric": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "6bc5dc9faa8d98dcb7d7e124f1d8cbf8062c414236d9063ea88c96d7b1389f09"
+        },
+        "design_epsilon": {
+          "shape": [
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "618b85b09f4aa2dd59c1a06b942e490bf3272e123579ed9bf45a5c957d6530c4"
+        },
+        "design_x_um": {
+          "shape": [
+            84
+          ],
+          "dtype": "float64",
+          "sha256": "c0356820620a31e17317759b5d745a373c8b3147f99691ed2f6b65932c009ce7"
+        },
+        "design_y_um": {
+          "shape": [
+            60
+          ],
+          "dtype": "float64",
+          "sha256": "f5e05722f0007c155cfa03a40e8adaa30afe599c1e8e422d657e5365a8579d3f"
+        },
+        "design_z_um": {
+          "shape": [
+            96
+          ],
+          "dtype": "float64",
+          "sha256": "7c749cf5cc15f7e74d9626031f1b0509b79f42a740c747fa82619849b19befc6"
+        }
+      },
+      "raw_python_and_executed_notebook_bitwise_equal": true
+    },
+    "sem-607": {
+      "solver": "meep",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "device": "CPU",
+      "native_grid_xyz": [
+        84,
+        60,
+        96
+      ],
+      "steps": 504,
+      "field_peak": 30.0502872467041,
+      "elapsed_solver_seconds": [
+        38.98186912100209,
+        12.998549272000673,
+        11.269245452000177
+      ],
+      "arrays": {
+        "field": {
+          "shape": [
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "89ba3857d6356faf7c83a5e61a5f986e50dcc3649b86636f7ecb55c63f01ca83"
+        },
+        "fields": {
+          "shape": [
+            3,
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "3c8dadb137385fe67050658fd73dd0c69852b8915bb669c1edaa4523f27aec23"
+        },
+        "epsilon": {
+          "shape": [
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "306bd9c6230edb79aae38e7c508575f7cdaa69468371054d1e4c83f9142c4617"
+        },
+        "x_um": {
+          "shape": [
+            84
+          ],
+          "dtype": "float64",
+          "sha256": "4639c3bf76ff4652b191cb845a18d401481eee4d7258121ae1a79ea38a4dff23"
+        },
+        "y_um": {
+          "shape": [
+            60
+          ],
+          "dtype": "float64",
+          "sha256": "64268f975ecb30d6147cc1d4b8a83215eb7105f7e40582b654bf06e474ed24b6"
+        },
+        "z_um": {
+          "shape": [
+            96
+          ],
+          "dtype": "float64",
+          "sha256": "03232a8311046bf80fe035c984be2cc01c26ee3879e30ce50fdb01d04de4d5ea"
+        },
+        "probe_times_fs": {
+          "shape": [
+            100
+          ],
+          "dtype": "float64",
+          "sha256": "dd5e8466f14f64344f92cb5ab925aae8bfb3ba6e44a7450d1a33c54dc03711f9"
+        },
+        "probe_electric": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "316f9907f5a25f417db882ca53e1128cb10b5037207096665fcb83a2300eb924"
+        },
+        "design_epsilon": {
+          "shape": [
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "8aeefd643fbed3a0a5f841cc3752447ff444f818d7d53aa2639902619381698a"
+        },
+        "design_x_um": {
+          "shape": [
+            84
+          ],
+          "dtype": "float64",
+          "sha256": "c0356820620a31e17317759b5d745a373c8b3147f99691ed2f6b65932c009ce7"
+        },
+        "design_y_um": {
+          "shape": [
+            60
+          ],
+          "dtype": "float64",
+          "sha256": "f5e05722f0007c155cfa03a40e8adaa30afe599c1e8e422d657e5365a8579d3f"
+        },
+        "design_z_um": {
+          "shape": [
+            96
+          ],
+          "dtype": "float64",
+          "sha256": "7c749cf5cc15f7e74d9626031f1b0509b79f42a740c747fa82619849b19befc6"
+        }
+      },
+      "raw_python_and_executed_notebook_bitwise_equal": true
+    },
+    "sem-805": {
+      "solver": "meep",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "device": "CPU",
+      "native_grid_xyz": [
+        84,
+        60,
+        96
+      ],
+      "steps": 504,
+      "field_peak": 30.26024055480957,
+      "elapsed_solver_seconds": [
+        42.108996447997924,
+        11.416094095999142,
+        10.964026598998316
+      ],
+      "arrays": {
+        "field": {
+          "shape": [
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "5565e719b1f1bf31c614fdce3f7e90e7ad444d571218bd4d20c7bb203adb690b"
+        },
+        "fields": {
+          "shape": [
+            3,
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "8997f5a2be56d6a1e3dcb808b56cc83709ebcf178fdcd432b6cc22a8a882cb5a"
+        },
+        "epsilon": {
+          "shape": [
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "1f96a443f362803e4583b19f6d6f91586e1a62c95fb48ec15cd8bcfd3ee2ac00"
+        },
+        "x_um": {
+          "shape": [
+            84
+          ],
+          "dtype": "float64",
+          "sha256": "4639c3bf76ff4652b191cb845a18d401481eee4d7258121ae1a79ea38a4dff23"
+        },
+        "y_um": {
+          "shape": [
+            60
+          ],
+          "dtype": "float64",
+          "sha256": "64268f975ecb30d6147cc1d4b8a83215eb7105f7e40582b654bf06e474ed24b6"
+        },
+        "z_um": {
+          "shape": [
+            96
+          ],
+          "dtype": "float64",
+          "sha256": "03232a8311046bf80fe035c984be2cc01c26ee3879e30ce50fdb01d04de4d5ea"
+        },
+        "probe_times_fs": {
+          "shape": [
+            100
+          ],
+          "dtype": "float64",
+          "sha256": "dd5e8466f14f64344f92cb5ab925aae8bfb3ba6e44a7450d1a33c54dc03711f9"
+        },
+        "probe_electric": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "1c156cbac345292b58194e8f64b8cb66f94568ea9cc4307a9d047126aee9b2e3"
+        },
+        "design_epsilon": {
+          "shape": [
+            96,
+            60,
+            84
+          ],
+          "dtype": "float32",
+          "sha256": "cc882d18a6cde0d1bd11f4b05989506f6a6072df8cfd0eb6ed96d17b580a3be3"
+        },
+        "design_x_um": {
+          "shape": [
+            84
+          ],
+          "dtype": "float64",
+          "sha256": "c0356820620a31e17317759b5d745a373c8b3147f99691ed2f6b65932c009ce7"
+        },
+        "design_y_um": {
+          "shape": [
+            60
+          ],
+          "dtype": "float64",
+          "sha256": "f5e05722f0007c155cfa03a40e8adaa30afe599c1e8e422d657e5365a8579d3f"
+        },
+        "design_z_um": {
+          "shape": [
+            96
+          ],
+          "dtype": "float64",
+          "sha256": "7c749cf5cc15f7e74d9626031f1b0509b79f42a740c747fa82619849b19befc6"
+        }
+      },
+      "raw_python_and_executed_notebook_bitwise_equal": true
+    }
+  },
+  "scope": "Finite short field simulations validate geometry transport and export reproducibility. Full-vector modal comparisons with measured process data are recorded independently."
+}
