@@ -83,49 +83,45 @@ def open_rows(report):
 
 def tidy_rows(measurements):
     rows = []
-    for group in measurements["tidy"]["cases"]:
-        result = group["measurements"][0]
-        checks = group.get("native_comparison", [])
-        rows.append(dict(method="Single index target", mesh=group["resolution"], span_um=group["span_um"],
-            offset_cells=0, neff=result["n_eff"][0], alpha_per_um=group["incremental_power_attenuation_per_um"],
-            identity=checks[0]["field_overlap"] if checks else None,
-            index_error=checks[0]["relative_real_index_error"] if checks else None,
-            loss_error=group.get("relative_attenuation_error"), margin=None, branch=None,
-            field_status=("Identified" if min(c["field_overlap"] for c in checks) >= .95 else "Withheld") if checks else "Unverified"))
-    for group in measurements.get("track", {}).get("cases", []):
-        row = group["measurements"][0]
-        i = row["selected_candidate"]
-        rows.append(dict(method="Field tracking", mesh=group["resolution"], span_um=3,
-            offset_cells=group["grid_offset_cells"], neff=group["real_index"],
-            alpha_per_um=group["incremental_power_attenuation_per_um"], identity=row["overlaps"][i],
+
+    def add(group, method, indices, *, field_status, identity, margin=None, branch=None, material=None):
+        # Power attenuation follows exp(-2 k0 Im(n) x); subtract the measured
+        # lossless leakage before assigning an attenuation increment to silicon.
+        alpha = (4*math.pi/1.55) * (indices[1][1] - indices[0][1])
+        if not math.isclose(alpha, group["incremental_power_attenuation_per_um"], rel_tol=1e-9, abs_tol=1e-13):
+            raise ValueError("Recorded silicon loss is inconsistent with its signed complex indices.")
+        rows.append(dict(method=method, mesh=group["resolution"], span_um=group.get("span_um", 3),
+            offset_cells=group.get("grid_offset_cells", 0), neff=indices[0][0],
+            neff_by_extinction=indices, alpha_per_um=alpha, identity=identity, field_status=field_status,
             index_error=group.get("relative_real_index_error"), loss_error=group.get("relative_attenuation_error"),
-            margin=row["margin"], branch=i+1, material_grid=row["material_grid"],
-            field_status="Identified" if group["identity_pass"] else "Withheld"))
-    for group in measurements.get("tensor", {}).get("cases", []):
-        row = group["measurements"][0]
-        i = row["selected_candidate"]
-        rows.append(dict(method="Shared interface tensor", mesh=group["resolution"], span_um=3, offset_cells=0,
-            neff=group["real_index"], alpha_per_um=group["incremental_power_attenuation_per_um"],
-            identity=row["overlap"][i], index_error=group["relative_real_index_error"],
-            loss_error=group["relative_attenuation_error"], margin=row["margin"], branch=i+1,
-            material_grid=row["port_tensor"], field_status="Identified" if group["gates"]["identity"] else "Withheld"))
-    for group in measurements.get("fine", {}).get("cases", []):
-        if "measurements" not in group:
-            continue
-        source = group["measurements"][0]["vendor"]
-        i = source["selected_candidate"]
-        rows.append(dict(method="Shared interface tensor", mesh=group["resolution"], span_um=3, offset_cells=0,
-            neff=group["real_index"], alpha_per_um=group["incremental_power_attenuation_per_um"],
-            identity=source["overlap"][i], index_error=group["relative_real_index_error"],
-            loss_error=group["relative_attenuation_error"], margin=source["margin"], branch=i+1,
-            material_grid=source["port_tensor"],field_status="Identified" if group["gates"]["identity"] else "Withheld"))
-    for group in measurements.get("parity", {}).get("cases", []):
-        source = group["measurements"][0]
-        i = source["selected_candidate"]
-        rows.append(dict(method="Mirror-symmetry tracking", mesh=group["resolution"], span_um=3, offset_cells=group["grid_offset_cells"],
-            neff=group["real_index"], alpha_per_um=group["incremental_power_attenuation_per_um"], identity=source["overlaps"][i],
-            index_error=group["relative_real_index_error"],loss_error=group["relative_attenuation_error"], margin=source["margin"],
-            branch=i+1, field_status="Identified" if group["identity_pass"] else "Withheld"))
+            margin=margin, branch=branch, material_grid=material))
+
+    for group in measurements["tidy"]["cases"]:
+        checks = group.get("native_comparison", [])
+        identity = checks[0]["field_overlap"] if checks else None
+        status = "Identified" if checks and min(c["field_overlap"] for c in checks) >= .95 else "Withheld"
+        annotated = dict(group,relative_real_index_error=checks[0]["relative_real_index_error"] if checks else None)
+        add(annotated,"Single index target",[m["n_eff"] for m in group["measurements"]],
+            identity=identity,field_status=status if checks else "Unverified")
+
+    studies = (("track","Field tracking"),("tensor","Shared interface tensor"),
+               ("fine","Shared interface tensor"),("parity","Mirror-symmetry tracking"))
+    for key, method in studies:
+        for group in measurements.get(key, {}).get("cases", []):
+            if "measurements" not in group:
+                continue
+            pair = group["measurements"]
+            if key == "fine":
+                pair = [m["vendor"] for m in pair]
+            source = pair[0]
+            selected = source["selected_candidate"]
+            index_key = "n_complex" if key == "track" else "n_eff"
+            score_key = "overlap" if key in ("tensor","fine") else "overlaps"
+            indices = [m[index_key][m["selected_candidate"]] for m in pair]
+            passing = group["gates"]["identity"] if key in ("tensor","fine") else group["identity_pass"]
+            add(group,method,indices,identity=source[score_key][selected], margin=source["margin"], branch=selected+1,
+                material=source.get("material_grid",source.get("port_tensor")),
+                field_status="Identified" if passing else "Withheld")
     return rows
 
 
