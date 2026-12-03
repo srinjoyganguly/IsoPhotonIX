@@ -1,0 +1,76 @@
+{
+  "schema": "isophotonix-lorentz-source-location-control",
+  "version": 1,
+  "registered_before": "Any of the 12 new full/weak numerical results at mesh 20 or with the exact common source. Four previous r28 original-source FDTDX/Meep native results are reused only after config fingerprint validation.",
+  "parent_sha256": "7159d5838e1794167efb366e60e062007c260aa7a099a2a02ccc83645ce0fada",
+  "design": {
+    "supported_study": "finite schema 6 passive Lorentz patterned guide, fixed current, 1.55 µm, duration 90 fs; same original domain, geometry, PML, full/weak material, physical probe and solver versions",
+    "resolutions_cells_per_um": [
+      20,
+      28
+    ],
+    "targets": [
+      "Meep CPU",
+      "FDTDX CPU"
+    ],
+    "roles": [
+      "original full",
+      "all delta_epsilon set to 1e-8"
+    ],
+    "original_requested_source_um": [
+      -0.8,
+      -0.17,
+      0
+    ],
+    "original_applied_um": {
+      "20": [
+        -0.8,
+        -0.175,
+        0
+      ],
+      "28": [
+        -0.7857142857142857,
+        -0.16071428571428573,
+        0
+      ]
+    },
+    "common_requested_and_applied_source_um": [
+      -0.75,
+      -0.125,
+      0
+    ],
+    "unchanged_probe_um": [
+      0.75,
+      0.15,
+      0
+    ],
+    "guarantees": "Exact shared Ey sites at both resolutions in guide label 1, all 16 cases publicly admitted. At each mesh the common source moves +1 native cell in both x and y and zero in z from the original applied source. r24/r28 cannot share an exact x coordinate because (i+.5)/24 and j/28 never coincide. Do not change the domain to manufacture coincidence.",
+    "resources": {
+      "20": {
+        "grid": [
+          84,
+          64,
+          48
+        ],
+        "fdtdx_planned_cell_steps": 243855360,
+        "meep_planned_cell_steps": 278691840
+      },
+      "28": {
+        "grid": [
+          118,
+          90,
+          68
+        ],
+        "fdtdx_planned_cell_steps": 954695520,
+        "meep_planned_cell_steps": 1091183760
+      },
+      "workers": "One serial native CPU job; no GPU."
+    }
+  },
+  "analysis": {
+    "response": "Native full/weak complex Ey from the last two-period carrier fit; each member must pass both original two-period windows, 0.05 complex drift, 0.08 residual and original signal/nonzero checks. Withhold any unqualified pair.",
+    "identity": "Require original and common variants at each resolution to have exact matching physical probe, high-frequency epsilon, ordered label array, frequency, material parameters/config and target. Verify the independently measured fixed-current kick in FDTDX, occupied label 1, physical applied source versus preregistration for each solver. Snapshot and checksum every raw archive.",
+    "comparisons": "For each side (original/common) and resolution, |difference in magnitude of the solver full/weak ratios| ≤0.15 and principal |arg(FDTDX/Meep)| ≤0.18 rad. For each solver and source side compute R28/R20 with preexisting thresholds relative change in magnitude ≤0.15 and |phase change| ≤0.18 rad. For each mesh and solver compute Q=Rcommon/Roriginal, then Q28/Q20 (source-by-mesh interaction). Report magnitudes and signed principal phases even if a gate fails. Show exact material volume and source grid discrepancies.",
+    "interpretation": "If fixed-source grid sensitivity still exceeds either gate, movement of the native Ey site is unnecessary to produce unresolved spatial error on this comparison. If fixed clears while original fails, placement/illumination contributes for this tested control; no exclusive causal attribution. If both pass, no evidence of resolving the separate r24/r28 discrepancy. If cross-method phase still fails with fixed same-site current, moving the source cannot alone explain the cross-method discrepancy. This finite emitted-field experiment changes the physical illumination at fixed mesh and cannot isolate interface staggering, variable represented volume, finite PML reflections or radiation. Do not fit an empirical phase or adjust tolerances."
+  }
+}
