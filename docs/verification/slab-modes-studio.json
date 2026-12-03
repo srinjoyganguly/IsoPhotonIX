@@ -1,0 +1,104 @@
+{
+  "schema": "isophotonix-slab-mode-studio-check-v1",
+  "procedure": "scripts/check_slab_modes_studio.cjs",
+  "cases": [
+    {
+      "polarization": "TE",
+      "job": "648d3b4499494685af9e9b6b6acbe2d5",
+      "project_sha256": "c65bfc5ebe378de3016588131ab2dd01b6e62b469ba24ad1c4db88e0f38c3187",
+      "code_bundle_sha256": "b86853a51dc8414abf555b54930aa48541267b7987dbfcb85e7d2aaa759d4fb1",
+      "native_status_counts": {
+        "qualified": 12,
+        "insufficient_cladding": 1,
+        "cutoff": 2
+      },
+      "checks": [
+        {
+          "sample": 0,
+          "order": 2,
+          "status": "resolved",
+          "neff": 1.5865878254785766,
+          "group_index": 2.208175103225062,
+          "squared_overlap": 0.9999995820102022,
+          "ny": 768,
+          "e_and_h_phasors_checked": 12
+        },
+        {
+          "sample": 2,
+          "order": 2,
+          "status": "insufficient cladding"
+        },
+        {
+          "sample": 3,
+          "order": 2,
+          "status": "cutoff"
+        },
+        {
+          "sample": 4,
+          "order": 1,
+          "status": "resolved",
+          "neff": 1.6707950120025739,
+          "group_index": 2.1275980756192108,
+          "squared_overlap": 0.999999943901896,
+          "ny": 768,
+          "e_and_h_phasors_checked": 12
+        }
+      ]
+    },
+    {
+      "polarization": "TM",
+      "job": "d03e2e9de08c4567b4a3bdbbb16388d8",
+      "project_sha256": "34aa526a5620db8027b70153e9d8a17cc41b25401757e9663e3316a6e2790797",
+      "code_bundle_sha256": "3964b8678399a54a227159c3b76b221a299882c51f8ff49d9d5117a51d286091",
+      "native_status_counts": {
+        "qualified": 12,
+        "insufficient_cladding": 1,
+        "cutoff": 2
+      },
+      "checks": [
+        {
+          "sample": 0,
+          "order": 2,
+          "status": "resolved",
+          "neff": 1.5378183571835962,
+          "group_index": 2.113017615408971,
+          "squared_overlap": 0.9999968954188168,
+          "ny": 768,
+          "e_and_h_phasors_checked": 12
+        },
+        {
+          "sample": 2,
+          "order": 2,
+          "status": "insufficient cladding"
+        },
+        {
+          "sample": 3,
+          "order": 2,
+          "status": "cutoff"
+        },
+        {
+          "sample": 4,
+          "order": 1,
+          "status": "resolved",
+          "neff": 1.6037721112198946,
+          "group_index": 2.1005381276108577,
+          "squared_overlap": 0.999998248481526,
+          "ny": 768,
+          "e_and_h_phasors_checked": 12
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "explicit MPB CPU",
+    "invalid spectrum",
+    "invalid geometry and undo",
+    "save and reopen",
+    "Python and Jupyter exports",
+    "masked fields",
+    "all complex Cartesian components",
+    "native field probes",
+    "390 and 1440 px"
+  ],
+  "screenshot_sha256": "5f2d1be64cab8bc6927c4c676549987e7c516cb64662b2c78c7dd6c2f09c25d7"
+}

@@ -111,7 +111,7 @@ def study_bundle(config, output=None, *, project_snapshot=None, target=None, ref
             raise ValueError('Saved project differs from the project at submission.')
         files['project.json'] = payload
         files['project-origin.json'] = _json(origin)
-    notice={'fdtdx':'docs/licenses/FDTDX-MIT.txt','meep':'docs/licenses/MEEP-GPL-2.0.txt'}.get(config['solver'])
+    notice={'mpb':'docs/licenses/MPB-GPL-2.0.txt','fdtdx':'docs/licenses/FDTDX-MIT.txt','meep':'docs/licenses/MEEP-GPL-2.0.txt'}.get(config['solver'])
     if notice is not None:
         files[notice]=(ROOT/notice).read_bytes()
     versions = {}

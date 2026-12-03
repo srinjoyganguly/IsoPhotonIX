@@ -46,12 +46,14 @@ frontend/src/ProjectDiffraction.tsx
 frontend/src/ProjectFieldStudy.tsx
 frontend/src/ProjectFilmStudy.tsx
 frontend/src/ProjectModalStudy.tsx
+frontend/src/ProjectSlabModes.tsx
 frontend/src/ProjectStorage.tsx
 frontend/src/ProjectStudies.tsx
 frontend/src/ProjectStudio.tsx
 frontend/src/PropagationComparison.tsx
 frontend/src/PublicBenchmarks.tsx
 frontend/src/RunPassport.tsx
+frontend/src/SlabModeResults.tsx
 frontend/src/SpatialComparison.tsx
 frontend/src/SpatialPhase.tsx
 frontend/src/StudioCommands.tsx
@@ -106,6 +108,7 @@ src/isophotonix/gds.py
 src/isophotonix/managed_setup.py
 src/isophotonix/materials.py
 src/isophotonix/mesh.py
+src/isophotonix/modes.py
 src/isophotonix/project.py
 src/isophotonix/propagation.py
 src/isophotonix/queue.py
@@ -113,4 +116,5 @@ src/isophotonix/routing.py
 src/photonics_workbench/__init__.py
 tests/test_periodic_results.py
 tests/test_periodic_te.py
+tests/test_slab_modes.py
 workbench_build.py

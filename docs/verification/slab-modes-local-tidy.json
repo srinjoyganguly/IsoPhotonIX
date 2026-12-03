@@ -1,0 +1,1286 @@
+{
+  "schema": "isophotonix-local-tidy3d-slab-mode-comparison-v1",
+  "engine": "Installed Tidy3D 2.11.2 local CPU mode solver",
+  "source": "https://docs.flexcompute.com/projects/tidy3d/en/latest/api/_autosummary/tidy3d.plugins.mode.ModeSolver.html",
+  "method": "Independently solve 12 vector bands on a 12 \u00b5m transverse box, z invariant, standard closed transverse mode boundaries 6 \u00b5m from center, double precision, no subpixel package. Select guided orders by polarization then decreasing real propagation constant. Group index uses 0.001 frequency step. Compare all MPB r96 admitted branches. Native co-located Ez or Hz is interpolated onto MPB y nodes only for normalized squared profile overlap; no fitted indices or geometry.",
+  "additional_meshes": "After observing r64/128/192 max index differences of 0.01016/0.00504/0.00337 against fixed r96 MPB, added r384/768 and inspected actual Tidy3D Yee-sampled core equivalent widths to distinguish a finite-interface effect.",
+  "pilot": "Six- and twelve-band pilot searches with 0.25 \u00b5m y absorbers encountered spurious complex PML eigenvalues crowding the search interval, and missed registered guided orders. The reported lossless cross section uses the documented default closed mode boundaries; TE/TM fields decay within the registered window.",
+  "scope": "Supplemental cross-engine check, using local Tidy3D software rather than published web-service output. The native arrays retain all twelve eigenvalues and fields including excluded branches.",
+  "runs": [
+    {
+      "resolution": 64,
+      "sampled_component_core_equivalent_width_um": {
+        "Ex": 1.015625,
+        "Ey": 1.0,
+        "Ez": 1.015625
+      },
+      "native_and_compare_seconds": 5.479506012001366,
+      "rows": [
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 0,
+          "tidy_neff": 1.9561682026028742,
+          "tidy_ng": 2.0272129362411553,
+          "neff_minus_mpb": 0.001172809878958736,
+          "ng_minus_mpb": -0.000431661964111818,
+          "squared_scalar_overlap": 0.9999011375088835
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 1,
+          "tidy_neff": 1.8223198524205948,
+          "tidy_ng": 2.110420594081563,
+          "neff_minus_mpb": 0.00477238456346174,
+          "ng_minus_mpb": -0.0014841183558709226,
+          "squared_scalar_overlap": 0.9997829851168746
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 2,
+          "tidy_neff": 1.5968562068788335,
+          "tidy_ng": 2.212571614448717,
+          "neff_minus_mpb": 0.010160322355232232,
+          "ng_minus_mpb": 0.004004849566061175,
+          "squared_scalar_overlap": 0.9997229932722856
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 0,
+          "tidy_neff": 1.9461155587081573,
+          "tidy_ng": 2.041787716697159,
+          "neff_minus_mpb": 0.0007572332752394662,
+          "ng_minus_mpb": -0.0003828484869368154,
+          "squared_scalar_overlap": 0.9999706056859277
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 1,
+          "tidy_neff": 1.784074629483557,
+          "tidy_ng": 2.15557218098923,
+          "neff_minus_mpb": 0.00261385534168479,
+          "ng_minus_mpb": 0.0003746474369203945,
+          "squared_scalar_overlap": 0.9999414145709478
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 2,
+          "tidy_neff": 1.5401988705796754,
+          "tidy_ng": 2.12680202777162,
+          "neff_minus_mpb": 0.0022981487136106704,
+          "ng_minus_mpb": 0.013264494060614584,
+          "squared_scalar_overlap": 0.9998531938993962
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 0,
+          "tidy_neff": 1.9457364526972565,
+          "tidy_ng": 2.0312602785749325,
+          "neff_minus_mpb": 0.0014018588192243886,
+          "ng_minus_mpb": -0.0004238468343511492,
+          "squared_scalar_overlap": 0.9999164571823738
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 1,
+          "tidy_neff": 1.7801904874113283,
+          "tidy_ng": 2.1238343184369146,
+          "neff_minus_mpb": 0.005640873845755401,
+          "ng_minus_mpb": -0.0010480203297915658,
+          "squared_scalar_overlap": 0.9998438338860622
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 2,
+          "tidy_neff": 1.5125136684387452,
+          "tidy_ng": 2.13793888451708,
+          "neff_minus_mpb": 0.010038042568862204,
+          "ng_minus_mpb": 0.022419801399871986,
+          "squared_scalar_overlap": 0.9991363904792359
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 0,
+          "tidy_neff": 1.9318505016195624,
+          "tidy_ng": 2.050511180662655,
+          "neff_minus_mpb": 0.0009214546602664964,
+          "ng_minus_mpb": -0.0003965939485044423,
+          "squared_scalar_overlap": 0.9999746837964602
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 1,
+          "tidy_neff": 1.729896911174411,
+          "tidy_ng": 2.1689689749812997,
+          "neff_minus_mpb": 0.002834815387404266,
+          "ng_minus_mpb": 0.001958522545865371,
+          "squared_scalar_overlap": 0.9999436618688461
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 2,
+          "tidy_neff": 1.4719366086507675,
+          "tidy_ng": 1.875608125194736,
+          "neff_minus_mpb": 0.0007577505382005967,
+          "ng_minus_mpb": 0.01072681535164799,
+          "squared_scalar_overlap": 0.9999114542709439
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.35,
+          "order": 0,
+          "tidy_neff": 1.9348312835586405,
+          "tidy_ng": 2.0347273072546184,
+          "neff_minus_mpb": 0.0016281074027197917,
+          "ng_minus_mpb": -0.00038568585909670716,
+          "squared_scalar_overlap": 0.9999294433777519
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.35,
+          "order": 1,
+          "tidy_neff": 1.7367024401103075,
+          "tidy_ng": 2.1315567379879745,
+          "neff_minus_mpb": 0.006430303394583836,
+          "ng_minus_mpb": -0.00018645801814587415,
+          "squared_scalar_overlap": 0.9998927339622665
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.35,
+          "order": 0,
+          "tidy_neff": 1.9165103018784932,
+          "tidy_ng": 2.058873115796711,
+          "neff_minus_mpb": 0.001085276276259206,
+          "ng_minus_mpb": -0.00037361916055766997,
+          "squared_scalar_overlap": 0.999977789981002
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.35,
+          "order": 1,
+          "tidy_neff": 1.6751848545017285,
+          "tidy_ng": 2.1618190245232114,
+          "neff_minus_mpb": 0.0028141460319857092,
+          "ng_minus_mpb": 0.004216735183348863,
+          "squared_scalar_overlap": 0.9999364547741842
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.4,
+          "order": 0,
+          "tidy_neff": 1.931112695813525,
+          "tidy_ng": 2.0357389908051635,
+          "neff_minus_mpb": 0.001702351259706969,
+          "ng_minus_mpb": -0.0003662844211640426,
+          "squared_scalar_overlap": 0.9999333288598788
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.4,
+          "order": 1,
+          "tidy_neff": 1.7220576015506466,
+          "tidy_ng": 2.1325342502823745,
+          "neff_minus_mpb": 0.006668223014720809,
+          "ng_minus_mpb": 0.0002154018373285993,
+          "squared_scalar_overlap": 0.999906090878819
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.4,
+          "order": 0,
+          "tidy_neff": 1.911188910054501,
+          "tidy_ng": 2.061521089277835,
+          "neff_minus_mpb": 0.0011390203668786292,
+          "ng_minus_mpb": -0.0003565537132033114,
+          "squared_scalar_overlap": 0.9999786265747697
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.4,
+          "order": 1,
+          "tidy_neff": 1.6573038271720049,
+          "tidy_ng": 2.1534818354257497,
+          "neff_minus_mpb": 0.0027470531429543144,
+          "ng_minus_mpb": 0.005045790955969132,
+          "squared_scalar_overlap": 0.9999330842892854
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.55,
+          "order": 0,
+          "tidy_neff": 1.9197633683519935,
+          "tidy_ng": 2.038309670553421,
+          "neff_minus_mpb": 0.0019202353705960462,
+          "ng_minus_mpb": -0.00028854657297916475,
+          "squared_scalar_overlap": 0.9999438327890585
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.55,
+          "order": 1,
+          "tidy_neff": 1.6781463615358956,
+          "tidy_ng": 2.1295896994570267,
+          "neff_minus_mpb": 0.007281770806307097,
+          "ng_minus_mpb": 0.0018326270777668796,
+          "squared_scalar_overlap": 0.9999353911440799
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.55,
+          "order": 0,
+          "tidy_neff": 1.8946927060052405,
+          "tidy_ng": 2.06887244999816,
+          "neff_minus_mpb": 0.0012954410546182071,
+          "ng_minus_mpb": -0.00027395740203717267,
+          "squared_scalar_overlap": 0.9999805835096645
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.55,
+          "order": 1,
+          "tidy_neff": 1.6062133304652035,
+          "tidy_ng": 2.1081127424650545,
+          "neff_minus_mpb": 0.0023775242598660373,
+          "ng_minus_mpb": 0.007325505025091772,
+          "squared_scalar_overlap": 0.9999252840187186
+        }
+      ],
+      "archive_sha256": "d311e3e7a118e5eaae1766f31ca152e4529c2501021fc54c4466cd2673ef557c",
+      "maximum_index_difference": 0.010160322355232232,
+      "maximum_group_difference": 0.022419801399871986,
+      "minimum_squared_overlap": 0.9991363904792359
+    },
+    {
+      "resolution": 128,
+      "sampled_component_core_equivalent_width_um": {
+        "Ex": 1.0078125,
+        "Ey": 1.0,
+        "Ez": 1.0078125
+      },
+      "native_and_compare_seconds": 4.8537084089985,
+      "rows": [
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 0,
+          "tidy_neff": 1.9555879317535163,
+          "tidy_ng": 2.0274291433097504,
+          "neff_minus_mpb": 0.0005925390296008803,
+          "ng_minus_mpb": -0.00021545489551666464,
+          "squared_scalar_overlap": 0.999975183936615
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 1,
+          "tidy_neff": 1.819943491740727,
+          "tidy_ng": 2.111169261822287,
+          "neff_minus_mpb": 0.002396023883593834,
+          "ng_minus_mpb": -0.0007354506151471263,
+          "squared_scalar_overlap": 0.9999456588370528
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 2,
+          "tidy_neff": 1.5917333087691499,
+          "tidy_ng": 2.210667030405389,
+          "neff_minus_mpb": 0.0050374242455486495,
+          "ng_minus_mpb": 0.0021002655227331246,
+          "squared_scalar_overlap": 0.999929792649008
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 0,
+          "tidy_neff": 1.9457443612398218,
+          "tidy_ng": 2.041983622399913,
+          "neff_minus_mpb": 0.00038603580690388384,
+          "ng_minus_mpb": -0.00018694278418296406,
+          "squared_scalar_overlap": 0.9999927222667133
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 1,
+          "tidy_neff": 1.7827631350175068,
+          "tidy_ng": 2.155432820975678,
+          "neff_minus_mpb": 0.0013023608756346228,
+          "ng_minus_mpb": 0.0002352874233682023,
+          "squared_scalar_overlap": 0.9999848010726538
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 2,
+          "tidy_neff": 1.5389569564005836,
+          "tidy_ng": 2.1199819120980345,
+          "neff_minus_mpb": 0.0010562345345188628,
+          "ng_minus_mpb": 0.006444378387028937,
+          "squared_scalar_overlap": 0.9999628181079137
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 0,
+          "tidy_neff": 1.9450424501277614,
+          "tidy_ng": 2.0314731365292236,
+          "neff_minus_mpb": 0.000707856249729355,
+          "ng_minus_mpb": -0.0002109888800601034,
+          "squared_scalar_overlap": 0.9999790565761189
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 1,
+          "tidy_neff": 1.7773800955523118,
+          "tidy_ng": 2.1243694489157257,
+          "neff_minus_mpb": 0.002830481986738853,
+          "ng_minus_mpb": -0.0005128898509805246,
+          "squared_scalar_overlap": 0.9999609827021211
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 2,
+          "tidy_neff": 1.5074181984859942,
+          "tidy_ng": 2.127099511657355,
+          "neff_minus_mpb": 0.004942572616111196,
+          "ng_minus_mpb": 0.011580428540146848,
+          "squared_scalar_overlap": 0.9997711002920339
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 0,
+          "tidy_neff": 1.931397534172496,
+          "tidy_ng": 2.0507153336881796,
+          "neff_minus_mpb": 0.00046848721320014164,
+          "ng_minus_mpb": -0.0001924409229796531,
+          "squared_scalar_overlap": 0.999993702845032
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 1,
+          "tidy_neff": 1.7284669888243265,
+          "tidy_ng": 2.1680428559543863,
+          "neff_minus_mpb": 0.001404893037319832,
+          "ng_minus_mpb": 0.001032403518951952,
+          "squared_scalar_overlap": 0.9999849414280222
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 2,
+          "tidy_neff": 1.4714993681612885,
+          "tidy_ng": 1.8697934200379238,
+          "neff_minus_mpb": 0.0003205100487215784,
+          "ng_minus_mpb": 0.004912110194835728,
+          "squared_scalar_overlap": 0.999980715044065
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.35,
+          "order": 0,
+          "tidy_neff": 1.9340248708543981,
+          "tidy_ng": 2.034921787220232,
+          "neff_minus_mpb": 0.000821694698477371,
+          "ng_minus_mpb": -0.00019120589348320394,
+          "squared_scalar_overlap": 0.9999823334761264
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.35,
+          "order": 1,
+          "tidy_neff": 1.7334968070546644,
+          "tidy_ng": 2.1316685632452774,
+          "neff_minus_mpb": 0.003224670338940694,
+          "ng_minus_mpb": -7.463276084296311e-05,
+          "squared_scalar_overlap": 0.9999732579074381
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.35,
+          "order": 0,
+          "tidy_neff": 1.9159755821782882,
+          "tidy_ng": 2.0590673349616635,
+          "neff_minus_mpb": 0.0005505565760541842,
+          "ng_minus_mpb": -0.0001793999956052339,
+          "squared_scalar_overlap": 0.9999944318991207
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.35,
+          "order": 1,
+          "tidy_neff": 1.6737573891412874,
+          "tidy_ng": 2.15975520300156,
+          "neff_minus_mpb": 0.0013866806715445712,
+          "ng_minus_mpb": 0.002152913661697564,
+          "squared_scalar_overlap": 0.9999829738990673
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.4,
+          "order": 0,
+          "tidy_neff": 1.9302693807229272,
+          "tidy_ng": 2.035924027432679,
+          "neff_minus_mpb": 0.0008590361691092063,
+          "ng_minus_mpb": -0.0001812477936486978,
+          "squared_scalar_overlap": 0.9999833126921717
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.4,
+          "order": 1,
+          "tidy_neff": 1.7187326192615493,
+          "tidy_ng": 2.1324484584663472,
+          "neff_minus_mpb": 0.003343240725623531,
+          "ng_minus_mpb": 0.00012961002130129629,
+          "squared_scalar_overlap": 0.9999765975750999
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.4,
+          "order": 0,
+          "tidy_neff": 1.910627331083483,
+          "tidy_ng": 2.061707321559738,
+          "neff_minus_mpb": 0.0005774413958605784,
+          "ng_minus_mpb": -0.00017032143130002453,
+          "squared_scalar_overlap": 0.9999946242928697
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.4,
+          "order": 1,
+          "tidy_neff": 1.6559076303324405,
+          "tidy_ng": 2.1509960756526425,
+          "neff_minus_mpb": 0.0013508563033899357,
+          "ng_minus_mpb": 0.002560031182861966,
+          "squared_scalar_overlap": 0.99998215404236
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.55,
+          "order": 0,
+          "tidy_neff": 1.9188117124422317,
+          "tidy_ng": 2.038456689236962,
+          "neff_minus_mpb": 0.0009685794608342846,
+          "ng_minus_mpb": -0.0001415278894381089,
+          "squared_scalar_overlap": 0.9999859574668526
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.55,
+          "order": 1,
+          "tidy_neff": 1.674512619498733,
+          "tidy_ng": 2.1287083318284745,
+          "neff_minus_mpb": 0.0036480287691444957,
+          "ng_minus_mpb": 0.0009512594492147031,
+          "squared_scalar_overlap": 0.999983859097184
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.55,
+          "order": 0,
+          "tidy_neff": 1.8940528373668128,
+          "tidy_ng": 2.069019103117344,
+          "neff_minus_mpb": 0.0006555724161905196,
+          "ng_minus_mpb": -0.00012730428285312456,
+          "squared_scalar_overlap": 0.9999950630284189
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.55,
+          "order": 1,
+          "tidy_neff": 1.6049971968579377,
+          "tidy_ng": 2.1044505791340207,
+          "neff_minus_mpb": 0.001161390652600236,
+          "ng_minus_mpb": 0.003663341694057909,
+          "squared_scalar_overlap": 0.9999804966412278
+        }
+      ],
+      "archive_sha256": "344fce0bd96846c9d2681146974c0fd3539f6653c608806bf7ed6d13f66b705a",
+      "maximum_index_difference": 0.0050374242455486495,
+      "maximum_group_difference": 0.011580428540146848,
+      "minimum_squared_overlap": 0.9997711002920339
+    },
+    {
+      "resolution": 192,
+      "sampled_component_core_equivalent_width_um": {
+        "Ex": 1.0052083333333333,
+        "Ey": 1.0,
+        "Ez": 1.0052083333333333
+      },
+      "native_and_compare_seconds": 5.508243131000199,
+      "rows": [
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 0,
+          "tidy_neff": 1.9553963099325216,
+          "tidy_ng": 2.027504009533387,
+          "neff_minus_mpb": 0.000400917208606133,
+          "ng_minus_mpb": -0.00014058867188015967,
+          "squared_scalar_overlap": 0.9999888476254201
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 1,
+          "tidy_neff": 1.819162304542459,
+          "tidy_ng": 2.1114321378973004,
+          "neff_minus_mpb": 0.0016148366853259155,
+          "ng_minus_mpb": -0.00047257454013349687,
+          "squared_scalar_overlap": 0.9999758362041006
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 2,
+          "tidy_neff": 1.5900638455414677,
+          "tidy_ng": 2.2100570366484167,
+          "neff_minus_mpb": 0.0033679610178665165,
+          "ng_minus_mpb": 0.0014902717657609976,
+          "squared_scalar_overlap": 0.9999684050063127
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 0,
+          "tidy_neff": 1.9456233835519903,
+          "tidy_ng": 2.042049807545647,
+          "neff_minus_mpb": 0.0002650581190724033,
+          "ng_minus_mpb": -0.00012075763844920928,
+          "squared_scalar_overlap": 0.9999966344875552
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 1,
+          "tidy_neff": 1.7823466580893932,
+          "tidy_ng": 2.1553881557036947,
+          "neff_minus_mpb": 0.0008858839475209823,
+          "ng_minus_mpb": 0.00019062215138498928,
+          "squared_scalar_overlap": 0.9999928549261443
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 2,
+          "tidy_neff": 1.5385992484332252,
+          "tidy_ng": 2.117882859938835,
+          "neff_minus_mpb": 0.0006985265671604068,
+          "ng_minus_mpb": 0.00434532622782946,
+          "squared_scalar_overlap": 0.9999824156862014
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 0,
+          "tidy_neff": 1.944812753728886,
+          "tidy_ng": 2.031547190849592,
+          "neff_minus_mpb": 0.00047815985085386536,
+          "ng_minus_mpb": -0.00013693455969177037,
+          "squared_scalar_overlap": 0.9999906219689907
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 1,
+          "tidy_neff": 1.7764537639409363,
+          "tidy_ng": 2.1245628212688974,
+          "neff_minus_mpb": 0.0019041503753634004,
+          "ng_minus_mpb": -0.0003195174978087856,
+          "squared_scalar_overlap": 0.9999827402963772
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 2,
+          "tidy_neff": 1.5057642870674264,
+          "tidy_ng": 2.1234116575183175,
+          "neff_minus_mpb": 0.003288661197543341,
+          "ng_minus_mpb": 0.007892574401109353,
+          "squared_scalar_overlap": 0.9998945998459051
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 0,
+          "tidy_neff": 1.9312495537448386,
+          "tidy_ng": 2.0507844641727706,
+          "neff_minus_mpb": 0.00032050678554274015,
+          "ng_minus_mpb": -0.0001233104383886463,
+          "squared_scalar_overlap": 0.9999970993113033
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 1,
+          "tidy_neff": 1.7280133956440367,
+          "tidy_ng": 2.167741683416648,
+          "neff_minus_mpb": 0.0009512998570300191,
+          "ng_minus_mpb": 0.0007312309812137485,
+          "squared_scalar_overlap": 0.9999928777309947
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 2,
+          "tidy_neff": 1.4713846877270529,
+          "tidy_ng": 1.8681238254746788,
+          "neff_minus_mpb": 0.00020582961448600834,
+          "ng_minus_mpb": 0.0032425156315907255,
+          "squared_scalar_overlap": 0.9999912391432703
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.35,
+          "order": 0,
+          "tidy_neff": 1.9337575075165507,
+          "tidy_ng": 2.0349899317819578,
+          "neff_minus_mpb": 0.0005543313606299893,
+          "ng_minus_mpb": -0.0001230613317573237,
+          "squared_scalar_overlap": 0.9999921129552954
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.35,
+          "order": 1,
+          "tidy_neff": 1.7324381234863822,
+          "tidy_ng": 2.131721195383343,
+          "neff_minus_mpb": 0.00216598677065849,
+          "ng_minus_mpb": -2.2000622777351708e-05,
+          "squared_scalar_overlap": 0.9999882186341762
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.35,
+          "order": 0,
+          "tidy_neff": 1.9158005806626208,
+          "tidy_ng": 2.059133344179922,
+          "neff_minus_mpb": 0.00037555506038677855,
+          "ng_minus_mpb": -0.00011339077734673353,
+          "squared_scalar_overlap": 0.99999743944728
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.35,
+          "order": 1,
+          "tidy_neff": 1.673305944250988,
+          "tidy_ng": 2.1590860984410845,
+          "neff_minus_mpb": 0.0009352357812453249,
+          "ng_minus_mpb": 0.0014838091012219223,
+          "squared_scalar_overlap": 0.9999919634346561
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.4,
+          "order": 0,
+          "tidy_neff": 1.9299896460844634,
+          "tidy_ng": 2.03598907646494,
+          "neff_minus_mpb": 0.0005793015306454485,
+          "ng_minus_mpb": -0.0001161987613875759,
+          "squared_scalar_overlap": 0.9999925567000673
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.4,
+          "order": 1,
+          "tidy_neff": 1.7176339535531235,
+          "tidy_ng": 2.1324349324696756,
+          "neff_minus_mpb": 0.0022445750171977696,
+          "ng_minus_mpb": 0.00011608402462970346,
+          "squared_scalar_overlap": 0.9999896976854148
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.4,
+          "order": 0,
+          "tidy_neff": 1.9104434482736685,
+          "tidy_ng": 2.061770729968204,
+          "neff_minus_mpb": 0.0003935585860461721,
+          "ng_minus_mpb": -0.00010691302283394322,
+          "squared_scalar_overlap": 0.9999975282720721
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.4,
+          "order": 1,
+          "tidy_neff": 1.6554667191533474,
+          "tidy_ng": 2.1501916113060897,
+          "neff_minus_mpb": 0.0009099451242968737,
+          "ng_minus_mpb": 0.0017555668363091748,
+          "squared_scalar_overlap": 0.9999915957799591
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.55,
+          "order": 0,
+          "tidy_neff": 1.9184956440818808,
+          "tidy_ng": 2.0385091637396164,
+          "neff_minus_mpb": 0.0006525111004833661,
+          "ng_minus_mpb": -8.90533867838883e-05,
+          "squared_scalar_overlap": 0.9999937514988129
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.55,
+          "order": 1,
+          "tidy_neff": 1.6733105585102377,
+          "tidy_ng": 2.128427145344852,
+          "neff_minus_mpb": 0.0024459677806492053,
+          "ng_minus_mpb": 0.0006700729655921833,
+          "squared_scalar_overlap": 0.9999928751053457
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.55,
+          "order": 0,
+          "tidy_neff": 1.8938430607346572,
+          "tidy_ng": 2.0690694974804917,
+          "neff_minus_mpb": 0.00044579578403491915,
+          "ng_minus_mpb": -7.690991970532579e-05,
+          "squared_scalar_overlap": 0.999997728926631
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.55,
+          "order": 1,
+          "tidy_neff": 1.604615372170121,
+          "tidy_ng": 2.103273530347189,
+          "neff_minus_mpb": 0.0007795659647835684,
+          "ng_minus_mpb": 0.0024862929072262396,
+          "squared_scalar_overlap": 0.9999908964358226
+        }
+      ],
+      "archive_sha256": "a10206afad66cc8001987e6394192a36886df0c738774cde4e5aabbdedf64e68",
+      "maximum_index_difference": 0.0033679610178665165,
+      "maximum_group_difference": 0.007892574401109353,
+      "minimum_squared_overlap": 0.9998945998459051
+    },
+    {
+      "resolution": 384,
+      "sampled_component_core_equivalent_width_um": {
+        "Ex": 1.0026041666666667,
+        "Ey": 1.0,
+        "Ez": 1.0026041666666667
+      },
+      "native_and_compare_seconds": 7.920985100998223,
+      "rows": [
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 0,
+          "tidy_neff": 1.9552056442035597,
+          "tidy_ng": 2.027580341225819,
+          "neff_minus_mpb": 0.00021025147964426338,
+          "ng_minus_mpb": -6.425697944800746e-05,
+          "squared_scalar_overlap": 0.9999970099536797
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 1,
+          "tidy_neff": 1.818386849505611,
+          "tidy_ng": 2.11170208171771,
+          "neff_minus_mpb": 0.0008393816484779659,
+          "ng_minus_mpb": -0.00020263071972381752,
+          "squared_scalar_overlap": 0.9999936777762399
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 2,
+          "tidy_neff": 1.5884139414668301,
+          "tidy_ng": 2.209461905313707,
+          "neff_minus_mpb": 0.0017180569432289072,
+          "ng_minus_mpb": 0.0008951404310511002,
+          "squared_scalar_overlap": 0.9999917178785829
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 0,
+          "tidy_neff": 1.9455038136788863,
+          "tidy_ng": 2.0421164541533336,
+          "neff_minus_mpb": 0.00014548824596838372,
+          "ng_minus_mpb": -5.411103076236046e-05,
+          "squared_scalar_overlap": 0.9999989173952308
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 1,
+          "tidy_neff": 1.7819406833894242,
+          "tidy_ng": 2.1553446706752273,
+          "neff_minus_mpb": 0.000479909247552035,
+          "ng_minus_mpb": 0.0001471371229175844,
+          "squared_scalar_overlap": 0.999997616426905
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 2,
+          "tidy_neff": 1.538269412257814,
+          "tidy_ng": 2.1158728234827393,
+          "neff_minus_mpb": 0.000368690391749249,
+          "ng_minus_mpb": 0.002335289771733695,
+          "squared_scalar_overlap": 0.9999948874730443
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 0,
+          "tidy_neff": 1.9445839293991607,
+          "tidy_ng": 2.031622867938613,
+          "neff_minus_mpb": 0.0002493355211286019,
+          "ng_minus_mpb": -6.125747067065035e-05,
+          "squared_scalar_overlap": 0.9999975162158633
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 1,
+          "tidy_neff": 1.775532905654976,
+          "tidy_ng": 2.1247641687122796,
+          "neff_minus_mpb": 0.000983292089403065,
+          "ng_minus_mpb": -0.00011817005442660289,
+          "squared_scalar_overlap": 0.9999955544950438
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 2,
+          "tidy_neff": 1.5041328859889813,
+          "tidy_ng": 2.1196874915518213,
+          "neff_minus_mpb": 0.0016572601190982805,
+          "ng_minus_mpb": 0.004168408434613191,
+          "squared_scalar_overlap": 0.9999719651309369
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 0,
+          "tidy_neff": 1.9311031093818076,
+          "tidy_ng": 2.0508541578386588,
+          "neff_minus_mpb": 0.00017406242251172266,
+          "ng_minus_mpb": -5.3616772500486576e-05,
+          "squared_scalar_overlap": 0.9999990725487995
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 1,
+          "tidy_neff": 1.727571454754484,
+          "tidy_ng": 2.167444739124713,
+          "neff_minus_mpb": 0.0005093589674773913,
+          "ng_minus_mpb": 0.00043428668927880665,
+          "squared_scalar_overlap": 0.9999977122454492
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 2,
+          "tidy_neff": 1.471285252183595,
+          "tidy_ng": 1.8665864649524677,
+          "neff_minus_mpb": 0.00010639407102819298,
+          "ng_minus_mpb": 0.0017051551093796302,
+          "squared_scalar_overlap": 0.9999975773556048
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.35,
+          "order": 0,
+          "tidy_neff": 1.9334909151657576,
+          "tidy_ng": 2.035059811553995,
+          "neff_minus_mpb": 0.0002877390098368071,
+          "ng_minus_mpb": -5.318155972000582e-05,
+          "squared_scalar_overlap": 0.9999979318193865
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.35,
+          "order": 1,
+          "tidy_neff": 1.7313845777525592,
+          "tidy_ng": 2.131782036152596,
+          "neff_minus_mpb": 0.0011124410368354987,
+          "ng_minus_mpb": 3.884014647548284e-05,
+          "squared_scalar_overlap": 0.9999970032190316
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.35,
+          "order": 0,
+          "tidy_neff": 1.91562723083973,
+          "tidy_ng": 2.0592000155959154,
+          "neff_minus_mpb": 0.00020220523749592267,
+          "ng_minus_mpb": -4.671936135336452e-05,
+          "squared_scalar_overlap": 0.9999991847223663
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.35,
+          "order": 1,
+          "tidy_neff": 1.6728667639104373,
+          "tidy_ng": 2.1584270428570766,
+          "neff_minus_mpb": 0.0004960554406945317,
+          "ng_minus_mpb": 0.0008247535172141163,
+          "squared_scalar_overlap": 0.9999975534079496
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.4,
+          "order": 0,
+          "tidy_neff": 1.929710646199498,
+          "tidy_ng": 2.0360558882729225,
+          "neff_minus_mpb": 0.00030030164567995676,
+          "ng_minus_mpb": -4.938695340506172e-05,
+          "squared_scalar_overlap": 0.9999980538468198
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.4,
+          "order": 1,
+          "tidy_neff": 1.7165403139740922,
+          "tidy_ng": 2.1324294836742377,
+          "neff_minus_mpb": 0.0011509354381664672,
+          "ng_minus_mpb": 0.00011063522919174673,
+          "squared_scalar_overlap": 0.9999973870522445
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.4,
+          "order": 0,
+          "tidy_neff": 1.910261253206933,
+          "tidy_ng": 2.0618348329524228,
+          "neff_minus_mpb": 0.00021136351931061448,
+          "ng_minus_mpb": -4.28100386153929e-05,
+          "squared_scalar_overlap": 0.9999992140857257
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.4,
+          "order": 1,
+          "tidy_neff": 1.6550381067124258,
+          "tidy_ng": 2.1493998738871927,
+          "neff_minus_mpb": 0.00048133268337524626,
+          "ng_minus_mpb": 0.000963829417412132,
+          "squared_scalar_overlap": 0.9999974852973139
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.55,
+          "order": 0,
+          "tidy_neff": 1.9181801972587742,
+          "tidy_ng": 2.0385634525974705,
+          "neff_minus_mpb": 0.00033706427737678624,
+          "ng_minus_mpb": -3.47645289298093e-05,
+          "squared_scalar_overlap": 0.9999983789689855
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.55,
+          "order": 1,
+          "tidy_neff": 1.6721132481856449,
+          "tidy_ng": 2.1281528066127464,
+          "neff_minus_mpb": 0.0012486574560564012,
+          "ng_minus_mpb": 0.00039573423348659986,
+          "squared_scalar_overlap": 0.9999981935005201
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.55,
+          "order": 0,
+          "tidy_neff": 1.8936350733247955,
+          "tidy_ng": 2.0691206811092604,
+          "neff_minus_mpb": 0.00023780837417319844,
+          "ng_minus_mpb": -2.572629093666734e-05,
+          "squared_scalar_overlap": 0.9999992816892055
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.55,
+          "order": 1,
+          "tidy_neff": 1.6042453133601244,
+          "tidy_ng": 2.1021189420836794,
+          "neff_minus_mpb": 0.00040950715478693667,
+          "ng_minus_mpb": 0.0013317046437166802,
+          "squared_scalar_overlap": 0.9999973914484118
+        }
+      ],
+      "archive_sha256": "488d68c24810469399f4883dafb47755c8a3a388cb6e9c38174dd5176068818b",
+      "maximum_index_difference": 0.0017180569432289072,
+      "maximum_group_difference": 0.004168408434613191,
+      "minimum_squared_overlap": 0.9999719651309369
+    },
+    {
+      "resolution": 768,
+      "sampled_component_core_equivalent_width_um": {
+        "Ex": 1.0013020833333333,
+        "Ey": 1.0,
+        "Ez": 1.0013020833333333
+      },
+      "native_and_compare_seconds": 12.118475486000534,
+      "rows": [
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 0,
+          "tidy_neff": 1.9551106800386133,
+          "tidy_ng": 2.0276190682327835,
+          "neff_minus_mpb": 0.00011528731469789832,
+          "ng_minus_mpb": -2.552997248361777e-05,
+          "squared_scalar_overlap": 0.9999991409315304
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 1,
+          "tidy_neff": 1.818001321025041,
+          "tidy_ng": 2.1118397780651597,
+          "neff_minus_mpb": 0.00045385316790791386,
+          "ng_minus_mpb": -6.493437227428345e-05,
+          "squared_scalar_overlap": 0.9999982711644727
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.05,
+          "order": 2,
+          "tidy_neff": 1.587596411993147,
+          "tidy_ng": 2.2091703783012777,
+          "neff_minus_mpb": 0.0009005274695457199,
+          "ng_minus_mpb": 0.0006036134186220288,
+          "squared_scalar_overlap": 0.9999977120798916
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 0,
+          "tidy_neff": 1.9454445621572576,
+          "tidy_ng": 2.042149953923352,
+          "neff_minus_mpb": 8.623672433971663e-05,
+          "ng_minus_mpb": -2.061126074393016e-05,
+          "squared_scalar_overlap": 0.9999994395142899
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 1,
+          "tidy_neff": 1.7817416631205232,
+          "tidy_ng": 2.1553234223192943,
+          "neff_minus_mpb": 0.00028088897865097273,
+          "ng_minus_mpb": 0.00012588876698460538,
+          "squared_scalar_overlap": 0.9999986032237966
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.05,
+          "order": 2,
+          "tidy_neff": 1.5381149008889088,
+          "tidy_ng": 2.114901494249265,
+          "neff_minus_mpb": 0.000214179022844041,
+          "ng_minus_mpb": 0.001363960538259601,
+          "squared_scalar_overlap": 0.9999979814187168
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 0,
+          "tidy_neff": 1.9444698541104266,
+          "tidy_ng": 2.031661327763863,
+          "neff_minus_mpb": 0.00013526023239451845,
+          "ng_minus_mpb": -2.2797645420791213e-05,
+          "squared_scalar_overlap": 0.9999993032111195
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 1,
+          "tidy_neff": 1.775074573954132,
+          "tidy_ng": 2.1248679212954418,
+          "neff_minus_mpb": 0.0005249603885590926,
+          "ng_minus_mpb": -1.441747126440518e-05,
+          "squared_scalar_overlap": 0.9999988218485033
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.2,
+          "order": 2,
+          "tidy_neff": 1.503325665229984,
+          "tidy_ng": 2.117811993338994,
+          "neff_minus_mpb": 0.0008500393601009737,
+          "ng_minus_mpb": 0.0022929102217856823,
+          "squared_scalar_overlap": 0.9999922172130035
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 0,
+          "tidy_neff": 1.9310304689910875,
+          "tidy_ng": 2.0508892198994513,
+          "neff_minus_mpb": 0.00010142203179164255,
+          "ng_minus_mpb": -1.8554711707974292e-05,
+          "squared_scalar_overlap": 0.9999995098244586
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 1,
+          "tidy_neff": 1.7273548772754541,
+          "tidy_ng": 2.1672979368158805,
+          "neff_minus_mpb": 0.0002927814884474689,
+          "ng_minus_mpb": 0.00028748438044612357,
+          "squared_scalar_overlap": 0.9999987644166655
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.2,
+          "order": 2,
+          "tidy_neff": 1.4712412041711247,
+          "tidy_ng": 1.8658669951014277,
+          "neff_minus_mpb": 6.234605855781616e-05,
+          "ng_minus_mpb": 0.0009856852583396414,
+          "squared_scalar_overlap": 0.9999991413473425
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.35,
+          "order": 0,
+          "tidy_neff": 1.9333579175107303,
+          "tidy_ng": 2.0350954163696198,
+          "neff_minus_mpb": 0.00015474135480952889,
+          "ng_minus_mpb": -1.757674409530452e-05,
+          "squared_scalar_overlap": 0.9999994311205858
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.35,
+          "order": 1,
+          "tidy_neff": 1.7308597703742394,
+          "tidy_ng": 2.1318156344538615,
+          "neff_minus_mpb": 0.0005876336585157738,
+          "ng_minus_mpb": 7.243844774107444e-05,
+          "squared_scalar_overlap": 0.9999992249540842
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.35,
+          "order": 0,
+          "tidy_neff": 1.9155411812617706,
+          "tidy_ng": 2.059233604302124,
+          "neff_minus_mpb": 0.00011615565953659868,
+          "ng_minus_mpb": -1.3130655144522052e-05,
+          "squared_scalar_overlap": 0.9999995625811776
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.35,
+          "order": 1,
+          "tidy_neff": 1.6726517867191184,
+          "tidy_ng": 2.158101398633109,
+          "neff_minus_mpb": 0.0002810782493756214,
+          "ng_minus_mpb": 0.0004991092932464802,
+          "squared_scalar_overlap": 0.9999988529614335
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.4,
+          "order": 0,
+          "tidy_neff": 1.9295714310175562,
+          "tidy_ng": 2.0360899695563806,
+          "neff_minus_mpb": 0.00016108646373824698,
+          "ng_minus_mpb": -1.5305669947007772e-05,
+          "squared_scalar_overlap": 0.9999994677778695
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.4,
+          "order": 1,
+          "tidy_neff": 1.7159954154958992,
+          "tidy_ng": 2.132429890108492,
+          "neff_minus_mpb": 0.0006060369599734106,
+          "ng_minus_mpb": 0.00011104166344599875,
+          "squared_scalar_overlap": 0.9999993278083356
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.4,
+          "order": 0,
+          "tidy_neff": 1.9101707945630604,
+          "tidy_ng": 2.061867149340247,
+          "neff_minus_mpb": 0.00012090487543803263,
+          "ng_minus_mpb": -1.0493650790976972e-05,
+          "squared_scalar_overlap": 0.999999577085525
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.4,
+          "order": 1,
+          "tidy_neff": 1.6548284224095455,
+          "tidy_ng": 2.149008898426671,
+          "neff_minus_mpb": 0.0002716483804949821,
+          "ng_minus_mpb": 0.0005728539568905511,
+          "squared_scalar_overlap": 0.9999988782100042
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.55,
+          "order": 0,
+          "tidy_neff": 1.918022715588955,
+          "tidy_ng": 2.0385912930778325,
+          "neff_minus_mpb": 0.0001795826075576823,
+          "ng_minus_mpb": -6.924048567835683e-06,
+          "squared_scalar_overlap": 0.9999995635757847
+        },
+        {
+          "polarization": "TE",
+          "wavelength_um": 1.55,
+          "order": 1,
+          "tidy_neff": 1.6715164038913506,
+          "tidy_ng": 2.128018309418613,
+          "neff_minus_mpb": 0.0006518131617621048,
+          "ng_minus_mpb": 0.0002612370393531016,
+          "squared_scalar_overlap": 0.9999995342939318
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.55,
+          "order": 0,
+          "tidy_neff": 1.8935317566115206,
+          "tidy_ng": 2.069146574396684,
+          "neff_minus_mpb": 0.0001344916608982949,
+          "ng_minus_mpb": 1.6699648686113733e-07,
+          "squared_scalar_overlap": 0.9999996131974873
+        },
+        {
+          "polarization": "TM",
+          "wavelength_um": 1.55,
+          "order": 1,
+          "tidy_neff": 1.604064694146416,
+          "tidy_ng": 2.1015501827621392,
+          "neff_minus_mpb": 0.00022888794107855936,
+          "ng_minus_mpb": 0.000762945322176467,
+          "squared_scalar_overlap": 0.9999989801699417
+        }
+      ],
+      "archive_sha256": "cf2f81ee27533d97801df3fa7051010c2df1ea9466013a5a4862441440340dc8",
+      "maximum_index_difference": 0.0009005274695457199,
+      "maximum_group_difference": 0.0022929102217856823,
+      "minimum_squared_overlap": 0.9999922172130035
+    }
+  ]
+}

@@ -1,0 +1,720 @@
+{
+  "schema": "isophotonix-slab-modes-qualification-v1",
+  "protocol_sha256": "6d4f50027c0d07c5d436514697f317513d3d42063a242679609befec00e955cc",
+  "rows": [
+    {
+      "resolution": 32,
+      "span_um": 12.0,
+      "polarization": "TE",
+      "native_seconds": 0.23987497800044366,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 12,
+      "qualified_pairs": 11,
+      "status": [
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "analytic comparison outside tolerance"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "insufficient cladding"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ]
+      ],
+      "neff": [
+        [
+          1.954835040384416,
+          1.817004227307044,
+          1.5860222203495715
+        ],
+        [
+          1.9441670559741566,
+          1.774018783209708,
+          1.5021114338191923
+        ],
+        [
+          1.933030991871872,
+          1.7297710112093174,
+          null
+        ],
+        [
+          1.929237100126191,
+          1.7149015599482025,
+          null
+        ],
+        [
+          1.9176679764788271,
+          1.670425501613746,
+          null
+        ]
+      ],
+      "max_abs_neff": 0.0007616571478674672,
+      "max_abs_group_index": 0.00360784942913428,
+      "min_squared_overlap": 0.9999914842540804,
+      "max_offdiagonal_squared_overlap": 1.6067031282908414e-11,
+      "max_power_error": 4.440892098500626e-16,
+      "independent_fd_max_abs_neff": 0.000792114217821327,
+      "archive_sha256": "14fc0aab2d93e9c44f575d010f4e00962c317655255438feb4cb4cea89c6aa10"
+    },
+    {
+      "resolution": 64,
+      "span_um": 12.0,
+      "polarization": "TE",
+      "native_seconds": 0.360268691998499,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 12,
+      "qualified_pairs": 12,
+      "status": [
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "insufficient cladding"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ]
+      ],
+      "neff": [
+        [
+          1.954969929324066,
+          1.8174611513799486,
+          1.5865878254785766
+        ],
+        [
+          1.9443080544985332,
+          1.7744654048414086,
+          1.502416504704846
+        ],
+        [
+          1.933175949064627,
+          1.7301927074049674,
+          null
+        ],
+        [
+          1.9293829630931774,
+          1.715312069899812,
+          null
+        ],
+        [
+          1.9178154830078187,
+          1.6707950120025739,
+          null
+        ]
+      ],
+      "max_abs_neff": 0.00019605201886241375,
+      "max_abs_group_index": 0.0009182934833216194,
+      "min_squared_overlap": 0.9999994498405684,
+      "max_offdiagonal_squared_overlap": 1.721959833401248e-11,
+      "max_power_error": 2.220446049250313e-16,
+      "independent_fd_max_abs_neff": 0.00022650908881627352,
+      "archive_sha256": "32821acf4bee8ae046cf1c42fef05e92e2ec5976d512f9dd0ccfc3fb6f549f59"
+    },
+    {
+      "resolution": 96,
+      "span_um": 12.0,
+      "polarization": "TE",
+      "native_seconds": 0.519732071999897,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 12,
+      "qualified_pairs": 12,
+      "status": [
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "insufficient cladding"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ]
+      ],
+      "neff": [
+        [
+          1.9549953927239154,
+          1.817547467857133,
+          1.5866958845236012
+        ],
+        [
+          1.944334593878032,
+          1.774549613565573,
+          1.502475625869883
+        ],
+        [
+          1.9332031761559207,
+          1.7302721367157237,
+          null
+        ],
+        [
+          1.929410344553818,
+          1.7153893785359258,
+          null
+        ],
+        [
+          1.9178431329813974,
+          1.6708645907295885,
+          null
+        ]
+      ],
+      "max_abs_neff": 8.799297383776938e-05,
+      "max_abs_group_index": 0.00041185750110672714,
+      "min_squared_overlap": 0.999999889083814,
+      "max_offdiagonal_squared_overlap": 1.342668703210949e-11,
+      "max_power_error": 4.440892098500626e-16,
+      "independent_fd_max_abs_neff": 0.00011845004379162916,
+      "archive_sha256": "94de9a4d9ffded34bbbd8ab2353e56d0f961b5005bdb2d47578a0370b384c3ce"
+    },
+    {
+      "resolution": 64,
+      "span_um": 16.0,
+      "polarization": "TE",
+      "native_seconds": 0.5102142220021051,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 12,
+      "qualified_pairs": 12,
+      "status": [
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "insufficient cladding"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ]
+      ],
+      "neff": [
+        [
+          1.954969929324418,
+          1.8174611513799466,
+          1.586587825478587
+        ],
+        [
+          1.9443080544990843,
+          1.7744654048414117,
+          1.5024165047028948
+        ],
+        [
+          1.9331759490652531,
+          1.730192707404964,
+          null
+        ],
+        [
+          1.9293829630935388,
+          1.7153120698998083,
+          null
+        ],
+        [
+          1.917815483007853,
+          1.6707950120025996,
+          null
+        ]
+      ],
+      "max_abs_neff": 0.00019605201885197765,
+      "max_abs_group_index": 0.0009191912467825247,
+      "min_squared_overlap": 0.9999994490032362,
+      "max_offdiagonal_squared_overlap": 4.0629456402799485e-12,
+      "max_power_error": 4.440892098500626e-16,
+      "independent_fd_max_abs_neff": 0.00022650908880583742,
+      "archive_sha256": "1f94fc6ecd835dd30ea870188cd51b8293b0440207ba847888ffe2df8d1cf98a"
+    },
+    {
+      "resolution": 32,
+      "span_um": 12.0,
+      "polarization": "TM",
+      "native_seconds": 0.24087571400013985,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 12,
+      "qualified_pairs": 11,
+      "status": [
+        [
+          "resolved",
+          "resolved",
+          "analytic comparison outside tolerance"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "insufficient cladding"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ]
+      ],
+      "neff": [
+        [
+          1.9451419452330414,
+          1.7807925854490025,
+          1.5373820993312264
+        ],
+        [
+          1.9306976320969054,
+          1.7264359405691898,
+          1.4710103728277766
+        ],
+        [
+          1.9151824899083572,
+          1.6718234867935842,
+          null
+        ],
+        [
+          1.909804481571854,
+          1.6540423737689913,
+          null
+        ],
+        [
+          1.89314563028733,
+          1.603431350931409,
+          null
+        ]
+      ],
+      "max_abs_neff": 0.0007527171826628987,
+      "max_abs_group_index": 0.0037087678778484623,
+      "min_squared_overlap": 0.9999693353590541,
+      "max_offdiagonal_squared_overlap": 3.4175782572419455e-05,
+      "max_power_error": 4.440892098500626e-16,
+      "independent_fd_max_abs_neff": 0.000766504803477952,
+      "archive_sha256": "0a00e4d35b8bb464f8d13d8363543853f9355cce85a68fd0e37a61ed8814a6f4"
+    },
+    {
+      "resolution": 64,
+      "span_um": 12.0,
+      "polarization": "TM",
+      "native_seconds": 0.5897622430020419,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 12,
+      "qualified_pairs": 12,
+      "status": [
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "insufficient cladding"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ]
+      ],
+      "neff": [
+        [
+          1.945324255799918,
+          1.781355551581727,
+          1.5378183571835962
+        ],
+        [
+          1.9308926751909619,
+          1.7269635659688118,
+          1.4711517815666748
+        ],
+        [
+          1.9153869504668783,
+          1.672284598562606,
+          null
+        ],
+        [
+          1.9100113750052938,
+          1.654475818620188,
+          null
+        ],
+        [
+          1.8933578002068763,
+          1.6037721112198946,
+          null
+        ]
+      ],
+      "max_abs_neff": 0.00018975104993845804,
+      "max_abs_group_index": 0.0009369027391716855,
+      "min_squared_overlap": 0.999995643703005,
+      "max_offdiagonal_squared_overlap": 8.358828012527089e-06,
+      "max_power_error": 4.440892098500626e-16,
+      "independent_fd_max_abs_neff": 0.0002035386707535114,
+      "archive_sha256": "8bc8744e30765aafaac993f81d35233b86cd9d89464a1600ded07c7b3d7ff4fb"
+    },
+    {
+      "resolution": 96,
+      "span_um": 12.0,
+      "polarization": "TM",
+      "native_seconds": 0.5992548450012691,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 12,
+      "qualified_pairs": 12,
+      "status": [
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "insufficient cladding"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ]
+      ],
+      "neff": [
+        [
+          1.9453583254329179,
+          1.7814607741418722,
+          1.5379007218660647
+        ],
+        [
+          1.930929046959296,
+          1.7270620957870066,
+          1.4711788581125669
+        ],
+        [
+          1.915425025602234,
+          1.6723707084697428,
+          null
+        ],
+        [
+          1.9100498896876223,
+          1.6545567740290505,
+          null
+        ],
+        [
+          1.8933972649506223,
+          1.6038358062053375,
+          null
+        ]
+      ],
+      "max_abs_neff": 8.452848979323413e-05,
+      "max_abs_group_index": 0.0004169844371371134,
+      "min_squared_overlap": 0.9999986532811111,
+      "max_offdiagonal_squared_overlap": 3.680259556943985e-06,
+      "max_power_error": 4.440892098500626e-16,
+      "independent_fd_max_abs_neff": 9.831611060828749e-05,
+      "archive_sha256": "c7d4c54dae6e575a5367b3bac344009efad05eedb6f81607f2812122cd419915"
+    },
+    {
+      "resolution": 64,
+      "span_um": 16.0,
+      "polarization": "TM",
+      "native_seconds": 0.5247346209980606,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 12,
+      "qualified_pairs": 12,
+      "status": [
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "resolved"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "insufficient cladding"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "cutoff"
+        ]
+      ],
+      "neff": [
+        [
+          1.945324255797629,
+          1.7813555515872783,
+          1.537818357190978
+        ],
+        [
+          1.9308926751895208,
+          1.7269635659711815,
+          1.4711517792165814
+        ],
+        [
+          1.9153869504660124,
+          1.6722845985632258,
+          null
+        ],
+        [
+          1.9100113750045724,
+          1.6544758186204616,
+          null
+        ],
+        [
+          1.8933578002065077,
+          1.6037721112196492,
+          null
+        ]
+      ],
+      "max_abs_neff": 0.00018975104438712087,
+      "max_abs_group_index": 0.0009365750780263582,
+      "min_squared_overlap": 0.9999956437149088,
+      "max_offdiagonal_squared_overlap": 8.358802740789961e-06,
+      "max_power_error": 4.440892098500626e-16,
+      "independent_fd_max_abs_neff": 0.00020353866520217423,
+      "archive_sha256": "e915cf0d5bbd4c77d118dfa5d96945b989e40aa587412e9fe44834e5f0cc8c4d"
+    }
+  ],
+  "mesh_and_domain": {
+    "TE": {
+      "mesh_64_to_96": 0.00010805904502464436,
+      "domain_12_to_16": 1.95110594347625e-12
+    },
+    "TM": {
+      "mesh_64_to_96": 0.00010522256014522391,
+      "domain_12_to_16": 2.3500934531739404e-09
+    }
+  },
+  "references": [
+    {
+      "case": "COMSOL slab TE0",
+      "core_index": 1.5,
+      "cladding_index": 1.0,
+      "thickness_um": 1.0,
+      "resolution": 96,
+      "span_um": 12.0,
+      "polarization": "TE",
+      "native_seconds": 0.03580802299984498,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 1,
+      "qualified_pairs": 1,
+      "status": [
+        [
+          "resolved"
+        ]
+      ],
+      "neff": [
+        [
+          1.4028923870966667
+        ]
+      ],
+      "max_abs_neff": 1.918872913053704e-05,
+      "max_abs_group_index": 2.2266600841369666e-05,
+      "min_squared_overlap": 0.9999999984076124,
+      "max_offdiagonal_squared_overlap": 0.0,
+      "max_power_error": 0.0,
+      "independent_fd_max_abs_neff": 2.161850568183077e-05,
+      "archive_sha256": "db6d1a8984b18895c412842e33a1ebc3c440adeaa562058582a6368e1b650cac",
+      "vendor_neff": null,
+      "computed_minus_vendor": null
+    },
+    {
+      "case": "Ansys MODE stated index",
+      "core_index": 3.48,
+      "cladding_index": 1.44,
+      "thickness_um": 0.22,
+      "resolution": 96,
+      "span_um": 12.0,
+      "polarization": "TE",
+      "native_seconds": 0.029346359999181004,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 1,
+      "qualified_pairs": 1,
+      "status": [
+        [
+          "resolved"
+        ]
+      ],
+      "neff": [
+        [
+          2.851561933290573
+        ]
+      ],
+      "max_abs_neff": 0.0002055881865068443,
+      "max_abs_group_index": 0.0003687320432410601,
+      "min_squared_overlap": 0.9999999930532852,
+      "max_offdiagonal_squared_overlap": 0.0,
+      "max_power_error": 2.220446049250313e-16,
+      "independent_fd_max_abs_neff": 0.0042170297555115255,
+      "archive_sha256": "bf05700822ef419874dc706063a57f3cdc2a19d3ea93025ba1083570a2c9fb30",
+      "vendor_neff": 2.84825,
+      "computed_minus_vendor": 0.003311933290572888
+    },
+    {
+      "case": "Ansys MODE script index",
+      "core_index": 3.47668,
+      "cladding_index": 1.44,
+      "thickness_um": 0.22,
+      "resolution": 96,
+      "span_um": 12.0,
+      "polarization": "TE",
+      "native_seconds": 0.034576649999507936,
+      "versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6"
+      },
+      "computed_pairs": 1,
+      "qualified_pairs": 1,
+      "status": [
+        [
+          "resolved"
+        ]
+      ],
+      "neff": [
+        [
+          2.8482760452578186
+        ]
+      ],
+      "max_abs_neff": 0.00020510334959045196,
+      "max_abs_group_index": 0.0003682150176627097,
+      "min_squared_overlap": 0.999999993061047,
+      "max_offdiagonal_squared_overlap": 0.0,
+      "max_power_error": 2.220446049250313e-16,
+      "independent_fd_max_abs_neff": 0.004214015857685549,
+      "archive_sha256": "d06d533fae614722d4231801e80502164a406e4b16bd3b4755665e8096f9ce71",
+      "vendor_neff": 2.84825,
+      "computed_minus_vendor": 2.604525781846334e-05
+    }
+  ],
+  "control_scope": "FD grid 256 cells/um with midpoint material; primary interfaces exactly align with cell faces. Ansys 220 nm is not grid-aligned on the FD control. COMSOL quantity is its documented analytic reference.",
+  "prior_rejected": "Meep 1.35 and MPB 1.12 binding find_k callbacks renumber a single-band request from 1; first pilot returned valid higher beta but the fundamental fields and velocities. Rejected. Acquisition now explicitly solves at the returned k and reads the requested physical band, checks frequency, parity overlap and orthogonality. The two initial spectra stay in the local campaign directory."
+}

@@ -27,6 +27,8 @@ def main(argv=None):
     add_material_cli(commands)
     from .mesh import add_cli as add_mesh_cli
     add_mesh_cli(commands)
+    from .modes import add_cli as add_mode_cli
+    add_mode_cli(commands)
     from .diffraction import add_cli as add_diffraction_cli
     add_diffraction_cli(commands)
     datasets = commands.add_parser('datasets', help='inspect and retrieve pinned optional reference files')
@@ -118,6 +120,12 @@ def main(argv=None):
     for command in (web, desktop, doctor, setup, run, references, cavity, beamz, calibration):
         command.add_argument('--data-dir', type=Path, help='location for local runs, settings and managed environments')
     args = parser.parse_args(argv)
+    if args.command == 'guided-modes':
+        from .modes import run_cli
+        try:
+            return run_cli(args)
+        except (ValueError,KeyError,TypeError,OSError,IndexError) as exc:
+            parser.exit(1, str(exc)+chr(10))
     if args.command == 'diffraction':
         from .diffraction import run_cli
         try:

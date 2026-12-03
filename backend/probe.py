@@ -19,6 +19,15 @@ def probe(solver, target):
         if answer.devices()!={device} or device.platform!='gpu' or list(answer)!=[1.,1.]:
             raise RuntimeError('The complex128-capable NVIDIA linear solve is unavailable.')
         return {'version':jax.__version__,'device_name':device.device_kind,'actual_platform':'gpu'}
+    if solver=='mpb':
+        if target!='cpu':raise ValueError('MPB slab modes require CPU.')
+        import meep as mp
+        from meep import mpb
+        mpb.verbosity(0)
+        ms=mpb.ModeSolver(geometry_lattice=mp.Lattice(size=mp.Vector3(0,1,0)),k_points=[mp.Vector3(.2)],num_bands=1,resolution=8)
+        ms.run_parity(mp.ODD_Z,True)
+        if abs(ms.freqs[0]-.2)>1e-6:raise ValueError('Uniform-medium MPB dispersion check failed.')
+        return {'version':'.'.join(map(str,mpb.__version__)),'device_name':'CPU / MPB','actual_platform':'cpu'}
     if solver == "meep":
         if target != "cpu":
             raise RuntimeError("Meep GPU is unsupported.")

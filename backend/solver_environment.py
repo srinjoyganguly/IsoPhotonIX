@@ -15,6 +15,9 @@ def default_user_state():
 
 
 def solver_interpreter(solver, device, data_dir):
+    if solver=='mpb':
+        if device!='cpu':raise ValueError('MPB slab modes require CPU.')
+        return os.environ.get('MPB_PYTHON') or solver_interpreter('meep','cpu',data_dir)
     if solver == 'fourier-modal':
         return (os.environ.get('ISOPHOTONIX_PERIODIC_CPU_PYTHON') or sys.executable) if device == 'cpu' else solver_interpreter('fdtdx', 'gpu', data_dir)
     override = os.environ.get(f'{solver.upper()}_PYTHON')

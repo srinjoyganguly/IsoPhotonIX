@@ -1,0 +1,82 @@
+{
+  "schema": "isophotonix-slab-mode-export-replay-v1",
+  "project_id": "c4b3922ceda34975a89a7063cafe97b6",
+  "study_type": "slab-modes",
+  "solver": "mpb",
+  "bundle_sha256": "3964b8678399a54a227159c3b76b221a299882c51f8ff49d9d5117a51d286091",
+  "reference_device": "CPU / MPB",
+  "replays": {
+    "python": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "neff": 0.0,
+        "analytic_neff": 0.0,
+        "group_index": 0.0,
+        "analytic_group_index": 0.0,
+        "profile_overlap": 0.0,
+        "tail": 0.0,
+        "power": 0.0,
+        "wavelength_um": 0.0,
+        "y_um": 0.0,
+        "order": 0.0,
+        "computed": 0.0,
+        "qualified": 0.0,
+        "electric": 0.0,
+        "magnetic": 0.0,
+        "analytic_profile": 0.0,
+        "profile_gram": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU / MPB",
+      "timings": {
+        "synchronized_solver_wall_s": 0.22086476699769264,
+        "seconds_by_wavelength": [
+          0.054168456998013426,
+          0.06536807000156841,
+          0.027057269999204436,
+          0.022789703001762973,
+          0.026563952000287827
+        ]
+      }
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "neff": 0.0,
+        "analytic_neff": 0.0,
+        "group_index": 0.0,
+        "analytic_group_index": 0.0,
+        "profile_overlap": 0.0,
+        "tail": 0.0,
+        "power": 0.0,
+        "wavelength_um": 0.0,
+        "y_um": 0.0,
+        "order": 0.0,
+        "computed": 0.0,
+        "qualified": 0.0,
+        "electric": 0.0,
+        "magnetic": 0.0,
+        "analytic_profile": 0.0,
+        "profile_gram": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU / MPB",
+      "timings": {
+        "synchronized_solver_wall_s": 0.23330064000037964,
+        "seconds_by_wavelength": [
+          0.059290329001669306,
+          0.0561520119990746,
+          0.032645147999573965,
+          0.02650270400044974,
+          0.024851989997841883
+        ]
+      },
+      "rendered_png_outputs": 1,
+      "executed_code_cells": 6
+    }
+  }
+}

@@ -57,6 +57,20 @@ Use `GET /api/projects/{project_id}/jobs` for this project’s runs, sorted newe
 
 CLI project runs and API job submissions write the exact normalized project to `project.json` in the run directory alongside `config.json`. The CLI writes `project-origin.json`. API jobs record project ID, selected study ID and project SHA-256 in the job record and passport. The result ZIP includes the saved project. Reproduction exports include the portable `project.json`, standalone `study.py`, notebook and frozen physical configuration. The project digest identifies the submitted document, including its name and companion studies. Scientific accuracy requires separate numerical checks.
 
+## Guided modes of a symmetric dielectric slab
+
+Choose **Guided modes of a dielectric slab** when creating a Studio project. The core is a centered, lossless box. Its **Size Y** gives the physical thickness and the domain Y extent sets the finite cladding span. The slab extends indefinitely along the propagation direction x and the invariant direction z. Under **Studies & results**, select TE (Ez) or TM (Hz), cladding index, wavelength samples, number of orders, resolution and **MPB · CPU**. Study settings use schema version 11 in project format version 2.
+
+The spectrum reports the propagation index, group index from MPB's group velocity and the squared scalar-profile overlap against the open-slab solution. Each E/H pair has unit integrated forward power per unit invariant width. Select an order and wavelength to inspect the real or imaginary part of any measured Cartesian component. A branch at cutoff has no bound field. A guided branch whose estimated evanescent amplitude at the boundary exceeds 0.003 needs more transverse cladding. Other failed comparison gates keep the native values visible. This study measures transverse modes. Its field-overlap matrix describes modal orthogonality within one cross section.
+
+```bash
+isophotonix guided-modes example --polarization TM -o slab.isophotonix.json
+isophotonix run slab.isophotonix.json --study modes-1 --output slab-run
+isophotonix guided-modes spectrum slab-run --sample 2 --order 2 -o spectrum.json
+```
+
+The optional native environment is available through `isophotonix setup meep`. The Python interface exposes `SlabModeStudy`, `slab_project` and `read_mode_result` in `isophotonix.modes`. The completed Studio export includes Python, a runnable Jupyter notebook, the original project and the complex vector fields. [Studio verification](verification/slab-modes-studio.json) · [MPB, finite-difference and published controls](verification/slab-modes.json) · [Independent signed FDTD propagation](verification/slab-modes-fdtd.json) · [Local Tidy3D mesh comparison](verification/slab-modes-local-tidy.json)
+
 ## Compare propagation
 
 In a project, open **Studies & results → Compare propagation**. Enter two measured positive real phase indices for the same guide, fundamental mode and vacuum wavelength. Set the physical path length and your phase tolerance. Select the qualification checkbox only when both measurements passed their original checks. **Open comparison file** imports multiple cases, including other explicitly named mode branches. **Export CSV** preserves each index, its source qualification and its comparison result. **Save input JSON** keeps the exact input for offline replay.

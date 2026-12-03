@@ -27,7 +27,10 @@ def implementation_id():
 
 
 def make_record(config_bytes, project_bytes, estimate, priority, after, sequence):
-    if estimate.get('work_type') == 'spectral-boundary':
+    if estimate.get('work_type')=='guided-modes':
+        resources={k:estimate[k] for k in ('work_type','cells','modes_requested','wavelengths','planning_memory_mib')}
+        resources['planning_disk_mib']=32
+    elif estimate.get('work_type') == 'spectral-boundary':
         resources = {key:estimate[key] for key in ('work_type','orders','unknowns_per_wavelength','wavelengths','planning_memory_mib')}
         resources['planning_disk_mib']=32
     else:

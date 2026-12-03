@@ -241,6 +241,19 @@ def plot_results(output):
     import matplotlib.pyplot as plt
     output = Path(output)
     with np.load(output / 'arrays.npz', allow_pickle=False) as arrays:
+        if 'profile_gram' in arrays and 'neff' in arrays:
+            fig,axes=plt.subplots(1,2,figsize=(10,4));waves=arrays['wavelength_um']
+            for o in arrays['order']:
+                axes[0].plot(waves,arrays['neff'][:,o],'.-',label='Order '+str(o))
+            axes[0].set(xlabel='Vacuum wavelength (µm)',ylabel='Effective index');axes[0].legend()
+            candidates=np.argwhere(arrays['computed'])
+            if len(candidates):
+                j,o=candidates[0]
+                meta=json.loads((output/'metadata.json').read_bytes());key='electric' if meta['polarization']=='TE' else 'magnetic'
+                axes[1].plot(arrays['y_um'],arrays[key][j,o,:,2].real)
+                axes[1].set(xlabel='Transverse y (µm)',ylabel='Real '+meta['field_component']+' (unit-power mode)',title=f'Order {o} at {waves[j]} µm')
+            else:axes[1].text(.1,.5,'No native guided modes in this selection')
+            fig.tight_layout();return fig
         if 'power_r' in arrays and 'orders' in arrays:
             fig,axes=plt.subplots(1,2,figsize=(10,4))
             mask=arrays['valid_bin'];wl=arrays['wavelength_um']

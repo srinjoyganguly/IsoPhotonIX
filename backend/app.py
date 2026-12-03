@@ -1183,6 +1183,28 @@ def _archive_response(write, filename, *, kind='temporary'):
         raise
 
 
+@app.get('/api/modes/slab/example')
+def slab_mode_example():
+    from .slab_modes import example_modes
+    from .project import normalize_project
+    return normalize_project(example_modes().model_dump()).model_dump()
+
+
+@app.get('/api/modes/slab/target')
+def slab_mode_target(refresh:bool=False):
+    return capabilities(refresh=refresh,target=('mpb','cpu'))['targets'][0]
+
+
+@app.get('/api/jobs/{job_id}/slab-modes')
+def slab_modes_result(job_id:str,sample:int=Query(0,ge=0),order:int=Query(0,ge=0)):
+    from .slab_mode_results import response
+    job,output=completed_output(job_id)
+    if job['config'].get('study_type')!='slab-modes':raise HTTPException(422,'Choose a completed slab-mode study.')
+    try:return response(output,sample,order,expected_config=job['config'])
+    except IndexError as e:raise HTTPException(422,str(e)) from e
+    except (OSError,ValueError,KeyError) as e:raise HTTPException(409,'Stored slab mode arrays failed verification.') from e
+
+
 @app.get('/api/datasets/calibration')
 def historical_calibration_inventory():
     from .dataset_catalog import calibration_inventory

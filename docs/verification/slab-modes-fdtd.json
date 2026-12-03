@@ -1,0 +1,91 @@
+{
+  "protocol": "slab-modes-fdtd-protocol.json",
+  "rows": [
+    {
+      "polarization": "TE",
+      "resolution": 24,
+      "meep": "1.35.0",
+      "native_seconds": 6.0738743059991975,
+      "mpb_neff": 1.9178431329813974,
+      "phase_prediction_rad_unwrapped": 15.548598444676106,
+      "forward_real": -0.9952811595597697,
+      "forward_imag": 0.09702828244564046,
+      "power_ratio": 0.9999990741689908,
+      "phase_error_rad": 0.0621836018103708,
+      "center_phase_error_rad": 0.06223918488888823,
+      "late_complex_change": 4.882129222711585e-09,
+      "center_late_change": 9.781105606675753e-10,
+      "times_um_over_c": [
+        152.5,
+        182.5
+      ],
+      "through_minus_center_rad": -5.558307851744674e-05,
+      "sha256": "b793fb8c56167b6eece89993e6fad5d781eada4b0b04573c0bf2ac3efefb0953"
+    },
+    {
+      "polarization": "TE",
+      "resolution": 48,
+      "meep": "1.35.0",
+      "native_seconds": 107.58316687700062,
+      "mpb_neff": 1.9178431329813974,
+      "phase_prediction_rad_unwrapped": 15.548598444676106,
+      "forward_real": -0.9896751989253685,
+      "forward_imag": 0.14332761296253377,
+      "power_ratio": 0.9999998040055057,
+      "phase_error_rad": 0.015541878275957042,
+      "center_phase_error_rad": 0.015554177245070248,
+      "late_complex_change": 3.0831852605132932e-09,
+      "center_late_change": 3.221046827324833e-11,
+      "times_um_over_c": [
+        152.5,
+        182.5
+      ],
+      "through_minus_center_rad": -1.2298969113224374e-05,
+      "sha256": "2c6d84e7dd5b8f041c9c99230b3b7f7ebdf407f9d9be0d9c759721b4a9b08dcc"
+    },
+    {
+      "polarization": "TM",
+      "resolution": 24,
+      "meep": "1.35.0",
+      "native_seconds": 9.037777683999593,
+      "mpb_neff": 1.8933972649506223,
+      "phase_prediction_rad_unwrapped": 15.350407581666794,
+      "forward_real": -0.9572238280271254,
+      "forward_imag": 0.28934710968314226,
+      "power_ratio": 0.9999992068248921,
+      "phase_error_rad": 0.06401086524900856,
+      "center_phase_error_rad": 0.06442304648056972,
+      "late_complex_change": 4.46907248202298e-09,
+      "center_late_change": 1.1039045084093477e-09,
+      "times_um_over_c": [
+        152.5,
+        182.5
+      ],
+      "through_minus_center_rad": -0.0004121812315611399,
+      "sha256": "c86c3f1a2567830ac32507deb839f4ba0ef027ec742d27d84918ebd86d7c3a5d"
+    },
+    {
+      "polarization": "TM",
+      "resolution": 48,
+      "meep": "1.35.0",
+      "native_seconds": 140.2787055209992,
+      "mpb_neff": 1.8933972649506223,
+      "phase_prediction_rad_unwrapped": 15.350407581666794,
+      "forward_real": -0.9422543485077288,
+      "forward_imag": 0.3348981158789094,
+      "power_ratio": 1.000000005300968,
+      "phase_error_rad": 0.016058587246283517,
+      "center_phase_error_rad": 0.016163424467275898,
+      "late_complex_change": 2.870861417311511e-09,
+      "center_late_change": 1.9943672014224003e-09,
+      "times_um_over_c": [
+        152.5,
+        182.5
+      ],
+      "through_minus_center_rad": -0.00010483722099235694,
+      "sha256": "ea12510b840f530f98ffa5f1c7c58bbf4db81a13a85c673c9502bcec10b321c0"
+    }
+  ],
+  "finest_pass": true,
+  "scope": "Uniform guide, two transverse ports separated by 2 \u00b5m, independent native time-domain propagation."
+}

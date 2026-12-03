@@ -76,6 +76,7 @@ def build_passport(job, output):
                 pass
     config = json.loads((output / "config.json").read_text())
     metadata = json.loads((output / "metadata.json").read_text())
+    ismode=config.get('study_type')=='slab-modes'
     isperiodic=config.get('study_type') in ('periodic-te','periodic-tm')
     iscavity=config.get('study_type')=='dbr-cavity-1d'
     isfilm=config.get('study_type')=='causal-film-1d'
@@ -85,9 +86,16 @@ def build_passport(job, output):
     is3d = islayout or ismodal or istaper or config.get("study_type") == "waveguide-3d"
     isports = config.get("study_type") == "waveguide-ports-2d"
     snapshot_ok = metadata.get("config") == config and job["config"] == config
-    if (iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
+    if (ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
         raise ValueError("Result configuration differs between saved files and the run snapshot.")
-    if isperiodic:
+    if ismode:
+        from .slab_mode_results import read_modes
+        modes=read_modes(output,config,metadata)
+        mask=modes['computed'];component=metadata['field_component']
+        field=modes['electric' if component=='Ez' else 'magnetic'][mask][:,:,2]
+        finite=True;shape_ok=True;nonzero=bool(np.any(field));frame_count=0
+        coordinate_detail=f"{len(modes['y_um'])} native transverse y samples"
+    elif isperiodic:
         from .periodic_results import read_arrays
         spectral=read_arrays(output,config)
         field=spectral.get('electric',np.empty((0,0),dtype=complex))
@@ -237,6 +245,18 @@ def build_passport(job, output):
     if is3d:
         passport["numerical"].update(dimensions="3D", components=["Ex", "Ey", "Ez"],
                                       array_order="component,z,y,x", field_sampling=metadata.get("field_sampling"))
+    if ismode:
+        count=int(mask.sum());resolved=int(modes['qualified'].sum())
+        passport['title']='Guided slab-mode run passport'
+        passport['numerical'].update(study_type='slab-modes',dimensions='1D transverse',components=['Ex','Ey','Ez','Hx','Hy','Hz'],
+            native_mode_wavelength_pairs=count,analytic_comparison_passed=resolved,transverse_y_samples=len(modes['y_um']))
+        passport['checks'][0]={'label':'Native guided modes and physical masks','passed':True,'detail':'Computed pairs contain finite vector fields; excluded branches have defined reasons.'}
+        passport['checks'][1]={'label':'Forward unit-power modes','passed':bool(count),'detail':f'{count} native mode and wavelength pairs have positive unit flux.'}
+        passport['checks'].append({'label':'Analytic profile and dispersion checks','passed':bool(count and resolved==count),
+            'detail':f'{resolved} of {count} computed pairs passed; physical cutoffs and insufficient cladding remain identified separately.'})
+        passport['limitations']=['Lossless symmetric planar slab with one invariant transverse coordinate and constant material indices.',
+            'Transverse squared profile overlap is a shape comparison; its value does not give junction transmission.',
+            'Modes near cutoff can require a larger cladding domain. Native MPB fields occupy a finite periodic supercell.']
     if isperiodic:
         mask=spectral['valid_bin']
         errors=np.abs(1-spectral['power_r'][mask].sum(axis=1)-spectral['power_t'][mask].sum(axis=1))
