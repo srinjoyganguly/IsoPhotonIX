@@ -1,0 +1,12 @@
+{
+  "schema": "isophotonix-measured-silicon-paired-error-limits-v1",
+  "references": {
+    "experiment": "https://doi.org/10.1016/0925-3467(92)90015-F",
+    "transcription": "https://github.com/LupoLab/optmat/tree/ce855a6e8d730876b05478941885c9011f7fd0bf",
+    "file": "src/optmat/data/values/absorption/Si/jellison_1992__k_100.csv",
+    "metadata": "src/optmat/data/sources/jellison_1992.toml",
+    "first_measurement_protocol": "silicon-experimental-uncertainty-protocol.json"
+  },
+  "registration": "Read the five published central k values and their propagated half-widths from the pinned LupoLab transcription of Jellison Table 1. Verify central values against the separate refractiveindex.info extraction, preserve excluded/calibration wavelengths and disclosed coverage levels. Compare the interval [k-u,k+u] against Schinke expanded limits at 295 K independently of rounding. Also compute an explicitly conditional 293–303 K envelope. Count overlaps separately for independent wavelengths, keep source differences and the original engineering test unchanged. No distributional significance test or common coverage assumption.",
+  "negative": "The recognition rule must withhold this evidence if the central Jellison k or Schinke data change or if the curve belongs to an unrelated dataset. Results must agree in the real Studio, Python and notebook downloads."
+}
