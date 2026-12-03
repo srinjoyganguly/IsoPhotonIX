@@ -12,11 +12,15 @@ from scripts.ring_bent_operator import sample
 from scripts.ring_yee_phase import predictions
 
 
-def case(data,b,mesh,wave,subpixel,radius_crop,bulk=(3.48,1.44)):
-    receipt,path=read(data,key(mesh,"bottom-reference"))
-    with np.load(path,allow_pickle=False) as raw:
-        native=raw["permittivity_cross_section"][[1,2,0]]
-    _,ny,nz=native.shape
+def case(data,b,mesh,wave,subpixel,radius_crop,bulk=(3.48,1.44),clock_mesh=None):
+    receipt,path=read(data,key(clock_mesh or mesh,"bottom-reference"))
+    if clock_mesh is None:
+        with np.load(path,allow_pickle=False) as raw:
+            native=raw["permittivity_cross_section"][[1,2,0]]
+        _,ny,nz=native.shape
+    else:
+        # Preserve the original integer lattice origin while extending the chart beyond the crop.
+        ny,nz=2*int(np.ceil(5.5*mesh)),2*int(np.ceil(1.9*mesh))
     dx=1/mesh
     y=(np.arange(ny+1)-ny/2)*dx+7.2
     z=(np.arange(nz+1)-nz/2)*dx+.09
@@ -29,7 +33,7 @@ def case(data,b,mesh,wave,subpixel,radius_crop,bulk=(3.48,1.44)):
     coords=yp,zp,yt,zt
     # Shift both interfaces together: evaluate the unchanged physical stack half a grid step below each point.
     eps=area_operator((yp,zp-subpixel*dx,yt,zt-subpixel*dx),*bulk)
-    if subpixel==0:
+    if subpixel==0 and clock_mesh is None:
         error=float(np.max(abs(np.asarray(eps)-native[:,y0:y1,z0:z1])))
     else:error=None
     yv,zv,yvt,zvt=coordinates(b)
@@ -39,7 +43,7 @@ def case(data,b,mesh,wave,subpixel,radius_crop,bulk=(3.48,1.44)):
         query=np.stack(np.meshgrid(*target_axes,indexing="ij"),axis=-1)
         # Bound guide tails are outside the 3 um filed aperture in the wider crop; zero-extend for tracking only.
         e.append(RegularGridInterpolator(source_axes,f,bounds_error=False,fill_value=0)(query))
-    dt=receipt["native"]["time_step_um_c"]
+    dt=receipt["native"]["time_step_um_c"]*(clock_mesh or mesh)/mesh
     axial=predictions(eps,grid,wave,dx,dt)
     curves={str(sign):sample(eps,coords,wave,e,sign,4) for sign in (-1,1)}
     return dict(source_field_sha256=receipt["arrays_sha256"],max_zero_epsilon_error=error,
