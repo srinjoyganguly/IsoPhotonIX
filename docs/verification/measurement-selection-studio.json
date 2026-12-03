@@ -1,0 +1,92 @@
+{
+  "procedure": "scripts/check_study_recommendation.cjs",
+  "cases": [
+    {
+      "case": "Empty scene",
+      "guided_transfer": "rejected",
+      "free_space": "ran",
+      "job": "6d67204ee9fb4c0c89f58516bf1ee8ee",
+      "physical_distances_um": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "case": "Imported native sheet-source field",
+      "study": "guide-1",
+      "job": "27a70a8138ab462bb322c4ef717835c2",
+      "native_projection": [
+        "Finite core 0.75 × 0.5 µm."
+      ]
+    },
+    {
+      "case": "Edited and restored arbitrary named port rails",
+      "bindings": [
+        "west",
+        "east"
+      ],
+      "gap_um": 0.25,
+      "rejected_reason": "Gap segments must have equal width, height and optical index.",
+      "wrong_model": "Use an empty homogeneous bench. Finite dielectric solids and connected layouts require a field solver."
+    },
+    {
+      "case": "Periodic cell",
+      "TM_form_selected": true,
+      "new_device_selected": false
+    },
+    {
+      "case": "slab-modes",
+      "saved_target": {
+        "solver": "mpb",
+        "device": "cpu"
+      },
+      "facts": [
+        "Core slab. TE polarization and 3 requested modes."
+      ]
+    },
+    {
+      "case": "electrostatic-capacitance",
+      "saved_target": {
+        "solver": "electrostatic-fvm",
+        "device": "cpu"
+      },
+      "facts": [
+        "64 × 32 transverse cells. Electrode difference 1 V."
+      ]
+    }
+  ],
+  "probes": [
+    "/api/wave-optics/target?device=cpu",
+    "/api/wave-optics/target?device=cpu",
+    "/api/guide/target?solver=meep&device=cpu",
+    "/api/ports3d/target?solver=meep&device=cpu",
+    "/api/guide/target?solver=meep&device=cpu",
+    "/api/guide/target?solver=meep&device=cpu",
+    "/api/guide/target?solver=meep&device=cpu"
+  ],
+  "errors": [],
+  "native_forms": [
+    {
+      "study": "layout-3d",
+      "admitted_device": "meep/cpu",
+      "requests": [
+        "/api/guide/target?solver=meep&device=cpu"
+      ]
+    },
+    {
+      "study": "causal-film-1d",
+      "admitted_device": "meep/cpu",
+      "requests": [
+        "/api/guide/target?solver=meep&device=cpu"
+      ]
+    },
+    {
+      "study": "dbr-cavity-1d",
+      "admitted_device": "meep/cpu",
+      "requests": [
+        "/api/guide/target?solver=meep&device=cpu"
+      ]
+    }
+  ]
+}

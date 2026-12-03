@@ -28,8 +28,10 @@ async function main(){
     };
     const save=async()=>{const [f]=await Promise.all([page.waitForEvent('download'),button('Save project file').click()]);return JSON.parse(await fs.readFile(await f.path()));};
     const panels=()=>page.locator('.measurement-route');
+    let rows;
+    if(!process.env.ISOPHOTONIX_SKIP_EMPTY_CASE){
     await page.goto(origin);await page.getByLabel('Project name',{exact:true}).fill('Empty measurement bench');await button('Create project').click();await button('Find a study').waitFor();
-    let rows=await find('guided-transfer');assert(rows.routes.every(r=>r.status==='preview-rejected'));
+    rows=await find('guided-transfer');assert(rows.routes.every(r=>r.status==='preview-rejected'));
     await button('Return to design').click();assert.equal(await button('Design').getAttribute('aria-pressed'),'true');
     rows=await find('free-space');const angular=rows.routes[0];assert.equal(angular.status,'configure');assert.equal(angular.target,null);
     await page.setViewportSize({width:320,height:720});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -41,6 +43,7 @@ async function main(){
     await button('Run scalar wave study').click();const job=(await get(await launch)).id;
     await page.getByText('Run status · completed',{exact:true}).waitFor({timeout:90000});
     result.cases.push({case:'Empty scene',guided_transfer:'rejected',free_space:'ran',job,physical_distances_um:angular.bindings.distances_um});
+    }else result.excluded_cases=['Empty scene'];
     await page.setViewportSize({width:1440,height:990});
     const old=JSON.parse(await fs.readFile(olderGuide));await doc('older-guide.json',old);
     rows=await find('fields');assert.equal(rows.routes[0].study_id,'guide-1');await panels().first().getByRole('button',{name:'Open saved study'}).click();
@@ -69,6 +72,19 @@ async function main(){
       const p=await api(url);await doc(kind+'.json',p);rows=await find(quantity);assert.equal(rows.routes[0].study_type,kind);assert.equal(rows.routes[0].status,'saved-admitted');
       await panels().first().getByRole('button',{name:'Open saved study'}).click();assert.equal(await button('Studies & results').getAttribute('aria-pressed'),'true');
       result.cases.push({case:kind,saved_target:rows.routes[0].target,facts:rows.routes[0].facts});
+    }
+    result.native_forms=[];
+    for(const [path,studyType] of [['/api/materials/causal-layout/example','layout-3d'],['/api/materials/causal-film/example','causal-film-1d'],['/api/cavities/dbr/example','dbr-cavity-1d']]){
+      const base=await api(path);
+      const fresh=await api('/api/projects/new',{name:'Selected target '+studyType,geometry:base.geometry});
+      await doc(studyType+'.json',fresh);const before=result.probes.length;
+      await button('Studies & results').click();const picker=combo('Execution target');await picker.waitFor();
+      assert.equal(await picker.inputValue(),'');await page.evaluate(()=>new Promise(r=>setTimeout(r,300)));
+      assert.equal(result.probes.length,before,'unselected form probed a worker');
+      await picker.selectOption('meep/cpu');await button('Add study').click();const saved=await save();assert.equal(saved.studies[0].settings.study_type,studyType);
+      const config=await api('/api/projects/'+saved.studies[0].id+'/config',saved);assert.equal(config.solver,'meep');assert.equal(config.device,'cpu');
+      const these=result.probes.slice(before);assert(these.length>0&&these.every(x=>x==='/api/guide/target?solver=meep&device=cpu'));
+      result.native_forms.push({study:studyType,admitted_device:'meep/cpu',requests:these});
     }
     assert.deepEqual(bad,[]);assert.deepEqual(result.errors,[]);
     assert(result.probes.some(p=>p.includes('ports3d/target')&&p.includes('solver=meep')));
