@@ -360,6 +360,10 @@ def return_window_status(series, ref_relative_change):
 
 def native_stage(m, reference, *, memory_plan=False, observe_one_step=False, incident_path=None, incident_sha=None):
     worker_started=time.monotonic()
+    baseline=None
+    if observe_one_step and m['resolution'] not in (12,14):
+        from scripts.plan_grating_memory import measured_baseline
+        baseline=measured_baseline(m,cuda_identity.available_mib())
     if 'grating_allocator' in m:
         os.environ['XLA_PYTHON_CLIENT_ALLOCATOR'] = m['grating_allocator']
     jax,jnp,fdtdx,gpu = _ports_runtime('gpu')
@@ -583,7 +587,7 @@ def native_stage(m, reference, *, memory_plan=False, observe_one_step=False, inc
         compiled=jax.jit(evolve,donate_argnums=(0,)).lower(state,jnp.asarray(1,dtype=jnp.int32)).compile()
     compile_seconds=time.monotonic()-compile_start
     if observe_one_step:
-        if m['resolution'] not in (12, 14) or (m['resolution'] == 14 and m['geometry'] not in ('lumerical', 'tidy3d')):
+        if m['resolution'] == 14 and m['geometry'] not in ('lumerical','tidy3d'):
             raise ValueError('One-step memory observations require a mesh with a published full native run.')
         timer.begin_steps()
         with timer.step():
@@ -607,7 +611,7 @@ def native_stage(m, reference, *, memory_plan=False, observe_one_step=False, inc
             performance['boundary_faces']={'min_y':'PEC mirror, one clamped Yee plane',
                                            'remaining_five_faces':f'PML, {pml} cells per face'}
         return {'geometry':m['geometry'],'resolution':m['resolution'],'shape':list(shape),'cells':math.prod(shape),
-                'executed_fdtd_steps':1,'performance':performance,'gpu':gpu.device_kind,'global_free_mib':free,'global_used_mib':used,
+                **({'prior_completed_baseline':baseline} if baseline else {}),'executed_fdtd_steps':1,'performance':performance,'gpu':gpu.device_kind,'global_free_mib':free,'global_used_mib':used,
                 'global_total_mib':total,'allocator_bytes':dict(allocator or {}),
                 'actual_compiled_live_bytes':stats.argument_size_in_bytes+stats.output_size_in_bytes-
                     stats.alias_size_in_bytes+stats.temp_size_in_bytes}

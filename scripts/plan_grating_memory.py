@@ -9,7 +9,7 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.calibrate_finite_grating import memory_admission, memory_profile_name, native_stage, settings
-from scripts.grating_cuda_identity import available_mib, cache_salt
+from scripts.grating_cuda_identity import cache_salt
 
 
 def measured_baseline(model, free_mib):
@@ -59,12 +59,7 @@ if __name__=='__main__':
             receipt = ROOT/'docs/verification'/f'{version}-grating3d-{args.geometry}{sampling}-r14.json'
             if not receipt.exists() or not json.loads(receipt.read_text())['passed']:
                 p.error('14-cell resource observation requires its prior qualified full-run receipt.')
-        baseline=None
-        if args.observe_one_step and args.resolution not in (12,14):
-            baseline=measured_baseline(m,available_mib())
         report=native_stage(m,args.reference,memory_plan=not args.observe_one_step,observe_one_step=args.observe_one_step)
-        if baseline:
-            report['prior_completed_baseline']=baseline
         report.update(grating_domain=args.grating_domain,grating_spectrum=args.grating_spectrum,grating_material_model=args.grating_material_model,
                       stage='reference' if args.reference else 'device')
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
