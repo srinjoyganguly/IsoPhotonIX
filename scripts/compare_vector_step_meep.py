@@ -41,6 +41,11 @@ def project(fields, mode, weights):
     return np.stack(((e+h)/4, (e-h)/4), axis=-1)
 
 
+def field_power(fields, weights):
+    ey, ez, hy, hz = np.moveaxis(fields, -3, 0)
+    return .5*np.sum(weights*(ey*hz.conj()-ez*hy.conj()).real,axis=(-2,-1))
+
+
 def observations(raw, mesh, span, polarization):
     def load_stage(widths):
         key = f"r{mesh}-w{span}-{polarization}-" + "-".join(str(v) for v in widths)
@@ -80,6 +85,9 @@ def observations(raw, mesh, span, polarization):
         b = project(d["fields"], modes[src], r["weights"])
         c = project(d["fields"], modes[dst], r["weights"])
         corrected = project(d["fields"] - r["fields"], modes[src], r["weights"])
+        straight_flux=field_power(r["fields"],r["weights"])
+        device_flux=field_power(d["fields"],r["weights"])
+        scattered_flux=field_power(d["fields"]-r["fields"],r["weights"])
         measured=[]
         for i, j in ((0,3),(1,2)):
             L=abs(r["port_x_um"][i])
@@ -91,7 +99,10 @@ def observations(raw, mesh, span, polarization):
             loc_r=rr*np.exp(-2j*L*betas[src])
             measured.append(dict(plane_um=float(L),r=pair(rr[-1]),t=pair(tt[-1]),
                 through_reference=pair(tr[-1]),through_normalized_t=pair(tt[-1]/tr[-1]),
-                R=float(abs(rr[-1])**2),T=float(abs(tt[-1])**2),t_local=pair(loc_t[-1]),r_local=pair(loc_r[-1]),
+                R=float(abs(rr[-1])**2),T=float(abs(tt[-1])**2),
+                net_axial_transmission=float(device_flux[-1,j]/straight_flux[-1,i]),
+                scattered_backward_net_flux=float(-scattered_flux[-1,i]/straight_flux[-1,i]),
+                net_straight_axial_through=float(straight_flux[-1,j]/straight_flux[-1,i]),t_local=pair(loc_t[-1]),r_local=pair(loc_r[-1]),
                 drift_t=float(abs(tt[-1]-tt[0])),drift_r=float(abs(rr[-1]-rr[0])),
                 raw_backwards_ratio=pair(b[-1,i,1]/inc[-1]),incident_through_change=pair(b[-1,i,0]/inc[-1]-1)))
         native_in = r["native_alpha"][-1,0,0]
