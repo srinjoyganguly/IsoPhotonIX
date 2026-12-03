@@ -232,6 +232,77 @@
       "protocol": "verification/differential-bend-protocol.json",
       "result": "verification/differential-bend.json",
       "scope": "Local isolated curved coupon with registered straight controls. Vendor loaded-ring power is a different observable."
+    },
+    {
+      "id": "fourier-basis",
+      "observable": "Propagating diffraction power and eligible phase across four Fourier bases",
+      "targets": [
+        "Fourier CPU"
+      ],
+      "protocol": "verification/diffraction-basis-protocol.json",
+      "result": "verification/diffraction-basis-cpu.json",
+      "scope": "Uniform analytic amplitudes and nine public Tidy3D orders. A strict tolerance withdraws the recommendation."
+    },
+    {
+      "id": "etched-profile-material",
+      "observable": "Dielectric occupancy of an etched and tapered cross-section",
+      "targets": [
+        "Meep CPU",
+        "MPB CPU"
+      ],
+      "protocol": "verification/etched-profile-material-protocol.json",
+      "result": "verification/etched-profile-material.json",
+      "scope": "Compare independent occupied areas and native material maps. Coarse masks and original pulse convergence can fail."
+    },
+    {
+      "id": "measured-material-film",
+      "observable": "Signed amplitudes and absorbed power for measured silicon in vacuum",
+      "targets": [
+        "Meep CPU"
+      ],
+      "protocol": "verification/material-fit-protocol.json",
+      "result": "verification/measured-material-film.json",
+      "scope": "Fixed-pole 295 K table fit. Preserve three failed fine scattering gates and the held-out absorption failure."
+    },
+    {
+      "id": "material-fit-refinement",
+      "observable": "Optical-constant interpolation and transfer to a second silicon sample",
+      "targets": [
+        "NumPy CPU"
+      ],
+      "protocol": "verification/material-fit-refinement-protocol.json",
+      "result": "verification/material-fit-refinement.json",
+      "scope": "Original and disjoint same-table bands, independently solved oscillators and a failed external silicon ellipsometry transfer."
+    },
+    {
+      "id": "material-film-interface",
+      "observable": "Tangential dispersive polarization sampling at two flat physical interfaces",
+      "targets": [
+        "Meep CPU"
+      ],
+      "protocol": "verification/material-film-interface-protocol.json",
+      "result": "verification/material-film-interfaces.json",
+      "scope": "Four native meshes, two oscillatory material fits, field amplitudes, powers and source-data transfer matrix."
+    },
+    {
+      "id": "measured-resonance",
+      "observable": "Half-prominence resonance widths and frequency-sampling qualification",
+      "targets": [
+        "NumPy CPU"
+      ],
+      "protocol": "verification/resonance-inspector-protocol.json",
+      "result": "verification/resonance-inspector-native.json",
+      "scope": "Measured native ring spectra, sampled published Ansys values and independent shape controls. Unknown bin quality withholds formal Q."
+    },
+    {
+      "id": "astigmatic-pupil",
+      "observable": "On-axis and peak Strehl of a deterministic circular pupil aberration",
+      "targets": [
+        "Angular spectrum CPU"
+      ],
+      "protocol": "verification/pupil-astigmatism-protocol.json",
+      "result": "verification/pupil-astigmatism-cpu.json",
+      "scope": "Paired ideal and aberrated focal fields, normalized pupil wavefront and separate angular quadrature."
     }
   ]
 }
