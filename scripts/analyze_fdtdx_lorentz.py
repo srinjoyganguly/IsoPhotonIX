@@ -47,14 +47,14 @@ def constitutive(mat,coefficients,dt_fs):
     return {'frequencies':records,'qualified':bool(worst<=.003 and worst_center<=.025 and all(q['native_driven_chi'][1]>0 for q in records))}
 
 
-def find(state,solver,device,n,d,role):
-    case=f'{solver}-{device}-r{n}-{d}fs-{role}'
+def find(state,solver,device,n,d,role,source_control=None):
+    case=f'{solver}-{device}-r{n}-{d}fs-{role}'+('-common-source' if source_control=='common' else '')
     marker=state/(case+'.json');root=state
     if not marker.exists() and solver=='meep' and d==45:
         root=ROOT/'datasets/causal-layout-qualification/final';marker=root/(('guide' if role=='full' else 'weak')+f'-r{n}.json')
     if not marker.exists():raise FileNotFoundError(case)
     job=load(marker)['job'];folder=root/'runs'/job
-    m=load(folder/'metadata.json');cfg=m['config'];assert cfg==case_config(solver,device,n,d,role=='weak')
+    m=load(folder/'metadata.json');cfg=m['config'];assert cfg==case_config(solver,device,n,d,role=='weak',source_control)
     return folder,m
 
 
