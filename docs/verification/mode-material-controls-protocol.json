@@ -1,0 +1,20 @@
+{
+  "schema": "isophotonix-item3-decoupled-controls-v1",
+  "baseline": "197524d",
+  "registered_before": "All new native captures. Existing failed and successful comparisons keep their original identifiers and limits.",
+  "strip": {
+    "physical": "Original 0.50 × 0.22 µm centered symmetric Si/SiO2, printed ε and 1.55 µm; deterministic MPB quasi-TM. No material index, section, normalization or printed-target adjustment.",
+    "grid": "3 µm square and native mesh_size=3: r100,150,200,250,300. At r100 and r200 compare the 3 and 4 µm square windows. At r100/r200 compare MPB subpixel mesh_size 1,3,7. First compare neighboring native grids, then compare like sampling origins (100→200→300 face-on-node vs 150→250 face-at-half-grid). Printed and local Tidy3D independently, never choose the nearest grid. Document these as standalone capacity-bounded CPU qualification runs; public project admission stays unchanged.",
+    "gates": "Original |area difference|/fine≤1%, relative index≤0.5%; printed A=0.35608204 µm² and cached local A=0.34053452274394286; compare each within 1%. Relative difference between windows ≤1% in area and 0.5% in index. Native E/D/H power normalization, phase gauges, confinement and field edge tests retained. Record actual MPB grid, epsilon and field hashes. No extrapolated area qualifies a measured mode."
+  },
+  "tir": {
+    "physical": "Keep horizontal Bloch phase and all six planes, source, PML depth, meshes, times, high/low indices, geometry interfaces and optical/bulk thresholds of fdfd-evanescent-meep and its boundary supplement. Test non-repeating dielectric geometry with rear material extending to y=+5.0 beyond outer +4.0. Set metallic walls only in y outside both PMLs, with Bloch periodicity only required in x. Initialization-only compare both k_point with y set_boundary and native use_bloch(X,kx) from originally nonperiodic fields, with non-repeating extended material. Record same get_epsilon_point samples and independent native Yee inverse dielectric if available. If the outer scalar interpolant still fails, demonstrate the documented interpolation mechanism with field/operator measurements; preserve earlier gate when it fails and a new native-operator observable must be clearly distinct. Repeat all reference/TIR/tunnel fields at r40 and r80; compare with the previous independent FDFD and continuum."
+  },
+  "phase": {
+    "physical": "Start from the current GUI finite patterned causal Si benchmark and exact single-site impressed current (-.75,-.125,0) and fixed physical output at (.75,.15,0). First vary PML width by +.25 µm and full cell dimensions by +.5 in each direction at r20/r28 (the inner absorber surfaces remain fixed). Native solver grid rounding may shift origins; verify both current centroids and receiver coordinates or withhold that attribution. Measure both full and weak dispersive controls on both Meep and FDTDX CPU with actual common material labels; preserve raw Ey time series and integer sampling. Independently evaluate medium/interface/operator alignment and calibrated propagation on an interface-free local control if needed. Do not change or fit a phase offset to data.",
+    "gates": "Both late two-period windows must pass existing admission, |difference in amplitude|≤.15, |signed phase difference|≤.18 rad. Report physical mesh and duration effects; do not substitute modified physical cases for the original."
+  },
+  "material": {
+    "physical": "Frozen red-band Schinke primary Lorentz fit and independently held-out 9 measured Jellison points. Confirm identical-wavelength n,k feasibility using unchanged absolute/relative limits; independently expand Jellison by half one printed 0.001 step and Schinke by half its reported last digit as a rounding sensitivity study, not a measurement standard error. Quantify minimum worst absolute error and per-wavelength jointly feasible k interval. Propagate measured n,k separately through the same in-air 1 µm normal-incidence silicon film using a complex transfer matrix and signed flux. Mark this calculated source-conditioned difference; no measured film-power validation."
+  }
+}
