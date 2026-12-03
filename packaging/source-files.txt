@@ -187,6 +187,11 @@ docs/verification/v08-managed-install.json
 docs/verification/v08-wheel-browser.json
 docs/verification/v08-wheel-install.json
 docs/verification/v09-wheel-install.json
+docs/verification/vector-eme-meep-matched-native-flux.json
+docs/verification/vector-eme-meep-open-step.json
+docs/verification/vector-lossy-parity-protocol.json
+docs/verification/vector-lossy-shared-tensor-refinement-protocol.json
+docs/verification/vector-lossy-shared-tensor-refinement.json
 docs/verification/vector-lossy-shared-tensor.json
 examples/hierarchical-coupler/direct-em.json
 examples/material-fit/silicon-disjoint-control.json
@@ -228,6 +233,7 @@ frontend/src/GeometryViewport.tsx
 frontend/src/GpuPerformance.tsx
 frontend/src/GuideExperimentControls.tsx
 frontend/src/HierarchicalCircuit.tsx
+frontend/src/HierarchicalField.tsx
 frontend/src/ImportMeasuredMaterial.tsx
 frontend/src/LayoutProbe.tsx
 frontend/src/LocalGuides.tsx
@@ -237,6 +243,7 @@ frontend/src/MaskRules.tsx
 frontend/src/MaterialEditor.tsx
 frontend/src/MaterialFitFields.tsx
 frontend/src/MaterialFitOrigin.tsx
+frontend/src/MaterialTableComparison.tsx
 frontend/src/MeasuredCircuit.tsx
 frontend/src/ModalMesh.tsx
 frontend/src/ModalPorts.tsx
@@ -288,6 +295,7 @@ frontend/src/StudioHelp.tsx
 frontend/src/Study3DPanel.tsx
 frontend/src/StudyRecommendation.tsx
 frontend/src/ThinFilm.tsx
+frontend/src/VectorEmeEvidence.tsx
 frontend/src/VectorEmeResults.tsx
 frontend/src/VectorPeriodicCell.tsx
 frontend/src/api.ts
@@ -330,6 +338,7 @@ frontend/src/studyRecommendation.css
 frontend/src/style.css
 frontend/src/sweep.css
 frontend/src/thinFilm.css
+frontend/src/vectorEmeEvidence.css
 frontend/tsconfig.json
 frontend/vite.config.ts
 packaging/source-files.txt

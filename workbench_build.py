@@ -53,7 +53,12 @@ FILES += tuple('docs/verification/'+name+'.json' for name in (
     'vector-lossy-tidy',
     'vector-lossy-tidy-tracking-protocol',
     'vector-lossy-shared-tensor-protocol',
-    'vector-lossy-shared-tensor'))
+    'vector-lossy-shared-tensor',
+    'vector-eme-meep-matched-native-flux',
+    'vector-eme-meep-open-step',
+    'vector-lossy-shared-tensor-refinement-protocol',
+    'vector-lossy-shared-tensor-refinement',
+    'vector-lossy-parity-protocol'))
 FILES += ('scripts/run_placed_mask.py','scripts/measure_hierarchy_field.py')
 FILES += ('docs/verification/hierarchical-mask-plane.json','docs/verification/hierarchical-four-port.json','docs/verification/vector-periodic-cell.json','docs/verification/finite-fiber-field-crops.json','docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
           'docs/verification/multiport-layout-interchange.json')
