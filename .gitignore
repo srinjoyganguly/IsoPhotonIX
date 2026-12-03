@@ -180,3 +180,15 @@ test-results/
 /docs/verification/dbr-loss-studio.png
 /docs/verification/design-tolerance-studio.png
 /docs/verification/pupil-astigmatism-studio.png
+
+# Numerical study archives with authenticated byte-exact public restoration.
+/docs/verification/curved-ring-coupler-duration.json
+/docs/verification/straight-registration.json
+/docs/verification/differential-bend.json
+/docs/verification/ring-substructure-reconstruction.json
+/docs/verification/dbr-loss.json
+/docs/verification/causal-film.json
+/docs/verification/scalar-wave-cpu.json
+/docs/verification/electrostatic-cross-section.json
+/docs/verification/grating-xz-sampling.json
+/docs/verification/fabricated-circuit.json
