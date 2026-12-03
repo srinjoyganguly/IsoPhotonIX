@@ -1,0 +1,54 @@
+"""Exercise the local evidence endpoint, honest missing data and independent offline review."""
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+from fastapi.testclient import TestClient
+
+from backend.app import app
+from backend.vector_eme_evidence import RECORDS, read_records, verified_summary, verify_archive
+
+
+class VectorEvidenceTest(unittest.TestCase):
+    def test_real_signed_sources_and_wrong_mode_are_preserved(self):
+        client=TestClient(app)
+        response=client.get('/api/modes/vector-eme/benchmarks')
+        self.assertEqual(response.status_code,200)
+        result=response.json()
+        for row in result['periodic']:
+            self.assertGreaterEqual(row['mpb_R'],0)
+            self.assertIn('reflect_relative',row['gates'])
+        coarse=next(row for row in result['tidy'] if row['method']=='Single index target' and row['mesh']==28)
+        self.assertLess(coarse['identity'],.01)
+        self.assertIn('Third',result['excluded_port'])
+        native=next(row for row in result['periodic'] if row['widths_nm']==[500,460] and
+                    row['mesh']==24 and row['geometry']=='Prism and block' and row['pol']=='TE')
+        self.assertAlmostEqual(native['mpb_R'],.0003701,places=6)
+        self.assertFalse(native['gates']['reflect_relative'])
+
+    def test_source_hashes_and_recomputed_invariants_bind_export(self):
+        client=TestClient(app)
+        response=client.get('/api/modes/vector-eme/benchmarks?archive=true')
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(response.headers['content-type'],'application/zip')
+        with tempfile.TemporaryDirectory() as place:
+            root=Path(place)
+            with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+                archive.extractall(root)
+            completed=subprocess.run([sys.executable,'-I',str(root/'inspect_evidence.py')],cwd=root,
+                                     capture_output=True,text=True,check=True,timeout=30)
+            self.assertEqual(json.loads(completed.stdout),client.get('/api/modes/vector-eme/benchmarks').json())
+            original=root/'measurements'/(RECORDS['original']+'.json')
+            original.write_bytes(original.read_bytes()+b" ")
+            with self.assertRaisesRegex(ValueError,"source bytes"):
+                verify_archive(root)
+            evidence=json.loads(original.read_bytes());evidence['comparison'][0]['through_phase_rad']+=.1
+            original.write_text(json.dumps(evidence))
+            raw, parsed=read_records(root/'measurements')
+            with self.assertRaisesRegex(ValueError,"signed reference-plane"):
+                verified_summary(raw, parsed)

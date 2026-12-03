@@ -1346,6 +1346,19 @@ def vector_eme_example(kind:Literal['step','uniform','lossy']='step'):
     return normalize_project(vector_example(kind).model_dump()).model_dump()
 
 
+@app.get('/api/modes/vector-eme/benchmarks')
+def vector_eme_benchmarks(archive: bool=False):
+    from .vector_eme_evidence import bundle, read_records, verified_summary
+    try:
+        raw, measurements = read_records(ROOT / 'docs/verification')
+        if archive:
+            return Response(bundle(raw, measurements), media_type='application/zip', headers={
+                'Content-Disposition':'attachment; filename="vector-waveguide-evidence.zip"'})
+        return verified_summary(raw, measurements)
+    except (OSError, KeyError, ValueError, StopIteration, TypeError) as exc:
+        raise HTTPException(409, 'Recorded vector waveguide evidence is missing or inconsistent.') from exc
+
+
 @app.get('/api/modes/vector-eme/target')
 def vector_eme_target(refresh:bool=False):
     return capabilities(refresh=refresh,target=('vector-eme','cpu'))['targets'][0]

@@ -1,3 +1,4 @@
+import {VectorEmeEvidence} from './VectorEmeEvidence';
 import {useEffect,useRef,useState} from 'react';
 import {request} from './api';
 type Data={x_um:number;y_um:number[];z_um:number[];electric_intensity:number[][];wavelength_um:number[];power_rt:number[][][];
@@ -29,5 +30,6 @@ export function VectorEmeResults({id}:{id:string}){
       {data.wavelength_um.map((w,i)=>{const failed=Object.keys(data.status[i].gates).filter(k=>!data.status[i].gates[k]);return <tr key={w}><td>{w}</td><td>{data.power_rt[i][channel][0].toPrecision(5)}</td><td>{data.power_rt[i][channel][1].toPrecision(6)}</td><td>{failed.length?failed.join(', '):'Passed'}</td></tr>;})}</tbody></table>
       <a href={'/api/jobs/'+id+'/vector-eme?section='+section+'&channel='+channel+'&fraction='+fraction} download="full-vector-response.json">Download complex scattering and field data</a>
     </>:!error&&<p role="status">Reading measured modes and scattering…</p>}
+    <VectorEmeEvidence/>
   </section>;
 }

@@ -1,0 +1,79 @@
+import {useEffect, useState} from 'react';
+import {request} from './api';
+import './vectorEmeEvidence.css';
+
+type Gates=Record<string,boolean|null>;
+type Direction={pol:string;widths_nm:number[]};
+type Step=Direction&{geometry:string;mesh:number;meep_R:number;mpb_R:number;eme_R:number;port_phase_rad:number;junction_phase_rad:number;gates:Gates};
+type OpenStep=Direction&{eme_R:number;apertures:{aperture_um:number;mpb_R:number}[];gates:Gates};
+type Guide={method:string;mesh:number;span_um:number;offset_cells:number;neff:number;alpha_per_um:number;identity:number|null;loss_error:number|null;index_error:number|null};
+type Evidence={periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
+  flux_calibrated:(Direction&{mesh:number;span_um:number;field_T:number;calibrated_T:number;mpb_T:number})[]};
+const endpoint='/api/modes/vector-eme/benchmarks';
+const power=(n:number)=>n.toExponential(3);
+const decimal=(n:number|null,digits=4)=>n===null?'—':n.toFixed(digits);
+const percent=(n:number|null)=>n===null?'—':(100*n).toFixed(2)+'%';
+const widths=(r:{widths_nm:number[]})=>r.widths_nm.join(' → ');
+const gateNames:Record<string,string>={straight:'straight reference',late:'duration',mesh_and_window:'mesh and window',
+  through_power:'through power',through_phase:'port phase',reflect_resolved:'reflection above noise',reflect_complex:'complex reflection',
+  reflect_relative:'relative reflection',identities:'field identity',straight_through:'straight transmission',straight_backward:'backward launch',
+  native_launch_fraction:'guided fraction',aperture:'aperture',weak_r_resolved:'reflection above noise',weak_r_abs:'complex reflection',weak_r_relative:'relative reflection'};
+const failed=(gates:Gates)=>Object.entries(gates).filter(([,v])=>v!==true).map(([k,v])=>(gateNames[k]??k)+(v===null?' (pending)':'')).join(', ')||'Passed';
+
+export function VectorEmeEvidence(){
+  const [opened,setOpened]=useState(false),[data,setData]=useState<Evidence>(),[error,setError]=useState('');
+  const [pol,setPol]=useState('TE'),[geometry,setGeometry]=useState('Matched material'),[method,setMethod]=useState('Single index target');
+  useEffect(()=>{
+    if(!opened||data)return;
+    let current=true;
+    setError('');
+    request<Evidence>(endpoint).then(value=>{if(current)setData(value);}).catch(e=>{if(current)setError(e.message);});
+    return ()=>{current=false;};
+  },[opened,data]);
+  const rows=data?.periodic.filter(r=>r.pol===pol&&r.geometry===geometry)??[];
+  const openRows=data?.open.filter(r=>r.pol===pol)??[];
+  const guides=data?.tidy.filter(r=>r.method===method)??[];
+  return <details className="vector-evidence" aria-label="Independent waveguide evidence" onToggle={e=>setOpened(e.currentTarget.open)}>
+    <summary>Measured agreement with Meep and Tidy3D</summary>
+    {opened&&!data&&(error?<p role="alert">{error}</p>:<p role="status">Reading local measurements…</p>)}
+    {opened&&data&&<>
+      <h4>Silicon width step at 1.55 µm</h4>
+      <p>A 220 nm high core changes between 500 and 460 nm in uniform oxide. Both solvers use reference planes 1.25 µm from the junction. Each Meep direction has its own straight-guide reference.</p>
+      <div className="vector-evidence-controls">
+        <label>Step polarization<select value={pol} onChange={e=>setPol(e.target.value)}><option value="TE">Quasi-TE</option><option value="TM">Quasi-TM</option></select></label>
+        <label>Meep geometry<select value={geometry} onChange={e=>setGeometry(e.target.value)}><option>Matched material</option><option>Prism and block</option></select></label>
+      </div>
+      <p>{geometry==='Matched material'?'The same continuous material function defines the device and reference. Their sampled terminal and central core maps agreed at both primary meshes.':'The original native prism and rectangular reference gave different permittivity at some terminal cells.'}</p>
+      <div className="vector-evidence-table" role="region" aria-label="Periodic step measurements" tabIndex={0}><table>
+        <caption>Periodic 3 µm transverse cell · 64-mode EME</caption>
+        <thead><tr><th>Cells/µm</th><th>Width (nm)</th><th>Meep R · E/H</th><th>Meep R · MPB</th><th>EME R</th><th>Through phase Δ · ports / junction (rad)</th><th>Unmet checks</th></tr></thead>
+        <tbody>{rows.map(r=><tr key={r.mesh+'-'+widths(r)}><td>{r.mesh}</td><th scope="row">{widths(r)}</th><td>{power(r.meep_R)}</td><td data-step-mpb>{power(r.mpb_R)}</td>
+          <td>{power(r.eme_R)}</td><td>{decimal(r.port_phase_rad)} / {decimal(r.junction_phase_rad)}</td><td>{failed(r.gates)}</td></tr>)}</tbody></table></div>
+      {geometry==='Matched material'&&data.pending_matched.length>0&&<p role="status">Some material-matched groups are still awaiting a published measurement.</p>}
+      <p>R is reflected power in the incident mode. Meep reports both a signed electric/magnetic field projection and native MPB mode decomposition. The junction phase removes independently measured propagation in the leads.</p>
+      {geometry==='Matched material'&&data.flux_calibrated.some(v=>v.pol===pol)&&<details><summary>Through-power normalization</summary>
+        <div className="vector-evidence-table" role="region" aria-label="Through-power normalization" tabIndex={0}><table><caption>Straight-guide power calibration per end</caption>
+        <thead><tr><th>Cells/µm</th><th>Cell (µm)</th><th>Width (nm)</th><th>Field T</th><th>Calibrated T</th><th>Native MPB T</th></tr></thead><tbody>
+        {data.flux_calibrated.filter(r=>r.pol===pol).map(r=><tr key={r.mesh+'-'+r.span_um+widths(r)}><td>{r.mesh}</td><td>{r.span_um}</td><th scope="row">{widths(r)}</th>
+        <td>{decimal(r.field_T,6)}</td><td>{decimal(r.calibrated_T,6)}</td><td>{decimal(r.mpb_T,6)}</td></tr>)}</tbody></table></div></details>}
+      <h4>Open 6 µm transverse cell</h4>
+      {openRows.length>0?<><p>The 24-cell/µm test uses 0.5 µm transverse absorbers. The three columns compare square monitor apertures in the same cell. Open EME uses three retained modes.</p>
+        <div className="vector-evidence-table" role="region" aria-label="Open step measurements" tabIndex={0}><table><caption>Meep native modal reflection and open EME</caption><thead><tr>
+        <th>Width (nm)</th>{openRows[0].apertures.map(a=><th key={a.aperture_um}>{a.aperture_um} µm R</th>)}<th>EME R</th><th>Unmet checks</th></tr></thead><tbody>
+        {openRows.map(r=><tr key={widths(r)}><th scope="row">{widths(r)}</th>{r.apertures.map(a=><td key={a.aperture_um} data-open-r>{power(a.mpb_R)}</td>)}<td>{power(r.eme_R)}</td><td>{failed(r.gates)}</td></tr>)}</tbody></table></div>
+        </>:<p>The independent absorber and aperture comparison is awaiting a published measurement.</p>}
+      <p>{data.excluded_port}</p>
+      <h4>Absorption in the open silicon guide</h4>
+      <p>The local Tidy3D CPU mode solver used the same 500 × 220 nm core and 0.4 µm absorbers. The material-induced power attenuation α compares core extinction coefficients of 0 and 0.001. The local solver used point-sampled dielectric boundaries.</p>
+      <label>Mode selection<select value={method} onChange={e=>setMethod(e.target.value)}><option>Single index target</option>
+        {data.tidy.some(r=>r.method==='Field tracking')&&<option>Field tracking</option>}</select></label>
+      <div className="vector-evidence-table" role="region" aria-label="Local Tidy3D measurements" tabIndex={0}><table>
+        <caption>Quasi-TM comparison · normalized E/H overlap must reach 0.95</caption>
+        <thead><tr><th>Cells/µm</th><th>Cell (µm)</th><th>Grid offset (cells)</th><th>Re(nₑff)</th><th>α (µm⁻¹)</th><th>E/H overlap</th><th>Native Δn / Δα</th></tr></thead>
+        <tbody>{guides.map(r=><tr key={r.mesh+'-'+r.span_um+'-'+r.offset_cells}><th scope="row">{r.mesh}</th><td>{r.span_um}</td><td>{r.offset_cells}</td><td>{decimal(r.neff,6)}</td>
+          <td>{decimal(r.alpha_per_um,7)}</td><td data-field-overlap>{decimal(r.identity)}</td><td>{percent(r.index_error)} / {percent(r.loss_error)}</td></tr>)}</tbody></table></div>
+      <p>{method==='Single index target'?'The 28-cell/µm index-targeted solution is orthogonal to the native quasi-TM field. Its index and loss differences compare different modes.':'Tracking ranks four independently solved modes by measured field overlap. Grid offsets move the sampling lines while the physical silicon dimensions stay fixed.'} A dash indicates an unavailable same-mesh comparison or field-identity test.</p>
+      <a href={endpoint+'?archive=true'} download="vector-waveguide-evidence.zip">Download measured records and offline Python / notebook review</a>
+    </>}
+  </details>;
+}
