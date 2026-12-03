@@ -39,8 +39,13 @@ def plot(guide,tracked,single,output):
     captions=["Native tracking reference",f"E/H overlap {overlap(independent,target):.5f}",
               *[f"E/H overlap {score:.5f}" for score in overlaps]]
     figure,axes=plt.subplots(2,3,figsize=(9.5,5.25),sharex=True,sharey=True,layout="constrained")
+    core=(abs(POINTS[:,:,0])<=.25)&(abs(POINTS[:,:,1])<=.11)
+    sampled_core=[]
     for ax,field,label,caption in zip(axes.flat,fields,labels,captions):
         intensity=np.sum(abs(field[:2])**2,axis=0)
+        peak=np.unravel_index(np.argmax(intensity),intensity.shape)
+        sampled_core.append(dict(field=label,peak_yz_um=POINTS[peak].tolist(),
+                                 core_peak_relative_db=float(10*np.log10(intensity[core].max()/intensity.max()))))
         relative=10*np.log10(np.maximum(intensity/intensity.max(),1e-4))
         image=ax.pcolormesh(POINTS[:,:,0],POINTS[:,:,1],relative,shading="nearest",cmap="inferno",
                             vmin=-40,vmax=0,rasterized=True)
@@ -54,7 +59,7 @@ def plot(guide,tracked,single,output):
     pixels=io.BytesIO();figure.savefig(pixels,format="png",dpi=132);plt.close(figure);pixels.seek(0)
     with Image.open(pixels) as original:
         original.convert("RGB").save(output,format="WEBP",lossless=True,method=6)
-    return {"native":target_digest,"single":single_measurement["fields_sha256"],"cluster":measured["fields_sha256"]}
+    return {"native":target_digest,"single":single_measurement["fields_sha256"],"cluster":measured["fields_sha256"],"aperture_peaks":sampled_core}
 
 
 if __name__=="__main__":
