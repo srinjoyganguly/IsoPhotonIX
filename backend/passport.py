@@ -68,6 +68,78 @@ def stored_frames(output):
     return _stored_frames(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
 
 
+def _vector_eme_record(config, metadata, arrays):
+    """Build physical-channel checks and phase references from retained native arrays."""
+    ports = config['mode_count']
+    total = ports + config.get('auxiliary_mode_count', 0)
+    waves = arrays['wavelength_um']
+    nsections = arrays['beta'].shape[1]
+    reports = metadata['wavelengths']
+    tracking = metadata['tracking']
+    if len(reports) != len(waves) or len(tracking) != len(waves):
+        raise ValueError('Vector wavelength metadata differs from native fields.')
+    all_channels = []
+    for index, (wave, report, matched) in enumerate(zip(waves, reports, tracking)):
+        modes = report['modes']
+        residual = np.asarray(report['native_continuity_residuals'], dtype=float)
+        if nsections == 1 and residual.size == 0:
+            residual = residual.reshape(0, 2*ports)
+        if (report['wavelength_um'] != wave or residual.shape != (nsections-1, 2*ports) or
+                not np.isfinite(residual).all() or np.any(residual < 0) or len(modes) != nsections or
+                any(len(group) != total for group in modes)):
+            raise ValueError('Invalid full-vector interface or section status.')
+        if len(matched) != (nsections if index else 0):
+            raise ValueError('Missing full-vector wavelength tracking records.')
+        for section in matched:
+            if len(section['ambiguous']) != total:
+                raise ValueError('Invalid full-vector tracking status.')
+        eigen = [item['residual'] for group in modes for item in group]
+        absorber = [item['pml_intensity_fraction'] for group in modes for item in group]
+        if (not np.isfinite(eigen).all() or min(eigen) < 0 or not np.isfinite(absorber).all() or
+                min(absorber) < 0 or max(absorber) > 1+1e-9):
+            raise ValueError('Invalid full-vector mode residual or absorber fraction.')
+        inputs = []
+        for channel in range(2*ports):
+            mode = channel % ports
+            right = channel >= ports
+            opposite = channel-ports if right else channel+ports
+            reflected, transmitted = arrays['power_rt'][index,channel]
+            interface = residual[:,channel]
+            checks = {
+                'field_continuity': bool(np.all(interface <= .10)),
+                'passive_ports': bool(min(reflected, transmitted) >= -1e-8 and 1-reflected-transmitted >= -.02),
+                'mode_identity': all(not section['ambiguous'][mode] for section in matched),
+            }
+            def coefficient(row):
+                value = arrays['S'][index,row,channel]
+                return {'real':float(value.real), 'imag':float(value.imag)}
+            inputs.append({
+                'input_index': channel, 'side': 'right' if right else 'left', 'mode_number': mode+1,
+                'interface_residuals': interface.tolist(), 'checks': checks,
+                'incident_terminal_pml_intensity_fraction': modes[-1 if right else 0][mode]['pml_intensity_fraction'],
+                'total_reflected_power': float(reflected), 'total_transmitted_power': float(transmitted),
+                'same_mode_r': coefficient(channel), 'same_mode_t': coefficient(opposite),
+            })
+        gates = dict(eigen_residual=max(eigen)<=1e-7,pml_energy=max(absorber)<=.005)
+        gates.update({key:all(item['checks'][key] for item in inputs) for key in ('field_continuity','passive_ports','mode_identity')})
+        if gates != report['gates'] or bool(report['pass_all']) != all(gates.values()):
+            raise ValueError('Recorded full-vector gate disagrees with native per-input data.')
+        all_channels.append({'wavelength_um':float(wave),'native_checks':gates,'inputs':inputs})
+    if bool(metadata['qualified']) != all(all(item['native_checks'].values()) for item in all_channels):
+        raise ValueError('Recorded full-vector overall status disagrees with its wavelengths.')
+    return {
+        'field_wavelength_um':float(waves[config['field_wavelength_index']]),
+        'native_arrays':{name:{'shape':list(values.shape),'dtype':str(values.dtype)} for name,values in arrays.items()},
+        'array_axes':{'E,H':'section, retained mode, (x,y,z) component, y, z at field wavelength',
+                      'S':'wavelength, outgoing physical channel, incoming physical channel',
+                      'beta':'wavelength, section, retained mode (radians per micrometre)',
+                      'forward_left,backward_right':'section, retained mode, physical input at field wavelength',
+                      'power_rt':'wavelength, physical input, (reflection,transmission)'},
+        'phase_convention':metadata['field_reference'], 'power_convention':metadata['terminal_power'],
+        'wavelength_status':all_channels,
+    }
+
+
 def build_passport(job, output):
     output = Path(output)
     from .archive_io import native_result_names, open_artifact
@@ -333,12 +405,25 @@ def build_passport(job, output):
                                  'This measurement covers normally incident zero-order scattering only.']
     if isvectoreme:
         passport['title']='Finite-height full-vector modal expansion passport'
+        ports=config['mode_count']
+        passport['source']={'normalization':'One incident physical mode at a time with unit axial power.',
+                            'channel_order':[f'{side} mode {mode+1}' for side in ('left','right') for mode in range(ports)]}
+        passport['source_assumptions']=['At the initial wavelength the largest transverse electric sample defines a real-positive modal gauge. Wavelength tracking aligns later modes by overlap.',
+            'Backward waves have the same tangential electric field and opposite tangential magnetic field. The saved reference planes set propagation phase.']
+        thickness=config['pml_um']
+        passport['boundaries']={'x':'Analytic modal terminals at the saved reference planes.',
+            'y,z':'Periodic outer grid with stretched-coordinate absorbing layers.' if thickness else 'Periodic transverse supercell.',
+            'transverse_pml_um':thickness}
         passport['numerical'].update(dimensions='3D piecewise uniform',reference_planes_x_um=metadata['reference_planes_x_um'],
-                                     mode_count=config['mode_count'],auxiliary_mode_count=config.get('auxiliary_mode_count',0))
+            field_units='Unit axial-power incident modes and signed coherent modal power.',mode_count=ports,
+            auxiliary_mode_count=config.get('auxiliary_mode_count',0),**_vector_eme_record(config,metadata,vector_data))
+        if implementation is not None:
+            passport['numerical']['implementation_snapshot']=implementation
         passport['checks'].append({'label':'Native eigenmode and junction checks','passed':metadata['qualified'],
-                                   'detail':'Per-wavelength overlap, absorption and interface checks are recorded in metadata.'})
-        passport['limitations']=['Piecewise uniform sections and a finite transverse mode basis.',
-                                 'Consult the per-input tangential-field and transverse-window residuals before using a weak channel.']
+                                   'detail':'The wavelength and incident-channel records show mode, interface and power checks.'})
+        passport['limitations']=['The finite transverse basis and window limit discontinuity and radiation accuracy. Review each input and repeat over basis sizes, meshes and transverse windows.',
+            'The signed scattering matrix is referenced to the stated planes. Phase near a zero coefficient is sensitive to numerical error.',
+            'Passing internal checks does not establish scattering agreement with independent time-domain or commercial solvers. A power remainder can include truncation and radiation.']
     if isfdfd:
         passport['title']='Finite-difference diffraction passport'
         passport['numerical'].update(study_type='periodic-fdfd',dimensions='2D TE periodic cell',field_component='Ey',

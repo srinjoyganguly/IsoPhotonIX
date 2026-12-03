@@ -1221,6 +1221,9 @@ def export(job_id: str):
             if job['config'].get('study_type')=='planar-eme':
                 array_note='arrays.npz contains unit-power fundamental S matrices, propagating-channel powers, native discrete transverse modes, directional amplitudes and complex Ez, Hx and Hy for both excitations. '
                 measurement_note='Each reference plane is the physical cross section specified in the studied project. Unqualified samples and weak phases are masked. Conducting sidewalls bound this scalar TE model. '
+            if job['config'].get('study_type')=='vector-eme':
+                array_note = 'arrays.npz retains complex E,H[section,mode,component,y,z], forward_left and backward_right at the selected field wavelength, plus wavelength_um, beta, S and power_rt. The six electromagnetic components are on their native transverse Yee sites. '
+                measurement_note = 'S[wavelength,outgoing,incoming] uses unit-power physical inputs and the signed phase convention and terminal reference planes in the passport. Auxiliary modes support the junction expansion. See per-input continuity, coherent powers and finite-basis limitations before interpreting weak scattering. '
             if job['config'].get('study_type')=='causal-film-1d':
                 array_note='arrays.npz contains final Ex(z), high-frequency permittivity, physical z coordinates, complex electric amplitudes, flux measurements and validity arrays. '
                 measurement_note='Complex r and t use the physical film faces at normal incidence in vacuum; raw broadband DFT fields and independent reference/film fluxes are retained. '
