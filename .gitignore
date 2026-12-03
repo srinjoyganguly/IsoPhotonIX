@@ -236,3 +236,4 @@ test-results/
 # Original signed ring reports retained locally and in the immutable public catalog.
 /docs/verification/v014-ring-phase-reciprocal.json
 /docs/verification/v014-ring-phase-wall.json
+/docs/verification/v011-calibrated-index.json

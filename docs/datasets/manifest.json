@@ -3041,6 +3041,18 @@
       "licensing": "IsoPhotonIX measurements under the project license. Vendor comparison values are attributed in the original study.",
       "retrieval_checked": "2026-12-03",
       "lossless_offline_copy": "docs/verification/v014-ring-phase-wall.json.gz"
+    },
+    {
+      "path": "docs/verification/v011-calibrated-index.json",
+      "title": "Calibrated components v0.11 gallery",
+      "revision": "1f5a4e09f439d321843e5824909ddb4b3dfad01e",
+      "bytes": 356930,
+      "sha256": "96553508d9f852615c57892fa3c4df166c57d074430f96e5c1a0f784cbe1122e",
+      "git_blob": "0d4e81a6471d02b5e90579d65a39ca582a1d6864",
+      "role": "historical calibration gallery index",
+      "licensing": "IsoPhotonIX measurements under the project license. Numerical references and original sources are identified in the gallery.",
+      "retrieval_checked": "2026-12-03",
+      "lossless_offline_copy": "docs/verification/v011-calibrated-index.json.gz"
     }
   ],
   "calibration_arrays": {

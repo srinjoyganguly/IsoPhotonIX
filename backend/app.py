@@ -564,7 +564,12 @@ def compare_taper_mesh_runs(config: TaperMeshRequest):
 @app.get('/api/calibrations')
 def calibrated_presets():
     index = ROOT/'docs/verification/v011-calibrated-index.json'
-    receipts = json.loads(index.read_text()) if index.is_file() else {}
+    from .dataset_catalog import historical_report_bytes
+    try:
+        original = historical_report_bytes(index)
+        receipts = json.loads(original) if original is not None else {}
+    except (EOFError, OSError, ValueError) as error:
+        raise HTTPException(409, 'The measured component index failed its local integrity check.') from error
     next_index = ROOT/'docs/verification/v012-calibrated-index.json'
     if next_index.is_file():
         from .evidence import gallery_index

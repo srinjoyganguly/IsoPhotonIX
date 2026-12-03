@@ -1,6 +1,7 @@
 """Retrieve one immutable, digest-verified reference file on explicit request."""
 from contextlib import contextmanager
 import hashlib
+import gzip
 from io import BytesIO
 import json
 import os
@@ -206,6 +207,13 @@ def historical_report_bytes(path):
         return path.read_bytes() if path.is_file() else None
     cached = cache_path(root, row)
     local = path if os.path.lexists(path) else cached if os.path.lexists(cached) else None
+    if local is None and row.get('lossless_offline_copy') == row['path'] + '.gz':
+        packed = path.with_suffix(path.suffix + '.gz')
+        if os.path.lexists(packed):
+            with open_artifact(packed) as sealed, gzip.GzipFile(fileobj=sealed) as content:
+                data = BytesIO()
+                _verify(content, row, data)
+                return data.getvalue()
     if local is None and not (root / '.git').exists():
         raise FileNotFoundError('Archived reference ' + row['path'] + ' is needed to regenerate this index. Restore it with isophotonix datasets restore --id ' + row['path'] + ' --checkout . --download or import its verified copy.')
     with _source(row, local, None if local else root) as stream:

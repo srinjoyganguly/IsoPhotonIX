@@ -10,6 +10,9 @@ from scripts.build_calibration_index import BASE, build
 
 
 def read(name):
+    if name == 'v011-calibrated-index.json':
+        from backend.dataset_catalog import historical_report_bytes
+        return json.loads(historical_report_bytes(BASE / name))
     return json.loads((BASE / name).read_text())
 
 
