@@ -1,0 +1,341 @@
+{
+  "protocol_sha256": "695565f0957353d281deec8a034a638977a5b04406cc77ea78a7bbe90164e1ac",
+  "native": {
+    "volume-average": {
+      "arrays_sha256": "80b4a4ae94b4af1102101f910e225ace4dffb6e2d0b680ec1e0cf5b5e75a2ef3",
+      "component_sha256": [
+        "ca6771f173380f5115a21edcdbde25e4725e3b60ca367e18359ff6a475646359",
+        "dabf5a370847f32559fdc98a62bdae3dedc742bca252fac028205fcd2b9fbc63",
+        "63683fe86262cadc9fdcf4d6d88eb37aa0ab928a359462dd5d52b2b6505a6ecf"
+      ]
+    },
+    "residual-depth-only": {
+      "arrays_sha256": "9189bf3b910c174ad5ff9797968476ebced88b3fe87653434d376e37c3f8224d",
+      "component_sha256": [
+        "fe2a5ef507386f5130ee153421967d51ac8856327040a18c579a98179a7a684b",
+        "49d661a0fd3e8a366a5339cf4d318d13598c2e9484441f50522752c41184cbab",
+        "e52f03ea4ca97684d9253ee8f4b0de3d2e5e7cf8cbd4d36b2ddcc3407ca1b6bb"
+      ]
+    },
+    "direct-yee": {
+      "arrays_sha256": "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+      "component_sha256": [
+        "6721e2b23abd463c4dc171e75c659c46ef6fddaa27c83903f4a4acf16a7b9cda",
+        "d2b26adf8e0d71c55dad1b7d73b1bdcea7d6194e7f3268f1eb86c96677f5b4af",
+        "49c4d34b28fec735ba44d6802885140d789603c3951a7b544a306d6c01e0da89"
+      ]
+    }
+  },
+  "resolution": 12,
+  "material": "Dimensionless relative permittivity. Integrals span allocated positive-y non-PML cells.",
+  "regions_um": {
+    "terminal": [
+      null,
+      -50.0
+    ],
+    "taper": [
+      -50.0,
+      0
+    ],
+    "teeth": [
+      0,
+      12.4
+    ],
+    "tail": [
+      12.4,
+      null
+    ]
+  },
+  "controls": {
+    "Ex": {
+      "closure_epsilon": 8.881784197001252e-16,
+      "uniform_column_peak": 2.392151999999971,
+      "uniform_column_signed_integral_um": 1.1102230246251565e-16,
+      "far_tail_peak": 0.0
+    },
+    "Ey": {
+      "closure_epsilon": 8.881784197001252e-16,
+      "uniform_column_peak": 2.392151999999971,
+      "uniform_column_signed_integral_um": 1.1102230246251565e-16,
+      "far_tail_peak": 0.0
+    },
+    "Ez": {
+      "closure_epsilon": 8.881784197001252e-16,
+      "uniform_column_peak": 4.04278702292194,
+      "uniform_column_signed_integral_um": -0.6216631580676306,
+      "far_tail_peak": 0.0
+    }
+  },
+  "regions": {
+    "Ex": {
+      "terminal": {
+        "residual_vertical": {
+          "signed_um3": 0.0,
+          "absolute_um3": 0.0,
+          "max_absolute": 0.0
+        },
+        "ridge_vertical": {
+          "signed_um3": 3.032553632077973e-17,
+          "absolute_um3": 0.2034990416666522,
+          "max_absolute": 2.3921519999998346
+        },
+        "lateral_remainder": {
+          "signed_um3": 0.00014829097522628396,
+          "absolute_um3": 0.00014830412381673186,
+          "max_absolute": 0.08213048855597371
+        },
+        "net": {
+          "signed_um3": 0.0001482909752262963,
+          "absolute_um3": 0.2036340218727235,
+          "max_absolute": 2.3921520709991455
+        }
+      },
+      "taper": {
+        "residual_vertical": {
+          "signed_um3": 5.518948590313945e-10,
+          "absolute_um3": 0.01975002112212004,
+          "max_absolute": 1.5947680473327637
+        },
+        "ridge_vertical": {
+          "signed_um3": 1.5871211333623494e-14,
+          "absolute_um3": 100.12503701728421,
+          "max_absolute": 2.392151999999971
+        },
+        "lateral_remainder": {
+          "signed_um3": -0.00022249682635606995,
+          "absolute_um3": 2.6962438642853677,
+          "max_absolute": 2.3634925160258824
+        },
+        "net": {
+          "signed_um3": -0.00022249627444479196,
+          "absolute_um3": 102.12169254088289,
+          "max_absolute": 4.117882251739502
+        }
+      },
+      "teeth": {
+        "residual_vertical": {
+          "signed_um3": 4.289602791821514e-07,
+          "absolute_um3": 16.15444677668037,
+          "max_absolute": 3.9869203567504883
+        },
+        "ridge_vertical": {
+          "signed_um3": 5.9745984683532165e-15,
+          "absolute_um3": 37.53681303827701,
+          "max_absolute": 2.392151999999971
+        },
+        "lateral_remainder": {
+          "signed_um3": 2.6490947112117534e-08,
+          "absolute_um3": 0.26278628389834435,
+          "max_absolute": 0.9767954542358375
+        },
+        "net": {
+          "signed_um3": 4.554512324156583e-07,
+          "absolute_um3": 53.78076032811292,
+          "max_absolute": 3.9869203567504883
+        }
+      },
+      "tail": {
+        "residual_vertical": {
+          "signed_um3": 1.2583202785915796e-07,
+          "absolute_um3": 4.208415806293487,
+          "max_absolute": 3.9869203567504883
+        },
+        "ridge_vertical": {
+          "signed_um3": 0.0,
+          "absolute_um3": 0.0,
+          "max_absolute": 0.0
+        },
+        "lateral_remainder": {
+          "signed_um3": 0.0,
+          "absolute_um3": 2.516640557183159e-07,
+          "max_absolute": 2.384185791015625e-07
+        },
+        "net": {
+          "signed_um3": 1.2583202785915796e-07,
+          "absolute_um3": 4.208415806293487,
+          "max_absolute": 3.9869203567504883
+        }
+      }
+    },
+    "Ey": {
+      "terminal": {
+        "residual_vertical": {
+          "signed_um3": 0.0,
+          "absolute_um3": 0.0,
+          "max_absolute": 0.0
+        },
+        "ridge_vertical": {
+          "signed_um3": 2.5699607051508247e-17,
+          "absolute_um3": 0.17442774999998759,
+          "max_absolute": 2.3921519999998346
+        },
+        "lateral_remainder": {
+          "signed_um3": -9.251858538542969e-18,
+          "absolute_um3": 9.934107434809526e-09,
+          "max_absolute": 1.6741926778252036e-07
+        },
+        "net": {
+          "signed_um3": 0.0,
+          "absolute_um3": 0.17442774772644037,
+          "max_absolute": 2.3921520709991455
+        }
+      },
+      "taper": {
+        "residual_vertical": {
+          "signed_um3": 2.7594742951569727e-10,
+          "absolute_um3": 0.010336459786803632,
+          "max_absolute": 0.7973840236663818
+        },
+        "ridge_vertical": {
+          "signed_um3": 1.5644171869523274e-14,
+          "absolute_um3": 98.5217702535828,
+          "max_absolute": 2.392151999999971
+        },
+        "lateral_remainder": {
+          "signed_um3": -0.015625228208540117,
+          "absolute_um3": 0.03468084192779171,
+          "max_absolute": 1.993459939956665
+        },
+        "net": {
+          "signed_um3": -0.015625227932576775,
+          "absolute_um3": 98.54904082610649,
+          "max_absolute": 2.46384334564209
+        }
+      },
+      "teeth": {
+        "residual_vertical": {
+          "signed_um3": 2.5345771401016796e-07,
+          "absolute_um3": 16.613865214779416,
+          "max_absolute": 3.9869203567504883
+        },
+        "ridge_vertical": {
+          "signed_um3": 5.942102519905665e-15,
+          "absolute_um3": 37.40636487128403,
+          "max_absolute": 2.392151999999971
+        },
+        "lateral_remainder": {
+          "signed_um3": 0.015551351562687988,
+          "absolute_um3": 6.887728811137917,
+          "max_absolute": 2.500596201840729
+        },
+        "net": {
+          "signed_um3": 0.015551605020408274,
+          "absolute_um3": 58.30393703295675,
+          "max_absolute": 4.784304618835449
+        }
+      },
+      "tail": {
+        "residual_vertical": {
+          "signed_um3": 1.1534602553756146e-07,
+          "absolute_um3": 3.8577144891023627,
+          "max_absolute": 3.9869203567504883
+        },
+        "ridge_vertical": {
+          "signed_um3": 0.0,
+          "absolute_um3": 0.0,
+          "max_absolute": 0.0
+        },
+        "lateral_remainder": {
+          "signed_um3": 0.0,
+          "absolute_um3": 2.3069205107512291e-07,
+          "max_absolute": 2.384185791015625e-07
+        },
+        "net": {
+          "signed_um3": 1.1534602553756146e-07,
+          "absolute_um3": 3.8577144891023627,
+          "max_absolute": 3.9869203567504883
+        }
+      }
+    },
+    "Ez": {
+      "terminal": {
+        "residual_vertical": {
+          "signed_um3": 0.0,
+          "absolute_um3": 0.0,
+          "max_absolute": 0.0
+        },
+        "ridge_vertical": {
+          "signed_um3": -0.18131842110304858,
+          "absolute_um3": 0.18131842110304858,
+          "max_absolute": 4.042787022921709
+        },
+        "lateral_remainder": {
+          "signed_um3": 6.00174024676134e-10,
+          "absolute_um3": 4.019563136041051e-09,
+          "max_absolute": 1.1087365869855148e-07
+        },
+        "net": {
+          "signed_um3": -0.18131842050287456,
+          "absolute_um3": 0.18131842050287456,
+          "max_absolute": 4.042787075042725
+        }
+      },
+      "taper": {
+        "residual_vertical": {
+          "signed_um3": -0.009700078655172275,
+          "absolute_um3": 0.009700078655172275,
+          "max_absolute": 0.8085575103759766
+        },
+        "ridge_vertical": {
+          "signed_um3": -89.0784040721544,
+          "absolute_um3": 89.0784040721544,
+          "max_absolute": 4.04278702292194
+        },
+        "lateral_remainder": {
+          "signed_um3": -0.005203330234265059,
+          "absolute_um3": 2.064233813726914,
+          "max_absolute": 2.3634939193725693
+        },
+        "net": {
+          "signed_um3": -89.09330748104385,
+          "absolute_um3": 90.8296945373769,
+          "max_absolute": 4.042787075042725
+        }
+      },
+      "teeth": {
+        "residual_vertical": {
+          "signed_um3": -16.05022069646252,
+          "absolute_um3": 16.05022069646252,
+          "max_absolute": 4.042787075042725
+        },
+        "ridge_vertical": {
+          "signed_um3": -33.58638351422224,
+          "absolute_um3": 33.58638351422224,
+          "max_absolute": 4.04278702292194
+        },
+        "lateral_remainder": {
+          "signed_um3": 0.005147235790961705,
+          "absolute_um3": 7.281724446529103,
+          "max_absolute": 3.1855487823486417
+        },
+        "net": {
+          "signed_um3": -49.631456974893794,
+          "absolute_um3": 54.52673837804683,
+          "max_absolute": 4.912517070770264
+        }
+      },
+      "tail": {
+        "residual_vertical": {
+          "signed_um3": -3.789376352120328,
+          "absolute_um3": 3.789376352120328,
+          "max_absolute": 4.042787075042725
+        },
+        "ridge_vertical": {
+          "signed_um3": 0.0,
+          "absolute_um3": 0.0,
+          "max_absolute": 0.0
+        },
+        "lateral_remainder": {
+          "signed_um3": -1.1534602553756146e-07,
+          "absolute_um3": 1.1534602553756146e-07,
+          "max_absolute": 2.384185791015625e-07
+        },
+        "net": {
+          "signed_um3": -3.7893764674663535,
+          "absolute_um3": 3.7893764674663535,
+          "max_absolute": 4.042787075042725
+        }
+      }
+    }
+  }
+}
