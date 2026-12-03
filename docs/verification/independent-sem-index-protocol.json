@@ -1,0 +1,49 @@
+{
+  "source": "S. Dwivedi et al., Journal of Lightwave Technology 33 (2015), Fig. 6 and Table I. DOI 10.1109/JLT.2015.2476603",
+  "author_manuscript": "https://biblio.ugent.be/publication/7065396/file/7065407.pdf",
+  "pdf_sha256": "9ee78e16804b75c040c9d5faed4c1602313203463af3b7d6125242bd07b9ef2f",
+  "observed": "Bottom widths 470 \u00b1 4, 606.7 and 805 \u00b1 4 nm from the Fig. 6 cross-section micrographs. Middle top 585.0 nm. Measured thickness 211 \u00b1 1 nm. Table I labels its middle entry 602 nm, text/caption 604 nm. Retain the SEM dimensions and compare against that middle table entry without adjusting geometry.",
+  "transfer": "Use the measured middle top-to-bottom decrement of 21.7 nm per 211 nm height for the two outer devices. It is an assumption there. Straight trapezoids omit corner rounding, roughness and any local optical variation. The in-paper optical geometry fit is not available or repeated here.",
+  "indices": {
+    "core": "293 K bulk silicon, Li table at 1.50,1.55,1.60 um, local quadratic interpolation",
+    "cladding": "293 K Malitson fused-silica dispersion. PEC sides in an otherwise oxide-filled window. The wafer used 2 um BOX and 1.25 um upper oxide. This local modal test approximates these as optically thick."
+  },
+  "wavelength_um": 1.55,
+  "measurement": [
+    {
+      "bottom_nm": 470,
+      "neff": [
+        2.355,
+        0.002
+      ],
+      "ng": [
+        4.2739,
+        0.0042
+      ]
+    },
+    {
+      "bottom_nm": 606.7,
+      "neff": [
+        2.534,
+        0.0035
+      ],
+      "ng": [
+        4.0453,
+        0.0045
+      ]
+    },
+    {
+      "bottom_nm": 805,
+      "neff": [
+        2.67,
+        0.004
+      ],
+      "ng": [
+        3.8902,
+        0.005
+      ]
+    }
+  ],
+  "registration": "No geometry, material index, reference phase or index shift fitted to the observed optics. Conforming quadratic vector finite elements at 8 and 14 elements through the silicon, 3 um transverse window. Frequency centered derivatives using \u00b15 nm and \u00b12.5 nm. Repeat the center at 4 um window with reversed element diagonal. Compare the actual fundamental quasi-TE mode with the measured neff and independently derived ng. Use mode polarization above 0.85, mesh drift below 0.0003 for neff and 0.001 for ng, derivative step change below 0.001, then apply the individual quoted measurement bands without an added tolerance.",
+  "limits": "Published widths and optical values may correspond to different sites and have separate uncertainties. Passing an approximate metrology reconstruction is scoped to these three printed samples. Reruns at measured dimension bounds describe uncertainty rather than a calibration fit."
+}
