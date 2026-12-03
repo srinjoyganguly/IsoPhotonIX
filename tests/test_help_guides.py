@@ -1,6 +1,5 @@
 """The local tutorial list and downloads must open through the ordinary project API."""
 from hashlib import sha256
-import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -22,9 +21,10 @@ class OfflineTutorials(unittest.TestCase):
             response = self.client.get("/api/guides")
             self.assertEqual(response.status_code, 200)
             guides = response.json()["guides"]
-            self.assertEqual(len(guides), 7)
+            required = {"strip-modes", "gap-ports", "periodic-pair", "measured-ridge", "mask-circuit", "electrostatic", "planar-eme"}
+            self.assertTrue(required <= {g["id"] for g in guides if g["project"]})
             self.assertEqual({g["id"] for g in guides}, set(GUIDES))
-            self.assertEqual(len(guide_assets()), 2 * len(guides))
+            self.assertEqual(set(guide_assets()), {getattr(g, k) for g in GUIDES.values() for k in ("document", "project") if getattr(g,k)})
             ids = set()
             for guide in guides:
                 with self.subTest(guide=guide["id"]):
@@ -33,6 +33,9 @@ class OfflineTutorials(unittest.TestCase):
                         self.assertTrue(guide[key])
                     for kind in ("document", "project"):
                         asset = guide[kind]
+                        if asset is None:
+                            self.assertEqual(kind, "project")
+                            continue
                         result = self.client.get(asset["url"])
                         self.assertEqual(result.status_code, 200)
                         self.assertEqual(sha256(result.content).hexdigest(), asset["sha256"])
@@ -40,6 +43,8 @@ class OfflineTutorials(unittest.TestCase):
                         self.assertEqual(len(result.content), asset["bytes"])
                         self.assertEqual(result.content, (ROOT/getattr(GUIDES[guide["id"]],kind)).read_bytes())
                         self.assertTrue(result.headers["content-disposition"].startswith("attachment;"))
+                    if guide["project"] is None:
+                        continue
                     project = result.json()
                     self.assertNotIn(project["id"], ids)
                     ids.add(project["id"])

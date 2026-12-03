@@ -92,8 +92,11 @@ def verify(checkout, proof_path):
                 if len(body)!=record['bytes'] or digest(body)!=record['sha256']:
                     raise ValueError('The installed tutorial asset differs from its catalog.')
                 tutorial_downloads[record['url']]=digest(body)
-        if len(guides)!=7 or len(tutorial_downloads)!=14:
-            raise ValueError('The installed tutorial catalog is incomplete.')
+        core={'strip-modes','gap-ports','periodic-pair','measured-ridge','mask-circuit','electrostatic','planar-eme'}
+        complete={g['id'] for g in guides if g['document'] and g['project']}
+        expected_assets=sum(g[k] is not None for g in guides for k in ('document','project'))
+        if not core <= complete or len(tutorial_downloads)!=expected_assets:
+            raise ValueError('A required tutorial or a declared download is missing from the installed catalog.')
         measured_disk=int(subprocess.check_output(['du','-s','-B1',str(state)],text=True).split()[0])
     return {'catalog_revision':proof['baseline_revision'],'offline_restores':recovered,
             'gpu_ledger_uses':len(disk['rows']),'gpu_ledger_sources':len(disk['source_sha256']),
