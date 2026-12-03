@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "sources": {
+    "docs/verification/differential-bend.json": "e4653591501b11e6c6eec93a9d92b9dea34fe0fa8b57ba28403fb467eb93ffe9",
+    "datasets/calibration-arrays/6ff59476d5316159a29092b9ffe750919f9df92ec6813c3002780032a8ddb356.npz": "6ff59476d5316159a29092b9ffe750919f9df92ec6813c3002780032a8ddb356",
+    "scripts/plot_differential_bend.py": "61420e5f6a7d7fabb9269539dc9ebcfd643838af7147d66e80f460e59ee2a7b9",
+    "scripts/plot_registered_calibration.py": "6c308f5286e55fd2319284e7150a974d8625b7d7c643f16be090d722270f7f7c"
+  },
+  "local_path": "datasets/calibration-figures/differential-bend.png",
+  "sha256": "b953a10a23364cc5b1ad1baaf7b320df2b8a715e781f05065bcb5bd724b7af20",
+  "bytes": 222235,
+  "dimensions": [
+    2065,
+    1347
+  ],
+  "scope": "Native FDTDX field transfers on the physical Ansys/Tidy3D cross-sections; no commercial isolated through values were supplied. Dotted portions fail the local checks. Shaded limits are \u00b10.10 rad and \u00b11 nm. The shift is a conditional first-order fixed-order estimate without the bus; separate systematic envelopes need not add."
+}

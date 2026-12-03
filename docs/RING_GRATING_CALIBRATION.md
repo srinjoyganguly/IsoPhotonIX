@@ -14,13 +14,39 @@ The local silicon grating extends uniformly in its transverse direction. It has 
 
 FDTDX used 354.35 seconds of elapsed CUDA events across 14 native field integrations. Six independent Meep calculations used 267.78 seconds of worker wall time on one CPU thread. For the full five-wavelength comparison with Meep at 60 cells/µm, the largest difference in any of the four directional powers was 0.00308. The largest through and return phase differences at the physical ports were 0.0684 and 0.0912 rad. At equal 25 nm spacing, the 1550 nm return phase differed by 0.1082 rad and exceeded the 0.10 rad acceptance limit. [GPU spectra, timing and masks](verification/grating-xz-sampling.json) · [Independent Meep measurements](verification/grating-xz-meep.json)
 
-Holding Maxwell spacing at 25 nm while averaging the material over 50 nm in the etch direction changed the 1550 nm through phase by −0.4411 rad at the tooth boundaries. The corresponding change for averaging along the grooves' longitudinal sampling direction was +0.0062 rad. The return phase remained sensitive to the averaging origin. This comparison resolves a local source of phase error in the invariant slab. Mapping the radiated field into the commercial design's fiber mode remains a separate finite-width benchmark. [Phase-plane definition](verification/grating-xz-reference-planes-protocol.json)
+Holding Maxwell spacing at 25 nm while averaging the material over 50 nm in the etch direction changed the 1550 nm through phase by −0.4411 rad at the tooth boundaries. Averaging across the groove edges along the propagation direction changed the phase by +0.0062 rad. The return phase remained sensitive to the averaging origin. This comparison resolves a local source of phase error in the invariant slab. Mapping the radiated field into the commercial design's fiber mode remains a separate finite-width benchmark. [Phase-plane definition](verification/grating-xz-reference-planes-protocol.json)
 
 The checkout contains every plotted measurement in the two small committed JSON receipts. Run the following command from the repository root to regenerate the reviewed 2065 × 1347 figure directly at its offline path. The Meep environment supplies Matplotlib 3.10.9. [Figure provenance](verification/grating-xz-figure.json)
 
 ```bash
 PYTHONPATH=. .local/meep-conda/bin/python scripts/plot_registered_calibration.py grating \
   --output datasets/calibration-figures/grating-coupon.png
+```
+
+## Complementary bends and ring phase
+
+The GPU experiment sends a guided mode through 90° and 270° bends having the same radius, wall profile and two terminal transitions. The ratio of the two measured complex transmissions gives the incremental phase over a nominal half-circle. Independent straight guides determine the phase acquired in their leads. Repeating the calculation on two meshes tests how much of a modeled ring resonance can move as the discretization changes. Both commercial examples specify the geometry. The isolated complex bend transmissions in this comparison come from the local FDTDX runs. [Native fields, masks and uncertainty definitions](verification/differential-bend.json) · [Geometry and terminal checks](verification/differential-bend-geometry.json)
+
+| 1550 nm, 24 minus 20 cells/µm | Half-circle Δphase | Straight contribution | Residual | Conditional full-ring shift |
+| --- | ---: | ---: | ---: | ---: |
+| Ansys cross-section, R = 3.1 µm | −0.0964 rad | −0.5877 rad | +0.4912 rad | −0.842 to −0.801 nm |
+| Tidy3D cross-section, R = 5.0 µm | +0.7173 rad | +0.7834 rad | −0.0661 rad | +4.070 to +4.082 nm |
+
+The Ansys total falls just inside the 0.10 rad phase tolerance at 1550 nm because two substantially larger contributions cancel. The Tidy3D case exceeds that tolerance. The residual contains all phase effects beyond the matched straight propagation, including remaining transition, termination and mesh errors. The shift estimate assumes a full round trip formed by two identical differential arcs with no buses. Its interval spans the observed changes with acquisition duration, termination placement and measured group delay. A loaded cavity also has coupling phase. The four-panel plot uses shading for the phase and wavelength limits and dots for locally unqualified phase samples. [Figure inputs and checksum](verification/differential-bend-figure.json)
+
+From the repository root, the checked paths for reproducing the figure are
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/store_verification_spectra.py bend \
+  --archive datasets/differential-bend-12sigma/differential-bend-spectra.npz
+PYTHONPATH=. .local/meep-conda/bin/python scripts/plot_differential_bend.py \
+  --output datasets/calibration-figures/differential-bend.png
+```
+
+The calibrated spectra are local scientific data. A fresh checkout can rebuild them using the native-acquisition and reduction commands recorded under `portable_spectra` in the measurement receipt with the local GPU and controller Python executables. The two official Ansys inputs for a full loaded-ring comparison can be fetched and independently checked with the following command. Supplying `--verify-only` checks an existing pair entirely offline. [Ansys FDTD parameter extraction](https://optics.ansys.com/hc/en-us/articles/360042800213-Ring-resonator-getting-started-Final-parameter-extraction)
+
+```bash
+python3 scripts/prepare_loaded_ring_references.py datasets/loaded-ring-x-registration-preflight
 ```
 
 ## Ring add/drop filter
