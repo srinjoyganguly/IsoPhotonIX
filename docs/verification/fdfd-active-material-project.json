@@ -1,0 +1,43 @@
+{
+  "project_id": "6a3283289fc64aa6a9934b2fa5130bac",
+  "identical_imports": true,
+  "canonical_compiled_layer": {
+    "thickness_um": 0.23,
+    "ridge_index": 2.25,
+    "groove_index": 2.25,
+    "fill": 1.0,
+    "centre_fraction": 0.0
+  },
+  "actual_arrays": [
+    "depth_um",
+    "epsilon",
+    "grid_field",
+    "orders",
+    "power_r",
+    "power_t",
+    "r",
+    "t",
+    "valid_bin",
+    "wavelength_um",
+    "x_um"
+  ],
+  "canonical_project_sha256": "36c884e328d8df7b082b1946cac6d59ca56a43ea4f10764b40166382b99268cc",
+  "compiled_sha256": "b84dc1483b68d6b6951f28033e3c0bf9c3ad74a573d6a94a0d54313eddb5d310",
+  "independent_archive": "bbd5098cfc8c854e1dc9c3415212cd9b8f7fc4ca4826a2226cb16d4333e0e47b",
+  "native_archive": "bbd5098cfc8c854e1dc9c3415212cd9b8f7fc4ca4826a2226cb16d4333e0e47b",
+  "export_bundle": "9b8ee5a9f0e78e748b53849f9437ee346bf6995bd72c9a7d45a2ed3a717cb69f",
+  "detailed_replay": "f256694430d347b5481a48523f3f9227c407e82053cb57171f7ea186a00ff77d",
+  "replays": {
+    "python": {
+      "all_arrays_exact": true,
+      "max_error": 0.0
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "max_error": 0.0
+    }
+  },
+  "local_state": "datasets/fdfd-active-material-project",
+  "expected_device": "CPU",
+  "source_sha256": "c32c9bec139c6e3987b54bf99542b76b0c18f0279182708d14378520df53ea0d"
+}
