@@ -1,0 +1,317 @@
+{
+  "registration": "docs/verification/finite-fiber-delayed-return-protocol.json",
+  "cases": [
+    {
+      "mesh_nm": 40,
+      "beam_aperture_control": {
+        "native_aperture_to_nominal_analytic_flux": [
+          0.9808750347222922,
+          0.9808747187259428,
+          0.9808743974925563,
+          0.9808740710214418,
+          0.9808737393119049
+        ],
+        "nominal_minus_native_normalization_pp": [
+          -0.1410035170949196,
+          -0.4685855829112379,
+          -0.7362538963335771,
+          -0.5887677787851986,
+          -0.2772102278106404
+        ],
+        "nominal_denominator_sensitivity_guide_power": [
+          0.07231742788451286,
+          0.24032261029308688,
+          0.3775946910360997,
+          0.3019498026531013,
+          0.14216486806402986
+        ],
+        "quadrature_32_to_64_relative": [
+          -4.3298697960381105e-15,
+          -8.881784197001252e-15,
+          -8.770761894538737e-15,
+          -6.8833827526759706e-15,
+          -3.219646771412954e-15
+        ],
+        "scope": "Shows how much the finite-aperture result changes if a complete nominal Gaussian is used as its input denominator. Neither vendor normalization nor the native reported powers have been altered."
+      },
+      "sources_sha256": {
+        "device_receipt": "d16e5effa4621080c3ca1b976cda3e48d80f91b1275a509a1d96205728bfc40b",
+        "spectrum": "8d2090ad61a15ba441f2ff92b6cd70034de15701a9e3bf714b1c70ab44c4ad1d",
+        "reference_raw": "152f248c2f77d3d8d9e535d1a1b50a4ffbb0753b15353c236b70e96b91b72f00"
+      },
+      "wavelength_um": [
+        1.5,
+        1.525,
+        1.55,
+        1.575,
+        1.6
+      ],
+      "interval_midpoint_fs": [
+        420.00890845659865,
+        540.0231620568222,
+        660.0374156570459,
+        780.0243498278135,
+        900.0112839985811,
+        1020.0255375988048,
+        1140.0397911990285,
+        1260.0267253697962,
+        1380.0136595405636,
+        1500.0279131407874,
+        1620.042166741011,
+        1740.0291009117784,
+        1860.016035082546,
+        1960.0051468915192
+      ],
+      "guide_S21_increment_RMS_per_120fs": [
+        8.22777457510159e-06,
+        5.3432019203879724e-05,
+        0.00026514345928931157,
+        8.89677160044465e-05,
+        0.2364504680948288,
+        0.4023114949618651,
+        0.008970923851762291,
+        0.000774458793857963,
+        0.0002670246708203073,
+        2.3567119937246163e-05,
+        1.4289033601877598e-06,
+        4.336526285093356e-06,
+        4.8896851062205605e-06,
+        6.197153061372556e-06
+      ],
+      "return_S11_increment_RMS_per_120fs": [
+        0.004916316167493909,
+        0.00022382301527329844,
+        5.954862917612216e-05,
+        1.334263068935411e-05,
+        1.2657382315782276e-05,
+        1.1351817728239402e-05,
+        1.3613332357739833e-05,
+        1.935300818546129e-05,
+        0.00014318731639917666,
+        0.00015739298930311234,
+        8.203843006298637e-05,
+        0.0021095990139246546,
+        0.002631380858447888,
+        0.0003714015780188248
+      ],
+      "primary_guide_interval_midpoint_fs": 1020.0255375988048,
+      "reference_domain_energy_peak_fs": 159.54546802306078,
+      "expected_double_pass_fs": 1880.505607174549,
+      "late_return_interval_midpoint_fs": 1860.016035082546,
+      "late_to_quiet_increment_ratio": 18.377192370252555,
+      "passes_threefold_late_to_quiet_ratio": true,
+      "passes_estimated_double_pass_within_240fs": true,
+      "same_late_interval_across_meshes_within_240fs": null,
+      "physical_sections": [
+        {
+          "detector_time_fs": 359.9608025123029,
+          "raw_Ey_slice_sha256": "52018667bee2074ac39e21f932a3c545cdb37f1ef1c84ed67cbc5e48137ad17b",
+          "native_state_sha256": "1b7a2520ec47ddc99f277358bf667fa3d49db0bcad5baf81b870f374a3d9675a",
+          "guide_plane_x_um": -50.465,
+          "chip_subdomain_xz_um": [
+            [
+              -50.465,
+              0.0
+            ],
+            [
+              -0.35,
+              0.65
+            ]
+          ],
+          "native_y_um": 0.031249999999999986,
+          "Ey_squared_centroid_x_um": -10.339953285206295,
+          "Ey_squared_peak_x_um_by_spatial_average_width_um": {
+            "1.2": -9.992790504546198,
+            "2.4": -10.096705334404499
+          }
+        },
+        {
+          "detector_time_fs": 599.9893097127501,
+          "raw_Ey_slice_sha256": "f24e3fc45fa7f085816a170c11043461db470652199848edf12633ca81abf0dc",
+          "native_state_sha256": "0f46ee2af32c4e85cfa836064cd02dfae6da4028988857c071fc3d627a6c0429",
+          "guide_plane_x_um": -50.465,
+          "chip_subdomain_xz_um": [
+            [
+              -50.465,
+              0.0
+            ],
+            [
+              -0.35,
+              0.65
+            ]
+          ],
+          "native_y_um": 0.031249999999999986,
+          "Ey_squared_centroid_x_um": -28.205646630193566,
+          "Ey_squared_peak_x_um_by_spatial_average_width_um": {
+            "1.2": -26.93090777145379,
+            "2.4": -26.82699294159549
+          }
+        }
+      ],
+      "Ey_squared_centroid_displacement_um": -17.86569334498727,
+      "centroid_interval_fs": 240.02850720044722,
+      "centroid_mean_signed_velocity_um_per_fs": -0.07443154795804181,
+      "caveat": "Ey squared on one chip-interior plane is a pulse-location proxy. Its centroid is not a full-field group-index or flux measurement. The 120 fs intervals average cumulative complex spectral increments, independently across the five frequencies."
+    },
+    {
+      "mesh_nm": 20,
+      "beam_aperture_control": {
+        "native_aperture_to_nominal_analytic_flux": [
+          0.980874781406375,
+          0.9808744652106502,
+          0.9808741437744728,
+          0.9808738170971527,
+          0.9808734851779805
+        ],
+        "nominal_minus_native_normalization_pp": [
+          -0.1948409802639702,
+          -0.5477159428472864,
+          -0.7289122151737276,
+          -0.5174272546498659,
+          -0.24400000190922402
+        ],
+        "nominal_denominator_sensitivity_guide_power": [
+          0.09992806251591255,
+          0.28090225368591887,
+          0.37382438543641006,
+          0.2653591931628757,
+          0.12513159584128747
+        ],
+        "quadrature_32_to_64_relative": [
+          -4.3298697960381105e-15,
+          -8.881784197001252e-15,
+          -8.770761894538737e-15,
+          -6.8833827526759706e-15,
+          -3.219646771412954e-15
+        ],
+        "scope": "Shows how much the finite-aperture result changes if a complete nominal Gaussian is used as its input denominator. Neither vendor normalization nor the native reported powers have been altered."
+      },
+      "sources_sha256": {
+        "device_receipt": "efb9432859cf478b241077d237f78ace7cfa068e3388b573a8477a5a7a52143f",
+        "spectrum": "b3c1040510644077dfb14bb0e7d2928fc0a0cb099f1319bed0a07ce691c47073",
+        "reference_raw": "3fed8543a6a70b32713eb9c0a14105ff68b48ed9298ce133e0ea4129c664073b"
+      },
+      "wavelength_um": [
+        1.5,
+        1.525,
+        1.55,
+        1.575,
+        1.6
+      ],
+      "interval_midpoint_fs": [
+        420.02335844885346,
+        540.0158725460269,
+        660.0282102866989,
+        780.0207243838723,
+        900.0132384810456,
+        1020.0255762217178,
+        1140.0180903188912,
+        1260.0106044160646,
+        1380.0229421567365,
+        1500.01545625391,
+        1620.0079703510833,
+        1740.0203080917554,
+        1860.0326458324275,
+        1960.023103639489
+      ],
+      "guide_S21_increment_RMS_per_120fs": [
+        9.724090155458669e-06,
+        0.00010051635501698289,
+        0.00015420721839575798,
+        0.028569302958073674,
+        0.49209942396316225,
+        0.06849861628619344,
+        0.0007210818478262253,
+        0.0005289503754154891,
+        3.143951719432217e-05,
+        3.4600024073131293e-06,
+        1.3603011649225492e-06,
+        7.655484554586058e-06,
+        3.548545155878841e-05,
+        3.419193154344767e-05
+      ],
+      "return_S11_increment_RMS_per_120fs": [
+        0.00545377234398516,
+        0.0002394814790999355,
+        7.557933804855283e-05,
+        1.0749562291283195e-05,
+        6.248434462573903e-06,
+        7.790969286167692e-06,
+        1.2418390221023045e-05,
+        3.615744332099906e-05,
+        5.272685109599238e-05,
+        0.0003469434165218581,
+        0.0035764820294899016,
+        0.0011857389438566545,
+        2.2913688779130518e-05,
+        5.976528128021425e-06
+      ],
+      "primary_guide_interval_midpoint_fs": 900.0132384810456,
+      "reference_domain_energy_peak_fs": 160.17503946888505,
+      "expected_double_pass_fs": 1639.8514374932063,
+      "late_return_interval_midpoint_fs": 1620.0079703510833,
+      "late_to_quiet_increment_ratio": 67.83037399632879,
+      "passes_threefold_late_to_quiet_ratio": true,
+      "passes_estimated_double_pass_within_240fs": true,
+      "same_late_interval_across_meshes_within_240fs": false,
+      "physical_sections": [
+        {
+          "detector_time_fs": 359.9973659350189,
+          "raw_Ey_slice_sha256": "0b9a4ccb2584fe3bf50a8976bb3ddd569575280fb5763ae00a440089f5a4baf1",
+          "native_state_sha256": "89fb0a994fd5a3aef47ef671b70201027a325466da27a366c2386f1f718008fa",
+          "guide_plane_x_um": -50.465,
+          "chip_subdomain_xz_um": [
+            [
+              -50.465,
+              0.0
+            ],
+            [
+              -0.35,
+              0.65
+            ]
+          ],
+          "native_y_um": 0.01785714285714285,
+          "Ey_squared_centroid_x_um": -11.44124825926485,
+          "Ey_squared_peak_x_um_by_spatial_average_width_um": {
+            "1.2": -11.345415502040556,
+            "2.4": -11.427310808180291
+          }
+        },
+        {
+          "detector_time_fs": 599.9823941293657,
+          "raw_Ey_slice_sha256": "9a9f5e2b5870e6222b739e7d237376967fbb9144270e7648e10c63458185dbd1",
+          "native_state_sha256": "342b3ae73b2668ba7584193a59f66eb70e5f010261f9759652fc8ca3c7266947",
+          "guide_plane_x_um": -50.465,
+          "chip_subdomain_xz_um": [
+            [
+              -50.465,
+              0.0
+            ],
+            [
+              -0.35,
+              0.65
+            ]
+          ],
+          "native_y_um": 0.01785714285714285,
+          "Ey_squared_centroid_x_um": -30.848483048013314,
+          "Ey_squared_peak_x_um_by_spatial_average_width_um": {
+            "1.2": -30.590812444877873,
+            "2.4": -30.427021832598406
+          }
+        }
+      ],
+      "Ey_squared_centroid_displacement_um": -19.407234788748465,
+      "centroid_interval_fs": 239.98502819434685,
+      "centroid_mean_signed_velocity_um_per_fs": -0.08086852306899713,
+      "caveat": "Ey squared on one chip-interior plane is a pulse-location proxy. Its centroid is not a full-field group-index or flux measurement. The 120 fs intervals average cumulative complex spectral increments, independently across the five frequencies."
+    }
+  ],
+  "limits": "A recurrent late return does not identify a termination, internal reflection or boundary artifact. A controlled far-end displacement and adequate acquisition duration remain necessary to distinguish these origins.",
+  "holdout": {
+    "observed_late_shift_fs": 240.0080647314628,
+    "preregistered_limit_fs": 240.0,
+    "signed_excess_fs": 0.008064731462809505,
+    "passed": false,
+    "interpretation": "The threshold is applied to actual physical sampling times. Compare the signed excess with the native time steps and the 120 fs observation width; maintain the preregistered Boolean result."
+  }
+}

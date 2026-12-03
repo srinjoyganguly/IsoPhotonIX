@@ -94,7 +94,18 @@ def reduce_case(data, mesh, transient, baseline):
         raise ValueError("Expected independently captured 360 and 600 fs native Ey snapshots")
     dx = sections[1]["Ey_squared_centroid_x_um"] - sections[0]["Ey_squared_centroid_x_um"]
     dt = sections[1]["detector_time_fs"] - sections[0]["detector_time_fs"]
-    return {"mesh_nm": mesh, "sources_sha256": {"device_receipt": digest(receipt), "spectrum": digest(spectrum),
+    illum_file = data / "portable-execution" / case / "illumination.json"
+    illumination = json.loads(illum_file.read_bytes())
+    if illumination["source_sha256"]!=digest(reference):
+        raise ValueError("Different incident field in aperture-normalization control")
+    fraction = np.asarray(illumination["analytic_native_monitor_to_nominal_flux"])
+    guide_power = np.asarray(result["native_power"])
+    beam = {"native_aperture_to_nominal_analytic_flux":fraction.tolist(),
+            "nominal_minus_native_normalization_pp":(100*guide_power*(fraction-1)).tolist(),
+            "nominal_denominator_sensitivity_guide_power":(guide_power*fraction).tolist(),
+            "quadrature_32_to_64_relative":illumination["nominal_32_to_64_point_quadrature_relative"],
+            "scope":"Shows how much the finite-aperture result changes if a complete nominal Gaussian is used as its input denominator. Neither vendor normalization nor the native reported powers have been altered."}
+    return {"mesh_nm": mesh, "beam_aperture_control":beam, "sources_sha256": {"device_receipt": digest(receipt), "spectrum": digest(spectrum),
             "reference_raw": digest(reference)}, "wavelength_um": result["wavelength_um"],
             "interval_midpoint_fs": tmid.tolist(), "guide_S21_increment_RMS_per_120fs": s21.tolist(),
             "return_S11_increment_RMS_per_120fs": s11.tolist(), "primary_guide_interval_midpoint_fs": float(tmid[guide]),
@@ -122,6 +133,13 @@ def main():
         cases.append(reduce_case(args.data, mesh, args.data / "transient", baseline))
     payload = {"registration": "docs/verification/finite-fiber-delayed-return-protocol.json", "cases": cases,
                "limits": "A recurrent late return does not identify a termination, internal reflection or boundary artifact. A controlled far-end displacement and adequate acquisition duration remain necessary to distinguish these origins."}
+    if len(cases)==2:
+        measured=abs(cases[1]["late_return_interval_midpoint_fs"]-cases[0]["late_return_interval_midpoint_fs"])
+        payload["holdout"]={"observed_late_shift_fs":measured,
+            "preregistered_limit_fs":240.,"signed_excess_fs":measured-240.,
+            "passed":bool(cases[1]["same_late_interval_across_meshes_within_240fs"] and all(
+                s["passes_threefold_late_to_quiet_ratio"] and s["passes_estimated_double_pass_within_240fs"] for s in cases)),
+            "interpretation":"The threshold is applied to actual physical sampling times. Compare the signed excess with the native time steps and the 120 fs observation width; maintain the preregistered Boolean result."}
     args.output.write_text(json.dumps(payload, indent=2) + "\n")
 
 
