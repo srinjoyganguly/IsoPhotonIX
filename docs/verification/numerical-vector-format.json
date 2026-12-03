@@ -44,6 +44,20 @@
       "stored_bytes": 185260,
       "original_sha256": "2e46bc87b6a4714513783b45c5932d53157dde6d06b8427cbf53d188ad9f9d4b",
       "stored_sha256": "65e8b31b6e4bc6f0ada3f5dd48e8608bca9cc429ebf353991e66711ac0f41a64"
+    },
+    {
+      "path": "v014-ring-phase-wall.json",
+      "original_bytes": 548649,
+      "stored_bytes": 316005,
+      "original_sha256": "7849f3a81d05720a9d2f0fbb664d257f538127afd6350677b1f12c2c654256be",
+      "stored_sha256": "de429e1542943b03aa65108cf442731ce42a3854ec4372d79e5c900ffcabf94f"
+    },
+    {
+      "path": "v014-ring-phase-reciprocal.json",
+      "original_bytes": 580366,
+      "stored_bytes": 331684,
+      "original_sha256": "6b195313cff447ad7dfaf8c5401b47237a4a66bea90268786f580e88fb0176a8",
+      "stored_sha256": "c82f991c14437228283999bc449f314cbbfb7256620421be31e959621cf1501a"
     }
   ]
 }

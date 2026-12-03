@@ -20,3 +20,45 @@ def readable_spectral_json(document):
     return scalar_lines.sub(rearrange, pretty) + '\n'
 
 
+
+def historical_bytes(path, record):
+    """Restore and authenticate the exact historical serialization of a stored spectrum."""
+    import hashlib
+
+    current = path.read_bytes()
+    if len(current) != record["stored_bytes"] or hashlib.sha256(current).hexdigest() != record["stored_sha256"]:
+        raise ValueError(f"Stored spectrum does not match its published identity: {path.name}")
+    original = (json.dumps(json.loads(current), indent=2, allow_nan=False) + "\n").encode()
+    if len(original) != record["original_bytes"] or hashlib.sha256(original).hexdigest() != record["original_sha256"]:
+        raise ValueError(f"Historical bytes could not be reproduced: {path.name}")
+    return original
+
+
+def main():
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--verify", action="store_true", help="verify stored and historical hashes for every registered spectrum")
+    group.add_argument("--restore", metavar="FILENAME", help="write one original numerical report with both SHA-256 identities checked")
+    parser.add_argument("--output", type=Path, help="new file for the original historical bytes")
+    args = parser.parse_args()
+    base = Path(__file__).resolve().parents[1] / "docs/verification"
+    rows = {r["path"]: r for r in json.loads((base / "numerical-vector-format.json").read_bytes())["files"]}
+    if args.verify:
+        if args.output:
+            parser.error("--output is used with --restore")
+        for name, row in rows.items():
+            historical_bytes(base / name, row)
+        print(f"Verified both identities for {len(rows)} numerical reports.")
+    else:
+        if args.restore not in rows or args.output is None:
+            parser.error("choose a registered filename and a new --output path")
+        content = historical_bytes(base / args.restore, rows[args.restore])
+        with args.output.open("xb") as output:
+            output.write(content)
+
+
+if __name__ == "__main__":
+    main()

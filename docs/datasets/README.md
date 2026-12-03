@@ -90,3 +90,5 @@ isophotonix datasets restore --id docs/verification/curved-ring-coupler-spectrum
 ```
 
 Fourteen more historical study figures are individually recoverable. For example, use `isophotonix datasets restore --id docs/verification/ring-substructure-comparison.png --checkout . --download`. Their file sizes, original byte hashes and verified public revisions appear in the same catalog.
+
+Long numerical spectra in the active source tree group adjacent values on the same line. Run `python scripts/format_spectral_evidence.py --verify` to check both their current digests and their byte-exact historical representations. Use `--restore v014-ring-phase-wall.json --output restored-wall.json` to materialize one original file in a new location. There is no numerical rounding or sample decimation in this format.
