@@ -99,6 +99,10 @@ For the default binary geometry at 40 cells/µm, moving the grid by a quarter ce
 
 The original single-target full-domain calculation does identify the quasi-TM field on the finer default binary grids. A fresh 56-cell/µm local solve gives nₑff = 1.8885493 and incremental attenuation 0.00632903 µm⁻¹. At 80 cells/µm the measured E/H overlap with the independent native mode exceeds 0.9977 for both extinction values, while the real index still differs by 3.87% and attenuation by 18.86%. Both 40→56 and 56→80 refinement intervals miss the registered binary-geometry convergence limits. Mode identity and material sampling therefore remain distinct sources of error. [Native and independent fields on all three meshes](verification/vector-lossy-default-refinement.json)
 
+In the lossless 80-cell/µm local Tidy3D calculation, the mode near the physical index target has 0.99539 tangential E/H overlap with the original 40-cell/µm IsoPhotonIX tracking field. All four fields from the high-index search peak near the corners of the measured 2 × 1.2 µm aperture. Their individual overlaps range from 0.000154 to 0.001916. The silicon outline is cyan. Each map shows its own peak-normalized transverse electric intensity on the same −40 to 0 dB scale. The absorber lies outside the measured aperture.
+
+![Actual tangential electric field intensity of the native target, the local Tidy3D guided mode and all four rejected high-index candidates](verification/vector-lossy-cluster-fields.webp)
+
 The binary-guide control uses the installed Tidy3D 2.11.2 CPU mode solver with its optional subpixel plugin absent. Flexcompute documents that its separate local subpixel plugin requires an API key and a standard Python virtual environment. IsoPhotonIX's shared-tensor control uses the public custom-material interface directly, and its results and scope are recorded separately above. [Tidy3D 2.11.2 configuration](https://docs.flexcompute.com/projects/tidy3d/en/v2.11.2/configuration/reference.html) · [Plugin installation and authentication](https://docs.flexcompute.com/projects/tidy3d/en/v2.11.2/install.html)
 
 ### Recovering a near-cutoff external port
