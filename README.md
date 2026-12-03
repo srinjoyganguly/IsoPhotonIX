@@ -28,6 +28,7 @@ Open the local address printed by the launcher. Use `isophotonix desktop` for a 
 |---|---|---|
 | Finite 3D layout | Meep CPU or FDTDX CPU/CUDA. Inspect signed electric-field components, dielectric samples and an immutable run snapshot. The dipole amplitude is arbitrary. | [3D layout and component guide](docs/LAYOUT_FIELDS.md) |
 | Guided ports | Dedicated modal studies measure complex amplitudes at specified port planes. Phase, settling and mesh checks belong to each case. | [Ports and S-parameters](docs/3D_PORTS.md) |
+| Periodic diffraction | Edit a TE/TM multilayer or slanted grating. Inspect the physical field, signed complex orders and normalized power. | [Periodic diffraction and published benchmarks](docs/PERIODIC_DIFFRACTION.md) |
 | Calibrated components | Coupler, splitter, multimode joint, ring and grating presets. GPU execution, numerical convergence and agreement with a commercial reference each have their own evidence. Absolute ring powers and grating mesh gates remain open. | [Calibration checklist](docs/CALIBRATED_COMPONENTS.md) · [Commercial comparisons](docs/CALIBRATED_VENDOR_CHECKS.md) |
 | Circuit layout | Place, connect, move and delete instances, preview and insert a radius-checked strip or S-bend, and inspect both aligned port connections. | [Connections and limits](docs/CIRCUIT_CONNECTIONS.md) |
 | Mode, cavity and propagation references | Scoped MPB, passive Meep and BeamZ reference workflows are available in the reference workspace. | [Passive cavity](docs/PASSIVE_CAVITY.md) · [BeamZ](docs/BEAMZ_REFERENCE.md) |
