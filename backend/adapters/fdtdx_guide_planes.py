@@ -1,4 +1,4 @@
-"""Single-frequency fundamental receive planes for a finite-height straight guide."""
+"""Signed single-frequency modal receive planes for a finite-height straight guide."""
 from __future__ import annotations
 
 from importlib.metadata import version
@@ -38,7 +38,7 @@ def detectors(fdtdx, config, layout):
 
 
 def prepare_basis(config,layout,arrays,dt,count):
-    nx,ny,nz=layout["shape"]
+    _,ny,nz=layout["shape"]
     p,dx=layout["pml_cells"],layout["dx_um"]
     x=layout["source_start"][0]
     ep=arrays.inv_permittivities[:,x:x+1,p:ny-p,p:nz-p]
@@ -60,7 +60,7 @@ def prepare_basis(config,layout,arrays,dt,count):
             other=bands[1-j][0]
             trial=np.concatenate((mode["mode_e"],mode["mode_h"]),axis=1)
             other_a,_=modal_amplitudes(trial,other["mode_e"],other["mode_h"],dx**2)
-            own,unused=modal_amplitudes(trial,mode["mode_e"],mode["mode_h"],dx**2)
+            own,_=modal_amplitudes(trial,mode["mode_e"],mode["mode_h"],dx**2)
             overlap=float(abs(other_a[0,0]/own[0,0]))
             if overlap>.10:raise ValueError("The two sampled modes are insufficiently distinct at this resolution.")
             info["other_band_normalized_overlap"]=overlap

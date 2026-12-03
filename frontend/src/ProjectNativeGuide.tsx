@@ -26,7 +26,7 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
   const selected=useMemo(()=>{
     const [solver,device]=target.split('/') as [Settings['solver'],Settings['device']];
     const values=Object.fromEntries(fields.map(([key])=>[key,parameters[key].trim()===''?NaN:Number(parameters[key])]));
-    const drive=sheetSource&&!experiment?{...sheetSource,mode_band:solver==='fdtdx'?sheetSource.mode_band:undefined,direction:solver==='fdtdx'?sheetSource.direction:undefined}:undefined;
+    const drive=sheetSource&&!experiment?{...sheetSource,direction:solver==='fdtdx'?sheetSource.direction:undefined}:undefined;
     return {...study,name:name.trim(),settings:{...study.settings,...values,solver,device,experiment,sheet_source:drive,sheet_mode_count:!experiment&&receivers.length&&bands===2?bands:undefined,sheet_modal_x_um:!experiment&&receivers.length?receivers:undefined,sheet_probes_um:!experiment&&sheetProbes.length?sheetProbes:undefined}};
   },[bands,experiment,name,parameters,receivers,sheetProbes,sheetSource,study,target]);
   const valid=!!name.trim()&&fields.every(([k,,min,max,step])=>selected.settings[k]>=min&&selected.settings[k]<=max&&(step==='any'||Number.isInteger(selected.settings[k])));

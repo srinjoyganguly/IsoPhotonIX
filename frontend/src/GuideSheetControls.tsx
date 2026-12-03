@@ -10,10 +10,10 @@ export function GuideSheetControls({source,initialX,directed,onChange}:{
       <div className="field-grid">
         <label>Sheet X (µm)<input type="number" step="any" required value={Number.isFinite(source.x_um)?source.x_um:''}
           onChange={e=>onChange({...source,x_um:e.target.valueAsNumber})}/></label>
-        {directed&&<label>Launch profile<select value={source.mode_band??'uniform'} onChange={e=>{
+        {(directed||source.mode_band)&&<label>Launch profile<select value={source.mode_band??'uniform'} onChange={e=>{
           const value=e.target.value;
           onChange({...source,mode_band:value==='uniform'?undefined:Number(value) as 1|2,component:value==='uniform'?source.component:'Ey'});
-        }}><option value="uniform">Uniform field</option><option value="1">Even quasi-TE mode</option><option value="2">Odd quasi-TE mode</option></select></label>}
+        }}><option value="uniform">Uniform field</option><option disabled={!directed} value="1">Even quasi-TE mode</option><option disabled={!directed} value="2">Odd quasi-TE mode</option></select></label>}
         {!source.mode_band&&<label>Sheet polarization<select value={source.component}
           onChange={e=>onChange({...source,component:e.target.value as SheetSource['component']})}>
           <option>Ey</option><option>Ez</option></select></label>}

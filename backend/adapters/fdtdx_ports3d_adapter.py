@@ -32,7 +32,7 @@ def canonical_source_profile(electric, magnetic, *, mode_index=0):
     e,h=np.asarray(electric),np.asarray(magnetic)
     anchor=mode_phase_anchor(e,mode_index)
     if not np.isfinite(anchor) or abs(anchor)<1e-9:
-        raise RuntimeError('The fundamental source-mode Ey phase anchor is unavailable.')
+        raise RuntimeError('The source-mode Ey phase anchor is unavailable.')
     phase=np.exp(-1j*np.angle(anchor))
     return np.real(e*phase).copy(),np.real(h*phase).copy(),phase
 
@@ -126,7 +126,6 @@ def port_basis(ep, frequencies, frequencies_hz, dx, dt, highest_cladding, core_i
     import jax.numpy as jnp
     from fdtdx.core.physics.modes import compute_mode
 
-    aperture = ep.shape[-2:]
     es, hs, ns, gauges, edge_fractions, ey_fractions = [], [], [], [], [], []
     raw_es, raw_hs = [], []
     for f, f_hz in zip(frequencies, frequencies_hz):
