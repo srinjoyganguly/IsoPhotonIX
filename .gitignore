@@ -215,3 +215,9 @@ test-results/
 /docs/verification/finite-fiber-rectilinear-tooth.png
 /docs/verification/vector-eme-meep-step.png
 /docs/verification/vector-lossy-tidy-convergence.png
+
+# Originals retained locally and retrievable from the verified public data catalog.
+/docs/verification/hierarchy-fdtdx-refinement.png
+/frontend/evidence/studio-design.png
+/frontend/evidence/propagation-comparison.png
+/frontend/evidence/studio-before.png

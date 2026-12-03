@@ -8,7 +8,7 @@ The local development package includes a project workspace. Open **New project**
 
 Use **Studies & results → Compare propagation** to check measured guide indices against a phase tolerance and export the comparison. [Offline CLI and Python interface](docs/PROJECT_FILE.md#compare-propagation)
 
-![Editable ring and bus in the project workspace](frontend/evidence/studio-design.png)
+![Editable ring and bus in the project workspace](frontend/evidence/studio-design.webp)
 
 ## Install locally
 

@@ -140,7 +140,7 @@ At the finer mesh, all 48 FDTDX–Meep power differences were within the predecl
 
 The relative phase of the cross output against the through output passed for all four inputs at all three wavelengths. Its largest changes between meshes were 0.04097 rad in FDTDX and 0.04608 rad in Meep. The largest cross-solver difference on the fine mesh was 0.00708 rad, against the registered 0.12 rad limit. Sharing the incident phase reference cancels any common rotation of both transmitted coefficients. The R20 export includes all 48 signed coefficients, 1,920 signed transverse-field samples and the 24 original acquisition source files with checksums. [Relative-phase protocol](verification/hierarchy-relative-port-phase-protocol.json) · [Python and Jupyter verification](verification/hierarchy-fdtdx-refinement-replay.json)
 
-![Measured through powers, signed-matrix changes and relative output phase across the two meshes](verification/hierarchy-fdtdx-refinement.png)
+![Measured through powers, signed-matrix changes and relative output phase across the two meshes](verification/hierarchy-fdtdx-refinement.webp)
 
 
 ### Native port-grid and physical guide dispersion

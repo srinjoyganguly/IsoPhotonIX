@@ -2909,6 +2909,78 @@
       ],
       "decoded_rgba_sha256": "9c2ac21f0fe88b8ee49ecc4c58191bc619136764cad50bce48960b2a796f76f1",
       "preview_bytes": 83798
+    },
+    {
+      "path": "docs/verification/hierarchy-fdtdx-refinement.png",
+      "revision": "a151de6b47179f04c956080aeeaca2b6ff4b9137",
+      "title": "hierarchy fdtdx refinement",
+      "bytes": 187533,
+      "sha256": "727952f54632ab86b76c773248d24373addb5a883c7e1f6338493596bcf44c6f",
+      "git_blob": "05cff19c7066ac5f94bdc015bf5fbbc69959e686",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "docs/verification/hierarchy-fdtdx-refinement.webp",
+      "original_size_px": [
+        2178,
+        775
+      ],
+      "decoded_rgba_sha256": "74048e124082cd79ab502e106b3a5e86c896148343d718e4605e103a2e58a42d",
+      "preview_bytes": 66802
+    },
+    {
+      "path": "frontend/evidence/studio-design.png",
+      "revision": "a151de6b47179f04c956080aeeaca2b6ff4b9137",
+      "title": "studio design",
+      "bytes": 105911,
+      "sha256": "109daded3dac15a35d6e97f34be0c0af71f63e7198ffaab45ae8065f4f021211",
+      "git_blob": "a1d19333bdbbb981ba13c1bc8483b8afd08543ae",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "frontend/evidence/studio-design.webp",
+      "original_size_px": [
+        1440,
+        900
+      ],
+      "decoded_rgba_sha256": "927aedbfbcafaa1bc8b5f796c0d7c1e838d9c9ed0fe15656f734fe9f51729e59",
+      "preview_bytes": 46258
+    },
+    {
+      "path": "frontend/evidence/propagation-comparison.png",
+      "revision": "a151de6b47179f04c956080aeeaca2b6ff4b9137",
+      "title": "propagation comparison",
+      "bytes": 79965,
+      "sha256": "3f1209ebab2e8b0155cc607bf992215931f796839844c98972c18bbfe6a64b7d",
+      "git_blob": "e8f2e993be02052e6fa2685ba01e09ed4f3e1a22",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "frontend/evidence/propagation-comparison.webp",
+      "original_size_px": [
+        900,
+        850
+      ],
+      "decoded_rgba_sha256": "dbd71245a08ace5f6433022c35a7410044fb4f6755f8b97c45e9b9a47d8880e5",
+      "preview_bytes": 24462
+    },
+    {
+      "path": "frontend/evidence/studio-before.png",
+      "revision": "a151de6b47179f04c956080aeeaca2b6ff4b9137",
+      "title": "studio before",
+      "bytes": 119565,
+      "sha256": "60bb1d88ef0c93243fc38faf02a067ebad4a3d2e41540997c2ba090ff4d57731",
+      "git_blob": "dc1be603256d72087ecb4558f21f12585628437e",
+      "role": "archived scientific figure",
+      "licensing": "Project scientific visualization; see the study protocol and cited data sources.",
+      "retrieval_checked": "2026-12-03",
+      "preview": "frontend/evidence/studio-before.webp",
+      "original_size_px": [
+        1440,
+        900
+      ],
+      "decoded_rgba_sha256": "f1c3361da490bb886744652dd9476e2076879a0cb000f4d83281260b6426024f",
+      "preview_bytes": 89028
     }
   ],
   "calibration_arrays": {

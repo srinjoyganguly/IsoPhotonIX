@@ -219,8 +219,8 @@ docs/verification/vector-lossy-shared-tensor.json
 examples/hierarchical-coupler/direct-em.json
 examples/material-fit/silicon-disjoint-control.json
 examples/parametric-gap.isophotonix.json
-frontend/evidence/propagation-comparison.png
-frontend/evidence/studio-design.png
+frontend/evidence/propagation-comparison.webp
+frontend/evidence/studio-design.webp
 frontend/field-palette.test.mjs
 frontend/index.html
 frontend/package.json
