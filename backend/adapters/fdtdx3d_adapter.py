@@ -84,6 +84,7 @@ def run(config: dict, output_dir: Path) -> dict:
 
     from scripts.gpu_timing import StageTiming
     from .fdtdx_guide_probes import detectors, readout
+    from .fdtdx_guide_planes import detectors as modal_detectors, readout as modal_readout
 
     layout = grid_layout(config)
     started = time.perf_counter()
@@ -134,6 +135,9 @@ def run(config: dict, output_dir: Path) -> dict:
     key = jax.random.PRNGKey(0)
     receivers, placements = detectors(fdtdx, config, layout)
     constraints.extend(placements)
+    mode_planes, mode_placements = modal_detectors(fdtdx, config, layout)
+    receivers.extend(mode_planes)
+    constraints.extend(mode_placements)
     objects, arrays, params, sim, _ = fdtdx.place_objects(
         object_list=[volume, *material_objects, source, *receivers, *boundaries.values()],
         config=sim, constraints=constraints, key=key)
@@ -180,11 +184,12 @@ def run(config: dict, output_dir: Path) -> dict:
     raw_axes = {f"raw_{axis}_um": np.arange(count) * dx - count * dx / 2 for axis, count in zip("xyz", shape)}
     output_dir = Path(output_dir); output_dir.mkdir(parents=True, exist_ok=True)
     probe_arrays, probe_meta = readout(config, layout, final_arrays.detector_states, int(final_step), sim.time_step_duration)
+    plane_arrays, plane_meta = modal_readout(config, layout, final_arrays, sim.time_step_duration)
     np.savez_compressed(output_dir / "arrays.npz", field=fields[1], fields=fields, epsilon=epsilon,
-        raw_fields=raw_fields, raw_epsilon=raw_epsilon, **axes, **raw_axes, **probe_arrays)
+        raw_fields=raw_fields, raw_epsilon=raw_epsilon, **axes, **raw_axes, **probe_arrays, **plane_arrays)
     peaks = {name: float(np.max(np.abs(values))) for name, values in zip(("Ex", "Ey", "Ez"), fields)}
     print(f"FDTDX 3D: saved actual volumes {fields.shape[1:]}; max |Ey|={peaks['Ey']:.6g}", flush=True)
-    return {**probe_meta, "performance": performance, "solver": "fdtdx", "device": requested, "actual_device": str(actual), "device_name": actual.device_kind,
+    return {**probe_meta, **plane_meta, "performance": performance, "solver": "fdtdx", "device": requested, "actual_device": str(actual), "device_name": actual.device_kind,
         "versions": {"fdtdx": importlib.metadata.version("fdtdx"), "jax": jax.__version__,
             "jaxlib": importlib.metadata.version("jaxlib"), "numpy": np.__version__},
         "dimensions": "3D", "field_component": "Ey", "field_components": ["Ex", "Ey", "Ez"],

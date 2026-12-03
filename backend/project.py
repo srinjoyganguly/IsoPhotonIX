@@ -66,6 +66,7 @@ class ProjectWaveguideSettings(StrictModel):
     duration_fs: float = copy.deepcopy(Waveguide3DConfig.model_fields['duration_fs'])
     pml_um: float = copy.deepcopy(Waveguide3DConfig.model_fields['pml_um'])
     experiment: GuideExperiment | None = Field(default=None,exclude_if=lambda value:value is None)
+    sheet_modal_x_um: list[float] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
     sheet_source: GuideSheetSource | None = Field(default=None,exclude_if=lambda value:value is None)
     sheet_probes_um: list[GuidePoint] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
 

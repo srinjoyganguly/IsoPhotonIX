@@ -1,0 +1,42 @@
+{
+  "procedure": "scripts/check_sheet_probe_studio.cjs",
+  "requested_target": "fdtdx/cpu",
+  "coordinates_um": [
+    [
+      -1,
+      0.09,
+      -0.06
+    ],
+    [
+      1,
+      0.09,
+      -0.06
+    ]
+  ],
+  "validation_prevented_invalid_submission": true,
+  "project_round_trip": true,
+  "sheet_source": {
+    "x_um": 0,
+    "component": "Ez",
+    "amplitude": -0.5,
+    "direction": "-"
+  },
+  "flow_rows": 6,
+  "field_rows": 12,
+  "displayed_row_sha256": [
+    "f56f150e322e69e7a8f76322353e5f4e55e21b4734cbdc82e8d6570f6e907e53",
+    "832353b7c011a82de219a8e5ae06d852c47ab7d34a9fd039719fedc05c21591d"
+  ],
+  "exports": {
+    "results": {
+      "bytes": 9425725,
+      "sha256": "d89aef743a6855e33ffc901ad638342002c7c34d97a112e873a75e73b131cefe"
+    },
+    "python_and_notebook": {
+      "bytes": 9769470,
+      "sha256": "e8eda3eb3bf87f3080e57e0d9f3cdc8eca069f5c8da3e01090202e7dae83f29e"
+    }
+  },
+  "page_errors": [],
+  "external_requests": []
+}

@@ -24,3 +24,17 @@ export function GuideSheetControls({source,initialX,directed,onChange}:{
     </>}
   </fieldset>;
 }
+
+export function SheetReceiverControls({positions,onChange,enabled}:{positions:number[];onChange:(v:number[])=>void;enabled:boolean}){
+  if(!enabled&&!positions.length)return null;
+  return <fieldset><legend>Fundamental modal receivers</legend>
+    {positions.map((x,i)=><div className="field-grid" key={i}>
+      <label>Modal receiver {i+1} X (µm)<input type="number" step="any" required
+        value={Number.isFinite(x)?x:''} onChange={e=>onChange(positions.map((a,j)=>i===j?e.target.valueAsNumber:a))}/></label>
+      <button type="button" className="studio-action" onClick={()=>onChange(positions.filter((_,j)=>i!==j))}>Remove modal receiver {i+1}</button>
+    </div>)}
+    {enabled&&positions.length<4&&<button type="button" className="studio-action"
+      onClick={()=>onChange([...positions,[-1,-.5,.5,1].find(x=>!positions.includes(x))??0])}>Add modal receiver</button>}
+    {positions.length>0&&<p>{enabled?'Each plane measures forward and backward fundamental quasi-TE amplitudes at its actual X grid coordinate.':'Select FDTDX for these receivers or remove them to use the Meep sheet.'}</p>}
+  </fieldset>;
+}

@@ -70,6 +70,17 @@ class GuideExperimentTest(unittest.TestCase):
         np.testing.assert_array_equal(complex_poynting(fields),[[3,0,0],[-4j,0,0],[-3,0,0]])
         np.testing.assert_allclose(complex_poynting(fields*np.exp(.77j)),complex_poynting(fields),atol=1e-14)
 
+    def test_multiplane_receivers_validate_requested_and_actual_x(self):
+        base=example3d().model_dump(by_alias=True)
+        self.assertNotIn("sheet_modal_x_um",base)
+        config=dict(base,solver="fdtdx",device="gpu",sheet_source=dict(x_um=0.),sheet_modal_x_um=[-1.,.5])
+        project=normalize_project(config)
+        self.assertEqual(project.studies[0].settings.sheet_modal_x_um,[-1.,.5])
+        for changes in ({"sheet_modal_x_um":[.5,.51]}, {"sheet_modal_x_um":[0.]}, {"sheet_modal_x_um":[3.99]},
+                        {"sheet_modal_x_um":[-2.,-1.,.5,1.,2.]},{"solver":"meep","device":"cpu"}):
+            with self.subTest(changes=changes),self.assertRaises(ValidationError):
+                Waveguide3DConfig.model_validate(dict(config,**changes))
+
     def test_native_detector_trilinear_coordinates_reproduce_affine_vector(self):
         import numpy as np
         from backend.adapters.fdtdx_guide_probes import probe_grid

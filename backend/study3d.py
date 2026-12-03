@@ -57,6 +57,7 @@ class Waveguide3DConfig(StrictModel):
     device: Literal["cpu", "gpu"] = "cpu"
 
     experiment: GuideExperiment | None = Field(default=None,exclude_if=lambda value:value is None)
+    sheet_modal_x_um: list[float] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
     sheet_source: GuideSheetSource | None = Field(default=None,exclude_if=lambda value:value is None)
     sheet_probes_um: list[GuidePoint] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
 
@@ -115,6 +116,13 @@ class Waveguide3DConfig(StrictModel):
             raise ValueError("Each 3D PML must span at least eight grid cells.")
         if domain.x - 2 * self.pml_um < 4:
             raise ValueError("Leave at least 4 µm of propagation length between X PML layers.")
+        if self.sheet_modal_x_um:
+            if self.solver != "fdtdx" or self.experiment:
+                raise ValueError("Select FDTDX for sheet-mode receivers, or the Meep custom modal study.")
+            from .adapters.fdtdx3d_adapter import grid_layout
+            from .adapters.fdtdx_guide_planes import plane_indices
+            layout = grid_layout(self.model_dump(by_alias=True))
+            plane_indices(self.sheet_modal_x_um,layout)
         if self.sheet_source:
             if self.experiment:
                 raise ValueError("Select a sheet launch or custom modal sources for this study.")

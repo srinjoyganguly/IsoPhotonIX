@@ -6,7 +6,7 @@ import type { ComponentInstance, GeometryDocument, Vec3 } from './geometryModel'
 
 export type NativeGuideStudy = {id:string;name:string;settings: {
   schema_version:2;study_type:'waveguide-3d';solver:'meep'|'fdtdx';device:'cpu'|'gpu';
-  wavelength_um:number;cladding_index:number;resolution:number;duration_fs:number;pml_um:number;experiment?:GuideExperiment;sheet_probes_um?:GuidePoint[];sheet_source?:SheetSource;
+  wavelength_um:number;cladding_index:number;resolution:number;duration_fs:number;pml_um:number;experiment?:GuideExperiment;sheet_probes_um?:GuidePoint[];sheet_source?:SheetSource;sheet_modal_x_um?:number[];
 }};
 export const isNativeGuideStudy=(s:ProjectStudy):s is NativeGuideStudy=>s.settings.study_type==='waveguide-3d';
 

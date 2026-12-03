@@ -62,7 +62,7 @@ async function main() {
     const hashes = [];
     for (const [i,point] of points.entries()) {
       const card = section.locator(':scope > details').nth(i);
-      assert((await card.locator('summary').textContent()).includes(point.join(', ')));
+      assert((await card.locator(':scope > summary').textContent()).includes(point.join(', ')));
       await card.getByRole('combobox',{name:'Trace component'}).selectOption('5');
       assert.equal(await card.getByRole('img',{name:'Measured Hz signed time envelope'}).count(),1);
       assert((await card.textContent()).includes('comparison passed'));
