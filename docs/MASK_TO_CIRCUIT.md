@@ -94,3 +94,17 @@ Use **Design-rule checks → Load rule deck** with a process mapping for both op
 The reference deck is by Lukas Chrostowski and Mustafa Hammood. The SiEPIC project credits Lukas Chrostowski and contributors under the MIT license. [Pinned public KLayout rule deck](https://github.com/SiEPIC/SiEPIC_EBeam_PDK/blob/363fbb52eefa8669100499ab531d3fe7befc4867/klayout/EBeam/drc/SiEPIC_EBeam_DRC.lydrc) · [Upstream license](licenses/SIEPIC-EBEAM-MIT.txt).
 
 The Studio rule editor round-tripped independent maximum angles of 80° (width) and 76° (space) through rule JSON, mask inspection and a project export. Both the downloaded Python program and unmodified Jupyter notebook reproduced the recorded KLayout findings using the registered local geometry environment. [Browser and export receipt](verification/ebeam-rule-angles-studio.json).
+
+### Reproduce the hierarchical coupler example
+
+The supplied mask instantiates the same four-port 3D directional coupler twice. The two internal joins are at x = 0 µm and the four external measurement planes are at x = ±9.5 µm. The network file contains the signed three-wavelength child measurement. Run these commands from the checkout in a writable directory with new output filenames.
+
+```sh
+sample=examples/hierarchical-coupler
+isophotonix gds lvs "$sample/design.gds" --schematic "$sample/schematic.json" -o connected.json
+isophotonix circuit reduce-hierarchy "$sample/network-r16.json" --placements "$sample/placements.json" -o reduced.json
+isophotonix circuit touchstone-export reduced.json --basis optical-basis.json -o coupled.s4p
+isophotonix circuit export "$sample/network-r16.json" -o replay.zip
+```
+
+Repeat the LVS command with `swapped-schematic.json` and a new output filename to exercise the deliberate mismatch. The optical basis sidecar records signed port direction and power normalization for Touchstone exchange. The Python and notebook files in the replay archive recompute complex network algebra from the included native child measurements. Full-field agreement of that composition is checked independently with direct finite-height runs. [Independent interchange and layout evidence](verification/multiport-layout-interchange.json)

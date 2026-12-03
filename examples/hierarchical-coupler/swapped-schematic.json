@@ -1,0 +1,110 @@
+{
+  "schema": "isophotonix-abutment-lvs-v1",
+  "top_cell": "NETWORK",
+  "layer": [
+    1,
+    0
+  ],
+  "cells": {
+    "COUPLER": [
+      {
+        "name": "left_lower",
+        "outward": "-x",
+        "center_um": [
+          -4.75,
+          -1.25
+        ],
+        "width_um": 0.5
+      },
+      {
+        "name": "left_upper",
+        "outward": "-x",
+        "center_um": [
+          -4.75,
+          1.25
+        ],
+        "width_um": 0.5
+      },
+      {
+        "name": "right_lower",
+        "outward": "+x",
+        "center_um": [
+          4.75,
+          -1.25
+        ],
+        "width_um": 0.5
+      },
+      {
+        "name": "right_upper",
+        "outward": "+x",
+        "center_um": [
+          4.75,
+          1.25
+        ],
+        "width_um": 0.5
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "first",
+      "cell": "COUPLER",
+      "origin_um": [
+        -4.75,
+        0.0
+      ],
+      "angle_deg": 0,
+      "mirror_x": false
+    },
+    {
+      "id": "second",
+      "cell": "COUPLER",
+      "origin_um": [
+        4.75,
+        0.0
+      ],
+      "angle_deg": 0,
+      "mirror_x": false
+    }
+  ],
+  "connections": [
+    {
+      "a": [
+        "first",
+        "right_lower"
+      ],
+      "b": [
+        "second",
+        "left_upper"
+      ]
+    },
+    {
+      "a": [
+        "first",
+        "right_upper"
+      ],
+      "b": [
+        "second",
+        "left_lower"
+      ]
+    }
+  ],
+  "external_ports": [
+    [
+      "first",
+      "left_lower"
+    ],
+    [
+      "first",
+      "left_upper"
+    ],
+    [
+      "second",
+      "right_lower"
+    ],
+    [
+      "second",
+      "right_upper"
+    ]
+  ]
+}
