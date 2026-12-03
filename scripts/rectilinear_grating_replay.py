@@ -75,9 +75,10 @@ def run(output):
     stage = "settling" if geometry == "compact" else "run"
     results, profiles = output / "native", output / "memory"
     if target == "gpu":
-        ladder = [("compact", 40, "compact", 20), ("compact", 20, "tidy3d", 40)]
+        base = "ansys-compact" if geometry=="lumerical" else "compact"
+        ladder = [(base, 40, base, 20), (base, 20, geometry, 40)]
         if mesh == 20:
-            ladder.append(("tidy3d", 40, "tidy3d", 20))
+            ladder.append((geometry, 40, geometry, 20))
         for g0, n0, g1, n1 in ladder:
             execute("profile_finite_metric", "--data", profiles, "--base", g0, n0, "--candidate", g1, n1)
     for role in ("reference", "device"):
@@ -99,7 +100,7 @@ def run(output):
         if geometry == "compact":
             execute("summarize_metric_settling", "--data", results, "--output", checked)
         else:
-            execute("reduce_finite_metric_device", "--data", results, "--mesh-nm", mesh, "--output", checked)
+            execute("reduce_finite_metric_device", "--geometry",geometry,"--data", results, "--mesh-nm", mesh, "--output", checked)
         if summary.exists() and json.loads(summary.read_bytes()) != json.loads(checked.read_bytes()):
             raise ValueError("The stored spectrum differs from the independently reduced native fields.")
         if not summary.exists():

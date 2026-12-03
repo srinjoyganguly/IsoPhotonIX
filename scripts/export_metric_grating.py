@@ -79,13 +79,16 @@ plt.close(fig)
 
 
 def create(geometry, mesh, wheel=None, *, source=None, acquired=None):
-    if (geometry, mesh) not in (("compact", 40), ("tidy3d", 40), ("tidy3d", 20)):
+    if (geometry, mesh) not in (("compact", 40), ("tidy3d", 40), ("tidy3d", 20), ("lumerical",40), ("lumerical",20)):
         raise ValueError("Unsupported physical grating and interface mesh.")
     target = "cpu" if geometry == "compact" else "gpu"
     source = ROOT if source is None else Path(source)
     if acquired is None:
         files = {"source/" + path:(source / path).read_bytes() for path in project_sources(source)}
-        for name in ("finite-fiber-rectilinear-device-protocol.json", "v012-grating-commercial-references.json"):
+        evidence=["finite-fiber-rectilinear-device-protocol.json","v012-grating-commercial-references.json"]
+        if geometry=="lumerical":
+            evidence+=["finite-fiber-ansys-metric-protocol.json","finite-fiber-filed-phase.json"]
+        for name in evidence:
             local = "docs/verification/" + name
             files["source/" + local] = (ROOT / local).read_bytes()
     else:
@@ -112,6 +115,11 @@ The compact eight-tooth, 3 µm-taper design is a local self-check. The full twen
 """).encode()
     files["design.json"] = (json.dumps({"geometry":geometry, "local_tooth_nm":mesh, "target":target},indent=2) + "\n").encode()
     files["grating.ipynb"] = (json.dumps(notebook(),indent=2,ensure_ascii=False) + "\n").encode()
+    return archive(files)
+
+
+def archive(files):
+    files=dict(files)
     manifest=dict(format="IsoPhotonIX-native-metric-grating-v1", files={k:hashlib.sha256(v).hexdigest() for k,v in sorted(files.items())})
     files["manifest.json"]=(json.dumps(manifest,indent=2) + "\n").encode()
     stream=io.BytesIO()
@@ -124,7 +132,7 @@ The compact eight-tooth, 3 µm-taper design is a local self-check. The full twen
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--geometry",required=True,choices=("compact","tidy3d"))
+    parser.add_argument("--geometry",required=True,choices=("compact","tidy3d","lumerical"))
     parser.add_argument("--mesh-nm",required=True,type=int)
     parser.add_argument("--wheel",type=Path)
     parser.add_argument("--captured-source",type=Path,help="Repackage original local acquisition sources after a worker revision.")

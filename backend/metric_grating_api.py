@@ -5,7 +5,7 @@ import json
 from fastapi import APIRouter
 from fastapi.responses import Response
 
-from .metric_grating_sources import BASE, restore
+from .metric_grating_sources import BASE, restore, frozen_export
 from .runtime import ROOT
 
 
@@ -36,11 +36,10 @@ def compact_field():
 
 @router.get("/compact-40/replay.zip")
 def export_compact():
-    from scripts.export_metric_grating import create
     sources=restore("compact-40")
     proof=measurements()["compact"]
     worker=sha256(sources["scripts/measure_finite_metric.py"]).hexdigest()
     if any(role["worker_sha256"]!=worker for role in proof["role"].values()):
         raise ValueError("This replay differs from the acquired reference or device operator.")
-    return Response(create("compact",40,acquired=sources),media_type="application/zip",
+    return Response(frozen_export("compact-40"),media_type="application/zip",
                     headers={"Content-Disposition":'attachment; filename="compact-metric-grating-python-notebook.zip"'})

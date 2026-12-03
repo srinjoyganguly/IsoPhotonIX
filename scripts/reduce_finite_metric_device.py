@@ -40,7 +40,13 @@ def reduce(directory,mesh,geometry="tidy3d"):
     from scripts.audit_metric_grating_source import audit
     extra={}
     history11,history21=nominal['s11'],nominal['s21']
-    if geometry=='lumerical':
+    anchor_ok=np.ones(len(WL),dtype=bool)
+    if geometry=='tidy3d':
+        from scripts.metric_gaussian_phase import signs
+        history11,history21,extra['common_physical_planes']=signs(pair,nominal,3.6)
+        s11,s21=history11[-1],history21[-1]
+        anchor_ok=np.array(extra['common_physical_planes']['phase_anchor_qualified'])
+    else:
         from scripts.focusing_metric_phase import signs,commercial
         history11,history21,extra['common_physical_planes']=signs(pair,nominal,neff)
         s11,s21=history11[-1],history21[-1]
@@ -53,7 +59,7 @@ def reduce(directory,mesh,geometry="tidy3d"):
                 spectrum=dict(s11=as_complex(s11),s21=as_complex(s21),return_history=as_complex(history11),
                               guide_history=as_complex(history21),weak_return_time=gates),
                 max_last_two_guide_power_drift=pow_drift.tolist(),max_last_two_guide_phase_drift_rad=s21_phase_drift.tolist(),
-                guide_time_phase_qualified=(qualified&(s21_phase_drift<=.05)&(abs(s21)>=.02)).tolist(),
+                guide_time_phase_qualified=(qualified&anchor_ok&(s21_phase_drift<=.05)&(abs(s21)>=.02)).tolist(),phase_anchor_qualified=anchor_ok.tolist(),
                 max_physical_crop_power_difference=power_crop.tolist(),max_physical_crop_s11_difference=return_crop.tolist(),
                 receiver_neff=neff.tolist(),receiver_sha256=array_sha(basis),native={'reference':mr,'device':md},
                 incident_field_check=audit(mr,r),accuracy_note=('Straight Tidy3D example publishes guide power only; digitization uncertainty is ±0.08 dB.' if geometry=='tidy3d' else 'Frozen central material indices and weak-guidance LP01 mode; adjacent commercial phase increments use qualified channels.'),
@@ -73,7 +79,7 @@ if __name__=='__main__':
         d11,d21=get(r,'s11'),get(r,'s21');o11,o21=get(prev,'s11'),get(prev,'s21')
         dp=p2-p1;dref=d11-o11;ph11=np.angle(d11*o11.conj());ph21=np.angle(d21*o21.conj())
         gate=np.array(prev['temporal_aperture_power_qualified'])&np.array(r['temporal_aperture_power_qualified'])
-        return_phase_available=gate&(np.minimum(abs(d11),abs(o11))>=.02)&np.array(prev['spectrum']['weak_return_time']['phase_qualified'])&np.array(r['spectrum']['weak_return_time']['phase_qualified'])
+        return_phase_available=gate&np.array(prev['phase_anchor_qualified'])&np.array(r['phase_anchor_qualified'])&(np.minimum(abs(d11),abs(o11))>=.02)&np.array(prev['spectrum']['weak_return_time']['phase_qualified'])&np.array(r['spectrum']['weak_return_time']['phase_qualified'])
         guide_phase_available=gate&np.array(prev['guide_time_phase_qualified'])&np.array(r['guide_time_phase_qualified'])
         r['mesh_comparison']=dict(previous_result_sha256=sha(a.previous),power_delta_pp=(100*dp).tolist(),return_complex_delta=as_complex(dref),
             guide_phase_delta_rad=ph21.tolist(),return_phase_delta_rad=ph11.tolist(),

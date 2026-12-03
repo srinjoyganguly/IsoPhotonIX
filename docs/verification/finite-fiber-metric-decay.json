@@ -206,5 +206,104 @@
   },
   "source": "A distinct reference in air with the identical Gaussian source and native phase delays.",
   "energy": "FDTDX EnergyDetector integrates colocated electromagnetic energy with physical cell volumes in the non-PML region. Peak of the last 60 fs divided by peak since launch, sampled about every 4 fs.",
-  "termination": "The last two post-pulse energy ratios must be below 1e-4. Two signed observation changes must pass the source and receiver gates. Elapsed time includes native propagation only."
+  "termination": "The last two post-pulse energy ratios must be below 1e-4. Two signed observation changes must pass the source and receiver gates. Elapsed time includes native propagation only.",
+  "common_gauge_rotation_control": {
+    "raw_source_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279",
+    "raw_device_sha256": "112bf500fbce4884bb68bf90db8f0bf2bb10ed15b514ea7c16953610bb0452b9",
+    "scope": "Postprocessing of actual compact measurements. All native signed E/H multiplied by the same known 0.47 rad mathematical phase rotation. The physical S11 and S21 must be invariant.",
+    "before": {
+      "input_plane_z_um": 0.93,
+      "source_x_um": 1.8,
+      "source_y_um": 0.0,
+      "output_plane_x_um": -3.465,
+      "gauge_real": [
+        -0.4354956500297938,
+        0.13210422100631714,
+        0.638173014348519,
+        0.94523877915841,
+        0.9808518633583554
+      ],
+      "gauge_imag": [
+        0.9001908346595889,
+        0.991235832076461,
+        0.7698929820158934,
+        0.3263796108446705,
+        -0.19475528785232565
+      ],
+      "resampling_pitch_um": [
+        0.08,
+        0.04
+      ],
+      "resampling_delta_rad": [
+        -0.0001884154618258373,
+        -6.244206928852583e-05,
+        -0.000260992304203226,
+        -0.0003227495508914323,
+        -0.0003429167365665247
+      ],
+      "phase_anchor_qualified": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "convention": "Positive downward propagating Gaussian Ey at the canonical physical beam anchor. Native E/H sampled on the exact plane, independently interpolated at two physical pitches for angular decomposition. S11 uses the reciprocal beam and twice the incoming phase; S21 uses one incoming phase."
+    },
+    "after": {
+      "input_plane_z_um": 0.93,
+      "source_x_um": 1.8,
+      "source_y_um": 0.0,
+      "output_plane_x_um": -3.465,
+      "gauge_real": [
+        -0.7959581944548396,
+        -0.3311371797377588,
+        0.22030084921057044,
+        0.6949320706911978,
+        0.9626984156609784
+      ],
+      "gauge_imag": [
+        0.605351594265838,
+        0.9435826239367293,
+        0.975431973966971,
+        0.7190753904319381,
+        0.27057671829601654
+      ],
+      "resampling_pitch_um": [
+        0.08,
+        0.04
+      ],
+      "resampling_delta_rad": [
+        -0.00018841546182587633,
+        -6.244206928852733e-05,
+        -0.0002609923042031357,
+        -0.00032274955089163374,
+        -0.00034291673656642197
+      ],
+      "phase_anchor_qualified": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "convention": "Positive downward propagating Gaussian Ey at the canonical physical beam anchor. Native E/H sampled on the exact plane, independently interpolated at two physical pitches for angular decomposition. S11 uses the reciprocal beam and twice the incoming phase; S21 uses one incoming phase."
+    },
+    "complex_s11_invariance_max": 9.309503074677274e-17,
+    "complex_s21_invariance_max": 2.482534153247273e-16,
+    "raw_return_rotation_rad": [
+      0.9399999999999997,
+      0.9399999999999997,
+      0.9399999999999998,
+      0.94,
+      0.94
+    ],
+    "raw_guide_rotation_rad": [
+      0.4699999999999998,
+      0.47,
+      0.47000000000000003,
+      0.4699999999999999,
+      0.47
+    ]
+  }
 }

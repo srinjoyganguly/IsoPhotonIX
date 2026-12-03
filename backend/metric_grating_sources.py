@@ -48,3 +48,20 @@ def restore(case, root=ROOT):
     if sum(map(len,files.values()))>600*1024:
         raise ValueError("The measured project sources exceed the registered size.")
     return files
+
+def frozen_export(case):
+    from scripts.export_metric_grating import archive
+    sources={"source/"+name:body for name,body in restore(case).items()}
+    acquisition=checked_json(ROOT/BASE/(case+"-export.json"),64*1024)
+    shared=checked_json(ROOT/SHARED,320*1024)["members"]
+    for name,row in acquisition["members"].items():
+        if name not in ("CREDITS.md","LICENSE","README.md","design.json","grating.ipynb","licenses/FDTDX-MIT.txt","requirements.txt","run.py"):
+            raise ValueError("Unexpected acquired export member.")
+        body=(shared[row["shared"]]["text"] if "shared" in row else row["text"]).encode()
+        if len(body)!=row["bytes"] or sha256(body).hexdigest()!=row["sha256"]:
+            raise ValueError("Historical replay entry differs: "+name)
+        sources[name]=body
+    result=archive(sources)
+    if sha256(result).hexdigest()!=acquisition["sha256"]:
+        raise ValueError("The downloadable replay no longer matches the tested original.")
+    return result
