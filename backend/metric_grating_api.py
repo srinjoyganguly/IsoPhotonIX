@@ -44,6 +44,22 @@ def export_compact():
     return Response(frozen_export("compact-40"),media_type="application/zip",
                     headers={"Content-Disposition":'attachment; filename="compact-metric-grating-python-notebook.zip"'})
 
+def vendor_index():
+    from .vendor_grating_sources import CASES, TREE
+    index=json.loads((ROOT/"docs/verification/finite-fiber-metric-observations.json").read_bytes())
+    if index["schema"]!=1 or index["source_tree_sha256"]!=TREE or set(index["cases"])-set(CASES):
+        raise ValueError("Invalid full-grating physical observation index.")
+    return index["cases"]
+
+
+def observed_asset(relative,digest,ceiling):
+    from .vendor_grating_sources import regular
+    data=regular(ROOT,relative,ceiling)
+    if sha256(data).hexdigest()!=digest:
+        raise ValueError("The registered measured grating asset has changed.")
+    return json.loads(data)
+
+
 @router.get("/vendor")
 def vendor_measurements():
     from .vendor_grating_sources import CASES, EXPORT, TREE
@@ -53,13 +69,14 @@ def vendor_measurements():
     if TREE!=memory["source_tree_sha256"]:
         raise ValueError("The measured grid and export refer to different operators.")
     cases=[]
+    registered=vendor_index()
     for case in CASES:
         geometry,mesh=case.split("-")
         mesh=int(mesh)
-        file=proofs/f"finite-fiber-metric-{geometry}-{mesh}nm.json"
         measured=None
-        if file.is_file():
-            measured=json.loads(file.read_bytes())
+        if case in registered:
+            file=f"docs/verification/finite-fiber-metric-{geometry}-{mesh}nm.json"
+            measured=observed_asset(file,registered[case]["result_sha256"],96*1024)
             if measured["registered_source_tree"]!=TREE or measured["geometry"]!=geometry or measured["mesh_nm"]!=mesh:
                 raise ValueError("Inconsistent finite-grating result identity.")
         admission=([r for r in memory["admissions"] if r["mesh_nm"]==mesh] if geometry=="tidy3d" else [])
@@ -85,10 +102,7 @@ def vendor_field(case:str):
     record=next(r for r in vendor_measurements()["cases"] if r["id"]==case)["measured"]
     if record is None:
         raise HTTPException(404,"This finite-device acquisition has no completed fields.")
-    path=ROOT/BASE/(case+"-field.json")
-    if not path.is_file() or path.stat().st_size>160*1024:
-        raise ValueError("Missing or oversized signed finite-device strip field.")
-    field=json.loads(path.read_bytes())
+    field=observed_asset(BASE+"/"+case+"-field.json",vendor_index()[case]["field_sha256"],160*1024)
     if field["source_sha256"]!=record["stages"]["device"]["raw_sha256"] or field["wavelength_um"]!=[1.55]:
         raise ValueError("The signed finite-device strip field differs from the measured source.")
     return field
