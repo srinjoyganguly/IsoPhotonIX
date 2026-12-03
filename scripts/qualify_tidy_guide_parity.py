@@ -1,5 +1,6 @@
 """Recover quasi-TM identity using the actual mirror symmetries of a centered rectangular guide."""
 import argparse
+import fcntl
 import json
 import math
 import os
@@ -82,5 +83,14 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     for arg in ("raw","native","full","output"):
         parser.add_argument(arg,type=Path)
+    parser.add_argument("--acquire-only",action="store_true",help="Acquire the registered six stages before the full-domain report is assembled.")
     args=parser.parse_args();os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
-    args.output.write_text(json.dumps(compare(args.raw,args.native,args.full),separators=(",",":"),allow_nan=False)+"\n")
+    args.raw.mkdir(exist_ok=True,parents=True)
+    with (args.raw/".acquisition.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        if args.acquire_only:
+            for offset in (0.,-.25,.25):
+                for k in (0.,.001):
+                    acquire(args.raw,args.native,offset,k)
+        else:
+            args.output.write_text(json.dumps(compare(args.raw,args.native,args.full),separators=(",",":"),allow_nan=False)+"\n")
