@@ -104,7 +104,12 @@ sample=examples/hierarchical-coupler
 isophotonix gds lvs "$sample/design.gds" --schematic "$sample/schematic.json" -o connected.json
 isophotonix circuit reduce-hierarchy "$sample/network-r16.json" --placements "$sample/placements.json" -o reduced.json
 isophotonix circuit touchstone-export reduced.json --basis optical-basis.json -o coupled.s4p
-isophotonix circuit export "$sample/network-r16.json" -o replay.zip
+isophotonix circuit export-hierarchy "$sample/network-r16.json" --placements "$sample/placements.json" \
+  --mask "$sample/design.gds" --schematic "$sample/schematic.json" -o replay.zip
 ```
 
 Repeat the LVS command with `swapped-schematic.json` and a new output filename to exercise the deliberate mismatch. The optical basis sidecar records signed port direction and power normalization for Touchstone exchange. The Python and notebook files in the replay archive recompute complex network algebra from the included native child measurements. Full-field agreement of that composition is checked independently with direct finite-height runs. [Independent interchange and layout evidence](verification/multiport-layout-interchange.json)
+
+In Studio, open **Studies & results → Measured optical circuit → Hierarchical circuit**. Use **Check physical pins** to compare the native mask and schematic. Choose the swapped schematic to inspect a failing connection. **Solve hierarchical circuit** displays the complex matrix. Select an input, output and wavelength to inspect a coefficient. Changing a child origin changes its optical reference planes. The original mask and its schematic can be replaced under **Import circuit, mask or schematic**.
+
+**Export circuit Python + notebook** includes the physical placements, network, original mask, schematic and reference result. Extract the archive, then run `python run.py` or execute `network.ipynb` in a local Python 3.11 environment with the included NumPy version. Both write `calculated-model.json`. The registered 16 cells/µm full-device calculation passed 48 of 48 signed comparisons at three wavelengths. Swapping the internal connections failed 24 of 48 tests. A result at a second mesh is required to claim intermesh agreement. [Full-device measurements and browser evidence](verification/hierarchical-four-port.json)

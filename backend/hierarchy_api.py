@@ -38,8 +38,7 @@ def evaluate(action, data):
         from .hierarchy_export import bundle
         if set(data) != {'network','placements','mask_base64','schematic'} or not isinstance(data['schematic'],dict):
             raise ValueError('Supply the measured network, physical origins, native mask and connectivity schematic.')
-        model = reduce_hierarchy(data['network'],data['placements'])
-        output = bundle(data['network'],data['placements'],model,
+        output = bundle(data['network'],data['placements'],
                         mask=decode_native_mask(data['mask_base64']),schematic=data['schematic'])
         return Response(output,media_type='application/zip',
                         headers={'Content-Disposition':'attachment; filename="hierarchical-circuit.zip"'})

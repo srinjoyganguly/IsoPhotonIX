@@ -6,27 +6,31 @@ from backend.calibrated_network import model_from_calibration,reduce_hierarchy,c
 from backend.circuit_models import model_from_job,network_bundle
 from backend.optical_touchstone import export_touchstone,import_touchstone
 from backend.direct_circuit import compare_direct
+from backend.hierarchy_export import bundle as hierarchy_bundle
 from .comparison_export import comparison_bundle
 
-__all__=['solve_circuit','model_from_calibration','reduce_hierarchy','compare_hierarchy','export_touchstone','import_touchstone','model_from_job','network_bundle','compare_direct','comparison_bundle']
+__all__=['solve_circuit','model_from_calibration','reduce_hierarchy','compare_hierarchy','export_touchstone','import_touchstone','model_from_job','network_bundle','compare_direct','comparison_bundle','hierarchy_bundle']
 
 def add_cli(commands):
     from pathlib import Path
     group=commands.add_parser('circuit',help='compose measured complex scattering models at their native reference planes')
     commands=group.add_subparsers(dest='operation',required=True)
-    for op in ('model','model-from-calibration','reduce-hierarchy','compare-hierarchy','touchstone-export','touchstone-import','solve','export','compare-direct','export-comparison'):
+    for op in ('model','model-from-calibration','reduce-hierarchy','export-hierarchy','compare-hierarchy','touchstone-export','touchstone-import','solve','export','compare-direct','export-comparison'):
         sub=commands.add_parser(op)
         sub.add_argument('input',type=Path,help='completed native job directory for model, else a versioned circuit JSON')
         if op.startswith('touchstone-'):
             sub.add_argument('--basis',required=True,type=Path,help='matching native optical basis and invalid-bin record')
-        if op in ('reduce-hierarchy','compare-hierarchy'):
+        if op in ('reduce-hierarchy','compare-hierarchy','export-hierarchy'):
             sub.add_argument('--placements',required=True,type=Path,help='JSON mapping of child names to physical x origins in µm')
-            sub.add_argument('--name',default='Measured subcircuit')
+            if op!='export-hierarchy':sub.add_argument('--name',default='Measured subcircuit')
+        if op=='export-hierarchy':
+            sub.add_argument('--mask',required=True,type=Path,help='original physical GDSII or OASIS mask')
+            sub.add_argument('--schematic',required=True,type=Path,help='expected physical pin connectivity JSON')
         if op in ('compare-direct','compare-hierarchy','export-comparison'):
             sub.add_argument('reference',type=Path,help='native full-device compact model JSON')
             for key,default in [('power-tolerance',.035),('complex-tolerance',.06),('phase-tolerance-rad',.12),('weak-power-threshold',.02),('weak-complex-tolerance',.04)]:
                 sub.add_argument('--'+key,type=float,default=default)
-        sub.add_argument('-o','--output',required=op in ('touchstone-export','touchstone-import','model','model-from-calibration','reduce-hierarchy','export','export-comparison'),type=Path,help='new output file')
+        sub.add_argument('-o','--output',required=op in ('touchstone-export','touchstone-import','model','model-from-calibration','reduce-hierarchy','export-hierarchy','export','export-comparison'),type=Path,help='new output file')
 
 
 def run_cli(args):
@@ -55,6 +59,13 @@ def run_cli(args):
             except BaseException:
                 for path in created:path.unlink(missing_ok=True)
                 raise
+            return 0
+        if args.operation=='export-hierarchy':
+            with args.placements.open('rb') as f:placements=parse_json(f.read(MAX_PROJECT_BYTES+1))
+            with args.schematic.open('rb') as f:schematic=parse_json(f.read(MAX_PROJECT_BYTES+1))
+            with args.mask.open('rb') as f:mask=f.read(4*1024*1024+1)
+            payload=hierarchy_bundle(data,placements,mask=mask,schematic=schematic)
+            with args.output.open('xb') as f:f.write(payload)
             return 0
         if args.operation=='export':
             bundle=network_bundle(data)

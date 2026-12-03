@@ -10,7 +10,12 @@ from . import calibrated_network, compact_network
 from .reproduce import _cell, _notebook
 
 
-def bundle(network, placements, reference, *, mask=None, schematic=None):
+def bundle(network, placements, *, mask=None, schematic=None):
+    reference = calibrated_network.reduce_hierarchy(network,placements)
+    if mask is not None and (len(mask)>4*1024*1024 or not mask.startswith((b'%SEMI-OASIS',bytes.fromhex('00060002')))):
+        raise ValueError('Choose a native GDSII or OASIS mask up to 4 MiB.')
+    if schematic is not None and (not isinstance(schematic,dict) or schematic.get('schema')!='isophotonix-abutment-lvs-v1'):
+        raise ValueError('Choose a supported physical pin schematic.')
     def encode(value):
         return (json.dumps(value, allow_nan=False, indent=2) + '\n').encode()
 
