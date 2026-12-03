@@ -34,7 +34,14 @@ async function main() {
         assert.deepEqual(displayed.map(Number),report.rows.map(r=>Number(r.area_um2[mode].toPrecision(7))));
         const status = await evidence.getByRole('status').innerText();
         assert.ok(status.startsWith(mode === 1 ? 'Open' : 'Passed'));
-        checks.push({mode:report.order[mode], finest_area_um2:Number(displayed.at(-1)), displayed_gates:status});
+        const independent=report.conforming_fem[mode===0?'quasi_TE':'quasi_TM'];
+        const areaPanel=evidence.getByRole('region',{name:'Independent conforming Maxwell solution'});
+        const areaText=await areaPanel.innerText();
+        assert.ok(areaText.includes(String(Number(independent.full_area_um2.toPrecision(7)))));
+        assert.ok(areaText.includes(independent.printed_one_percent_pass?'Within the 1%':'Outside the 1%'));
+        if(mode===1)assert.ok(areaText.includes('interface-resolved MPB'));
+        checks.push({mode:report.order[mode], finest_area_um2:Number(displayed.at(-1)), displayed_gates:status,
+          independent_area_um2:independent.full_area_um2,printed_one_percent_pass:independent.printed_one_percent_pass});
       }
       const link = component.getByRole('link',{name:'Download values, sources and refinement evidence'});
       const [download] = await Promise.all([page.waitForEvent('download'),link.click()]);
