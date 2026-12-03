@@ -28,6 +28,8 @@ import {ProjectDbrStudy} from './ProjectDbrStudy';
 const DbrResults=lazy(()=>import('./DbrResults').then(m=>({default:m.DbrResults})));
 import {ProjectFieldStudy,hasCausalSolid} from './ProjectFieldStudy';
 import {ProjectDiffraction, DiffractionAdmission, useDiffractionAdmission, useDiffractionTarget} from './ProjectDiffraction';
+import {AddFdfdStudy,FDFD_TARGET,FdfdAdmission,FdfdEdit,useFdfdAdmission} from './PeriodicFdfd';
+import {isFdfdStudy} from './projectStore';
 const DiffractionResults=lazy(()=>import('./DiffractionResults').then(m=>({default:m.DiffractionResults})));
 const LayoutProbe=lazy(()=>import('./LayoutProbe').then(m=>({default:m.LayoutProbe})));
 const FilmResults=lazy(()=>import('./FilmResults').then(m=>({default:m.FilmResults})));
@@ -40,7 +42,7 @@ const MatrixResults = lazy(()=>import('./ModalPorts').then(m=>({default:m.Matrix
 
 type Job = { id: string; status: string; waiting_for?: string; error?: string; logs?: string; result?: Record<string, unknown>; config?: {study_type:string;distances_um?:number[];resolution?:number;field_probe_um?:{x:number;y:number;z:number}}; project?: { id: string; study_id: string } };
 const targetKey = (t: {solver:string;device:string}) => t.solver + '/' + t.device;
-const targetsLabel = (t: {solver:string;device:string}) => (t.solver==='electrostatic-fvm'?'Electrostatic finite volume':t.solver==='angular-spectrum'?'Angular spectrum':t.solver==='eigenmode-expansion'?'Eigenmode expansion':t.solver === 'beamz' ? 'BeamZ' : t.solver === 'mpb' ? 'MPB' : t.solver === 'fourier-modal' ? 'Fourier modal' : t.solver === 'meep' ? 'Meep' : 'FDTDX') + ' · ' + t.device.toUpperCase();
+const targetsLabel = (t: {solver:string;device:string}) => (t.solver==='fdfd'?'Finite-difference frequency domain':t.solver==='electrostatic-fvm'?'Electrostatic finite volume':t.solver==='angular-spectrum'?'Angular spectrum':t.solver==='eigenmode-expansion'?'Eigenmode expansion':t.solver === 'beamz' ? 'BeamZ' : t.solver === 'mpb' ? 'MPB' : t.solver === 'fourier-modal' ? 'Fourier modal' : t.solver === 'meep' ? 'Meep' : 'FDTDX') + ' · ' + t.device.toUpperCase();
 export function ProjectStudies({ project, onChange, initialChoice }: { initialChoice?:StudyChoice; project: Project; onChange: (studies: ProjectStudy[]) => void }) {
   const [id, setId] = useState(initialChoice?(initialChoice.studyId??''):(project.studies[0]?.id??''));
   const [hint,setHint]=useState(initialChoice);
@@ -51,6 +53,8 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
   const planar=causal&&solid?.kind==='box'&&solid.size.x===project.geometry.domain.x&&solid.size.y===project.geometry.domain.y;
   const [newKind,setNewKind]=useState<NewStudyKind>(()=>initialChoice?.form??(
     project.geometry.name==='Dielectric-loaded electrodes'?'electrostatic':project.geometry.name==='Homogeneous scalar optical bench'?'wave':project.geometry.name.startsWith('Finite-wall dielectric ')?'eme':project.geometry.name==='Planar pulse circuit'?'beamz':project.geometry.name==='Symmetric dielectric slab modes'?'modes':project.geometry.name==='Passive DBR cavity'?'dbr':['Periodic diffraction cell','Multilevel blazed diffraction cell'].includes(project.geometry.name)?'periodic':planar?'film':project.geometry.objects.some(o=>o.id==='core-right')?'modal':'field'));
+  const fdfdStudy=study&&isFdfdStudy(study)?study:undefined;
+  const fdfdValidation=useFdfdAdmission(project,editing?undefined:fdfdStudy);
   const electrostatic=study?isElectrostaticStudy(study):newKind==='electrostatic';
   const electroStudy=study&&isElectrostaticStudy(study)?study:undefined;
   const electroValidation=useElectrostaticAdmission(project,editing?undefined:electroStudy);
@@ -83,12 +87,12 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
   const fieldValidation=useStudyAdmission<unknown>(project,editing?undefined:checkedField);
   const guideStudy=study&&isNativeGuideStudy(study)?study:undefined;
   const guideCheck=useStudyAdmission<unknown>(project,editing?undefined:guideStudy);
-  const invalidConfig=(electrostatic&&!electroValidation.data)||(!!guideStudy&&!guideCheck.data)||(wave&&!waveValidation.data)||(eme&&!emeValidation.data)||(beamz&&!beamzValidation.data)||(modes&&!modeValidation.data)||(dbr&&!dbrValidation.data)||(periodic&&!periodicValidation.data)||(film&&!filmValidation.data)||(modal&&!validation.data?.valid)||(!!checkedField&&!fieldValidation.data);
+  const invalidConfig=(!!fdfdStudy&&!fdfdValidation.data)||(electrostatic&&!electroValidation.data)||(!!guideStudy&&!guideCheck.data)||(wave&&!waveValidation.data)||(eme&&!emeValidation.data)||(beamz&&!beamzValidation.data)||(modes&&!modeValidation.data)||(dbr&&!dbrValidation.data)||(periodic&&!periodicValidation.data)||(film&&!filmValidation.data)||(modal&&!validation.data?.valid)||(!!checkedField&&!fieldValidation.data);
   const [compareOpen, setCompareOpen] = useState(false);
   const [circuitOpen,setCircuitOpen]=useState(false);
   const circuitButton=useRef<HTMLButtonElement>(null);
   const compareButton = useRef<HTMLButtonElement>(null);
-  const nativeForm=!(electrostatic||guideStudy||periodic||modes||eme||beamz||wave);
+  const nativeForm=!(fdfdStudy||electrostatic||guideStudy||periodic||modes||eme||beamz||wave);
   const [pickedTarget,setPickedTarget]=useState('');
   const route=nativeForm?(editing?(pickedTarget||(study?targetKey(study.settings):'')):(study?targetKey(study.settings):'')):'';
   const [error,setError]=useState('');
@@ -112,6 +116,7 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
   const emeTarget=useModeTarget(!!emeStudy&&!editing,retry,'/api/modes/eme/target');
   const beamzTarget=useModeTarget(!!beamzStudy&&!editing,retry,'/api/beamz/planar/target?device='+(beamzStudy?.settings.device??''));
   const modeTarget=useModeTarget(!!modeStudy&&!editing,retry);
+  const fdfdTarget=useModeTarget(!!fdfdStudy&&!editing,retry,FDFD_TARGET);
   const periodicTarget=useDiffractionTarget(editing?'':periodicStudy?.settings.device??'',retry);
   const [pageSize, setPageSize] = useState(0);
   const job = jobs.find(j => j.id === jobId && j.project?.study_id === id);
@@ -180,7 +185,7 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
       setJobs(old=>old.map(j=>j.id===value?full:j));
     } catch(e) {setError((e as Error).message);}
   }
-  const available = !!study && (electrostatic ? !!electroTarget?.available : guideStudy ? !!guideTarget?.available : wave ? !!waveTarget?.available : eme ? !!emeTarget?.available : beamz ? !!beamzTarget?.available : modes ? !!modeTarget?.available : periodic ? !!periodicTarget?.available : targets.some(t => t.available && targetKey(t) === targetKey(study.settings)));
+  const available = !!study && (fdfdStudy ? !!fdfdTarget?.available : electrostatic ? !!electroTarget?.available : guideStudy ? !!guideTarget?.available : wave ? !!waveTarget?.available : eme ? !!emeTarget?.available : beamz ? !!beamzTarget?.available : modes ? !!modeTarget?.available : periodic ? !!periodicTarget?.available : targets.some(t => t.available && targetKey(t) === targetKey(study.settings)));
   const previous = jobs.filter(j => j.project?.study_id === id);
   return <section className="study-workspace"><aside className="studio-card"><h2>Studies</h2>
     {project.studies.map(s => <button key={s.id} aria-pressed={id === s.id} className="study-link" onClick={() => select(s.id)}>{s.name}<small>{targetsLabel(s.settings)}</small></button>)}
@@ -203,7 +208,7 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
   </aside><article className="studio-card study-content">
     {project.material_fit&&<MaterialFitOrigin project={project}/>}
     <h2>{study?.name ?? (electrostatic?'New electrostatic study':wave?'New scalar wave study':eme?'New mode-matching study':beamz?'New planar pulse study':modes?'New guided-mode study':dbr?'New DBR cavity study':periodic?'New diffraction study':film?'New causal-film study':modal?'New two-port study':'New field study')}</h2>
-    <p className="studio-muted">{electrostatic ? 'Apply electrode voltages across this y–z dielectric cross-section. Inspect potential, signed electric fields and capacitance per metre along x.' : guideStudy ? 'Excite the finite-height strip with its original Ey sheet or plane. Inspect the actual fields. This source measures neither normalized transmission nor mode purity.' : wave ? 'Propagate a coherent scalar wave in a homogeneous optical bench. Inspect diffraction, phase, power and sampling at each physical observation plane.' : eme ? 'Match both propagation directions across the actual dielectric sections. Inspect the fundamental S matrix, power in other modes and local interface errors.' : beamz ? 'Launch a guided pulse through the current planar circuit. Compare complex transmission, reflection and measured fields to a matched straight guide.' : modes ? 'Solve the guided bands of a symmetric dielectric slab. Inspect propagation and group indices, cutoff and complex modal fields for each wavelength.' : dbr ? 'Measure passive resonance decay, mirror leakage and core absorption in a longitudinal DBR cavity. An optional effective model uses the measured loss rates to predict single-mode emission.' : periodic ? 'Illuminate one periodic cell with a TE or TM plane wave. Inspect the field and the reflected and transmitted power in each diffraction order.' : film ? 'Measure reflection, transmission and absorption of a uniform dispersive film in vacuum. Compare its face-referenced field amplitudes with the analytic slab solution.' : modal ? 'Measure the fundamental guided mode at two physical planes. Each port launches a reference and a device run to determine complex transmission and reflection.' : 'Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.'}</p>
+    <p className="studio-muted">{fdfdStudy?'Solve the TE field of one periodic x–z cell on a finite-difference grid. Inspect signed diffraction amplitudes, normal powers and the linear-system residual.' : electrostatic ? 'Apply electrode voltages across this y–z dielectric cross-section. Inspect potential, signed electric fields and capacitance per metre along x.' : guideStudy ? 'Excite the finite-height strip with its original Ey sheet or plane. Inspect the actual fields. This source measures neither normalized transmission nor mode purity.' : wave ? 'Propagate a coherent scalar wave in a homogeneous optical bench. Inspect diffraction, phase, power and sampling at each physical observation plane.' : eme ? 'Match both propagation directions across the actual dielectric sections. Inspect the fundamental S matrix, power in other modes and local interface errors.' : beamz ? 'Launch a guided pulse through the current planar circuit. Compare complex transmission, reflection and measured fields to a matched straight guide.' : modes ? 'Solve the guided bands of a symmetric dielectric slab. Inspect propagation and group indices, cutoff and complex modal fields for each wavelength.' : dbr ? 'Measure passive resonance decay, mirror leakage and core absorption in a longitudinal DBR cavity. An optional effective model uses the measured loss rates to predict single-mode emission.' : periodic ? 'Illuminate one periodic cell with a TE or TM plane wave. Inspect the field and the reflected and transmitted power in each diffraction order.' : film ? 'Measure reflection, transmission and absorption of a uniform dispersive film in vacuum. Compare its face-referenced field amplitudes with the analytic slab solution.' : modal ? 'Measure the fundamental guided mode at two physical planes. Each port launches a reference and a device run to determine complex transmission and reflection.' : 'Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.'}</p>
     {route&&!probed&&<p role="status">Checking the selected execution target…</p>}
     {targetError && <p className="studio-error" role="alert">{targetError}</p>}
     {electroTarget&&!electroTarget.available&&<p role="alert">{electroTarget.reason}</p>}
@@ -212,14 +217,17 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
     {emeTarget&&!emeTarget.available&&<p role="alert">{emeTarget.reason}</p>}
     {beamzTarget&&!beamzTarget.available&&<p role="alert">{beamzTarget.reason}</p>}
     {modeTarget&&!modeTarget.available&&<p role="alert">{modeTarget.reason}</p>}
+    {fdfdTarget&&!fdfdTarget.available&&<p role="alert">{fdfdTarget.reason}</p>}
     {periodicTarget&&!periodicTarget.available&&<p role="alert">{periodicTarget.reason}</p>}
-    {((!electrostatic&&!guideStudy&&!wave&&!eme&&!beamz&&!modes&&!periodic&&targetError)||(electroTarget&&!electroTarget.available)||(guideTarget&&!guideTarget.available)||(waveTarget&&!waveTarget.available)||(emeTarget&&!emeTarget.available)||(beamzTarget&&!beamzTarget.available)||(modeTarget&&!modeTarget.available)||(periodicTarget&&!periodicTarget.available)) && <button className="studio-action" onClick={() => setRetry(n => n + 1)}>Refresh execution targets</button>}
+    {((!fdfdStudy&&!electrostatic&&!guideStudy&&!wave&&!eme&&!beamz&&!modes&&!periodic&&targetError)||(fdfdTarget&&!fdfdTarget.available)||(electroTarget&&!electroTarget.available)||(guideTarget&&!guideTarget.available)||(waveTarget&&!waveTarget.available)||(emeTarget&&!emeTarget.available)||(beamzTarget&&!beamzTarget.available)||(modeTarget&&!modeTarget.available)||(periodicTarget&&!periodicTarget.available)) && <button className="studio-action" onClick={() => setRetry(n => n + 1)}>Refresh execution targets</button>}
             {editing || !study ? (electrostatic ? <ProjectElectrostatic key={electroStudy?.id??'new-electrostatic'} project={project} study={electroStudy} onApply={apply}/> : guideStudy ? <ProjectNativeGuide key={guideStudy.id} project={project} study={guideStudy} onApply={apply}/> : wave ? <ProjectScalarWave bindings={hint?.bindings} key={waveStudy?.id??'new-wave'} project={project} study={waveStudy} onApply={apply}/> : eme ? <ProjectEme key={emeStudy?.id??'new-eme'} project={project} study={emeStudy} onApply={apply}/> : beamz
       ? <ProjectBeamzPlanar bindings={hint?.bindings} key={beamzStudy?.id??'new-beamz'} project={project} study={beamzStudy} onApply={apply}/>
       : modes
       ? <ProjectSlabModes key={modeStudy?.id??'new-modes'} project={project} study={modeStudy} onApply={apply}/>
       : dbr
       ? <ProjectDbrStudy key={dbrStudy?.id??'new-dbr'} project={project} study={dbrStudy} targets={targets} onTargetChange={setPickedTarget} onApply={apply}/>
+      : fdfdStudy
+      ? <FdfdEdit project={project} study={fdfdStudy} onApply={apply}/>
       : periodic
       ? <ProjectDiffraction preferredPolarization={hint?.studyType==='periodic-tm'?'periodic-tm':hint?.studyType==='periodic-te'?'periodic-te':undefined} key={periodicStudy?.id??'new-periodic'} project={project} study={periodicStudy} onApply={apply}/>
       : film
@@ -237,6 +245,8 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
         ? [['Execution target',targetsLabel(study.settings)],['Polarization',study.settings.polarization],['Modal orders','0–'+(study.settings.mode_count-1)],['Wavelengths',study.settings.wavelength_um.join(', ')+' µm'],['Resolution',study.settings.resolution+' cells/µm']]
         : isDbrStudy(study)
         ? [['Execution target',targetsLabel(study.settings)],['Resolution',study.settings.resolution+' cells/µm'],['Core D conductivity',study.settings.sigma_d_per_um+' c/µm'],['Carrier and photon model',study.settings.active_model?'Enabled':'Off']]
+        : isFdfdStudy(study)
+        ? [['Execution target',targetsLabel(study.settings)],['Polarization','TE · Ey'],['Lateral cells per period',String(study.settings.cells_per_period)],['Wavelengths',study.settings.wavelength_um.join(', ')+' µm'],['Incidence',study.settings.incidence_deg+'°']]
         : isPeriodicStudy(study)
         ? [['Execution target',targetsLabel(study.settings)],['Polarization',study.settings.study_type==='periodic-tm'?'TM · Hy':'TE · Ey'],['Fourier orders',String(2*study.settings.half_orders+1)],['Wavelengths',study.settings.wavelength_um.join(', ')+' µm'],['Incidence',study.settings.incidence_deg+'°']]
         : !isFieldStudy(study)
@@ -251,11 +261,13 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
       {modes&&<ModeAdmission check={modeValidation}/>}
       {dbr&&dbrValidation.error&&<p className="studio-error" role="alert">{dbrValidation.error}</p>}
       {modal && <ModalAdmission value={validation}/>}
+      {fdfdStudy&&<FdfdAdmission check={fdfdValidation}/>}
+      {periodicStudy?.settings.study_type==='periodic-te'&&<AddFdfdStudy key={periodicStudy.id} project={project} source={periodicStudy} onCreated={(next,added)=>{onChange(next.studies);select(added.id);}}/>}
       {periodic && <DiffractionAdmission check={periodicValidation}/>}
       {film && <FilmAdmission admission={filmValidation}/>}
       {checkedField&&fieldValidation.error&&<p role="alert" className="studio-error">{fieldValidation.error}</p>}
       {checkedField&&fieldValidation.data!==undefined&&checkedField.settings.field_probe_um&&<p className="studio-muted">Electric-field probe at ({Object.values(checkedField.settings.field_probe_um).join(', ')}) µm · native Meep interpolation</p>}
-      <div className="studio-tools"><button className="studio-action primary" disabled={busy || !available || !!running || invalidConfig} onClick={()=>void run()}>{busy ? 'Submitting…' : electrostatic ? 'Run electrostatic study' : guideStudy ? 'Run native waveguide study' : wave ? 'Run scalar wave study' : eme ? 'Run mode-matching study' : beamz ? 'Run planar pulse study' : modes ? 'Run guided-mode study' : dbr ? 'Run cavity study' : periodic ? 'Run diffraction study' : film ? 'Run causal-film study' : modal ? 'Run two-port study' : 'Run field study'}</button>
+      <div className="studio-tools"><button className="studio-action primary" disabled={busy || !available || !!running || invalidConfig} onClick={()=>void run()}>{busy ? 'Submitting…' : fdfdStudy ? 'Run finite-difference study' : electrostatic ? 'Run electrostatic study' : guideStudy ? 'Run native waveguide study' : wave ? 'Run scalar wave study' : eme ? 'Run mode-matching study' : beamz ? 'Run planar pulse study' : modes ? 'Run guided-mode study' : dbr ? 'Run cavity study' : periodic ? 'Run diffraction study' : film ? 'Run causal-film study' : modal ? 'Run two-port study' : 'Run field study'}</button>
         <button className="studio-action" onClick={() => {setPickedTarget('');setEditing(true);}}>Edit study</button><CodeExport value={project} projectStudyId={study.id} disabled={invalidConfig} /></div>
       <details className="studio-queue"><summary>Schedule a study</summary>
         <label>Queue priority<select value={priority} onChange={e=>setPriority(e.target.value)}>
@@ -291,7 +303,7 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
         : job.config?.study_type==='beamz-planar'?<Suspense fallback={<p role="status">Reading native pulse fields…</p>}><BeamzPlanarResults key={job.id} id={job.id}/></Suspense>
         : job.config?.study_type==='slab-modes'?<Suspense fallback={<p role="status">Reading measured guided modes…</p>}><SlabModeResults key={job.id} id={job.id}/></Suspense>
         : job.config?.study_type==='dbr-cavity-1d'?<Suspense fallback={<p role="status">Reading the cavity measurement…</p>}><DbrResults key={job.id} id={job.id}/></Suspense>
-        : (job.config?.study_type==='periodic-te'||job.config?.study_type==='periodic-tm')?<Suspense fallback={<p role="status">Reading diffraction orders and fields…</p>}><DiffractionResults key={job.id} id={job.id}/></Suspense>
+        : (job.config?.study_type==='periodic-te'||job.config?.study_type==='periodic-tm'||job.config?.study_type==='periodic-fdfd')?<Suspense fallback={<p role="status">Reading diffraction orders and fields…</p>}><DiffractionResults key={job.id} id={job.id} finiteDifference={job.config?.study_type==='periodic-fdfd'}/></Suspense>
         : job.config?.study_type==='causal-film-1d' ? <Suspense fallback={<p role="status">Reading measured film spectrum…</p>}><FilmResults key={job.id} id={job.id}/></Suspense>
         : job.config?.study_type==='waveguide-ports-3d' ? <>
           <Suspense fallback={<p role="status">Opening the measured matrix…</p>}><MatrixResults key={job.id} job={{id:job.id,config:{study_type:'waveguide-ports-3d'}}}/></Suspense>

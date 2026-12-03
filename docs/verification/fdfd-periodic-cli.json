@@ -1,0 +1,28 @@
+{
+  "procedure": "scripts/check_fdfd_cli_parity.py",
+  "job_id": "8a6e4301a695493db9796a27303bbfae",
+  "study_id": "fdfd-1",
+  "installed_project_matches_studio": true,
+  "duplicate_rejected_without_file": true,
+  "installed_spectrum_matches_studio": true,
+  "independently_acquired_config_matches": true,
+  "studio_arrays_sha256": "537e270d812799b44a04b8963586298c9f289837649bc3e988daa8ba612cbb50",
+  "prior_native_arrays_sha256": "916decbbdb73349d5ea036b29b45020dbb6541fa17cc73133eb39c5717394457",
+  "native_max_absolute_by_array": {
+    "depth_um": 0.0,
+    "epsilon": 0.0,
+    "grid_field": 1.9939633339640448e-14,
+    "orders": 0.0,
+    "power_r": 2.636779683484747e-16,
+    "power_t": 1.2212453270876722e-15,
+    "r": 1.415572621838898e-15,
+    "t": 1.9596694387340304e-15,
+    "valid_bin": 0.0,
+    "wavelength_um": 0.0,
+    "x_um": 0.0
+  },
+  "native_eligibility_identical": true,
+  "native_absolute_tolerance": 1e-11,
+  "temporary_allocated_before_cleanup_bytes": 172032,
+  "temporary_allocated_after_cleanup_bytes": 0
+}

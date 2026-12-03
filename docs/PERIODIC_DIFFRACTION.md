@@ -13,15 +13,27 @@ The amplitude of the incident Ey or Hy plane wave is one at the front material f
 
 The study accepts axis-aligned rectangular regions, positive real scalar indices and one shared groove medium. A slanted wall is represented by horizontal slices with periodic wraparound at the cell boundary. Refine slice count and Fourier order independently. A cascade of interface scattering matrices handles deep stacks without exponentially growing evanescent propagators. The field is reconstructed inside every layer from both forward and backward waves. The solver describes an infinite periodic cell. Finite-width grating couplers, apodization and fiber overlap need separate simulations.
 
+## Compare the same cell with finite differences
+
+Open a saved Fourier **TE** study in **Studies & results → Compare with finite differences**. Choose the CPU target explicitly, enter 32–192 lateral cells per period and add the study. The companion uses the same editable dielectric boxes, wavelength samples, incidence and front/rear reference planes. Save the project to retain both studies. The finite-difference study has its own settings and job history.
+
+The scalar Ey equation uses a periodic Bloch boundary across x and outgoing discrete channels in the upper and lower media. The solver admits up to nine increasing vacuum wavelengths, incidence angles up to ±45°, at least eight grid cells per shortest material wavelength and no more than 24,000 physical cells per wavelength. The reported mesh shape and pitch are ordered z, x. The plotted field samples lie at interior cell centers.
+
+After a run, select an order and wavelength to inspect its signed amplitude, normal power and phase. Each wavelength reports the relative algebraic residual and discrete flux imbalance. A grazing order or mismatch between discrete and continuum propagation classifications masks the corresponding wavelength. As with the Fourier study, weak orders with normal power at or below 0.01 have unresolved displayed phase. This measures one periodic, invariant TE cell. Finite-device and fiber coupling require their own launch, geometry and collection model.
+
+The native qualification passed 65 of 69 original checks. At normal incidence, the asymmetric and historical multiorder cells exceeded one or more original mesh or independent Meep tolerances. All 20 supplemental checks at 160 and 192 cells per period passed. The earlier differences remain recorded. The interactive 64-cell asymmetric example at +20° and 1.55 µm gave transmitted order −1 power 0.24882029 and front-to-rear phase −1.73693221 rad. Its saved Python and notebook reproduced all 11 native arrays exactly. [Original checks](verification/fdfd-periodic-independent.json) · [Finer grids](verification/fdfd-periodic-refinement.json) · [Installed Studio measurement](verification/fdfd-periodic-studio.json) · [Code and notebook verification](verification/fdfd-periodic-replays.json) · [Independent acquisition and CLI comparison](verification/fdfd-periodic-cli.json)
+
 ## Reproduce a project from Python or the CLI
 
 ```bash
 isophotonix diffraction example --polarization tm --device cpu -o blazed.json
 isophotonix diffraction slanted --device cpu -o slanted.json
+isophotonix diffraction example --polarization te --device cpu -o tooth.json
+isophotonix diffraction fdfd-project tooth.json --study-id diffraction-1 --cells-per-period 64 --target fdfd/cpu -o checked-tooth.json
 isophotonix diffraction spectrum /path/to/completed/run -o order-fields.json
 ```
 
-Open the generated project in Studio to edit or run it. The Python entry points are `isophotonix.diffraction.SlantedGrating`, `example_periodic_project` and `read_diffraction_result`. NumPy performs the CPU solve. The separate JAX worker implements the explicit NVIDIA route. Consult the device receipts and implementation versions for any coverage or performance claim. Host configuration, layer construction, validation and serialisation are separate from the numerical GPU work.
+Open the generated project in Studio to edit or run it. The Python entry points are `isophotonix.diffraction.SlantedGrating`, `example_periodic_project`, `fdfd_project`, `read_diffraction_result`. The finite-difference solve uses a SciPy CPU worker. The Fourier CPU study uses NumPy, and its explicit NVIDIA route uses a separate JAX worker. The receipts identify which calculations ran on the selected device and which steps used the host.
 
 ## Local target measurements
 

@@ -22,8 +22,11 @@ export function DiffractionAdmission({check}:{check:ReturnType<typeof useDiffrac
   if(check.error)return <p role="alert" className="studio-error">{check.error}</p>;
   const c=check.data;if(!c)return check.checking?<p role="status">Checking the periodic bar geometry…</p>:null;
   return <div aria-label="Periodic geometry check"><p>Period {c.period_um} µm · {2*c.half_orders+1} Fourier orders · incidence from the upper z face</p>
-    <div className="mesh-scroll"><table><caption>Compiled layers, front to rear</caption><thead><tr><th>Layer</th><th>Depth (µm)</th><th>Fill fraction</th><th>Bar index</th><th>Groove index</th></tr></thead>
-      <tbody>{c.layers.map((l,i)=><tr key={i}><th>{i+1}</th><td>{Number(l.thickness_um.toPrecision(7))}</td><td>{Number(l.fill.toPrecision(7))}</td><td>{l.ridge_index}</td><td>{l.groove_index}</td></tr>)}</tbody></table></div></div>;
+    <LayerTable layers={c.layers}/></div>;
+}
+export function LayerTable({layers}:{layers:SpectralLayer[]}){
+  return <div className="mesh-scroll"><table><caption>Compiled layers, front to rear</caption><thead><tr><th>Layer</th><th>Depth (µm)</th><th>Fill fraction</th><th>Bar index</th><th>Groove index</th></tr></thead>
+      <tbody>{layers.map((l,i)=><tr key={i}><th>{i+1}</th><td>{Number(l.thickness_um.toPrecision(7))}</td><td>{Number(l.fill.toPrecision(7))}</td><td>{l.ridge_index}</td><td>{l.groove_index}</td></tr>)}</tbody></table></div>;
 }
 type FormProps={preferredPolarization?:'periodic-te'|'periodic-tm';project:Project;study?:PeriodicStudy;onApply:(s:PeriodicStudy)=>void};
 export function ProjectDiffraction(props:FormProps){

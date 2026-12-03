@@ -6,9 +6,27 @@ from .project import save_project
 from backend.periodic import PeriodicTE, example_periodic, example_blazed
 from backend.periodic_project import example_periodic_project
 from backend.slanted_grating import SlantedGrating
-from backend.periodic_results import response as read_diffraction_result
+from backend.periodic_results import response as _read_fourier_result
 
-__all__ = ['SlantedGrating', 'PeriodicTE', 'example_periodic_project', 'read_diffraction_result']
+__all__ = ['SlantedGrating', 'PeriodicTE', 'example_periodic_project', 'read_diffraction_result','fdfd_project']
+
+
+def read_diffraction_result(directory):
+    """Read and validate the stored finite-difference or Fourier diffraction arrays."""
+    from backend.archive_io import open_artifact
+    path=Path(directory)
+    with open_artifact(path/'metadata.json') as stream:
+        kind=json.load(stream).get('config',{}).get('study_type')
+    if kind=='periodic-fdfd':
+        from backend.fdfd_results import response
+        return response(path)
+    return _read_fourier_result(path)
+
+
+def fdfd_project(project, study_id, cells_per_period, *, target):
+    """Derive a new scalar TE frequency-domain grid study from the supplied Fourier project."""
+    from backend.fdfd_project import add_fdfd_study
+    return add_fdfd_study(project, study_id, cells_per_period, target)
 
 
 def add_cli(commands):
@@ -22,13 +40,24 @@ def add_cli(commands):
     slant.add_argument('--design',type=Path,help='JSON containing SlantedGrating physical parameters (defaults to the filed Ansys optimum)')
     slant.add_argument('--device',choices=('cpu','gpu'),required=True)
     slant.add_argument('--output','-o',required=True,type=Path)
+    derived=actions.add_parser('fdfd-project',help='add an independent TE finite-difference frequency-domain study to the same physical scene')
+    derived.add_argument('project',type=Path)
+    derived.add_argument('--study-id',required=True,help='existing Fourier TE study ID')
+    derived.add_argument('--cells-per-period',type=int,required=True)
+    derived.add_argument('--target',choices=('fdfd/cpu',),required=True)
+    derived.add_argument('--output','-o',type=Path,required=True)
     inspect=actions.add_parser('spectrum',help='read order powers, signed amplitudes and the sampled complex field')
     inspect.add_argument('run',type=Path)
     inspect.add_argument('--output','-o',type=Path)
 
 
 def run_cli(args):
-    if args.operation=='slanted':
+    if args.operation=='fdfd-project':
+        from .project import read_project
+        project=read_project(args.project)
+        derived=fdfd_project(project,args.study_id,args.cells_per_period,target=args.target)
+        print(save_project(derived,args.output))
+    elif args.operation=='slanted':
         data=json.loads(args.design.read_bytes()) if args.design else {}
         print(save_project(SlantedGrating.model_validate({**data,'device':args.device}).project(),args.output))
     elif args.operation=='example':

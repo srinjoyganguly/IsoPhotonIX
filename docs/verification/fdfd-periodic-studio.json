@@ -1,0 +1,82 @@
+{
+  "procedure": "scripts/check_fdfd_studio.cjs",
+  "errors": [],
+  "external": [],
+  "probes": [
+    "/api/periodic/target?device=cpu",
+    "/api/periodic/fdfd/target",
+    "/api/periodic/fdfd/target",
+    "/api/periodic/target?device=cpu",
+    "/api/periodic/fdfd/target",
+    "/api/periodic/fdfd/target",
+    "/api/periodic/fdfd/target",
+    "/api/periodic/target?device=cpu",
+    "/api/periodic/fdfd/target",
+    "/api/periodic/fdfd/target"
+  ],
+  "screens": [
+    {
+      "width": 1440,
+      "field_visible": true
+    },
+    {
+      "width": 320,
+      "field_visible": true
+    }
+  ],
+  "downloads": [
+    {
+      "name": "edited-project.json",
+      "bytes": 2310,
+      "sha256": "59d096220988b1a630ab77c5b1b486abf073735514490a2b50f614d47f68e296"
+    },
+    {
+      "name": "design.zip",
+      "bytes": 285835,
+      "sha256": "ca9509b058ce09ebc75234d3e1fa15ae3b4c6001a6e4f7116664d66038980e37"
+    },
+    {
+      "name": "response.json",
+      "bytes": 160619,
+      "sha256": "21955e141e27d26e52042b578c5fca91a056b498674d67f44262339d91af51d0"
+    },
+    {
+      "name": "completed.zip",
+      "bytes": 581709,
+      "sha256": "ff1dcb2c7eec735796369ab7f5195ed973d071592559334098cc82963b38b3b3"
+    }
+  ],
+  "job_id": "8a6e4301a695493db9796a27303bbfae",
+  "study_id": "fdfd-1",
+  "geometry_and_fourier_study_preserved": true,
+  "bad_incidence_and_duplicate_rejected": true,
+  "actual": {
+    "target": "CPU",
+    "grid": [
+      14,
+      64
+    ],
+    "cell_pitch_um": [
+      0.03571428571428571,
+      0.0375
+    ],
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "waves": [
+      1.5,
+      1.55,
+      1.6
+    ],
+    "selected_wavelength_um": 1.55,
+    "order": -1,
+    "transmitted_power": 0.2488202885095738,
+    "signed_phase_rad": -1.736932208950014,
+    "algebraic_residual": 1.238491555783851e-14,
+    "flux_imbalance": 4.440892098500626e-16,
+    "sampled_Ey_imag": 0.40408220983356763,
+    "wall_s": 0.03167148699867539
+  }
+}

@@ -17,7 +17,7 @@ def replay(bundle,controller,solver):
     result={}
     with ZipFile(bundle) as z:
         cfg=json.loads(z.read('config.json'))
-        assert cfg['study_type'] in ('periodic-te','periodic-tm','slab-modes','beamz-planar','planar-eme','waveguide-3d','electrostatic-capacitance')
+        assert cfg['study_type'] in ('periodic-te','periodic-tm','periodic-fdfd','slab-modes','beamz-planar','planar-eme','waveguide-3d','electrostatic-capacitance','causal-film-1d')
         project=json.loads(z.read('project.json'))
         expected=json.loads(z.read('reference/metadata.json'))
         for name in z.namelist():
@@ -31,7 +31,7 @@ def replay(bundle,controller,solver):
                 z.extractall(run)
                 env={**os.environ,'PATH':str(controller.parent)+os.pathsep+os.environ['PATH'],
                      'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MPLCONFIGDIR':str(run/'mpl'),
-                     'ISOPHOTONIX_PERIODIC_CPU_PYTHON':str(solver),'FDTDX_PYTHON':str(solver),'MPB_PYTHON':str(solver),'MEEP_PYTHON':str(solver),'ISOPHOTONIX_ELECTROSTATIC_PYTHON':str(solver),'ISOPHOTONIX_EME_PYTHON':str(solver),'BEAMZ_PYTHON':str(solver)}
+                     'ISOPHOTONIX_FDFD_PYTHON':str(solver),'ISOPHOTONIX_PERIODIC_CPU_PYTHON':str(solver),'FDTDX_PYTHON':str(solver),'MPB_PYTHON':str(solver),'MEEP_PYTHON':str(solver),'ISOPHOTONIX_ELECTROSTATIC_PYTHON':str(solver),'ISOPHOTONIX_EME_PYTHON':str(solver),'BEAMZ_PYTHON':str(solver)}
                 env.pop('PYTHONPATH',None)
                 if route=='python':
                     cmd=[str(controller),'study.py','--output','computed']
@@ -61,7 +61,7 @@ def replay(bundle,controller,solver):
                     images=sum('image/png' in o.get('data',{}) for c in cells for o in c.get('outputs',[]))
                     assert images>0
                     result[route].update(rendered_png_outputs=images,executed_code_cells=sum(c['cell_type']=='code' and c['execution_count'] is not None for c in cells))
-    return {'schema':{'electrostatic-capacitance':'isophotonix-electrostatic-export-replay-v1','waveguide-3d':'isophotonix-native-waveguide-export-replay-v1','planar-eme':'isophotonix-planar-eme-export-replay-v1','slab-modes':'isophotonix-slab-mode-export-replay-v1','beamz-planar':'isophotonix-beamz-planar-export-replay-v1'}.get(cfg['study_type'],'isophotonix-periodic-export-replay-v1'),'project_id':project['id'],'study_type':cfg['study_type'],'solver':cfg['solver'],
+    return {'schema':{'periodic-fdfd':'isophotonix-periodic-fdfd-export-replay-v1','causal-film-1d':'isophotonix-causal-film-export-replay-v1','electrostatic-capacitance':'isophotonix-electrostatic-export-replay-v1','waveguide-3d':'isophotonix-native-waveguide-export-replay-v1','planar-eme':'isophotonix-planar-eme-export-replay-v1','slab-modes':'isophotonix-slab-mode-export-replay-v1','beamz-planar':'isophotonix-beamz-planar-export-replay-v1'}.get(cfg['study_type'],'isophotonix-periodic-export-replay-v1'),'project_id':project['id'],'study_type':cfg['study_type'],'solver':cfg['solver'],
             'bundle_sha256':hashlib.sha256(bundle.read_bytes()).hexdigest(),'reference_device':expected['actual_device'],'replays':result}
 
 
