@@ -67,7 +67,7 @@ class BuildIdentityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             ui = root/'frontend'
-            sources = ['src/main.ts','index.html','package.json','pnpm-lock.yaml','tsconfig.json','vite.config.ts']
+            sources = ['src/main.ts','index.html','package.json','pnpm-lock.yaml', 'pnpm-workspace.yaml','tsconfig.json','vite.config.ts']
             outputs = ['assets/main.js','index.html','.vite/manifest.json']
             for parent, paths in [(ui,sources),(ui/'dist',outputs)]:
                 for name in paths:

@@ -15,7 +15,7 @@ class StudioBuildIdentityTests(unittest.TestCase):
         self.root = Path(self.space.name)
         self.front = self.root/'frontend'
         self.dist = self.front/'dist'
-        self.files = ['src/App.tsx', 'index.html', 'package.json', 'pnpm-lock.yaml', 'tsconfig.json', 'vite.config.ts']
+        self.files = ['src/App.tsx', 'index.html', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vite.config.ts']
         self.assets = ['index.html', '.vite/manifest.json', 'assets/screen.js']
         for folder, names in [(self.front, self.files), (self.dist, self.assets)]:
             for name in names:
