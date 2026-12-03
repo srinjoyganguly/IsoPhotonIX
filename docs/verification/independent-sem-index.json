@@ -1,0 +1,227 @@
+{
+  "protocol_sha256": "582f6e572cf3d8557dd8d47f7564427d0013fe57db36a4d11272892ff09f6473",
+  "protocol": "independent-sem-index-protocol.json",
+  "profiles": [
+    {
+      "bottom_nm": 470,
+      "top_nm": 448.3,
+      "results": {
+        "neff": {
+          "simulated": 2.3369696147590875,
+          "measured": 2.355,
+          "quoted_half_width": 0.002,
+          "signed_difference": -0.018030385240912494,
+          "inside_published_band": false
+        },
+        "ng": {
+          "simulated": 4.253584622574382,
+          "measured": 4.2739,
+          "quoted_half_width": 0.0042,
+          "signed_difference": -0.020315377425617953,
+          "inside_published_band": false
+        }
+      },
+      "mesh_controls": [
+        {
+          "cells_over_height": 8,
+          "span_um": 3.0,
+          "flipped": false,
+          "neff": 2.3370277021273163,
+          "ng": 4.253340448507569,
+          "ng_by_step_nm": {
+            "5.0": 4.253333216685435,
+            "2.5": 4.253340448507569
+          },
+          "minimum_te_fraction": 0.9763783796182309,
+          "signed_field_dofs": 22497,
+          "worker_s": 58.71614738300377
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 3.0,
+          "flipped": false,
+          "neff": 2.3369696147590875,
+          "ng": 4.253584622574382,
+          "ng_by_step_nm": {
+            "5.0": 4.253577389346936,
+            "2.5": 4.253584622574382
+          },
+          "minimum_te_fraction": 0.976355980572589,
+          "signed_field_dofs": 39713,
+          "worker_s": 96.15468650200091
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 4.0,
+          "flipped": true,
+          "neff": 2.33696958388104,
+          "ng": 4.253584703462509,
+          "ng_by_step_nm": {
+            "5.0": 4.253577470223911,
+            "2.5": 4.253584703462509
+          },
+          "minimum_te_fraction": 0.9763559906945617,
+          "signed_field_dofs": 49253,
+          "worker_s": 116.04743859300106
+        }
+      ],
+      "numerical_checks": {
+        "neff_mesh": 5.808736822876526e-05,
+        "ng_mesh": 0.00024417406681287446,
+        "neff_window": 3.0878047674320896e-08,
+        "ng_window": 8.08881264191541e-08,
+        "derivative_step": 7.2332385974149815e-06
+      },
+      "numerically_qualified": true
+    },
+    {
+      "bottom_nm": 606.7,
+      "top_nm": 585.0,
+      "results": {
+        "neff": {
+          "simulated": 2.5291663891475937,
+          "measured": 2.534,
+          "quoted_half_width": 0.0035,
+          "signed_difference": -0.004833610852406078,
+          "inside_published_band": false
+        },
+        "ng": {
+          "simulated": 4.045587968479529,
+          "measured": 4.0453,
+          "quoted_half_width": 0.0045,
+          "signed_difference": 0.00028796847952872184,
+          "inside_published_band": true
+        }
+      },
+      "mesh_controls": [
+        {
+          "cells_over_height": 8,
+          "span_um": 3.0,
+          "flipped": false,
+          "neff": 2.529185652674464,
+          "ng": 4.045469517231837,
+          "ng_by_step_nm": {
+            "5.0": 4.045467991806899,
+            "2.5": 4.045469517231837
+          },
+          "minimum_te_fraction": 0.990172387542586,
+          "signed_field_dofs": 24021,
+          "worker_s": 54.94390353699782
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 3.0,
+          "flipped": false,
+          "neff": 2.5291663891475937,
+          "ng": 4.045587968479529,
+          "ng_by_step_nm": {
+            "5.0": 4.045586443790906,
+            "2.5": 4.045587968479529
+          },
+          "minimum_te_fraction": 0.9901632910832721,
+          "signed_field_dofs": 45545,
+          "worker_s": 105.14283193899973
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 4.0,
+          "flipped": true,
+          "neff": 2.529166374620261,
+          "ng": 4.045588004997022,
+          "ng_by_step_nm": {
+            "5.0": 4.045586480311567,
+            "2.5": 4.045588004997022
+          },
+          "minimum_te_fraction": 0.9901632961027529,
+          "signed_field_dofs": 55841,
+          "worker_s": 156.1657543570018
+        }
+      ],
+      "numerical_checks": {
+        "neff_mesh": 1.9263526870094694e-05,
+        "ng_mesh": 0.00011845124769216397,
+        "neff_window": 1.4527332670155602e-08,
+        "ng_window": 3.6517493029464276e-08,
+        "derivative_step": 1.5254249374763162e-06
+      },
+      "numerically_qualified": true
+    },
+    {
+      "bottom_nm": 805,
+      "top_nm": 783.3,
+      "results": {
+        "neff": {
+          "simulated": 2.6537715672763675,
+          "measured": 2.67,
+          "quoted_half_width": 0.004,
+          "signed_difference": -0.01622843272363239,
+          "inside_published_band": false
+        },
+        "ng": {
+          "simulated": 3.894010534845084,
+          "measured": 3.8902,
+          "quoted_half_width": 0.005,
+          "signed_difference": 0.0038105348450838683,
+          "inside_published_band": true
+        }
+      },
+      "mesh_controls": [
+        {
+          "cells_over_height": 8,
+          "span_um": 3.0,
+          "flipped": false,
+          "neff": 2.6537742344632873,
+          "ng": 3.8939493607784312,
+          "ng_by_step_nm": {
+            "5.0": 3.893948802050949,
+            "2.5": 3.8939493607784312
+          },
+          "minimum_te_fraction": 0.9962662801682939,
+          "signed_field_dofs": 28085,
+          "worker_s": 50.07979536300081
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 3.0,
+          "flipped": false,
+          "neff": 2.6537715672763675,
+          "ng": 3.894010534845084,
+          "ng_by_step_nm": {
+            "5.0": 3.894009976656984,
+            "2.5": 3.894010534845084
+          },
+          "minimum_te_fraction": 0.996263338764374,
+          "signed_field_dofs": 52673,
+          "worker_s": 117.20990169800098
+        },
+        {
+          "cells_over_height": 14,
+          "span_um": 4.0,
+          "flipped": true,
+          "neff": 2.653771560450716,
+          "ng": 3.8940105515750565,
+          "ng_by_step_nm": {
+            "5.0": 3.894009993370849,
+            "2.5": 3.8940105515750565
+          },
+          "minimum_te_fraction": 0.9962633411247453,
+          "signed_field_dofs": 63893,
+          "worker_s": 177.60077267600172
+        }
+      ],
+      "numerical_checks": {
+        "neff_mesh": 2.6671869197691933e-06,
+        "ng_mesh": 6.117406665273606e-05,
+        "neff_window": 6.825651599484672e-09,
+        "ng_window": 1.6729972518447767e-08,
+        "derivative_step": 5.587274820584298e-07
+      },
+      "numerically_qualified": true
+    }
+  ],
+  "material_sources": [
+    "https://doi.org/10.1063/1.555624",
+    "https://doi.org/10.1364/JOSA.55.001205"
+  ],
+  "reference": "https://doi.org/10.1109/JLT.2015.2476603"
+}

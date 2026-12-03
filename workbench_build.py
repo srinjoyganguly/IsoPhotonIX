@@ -41,8 +41,20 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.t
 
 
 FILES += tuple('examples/hierarchical-coupler/'+name for name in
-               ('design.gds','network-r16.json','placements.json','schematic.json','swapped-schematic.json'))
-FILES += ('docs/verification/hierarchical-four-port.json','docs/verification/vector-periodic-cell.json','docs/verification/finite-fiber-field-crops.json','docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
+               ('design.gds','network-r16.json','placements.json','schematic.json','swapped-schematic.json','direct-em.json'))
+FILES += ('docs/verification/material-fit-independent-silicon.json',)
+FILES += tuple('docs/verification/'+name+'.json' for name in (
+    'vector-eme-meep-step-protocol',
+    'vector-eme-meep-step',
+    'vector-eme-meep-matched-step',
+    'vector-eme-continuous-solids',
+    'vector-eme-meep-open-protocol',
+    'vector-lossy-tidy-protocol',
+    'vector-lossy-tidy',
+    'vector-lossy-tidy-tracking-protocol',
+    'vector-lossy-shared-tensor-protocol'))
+FILES += ('scripts/run_placed_mask.py','scripts/measure_hierarchy_field.py')
+FILES += ('docs/verification/hierarchical-mask-plane.json','docs/verification/hierarchical-four-port.json','docs/verification/vector-periodic-cell.json','docs/verification/finite-fiber-field-crops.json','docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
           'docs/verification/multiport-layout-interchange.json')
 FILES += ('examples/finite-guide-multimode.json','examples/ebeam-optical-mask-rules.json','docs/licenses/SIEPIC-EBEAM-MIT.txt','scripts/grating_residual_depth.py','docs/verification/finite-fiber-research-routes.json')
 
@@ -139,7 +151,7 @@ def verify_frontend_identity(root, assets, admitted):
 
 
 ADAPTERS += ['meep_guide_ports']
-MODULES += ('hierarchy_api','hierarchy_export','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
+MODULES += ('hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
 
 
 def runtime_files():

@@ -15,6 +15,8 @@ README.md
 SECURITY.md
 backend/hierarchy_export.py
 backend/mask_continuity.py
+backend/material_comparison_export.py
+backend/vector_eme_evidence.py
 docs/3D_PORTS.md
 docs/ARCHITECTURE.md
 docs/BEAMZ_REFERENCE.md
@@ -183,6 +185,7 @@ docs/verification/v08-managed-install.json
 docs/verification/v08-wheel-browser.json
 docs/verification/v08-wheel-install.json
 docs/verification/v09-wheel-install.json
+examples/hierarchical-coupler/direct-em.json
 examples/material-fit/silicon-disjoint-control.json
 examples/parametric-gap.isophotonix.json
 frontend/evidence/propagation-comparison.png
@@ -358,12 +361,14 @@ scripts/check_material_assignment_studio.cjs
 scripts/check_material_fit_export.py
 scripts/check_material_fit_studio.cjs
 scripts/check_material_library_fdtdx.cjs
+scripts/check_material_tables_studio.cjs
 scripts/check_measured_corner_studio.cjs
 scripts/check_measured_corners_fem.py
 scripts/check_measured_corners_tidy.py
 scripts/check_native_tests.py
 scripts/check_ring_upper_source_halos.py
 scripts/check_sdist_contents.py
+scripts/check_sem_geometry_spread.py
 scripts/check_size_budget.py
 scripts/check_strip_area_studio.cjs
 scripts/check_strip_interface_tensor.py
@@ -399,6 +404,7 @@ scripts/plot_strip_vector_modes.py
 scripts/plot_upper_residual.py
 scripts/profile_ring_wall_memory.py
 scripts/publish_hierarchy_evidence.py
+scripts/publish_hierarchy_field.py
 scripts/qualify_cascade_hierarchy.py
 scripts/qualify_fdfd_active_material.py
 scripts/qualify_fdtdx_lorentz.py
@@ -408,6 +414,7 @@ scripts/qualify_material_refinement.py
 scripts/qualify_measured_corners.py
 scripts/qualify_ring_loaded_paths.py
 scripts/qualify_ring_upper_response.py
+scripts/qualify_sem_indices.py
 scripts/qualify_strip_registration.py
 scripts/qualify_strip_vector_modes.py
 scripts/qualify_strip_vector_sweep.py
@@ -420,6 +427,7 @@ scripts/replay_matched_interfaces.py
 scripts/replay_strip_vector_modes.py
 scripts/restore_ring_numerics.py
 scripts/ring_upper_response.py
+scripts/run_placed_mask.py
 scripts/run_ring_direction_campaign.py
 scripts/run_ring_upper_response.py
 scripts/upper_ring_guide_transfer.py
