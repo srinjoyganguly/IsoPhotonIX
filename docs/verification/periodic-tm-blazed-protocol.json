@@ -1,0 +1,100 @@
+{
+  "schema": "isophotonix-tm-multilevel-grating-qualification",
+  "example": "Tidy3D multilevel blazed diffraction grating, normal-incidence p polarization only. Reproduce the complete three-layer example between air half-spaces including the finite substrate. Positive x and order numbering are the published orientations. Compare signed order labels directly, no permutation.",
+  "geometry": {
+    "period_um": 1.866,
+    "index": 1.46847,
+    "wavelength_um": 0.416,
+    "top_to_bottom": [
+      {
+        "width_um": 0.519,
+        "thickness_um": 0.333
+      },
+      {
+        "width_um": 1.721,
+        "thickness_um": 0.281
+      },
+      {
+        "width_um": 1.866,
+        "thickness_um": 1.248
+      }
+    ],
+    "left_x_um": -0.933,
+    "illumination": "Unit plane wave from above toward decreasing physical z; magnetic field along y."
+  },
+  "sources": [
+    {
+      "notebook": "https://raw.githubusercontent.com/flexcompute/tidy3d-notebooks/6ffb178c0d0956971752c606bc35240737e4337a/GratingEfficiency.ipynb",
+      "sha256": "0f0324c06711637f861d2718ed6c93449b3ffeb3a0705a7441feba33c46d2250",
+      "cell_source_sha256": "c900294dd76a0bd4876ef37b4d4229bacdecba13e867950438923833879f1a87",
+      "orders": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "T_p_measured": [
+        0.005747777617985552,
+        0.013412588808840512,
+        0.11905896569893014,
+        0.25452632009083254,
+        0.2883544501251912,
+        0.12836234681651093,
+        0.07431358489103855,
+        0.035536880679363225,
+        0.02469573837671145
+      ],
+      "printed_total_R_plus_T": 0.9984229082058051,
+      "amplitude_basis": "Published power-normalized complex transmitted p amplitudes; squared magnitudes are normal order powers."
+    },
+    {
+      "url": "https://www.flexcompute.com/tidy3d/examples/notebooks/GratingEfficiency/",
+      "html_sha256": "a84a28d8b7ad71ddfd3a876ee4e095c5a73232f0ceeb36fed66e65ead8c8912a",
+      "orders": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "T_p_measured": [
+        0.005826389902109339,
+        0.013056886324165597,
+        0.11961706378164005,
+        0.2547912202502404,
+        0.28861258988008626,
+        0.12917779963134482,
+        0.07414095757477912,
+        0.035192063221005945,
+        0.025325365506035077
+      ],
+      "printed_total_R_plus_T": 1.000115163588098,
+      "amplitude_basis": "Published power-normalized complex transmitted p amplitudes; squared magnitudes are normal order powers."
+    }
+  ],
+  "basis_half_orders": [
+    7,
+    15,
+    31,
+    63
+  ],
+  "gates": {
+    "all_nine_propagating_order_power_errors_vs_primary_le": 0.005,
+    "order_power_rms_error_vs_primary_le": 0.002,
+    "31_to_63_order_power_change_le": 0.001,
+    "lossless_normal_power_balance_le": 1e-09,
+    "unpatterned_oblique_TM_complex_analytic_le": 1e-10,
+    "independent_Meep_order_power_error_le": 0.015
+  },
+  "time_domain": "Independent 2D Meep scalar Hz with signed Ez-equivalent TM admittances, E/H Fourier decomposition and integrated flux. 128,256 and 384 cells per period with 160+40 um/c settling windows. The mixed stack requires air reference and non-overlapping bounded boxes. Preserve all failed gates.",
+  "basis_note": "Phase-reference gauge and source amplitude phase versus Tidy3D have not been independently established. Do not claim vendor phase agreement from reported power. Numerical source versions can affect public notebook output; the pinned notebook is the primary quantitative source."
+}
