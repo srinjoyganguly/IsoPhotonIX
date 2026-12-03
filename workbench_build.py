@@ -79,7 +79,7 @@ FILES += tuple('docs/verification/'+name+'.json' for name in (
 
 
 FILES += (
-    'backend/hierarchy_gpu_evidence.py', 'scripts/qualify_fdtdx_hierarchy.py',
+    'docs/verification/hierarchy-port-dispersion.json', 'scripts/qualify_fdtdx_hierarchy.py',
     'docs/verification/hierarchy-fdtdx-protocol.json', 'docs/verification/hierarchy-fdtdx-preflight.json',
     'docs/verification/hierarchy-fdtdx-gpu.json', 'docs/verification/hierarchy-fdtdx-refinement-protocol.json',
     'docs/verification/vector-lossy-parity.json', 'docs/verification/vector-lossy-tidy-tracking.json',
@@ -167,7 +167,7 @@ def verify_frontend_identity(root, assets, admitted):
 
 
 ADAPTERS += ['meep_guide_ports']
-MODULES += ('hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
+MODULES += ('port_sampling','hierarchy_gpu_evidence','hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
 
 
 def runtime_files():

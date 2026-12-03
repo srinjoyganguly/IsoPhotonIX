@@ -1,0 +1,356 @@
+{
+  "schema": "isophotonix-hierarchy-port-dispersion-evidence-v1",
+  "wavelength_um": [
+    1.5995872033023737,
+    1.55,
+    1.5033947623666344
+  ],
+  "protocol_sha256": {
+    "hierarchy-port-dispersion-protocol": "21786e5153c672af97930c462c40a24f43ef06c3302d665af4a5074786ad5205",
+    "hierarchy-parity-mesh-protocol": "c140ac4e0d83385553ab1e19c4e7a625c5cf138d54047a55871a521c6395958d",
+    "hierarchy-port-primitives-protocol": "d71481a5bbe17f1055e89b3c677fd70f1124ca2422a82a986b9d6b9a4a5ffc2b",
+    "hierarchy-port-fft-aperture-protocol": "dc5fb255ac29f00582fbd722dd340d7583a0e200aea737e5ed3e4aeffea4ec28"
+  },
+  "raw_file_sha256": {
+    "aperture-20-40-50.json": "e11f438cd0ed7025acc57b420032ede8be4aeb648ef6ecd7d1f58f601b8f82a4",
+    "aperture-28-56-70.json": "1043a32fafd214f057e7e33fee2c2f5e2942b5ccc3b6a9c390bc5b06ef4a96cd",
+    "aperture-44-84-108.json": "4e71344965afed50032531406632a5925409eefc963e5e294ff42198ba8a6a43",
+    "aperture-44-90-112.json": "d7d2c2ae4ac579e75c594b07229943692d02f4988f17c4bc2812abfd50913206",
+    "aperture-52-100-128.json": "2a2b859c2bb9f4ac531053e8e0ca2948e4d5dca223fa9f35fd581c40bd05ebd7",
+    "aperture-52-108-140.json": "78c79c00c4ba8412bacd333222c9032a7bcd3d9665736e84bed7df4d27d0cc73",
+    "block-16.json": "aa3b03392567554a8a1468cca9468a64d61dd3fd3edfcb00c008f2fef04e336e",
+    "block-20.json": "e45ad9c1662d4f89bcc7f2683ac29866455ee5e2bc0d7b44bf3aacef04ba6731",
+    "block-28.json": "d38375ddeac8b220ca50eac53b78396e71bc85b1a7f30f09fefd96ef4633d2f4",
+    "block-44.json": "8ac2d77969e03c3fd22f6f6c29c8bcc8ef7ca699a403d15c8353ab8b406bf0c5",
+    "block-52.json": "744e5c6ec86f8093af31b3e349f6636c57a6ae95f00b8a4d4c237e015755f85c",
+    "block-60.json": "1772dae6950102c65df04ec3e117e703fcd1448fe7b0c589e3f7178a629511d5",
+    "fem-14-3.0.json": "8883a701bd4ebfb8f87ed1ef9dd786334bb69f613909948a9945f09998ed2325",
+    "fem-14-4.0.json": "902a4ec855a4d09c29e7b1216cb54aaf10038c0f80e0f2d85ec8bd35cca39283",
+    "fem-8-3.0.json": "8d647daa7752d9a52a998e43d41bb64dc2b10cc22c83e648d3453cf7e90864c7",
+    "independent-prism-44.json": "9606105297898a8d10894fbc08816aad688b57159d094a5c35eb4509132c5077",
+    "independent-prism-52.json": "ad471f1093f5a0bc21e4a270065d922f2828fcacd924a08cffc13151b9367783",
+    "native-12-12.json": "541cef6efb23f2a3a7b673d7bb8caa24103def1c868694842016dad43d73c3bb",
+    "native-16-16.json": "a7bae1bc6232539d32bb06c22bd4de286e3731594096f7c269b44f1962afd9ba",
+    "native-20-20.json": "efe5d9918846aabe5972906b2066312c2ddfde1a9ad817be65cd2be34f46a621",
+    "native-20-32.json": "2a26536be7d43a9b83647582da4d608349edc9863e76c219cdb38f0c491cd91e",
+    "native-20-64.json": "dcf99046b8452282b1aa5b6ae8999d3e0aef9b612b41df0fde10bfad3f95f9a8",
+    "native-24-24.json": "0f356915e0888145fce65c48db2f08afbbb8f5e0c1e61e0724df639a73da4783",
+    "native-28-28.json": "83006ed43aa4aff22d6e4d454fcbc2cd56c470e1411c21ab03284d11484154e2",
+    "native-32-32.json": "7c896375609914d636717a746c9141cd0f5fdf10454625740da4333914212c87",
+    "native-36-36.json": "4644b71d2a8a5e60e9415e0fc9c0204ab4353755b3222c97feb052050109388e",
+    "native-40-40.json": "fb3b3c49c86842f80e9a305ef80d344335dd853b45cb7ab5717ca11d6dd8b213",
+    "native-44-44.json": "d0d4fd55071c58721db134621a89485fd0912ba0fcf49395d52e5439b5ba506f",
+    "native-48-48.json": "8b8c5eb89438aeaacea3a8dc4603bda75e003b4e987585f7ef881c1cb8a01c94",
+    "native-52-52.json": "321389ce345e75547ba4a5ccebbc0caf84a56007c80ff77089b3d1dbe6ef5c3e",
+    "native-60-60.json": "46976b9e140becda0a8325e53f87fe5feb7f3e9f622b412c87f8dc35b9e2f9d9",
+    "native-64-64.json": "b10d2db3e547b788def1bf9b78df8cfd335596a4eceb24003624936eaf71602e"
+  },
+  "original_full_device_references": {
+    "16": {
+      "reference_npz_sha256": "4558b8b016544975d07ff6c7bd0686a54bb6a1b5afd5e207aa4e0797fa5c5f2d",
+      "neff": [
+        2.4458768935417554,
+        2.49468514744993,
+        2.5399130178465894
+      ],
+      "short_prism_max_difference": 0.0
+    },
+    "20": {
+      "reference_npz_sha256": "de18c5bb1f53d614d1c23a13afc87a4d72ad745c409e4a76ba0302fad3087cb8",
+      "neff": [
+        2.4977389319451273,
+        2.547224259372792,
+        2.5929692049657596
+      ],
+      "short_prism_max_difference": 3.836930773104541e-13
+    }
+  },
+  "independent_fem": {
+    "fem-14-3.0": [
+      2.5021079242913715,
+      2.5510611143620743,
+      2.59629412878571
+    ],
+    "fem-14-4.0": [
+      2.5021079242672815,
+      2.5510611143551247,
+      2.5962941287836947
+    ],
+    "fem-8-3.0": [
+      2.502146005237656,
+      2.551091649550621,
+      2.596318037496731
+    ]
+  },
+  "independent_fem_max_changes": {
+    "fem-14-3.0": 2.4090063277526497e-11,
+    "fem-14-4.0": 0.0,
+    "fem-8-3.0": 3.8080970374387846e-05
+  },
+  "native_indices": {
+    "aperture-20-40-50": [
+      2.4977389319451313,
+      2.547224259373137,
+      2.5929692049661432
+    ],
+    "aperture-28-56-70": [
+      2.4999703834331624,
+      2.5491971884022786,
+      2.5946923848422574
+    ],
+    "aperture-44-84-108": [
+      2.5012806641313023,
+      2.5503487498986948,
+      2.5956913949340628
+    ],
+    "aperture-44-90-112": [
+      2.501280512846074,
+      2.550348822681203,
+      2.5956915397408538
+    ],
+    "aperture-52-100-128": [
+      2.501519841068368,
+      2.5505571707511008,
+      2.595870317935184
+    ],
+    "aperture-52-108-140": [
+      2.501519987591835,
+      2.550557477168214,
+      2.595870653826943
+    ],
+    "block-16": [
+      2.4458768935417554,
+      2.49468514744993,
+      2.5399130178465894
+    ],
+    "block-20": [
+      2.497149756540963,
+      2.546711058246086,
+      2.5925205674397955
+    ],
+    "block-28": [
+      2.4995268308368295,
+      2.5488077003067597,
+      2.5943491308464983
+    ],
+    "block-44": [
+      2.4827406042294333,
+      2.532540527674897,
+      2.578582989018526
+    ],
+    "block-52": [
+      2.438357990610373,
+      2.489178631951544,
+      2.536256181751604
+    ],
+    "block-60": [
+      2.501478341692285,
+      2.5505176921398176,
+      2.5958306617455236
+    ],
+    "independent-prism-44": [
+      2.4830162319403657,
+      2.5327847684207008,
+      2.5788001558227758
+    ],
+    "independent-prism-52": [
+      2.438591575031769,
+      2.4893865098078085,
+      2.536441799250384
+    ],
+    "native-12-12": [
+      2.4891008269905712,
+      2.539557648413468,
+      2.586244493071038
+    ],
+    "native-16-16": [
+      2.4458768935417554,
+      2.49468514744993,
+      2.5399130178465894
+    ],
+    "native-20-20": [
+      2.4977389319451313,
+      2.547224259373137,
+      2.5929692049661432
+    ],
+    "native-20-32": [
+      2.4048435280019422,
+      2.4564520776086876,
+      2.5043576974484414
+    ],
+    "native-20-64": [
+      2.375076788810286,
+      2.4270642809357383,
+      2.4753869744700587
+    ],
+    "native-24-24": [
+      2.4763993867665897,
+      2.5252715402074433,
+      2.5704821165218696
+    ],
+    "native-28-28": [
+      2.4999703834331624,
+      2.5491971884022786,
+      2.5946923848422574
+    ],
+    "native-32-32": [
+      2.487465210963997,
+      2.5363678480676963,
+      2.581582375247195
+    ],
+    "native-36-36": [
+      2.5008509377884334,
+      2.549972510801413,
+      2.595366388708395
+    ],
+    "native-40-40": [
+      2.492672012595284,
+      2.5415916287185776,
+      2.5868112324352066
+    ],
+    "native-44-44": [
+      2.4830162319403657,
+      2.5327847684207008,
+      2.5788001558227758
+    ],
+    "native-48-48": [
+      2.495525294286794,
+      2.5444551668416446,
+      2.5896786668534997
+    ],
+    "native-52-52": [
+      2.438591575031769,
+      2.4893865098078085,
+      2.536441799250384
+    ],
+    "native-60-60": [
+      2.501665590149786,
+      2.5506836499654995,
+      2.595978268492855
+    ],
+    "native-64-64": [
+      2.498380377733006,
+      2.5473213730528794,
+      2.592549740591685
+    ]
+  },
+  "native_port_seconds": {
+    "aperture-20-40-50": 0.31631742200261215,
+    "aperture-28-56-70": 0.724757813000906,
+    "aperture-44-84-108": 2.706220153002505,
+    "aperture-44-90-112": 2.5884359360024973,
+    "aperture-52-100-128": 3.897667385001114,
+    "aperture-52-108-140": 4.439438469999004,
+    "block-16": 0.12144624699794804,
+    "block-20": 0.2137785740014806,
+    "block-28": 0.5371968890030985,
+    "block-44": 1.9727235490026942,
+    "block-52": 3.294094528999267,
+    "block-60": 4.020859610001935,
+    "independent-prism-44": 2.365374774999509,
+    "independent-prism-52": 3.895676607997302,
+    "native-12-12": 0.09775997099859524,
+    "native-16-16": 0.1969112970000424,
+    "native-20-20": 0.3410035439992498,
+    "native-20-32": 0.7440178139986529,
+    "native-20-64": 4.838915005999297,
+    "native-24-24": 0.6213578049973876,
+    "native-28-28": 0.6334917140011385,
+    "native-32-32": 1.1510980099992594,
+    "native-36-36": 1.20491097500053,
+    "native-40-40": 2.3177252559980843,
+    "native-44-44": 2.376599579001777,
+    "native-48-48": 4.3723720150010195,
+    "native-52-52": 3.6754313399978855,
+    "native-60-60": 4.652441391001048,
+    "native-64-64": 8.686754831000144
+  },
+  "fem_worker_seconds": 102.24750983100603,
+  "max_primitive_delta": {
+    "block-16": 0.0,
+    "block-20": 0.0005891754041682518,
+    "block-28": 0.0004435525963328857,
+    "block-44": 0.00027562771093236904,
+    "block-52": 0.00023358442139587154,
+    "block-60": 0.0001872484575011768
+  },
+  "max_repeated_prism_delta": {
+    "independent-prism-44": 0.0,
+    "independent-prism-52": 0.0
+  },
+  "fft_aperture": {
+    "44": {
+      "samples": [
+        [
+          84,
+          108
+        ],
+        [
+          90,
+          112
+        ]
+      ],
+      "maximum_error_to_fem": 0.0008274114212074579,
+      "max_aperture_change": 1.5128522834473301e-07,
+      "same_aperture_control_delta": null
+    },
+    "52": {
+      "samples": [
+        [
+          100,
+          128
+        ],
+        [
+          108,
+          140
+        ]
+      ],
+      "maximum_error_to_fem": 0.0005880831989135693,
+      "max_aperture_change": 3.358917588514032e-07,
+      "same_aperture_control_delta": null
+    },
+    "20": {
+      "samples": [
+        [
+          40,
+          50
+        ]
+      ],
+      "maximum_error_to_fem": 0.004368992322150156,
+      "max_aperture_change": 0.0,
+      "same_aperture_control_delta": 0.0
+    },
+    "28": {
+      "samples": [
+        [
+          56,
+          70
+        ]
+      ],
+      "maximum_error_to_fem": 0.0021375408341191005,
+      "max_aperture_change": 0.0,
+      "same_aperture_control_delta": 0.0
+    }
+  },
+  "equivalent_19um_r20_to_r28_phase_rad": [
+    0.16653786696490444,
+    0.15195438391753982,
+    0.1368330635803845
+  ],
+  "equivalent_19um_aligned_vs_fem_max_phase_rad": {
+    "44": 0.061740145017726206,
+    "52": 0.04388987260994868,
+    "20": 0.32606698645236487,
+    "28": 0.15952911948746043
+  },
+  "gates": {
+    "recovered_original_both": true,
+    "independent_fem_converged": true,
+    "prism_block_equivalent": true,
+    "straight_phase_r20_r28": false,
+    "both_fft_windows_agree_with_fem": true,
+    "opposed_fft_apertures_agree": true,
+    "unchanged_fft_controls": true
+  },
+  "scope": "Straight physical guide and projection basis only. Original mesh-sensitive four-port device results remain recorded at their actual reference planes."
+}

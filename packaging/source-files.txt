@@ -108,6 +108,10 @@ docs/verification/fitted-ridge-target-protocol.json
 docs/verification/fitted-ridge-wizard.json
 docs/verification/fixed-current-yee-interface.json
 docs/verification/hierarchy-native-replays.json
+docs/verification/hierarchy-parity-mesh-protocol.json
+docs/verification/hierarchy-port-dispersion-protocol.json
+docs/verification/hierarchy-port-fft-aperture-protocol.json
+docs/verification/hierarchy-port-primitives-protocol.json
 docs/verification/historical-support-recovery.json
 docs/verification/installed-guides-studio.json
 docs/verification/material-film-interface-protocol.json
@@ -265,6 +269,7 @@ frontend/src/PlanSketch.tsx
 frontend/src/PlanarPortLayoutEditor.tsx
 frontend/src/PolygonEditor.tsx
 frontend/src/PortAlignment.tsx
+frontend/src/PortSampling.tsx
 frontend/src/PortSpectrum.tsx
 frontend/src/PortStudyPanel.tsx
 frontend/src/ProbePolarization.tsx
@@ -375,6 +380,7 @@ scripts/check_finite_fiber_evidence.cjs
 scripts/check_fitted_ridge_studio.cjs
 scripts/check_guide_links.py
 scripts/check_half_open_interface.cjs
+scripts/check_hierarchy_port_dispersion.py
 scripts/check_hierarchy_studio.cjs
 scripts/check_installed_studio.cjs
 scripts/check_local_guides_studio.cjs

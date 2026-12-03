@@ -6,15 +6,20 @@ from backend.calibrated_network import model_from_calibration,reduce_hierarchy,c
 from backend.circuit_models import model_from_job,network_bundle
 from backend.optical_touchstone import export_touchstone,import_touchstone
 from backend.direct_circuit import compare_direct
+from backend.port_sampling import port_sampling
 from backend.hierarchy_export import bundle as hierarchy_bundle
 from .comparison_export import comparison_bundle
 
-__all__=['solve_circuit','model_from_calibration','reduce_hierarchy','compare_hierarchy','export_touchstone','import_touchstone','model_from_job','network_bundle','compare_direct','comparison_bundle','hierarchy_bundle']
+__all__=['port_sampling','solve_circuit','model_from_calibration','reduce_hierarchy','compare_hierarchy','export_touchstone','import_touchstone','model_from_job','network_bundle','compare_direct','comparison_bundle','hierarchy_bundle']
 
 def add_cli(commands):
     from pathlib import Path
     group=commands.add_parser('circuit',help='compose measured complex scattering models at their native reference planes')
     commands=group.add_subparsers(dest='operation',required=True)
+    grid=commands.add_parser('port-grid',help='inspect transverse Meep eigenmode sampling and centered aperture bounds')
+    grid.add_argument('--resolution',required=True,type=float,help='equal Yee and port resolution in cells per µm')
+    grid.add_argument('--aperture-um',nargs=2,type=float,required=True,metavar=('Y','Z'))
+    grid.add_argument('-o','--output',type=Path,help='optional new JSON file')
     fullwave=commands.add_parser('export-fullwave-example',help='export the original four-port finite-height Meep example and executable notebook')
     fullwave.add_argument('-o','--output',required=True,type=Path,help='new local ZIP archive')
     for op in ('model','model-from-calibration','reduce-hierarchy','export-hierarchy','compare-hierarchy','touchstone-export','touchstone-import','solve','export','compare-direct','export-comparison'):
@@ -45,7 +50,9 @@ def run_cli(args):
         with args.output.open('xb') as stream:
             stream.write(data)
         return 0
-    if args.operation=='touchstone-import':
+    if args.operation=='port-grid':
+        value=port_sampling(args.resolution,args.aperture_um)
+    elif args.operation=='touchstone-import':
         with args.input.open('rb') as stream:raw=stream.read(6*1024*1024+1)
         with args.basis.open('rb') as stream:basis=parse_json(stream.read(MAX_PROJECT_BYTES+1))
         value=import_touchstone(raw,basis)

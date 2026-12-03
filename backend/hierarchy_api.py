@@ -11,6 +11,7 @@ from fastapi.concurrency import run_in_threadpool
 from .calibrated_network import reduce_hierarchy
 from .optical_touchstone import export_touchstone, import_touchstone
 from .project_api import read_document
+from .port_sampling import port_sampling
 
 router = APIRouter(prefix='/api/hierarchy')
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +27,19 @@ def example():
                 mask_base64=base64.b64encode((folder/'design.gds').read_bytes()).decode('ascii'),
                 swapped_schematic=read('swapped-schematic'),
                 benchmark=json.loads((ROOT/'docs/verification/hierarchical-four-port.json').read_bytes()))
+
+
+@router.get('/port-grid')
+def transverse_port_grid(resolution: float, width_um: float, height_um: float):
+    try:
+        return port_sampling(resolution, [width_um,height_um])
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@router.get('/example/lead-modes')
+def reference_lead_modes():
+    return json.loads((ROOT/'docs/verification/hierarchy-port-dispersion.json').read_bytes())
 
 
 @router.get('/example/field')

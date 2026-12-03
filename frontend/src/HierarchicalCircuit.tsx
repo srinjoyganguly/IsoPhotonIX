@@ -1,4 +1,5 @@
 import {HierarchyGpuEvidence} from './HierarchyGpuEvidence';
+import {PortSampling} from './PortSampling';
 import {HierarchicalField} from './HierarchicalField';
 import {useEffect,useRef,useState} from 'react';
 import {request} from './api';
@@ -143,6 +144,7 @@ export function HierarchicalCircuit(){
         <p>{example.benchmark.cross_mesh.qualification_counts.pass} of {Object.values(example.benchmark.cross_mesh.qualification_counts).reduce((a,b)=>a+b,0)} direct samples met the mesh tolerances.
           The largest power change was {(100*example.benchmark.cross_mesh.max_abs_delta_power).toFixed(2)} percentage points and the largest strong-channel phase change was {example.benchmark.cross_mesh.max_abs_delta_phase_rad.toFixed(3)} rad.</p>
       </div>}
+      <PortSampling/>
       <HierarchicalField/>
       <HierarchyGpuEvidence/>
       <a className="studio-action" href="/api/hierarchy/example/fullwave" download="four-port-meep.zip">Export direct Meep CPU simulation</a></section>}
