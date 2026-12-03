@@ -15,6 +15,12 @@
     "vector-lossy-shared-tensor.json": "e6cf751ec22c489b690cf009f37ea32fba3cbb0d7a83e18eb39e69f38a5fca68",
     "vector-lossy-shared-tensor-refinement-protocol.json": "0565630b04a86a22d906292e0697b081aa96c03ae5a7ebee80595441b475430f",
     "vector-lossy-shared-tensor-refinement.json": "78f2cbabb10b3b8b63acc301bce40a081ab7c01be17f04126b5374b3f4abe3ef",
+    "vector-eme-near-cutoff-window-protocol.json": "b200f9e6dbe4379cd619ceafdb11411cdd0c8476374f9f108c157ffec11e4697",
+    "vector-eme-near-cutoff-window.json": "d21a32e75fedcdbd3a6b49c84dad7a1d2d7069acecae5d34bf15448ddcf614df",
+    "vector-eme-open-port-identity-protocol.json": "442dea4bf28d7d490dc89403ad8ff1d00e67ffe06bbb7790cd6edf97f2fd1683",
+    "vector-eme-open-port-identity.json": "86d3ddab4270ddea0b729a71063bc157621680371cf5af25d3adc1bab135bfea",
+    "vector-eme-third-tidy-protocol.json": "f4daab7800890e80b5a47a119d8093b34627077b18bdbca5e229089f45d21376",
+    "vector-eme-third-tidy.json": "2ea3b0d7f8d53fba3cfbf5e2318e679ded55f091a48ada34501d9add09a1a89e",
     "vector-lossy-default-refinement-protocol.json": "16582f853b0ff8213eacb27f21f7ab063cfd3cd5c3a1fa69daaa287aaf5acea9",
     "vector-lossy-default-refinement.json": "cd4ab20502970c245af986229f0b1d12cb990b3a9162b394c0582d1a776f4c4f",
     "vector-lossy-parity-protocol.json": "f27966cde3d8102fbb6bf7a7ac9053e98949efa87ebfbb38489c5479d37c1910",
@@ -117,7 +123,7 @@
         }
       ],
       "open_mesh_rows": 4,
-      "archive_members": 23,
+      "archive_members": 29,
       "downloaded": "vector-waveguide-evidence.zip",
       "native_jobs_submitted": 0,
       "page_errors": []
@@ -131,7 +137,7 @@
         "panel_width_px": 330,
         "viewport_width_px": 390,
         "controls_fit": true,
-        "horizontal_tables": 6
+        "horizontal_tables": 7
       },
       "tested": [
         {
@@ -218,7 +224,7 @@
         }
       ],
       "open_mesh_rows": 4,
-      "archive_members": 23,
+      "archive_members": 29,
       "downloaded": "vector-waveguide-evidence.zip",
       "native_jobs_submitted": 0,
       "page_errors": []

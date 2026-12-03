@@ -1,0 +1,16 @@
+{
+  "native_job": "1a3bb0e8344f4a51915bc3653dfe8421",
+  "reference_planes_um": [
+    -20,
+    20
+  ],
+  "measured_modes_per_terminal": 3,
+  "recovered_terminal_records": 6,
+  "minimum_seed_overlap": 0.9988424152467805,
+  "third_incident_continuity": 0.327139648499204,
+  "third_port_phase": "Withheld",
+  "first_port_phase_verified": true,
+  "native_result_qualification": false,
+  "errors": [],
+  "external": []
+}
