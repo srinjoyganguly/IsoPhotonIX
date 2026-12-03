@@ -9,6 +9,7 @@ from scipy.interpolate import RegularGridInterpolator
 from check_third_meep_source import external,digest
 from compare_vector_step_meep import project
 from measure_open_vector_step_meep import APERTURES,area_file,verified
+from measure_third_meep_step import launch_file
 
 
 def joint(field,weights):
@@ -16,14 +17,16 @@ def joint(field,weights):
     return np.r_[e/np.linalg.norm(e),h/np.linalg.norm(h)]/np.sqrt(2)
 
 
-def analyze(raw,source,original,recovered,width):
+def analyze(raw,source,original,recovered,width,*,refined=False):
     folder=raw/f"THIRD-{width}-{width}"
     native=verified(folder)
-    acquisition=json.loads((source/f"w{width}"/"source.json").read_bytes())
-    if native["configuration"]["source_identities"][str(width)]!=digest(source/f"w{width}"/"source.json"):
+    cfg=native["configuration"]
+    path=launch_file(source,width,cfg["mesh"],float(cfg["span_um"]),refined)
+    acquisition=json.loads(path.read_bytes())
+    if cfg["source_identities"][str(width)]!=digest(path):
         raise ValueError("Straight launch and independently solved native source differ.")
     chosen,=[r for r in acquisition["candidates"] if r["admitted"]]
-    original_source=source/f"w{width}"/"native-source.npz"
+    original_source=path.with_name("fields.npz" if refined else "native-source.npz")
     if acquisition["fields_sha256"]!=digest(original_source):raise ValueError("A signed launch field changed.")
     with np.load(original_source,allow_pickle=False) as solver:
         modes=[RegularGridInterpolator((solver["y_um"],solver["z_um"]),row,bounds_error=True) for row in solver["Ey_Ez_Hy_Hz"][chosen["band"]-1]]
@@ -68,7 +71,7 @@ def analyze(raw,source,original,recovered,width):
                               propagated_identity=min(ol[2] for ol in overlaps)>=.95 and min(mpb_overlaps)>=.95)
             tables.append(row)
     area_change=float(abs(complex(*tables[-1]["through_signed"])-complex(*tables[-2]["through_signed"])))
-    return dict(reference_sha256=digest(folder/"receipt.json"),physical_source_sha256=digest(source/f"w{width}"/"source.json"),
+    return dict(reference_sha256=digest(folder/"receipt.json"),physical_source_sha256=digest(path),
         actual_steps=native["actual_steps"],full_grid=native["full_grid_cells"],cpu_wall_s=native["actual_cpu_wall_s"],
         physical_reference_planes=native["configuration"]["positions_um"],width_nm=width,aperture_4_to_5_complex_delta=area_change,
         aperture_gate=area_change<=.01,measurements=tables,physical_purity_gate=all(tables[-1]["gates"].values()) and area_change<=.01)
@@ -77,5 +80,6 @@ def analyze(raw,source,original,recovered,width):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for label in ("raw","sources","original","recovered","output"):p.add_argument(label,type=Path)
+    p.add_argument("--refined",action="store_true")
     p.add_argument("--width",choices=(460,500),type=int,required=True);a=p.parse_args()
-    a.output.write_text(json.dumps(analyze(a.raw,a.sources,a.original,a.recovered,a.width),indent=2,allow_nan=False)+"\n")
+    a.output.write_text(json.dumps(analyze(a.raw,a.sources,a.original,a.recovered,a.width,refined=a.refined),indent=2,allow_nan=False)+"\n")

@@ -14,17 +14,33 @@ from measure_open_vector_step_meep import APERTURES, area_file, faithful_stack, 
 from measure_vector_step_meep import CLAD,FREQ,PLANES
 
 
-def acquire(root, sources, widths):
+def launch_file(sources,width,mesh,span,refined):
+    return (sources/f"w{width}-r{mesh}-span{span}"/"receipt.json" if refined
+            else sources/f"w{width}"/"source.json")
+
+
+def acquire(root, sources, widths, *, mesh=24, span=6., refined=False):
     folder=root/("THIRD-"+"-".join(str(w) for w in widths));folder.mkdir(exist_ok=True,parents=True)
-    receipts={w:sources/f"w{w}"/"source.json" for w in widths}
+    receipts={w:launch_file(sources,w,mesh,span,refined) for w in widths}
     admit={}
     signs={}
     for width,p in receipts.items():
         source=json.loads(p.read_bytes())
-        if source["fields_sha256"]!=digest(p.parent/"native-source.npz"):raise ValueError("Native source fields changed.")
+        if refined:
+            binding=source["binding"]
+            protocol=Path("docs/verification/vector-eme-third-meep-source-refinement-protocol.json")
+            if (binding["protocol"]!=digest(protocol) or binding["core_width_nm"]!=width or binding["resolution"]!=mesh
+                    or binding["span_um"]!=span or binding["aperture_um"]!=span-1):
+                raise ValueError("Native source material, grid or signed aperture differs from the refined run.")
+            sign=[1,1];archive=p.with_name("fields.npz")
+        else:
+            if mesh!=24 or span!=6.:
+                raise ValueError("Original native source fields require their measured resolution and box.")
+            sign=source["mirror_signs"];archive=p.with_name("native-source.npz")
+        if source["fields_sha256"]!=digest(archive):raise ValueError("Native source fields changed.")
         selected=[c for c in source["candidates"] if c["admitted"]]
-        if len(selected)!=1:raise ValueError(f"The physical {width} nm third-mode source has no unambiguous native field identity.")
-        admit[width]=selected[0]["band"];signs[width]=source["mirror_signs"]
+        if len(selected)!=1:raise ValueError(f"The physical {width} nm third-mode source failed one or more native admission controls.")
+        admit[width]=selected[0]["band"];signs[width]=sign
     a,b=widths
     if signs[a]!=signs[b]:raise ValueError("The two third modes belong to different mirror sectors.")
     sy,sz=signs[a]
@@ -33,7 +49,7 @@ def acquire(root, sources, widths):
     reference=None if a==b else verified(origin)
     config=dict(widths_nm=list(widths),actual_source_band=admit[a],output_band=admit[b],mirror_signs=[sy,sz],
                 source_identities={str(w):digest(p) for w,p in receipts.items()},protocol_sha256=digest(PROTOCOL),
-                meep=mp.__version__,numpy=np.__version__,mesh=24,span_um=6,positions_um=PLANES,apertures_um=list(APERTURES),
+                meep=mp.__version__,numpy=np.__version__,mesh=mesh,span_um=span,source_aperture_um=span-1,positions_um=PLANES,apertures_um=list(APERTURES),
                 sources={f:digest(Path(f)) for f in ("scripts/measure_open_vector_step_meep.py","scripts/measure_third_meep_step.py",
                                                      "scripts/measure_continuous_step.py","scripts/check_third_meep_source.py")})
     if (folder/"receipt.json").exists():
@@ -41,8 +57,8 @@ def acquire(root, sources, widths):
         return
     if list(folder.glob("*.npz")):raise ValueError("Partial acquisition needs inspection before retry.")
     src=mp.EigenModeSource(src=mp.GaussianSource(FREQ,fwidth=.22,cutoff=3.5),center=mp.Vector3(-1.875),
-           size=mp.Vector3(0,5,5),direction=mp.X,eig_band=admit[a],eig_parity=sector,eig_match_freq=True,eig_resolution=48)
-    sim=mp.Simulation(cell_size=mp.Vector3(6,6,6),resolution=24,Courant=.5,k_point=mp.Vector3(),default_material=mp.Medium(epsilon=CLAD),
+           size=mp.Vector3(0,span-1,span-1),direction=mp.X,eig_band=admit[a],eig_parity=sector,eig_match_freq=True,eig_resolution=2*mesh)
+    sim=mp.Simulation(cell_size=mp.Vector3(6,span,span),resolution=mesh,Courant=.5,k_point=mp.Vector3(),default_material=mp.Medium(epsilon=CLAD),
             sources=[src],eps_averaging=True,symmetries=[mp.Mirror(mp.Y,phase=sy),mp.Mirror(mp.Z,phase=sz)],
             boundary_layers=[mp.PML(.625,direction=mp.X),mp.PML(.5,direction=mp.Y),mp.PML(.5,direction=mp.Z)],
             **representation("binary-function",tuple(w/1000 for w in widths)))
@@ -56,7 +72,7 @@ def acquire(root, sources, widths):
         data[ap]={k:[] for k in ("fields","native_alpha","native_scattered_alpha","native_k_cycles_per_um","native_net_flux",
                                   "native_scattered_input_flux","incident_flux_E","incident_flux_H")}
     def modal(flux,band):
-        modes=sim.get_eigenmode_coefficients(flux,[band],eig_parity=sector,eig_resolution=48,eig_tolerance=1e-10)
+        modes=sim.get_eigenmode_coefficients(flux,[band],eig_parity=sector,eig_resolution=2*mesh,eig_tolerance=1e-10)
         return modes.alpha[0,0].copy(),float(modes.kpoints[0].x)
     start=perf_counter();hist=[];times=[];deltas=[]
     try:
@@ -99,7 +115,7 @@ def acquire(root, sources, widths):
             np.savez_compressed(folder/area_file(ap),**data[ap],y=y,z=z,weights=weights,x_um=PLANES,times_um_c=times)
     finally:sim.reset_meep()
     packet=dict(configuration=config,actual_backend="Meep native CPU",actual_steps=steps,actual_cpu_wall_s=perf_counter()-start,
-                full_grid_cells=[144]*3,physical_meep_time_um_c=times,elapsed_at_windows_s=hist,bulk_epsilon=samples,
+                full_grid_cells=[round(6*mesh),round(span*mesh),round(span*mesh)],physical_meep_time_um_c=times,elapsed_at_windows_s=hist,bulk_epsilon=samples,
                 matched_uniform_max_epsilon_delta=deltas,cpu_affinity=sorted(os.sched_getaffinity(0)),
                 artifacts={p.name:digest(p) for p in sorted(folder.glob("*.npz"))})
     (folder/"receipt.json").write_text(json.dumps(packet,indent=2,allow_nan=False)+"\n")
@@ -108,4 +124,7 @@ def acquire(root, sources, widths):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root",type=Path);parser.add_argument("sources",type=Path);parser.add_argument("widths",nargs=2,type=int,choices=(460,500))
-    args=parser.parse_args();mp.verbosity(0);acquire(args.root,args.sources,args.widths)
+    parser.add_argument("--refined",action="store_true")
+    parser.add_argument("--mesh",type=int,choices=(24,32),default=24);parser.add_argument("--span",type=float,choices=(6.,7.5),default=6.)
+    args=parser.parse_args();mp.verbosity(0)
+    acquire(args.root,args.sources,args.widths,mesh=args.mesh,span=args.span,refined=args.refined)
