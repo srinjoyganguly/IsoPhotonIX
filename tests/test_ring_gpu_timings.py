@@ -23,6 +23,17 @@ class RingTimingExportTest(unittest.TestCase):
                 raw = entry.get("performance", entry)
                 expected[(source, stage)] = (raw.get("id") or raw["acquisition_id"],
                                              raw.get("cuda_s") or raw["cuda_event_elapsed_seconds"])
+        for source in ("ring-smooth-control.json", "ring-gentle-control.json"):
+            families=json.loads((EVIDENCE/source).read_bytes())["families"]
+            for family,group in families.items():
+                for stage,raw in group["timing"].items():
+                    if source=="ring-gentle-control.json" and stage=="ref":
+                        continue
+                    expected[source,f"{family}-{stage}"]=raw["acquisition_id"],raw["cuda_event_elapsed_seconds"]
+        holdout=EVIDENCE/"ring-phase-holdout.json"
+        if holdout.is_file():
+            for stage,raw in json.loads(holdout.read_bytes())["native_timings"].items():
+                expected[holdout.name,stage]=raw["acquisition_id"],raw["cuda_event_elapsed_seconds"]
         self.assertEqual(len(rows), len(expected))
         self.assertEqual(len({r["acquisition_id"] for r in rows}), len(expected))
         for row in rows:

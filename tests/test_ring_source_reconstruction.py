@@ -6,6 +6,7 @@ import numpy as np
 
 from scripts.audit_ring_filed_mode import area_operator, numeric, overlap
 from scripts.ring_detuning_budget import phase_slopes
+from scripts.ring_yee_phase import axial_index
 
 
 class RingSourceReconstruction(unittest.TestCase):
@@ -24,6 +25,12 @@ class RingSourceReconstruction(unittest.TestCase):
         edges=lambda p: np.r_[p[0]-(p[1]-p[0])/2,(p[1:]+p[:-1])/2,p[-1]+(p[-1]-p[-2])/2]
         for eps in area_operator((y,z,edges(y),edges(z)),1.,1.):
             np.testing.assert_allclose(eps,1.,atol=1e-14)
+
+    def test_homogeneous_discrete_dispersion(self):
+        k0,dx,dt,n=2*np.pi/1.55,.05,.023,2.
+        ngrid=axial_index(n,k0,dx,dt)
+        self.assertAlmostEqual(np.sin(ngrid*k0*dx/2)/dx,n*np.sin(k0*dt/2)/dt,14)
+        self.assertAlmostEqual(axial_index(n,k0,1e-8,1e-8),n,12)
 
     def test_nondispersive_circular_phase_delay(self):
         circumference=22.;index=2.

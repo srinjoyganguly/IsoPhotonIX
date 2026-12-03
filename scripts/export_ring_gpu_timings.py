@@ -1,4 +1,4 @@
-"""Export measured acquisition costs from the three loaded-ring studies as a single CSV."""
+"""Export measured acquisition costs from the loaded-ring and phase-section studies as a single CSV."""
 import argparse
 import csv
 import json
@@ -29,15 +29,37 @@ def native_times(report, source):
         }
         for stage, entry in report["timing"].items():
             yield stage, {name: entry[key] for name, key in names.items()}, entry["wall_s"], "native stage"
-    else:
+    elif source in ("ring-smooth-control.json", "ring-gentle-control.json"):
+        for family, group in report["families"].items():
+            for stage,entry in group["timing"].items():
+                if source=="ring-gentle-control.json" and stage=="ref":
+                    continue  # Same native ref pulse as the stronger section; verified in rows().
+                yield f"{family}-{stage}", entry, entry["worker_wall_s"], "complete worker process"
+    elif source=="ring-phase-holdout.json":
+        for stage,entry in report["native_timings"].items():
+            yield stage,entry,entry["worker_wall_s"],"complete worker process"
+    elif source=="ring-upper-response.json":
         for stage, entry in report["new_native_timings"].items():
             yield stage, entry, entry["worker_wall_s"], "complete worker process"
 
 
 def rows(base):
     seen = set()
-    for source in ("loaded-ring-x-registration.json", "loaded-ring-direction.json", "ring-upper-response.json"):
+    original={}
+    sources=["loaded-ring-x-registration.json", "loaded-ring-direction.json", "ring-upper-response.json",
+             "ring-smooth-control.json", "ring-gentle-control.json"]
+    if (base/"ring-phase-holdout.json").is_file():
+        sources.append("ring-phase-holdout.json")
+    for source in sources:
         report = json.loads((base / source).read_bytes())
+        if source in ("ring-smooth-control.json","ring-gentle-control.json"):
+            for family,group in report["families"].items():
+                entry=group["timing"]["ref"]
+                identity=entry["acquisition_id"],entry["field_sha256"],entry["full_timing_receipt_sha256"]
+                if source=="ring-smooth-control.json":
+                    original[family]=identity
+                elif original.get(family)!=identity:
+                    raise ValueError(f"Reused {family} control differs from the original acquisition.")
         for stage, perf, wall, scope in native_times(report, source):
             identity = perf["acquisition_id"]
             shape = perf["grid_shape"]
