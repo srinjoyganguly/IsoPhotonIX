@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+
+import numpy as np
 from unittest.mock import patch
 
 from backend.calibrations import Calibration, create_bundle, grating_research_routes
@@ -54,6 +56,25 @@ class MeasuredGratingRoutes(unittest.TestCase):
                         self.assertTrue((folder/'source/docs/verification'/r['memory_profile']).is_file())
                     if r['material']=='residual-depth-only':
                         self.assertTrue((folder/'source/scripts/grating_residual_depth.py').is_file())
+
+    def test_center_detector_maps_old_and_corrected_x_axes_to_the_same_field(self):
+        from backend.calibration_fields import field_plane
+        with TemporaryDirectory() as temporary:
+            archive=Path(temporary)/'arrays.npz'
+            raw=np.arange(6*3*4,dtype=np.float32).reshape(6,3,4).astype(np.complex64)
+            x,z=np.arange(5)/2,np.arange(6)/2
+            np.savez(archive,dev_center_fields=raw,dev_grid_x_um=x,dev_grid_z_um=z)
+            descriptor=dict(array='dev_center_fields',index=[1],axis_order='xy',horizontal_axis='x',vertical_axis='z',
+                            vertical_um=z[1:-1],horizontal_um=x[1:-1],component='Ey',description='Real Ey.')
+            r=dict(case_id='finite-grating-3d',stages={'device':{'pml_cells':1}},settings={'resolution':2},field_preview=descriptor)
+            old=field_plane(r,archive)
+            descriptor['horizontal_um']=x[1:-1]-.25
+            self.assertEqual(old,field_plane(r,archive))
+            np.testing.assert_array_equal(old['values'],raw[1].real.T)
+            np.testing.assert_array_equal(old['horizontal_um'],descriptor['horizontal_um'])
+            descriptor['horizontal_um']=x[1:-1]+.1
+            with self.assertRaisesRegex(ValueError,'Yee lattice'):
+                field_plane(r,archive)
 
     @patch.dict('os.environ',{'XLA_PYTHON_CLIENT_ALLOCATOR':'platform'})
     def test_memory_baseline_keeps_measured_reserve_and_geometry(self):

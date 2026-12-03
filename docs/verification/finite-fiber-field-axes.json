@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "source": "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+      "spacing_um": 0.08333333333333333,
+      "signed_plot_shape": [
+        58,
+        160
+      ],
+      "horizontal_correction_um": -0.041666666666666664,
+      "coordinates_and_amplitudes_identical": true
+    },
+    {
+      "source": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+      "spacing_um": 0.0625,
+      "signed_plot_shape": [
+        77,
+        160
+      ],
+      "horizontal_correction_um": -0.03125,
+      "coordinates_and_amplitudes_identical": true
+    },
+    {
+      "source": "b38d87172ea6d1a907be5e311c90a40c84578a46fad5125ed2deb985fd2a2355",
+      "spacing_um": 0.045454545454545456,
+      "signed_plot_shape": [
+        55,
+        160
+      ],
+      "horizontal_correction_um": -0.022727272727272728,
+      "coordinates_and_amplitudes_identical": true
+    },
+    {
+      "source": "9189bf3b910c174ad5ff9797968476ebced88b3fe87653434d376e37c3f8224d",
+      "spacing_um": 0.08333333333333333,
+      "signed_plot_shape": [
+        58,
+        160
+      ],
+      "horizontal_correction_um": -0.041666666666666664,
+      "coordinates_and_amplitudes_identical": true
+    }
+  ],
+  "historical_grating_previews_checked": 22
+}

@@ -48,13 +48,25 @@ def import_reference(source, state):
     return destination
 
 
-def gallery_index(packaged, state):
+def gallery_index(packaged, state, *, physical_axes=False):
     installed = state/'datasets'/SPATIAL_INDEX
     if os.path.lexists(installed):
         if installed.parent.resolve() != installed.parent:
             raise ValueError('The registered dataset path changed.')
-        return json.loads(verified_bytes(installed))
-    return json.loads(packaged.read_bytes())
+        data=json.loads(verified_bytes(installed))
+    else:
+        data=json.loads(packaged.read_bytes())
+    if physical_axes:
+        # Historical signed gallery previews precede the E_z-coordinate label.
+        for entry in data.get('grating-3d',{}).get('recorded',[]):
+            report=entry.get('report',{})
+            field=entry.get('field')
+            if (report.get('case_id')=='finite-grating-3d' and field and 'coordinate_basis' not in field and
+                (field['horizontal_axis'],field['vertical_axis'],field['component'])==('x','z','Ey')):
+                dx=1/report['settings']['resolution']
+                field['horizontal_um']=[x-.5*dx for x in field['horizontal_um']]
+                field['coordinate_basis']='fdtdx-ez-colocated'
+    return data
 
 
 def compact_index(content, limit=40):

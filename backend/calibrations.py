@@ -358,6 +358,25 @@ def specification(config):
     return name,args,helpers
 
 
+FIELD_INSPECTION_CELL = """from workbench_calibration_fields import field_plane
+plane = field_plane(report, output / 'arrays.npz')
+x, z = plane['horizontal_um'], plane['vertical_um']
+print(f"Signed Re(Ey) at {plane['wavelength_um']:.3f} µm in solver units. "
+      f"x spans {x[0]:.4f} to {x[-1]:.4f} µm and z spans {z[0]:.4f} to {z[-1]:.4f} µm.")
+from importlib.util import find_spec
+if find_spec('matplotlib') is not None:
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(10, 3), layout='constrained')
+    field = ax.pcolormesh(x, z, plane['values'], shading='nearest', cmap='RdBu_r',
+                          vmin=-plane['peak_abs'], vmax=plane['peak_abs'])
+    ax.set(xlabel='x (µm)', ylabel='z (µm)', title='Signed grating field at 1550 nm')
+    fig.colorbar(field, ax=ax, label='Solver units')
+    plt.show()
+else:
+    print("Install matplotlib to plot. Signed field samples are available in plane['values'].")
+"""
+
+
 def create_bundle(config, destination):
     config=Calibration.model_validate(config)
     destination=Path(destination)
@@ -408,6 +427,10 @@ def create_bundle(config, destination):
             "if output.exists():\n","    output = Path('notebook-result-' + uuid4().hex)\n",
             "report = run(Path.cwd(), output)\n","print(output.resolve())\n",'report']}
     ]
+    if config.case=='grating-3d':
+        shutil.copyfile(ROOT/'backend/calibration_fields.py',destination/'workbench_calibration_fields.py')
+        cells.append({'cell_type':'code','execution_count':None,'outputs':[],'metadata':{},'id':'field',
+                      'source':FIELD_INSPECTION_CELL.splitlines(keepends=True)})
     notebook={'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'cells':cells}
     (destination/'calibration.ipynb').write_text(json.dumps(notebook,indent=2)+'\n')
     files={str(p.relative_to(destination)):hashlib.sha256(p.read_bytes()).hexdigest()

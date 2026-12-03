@@ -552,7 +552,7 @@ def calibrated_presets():
     if next_index.is_file():
         from .evidence import gallery_index
         try:
-            receipts.update(gallery_index(next_index, manager.directory.parent))
+            receipts.update(gallery_index(next_index, manager.directory.parent, physical_axes=True))
         except (ValueError, OSError) as error:
             raise HTTPException(409, 'Spatial reference gallery failed verification. Check the registered local dataset.') from error
     for case in ('coupler','splitter'):
