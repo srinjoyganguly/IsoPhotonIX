@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "components": "Finite-height bus-loaded add/drop ring",
+  "rows": [
+    {
+      "id": "r20",
+      "label": "20 cells/\u00b5m",
+      "mesh": 20,
+      "peaks": [
+        {
+          "wavelength_nm": 1523.3000000000002,
+          "drop_power": 0.38177766894324733,
+          "stable": true,
+          "window_power_span": 0.014223759821670179,
+          "window_position_span_nm": 0.09999999999998899
+        },
+        {
+          "wavelength_nm": 1549.1999999999998,
+          "drop_power": 0.7465330000935111,
+          "stable": true,
+          "window_power_span": 0.00754491081091635,
+          "window_position_span_nm": 0.0
+        },
+        {
+          "wavelength_nm": 1576.5,
+          "drop_power": 0.6619567753604079,
+          "stable": true,
+          "window_power_span": 0.0005971416816636932,
+          "window_position_span_nm": 0.0
+        }
+      ],
+      "source_url": "https://github.com/srinjoyganguly/IsoPhotonIX/blob/c1a56c5c39e6fab7d779bea9970bee378fa19617/docs/verification/ring-matched-wall-device.json",
+      "source_sha256": "a3dbb06c298285a110abf231ce681a8fee78754431cf046dd4ab0e1699fab8c6",
+      "central_error_nm": -0.8920771652974508,
+      "central_drop_error": 0.03121118180451099,
+      "vendor_selected_bin_nm": 1550.0920771652973,
+      "vendor_selected_bin_native_power": [
+        0.003407201659139266,
+        0.6069546275497311,
+        0.3083880355273559,
+        0.0034197582062743767
+      ],
+      "commercial_phase": {
+        "reflection": {
+          "eligible": 85,
+          "within_0p10": 0
+        },
+        "through": {
+          "eligible": 997,
+          "within_0p10": 4
+        },
+        "drop": {
+          "eligible": 968,
+          "within_0p10": 0
+        },
+        "add_side": {
+          "eligible": 86,
+          "within_0p10": 0
+        }
+      },
+      "structural_gate": true,
+      "duration_holdout": null,
+      "clock": {
+        "acquisition_id": "880c59c7624048889d4d8a1c27b6e87c",
+        "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+        "cells": 3601360,
+        "steps": 111966,
+        "grid_shape": [
+          236,
+          218,
+          70
+        ],
+        "simulated_time_fs": 10673.57809209543,
+        "cuda_event_elapsed_seconds": 1065.6473583679194,
+        "compile_seconds": 7.327149040997028
+      },
+      "field_and_two_references_cuda_seconds": 1157.1696509704584
+    },
+    {
+      "id": "r24",
+      "label": "24 cells/\u00b5m",
+      "mesh": 24,
+      "peaks": [
+        {
+          "wavelength_nm": 1525.4,
+          "drop_power": 0.8010987008271658,
+          "stable": false,
+          "window_power_span": 0.038239712898793576,
+          "window_position_span_nm": 0.0
+        },
+        {
+          "wavelength_nm": 1551.7,
+          "drop_power": 0.6537171360026758,
+          "stable": true,
+          "window_power_span": 0.0006079409013862724,
+          "window_position_span_nm": 0.0
+        },
+        {
+          "wavelength_nm": 1579.0,
+          "drop_power": 0.7662944253504022,
+          "stable": true,
+          "window_power_span": 0.0029194954716058596,
+          "window_position_span_nm": 0.0
+        }
+      ],
+      "source_url": "https://github.com/srinjoyganguly/IsoPhotonIX/blob/bc571b10af24ae6c813071148fb7baa0dab059c7/docs/verification/ring-matched-wall-r24-device.json",
+      "source_sha256": "dba10fa4ed3f35a65e7917449239dad1f1476f3f71f7ce5cef0ac2c4547c0610",
+      "central_error_nm": 1.6079228347027765,
+      "central_drop_error": -0.06160468228632432,
+      "vendor_selected_bin_nm": 1550.0920771652973,
+      "vendor_selected_bin_native_power": [
+        0.002239931331294693,
+        0.8503131095877297,
+        0.11414044872186567,
+        0.0023507683243711498
+      ],
+      "commercial_phase": {
+        "reflection": {
+          "eligible": 13,
+          "within_0p10": 0
+        },
+        "through": {
+          "eligible": 969,
+          "within_0p10": 52
+        },
+        "drop": {
+          "eligible": 905,
+          "within_0p10": 45
+        },
+        "add_side": {
+          "eligible": 12,
+          "within_0p10": 0
+        }
+      },
+      "structural_gate": false,
+      "duration_holdout": null,
+      "clock": {
+        "acquisition_id": "1ca881ffbf6b4b2889ba24259d4f21e8",
+        "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+        "cells": 6250272,
+        "steps": 134360,
+        "grid_shape": [
+          284,
+          262,
+          84
+        ],
+        "simulated_time_fs": 10673.64164459108,
+        "cuda_event_elapsed_seconds": 1913.2669350585952,
+        "compile_seconds": 4.8505929359998845
+      },
+      "field_and_two_references_cuda_seconds": 2072.779725372316
+    }
+  ],
+  "lumerical": {
+    "wavelength_nm": 1550.0920771652973,
+    "drop_power": 0.7153218182890001
+  },
+  "tidy3d": {
+    "source_url": "https://www.flexcompute.com/tidy3d/examples/notebooks/RingResonator/",
+    "published_central_nm": 1547.01,
+    "measured_central_nm": 1550.0,
+    "central_difference_nm": 2.990000000000048,
+    "stable_bins": 240,
+    "total_bins": 241
+  },
+  "common_planes_x_um": [
+    -3.85,
+    3.85,
+    -3.85,
+    3.85
+  ],
+  "channel_order": [
+    "reflection",
+    "through",
+    "drop",
+    "add_side"
+  ],
+  "note": "Lumerical and Tidy3D use distinct example geometries. The Tidy3D measurement is separate from the 100 nm-gap Ansys ring."
+}

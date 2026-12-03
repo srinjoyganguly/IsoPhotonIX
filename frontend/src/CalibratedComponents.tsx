@@ -4,6 +4,7 @@ import { PlanarPortLayoutEditor, parsePlanarLayout } from './PlanarPortLayoutEdi
 import { PhaseSensitivity,type PhaseCheck } from './PhaseSensitivity';
 import { SpatialPhase,type SpatialPhaseStudy } from './SpatialPhase';
 import { SpatialComparison } from './SpatialComparison';
+import {LoadedRingMeasurements} from './LoadedRingMeasurements';
 import { FiniteGratingEvidence, type FiniteGratingRoute } from './FiniteGratingEvidence';
 import { GpuPerformance } from './GpuPerformance';
 import { CalibrationField, type FieldPlane } from './CalibrationField';
@@ -155,6 +156,7 @@ export function CalibratedComponents({active}:{active:boolean}) {
     <header><h1>Calibrated components</h1><p>Inspect measured reference results or run the same physical study on this machine.</p></header>
     <div className="cal-columns"><aside aria-label="Calibrated presets">{catalog.map(p=><button key={p.case} aria-pressed={key===p.case} onClick={()=>choose(p.case)}>{p.name}</button>)}</aside>
     <main>{selected && <><h2>{selected.name}</h2><p>{selected.scope}</p>
+      {key==='ring-3d'&&<LoadedRingMeasurements/>}
       {evidence && <section aria-label="Recorded evidence"><h3>Recorded measurements</h3><p>{evidence.summary}</p>
         <p>{evidence.dimension} · {evidence.routes.join(' / ')}</p>
 

@@ -62,6 +62,7 @@ FILES += tuple('docs/verification/'+name+'.json' for name in (
 FILES += ('scripts/run_placed_mask.py','scripts/measure_hierarchy_field.py','scripts/project_hierarchy_native_fields.py')
 FILES += ('docs/verification/hierarchical-mask-plane.json','docs/verification/hierarchical-four-port.json','docs/verification/vector-periodic-cell.json','docs/verification/finite-fiber-field-crops.json','docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
           'docs/verification/multiport-layout-interchange.json')
+FILES += ('docs/verification/ring-workbench-measurements.json',)
 FILES += ('examples/finite-guide-multimode.json','examples/ebeam-optical-mask-rules.json','docs/licenses/SIEPIC-EBEAM-MIT.txt','scripts/grating_residual_depth.py','scripts/grating_tooth_depth.py','docs/verification/finite-fiber-research-routes.json')
 
 FILES += tuple('examples/material-fit/'+name for name in ('silicon-295K.json','green-control.json'))

@@ -599,6 +599,15 @@ def calibrated_presets():
             for key,(title,scope) in CASES.items()]
 
 
+@app.get('/api/calibrations/ring-refinement')
+def ring_refinement_measurements():
+    from .ring_refinement_evidence import measured_ring_catalog
+    try:
+        return measured_ring_catalog(ROOT)
+    except (OSError, ValueError) as exc:
+        raise HTTPException(409, "The local ring measurement catalog failed verification.") from exc
+
+
 @app.get('/api/calibrations/performance')
 def calibrated_performance(case: str | None = None):
     ledger = json.loads((ROOT/'docs/verification/v014-gpu-performance.json').read_text())

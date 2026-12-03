@@ -1,0 +1,61 @@
+"""Reduce public native receipts into the compact shipped ring measurement catalog."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+ROOT=Path(__file__).resolve().parents[1]
+BASE=ROOT/"docs/verification"
+ROUTES=(("r20","20 cells/µm","ring-matched-wall-device.json"),
+        ("r24","24 cells/µm","ring-matched-wall-r24-device.json"),
+        ("r24-long","24 cells/µm · double duration","ring-r24-duration.json"))
+
+
+def row(value):
+    return dict(wavelength_nm=1000*value["wavelength_um"],drop_power=value["drop_power"],
+                stable=value["qualified"],window_power_span=value["window_power_span"],
+                window_position_span_nm=value["window_position_span_nm"])
+
+
+def build():
+    rows=[];tidy=published=None
+    for key,label,name in ROUTES:
+        path=BASE/name
+        if not path.is_file():
+            if key=="r24-long":continue
+            raise FileNotFoundError(path)
+        d=json.loads(path.read_bytes())
+        commit=subprocess.check_output(["git","log","-1","--format=%H","--",str(path.relative_to(ROOT))],cwd=ROOT,text=True).strip()
+        if len(commit)!=40:
+            raise ValueError("Publish the immutable native receipt before building its local summary.")
+        old=d["central"];pub=dict(wavelength_nm=1000*old["published_um"],drop_power=old["published_power"])
+        if published and pub!=published:raise ValueError("Inconsistent public reference between native acquisitions.")
+        published=pub
+        peaks=[row(p) for p in d["all_three_peaks"]]
+        bands={ch:dict(eligible=v["absolute_phase_eligible_count"],within_0p10=v["absolute_phase_within_0p10_count"])
+               for ch,v in d["commercial_fixed_mode"].items()}
+        near=min(d["selected_bins"],key=lambda b:abs(1000*b["wavelength_um"]-pub["wavelength_nm"]))
+        role=d["native_timings"]["plus-half"]
+        new=d.get("duration_only_test",{})
+        wall=d.get("matched_wall_comparison",{})
+        gate=wall.get("r20_registered_structural_remedy_pass",wall.get("r24_registered_structural_remedy_pass",
+                       new.get("original_structural_confirmation_pass")))
+        if not isinstance(gate,bool):raise ValueError("Missing original optical wall-remedy decision.")
+        holdout=new.get("all_physical_time_checks_pass")
+        timing={k:role[k] for k in ("acquisition_id","device_kind","cells","steps","grid_shape","simulated_time_fs","cuda_event_elapsed_seconds","compile_seconds")}
+        rows.append(dict(id=key,label=label,mesh=d["resolution"],peaks=peaks,source_url="https://github.com/srinjoyganguly/IsoPhotonIX/blob/"+commit+"/docs/verification/"+name,
+            source_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),central_error_nm=peaks[1]["wavelength_nm"]-pub["wavelength_nm"],
+            central_drop_error=peaks[1]["drop_power"]-pub["drop_power"],vendor_selected_bin_nm=near["wavelength_um"]*1000,
+            vendor_selected_bin_native_power=near["native_power"],commercial_phase=bands,structural_gate=gate,
+            duration_holdout=holdout,clock=timing,field_and_two_references_cuda_seconds=d["field_acquisitions_cuda_seconds"]))
+        reference=d["independent_Tidy3D_reference"]
+        tidy={k:reference[k] for k in ("source_url","published_central_nm","measured_central_nm","central_difference_nm","stable_bins","total_bins")}
+    return dict(schema=1,components="Finite-height bus-loaded add/drop ring",rows=rows,lumerical=published,tidy3d=tidy,
+        common_planes_x_um=[-3.85,3.85,-3.85,3.85],channel_order=["reflection","through","drop","add_side"],
+        note="Lumerical and Tidy3D use distinct example geometries. The Tidy3D measurement is separate from the 100 nm-gap Ansys ring.")
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("output",type=Path);a=p.parse_args()
+    a.output.write_text(json.dumps(build(),indent=2,allow_nan=False)+"\n")
