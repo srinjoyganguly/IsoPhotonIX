@@ -344,7 +344,13 @@ def assemble(model, device, resolution, after_time, output, stages):
                   'straight_reference_power_within_0_03':straight_error<=.03,
                   'max_complex_reciprocity_difference_below_0_05':maximum_reciprocity<=.05,
                   'max_singular_value_squared_at_most_1_05':bool(np.all(singular_values**2<=1.05))}
-    left_right_mirror = [1,0,3,2] if model['case']=='coupler' else [0,2,1]
+    left_right_mirror = []
+    for port in model['ports']:
+        mates = [i for i,p in enumerate(model['ports']) if p['inward_sign']==port['inward_sign']
+                 and abs(p['x']-port['x'])<1e-10 and abs(p['y']+port['y'])<1e-10]
+        if len(mates)!=1:
+            raise ValueError('The named mirror check requires a unique physical port reflected in y.')
+        left_right_mirror.append(mates[0])
     mirrored_power = power[:,left_right_mirror][:,:,left_right_mirror]
     mask = raster(model,resolution)
     return {'study':'finite-height multiport fundamental quasi-TE','solver':'fdtdx','case':model['case'],'requested_device':device,
@@ -462,15 +468,18 @@ def resolved_material_model(requested, saved_plan=None):
     return requested
 
 
-def run(case,device,resolution,output,pml=.75,aperture=2.,after_time=80.,resume=False,reference_cache=None,material_model=None,device_cache=None):
+def run(case,device,resolution,output,pml=.75,aperture=2.,after_time=80.,resume=False,reference_cache=None,material_model=None,device_cache=None,*,physical_model=None):
     import fcntl
-    if resolution not in (12,16,20,24) or not 24<=after_time<=160:
-        raise ValueError('Use a supported resolution (12/16/20/24) and an after-source time between 24 and 160 µm/c.')
+    maximum_after=300 if physical_model is not None else 160
+    if resolution not in (12,16,20,24) or not 24<=after_time<=maximum_after:
+        raise ValueError(f'Use a supported resolution (12/16/20/24) and an after-source time between 24 and {maximum_after} µm/c.')
     if material_model is not None:
         resolved_material_model(material_model)
     if resume and not output.is_dir():
         raise ValueError('Resume requires an existing study folder.')
-    model=multiport_model(case,pml,aperture)
+    model=multiport_model(case,pml,aperture) if physical_model is None else physical_model
+    if model["case"]!=case:
+        raise ValueError("Requested study and physical mask model identities differ.")
     runtime=_ports_runtime(device)
     jax,_,_,target=runtime
     output.mkdir(parents=True,exist_ok=resume)
