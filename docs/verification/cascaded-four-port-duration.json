@@ -1,0 +1,6 @@
+{
+  "schema": "isophotonix-four-port-duration-extension-v1",
+  "basis": "All three wavelengths of the first complete monolithic two-coupler run at resolution 16 were masked at the registered 140 um/c cap; the single coupler settled. For the lower-left launch the final sampled DFT increment was 0.005835 versus 0.002 allowed. No masked complex coefficient is used to choose a device or alter acceptance thresholds.",
+  "extension": "Repeat the monolithic four launches on both 16 and 20 cells/um with independently acquired references, unchanged geometry, frequencies, projected mode, aperture and stopping thresholds. Increase only the cap to 300 um/c. Each launch still stops as soon as two successive native energy and complex-DFT tests pass after minimum ringdown. Keep distinct raw directories and both original 140 cap acquisitions. If 300 fails, preserve the invalid output.",
+  "thresholds": "Compare held-out combined to independent single-unit composition using every original power, phase, weak-channel and mesh threshold. No threshold relaxation."
+}
