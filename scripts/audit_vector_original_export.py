@@ -53,6 +53,9 @@ def run(args):
     original=json.loads((job/"metadata.json").read_bytes());cfg=original["config"]
     for key in ("reference_planes_x_um","implementation_snapshot"):
         if num[key]!=original[key]:raise ValueError("Packaged passport changed original phase planes or source identity.")
+    if cfg.get("mirror_sector") and (num.get("transverse_mirror_sector")!=cfg["mirror_sector"] or
+            num["maximum_stored_EH_parity_residual"]>1e-7):
+        raise ValueError("The packaged passport lost the selected mirror sector or its native full-grid identity.")
     identities=recovered_ports(original)
     if identities!=num.get("open_port_identities",[]):
         raise ValueError("The packaged passport lost the actual physical-port identities or rejected open poles.")
@@ -147,7 +150,9 @@ def run(args):
         passport_inputs=items,open_port_identities=identities,reference_planes_x_um=num["reference_planes_x_um"],stored_phase=num["phase_convention"],passport_limitations=p["limitations"],
         view=dict(section=args.section,channel=args.channel,fraction=args.fraction,x_um=gui["x_um"],field_shape=np.shape(gui["electric_intensity"]),
                   matches_GUI_intensity_coordinates_and_signed_coefficients=True,rendered_notebook_images=len(images)),
-        replay=checks,altered_plane_status=mismatches,archive_manifest_hashes_checked=len(manifest["files"]),result_archive_sha256=digest(result),code_archive_sha256=digest(bundle))
+        **({"transverse_mirror_sector":num["transverse_mirror_sector"],
+            "mirror_controls":num["mirror_operator_controls"],"maximum_stored_EH_parity_residual":num["maximum_stored_EH_parity_residual"]}
+            if cfg.get("mirror_sector") else {}),replay=checks,altered_plane_status=mismatches,archive_manifest_hashes_checked=len(manifest["files"]),result_archive_sha256=digest(result),code_archive_sha256=digest(bundle))
 
 
 if __name__=="__main__":

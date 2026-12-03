@@ -68,6 +68,44 @@ def stored_frames(output):
     return _stored_frames(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
 
 
+def _vector_mirror_record(config,metadata,arrays):
+    sector=config.get("mirror_sector")
+    native=[(wave["wavelength_um"],side,i,mode.get("transverse_mirror"))
+            for wave in metadata["wavelengths"] for side,group in enumerate(wave["modes"])
+            for i,mode in enumerate(group)]
+    if sector is None:
+        if any(control is not None for _,_,_,control in native):
+            raise ValueError("A stored mirror reduction has no matching original project setting.")
+        return {}
+    signs={"even":1,"odd":-1}
+    sy,sz=(signs[item] for item in sector.split("-"))
+    ny,nz=arrays["E"].shape[-2:]
+    controls=[]
+    for wavelength,side,mode,control in native:
+        if (not control or control["sector"]!=sector or control["full_unknowns"]!=2*ny*nz or
+            not 0<control["solved_unknowns"]<control["full_unknowns"] or
+            not 0<=control["full_operator_invariance_error"]<=1e-10):
+            raise ValueError("A native mirror field disagrees with its full-domain Maxwell reduction.")
+        controls.append(dict(wavelength_um=wavelength,section=side+1,mode=mode+1,**control))
+    maximum=0.
+    # Each field component has its own Yee-grid sites and polar/axial mirror sign.
+    for family,staggered,signatures in (("E",((1,0),(0,1)),((-sy,sz),(sy,-sz))),
+                                         ("H",((0,1),(1,0)),((sy,-sz),(-sy,sz)))):
+        for i,(offset,parity) in enumerate(zip(staggered,signatures)):
+            native_field=arrays[family][:,:,i+1]
+            for axis in (0,1):
+                n=native_field.shape[-2+axis]
+                flip=np.take(native_field,(-np.arange(n)-offset[axis])%n,axis=-2+axis)
+                # Normalize each residual by the whole transverse field, including near-zero components.
+                numerator=np.linalg.norm((native_field-parity[axis]*flip).reshape(*native_field.shape[:2],-1),axis=-1)
+                tangent=arrays[family][:,:,1:].reshape(*native_field.shape[:2],-1)
+                maximum=max(maximum,float(np.max(numerator/np.linalg.norm(tangent,axis=-1))))
+    if maximum>1e-7:
+        raise ValueError("Stored native electric or magnetic arrays violate their declared transverse mirror sector.")
+    return dict(transverse_mirror_sector=sector,mirror_operator_controls=controls,
+                maximum_stored_EH_parity_residual=maximum)
+
+
 def _vector_eme_record(config, metadata, arrays):
     """Build physical-channel checks and phase references from retained native arrays."""
     ports = config['mode_count']
@@ -128,6 +166,7 @@ def _vector_eme_record(config, metadata, arrays):
     if bool(metadata['qualified']) != all(all(item['native_checks'].values()) for item in all_channels):
         raise ValueError('Recorded full-vector overall status disagrees with its wavelengths.')
     return {
+        **_vector_mirror_record(config,metadata,arrays),
         'field_wavelength_um':float(waves[config['field_wavelength_index']]),
         'native_arrays':{name:{'shape':list(values.shape),'dtype':str(values.dtype)} for name,values in arrays.items()},
         'array_axes':{'E,H':'section, retained mode, (x,y,z) component, y, z at field wavelength',
