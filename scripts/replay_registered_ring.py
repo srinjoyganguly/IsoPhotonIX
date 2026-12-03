@@ -40,7 +40,14 @@ def put(path,payload):
 
 def certificate(mesh,wall):
     if wall=="matched":
-        if mesh!=20:raise ValueError("Only the registered 20-cell candidate has a public material certificate.")
+        if mesh==24:
+            path=EVIDENCE/"ring-matched-wall-r24-material.json"
+            record=json.loads(path.read_bytes())
+            obj=record["certificate"]
+            if hashlib.sha256((json.dumps(obj,indent=2)+"\n").encode()).hexdigest()!=record["actual_native_certificate_sha256"]:
+                raise ValueError("Registered r24 revised wall certificate differs from the measured worker.")
+            return obj
+        if mesh!=20:raise ValueError("The revised wall covers 20 and 24 cells per micrometre.")
         return json.loads((EVIDENCE/"ring-matched-wall-numerical-attempts.json").read_bytes())["r20_cpu_geometry_certificate"]
     if wall!="registered":raise ValueError("Unknown material registration.")
     record=json.loads((EVIDENCE/"ring-registered-material-certificates.json").read_bytes())[str(mesh)]
@@ -89,7 +96,7 @@ def verified_material(data,mesh,wall):
         checked[role]=rows
     if wall=="matched":
         from scripts.native_ring_matched_wall import store_links
-        g=geometry("lumerical",16,.65,1.8,"reciprocal-wall")
+        g=geometry("lumerical",16 if mesh==20 else 20,.65,1.8,"reciprocal-wall")
         inv=wall_inverse(g,False,disk_fractions,lateral_fraction,permittivity)
         links,info=store_links(data/"wall",g,inv,disk_fractions,lateral_fraction,fingerprint)
         if fingerprint(links)!=cert["admission_device_operator_sha256"]:
@@ -121,17 +128,21 @@ def prepare(data,mesh=20,wall="registered"):
     if mesh not in (20,24):raise ValueError("The recorded models cover 20 and 24 cells per micrometre.")
     with TemporaryDirectory(prefix="source-",dir=data) as tmp:
         stage=Path(tmp);archive=stage/"baseline.zip";archive.write_bytes(recover())
-        at24=data if mesh==24 else stage/"r24"
+        at24=data if mesh==24 and wall=="registered" else stage/"r24"
         vertical(archive,at24/"frozen")
+        c24=certificate(24,"registered")
+        bind_tree(at24,c24)
+        put(at24/"certificate.json",(json.dumps(c24,indent=2)+"\n").encode())
+        parent=at24
         if mesh==20:
-            c24=certificate(24,"registered");bind_tree(at24,c24)
-            put(at24/"certificate.json",(json.dumps(c24,indent=2)+"\n").encode())
             at20=data if wall=="registered" else stage/"r20"
             r20_tree(at24,at20)
-            if wall=="matched":
-                c20=certificate(20,"registered");bind_tree(at20,c20)
-                put(at20/"certificate.json",(json.dumps(c20,indent=2)+"\n").encode())
-                matched_tree(at20,data)
+            c20=certificate(20,"registered")
+            bind_tree(at20,c20)
+            put(at20/"certificate.json",(json.dumps(c20,indent=2)+"\n").encode())
+            parent=at20
+        if wall=="matched":
+            matched_tree(parent,data,mesh)
     bind_tree(data,selected)
     env=dict(os.environ,PYTHONPATH=str(data/"frozen"),PYTHONDONTWRITEBYTECODE="1",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
     subprocess.run([str(interpreter()),str(Path(__file__).resolve()),"_verify",str(data),"--mesh",str(mesh),"--wall",wall],

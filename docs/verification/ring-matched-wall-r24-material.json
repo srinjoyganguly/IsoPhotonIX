@@ -1,0 +1,118 @@
+{
+  "actual_native_certificate_sha256": "cbe48ccd62f116caf3b190d77e041e8836ac259d3094050ebb38bc9d83928c2e",
+  "certificate": {
+    "mesh": 24,
+    "admission_device_operator_sha256": "230b5596b65a8a17cc2c4c6f16b63b99b98e4492d03883ebc9ac278e8e4f7ab1",
+    "protocol_sha256": "3dfb84bb6db9b016e3017e7dd5c712fc400582ea2f854935c5320f3bae230476",
+    "frozen_sources_sha256": "04dcccff5efda250ac285a3b7f28c891207a380f8fead50e29ff07e78ffba181",
+    "static_qualification_sha256": "1934fc4ea978b45e98de1d22433bc2787230e237096e80b8b60b3299354b6e1f",
+    "cases": {
+      "bottom-reference": {
+        "0.5": {
+          "material_sha256": "9a69fa2d80081748f2b72d23c6f053a34673af77da12cc8c560e0ff74679e871",
+          "port_eps_sha256": "03a6c8e6ebe23cb7e049fd34a1b7c498a06ebf87fe3e344af4c9544aa58f6cfe",
+          "plane_x_um": [
+            -3.875,
+            3.875,
+            -3.875,
+            3.875
+          ],
+          "parent_receipt_sha256": "d92b9f2b2d6b130c53fc5612dce076912b877ce4034f4c5cf8ab690f86c45b32",
+          "parent_arrays_sha256": "e8b2229b6246cbdaff811cd47c49f0d1ff5b7f2a996d2469ad34d147b1d712ce"
+        }
+      },
+      "top-reference": {
+        "0.5": {
+          "material_sha256": "9a69fa2d80081748f2b72d23c6f053a34673af77da12cc8c560e0ff74679e871",
+          "port_eps_sha256": "03a6c8e6ebe23cb7e049fd34a1b7c498a06ebf87fe3e344af4c9544aa58f6cfe",
+          "plane_x_um": [
+            -3.875,
+            3.875,
+            -3.875,
+            3.875
+          ],
+          "parent_receipt_sha256": "7971ef1a35155e4953ccea08985445d17b6c0761bb4d3a953d8374db68e7e2a6",
+          "parent_arrays_sha256": "5133a0eb34ecae81068da82e6a1e18482f63f5d19cbba5f695cbfa5c281019fd"
+        }
+      },
+      "plus-half": {
+        "0.5": {
+          "material_sha256": "ab3a183d799df0117be1544a0097e355a09920c6e842453e481f55aba5b49cf2",
+          "port_eps_sha256": "03a6c8e6ebe23cb7e049fd34a1b7c498a06ebf87fe3e344af4c9544aa58f6cfe",
+          "plane_x_um": [
+            -3.875,
+            3.875,
+            -3.875,
+            3.875
+          ],
+          "parent_receipt_sha256": "93db6f3c3ea00b4a920c70c622a78f7dcf1e4224bc660583d30f32e53ba3a551",
+          "parent_arrays_sha256": "3cd6ef43b042fcb4f3eacfc146252cb6ece22e31d4e9949aac2bc3609f02a3b6",
+          "new_links_sha256": "4947c5c792944e87c133311a33965dabba33292aa9d0478eb0556fc81b760642",
+          "operator": {
+            "inverse_lower": 0.08257365570088519,
+            "inverse_upper": 1.0,
+            "active_candidate_links": 38640,
+            "links_limited": 18524,
+            "legacy_max_transpose_discrepancy": 0.06323526054620743,
+            "construction": "Each stored xy edge pair is shared by the forward and transpose actions.",
+            "method": "local Maxwell tangential-E and normal-D constrained reciprocal links",
+            "original_links_sha256": "c5e42d0c8eafda16da5d72ce3020c2beeeb0b81d22b03ea41209dee156d4f357",
+            "new_links_sha256": "4947c5c792944e87c133311a33965dabba33292aa9d0478eb0556fc81b760642",
+            "original_midplane_links_sha256": "f0ede099afa6537f9abaf6e7bfe77dca9e0719c4b0726456f6608383fe3921a3",
+            "new_midplane_links_sha256": "ea7b147058c25b598825598eaf746bd37614c54650ef9429d5cccb401e2e9ba8",
+            "changed_links": 23120,
+            "max_changed_inverse_epsilon": 0.10891822725534439,
+            "source_and_port_max_change": 0.0,
+            "worst_rounded_pair_determinant_margin": -1.0565204960899521e-08,
+            "unique_slice_fits": [
+              {
+                "unknowns": 6456,
+                "success": true,
+                "iterations": 11112,
+                "fixed_objective_RMS": 0.009034688336143805,
+                "final_objective_RMS": 0.00011890205201944196,
+                "largest_bounds_excess": 0.0,
+                "scaled_projected_gradient": 1.5908686062937605e-08,
+                "projected_iterations": 0,
+                "minimizer": "column-scaled bounded quadratic"
+              },
+              {
+                "unknowns": 3080,
+                "success": true,
+                "iterations": 304,
+                "fixed_objective_RMS": 0.10089384330928854,
+                "final_objective_RMS": 0.059678800275497296,
+                "largest_bounds_excess": 0.0,
+                "scaled_projected_gradient": 1.2112291787602647e-08,
+                "projected_iterations": 0,
+                "minimizer": "column-scaled bounded quadratic"
+              },
+              {
+                "unknowns": 3080,
+                "success": true,
+                "iterations": 303,
+                "fixed_objective_RMS": 0.10089384330928859,
+                "final_objective_RMS": 0.059678800275497434,
+                "largest_bounds_excess": 0.0,
+                "scaled_projected_gradient": 1.3827301720281682e-08,
+                "projected_iterations": 0,
+                "minimizer": "column-scaled bounded quadratic"
+              },
+              {
+                "unknowns": 4768,
+                "success": true,
+                "iterations": 6504,
+                "fixed_objective_RMS": 0.019855922860487457,
+                "final_objective_RMS": 0.002724849916639925,
+                "largest_bounds_excess": 0.0,
+                "scaled_projected_gradient": 5.963559840393984e-09,
+                "projected_iterations": 0,
+                "minimizer": "column-scaled bounded quadratic"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

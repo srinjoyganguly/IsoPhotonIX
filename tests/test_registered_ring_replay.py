@@ -38,7 +38,8 @@ class RegisteredRingReplayTest(unittest.TestCase):
     def test_require_a_registered_material_and_explicit_execution_target(self):
         self.assertTrue(certificate(20,"registered")["frozen_sources_sha256"])
         self.assertTrue(certificate(24,"registered")["frozen_sources_sha256"])
-        with self.assertRaises(ValueError):certificate(24,"matched")
+        self.assertEqual(certificate(24,"matched")["mesh"],24)
+        with self.assertRaises(ValueError):certificate(22,"matched")
         with self.assertRaises(ValueError):acquire(".",target="cpu")
 
 
