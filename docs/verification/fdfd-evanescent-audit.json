@@ -1,0 +1,451 @@
+{
+  "protocol": "docs/verification/fdfd-evanescent-audit-protocol.json",
+  "native_cases": 18,
+  "raw_data": "datasets/fdfd-evanescent-audit",
+  "results": [
+    {
+      "case": "TIR",
+      "angle_deg": -41,
+      "nx": 32,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.0049780659974203445,
+      "sha256": "2ec2c77b302ba6fa4b0bfbda1f8a25f9452fe0ee1016e04326b9e51862bd0e4a",
+      "reason": null,
+      "r": [
+        -0.4525084071586036,
+        0.8917601367244355
+      ],
+      "t": [
+        0.879443701015783,
+        1.4324472655171325
+      ],
+      "R": 1.0000000000000009,
+      "T": 9.454323540063127e-31,
+      "zeroth_power_t": 0.0,
+      "energy_error": 8.881784197001262e-16,
+      "rear_step_magnitude": 0.9039179254691956,
+      "rear_amplitude": 1.680870724280677,
+      "lattice_complex_error": 2.4790872441551943e-14,
+      "lattice_field_error": 2.9207570846863845e-14,
+      "continuum_complex_error": 0.011761779974756277
+    },
+    {
+      "case": "TIR",
+      "angle_deg": -41,
+      "nx": 64,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.01107943500392139,
+      "sha256": "754865a44a0e773ecae23e2bc9c849bf75a314b56c7092b6d80f6a4c3da00667",
+      "reason": null,
+      "r": [
+        -0.4447992559751986,
+        0.8956302930807498
+      ],
+      "t": [
+        0.8871657998294145,
+        1.4311446334750253
+      ],
+      "R": 0.9999999999999998,
+      "T": 9.124930116780098e-30,
+      "zeroth_power_t": 0.0,
+      "energy_error": 2.2204460492502219e-16,
+      "rear_step_magnitude": 0.9481411623305303,
+      "rear_amplitude": 1.6838165334475514,
+      "lattice_complex_error": 1.0285467359684008e-13,
+      "lattice_field_error": 1.1696192977908838e-13,
+      "continuum_complex_error": 0.0031357475090784226
+    },
+    {
+      "case": "TIR",
+      "angle_deg": -41,
+      "nx": 128,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.04697430400119629,
+      "sha256": "163d89c27db4daed31e55a0a6e3132756a24ab7196a421bde392b457d13464e2",
+      "reason": null,
+      "r": [
+        -0.44271639092736637,
+        0.8966616960728543
+      ],
+      "t": [
+        0.8892799956710464,
+        1.4308393360590188
+      ],
+      "R": 1.0000000000000004,
+      "T": 2.677072092829067e-29,
+      "zeroth_power_t": 0.0,
+      "energy_error": 4.440892098500893e-16,
+      "rear_step_magnitude": 0.9730140272047016,
+      "rear_amplitude": 1.6846721094368808,
+      "lattice_complex_error": 6.969908018211372e-13,
+      "lattice_field_error": 7.178952413902189e-13,
+      "continuum_complex_error": 0.0008115023621642144
+    },
+    {
+      "case": "TIR",
+      "angle_deg": 41,
+      "nx": 32,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.003471648997219745,
+      "sha256": "4aa52fa7311668b56f30ad6445812bb2205474ea9d24d971d1057f2d6379a164",
+      "reason": null,
+      "r": [
+        -0.4525084071586038,
+        0.8917601367244352
+      ],
+      "t": [
+        0.8794437010157824,
+        1.432447265517133
+      ],
+      "R": 1.0000000000000004,
+      "T": 7.567087163668667e-31,
+      "zeroth_power_t": 0.0,
+      "energy_error": 4.440892098500634e-16,
+      "rear_step_magnitude": 0.9039179254691956,
+      "rear_amplitude": 1.6808707242806773,
+      "lattice_complex_error": 2.4513123508372585e-14,
+      "lattice_field_error": 2.7073056505748894e-14,
+      "continuum_complex_error": 0.011761779974756624
+    },
+    {
+      "case": "TIR",
+      "angle_deg": 41,
+      "nx": 64,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.008473222005704883,
+      "sha256": "932dcecab578bce408cf2bdaa83cb493ef588a2f48cf92c4d12f0114ecb0c2ef",
+      "reason": null,
+      "r": [
+        -0.44479925597519876,
+        0.8956302930807495
+      ],
+      "t": [
+        0.8871657998294136,
+        1.431144633475026
+      ],
+      "R": 0.9999999999999996,
+      "T": 7.971239191720796e-30,
+      "zeroth_power_t": 0.0,
+      "energy_error": 4.4408920985005463e-16,
+      "rear_step_magnitude": 0.9481411623305303,
+      "rear_amplitude": 1.6838165334475517,
+      "lattice_complex_error": 1.0257066866357642e-13,
+      "lattice_field_error": 1.181245994505625e-13,
+      "continuum_complex_error": 0.0031357475090787196
+    },
+    {
+      "case": "TIR",
+      "angle_deg": 41,
+      "nx": 128,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.04461053900013212,
+      "sha256": "436226fb2e1fd6bdbc978be774682f0d04ea7cf55aa29e46f4dcaebe28f0c19e",
+      "reason": null,
+      "r": [
+        -0.44271639092736703,
+        0.896661696072854
+      ],
+      "t": [
+        0.8892799956710489,
+        1.4308393360590226
+      ],
+      "R": 1.0000000000000004,
+      "T": 3.069556700207795e-29,
+      "zeroth_power_t": 0.0,
+      "energy_error": 4.440892098500933e-16,
+      "rear_step_magnitude": 0.9730140272047016,
+      "rear_amplitude": 1.6846721094368855,
+      "lattice_complex_error": 6.962465136985657e-13,
+      "lattice_field_error": 7.235476772049195e-13,
+      "continuum_complex_error": 0.0008115023621649591
+    },
+    {
+      "case": "tunnelling",
+      "angle_deg": -41,
+      "nx": 32,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.0032478040011483245,
+      "sha256": "a201e68cf2ebcede014575fc8d38e78990e3f817daa935c31a24d7c14f1f078d",
+      "reason": null,
+      "r": [
+        0.26953841870122247,
+        -0.7491585221619974
+      ],
+      "t": [
+        0.5693418181084278,
+        0.20484248501980046
+      ],
+      "R": 0.6338894504839034,
+      "T": 0.3661105495160972,
+      "zeroth_power_t": 0.3661105495160972,
+      "energy_error": 6.106226635438361e-16,
+      "rear_step_magnitude": 1.0000000000000002,
+      "rear_amplitude": 0.6050706979486754,
+      "lattice_complex_error": 7.647655886031457e-15,
+      "lattice_field_error": 1.0331637877786763e-14,
+      "continuum_complex_error": 0.00379444451895358
+    },
+    {
+      "case": "tunnelling",
+      "angle_deg": -41,
+      "nx": 64,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.010216381000645924,
+      "sha256": "da7ba533d19d62a74562bfff8ca9e92fdcbef7328be8b9754aae844ae506c0a6",
+      "reason": null,
+      "r": [
+        0.26692343297960075,
+        -0.7500905442981722
+      ],
+      "t": [
+        0.5700568949619975,
+        0.20285756773446445
+      ],
+      "R": 0.6338839437191437,
+      "T": 0.36611605628085675,
+      "zeroth_power_t": 0.36611605628085675,
+      "energy_error": 4.440892098500626e-16,
+      "rear_step_magnitude": 1.0,
+      "rear_amplitude": 0.6050752484450647,
+      "lattice_complex_error": 3.579948530558346e-14,
+      "lattice_field_error": 3.764020378947495e-14,
+      "continuum_complex_error": 0.0010184010628901312
+    },
+    {
+      "case": "tunnelling",
+      "angle_deg": -41,
+      "nx": 128,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.043709256999136414,
+      "sha256": "e046565b3da43362b8f9f19ac9d43e43de6388a3c667f8d2d24bc25e9851339d",
+      "reason": null,
+      "r": [
+        0.26621017624177484,
+        -0.7503350645739923
+      ],
+      "t": [
+        0.5702591608037274,
+        0.20232133465231908
+      ],
+      "R": 0.6338705670639341,
+      "T": 0.366129432936067,
+      "zeroth_power_t": 0.366129432936067,
+      "energy_error": 1.0547118733938987e-15,
+      "rear_step_magnitude": 1.0000000000000002,
+      "rear_amplitude": 0.6050863020562167,
+      "lattice_complex_error": 7.070342692211333e-14,
+      "lattice_field_error": 7.589785878024096e-14,
+      "continuum_complex_error": 0.00026439938991259577
+    },
+    {
+      "case": "tunnelling",
+      "angle_deg": 41,
+      "nx": 32,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.0031236649956554174,
+      "sha256": "7cfdab7fc8fa94aaae113ac16d826cec885b2d3b9f5e75537509b1b0108be39d",
+      "reason": null,
+      "r": [
+        0.2695384187012229,
+        -0.7491585221619974
+      ],
+      "t": [
+        0.5693418181084278,
+        0.20484248501980035
+      ],
+      "R": 0.6338894504839039,
+      "T": 0.3661105495160972,
+      "zeroth_power_t": 0.3661105495160972,
+      "energy_error": 1.0547118733938987e-15,
+      "rear_step_magnitude": 1.0000000000000002,
+      "rear_amplitude": 0.6050706979486754,
+      "lattice_complex_error": 7.257326737521649e-15,
+      "lattice_field_error": 9.532719520589446e-15,
+      "continuum_complex_error": 0.003794444518953999
+    },
+    {
+      "case": "tunnelling",
+      "angle_deg": 41,
+      "nx": 64,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.008501643002091441,
+      "sha256": "0c73113707ae4eb7b7ad23354b5e0ed31d08311a1183a546c6e4d0927aa0f03b",
+      "reason": null,
+      "r": [
+        0.26692343297960125,
+        -0.7500905442981715
+      ],
+      "t": [
+        0.5700568949619975,
+        0.2028575677344657
+      ],
+      "R": 0.6338839437191427,
+      "T": 0.36611605628085714,
+      "zeroth_power_t": 0.36611605628085714,
+      "energy_error": 1.6653345369377348e-16,
+      "rear_step_magnitude": 1.0,
+      "rear_amplitude": 0.6050752484450651,
+      "lattice_complex_error": 3.48955035836718e-14,
+      "lattice_field_error": 3.675441908581947e-14,
+      "continuum_complex_error": 0.0010184010628908548
+    },
+    {
+      "case": "tunnelling",
+      "angle_deg": 41,
+      "nx": 128,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.04564517600374529,
+      "sha256": "1ee21c3a876b443f99e29f9eed5769aac48ec5170a5d987f6b7c734c4fbe830f",
+      "reason": null,
+      "r": [
+        0.26621017624177035,
+        -0.7503350645739947
+      ],
+      "t": [
+        0.5702591608037264,
+        0.20232133465231628
+      ],
+      "R": 0.6338705670639352,
+      "T": 0.36612943293606487,
+      "zeroth_power_t": 0.36612943293606487,
+      "energy_error": 5.551115123125783e-17,
+      "rear_step_magnitude": 1.0000000000000002,
+      "rear_amplitude": 0.6050863020562148,
+      "lattice_complex_error": 7.573008988736218e-14,
+      "lattice_field_error": 8.557479235717274e-14,
+      "continuum_complex_error": 0.00026439938990759147
+    },
+    {
+      "case": "critical",
+      "angle_deg": 26.387799961242997,
+      "nx": 32,
+      "valid": false,
+      "expected_mask": "grazing",
+      "seconds": 0.00020784299704246223,
+      "sha256": "2fb0da71cfab78a71452665e840de21842b987cfca2e72fc5da949362860e8ec",
+      "reason": "An exterior diffraction order is at grazing cutoff.",
+      "all_masked": true
+    },
+    {
+      "case": "critical",
+      "angle_deg": 26.387799961242997,
+      "nx": 64,
+      "valid": false,
+      "expected_mask": "grazing",
+      "seconds": 0.00025839300360530615,
+      "sha256": "8f9407992bab3a18bc99a41c0c445c0909b7dba55c196d59497beb2cbc0b378b",
+      "reason": "An exterior diffraction order is at grazing cutoff.",
+      "all_masked": true
+    },
+    {
+      "case": "critical",
+      "angle_deg": 26.387799961242997,
+      "nx": 128,
+      "valid": false,
+      "expected_mask": "grazing",
+      "seconds": 0.0006236399931367487,
+      "sha256": "704aa117f412677f459974cdd0b770831c36b42df8c69f0c735b8ad5a1e6e970",
+      "reason": "An exterior diffraction order is at grazing cutoff.",
+      "all_masked": true
+    },
+    {
+      "case": "near-critical",
+      "angle_deg": 26.390642662953688,
+      "nx": 32,
+      "valid": false,
+      "expected_mask": "classification disagreement",
+      "seconds": 0.0002668130036909133,
+      "sha256": "2fb0da71cfab78a71452665e840de21842b987cfca2e72fc5da949362860e8ec",
+      "reason": "The mesh and continuum disagree about a propagating order. Refine the grid.",
+      "all_masked": true
+    },
+    {
+      "case": "near-critical",
+      "angle_deg": 26.390642662953688,
+      "nx": 64,
+      "valid": false,
+      "expected_mask": "classification disagreement",
+      "seconds": 0.000292607001028955,
+      "sha256": "8f9407992bab3a18bc99a41c0c445c0909b7dba55c196d59497beb2cbc0b378b",
+      "reason": "The mesh and continuum disagree about a propagating order. Refine the grid.",
+      "all_masked": true
+    },
+    {
+      "case": "near-critical",
+      "angle_deg": 26.390642662953688,
+      "nx": 128,
+      "valid": true,
+      "expected_mask": null,
+      "seconds": 0.05472869700315641,
+      "sha256": "f8bf17886945828bbbdefec40d155ee39e4461356b3b86892ed3e6124fd3e820",
+      "reason": null,
+      "r": [
+        -0.8224255834455075,
+        -0.5688727095707055
+      ],
+      "t": [
+        -0.5957407258876388,
+        1.9084992506976455
+      ],
+      "R": 0.9999999999999996,
+      "T": 4.7913377920189096e-30,
+      "zeroth_power_t": 0.0,
+      "energy_error": 4.4408920985005783e-16,
+      "rear_step_magnitude": 0.9996950518332042,
+      "rear_amplitude": 1.9993189846531756,
+      "lattice_complex_error": 7.920631173254694e-13,
+      "lattice_field_error": 8.023020446143526e-13,
+      "continuum_complex_error": 0.0025353012719606274
+    }
+  ],
+  "gates": {
+    "classifications": true,
+    "all_masks": true,
+    "lattice_fields": true,
+    "flux": true,
+    "angle": true,
+    "continuum_limit": true,
+    "continuum_refines": true,
+    "TIR": true,
+    "tunnelling": true
+  },
+  "maximum_angle_error": 5.064917260848195e-15,
+  "minimum_continuum_error_reduction": 3.725884287849237,
+  "native_CPU_s": 0.2904091340096784,
+  "archive_adversaries": {
+    "evanescent positive flux": {
+      "rejected": true,
+      "reason": "Outgoing FDFD powers must be nonnegative and evanescent orders carry zero normal power."
+    },
+    "negative outgoing flux": {
+      "rejected": true,
+      "reason": "Outgoing FDFD powers must be nonnegative and evanescent orders carry zero normal power."
+    },
+    "GPU time on CPU": {
+      "rejected": true,
+      "reason": "FDFD CPU timing must record the measured nonnegative wall time and an empty CUDA event."
+    },
+    "negative CPU time": {
+      "rejected": true,
+      "reason": "FDFD CPU timing must record the measured nonnegative wall time and an empty CUDA event."
+    }
+  },
+  "before_fix_rejected": {
+    "evanescent positive flux": false,
+    "negative outgoing flux": false,
+    "GPU time on CPU": false,
+    "negative CPU time": false
+  }
+}

@@ -59,6 +59,14 @@ def read_arrays(output,config,meta):
         raise ValueError('FDFD settings or actual solver target differ from the recorded run.')
     if any(meta.get(key)!=value for key,value in field_conventions().items()):
         raise ValueError('FDFD field component, units, boundary conventions or numeric precision differ from scalar TE.')
+    seconds = meta.get('total_seconds')
+    timings = meta.get('timings')
+    if (type(seconds) not in (int, float) or not np.isfinite(seconds) or seconds < 0
+            or not isinstance(timings, dict) or 'cuda_event_elapsed_seconds' not in timings
+            or timings['cuda_event_elapsed_seconds'] is not None
+            or type(timings.get('synchronized_solver_wall_s')) not in (int, float)
+            or timings['synchronized_solver_wall_s'] != seconds):
+        raise ValueError('FDFD CPU timing must record the measured nonnegative wall time and an empty CUDA event.')
     spec=native_cell(config);x,z,eps=material_grid(spec);nz,nx=eps.shape;ns=len(spec.wavelength_um)
     if (meta.get('grid_shape')!=[nz,nx] or meta.get('cell_pitch_um')!=spec.layout()['cell_pitch_um'] or
         meta.get('field_wavelength_index')!=spec.field_wavelength_index or meta.get('relative_residual_limit')!=RESIDUAL_LIMIT or
@@ -105,6 +113,11 @@ def read_arrays(output,config,meta):
                     raise ValueError('Stored FDFD diagnostic differs from the original complex field.')
             passed=residual<=RESIDUAL_LIMIT and closure<=FLUX_LIMIT
             if (meta['reasons'][j] is None)!=passed:raise ValueError('FDFD reason disagrees with recomputed acceptance.')
+            if passed:
+                for key, propagating in (('power_r', modes['front_prop']), ('power_t', modes['rear_prop'])):
+                    power = a[key][j]
+                    if not np.isfinite(power).all() or np.any(power < 0) or np.any(power[~propagating] != 0):
+                        raise ValueError('Outgoing FDFD powers must be nonnegative and evanescent orders carry zero normal power.')
             if passed and any(not np.allclose(a[k][j],v,rtol=1e-9,atol=1e-11) for k,v in zip(('r','t','power_r','power_t'),observed,strict=True)):
                 raise ValueError('Stored FDFD orders do not follow from the exterior electric samples.')
         if bool(a['valid_bin'][j])!=passed:

@@ -31,3 +31,31 @@ class FrequencyDomainResultIntegrity(unittest.TestCase):
                     invalid[key][0]=value
                     with self.subTest(key=key,value=value), self.assertRaisesRegex(ValueError,"diagnostic"):
                         read_arrays(folder,source,invalid)
+
+    def test_evanescent_field_with_zero_flux_and_cpu_timing(self):
+        import hashlib
+        import numpy as np
+        source = dict(study_type="periodic-fdfd",schema_version=16,solver="fdfd",device="cpu",
+                      period_um=.8,cells_per_period=32,incidence_deg=-41.,top_index=2.25,bottom_index=1.,
+                      wavelength_um=[1.55],field_wavelength_index=0,
+                      layers=[dict(thickness_um=.23,fill=.7,ridge_index=2.25,groove_index=2.25)])
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            native = acquire(source,folder)
+            arrays = read_arrays(folder,source,native)
+            zeroth = list(arrays["orders"]).index(0)
+            self.assertGreater(abs(arrays["t"][0,zeroth]),0.1)
+            self.assertEqual(arrays["power_t"][0,zeroth],0.)
+            for seconds,wall,event in [(1.,1.,.1),(-1.,-1.,None),(1.,2.,None),(0.,False,None)]:
+                record = {**native,"total_seconds":seconds,
+                          "timings":{"synchronized_solver_wall_s":wall,"cuda_event_elapsed_seconds":event}}
+                with self.subTest(seconds=seconds,wall=wall,event=event), self.assertRaisesRegex(ValueError,"CPU timing"):
+                    read_arrays(folder,source,record)
+            for key,order,falsified in [("power_t",0,5e-12),("power_r",1,-5e-12)]:
+                altered = {**arrays,key:arrays[key].copy()}
+                altered[key][0,list(arrays["orders"]).index(order)] = falsified
+                path = folder/"arrays.npz"
+                np.savez_compressed(path,**altered)
+                record = {**native,"array_sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
+                with self.subTest(key=key,order=order), self.assertRaisesRegex(ValueError,"Outgoing FDFD powers"):
+                    read_arrays(folder,source,record)
