@@ -126,6 +126,35 @@ def te_qualification(directory):
                 'fourier_normal_power_balance':balance<=gates['continuum_energy_balance_absolute']}
         studies[case['id']]=dict(physical_scope=case['scope'],vendor_geometry_source=case.get('source'),
             basis_refinements=successive,maximum_normal_power_residual=balance,native_meshes=native,finest_checks=checks,passed=all(checks.values()))
+        if case['id']=='multiorder' and (directory/'multiorder-fine/multiorder-nx256.json').is_file():
+            refined_basis={}
+            for h in (31,47,63):
+                refined_basis[h]=series[31] if h==31 else measure_basis({**config,'half_orders':h})
+            refined=[]
+            for mesh in (128,256):
+                path=directory/'multiorder-fine'/f'multiorder-nx{mesh}.json'
+                d=read(path)
+                compared=compare(refined_basis[63],d,gates['phase_min_power'])
+                receipt=reference_record(path)
+                receipt.update(comparisons=compared,orders=d['orders'],
+                    maximum_modal_power_error=max(v['maximum_order_power_error'] for v in compared.values()),
+                    maximum_eligible_phase_error_rad=max(v['maximum_eligible_phase_error_rad'] or 0. for v in compared.values()),
+                    maximum_integrated_power_error=max(max_abs(np.array([row[k] for row in refined_basis[63][1]])-d['flux_'+k]) for k in ('T','R')))
+                refined.append(receipt)
+            pairs=[]
+            for a,b in ((31,47),(47,63)):
+                diff=compare(refined_basis[b],as_reference(refined_basis[a],orders),gates['phase_min_power'])
+                pairs.append(dict(half_orders=[a,b],power=max(v['maximum_order_power_error'] for v in diff.values()),
+                                  phase_rad=max(v['maximum_eligible_phase_error_rad'] or 0. for v in diff.values())))
+            r=refined[-1]
+            check=dict(time_window=r['max_dft_drift']<=gates['meep_max_final_dft_relative_change'],
+                       native_flux_closure=r['flux_closure']<=gates['meep_independent_flux_closure_absolute'],
+                       native_order_power=r['maximum_modal_power_error']<=gates['meep_finest_order_power_absolute'],
+                       native_phase=r['maximum_eligible_phase_error_rad']<=gates['meep_finest_phase_rad'],
+                       integrated_native_power=r['maximum_integrated_power_error']<=gates['meep_finest_total_R_and_T_absolute'],
+                       basis_power=pairs[-1]['power']<=gates['fourier_15_to_31_power_absolute'],
+                       basis_phase=pairs[-1]['phase_rad']<=gates['fourier_15_to_31_phase_rad'])
+            studies[case['id']]['registered_refinement']=dict(native=refined,bases=pairs,checks=check,passed=all(check.values()))
     return dict(schema='isophotonix-periodic-te-qualification-results',protocol_sha256=digest(protocol_path),
                 solver_source_sha256=digest(ROOT/'backend/periodic.py'),gates=gates,studies=studies)
 
@@ -212,4 +241,3 @@ if __name__=='__main__':
         print({name:study['finest_checks'] for name,study in result['studies'].items()})
     else:
         print(result['checks'])
-

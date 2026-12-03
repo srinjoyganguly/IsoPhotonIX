@@ -1,0 +1,86 @@
+{
+  "te": {
+    "job": "602abfeeab02471a8d05e0bde49c1fbf",
+    "project_id": "048be364b07d2ac3ed7c478600cb8b39",
+    "study_type": "periodic-te",
+    "placement": "CPU / NumPy",
+    "versions": {
+      "numpy": "2.4.6",
+      "pydantic": "2.13.4"
+    },
+    "numerical": {
+      "field_component": "Ey",
+      "field_units": "relative to unit incident Ey amplitude",
+      "field_shape": [
+        52,
+        121
+      ],
+      "frame_count": 0,
+      "requested_duration_fs": null,
+      "actual_duration_fs": null,
+      "precision": "complex128",
+      "timings": {
+        "synchronized_solver_wall_s": 0.01965342400035297,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_scope": null
+      },
+      "study_type": "periodic-te",
+      "dimensions": "2D",
+      "components": [
+        "Ey"
+      ],
+      "retained_fourier_orders": 31,
+      "wavelength_samples": 5,
+      "sampled_field_is_complex": true
+    },
+    "timings": {
+      "synchronized_solver_wall_s": 0.01965342400035297,
+      "cuda_event_elapsed_seconds": null,
+      "cuda_event_scope": null
+    },
+    "duration_including_worker_start_s": 0.796,
+    "sha256": "4446d971aa5a307f840902a908684867ec76df8d67060e8c70a68557c78e7030"
+  },
+  "tm": {
+    "job": "341fd82c873848c5ae58f07d98740e4e",
+    "project_id": "0c40c546fdc62b5916c24e77d64cdc39",
+    "study_type": "periodic-tm",
+    "placement": "CPU / NumPy",
+    "versions": {
+      "numpy": "2.4.6",
+      "pydantic": "2.13.4"
+    },
+    "numerical": {
+      "field_component": "Hy",
+      "field_units": "relative to unit incident Hy amplitude",
+      "field_shape": [
+        0,
+        0
+      ],
+      "frame_count": 0,
+      "requested_duration_fs": null,
+      "actual_duration_fs": null,
+      "precision": "complex128",
+      "timings": {
+        "synchronized_solver_wall_s": 0.038993432999632205,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_scope": null
+      },
+      "study_type": "periodic-tm",
+      "dimensions": "2D",
+      "components": [
+        "Hy"
+      ],
+      "retained_fourier_orders": 63,
+      "wavelength_samples": 1,
+      "sampled_field_is_complex": true
+    },
+    "timings": {
+      "synchronized_solver_wall_s": 0.038993432999632205,
+      "cuda_event_elapsed_seconds": null,
+      "cuda_event_scope": null
+    },
+    "duration_including_worker_start_s": 0.892,
+    "sha256": "b0e65cf0cc3ae263a8845e576d60220f688cc81d5d26f703b1a4479741c3b505"
+  }
+}
