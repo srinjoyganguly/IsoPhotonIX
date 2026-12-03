@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from pydantic import Field, StringConstraints, field_validator, model_validator
 
+from .causal_film import FilmSettings, FilmStudy
 from .geometry_draft import SOLID_KEYS, validate_geometry
 from .layout_study import LayoutSettings, LayoutStudy
 from .process_stack import validate_process, validate_hierarchy
@@ -44,7 +45,7 @@ class ProjectPortSettings(ModalPortSettings):
 class ProjectStudy(StrictModel):
     id: ID
     name: Name
-    settings: Annotated[LayoutSettings | ProjectPortSettings, Field(discriminator='study_type')]
+    settings: Annotated[LayoutSettings | ProjectPortSettings | FilmSettings, Field(discriminator='study_type')]
 
     @field_validator('settings', mode='before')
     @classmethod
@@ -175,8 +176,8 @@ class Project(StrictModel):
     def unique_studies(self):
         if len({s.id for s in self.studies}) != len(self.studies):
             raise ValueError('Study IDs must be unique within a project.')
-        if self.schema_version == 1 and any(isinstance(s.settings, ProjectPortSettings) for s in self.studies):
-            raise ValueError('Modal studies require project schema version 2.')
+        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectPortSettings, FilmSettings)) for s in self.studies):
+            raise ValueError('Modal and causal-film studies require project schema version 2.')
         if (self.process is not None or self.gds_hierarchy is not None) and self.schema_version < 2:
             raise ValueError('Process mappings and GDS hierarchy require project version 2.')
         if self.gds_hierarchy is not None and self.process is None:
@@ -196,6 +197,8 @@ class Project(StrictModel):
             if study.id == study_id:
                 if isinstance(study.settings, ProjectPortSettings):
                     return _modal_config(self.geometry, study.settings)
+                if isinstance(study.settings, FilmSettings):
+                    return FilmStudy(geometry=self.geometry,**study.settings.model_dump())
                 return LayoutStudy(geometry=self.geometry, **study.settings.model_dump())
         raise ValueError(f'Unknown project study: {study_id}')
 
@@ -230,6 +233,11 @@ def normalize_project(value):
         geometry, study = _import_modal(ModalPortStudy.model_validate(value))
         studies.append(study)
         version = 2
+    elif value.get('study_type') == 'causal-film-1d':
+        legacy=FilmStudy.model_validate(value)
+        geometry=legacy.geometry
+        studies.append({'id':'film-1','name':'Causal passive film','settings':legacy.model_dump(exclude={'geometry'})})
+        version=2
     elif value.get('study_type') == 'layout-3d':
         legacy = LayoutStudy.model_validate(value)
         geometry = legacy.geometry

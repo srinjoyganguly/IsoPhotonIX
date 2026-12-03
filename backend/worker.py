@@ -21,6 +21,17 @@ def main():
     isports = config.get("schema_version") == 3 and config.get("study_type") == "waveguide-ports-2d"
     suffix = {1: "_adapter", 2: "3d_adapter", 3: "_ports_adapter", 4: "_ports3d_adapter", 5: "_taper", 6: "_layout", 7: "_ports3d_adapter"}
     version = config.get("schema_version", 1)
+    if version==8 and config.get('study_type')=='causal-film-1d':
+        from .adapters.meep_causal_film import run
+        metadata=run(config,output)
+        from .film_results import validate_arrays
+        validate_arrays(output,config)
+        verify_implementation(output,implementation)
+        metadata.update(config=config,requested_solver=config['solver'],requested_device=config['device'],
+                        implementation_snapshot=implementation)
+        (output/'metadata.json').write_text(json.dumps(metadata,indent=2,allow_nan=False))
+        print('Causal film complete; synchronized one-dimensional fields and complex spectra saved.',flush=True)
+        return
     if version not in suffix or version == 5 and not istaper or version == 6 and not islayout or version == 7 and not ismodal:
         raise ValueError("Unknown worker study version or type.")
     adapter = importlib.import_module(f"backend.adapters.{config['solver']}{suffix[version]}")

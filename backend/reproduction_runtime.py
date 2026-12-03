@@ -242,6 +242,15 @@ def plot_results(output):
     output = Path(output)
     with np.load(output / 'arrays.npz', allow_pickle=False) as arrays:
         field, material = arrays['field'], arrays['epsilon']
+        if field.ndim==1 and 'reference_dft_final' in arrays:
+            fig,axes=plt.subplots(1,2,figsize=(11,4))
+            axes[0].plot(arrays['z_um'],field)
+            axes[0].set(xlabel='z (µm)',ylabel='Ex (a.u.)',title='Recorded final electric field')
+            for key in ('R','T','A'):
+                axes[1].plot(arrays['wavelength_um'],np.where(arrays['valid_bin'],arrays[key],np.nan),'.-',label=key)
+            axes[1].set(xlabel='Vacuum wavelength (µm)',ylabel='Incident-normalized power',title='Measured Lorentz-film response')
+            axes[1].legend();fig.tight_layout()
+            return fig
         if field.ndim == 3:
             field, material = field[len(field) // 2], material[len(material) // 2]
         fig, axes = plt.subplots(1, 2, figsize=(11, 4))

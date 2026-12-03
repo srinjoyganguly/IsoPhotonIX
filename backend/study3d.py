@@ -155,6 +155,9 @@ def example3d():
 def parse_study(value):
     # Preserve the v1 slab format and reject unknown versions, never downgrade.
     from .model import WaveguideConfig
+    if value.get("schema_version") == 8:
+        from .causal_film import FilmStudy
+        return FilmStudy.model_validate(value)
     if value.get("schema_version") == 7:
         from .taper_ports import TaperPortStudy
         return TaperPortStudy.model_validate(value)

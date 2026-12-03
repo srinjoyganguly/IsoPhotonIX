@@ -790,6 +790,8 @@ def field(job_id: str):
     job = get_job(job_id)
     if job["status"] != "completed":
         raise HTTPException(409, "Results are available only after successful completion.")
+    if job['config'].get('study_type')=='causal-film-1d':
+        raise HTTPException(422,'Use the causal-film result for the actual one-dimensional Ex field profile.')
     if job["config"].get("study_type") == "calibrated-component":
         raise HTTPException(409, "Inspect the calibrated component report and its array download.")
     if job["config"].get("study_type") in ("waveguide-3d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d"):
@@ -887,6 +889,25 @@ def modal_output(job_id):
 def modal_spectrum(job_id: str):
     values,metadata = modal_output(job_id)
     return sparameters_response(values,metadata)
+
+
+@app.get('/api/materials/causal-film/example')
+def causal_film_example():
+    from .causal_film import example_film
+    from .project import normalize_project
+    return normalize_project(example_film().model_dump()).model_dump()
+
+
+@app.get('/api/jobs/{job_id}/causal-film')
+def causal_film_result(job_id: str):
+    from .film_results import film_response
+    job,output=completed_output(job_id)
+    if job['config'].get('study_type')!='causal-film-1d':
+        raise HTTPException(422,'Choose a completed causal material film.')
+    try:
+        return film_response(output)
+    except (ValueError,KeyError,TypeError,OSError) as exc:
+        raise HTTPException(409,'Stored film measurement is inconsistent.') from exc
 
 
 @app.get('/api/jobs/{job_id}/compact-model')
@@ -988,6 +1009,9 @@ def export(job_id: str):
                           if job["config"].get("study_type") in ("waveguide-3d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d") else
                           "2D arrays: field and epsilon[y,x], x_um/y_um, plus any frames/times_fs. Field is signed Ez. The final snapshot may be later than the last recorded frame. ")
             measurement_note = 'Fields use arbitrary source amplitude, not normalized transmission. '
+            if job['config'].get('study_type')=='causal-film-1d':
+                array_note='arrays.npz contains final Ex(z), high-frequency permittivity, physical z coordinates, complex electric amplitudes, flux measurements and validity arrays. '
+                measurement_note='Complex r and t use the physical film faces at normal incidence in vacuum; raw broadband DFT fields and independent reference/film fluxes are retained. '
             if job['config'].get('study_type') == 'waveguide-ports-2d':
                 array_note = 'arrays.npz contains actual final-time Ez and material samples after the pulse. spectra.npz preserves signed measured powers and unclipped ratios. spectrum.csv retains raw values and valid_bin flags; ignore unqualified bins as measurements. Supplemental monitor files retain solver-specific provenance. '
                 measurement_note = 'R=-reflected_flux/incident_flux and T=transmitted_flux/incident_flux use the measured straight reference. 1-R-T is uncollected flux, not absorption. These are finite-aperture powers, not complex modal S-parameters. '

@@ -64,13 +64,31 @@ def validate_material(value):
         raise ValueError('Material must be a record.')
     common = {'id', 'name', 'model', 'reference_wavelength_um', 'source', 'notes'}
     model = value.get('model')
-    if model not in ('constant-nk', 'tabulated-nk'):
-        raise ValueError('Material model must be constant-nk or tabulated-nk; gain and other models are not implemented.')
-    _record(value, common | ({'n', 'k'} if model == 'constant-nk' else {'wavelength_um', 'n', 'k'}), label='Material')
+    if model not in ('constant-nk', 'tabulated-nk', 'lorentz'):
+        raise ValueError('Choose a supported passive scalar model: constant-nk, tabulated-nk or lorentz.')
+    extra={'constant-nk':{'n','k'}, 'tabulated-nk':{'wavelength_um','n','k'},'lorentz':{'epsilon_inf','poles','valid_band_um'}}
+    _record(value, common | extra[model], label='Material')
     result = {'id': _id(value['id'], 'Material id'), 'name': _name(value['name'], 'Material name'), 'model': model,
               'reference_wavelength_um': _number(value['reference_wavelength_um'], 0, math.inf, 'Reference wavelength', positive=True),
               'source': _text(value['source'], 1024, 'Material source'), 'notes': _text(value['notes'], 2000, 'Material notes')}
-    if model == 'constant-nk':
+    if model=='lorentz':
+        eps=_number(value['epsilon_inf'],1.,20.,'High-frequency permittivity')
+        band=value['valid_band_um']
+        if not isinstance(band,list) or len(band)!=2:
+            raise ValueError('Declare two vacuum-wavelength bounds in µm.')
+        low,high=[_number(v,.2,5.,'Lorentz band (µm)') for v in band]
+        if low>=high or not low<=result['reference_wavelength_um']<=high:
+            raise ValueError('The material reference must lie within its increasing declared band.')
+        if not isinstance(value['poles'],list) or not 1<=len(value['poles'])<=4:
+            raise ValueError('A causal material requires one to four passive Lorentz oscillators.')
+        poles=[]
+        for pole in value['poles']:
+            _record(pole,{'delta_epsilon','resonance_per_um','gamma_per_um'},label='Lorentz oscillator')
+            poles.append({'delta_epsilon':_number(pole['delta_epsilon'],1e-8,20.,'Oscillator strength'),
+                'resonance_per_um':_number(pole['resonance_per_um'],.05,5.,'Resonance frequency (cycles/µm)'),
+                'gamma_per_um':_number(pole['gamma_per_um'],.0001,5.,'Damping frequency (cycles/µm)')})
+        result.update(epsilon_inf=eps,valid_band_um=[low,high],poles=poles)
+    elif model == 'constant-nk':
         result.update(n=_number(value['n'], 0, 20, 'Refractive index n', positive=True),
                       k=_number(value['k'], 0, 20, 'Extinction coefficient k'))
     else:
@@ -93,6 +111,17 @@ def evaluate_material(value, wavelength_um):
     wavelength = _number(wavelength_um, 0, math.inf, 'Wavelength', positive=True)
     if material['model'] == 'constant-nk':
         return {key: material[key] for key in ('n', 'k')}
+    if material['model']=='lorentz':
+        import cmath
+        if not material['valid_band_um'][0]<=wavelength<=material['valid_band_um'][1]:
+            raise ValueError('Wavelength is outside the declared causal material band.')
+        f=1/wavelength
+        eps=complex(material['epsilon_inf'])
+        for pole in material['poles']:
+            f0=pole['resonance_per_um']
+            eps+=pole['delta_epsilon']*f0**2/(f0**2-f**2-1j*pole['gamma_per_um']*f)
+        nk=cmath.sqrt(eps)
+        return {'n':nk.real,'k':nk.imag}
     waves = material['wavelength_um']
     if not waves[0] <= wavelength <= waves[-1]:
         raise ValueError('Wavelength is outside the material table; extrapolation is not allowed.')

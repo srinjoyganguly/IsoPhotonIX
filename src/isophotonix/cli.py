@@ -21,6 +21,8 @@ def main(argv=None):
     add_gds_cli(commands)
     from .circuit import add_cli as add_circuit_cli
     add_circuit_cli(commands)
+    from .materials import add_cli as add_material_cli
+    add_material_cli(commands)
     datasets = commands.add_parser('datasets', help='inspect and retrieve pinned optional reference files')
     datasets.add_argument('--data-dir', type=Path)
     actions = datasets.add_subparsers(dest='operation', required=True)
@@ -111,6 +113,12 @@ def main(argv=None):
         except (ValueError, OSError, HTTPException) as error:
             parser.exit(1, f'Local queue: {error}\n')
         return 0
+    if args.command == 'material':
+        from .materials import run_cli
+        try:
+            return run_cli(args)
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            parser.exit(2, f'{exc}\n')
     if args.command == 'circuit':
         from .circuit import run_cli
         try:

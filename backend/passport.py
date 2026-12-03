@@ -76,29 +76,37 @@ def build_passport(job, output):
                 pass
     config = json.loads((output / "config.json").read_text())
     metadata = json.loads((output / "metadata.json").read_text())
+    isfilm=config.get('study_type')=='causal-film-1d'
     ismodal = config.get('study_type') in ('waveguide-ports-3d','taper-ports-3d')
     istaper = config.get("study_type") == "taper-3d"
     islayout = config.get("study_type") == "layout-3d"
     is3d = islayout or ismodal or istaper or config.get("study_type") == "waveguide-3d"
     isports = config.get("study_type") == "waveguide-ports-2d"
     snapshot_ok = metadata.get("config") == config and job["config"] == config
-    if (islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
+    if (isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
         raise ValueError("Result configuration differs between saved files and the run snapshot.")
-    component = "Ey" if is3d else "Ez"
-    with np.load(output / "arrays.npz", allow_pickle=False) as arrays:
-        field, epsilon = arrays["field"], arrays["epsilon"]
-        x, y = arrays["x_um"], arrays["y_um"]
-        finite = bool(all(np.isfinite(a).all() for a in (field, epsilon, x, y)))
-        shape_ok = bool(field.ndim == 2 and epsilon.shape == field.shape and x.ndim == y.ndim == 1
-                        and field.shape == (len(y), len(x)))
-        if is3d:
-            from .volume import validate_volume
-            validate_volume(arrays,allow_zero=ismodal)
-            shape_ok = True
-            finite = True
-        nonzero = bool(np.any(field)) if np.isfinite(field).all() else False
-        frame_count = int(len(arrays["frames"])) if "frames" in arrays else 0
-        coordinate_detail = f"{len(x)} x and {len(y)} y samples" if not is3d else f"{len(x)} x, {len(y)} y and {len(arrays['z_um'])} z samples"
+    if isfilm:
+        from .film_results import validate_arrays
+        film=validate_arrays(output,config)
+        field=film['field']
+        component='Ex';finite=True;shape_ok=True;nonzero=bool(np.any(field));frame_count=0
+        coordinate_detail=f"{len(film['z_um'])} physical z samples"
+    else:
+        component = "Ey" if is3d else "Ez"
+        with np.load(output / "arrays.npz", allow_pickle=False) as arrays:
+            field, epsilon = arrays["field"], arrays["epsilon"]
+            x, y = arrays["x_um"], arrays["y_um"]
+            finite = bool(all(np.isfinite(a).all() for a in (field, epsilon, x, y)))
+            shape_ok = bool(field.ndim == 2 and epsilon.shape == field.shape and x.ndim == y.ndim == 1
+                            and field.shape == (len(y), len(x)))
+            if is3d:
+                from .volume import validate_volume
+                validate_volume(arrays,allow_zero=ismodal)
+                shape_ok = True
+                finite = True
+            nonzero = bool(np.any(field)) if np.isfinite(field).all() else False
+            frame_count = int(len(arrays["frames"])) if "frames" in arrays else 0
+            coordinate_detail = f"{len(x)} x and {len(y)} y samples" if not is3d else f"{len(x)} x, {len(y)} y and {len(arrays['z_um'])} z samples"
     files = [file_record(output / name) for name in ("config.json", "metadata.json", "arrays.npz")]
     implementation = metadata.get('implementation_snapshot')
     if implementation is not None:
@@ -216,6 +224,19 @@ def build_passport(job, output):
     if is3d:
         passport["numerical"].update(dimensions="3D", components=["Ex", "Ey", "Ez"],
                                       array_order="component,z,y,x", field_sampling=metadata.get("field_sampling"))
+    if isfilm:
+        passport['title']='Passive Lorentz film run passport'
+        passport['source']={'field_component':'Ex','z_um':metadata['source_z_um'],'incident_medium':'vacuum'}
+        passport['boundaries']={'z':'PML','pml_um':config['pml_um'],'xy':'infinite uniform planar film'}
+        passport['numerical'].update(study_type='causal-film-1d',dimensions='1D',components=['Ex'],
+            frequency_bins=len(film['valid_bin']),valid_frequency_bins=int(np.sum(film['valid_bin'])),
+            reference_planes_z_um=metadata['face_z_um'],stage_records=metadata['stage_records'],
+            phase_convention=metadata['phase_convention'])
+        passport['checks'][1]={'label':'Finite broadband reference and film measurements','passed':bool(np.all(film['valid_bin'])),
+            'detail':'Measured reference excitation and both stages must satisfy every per-bin DFT stability check.'}
+        passport['limitations']=['Infinite, uniform, isotropic film at normal incidence with vacuum on each side.',
+            'A sampled Lorentz model is evaluated over its declared band. Agreement with analytical Maxwell theory does not validate an experimental material fit.',
+            'Measured powers, phase and absorption are subject to interface registration, grid, boundary and time convergence.']
     if islayout:
         passport['title'] = 'Finite-layout electric field passport'
         passport['numerical'].update(study_type='layout-3d', physical_layout=metadata['geometry_translation'])

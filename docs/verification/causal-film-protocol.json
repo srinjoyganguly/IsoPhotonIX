@@ -1,0 +1,45 @@
+{
+  "schema": "isophotonix-lorentz-slab-protocol-v1",
+  "geometry": "Infinite homogeneous planar film in vacuum, faces z = ±0.25 µm. Passive, isotropic, no magnetic response.",
+  "wavelengths": "9 uniformly spaced frequencies from 1/1.68 to 1/1.42 cycles/µm; present in increasing vacuum wavelength.",
+  "material": {
+    "type": "synthetic single Lorentz pole in the exp(-iωt) convention",
+    "epsilon_inf": 2.25,
+    "delta_epsilon": 0.8,
+    "resonance_per_um": 0.81,
+    "gamma_per_um": 0.06,
+    "valid_band_um": [
+      1.35,
+      1.75
+    ]
+  },
+  "domain_z_um": 8,
+  "source_z_um": -2.25,
+  "left_monitor_z_um": -1.5,
+  "right_monitor_z_um": 1.5,
+  "pml_um": 1,
+  "wavelength_min_um": 1.42,
+  "wavelength_max_um": 1.68,
+  "points": 9,
+  "after_source_fs": 480,
+  "resolutions": [
+    32,
+    48,
+    64
+  ],
+  "reference": "Analytical characteristic transfer matrix in complex passive n=sqrt(epsilon) at normal incidence; independently compute Fresnel multiple-reflection series. Face-to-face electric r,t, vacuum |r|² and |t|²; original coherent r,t from actual reference/film DFT fields. Same causal material and one broadband pulse for each fixed solver stage.",
+  "acceptance": {
+    "reference_and_device_finite": true,
+    "jointly_valid_bins_per_mesh": 9,
+    "dft_change_relative_to_reference_left_and_right": 0.00001,
+    "min_incident_power_relative": 0.000001,
+    "fine_max_abs_complex_r_t": 0.035,
+    "fine_max_abs_power_R_T": 0.015,
+    "fine_max_abs_absorptance": 0.02,
+    "fine_max_abs_principal_phase_rad_for_power_over_01": 0.03,
+    "finest_error_below_coarsest": true,
+    "independent_analytic_complex_agreement": 1e-12,
+    "python_and_notebook_replay_within": 1e-9
+  },
+  "scope": "One synthetic nonexperimental oscillator and planar finite-thickness film, not generalized 3D field or experimental-material agreement. Preserve failed gates. CPU single worker and separate reference/device."
+}

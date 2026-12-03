@@ -1,0 +1,19 @@
+{
+  "schema": "isophotonix-lorentz-slab-refinement-v1",
+  "registered_after_primary_meshes": [
+    32,
+    48,
+    64
+  ],
+  "resolutions": [
+    34,
+    50,
+    66,
+    96,
+    128,
+    192
+  ],
+  "purpose": "Quantify resolution and registration sensitivity of the unchanged physical film after the 64 cells/µm primary mesh missed the predeclared 0.015 power, 0.02 absorption and 0.03 rad phase limits. Faces of the 0.5 µm slab fall on integer grid coordinates at 32/48/64 and half-integer coordinates at 34/50/66. Keep the identical physical geometry, sources, planes, and thresholds.",
+  "unchanged_protocol": "causal-film-protocol.json",
+  "acceptance": "Evaluate the primary predeclared finest-mesh gates independently on the 192 cells/µm supplemental mesh; report every mesh without selecting favorable registration results. Report actual native CPU time, stages, stored arrays, energy/DFT stability and coarse-to-fine error."
+}

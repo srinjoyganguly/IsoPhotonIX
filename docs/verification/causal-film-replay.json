@@ -1,0 +1,38 @@
+{
+  "schema": "isophotonix-causal-film-export-qualification-v1",
+  "input_job": "3cec151204724759b477cd13b8858cb5",
+  "bundle_sha256": "4a02971ebcb4724878ce813078fee97f632d638243cd358b5fdfec2f9c4ef64b",
+  "replays": {
+    "python": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 2.3944824509999307,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "29c77671c1625795566dc630de9e4dd7a87bcc9453fd8de5de01e841a2b34f46"
+    },
+    "notebook": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 2.367634297999757,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "29c77671c1625795566dc630de9e4dd7a87bcc9453fd8de5de01e841a2b34f46",
+      "executed_code_cells": 6,
+      "physical_plot_rendered": true
+    }
+  },
+  "passed": true,
+  "canonical_cli": {
+    "resolution": 192,
+    "target": "CPU",
+    "all_native_arrays_exact": true,
+    "native_worker_seconds": 2.4686708400004136,
+    "valid_bins": 9,
+    "arrays_sha256": "29c77671c1625795566dc630de9e4dd7a87bcc9453fd8de5de01e841a2b34f46"
+  }
+}
