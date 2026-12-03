@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "measurement": "Power resonance features on native spectral samples",
+  "status": "Numerical and application gates fixed before new evaluation. Existing ring extrema and historical sampling differences were disclosed by the acquisition owner; these data are not blind.",
+  "input": {
+    "coordinate": "Exactly one of vacuum wavelength_um or frequency_thz, strictly monotone increasing or decreasing, positive and finite; transform with c=299.792458 µm THz. Frequency input is normalized to increasing wavelength before local linear interpolation. Never bin, smooth or filter the data.",
+    "power": "Normalized nonnegative dimensionless linear power. Finite sample power is required except explicitly rejected samples. Limit 3–16385 samples and 512 extrema per direction.",
+    "valid_bin": "true means the source qualified the sample, false breaks continuity, null means measured power with unknown qualification. Omission means all unknown. Quantitative qualification requires verified bins from both prominence bases inclusive."
+  },
+  "definitions": {
+    "center": "Actual sampled extremum. Disclose the adjacent sample wavelengths and the range of any plateau. Do not refine its center.",
+    "prominence": "For each interior peak, search each side to the first strictly higher sample or contiguous-segment boundary. Choose the higher of the two side minima as the contour. For a dip negate power before applying the same definition. Exact equal-height peaks do not block the search.",
+    "linewidth": "Measure both nearest intersections with the half-prominence level, interpolating linearly only in wavelength within the two adjacent measured samples. Return those brackets and wavelength and frequency widths; spectral Q=f_sample/|f_left−f_right|. It estimates conventional FWHM/Q only for an isolated line with an adequate baseline. No pole, lifetime or internal/external loss inference.",
+    "resolution": "Width divided by maximum native sample spacing between crossing brackets >=4; each side from sampled extremum to crossing divided by maximum local spacing >=1.5. Actual peak/dip and level allowed even if width fails. Keep widths/diagnostic ratio identified as exploratory, withhold qualified spectral Q.",
+    "weak": "Prominence >=0.01 dimensionless incident-normalized power; equal threshold passes.",
+    "isolation": "Adjacent extrema of the same requested kind with intervening contrast to the weaker extremum smaller than 30% of its height above the far-side continuum, or overlapping half-prominence intervals, flag both as overlapping. The rule diagnoses only separable sampled features, not hidden degenerate lines.",
+    "edge": "A one-sided endpoint maximum in an observed contiguous segment is reported with no linewidth. An internal hard-mask boundary serving as either prominence base prevents qualification. Flat runs report no isolated line. A plateau excludes qualified Q.",
+    "background": "If side-base powers differ by more than 25% of the prominence flag asymmetric baseline and withhold qualified Q. Finite recorded span can truncate a visually flat baseline; no infinite-band or intrinsic Q claim."
+  },
+  "acceptance": {
+    "analytic": "Independent passive single Lorentzian power peak and complementary dip on dense uniform and irregular coordinate grids: true center within one native spacing; bracketed width and spectral Q within 1% of their analytic values.",
+    "adversarial": "Coarse line, shallow feature, plateau, edge-only maximum, asymmetric background, known mask gap, absent qualification, and partially resolved doublet all withhold qualified Q. Unrelated dip/peak directions and reversed/irregular monotone grids preserve aligned data and masks.",
+    "native": "Check archived raw digest, 0.5 nm saved and 0.025 nm dense reconstruction for both historical meshes at 20/24 cells/µm, same input fields on each pair. Check independent corrected source 12σ direct dense cases with available masks explicitly retained. Compare sample centers with recorded values to one native bin; analysis cannot certify unknown dense per-bin validity.",
+    "studio": "Installed actual ring and saved project-modal S power; display sampled center, prominence, bracket/width, eligibility and source; export portable input, deterministic standalone Python and notebook, replay against same actual results; check desktop and 320px."
+  },
+  "references": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.peak_prominences.html",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.peak_widths.html"
+  ],
+  "scope": "Pure sample-domain postprocessor for normalized optical power. Device-specific power settlement, discretization, fiber coupling and vendor parity remain distinct. Width bounds from input brackets are discretization bounds only."
+}
