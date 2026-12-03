@@ -1,0 +1,197 @@
+{
+  "protocol_sha256": "ce66d97115d4e089589d2fee3e2b53a910e26979e1f32232f3bb0aec4ab5d93b",
+  "wavelength_um": 1.55,
+  "outgoing_formulation_crosscheck_error": 1.3592941911423924e-15,
+  "vertical_sections": [
+    {
+      "mesh": 12,
+      "native_archive": "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+      "component_hashes": [
+        "6721e2b23abd463c4dc171e75c659c46ef6fddaa27c83903f4a4acf16a7b9cda",
+        "d2b26adf8e0d71c55dad1b7d73b1bdcea7d6194e7f3268f1eb86c96677f5b4af",
+        "49c4d34b28fec735ba44d6802885140d789603c3951a7b544a306d6c01e0da89"
+      ],
+      "maximum_vertical_profile_error": 3.1195062533129203e-07,
+      "slab_pole_real": 2.9868331525684053,
+      "slab_pole_imag": -2.0004056220001813e-14,
+      "native_terminal": 2.612755060195923,
+      "reduced_terminal": 2.725885327737301,
+      "terminal_error": 0.11313026754137834
+    },
+    {
+      "mesh": 16,
+      "native_archive": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+      "component_hashes": [
+        "8f1211a900b35322b02048a2ec7dac459fa92dee4701cd1eb7d3223b0ea8d2b7",
+        "883e0ab0af6b038ccbd141c0254f9ceef87c24a2c34c4cba2d80f8617f8b9d31",
+        "05ecc3fb49bc86cabb4606c51ab27aae9d8bdc9783dc76e478eed8fea69a87f3"
+      ],
+      "maximum_vertical_profile_error": 2.3040771424120976e-07,
+      "slab_pole_real": 2.9369454694313135,
+      "slab_pole_imag": 4.3278371143559245e-15,
+      "native_terminal": 2.5550689697265625,
+      "reduced_terminal": 2.6290408162735304,
+      "terminal_error": 0.07397184654696787
+    },
+    {
+      "mesh": 17,
+      "native_archive": "99a49cca9e62a45ef85b63ecd57dbaa4229e702f70c5b2f8464b313f2fb5c6b3",
+      "component_hashes": [
+        "49b51eaa0d867421166a9b3930ae9142f804a167623acfc277c86c8ccd2eca36",
+        "150a375f63009cac9658befd691007648e403b31b643a8d7ead7c505d7230d13",
+        "a8ba19fafb7ef65277e6ac854def64db76d8e23c3ddfd1c8b00bc389da783af4"
+      ],
+      "maximum_vertical_profile_error": 2.395020288759042e-07,
+      "slab_pole_real": 2.954119456738601,
+      "slab_pole_imag": -1.5047465315957036e-16,
+      "native_terminal": 2.5810189247131348,
+      "reduced_terminal": 2.6424501196799923,
+      "terminal_error": 0.06143119496685756
+    }
+  ],
+  "cases": [
+    {
+      "meshes": [
+        12,
+        16
+      ],
+      "physical_x_um": [
+        -49.0,
+        -45.0,
+        -37.5,
+        -25.0,
+        -12.5,
+        -5.0,
+        -1.0
+      ],
+      "predicted_rad": [
+        -22.954141049577515,
+        -21.119367124428095,
+        -17.54815960075348,
+        -11.547095410653242,
+        -5.534523405517035,
+        -1.9252375999441256,
+        0.0
+      ],
+      "measured_centerline_rad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "residual_rad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "constant_width_rad": [
+        -18.843623582249506,
+        -17.273321617062322,
+        -14.329005432335748,
+        -9.421811791125037,
+        -4.5146181499140425,
+        -1.5703019651874897,
+        0.0
+      ],
+      "same_mesh_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "terminal_qualified": false,
+      "max_quadrature_change_rad": 0.0032668164043343495,
+      "within_point_one_rad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "meshes": [
+        16,
+        17
+      ],
+      "physical_x_um": [
+        -49.0,
+        -45.0,
+        -37.5,
+        -25.0,
+        -12.5,
+        -5.0,
+        -1.0
+      ],
+      "predicted_rad": [
+        1.9601387150588607,
+        1.7811795299353435,
+        1.4712339404641739,
+        0.9654071639643007,
+        0.4622284837396933,
+        0.1607310303476126,
+        0.0
+      ],
+      "measured_centerline_rad": [
+        1.9973348883071198,
+        1.7909600589622001,
+        1.4897267011065494,
+        0.9339981641144852,
+        0.4934949626617903,
+        0.17488792318770938,
+        0.0
+      ],
+      "residual_rad": [
+        -0.03719617324825908,
+        -0.009780529026856666,
+        -0.018492760642375483,
+        0.031408999849815496,
+        -0.03126647892209705,
+        -0.014156892840096774,
+        0.0
+      ],
+      "constant_width_rad": [
+        2.609129439266553,
+        2.391701985994473,
+        1.9840255111091096,
+        1.3045647196337313,
+        0.6251039281577135,
+        0.21742745327224355,
+        0.0
+      ],
+      "same_mesh_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "terminal_qualified": true,
+      "max_quadrature_change_rad": 0.0005154624202532432,
+      "within_point_one_rad": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "scope": "Reduced local propagation through the smooth linear taper. These comparisons do not alter the uncorrected native S parameters, or include scattering in the teeth."
+}

@@ -76,17 +76,21 @@ def make_vertical_stack(m,mesh,x,symmetric=False):
 
 
 def local_index(m,mesh,x,width,symmetric=False,wavelength=WAVE):
-    h=1/mesh;kt=temporal_k(h,wavelength);edge=m['n_oxide']
+    edge=m['n_oxide']
     eps,lower,upper=make_vertical_stack(m,mesh,x,symmetric)
     nv=slab_index(mesh,eps.tobytes(),lower,upper,continuous_te(m,m['height'],wavelength),wavelength)
-    # Symmetric TM lateral slab for dominant Ey normal to the sidewalls.
-    # Treat real phase only in the lateral integral. The outgoing slab pole is retained separately.
-    core=nv.real
+    return lateral_index(nv.real,edge,width,mesh,wavelength),nv
+
+
+def lateral_index(core, edge, width, mesh, wavelength=WAVE):
+    """TM lateral slab for dominant Ey normal to the sidewalls, on the Yee propagation lattice."""
+    h=1/mesh
+    kt=temporal_k(h,wavelength)
     v=kt*width/2*np.sqrt(core**2-edge**2)
     u=brentq(lambda t:t*np.tan(t)-(core/edge)**2*np.sqrt(max(v*v-t*t,0.)),0,min(v,np.pi/2)-1e-12)
     transverse_beta=np.sqrt((kt*core)**2-(2*u/width)**2)
     beta=2*np.arcsin(h*transverse_beta/2)/h
-    return float(beta/(2*np.pi/wavelength)),nv
+    return float(beta/(2*np.pi/wavelength))
 
 
 def study(mesh,count,*,constant_width=False,wavelength=WAVE):
