@@ -1,0 +1,59 @@
+{
+  "schema": "isophotonix-strip-vector-modes-qualification",
+  "version": 1,
+  "registered_before": "All new native MPB canonical strip-vector study solves. Historical Tidy3D local and printed examples and earlier MPB area comparisons remain independent reference records.",
+  "physics": "Single straight rectangle, uniform positive real nondispersive dielectric, infinite x. 2D periodic supercell in y,z; MPB 1.12.0 full-vector Maxwell H eigenproblem, real frequency, physical forward x propagation exp(+iβx−iωt). Find first band with mp.ODD_Y+EVEN_Z (Ey-even mode) or EVEN_Y+ODD_Z (Ez-even mode). Require n_clad<n_eff<n_core and positive forward flux. No radiation Q or cutoff inference from failed roots. Preserve E,D,H and native scalar effective dielectric; interface operator is an effective inverse dielectric tensor.",
+  "geometry": {
+    "width_um": 0.5,
+    "height_um": 0.22,
+    "epsilon_core": 12.075663669334666,
+    "epsilon_clad": 2.1249983698346497,
+    "wavelength_um": 1.55,
+    "span_yz_um": [
+      3.0,
+      3.0
+    ],
+    "family": [
+      "quasi-TE",
+      "quasi-TM"
+    ],
+    "mesh": [
+      32,
+      48,
+      64,
+      96
+    ],
+    "expanded_domain": {
+      "mesh": 64,
+      "span_yz_um": [
+        4.0,
+        4.0
+      ]
+    },
+    "rotated_cross_section": {
+      "mesh": 48,
+      "width_um": 0.22,
+      "height_um": 0.5,
+      "swap_families": true
+    },
+    "short_window_negative": {
+      "mesh": 32,
+      "span_yz_um": [
+        1.4,
+        1.4
+      ],
+      "family": "quasi-TM"
+    }
+  },
+  "qualification": {
+    "native_hard_limits": "Every achieved guided root, finite dimensions/arrays, positive signed forward power, E/H phase shared; unit integrated 0.5 Re(E×H*)·x in MPB units. Archive raw axes full periodic cell, no duplicated endpoint; dominant E phase real positive in one common phase gauge.",
+    "per_mode": "Solved frequency relative residual ≤1e−7, dominant all-vector electric fraction >.5, dominant scalar mirror overlaps y,z ≥.97, total |E|² in union of outer 10% strips ≤0.005, core/clad material samples match input within 1e−5 absolute, archive vs independent MPB point read within 1e−6 relative-to-component-scale. Native Hellmann-Feynman velocity vs integrated P/energy (using native D) ≤.005 absolute. Compute Lorentz reciprocal energy velocity in c units. Retain unqualified bounded modes if residual/tails etc fail. A single mesh passing does not qualify continuum.",
+    "independent": "Recompute cell area A=(∫|E|²)²/(∫|E|⁴), signed power, component norms and parity independently. Test solenoidal H and normalized spectral curl H=−iωD on low spatial harmonics (abs Fourier m,n ≤N/4; ignore Nyquist). Retain observed residuals; independent L2 bound 1e−5. Compare finite rotated guide after y/z swap: same-family swapped n_eff relative ≤1e−6, area relative ≤1e−5, normed intensity overlap ≥.999. Independent reference readout includes native Tidy3D local r150 values and public .19145485/.35608204 areas, 2.44624476/1.7895686 indices; signed errors. Same material real-permittivity convention, vendor full model has small loss. n_eff and area relative ≤1% separately. Ansys published energy/peak effective area uses a different observable; no substitution.",
+    "mesh_and_domain": "For both families at r48→64 and r64→96 relative change ≤0.5% n_eff, ≤1% mode area. At r64 expand 3→4 µm, require ≤0.2% n_eff and ≤0.5% area, check edge modal intensity. Report the underconfined short-window negative separately regardless of whether it passes. All failed gates remain visible. One native CPU worker."
+  },
+  "sources": [
+    "https://mpb.readthedocs.io/en/latest/Python_User_Interface/",
+    "https://www.flexcompute.com/tidy3d/examples/notebooks/WaveguidePluginDemonstration/",
+    "https://optics.ansys.com/hc/en-us/articles/360034395354-Calculating-the-effective-mode-area-of-a-waveguide-mode"
+  ]
+}
