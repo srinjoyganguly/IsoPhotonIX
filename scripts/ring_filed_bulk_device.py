@@ -31,7 +31,7 @@ def prepare(parent,data):
         content[k]=f.read_bytes()
     def change(file,before,after):
         b=content[file].decode()
-        if b.count(before)!=1:raise ValueError("Changed pinned worker.") 
+        if b.count(before)!=1:raise ValueError("Changed pinned worker.")
         content[file]=b.replace(before,after).encode()
     n=f"{bulk[0]}, {bulk[1]}"
     change("scripts/calibrate_loaded_ring3d.py","SILICON, OXIDE = 3.48, 1.44","SILICON, OXIDE = "+n)
@@ -95,4 +95,9 @@ def run(parent,data):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=("prepare","certify","run"))
     p.add_argument("parent",type=Path);p.add_argument("data",type=Path);a=p.parse_args()
-    {"prepare":prepare,"certify":certify,"run":run}[a.action](a.parent.resolve(),a.data.resolve())
+    parent,data=a.parent.resolve(),a.data.resolve()
+    if a.action=="certify" and ROOT.resolve()!=(data/"frozen").resolve():
+        subprocess.run([sys.executable,"-m","scripts.ring_filed_bulk_device","certify",str(parent),str(data)],
+                       cwd=data/"frozen",check=True)
+    else:
+        {"prepare":prepare,"certify":certify,"run":run}[a.action](parent,data)
