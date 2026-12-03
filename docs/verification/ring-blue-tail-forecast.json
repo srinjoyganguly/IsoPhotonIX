@@ -1,0 +1,741 @@
+{
+  "protocol_sha256": "8011a9a29b0fc35ad6205a8b370ec6ae03531ba5771df86230535da513ba0686",
+  "analysis_sha256": "67ca34b7f16bcd9f0290fa697a8a97de25c135f3094730873126df5f400a61df",
+  "native_receipt_sha256": "dba10fa4ed3f35a65e7917449239dad1f1476f3f71f7ce5cef0ac2c4547c0610",
+  "acquisition_id": "1ca881ffbf6b4b2889ba24259d4f21e8",
+  "number_of_short_native_samples": 16795,
+  "cases": {
+    "blue_minus_0p1nm": {
+      "wavelength_um": 1.5253,
+      "raw_short_observations": [
+        {
+          "fraction_of_short_run": 0.5,
+          "native_time_um_over_c": 1599.8433694271446,
+          "transfer": [
+            -0.6109719103832973,
+            -0.4776207579073089
+          ],
+          "power": 0.6014082636613681
+        },
+        {
+          "fraction_of_short_run": 0.6,
+          "native_time_um_over_c": 1919.926358665873,
+          "transfer": [
+            -0.6373857316512742,
+            -0.5126587051531102
+          ],
+          "power": 0.6690795188818938
+        },
+        {
+          "fraction_of_short_run": 0.7,
+          "native_time_um_over_c": 2239.818822315769,
+          "transfer": [
+            -0.653222402728154,
+            -0.5386100616865286
+          ],
+          "power": 0.7168003059759087
+        },
+        {
+          "fraction_of_short_run": 0.8,
+          "native_time_um_over_c": 2559.9018115544977,
+          "transfer": [
+            -0.6632337855877797,
+            -0.555845714292991
+          ],
+          "power": 0.7488435124429823
+        },
+        {
+          "fraction_of_short_run": 0.9,
+          "native_time_um_over_c": 2879.794275204393,
+          "transfer": [
+            -0.668424868596941,
+            -0.5683342128953952
+          ],
+          "power": 0.7697955825062662
+        },
+        {
+          "fraction_of_short_run": 1.0,
+          "native_time_um_over_c": 3199.877264443122,
+          "transfer": [
+            -0.6715372203859822,
+            -0.5759373776772692
+          ],
+          "power": 0.7826661013695004
+        }
+      ],
+      "crossvalidation_multiplier": [
+        0.6554724697891449,
+        0.0142234970992646
+      ],
+      "crossvalidation": [
+        {
+          "predicted_S": [
+            -0.6695508201819312,
+            -0.5672856069504402
+          ],
+          "predicted_power": 0.770111260659426,
+          "actual_S": [
+            -0.668424868596941,
+            -0.5683342128953952
+          ],
+          "actual_power": 0.7697955825062662,
+          "complex_error": 0.0015386167162543117,
+          "power_error": 0.0003156781531598041,
+          "passed": true
+        },
+        {
+          "predicted_S": [
+            -0.6735287471690742,
+            -0.574873991967967
+          ],
+          "predicted_power": 0.7841210799043288,
+          "actual_S": [
+            -0.6715372203859822,
+            -0.5759373776772692
+          ],
+          "actual_power": 0.7826661013695004,
+          "complex_error": 0.0022576465831748156,
+          "power_error": 0.001454978534828344,
+          "passed": true
+        }
+      ],
+      "training_prediction_pass": true,
+      "later_multiplier": [
+        0.6074497053119927,
+        0.003280622949822275
+      ],
+      "forecast": [
+        {
+          "fraction_of_short_run": 1.6,
+          "transfer": [
+            -0.675976549160823,
+            -0.5871660639588066
+          ],
+          "power": 0.8017082816802518
+        },
+        {
+          "fraction_of_short_run": 1.8,
+          "transfer": [
+            -0.676114269900135,
+            -0.5875448854437573
+          ],
+          "power": 0.8023394983737105
+        },
+        {
+          "fraction_of_short_run": 2.0,
+          "transfer": [
+            -0.6761635768609219,
+            -0.5876852135587505
+          ],
+          "power": 0.80257109290895
+        }
+      ]
+    },
+    "blue": {
+      "wavelength_um": 1.5254,
+      "raw_short_observations": [
+        {
+          "fraction_of_short_run": 0.5,
+          "native_time_um_over_c": 1599.8433694271446,
+          "transfer": [
+            -0.680003024906853,
+            -0.3807871572377816
+          ],
+          "power": 0.6074029729997011
+        },
+        {
+          "fraction_of_short_run": 0.6,
+          "native_time_um_over_c": 1919.926358665873,
+          "transfer": [
+            -0.7192166636681447,
+            -0.4004516868636678
+          ],
+          "power": 0.6776341628098943
+        },
+        {
+          "fraction_of_short_run": 0.7,
+          "native_time_um_over_c": 2239.818822315769,
+          "transfer": [
+            -0.7462302925627498,
+            -0.4144098753100779
+          ],
+          "power": 0.7285951942928014
+        },
+        {
+          "fraction_of_short_run": 0.8,
+          "native_time_um_over_c": 2559.9018115544977,
+          "transfer": [
+            -0.7644994602047703,
+            -0.42237371408834035
+          ],
+          "power": 0.7628589790061643
+        },
+        {
+          "fraction_of_short_run": 0.9,
+          "native_time_um_over_c": 2879.794275204393,
+          "transfer": [
+            -0.7766268850670145,
+            -0.4283179641242018
+          ],
+          "power": 0.7866055970003948
+        },
+        {
+          "fraction_of_short_run": 1.0,
+          "native_time_um_over_c": 3199.877264443122,
+          "transfer": [
+            -0.7842513731356111,
+            -0.4313333798375573
+          ],
+          "power": 0.8010987008271819
+        }
+      ],
+      "crossvalidation_multiplier": [
+        0.6540111918758974,
+        -0.04312536788551444
+      ],
+      "crossvalidation": [
+        {
+          "predicted_S": [
+            -0.7767911437860023,
+            -0.426794289204095
+          ],
+          "predicted_power": 0.7855578463615943,
+          "actual_S": [
+            -0.7766268850670145,
+            -0.4283179641242018
+          ],
+          "actual_power": 0.7866055970003948,
+          "complex_error": 0.0015325032427130415,
+          "power_error": 0.001047750638800471,
+          "passed": true
+        },
+        {
+          "predicted_S": [
+            -0.7850206813432576,
+            -0.42915531142795366
+          ],
+          "predicted_power": 0.8004317514634562,
+          "actual_S": [
+            -0.7842513731356111,
+            -0.4313333798375573
+          ],
+          "actual_power": 0.8010987008271819,
+          "complex_error": 0.002309938768726511,
+          "power_error": 0.0006669493637256885,
+          "passed": true
+        }
+      ],
+      "training_prediction_pass": true,
+      "later_multiplier": [
+        0.6051788460589871,
+        -0.04798369568504944
+      ],
+      "forecast": [
+        {
+          "fraction_of_short_run": 1.6,
+          "transfer": [
+            -0.7959729201788764,
+            -0.43371548041780333
+          ],
+          "power": 0.821682007612134
+        },
+        {
+          "fraction_of_short_run": 1.8,
+          "transfer": [
+            -0.7963644934047762,
+            -0.4336331931101067
+          ],
+          "power": 0.8222341525227129
+        },
+        {
+          "fraction_of_short_run": 2.0,
+          "transfer": [
+            -0.7965022231375197,
+            -0.4335805039809351
+          ],
+          "power": 0.822407844895373
+        }
+      ]
+    },
+    "blue_plus_0p1nm": {
+      "wavelength_um": 1.5255,
+      "raw_short_observations": [
+        {
+          "fraction_of_short_run": 0.5,
+          "native_time_um_over_c": 1599.8433694271446,
+          "transfer": [
+            -0.7251112188491802,
+            -0.27098238798736757
+          ],
+          "power": 0.5992177343002798
+        },
+        {
+          "fraction_of_short_run": 0.6,
+          "native_time_um_over_c": 1919.926358665873,
+          "transfer": [
+            -0.7689420153950918,
+            -0.27119672332392053
+          ],
+          "power": 0.6648194857814967
+        },
+        {
+          "fraction_of_short_run": 0.7,
+          "native_time_um_over_c": 2239.818822315769,
+          "transfer": [
+            -0.7992615749917754,
+            -0.2691020924146246
+          ],
+          "power": 0.7112350014002626
+        },
+        {
+          "fraction_of_short_run": 0.8,
+          "native_time_um_over_c": 2559.9018115544977,
+          "transfer": [
+            -0.8186860253300213,
+            -0.2647117843689629
+          ],
+          "power": 0.7403191368544686
+        },
+        {
+          "fraction_of_short_run": 0.9,
+          "native_time_um_over_c": 2879.794275204393,
+          "transfer": [
+            -0.8316931748661827,
+            -0.26117761764388575
+          ],
+          "power": 0.7599272850771265
+        },
+        {
+          "fraction_of_short_run": 1.0,
+          "native_time_um_over_c": 3199.877264443122,
+          "transfer": [
+            -0.8391311060810206,
+            -0.25777671988996964
+          ],
+          "power": 0.770589850509989
+        }
+      ],
+      "crossvalidation_multiplier": [
+        0.6475703180790842,
+        -0.10006369755458203
+      ],
+      "crossvalidation": [
+        {
+          "predicted_S": [
+            -0.8308254123576181,
+            -0.2599250688675584
+          ],
+          "predicted_power": 0.7578319072450111,
+          "actual_S": [
+            -0.8316931748661827,
+            -0.26117761764388575
+          ],
+          "actual_power": 0.7599272850771265,
+          "complex_error": 0.0015237749861280168,
+          "power_error": 0.0020953778321153305,
+          "passed": true
+        },
+        {
+          "predicted_S": [
+            -0.8382075426241516,
+            -0.25561062203573226
+          ],
+          "predicted_power": 0.767928674609513,
+          "actual_S": [
+            -0.8391311060810206,
+            -0.25777671988996964
+          ],
+          "actual_power": 0.770589850509989,
+          "complex_error": 0.002354771618012139,
+          "power_error": 0.002661175900475987,
+          "passed": true
+        }
+      ],
+      "training_prediction_pass": true,
+      "later_multiplier": [
+        0.5986781935525113,
+        -0.09879714226863301
+      ],
+      "forecast": [
+        {
+          "fraction_of_short_run": 1.6,
+          "transfer": [
+            -0.847345692714951,
+            -0.2494671825015806
+          ],
+          "power": 0.7802285981078569
+        },
+        {
+          "fraction_of_short_run": 1.8,
+          "transfer": [
+            -0.847320067820166,
+            -0.2490713112253788
+          ],
+          "power": 0.7799878154063002
+        },
+        {
+          "fraction_of_short_run": 2.0,
+          "transfer": [
+            -0.8472643038333167,
+            -0.24893632014961203
+          ],
+          "power": 0.779826092039785
+        }
+      ]
+    },
+    "central": {
+      "wavelength_um": 1.5517,
+      "raw_short_observations": [
+        {
+          "fraction_of_short_run": 0.5,
+          "native_time_um_over_c": 1599.8433694271446,
+          "transfer": [
+            -0.29255979799793214,
+            -0.7285825882245134
+          ],
+          "power": 0.6164238232685217
+        },
+        {
+          "fraction_of_short_run": 0.6,
+          "native_time_um_over_c": 1919.926358665873,
+          "transfer": [
+            -0.29410516307715173,
+            -0.7423591923090822
+          ],
+          "power": 0.637595017354431
+        },
+        {
+          "fraction_of_short_run": 0.7,
+          "native_time_um_over_c": 2239.818822315769,
+          "transfer": [
+            -0.2981294843308591,
+            -0.7489813181860124
+          ],
+          "power": 0.6498542044190407
+        },
+        {
+          "fraction_of_short_run": 0.8,
+          "native_time_um_over_c": 2559.9018115544977,
+          "transfer": [
+            -0.29706268163111255,
+            -0.752277331076964
+          ],
+          "power": 0.6541674196701479
+        },
+        {
+          "fraction_of_short_run": 0.9,
+          "native_time_um_over_c": 2879.794275204393,
+          "transfer": [
+            -0.29717638085646636,
+            -0.7518282315771316
+          ],
+          "power": 0.6535594911353446
+        },
+        {
+          "fraction_of_short_run": 1.0,
+          "native_time_um_over_c": 3199.877264443122,
+          "transfer": [
+            -0.29664939953115854,
+            -0.7521411235668984
+          ],
+          "power": 0.6537171360026732
+        }
+      ],
+      "crossvalidation_multiplier": [
+        0.29199206255098825,
+        0.3385427285208325
+      ],
+      "crossvalidation": [
+        {
+          "predicted_S": [
+            -0.295635342513136,
+            -0.752878582382422
+          ],
+          "predicted_power": 0.6542264155530246,
+          "actual_S": [
+            -0.29717638085646636,
+            -0.7518282315771316
+          ],
+          "actual_power": 0.6535594911353446,
+          "complex_error": 0.0018649493263326218,
+          "power_error": 0.0006669244176800149,
+          "passed": true
+        },
+        {
+          "predicted_S": [
+            -0.2950150215626418,
+            -0.7525709277116899
+          ],
+          "predicted_power": 0.6533968641844397,
+          "actual_S": [
+            -0.29664939953115854,
+            -0.7521411235668984
+          ],
+          "actual_power": 0.6537171360026732,
+          "complex_error": 0.0016899476166002232,
+          "power_error": 0.0003202718182335751,
+          "passed": true
+        }
+      ],
+      "training_prediction_pass": true,
+      "later_multiplier": [
+        -0.9339250281309519,
+        -0.9369744861168213
+      ],
+      "forecast": null
+    },
+    "red": {
+      "wavelength_um": 1.579,
+      "raw_short_observations": [
+        {
+          "fraction_of_short_run": 0.5,
+          "native_time_um_over_c": 1599.8433694271446,
+          "transfer": [
+            0.20119996044150235,
+            -0.827059751402797
+          ],
+          "power": 0.7245092564721185
+        },
+        {
+          "fraction_of_short_run": 0.6,
+          "native_time_um_over_c": 1919.926358665873,
+          "transfer": [
+            0.20586425188829613,
+            -0.8387478985081748
+          ],
+          "power": 0.7458781274574072
+        },
+        {
+          "fraction_of_short_run": 0.7,
+          "native_time_um_over_c": 2239.818822315769,
+          "transfer": [
+            0.20637768668869583,
+            -0.8459542756033281
+          ],
+          "power": 0.7582303859745291
+        },
+        {
+          "fraction_of_short_run": 0.8,
+          "native_time_um_over_c": 2559.9018115544977,
+          "transfer": [
+            0.20663825432690267,
+            -0.848926124912686
+          ],
+          "power": 0.7633749337105392
+        },
+        {
+          "fraction_of_short_run": 0.9,
+          "native_time_um_over_c": 2879.794275204393,
+          "transfer": [
+            0.20648316205531592,
+            -0.8502299471163907
+          ],
+          "power": 0.7655262591859022
+        },
+        {
+          "fraction_of_short_run": 1.0,
+          "native_time_um_over_c": 3199.877264443122,
+          "transfer": [
+            0.20679430404340127,
+            -0.8506059846754036
+          ],
+          "power": 0.7662944253504076
+        }
+      ],
+      "crossvalidation_multiplier": [
+        0.41287193363992714,
+        0.006741920208485904
+      ],
+      "crossvalidation": [
+        {
+          "predicted_S": [
+            0.20676587136244845,
+            -0.8501513613573014
+          ],
+          "predicted_power": 0.7655094627779454,
+          "actual_S": [
+            0.20648316205531592,
+            -0.8502299471163907
+          ],
+          "actual_power": 0.7655262591859022,
+          "complex_error": 0.0002934284816969747,
+          "power_error": 1.679640795682058e-05,
+          "passed": true
+        },
+        {
+          "predicted_S": [
+            0.20682682130102575,
+            -0.850656366713485
+          ],
+          "predicted_power": 0.7663935882396735,
+          "actual_S": [
+            0.20679430404340127,
+            -0.8506059846754036
+          ],
+          "actual_power": 0.7662944253504076,
+          "complex_error": 5.9964337773809963e-05,
+          "power_error": 9.916288926592465e-05,
+          "passed": true
+        }
+      ],
+      "training_prediction_pass": true,
+      "later_multiplier": [
+        0.25639725938585545,
+        0.2691373259905135
+      ],
+      "forecast": [
+        {
+          "fraction_of_short_run": 1.6,
+          "transfer": [
+            0.20701470531228813,
+            -0.8505426170011728
+          ],
+          "power": 0.7662778315507374
+        },
+        {
+          "fraction_of_short_run": 1.8,
+          "transfer": [
+            0.20701487911536545,
+            -0.850543206893985
+          ],
+          "power": 0.7662789069686534
+        },
+        {
+          "fraction_of_short_run": 2.0,
+          "transfer": [
+            0.20701495936406641,
+            -0.8505431789575131
+          ],
+          "power": 0.7662788926716583
+        }
+      ]
+    },
+    "filed": {
+      "wavelength_um": 1.5500920771652973,
+      "raw_short_observations": [
+        {
+          "fraction_of_short_run": 0.5,
+          "native_time_um_over_c": 1599.8433694271446,
+          "transfer": [
+            0.25726379831359475,
+            -0.19417821463962365
+          ],
+          "power": 0.1038898409633697
+        },
+        {
+          "fraction_of_short_run": 0.6,
+          "native_time_um_over_c": 1919.926358665873,
+          "transfer": [
+            0.2658079253956023,
+            -0.203560287547221
+          ],
+          "power": 0.11209064386942134
+        },
+        {
+          "fraction_of_short_run": 0.7,
+          "native_time_um_over_c": 2239.818822315769,
+          "transfer": [
+            0.27300660419184614,
+            -0.20367233698142298
+          ],
+          "power": 0.11601502678383767
+        },
+        {
+          "fraction_of_short_run": 0.8,
+          "native_time_um_over_c": 2559.9018115544977,
+          "transfer": [
+            0.2710141853308801,
+            -0.20100833422298123
+          ],
+          "power": 0.11385303907765836
+        },
+        {
+          "fraction_of_short_run": 0.9,
+          "native_time_um_over_c": 2879.794275204393,
+          "transfer": [
+            0.2714918999626576,
+            -0.20065491350469236
+          ],
+          "power": 0.11397024605890925
+        },
+        {
+          "fraction_of_short_run": 1.0,
+          "native_time_um_over_c": 3199.877264443122,
+          "transfer": [
+            0.2716719771895879,
+            -0.20083521984892272
+          ],
+          "power": 0.1141404487218651
+        }
+      ],
+      "crossvalidation_multiplier": [
+        -0.28246741036900125,
+        0.3656716071708769
+      ],
+      "crossvalidation": [
+        {
+          "predicted_S": [
+            0.2706028285567205,
+            -0.20248939919042117
+          ],
+          "predicted_power": 0.11422784760739563,
+          "actual_S": [
+            0.2714918999626576,
+            -0.20065491350469236
+          ],
+          "actual_power": 0.11397024605890925,
+          "complex_error": 0.0020385744273876336,
+          "power_error": 0.0002576015484863775,
+          "passed": true
+        },
+        {
+          "predicted_S": [
+            0.27126060684642334,
+            -0.20222146809720773
+          ],
+          "predicted_power": 0.11447583898607984,
+          "actual_S": [
+            0.2716719771895879,
+            -0.20083521984892272
+          ],
+          "actual_power": 0.1141404487218651,
+          "complex_error": 0.0014459978440885032,
+          "power_error": 0.0003353902642147383,
+          "passed": true
+        }
+      ],
+      "training_prediction_pass": true,
+      "later_multiplier": [
+        0.06315611697614852,
+        -0.4241591338797152
+      ],
+      "forecast": [
+        {
+          "fraction_of_short_run": 1.6,
+          "transfer": [
+            0.27157898774532135,
+            -0.20088750740027805
+          ],
+          "power": 0.1141109372142702
+        },
+        {
+          "fraction_of_short_run": 1.8,
+          "transfer": [
+            0.2715790893402814,
+            -0.20088673610818275
+          ],
+          "power": 0.1141106825110952
+        },
+        {
+          "fraction_of_short_run": 2.0,
+          "transfer": [
+            0.27157911279058633,
+            -0.20088687723874454
+          ],
+          "power": 0.11411075195085642
+        }
+      ]
+    }
+  },
+  "interpretation": "This time-tail extrapolation compares one measured finite-time complex transfer to independent future measurements. It does not establish a physical loaded Q or authorize a finer run."
+}
