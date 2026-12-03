@@ -92,7 +92,7 @@ A uniform 40-cell/µm grid has four cell widths per 100 nm; the number of fully 
 
 All scattering claims for the 24-cell `wall-tensor` acquisition are withheld. Late source-free probe growth reaches 336–772 field units and 127 wavelengths violate the passivity check. The one nominally qualified wavelength has no physically usable power or phase. The unmodified acquisition and failed mask are retained. Valid 16- and 20-cell measurements are plotted below. [Stability diagnosis and separate reciprocal operator](RECIPROCAL_RING_STABILITY.md).
 
-![Qualified original-wall ring power compared with the published Lumerical and Tidy3D references; unstable 24-cell spectrum omitted.](verification/v014-ring-wall-power.png)
+![Qualified original-wall ring power compared with the published Lumerical and Tidy3D references; unstable 24-cell spectrum omitted.](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v014-ring-wall-power.png)
 
 ## Recorded NVIDIA device costs
 

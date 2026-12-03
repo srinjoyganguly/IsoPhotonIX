@@ -35,7 +35,7 @@ the taper boundaries and Yee fields differently. Source modes for FDTDX use
 local CPU preparation while electromagnetic time evolution uses the selected
 CPU or NVIDIA device.
 
-![Measured taper phase at its two physical port planes](verification/v09-taper-ports-phase.png)
+![Measured taper phase at its two physical port planes](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-taper-ports-phase.png)
 
 ## Numerical limits
 

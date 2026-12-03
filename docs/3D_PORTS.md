@@ -171,7 +171,7 @@ array-to-plot checks and code/results downloads. The
 [source passport check](verification/ports3d-source-passport-browser.json)
 verifies that the saved implementation hash is visible in the interface.
 
-![Actual complex S-parameter inspection](verification/ports3d-complex-phase.png)
+![Actual complex S-parameter inspection](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/ports3d-complex-phase.png)
 
 ## Data and API
 

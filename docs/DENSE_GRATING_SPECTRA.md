@@ -17,7 +17,7 @@ The peak in the 50-sample published file is 1557.616 nm at 40.958%. The denser m
 
 The strongest direct-cell sample is 22.38 nm above the published 50-point maximum; the volume-average sample is 47.62 nm below it. At 1550 nm the direct-cell run is still 14.88 percentage points below the commercial result. Its 11.01-point mean difference also exceeds the workbench’s 5-point engineering target. This 12-cell study measures spectral shape; a second dense mesh is needed to establish peak and power convergence. [Calibration targets](POWER_MISMATCH.md).
 
-![Local and published grating spectra, with residuals at each native wavelength](verification/v013-grating-dense-spectra.png)
+![Local and published grating spectra, with residuals at each native wavelength](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v013-grating-dense-spectra.png)
 
 ## Stability checks
 

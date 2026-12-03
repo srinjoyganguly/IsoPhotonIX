@@ -79,14 +79,49 @@
       "retrieval_checked": "2026-12-03"
     },
     {
-      "path": "docs/verification/v011-ring-arrays.npz",
-      "bytes": 5415333,
-      "sha256": "b60e8f1590a4f62cd0cc7096bf9417f6bab73fe521289bfe341a5f21e91e64d7",
-      "git_blob": "ad37e960a56947de8b0c1cf7930325fd336add05",
-      "title": "Loaded and isolated ring reference campaign",
-      "role": "Numerical archive of 107 arrays. Includes Meep fields, monitor samples and wavelength grid.",
-      "licensing": "Project numerical output; see accompanying vendor-reference provenance in docs/verification/v011-ring.json, baseline LICENSE and CREDITS.md.",
-      "reproduction_guide": "docs/RING_GRATING_CALIBRATION.md",
+      "path": "docs/verification/ports3d-complex-phase.png",
+      "title": "Finite-height two-port phase diagnostic",
+      "bytes": 141993,
+      "sha256": "60d4d706ecac95cac58e5eca5b55a93881245f72925f513da3b237f1ccd5db30",
+      "git_blob": "630e7e4f2090f385d82c4a9719d2c9475f90bebb",
+      "role": "archived scientific figure",
+      "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/public-mode-convergence.png",
+      "title": "Published mode convergence figure",
+      "bytes": 247578,
+      "sha256": "de73e28b061e453d7cc474581edf447607799a8f3bc761571349f3b76a61e308",
+      "git_blob": "21450d0ebee9bf6d7217c9fa9959d4f5f13589ce",
+      "role": "archived scientific figure",
+      "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v010-desktop-window.png",
+      "bytes": 293560,
+      "sha256": "b63a10a328231b57e5943842e463d1870de833786b90475af8edbd5f3c3fca3d",
+      "git_blob": "8ca46ec42afd42f2c79acd909ff7ba79baf879ab",
+      "role": "Historical documentation image",
+      "pixels": [
+        1877,
+        2003
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v010-editor-commands.png",
+      "bytes": 71603,
+      "sha256": "a9d0c575ab05143d88180031de63047eb8957813204794c97859e8ba83d16382",
+      "git_blob": "4e4d4a1cb6debee0bdd935b56c7784d47e1b9205",
+      "role": "Historical documentation image",
+      "pixels": [
+        922,
+        960
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
       "retrieval_checked": "2026-12-03"
     },
     {
@@ -96,6 +131,29 @@
       "git_blob": "eeaba7e2a20a6866ee93e1d64fc02ace82f4f77a",
       "role": "Historical numerical arrays",
       "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v010-taper-mesh-browser.png",
+      "bytes": 34129,
+      "sha256": "1cad97574832082f001c7dc774e6550f1ffdeba7829710b76147f30fda25d7a8",
+      "git_blob": "016e5dc4f3dbae18660a4130eee8a559095ee125",
+      "role": "Historical documentation image",
+      "pixels": [
+        958,
+        481
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-calibrated-grating.png",
+      "title": "Historical calibrated grating diagnostic",
+      "bytes": 105456,
+      "sha256": "19a0a6584268b1f83fedd8ae1fe34fb16e031c442728485097304185feaace89",
+      "git_blob": "ff6bdb4377e8232c21479bf1d9a8408bd55e805c",
+      "role": "archived scientific figure",
+      "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
+      "retrieval_checked": "2026-12-03"
     },
     {
       "path": "docs/verification/v011-grating-ansys-article-r28-arrays.npz",
@@ -255,6 +313,17 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v011-ring-arrays.npz",
+      "bytes": 5415333,
+      "sha256": "b60e8f1590a4f62cd0cc7096bf9417f6bab73fe521289bfe341a5f21e91e64d7",
+      "git_blob": "ad37e960a56947de8b0c1cf7930325fd336add05",
+      "title": "Loaded and isolated ring reference campaign",
+      "role": "Numerical archive of 107 arrays. Includes Meep fields, monitor samples and wavelength grid.",
+      "licensing": "Project numerical output; see accompanying vendor-reference provenance in docs/verification/v011-ring.json, baseline LICENSE and CREDITS.md.",
+      "reproduction_guide": "docs/RING_GRATING_CALIBRATION.md",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
       "path": "docs/verification/v011-ring-bare-fsr-arrays.npz",
       "bytes": 475988,
       "sha256": "dfab5a9fd21ed472a9d0b708c77ff181c10cdd9b3bb2a1660e312e6abde9a02e",
@@ -310,6 +379,16 @@
       "git_blob": "396ab7d9894eafe8a1d7cad9ae5fa4ca5da98657",
       "role": "Historical numerical arrays",
       "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating-vendor-spectra.png",
+      "title": "Grating spectra against published reference powers",
+      "bytes": 150456,
+      "sha256": "e32d4a11608f38b892f42c5caf632232efd4ac095c7ec1a52aeef5dc19fdb294",
+      "git_blob": "3204c4bf24c51927df16c73336b6ed941c74b9a4",
+      "role": "archived scientific figure",
+      "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
+      "retrieval_checked": "2026-12-03"
     },
     {
       "path": "docs/verification/v012-grating3d-compact-narrow-r12-arrays.npz",
@@ -480,6 +559,16 @@
       "identity_checked": "2026-12-03"
     },
     {
+      "path": "docs/verification/v013-grating-dense-spectra.png",
+      "title": "Dense measured grating spectra",
+      "bytes": 119597,
+      "sha256": "ffeb130256c05a6c23174a520b455b1984cba428ecca6e173215bc6325529063",
+      "git_blob": "416d3cdbd71b787192cf667f987fa0b4c16881e9",
+      "role": "archived scientific figure",
+      "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
       "path": "docs/verification/v013-grating-notebook-replays-changed-arrays.npz",
       "bytes": 3375,
       "sha256": "efef9489c2e90d8edc3f91884f3ee5af9f906beb8b1028458a20719284e03115",
@@ -542,6 +631,19 @@
       "git_blob": "bb30bf6132ca8389f0ffe743187cc58818dbc6a2",
       "role": "Historical numerical arrays",
       "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-power-controls.png",
+      "bytes": 268725,
+      "sha256": "c726fae9a00edf68cd453f9f025489f98441abba613ed992a62f52f5bdac175d",
+      "git_blob": "fb59ed72c8597f170e5c9466b722f599ebf96df9",
+      "role": "Historical documentation image",
+      "pixels": [
+        1760,
+        1152
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
     },
     {
       "path": "docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area-arrays.npz",
@@ -614,6 +716,19 @@
       "git_blob": "34c075129ca7bbb1b142922109238a95d23122ca",
       "role": "Historical numerical arrays",
       "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating-refinement.png",
+      "bytes": 255611,
+      "sha256": "f73762d325fe8a8dff239445a1859ff78aebd533d86ea945155e0f3846e2e941",
+      "git_blob": "e4aa924c6e4fb43108c0261a182a62d83b16e8d4",
+      "role": "Historical documentation image",
+      "pixels": [
+        1600,
+        1056
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
     },
     {
       "path": "docs/verification/v014-grating3d-compact-narrow-return-windows-r12-arrays.npz",
@@ -694,6 +809,36 @@
       "git_blob": "7b9b35b8c439cca0ea64effd1e08c228959f5970",
       "role": "Historical numerical arrays",
       "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-reciprocal-ring-power.png",
+      "title": "Reciprocal ring power stability",
+      "bytes": 150703,
+      "sha256": "984c565b0be5d27b9a9cb91c9746c6d551a7c091a301115c668dc3950eac92ab",
+      "git_blob": "6c983dd145a2776f86d77d6e583bdac6295f7c41",
+      "role": "archived scientific figure",
+      "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring-registered-phase.png",
+      "title": "Ring phase at registered reference planes",
+      "bytes": 207960,
+      "sha256": "6fd9c7169f7f7f9928f227d4d4c300c67664e685f425f2eba3eddf309bb51d7d",
+      "git_blob": "9910dfbc30333908a032da1ab0f3e256cecbc011",
+      "role": "archived scientific figure",
+      "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring-wall-power.png",
+      "title": "Ring wall transmitted and dropped power",
+      "bytes": 243495,
+      "sha256": "77ba0b8a9911320e3300bc6b0b4c70ab27d92d68e9822b49c395d9a8dbb3de21",
+      "git_blob": "a8e7bc0f0976e72d3a90f03d6378b5af461f3dd4",
+      "role": "archived scientific figure",
+      "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
+      "retrieval_checked": "2026-12-03"
     },
     {
       "path": "docs/verification/v014-ring3d-lumerical-r16-t3200-wall-tensor-arrays.npz",
@@ -800,32 +945,6 @@
       "identity_checked": "2026-12-03"
     },
     {
-      "path": "docs/verification/v010-desktop-window.png",
-      "bytes": 293560,
-      "sha256": "b63a10a328231b57e5943842e463d1870de833786b90475af8edbd5f3c3fca3d",
-      "git_blob": "8ca46ec42afd42f2c79acd909ff7ba79baf879ab",
-      "role": "Historical documentation image",
-      "pixels": [
-        1877,
-        2003
-      ],
-      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
-      "retrieval_checked": "2026-12-03"
-    },
-    {
-      "path": "docs/verification/v015-circuit-planned.png",
-      "bytes": 207927,
-      "sha256": "d3176b83ad6a4723db29e9433a1afaae8c57b598859b08f3a748e23a9752385a",
-      "git_blob": "7f0250414435da5d802551dbdc45bcf0c0dd1960",
-      "role": "Historical documentation image",
-      "pixels": [
-        1468,
-        1115
-      ],
-      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
-      "retrieval_checked": "2026-12-03"
-    },
-    {
       "path": "docs/verification/v015-circuit-aligned.png",
       "bytes": 201622,
       "sha256": "e4238364db40def1c0c66a4f52d027ba9826fcfa9d4a657be2181fcd684ef3c9",
@@ -852,40 +971,14 @@
       "retrieval_checked": "2026-12-03"
     },
     {
-      "path": "docs/verification/v010-editor-commands.png",
-      "bytes": 71603,
-      "sha256": "a9d0c575ab05143d88180031de63047eb8957813204794c97859e8ba83d16382",
-      "git_blob": "4e4d4a1cb6debee0bdd935b56c7784d47e1b9205",
+      "path": "docs/verification/v015-circuit-planned.png",
+      "bytes": 207927,
+      "sha256": "d3176b83ad6a4723db29e9433a1afaae8c57b598859b08f3a748e23a9752385a",
+      "git_blob": "7f0250414435da5d802551dbdc45bcf0c0dd1960",
       "role": "Historical documentation image",
       "pixels": [
-        922,
-        960
-      ],
-      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
-      "retrieval_checked": "2026-12-03"
-    },
-    {
-      "path": "docs/verification/v09-sketch-route.png",
-      "bytes": 48733,
-      "sha256": "867a94cca4915d5f0e6514d2bf926a9bd18c6a4247724a61c5a0894b0c2d5eb6",
-      "git_blob": "e789acbe4b2c3e012319f84d35a8a557fa4b7082",
-      "role": "Historical documentation image",
-      "pixels": [
-        942,
-        786
-      ],
-      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
-      "retrieval_checked": "2026-12-03"
-    },
-    {
-      "path": "docs/verification/v09-sketch-mobile.png",
-      "bytes": 30679,
-      "sha256": "70270e08c7055dc0a326c664c5c24fb3226d0436f75e865d110df52bf072a4c8",
-      "git_blob": "a09e9ee80bedef6c38a2bbd9da404520beffb109",
-      "role": "Historical documentation image",
-      "pixels": [
-        364,
-        513
+        1468,
+        1115
       ],
       "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
       "retrieval_checked": "2026-12-03"
@@ -917,42 +1010,49 @@
       "retrieval_checked": "2026-12-03"
     },
     {
-      "path": "docs/verification/v010-taper-mesh-browser.png",
-      "bytes": 34129,
-      "sha256": "1cad97574832082f001c7dc774e6550f1ffdeba7829710b76147f30fda25d7a8",
-      "git_blob": "016e5dc4f3dbae18660a4130eee8a559095ee125",
+      "path": "docs/verification/v09-sketch-mobile.png",
+      "bytes": 30679,
+      "sha256": "70270e08c7055dc0a326c664c5c24fb3226d0436f75e865d110df52bf072a4c8",
+      "git_blob": "a09e9ee80bedef6c38a2bbd9da404520beffb109",
       "role": "Historical documentation image",
       "pixels": [
-        958,
-        481
+        364,
+        513
       ],
       "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
       "retrieval_checked": "2026-12-03"
     },
     {
-      "path": "docs/verification/v013-power-controls.png",
-      "bytes": 268725,
-      "sha256": "c726fae9a00edf68cd453f9f025489f98441abba613ed992a62f52f5bdac175d",
-      "git_blob": "fb59ed72c8597f170e5c9466b722f599ebf96df9",
+      "path": "docs/verification/v09-sketch-route.png",
+      "bytes": 48733,
+      "sha256": "867a94cca4915d5f0e6514d2bf926a9bd18c6a4247724a61c5a0894b0c2d5eb6",
+      "git_blob": "e789acbe4b2c3e012319f84d35a8a557fa4b7082",
       "role": "Historical documentation image",
       "pixels": [
-        1760,
-        1152
+        942,
+        786
       ],
       "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
       "retrieval_checked": "2026-12-03"
     },
     {
-      "path": "docs/verification/v014-grating-refinement.png",
-      "bytes": 255611,
-      "sha256": "f73762d325fe8a8dff239445a1859ff78aebd533d86ea945155e0f3846e2e941",
-      "git_blob": "e4aa924c6e4fb43108c0261a182a62d83b16e8d4",
-      "role": "Historical documentation image",
-      "pixels": [
-        1600,
-        1056
-      ],
-      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "path": "docs/verification/v09-taper-ports-meep-phase.png",
+      "title": "Meep taper phase diagnostic",
+      "bytes": 136105,
+      "sha256": "e4747c49e2a36b7d35611bd005c450a3b636ac168d84914a6adbab284f148a46",
+      "git_blob": "f92ea841e41c06c3bcb7ba060cc3fe83d284add4",
+      "role": "archived scientific figure",
+      "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v09-taper-ports-phase.png",
+      "title": "Taper modal phase convergence",
+      "bytes": 143170,
+      "sha256": "05539abbc5c41b5ae7904bcb402165f9916cf8478e97d1e8ecf1cd5494ba3e08",
+      "git_blob": "9eb293f1ef1e22077e041837cb296c0f27ddae6b",
+      "role": "archived scientific figure",
+      "licensing": "Project documentation and plotted comparisons; see baseline LICENSE, CREDITS.md and the cited original data sources.",
       "retrieval_checked": "2026-12-03"
     }
   ],

@@ -68,7 +68,7 @@ The v0.11 backlog's full 3D ring and finite-width grating measurements shipped i
 
 The WSL worker executed JAX on the RTX 3080 Ti Laptop GPU. Device availability and numerical acceptance of each electromagnetic study are recorded separately. [Device check](verification/v012-cuda-probe.json) · [First GPU measurements](verification/v012-first-gpu-runs.json).
 
-[Open the measured ring comparison](verification/v012-ring-compared-spectrum.png) · [Finite grating validation](FINITE_GRATING_3D.md) · [Measured and published grating spectra](verification/v012-grating-vendor-spectra.png).
+[Open the measured ring comparison](verification/v012-ring-compared-spectrum.png) · [Finite grating validation](FINITE_GRATING_3D.md) · [Measured and published grating spectra](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v012-grating-vendor-spectra.png).
 
 ## v0.12 delivery
 
