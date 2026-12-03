@@ -20,7 +20,7 @@ class FullGratingSources(unittest.TestCase):
             root=Path(stage)
             names={SOURCE,EXPORT,SHARED,BASE+'/compact-40-members.json',BASE+'/compact-40-export.json',
                    'scripts/rectilinear_grating_replay.py','CREDITS.md',
-                   *[BASE+'/'+part for part in indexes['segments']],*project}
+                   *[BASE+'/'+part+'.gz' for part in indexes['segments']],*project}
             for name in names:
                 dst=root/name;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes((ROOT/name).read_bytes())
             available,_=sources(root)

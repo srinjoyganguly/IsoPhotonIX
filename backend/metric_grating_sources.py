@@ -32,9 +32,9 @@ def restore(case, root=ROOT):
     shared=checked_json(root/SHARED, 320*1024)["members"]
     bodies={}
     for segment in index["segments"]:
-        if segment not in ("compact-source-1.json.gz","compact-source-2.json.gz","compact-source-3.json.gz"):
+        if segment not in ("compact-source-1.json","compact-source-2.json","compact-source-3.json"):
             raise ValueError("Unknown finite-grating source segment.")
-        blob=checked_json(root/BASE/segment,256*1024)
+        blob=checked_json(root/BASE/(segment+".gz"),256*1024)
         if set(bodies).intersection(blob):
             raise ValueError("Duplicated immutable source body.")
         bodies.update(blob)
