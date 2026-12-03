@@ -1,0 +1,86 @@
+{
+  "geometry": {
+    "domain": {
+      "x": 8.0,
+      "y": 4.0,
+      "z": 4.0
+    },
+    "mode": "draft-3d",
+    "name": "Finite-height modal two-port guide",
+    "objects": [
+      {
+        "id": "core",
+        "inner_radius": 0.6,
+        "kind": "box",
+        "name": "Finite-height core",
+        "position": {
+          "x": -2.0625,
+          "y": 0,
+          "z": 0
+        },
+        "radius": 1.0,
+        "refractive_index": 2.0,
+        "rotation_deg": 0,
+        "size": {
+          "x": 3.875,
+          "y": 0.75,
+          "z": 0.5
+        },
+        "visible": true
+      },
+      {
+        "id": "core-right",
+        "inner_radius": 0.6,
+        "kind": "box",
+        "name": "Finite-height core (right)",
+        "position": {
+          "x": 2.0625,
+          "y": 0,
+          "z": 0
+        },
+        "radius": 1.0,
+        "refractive_index": 2.0,
+        "rotation_deg": 0,
+        "size": {
+          "x": 3.875,
+          "y": 0.75,
+          "z": 0.5
+        },
+        "visible": true
+      }
+    ],
+    "schema": "isophotonix-geometry",
+    "schema_version": 1,
+    "units": "um"
+  },
+  "id": "4e281c5f107e4acc4116e22a037295ba",
+  "name": "Finite-height modal two-port guide",
+  "schema": "isophotonix-project",
+  "schema_version": 2,
+  "studies": [
+    {
+      "id": "ports-1",
+      "name": "Finite-height two-port scattering",
+      "settings": {
+        "cladding_index": 1.0,
+        "core_object_ids": [
+          "core",
+          "core-right"
+        ],
+        "decay_by": 1e-07,
+        "device": "cpu",
+        "frequency_points": 5,
+        "max_after_sources_fs": 600.0,
+        "pml_um": 0.75,
+        "resolution": 16,
+        "schema_version": 4,
+        "solver": "meep",
+        "spectrum_tolerance": 0.0001,
+        "study_type": "waveguide-ports-3d",
+        "substrate_object_id": null,
+        "wavelength_max_um": 1.65,
+        "wavelength_min_um": 1.45
+      }
+    }
+  ]
+}

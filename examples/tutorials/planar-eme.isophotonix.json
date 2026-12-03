@@ -1,0 +1,90 @@
+{
+  "geometry": {
+    "components": [],
+    "domain": {
+      "x": 8.0,
+      "y": 4.0,
+      "z": 1.0
+    },
+    "materials": [],
+    "mode": "draft-3d",
+    "name": "Finite-wall dielectric step",
+    "objects": [
+      {
+        "id": "section-1",
+        "inner_radius": 0.05,
+        "kind": "box",
+        "name": "Section 1",
+        "position": {
+          "x": -2.0,
+          "y": 0,
+          "z": 0
+        },
+        "radius": 0.1,
+        "refractive_index": 2.4,
+        "rotation_deg": 0,
+        "size": {
+          "x": 4,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "visible": true
+      },
+      {
+        "id": "section-2",
+        "inner_radius": 0.05,
+        "kind": "box",
+        "name": "Section 2",
+        "position": {
+          "x": 2.0,
+          "y": 0,
+          "z": 0
+        },
+        "radius": 0.1,
+        "refractive_index": 2.4,
+        "rotation_deg": 0,
+        "size": {
+          "x": 4,
+          "y": 0.5,
+          "z": 1.0
+        },
+        "visible": true
+      }
+    ],
+    "schema": "isophotonix-geometry",
+    "schema_version": 2,
+    "units": "um"
+  },
+  "id": "5601fa5b98dc7b00b6b1dff6cb63f94e",
+  "name": "Finite-wall dielectric step",
+  "schema": "isophotonix-project",
+  "schema_version": 2,
+  "studies": [
+    {
+      "id": "eme-1",
+      "name": "Finite-wall modal scattering",
+      "settings": {
+        "cladding_index": 1.0,
+        "device": "cpu",
+        "field_wavelength_index": 1,
+        "field_x_samples": 129,
+        "left_plane_x_um": -1.0,
+        "mode_count": 24,
+        "resolution": 48,
+        "right_plane_x_um": 1.0,
+        "schema_version": 14,
+        "section_object_ids": [
+          "section-1",
+          "section-2"
+        ],
+        "solver": "eigenmode-expansion",
+        "study_type": "planar-eme",
+        "wavelength_um": [
+          1.5,
+          1.55,
+          1.6
+        ]
+      }
+    }
+  ]
+}

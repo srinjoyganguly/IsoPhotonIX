@@ -91,9 +91,13 @@ def frontend_files(dist):
     return selected | {'frontend/dist/.vite/manifest.json'}
 
 
+MODULES += ('help_guides',)
+
+
 def runtime_files():
+    from backend.help_guides import guide_assets
     assets = frontend_files(ROOT / 'frontend/dist')
-    selected = {*FILES, *assets, *(f'backend/{m}.py' for m in MODULES),
+    selected = {*FILES, *assets, *guide_assets(), *(f'backend/{m}.py' for m in MODULES),
                 *(f'backend/adapters/{m}.py' for m in ADAPTERS)}
     for row in json.loads((ROOT/'docs/verification/v014-ring-meshes.json').read_bytes())['qualified']:
         if row['geometry'] not in ('lumerical','tidy3d'):

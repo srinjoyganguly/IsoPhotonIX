@@ -4,6 +4,12 @@ An IsoPhotonIX project stores one editable scene and one or more named studies. 
 
 Choose a starter under **Projects**, edit the solids under **Design**, then use **Studies & results** to select a model that admits the scene. Current studies include finite-volume fields and ports, material films and cavities, guided slab modes, planar pulse propagation, periodic diffraction, scalar wave optics and finite-wall eigenmode expansion. Each study guide describes its dimensionality and independent comparisons. [Materials and heat](CAUSAL_FILM.md) · [Cavities](DBR_CAVITY.md) · [Scalar wave optics](SCALAR_WAVE_OPTICS.md) · [Periodic diffraction](PERIODIC_DIFFRACTION.md) · [Mode matching](MODE_MATCHING.md).
 
+## Offline tutorial projects
+
+Open **Help** to find a walkthrough by method, component or experience level. Each guide provides objectives, model limits and ordered steps. Download the source guide or its editable starter, then open the project through **Open project**. Review the saved study and its execution target before running it. The mask example opens in Design with a two-layer process stack.
+
+The local API also serves this catalog at `/api/guides`. Each registered document and project has a relative download URL, byte length and SHA-256. The original project-authored guides and examples use the repository license. The silicon ridge retains its measured optical table, source publication, transcription digest and data license. [License](../LICENSE) · [Credits and material-data attribution](../CREDITS.md)
+
 ## Create, import and run
 
 Use a new output filename for each CLI create/import operation. The CLI refuses to overwrite an existing design.

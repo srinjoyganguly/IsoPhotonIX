@@ -62,6 +62,8 @@ app.include_router(gds_router)
 from .etch_api import router as etch_profile_router
 app.include_router(etch_profile_router)
 app.include_router(project_api.router)
+from .help_guides import guide_router
+app.include_router(guide_router())
 from .material_fit_api import router as material_fit_router
 app.include_router(material_fit_router)
 

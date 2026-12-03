@@ -1,0 +1,114 @@
+{
+  "geometry": {
+    "components": [
+      {
+        "family": "strip",
+        "generator_version": 1,
+        "id": "component-strip",
+        "material_id": "generic-core",
+        "object_ids": [
+          "component-strip-1"
+        ],
+        "parameters": {
+          "height_um": 0.75,
+          "length_um": 4.0,
+          "width_um": 1.5
+        },
+        "placement": {
+          "rotation_deg": 0,
+          "x": 0,
+          "y": -0.25,
+          "z": -0.125
+        },
+        "ports": [
+          {
+            "angle_deg": 180.0,
+            "name": "in",
+            "width_um": 1.5,
+            "x": -2.0,
+            "y": -0.25,
+            "z": -0.125
+          },
+          {
+            "angle_deg": 0,
+            "name": "out",
+            "width_um": 1.5,
+            "x": 2.0,
+            "y": -0.25,
+            "z": -0.125
+          }
+        ]
+      }
+    ],
+    "domain": {
+      "x": 4.0,
+      "y": 4.0,
+      "z": 2.0
+    },
+    "materials": [
+      {
+        "id": "generic-core",
+        "k": 0,
+        "model": "constant-nk",
+        "n": 2.0,
+        "name": "Generic dielectric · n = 2",
+        "notes": "Illustrative lossless constant index, not a measured material dataset.",
+        "reference_wavelength_um": 1.55,
+        "source": "Original IsoPhotonIX design preset."
+      }
+    ],
+    "mode": "draft-3d",
+    "name": "Dielectric-loaded electrodes",
+    "objects": [
+      {
+        "component_id": "component-strip",
+        "id": "component-strip-1",
+        "inner_radius": 0.6,
+        "kind": "box",
+        "material_id": "generic-core",
+        "name": "Strip core",
+        "position": {
+          "x": 0,
+          "y": -0.25,
+          "z": -0.125
+        },
+        "radius": 1.0,
+        "refractive_index": 2.0,
+        "rotation_deg": 0,
+        "size": {
+          "x": 4.0,
+          "y": 1.5,
+          "z": 0.75
+        },
+        "visible": true
+      }
+    ],
+    "schema": "isophotonix-geometry",
+    "schema_version": 2,
+    "units": "um"
+  },
+  "id": "80a9e9c0d51aad5f28fd152fe19503f6",
+  "name": "Dielectric-loaded electrodes",
+  "schema": "isophotonix-project",
+  "schema_version": 2,
+  "studies": [
+    {
+      "id": "electrostatic-1",
+      "name": "Dielectric capacitance",
+      "settings": {
+        "background_epsilon_r": 1.0,
+        "bottom_V": 0.0,
+        "device": "cpu",
+        "ny": 64,
+        "nz": 32,
+        "schema_version": 15,
+        "solver": "electrostatic-fvm",
+        "static_epsilon_by_id": {
+          "component-strip-1": 4.0
+        },
+        "study_type": "electrostatic-capacitance",
+        "top_V": 1.0
+      }
+    }
+  ]
+}

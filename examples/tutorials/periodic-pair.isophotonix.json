@@ -1,0 +1,110 @@
+{
+  "geometry": {
+    "components": [],
+    "domain": {
+      "x": 0.62,
+      "y": 1.0,
+      "z": 2.0
+    },
+    "materials": [],
+    "mode": "draft-3d",
+    "name": "Periodic diffraction cell",
+    "objects": [
+      {
+        "id": "layer-1",
+        "inner_radius": 0.05,
+        "kind": "box",
+        "name": "Periodic bar 1",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0.05
+        },
+        "radius": 0.1,
+        "refractive_index": 3.47,
+        "rotation_deg": 0,
+        "size": {
+          "x": 0.496,
+          "y": 1.0,
+          "z": 0.16
+        },
+        "visible": true
+      },
+      {
+        "id": "layer-2",
+        "inner_radius": 0.05,
+        "kind": "box",
+        "name": "Uniform film 2",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -0.08
+        },
+        "radius": 0.1,
+        "refractive_index": 3.47,
+        "rotation_deg": 0,
+        "size": {
+          "x": 0.62,
+          "y": 1.0,
+          "z": 0.1
+        },
+        "visible": true
+      }
+    ],
+    "schema": "isophotonix-geometry",
+    "schema_version": 2,
+    "units": "um"
+  },
+  "id": "8ab0e55b082584829a9f915c525931e8",
+  "name": "Periodic diffraction cell",
+  "schema": "isophotonix-project",
+  "schema_version": 2,
+  "studies": [
+    {
+      "id": "diffraction-1",
+      "name": "Periodic TE diffraction",
+      "settings": {
+        "background_index": 1.44,
+        "bottom_index": 1.44,
+        "device": "cpu",
+        "field_wavelength_index": null,
+        "half_orders": 15,
+        "incidence_deg": 0.0,
+        "schema_version": 9,
+        "solver": "fourier-modal",
+        "study_type": "periodic-te",
+        "top_index": 1.44,
+        "wavelength_um": [
+          1.5,
+          1.525,
+          1.55,
+          1.575,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "fdfd-1",
+      "name": "Frequency-domain diffraction · 64 cells/period",
+      "settings": {
+        "background_index": 1.44,
+        "bottom_index": 1.44,
+        "cells_per_period": 64,
+        "device": "cpu",
+        "field_wavelength_index": 2,
+        "incidence_deg": 0.0,
+        "schema_version": 16,
+        "solver": "fdfd",
+        "study_type": "periodic-fdfd",
+        "top_index": 1.44,
+        "wavelength_um": [
+          1.5,
+          1.525,
+          1.55,
+          1.575,
+          1.6
+        ]
+      }
+    }
+  ]
+}

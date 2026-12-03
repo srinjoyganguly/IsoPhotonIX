@@ -6,6 +6,10 @@ channel at each end of a finite-height rectangular guide. A straight guide and
 a centred cladding-filled gap are supported, with an optional continuous
 substrate. Arbitrary rings, bends and couplers remain geometry drafts.
 
+## Open the editable gap project
+
+In Studio, open the finite-height gap starter from Help or choose **Two-port waveguide gap** in **New project**. Inspect the rails in Design, then open the port study under **Studies & results**. The steps below also describe the earlier reference workspace.
+
 ## Use the workbench
 
 1. Open **3D design**, then **3D ports & S-matrix**, or select **3D modal

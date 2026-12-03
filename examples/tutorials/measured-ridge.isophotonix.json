@@ -1,0 +1,178 @@
+{
+  "geometry": {
+    "components": [],
+    "domain": {
+      "x": 2.4,
+      "y": 2,
+      "z": 2
+    },
+    "materials": [
+      {
+        "epsilon_inf": 9.991745604542652,
+        "id": "continuous-42fdc2a2ff49",
+        "model": "lorentz",
+        "name": "Crystalline silicon fit",
+        "notes": "Continuous passive effective poles fitted to training samples. Original optical table SHA-256 12e0ba7cc437cfa89071f3056a689193ce977abeaa23185cdf209a26ffccd124. Weighting: absolute-and-relative. Held-out fit passed. Held-out errors and criteria: {\"errors\": {\"max_abs_k\": 0.0001802460117302459, \"max_abs_n\": 0.002845857047218292, \"max_relative_k\": 0.08545705088670867}, \"limits\": {\"max_abs_k\": 0.0005, \"max_abs_n\": 0.01, \"max_relative_k\": 0.15}}",
+        "poles": [
+          {
+            "delta_epsilon": 0.006610386722807782,
+            "gamma_per_um": 0.22080836029396167,
+            "resonance_per_um": 1.2625
+          },
+          {
+            "delta_epsilon": 1.9912439411918856,
+            "gamma_per_um": 0.00019153701503864907,
+            "resonance_per_um": 1.9153701503864413
+          }
+        ],
+        "reference_wavelength_um": 0.88,
+        "source": "https://doi.org/10.1063/1.4923379",
+        "valid_band_um": [
+          0.8,
+          0.96
+        ]
+      }
+    ],
+    "mode": "draft-3d",
+    "name": "Measured material ridge",
+    "objects": [
+      {
+        "id": "ridge",
+        "inner_radius": 0,
+        "kind": "box",
+        "material_id": "continuous-42fdc2a2ff49",
+        "name": "Finite optical ridge",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "radius": 0.21,
+        "refractive_index": 3.617352602966161,
+        "rotation_deg": 0,
+        "size": {
+          "x": 0.55,
+          "y": 0.2,
+          "z": 0.17
+        },
+        "visible": true
+      }
+    ],
+    "schema": "isophotonix-geometry",
+    "schema_version": 2,
+    "units": "um"
+  },
+  "id": "11ed76b556c860e09b920f49fd83cb15",
+  "material_library": [
+    {
+      "exploratory_override": false,
+      "inputs": {
+        "limits": {
+          "max_abs_k": 0.0005,
+          "max_abs_n": 0.01,
+          "max_relative_k": 0.15
+        },
+        "max_poles": 2,
+        "method": "continuous-variable-projection",
+        "table": {
+          "data_license": "CC0-1.0",
+          "k": [
+            0.0052655,
+            0.004864,
+            0.0044836,
+            0.0041235,
+            0.0037828,
+            0.0034605,
+            0.0031563,
+            0.0028697,
+            0.0026001,
+            0.0023464,
+            0.0021092,
+            0.0018864,
+            0.0016787,
+            0.0014757,
+            0.0013061,
+            0.0011393,
+            0.00098243
+          ],
+          "n": [
+            3.669,
+            3.662,
+            3.655,
+            3.646,
+            3.641,
+            3.636,
+            3.628,
+            3.622,
+            3.617,
+            3.613,
+            3.61,
+            3.604,
+            3.598,
+            3.597,
+            3.59,
+            3.584,
+            3.584
+          ],
+          "name": "Crystalline silicon",
+          "source": "https://doi.org/10.1063/1.4923379",
+          "temperature_K": 295.0,
+          "transcription": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/e6d15e364f70de1cad8a96a20f75689f2fba8b21/database/data/main/Si/nk/Schinke.yml",
+          "transcription_sha256": "24d4d9e669629b0d0f6ada5fb7ea332cf9199d5c928c74b1b524ca3974fbdcb3",
+          "wavelength_um": [
+            0.8,
+            0.81,
+            0.82,
+            0.83,
+            0.84,
+            0.85,
+            0.86,
+            0.87,
+            0.88,
+            0.89,
+            0.9,
+            0.91,
+            0.92,
+            0.93,
+            0.94,
+            0.95,
+            0.96
+          ]
+        },
+        "weighting": "absolute-and-relative"
+      },
+      "material_id": "continuous-42fdc2a2ff49",
+      "material_sha256": "c7be0dcc9c8f9e5a1c8f14ced2bb67cf8bfd7733257a3b5c858c7ae44a079fff"
+    }
+  ],
+  "name": "Measured silicon ridge",
+  "schema": "isophotonix-project",
+  "schema_version": 2,
+  "studies": [
+    {
+      "id": "field-1",
+      "name": "Finite-layout field",
+      "settings": {
+        "cladding_index": 1.0,
+        "device": "cpu",
+        "duration_fs": 15.0,
+        "field_probe_um": {
+          "x": 0.18,
+          "y": 0.025,
+          "z": 0.015
+        },
+        "pml_um": 0.5,
+        "resolution": 40,
+        "schema_version": 6,
+        "solver": "meep",
+        "source_um": {
+          "x": -0.18,
+          "y": 0.02,
+          "z": 0.0
+        },
+        "study_type": "layout-3d",
+        "wavelength_um": 0.95
+      }
+    }
+  ]
+}
