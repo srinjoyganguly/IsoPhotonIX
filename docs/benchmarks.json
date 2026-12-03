@@ -1,0 +1,237 @@
+{
+  "schema": "isophotonix-benchmark-index-v1",
+  "entries": [
+    {
+      "id": "modal-gap",
+      "observable": "Matched finite-height 3D modal gap at two port planes",
+      "targets": [
+        "Meep CPU"
+      ],
+      "protocol": "verification/project-gap-mesh-protocol.json",
+      "result": "verification/project-gap-mesh.json",
+      "scope": "Four signed channels, five native wavelengths and adjacent-mesh comparisons."
+    },
+    {
+      "id": "periodic-te",
+      "observable": "Signed diffraction of an invariant TE unit cell",
+      "targets": [
+        "Fourier CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/periodic-te-protocol.json",
+      "result": "verification/periodic-te-native.json",
+      "scope": "Two tooth controls and a multiorder structure. Coarse multiorder phase and basis gates fail."
+    },
+    {
+      "id": "periodic-tm",
+      "observable": "Three-layer normal-incidence glass grating",
+      "targets": [
+        "Fourier CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/periodic-tm-blazed-protocol.json",
+      "result": "verification/periodic-tm-blazed.json",
+      "scope": "Published Tidy3D powers for nine signed orders. No registered vendor phase."
+    },
+    {
+      "id": "slanted-grating",
+      "observable": "Ansys surface relief grating, initial and optimized",
+      "targets": [
+        "Fourier CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/periodic-ansys-slant-protocol.json",
+      "result": "verification/periodic-ansys-slant.json",
+      "scope": "Published objective is minus-one transmitted power."
+    },
+    {
+      "id": "modal-expansion",
+      "observable": "Finite-wall TE step, finite segmented taper and both incident ports",
+      "targets": [
+        "NumPy CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/planar-eme-protocol.json",
+      "result": "verification/planar-eme.json",
+      "scope": "Scalar planar problem. Conducting transverse walls and finite section basis."
+    },
+    {
+      "id": "eme-vector-fields",
+      "observable": "Complex Ez, Hx, Hy fields of two-sided excitation",
+      "targets": [
+        "NumPy CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/planar-eme-field-protocol.json",
+      "result": "verification/planar-eme-fields.json",
+      "scope": "Keep coarse signed-flux discrepancy and masks for weak channels."
+    },
+    {
+      "id": "beamz-pulse",
+      "observable": "Guided pulse propagation and gap",
+      "targets": [
+        "BeamZ CPU"
+      ],
+      "protocol": "verification/beamz-planar-protocol.json",
+      "result": "verification/beamz-planar.json",
+      "scope": "Finite planar structure, projected fundamental only."
+    },
+    {
+      "id": "beamz-targets",
+      "observable": "Cross-device planar field and guided amplitudes",
+      "targets": [
+        "BeamZ CPU",
+        "BeamZ NVIDIA"
+      ],
+      "protocol": "verification/beamz-planar-device-protocol.json",
+      "result": "verification/beamz-planar-cuda.json",
+      "scope": "Late weak frame comparisons fail the relative norm."
+    },
+    {
+      "id": "scalar-wave",
+      "observable": "Gaussian propagation, focusing pupil and slit",
+      "targets": [
+        "NumPy CPU"
+      ],
+      "protocol": "verification/scalar-wave-protocol.json",
+      "result": "verification/scalar-wave-cpu.json",
+      "scope": "Scalar homogeneous angular-spectrum field with sampling controls."
+    },
+    {
+      "id": "scalar-wave-targets",
+      "observable": "Scalar angular spectra on local CPU and NVIDIA",
+      "targets": [
+        "NumPy CPU",
+        "JAX NVIDIA"
+      ],
+      "protocol": "verification/scalar-wave-protocol.json",
+      "result": "verification/scalar-wave-devices.json",
+      "scope": "The recorded complex fields, axes, masks and specific padded FFT sizes."
+    },
+    {
+      "id": "fabricated-network",
+      "observable": "KLayout-fabricated double gap vs measured circuit",
+      "targets": [
+        "KLayout CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/fabricated-circuit-protocol.json",
+      "result": "verification/fabricated-circuit.json",
+      "scope": "Two single-mode ports and a measured spacer."
+    },
+    {
+      "id": "uniaxial",
+      "observable": "3D native inverse-permittivity tensors",
+      "targets": [
+        "Meep CPU"
+      ],
+      "protocol": "verification/uniaxial-material-protocol.json",
+      "result": "verification/uniaxial-finite.json",
+      "scope": "Two rotated lossless uniaxial media."
+    },
+    {
+      "id": "lcd-ellipticity",
+      "observable": "Published Lumerical LCD polarization comparison",
+      "targets": [
+        "Meep CPU"
+      ],
+      "protocol": "verification/uniaxial-lumerical-protocol.json",
+      "result": "verification/uniaxial-lumerical.json",
+      "scope": "Keep minor/major ratio and conditioning of the reciprocal ratio."
+    },
+    {
+      "id": "passive-film",
+      "observable": "Optical absorption and steady 1D heat flow",
+      "targets": [
+        "Meep CPU",
+        "NumPy CPU"
+      ],
+      "protocol": "verification/film-heat-protocol.json",
+      "result": "verification/film-heat.json",
+      "scope": "Temperature driven by optical absorption in a specified planar film."
+    },
+    {
+      "id": "cavity-loss",
+      "observable": "Passive mirror cavity and loss channels",
+      "targets": [
+        "Meep CPU"
+      ],
+      "protocol": "verification/dbr-loss-protocol.json",
+      "result": "verification/dbr-loss.json",
+      "scope": "Loss or quality factor is observable- and observation-window-dependent."
+    },
+    {
+      "id": "rate-equations",
+      "observable": "Effective carrier and photon rate equations",
+      "targets": [
+        "CPU"
+      ],
+      "protocol": "verification/laser-rates-protocol.json",
+      "result": "verification/laser-rates.json",
+      "scope": "Effective prescribed parameters. No first-principles quantum gain."
+    },
+    {
+      "id": "design-tolerance",
+      "observable": "Two-variable grating search and seeded process variation",
+      "targets": [
+        "Fourier CPU",
+        "Meep CPU"
+      ],
+      "protocol": "verification/design-tolerance-protocol.json",
+      "result": "verification/design-tolerance-results.json",
+      "scope": "Hypothetical independent uniform width errors. All registered failures retained."
+    },
+    {
+      "id": "guided-etch",
+      "observable": "Etch and mesh registration of a guided-grating coupon",
+      "targets": [
+        "FDTDX NVIDIA"
+      ],
+      "protocol": "verification/grating-xz-sampling-protocol.json",
+      "result": "verification/grating-xz-sampling.json",
+      "scope": "Separate guided coupon, not a finite fiber coupler."
+    },
+    {
+      "id": "guided-etch-independent",
+      "observable": "Independent signed power and phase of etched grating",
+      "targets": [
+        "Meep CPU",
+        "FDTDX NVIDIA"
+      ],
+      "protocol": "verification/grating-xz-meep-protocol.json",
+      "result": "verification/grating-xz-meep.json",
+      "scope": "Matched periodic-transverse coupon with two Meep meshes."
+    },
+    {
+      "id": "electrostatic-fringing",
+      "observable": "Fringing cross-sectional capacitance, signed fields and two electrode charges",
+      "targets": [
+        "SciPy finite-volume CPU",
+        "Independent triangular FEM CPU"
+      ],
+      "protocol": "verification/electrostatic-protocol.json",
+      "result": "verification/electrostatic-cross-section.json",
+      "scope": "Insulated lateral walls, two full-width conductors, x-invariant static dielectrics."
+    },
+    {
+      "id": "electrostatic-maxwell",
+      "observable": "Ansys Maxwell 2D air capacitor with its indicated one-metre depth",
+      "targets": [
+        "SciPy finite-volume CPU"
+      ],
+      "protocol": "verification/electrostatic-maxwell-protocol.json",
+      "result": "verification/electrostatic-maxwell.json",
+      "scope": "Published adaptive matrix display and separately documented static permittivity of air."
+    },
+    {
+      "id": "differential-bend",
+      "observable": "Curved guided transmission in both commercial ring geometries",
+      "targets": [
+        "FDTDX NVIDIA"
+      ],
+      "protocol": "verification/differential-bend-protocol.json",
+      "result": "verification/differential-bend.json",
+      "scope": "Local isolated curved coupon with registered straight controls. Vendor loaded-ring power is a different observable."
+    }
+  ]
+}

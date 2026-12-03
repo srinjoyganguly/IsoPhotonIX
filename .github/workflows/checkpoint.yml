@@ -27,6 +27,7 @@ jobs:
           python -m compileall -q backend scripts src
           python -m tabnanny backend src
           python scripts/check_guide_links.py
+          python scripts/check_benchmark_manifest.py
           python scripts/check_size_budget.py --verify-archives --verify-remote-tree
           PYTHONPATH=src python -m isophotonix datasets restore --regression --checkout . --download
           PYTHONPATH=src python -m unittest discover -s tests -v

@@ -32,6 +32,9 @@ Open the local address printed by the launcher. Use `isophotonix desktop` for a 
 | Design sweeps | Vary physical coordinates, rank measured band performance, and inspect modeled uniform process tolerances with an exact binomial interval. | [Parameter sweeps, uncertainty and batch replay](docs/PROJECT_SWEEPS.md) |
 | Calibrated components | Coupler, splitter, multimode joint, ring and grating presets. GPU execution, numerical convergence and agreement with a commercial reference each have their own evidence. Absolute ring powers and grating mesh gates remain open. | [Calibration checklist](docs/CALIBRATED_COMPONENTS.md) · [Commercial comparisons](docs/CALIBRATED_VENDOR_CHECKS.md) |
 | Circuit layout | Place, connect, move and delete instances, preview and insert a radius-checked strip or S-bend, and inspect both aligned port connections. | [Connections and limits](docs/CIRCUIT_CONNECTIONS.md) |
+| Modes and local propagation | Open a symmetric-slab MPB study, a finite dielectric step or taper for bilateral mode matching, or a BeamZ planar pulse. Compare signed channels and inspect the physical fields. | [Mode matching](docs/MODE_MATCHING.md) · [Project studies](docs/PROJECT_FILE.md) |
+| Free-space wave optics | Propagate a coherent beam through a pupil in a homogeneous medium on CPU or NVIDIA. Inspect measured intensity, phase qualification and finite-window error. | [Scalar wave optics](docs/SCALAR_WAVE_OPTICS.md) |
+| Electrode capacitance | Edit static permittivities and electrode voltages, then inspect signed CPU fields and charge/energy capacitance. | [Electrical workflow and Maxwell comparison](docs/ELECTROSTATICS.md) |
 | Mode, cavity and propagation references | Scoped MPB, passive Meep and BeamZ reference workflows are available in the reference workspace. | [Passive cavity](docs/PASSIVE_CAVITY.md) · [BeamZ](docs/BEAMZ_REFERENCE.md) |
 
 ## Results, reference data and storage
@@ -42,6 +45,6 @@ Installed builds include compact, coordinate-labelled samples of historical spat
 
 ## Project information
 
-[Development status and scientific gates](DEVELOPMENT_STATUS.md) · [Contributor instructions](AGENTS.md) · [Component library](docs/COMPONENT_LIBRARY.md) · [Original demonstration and guides](https://srinjoyganguly.github.io/IsoPhotonIX/) · [Implementation provenance](CODEX_USAGE.md)
+[Capability matrix](docs/CAPABILITIES.md) · [Architecture decisions](docs/ARCHITECTURE.md) · [Benchmark index](docs/benchmarks.json) · [Contributing](CONTRIBUTING.md) · [Development status and scientific gates](DEVELOPMENT_STATUS.md) · [Contributor instructions](AGENTS.md) · [Component library](docs/COMPONENT_LIBRARY.md) · [Original demonstration and guides](https://srinjoyganguly.github.io/IsoPhotonIX/) · [Implementation provenance](CODEX_USAGE.md)
 
 IsoPhotonIX application code is MIT licensed. Meep and MPB are GPL-licensed workers, FDTDX is MIT licensed and JAX is Apache-2.0 licensed. Optional NVIDIA software carries its own terms. [Application licence](LICENSE) · [Credits and notices](CREDITS.md)

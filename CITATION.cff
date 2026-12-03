@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite IsoPhotonIX and the underlying solver. Record the code revision and numerical run passport."
+title: IsoPhotonIX
+type: software
+authors:
+  - name: IsoPhotonIX contributors
+repository-code: "https://github.com/srinjoyganguly/IsoPhotonIX"
+license: MIT
+keywords:
+  - photonics
+  - electromagnetic simulation
+  - reproducibility

@@ -4,7 +4,9 @@ import re
 from urllib.parse import unquote, urlsplit
 
 root = Path(__file__).resolve().parents[1]
-guides = ['README.md', 'DEVELOPMENT_STATUS.md', 'docs/PROJECT_FILE.md', 'docs/datasets/README.md']
+guides = ['README.md', 'DEVELOPMENT_STATUS.md', 'docs/PROJECT_FILE.md', 'docs/datasets/README.md',
+          'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md', 'docs/CAPABILITIES.md', 'docs/ARCHITECTURE.md',
+          'docs/ELECTROSTATICS.md', 'docs/PROJECT_SWEEPS.md', 'docs/SCALAR_WAVE_OPTICS.md', 'docs/MODE_MATCHING.md']
 failures = []
 count = 0
 for guide in guides:
