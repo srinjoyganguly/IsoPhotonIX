@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "method": "Independent two-by-two wave-system solution on saved raw E/H harmonics, signed plane transport, admittance normalization, integrated flux comparison, raw target/draw replay and binomial interval. Reported phases against commercial references are limited to their documented gauge.",
+  "native": {
+    "tm_blaze": {
+      "raw_sha256": "d78b8fd00206f40e2c7914cf22034d088ff4cc4afd1be1e5a59caabffb424562",
+      "window": [
+        640,
+        160
+      ],
+      "physical_planes": {
+        "source": -2.0506562500000003,
+        "incident_monitor": -1.42865625,
+        "front": -0.931,
+        "rear": 0.931,
+        "transmission_monitor": 1.42865625
+      },
+      "errors": {
+        "r": {
+          "complex_rebuild": 5.594315114139762e-17,
+          "power_rebuild": 5.204170427930421e-18,
+          "sum_signed_orders_minus_independent_flux": [
+            1.2830044924402872e-05
+          ]
+        },
+        "t": {
+          "complex_rebuild": 9.424642647609475e-16,
+          "power_rebuild": 1.6653345369377348e-16,
+          "sum_signed_orders_minus_independent_flux": [
+            0.00013979939658881335
+          ]
+        }
+      },
+      "source_face_coordinates": "measure_periodic_te.py",
+      "independent_normal_power_residual": 1.0142834675486156e-05,
+      "calibrated_backward_reference_ratio": 0.00033684367899533394
+    },
+    "slanted_initial": {
+      "raw_sha256": "700b323859443e4a44da1f94bdfd607b9147089a047d89fd5fec04246aa7d0a0",
+      "window": [
+        80,
+        20
+      ],
+      "physical_planes": {
+        "source": -0.7798593749999999,
+        "left": -0.48050390624999995,
+        "front": -0.15,
+        "rear": 0.15,
+        "right": 0.48050390624999995
+      },
+      "errors": {
+        "r": {
+          "complex_rebuild": 1.5700924586837752e-16,
+          "power_rebuild": 0.0,
+          "sum_signed_orders_minus_independent_flux": [
+            -8.663468650804695e-09
+          ]
+        },
+        "t": {
+          "complex_rebuild": 7.301351988545592e-16,
+          "power_rebuild": 1.1102230246251565e-16,
+          "sum_signed_orders_minus_independent_flux": [
+            -7.386714946311379e-05
+          ]
+        }
+      },
+      "source_face_coordinates": "measure_ansys_slant.py",
+      "independent_normal_power_residual": 8.787876911897641e-05,
+      "calibrated_backward_reference_ratio": 1.925388306572043e-05
+    },
+    "slanted_optimized": {
+      "raw_sha256": "a74ba3ad1a897d3f642653bea07ad335a86e10c7c45c7a7852c625ad380777fe",
+      "window": [
+        80,
+        20
+      ],
+      "physical_planes": {
+        "source": -0.7798593749999999,
+        "left": -0.48050390624999995,
+        "front": -0.16468110531889296,
+        "rear": 0.16468110531889296,
+        "right": 0.48050390624999995
+      },
+      "errors": {
+        "r": {
+          "complex_rebuild": 1.716587549445839e-16,
+          "power_rebuild": 0.0,
+          "sum_signed_orders_minus_independent_flux": [
+            -3.3639945828944917e-09
+          ]
+        },
+        "t": {
+          "complex_rebuild": 3.885780586188048e-16,
+          "power_rebuild": 4.440892098500626e-16,
+          "sum_signed_orders_minus_independent_flux": [
+            -2.156238239447994e-05
+          ]
+        }
+      },
+      "source_face_coordinates": "measure_ansys_slant.py",
+      "independent_normal_power_residual": 0.0001473050061125969,
+      "calibrated_backward_reference_ratio": 1.925388306572043e-05
+    },
+    "design_r128_640_160": {
+      "raw_sha256": "e73bbbdddea6f6d719c6694e536ca8bd9e9ad10839fe479cf8ed8383dea4f89e",
+      "window": [
+        640,
+        160
+      ],
+      "physical_planes": {
+        "source": -2.055515625,
+        "incident_monitor": -1.42865625,
+        "front": -0.931,
+        "rear": 0.931,
+        "transmission_monitor": 1.42865625
+      },
+      "errors": {
+        "r": {
+          "complex_rebuild": 5.061232257718023e-16,
+          "power_rebuild": 2.7755575615628914e-17,
+          "sum_signed_orders_minus_independent_flux": [
+            0.00013764063003117444,
+            0.0002067556881290289,
+            0.00039558707412415406
+          ]
+        },
+        "t": {
+          "complex_rebuild": 1.1322097734007353e-15,
+          "power_rebuild": 1.6653345369377348e-16,
+          "sum_signed_orders_minus_independent_flux": [
+            0.00213301824737977,
+            0.0023100526283985623,
+            0.0013457349382617334
+          ]
+        }
+      },
+      "source_face_coordinates": "measure_periodic_te.py",
+      "independent_normal_power_residual": 2.055677641443765e-07,
+      "calibrated_backward_reference_ratio": 0.003198456169677096
+    },
+    "design_r256_640_160": {
+      "raw_sha256": "80dcd8c2d0c9ec8c9f7e4b52bb61f42800589f9f405e3cf288d021f43001d655",
+      "window": [
+        640,
+        160
+      ],
+      "physical_planes": {
+        "source": -2.0482265625,
+        "incident_monitor": -1.42865625,
+        "front": -0.931,
+        "rear": 0.931,
+        "transmission_monitor": 1.42865625
+      },
+      "errors": {
+        "r": {
+          "complex_rebuild": 4.847302891456678e-16,
+          "power_rebuild": 1.3877787807814457e-17,
+          "sum_signed_orders_minus_independent_flux": [
+            4.169921166503887e-05,
+            5.698619337859978e-05,
+            9.353657259009163e-05
+          ]
+        },
+        "t": {
+          "complex_rebuild": 1.0532500405730103e-15,
+          "power_rebuild": 1.6653345369377348e-16,
+          "sum_signed_orders_minus_independent_flux": [
+            0.0004992855745360458,
+            0.0005683139385287417,
+            0.00034700320060898626
+          ]
+        }
+      },
+      "source_face_coordinates": "measure_periodic_te.py",
+      "independent_normal_power_residual": 2.645357057851072e-07,
+      "calibrated_backward_reference_ratio": 0.0007963762219461414
+    },
+    "design_r128_320_80": {
+      "raw_sha256": "f24e791e071f79750ed0d69d2201cb365dc4aa880541dc14746c6ae1a5d85ded",
+      "window": [
+        320,
+        80
+      ],
+      "physical_planes": {
+        "source": -2.055515625,
+        "incident_monitor": -1.42865625,
+        "front": -0.931,
+        "rear": 0.931,
+        "transmission_monitor": 1.42865625
+      },
+      "errors": {
+        "r": {
+          "complex_rebuild": 4.578749955049991e-16,
+          "power_rebuild": 2.0816681711721685e-17,
+          "sum_signed_orders_minus_independent_flux": [
+            0.0001376639157461071,
+            0.0002067735522632841,
+            0.000395660218611954
+          ]
+        },
+        "t": {
+          "complex_rebuild": 1.0269562977782698e-15,
+          "power_rebuild": 1.6653345369377348e-16,
+          "sum_signed_orders_minus_independent_flux": [
+            0.0021333816046272824,
+            0.0023097519996303495,
+            0.0013457021290484983
+          ]
+        }
+      },
+      "source_face_coordinates": "measure_periodic_te.py",
+      "independent_normal_power_residual": 3.631064345688273e-05,
+      "calibrated_backward_reference_ratio": 0.003198456169681269
+    },
+    "design_r256_320_80": {
+      "raw_sha256": "0fb755af40659db6042984a95001803d0ef4e5e9d3b501a5dde3fa8beb60c0c9",
+      "window": [
+        320,
+        80
+      ],
+      "physical_planes": {
+        "source": -2.0482265625,
+        "incident_monitor": -1.42865625,
+        "front": -0.931,
+        "rear": 0.931,
+        "transmission_monitor": 1.42865625
+      },
+      "errors": {
+        "r": {
+          "complex_rebuild": 4.982493048981752e-16,
+          "power_rebuild": 1.3877787807814457e-17,
+          "sum_signed_orders_minus_independent_flux": [
+            4.170406716879488e-05,
+            5.697925972200646e-05,
+            9.354164264560594e-05
+          ]
+        },
+        "t": {
+          "complex_rebuild": 1.023951298512e-15,
+          "power_rebuild": 1.1102230246251565e-16,
+          "sum_signed_orders_minus_independent_flux": [
+            0.0004993425407749941,
+            0.0005681912161167313,
+            0.00034693802960039655
+          ]
+        }
+      },
+      "source_face_coordinates": "measure_periodic_te.py",
+      "independent_normal_power_residual": 6.997244437489947e-05,
+      "calibrated_backward_reference_ratio": 0.0007963762219469775
+    }
+  },
+  "Tidy_primary_max_power_residual": 0.000888182876942447,
+  "Tidy_primary_power_RMS": 0.0005178586905009346,
+  "gpu": {
+    "te": {
+      "cpu_sha256": "4446d971aa5a307f840902a908684867ec76df8d67060e8c70a68557c78e7030",
+      "gpu_sha256": "8abe396eb58435da3ddb76c8dd4b53adfe7af632802232bda466de29278de2da",
+      "arrays": 11,
+      "all_entries_finite": true,
+      "maximum_difference": 3.7566412846829707e-13,
+      "active_device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU"
+    },
+    "tm": {
+      "cpu_sha256": "8db8d29751b1f5cea1df597f8e1740345d08f57f5841e8090bb323c9483b269f",
+      "gpu_sha256": "e80b93c508b2c2884c2e492051a5a2a6fb581a0a2914518539e8913ca25ade43",
+      "arrays": 11,
+      "all_entries_finite": true,
+      "maximum_difference": 1.3289332504526721e-13,
+      "active_device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU"
+    },
+    "slant": {
+      "cpu_sha256": "fe02baf5c4f7599add85d9587a9a1edf2b7c7cba26949ae10966ebad1c1cbf7a",
+      "gpu_sha256": "061809cc41f9d8487f233e65218607bee06e6d7850b1647545a3193ad5e82aa6",
+      "arrays": 11,
+      "all_entries_finite": true,
+      "maximum_difference": 4.2969710283485996e-13,
+      "active_device": "cuda:0 / NVIDIA GeForce RTX 3080 Ti Laptop GPU"
+    }
+  },
+  "tolerance": {
+    "draws": 32,
+    "passes": 32,
+    "cp95": [
+      0.8911188393206471,
+      1.0
+    ],
+    "maximum_coordinate_error_um": 0.0,
+    "smallest_sample_score_margin": 0.04999928450290991,
+    "target_order": -1,
+    "native_selection_pass_to_date": false,
+    "all_order_basis": {
+      "original_basis": {
+        "max_all_propagating_order_power_change": 7.252084949632698e-05,
+        "wavelength_index": 0,
+        "signed_order": 0,
+        "port": "transmission",
+        "array_sha256_for_31_and_63": [
+          "d055ae5c3e679e2c196776bcc4c8ecdd04ffe67dec4c732740f5ab5925b09699",
+          "4de63c2379b896c2440ad39d601aea274025e576eb03368c2220b1923277327a"
+        ]
+      },
+      "selected_basis": {
+        "max_all_propagating_order_power_change": 8.199556852987733e-05,
+        "wavelength_index": 0,
+        "signed_order": 3,
+        "port": "transmission",
+        "array_sha256_for_31_and_63": [
+          "fe74860c9fdc39f973bb612d2992c2bf592a67aa3f3724239e02aa1b4fb50ccc",
+          "53d327096e05571175e390d8bea8c5cbe503664baefc3964c1544a3e64959e3f"
+        ]
+      },
+      "first_draw_refinement": {
+        "max_all_propagating_order_power_change": 7.902694493920615e-05,
+        "wavelength_index": 0,
+        "signed_order": 3,
+        "port": "transmission",
+        "array_sha256_for_31_and_63": [
+          "c183495bab4b875bdff57bd7a2bd309cee8f8c12ccfab1fae6fd596331e6633e",
+          "e35865f3beeaf8f3dbb6cff31bbc0aaf88e12e392833af7f7b433272e662fa13"
+        ]
+      }
+    },
+    "limitations": "The confidence interval is conditional on the stated independent uniform model. Only a subset was checked at the higher Fourier bases."
+  }
+}
