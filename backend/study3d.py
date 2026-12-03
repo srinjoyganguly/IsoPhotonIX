@@ -8,6 +8,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .guide_experiment import GuideExperiment
+
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False, strict=True, serialize_by_alias=True)
@@ -53,6 +55,8 @@ class Waveguide3DConfig(StrictModel):
     pml_um: float = Field(.75, ge=.5, le=1.5)
     solver: Literal["meep", "fdtdx"] = "meep"
     device: Literal["cpu", "gpu"] = "cpu"
+
+    experiment: GuideExperiment | None = Field(default=None,exclude_if=lambda value:value is None)
 
     @property
     def core(self):
@@ -109,6 +113,8 @@ class Waveguide3DConfig(StrictModel):
             raise ValueError("Each 3D PML must span at least eight grid cells.")
         if domain.x - 2 * self.pml_um < 4:
             raise ValueError("Leave at least 4 µm of propagation length between X PML layers.")
+        if self.experiment:
+            self.experiment.check_domain(self)
         estimate = self.estimate()
         if estimate["cells"] > 1_200_000:
             raise ValueError("This 3D milestone is limited to 1,200,000 cells. Reduce domain or resolution.")
@@ -130,6 +136,10 @@ class Waveguide3DConfig(StrictModel):
                 "note": "Planning allowance only, not a measured peak: includes a conservative per-cell allowance for fields, PML, material and compilation buffers; backend compilation can allocate additional memory. One worker at a time; five-minute limit."}
 
     def warnings(self):
+        if self.experiment:
+            return ["Finite-height Meep CPU study. Positive and negative X amplitudes use local unit-power MPB modes.",
+                    "Transverse periodic boundaries repeat the complete scene at zero Bloch wavevector. X uses PML.",
+                    "Finite-pulse modal amplitudes depend on the drive and capture time. Absolute S-parameters require a matched reference."]
         return ["Full 3D finite-height, lossless nondispersive straight guide; all six faces use PML.",
                 "Ey finite sheet/plane excitation, not an eigenmode. No normalized transmission or mode-purity result.",
                 "Meep current-sheet and FDTDX directed E/H-plane injection are different; amplitudes are not calibrated across solvers.",

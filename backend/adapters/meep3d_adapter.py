@@ -58,18 +58,20 @@ def run(config: dict, output_dir: Path) -> dict:
             center=mp.Vector3(*(obj["position"][axis] for axis in "xyz")),
             material=mp.Medium(index=float(obj["refractive_index"])),
         ))
-    print("Meep 3D: initializing finite-height guide with PML on all six faces", flush=True)
-    sim = mp.Simulation(
-        cell_size=cell, dimensions=3, resolution=resolution, Courant=0.5,
-        default_material=mp.Medium(index=float(config["cladding_index"])),
-        geometry=material_objects, boundary_layers=[mp.PML(pml)],
-        sources=[mp.Source(
-            mp.CustomSource(source_profile, start_time=0, center_frequency=1 / wavelength),
-            component=mp.Ey,
-            center=mp.Vector3(source_x, core["position"]["y"], core["position"]["z"]),
-            size=mp.Vector3(0, core["size"]["y"], core["size"]["z"]),
-        )],
-    )
+    experiment=config.get("experiment")
+    if experiment:
+        from .meep_guide_ports import setup,detectors,readout
+        sources,layers,aperture=setup(mp,config)
+    else:
+        sources=[mp.Source(mp.CustomSource(source_profile,start_time=0,center_frequency=1/wavelength),
+            component=mp.Ey,center=mp.Vector3(source_x,core["position"]["y"],core["position"]["z"]),
+            size=mp.Vector3(0,core["size"]["y"],core["size"]["z"]))]
+        layers=[mp.PML(pml)]
+    print("Meep 3D: initializing native fields and boundary layers",flush=True)
+    sim=mp.Simulation(cell_size=cell,dimensions=3,resolution=resolution,Courant=.5,
+        default_material=mp.Medium(index=float(config["cladding_index"])),geometry=material_objects,
+        boundary_layers=layers,sources=sources)
+    monitors=detectors(mp,sim,config,aperture) if experiment else []
     sim.init_sim()
     initialized = time.perf_counter()
     print("Meep 3D: evolving the full vector Maxwell fields", flush=True)
@@ -88,17 +90,18 @@ def run(config: dict, output_dir: Path) -> dict:
         raise RuntimeError("Meep 3D field/material arrays do not match their coordinate axes.")
     if not all(np.isfinite(array).all() for array in (fields, epsilon, x_um, y_um, z_um)):
         raise RuntimeError("Meep 3D returned non-finite numerical arrays.")
-    if not np.any(fields[1]):
+    if not np.any(fields if experiment else fields[1]):
         raise RuntimeError("Meep 3D returned an all-zero Ey field.")
     actual_time = float(sim.meep_time() / C_UM_PER_FS)
     time_steps = int(sim.timestep())
-    np.savez_compressed(output_dir / "arrays.npz", field=fields[1], fields=fields,
+    arrays,observations=readout(mp,sim,config,monitors) if experiment else ({},{})
+    np.savez_compressed(output_dir / "arrays.npz", **arrays, field=fields[1], fields=fields,
                         epsilon=epsilon, x_um=x_um, y_um=y_um, z_um=z_um)
     sim.reset_meep()
     finished = time.perf_counter()
     peak = float(np.max(np.abs(fields[1])))
     print(f"Meep 3D: saved {shape} [z,y,x] samples; max |Ey| = {peak:.6g}", flush=True)
-    return {
+    result = {
         "solver": "meep", "device": "cpu", "actual_device": "CPU", "device_name": "CPU",
         "versions": {"meep": mp.__version__, "numpy": np.__version__, "python": platform.python_version()},
         "dimensions": "3D", "field_component": "Ey", "field_components": ["Ex", "Ey", "Ez"],
@@ -132,3 +135,12 @@ def run(config: dict, output_dir: Path) -> dict:
             "Exported field and permittivity volumes include the absorbing PML region.",
         ],
     }
+    if experiment:
+        result.update(observations)
+        result["source"]={"type":"signed Gaussian dipoles or MPB modal sources","sources":experiment["sources"],
+                          "frequency_per_um":1/wavelength,"fwidth_per_um":.6/wavelength,"cutoff":4}
+        result["boundaries"]={**observations["boundary_axes"],"pml_um":pml,"transverse_bloch_k":0.}
+        result["assumptions"]=["Lossless finite-height guide. Local MPB modes are projected on the configured planes.",
+            "Modal powers are drive dependent. Degenerate members require a subspace comparison.",
+            "The finite-time DFT requires a duration check for precision. The final signed volume and complex monitor fields are saved in arrays.npz."]
+    return result

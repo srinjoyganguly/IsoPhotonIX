@@ -24,6 +24,7 @@ from .fdfd_project import FdfdProjectSettings, compile_fdfd, fdfd_project_from_c
 from .process_stack import validate_process, validate_hierarchy
 from .ports3d import ModalPortSettings, ModalPortStudy
 from .study3d import StrictModel, Waveguide3DConfig
+from .guide_experiment import GuideExperiment
 
 MAX_PROJECT_BYTES = 4 * 1024 * 1024
 ID = Annotated[str, StringConstraints(pattern=r'^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$')]
@@ -62,6 +63,7 @@ class ProjectWaveguideSettings(StrictModel):
     resolution: int = copy.deepcopy(Waveguide3DConfig.model_fields['resolution'])
     duration_fs: float = copy.deepcopy(Waveguide3DConfig.model_fields['duration_fs'])
     pml_um: float = copy.deepcopy(Waveguide3DConfig.model_fields['pml_um'])
+    experiment: GuideExperiment | None = Field(default=None,exclude_if=lambda value:value is None)
 
     @model_validator(mode='after')
     def native_target(self):

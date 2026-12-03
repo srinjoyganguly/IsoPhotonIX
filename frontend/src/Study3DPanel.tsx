@@ -1,3 +1,4 @@
+import {GuidePortResults} from './GuideExperimentControls';
 import { useEffect, useRef, useState } from 'react';
 import { request } from './api';
 import { RunPassport } from './RunPassport';
@@ -177,6 +178,7 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
     {volume && axis && <div className="slice3d-position"><label htmlFor={`slice-${job.id}`}>Slice position <strong>{plane === 'xy' ? 'z' : plane === 'xz' ? 'y' : 'x'} = {axis[selectedIndex]?.toFixed(4)} µm</strong></label><input id={`slice-${job.id}`} aria-label="3D slice index" type="range" min="0" max={axis.length - 1} step="1" value={selectedIndex} onChange={event => setIndex(Number(event.target.value))}/><span>{selectedIndex + 1} / {axis.length}</span></div>}
     {loading || (!matchingSlice && !error) ? <div className="slice3d-loading"><span className="spinner"/>Reading actual solver samples…</div> : matchingSlice && !error ? <SliceCanvas key={`${plane}:${component}:${selectedIndex}:${material}`} slice={matchingSlice} material={material} peak={volume?.field_peaks_by_component?.[matchingSlice.component] ?? volume?.field_peak_abs ?? 0}/> : null}
     {error && <div className="frame-error" role="alert"><span>3D results unavailable: {error}</span><button onClick={() => setRetry(value => value + 1)}>Retry 3D results</button></div>}
+    <GuidePortResults data={metadata.monitor_ports}/>
     {volume && <p className="slice3d-note">Volume: {volume.shape[2]} × {volume.shape[1]} × {volume.shape[0]} samples (x × y × z). Field scale is fixed across slices of each component. Final-time samples only; no synthesized time evolution. Permittivity shows the solver's stored material sampling.{typeof metadata.field_sampling === 'string' ? ` ${metadata.field_sampling}` : ''}</p>}
   </div>;
 }
