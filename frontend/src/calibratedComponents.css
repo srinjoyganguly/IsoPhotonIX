@@ -44,3 +44,7 @@
 .cal-time-scroll table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .cal-time-scroll th, .cal-time-scroll td { padding: .45rem; text-align: left; white-space: nowrap; }
 .cal-time-scroll caption { text-align: left; }
+.fiber-evidence-table{border-collapse:collapse;width:100%;max-width:38rem;font-size:.85rem;font-variant-numeric:tabular-nums}
+.fiber-evidence-table caption{text-align:left;color:#b6cbd6;margin:.5rem 0}
+.fiber-evidence-table th,.fiber-evidence-table td{padding:.32rem .26rem;border-bottom:1px solid #2b414c;text-align:right}
+.fiber-evidence-table th:first-child{text-align:left}

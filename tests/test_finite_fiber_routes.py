@@ -21,6 +21,15 @@ class MeasuredGratingRoutes(unittest.TestCase):
                 native=next(c for c in proof['cases'] if c['arrays_sha256']==r['arrays_sha256'])
                 self.assertEqual((r['geometry'],r['material'],r['resolution']),(native['geometry'],native['material'],native['mesh']))
                 self.assertTrue(all(native['valid_bins']))
+                measured=r['measured']
+                self.assertEqual(measured['local_power'],[v[1] for v in native['native_S11_S21_power']])
+                self.assertEqual(measured['vendor_power'],native['vendor_S21_power'])
+                self.assertEqual(measured['steps'],[native['stages'][k]['steps'] for k in ('reference','device')])
+                if r['geometry']=='tidy3d':
+                    self.assertIsNone(measured['vendor_guide_increment_rms_rad'])
+                if measured['mesh_pair']:
+                    self.assertLess(measured['mesh_pair']['coarse'],r['resolution'])
+                    self.assertEqual(len(measured['mesh_pair']['reflection_pass']),len(native['wavelength_um']))
                 self.assertTrue(all(s['settled'] and s['cuda_event_elapsed_seconds']>0 and s['steps']>0
                                     for s in native['stages'].values()))
                 model=settings(r['geometry'],r['resolution'],r['material'],grating_domain=r['domain'],resolve_weak_return=True)

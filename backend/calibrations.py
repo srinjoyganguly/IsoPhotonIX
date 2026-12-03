@@ -41,13 +41,37 @@ RING_MESHES = {
 LAYOUT_CASES = ('layout-ports-2d','layout-ports-3d')
 
 
-def grating_research_routes():
-    path=ROOT/'docs/verification/finite-fiber-research-routes.json'
-    return json.loads(path.read_text())['routes'] if path.is_file() else []
+def grating_research_routes(*,with_measurements=True):
+    folder=ROOT/'docs/verification'
+    path=folder/'finite-fiber-research-routes.json'
+    routes=json.loads(path.read_bytes())['routes'] if path.is_file() else []
+    if not with_measurements:
+        return routes
+    proofs={}
+    for r in routes:
+        if r['proof'] not in proofs:
+            proofs[r['proof']]=json.loads((folder/r['proof']).read_bytes())
+        proof=proofs[r['proof']]
+        case=next(c for c in proof['cases'] if c['arrays_sha256']==r['arrays_sha256'])
+        if (case['geometry'],case['material'],case['mesh'])!=(r['geometry'],r['material'],r['resolution']):
+            raise ValueError('The recorded grating spectrum differs from its native route.')
+        stages=[case['stages'][role] for role in ('reference','device')]
+        pair=next((p for p in proof['mesh_pairs'] if p['geometry']==r['geometry'] and
+                   p['material']==r['material'] and p['meshes'][1]==r['resolution']),None)
+        external=case.get('vendor_S11_S21_spectral_phase_increments')
+        r['measured']=dict(wavelength_um=case['wavelength_um'],local_power=[s[1] for s in case['native_S11_S21_power']],
+            vendor_power=case['vendor_S21_power'],delta_pp=case['vendor_delta_percentage_points'],
+            valid_bins=case['valid_bins'],vendor_power_pass=case['vendor_power_pass'],mean_abs_pp=case['vendor_mean_abs_pp'],
+            cells=stages[1]['cells'],steps=[s['steps'] for s in stages],cuda_seconds=[s['cuda_event_elapsed_seconds'] for s in stages],
+            crop_pass=case['all_aperture_crops_pass'],
+            vendor_guide_increment_rms_rad=external['guide']['rms'] if external else None,
+            mesh_pair=dict(coarse=pair['meshes'][0],power_pass=pair['power_pass'],reflection_pass=pair['S11_difference_pass'],
+                           guide_phase_pass=[s[1] for s in pair['S11_S21_phase_pass']]) if pair else None)
+    return routes
 
 
 def grating_research_route(geometry,domain,material,resolution):
-    return next((r for r in grating_research_routes()
+    return next((r for r in grating_research_routes(with_measurements=False)
                  if (r['geometry'],r['domain'],r['material'],r['resolution'])==(geometry,domain,material,resolution)),None)
 
 
@@ -59,7 +83,7 @@ def grating_meshes(geometry, domain, material):
     defaults=[12,14] if domain=='full' and (material=='volume-average' or (geometry=='lumerical' and material=='direct-yee')) else []
     catalogue=ROOT/'docs/verification/v014-grating-meshes.json'
     previous=json.loads(catalogue.read_text())['qualified'] if catalogue.is_file() else []
-    for row in [*previous,*grating_research_routes()]:
+    for row in [*previous,*grating_research_routes(with_measurements=False)]:
         if (row['geometry'],row['domain'],row['material'])==(geometry,domain,material):
             defaults.append(row['resolution'])
     return sorted(set(defaults))

@@ -1,0 +1,51 @@
+/** Compare the installed finite-grating table and selected setup to its measured API receipts. */
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const {chromium}=require('playwright');
+
+async function main(){
+  const [origin,output]=process.argv.slice(2);
+  const url=new URL(origin);
+  assert(['localhost','127.0.0.1','[::1]'].includes(url.hostname));
+  url.searchParams.set('workspace','legacy');
+  const browser=await chromium.launch({headless:true,channel:process.env.ISOPHOTONIX_BROWSER_CHANNEL||undefined});
+  const page=await browser.newPage({viewport:{width:1440,height:960}});
+  const errors=[],cases=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  try {
+    const catalog=await (await page.request.get(new URL('/api/calibrations',url).href)).json();
+    const preset=catalog.find(p=>p.case==='grating-3d');
+    assert(preset.research_routes.length>=4);
+    await page.goto(url.href);
+    await page.getByRole('button',{name:'Calibrated components',exact:true}).click();
+    const lab=page.getByRole('region',{name:'Calibrated components',exact:true});
+    await lab.getByRole('button',{name:preset.name,exact:true}).click();
+    const panel=lab.getByRole('region',{name:'Measured finite grating comparison'});
+    const select=panel.getByLabel('Recorded grating');
+    for(const route of preset.research_routes){
+      const d=route.measured;
+      await select.selectOption(route.arrays_sha256);
+      const table=panel.getByRole('table',{name:'Incident power coupled into the guide'});
+      const rows=table.locator('tbody tr');
+      assert.equal(await rows.count(),d.wavelength_um.length);
+      for(let i=0;i<d.wavelength_um.length;i++){
+        const values=await rows.nth(i).locator('th,td').allTextContents();
+        assert.deepEqual(values,[String(Math.round(d.wavelength_um[i]*1000)),(100*d.local_power[i]).toFixed(2)+'%',
+          (100*d.vendor_power[i]).toFixed(2)+'%',(d.delta_pp[i]>0?'+':'')+d.delta_pp[i].toFixed(2)]);
+      }
+      await panel.getByRole('button',{name:'Use these grating settings'}).click();
+      assert.equal(await lab.getByLabel('3D geometry').inputValue(),route.geometry);
+      assert.equal(await lab.getByLabel('Mesh resolution').inputValue(),String(route.resolution));
+      assert.equal(await lab.locator('input[value="fdtdx:gpu"]').isChecked(),false);
+      cases.push({geometry:route.geometry,material:route.material,mesh:route.resolution,rows:d.wavelength_um.length,native_arrays_sha256:route.arrays_sha256});
+    }
+    await page.setViewportSize({width:390,height:844});
+    const table=panel.getByRole('table');
+    const bounds=await table.evaluate(el=>{const box=el.getBoundingClientRect();return [box.left,box.right,innerWidth];});
+    assert.ok(bounds[0]>=-1 && bounds[1]<=bounds[2]+1,JSON.stringify(bounds));
+    assert.deepEqual(errors,[]);
+    await fs.writeFile(output,JSON.stringify({cases,desktop_px:1440,mobile_px:390,all_values_matched:true,
+      selected_mesh_and_geometry:true,explicit_target_still_required:true,page_errors:errors},null,2)+'\n',{flag:'wx'});
+  }finally{await browser.close();}
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});
