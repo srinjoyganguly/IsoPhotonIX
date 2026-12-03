@@ -112,7 +112,7 @@ def main(argv=None):
     calibration.add_argument('--duration-um-c',type=float,help='observation duration for a loaded 3D ring in µm/c')
     calibration.add_argument('--ring-interface',choices=['legacy','exact-area','wall-tensor','reciprocal-wall'],help='lateral material coverage for the 3D ring')
     calibration.add_argument('--ring-material',choices=['constant','palik-ade'],help='material response of the 16-cell, exact-area Lumerical ring')
-    calibration.add_argument('--grating-material-model',choices=['volume-average','direct-yee'],help='material sampling for the finite grating')
+    calibration.add_argument('--grating-material-model',choices=['volume-average','direct-yee','residual-depth-only'],help='material sampling for the finite grating')
     calibration.add_argument('--grating-domain',choices=['full','mirror-y'],help='use the full domain or a qualified reflection symmetry')
     calibration.add_argument('--grating-spectrum',choices=['standard','dense'],help='five samples or 21 samples for the 12-cell Lumerical grating')
     calibration.add_argument('--resolve-weak-return',action='store_true',default=None,
