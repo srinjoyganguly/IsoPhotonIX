@@ -4,7 +4,7 @@ import {downloadCircuit,jsonFile,saveCircuitJson} from './circuitModel';
 
 export type OpticalTable={name:string;source:string;wavelength_um:number[];n:number[];k:number[];temperature_K?:number};
 type SourceUncertainty={independent_wavelengths:number;independent_with_overlapping_limits_295K:number;rows:{wavelength_nm:number;schinke_k_interval_295K:number[];expanded_uncertainty_percent:number;
-  jellison_central_k:number;jellison_propagated_k_limit:number;gap_between_reported_limits_295K:number;independent_of_oxide_calibration:boolean;minimum_jellison_halfwidth_for_overlap_293_to_303K:number}[]};
+  oxide_sensitivity:{recovered_k_range:number[];target_k:number;thickness_change_to_temperature_upper_nm:number};jellison_central_k:number;jellison_propagated_k_limit:number;gap_between_reported_limits_295K:number;independent_of_oxide_calibration:boolean;minimum_jellison_halfwidth_for_overlap_293_to_303K:number}[]};
 type Comparison={published_uncertainty?:SourceUncertainty;left:string;right:string;rows:{wavelength_um:number;rounded_k:{joint_interval:[number,number]|null};
   rounded_minimum_worst_absolute_k_error:number;film_flux_left:{A:number};film_flux_right:{A:number}}[]};
 
@@ -68,11 +68,17 @@ export function MaterialTableComparison({left,defaultStep}:{left:OpticalTable;de
               <td>{r.rounded_minimum_worst_absolute_k_error.toPrecision(4)}</td><td>{(r.film_flux_left.A*100).toFixed(2)}%</td><td>{(r.film_flux_right.A*100).toFixed(2)}%</td></tr>)}</tbody></table></div>
         <p>Ranges use the stated tolerance and printed precision of k. Film absorptions are calculated for a free-standing film in air.</p>
         {result.published_uncertainty&&<details aria-label="Published experimental uncertainty"><summary>Published experimental uncertainty</summary>
-          <p>{result.published_uncertainty.independent_with_overlapping_limits_295K} of {result.published_uncertainty.independent_wavelengths} independently measured wavelengths have overlapping experimental limits at 295 K. Schinke et al. use a coverage factor of two. Jellison reports propagated limits with unspecified coverage.</p>
+          <p>{result.published_uncertainty.independent_with_overlapping_limits_295K} of {result.published_uncertainty.independent_wavelengths} independent comparison wavelengths have overlapping experimental limits at 295 K. Schinke et al. use a coverage factor of two. Jellison reports propagated limits with unspecified coverage.</p>
           <div className="circuit-table" tabIndex={0}><table aria-label="Schinke and Jellison experimental uncertainty"><thead><tr><th>λ (nm)</th><th>Schinke k interval at 295 K</th><th>Jellison k ± limit</th><th>Limits at 295 K</th><th>Half-width needed at 293–303 K</th></tr></thead>
           <tbody>{result.published_uncertainty.rows.map(r=><tr key={r.wavelength_nm}><td>{r.wavelength_nm}</td><td>{r.schinke_k_interval_295K.map(n=>n.toPrecision(4)).join(' to ')}</td>
             <td>{r.jellison_central_k.toPrecision(3)} ± {r.jellison_propagated_k_limit.toPrecision(2)}</td><td>{r.independent_of_oxide_calibration?(r.gap_between_reported_limits_295K===0?'Overlap':'Disjoint'):'Calibration point'}</td><td>{r.minimum_jellison_halfwidth_for_overlap_293_to_303K.toPrecision(4)}</td></tr>)}</tbody></table></div>
-          <p>The 800 nm value helped calibrate the oxide layer and is excluded from the independent count. The last column varies the Schinke temperature while holding its relative uncertainty fixed.</p></details>}
+          <p>The 800 nm value helped calibrate the oxide layer and is excluded from the independent count. The last column varies the Schinke temperature while holding its relative uncertainty fixed.</p>
+          <details><summary>Native oxide sensitivity</summary>
+            <p>Jellison inferred the silicon index after correcting for a 0.77 nm surface oxide. This calculation holds the modeled ellipsometry signal fixed and varies the oxide by ±0.02 nm and the incidence angle by ±0.02°. Schinke’s 800–840 nm values come from a fit to ellipsometry and transmission measurements.</p>
+            <div className="circuit-table" tabIndex={0}><table aria-label="Calculated native oxide sensitivity"><thead><tr><th>λ (nm)</th><th>Recovered k range</th><th>Schinke upper k, 293–303 K</th><th>Oxide shift to reach upper k (nm)</th></tr></thead>
+              <tbody>{result.published_uncertainty.rows.map(r=><tr key={r.wavelength_nm}><td>{r.wavelength_nm}</td><td>{r.oxide_sensitivity.recovered_k_range.map(n=>n.toPrecision(4)).join(' to ')}</td><td>{r.oxide_sensitivity.target_k.toPrecision(4)}</td><td>{r.oxide_sensitivity.thickness_change_to_temperature_upper_nm.toFixed(4)}</td></tr>)}</tbody></table></div>
+            <p>The last column holds incidence at 67.24°. These are calculated sensitivities. Repeating the experimental inference would require the original ellipsometer readings.</p>
+          </details></details>}
         <button type="button" className="studio-action" onClick={()=>saveCircuitJson(result,'material-comparison.json')}>Download measurement comparison</button>
         <button type="button" className="studio-action" disabled={busy} onClick={()=>void calculate(true)}>Export comparison Python + notebook</button></>}
     </section>}

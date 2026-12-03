@@ -1,0 +1,233 @@
+{
+  "schema": "isophotonix-silicon-oxide-sensitivity-v1",
+  "provenance": {
+    "material-fit-independent-silicon.json": "81350cedca05149ffd284d33d6e380049638f0f9076cd647b8aa5643378c8406",
+    "silicon-experimental-uncertainty.json": "c893d210336031fe6207aa29c3d26d91b9ab093958f624a7f307664aecda61ae",
+    "silicon-oxide-sensitivity-protocol.json": "bf7f7a88ae0bf03e2c8e77376fbe44d402fbed09073d52343e639e06dc6aebaf"
+  },
+  "samples_per_wavelength": 81,
+  "result_type": "Synthetic nonlinear ellipsometric sensitivity",
+  "measured_rho_available": false,
+  "rows": [
+    {
+      "wavelength_nm": 800,
+      "normalized_at_this_wavelength": true,
+      "published_index": [
+        3.682,
+        0.006
+      ],
+      "synthetic_rho": [
+        -0.23711754366036297,
+        -0.006914717084623393
+      ],
+      "independent_formulation_difference": 8.355534721610419e-17,
+      "nominal_inverse_error": 2.7769124835677133e-17,
+      "maximum_inverse_residual": 4.320575993143402e-16,
+      "scan_recovered_k_bounds": [
+        0.00478186558673296,
+        0.007211821839762747
+      ],
+      "signed_extreme_offsets_nm_deg": [
+        [
+          0.02,
+          0.02
+        ],
+        [
+          -0.02,
+          -0.02
+        ]
+      ],
+      "conditional_schinke_k_bounds": [
+        0.004877634615581097,
+        0.005816749131499356
+      ],
+      "candidates_overlap": true,
+      "thickness_only_counterfactual": {
+        "295K_central": {
+          "target_k": 0.005265482137252264,
+          "required_change_nm": 0.012689008108184963
+        },
+        "293_to_303K_upper": {
+          "target_k": 0.005816749131499356,
+          "required_change_nm": 0.0031657139111676003
+        }
+      }
+    },
+    {
+      "wavelength_nm": 810,
+      "normalized_at_this_wavelength": false,
+      "published_index": [
+        3.673,
+        0.007
+      ],
+      "synthetic_rho": [
+        -0.23588455624080673,
+        -0.006963045370376656
+      ],
+      "independent_formulation_difference": 5.829083894048173e-16,
+      "nominal_inverse_error": 8.326672684688674e-17,
+      "maximum_inverse_residual": 5.028663855320258e-16,
+      "scan_recovered_k_bounds": [
+        0.005805477625529319,
+        0.008188321399781972
+      ],
+      "signed_extreme_offsets_nm_deg": [
+        [
+          0.02,
+          0.02
+        ],
+        [
+          -0.02,
+          -0.02
+        ]
+      ],
+      "conditional_schinke_k_bounds": [
+        0.004528728767190542,
+        0.005354029302725305
+      ],
+      "candidates_overlap": false,
+      "thickness_only_counterfactual": {
+        "295K_central": {
+          "target_k": 0.0048641753355701985,
+          "required_change_nm": 0.03758764920399715
+        },
+        "293_to_303K_upper": {
+          "target_k": 0.005354029302725305,
+          "required_change_nm": 0.028966895109073132
+        }
+      }
+    },
+    {
+      "wavelength_nm": 820,
+      "normalized_at_this_wavelength": false,
+      "published_index": [
+        3.666,
+        0.005
+      ],
+      "synthetic_rho": [
+        -0.23492695304453884,
+        -0.006604591899731513
+      ],
+      "independent_formulation_difference": 1.9438387384973993e-16,
+      "nominal_inverse_error": 5.551792708129603e-17,
+      "maximum_inverse_residual": 3.6371426335996613e-16,
+      "scan_recovered_k_bounds": [
+        0.003823375674680576,
+        0.006170522274697009
+      ],
+      "signed_extreme_offsets_nm_deg": [
+        [
+          0.02,
+          0.02
+        ],
+        [
+          -0.02,
+          -0.02
+        ]
+      ],
+      "conditional_schinke_k_bounds": [
+        0.004195486611470267,
+        0.0049178882459154
+      ],
+      "candidates_overlap": true,
+      "thickness_only_counterfactual": {
+        "295K_central": {
+          "target_k": 0.004483765577916096,
+          "required_change_nm": 0.009241341163793937
+        },
+        "293_to_303K_upper": {
+          "target_k": 0.0049178882459154,
+          "required_change_nm": 0.0014699195603448123
+        }
+      }
+    },
+    {
+      "wavelength_nm": 830,
+      "normalized_at_this_wavelength": false,
+      "published_index": [
+        3.663,
+        0.006
+      ],
+      "synthetic_rho": [
+        -0.23451357145078297,
+        -0.006666282708133886
+      ],
+      "independent_formulation_difference": 4.163661590291581e-16,
+      "nominal_inverse_error": 2.7809732887839817e-17,
+      "maximum_inverse_residual": 3.3682237275240584e-16,
+      "scan_recovered_k_bounds": [
+        0.004841212059880144,
+        0.007152771486336829
+      ],
+      "signed_extreme_offsets_nm_deg": [
+        [
+          0.02,
+          0.02
+        ],
+        [
+          -0.02,
+          -0.02
+        ]
+      ],
+      "conditional_schinke_k_bounds": [
+        0.0038730202591872247,
+        0.004513129110850157
+      ],
+      "candidates_overlap": false,
+      "thickness_only_counterfactual": {
+        "295K_central": {
+          "target_k": 0.0041234578853492155,
+          "required_change_nm": 0.034073195371189025
+        },
+        "293_to_303K_upper": {
+          "target_k": 0.004513129110850157,
+          "required_change_nm": 0.02699777577062923
+        }
+      }
+    },
+    {
+      "wavelength_nm": 840,
+      "normalized_at_this_wavelength": false,
+      "published_index": [
+        3.659,
+        0.004
+      ],
+      "synthetic_rho": [
+        -0.2339662423356847,
+        -0.0063149941574599765
+      ],
+      "independent_formulation_difference": 1.9433742516459094e-16,
+      "nominal_inverse_error": 8.673617379884035e-19,
+      "maximum_inverse_residual": 4.638301540976035e-16,
+      "scan_recovered_k_bounds": [
+        0.002855854966377115,
+        0.005138212482769355
+      ],
+      "signed_extreme_offsets_nm_deg": [
+        [
+          0.02,
+          0.02
+        ],
+        [
+          -0.02,
+          -0.02
+        ]
+      ],
+      "conditional_schinke_k_bounds": [
+        0.00357028649908439,
+        0.0041260510544935975
+      ],
+      "candidates_overlap": true,
+      "thickness_only_counterfactual": {
+        "295K_central": {
+          "target_k": 0.0037825623211912543,
+          "required_change_nm": 0.004006726993756593
+        },
+        "293_to_303K_upper": {
+          "target_k": 0.0041260510544935975,
+          "required_change_nm": -0.0023227450819435225
+        }
+      }
+    }
+  ]
+}

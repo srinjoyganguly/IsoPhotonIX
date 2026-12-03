@@ -37,7 +37,10 @@ for row in report['rows']:
            'Propagated Jellison error limits are from Table 1 (pp. 43–44), '
            'https://doi.org/10.1016/0925-3467(92)90015-F, transcribed by LupoLab at '
            +material_comparison.JELLISON_TRANSCRIPTION+
-           '. The confidence level is unspecified. The 800 nm row helped calibrate the oxide correction. Edit inputs.json, then run '
+           '. The confidence level is unspecified. The 800 nm row helped calibrate the oxide correction. '
+           'The published-index sensitivity holds a synthetic ellipsometric signal fixed while varying the native '
+           'oxide by ±0.02 nm and the incidence by ±0.02 degrees. Raw instrument data were unavailable. '
+           'Schinke gives a Tauc fit in this wavelength interval, anchored to ellipsometry and transmission. Edit inputs.json, then run '
            'python compare.py or run compare.ipynb in a Python 3.11 kernel.')
     files={'inputs.json':raw,'reference.json':encode(dict(inputs_sha256=hashlib.sha256(raw).hexdigest(),report=result)),
            'material_comparison.py':Path(material_comparison.__file__).read_bytes(),'compare.py':script.encode(),

@@ -19,8 +19,15 @@ async function inspect(browser,origin,width,output) {
     await s.getByText('2 of 5 wavelengths have no common acceptable extinction coefficient after rounding.').waitFor();
     await s.getByText('Published experimental uncertainty',{exact:true}).click();
     const measured=s.getByRole('table',{name:'Schinke and Jellison experimental uncertainty'});
-    await s.getByText(/2 of 4 independently measured wavelengths/).waitFor();
+    await s.getByText(/2 of 4 independent comparison wavelengths/).waitFor();
     assert.equal(await measured.getByRole('row').count(),6);
+    await s.getByText('Native oxide sensitivity',{exact:true}).click();
+    const sensitivity=s.getByRole('table',{name:'Calculated native oxide sensitivity'});
+    assert.equal(await sensitivity.getByRole('row').count(),6);
+    for(const [nm,expected] of [[810,'0.0290'],[830,'0.0270']]){
+      const row=sensitivity.getByRole('row').filter({has:page.getByRole('cell',{name:String(nm),exact:true})});
+      assert.equal(await row.getByRole('cell').last().innerText(),expected);
+    }
     const measuredAt=nm=>measured.getByRole('row').filter({has:page.getByRole('cell',{name:String(nm),exact:true})});
     for(const nm of [810,830])assert((await measuredAt(nm).innerText()).includes('Disjoint'));
     for(const nm of [820,840])assert((await measuredAt(nm).innerText()).includes('Overlap'));
@@ -49,7 +56,7 @@ async function inspect(browser,origin,width,output) {
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     return {width,samples:original.rows.length,disjoint_nm:original.rows.filter(r=>!r.rounded_k.joint_interval).map(r=>r.wavelength_um*1000),
             native_film_absorption_at_810:[original.rows.find(r=>r.wavelength_um===.81).film_flux_left.A,
-            original.rows.find(r=>r.wavelength_um===.81).film_flux_right.A],published_uncertainty_rows:original.published_uncertainty.rows.length,required_jellison_halfwidth:original.published_uncertainty.rows.map(r=>r.minimum_jellison_halfwidth_for_overlap_293_to_303K),thickness_response_verified:true,errors,external};
+            original.rows.find(r=>r.wavelength_um===.81).film_flux_right.A],native_oxide_rows:original.published_uncertainty.rows.map(r=>[r.wavelength_nm,r.oxide_sensitivity.thickness_change_to_temperature_upper_nm]),published_uncertainty_rows:original.published_uncertainty.rows.length,required_jellison_halfwidth:original.published_uncertainty.rows.map(r=>r.minimum_jellison_halfwidth_for_overlap_293_to_303K),thickness_response_verified:true,errors,external};
   }finally{await page.close();}
 }
 async function main(){

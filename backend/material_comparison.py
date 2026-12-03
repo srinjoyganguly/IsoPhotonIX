@@ -26,6 +26,54 @@ def _optical_identity(source, samples):
     return hashlib.sha256(json.dumps(data,separators=(",",":"),allow_nan=False).encode()).hexdigest()
 
 
+def _oxide_model_ratio(index, wavelength_nm, depth_nm, incidence_deg):
+    """Tangential Fresnel amplitudes for Jellison Eq. 4, with exp(-i omega t)."""
+    sin2 = math.sin(math.radians(incidence_deg))**2
+    oxide2 = 1 + 2 / (1 - (92.27/wavelength_nm)**2)
+    dielectric = (1., oxide2, index**2)
+    normal = tuple(cmath.sqrt(eps-sin2) for eps in dielectric)
+    travel = cmath.exp(4j*math.pi*normal[1]*depth_nm/wavelength_nm)
+    def reflected(surface):
+        air, film, wafer = surface
+        a, b = (air-film)/(air+film), (film-wafer)/(film+wafer)
+        return (a+b*travel)/(1+a*b*travel)
+    return -reflected([eps/q for eps,q in zip(dielectric,normal)])/reflected(normal)
+
+
+def _oxide_sensitivity(index, wavelength_nm, target):
+    """Infer local changes in n+ik at fixed synthetic rho; raw measurements are unavailable."""
+    nominal_depth, nominal_angle = .77, 67.24
+    rho = _oxide_model_ratio(index,wavelength_nm,nominal_depth,nominal_angle)
+
+    def inferred(depth,angle):
+        trial = index
+        for _ in range(12):
+            def forward(n):
+                return _oxide_model_ratio(n,wavelength_nm,depth,angle)
+            residual = forward(trial)-rho
+            if abs(residual)<1e-14:
+                return trial.imag
+            derivative = (forward(trial+1e-5)-forward(trial-1e-5))/(2e-5)
+            if abs(derivative)<1e-10:
+                break
+            trial -= residual/derivative
+        raise ValueError("The native-oxide sensitivity inversion did not converge.")
+
+    corners = [inferred(nominal_depth+d,nominal_angle+a) for d in (-.02,.02) for a in (-.02,.02)]
+    # Local bisection about the registered thickness at the published incidence angle.
+    low,high = nominal_depth-.12,nominal_depth+.12
+    if not inferred(low,nominal_angle)>=target>=inferred(high,nominal_angle):
+        raise ValueError("The requested extinction is outside the local oxide-thickness range.")
+    for _ in range(40):
+        middle=(low+high)/2
+        if inferred(middle,nominal_angle)>target:
+            low=middle
+        else:
+            high=middle
+    return dict(recovered_k_range=[min(corners),max(corners)],target_k=target,
+                thickness_change_to_temperature_upper_nm=(low+high)/2-nominal_depth)
+
+
 def _published_uncertainty(schinke, jellison, side):
     rows = []
     for nm, alpha, relative_uncertainty, coefficient in ISFH_SERIES:
@@ -44,7 +92,8 @@ def _published_uncertainty(schinke, jellison, side):
         def interval_gap(first, second):
             return max(0., first[0]-second[1], second[0]-first[1])
 
-        rows.append(dict(jellison_propagated_k_limit=error_limit,
+        rows.append(dict(oxide_sensitivity=_oxide_sensitivity(jellison[wavelength],nm,envelope[1]),
+                         jellison_propagated_k_limit=error_limit,
                          jellison_k_interval=jellison_bounds,
                          independent_of_oxide_calibration=(nm != 800),
                          gap_between_reported_limits_295K=interval_gap([lower,upper],jellison_bounds),
