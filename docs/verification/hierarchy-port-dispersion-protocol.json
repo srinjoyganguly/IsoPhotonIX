@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-hierarchical-port-dispersion-v1",
+  "physical": "Straight 500 × 250 nm silicon lead, n=3.48, homogeneous cladding n=1.45. Compare all three physical wavelengths of the original four-port study. Fundamental quasi-TE mode with positive centre Ey.",
+  "registered": "Determine whether the substantial native projection-index change between 16 and 20 cells/µm comes from the physical lead eigenproblem or the sampled material and port discretization. No adjustment of the circuit phases, launch normalizations, or nominal device geometry.",
+  "native": "Reconstruct finite-height Meep port modes through the equivalent uniform native straight prism preserving the physical orientation, x-axis, z symmetry, 2 × 2.5 µm aperture and eigenmode sampling. Recover both original projection indices within absolute 0.0001 before attributing a disparity to this control. Also sample 24,32,40,48,64 cells/µm. Independently vary only transverse eigensolver resolution in a 20-cell electromagnetic grid.",
+  "independent": "Second-order conforming Maxwell finite elements, finite exact 0.125 µm² silicon cross section. Compare 8 and 14 height subdivisions on 3 and 4 µm transverse windows, reversing triangulation. Select the fundamental quasi-TE field. Numerical bound 0.0005 absolute index. Compare every native mesh with same-wavelength independent modes. Use the known constant lead phase 2π L Δn/λ as an explicitly conditional straight-guide check.",
+  "scope": "The physical cascaded circuit also has bends, two coupling regions and supermode interference. This short lead eigenproblem cannot certify the full circuit mesh convergence."
+}
