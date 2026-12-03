@@ -1,0 +1,82 @@
+{
+  "wavelength_nm": [
+    1500.0,
+    1525.0,
+    1550.0,
+    1575.0,
+    1600.0
+  ],
+  "cases": {
+    "40": {
+      "reference_sha256": "ce21cb0092b86c4f59d52db1d28ab847ecc29152b9bb73ec77a20d93fe373bf2",
+      "dt_fs": 0.0663693790630055,
+      "phase_rad": [
+        304.3894828601395,
+        297.4310725289124,
+        290.7530008693358,
+        284.3376076837716,
+        278.16884251666227
+      ],
+      "slab_index": [
+        2.8607346983533284,
+        2.849022616216371,
+        2.8373740891923487,
+        2.82579082919562,
+        2.8142744408961167
+      ],
+      "taper_plus_straight_length_um": 24.34848003542364,
+      "max_wall_sensitivity_rad": 6.730829227308277e-10,
+      "continuous_axial_phase_rad": [
+        289.9179926553287,
+        283.93448344280836,
+        278.1493755446626,
+        272.55342998459963,
+        267.1379763068647
+      ]
+    },
+    "20": {
+      "reference_sha256": "22253e6f1cc42810cd45b7f8ae2a906d0a2ef123fe926c1cccbb6e809131cbe2",
+      "dt_fs": 0.04035675927010771,
+      "phase_rad": [
+        305.07464310581565,
+        298.09376300166656,
+        291.3940549516057,
+        284.9578153052131,
+        278.7689549753657
+      ],
+      "slab_index": [
+        2.867794362109999,
+        2.85596940394375,
+        2.844208036393954,
+        2.8325121406246425,
+        2.8208834765376536
+      ],
+      "taper_plus_straight_length_um": 24.34848003542364,
+      "max_wall_sensitivity_rad": 6.109530659159645e-10,
+      "continuous_axial_phase_rad": [
+        290.6937736314622,
+        284.6842885852052,
+        278.874133493588,
+        273.25403549272164,
+        267.81529149129295
+      ]
+    }
+  },
+  "predicted_unwrapped_delta_rad": [
+    0.6851602456761725,
+    0.66269047275415,
+    0.6410540822699318,
+    0.6202076214415229,
+    0.6001124587034496
+  ],
+  "predicted_principal_delta_rad": [
+    0.6851602456761725,
+    0.6626904727541502,
+    0.6410540822699318,
+    0.6202076214415229,
+    0.6001124587034496
+  ],
+  "preregistered_before_fine_device_spectrum": true,
+  "test": "Compare only independently anchored channels. Require absolute wrapped residual <=0.35 rad in four bins and RMS less than half the zero-change predictor. Never apply the predicted phase to the native or external optical S data.",
+  "scope": "Local effective-index guide uses actual staggered silicon thickness, mesh pitch, time step, filed nonlinear taper width and output position. Its oxide-clad slab excludes the substrate, source, first curved teeth, radiation, mode conversion and multiple reflections."
+}
