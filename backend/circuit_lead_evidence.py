@@ -27,7 +27,12 @@ def measurement():
     protocol = (ROOT / PROOF / 'hierarchy-longitudinal-yee-protocol.json').read_bytes()
     if sha256(protocol).hexdigest() != dispersion['protocol_sha256']:
         raise ValueError('The longitudinal comparison differs from its registered physical controls.')
-    return {**result, 'longitudinal_dispersion': dispersion}
+    bloch = json.loads((ROOT / PROOF / "circuit-bloch-comparison.json").read_bytes())
+    native = (ROOT / PROOF / "circuit-bloch-native-frequencies.json.gz").read_bytes()
+    if (sha256(native).hexdigest() != bloch["native_receipt_archive_sha256"]
+            or sha256((ROOT / PROOF / "hierarchy-travelling-phase.json").read_bytes()).hexdigest() != bloch["travelling_receipt_sha256"]):
+        raise ValueError("The periodic-cell evidence differs from its native measurements or travelling reference.")
+    return {**result, 'longitudinal_dispersion': dispersion, 'bloch_comparison': bloch}
 
 
 def terminal_measurement():
@@ -83,6 +88,27 @@ def bundle():
         "Recalculate the 48 comparisons from measured signed Meep and FDTDX amplitudes and independently acquired 19 µm straight transfers."
         " The raw phase, relative phase, and original 0.12 rad tolerance are preserved.","scope"),_cell("code",terminal_code,"compare")])
     text += " Run review-terminal.py or terminal-phase.ipynb to recompute the 48 terminal comparisons from the bundled measured amplitudes."
+    for name in ("circuit-bloch-cell-protocol.json", "circuit-bloch-homogeneous-holdout.json",
+                 "circuit-bloch-comparison.json", "circuit-bloch-native-frequencies.json.gz",
+                 "hierarchy-travelling-phase.json"):
+        files[PROOF+name] = (ROOT / PROOF / name).read_bytes()
+    for script in ("scripts/measure_circuit_bloch.py", "scripts/review_circuit_bloch.py"):
+        files[script] = (ROOT/script).read_bytes()
+    files["replay-bloch.py"] = (ROOT / BASE / "replay-bloch.py").read_bytes()
+    bloch_text = ("Run replay-bloch.py or bloch-guide.ipynb to launch an independent fixed-wavevector "
+                  "3D Meep calculation. It saves signed time traces, the local vector field plane, and "
+                  "a frequency and mode comparison against one of 33 measured native controls. "
+                  "Select a fresh output directory, one registered mesh and the nominal or translated rail. "
+                  "The original native per-case field hashes, measured frequencies, and failed homogeneous "
+                  "controls are in docs/verification/circuit-bloch-native-frequencies.json.gz.")
+    bloch_code = ("import json, subprocess, sys\nfrom pathlib import Path\n"
+                  "output = Path('bloch-notebook-measurement')\n"
+                  "subprocess.run([sys.executable, 'replay-bloch.py', '--mesh', '20', '--role', 'shifted', "
+                  "'--output', str(output)], check=True)\n"
+                  "json.loads((output / 'comparison.json').read_text())")
+    files["bloch-guide.ipynb"] = _notebook([_cell("markdown","# Native periodic guide phase\n\n"+bloch_text,"scope"),
+                                            _cell("code",bloch_code,"replay")])
+    text += " " + bloch_text
     files["README.md"] = (text+"\n").encode()
     files["source-sha256.json"] = json.dumps({p:sha256(b).hexdigest() for p,b in files.items()},indent=2).encode()
     out = BytesIO()

@@ -1,0 +1,147 @@
+{
+  "schema": "isophotonix-bloch-circuit-propagation-comparison-v1",
+  "wavelength_um": 1.55,
+  "rows": [
+    {
+      "mesh": 16,
+      "nominal": {
+        "frequencies_per_um": [
+          0.6391962339966274,
+          0.6474382040065917,
+          0.6556813815158103
+        ],
+        "phase_index": 2.5812637746268874,
+        "end_samples_only_linear_index": 2.581260104321954,
+        "interpolation_delta": 3.6703049333119964e-06,
+        "input_gates_pass": true,
+        "interpolation_pass": true
+      },
+      "translated": {
+        "frequencies_per_um": [
+          0.6403966656821403,
+          0.6486245275891036,
+          0.6568543146392242
+        ],
+        "phase_index": 2.5734168630296685,
+        "end_samples_only_linear_index": 2.573411641774341,
+        "interpolation_delta": 5.2212553276476115e-06,
+        "input_gates_pass": true,
+        "interpolation_pass": true
+      },
+      "guide_one_two_cell_delta_per_um": 2.029561074756714e-09,
+      "guide_repeat_pass": true,
+      "homogeneous_first_pass": false,
+      "homogeneous_holdout_pass": true,
+      "homogeneous_holdout_analytic_max_error": 2.00178318365829e-09,
+      "homogeneous_holdout_repeat_delta": 1.6294256499627124e-09,
+      "travelling_Ey_phase_indices": [
+        2.5812641137345915,
+        2.5812641138071473
+      ],
+      "phase_error_over_19um_rad": [
+        -2.611797054179604e-05,
+        -2.612355876239908e-05
+      ],
+      "phase_budget_pass": true,
+      "half_y_cell_index_change": -0.007846911597218842
+    },
+    {
+      "mesh": 20,
+      "nominal": {
+        "frequencies_per_um": [
+          0.6352891344590292,
+          0.6435481611670715,
+          0.6518176429373272
+        ],
+        "phase_index": 2.6068379513283224,
+        "end_samples_only_linear_index": 2.6068049346135327,
+        "interpolation_delta": 3.301671478972423e-05,
+        "input_gates_pass": true,
+        "interpolation_pass": true
+      },
+      "translated": {
+        "frequencies_per_um": [
+          0.6360722567027763,
+          0.6443203038237914,
+          0.6525794203447386
+        ],
+        "phase_index": 2.6017773506968767,
+        "end_samples_only_linear_index": 2.6017413443725657,
+        "interpolation_delta": 3.6006324310999815e-05,
+        "input_gates_pass": true,
+        "interpolation_pass": true
+      },
+      "guide_one_two_cell_delta_per_um": 2.8563048592999962e-09,
+      "guide_repeat_pass": true,
+      "homogeneous_first_pass": false,
+      "homogeneous_holdout_pass": true,
+      "homogeneous_holdout_analytic_max_error": 3.747606114323787e-10,
+      "homogeneous_holdout_repeat_delta": 2.1300600172580175e-10,
+      "travelling_Ey_phase_indices": [
+        2.6068380144808447,
+        2.606838014577628
+      ],
+      "phase_error_over_19um_rad": [
+        -4.863987746462307e-06,
+        -4.871441979412067e-06
+      ],
+      "phase_budget_pass": true,
+      "half_y_cell_index_change": -0.005060600631445755
+    },
+    {
+      "mesh": 28,
+      "nominal": {
+        "frequencies_per_um": [
+          0.6393561018892405,
+          0.6477858152361563,
+          0.6562321563625747
+        ],
+        "phase_index": 2.579371127378982,
+        "end_samples_only_linear_index": 2.5793228793503036,
+        "interpolation_delta": 4.8248028678532506e-05,
+        "input_gates_pass": true,
+        "interpolation_pass": true
+      },
+      "translated": {
+        "frequencies_per_um": [
+          0.6398051543474028,
+          0.6482280670559132,
+          0.6566679103256372
+        ],
+        "phase_index": 2.5765101980171847,
+        "end_samples_only_linear_index": 2.576462975924985,
+        "interpolation_delta": 4.7222092199650234e-05,
+        "input_gates_pass": true,
+        "interpolation_pass": true
+      },
+      "guide_one_two_cell_delta_per_um": 5.830641969239991e-09,
+      "guide_repeat_pass": true,
+      "homogeneous_first_pass": false,
+      "homogeneous_holdout_pass": true,
+      "homogeneous_holdout_analytic_max_error": 2.815567778924333e-10,
+      "homogeneous_holdout_repeat_delta": 8.038641974295047e-11,
+      "travelling_Ey_phase_indices": [
+        2.579371447840811,
+        2.579371447842357
+      ],
+      "phase_error_over_19um_rad": [
+        -2.46818710083444e-05,
+        -2.4681990071123542e-05
+      ],
+      "phase_budget_pass": true,
+      "half_y_cell_index_change": -0.002860929361797382
+    }
+  ],
+  "accepted_native_recovery_by_mesh": true,
+  "index_budget": 0.0015580431271101335,
+  "translation_inputs_pass": true,
+  "count_translation_above_budget": 3,
+  "translation_sensitivity_qualified": true,
+  "original_homogeneous_failures": 6,
+  "raw_traces_sha256_by_case": "circuit-bloch-native-frequencies.json.gz",
+  "native_receipt_archive_sha256": "e6c92d1cb00f02832b563debe65abadd7a06b5f4713ccb1398566d60abbfbb5d",
+  "native_stage_count": 33,
+  "total_meep_steps": 275968,
+  "total_native_wall_seconds": 128.67686943197623,
+  "travelling_receipt_sha256": "e8621c147b1c3918ab45837ab82c7c4cb557440e42508b56f0cb8b89b8bf68f1"
+}

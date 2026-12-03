@@ -10,6 +10,10 @@ type Dispersion = {homogeneous_passes:number; homogeneous:unknown[];
     residual_19um_phase_rad:number;within_012_rad:boolean}[]};
 type Lead = {stages:{mesh:number;launch:string;settled:boolean;channels:Channel[]}[];
   longitudinal_dispersion:Dispersion;
+  bloch_comparison:{wavelength_um:number;native_stage_count:number;original_homogeneous_failures:number;
+    index_budget:number;rows:{mesh:number;nominal:{phase_index:number};translated:{phase_index:number};
+    travelling_Ey_phase_indices:number[];phase_error_over_19um_rad:number[];half_y_cell_index_change:number;
+    guide_repeat_pass:boolean;homogeneous_holdout_pass:boolean}[]};
   qualification:Record<string,{wavelength_um:number;qualified:boolean}[]>;
   mesh_change:{meshes:number[];wavelength_um:number;signed_19um_phase_change_rad:number;within_012_rad:boolean}[]};
 
@@ -55,6 +59,20 @@ export function CircuitLeadPhase() {
           <tr key={row.mesh}><th>{row.mesh}</th><td>{row.predicted_index.toFixed(6)}</td>
           <td>{row.residual_19um_phase_rad.toFixed(4)}</td><td>{row.within_012_rad?'Passed':'Open'}</td></tr>)}
       </tbody></table></div>
+    </details>
+    <details><summary>What happens when the straight rail moves half a grid cell?</summary>
+      <p>Fixed-wavevector Meep cells recover the travelling guide phase at {Math.round(1000*data.bloch_comparison.wavelength_um)} nm. In a second calculation the same 500 × 250 nm rail and receivers move together by half a transverse cell. Each measured index change exceeds the 19 µm phase budget of {data.bloch_comparison.index_budget.toFixed(6)} in index.</p>
+      <div className="circuit-table" tabIndex={0}><table aria-label="Measured transverse grid translation"><thead><tr>
+        <th>Cells/µm</th><th>Bloch index</th><th>Travelling index</th><th>Difference over 19 µm (µrad)</th><th>Translated index</th><th>Index shift</th></tr></thead><tbody>
+        {data.bloch_comparison.rows.map(row => {
+          const direction = launch === 'left_upper' ? 0 : 1;
+          return <tr key={row.mesh}><th>{row.mesh}</th><td>{row.nominal.phase_index.toFixed(7)}</td>
+            <td>{row.travelling_Ey_phase_indices[direction].toFixed(7)}</td>
+            <td>{(row.phase_error_over_19um_rad[direction]*1e6).toFixed(2)}</td>
+            <td>{row.translated.phase_index.toFixed(7)}</td><td>{row.half_y_cell_index_change.toFixed(7)}</td></tr>;
+        })}
+      </tbody></table></div>
+      <p>The transverse grid changes the measured phase even with the same physical guide. Continuum convergence remains open. The {data.bloch_comparison.native_stage_count} native controls include {data.bloch_comparison.original_homogeneous_failures} uniform-medium runs that failed the first pulse test. A pulse centered on the independent uniform-medium prediction passed at all three meshes.</p>
     </details>
     <CircuitTerminalPhase launch={launch} wave={Number(wave)}/>
     <div className="mask-tools"><button className="studio-action" type="button" onClick={() => saveCircuitJson(data,'travelling-phase.json')}>Download travelling phase data</button>

@@ -26,11 +26,12 @@ def phase_fit(t, e, start, stop):
                 samples=int(len(times)))
 
 
-def native(output, mesh, periods, k, role, model_path, protocol_path):
+def native(output, mesh, periods, k, role, model_path, protocol_path, homogeneous_holdout=False, cpu=None):
     import meep as mp
 
-    if os.sched_getaffinity(0) != {3}:
-        raise RuntimeError("The registered measurement is assigned to logical CPU3 only.")
+    if cpu is not None:
+        os.sched_setaffinity(0, {cpu})
+    affinity = sorted(os.sched_getaffinity(0))
     model = json.loads(model_path.read_bytes())
     if (model["cell"][1:], model["height"], model["width"], model["core_index"],
         model["cladding_index"], model["pml_um"]) != ([7, 4], .25, .5, 3.48, 1.45, .75):
@@ -52,7 +53,10 @@ def native(output, mesh, periods, k, role, model_path, protocol_path):
     vertices = [mp.Vector3(x, y + rel * width/2, -height/2)
                 for x, rel in ((-extent,-1), (extent,-1), (extent,1), (-extent,1))]
     shape = [] if uniform else [mp.Prism(vertices, height=height, material=material)]
-    pulse = mp.GaussianSource(1/1.55, fwidth=.085, cutoff=4)
+    if homogeneous_holdout and not uniform:
+        raise ValueError("The independent pulse applies to homogeneous controls only.")
+    pulse_frequency = k / model["core_index"] if homogeneous_holdout else 1/1.55
+    pulse = mp.GaussianSource(pulse_frequency, fwidth=.085, cutoff=4)
     source_size = mp.Vector3(0, *transverse) if uniform else mp.Vector3()
     sim = mp.Simulation(dimensions=3, resolution=mesh, Courant=.5, cell_size=size,
                         k_point=mp.Vector3(k), ensure_periodicity=False, geometry=shape,
@@ -104,11 +108,14 @@ def native(output, mesh, periods, k, role, model_path, protocol_path):
             gates.update(polarization=field_metrics["Ey_fraction"]>=g["minimum_Ey_fraction_over_Ex_Ey_Ez_on_local_cross_section"],
                          symmetry=field_metrics["even_mismatch"]<=g["even_Ey_relative_asymmetry_at_y_plus_minus_0p125"],
                          confinement=field_metrics["exterior_ratio"]<=g["exterior_Ey_to_center_amplitude_at_y_plus_minus_0p75_max"])
-        info=dict(schema="isophotonix-circuit-bloch-native-frequency-v1",solver="Meep "+mp.__version__,target="CPU3",
+        info=dict(schema="isophotonix-circuit-bloch-native-frequency-v1",solver="Meep "+mp.__version__,target="CPU"+",".join(map(str,affinity)),
                   mesh=mesh,k_cycles_per_um=k,periods=periods,role=role,physical_cell_um=[sx,*transverse],
                   rail_y_um=y,dt=float(sim.fields.dt),steps=int(sim.timestep()),samples=len(t),fits=fits,
                   field=field_metrics,late_frequency_per_um=fine,raw_sha256=digest(raw),protocol_sha256=digest(protocol_path),
                   model_sha256=digest(model_path),wall_seconds=time.monotonic()-started,gates=gates)
+        info["excitation_per_um"] = pulse_frequency
+        if homogeneous_holdout:
+            info["holdout_sha256"] = digest(Path("docs/verification/circuit-bloch-homogeneous-holdout.json"))
         if uniform:
             expected=np.arcsin(.5*np.sin(np.pi*k/mesh)/model["core_index"])/(np.pi*sim.fields.dt)
             info["yee_expected_per_um"]=float(expected)
@@ -126,8 +133,10 @@ if __name__ == "__main__":
     parser.add_argument("periods",type=int,choices=(1,2))
     parser.add_argument("k",type=float,choices=(1.64,1.675,1.71))
     parser.add_argument("role",choices=("homogeneous","nominal","shifted"))
-    parser.add_argument("--model",type=Path,default=Path("datasets/cascaded-four-port/mask-2/model.json"))
+    parser.add_argument("--model",type=Path,default=Path("examples/hierarchical-coupler/lead-model.json"))
     parser.add_argument("--protocol",type=Path,default=Path("docs/verification/circuit-bloch-cell-protocol.json"))
+    parser.add_argument("--homogeneous-holdout",action="store_true")
+    parser.add_argument("--cpu",type=int,default=None,help="Optional logical CPU for independent acquisition")
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
-    native(args.output,args.mesh,args.periods,args.k,args.role,args.model,args.protocol)
+    native(args.output,args.mesh,args.periods,args.k,args.role,args.model,args.protocol,args.homogeneous_holdout,args.cpu)
