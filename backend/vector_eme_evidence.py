@@ -61,7 +61,9 @@ def step_rows(report, geometry):
         out.append(dict(geometry=geometry, pol=pol, mesh=mesh, widths_nm=widths,
             meep_R=power(row["measured_plane_r"]), mpb_R=device["native_MPB_R"],
             eme_R=power(row["EME_plane_r"]), meep_T=abs(t)**2, eme_T=abs(eme_t)**2,
-            port_phase_rad=phase, junction_phase_rad=row["junction_phase_rad"],
+            plane_coefficients={k: row[k] for k in ("measured_plane_r","EME_plane_r","measured_plane_t","EME_plane_t")},
+            port_phase_rad=phase, signed_through_phase_delta_rad=cmath.phase(t / eme_t),
+            junction_phase_rad=row["junction_phase_rad"],
             uncertainty_amplitude=row["uncertainty_floor"], gates=row["gates"]))
     return out
 

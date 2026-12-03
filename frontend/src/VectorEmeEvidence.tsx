@@ -4,13 +4,14 @@ import './vectorEmeEvidence.css';
 
 type Gates=Record<string,boolean|null>;
 type Direction={pol:string;widths_nm:number[]};
-type Step=Direction&{geometry:string;mesh:number;meep_R:number;mpb_R:number;eme_R:number;port_phase_rad:number;junction_phase_rad:number;gates:Gates};
+type Step=Direction&{plane_coefficients:Record<string,number[]>;uncertainty_amplitude:number;signed_through_phase_delta_rad:number;geometry:string;mesh:number;meep_R:number;mpb_R:number;eme_R:number;port_phase_rad:number;junction_phase_rad:number;gates:Gates};
 type OpenStep=Direction&{eme_R:number;apertures:{aperture_um:number;mpb_R:number}[];gates:Gates};
 type Guide={neff_by_extinction:number[][];field_status:string;method:string;mesh:number;span_um:number;offset_cells:number;neff:number;alpha_per_um:number;identity:number|null;loss_error:number|null;index_error:number|null};
 type Evidence={periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
   flux_calibrated:(Direction&{mesh:number;span_um:number;field_T:number;calibrated_T:number;mpb_T:number})[]};
 const endpoint='/api/modes/vector-eme/benchmarks';
 const power=(n:number)=>n.toExponential(3);
+const complex=(v:number[])=>v[0].toPrecision(5)+(v[1]<0?' − ':' + ')+Math.abs(v[1]).toPrecision(5)+'i';
 const decimal=(n:number|null,digits=4)=>n===null?'—':n.toFixed(digits);
 const percent=(n:number|null)=>n===null?'—':(100*n).toFixed(2)+'%';
 const widths=(r:{widths_nm:number[]})=>r.widths_nm.join(' → ');
@@ -51,6 +52,14 @@ export function VectorEmeEvidence(){
           <td>{power(r.eme_R)}</td><td>{decimal(r.port_phase_rad)} / {decimal(r.junction_phase_rad)}</td><td>{failed(r.gates)}</td></tr>)}</tbody></table></div>
       {geometry==='Matched material'&&data.pending_matched.length>0&&<p role="status">Some material-matched groups are still awaiting a published measurement.</p>}
       <p>R is reflected power in the incident mode. Meep reports both a signed electric/magnetic field projection and native MPB mode decomposition. The junction phase removes independently measured propagation in the leads.</p>
+      <details><summary>Signed reference-plane coefficients</summary>
+        <p>The electric field at the center of each straight reference sets the modal phase. The repeatability floor is measured in reflection amplitude.</p>
+        <div className="vector-evidence-table" role="region" aria-label="Measured signed modal amplitudes" tabIndex={0}><table>
+          <thead><tr><th>Cells/µm</th><th>Width (nm)</th><th>Meep r</th><th>EME r</th><th>Meep t</th><th>EME t</th><th>Δφ(t), rad</th><th>r floor</th></tr></thead>
+          <tbody>{rows.map(r=><tr key={r.mesh+'-'+widths(r)}><td>{r.mesh}</td><th scope="row">{widths(r)}</th>
+          {['measured_plane_r','EME_plane_r','measured_plane_t','EME_plane_t'].map(key=><td key={key}>{complex(r.plane_coefficients[key])}</td>)}
+          <td>{decimal(r.signed_through_phase_delta_rad,5)}</td><td>{power(r.uncertainty_amplitude)}</td></tr>)}</tbody></table></div>
+      </details>
       {geometry==='Matched material'&&data.flux_calibrated.some(v=>v.pol===pol)&&<details><summary>Through-power normalization</summary>
         <div className="vector-evidence-table" role="region" aria-label="Through-power normalization" tabIndex={0}><table><caption>Straight-guide power calibration per end</caption>
         <thead><tr><th>Cells/µm</th><th>Cell (µm)</th><th>Width (nm)</th><th>Field T</th><th>Calibrated T</th><th>Native MPB T</th></tr></thead><tbody>
