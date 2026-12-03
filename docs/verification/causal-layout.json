@@ -1,0 +1,1043 @@
+{
+  "schema": "isophotonix-causal-layout-qualification-v1",
+  "protocol_sha256": "2c30c4a9133c831800b14dfff9461a5c035a35b4a975405b52a4b00e0ce79666",
+  "refinement_protocol_sha256": "7277c5c09e0348b5974a4aa3571cbf814d21e72fe608a4bccd0b8819a66cbd47",
+  "primary_r128": {
+    "all_bins": true,
+    "powers": true,
+    "phase": false,
+    "complex": true,
+    "refinement": true,
+    "analytical": true,
+    "previous_one_dimensional_agreement": false
+  },
+  "supplemental_r192": {
+    "all_bins": true,
+    "powers": true,
+    "phase": true,
+    "complex": true,
+    "refinement": true,
+    "analytical": true,
+    "previous_one_dimensional_agreement": true
+  },
+  "planar_controls": [
+    {
+      "schema": "isophotonix-3d-periodic-material-control-v1",
+      "resolution": 32,
+      "dimensions": 3,
+      "grid": [
+        4,
+        4,
+        256
+      ],
+      "cells": 4096,
+      "transverse_period_um": 0.125,
+      "stage_records": {
+        "reference": {
+          "steps": 12734,
+          "wall_seconds": 1.2161743119995663
+        },
+        "film": {
+          "steps": 12734,
+          "wall_seconds": 1.5462050179994549
+        }
+      },
+      "source_sha256": "2207ede57068c07a0dc742f053bd7929daa98a5d59fbac61c3274172b7d37ef2",
+      "material_builder_sha256": "cea4709e76f6edd43c42628fa7549fbffb74fede453fdcfffd35afe665288049",
+      "protocol_sha256": "2c30c4a9133c831800b14dfff9461a5c035a35b4a975405b52a4b00e0ce79666",
+      "numerical_sha256": "b15fdafd723173e5bbba2cf153b7fa38e33b8e5a399137121c86684a5d55e65b",
+      "meep_version": "1.35.0",
+      "valid_bins": 9,
+      "one_dimensional_job": "37ad65a6d4d148e8a6b3334ea6b95a85",
+      "valid": 9,
+      "max_settling": 2.2217981696984793e-12,
+      "errors": {
+        "R": 0.07336246466360101,
+        "T": 0.0680596168712212,
+        "A": 0.05579825097834945,
+        "complex_rt": 0.10829943540462614,
+        "phase_rt_rad": 0.18608613462299436,
+        "analytical_agreement": 4.996003610813204e-16,
+        "previous_1d": 0.04165991035928983,
+        "flux_vs_modal": 1.0016470319285098e-06,
+        "original_control_repeat": 0.0
+      },
+      "wavelength_um": [
+        1.42,
+        1.4480121396054628,
+        1.4771517027863774,
+        1.5074881516587677,
+        1.5390967741935484,
+        1.5720593080724876,
+        1.6064646464646466,
+        1.6424096385542168,
+        1.68
+      ],
+      "powers": {
+        "R": [
+          0.2070330803714974,
+          0.2610051133729007,
+          0.29533873647906106,
+          0.3093763951042932,
+          0.30664923878083,
+          0.29082128890536013,
+          0.26494467914572384,
+          0.23163625332432192,
+          0.19337958930941293
+        ],
+        "T": [
+          0.3091973778680653,
+          0.3449717363104658,
+          0.37480156559836164,
+          0.40528349861189344,
+          0.43947328838117294,
+          0.478497751252306,
+          0.5224679246074082,
+          0.5708328562079349,
+          0.6224760539235283
+        ],
+        "A": [
+          0.48376954176043735,
+          0.39402315031663343,
+          0.3298596979225773,
+          0.2853401062838134,
+          0.2538774728379971,
+          0.23068095984233394,
+          0.21258739624686795,
+          0.1975308904677432,
+          0.18414435676705876
+        ]
+      },
+      "native_complex": {
+        "r": [
+          [
+            -0.4380166899959273,
+            -0.12318465674145106
+          ],
+          [
+            -0.5015327826952563,
+            -0.09731382869280994
+          ],
+          [
+            -0.5418054958386702,
+            -0.042255664212905525
+          ],
+          [
+            -0.5556958916157934,
+            0.024051427101561065
+          ],
+          [
+            -0.5462634434980721,
+            0.09080467542180073
+          ],
+          [
+            -0.51749647104536,
+            0.15171911995842505
+          ],
+          [
+            -0.4731260701629323,
+            0.20272247255275844
+          ],
+          [
+            -0.41671668871957324,
+            0.24079753874762966
+          ],
+          [
+            -0.3519952368246047,
+            0.2635885857965086
+          ]
+        ],
+        "t": [
+          [
+            0.26680183212064795,
+            -0.48786694932648483
+          ],
+          [
+            0.14889659231026708,
+            -0.5681562646920791
+          ],
+          [
+            0.03512913161730422,
+            -0.6112016931506128
+          ],
+          [
+            -0.07062991301694097,
+            -0.6326886390627801
+          ],
+          [
+            -0.17080630560123441,
+            -0.6405454662613971
+          ],
+          [
+            -0.2683626386405962,
+            -0.6375572487503869
+          ],
+          [
+            -0.365182065640286,
+            -0.6237868093684749
+          ],
+          [
+            -0.4617609558304236,
+            -0.5980047456989855
+          ],
+          [
+            -0.5572226400044722,
+            -0.5585507885501324
+          ]
+        ]
+      }
+    },
+    {
+      "schema": "isophotonix-3d-periodic-material-control-v1",
+      "resolution": 64,
+      "dimensions": 3,
+      "grid": [
+        4,
+        4,
+        512
+      ],
+      "cells": 8192,
+      "transverse_period_um": 0.0625,
+      "stage_records": {
+        "reference": {
+          "steps": 25467,
+          "wall_seconds": 3.3054643439991196
+        },
+        "film": {
+          "steps": 25467,
+          "wall_seconds": 5.030086561999269
+        }
+      },
+      "source_sha256": "2207ede57068c07a0dc742f053bd7929daa98a5d59fbac61c3274172b7d37ef2",
+      "material_builder_sha256": "cea4709e76f6edd43c42628fa7549fbffb74fede453fdcfffd35afe665288049",
+      "protocol_sha256": "2c30c4a9133c831800b14dfff9461a5c035a35b4a975405b52a4b00e0ce79666",
+      "numerical_sha256": "3b3171e40965726cbbc18ce39b33fbf9bcda206075076c4e3857696f29f4dda5",
+      "meep_version": "1.35.0",
+      "valid_bins": 9,
+      "one_dimensional_job": "7e6f9632489d41cb928a2dc2cdf76335",
+      "valid": 9,
+      "max_settling": 1.70695851247305e-12,
+      "errors": {
+        "R": 0.03635324731550944,
+        "T": 0.03394713802676508,
+        "A": 0.024179000814521068,
+        "complex_rt": 0.0550634398795661,
+        "phase_rt_rad": 0.085065356887828,
+        "analytical_agreement": 4.996003610813204e-16,
+        "previous_1d": 0.022159594205032142,
+        "flux_vs_modal": 8.009547280973806e-08,
+        "original_control_repeat": 0.0
+      },
+      "wavelength_um": [
+        1.42,
+        1.4480121396054628,
+        1.4771517027863774,
+        1.5074881516587677,
+        1.5390967741935484,
+        1.5720593080724876,
+        1.6064646464646466,
+        1.6424096385542168,
+        1.68
+      ],
+      "powers": {
+        "R": [
+          0.24253432521178328,
+          0.2844368351270714,
+          0.3047649990109317,
+          0.30619812801276325,
+          0.29283792061452524,
+          0.26826621503324155,
+          0.2354951193373408,
+          0.1972793130271444,
+          0.15637037196132136
+        ],
+        "T": [
+          0.3053153831916077,
+          0.3415124561220677,
+          0.3755309465703365,
+          0.41196500126979274,
+          0.4527263259295132,
+          0.4982866411278016,
+          0.5482533741010244,
+          0.6015702672436288,
+          0.6565885327679845
+        ],
+        "A": [
+          0.45215029159660897,
+          0.3740507087508609,
+          0.31970405441873184,
+          0.281836870717444,
+          0.25443575345596153,
+          0.23344714383895687,
+          0.21625150656163483,
+          0.20115041972922676,
+          0.18704109527069412
+        ]
+      },
+      "native_complex": {
+        "r": [
+          [
+            -0.47406252830525913,
+            -0.13341305958791527
+          ],
+          [
+            -0.5257044884985101,
+            -0.08984222781961297
+          ],
+          [
+            -0.551420691443648,
+            -0.026461671503154375
+          ],
+          [
+            -0.5517429307854942,
+            0.04216475235308027
+          ],
+          [
+            -0.530360254705084,
+            0.1074984690294879
+          ],
+          [
+            -0.49120753188794214,
+            0.16426008538229206
+          ],
+          [
+            -0.4380884016746994,
+            0.20874307570659195
+          ],
+          [
+            -0.37492833959793687,
+            0.23813452751224154
+          ],
+          [
+            -0.30603552237183046,
+            0.2504249009342366
+          ]
+        ],
+        "t": [
+          [
+            0.21487894585595174,
+            -0.5090603321998708
+          ],
+          [
+            0.1017612603197358,
+            -0.5754625113942755
+          ],
+          [
+            -0.0064290196827826275,
+            -0.6127720736752409
+          ],
+          [
+            -0.109353814060192,
+            -0.6324608641017101
+          ],
+          [
+            -0.20963320190989992,
+            -0.6393592468921651
+          ],
+          [
+            -0.3093944920262367,
+            -0.6344774932427694
+          ],
+          [
+            -0.40942612240539916,
+            -0.6169470191135568
+          ],
+          [
+            -0.5090626937677118,
+            -0.5851712920654855
+          ],
+          [
+            -0.6062776632094072,
+            -0.5376020162362908
+          ]
+        ]
+      }
+    },
+    {
+      "schema": "isophotonix-3d-periodic-material-control-v1",
+      "resolution": 128,
+      "dimensions": 3,
+      "grid": [
+        4,
+        4,
+        1024
+      ],
+      "cells": 16384,
+      "transverse_period_um": 0.03125,
+      "stage_records": {
+        "reference": {
+          "steps": 50933,
+          "wall_seconds": 10.671569979998822
+        },
+        "film": {
+          "steps": 50933,
+          "wall_seconds": 20.650591719999284
+        }
+      },
+      "source_sha256": "2207ede57068c07a0dc742f053bd7929daa98a5d59fbac61c3274172b7d37ef2",
+      "material_builder_sha256": "cea4709e76f6edd43c42628fa7549fbffb74fede453fdcfffd35afe665288049",
+      "protocol_sha256": "2c30c4a9133c831800b14dfff9461a5c035a35b4a975405b52a4b00e0ce79666",
+      "numerical_sha256": "bccaa922d84250bee6459006bafe2d0e32f09c66401e0b7ef9784b2c229123bc",
+      "meep_version": "1.35.0",
+      "valid_bins": 9,
+      "one_dimensional_job": "862995f1c96749da8d2c8439a27f3f35",
+      "valid": 9,
+      "max_settling": 1.4279329858943373e-12,
+      "errors": {
+        "R": 0.01799926816000212,
+        "T": 0.016876465255616258,
+        "A": 0.011190358863104433,
+        "complex_rt": 0.027746178724323143,
+        "phase_rt_rad": 0.04074295747024817,
+        "analytical_agreement": 4.996003610813204e-16,
+        "previous_1d": 0.01141633325679224,
+        "flux_vs_modal": 7.9558301613325e-08,
+        "original_control_repeat": 0.0
+      },
+      "wavelength_um": [
+        1.42,
+        1.4480121396054628,
+        1.4771517027863774,
+        1.5074881516587677,
+        1.5390967741935484,
+        1.5720593080724876,
+        1.6064646464646466,
+        1.6424096385542168,
+        1.68
+      ],
+      "powers": {
+        "R": [
+          0.25763033752358266,
+          0.29290540243252433,
+          0.30654092339682,
+          0.30214537774272493,
+          0.28391269905158645,
+          0.2553962487582511,
+          0.21965070410166002,
+          0.1795550281256219,
+          0.13801639280581404
+        ],
+        "T": [
+          0.303208012831225,
+          0.3404344983762581,
+          0.37691195758506696,
+          0.4164471925820427,
+          0.46050159566197185,
+          0.5092453237778024,
+          0.5620123050484565,
+          0.6174607223811309,
+          0.6736592055391333
+        ],
+        "A": [
+          0.43916164964519233,
+          0.3666600991912175,
+          0.3165471190181131,
+          0.2814074296752323,
+          0.2555857052864417,
+          0.23535842746394653,
+          0.21833699084988356,
+          0.20298424949324712,
+          0.1883244016550527
+        ]
+      },
+      "native_complex": {
+        "r": [
+          [
+            -0.4889634646546015,
+            -0.13618027667966834
+          ],
+          [
+            -0.5343578699522666,
+            -0.08583163316983314
+          ],
+          [
+            -0.5533179429530561,
+            -0.019498138450080967
+          ],
+          [
+            -0.5474272606899216,
+            0.049686738635711686
+          ],
+          [
+            -0.5205049877230054,
+            0.11396164621073415
+          ],
+          [
+            -0.47650436470352314,
+            0.16834440643140733
+          ],
+          [
+            -0.41936979399759533,
+            0.20923594333688106
+          ],
+          [
+            -0.3533066611599561,
+            0.23394322239728566
+          ],
+          [
+            -0.28297287359319573,
+            0.24071299428203566
+          ]
+        ],
+        "t": [
+          [
+            0.19144837481054783,
+            -0.5162901631966516
+          ],
+          [
+            0.08083529485771108,
+            -0.5778409413337938
+          ],
+          [
+            -0.025343777270009107,
+            -0.613408225033505
+          ],
+          [
+            -0.12771391171412128,
+            -0.632563316464621
+          ],
+          [
+            -0.22874082144505725,
+            -0.6388890610009005
+          ],
+          [
+            -0.3300679819242303,
+            -0.6326930148865786
+          ],
+          [
+            -0.4319037439275851,
+            -0.6127572610991986
+          ],
+          [
+            -0.5329740245272065,
+            -0.5774074917771709
+          ],
+          [
+            -0.6306717479637627,
+            -0.52527359714673
+          ]
+        ]
+      }
+    },
+    {
+      "schema": "isophotonix-3d-periodic-material-control-v1",
+      "resolution": 192,
+      "dimensions": 3,
+      "grid": [
+        4,
+        4,
+        1536
+      ],
+      "cells": 24576,
+      "transverse_period_um": 0.020833333333333332,
+      "stage_records": {
+        "reference": {
+          "steps": 76398,
+          "wall_seconds": 24.409801185000106
+        },
+        "film": {
+          "steps": 76398,
+          "wall_seconds": 48.23749689000033
+        }
+      },
+      "source_sha256": "2207ede57068c07a0dc742f053bd7929daa98a5d59fbac61c3274172b7d37ef2",
+      "material_builder_sha256": "cea4709e76f6edd43c42628fa7549fbffb74fede453fdcfffd35afe665288049",
+      "protocol_sha256": "2c30c4a9133c831800b14dfff9461a5c035a35b4a975405b52a4b00e0ce79666",
+      "numerical_sha256": "0d33f602fb469cb834809b63baa27038ec286ab4b1ff380a9ec915d505db8808",
+      "meep_version": "1.35.0",
+      "valid_bins": 9,
+      "one_dimensional_job": "3cec151204724759b477cd13b8858cb5",
+      "valid": 9,
+      "max_settling": 1.4811030161378114e-12,
+      "errors": {
+        "R": 0.01195037106520351,
+        "T": 0.011221445733112234,
+        "A": 0.007265158146005479,
+        "complex_rt": 0.018543291849901902,
+        "phase_rt_rad": 0.02678281688726622,
+        "analytical_agreement": 4.996003610813204e-16,
+        "previous_1d": 0.007685881762874418,
+        "flux_vs_modal": 7.955875813703273e-08
+      },
+      "wavelength_um": [
+        1.42,
+        1.4480121396054628,
+        1.4771517027863774,
+        1.5074881516587677,
+        1.5390967741935484,
+        1.5720593080724876,
+        1.6064646464646466,
+        1.6424096385542168,
+        1.68
+      ],
+      "powers": {
+        "R": [
+          0.2622510488914964,
+          0.29528485864604703,
+          0.30674289768869084,
+          0.3004678893622244,
+          0.28067042150980287,
+          0.25090045445459186,
+          0.21423651147762282,
+          0.17360572776299896,
+          0.13196749571101543
+        ],
+        "T": [
+          0.3025125021804102,
+          0.340175249598804,
+          0.37751322793977443,
+          0.41809690580078634,
+          0.4632489569135974,
+          0.5130391015958434,
+          0.5667052889896247,
+          0.6228057487325017,
+          0.6793142250616373
+        ],
+        "A": [
+          0.4352364489280934,
+          0.36453989175514895,
+          0.3157438743715348,
+          0.2814352048369893,
+          0.2560806215765998,
+          0.2360604439495647,
+          0.21905819953275252,
+          0.2035885235044993,
+          0.1887182792273473
+        ]
+      },
+      "native_complex": {
+        "r": [
+          [
+            -0.4934685475239554,
+            -0.136893540739124
+          ],
+          [
+            -0.5367856867585976,
+            -0.0845339289111049
+          ],
+          [
+            -0.5535719319304845,
+            -0.017349751221325437
+          ],
+          [
+            -0.5456817942236806,
+            0.05195448792018939
+          ],
+          [
+            -0.5169654976825009,
+            0.11583218773590967
+          ],
+          [
+            -0.47139346693278034,
+            0.16937725286379401
+          ],
+          [
+            -0.41297326670322293,
+            0.20902055512817752
+          ],
+          [
+            -0.3460172972627468,
+            0.23211582832280703
+          ],
+          [
+            -0.2753060445060944,
+            0.2370107119297011
+          ]
+        ],
+        "t": [
+          [
+            0.1840110609631114,
+            -0.518316921992366
+          ],
+          [
+            0.07420265492088492,
+            -0.5785060203675465
+          ],
+          [
+            -0.031421766419725904,
+            -0.613617063431941
+          ],
+          [
+            -0.1337229258678966,
+            -0.6326255487238208
+          ],
+          [
+            -0.23508955776563029,
+            -0.638734574563768
+          ],
+          [
+            -0.3369952921482021,
+            -0.6320389819194631
+          ],
+          [
+            -0.4394489535549407,
+            -0.6112200145684794
+          ],
+          [
+            -0.5409688653285754,
+            -0.5745941484888404
+          ],
+          [
+            -0.6387550544489099,
+            -0.5208706225903008
+          ]
+        ]
+      }
+    }
+  ],
+  "interface_control": {
+    "unsmoothed_1d_vs_3d": 1.897493359967068e-07,
+    "unsmoothed_vs_default_averaging_1d": 0.011416386693332411,
+    "measured_1d_stages": {
+      "schema": "isophotonix-3d-periodic-material-control-v1",
+      "resolution": 128,
+      "dimensions": 1,
+      "grid": [
+        1024
+      ],
+      "cells": 1024,
+      "transverse_period_um": 0.0,
+      "stage_records": {
+        "reference": {
+          "steps": 50933,
+          "wall_seconds": 0.6671199970005546
+        },
+        "film": {
+          "steps": 50933,
+          "wall_seconds": 0.8018624289998115
+        }
+      },
+      "source_sha256": "2207ede57068c07a0dc742f053bd7929daa98a5d59fbac61c3274172b7d37ef2",
+      "material_builder_sha256": "cea4709e76f6edd43c42628fa7549fbffb74fede453fdcfffd35afe665288049",
+      "protocol_sha256": "2c30c4a9133c831800b14dfff9461a5c035a35b4a975405b52a4b00e0ce79666",
+      "numerical_sha256": "919bf05309f8868f76a55d6b35ef32175d23308db86d5ec39bc0afee5dbad7af",
+      "meep_version": "1.35.0",
+      "valid_bins": 9
+    }
+  },
+  "original_finite_r24_failure": {
+    "job": "4788967a353e4da397e9b3f0ee580ec9",
+    "maximum_bulk_epsilon_inf_error": 0.6617647409439087,
+    "affected_homogeneous_samples": 276,
+    "recovery": "Numerical face cracks in adjacent native cuboids closed with 1e-10 grid cells of total width. Each solid is still compiled from its original cell-centre labels."
+  },
+  "finite": {
+    "guide-r16": {
+      "job": "135b5c16c01a4b53815ddbb2e2117324",
+      "resolution": 16,
+      "cells": 137904,
+      "grid_shape": [
+        68,
+        52,
+        39
+      ],
+      "time_steps": 432,
+      "cpu_seconds": 3.142946716001461,
+      "device": "CPU",
+      "grid_check": {
+        "bulk_voxels": 135561,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "materials": [
+        {
+          "object_id": "patterned-guide",
+          "material_id": "guide-lorentz",
+          "homogeneous_cells": 390,
+          "position_um": [
+            -0.09375,
+            -0.09375,
+            -0.0625
+          ],
+          "native_epsilon": [
+            4.382671352136929,
+            0.3441701077708877
+          ],
+          "analytic_epsilon": [
+            4.382671352136926,
+            0.34417010777088786
+          ],
+          "complex_error": 2.6697343572326224e-15
+        },
+        {
+          "object_id": "cylinder",
+          "material_id": "inclusion-lorentz",
+          "homogeneous_cells": 42,
+          "position_um": [
+            0.40625,
+            0.34375,
+            0.0625
+          ],
+          "native_epsilon": [
+            3.1830437165599057,
+            0.15057442214976335
+          ],
+          "analytic_epsilon": [
+            3.1830437165599066,
+            0.1505744221497634
+          ],
+          "complex_error": 8.899114524108741e-16
+        }
+      ],
+      "native_cuboids": 39,
+      "cuboid_total_padding_cells": 1e-10,
+      "sample_times": 144,
+      "components_peak_abs": [
+        0.2024089718794163,
+        0.485306012717415,
+        0.02714125721264698
+      ],
+      "field_peak_abs": 23.5474910736084,
+      "trace_and_volume_finite": true,
+      "input_objects": [
+        {
+          "id": "patterned-guide",
+          "sampled_cells_before_overlaps": 1225,
+          "label": 1,
+          "material_id": "guide-lorentz",
+          "assigned_cells": 1198
+        },
+        {
+          "id": "cylinder",
+          "sampled_cells_before_overlaps": 180,
+          "label": 2,
+          "material_id": "inclusion-lorentz",
+          "assigned_cells": 180
+        }
+      ],
+      "source_um": {
+        "x": -0.8125,
+        "y": -0.15625,
+        "z": 0.03125
+      },
+      "probe_um": {
+        "x": 0.75,
+        "y": 0.15,
+        "z": 0.0
+      },
+      "sha256": {
+        "arrays.npz": "b064d408a299638938b347f89297a7f545d69de974813222e9b73fa9298aa23d",
+        "project.json": "535c80d2f7c11ece9b6c258dba7585627f7a0077dafdae21bf95c91ff7102691",
+        "config.json": "29b66f34ee8693d07de6283137845ec2e93a4fd62888963e5618da78d3b16c0c",
+        "implementation.zip": "9301875771f04ff86869a51ac50ac2aa1e1d58092e1a067250b4d481dc3f90f3",
+        "metadata.json": "c6f979184549efb89bd96f7efb52af230257c74c6dd80d4953bf92e21417abea"
+      }
+    },
+    "guide-r24": {
+      "job": "1b9126fd7b5a441a9e25d6124a65d748",
+      "resolution": 24,
+      "cells": 451066,
+      "grid_shape": [
+        101,
+        77,
+        58
+      ],
+      "time_steps": 648,
+      "cpu_seconds": 11.512641568000618,
+      "device": "CPU",
+      "grid_check": {
+        "bulk_voxels": 445555,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "materials": [
+        {
+          "object_id": "patterned-guide",
+          "material_id": "guide-lorentz",
+          "homogeneous_cells": 2201,
+          "position_um": [
+            -0.041666666666666664,
+            -0.08333333333333333,
+            -0.020833333333333332
+          ],
+          "native_epsilon": [
+            4.382671352136929,
+            0.3441701077708877
+          ],
+          "analytic_epsilon": [
+            4.382671352136926,
+            0.34417010777088786
+          ],
+          "complex_error": 2.6697343572326224e-15
+        },
+        {
+          "object_id": "cylinder",
+          "material_id": "inclusion-lorentz",
+          "homogeneous_cells": 264,
+          "position_um": [
+            0.375,
+            0.4583333333333333,
+            0.020833333333333332
+          ],
+          "native_epsilon": [
+            3.183043716559906,
+            0.15057442214976335
+          ],
+          "analytic_epsilon": [
+            3.1830437165599066,
+            0.1505744221497634
+          ],
+          "complex_error": 4.47545209131181e-16
+        }
+      ],
+      "native_cuboids": 68,
+      "cuboid_total_padding_cells": 1e-10,
+      "sample_times": 129,
+      "components_peak_abs": [
+        0.18356839829445748,
+        0.44002220544789206,
+        0.015368931722060497
+      ],
+      "field_peak_abs": 26.700551986694336,
+      "trace_and_volume_finite": true,
+      "input_objects": [
+        {
+          "id": "patterned-guide",
+          "sampled_cells_before_overlaps": 4416,
+          "label": 1,
+          "material_id": "guide-lorentz",
+          "assigned_cells": 4321
+        },
+        {
+          "id": "cylinder",
+          "sampled_cells_before_overlaps": 640,
+          "label": 2,
+          "material_id": "inclusion-lorentz",
+          "assigned_cells": 640
+        }
+      ],
+      "source_um": {
+        "x": -0.8125,
+        "y": -0.16666666666666666,
+        "z": 0.0
+      },
+      "probe_um": {
+        "x": 0.75,
+        "y": 0.15,
+        "z": 0.0
+      },
+      "sha256": {
+        "arrays.npz": "9caaa1b2f4a7ed52f70075cc51b262b4999f79c6e00dbdade3cd8856b83e9af5",
+        "project.json": "b5fa36119ed795522ecf7847faf81217c348eadcde51ef8e181018edcbca34a1",
+        "config.json": "64f5719cdfebb0c594daf64eb4da621b29f96781c91ac91eb7c8f976b6baae07",
+        "implementation.zip": "9301875771f04ff86869a51ac50ac2aa1e1d58092e1a067250b4d481dc3f90f3",
+        "metadata.json": "38d2fe03b829a5e4fd86f0d51d407a71e011a727cf37b5c013febce1e1167fd9"
+      }
+    },
+    "weak-r24": {
+      "job": "4fee9cbda5ca46ccb09105581dc67edc",
+      "resolution": 24,
+      "cells": 451066,
+      "grid_shape": [
+        101,
+        77,
+        58
+      ],
+      "time_steps": 648,
+      "cpu_seconds": 11.669484326999736,
+      "device": "CPU",
+      "grid_check": {
+        "bulk_voxels": 445555,
+        "maximum_bulk_error": 0.0,
+        "rule": "Compare only uniform 3x3x3 neighborhoods. Interface values include Meep interpolation."
+      },
+      "materials": [
+        {
+          "object_id": "patterned-guide",
+          "material_id": "guide-lorentz",
+          "homogeneous_cells": 2201,
+          "position_um": [
+            -0.041666666666666664,
+            -0.08333333333333333,
+            -0.020833333333333332
+          ],
+          "native_epsilon": [
+            2.2500000266583924,
+            4.3021263471361e-09
+          ],
+          "analytic_epsilon": [
+            2.2500000266583924,
+            4.302126347136098e-09
+          ],
+          "complex_error": 1.6543612251060553e-24
+        },
+        {
+          "object_id": "cylinder",
+          "material_id": "inclusion-lorentz",
+          "homogeneous_cells": 264,
+          "position_um": [
+            0.375,
+            0.4583333333333333,
+            0.020833333333333332
+          ],
+          "native_epsilon": [
+            2.2500000266583924,
+            4.3021263471361e-09
+          ],
+          "analytic_epsilon": [
+            2.2500000266583924,
+            4.302126347136098e-09
+          ],
+          "complex_error": 1.6543612251060553e-24
+        }
+      ],
+      "native_cuboids": 68,
+      "cuboid_total_padding_cells": 1e-10,
+      "sample_times": 129,
+      "components_peak_abs": [
+        0.10385499736652913,
+        0.35156225100058003,
+        0.012181178427646554
+      ],
+      "field_peak_abs": 56.177616119384766,
+      "trace_and_volume_finite": true,
+      "input_objects": [
+        {
+          "id": "patterned-guide",
+          "sampled_cells_before_overlaps": 4416,
+          "label": 1,
+          "material_id": "guide-lorentz",
+          "assigned_cells": 4321
+        },
+        {
+          "id": "cylinder",
+          "sampled_cells_before_overlaps": 640,
+          "label": 2,
+          "material_id": "inclusion-lorentz",
+          "assigned_cells": 640
+        }
+      ],
+      "source_um": {
+        "x": -0.8125,
+        "y": -0.16666666666666666,
+        "z": 0.0
+      },
+      "probe_um": {
+        "x": 0.75,
+        "y": 0.15,
+        "z": 0.0
+      },
+      "sha256": {
+        "arrays.npz": "f3b27e20a02f2a435135289a50114cde74347d060a30e5325ad12f678db7c24e",
+        "project.json": "418de1b06e76d4ec01c99e9a47e6a0b6306fc1b590846617738ef144f3fb6701",
+        "config.json": "d2bd5ea72e78508a10775db94ac0735d3afa1b0128e2faea4b34b9f6029eab67",
+        "implementation.zip": "9301875771f04ff86869a51ac50ac2aa1e1d58092e1a067250b4d481dc3f90f3",
+        "metadata.json": "7864f8df2f7ce6e03c1fa101c59ce0ea61e2c7ca2ab5392ae26c5d1e4e7d2d5e"
+      }
+    }
+  },
+  "finite_gates": {
+    "target": true,
+    "nonzero_probe": true,
+    "volume": true,
+    "bulk_epsilon_inf": true,
+    "native_poles": true,
+    "matched_material_layout": true,
+    "physical_change": true,
+    "timing": true,
+    "exports": true
+  },
+  "guide_vs_weak_probe_relative_l2": 1.614025805784137,
+  "replay_sha256": "c14baefffc75ef65a8b4a638a1579152fbcab6e61aa6300f7da6d9e342cf760f",
+  "scope": "Native passive isotropic dispersion under an Ey point current. Agreement on an infinite uniform film and material assignment in the finite device do not qualify the finite device scattering matrix."
+}

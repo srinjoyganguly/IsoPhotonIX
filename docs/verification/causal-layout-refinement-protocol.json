@@ -1,0 +1,21 @@
+{
+  "schema": "isophotonix-3d-lorentz-refinement-v1",
+  "decision": "The preregistered three-dimensional uniform film had maximum complex 1D-vs-3D differences 0.041660, 0.022160 and 0.011416 at 32,64,128 cells/µm. The fine result exceeds 0.01. Preserve these results; test a prospectively selected 192 cells/µm on the identical physical system at the same frequencies and planes.",
+  "additional_resolution": 192,
+  "native_3d": {
+    "transverse_cells": 4,
+    "periodic": true,
+    "eps_averaging": false
+  },
+  "controls": [
+    "Repeat 3D at the three original resolutions with the post-seam-fix native builder. The single rectangular block is unchanged, so all raw spectral quantities should replay to absolute error ≤1e-12.",
+    "Run independent 1D normal incidence at resolution 128 using identical native unsmoothed material geometry as 3D. Compare unsmoothed 1D to original 1D (default subpixel averaging) and unsmoothed 3D. Use these controlled comparisons to separate discretization choices. Do not infer a cause that the comparisons do not support."
+  ],
+  "gates": "Use the original fine-mesh numerical power, phase, amplitude and cross-dimensional thresholds unchanged, evaluated at 192 separately from the primary 128 row.",
+  "estimated_fine_cells": 24576,
+  "estimated_steps_per_stage": 76400,
+  "estimated_fine_cpu_seconds": [
+    60,
+    180
+  ]
+}

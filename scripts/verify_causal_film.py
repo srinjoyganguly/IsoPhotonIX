@@ -98,13 +98,15 @@ def analyze(state,receipt):
     return report
 
 
-def replay(state,receipt,notebook_python):
+def replay(state,receipt,notebook_python,*,case='film'):
+    if case not in ('film','layout'):raise ValueError('Unknown causal replay benchmark.')
+    marker='r192.json' if case=='film' else 'guide-r24.json'
     import subprocess,tempfile
     from backend.runtime import interpreter
     from fastapi.testclient import TestClient
     os.environ['MEEP_PYTHON']=str(interpreter('meep','cpu'));os.environ['ISOPHOTONIX_DATA_DIR']=str(state)
     from backend.app import app
-    job=json.loads((state/'r192.json').read_bytes())['job'];folder=state/'runs'/job
+    job=json.loads((state/marker).read_bytes())['job'];folder=state/'runs'/job
     with TestClient(app) as c:
         response=c.get('/api/jobs/'+job+'/reproduce');response.raise_for_status();archive=response.content
         download=c.get('/api/jobs/'+job+'/export');download.raise_for_status()
@@ -133,16 +135,17 @@ def replay(state,receipt,notebook_python):
             check=json.loads((output/'reproduction-check.json').read_bytes())
             m=json.loads((output/'metadata.json').read_bytes())
             with np.load(folder/'arrays.npz') as a,np.load(output/'arrays.npz') as b:
-                error=max(float(np.max(abs(a[k]-b[k]))) for k in ('r','t','R','T','A','field'))
+                keys=('r','t','R','T','A','field') if case=='film' else ('fields','epsilon','design_epsilon','probe_electric','probe_times_fs')
+                error=max(float(np.max(abs(a[k]-b[k]))) for k in keys)
             reports[name]={'physical_results_passed':check['physical_results_passed'],'all_arrays_exact':check['all_arrays_exact'],
                     'versions_match':check['versions_match'],'runtime_source_preserved':check['recorded_implementation_preserved'],
-                    'actual_device':m['actual_device'],'native_worker_seconds':m['total_seconds'],'largest_complex_power_or_field_difference':error,
+                    'actual_device':m['actual_device'],'native_worker_seconds':m['total_seconds'] if case=='film' else m['timings']['total_s'],'largest_complex_power_or_field_difference':error,
                     'arrays_sha256':hashlib.sha256((output/'arrays.npz').read_bytes()).hexdigest()}
             if name=='notebook':
                 cells=[v for v in json.loads((run/'executed-study.ipynb').read_bytes())['cells'] if v['cell_type']=='code']
                 reports[name].update(executed_code_cells=len(cells),physical_plot_rendered=any('image/png' in o.get('data',{})
                         for cell in cells for o in cell['outputs']))
-    report={'schema':'isophotonix-causal-film-export-qualification-v1','input_job':job,
+    report={'schema':f'isophotonix-causal-{case}-export-qualification-v1','input_job':job,
             'bundle_sha256':hashlib.sha256(archive).hexdigest(),'replays':reports,
             'passed':all(r['physical_results_passed'] and r['runtime_source_preserved'] and
                          r['largest_complex_power_or_field_difference']<=1e-9 for r in reports.values())

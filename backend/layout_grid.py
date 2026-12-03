@@ -4,7 +4,8 @@ import math
 
 import numpy as np
 
-from .geometry_draft import geometry_bounds, validate_geometry
+from .geometry_draft import geometry_bounds, validate_geometry, evaluate_material
+from .voxel_material import cuboid_ranges
 
 AXES = 'xyz'
 MAX_CELLS = 1_200_000
@@ -18,16 +19,31 @@ def layout_spec(config):
     resolution, pml = config['resolution'], config['pml_um']
     materials = {m['id']: m for m in scene.get('materials', [])}
     bounds = [geometry_bounds(obj) for obj in objects]
+    uses_lorentz = False
+    largest_index = config['cladding_index']
     for obj in objects:
         model = materials.get(obj.get('material_id'))
-        if model and (model['model'] != 'constant-nk' or model['k'] != 0):
-            raise ValueError(f"{obj['name']} needs a constant, lossless material for this study.")
-        if not 1 <= obj['refractive_index'] <= 5:
-            raise ValueError('Layout core indices must be in [1,5].')
+        if model and model['model'] == 'lorentz':
+            if (config['solver'],config['device']) != ('meep','cpu'):
+                raise ValueError('Finite causal Lorentz solids require explicit Meep CPU execution.')
+            if not config.get('field_probe_um'):
+                raise ValueError('For a causal solid, select an explicit field probe in the finite layout.')
+            if config.get('interface_sampling','cell-center') != 'cell-center':
+                raise ValueError('Causal solids require the labelled cell-center material grid.')
+            nk = evaluate_material(model, config['wavelength_um'])
+            largest_index = max(largest_index, nk['n'], nk['k'], math.sqrt(model['epsilon_inf']))
+            if any(max(p['resonance_per_um'],p['gamma_per_um'])*.5/resolution > .1 for p in model['poles']):
+                raise ValueError('Refine the time step to resolve every Lorentz pole.')
+            uses_lorentz = True
+        else:
+            if model and (model['model'] != 'constant-nk' or model['k'] != 0):
+                raise ValueError(f"{obj['name']} needs a constant, lossless or validated passive Lorentz material.")
+            if not 1 <= obj['refractive_index'] <= 5:
+                raise ValueError('Layout core indices must be in [1,5].')
+            largest_index = max(largest_index, obj['refractive_index'])
         if obj['size']['z'] * resolution < 2:
             raise ValueError(f"{obj['name']} is thinner than two grid cells. Increase thickness or resolution.")
-    max_n = max(config['cladding_index'], *(o['refractive_index'] for o in objects))
-    if config['wavelength_um'] * resolution / max_n < 10 or pml * resolution < 8:
+    if config['wavelength_um'] * resolution / largest_index < 10 or pml * resolution < 8:
         raise ValueError('Use at least ten cells per material wavelength and eight per PML.')
     grid = []
     for axis in AXES:
@@ -46,15 +62,26 @@ def layout_spec(config):
     for a in AXES:
         if max(abs(source[a]), abs(actual[a])) + pml + 1/resolution >= domain[a]/2:
             raise ValueError('Place the dipole at least one grid cell inside all absorbing layers.')
+    probe = config.get('field_probe_um')
+    if probe:
+        if config['solver'] != 'meep' or config['device'] != 'cpu':
+            raise ValueError('The native interpolated point-probe recorder requires Meep CPU.')
+        if any(abs(probe[a])+pml+1/resolution >= domain[a]/2 for a in AXES):
+            raise ValueError('Place the field probe at least one grid cell inside all absorbing layers.')
     courant = .5 if config['solver']=='meep' else .99 / math.sqrt(3)
     steps = math.ceil(config['duration_fs']*.299792458*resolution/courant)
     if steps*cells > 1_200_000_000:
         raise ValueError('The layout grid × time steps exceeds 1.2 billion cell updates.')
-    return {'domain':domain, 'grid':grid, 'cells':cells, 'estimated_steps':steps,
+    spec = {'domain':domain, 'grid':grid, 'cells':cells, 'estimated_steps':steps,
             'cell_updates':steps*cells, 'source_grid_index':index, 'source_um':actual,
             'requested_source_um':dict(source), 'pml_um':pml, 'grid_spacing_um':1/resolution,
             'planning_memory_mib':round(cells*1024/2**20),
             'note':'Planning estimate. The finite structure ends inside cladding on every side.'}
+    if uses_lorentz:
+        spec['native_lorentz'] = True
+    if probe:
+        spec['field_probe_um'] = dict(probe)
+    return spec
 
 
 def yee_permittivity(epsilon):
@@ -111,13 +138,15 @@ def _footprint(obj, x, y):
     return mask
 
 
-def rasterize(config):
+def rasterize(config, *, include_labels=False):
     """Return physical permittivity in [x,y,z]. Last solid wins on overlap."""
     spec = layout_spec(config)
     axes = [(np.arange(n)+.5-n/2)/config['resolution'] for n in spec['grid']]
     epsilon = np.full(spec['grid'],config['cladding_index']**2,dtype=np.float32)
+    labels = np.zeros(epsilon.shape,dtype=np.uint8) if include_labels or spec.get('native_lorentz') else None
+    materials = {m['id']:m for m in config['geometry'].get('materials',[])}
     records = []
-    for obj in config['geometry']['objects']:
+    for label,obj in enumerate(config['geometry']['objects'],1):
         bounds = geometry_bounds(obj)
         sections = [slice(np.searchsorted(axis,bounds['min'][a]-1e-12),
                           np.searchsorted(axis,bounds['max'][a]+1e-12,side='right')) for a,axis in zip(AXES,axes)]
@@ -127,8 +156,20 @@ def rasterize(config):
         count = int(np.count_nonzero(footprint)*slab.shape[2])
         if count == 0:
             raise ValueError(f"{obj['name']} covers zero cell centres. Refine the grid or enlarge the feature.")
-        slab[footprint,:] = obj['refractive_index']**2
+        material = materials.get(obj.get('material_id'),{})
+        slab[footprint,:] = material['epsilon_inf'] if material.get('model')=='lorentz' else obj['refractive_index']**2
+        if labels is not None:
+            labels[tuple(sections)][footprint,:] = label
         records.append({'id':obj['id'], 'sampled_cells_before_overlaps':count})
     spec.update(objects=records, epsilon_xyz_sha256=hashlib.sha256(epsilon.astype('<f4',copy=False).tobytes()).hexdigest(),
                 precedence='Last solid in editor object order wins. A polygon hole removes only that polygon. Visibility is display-only.')
+    if labels is not None:
+        counts = np.bincount(labels.ravel(),minlength=1+len(records))
+        for i,(record,obj) in enumerate(zip(records,config['geometry']['objects']),1):
+            record.update(label=i,material_id=obj.get('material_id'),assigned_cells=int(counts[i]))
+        if spec.get('native_lorentz'):
+            spec['native_cuboids'] = len(cuboid_ranges(labels))
+            spec['label_xyz_sha256'] = hashlib.sha256(labels.tobytes(order='C')).hexdigest()
+        if include_labels:
+            return spec, axes, epsilon, labels
     return spec, axes, epsilon

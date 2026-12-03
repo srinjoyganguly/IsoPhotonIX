@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 from ..layout_grid import rasterize
+from ..geometry_draft import evaluate_material
+from ..voxel_material import cuboid_ranges, native_cuboids, native_medium
 from .meep3d_adapter import C_UM_PER_FS
 from ..volume import validate_volume
 
@@ -37,7 +39,13 @@ def run(config, output_dir):
         raise ValueError('Select Meep CPU for a finite-layout field study.')
     import meep as mp
     started = time.perf_counter()
-    spec, axes, epsilon = rasterize(config)
+    scene = config['geometry']
+    materials = {m['id']:m for m in scene.get('materials', [])}
+    causal = any(materials.get(o.get('material_id'),{}).get('model')=='lorentz' for o in scene['objects'])
+    if causal:
+        spec, axes, epsilon, labels = rasterize(config, include_labels=True)
+    else:
+        spec, axes, epsilon = rasterize(config)
     counts = spec['grid']
     d = [spec['domain'][a] for a in 'xyz']
     resolution = config['resolution']
@@ -60,14 +68,75 @@ def run(config, output_dir):
         return -math.cos(2*math.pi*t/wavelength) * min(1., max(0.,t/(4*wavelength)))
     point = mp.Vector3(*(spec['source_um'][a] for a in 'xyz'))
     mp.verbosity(0)
+    material_args = {'epsilon_func':eps_at}
+    if causal:
+        media = {}
+        for i,obj in enumerate(scene['objects'],1):
+            material = materials.get(obj.get('material_id'),{})
+            media[i] = native_medium(mp, material) if material.get('model')=='lorentz' else mp.Medium(index=obj['refractive_index'])
+        ranges = cuboid_ranges(labels)
+        spec['native_cuboid_total_padding_cells'] = 1e-10 if len(ranges)>1 else 0.
+        material_args = {'geometry':native_cuboids(mp, ranges, counts, resolution, media),
+                         'default_material':mp.Medium(index=config['cladding_index'])}
+        sampling = ('Native passive Lorentz polarization in disjoint cell-centre cuboids. '
+                    'Material labels preserve individual oscillator strengths. epsilon and design_epsilon record epsilon_inf.')
+    probe = config.get('field_probe_um')
+    extra_arrays, extra_meta = {}, {}
+    if probe:
+        probe_point = mp.Vector3(*(probe[a] for a in 'xyz'))
+        times, electric = [], []
+        def sample(sim):
+            times.append(float(sim.meep_time()/C_UM_PER_FS))
+            values = [complex(sim.get_field_point(c,probe_point)) for c in (mp.Ex,mp.Ey,mp.Ez)]
+            if any(abs(v.imag)>1e-10*max(1.,abs(v.real)) for v in values):
+                raise ValueError('The real-current finite solver produced a complex-valued point field.')
+            electric.append([v.real for v in values])
     sim = mp.Simulation(cell_size=mp.Vector3(*d), dimensions=3, resolution=resolution,
-        epsilon_func=eps_at, eps_averaging=False, boundary_layers=[mp.PML(config['pml_um'])],
+        **material_args, eps_averaging=False, boundary_layers=[mp.PML(config['pml_um'])],
         sources=[mp.Source(mp.CustomSource(current,start_time=0,center_frequency=1/wavelength),
                            component=mp.Ey,center=point)], Courant=.5)
     try:
         sim.init_sim()
         initialized = time.perf_counter()
-        sim.run(until=config['duration_fs']*C_UM_PER_FS)
+        if probe:
+            sim.run(mp.at_every(wavelength/16, sample),until=config['duration_fs']*C_UM_PER_FS)
+            # Meep can invoke a final callback at the same step as the preceding sample.
+            times, indices = np.unique(np.asarray(times),return_index=True)
+            values = np.asarray(electric,dtype=np.float64)[indices]
+            if len(times)<2 or not np.isfinite(values).all():
+                raise RuntimeError('Insufficient finite samples at the selected physical probe.')
+            extra_arrays.update(probe_times_fs=times,probe_electric=values)
+            extra_meta['field_probe'] = {'position_um':probe, 'samples':len(times),
+                'sampling':'Native Meep get_field_point at the requested physical point, approximately 16 samples per optical period.',
+                'components':['Ex','Ey','Ez'],'field_units':'Arbitrary source units'}
+        else:
+            sim.run(until=config['duration_fs']*C_UM_PER_FS)
+        if causal:
+            extra_arrays['design_object_labels'] = labels.transpose(2,1,0)
+            homogeneous = np.ones(labels.shape,dtype=bool)
+            for dx in (-1,0,1):
+                for dy in (-1,0,1):
+                    for dz in (-1,0,1):
+                        homogeneous &= labels==np.roll(labels,(dx,dy,dz),(0,1,2))
+            bulk_points=[]
+            for i,obj in enumerate(scene['objects'],1):
+                material=materials.get(obj.get('material_id'),{})
+                if material.get('model')!='lorentz':
+                    continue
+                cells=np.argwhere(homogeneous & (labels==i))
+                row = {'object_id':obj['id'],'material_id':material['id'],'homogeneous_cells':len(cells)}
+                if len(cells):
+                    index=cells[len(cells)//2]
+                    coords=[float(axis[j]) for axis,j in zip(axes,index)]
+                    measured=complex(sim.get_epsilon_point(mp.Vector3(*coords),frequency=1/wavelength))
+                    nk=evaluate_material(material,wavelength)
+                    expected_c=complex(nk['n'],nk['k'])**2
+                    if not np.isfinite(measured):
+                        raise ValueError('Nonfinite native frequency-dependent permittivity.')
+                    row.update(position_um=coords,native_epsilon=[measured.real,measured.imag],
+                               analytic_epsilon=[expected_c.real,expected_c.imag],complex_error=abs(measured-expected_c))
+                bulk_points.append(row)
+            extra_meta['material_probes']=bulk_points
         vol = mp.Volume(center=mp.Vector3(),size=mp.Vector3(*d))
         fields = np.stack([np.asarray(sim.get_array(component=c,vol=vol),dtype=np.float32).transpose(2,1,0)
                            for c in (mp.Ex,mp.Ey,mp.Ez)])
@@ -92,12 +161,12 @@ def run(config, output_dir):
         # dielectric at interpolated output locations (particularly interfaces).
         output = Path(output_dir)
         output.mkdir(parents=True,exist_ok=True)
-        np.savez_compressed(output/'arrays.npz',**arrays, design_epsilon=epsilon.transpose(2,1,0),
+        np.savez_compressed(output/'arrays.npz',**arrays, **extra_arrays, design_epsilon=epsilon.transpose(2,1,0),
                             **{f'design_{a}_um':v for a,v in zip('xyz',axes)})
         actual_time,steps = float(sim.meep_time()/C_UM_PER_FS),int(sim.timestep())
     finally:
         sim.reset_meep()
-    return {'solver':'meep','device':'cpu','actual_device':'CPU','device_name':'CPU','dimensions':'3D',
+    return {**extra_meta,'solver':'meep','device':'cpu','actual_device':'CPU','device_name':'CPU','dimensions':'3D',
         'versions':{'meep':mp.__version__,'numpy':np.__version__,'python':platform.python_version()},
         'field_component':'Ey','field_components':['Ex','Ey','Ez'],'field_shape':list(fields[1].shape),
         'grid_shape':counts,'field_units':'arbitrary point-current source units','array_order':'component,z,y,x',

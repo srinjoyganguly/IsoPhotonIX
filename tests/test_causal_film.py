@@ -61,7 +61,7 @@ class CausalFilmTests(unittest.TestCase):
         bad=copy.deepcopy(native);bad['geometry']['objects'].append({**bad['geometry']['objects'][0],'id':'hidden','visible':False})
         with self.assertRaisesRegex(ValueError,'One homogeneous'):FilmStudy.model_validate(bad)
         with self.assertRaises(ValueError):FilmStudy.model_validate({**native,'device':'gpu'})
-        with self.assertRaisesRegex(ValueError,'constant, lossless'):
+        with self.assertRaisesRegex(ValueError,'field probe'):
             LayoutStudy.model_validate({**example_layout().model_dump(),'geometry':native['geometry']})
 
     def test_band_grid_underresolution_and_causal_optical_import(self):

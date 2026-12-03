@@ -44,6 +44,9 @@ def main():
         if is3d:
             from .volume import validate_volume
             validate_volume(data, allow_zero=ismodal)
+            if islayout and config.get('field_probe_um'):
+                from .causal_layout import probe_arrays
+                probe_arrays(data,metadata)
         elif data["field"].ndim != 2 or data["field"].shape != data["epsilon"].shape:
             raise RuntimeError("Field and permittivity must be matching 2D arrays.")
         if not is3d and data["field"].shape != (len(data["y_um"]), len(data["x_um"])):

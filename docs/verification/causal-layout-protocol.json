@@ -1,0 +1,46 @@
+{
+  "schema": "isophotonix-3d-lorentz-qualification-v1",
+  "solver": "Meep CPU, native auxiliary Lorentz polarization in Cartesian cuboids compiled exactly from the scene's labelled cell-centre voxels. No constant-index substitution or noncausal interpolation.",
+  "control": {
+    "geometry": "An infinite XY-uniform 0.5 µm film in vacuum. Test the same material construction and labelled voxel-to-native cuboid code as finite scenes in a fully three-dimensional periodic XY cell, kx=ky=0, four Yee cells in each transverse direction. PML in z only, 8 µm cell, identical 1D face geometry, source/monitors, wavelength grid and native parameters to causal-film-protocol.json.",
+    "resolutions": [
+      32,
+      64,
+      128
+    ],
+    "gates": {
+      "qualified_bins_each_mesh": 9,
+      "fine_max_complex_rt_ref": 0.035,
+      "fine_power_RT_A_error": 0.02,
+      "fine_phase_error_rad": 0.035,
+      "finer_error_below_coarse": true,
+      "reference_methods_agree": 1e-12,
+      "one_vs_three_dimensional_complex_error": 0.01
+    },
+    "estimated_total_cell_updates": 2200000000,
+    "estimated_cpu_minutes": [
+      1,
+      4
+    ]
+  },
+  "finite": {
+    "geometry": "12-degree rotated finite-height Lorentz polygon guide with an off-axis rectangular through-hole and separate cylinder. Guide and cylinder share epsilon_inf=2.25, have different real native oscillator strengths. Ey source (-.8,-.17,0), explicit electric probe (.75,.15,0) µm, 1.55 µm, domain 4.2×3.2×2.4 µm, .5 µm PML, 45 fs, both retained subsurface and mask footprints.",
+    "resolutions": [
+      16,
+      24
+    ],
+    "control": "At 24 cells/µm isolate the physical susceptibility effect using the same labelled cuboids, oscillator strengths reduced to 1e-8, same epsilon_inf, probe and solver.",
+    "gates": {
+      "native_device": "CPU",
+      "all_fields_finite": true,
+      "nonzero_3_component_probe_trace": true,
+      "nonzero_excited_volume": true,
+      "distinct_materials_preserved_with_identical_epsilon_inf": true,
+      "actual_material_grid_error_in_bulk": 0.00001,
+      "causal_vs_control_probe_relative_l2_min": 0.01,
+      "actual_steps_and_wall_time": true,
+      "standalone_replay_max_field_difference": 0.000001
+    },
+    "scope": "Single-mesh control vs reduced oscillator strength demonstrates response to susceptibility; finite arbitrary structure has no external scattering accuracy or device calibration claim."
+  }
+}

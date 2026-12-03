@@ -240,6 +240,10 @@ def build_passport(job, output):
     if islayout:
         passport['title'] = 'Finite-layout electric field passport'
         passport['numerical'].update(study_type='layout-3d', physical_layout=metadata['geometry_translation'])
+        if config.get('field_probe_um'):
+            passport['numerical']['point_probe']=metadata['field_probe']
+        if metadata['geometry_translation'].get('native_lorentz'):
+            passport['numerical']['native_material_probes']=metadata['material_probes']
         passport['limitations'] = ['Finite structures driven by a point Ey current at the recorded position.',
             'Field amplitudes use solver-specific source units. Near-source samples are especially mesh-sensitive.',
             'Staircase geometry and PML need refinement for quantitative comparisons.',

@@ -11,6 +11,7 @@ class LayoutSettings(StrictModel):
     schema_version: Literal[6] = 6
     study_type: Literal['layout-3d'] = 'layout-3d'
     source_um: Vec3
+    field_probe_um: Vec3 | None = Field(default=None, exclude_if=lambda value: value is None)
     wavelength_um: float = Field(1.55, ge=.5, le=3.)
     cladding_index: float = Field(1., ge=1., le=2.5)
     resolution: int = Field(16, ge=10, le=40)

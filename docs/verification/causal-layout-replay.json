@@ -1,0 +1,30 @@
+{
+  "schema": "isophotonix-causal-layout-export-qualification-v1",
+  "input_job": "1b9126fd7b5a441a9e25d6124a65d748",
+  "bundle_sha256": "f7de11162613a2b7d25dcd258155c013caa6f3ca24b84ac6c59d25e844d2a819",
+  "replays": {
+    "python": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 11.664748581000822,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "9caaa1b2f4a7ed52f70075cc51b262b4999f79c6e00dbdade3cd8856b83e9af5"
+    },
+    "notebook": {
+      "physical_results_passed": true,
+      "all_arrays_exact": true,
+      "versions_match": true,
+      "runtime_source_preserved": true,
+      "actual_device": "CPU",
+      "native_worker_seconds": 12.576379686001019,
+      "largest_complex_power_or_field_difference": 0.0,
+      "arrays_sha256": "9caaa1b2f4a7ed52f70075cc51b262b4999f79c6e00dbdade3cd8856b83e9af5",
+      "executed_code_cells": 6,
+      "physical_plot_rendered": true
+    }
+  },
+  "passed": true
+}
