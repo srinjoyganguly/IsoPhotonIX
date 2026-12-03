@@ -85,6 +85,9 @@ FILES += (
     'docs/verification/hierarchy-fdtdx-protocol.json', 'docs/verification/hierarchy-fdtdx-preflight.json',
     'docs/verification/hierarchy-fdtdx-gpu.json', 'docs/verification/hierarchy-fdtdx-refinement-protocol.json',
     'docs/verification/vector-lossy-parity.json', 'docs/verification/vector-lossy-tidy-tracking.json',
+    'docs/verification/vector-lossy-default-refinement.json', 'docs/verification/vector-lossy-default-refinement-protocol.json',
+    'docs/verification/hierarchy-port-flux-protocol.json', 'docs/verification/hierarchy-port-flux-r16.json',
+    'docs/verification/hierarchy-relative-port-phase-protocol.json',
     'docs/verification/silicon-experimental-uncertainty-protocol.json',
     'docs/verification/silicon-experimental-uncertainty.json',
 )

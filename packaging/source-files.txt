@@ -245,6 +245,7 @@ frontend/src/GeometryViewport.css
 frontend/src/GeometryViewport.tsx
 frontend/src/GpuPerformance.tsx
 frontend/src/GuideExperimentControls.tsx
+frontend/src/GuideSheetControls.tsx
 frontend/src/HierarchicalCircuit.tsx
 frontend/src/HierarchicalField.tsx
 frontend/src/HierarchyGpuEvidence.tsx
