@@ -1,0 +1,215 @@
+{
+  "protocol_sha256": "23badf58e9ebc535df4dfc8da31e6bf2878501f00a35e291f3c9eaf891e49dfb",
+  "source_sha256": "0375884ac7ec7436454e9f2a3d435084c44cc554f208afd92c39b5bac4461854",
+  "native": {
+    "positive": {
+      "points": [
+        {
+          "position_um": [
+            -0.5,
+            0.09,
+            0.05
+          ],
+          "vector_relative_error": 1.1792769275383442e-15,
+          "phase_max_above_floor_rad": 1.78365511850471e-15,
+          "resolved_components": [
+            "Ex",
+            "Ey",
+            "Hx",
+            "Hz"
+          ],
+          "native_dft_real": [
+            0.09259692980889572,
+            -2.8532914519425714,
+            -0.0012316064420464564,
+            0.2512637619766074,
+            -0.0271330914556226,
+            -5.454712942770932
+          ],
+          "native_dft_imag": [
+            0.17906099803785222,
+            1.456354249932537,
+            0.0008540764308533544,
+            0.4867466012123568,
+            0.01370449727990539,
+            2.7850587512703293
+          ],
+          "qualified": true
+        },
+        {
+          "position_um": [
+            0.52,
+            -0.13,
+            0.11
+          ],
+          "vector_relative_error": 2.6016018398101113e-15,
+          "phase_max_above_floor_rad": 1.454048199440559e-15,
+          "resolved_components": [
+            "Ex",
+            "Ey",
+            "Hx",
+            "Hy",
+            "Hz"
+          ],
+          "native_dft_real": [
+            0.18002494740159478,
+            -1.9595426364463258,
+            0.0029705512013984336,
+            -0.8040806327613383,
+            0.06357016018435085,
+            -3.8756351078649054
+          ],
+          "native_dft_imag": [
+            -0.18304328125705094,
+            -2.0234716935217936,
+            0.004245962770120413,
+            0.7757077473508383,
+            0.059596010715653146,
+            -4.033384509658058
+          ],
+          "qualified": true
+        }
+      ],
+      "native_samples": 1261,
+      "time_step_fs": 0.11913003399934002,
+      "duration_fs": 150.10384283916844,
+      "synchronized_samples": 1260,
+      "synchronized_final_fs": 149.9847128051691
+    },
+    "negative": {
+      "points": [
+        {
+          "position_um": [
+            -0.5,
+            0.09,
+            0.05
+          ],
+          "vector_relative_error": 1.1792769275383442e-15,
+          "phase_max_above_floor_rad": 1.78365511850471e-15,
+          "resolved_components": [
+            "Ex",
+            "Ey",
+            "Hx",
+            "Hz"
+          ],
+          "native_dft_real": [
+            -0.09259692980889572,
+            2.8532914519425714,
+            0.0012316064420464564,
+            -0.2512637619766074,
+            0.0271330914556226,
+            5.454712942770932
+          ],
+          "native_dft_imag": [
+            -0.17906099803785222,
+            -1.456354249932537,
+            -0.0008540764308533544,
+            -0.4867466012123568,
+            -0.01370449727990539,
+            -2.7850587512703293
+          ],
+          "qualified": true
+        },
+        {
+          "position_um": [
+            0.52,
+            -0.13,
+            0.11
+          ],
+          "vector_relative_error": 2.6016018398101113e-15,
+          "phase_max_above_floor_rad": 1.454048199440559e-15,
+          "resolved_components": [
+            "Ex",
+            "Ey",
+            "Hx",
+            "Hy",
+            "Hz"
+          ],
+          "native_dft_real": [
+            -0.18002494740159478,
+            1.9595426364463258,
+            -0.0029705512013984336,
+            0.8040806327613383,
+            -0.06357016018435085,
+            3.8756351078649054
+          ],
+          "native_dft_imag": [
+            0.18304328125705094,
+            2.0234716935217936,
+            -0.004245962770120413,
+            -0.7757077473508383,
+            -0.059596010715653146,
+            4.033384509658058
+          ],
+          "qualified": true
+        }
+      ],
+      "native_samples": 1261,
+      "time_step_fs": 0.11913003399934002,
+      "duration_fs": 150.10384283916844,
+      "synchronized_samples": 1260,
+      "synchronized_final_fs": 149.9847128051691
+    }
+  },
+  "signed_relative_error": {
+    "probe_signed_native_fields": 0.0,
+    "probe_synchronized_fields": 0.0,
+    "probe_offline_dft": 0.0,
+    "probe_native_dft": 0.0
+  },
+  "browser": {
+    "positive": {
+      "point_field_rows": 12,
+      "point_rows_sha256": [
+        "f134fc1576497cf258956df4413a5ad4fb205a89606983cd6f9dfdec1714ab41",
+        "dfa47cdd2d17c1e54baaafbbfa088d5bdaf5bd9bb6237ca179d904247236122a"
+      ],
+      "native_table_rows": 8
+    },
+    "negative": {
+      "point_field_rows": 12,
+      "point_rows_sha256": [
+        "7af7d559c3ec91332ca2afead3ed7da3e2a33375100e6b1f32dec00dbd992335",
+        "e90eb92a15b0c77d61927aa57503a16ea454378b4dc861e06a028af72a974593"
+      ],
+      "native_table_rows": 8
+    }
+  },
+  "replay": {
+    "Python": {
+      "report_sha256": "46ffe70337f6ee51f18c970e32c2fe0a9aa9093e9ad5cc4176a1faf37b9588fd",
+      "all_arrays_exact": false,
+      "all_arrays_pointwise_passed": true,
+      "total_arrays": 21,
+      "maximum_errors": {
+        "modal_amplitudes": 3.264930158598176e-17
+      },
+      "equal_times": true,
+      "requested_rtol": 1e-06,
+      "requested_atol": 1e-12,
+      "actual_target": "CPU",
+      "qualified": true
+    },
+    "Jupyter": {
+      "report_sha256": "46ffe70337f6ee51f18c970e32c2fe0a9aa9093e9ad5cc4176a1faf37b9588fd",
+      "all_arrays_exact": false,
+      "all_arrays_pointwise_passed": true,
+      "total_arrays": 21,
+      "maximum_errors": {
+        "modal_amplitudes": 3.264930158598176e-17
+      },
+      "equal_times": true,
+      "requested_rtol": 1e-06,
+      "requested_atol": 1e-12,
+      "actual_target": "CPU",
+      "qualified": true
+    }
+  },
+  "executed_notebook_code_cells": 6,
+  "package_sha256": {
+    "gui-plus.zip": "d7df714d51fc334f745f8d0b551637ce53917124bd6f93fb64b9c7f5558e28db",
+    "gui-minus.zip": "9c545bc667b0e7a32a5e201900a86247e5a1e210467882012a47bc9ceaaa5016",
+    "studio-bundle.zip": "89e0251b6eea0534d5d0830a82fb098030ed95fcc71959eabbc1e6365984c637"
+  },
+  "qualified": true
+}
