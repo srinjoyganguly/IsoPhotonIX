@@ -1,6 +1,20 @@
 # IsoPhotonIX development status
 
-## Items 1–5 · 3 December 2026, morning checkpoint
+## Items 1–5 · 3 December 2026
+
+### 12:32 London · Current results and next measurements
+
+| Item | What is measured | What remains |
+| --- | --- | --- |
+| 1 · Loaded ring | At 24 cells/µm the matched vertical registration reduced the Lumerical peak error from 4.892 to 0.308 nm. At their respective resonances the local reflected/drop power ratio is 8.48%, versus 0.142% in the filed reference. The through/drop relative phase agrees to a median 0.00589 rad, but a common phase adjustment cannot explain 19 wavelengths. | Independent 20 cells/µm full-device NVIDIA acquisition started. Test the measured return and signed phase at the same four planes. The weak-return and global absolute-phase criteria remain open. See `f20afca`. |
+| 2 · Fiber gratings | On the Ansys grating the independent smooth-taper integral predicts −0.15528 rad between meshes versus −0.15884 rad in the native fields. The constant-width control predicts +0.08560 rad. Only one of five registered grating powers matches the filed Ansys comparison. | The Tidy3D 18 cells/µm trial needed at least 14,477 MiB free with the registered margin, against 13,344–13,370 MiB available. Both roles were withheld before taking a time step. Try the preregistered intermediate mesh after the ring and isolate tooth depth at fixed mesh, receiver and beam. See `e82727b`, `312cc60`, `cbfe9e2`. |
+| 3 · Modes and materials | One-sided quasi-TM area converged and agreed with the local Tidy3D solve within 0.524%. The result remains 4.87% below the printed example. Co-located fixed-current phase and both absorber controls passed. | The independent measured silicon extinction intervals remain disjoint at 810 and 830 nm. Printed mode area and independent absorption transfer remain open. |
+| 4 · General optics | All 101 periodic-polarization checks passed. The original browser job, editable Python and executed notebook reproduced all seven arrays. The installed EME program and notebook reproduced all eight arrays, including the signed right-input field at x = 15 µm. A corrected Meep weak step gives much more consistent forward/reverse reflected power at r24. | Complete the corrected direct Meep grid/window tests and open-boundary controls. The weak third port and commercial-equivalent weak step accuracy are open. See `42a39e7`, `874e1eb`, `321aece`. |
+| 5 · Circuits and masks | All 48 signed samples at 16 cells/µm passed for the hierarchical four-port circuit. Studio passed physical-pin, swapped-wire, displaced-plane, save/reopen and signed coefficient checks at 390 and 1440 px. Both exported programs reproduced the complete placed circuit model. The measured die profiles, OASIS, scoped mask rules and Touchstone retain separate evidence below. | Independently measure the complete mask at 20 cells/µm, compare both direct meshes, and verify the spatial field against its original signed launch column. Foundry sign-off needs an authorized rule deck. See `7ccc714` and `6e70d28`. |
+
+The 0.14.0a8 development candidate at `a61fafd` built byte-identically twice, including an offline rebuild from the source distribution. Its installed original-job audit passed. The production ports remain closed. The two private browser tests used local-only ports. Source storage at `6e70d28` was 25,551,502 bytes. Cleanup on the WSL checkout measured **10,905,341,952 → 10,904,211,456 bytes** after removing a verified duplicate directory. Both original ring files matched their published SHA-256 digests and remain intact at the registered paths. The private EME replay cleanup measured 18,489,344 → 7,782,400 bytes. The 93 pre-existing jobs remain intact.
+
+### Morning acquisition plan
 
 Public development branch `feat/validated-optics-and-layout` starts from the previously tested local work. Last installed wheel remains 0.14.0a7. The following are development measurements; the prior closed checkpoint and its reproduction instructions follow below.
 
