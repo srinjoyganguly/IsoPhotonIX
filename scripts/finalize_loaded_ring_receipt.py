@@ -111,6 +111,10 @@ def finalize(path,data,public):
     for name,entry in report['native_acquisitions'].items():
         metadata,_=read(data,name)
         entry['native_stage_receipt_sha256']=digest(data/(name+'.json'))
+        operator=metadata['native'].get('reciprocal_operator')
+        if operator:
+            entry['reciprocal_curved_wall_operator']={k:operator[k] for k in ('links_sha256','active_candidate_links','links_limited','inverse_lower','inverse_upper')}
+            entry['reciprocal_curved_wall_operator']['bounded_link_fraction']=operator['links_limited']/operator['active_candidate_links']
         for field in fields:
             payload=metadata[field]
             code=fingerprint(payload)
