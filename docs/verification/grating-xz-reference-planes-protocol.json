@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "parent": "grating-xz-sampling-protocol.json",
+  "declared_before_any_coupon_Maxwell_stepping": true,
+  "primary": "Keep all original fixed-plane t, r, flux, convergence and attribution gates.",
+  "secondary": "The ridge and residual-film lead propagation constants also change under z regrouping. For each z representation measure signed beta_ridge and beta_film from each matched flat's +x complex transfer over 7.00 um, not from a vendor resonance. With positive-exponent DFT choose the 2pi phase branch nearest k0*n_TE*7 from that flat's measured transverse eigenmode. Require a positive beta, less than pi/2 deviation over 7 um from the local mode prior, continuous adjacent frequency samples with positive slope and phase increments less than pi. Preserve all raw beta and mark invalid branches. The native-wide coupon uses the wide ridge and identical-material nominal thin-film reference.",
+  "planes": "Report a second transfer at the two geometric coupon boundaries x=0 and 4.96 um. The fixed input monitor is 1.00 um upstream in full ridge and output monitor 1.04 um downstream in film. Subtract beta_ridge*1.00+beta_film*1.04 from through phase and 2*beta_ridge*1.00 from coherent return; retain amplitudes and signed native power flux. Perform the same operations on each extraction window. Separate lead and interior phase contributions and apply the original phase dominance thresholds to the qualified deembedded transfer as an explicitly secondary comparison. A difference between the fixed-plane and interior attribution identifies lead phase sensitivity. Geometry inside the eight-period coupon and any residual interface interactions remain represented.",
+  "scope": "This diagnostic adds no Maxwell acquisitions and fits no measured or published optical resonance."
+}
