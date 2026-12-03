@@ -180,7 +180,7 @@ def verify_frontend_identity(root, assets, admitted):
     return 'frontend/dist/.vite/build-identity.json'
 
 
-ADAPTERS += ['meep_guide_ports','guide_point_readout','fdtdx_guide_probes']
+ADAPTERS += ['meep_guide_ports','guide_point_readout','fdtdx_guide_probes','fdtdx_guide_planes']
 MODULES += ('ring_refinement_evidence','metric_grating_api','metric_grating_sources','port_sampling','hierarchy_gpu_evidence','hierarchy_api','hierarchy_export','material_comparison_export','vector_eme_evidence','mask_continuity','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
 
 
