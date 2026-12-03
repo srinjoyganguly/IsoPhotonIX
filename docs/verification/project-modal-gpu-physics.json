@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "job": "0a21dac3de0a416abad2184f736e084c",
+  "wavelength_um": [
+    1.45,
+    1.4953125,
+    1.5435483870967743,
+    1.595,
+    1.65
+  ],
+  "physical_geometry": {
+    "shape_zyx": [
+      64,
+      64,
+      128
+    ],
+    "mismatched_voxels": 0,
+    "core_voxels": 11712,
+    "gap_cells_on_axis": 6
+  },
+  "max_abs_reprojected_modal_amplitude_difference": 3.554447978966673e-15,
+  "max_abs_reconstructed_s_difference": 2.482534153247273e-16,
+  "largest_modal_singular_value": [
+    0.8388526199896432,
+    0.8457440727345304,
+    0.8535299869830554,
+    0.8627657446647082,
+    0.8735688891470226
+  ],
+  "passivity_gate": true,
+  "timing": {
+    "api": {
+      "worker_wall_s": 33.63049242999841,
+      "stages": {
+        "reference_forward": {
+          "acquisition_id": "16844f19d2e548a99bf2f07cff12474a",
+          "steps": 2681,
+          "cuda_event_s": 3.952092071533203,
+          "synchronized_s": 4.080410352999024,
+          "compile_s": 0.7095545739994122
+        },
+        "device_forward": {
+          "acquisition_id": "728d571407224bc59fdc840a763b6098",
+          "steps": 2681,
+          "cuda_event_s": 3.5202376403808593,
+          "synchronized_s": 3.635099862000061,
+          "compile_s": 0.6510285349995684
+        },
+        "reference_reverse": {
+          "acquisition_id": "9d2bed8698d7427fb304b2d89cf63508",
+          "steps": 2681,
+          "cuda_event_s": 3.4842286376953124,
+          "synchronized_s": 3.5980888409994805,
+          "compile_s": 0.7136688659993524
+        },
+        "device_reverse": {
+          "acquisition_id": "2846aa4b52114e44a5ba99ae0a1db798",
+          "steps": 2681,
+          "cuda_event_s": 3.293404052734375,
+          "synchronized_s": 3.4008037179992243,
+          "compile_s": 0.6368705530003353
+        }
+      }
+    },
+    "python": {
+      "worker_wall_s": 36.38436304899915,
+      "stages": {
+        "reference_forward": {
+          "acquisition_id": "80c3cb75d5724276a64abd4f6d36113c",
+          "steps": 2681,
+          "cuda_event_s": 3.738789947509766,
+          "synchronized_s": 3.860626215000593,
+          "compile_s": 0.9418540349997784
+        },
+        "device_forward": {
+          "acquisition_id": "f33e6f771e574fba9cdc1b15dec12aaf",
+          "steps": 2681,
+          "cuda_event_s": 3.569077362060547,
+          "synchronized_s": 3.686322810001002,
+          "compile_s": 0.7336512719994062
+        },
+        "reference_reverse": {
+          "acquisition_id": "0e4db6c601b24296acb51df47c657d0c",
+          "steps": 2681,
+          "cuda_event_s": 3.728139465332031,
+          "synchronized_s": 3.851097930999458,
+          "compile_s": 0.7143125789989426
+        },
+        "device_reverse": {
+          "acquisition_id": "75cb8fbcd3174f4a8ec502cdba078423",
+          "steps": 2681,
+          "cuda_event_s": 3.652048828125,
+          "synchronized_s": 3.7726695080000354,
+          "compile_s": 0.7259513259996311
+        }
+      }
+    },
+    "notebook": {
+      "worker_wall_s": 37.203190983998866,
+      "stages": {
+        "reference_forward": {
+          "acquisition_id": "c80b1e585c644ec8b68300b2d682d0b7",
+          "steps": 2681,
+          "cuda_event_s": 3.7032396240234373,
+          "synchronized_s": 3.8259625889986637,
+          "compile_s": 0.8665282050005771
+        },
+        "device_forward": {
+          "acquisition_id": "a5ab3f48088b4af8b6a341114b3773d1",
+          "steps": 2681,
+          "cuda_event_s": 3.6653659973144532,
+          "synchronized_s": 3.7912744080022094,
+          "compile_s": 0.7476779600001464
+        },
+        "reference_reverse": {
+          "acquisition_id": "7522cd22a08844268c4bd44d45a23596",
+          "steps": 2681,
+          "cuda_event_s": 3.6862034606933594,
+          "synchronized_s": 3.809471687000041,
+          "compile_s": 0.7252207629990153
+        },
+        "device_reverse": {
+          "acquisition_id": "9f5c5038f6e74cf59c8865603cd250e4",
+          "steps": 2681,
+          "cuda_event_s": 3.8856202392578125,
+          "synchronized_s": 4.013414773000477,
+          "compile_s": 0.7935623430003034
+        }
+      }
+    }
+  },
+  "timing_scope": "CUDA events bracket native stepping batches. They exclude mode solves, compilation, I/O and serialized setup. Exclusive kernel-active time was not measured.",
+  "historical_meep": {
+    "meep_job": "23e7365615d54fe7905376c290c9e180",
+    "joint_valid_bins": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "channels": {
+      "S11": {
+        "power_delta_gpu_minus_meep": [
+          -0.0013827788,
+          -0.0013740827,
+          -0.0015568814,
+          -0.0012912875,
+          -0.0012164141
+        ],
+        "phase_gpu_minus_meep_rad": [
+          -3.021138065583642,
+          -3.0264931099724643,
+          -3.030603001607946,
+          -3.034968376964761,
+          -3.0410766946418266
+        ],
+        "phase_pass": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "S12": {
+        "power_delta_gpu_minus_meep": [
+          -0.0068637407,
+          -0.006610721,
+          -0.0060336554,
+          -0.0056329604,
+          -0.0052072699
+        ],
+        "phase_gpu_minus_meep_rad": [
+          0.09995341000987124,
+          0.0943993413129576,
+          0.08866333388141434,
+          0.08263497298081483,
+          0.07676785694141701
+        ],
+        "phase_pass": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "S21": {
+        "power_delta_gpu_minus_meep": [
+          -0.0069714951,
+          -0.0066504035,
+          -0.005942299,
+          -0.0053925677,
+          -0.0048537334
+        ],
+        "phase_gpu_minus_meep_rad": [
+          0.10016300245807334,
+          0.09446627820767874,
+          0.08866836835974949,
+          0.0826773964312805,
+          0.07694330683129964
+        ],
+        "phase_pass": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "S22": {
+        "power_delta_gpu_minus_meep": [
+          -0.0015381864,
+          -0.0014129181,
+          -0.0015304311,
+          -0.0013094392,
+          -0.0011967553
+        ],
+        "phase_gpu_minus_meep_rad": [
+          -3.0210873962880975,
+          -3.026309239914995,
+          -3.030625475129372,
+          -3.034876469179829,
+          -3.0406596219320665
+        ],
+        "phase_pass": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "powers_tested": 20,
+    "powers_passed": 20,
+    "phases_tested": 20,
+    "phases_passed": 9
+  },
+  "current_meep": {
+    "meep_job": "3b11062cc6974a6fbf21dc1076759e17",
+    "joint_valid_bins": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "channels": {
+      "S11": {
+        "power_delta_gpu_minus_meep": [
+          -0.0013827788,
+          -0.0013740827,
+          -0.0015568814,
+          -0.0012912875,
+          -0.0012164141
+        ],
+        "phase_gpu_minus_meep_rad": [
+          0.12045458800615103,
+          0.11509954361732874,
+          0.11098965198184742,
+          0.10662427662503238,
+          0.10051595915225371
+        ],
+        "phase_pass": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "S12": {
+        "power_delta_gpu_minus_meep": [
+          -0.0068637407,
+          -0.006610721,
+          -0.0060336554,
+          -0.0056329604,
+          -0.0052072699
+        ],
+        "phase_gpu_minus_meep_rad": [
+          0.09995341000987124,
+          0.0943993413129576,
+          0.08866333388141434,
+          0.08263497298081483,
+          0.07676785694141701
+        ],
+        "phase_pass": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "S21": {
+        "power_delta_gpu_minus_meep": [
+          -0.0069714951,
+          -0.0066504035,
+          -0.005942299,
+          -0.0053925677,
+          -0.0048537334
+        ],
+        "phase_gpu_minus_meep_rad": [
+          0.10016300245807334,
+          0.09446627820767874,
+          0.08866836835974949,
+          0.0826773964312805,
+          0.07694330703558656
+        ],
+        "phase_pass": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "S22": {
+        "power_delta_gpu_minus_meep": [
+          -0.0015381864,
+          -0.0014129181,
+          -0.0015304311,
+          -0.0013094392,
+          -0.0011967553
+        ],
+        "phase_gpu_minus_meep_rad": [
+          0.12050525730169563,
+          0.11528341367479814,
+          0.1109671784604213,
+          0.10671618440996429,
+          0.10093303165772667
+        ],
+        "phase_pass": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "powers_tested": 20,
+    "powers_passed": 20,
+    "phases_tested": 20,
+    "phases_passed": 9
+  },
+  "convention_evidence": "Historical Meep omitted the group velocity sign for backward E/H flux. Commit 72e9264 corrected it. No phase offset or calibration fit is applied to either comparison. The current reflection phase disagreement remains larger than the preregistered tolerance."
+}

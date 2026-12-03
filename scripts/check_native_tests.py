@@ -23,7 +23,9 @@ def main():
     if not controller_site.is_dir():
         parser.error('The controller site-packages directory does not exist.')
     text = args.log.read_text()
-    cases = re.findall(r"\((test_[^)]+)\) \.\.\. skipped '([^']+)'", text)
+    # unittest represents a skipped whole module by a loader placeholder.
+    # Import the actual module in the worker so all of its tests execute.
+    cases = re.findall(r"\((?:unittest\.loader\.ModuleSkipped\.)?(test_[^)]+)\) \.\.\. skipped '([^']+)'", text)
     total = re.search(r'OK \(skipped=(\d+)\)', text)
     if not total or len(cases) != int(total[1]):
         parser.error('Supply the complete successful verbose unittest log with native skips.')
