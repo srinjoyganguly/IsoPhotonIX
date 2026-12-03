@@ -76,4 +76,10 @@ def component_benchmark_report(path=None):
             if not (math.isclose(delta,metric['absolute_error'],rel_tol=1e-8,abs_tol=1e-12)
                     and math.isclose(delta/abs(reference),metric['relative_error'],rel_tol=1e-8,abs_tol=1e-12)):
                 raise ValueError('Displayed differences disagree with the source measurement and local result.')
+    if path is None:
+        from .strip_area_evidence import read_strip_area
+        try:
+            report['strip_area']=read_strip_area(file.parent)
+        except (OSError,KeyError,TypeError,ValueError):
+            report['strip_area_issue']='The native strip-area refinement is unavailable or its saved checks disagree.'
     return {**report,'report_sha256':hashlib.sha256(raw).hexdigest()}

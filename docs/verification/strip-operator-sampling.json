@@ -1,0 +1,204 @@
+{
+  "schema": "isophotonix-local-strip-dielectric-sampling",
+  "version": 1,
+  "exploratory": true,
+  "nominal_silicon_area_um2": 0.11,
+  "method": "Actual sample coordinates, unsmoothed complex diagonal permittivity and native silicon labels, integrated component by component on their respective dual cells.",
+  "scope": "Geometric diagnostic of the installed local operator. Distinct Yee tensor sampling means there is no single corrected width or height. This does not identify the backend that produced the published scalars.",
+  "tidy3d": "2.11.2",
+  "subpixel_smoothing_active": false,
+  "rows": [
+    {
+      "grid_resolution": 15,
+      "components": {
+        "Ex": {
+          "silicon_y_cells": 23,
+          "silicon_z_cells": 13,
+          "sampled_width_um": 0.5177215270688533,
+          "sampled_height_um": 0.23772152706885308,
+          "sampled_area_um2": 0.12307355201122636,
+          "signed_area_relative_to_nominal": 0.1188504728293305,
+          "native_epsilon_sha256": "17e03d62cbf78a7139b98328963272bb89d2d5fe42ab7795b102cd2b85f42aad"
+        },
+        "Ey": {
+          "silicon_y_cells": 22,
+          "silicon_z_cells": 13,
+          "sampled_width_um": 0.5,
+          "sampled_height_um": 0.23772152706885308,
+          "sampled_area_um2": 0.11886076353442654,
+          "signed_area_relative_to_nominal": 0.08055239576751398,
+          "native_epsilon_sha256": "62e06e2b0be1a3f77cc14a6cbf851a0266cc2fdd5a92cbd45f1b2559eeaca463"
+        },
+        "Ez": {
+          "silicon_y_cells": 23,
+          "silicon_z_cells": 12,
+          "sampled_width_um": 0.5177215270688533,
+          "sampled_height_um": 0.21999999999999975,
+          "sampled_area_um2": 0.1138987359551476,
+          "signed_area_relative_to_nominal": 0.03544305413770546,
+          "native_epsilon_sha256": "58a43cc33af0781479fa5e4621bff96119e72c73fc45bf427459afb06830cdc8"
+        }
+      }
+    },
+    {
+      "grid_resolution": 30,
+      "components": {
+        "Ex": {
+          "silicon_y_cells": 39,
+          "silicon_z_cells": 21,
+          "sampled_width_um": 0.5000000000000007,
+          "sampled_height_um": 0.22886076353442641,
+          "sampled_area_um2": 0.11443038176721335,
+          "signed_area_relative_to_nominal": 0.040276197883757685,
+          "native_epsilon_sha256": "24a232e4f970c7bdfa28cb981bb28a82930d637febade83d682112ba9e3fc515"
+        },
+        "Ey": {
+          "silicon_y_cells": 39,
+          "silicon_z_cells": 21,
+          "sampled_width_um": 0.5000000000000007,
+          "sampled_height_um": 0.22886076353442641,
+          "sampled_area_um2": 0.11443038176721337,
+          "signed_area_relative_to_nominal": 0.04027619788375794,
+          "native_epsilon_sha256": "24a232e4f970c7bdfa28cb981bb28a82930d637febade83d682112ba9e3fc515"
+        },
+        "Ez": {
+          "silicon_y_cells": 39,
+          "silicon_z_cells": 20,
+          "sampled_width_um": 0.5000000000000007,
+          "sampled_height_um": 0.21999999999999975,
+          "sampled_area_um2": 0.11000000000000001,
+          "signed_area_relative_to_nominal": 1.261617073437678e-16,
+          "native_epsilon_sha256": "e11f6d80f7fc54605829491409967d12e3754171f2ca1e376aa5e5400b8ad1b5"
+        }
+      }
+    },
+    {
+      "grid_resolution": 60,
+      "components": {
+        "Ex": {
+          "silicon_y_cells": 73,
+          "silicon_z_cells": 34,
+          "sampled_width_um": 0.5044303817672086,
+          "sampled_height_um": 0.22000000000000108,
+          "sampled_area_um2": 0.11097468398878642,
+          "signed_area_relative_to_nominal": 0.00886076353442198,
+          "native_epsilon_sha256": "f3878d955b66d964bcd7846691ddaa26dbf4f2f67ebd17d1b0e9b22a5ae3d2cf"
+        },
+        "Ey": {
+          "silicon_y_cells": 72,
+          "silicon_z_cells": 34,
+          "sampled_width_um": 0.4999999999999951,
+          "sampled_height_um": 0.22000000000000108,
+          "sampled_area_um2": 0.10999999999999947,
+          "signed_area_relative_to_nominal": -4.794144879063176e-15,
+          "native_epsilon_sha256": "c1733d8113eeed89dc96ff1caeecd0d9e7158005394444ea5f89b080b05bf173"
+        },
+        "Ez": {
+          "silicon_y_cells": 73,
+          "silicon_z_cells": 34,
+          "sampled_width_um": 0.5044303817672086,
+          "sampled_height_um": 0.22000000000000108,
+          "sampled_area_um2": 0.11097468398878642,
+          "signed_area_relative_to_nominal": 0.00886076353442198,
+          "native_epsilon_sha256": "f3878d955b66d964bcd7846691ddaa26dbf4f2f67ebd17d1b0e9b22a5ae3d2cf"
+        }
+      }
+    },
+    {
+      "grid_resolution": 90,
+      "components": {
+        "Ex": {
+          "silicon_y_cells": 106,
+          "silicon_z_cells": 49,
+          "sampled_width_um": 0.49999999999999867,
+          "sampled_height_um": 0.22000000000000053,
+          "sampled_area_um2": 0.10999999999999997,
+          "signed_area_relative_to_nominal": -2.523234146875356e-16,
+          "native_epsilon_sha256": "5152f7c80a78ddf7b25a5143fbf2437d0aa99efddc2333e4997f3aabd7691843"
+        },
+        "Ey": {
+          "silicon_y_cells": 106,
+          "silicon_z_cells": 49,
+          "sampled_width_um": 0.4999999999999987,
+          "sampled_height_um": 0.22000000000000053,
+          "sampled_area_um2": 0.10999999999999999,
+          "signed_area_relative_to_nominal": -1.261617073437678e-16,
+          "native_epsilon_sha256": "5152f7c80a78ddf7b25a5143fbf2437d0aa99efddc2333e4997f3aabd7691843"
+        },
+        "Ez": {
+          "silicon_y_cells": 106,
+          "silicon_z_cells": 49,
+          "sampled_width_um": 0.49999999999999867,
+          "sampled_height_um": 0.22000000000000047,
+          "sampled_area_um2": 0.10999999999999995,
+          "signed_area_relative_to_nominal": -5.046468293750712e-16,
+          "native_epsilon_sha256": "5152f7c80a78ddf7b25a5143fbf2437d0aa99efddc2333e4997f3aabd7691843"
+        }
+      }
+    },
+    {
+      "grid_resolution": 120,
+      "components": {
+        "Ex": {
+          "silicon_y_cells": 140,
+          "silicon_z_cells": 65,
+          "sampled_width_um": 0.5022151908835979,
+          "sampled_height_um": 0.22221519088360298,
+          "sampled_area_um2": 0.1115998445068438,
+          "signed_area_relative_to_nominal": 0.014544040971307327,
+          "native_epsilon_sha256": "5e61c54c000770f210ae96069e6100e9da687d30e81a3fa7b27bc60ffccac4cf"
+        },
+        "Ey": {
+          "silicon_y_cells": 139,
+          "silicon_z_cells": 65,
+          "sampled_width_um": 0.4999999999999911,
+          "sampled_height_um": 0.22221519088360298,
+          "sampled_area_um2": 0.11110759544179952,
+          "signed_area_relative_to_nominal": 0.010069049470904696,
+          "native_epsilon_sha256": "bbaa1ca6af09e77c00bb8703bf0ccda096d24f8f7733efb0252f724c6114a8b2"
+        },
+        "Ez": {
+          "silicon_y_cells": 140,
+          "silicon_z_cells": 64,
+          "sampled_width_um": 0.5022151908835979,
+          "sampled_height_um": 0.2199999999999962,
+          "sampled_area_um2": 0.11048734199438962,
+          "signed_area_relative_to_nominal": 0.0044303817671783145,
+          "native_epsilon_sha256": "c15cd3560ee38dd6ae13e5a456a952c23396086421500d90d8d622f1297b01c6"
+        }
+      }
+    },
+    {
+      "grid_resolution": 150,
+      "components": {
+        "Ex": {
+          "silicon_y_cells": 173,
+          "silicon_z_cells": 79,
+          "sampled_width_um": 0.5000000000000009,
+          "sampled_height_um": 0.2199999999999973,
+          "sampled_area_um2": 0.10999999999999885,
+          "signed_area_relative_to_nominal": -1.0471421709532726e-14,
+          "native_epsilon_sha256": "5740d2e18c6541a9e6c2731ad743308c19d83501c720b89b5a5c36b4ae9f34a3"
+        },
+        "Ey": {
+          "silicon_y_cells": 173,
+          "silicon_z_cells": 79,
+          "sampled_width_um": 0.5000000000000009,
+          "sampled_height_um": 0.2199999999999973,
+          "sampled_area_um2": 0.10999999999999885,
+          "signed_area_relative_to_nominal": -1.0471421709532726e-14,
+          "native_epsilon_sha256": "a280b30d4d822dd771fd5311e0b56f1d30812a35b0cf41cca7fab2051c37fbfa"
+        },
+        "Ez": {
+          "silicon_y_cells": 173,
+          "silicon_z_cells": 79,
+          "sampled_width_um": 0.5000000000000009,
+          "sampled_height_um": 0.2199999999999973,
+          "sampled_area_um2": 0.10999999999999885,
+          "signed_area_relative_to_nominal": -1.0471421709532726e-14,
+          "native_epsilon_sha256": "2a963ae990edff1a440b0773b3a928fddc8a474f2131e8550ef93c8839e678f9"
+        }
+      }
+    }
+  ]
+}

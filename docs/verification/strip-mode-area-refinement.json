@@ -1,0 +1,313 @@
+{
+  "schema": "isophotonix-strip-area-refinement",
+  "version": 1,
+  "protocol_sha256": "a710f4510cdbbb90133aeae2a52cca1be0d6a48c6fcdc77497d10ea7fa9ed53c",
+  "primary_receipt_sha256": "5ad5c3ff60b00f71423310011cadc6452e4a1122c0a750a614ca5471eb19873f",
+  "summary": {
+    "grids": [
+      90,
+      120,
+      150
+    ],
+    "area_um2": [
+      [
+        0.1907489990786691,
+        0.34165831734217866
+      ],
+      [
+        0.18989755335111672,
+        0.3365944424910197
+      ],
+      [
+        0.19056012805867728,
+        0.34053452274394286
+      ]
+    ],
+    "neff_real": [
+      [
+        2.447312443314539,
+        1.7851930367750952
+      ],
+      [
+        2.4580960737557027,
+        1.796932276793441
+      ],
+      [
+        2.4474487932035784,
+        1.7848955942879234
+      ]
+    ],
+    "area_relative_error_to_published_by_grid": [
+      [
+        0.003686774826184389,
+        0.040506740126015135
+      ],
+      [
+        0.008134015141863965,
+        0.05472783044317616
+      ],
+      [
+        0.004673279059385172,
+        0.043662739227334046
+      ]
+    ],
+    "neff_relative_error_to_published_by_grid": [
+      [
+        0.0004364580895572784,
+        0.00244503799681372
+      ],
+      [
+        0.004844696634404976,
+        0.004114777602513296
+      ],
+      [
+        0.0004921965386564737,
+        0.0026112470413688065
+      ]
+    ],
+    "adjacent_area_relative_change_finer_denominator": [
+      [
+        0.004483710887933768,
+        0.01504443987156457
+      ],
+      [
+        0.0034769850036863157,
+        0.011570281395187038
+      ]
+    ],
+    "finest_relative_difference_to_mpb": [
+      0.0004796274625627164,
+      0.005725696623721303
+    ],
+    "mpb_relative_error_to_published": [
+      0.005150436231287185,
+      0.03815550947539236
+    ]
+  },
+  "supplemental_gates": {
+    "quadrature": [
+      true,
+      true
+    ],
+    "two_consecutive_area_changes": [
+      true,
+      false
+    ],
+    "finest_area_vs_published": [
+      true,
+      false
+    ],
+    "finest_area_vs_mpb": [
+      true,
+      true
+    ]
+  },
+  "native_field_records": [
+    {
+      "schema": "isophotonix-strip-local-mode-sample",
+      "protocol_sha256": "a710f4510cdbbb90133aeae2a52cca1be0d6a48c6fcdc77497d10ea7fa9ed53c",
+      "geometry": {
+        "core_thickness_um": 0.22,
+        "core_width_um": 0.5,
+        "wavelength_um": 1.55,
+        "propagation": "+x",
+        "core": "cSi/Li1993_293K",
+        "clad": "SiO2/Horiba",
+        "native_epsilon": [
+          [
+            12.075663669334666,
+            0.0
+          ],
+          [
+            2.1249983698346497,
+            0.0006277085542436616
+          ]
+        ]
+      },
+      "grid_resolution": 120,
+      "lossless_fixed_grid": false,
+      "selected_solver": "tidy3d.plugins.mode.ModeSolver.solve local CPU",
+      "solver_package": "2.11.2",
+      "installed_solver_source_sha256": "045cfe32e96ad5ce3224f23e1fe55bb5e2e593524c19d3850dd54708b6d0ed3a",
+      "subpixel_smoothing_active": false,
+      "tidy3d_extras_version": null,
+      "local_subpixel_setting": null,
+      "peak_worker_rss_kib": 2130704,
+      "worker_affinity_count": 1,
+      "blas_threads": 1,
+      "wall_s": 17.914626677000342,
+      "native_grid_yz": [
+        404,
+        329
+      ],
+      "native_field_dtype": "complex128",
+      "monitor_bounds_yz_um": [
+        [
+          -1.8449374361967994,
+          1.8449374361967994
+        ],
+        [
+          -1.5949374361967994,
+          1.8149374361967991
+        ]
+      ],
+      "array_file": "tidy-r120-native.npz",
+      "array_sha256": "2b0e794e7636f73078a2eee8eed7a0e9f173a4e79fe92c5e5bd29260b4a676f5",
+      "array_bytes": 12156562,
+      "native_area_um2": [
+        0.18989755335110559,
+        0.33659444249104253
+      ],
+      "neff": [
+        [
+          2.4580960737557027,
+          5.075551328072836e-05
+        ],
+        [
+          1.796932276793441,
+          0.00023098225229330736
+        ]
+      ],
+      "group_index": null,
+      "local_array_record_sha256": "aa5140b5ec76d92d8c69a209b676477765eee84c1f3f4c2dae077bd3e4a3524f",
+      "axes_sha256": "1b1f083d7d39046b04cbd3c9c091795ff5d0eab9c6be5a29016cfc38f4949491",
+      "reconstructed_area_um2": [
+        0.18989755335111672,
+        0.3365944424910197
+      ],
+      "component_l2_fraction_Ex_Ey_Ez": [
+        [
+          0.23158246435797053,
+          0.7562592646554146,
+          0.012158270986614834
+        ],
+        [
+          0.31224408181668734,
+          0.029962074449635705,
+          0.657793843733677
+        ]
+      ],
+      "aperture_area_um2": 12.582011609651468,
+      "dual_width_range_um": [
+        [
+          0.002215190883606777,
+          0.012916666666681342
+        ],
+        [
+          0.002215190883606777,
+          0.012916666666678012
+        ]
+      ],
+      "uniform_aperture_relative_error": 0.0,
+      "complex_scaling_relative_error": 2.923215715613715e-16,
+      "vendor_differential_area_max_absolute_um2": 0.0,
+      "reconstructed_native_relative_error": [
+        5.861047509805843e-14,
+        6.778211484182221e-14
+      ]
+    },
+    {
+      "schema": "isophotonix-strip-local-mode-sample",
+      "protocol_sha256": "a710f4510cdbbb90133aeae2a52cca1be0d6a48c6fcdc77497d10ea7fa9ed53c",
+      "geometry": {
+        "core_thickness_um": 0.22,
+        "core_width_um": 0.5,
+        "wavelength_um": 1.55,
+        "propagation": "+x",
+        "core": "cSi/Li1993_293K",
+        "clad": "SiO2/Horiba",
+        "native_epsilon": [
+          [
+            12.075663669334666,
+            0.0
+          ],
+          [
+            2.1249983698346497,
+            0.0006277085542436616
+          ]
+        ]
+      },
+      "grid_resolution": 150,
+      "lossless_fixed_grid": false,
+      "selected_solver": "tidy3d.plugins.mode.ModeSolver.solve local CPU",
+      "solver_package": "2.11.2",
+      "installed_solver_source_sha256": "045cfe32e96ad5ce3224f23e1fe55bb5e2e593524c19d3850dd54708b6d0ed3a",
+      "subpixel_smoothing_active": false,
+      "tidy3d_extras_version": null,
+      "local_subpixel_setting": null,
+      "peak_worker_rss_kib": 3352876,
+      "worker_affinity_count": 1,
+      "blas_threads": 1,
+      "wall_s": 33.23408659599954,
+      "native_grid_yz": [
+        500,
+        406
+      ],
+      "native_field_dtype": "complex128",
+      "monitor_bounds_yz_um": [
+        [
+          -1.8449374361967994,
+          1.8449374361967994
+        ],
+        [
+          -1.5949374361967994,
+          1.8149374361967991
+        ]
+      ],
+      "array_file": "tidy-r150-native.npz",
+      "array_sha256": "b2d40b34e5a143484bb7c4507deb69066b5a0b256d4705c48cbe189b6c909f06",
+      "array_bytes": 18775790,
+      "native_area_um2": [
+        0.190560128058654,
+        0.3405345227439836
+      ],
+      "neff": [
+        [
+          2.4474487932035784,
+          5.209494611416035e-05
+        ],
+        [
+          1.7848955942879234,
+          0.00023456312516024664
+        ]
+      ],
+      "group_index": null,
+      "local_array_record_sha256": "3261752c00d770b92021b61188e4a5a88047527ef12f768fe0fd50ef33d0cdc0",
+      "axes_sha256": "426ba5c5560123bbb3b53b4b9c9d971a81aae0885c85beae80171d7b482ad07e",
+      "reconstructed_area_um2": [
+        0.19056012805867728,
+        0.34053452274394286
+      ],
+      "component_l2_fraction_Ex_Ey_Ez": [
+        [
+          0.23377322947761026,
+          0.7536087221565015,
+          0.012618048365888118
+        ],
+        [
+          0.30795742813427873,
+          0.030392846501384654,
+          0.6616497253643366
+        ]
+      ],
+      "aperture_area_um2": 12.582011609651468,
+      "dual_width_range_um": [
+        [
+          0.0017721527068852438,
+          0.010333333333333528
+        ],
+        [
+          0.0017721527068852438,
+          0.010333333333333528
+        ]
+      ],
+      "uniform_aperture_relative_error": 2.823645207953288e-16,
+      "complex_scaling_relative_error": 1.630118167872165e-16,
+      "vendor_differential_area_max_absolute_um2": 0.0,
+      "reconstructed_native_relative_error": [
+        1.2220252042622995e-13,
+        1.196506735218026e-13
+      ]
+    }
+  ]
+}

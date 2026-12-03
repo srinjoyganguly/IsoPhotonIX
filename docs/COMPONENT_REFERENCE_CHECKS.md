@@ -139,3 +139,25 @@ These are the final 256 cells/µm runs in the 3 × 3 µm window. The last two co
 | Tidy3D waveguide plugin Quasi-TM mode area (µm²) | 0.35608204 | 0.342495548 | 3.8156% | 4.727e-05 | 4.38e-05 |
 
 The small supermode splitting amplifies the two individual index discrepancies when calculating transfer length. The quasi-TM mode area has the largest discrepancy from the Tidy3D example. Its numerical definition depends on spatially sampled fields; it remains an unresolved reference difference. Selecting a coarser grid simply because one metric moves closer to the public value would hide that behavior.
+
+## Reconstructing the published strip mode area
+
+At 1.55 µm the published quasi-TM area is 0.35608204 µm². A fresh local evaluation with Tidy3D 2.11.2 gives 0.34053452 µm² at the finest tested grid, 4.37% below that value. The independent MPB calculation at 256 cells/µm gives 0.34249555 µm² on its 3 × 3 µm transverse domain, 3.82% below the published value. The two local results differ by 0.57%. All three numbers describe the same nominal 500 × 220 nm silicon strip. [Published example](https://www.flexcompute.com/tidy3d/examples/notebooks/WaveguidePluginDemonstration/)
+
+| Native Tidy3D grid setting | Quasi-TE area (µm²) | Quasi-TM area (µm²) |
+| ---: | ---: | ---: |
+| 15 (example default) | 0.18574033 | 0.32482200 |
+| 30 | 0.19033391 | 0.33121737 |
+| 60 | 0.18979509 | 0.34343145 |
+| 90 | 0.19074900 | 0.34165832 |
+| 120 | 0.18989755 | 0.33659444 |
+| 150 | 0.19056013 | 0.34053452 |
+| Published example | 0.19145485 | 0.35608204 |
+
+The original 60→90 change exceeded the registered 0.5% threshold for both modes. On the two additional grids, quasi-TE changed by 0.448% then 0.348% and passed. Quasi-TM changed by 1.50% then 1.16%. Its mesh convergence and the 1% published-area target remain open. Each change uses the finer grid as denominator. [Original controls](verification/strip-mode-area.json) · [Registered extension](verification/strip-mode-area-refinement-protocol.json) · [Fine-grid results](verification/strip-mode-area-refinement.json)
+
+Direct integration of all three colocated complex electric components, using the physical area of each nonuniform grid cell, reproduced the native area for all seven Tidy3D solves within 1.23 × 10⁻¹³ relative error. Ten stored MPB mode fields were also checked. At grid 90, removing absorption while preserving the native grid and real permittivity changed the quasi-TM area by only 8.72 × 10⁻⁹ µm². The local base solver lacked the optional subpixel-averaging extension. At grid 120 the measured silicon footprint of the Ex dielectric sample exceeded nominal by 1.45%; at grid 150 its integrated area matched nominal. This demonstrates local interface-sampling sensitivity. The published example gives no field archive, solver version or interface-averaging settings with which to isolate the source of its scalar difference. [Measured dielectric sampling](verification/strip-operator-sampling.json) · [Original protocol](verification/strip-mode-area-protocol.json)
+
+In **Reference studies & earlier tools → Public mode benchmarks → Compare with Lumerical and Tidy3D examples**, open **Inspect the strip mode-area discrepancy** to compare both polarizations and download the measurements. The same records are available offline through `isophotonix guided-modes strip-area -o strip-area.json` and `isophotonix.modes.strip_area_evidence()`. For compatible colocated field arrays, `isophotonix.modes.electric_mode_area(electric, cell_area_um2)` returns the effective area in µm². The final axes are component, transverse y and transverse z.
+
+To reproduce the acquisition, select the existing local Tidy3D 2.11.2 Python, set `JAX_PLATFORMS=cpu`, `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`, and run `scripts/acquire_strip_mode_area.py --out datasets/strip-mode-area --resolution N` once at each of 15, 30, 60 and 90. Repeat grid 90 with `--lossless`. Use `--fine-worker /absolute/path/to/tidy3d/python` instead of `--resolution N` to run the two fine grids under the registered memory limit. Use the analysis script with the folder of the digital MPB reference fields and separate output paths for new results. [Acquisition](../scripts/acquire_strip_mode_area.py) · [Physical area reconstruction](../scripts/analyze_strip_mode_area.py)

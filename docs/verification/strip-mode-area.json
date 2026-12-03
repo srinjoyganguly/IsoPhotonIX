@@ -1,0 +1,790 @@
+{
+  "schema": "isophotonix-strip-area-qualification",
+  "version": 1,
+  "protocol_sha256": "dd8a44fcf0ec50fa9820bedbc53aa7cde9016315fcfc319c5a04bd02ad233872",
+  "method": "Integrate colocated (Ex,Ey,Ez) using clipped nonuniform dual widths for Tidy3D and the periodic cross-sectional area per cell for MPB.",
+  "sources": {
+    "published": "https://www.flexcompute.com/tidy3d/examples/notebooks/WaveguidePluginDemonstration/",
+    "official_lines": "95\u2013105 and 119\u2013122",
+    "historical_mpb_receipt_sha256": "532066736ec7cb1645c4b2690fdb74ae6c9caccf07a9847bd1ad083e4f598190"
+  },
+  "published": {
+    "published_neff": [
+      2.44624476,
+      1.7895686
+    ],
+    "published_area_um2": [
+      0.19145485,
+      0.35608204
+    ],
+    "historical_mpb": "public-component-comparisons.json",
+    "order": [
+      "quasi-TE",
+      "quasi-TM"
+    ]
+  },
+  "local_solver_environment": "Tidy3D 2.11.2 CPU. Optional tidy3d-extras absent; the native solver warned about unavailable local subpixel averaging. The published output does not identify its version or discretization backend.",
+  "order": [
+    "quasi-TE Ey-dominant",
+    "quasi-TM Ez-dominant"
+  ],
+  "original": {
+    "grids": [
+      15,
+      30,
+      60,
+      90
+    ],
+    "area_um2": [
+      [
+        0.18574033158097955,
+        0.32482200413333084
+      ],
+      [
+        0.19033391269667999,
+        0.33121736864083484
+      ],
+      [
+        0.18979509401862535,
+        0.3434314455622962
+      ],
+      [
+        0.1907489990786691,
+        0.34165831734217866
+      ]
+    ],
+    "neff_real": [
+      [
+        2.5328785162533776,
+        1.8925657898006216
+      ],
+      [
+        2.479257723133756,
+        1.8317648203156551
+      ],
+      [
+        2.452716802904733,
+        1.7881567398232967
+      ],
+      [
+        2.447312443314539,
+        1.7851930367750952
+      ]
+    ],
+    "area_relative_error_to_published_by_grid": [
+      [
+        0.029847864491395537,
+        0.08778885861996619
+      ],
+      [
+        0.005854838899719826,
+        0.06982849053315114
+      ],
+      [
+        0.008669176995906141,
+        0.03552719041292781
+      ],
+      [
+        0.003686774826184389,
+        0.040506740126015135
+      ]
+    ],
+    "neff_relative_error_to_published_by_grid": [
+      [
+        0.0354149992142968,
+        0.05755420038137776
+      ],
+      [
+        0.013495363862836082,
+        0.023578990107255556
+      ],
+      [
+        0.0026457053728070664,
+        0.000788938840736952
+      ],
+      [
+        0.0004364580895572784,
+        0.00244503799681372
+      ]
+    ],
+    "adjacent_area_relative_change_finer_denominator": [
+      [
+        0.024134328195211642,
+        0.019308662869183642
+      ],
+      [
+        0.0028389494514634833,
+        0.035564818187989185
+      ],
+      [
+        0.00500083913756392,
+        0.005189770393740244
+      ]
+    ],
+    "finest_relative_difference_to_mpb": [
+      0.00147123892737925,
+      0.0024445018646833063
+    ],
+    "mpb_relative_error_to_published": [
+      0.005150436231287185,
+      0.03815550947539236
+    ]
+  },
+  "thresholds": {
+    "analytical_relative": 1e-12,
+    "reconstructed_solver_relative": 3e-06,
+    "relative_to_published": 0.01,
+    "last_two_adjacent_mesh_relative": 0.005,
+    "mpb_vs_finest_relative": 0.01
+  },
+  "original_gates": {
+    "uniform_aperture": true,
+    "complex_scaling": true,
+    "all_integrated_tidy_fields": true,
+    "all_integrated_mpb_fields": true,
+    "finest_area_vs_published": [
+      true,
+      false
+    ],
+    "adjacent_60_to_90_area": [
+      false,
+      false
+    ],
+    "mpb_vs_finest_local_area": [
+      true,
+      true
+    ]
+  },
+  "native_field_records": [
+    {
+      "schema": "isophotonix-strip-local-mode-sample",
+      "protocol_sha256": "dd8a44fcf0ec50fa9820bedbc53aa7cde9016315fcfc319c5a04bd02ad233872",
+      "geometry": {
+        "core_thickness_um": 0.22,
+        "core_width_um": 0.5,
+        "wavelength_um": 1.55,
+        "propagation": "+x",
+        "core": "cSi/Li1993_293K",
+        "clad": "SiO2/Horiba",
+        "native_epsilon": [
+          [
+            12.075663669334666,
+            0.0
+          ],
+          [
+            2.1249983698346497,
+            0.0006277085542436616
+          ]
+        ]
+      },
+      "grid_resolution": 15,
+      "lossless_fixed_grid": false,
+      "selected_solver": "tidy3d.plugins.mode.ModeSolver.solve local CPU",
+      "solver_package": "2.11.2",
+      "installed_solver_source_sha256": "045cfe32e96ad5ce3224f23e1fe55bb5e2e593524c19d3850dd54708b6d0ed3a",
+      "tidy3d_extras_version": null,
+      "local_subpixel_setting": null,
+      "worker_affinity_count": 1,
+      "blas_threads": 1,
+      "wall_s": 1.281830001000344,
+      "native_grid_yz": [
+        71,
+        61
+      ],
+      "native_field_dtype": "complex128",
+      "monitor_bounds_yz_um": [
+        [
+          -1.8449374361967994,
+          1.8449374361967994
+        ],
+        [
+          -1.5949374361967994,
+          1.8149374361967991
+        ]
+      ],
+      "array_file": "tidy-r15-native.npz",
+      "array_sha256": "8c1f355550f8b2b574c8798a73ab71b4075ff292439245ee4f0304d0d7bf314a",
+      "array_bytes": 345865,
+      "native_area_um2": [
+        0.18574033158098052,
+        0.32482200413333084
+      ],
+      "neff": [
+        [
+          2.5328785162533776,
+          4.179646895827295e-05
+        ],
+        [
+          1.8925657898006216,
+          0.0002000457586777979
+        ]
+      ],
+      "group_index": [
+        4.177417425189011,
+        4.1890872047014645
+      ],
+      "local_array_record_sha256": "815d6e439018586a5b23522461f8870dfcca5b123eecd96a8646066dbe0f322a",
+      "axes_sha256": "00592fb0a14008a447613d570d105acd8d6e4bfd4f0e0ffecffab18baba047d2",
+      "reconstructed_area_um2": [
+        0.18574033158097955,
+        0.32482200413333084
+      ],
+      "component_l2_fraction_Ex_Ey_Ez": [
+        [
+          0.21731691031882636,
+          0.7738439314314858,
+          0.008839158249687923
+        ],
+        [
+          0.34156250216344625,
+          0.025915302806321334,
+          0.6325221950302323
+        ]
+      ],
+      "aperture_area_um2": 12.582011609651468,
+      "dual_width_range_um": [
+        [
+          0.017721527068853327,
+          0.1033333333333335
+        ],
+        [
+          0.017721527068853327,
+          0.1033333333333335
+        ]
+      ],
+      "uniform_aperture_relative_error": 0.0,
+      "complex_scaling_relative_error": 1.494321420629529e-16,
+      "vendor_differential_area_max_absolute_um2": 0.0,
+      "reconstructed_native_relative_error": [
+        5.2301249722033246e-15,
+        0.0
+      ]
+    },
+    {
+      "schema": "isophotonix-strip-local-mode-sample",
+      "protocol_sha256": "dd8a44fcf0ec50fa9820bedbc53aa7cde9016315fcfc319c5a04bd02ad233872",
+      "geometry": {
+        "core_thickness_um": 0.22,
+        "core_width_um": 0.5,
+        "wavelength_um": 1.55,
+        "propagation": "+x",
+        "core": "cSi/Li1993_293K",
+        "clad": "SiO2/Horiba",
+        "native_epsilon": [
+          [
+            12.075663669334666,
+            0.0
+          ],
+          [
+            2.1249983698346497,
+            0.0006277085542436616
+          ]
+        ]
+      },
+      "grid_resolution": 30,
+      "lossless_fixed_grid": false,
+      "selected_solver": "tidy3d.plugins.mode.ModeSolver.solve local CPU",
+      "solver_package": "2.11.2",
+      "installed_solver_source_sha256": "045cfe32e96ad5ce3224f23e1fe55bb5e2e593524c19d3850dd54708b6d0ed3a",
+      "tidy3d_extras_version": null,
+      "local_subpixel_setting": null,
+      "worker_affinity_count": 1,
+      "blas_threads": 1,
+      "wall_s": 1.4474176559997431,
+      "native_grid_yz": [
+        120,
+        101
+      ],
+      "native_field_dtype": "complex128",
+      "monitor_bounds_yz_um": [
+        [
+          -1.8449374361967994,
+          1.8449374361967994
+        ],
+        [
+          -1.5949374361967994,
+          1.8149374361967991
+        ]
+      ],
+      "array_file": "tidy-r30-native.npz",
+      "array_sha256": "a37ed71edf3d295f5518728490c316edd5ae7ac0ad4726768510145c2f168894",
+      "array_bytes": 1104440,
+      "native_area_um2": [
+        0.19033391269667935,
+        0.33121736864083656
+      ],
+      "neff": [
+        [
+          2.479257723133756,
+          4.901136632873128e-05
+        ],
+        [
+          1.8317648203156551,
+          0.00021931765942838157
+        ]
+      ],
+      "group_index": null,
+      "local_array_record_sha256": "674e4bf26b095e249e493f42bed17fa82adedbe7ee5072f7d78171c165d52e14",
+      "axes_sha256": "d24fc59d318314c44a3a5800bef04ba27fb4fea8639f7ee50e0ccfaad9f4911b",
+      "reconstructed_area_um2": [
+        0.19033391269667999,
+        0.33121736864083484
+      ],
+      "component_l2_fraction_Ex_Ey_Ez": [
+        [
+          0.23234517653558998,
+          0.7556629318762594,
+          0.01199189158815058
+        ],
+        [
+          0.3240656171441567,
+          0.028634842438310357,
+          0.6472995404175329
+        ]
+      ],
+      "aperture_area_um2": 12.582011609651468,
+      "dual_width_range_um": [
+        [
+          0.008860763534426663,
+          0.05166666666666675
+        ],
+        [
+          0.008860763534426663,
+          0.05166666666666675
+        ]
+      ],
+      "uniform_aperture_relative_error": 0.0,
+      "complex_scaling_relative_error": 2.916513954069842e-16,
+      "vendor_differential_area_max_absolute_um2": 0.0,
+      "reconstructed_native_relative_error": [
+        3.3539910471803296e-15,
+        5.195517660292243e-15
+      ]
+    },
+    {
+      "schema": "isophotonix-strip-local-mode-sample",
+      "protocol_sha256": "dd8a44fcf0ec50fa9820bedbc53aa7cde9016315fcfc319c5a04bd02ad233872",
+      "geometry": {
+        "core_thickness_um": 0.22,
+        "core_width_um": 0.5,
+        "wavelength_um": 1.55,
+        "propagation": "+x",
+        "core": "cSi/Li1993_293K",
+        "clad": "SiO2/Horiba",
+        "native_epsilon": [
+          [
+            12.075663669334666,
+            0.0
+          ],
+          [
+            2.1249983698346497,
+            0.0006277085542436616
+          ]
+        ]
+      },
+      "grid_resolution": 60,
+      "lossless_fixed_grid": false,
+      "selected_solver": "tidy3d.plugins.mode.ModeSolver.solve local CPU",
+      "solver_package": "2.11.2",
+      "installed_solver_source_sha256": "045cfe32e96ad5ce3224f23e1fe55bb5e2e593524c19d3850dd54708b6d0ed3a",
+      "tidy3d_extras_version": null,
+      "local_subpixel_setting": null,
+      "worker_affinity_count": 1,
+      "blas_threads": 1,
+      "wall_s": 4.052217265001673,
+      "native_grid_yz": [
+        215,
+        177
+      ],
+      "native_field_dtype": "complex128",
+      "monitor_bounds_yz_um": [
+        [
+          -1.8449374361967994,
+          1.8449374361967994
+        ],
+        [
+          -1.5949374361967994,
+          1.8149374361967991
+        ]
+      ],
+      "array_file": "tidy-r60-native.npz",
+      "array_sha256": "bbef0aab7e70c02f2a4975be4ed00669b06765ae31ce4df5a77df10f4acac3dd",
+      "array_bytes": 3508571,
+      "native_area_um2": [
+        0.18979509401862393,
+        0.3434314455622969
+      ],
+      "neff": [
+        [
+          2.452716802904733,
+          5.09645948850925e-05
+        ],
+        [
+          1.7881567398232967,
+          0.00023413520708707002
+        ]
+      ],
+      "group_index": null,
+      "local_array_record_sha256": "5d914ef50bed6f0dfb586b77012896ee60d5d1ec59189360c09b489fb03916ec",
+      "axes_sha256": "6b8a6064b45924e24384be83fffa4cca3feb431d72743828e4f8644851c136f7",
+      "reconstructed_area_um2": [
+        0.18979509401862535,
+        0.3434314455622962
+      ],
+      "component_l2_fraction_Ex_Ey_Ez": [
+        [
+          0.2303776314294974,
+          0.757710883961186,
+          0.011911484609316554
+        ],
+        [
+          0.3095708931355757,
+          0.03031546991265597,
+          0.6601136369517684
+        ]
+      ],
+      "aperture_area_um2": 12.582011609651468,
+      "dual_width_range_um": [
+        [
+          0.004430381767213332,
+          0.025783331301485912
+        ],
+        [
+          0.004430381767213332,
+          0.025783331301485912
+        ]
+      ],
+      "uniform_aperture_relative_error": 0.0,
+      "complex_scaling_relative_error": 3.2327354963299925e-16,
+      "vendor_differential_area_max_absolute_um2": 0.0,
+      "reconstructed_native_relative_error": [
+        7.458224163887888e-15,
+        1.939641297797992e-15
+      ]
+    },
+    {
+      "schema": "isophotonix-strip-local-mode-sample",
+      "protocol_sha256": "dd8a44fcf0ec50fa9820bedbc53aa7cde9016315fcfc319c5a04bd02ad233872",
+      "geometry": {
+        "core_thickness_um": 0.22,
+        "core_width_um": 0.5,
+        "wavelength_um": 1.55,
+        "propagation": "+x",
+        "core": "cSi/Li1993_293K",
+        "clad": "SiO2/Horiba",
+        "native_epsilon": [
+          [
+            12.075663669334666,
+            0.0
+          ],
+          [
+            2.1249983698346497,
+            0.0006277085542436616
+          ]
+        ]
+      },
+      "grid_resolution": 90,
+      "lossless_fixed_grid": false,
+      "selected_solver": "tidy3d.plugins.mode.ModeSolver.solve local CPU",
+      "solver_package": "2.11.2",
+      "installed_solver_source_sha256": "045cfe32e96ad5ce3224f23e1fe55bb5e2e593524c19d3850dd54708b6d0ed3a",
+      "tidy3d_extras_version": null,
+      "local_subpixel_setting": null,
+      "worker_affinity_count": 1,
+      "blas_threads": 1,
+      "wall_s": 9.845222192998335,
+      "native_grid_yz": [
+        309,
+        252
+      ],
+      "native_field_dtype": "complex128",
+      "monitor_bounds_yz_um": [
+        [
+          -1.8449374361967994,
+          1.8449374361967994
+        ],
+        [
+          -1.5949374361967994,
+          1.8149374361967991
+        ]
+      ],
+      "array_file": "tidy-r90-native.npz",
+      "array_sha256": "97148e0c73db11a3776f29123d7ac801a78cb167f418c9c8d031b44df1ae0122",
+      "array_bytes": 7186851,
+      "native_area_um2": [
+        0.19074899907866877,
+        0.3416583173421923
+      ],
+      "neff": [
+        [
+          2.447312443314539,
+          5.211878362287044e-05
+        ],
+        [
+          1.7851930367750952,
+          0.00023452516727647262
+        ]
+      ],
+      "group_index": null,
+      "local_array_record_sha256": "126a66d407cc8a2e5252dbfe31fb142ad4ff258b4f49f2004aae243470566bb8",
+      "axes_sha256": "b8102271e9f22a8e3ba5b0dd147d3cb8b87d3cf8d78db05f642d3f03f09d9852",
+      "reconstructed_area_um2": [
+        0.1907489990786691,
+        0.34165831734217866
+      ],
+      "component_l2_fraction_Ex_Ey_Ez": [
+        [
+          0.23379797707387717,
+          0.7535783809176224,
+          0.012623642008500262
+        ],
+        [
+          0.30821426214549974,
+          0.030431813851553458,
+          0.6613539240029469
+        ]
+      ],
+      "aperture_area_um2": 12.582011609651468,
+      "dual_width_range_um": [
+        [
+          0.0029535878448088138,
+          0.01722222222222225
+        ],
+        [
+          0.0029535878448088138,
+          0.01722222222222225
+        ]
+      ],
+      "uniform_aperture_relative_error": 0.0,
+      "complex_scaling_relative_error": 2.910167366506799e-16,
+      "vendor_differential_area_max_absolute_um2": 0.0,
+      "reconstructed_native_relative_error": [
+        1.7461004199040824e-15,
+        3.996900561098397e-14
+      ]
+    }
+  ],
+  "mpb_reconstructed": [
+    {
+      "resolution_cells_per_um": 40,
+      "span_um": [
+        3.0,
+        3.0
+      ],
+      "te": {
+        "raw_file": "tidy3d-strip-plugin-te-r40-span3x3-f1.npz",
+        "raw_sha256": "518baa33a8e199d7da4d249f2a2817395caa346983c8a076c8563b6a8b1fb2d1",
+        "neff": 2.4433036295189146,
+        "native_area_um2": 0.19040106329955686,
+        "reconstructed_area_um2": 0.19040106329955678,
+        "relative_error": 4.373228037906684e-16
+      },
+      "tm": {
+        "raw_file": "tidy3d-strip-plugin-tm-r40-span3x3-f1.npz",
+        "raw_sha256": "54e83d6248bb454dfaafa70780f97f89159719e9acf5fb9a95f9b511ee952239",
+        "neff": 1.7826899412374142,
+        "native_area_um2": 0.3532352910871766,
+        "reconstructed_area_um2": 0.35323529108717633,
+        "relative_error": 7.857531881993916e-16
+      }
+    },
+    {
+      "resolution_cells_per_um": 80,
+      "span_um": [
+        3.0,
+        3.0
+      ],
+      "te": {
+        "raw_file": "tidy3d-strip-plugin-te-r80-span3x3-f1.npz",
+        "raw_sha256": "4b163be3741d6d2f239d5baa588d0b9e8afc0f8ceb071c89b566823bce79c6c6",
+        "neff": 2.4454494130791224,
+        "native_area_um2": 0.1906962936353527,
+        "reconstructed_area_um2": 0.19069629363535276,
+        "relative_error": 2.91097169079781e-16
+      },
+      "tm": {
+        "raw_file": "tidy3d-strip-plugin-tm-r80-span3x3-f1.npz",
+        "raw_sha256": "6feb6d9eea18779859c9addae5a50b726b15fd653e0fae764326b52ec580e1d1",
+        "neff": 1.7832818419382155,
+        "native_area_um2": 0.35247282978050715,
+        "reconstructed_area_um2": 0.35247282978050715,
+        "relative_error": 0.0
+      }
+    },
+    {
+      "resolution_cells_per_um": 160,
+      "span_um": [
+        3.0,
+        3.0
+      ],
+      "te": {
+        "raw_file": "tidy3d-strip-plugin-te-r160-span3x3-f1.npz",
+        "raw_sha256": "ed9ba667814baa8a149b472deda80d5504ff2d5ed1bd10001f4868facc3b8d4f",
+        "neff": 2.44739482595648,
+        "native_area_um2": 0.19049339942843369,
+        "reconstructed_area_um2": 0.19049339942843363,
+        "relative_error": 2.914072161965526e-16
+      },
+      "tm": {
+        "raw_file": "tidy3d-strip-plugin-tm-r160-span3x3-f1.npz",
+        "raw_sha256": "43af3b96f9b7a78a756aea5fdc3a0811e0af0e85835f5f48cbb50648b9cb021b",
+        "neff": 1.7846945557867793,
+        "native_area_um2": 0.34244828202402233,
+        "reconstructed_area_um2": 0.3424482820240224,
+        "relative_error": 1.6210083141069398e-16
+      }
+    },
+    {
+      "resolution_cells_per_um": 256,
+      "span_um": [
+        3,
+        3
+      ],
+      "te": {
+        "raw_file": "tidy3d-strip-plugin-te-r256-span3x3-f1.npz",
+        "raw_sha256": "d8deaec9ebd55ad5e6cb116723676dd0648dbee1b934048ba79cf2cb224cf81b",
+        "neff": 2.4473946684464205,
+        "native_area_um2": 0.1904687740039043,
+        "reconstructed_area_um2": 0.19046877400390436,
+        "relative_error": 2.914448918021593e-16
+      },
+      "tm": {
+        "raw_file": "tidy3d-strip-plugin-tm-r256-span3x3-f1.npz",
+        "raw_sha256": "567b8d8ed4f764cbb49444e508b723b0df87da2e920901ba2e7784931660cf9f",
+        "neff": 1.7845481227918245,
+        "native_area_um2": 0.34249554834876283,
+        "reconstructed_area_um2": 0.34249554834876295,
+        "relative_error": 3.2415692115642265e-16
+      }
+    },
+    {
+      "resolution_cells_per_um": 256,
+      "span_um": [
+        4,
+        4
+      ],
+      "te": {
+        "raw_file": "tidy3d-strip-plugin-te-r256-span4x4-f1.npz",
+        "raw_sha256": "ac261dc2f9b82bf90e79df9825350ef7d59cf29aac349ac7787a8717fbad3c62",
+        "neff": 2.447394679094366,
+        "native_area_um2": 0.19046875860233245,
+        "reconstructed_area_um2": 0.19046875860233245,
+        "relative_error": 0.0
+      },
+      "tm": {
+        "raw_file": "tidy3d-strip-plugin-tm-r256-span4x4-f1.npz",
+        "raw_sha256": "1cb52ffef3284be5df341dc159f8e0d1b2ef95052120d97897bd1b5214981d13",
+        "neff": 1.7845416764587416,
+        "native_area_um2": 0.3424517509531798,
+        "reconstructed_area_um2": 0.3424517509531801,
+        "relative_error": 8.104959468997917e-16
+      }
+    }
+  ],
+  "loss_removal_control": {
+    "schema": "isophotonix-strip-local-mode-sample",
+    "protocol_sha256": "dd8a44fcf0ec50fa9820bedbc53aa7cde9016315fcfc319c5a04bd02ad233872",
+    "geometry": {
+      "core_thickness_um": 0.22,
+      "core_width_um": 0.5,
+      "wavelength_um": 1.55,
+      "propagation": "+x",
+      "core": "cSi/Li1993_293K",
+      "clad": "SiO2/Horiba",
+      "native_epsilon": [
+        [
+          12.075663669334666,
+          0.0
+        ],
+        [
+          2.1249983698346497,
+          0.0006277085542436616
+        ]
+      ]
+    },
+    "grid_resolution": 90,
+    "lossless_fixed_grid": true,
+    "selected_solver": "tidy3d.plugins.mode.ModeSolver.solve local CPU",
+    "solver_package": "2.11.2",
+    "installed_solver_source_sha256": "045cfe32e96ad5ce3224f23e1fe55bb5e2e593524c19d3850dd54708b6d0ed3a",
+    "tidy3d_extras_version": null,
+    "local_subpixel_setting": null,
+    "worker_affinity_count": 1,
+    "blas_threads": 1,
+    "wall_s": 5.050668785999733,
+    "native_grid_yz": [
+      309,
+      252
+    ],
+    "native_field_dtype": "complex128",
+    "monitor_bounds_yz_um": [
+      [
+        -1.8449374361967994,
+        1.8449374361967994
+      ],
+      [
+        -1.5949374361967994,
+        1.8149374361967991
+      ]
+    ],
+    "array_file": "tidy-r90-lossless.npz",
+    "array_sha256": "519b5e94824485497589654b26729d0cbaf4cc4358b73ba6dba5d51c6f8a9b39",
+    "array_bytes": 5482620,
+    "native_area_um2": [
+      0.1907489991630857,
+      0.34165832606345947
+    ],
+    "neff": [
+      [
+        2.447312442837175,
+        0.0
+      ],
+      [
+        1.7851930034203538,
+        0.0
+      ]
+    ],
+    "group_index": null,
+    "local_array_record_sha256": "c3fa357174099e35bd5bd06e30bcbd144fad7139e76420307cd3f339168d1af5",
+    "axes_sha256": "b8102271e9f22a8e3ba5b0dd147d3cb8b87d3cf8d78db05f642d3f03f09d9852",
+    "reconstructed_area_um2": [
+      0.19074899916308538,
+      0.34165832606343954
+    ],
+    "component_l2_fraction_Ex_Ey_Ez": [
+      [
+        0.23379797724214643,
+        0.7535783807920463,
+        0.01262364196580731
+      ],
+      [
+        0.30821425989151274,
+        0.030431813835907307,
+        0.6613539262725799
+      ]
+    ],
+    "aperture_area_um2": 12.582011609651468,
+    "dual_width_range_um": [
+      [
+        0.0029535878448088138,
+        0.01722222222222225
+      ],
+      [
+        0.0029535878448088138,
+        0.01722222222222225
+      ]
+    ],
+    "uniform_aperture_relative_error": 0.0,
+    "complex_scaling_relative_error": 8.123781420879298e-16,
+    "vendor_differential_area_max_absolute_um2": 0.0,
+    "reconstructed_native_relative_error": [
+      1.6005920508703923e-15,
+      5.832875060190996e-14
+    ]
+  },
+  "lossless_minus_complex_area_um2": [
+    8.441627952215924e-11,
+    8.721260880140136e-09
+  ],
+  "limitations": "The same operator and independently reconstructed quadrature agree on each saved field. This does not supply the missing published vector fields or establish the origin of their difference."
+}
