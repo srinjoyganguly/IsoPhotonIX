@@ -8,8 +8,32 @@ import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from scripts.calibrate_finite_grating import native_stage,settings
-from scripts.grating_cuda_identity import cache_salt
+from scripts.calibrate_finite_grating import memory_admission, memory_profile_name, native_stage, settings
+from scripts.grating_cuda_identity import available_mib, cache_salt
+
+
+def measured_baseline(model, free_mib):
+    """Require a matching native measurement and recheck its original live memory reserve."""
+    directory=ROOT/'docs/verification'
+    routes=json.loads((directory/'finite-fiber-research-routes.json').read_bytes())['routes']
+    wanted=(model['geometry'],model.get('grating_domain','full'),model.get('grating_material_model','volume-average'),model['resolution'])
+    for route in routes:
+        if (route['geometry'],route['domain'],route['material'],route['resolution'])!=wanted:
+            continue
+        if not route['memory_profile'] or route['memory_profile']!=memory_profile_name(model):
+            break
+        proof=json.loads((directory/route['proof']).read_bytes())
+        for case in proof['cases']:
+            if (case['arrays_sha256']!=route['arrays_sha256'] or
+                (case['geometry'],case['material'],case['mesh'])!=(wanted[0],wanted[2],wanted[3])):
+                continue
+            stages=case['stages']
+            if (len(case['valid_bins'])==5 and all(case['valid_bins']) and set(stages)=={'reference','device'} and
+                all(v['settled'] and v['cuda_event_elapsed_seconds']>0 and v['steps']>1 for v in stages.values())):
+                return dict(arrays_sha256=case['arrays_sha256'],receipt=route['proof'],
+                            admission=memory_admission(dict(model,grating_allocator='platform'),free_mib))
+    raise ValueError('A finer one-step observation requires a measured matching grating and an admitted memory profile.')
+
 
 
 if __name__=='__main__':
@@ -23,8 +47,6 @@ if __name__=='__main__':
     p.add_argument('--grating-domain',choices=('full','mirror-y'),default='full')
     p.add_argument('--observe-one-step',action='store_true',help='measure runtime allocation on an already executed mesh')
     args=p.parse_args()
-    if args.observe_one_step and args.resolution not in (12, 14):
-        p.error('One-step observations require an already executed mesh.')
     with tempfile.TemporaryDirectory() as tmp:
         os.environ['PHOTONICS_GRATING_DEVICE_SALT']=cache_salt(Path(tmp)).hex()
         if args.grating_spectrum=='dense' and args.resolution!=12:
@@ -37,7 +59,12 @@ if __name__=='__main__':
             receipt = ROOT/'docs/verification'/f'{version}-grating3d-{args.geometry}{sampling}-r14.json'
             if not receipt.exists() or not json.loads(receipt.read_text())['passed']:
                 p.error('14-cell resource observation requires its prior qualified full-run receipt.')
+        baseline=None
+        if args.observe_one_step and args.resolution not in (12,14):
+            baseline=measured_baseline(m,available_mib())
         report=native_stage(m,args.reference,memory_plan=not args.observe_one_step,observe_one_step=args.observe_one_step)
+        if baseline:
+            report['prior_completed_baseline']=baseline
         report.update(grating_domain=args.grating_domain,grating_spectrum=args.grating_spectrum,grating_material_model=args.grating_material_model,
                       stage='reference' if args.reference else 'device')
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')

@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from backend.calibrations import Calibration, create_bundle, grating_research_routes
 from scripts.calibrate_finite_grating import memory_profile_name, settings
@@ -36,6 +37,19 @@ class MeasuredGratingRoutes(unittest.TestCase):
                         self.assertTrue((folder/'source/docs/verification'/r['memory_profile']).is_file())
                     if r['material']=='residual-depth-only':
                         self.assertTrue((folder/'source/scripts/grating_residual_depth.py').is_file())
+
+    @patch.dict('os.environ',{'XLA_PYTHON_CLIENT_ALLOCATOR':'platform'})
+    def test_memory_baseline_keeps_measured_reserve_and_geometry(self):
+        from scripts.plan_grating_memory import measured_baseline
+        model=settings('tidy3d',16,'direct-yee',grating_domain='mirror-y')
+        proof=measured_baseline(model,15000)
+        self.assertEqual(proof['receipt'],'finite-fiber-tidy-direct.json')
+        with self.assertRaisesRegex(ValueError,'MiB free'):
+            measured_baseline(model,3000)
+        with self.assertRaisesRegex(ValueError,'matching grating'):
+            measured_baseline(dict(model,grating_domain='full'),15000)
+        with self.assertRaisesRegex(ValueError,'matching grating'):
+            measured_baseline(dict(model,resolution=13),15000)
 
     def test_unmeasured_full_width_direct_route_remains_unavailable(self):
         with self.assertRaises(ValueError):
