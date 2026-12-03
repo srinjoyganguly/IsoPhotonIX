@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "study": "grating",
+  "source_SHA256": {
+    "docs/verification/grating-xz-sampling.json": "ef35f68b3586d0bad8384c7e5352445c3b3dcbb383fd4ca44f97ead8e0114ff2",
+    "docs/verification/grating-xz-meep.json": "4c5c06ca98196176534a6cecb841ba54e3eedc7a08cb1b8d2113216d3b57acb5"
+  },
+  "plotter_sha256": "6c308f5286e55fd2319284e7150a974d8625b7d7c643f16be090d722270f7f7c",
+  "local_file": "datasets/calibration-figures/grating-coupon.png",
+  "file_sha256": "53a86403f9735796d585370c3dc8481c1bb5328a78f17c69c2238172925ac48a",
+  "pixel_dimensions": [
+    2065,
+    1347
+  ],
+  "bytes": 275529,
+  "matplotlib": "3.10.9",
+  "reproduce": "PYTHONPATH=. .local/meep-conda/bin/python scripts/plot_registered_calibration.py grating --output datasets/calibration-figures/grating-coupon.png",
+  "scope": "Drawn from the measured local and independent solver receipts. All comparisons retain their registered masks and signed conventions."
+}

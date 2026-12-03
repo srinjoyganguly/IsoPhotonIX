@@ -2,6 +2,27 @@
 
 These local CPU studies answer different optical questions. The ring study launches one guided mode and records the through and drop spectra. The grating study measures the fraction of incoming guided power radiated upward and separately measures how much of a specified incoming Gaussian beam couples into a guide.
 
+## Reproducing the eight-period grating comparison
+
+The local silicon grating extends uniformly in its transverse direction. It has eight 620 nm periods, a 260 nm ridge, a 160 nm etch and a 100 nm residual film. A guided input illuminates the eight teeth. Upward radiation, downward radiation and the two guided outputs are separate measured fractions of injected power. Fiber coupling for the finite-width device requires its fiber field and physical aperture. [Source design](https://www.flexcompute.com/tidy3d/examples/notebooks/GratingCoupler/) · [Geometry and acceptance criteria](verification/grating-xz-sampling-protocol.json)
+
+| Measurement at 1550 nm | Guided through | Guided return | Upward | Downward |
+| --- | ---: | ---: | ---: | ---: |
+| FDTDX, 40 cells/µm, NVIDIA | 0.15824 | 0.08629 | 0.53932 | 0.17459 |
+| Meep, 40 cells/µm, CPU | 0.15705 | 0.08725 | 0.54240 | 0.17332 |
+| Meep, 60 cells/µm, CPU | 0.15858 | 0.08581 | 0.53843 | 0.17548 |
+
+FDTDX used 354.35 seconds of elapsed CUDA events across 14 native field integrations. Six independent Meep calculations used 267.78 seconds of worker wall time on one CPU thread. For the full five-wavelength comparison with Meep at 60 cells/µm, the largest difference in any of the four directional powers was 0.00308. The largest through and return phase differences at the physical ports were 0.0684 and 0.0912 rad. At equal 25 nm spacing, the 1550 nm return phase differed by 0.1082 rad and exceeded the 0.10 rad acceptance limit. [GPU spectra, timing and masks](verification/grating-xz-sampling.json) · [Independent Meep measurements](verification/grating-xz-meep.json)
+
+Holding Maxwell spacing at 25 nm while averaging the material over 50 nm in the etch direction changed the 1550 nm through phase by −0.4411 rad at the tooth boundaries. The corresponding change for averaging along the grooves' longitudinal sampling direction was +0.0062 rad. The return phase remained sensitive to the averaging origin. This comparison resolves a local source of phase error in the invariant slab. Mapping the radiated field into the commercial design's fiber mode remains a separate finite-width benchmark. [Phase-plane definition](verification/grating-xz-reference-planes-protocol.json)
+
+The checkout contains every plotted measurement in the two small committed JSON receipts. Run the following command from the repository root to regenerate the reviewed 2065 × 1347 figure directly at its offline path. The Meep environment supplies Matplotlib 3.10.9. [Figure provenance](verification/grating-xz-figure.json)
+
+```bash
+PYTHONPATH=. .local/meep-conda/bin/python scripts/plot_registered_calibration.py grating \
+  --output datasets/calibration-figures/grating-coupon.png
+```
+
 ## Ring add/drop filter
 
 The Meep model propagates a planar magnetic Hz field. It uses the published lateral ring and bus layout, and evaluates the symmetric vertical slab's fundamental TE index at 1.55 µm from the declared core thickness. The in-plane solver holds that index fixed over the sweep. This removes vertical radiation and vertical index dispersion. Those omissions matter for both free spectral range (FSR) and linewidth. An independent finite-height MPB strip calculation reports the straight-guide group-delay estimate λ²/(2πR n_g). This estimate also omits bend and coupling phase. Its value is kept separate from the measured ring spectrum.
