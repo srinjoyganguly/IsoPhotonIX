@@ -15,6 +15,8 @@ def add_cli(commands):
     from pathlib import Path
     group=commands.add_parser('circuit',help='compose measured complex scattering models at their native reference planes')
     commands=group.add_subparsers(dest='operation',required=True)
+    fullwave=commands.add_parser('export-fullwave-example',help='export the original four-port finite-height Meep example and executable notebook')
+    fullwave.add_argument('-o','--output',required=True,type=Path,help='new local ZIP archive')
     for op in ('model','model-from-calibration','reduce-hierarchy','export-hierarchy','compare-hierarchy','touchstone-export','touchstone-import','solve','export','compare-direct','export-comparison'):
         sub=commands.add_parser(op)
         sub.add_argument('input',type=Path,help='completed native job directory for model, else a versioned circuit JSON')
@@ -37,6 +39,12 @@ def run_cli(args):
     import json
     from backend.project import parse_json,MAX_PROJECT_BYTES
     if args.output is not None and args.output.exists():raise FileExistsError('Output already exists.')
+    if args.operation=='export-fullwave-example':
+        from backend.hierarchy_export import fullwave_example
+        data=fullwave_example()
+        with args.output.open('xb') as stream:
+            stream.write(data)
+        return 0
     if args.operation=='touchstone-import':
         with args.input.open('rb') as stream:raw=stream.read(6*1024*1024+1)
         with args.basis.open('rb') as stream:basis=parse_json(stream.read(MAX_PROJECT_BYTES+1))

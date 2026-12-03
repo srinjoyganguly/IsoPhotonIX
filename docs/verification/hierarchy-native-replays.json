@@ -1,0 +1,190 @@
+{
+  "schema": "isophotonix-portable-four-port-validation-v1",
+  "export_implementation": "2108d2a",
+  "method": "Each editable export had three native launch checkpoints and independently acquired one complete reference plus device. The initial and serial modal projections are separately measured. All phase and amplitude signs are retained.",
+  "python": {
+    "fresh_native_launch": "right_upper",
+    "restored_native_launches": [
+      "left_lower",
+      "left_upper",
+      "right_lower"
+    ],
+    "native_stage_steps": {
+      "reference": 5121,
+      "device": 7169
+    },
+    "fresh_reference_and_device_wall_seconds": 2712.044551531999,
+    "fresh_field_identities": {
+      "reference_E": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "cec7d7f4a4000996146bdb3fcd3ad47375310d484ca05b7b8ddd03d26bc31bc6"
+      },
+      "reference_H": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "4ac353e46ecda6a418f3c36e3440263bf7a29ae55afb96d36536242a1915ae9e"
+      },
+      "port1_E": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "4670bd15efaee86ce2a7684a40106b28c5fbf6619c2fbd255f45015d395734f7"
+      },
+      "port1_H": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "40288baa559070c04e10ffee455f7667be381de2621e7c5fcedc3c4cf09b089e"
+      },
+      "port2_E": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "7f4ed08d1d5e8f5753b80af797d6c50aee8612c754a2e0add82987453d8cfce1"
+      },
+      "port2_H": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "f27ea2ddcabeeb69c014ed8ee1a0cf8b5a22ee18d1b701cb8eb41798a4026fb1"
+      },
+      "port3_E": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "a2b3965aa737b61003ed5fd42f623b91d59fc1d37f67a1a36b9f7a8c3813a040"
+      },
+      "port3_H": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "7c9d77c8389febed7784868f942138c9f10f4ef03b33578e7d77e0df66ea465a"
+      },
+      "port4_E": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "afcfe792e48c4f8a930083568ca116042c151a9ac129b60cd2c0fc0fcfadfee0"
+      },
+      "port4_H": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "f28c025e508e58f840568a9825da70c951ceb208fdb077256adb73f0037a3ab9"
+      }
+    },
+    "relative_replay_tolerance": 1e-06,
+    "absolute_replay_tolerance": 1e-09,
+    "verified_signed_samples": 48,
+    "maximum_signed_error": 5.826698807103797e-12,
+    "original_inline_failures": 2,
+    "original_inline_worst_complex_difference": 9.099580182305298e-08,
+    "first_fresh_process_projection_equal": true
+  },
+  "notebook": {
+    "fresh_native_launch": "left_lower",
+    "restored_native_launches": [
+      "left_upper",
+      "right_lower",
+      "right_upper"
+    ],
+    "native_stage_steps": {
+      "reference": 5121,
+      "device": 7169
+    },
+    "fresh_reference_and_device_wall_seconds": 2621.577382385003,
+    "fresh_field_identities": {
+      "reference_E": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "19e25fbd1e6ac57cb69d0a3a8d4e3d8676841924225106e0216389febd752bf1"
+      },
+      "reference_H": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "d6621fd73454a3151bf0e60f44d97be823d1f74df34cc727a1ec1f5defcb9558"
+      },
+      "port1_E": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "7603b90d0581849cbc95c979221b4d88f2cc84d3e816e281af77b7f34ebaf24c"
+      },
+      "port1_H": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "646cb499ec3db05327759ae817ddb7277c86871484b953d0a0471cf56caa67da"
+      },
+      "port2_E": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "70469b7b6f14eef3a433c001ea95c7613ef0e292e5522f0b2f96ae2c8f62acbb"
+      },
+      "port2_H": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "e507a5d2360e961e9fd878e6609794e1811a9f9c971c65f2fba9187ca033490e"
+      },
+      "port3_E": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "fcf91ccd91f0ff83cfab7a9cc00a07ddd701f060b01659efa04b590683e36925"
+      },
+      "port3_H": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "e080f1842da4ecf7c284d54b51c848bda87f63105e9a621b28d5e60aae363567"
+      },
+      "port4_E": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "748e998677386aa218402b8f84a1af6b2c1a4e30f34d8a1976602b3582478be1"
+      },
+      "port4_H": {
+        "shape": [
+          8976
+        ],
+        "dtype": "complex128",
+        "sha256": "344aa9512368c970cfbd5d5cddd8633a9dc475c063b561e06837ec416f8853aa"
+      }
+    },
+    "relative_replay_tolerance": 1e-06,
+    "absolute_replay_tolerance": 1e-09,
+    "verified_signed_samples": 48,
+    "maximum_signed_error": 1.4705283941866765e-07,
+    "original_inline_failures": 0,
+    "original_inline_worst_complex_difference": 6.740452018861334e-12,
+    "first_fresh_process_projection_equal": true
+  },
+  "executed_notebook_code_cells": 1
+}
