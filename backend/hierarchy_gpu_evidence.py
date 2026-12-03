@@ -2,6 +2,7 @@
 from collections import Counter
 from hashlib import sha256
 from io import BytesIO
+import gzip
 import json
 import math
 from pathlib import Path
@@ -9,7 +10,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 RESULT="docs/verification/hierarchy-fdtdx-gpu.json"
 PREFLIGHT="docs/verification/hierarchy-fdtdx-preflight.json"
-CAPSULE="examples/hierarchical-coupler/gpu-acquisition-sources.json"
+CAPSULE="examples/hierarchical-coupler/gpu-acquisition-sources.json.gz"
 CUT16="docs/verification/hierarchy-fdtdx-ports-r16.json"
 CUT20="docs/verification/hierarchy-fdtdx-ports-r20.json"
 FINE="docs/verification/hierarchy-fdtdx-refinement.json"
@@ -39,7 +40,11 @@ def source_files(root, refined=False):
     if capsule.is_file():
         if capsule.stat().st_size>320*1024:
             raise ValueError("Frozen acquisition sources exceed their registered size.")
-        contents=json.loads(capsule.read_bytes())
+        with gzip.open(capsule, "rb") as stream:
+            body=stream.read(320*1024 + 1)
+        if len(body)>320*1024:
+            raise ValueError("Expanded frozen acquisition sources exceed their registered size.")
+        contents=json.loads(body)
         entries=contents["members"]
         if contents["schema"]!=1 or set(entries)!=allowed:
             raise ValueError("Frozen native acquisition inputs differ from the declared allowlist.")

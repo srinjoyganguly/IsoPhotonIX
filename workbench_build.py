@@ -84,13 +84,13 @@ FILES += tuple('docs/verification/'+name+'.json' for name in (
 FILES += (
     'docs/verification/hierarchy-port-dispersion.json', 'scripts/qualify_fdtdx_hierarchy.py',
     'scripts/export_metric_grating.py','scripts/rectilinear_grating_replay.py',
-    'examples/metric-gratings/compact-40-members.json','examples/metric-gratings/compact-source-1.json',
+    'examples/metric-gratings/compact-40-members.json','examples/metric-gratings/compact-source-1.json.gz',
     'examples/metric-gratings/compact-field.json','examples/metric-gratings/compact-40-export.json',
     'docs/verification/finite-fiber-metric-memory.json','examples/finite-guide-two-band.json',
     'examples/metric-gratings/vendor-source-members.json','examples/metric-gratings/vendor-export-members.json',
-    'examples/metric-gratings/compact-source-2.json','examples/metric-gratings/compact-source-3.json',
+    'examples/metric-gratings/compact-source-2.json.gz','examples/metric-gratings/compact-source-3.json.gz',
     'docs/verification/finite-fiber-metric-portable.json','docs/verification/finite-fiber-ansys-curved-area.json',
-    'examples/hierarchical-coupler/gpu-acquisition-sources.json', 'docs/verification/hierarchy-fdtdx-ports-r16.json',
+    'examples/hierarchical-coupler/gpu-acquisition-sources.json.gz', 'docs/verification/hierarchy-fdtdx-ports-r16.json',
     'docs/verification/hierarchy-fdtdx-ports-r20.json', 'docs/verification/hierarchy-fdtdx-refinement.json',
     'docs/verification/hierarchy-port-flux-r20.json','docs/verification/hierarchy-fdtdx-refinement-replay.json',
     'docs/verification/vector-eme-third-meep-source-460.json','docs/verification/vector-eme-third-meep-source-500.json',
@@ -201,8 +201,9 @@ def runtime_files():
     assets.add(receipt)
     selected = {*FILES, *assets, *guide_assets(), *(f'backend/{m}.py' for m in MODULES),
                 *(f'backend/adapters/{m}.py' for m in ADAPTERS)}
-    from backend.vendor_grating_sources import project_files as vendor_grating_files
+    from backend.vendor_grating_sources import observation_files, project_files as vendor_grating_files
     selected.update(vendor_grating_files(ROOT))
+    selected.update(observation_files(ROOT))
     # The standalone worker can dynamically dispatch any adapter. Its complete
     # numerical import closure must be available even in the lightest wheel.
     from backend.source_snapshot import source_files as numerical_sources

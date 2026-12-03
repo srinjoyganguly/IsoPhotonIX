@@ -1,4 +1,5 @@
 """Signed physical-port evidence and explicit replay provenance."""
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -30,9 +31,9 @@ class HierarchyEvidenceTests(unittest.TestCase):
                 shutil.copyfile(self.root/name,root/name)
             (root/"backend/adapters/fdtdx3d_adapter.py").write_text("future solver revision\n")
             self.assertEqual(len(verified_result(root)["field_cuts"]["rows"]),16)
-            frozen=json.loads((root/CAPSULE).read_bytes())
+            frozen=json.loads(gzip.decompress((root/CAPSULE).read_bytes()))
             frozen["members"]["backend/adapters/fdtdx3d_adapter.py"]["text"]+="changed"
-            (root/CAPSULE).write_text(json.dumps(frozen))
+            (root/CAPSULE).write_bytes(gzip.compress(json.dumps(frozen).encode(),mtime=0))
             with self.assertRaisesRegex(ValueError,"immutable"):
                 verified_result(root)
 

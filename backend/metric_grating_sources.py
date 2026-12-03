@@ -1,19 +1,27 @@
 """Restore bounded signed finite-grating acquisition sources for a downloadable local replay."""
 from functools import lru_cache
 from hashlib import sha256
+import gzip
 import json
 from pathlib import Path, PurePosixPath
 
 from .runtime import ROOT
 
 BASE = "examples/metric-gratings"
-SHARED = "examples/hierarchical-coupler/gpu-acquisition-sources.json"
+SHARED = "examples/hierarchical-coupler/gpu-acquisition-sources.json.gz"
 
 
 def checked_json(path, limit):
     if not path.is_file() or path.stat().st_size > limit:
         raise ValueError("Missing or oversized grating acquisition source index.")
-    return json.loads(path.read_bytes())
+    if path.suffix == ".gz":
+        with gzip.open(path, "rb") as stream:
+            data = stream.read(limit + 1)
+        if len(data) > limit:
+            raise ValueError("Expanded acquisition source exceeds the registered size.")
+    else:
+        data = path.read_bytes()
+    return json.loads(data)
 
 
 @lru_cache(maxsize=4)
@@ -24,7 +32,7 @@ def restore(case, root=ROOT):
     shared=checked_json(root/SHARED, 320*1024)["members"]
     bodies={}
     for segment in index["segments"]:
-        if segment not in ("compact-source-1.json","compact-source-2.json","compact-source-3.json"):
+        if segment not in ("compact-source-1.json.gz","compact-source-2.json.gz","compact-source-3.json.gz"):
             raise ValueError("Unknown finite-grating source segment.")
         blob=checked_json(root/BASE/segment,256*1024)
         if set(bodies).intersection(blob):

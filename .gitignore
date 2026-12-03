@@ -221,3 +221,9 @@ test-results/
 /frontend/evidence/studio-design.png
 /frontend/evidence/propagation-comparison.png
 /frontend/evidence/studio-before.png
+
+# Byte-identical local originals of the compressed immutable source dictionaries.
+/examples/hierarchical-coupler/gpu-acquisition-sources.json
+/examples/metric-gratings/compact-source-1.json
+/examples/metric-gratings/compact-source-2.json
+/examples/metric-gratings/compact-source-3.json
