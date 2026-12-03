@@ -2580,17 +2580,6 @@
       "retrieval_checked": "2026-12-03"
     },
     {
-      "path": "docs/verification/differential-bend.json",
-      "revision": "2105be85033e503832e48c4da411316a7be89e4a",
-      "title": "differential bend",
-      "bytes": 120459,
-      "sha256": "e4653591501b11e6c6eec93a9d92b9dea34fe0fa8b57ba28403fb467eb93ffe9",
-      "git_blob": "581fcf9a13c870e83a85a889327164cc43a1198a",
-      "role": "archived numerical study record",
-      "licensing": "Project numerical evidence. See CREDITS.md, the registered study and its upstream references.",
-      "retrieval_checked": "2026-12-03"
-    },
-    {
       "path": "docs/verification/ring-substructure-reconstruction.json",
       "revision": "2105be85033e503832e48c4da411316a7be89e4a",
       "title": "ring substructure reconstruction",
@@ -2602,67 +2591,12 @@
       "retrieval_checked": "2026-12-03"
     },
     {
-      "path": "docs/verification/dbr-loss.json",
-      "revision": "2105be85033e503832e48c4da411316a7be89e4a",
-      "title": "dbr loss",
-      "bytes": 78196,
-      "sha256": "a39ebd48398e54d26ff9c58a21a0d07a957b13aa478899225e4fd55b950cb884",
-      "git_blob": "e983c989ab0d0ca3526f52151eb674018ad79567",
-      "role": "archived numerical study record",
-      "licensing": "Project numerical evidence. See CREDITS.md, the registered study and its upstream references.",
-      "retrieval_checked": "2026-12-03"
-    },
-    {
       "path": "docs/verification/causal-film.json",
       "revision": "2105be85033e503832e48c4da411316a7be89e4a",
       "title": "causal film",
       "bytes": 61610,
       "sha256": "45911de69b0caeb1ce6f6d0152b8cf3c83ea8ad96e865634b34adb86022afd36",
       "git_blob": "b6bd88cd80d8cee8f41e2ba1364eace0112cba69",
-      "role": "archived numerical study record",
-      "licensing": "Project numerical evidence. See CREDITS.md, the registered study and its upstream references.",
-      "retrieval_checked": "2026-12-03"
-    },
-    {
-      "path": "docs/verification/scalar-wave-cpu.json",
-      "revision": "2105be85033e503832e48c4da411316a7be89e4a",
-      "title": "scalar wave cpu",
-      "bytes": 54328,
-      "sha256": "1c5354632ec636e8eedcef1ea0dc6f765f8cd9886d19b62f6e2a15d46be8bb68",
-      "git_blob": "7ce1ee04dd9924e1569ab0747040541e0eed6c20",
-      "role": "archived numerical study record",
-      "licensing": "Project numerical evidence. See CREDITS.md, the registered study and its upstream references.",
-      "retrieval_checked": "2026-12-03"
-    },
-    {
-      "path": "docs/verification/electrostatic-cross-section.json",
-      "revision": "2105be85033e503832e48c4da411316a7be89e4a",
-      "title": "electrostatic cross section",
-      "bytes": 47830,
-      "sha256": "f3883b63d29e973cf81de048a035c46071b682fb26c88373b6a853da387c2ae2",
-      "git_blob": "709e5a77cd0d9b2f74da1cf042953b500eae4e9f",
-      "role": "archived numerical study record",
-      "licensing": "Project numerical evidence. See CREDITS.md, the registered study and its upstream references.",
-      "retrieval_checked": "2026-12-03"
-    },
-    {
-      "path": "docs/verification/grating-xz-sampling.json",
-      "revision": "2105be85033e503832e48c4da411316a7be89e4a",
-      "title": "grating xz sampling",
-      "bytes": 127489,
-      "sha256": "ef35f68b3586d0bad8384c7e5352445c3b3dcbb383fd4ca44f97ead8e0114ff2",
-      "git_blob": "95903d2a763aafeba792134dfa5f21a6c422545b",
-      "role": "archived numerical study record",
-      "licensing": "Project numerical evidence. See CREDITS.md, the registered study and its upstream references.",
-      "retrieval_checked": "2026-12-03"
-    },
-    {
-      "path": "docs/verification/fabricated-circuit.json",
-      "revision": "2105be85033e503832e48c4da411316a7be89e4a",
-      "title": "fabricated circuit",
-      "bytes": 162976,
-      "sha256": "043fc9491c8abb39259504c88f1aa817c82d705613bb21f87fa8fed29c648a1d",
-      "git_blob": "b76c64bde2a363c9a6a3f880a19d4ce874f60f9b",
       "role": "archived numerical study record",
       "licensing": "Project numerical evidence. See CREDITS.md, the registered study and its upstream references.",
       "retrieval_checked": "2026-12-03"

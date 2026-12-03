@@ -1,0 +1,2107 @@
+{
+  "schema": "isophotonix-dbr-cavity-qualification-v1",
+  "scope": "Pre-registered passive one-dimensional optical control. This is a longitudinal normal-incidence cavity benchmark. It cannot establish finite-width on-chip ring loss, gain or lasing.",
+  "protocol_sha256": "b8c781ee43a98219b42a71a2ac2f4ec3118ffd34bc7140687977b8647a87e15d",
+  "runs": [
+    {
+      "case": "n2-2-r128-absorbing",
+      "left_pairs": 2,
+      "right_pairs": 2,
+      "sigma_d_per_um": 0.04,
+      "resolution": 128,
+      "cells": 768,
+      "steps": 43914,
+      "cpu_seconds": 0.6684382200000982,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "f9554896926d4148663e646a31515a9eb975ddbf7bbbaa740349fd722dc58514",
+      "reference": {
+        "frequency_per_um": 0.6666492014450051,
+        "imag_frequency_per_um": -0.008600275410153077,
+        "q": 38.7574333176581,
+        "kappa_energy_per_um_c": 0.1080742481895434,
+        "pole_residual": 4.070537840450395e-12
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.666451149825668,
+          "kappa_energy_per_um_c": 0.10783762506385346,
+          "q": 38.830937440045524,
+          "single_pole_probe_relative_residual": 0.00019359096745379692,
+          "integrated_energy_drop": 0.030164297260220196,
+          "integrated_outward_energy": 0.030160308809097373,
+          "integrated_energy_time": 0.2795310720175297,
+          "boundary_balance_relative": 0.00013222423477714788,
+          "poynting_vs_pole_rate_relative": 0.0005421274249551239,
+          "partial_kappa_per_um_c": {
+            "left": 0.044980342188253176,
+            "right": 0.044979661110525336,
+            "absorption": 0.01793608349906408
+          },
+          "partial_q": {
+            "left": 93.0948025031065,
+            "right": 93.09621213570482,
+            "absorption": 233.4643498262083
+          },
+          "energy_loss_fractions": {
+            "left": 0.4168857603939772,
+            "right": 0.4168794480452345,
+            "absorption": 0.16623479156078827
+          },
+          "positive_amplitude_decay_per_um_c": 0.05391881253192673
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6664557102692198,
+          "kappa_energy_per_um_c": 0.10777483550367271,
+          "q": 38.85382619309865,
+          "single_pole_probe_relative_residual": 0.0003638257458262082,
+          "integrated_energy_drop": 0.010417532828147552,
+          "integrated_outward_energy": 0.010410864708730944,
+          "integrated_energy_time": 0.09591935285885524,
+          "boundary_balance_relative": 0.0006400862398620228,
+          "poynting_vs_pole_rate_relative": 0.007078197858863329,
+          "partial_kappa_per_um_c": {
+            "left": 0.04537653765569825,
+            "right": 0.045375874320145344,
+            "absorption": 0.017785275137730573
+          },
+          "partial_q": {
+            "left": 92.28259675567486,
+            "right": 92.28394580576501,
+            "absorption": 235.44559722700043
+          },
+          "energy_loss_fractions": {
+            "left": 0.4180717210991985,
+            "right": 0.41806560953029975,
+            "absorption": 0.16386266937050178
+          },
+          "positive_amplitude_decay_per_um_c": 0.05388741775183636
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6664656906980065,
+          "kappa_energy_per_um_c": 0.10798543496820014,
+          "q": 38.778631921667625,
+          "single_pole_probe_relative_residual": 0.0009829910204831706,
+          "integrated_energy_drop": 0.0034982570802465176,
+          "integrated_outward_energy": 0.0035008335726767295,
+          "integrated_energy_time": 0.032689689763277234,
+          "boundary_balance_relative": 0.000736507458174083,
+          "poynting_vs_pole_rate_relative": 0.008265356852844524,
+          "partial_kappa_per_um_c": {
+            "left": 0.0444737650955072,
+            "right": 0.04447311926970773,
+            "absorption": 0.01814601244806341
+          },
+          "partial_q": {
+            "left": 94.15725038211436,
+            "right": 94.15861770652295,
+            "absorption": 230.7684648359157
+          },
+          "energy_loss_fractions": {
+            "left": 0.41528211878561255,
+            "right": 0.41527608826614126,
+            "absorption": 0.16944179294824627
+          },
+          "positive_amplitude_decay_per_um_c": 0.05399271748410007
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 0.00029024436745117566,
+        "q_vs_pole_relative": 0.002487080985226875,
+        "relative_window_q_span": 0.0019353118804134525,
+        "max_window_poynting_balance": 0.000736507458174083,
+        "max_sum_rates_vs_ringdown_relative": 0.008265356852844524
+      }
+    },
+    {
+      "case": "n2-2-r128-transparent",
+      "left_pairs": 2,
+      "right_pairs": 2,
+      "sigma_d_per_um": 0.0,
+      "resolution": 128,
+      "cells": 768,
+      "steps": 43914,
+      "cpu_seconds": 0.6526256269989972,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "a99de8f12d37a42ea5d2aedf3cfbfe7a6c08364f817de20b16ce97bbfc5b4fcd",
+      "reference": {
+        "frequency_per_um": 0.6666666666666666,
+        "imag_frequency_per_um": -0.0069383722102054225,
+        "q": 48.042008014941075,
+        "kappa_energy_per_um_c": 0.08719015665381172,
+        "pole_residual": 2.582474645151235e-13
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6664701835059803,
+          "kappa_energy_per_um_c": 0.0874503500571285,
+          "q": 47.884950282559906,
+          "single_pole_probe_relative_residual": 0.00019161660928056413,
+          "integrated_energy_drop": 0.07105911853495057,
+          "integrated_outward_energy": 0.07104780046993733,
+          "integrated_energy_time": 0.8119369139410259,
+          "boundary_balance_relative": 0.00015927674373942944,
+          "poynting_vs_pole_rate_relative": 0.0006145149379172595,
+          "partial_kappa_per_um_c": {
+            "left": 0.043752044082436624,
+            "right": 0.04375204552112809,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 95.71108624748959,
+            "right": 95.71108310023736,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.49999999177929016,
+            "right": 0.5000000082207099,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.04372517502856425
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6664723596579193,
+          "kappa_energy_per_um_c": 0.08742783612860008,
+          "q": 47.897437741502976,
+          "single_pole_probe_relative_residual": 0.0003394688539329818,
+          "integrated_energy_drop": 0.030409994640758106,
+          "integrated_outward_energy": 0.0303857262004979,
+          "integrated_energy_time": 0.3447466998563794,
+          "boundary_balance_relative": 0.0007980415829366024,
+          "poynting_vs_pole_rate_relative": 0.00813750805425572,
+          "partial_kappa_per_um_c": {
+            "left": 0.04406963629391662,
+            "right": 0.04406964455534609,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 95.02164506000246,
+            "right": 95.02162724695617,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.49999995313423606,
+            "right": 0.5000000468657639,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.04371391806430004
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6664816064746156,
+          "kappa_energy_per_um_c": 0.08759630809295622,
+          "q": 47.80598096512114,
+          "single_pole_probe_relative_residual": 0.0011353656942257088,
+          "integrated_energy_drop": 0.012512488484499935,
+          "integrated_outward_energy": 0.012523579000652891,
+          "integrated_energy_time": 0.14443934599415256,
+          "boundary_balance_relative": 0.000886355753029789,
+          "poynting_vs_pole_rate_relative": 0.010177905026125762,
+          "partial_kappa_per_um_c": {
+            "left": 0.04335237569446678,
+            "right": 0.04335238549408009,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 96.59510857766519,
+            "right": 96.59508674277188,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.4999999434886091,
+            "right": 0.500000056511391,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.04379815404647811
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 0.0002914605131210113,
+        "q_vs_pole_relative": 0.003009247102934154,
+        "relative_window_q_span": 0.0019094294119744255,
+        "max_window_poynting_balance": 0.000886355753029789,
+        "max_sum_rates_vs_ringdown_relative": 0.010177905026125762
+      }
+    },
+    {
+      "case": "n2-2-r256-absorbing",
+      "left_pairs": 2,
+      "right_pairs": 2,
+      "sigma_d_per_um": 0.04,
+      "resolution": 256,
+      "cells": 1536,
+      "steps": 87828,
+      "cpu_seconds": 1.3529569270012871,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "4a0aba440221140ae3449e48625516a21c503ea6f7c176ce72ecba8c17ce6a1a",
+      "reference": {
+        "frequency_per_um": 0.6666492014450051,
+        "imag_frequency_per_um": -0.008600275410153077,
+        "q": 38.7574333176581,
+        "kappa_energy_per_um_c": 0.1080742481895434,
+        "pole_residual": 4.070537840450395e-12
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6665937257300818,
+          "kappa_energy_per_um_c": 0.107899303565191,
+          "q": 38.81704297409878,
+          "single_pole_probe_relative_residual": 0.0003777135175462006,
+          "integrated_energy_drop": 0.030124783276677024,
+          "integrated_outward_energy": 0.030120366678596727,
+          "integrated_energy_time": 0.2788589188280851,
+          "boundary_balance_relative": 0.000146610119639155,
+          "poynting_vs_pole_rate_relative": 0.0010530053429921432,
+          "partial_kappa_per_um_c": {
+            "left": 0.044933791374414875,
+            "right": 0.04493344019022023,
+            "absorption": 0.01814569054371516
+          },
+          "partial_q": {
+            "left": 93.21118417241257,
+            "right": 93.21191267872118,
+            "absorption": 230.81689248888884
+          },
+          "energy_loss_fractions": {
+            "left": 0.416003849329627,
+            "right": 0.4160005980131382,
+            "absorption": 0.16799555265723481
+          },
+          "positive_amplitude_decay_per_um_c": 0.0539496517825955
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6666023032655934,
+          "kappa_energy_per_um_c": 0.10786170551170729,
+          "q": 38.831073342854204,
+          "single_pole_probe_relative_residual": 0.00026227093592021643,
+          "integrated_energy_drop": 0.0103869370314713,
+          "integrated_outward_energy": 0.010380798535834526,
+          "integrated_energy_time": 0.09563284817508992,
+          "boundary_balance_relative": 0.0005909822711137056,
+          "poynting_vs_pole_rate_relative": 0.00636700448576466,
+          "partial_kappa_per_um_c": {
+            "left": 0.04526432800701471,
+            "right": 0.045264027290526185,
+            "absorption": 0.018020106177001685
+          },
+          "partial_q": {
+            "left": 92.53171276421831,
+            "right": 92.53232750871643,
+            "absorption": 232.42847497513142
+          },
+          "energy_loss_fractions": {
+            "left": 0.41699649531771915,
+            "right": 0.4169937249745523,
+            "absorption": 0.16600977970772868
+          },
+          "positive_amplitude_decay_per_um_c": 0.053930852755853645
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6666046699123869,
+          "kappa_energy_per_um_c": 0.107936913188736,
+          "q": 38.80415461175054,
+          "single_pole_probe_relative_residual": 0.00040470382552884967,
+          "integrated_energy_drop": 0.0034865155175741154,
+          "integrated_outward_energy": 0.003489225406233475,
+          "integrated_energy_time": 0.03257415136964604,
+          "boundary_balance_relative": 0.000777248414842909,
+          "poynting_vs_pole_rate_relative": 0.007601904717971563,
+          "partial_kappa_per_um_c": {
+            "left": 0.04436690309911258,
+            "right": 0.04436657521834787,
+            "absorption": 0.018382908741662825
+          },
+          "partial_q": {
+            "left": 94.40371932956896,
+            "right": 94.40441699810732,
+            "absorption": 227.84210739175685
+          },
+          "energy_loss_fractions": {
+            "left": 0.4141934237814062,
+            "right": 0.4141903628047087,
+            "absorption": 0.17161621341388517
+          },
+          "positive_amplitude_decay_per_um_c": 0.053968456594368
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 7.034911211167838e-05,
+        "q_vs_pole_relative": 0.0019000232701826825,
+        "relative_window_q_span": 0.0006932265525082844,
+        "max_window_poynting_balance": 0.000777248414842909,
+        "max_sum_rates_vs_ringdown_relative": 0.007601904717971563
+      }
+    },
+    {
+      "case": "n2-2-r256-transparent",
+      "left_pairs": 2,
+      "right_pairs": 2,
+      "sigma_d_per_um": 0.0,
+      "resolution": 256,
+      "cells": 1536,
+      "steps": 87828,
+      "cpu_seconds": 1.3332955629994103,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "851cae7af54a228fbfd96a5aff1b2b7c3f2365283ab554c6307182d2212df733",
+      "reference": {
+        "frequency_per_um": 0.6666666666666666,
+        "imag_frequency_per_um": -0.0069383722102054225,
+        "q": 48.042008014941075,
+        "kappa_energy_per_um_c": 0.08719015665381172,
+        "pole_residual": 2.582474645151235e-13
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6666134059679261,
+          "kappa_energy_per_um_c": 0.08726480085471147,
+          "q": 47.99707919943619,
+          "single_pole_probe_relative_residual": 0.00029573634363836744,
+          "integrated_energy_drop": 0.07172188487367974,
+          "integrated_outward_energy": 0.07170891841535795,
+          "integrated_energy_time": 0.8207162603813032,
+          "boundary_balance_relative": 0.00018078803066349464,
+          "poynting_vs_pole_rate_relative": 0.0012465490428047812,
+          "partial_kappa_per_um_c": {
+            "left": 0.04368679102105352,
+            "right": 0.04368678968763395,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 95.87464448757783,
+            "right": 95.87464741388868,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.5000000076305651,
+            "right": 0.49999999236943504,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.043632400427355736
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6666189790477053,
+          "kappa_energy_per_um_c": 0.08723137204980275,
+          "q": 48.01587406246775,
+          "single_pole_probe_relative_residual": 0.00027493877691356334,
+          "integrated_energy_drop": 0.03071584905274677,
+          "integrated_outward_energy": 0.03069342708237559,
+          "integrated_energy_time": 0.34918826367777483,
+          "boundary_balance_relative": 0.0007299804844291719,
+          "poynting_vs_pole_rate_relative": 0.007657729020576851,
+          "partial_kappa_per_um_c": {
+            "left": 0.04394967318171305,
+            "right": 0.0439496930773402,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 95.30197317559077,
+            "right": 95.3019300332525,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.49999988682724344,
+            "right": 0.5000001131727565,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.04361568602490137
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6666224596164221,
+          "kappa_energy_per_um_c": 0.08730933002992684,
+          "q": 47.97325145276149,
+          "single_pole_probe_relative_residual": 0.0005495879503440382,
+          "integrated_energy_drop": 0.012665080051283924,
+          "integrated_outward_energy": 0.012677035005117517,
+          "integrated_energy_time": 0.1465911729883623,
+          "boundary_balance_relative": 0.000943930380635972,
+          "poynting_vs_pole_rate_relative": 0.009512010079407393,
+          "partial_kappa_per_um_c": {
+            "left": 0.04323942002977482,
+            "right": 0.04323942277288105,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 96.86791452830762,
+            "right": 96.86790838301329,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.4999999841400154,
+            "right": 0.5000000158599845,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.04365466501496342
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 7.153142844207316e-05,
+        "q_vs_pole_relative": 0.0005439812687512147,
+        "relative_window_q_span": 0.0008876774720546093,
+        "max_window_poynting_balance": 0.000943930380635972,
+        "max_sum_rates_vs_ringdown_relative": 0.009512010079407393
+      }
+    },
+    {
+      "case": "n2-2-r64-absorbing",
+      "left_pairs": 2,
+      "right_pairs": 2,
+      "sigma_d_per_um": 0.04,
+      "resolution": 64,
+      "cells": 384,
+      "steps": 21957,
+      "cpu_seconds": 0.362773715000003,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "49b84f77e66fd5f7394fe09a2b5ee7a70941e39154bb51b4537559938ddd5f30",
+      "reference": {
+        "frequency_per_um": 0.6666492014450051,
+        "imag_frequency_per_um": -0.008600275410153077,
+        "q": 38.7574333176581,
+        "kappa_energy_per_um_c": 0.1080742481895434,
+        "pole_residual": 4.070537840450395e-12
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6658595578095091,
+          "kappa_energy_per_um_c": 0.10813029011776638,
+          "q": 38.69146180702235,
+          "single_pole_probe_relative_residual": 0.0003312637053204441,
+          "integrated_energy_drop": 0.02966754800073368,
+          "integrated_outward_energy": 0.029666289717166464,
+          "integrated_energy_time": 0.27491454138208044,
+          "boundary_balance_relative": 4.241279283290414e-05,
+          "poynting_vs_pole_rate_relative": 0.002028466832598087,
+          "partial_kappa_per_um_c": {
+            "left": 0.04519157706406228,
+            "right": 0.0451901084049056,
+            "absorption": 0.01752926594169542
+          },
+          "partial_q": {
+            "left": 92.57740627956144,
+            "right": 92.58041500559095,
+            "absorption": 238.67051844551784
+          },
+          "energy_loss_fractions": {
+            "left": 0.41878582732611,
+            "right": 0.41877221740851145,
+            "absorption": 0.16244195526537866
+          },
+          "positive_amplitude_decay_per_um_c": 0.05406514505888319
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6658654323325214,
+          "kappa_energy_per_um_c": 0.10810006277265916,
+          "q": 38.702622308269774,
+          "single_pole_probe_relative_residual": 0.00017514602092154642,
+          "integrated_energy_drop": 0.010256842226456536,
+          "integrated_outward_energy": 0.010248130584413165,
+          "integrated_energy_time": 0.0940732569664718,
+          "boundary_balance_relative": 0.0008493493271155659,
+          "poynting_vs_pole_rate_relative": 0.00774934435062809,
+          "partial_kappa_per_um_c": {
+            "left": 0.04582571815722253,
+            "right": 0.04582432900175777,
+            "absorption": 0.017287720224428683
+          },
+          "partial_q": {
+            "left": 91.29711588232,
+            "right": 91.29988353631968,
+            "absorption": 242.00738134797896
+          },
+          "energy_loss_fractions": {
+            "left": 0.42065960463406465,
+            "right": 0.4206468528079705,
+            "absorption": 0.15869354255796478
+          },
+          "positive_amplitude_decay_per_um_c": 0.05405003138632958
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6658632439783737,
+          "kappa_energy_per_um_c": 0.10810415624752637,
+          "q": 38.70102960312024,
+          "single_pole_probe_relative_residual": 0.00025679902654127904,
+          "integrated_energy_drop": 0.003437856668588643,
+          "integrated_outward_energy": 0.0034397271825704107,
+          "integrated_energy_time": 0.03197034678337103,
+          "boundary_balance_relative": 0.0005440930678867956,
+          "poynting_vs_pole_rate_relative": 0.004745247978348716,
+          "partial_kappa_per_um_c": {
+            "left": 0.04498915779305233,
+            "right": 0.04498778610869508,
+            "absorption": 0.01761423131689429
+          },
+          "partial_q": {
+            "left": 92.99445369483998,
+            "right": 92.99728910970425,
+            "absorption": 237.52056367870634
+          },
+          "energy_loss_fractions": {
+            "left": 0.4181491437529843,
+            "right": 0.41813639471149033,
+            "absorption": 0.16371446153552538
+          },
+          "positive_amplitude_decay_per_um_c": 0.054052078123763184
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 0.0011756844691103163,
+        "q_vs_pole_relative": 0.0014142063778860292,
+        "relative_window_q_span": 0.00028836550553422256,
+        "max_window_poynting_balance": 0.0008493493271155659,
+        "max_sum_rates_vs_ringdown_relative": 0.00774934435062809
+      }
+    },
+    {
+      "case": "n2-3-r128-absorbing",
+      "left_pairs": 2,
+      "right_pairs": 3,
+      "sigma_d_per_um": 0.04,
+      "resolution": 128,
+      "cells": 768,
+      "steps": 43914,
+      "cpu_seconds": 0.6625209460016777,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "aca20c2c1d0ab5bb60c9796f3d32f8bca2e40340599c92a0cd1a59a36cae9fed",
+      "reference": {
+        "frequency_per_um": 0.6666560943701357,
+        "imag_frequency_per_um": -0.005900384645109645,
+        "q": 56.49259620071324,
+        "kappa_energy_per_um_c": 0.07414642021772191,
+        "pole_residual": 1.3799611457460608e-13
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6664597492679535,
+          "kappa_energy_per_um_c": 0.07383809055251342,
+          "q": 56.71178754885145,
+          "single_pole_probe_relative_residual": 0.00012796372972392057,
+          "integrated_energy_drop": 0.11684632214649042,
+          "integrated_outward_energy": 0.1168560253864101,
+          "integrated_energy_time": 1.584862442083326,
+          "boundary_balance_relative": 8.304275001070356e-05,
+          "poynting_vs_pole_rate_relative": 0.0014287004784147674,
+          "partial_kappa_per_um_c": {
+            "left": 0.04447473250839025,
+            "right": 0.010593750046651815,
+            "absorption": 0.018664115482173744
+          },
+          "partial_q": {
+            "left": 94.1543628989116,
+            "right": 395.27930015211797,
+            "absorption": 224.36049050524275
+          },
+          "energy_loss_fractions": {
+            "left": 0.6031895483452524,
+            "right": 0.1436779705131877,
+            "absorption": 0.25313248114155984
+          },
+          "positive_amplitude_decay_per_um_c": 0.03691904527625671
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6664623262737587,
+          "kappa_energy_per_um_c": 0.07380074342580817,
+          "q": 56.740706148058045,
+          "single_pole_probe_relative_residual": 0.0002042743434034458,
+          "integrated_energy_drop": 0.057723928619842754,
+          "integrated_outward_energy": 0.05770584345066785,
+          "integrated_energy_time": 0.7791755126323585,
+          "boundary_balance_relative": 0.0003133045447063949,
+          "poynting_vs_pole_rate_relative": 0.0035147520319755046,
+          "partial_kappa_per_um_c": {
+            "left": 0.04479761654972865,
+            "right": 0.010732344579981243,
+            "absorption": 0.018530173609015432
+          },
+          "partial_q": {
+            "left": 93.47609580039973,
+            "right": 390.17628114949383,
+            "absorption": 225.98311190104945
+          },
+          "energy_loss_fractions": {
+            "left": 0.6048816506716995,
+            "right": 0.144913921880423,
+            "absorption": 0.25020442744787746
+          },
+          "positive_amplitude_decay_per_um_c": 0.036900371712904084
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6664647499983346,
+          "kappa_energy_per_um_c": 0.07387397557081433,
+          "q": 56.6846645599649,
+          "single_pole_probe_relative_residual": 0.000356728500767562,
+          "integrated_energy_drop": 0.027655145842859604,
+          "integrated_outward_energy": 0.027660582268768615,
+          "integrated_energy_time": 0.37531433777554174,
+          "boundary_balance_relative": 0.00019657918059449056,
+          "poynting_vs_pole_rate_relative": 0.0023580769142961438,
+          "partial_kappa_per_um_c": {
+            "left": 0.04417451541861935,
+            "right": 0.01073276752937916,
+            "absorption": 0.01879249210645502
+          },
+          "partial_q": {
+            "left": 94.79496232747879,
+            "right": 390.1623242542067,
+            "absorption": 222.82949495050119
+          },
+          "energy_loss_fractions": {
+            "left": 0.5993846709298739,
+            "right": 0.14562822642876713,
+            "absorption": 0.25498710264135915
+          },
+          "positive_amplitude_decay_per_um_c": 0.03693698778540717
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 0.0002906567539296967,
+        "q_vs_pole_relative": 0.004391902019572624,
+        "relative_window_q_span": 0.0009876787212853965,
+        "max_window_poynting_balance": 0.0003133045447063949,
+        "max_sum_rates_vs_ringdown_relative": 0.0035147520319755046
+      }
+    },
+    {
+      "case": "n2-3-r256-absorbing",
+      "left_pairs": 2,
+      "right_pairs": 3,
+      "sigma_d_per_um": 0.04,
+      "resolution": 256,
+      "cells": 1536,
+      "steps": 87828,
+      "cpu_seconds": 1.348812457999884,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "9393e9fbeb11ba5bc627c485273730fdab760d5ffdc0696f52a763593f43546c",
+      "reference": {
+        "frequency_per_um": 0.6666560943701357,
+        "imag_frequency_per_um": -0.005900384645109645,
+        "q": 56.49259620071324,
+        "kappa_energy_per_um_c": 0.07414642021772191,
+        "pole_residual": 1.3799611457460608e-13
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6666052812603503,
+          "kappa_energy_per_um_c": 0.07395350567503357,
+          "q": 56.63564520264979,
+          "single_pole_probe_relative_residual": 0.00016080002790674796,
+          "integrated_energy_drop": 0.11637769902565967,
+          "integrated_outward_energy": 0.11638905510997344,
+          "integrated_energy_time": 1.5757008894619773,
+          "boundary_balance_relative": 9.75795569842335e-05,
+          "poynting_vs_pole_rate_relative": 0.00119755626871502,
+          "partial_kappa_per_um_c": {
+            "left": 0.044421500019014466,
+            "right": 0.010559078059076113,
+            "absorption": 0.018884364112628404
+          },
+          "partial_q": {
+            "left": 94.28777747510816,
+            "right": 396.6638455999653,
+            "absorption": 221.7921918854799
+          },
+          "energy_loss_fractions": {
+            "left": 0.6013881376136236,
+            "right": 0.14295114496688585,
+            "absorption": 0.2556607174194904
+          },
+          "positive_amplitude_decay_per_um_c": 0.03697675283751679
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6666080493040546,
+          "kappa_energy_per_um_c": 0.07394521900139163,
+          "q": 56.6422272811993,
+          "single_pole_probe_relative_residual": 9.727192299035748e-05,
+          "integrated_energy_drop": 0.05740257211587228,
+          "integrated_outward_energy": 0.057385229397971846,
+          "integrated_energy_time": 0.7736922843978093,
+          "boundary_balance_relative": 0.0003021244042066481,
+          "poynting_vs_pole_rate_relative": 0.0030480931935319778,
+          "partial_kappa_per_um_c": {
+            "left": 0.04469698572250227,
+            "right": 0.010704372176692994,
+            "absorption": 0.01876925302092875
+          },
+          "partial_q": {
+            "left": 93.70703266297129,
+            "right": 391.28141584561865,
+            "absorption": 223.1533613172863
+          },
+          "energy_loss_fractions": {
+            "left": 0.6026239391588328,
+            "right": 0.14432093849436906,
+            "absorption": 0.2530551223467982
+          },
+          "positive_amplitude_decay_per_um_c": 0.036972609500695815
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6666087536733004,
+          "kappa_energy_per_um_c": 0.07395981247418498,
+          "q": 56.63111068837973,
+          "single_pole_probe_relative_residual": 0.00015290700782000065,
+          "integrated_energy_drop": 0.027463961402828124,
+          "integrated_outward_energy": 0.027470061022833506,
+          "integrated_energy_time": 0.3722307806247985,
+          "boundary_balance_relative": 0.0002220954186439659,
+          "poynting_vs_pole_rate_relative": 0.0021815274347503654,
+          "partial_kappa_per_um_c": {
+            "left": 0.04407361028457336,
+            "right": 0.010689744503342797,
+            "absorption": 0.019035112326287393
+          },
+          "partial_q": {
+            "left": 95.03252172158473,
+            "right": 391.81725301363485,
+            "absorption": 220.03685898575876
+          },
+          "energy_loss_fractions": {
+            "left": 0.5972157960458608,
+            "right": 0.14485049515730938,
+            "absorption": 0.2579337087968297
+          },
+          "positive_amplitude_decay_per_um_c": 0.03697990623709249
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 7.206874201992619e-05,
+        "q_vs_pole_relative": 0.002648684793215006,
+        "relative_window_q_span": 0.0001962598109777847,
+        "max_window_poynting_balance": 0.0003021244042066481,
+        "max_sum_rates_vs_ringdown_relative": 0.0030480931935319778
+      }
+    },
+    {
+      "case": "n2-3-r64-absorbing",
+      "left_pairs": 2,
+      "right_pairs": 3,
+      "sigma_d_per_um": 0.04,
+      "resolution": 64,
+      "cells": 384,
+      "steps": 21957,
+      "cpu_seconds": 0.3434932050004136,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "884f3d32be347cdf85eafc10770cf9b33b71a6fb28d630e2564c9fdfb20e1d41",
+      "reference": {
+        "frequency_per_um": 0.6666560943701357,
+        "imag_frequency_per_um": -0.005900384645109645,
+        "q": 56.49259620071324,
+        "kappa_energy_per_um_c": 0.07414642021772191,
+        "pole_residual": 1.3799611457460608e-13
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6658740551745703,
+          "kappa_energy_per_um_c": 0.07387145933761932,
+          "q": 56.63635343635791,
+          "single_pole_probe_relative_residual": 0.000188520766162611,
+          "integrated_energy_drop": 0.11626640759420052,
+          "integrated_outward_energy": 0.1162699685708048,
+          "integrated_energy_time": 1.577764157615566,
+          "boundary_balance_relative": 3.062773399431131e-05,
+          "poynting_vs_pole_rate_relative": 0.002417572151901215,
+          "partial_kappa_per_um_c": {
+            "left": 0.044719720314832956,
+            "right": 0.010743241594235798,
+            "absorption": 0.018229907845635624
+          },
+          "partial_q": {
+            "left": 93.55626668615889,
+            "right": 389.4364697290006,
+            "absorption": 229.50253590593903
+          },
+          "energy_loss_fractions": {
+            "left": 0.6068391754003875,
+            "right": 0.14578400366271493,
+            "absorption": 0.2473768209368976
+          },
+          "positive_amplitude_decay_per_um_c": 0.03693572966880966
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6658765861722944,
+          "kappa_energy_per_um_c": 0.07385580428242343,
+          "q": 56.648573843076406,
+          "single_pole_probe_relative_residual": 7.650745662799393e-05,
+          "integrated_energy_drop": 0.057473061385982745,
+          "integrated_outward_energy": 0.0574513386360245,
+          "integrated_energy_time": 0.7754814947853241,
+          "boundary_balance_relative": 0.0003779640310502262,
+          "poynting_vs_pole_rate_relative": 0.0030996564408304634,
+          "partial_kappa_per_um_c": {
+            "left": 0.04520884626101989,
+            "right": 0.010845219915859015,
+            "absorption": 0.01803066572498125
+          },
+          "partial_q": {
+            "left": 92.54440952721356,
+            "right": 385.77603912988747,
+            "absorption": 232.03946246066923
+          },
+          "energy_loss_fractions": {
+            "left": 0.6102316239857347,
+            "right": 0.14638940625749514,
+            "absorption": 0.2433789697567702
+          },
+          "positive_amplitude_decay_per_um_c": 0.036927902141211714
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6658755781429335,
+          "kappa_energy_per_um_c": 0.0738413276228051,
+          "q": 56.65959407405433,
+          "single_pole_probe_relative_residual": 0.00014681113293449298,
+          "integrated_energy_drop": 0.027561005966762857,
+          "integrated_outward_energy": 0.027564028671504218,
+          "integrated_energy_time": 0.3734319889084826,
+          "boundary_balance_relative": 0.00010967323707291649,
+          "poynting_vs_pole_rate_relative": 0.0003874987202263549,
+          "partial_kappa_per_um_c": {
+            "left": 0.044647423134605485,
+            "right": 0.01090517071152163,
+            "absorption": 0.01826012035672434
+          },
+          "partial_q": {
+            "left": 93.70797585302482,
+            "right": 383.6546680169862,
+            "absorption": 229.12333365079326
+          },
+          "energy_loss_fractions": {
+            "left": 0.6048744259953079,
+            "right": 0.1477410880942833,
+            "absorption": 0.24738448591040887
+          },
+          "positive_amplitude_decay_per_um_c": 0.03692066381140255
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 0.001169280839737663,
+        "q_vs_pole_relative": 0.0027610280435510504,
+        "relative_window_q_span": 0.0004102598904043795,
+        "max_window_poynting_balance": 0.0003779640310502262,
+        "max_sum_rates_vs_ringdown_relative": 0.0030996564408304634
+      }
+    },
+    {
+      "case": "n3-2-r128-absorbing",
+      "left_pairs": 3,
+      "right_pairs": 2,
+      "sigma_d_per_um": 0.04,
+      "resolution": 128,
+      "cells": 768,
+      "steps": 43914,
+      "cpu_seconds": 0.6621449169997504,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "b5dc7893312716353265d3f025bb3a49c5301e8a448bbb0115ffdad52b6f8b8e",
+      "reference": {
+        "frequency_per_um": 0.6666560943701356,
+        "imag_frequency_per_um": -0.00590038464510964,
+        "q": 56.49259620071328,
+        "kappa_energy_per_um_c": 0.07414642021772186,
+        "pole_residual": 6.751404912707215e-14
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6664597484428859,
+          "kappa_energy_per_um_c": 0.07383784320101507,
+          "q": 56.71197745907857,
+          "single_pole_probe_relative_residual": 0.00012799275396573292,
+          "integrated_energy_drop": 0.11687204905266185,
+          "integrated_outward_energy": 0.1168777339475647,
+          "integrated_energy_time": 1.5845864932788305,
+          "boundary_balance_relative": 4.8642040153591274e-05,
+          "poynting_vs_pole_rate_relative": 0.0010659185567371682,
+          "partial_kappa_per_um_c": {
+            "left": 0.010594355972547336,
+            "right": 0.04451979493797559,
+            "absorption": 0.01864498716323472
+          },
+          "partial_q": {
+            "left": 395.2566923457918,
+            "right": 94.05906080827421,
+            "absorption": 224.5906667879119
+          },
+          "energy_loss_fractions": {
+            "left": 0.14363448718656657,
+            "right": 0.6035834487851077,
+            "absorption": 0.25278206402832565
+          },
+          "positive_amplitude_decay_per_um_c": 0.03691892160050753
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6664623260563605,
+          "kappa_energy_per_um_c": 0.07380049323991152,
+          "q": 56.7408984822535,
+          "single_pole_probe_relative_residual": 0.00020428259038705212,
+          "integrated_energy_drop": 0.05770856176683452,
+          "integrated_outward_energy": 0.05769134961813334,
+          "integrated_energy_time": 0.7790385678449939,
+          "boundary_balance_relative": 0.00029825987988962263,
+          "poynting_vs_pole_rate_relative": 0.0034424638838067606,
+          "partial_kappa_per_um_c": {
+            "left": 0.010741156108997214,
+            "right": 0.04477281260639253,
+            "absorption": 0.01854058005710729
+          },
+          "partial_q": {
+            "left": 389.85619912538425,
+            "right": 93.52788112016388,
+            "absorption": 225.85627213215636
+          },
+          "energy_loss_fractions": {
+            "left": 0.14504383980510258,
+            "right": 0.6045923356300378,
+            "absorption": 0.2503638245648596
+          },
+          "positive_amplitude_decay_per_um_c": 0.03690024661995576
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6664647509858955,
+          "kappa_energy_per_um_c": 0.07387373977207984,
+          "q": 56.68484557661897,
+          "single_pole_probe_relative_residual": 0.0003568456250724462,
+          "integrated_energy_drop": 0.02764175194247673,
+          "integrated_outward_energy": 0.027647987643178638,
+          "integrated_energy_time": 0.37525128890569726,
+          "boundary_balance_relative": 0.00022558992334795414,
+          "poynting_vs_pole_rate_relative": 0.0026416021001634837,
+          "partial_kappa_per_um_c": {
+            "left": 0.010723869100807162,
+            "right": 0.044153787690566104,
+            "absorption": 0.01880093795457771
+          },
+          "partial_q": {
+            "left": 390.48607287014494,
+            "right": 94.83946338860497,
+            "absorption": 222.72939473895187
+          },
+          "energy_loss_fractions": {
+            "left": 0.1455493164301494,
+            "right": 0.5992756490919988,
+            "absorption": 0.2551750344778518
+          },
+          "positive_amplitude_decay_per_um_c": 0.03693686988603992
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 0.000290657080031953,
+        "q_vs_pole_relative": 0.004395306610764038,
+        "relative_window_q_span": 0.0009878748333895624,
+        "max_window_poynting_balance": 0.00029825987988962263,
+        "max_sum_rates_vs_ringdown_relative": 0.0034424638838067606
+      }
+    },
+    {
+      "case": "n3-2-r256-absorbing",
+      "left_pairs": 3,
+      "right_pairs": 2,
+      "sigma_d_per_um": 0.04,
+      "resolution": 256,
+      "cells": 1536,
+      "steps": 87828,
+      "cpu_seconds": 1.3552158909988066,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "48a58d9c28c472fe23964dce17607c1770b1406c4b7dbb454ffe390feef32744",
+      "reference": {
+        "frequency_per_um": 0.6666560943701356,
+        "imag_frequency_per_um": -0.00590038464510964,
+        "q": 56.49259620071328,
+        "kappa_energy_per_um_c": 0.07414642021772186,
+        "pole_residual": 6.751404912707215e-14
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6666052806178161,
+          "kappa_energy_per_um_c": 0.07395338317117017,
+          "q": 56.635738965069905,
+          "single_pole_probe_relative_residual": 0.00016083491859567844,
+          "integrated_energy_drop": 0.1164133376884552,
+          "integrated_outward_energy": 0.1164205347817884,
+          "integrated_energy_time": 1.5755510074483725,
+          "boundary_balance_relative": 6.182361468291165e-05,
+          "poynting_vs_pole_rate_relative": 0.0008307140230361372,
+          "partial_kappa_per_um_c": {
+            "left": 0.010560398353409559,
+            "right": 0.04446638334403968,
+            "absorption": 0.018865167361269673
+          },
+          "partial_q": {
+            "left": 396.6142530517239,
+            "right": 94.19260551190308,
+            "absorption": 222.01788219833196
+          },
+          "energy_loss_fractions": {
+            "left": 0.14291676546544524,
+            "right": 0.6017757537929344,
+            "absorption": 0.2553074807416204
+          },
+          "positive_amplitude_decay_per_um_c": 0.036976691585585086
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.666608049562953,
+          "kappa_energy_per_um_c": 0.07394507703516393,
+          "q": 56.64233604990122,
+          "single_pole_probe_relative_residual": 9.728468023142934e-05,
+          "integrated_energy_drop": 0.057390128601510756,
+          "integrated_outward_energy": 0.057373606242378465,
+          "integrated_energy_time": 0.7736166031240636,
+          "boundary_balance_relative": 0.00028789548890915695,
+          "poynting_vs_pole_rate_relative": 0.0029449614266987053,
+          "partial_kappa_per_um_c": {
+            "left": 0.010712475266230776,
+            "right": 0.04466919423479437,
+            "absorption": 0.018781172933701608
+          },
+          "partial_q": {
+            "left": 390.98544440656616,
+            "right": 93.76533368043346,
+            "absorption": 223.0117318788825
+          },
+          "energy_loss_fractions": {
+            "left": 0.14444531674550085,
+            "right": 0.6023123274179957,
+            "absorption": 0.25324235583650345
+          },
+          "positive_amplitude_decay_per_um_c": 0.03697253851758196
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6666087540220342,
+          "kappa_energy_per_um_c": 0.07395968990264815,
+          "q": 56.63120457132378,
+          "single_pole_probe_relative_residual": 0.00015292594588254632,
+          "integrated_energy_drop": 0.027453601601032756,
+          "integrated_outward_energy": 0.02746043367177644,
+          "integrated_energy_time": 0.3721968266912308,
+          "boundary_balance_relative": 0.0002488588143359117,
+          "poynting_vs_pole_rate_relative": 0.0024385818597923337,
+          "partial_kappa_per_um_c": {
+            "left": 0.010680300167743122,
+            "right": 0.044057116267958794,
+            "absorption": 0.01904191670879377
+          },
+          "partial_q": {
+            "left": 392.1637279033144,
+            "right": 95.06809986005901,
+            "absorption": 219.9582317768607
+          },
+          "energy_loss_fractions": {
+            "left": 0.14476005288399554,
+            "right": 0.5971471195283591,
+            "absorption": 0.2580928275876453
+          },
+          "positive_amplitude_decay_per_um_c": 0.03697984495132407
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 7.206835366591058e-05,
+        "q_vs_pole_relative": 0.0026506101552834505,
+        "relative_window_q_span": 0.00019652223678827407,
+        "max_window_poynting_balance": 0.00028789548890915695,
+        "max_sum_rates_vs_ringdown_relative": 0.0029449614266987053
+      }
+    },
+    {
+      "case": "n3-2-r64-absorbing",
+      "left_pairs": 3,
+      "right_pairs": 2,
+      "sigma_d_per_um": 0.04,
+      "resolution": 64,
+      "cells": 384,
+      "steps": 21957,
+      "cpu_seconds": 0.3626663129998633,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "a82cf259b6524b6e6b66bd239ab6d71aff55ddebeab361e666874c5643a8ee5d",
+      "reference": {
+        "frequency_per_um": 0.6666560943701356,
+        "imag_frequency_per_um": -0.00590038464510964,
+        "q": 56.49259620071328,
+        "kappa_energy_per_um_c": 0.07414642021772186,
+        "pole_residual": 6.751404912707215e-14
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6658740509561001,
+          "kappa_energy_per_um_c": 0.07387095476348589,
+          "q": 56.63673993107179,
+          "single_pole_probe_relative_residual": 0.00018856527537694615,
+          "integrated_energy_drop": 0.11626036741314147,
+          "integrated_outward_energy": 0.11626023395915333,
+          "integrated_energy_time": 1.5771413718960052,
+          "boundary_balance_relative": 1.1478889247261017e-06,
+          "poynting_vs_pole_rate_relative": 0.002100382885284915,
+          "partial_kappa_per_um_c": {
+            "left": 0.010740660348584523,
+            "right": 0.04476338900834247,
+            "absorption": 0.01821174811745401
+          },
+          "partial_q": {
+            "left": 389.53005845221514,
+            "right": 93.46499776010681,
+            "absorption": 229.7313814366774
+          },
+          "energy_loss_fractions": {
+            "left": 0.1457036444910917,
+            "right": 0.6072428236823921,
+            "absorption": 0.24705353182651624
+          },
+          "positive_amplitude_decay_per_um_c": 0.036935477381742944
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6658765823572114,
+          "kappa_energy_per_um_c": 0.07385530205497386,
+          "q": 56.64895873755382,
+          "single_pole_probe_relative_residual": 7.652041865748862e-05,
+          "integrated_energy_drop": 0.05745309648482195,
+          "integrated_outward_energy": 0.057432287200366625,
+          "integrated_energy_time": 0.7751755326401842,
+          "boundary_balance_relative": 0.0003621960473587601,
+          "poynting_vs_pole_rate_relative": 0.0031696328846805653,
+          "partial_kappa_per_um_c": {
+            "left": 0.010856096905351054,
+            "right": 0.04519882339642469,
+            "absorption": 0.018034475947299566
+          },
+          "partial_q": {
+            "left": 385.389518455712,
+            "right": 92.5649307719089,
+            "absorption": 231.9904371431576
+          },
+          "energy_loss_fractions": {
+            "left": 0.14652699920586199,
+            "right": 0.6100579257586919,
+            "absorption": 0.2434150750354461
+          },
+          "positive_amplitude_decay_per_um_c": 0.03692765102748693
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6658755742571695,
+          "kappa_energy_per_um_c": 0.07384082500798458,
+          "q": 56.6599794101706,
+          "single_pole_probe_relative_residual": 0.00014681817607218843,
+          "integrated_energy_drop": 0.027539310545756278,
+          "integrated_outward_energy": 0.027543329105274114,
+          "integrated_energy_time": 0.3732881713808517,
+          "boundary_balance_relative": 0.00014592084689845491,
+          "poynting_vs_pole_rate_relative": 0.0007465355166434606,
+          "partial_kappa_per_um_c": {
+            "left": 0.010899406868592148,
+            "right": 0.044612086060993573,
+            "absorption": 0.018274207279952145
+          },
+          "partial_q": {
+            "left": 383.85755069283243,
+            "right": 93.7822010578547,
+            "absorption": 228.9467094516492
+          },
+          "energy_loss_fractions": {
+            "left": 0.14771706221720238,
+            "right": 0.6046169641855187,
+            "absorption": 0.24766597359727896
+          },
+          "positive_amplitude_decay_per_um_c": 0.03692041250399229
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 0.0011692865624527427,
+        "q_vs_pole_relative": 0.002767841227990342,
+        "relative_window_q_span": 0.00041023665071193016,
+        "max_window_poynting_balance": 0.0003621960473587601,
+        "max_sum_rates_vs_ringdown_relative": 0.0031696328846805653
+      }
+    },
+    {
+      "case": "n3-3-r128-absorbing",
+      "left_pairs": 3,
+      "right_pairs": 3,
+      "sigma_d_per_um": 0.04,
+      "resolution": 128,
+      "cells": 768,
+      "steps": 43914,
+      "cpu_seconds": 0.685250406000705,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "8c0f4d2d65d7f3eaaf7474a4b3f8ccd140257a5d89dd0374771c026715b36cb9",
+      "reference": {
+        "frequency_per_um": 0.6666625748190148,
+        "imag_frequency_per_um": -0.003286626546401027,
+        "q": 101.42049384178347,
+        "kappa_energy_per_um_c": 0.04130096725306664,
+        "pole_residual": 1.3629615386009635e-15
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6664679186205751,
+          "kappa_energy_per_um_c": 0.0409198215976624,
+          "q": 102.33528081223541,
+          "single_pole_probe_relative_residual": 7.717863695137998e-05,
+          "integrated_energy_drop": 0.3939218402978446,
+          "integrated_outward_energy": 0.39402513435615033,
+          "integrated_energy_time": 9.658107766598384,
+          "boundary_balance_relative": 0.0002622196784713039,
+          "poynting_vs_pole_rate_relative": 0.002993138509426895,
+          "partial_kappa_per_um_c": {
+            "left": 0.010710910172520741,
+            "right": 0.010710912479752217,
+            "absorption": 0.0193755202515666
+          },
+          "partial_q": {
+            "left": 390.9603727913486,
+            "right": 390.96028857480036,
+            "absorption": 216.12536745405714
+          },
+          "energy_loss_fractions": {
+            "left": 0.2625394060041274,
+            "right": 0.2625394625576015,
+            "absorption": 0.474921131438271
+          },
+          "positive_amplitude_decay_per_um_c": 0.0204599107988312
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6664691556924929,
+          "kappa_energy_per_um_c": 0.04090290039117621,
+          "q": 102.37780613813918,
+          "single_pole_probe_relative_residual": 0.00010772680461567845,
+          "integrated_energy_drop": 0.28370308380916986,
+          "integrated_outward_energy": 0.28371557280440207,
+          "integrated_energy_time": 6.935789057297798,
+          "boundary_balance_relative": 4.402135875480207e-05,
+          "poynting_vs_pole_rate_relative": 7.643400293513049e-05,
+          "partial_kappa_per_um_c": {
+            "left": 0.010812161383447599,
+            "right": 0.010812158636004796,
+            "absorption": 0.019281706744132366
+          },
+          "partial_q": {
+            "left": 387.29991703103866,
+            "right": 387.300015446573,
+            "absorption": 217.1773101989414
+          },
+          "energy_loss_fractions": {
+            "left": 0.2643170759637983,
+            "right": 0.2643170087990546,
+            "absorption": 0.4713659152371471
+          },
+          "positive_amplitude_decay_per_um_c": 0.020451450195588104
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6664696702058465,
+          "kappa_energy_per_um_c": 0.04092989082675191,
+          "q": 102.31037403063878,
+          "single_pole_probe_relative_residual": 0.00013652219347308784,
+          "integrated_energy_drop": 0.19441890048959531,
+          "integrated_outward_energy": 0.19435265989725492,
+          "integrated_energy_time": 4.733226632890494,
+          "boundary_balance_relative": 0.00034071066225343214,
+          "poynting_vs_pole_rate_relative": 0.0032117334001146723,
+          "partial_kappa_per_um_c": {
+            "left": 0.010806203308718117,
+            "right": 0.010806204180520643,
+            "absorption": 0.01944893923494447
+          },
+          "partial_q": {
+            "left": 387.5137566715785,
+            "right": 387.5137254084757,
+            "absorption": 215.31006853033418
+          },
+          "energy_loss_fractions": {
+            "left": 0.2631721599709189,
+            "right": 0.263172181202627,
+            "absorption": 0.47365565882645405
+          },
+          "positive_amplitude_decay_per_um_c": 0.020464945413375953
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 0.0002901304705373864,
+        "q_vs_pole_relative": 0.00943904195387879,
+        "relative_window_q_span": 0.000658659430632923,
+        "max_window_poynting_balance": 0.00034071066225343214,
+        "max_sum_rates_vs_ringdown_relative": 0.0032117334001146723
+      }
+    },
+    {
+      "case": "n3-3-r128-transparent",
+      "left_pairs": 3,
+      "right_pairs": 3,
+      "sigma_d_per_um": 0.0,
+      "resolution": 128,
+      "cells": 768,
+      "steps": 43914,
+      "cpu_seconds": 0.6534634100007679,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "e0f3657fe9ef74a8c0b7207402786639d42915b79f53130c53b6e780b82ab7de",
+      "reference": {
+        "frequency_per_um": 0.6666666666666666,
+        "imag_frequency_per_um": -0.001677105924911846,
+        "q": 198.7550865941007,
+        "kappa_energy_per_um_c": 0.021075134611979882,
+        "pole_residual": 4.61443944676031e-14
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6664722933846426,
+          "kappa_energy_per_um_c": 0.021175695649022105,
+          "q": 197.75354684180357,
+          "single_pole_probe_relative_residual": 5.9800248613390755e-05,
+          "integrated_energy_drop": 0.6762391049682246,
+          "integrated_outward_energy": 0.6765093924009449,
+          "integrated_energy_time": 32.10767681717552,
+          "boundary_balance_relative": 0.0003996921070291914,
+          "poynting_vs_pole_rate_relative": 0.0049904220300802426,
+          "partial_kappa_per_um_c": {
+            "left": 0.010535009048680384,
+            "right": 0.010535010942272565,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 397.4907759534582,
+            "right": 397.4907045073601,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.4999999550643003,
+            "right": 0.5000000449356996,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.010587847824511052
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6664729531664139,
+          "kappa_energy_per_um_c": 0.021165277874489005,
+          "q": 197.85107910230545,
+          "single_pole_probe_relative_residual": 7.535613504594894e-05,
+          "integrated_energy_drop": 0.6310201123771138,
+          "integrated_outward_energy": 0.6308232263213935,
+          "integrated_energy_time": 29.70200492508403,
+          "boundary_balance_relative": 0.0003120123302861531,
+          "poynting_vs_pole_rate_relative": 0.0034550776251666255,
+          "partial_kappa_per_um_c": {
+            "left": 0.01061920301281496,
+            "right": 0.010619202539688628,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 394.3396752010817,
+            "right": 394.3396927704315,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.5000000111384617,
+            "right": 0.4999999888615384,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.010582638937244503
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6664732559951915,
+          "kappa_energy_per_um_c": 0.021182222539018556,
+          "q": 197.69289846631696,
+          "single_pole_probe_relative_residual": 9.9991615751334e-05,
+          "integrated_energy_drop": 0.5375491388603924,
+          "integrated_outward_energy": 0.5374080882216614,
+          "integrated_energy_time": 25.316553623501044,
+          "boundary_balance_relative": 0.00026239580446535773,
+          "poynting_vs_pole_rate_relative": 0.0021392861308924356,
+          "partial_kappa_per_um_c": {
+            "left": 0.010613768153832828,
+            "right": 0.01061376922008493,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 394.5417790367802,
+            "right": 394.541739401379,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.49999997488516723,
+            "right": 0.5000000251148328,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.010591111269509278
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 0.00029057025037915185,
+        "q_vs_pole_relative": 0.004548348961963544,
+        "relative_window_q_span": 0.0007994934205372415,
+        "max_window_poynting_balance": 0.0003996921070291914,
+        "max_sum_rates_vs_ringdown_relative": 0.0049904220300802426
+      }
+    },
+    {
+      "case": "n3-3-r256-absorbing",
+      "left_pairs": 3,
+      "right_pairs": 3,
+      "sigma_d_per_um": 0.04,
+      "resolution": 256,
+      "cells": 1536,
+      "steps": 87828,
+      "cpu_seconds": 1.3488116549997358,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "1585e35f99ed805b5468417166d35829870887192c02b8f71e10a331b373aa05",
+      "reference": {
+        "frequency_per_um": 0.6666625748190148,
+        "imag_frequency_per_um": -0.003286626546401027,
+        "q": 101.42049384178347,
+        "kappa_energy_per_um_c": 0.04130096725306664,
+        "pole_residual": 1.3629615386009635e-15
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6666136820358888,
+          "kappa_energy_per_um_c": 0.041089081736035225,
+          "q": 101.93601598206303,
+          "single_pole_probe_relative_residual": 5.8847316206240256e-05,
+          "integrated_energy_drop": 0.3917463163578471,
+          "integrated_outward_energy": 0.39187241749492474,
+          "integrated_energy_time": 9.568133951794128,
+          "boundary_balance_relative": 0.00032189488914664724,
+          "poynting_vs_pole_rate_relative": 0.003239053777434298,
+          "partial_kappa_per_um_c": {
+            "left": 0.010675125956263513,
+            "right": 0.010675136773269214,
+            "absorption": 0.019605729261094086
+          },
+          "partial_q": {
+            "left": 392.3567093908854,
+            "right": 392.35631181988913,
+            "absorption": 213.63435334407174
+          },
+          "energy_loss_fractions": {
+            "left": 0.2606486972335238,
+            "right": 0.26064896134642096,
+            "absorption": 0.4787023414200553
+          },
+          "positive_amplitude_decay_per_um_c": 0.020544540868017613
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6666142766179958,
+          "kappa_energy_per_um_c": 0.041089363281185454,
+          "q": 101.9354084350148,
+          "single_pole_probe_relative_residual": 5.12468832455315e-05,
+          "integrated_energy_drop": 0.2817556144209456,
+          "integrated_outward_energy": 0.28175346426542947,
+          "integrated_energy_time": 6.856893381003058,
+          "boundary_balance_relative": 7.63127833513803e-06,
+          "poynting_vs_pole_rate_relative": 2.868246836765012e-05,
+          "partial_kappa_per_um_c": {
+            "left": 0.01078126151120171,
+            "right": 0.010781258912587617,
+            "absorption": 0.01952802140175868
+          },
+          "partial_q": {
+            "left": 388.49452116995184,
+            "right": 388.4946148090478,
+            "absorption": 214.4846598757378
+          },
+          "energy_loss_fractions": {
+            "left": 0.2623781783402639,
+            "right": 0.2623781150990902,
+            "absorption": 0.4752437065606458
+          },
+          "positive_amplitude_decay_per_um_c": 0.020544681640592727
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.66661458614626,
+          "kappa_energy_per_um_c": 0.04109059722119586,
+          "q": 101.93239467118858,
+          "single_pole_probe_relative_residual": 6.790326705704807e-05,
+          "integrated_energy_drop": 0.19263316219396143,
+          "integrated_outward_energy": 0.19256611971764764,
+          "integrated_energy_time": 4.670679861651413,
+          "boundary_balance_relative": 0.0003480318526167296,
+          "poynting_vs_pole_rate_relative": 0.0033612511894720067,
+          "partial_kappa_per_um_c": {
+            "left": 0.010765957264563805,
+            "right": 0.010765960121885375,
+            "absorption": 0.019696795653532544
+          },
+          "partial_q": {
+            "left": 389.04696259682595,
+            "right": 389.04685934247004,
+            "absorption": 212.64692221521813
+          },
+          "energy_loss_fractions": {
+            "left": 0.26112765766235463,
+            "right": 0.2611277269665206,
+            "absorption": 0.4777446153711247
+          },
+          "positive_amplitude_decay_per_um_c": 0.02054529861059793
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 7.244774619630245e-05,
+        "q_vs_pole_relative": 0.005077027075362173,
+        "relative_window_q_span": 3.5525544362331514e-05,
+        "max_window_poynting_balance": 0.0003480318526167296,
+        "max_sum_rates_vs_ringdown_relative": 0.0033612511894720067
+      }
+    },
+    {
+      "case": "n3-3-r256-transparent",
+      "left_pairs": 3,
+      "right_pairs": 3,
+      "sigma_d_per_um": 0.0,
+      "resolution": 256,
+      "cells": 1536,
+      "steps": 87828,
+      "cpu_seconds": 1.327157015000921,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "f258530464025cc4a1d8fc8a264aefeabb35c7900498e7a84e2701f4337f60d0",
+      "reference": {
+        "frequency_per_um": 0.6666666666666666,
+        "imag_frequency_per_um": -0.001677105924911846,
+        "q": 198.7550865941007,
+        "kappa_energy_per_um_c": 0.021075134611979882,
+        "pole_residual": 4.61443944676031e-14
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6666179228254991,
+          "kappa_energy_per_um_c": 0.021103001786243924,
+          "q": 198.47811134291007,
+          "single_pole_probe_relative_residual": 4.5178629479789576e-05,
+          "integrated_energy_drop": 0.6772984489042931,
+          "integrated_outward_energy": 0.677631348731246,
+          "integrated_energy_time": 32.27776362320692,
+          "boundary_balance_relative": 0.0004915112790991762,
+          "poynting_vs_pole_rate_relative": 0.0051770018127449266,
+          "partial_kappa_per_um_c": {
+            "left": 0.010496873171675917,
+            "right": 0.010496878336066265,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 399.02205825461294,
+            "right": 399.02186193856545,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.4999998770017273,
+            "right": 0.5000001229982728,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.010551500893121962
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.666618156095474,
+          "kappa_energy_per_um_c": 0.02110151053705683,
+          "q": 198.49220730064505,
+          "single_pole_probe_relative_residual": 3.978428431305712e-05,
+          "integrated_energy_drop": 0.6329863897030358,
+          "integrated_outward_energy": 0.6327689487122734,
+          "integrated_energy_time": 29.88880317913227,
+          "boundary_balance_relative": 0.0003435160602179554,
+          "poynting_vs_pole_rate_relative": 0.00328215810027591,
+          "partial_kappa_per_um_c": {
+            "left": 0.010585384902004755,
+            "right": 0.010585384128789337,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 395.685697086459,
+            "right": 395.68572598954637,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.500000018261392,
+            "right": 0.49999998173860816,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.010550755268528415
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6666185975718857,
+          "kappa_energy_per_um_c": 0.02110230632045481,
+          "q": 198.48485346345123,
+          "single_pole_probe_relative_residual": 5.9414216605733476e-05,
+          "integrated_energy_drop": 0.5393336480566402,
+          "integrated_outward_energy": 0.5392083338956772,
+          "integrated_energy_time": 25.49749303766989,
+          "boundary_balance_relative": 0.00023234997744808297,
+          "poynting_vs_pole_rate_relative": 0.0021418320901803556,
+          "partial_kappa_per_um_c": {
+            "left": 0.010573751188121054,
+            "right": 0.010573752729187721,
+            "absorption": 0.0
+          },
+          "partial_q": {
+            "left": 396.12131052051205,
+            "right": 396.1212527879962,
+            "absorption": null
+          },
+          "energy_loss_fractions": {
+            "left": 0.4999999635638638,
+            "right": 0.5000000364361362,
+            "absorption": 0.0
+          },
+          "positive_amplitude_decay_per_um_c": 0.010551153160227405
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 7.276585678894776e-05,
+        "q_vs_pole_relative": 0.0013226292617734003,
+        "relative_window_q_span": 7.101516944506563e-05,
+        "max_window_poynting_balance": 0.0004915112790991762,
+        "max_sum_rates_vs_ringdown_relative": 0.0051770018127449266
+      }
+    },
+    {
+      "case": "n3-3-r64-absorbing",
+      "left_pairs": 3,
+      "right_pairs": 3,
+      "sigma_d_per_um": 0.04,
+      "resolution": 64,
+      "cells": 384,
+      "steps": 21957,
+      "cpu_seconds": 0.34123739899951033,
+      "versions": {
+        "version": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "implementation_sha256": "7f474d55b236c840a9784ea3fa0ba2de89d1f909be9f31ee54e18039f64d001b",
+      "arrays_sha256": "6f04cedf57593130013901b96c661bfc880fb6590cf64b464e52c8a63e0ae809",
+      "reference": {
+        "frequency_per_um": 0.6666625748190148,
+        "imag_frequency_per_um": -0.003286626546401027,
+        "q": 101.42049384178347,
+        "kappa_energy_per_um_c": 0.04130096725306664,
+        "pole_residual": 1.3629615386009635e-15
+      },
+      "measured_windows": [
+        {
+          "window_um_c": [
+            15,
+            55
+          ],
+          "samples": 321,
+          "frequency_per_um": 0.6658859855254465,
+          "kappa_energy_per_um_c": 0.04072137494672841,
+          "q": 102.74419874043132,
+          "single_pole_probe_relative_residual": 9.481052899541687e-05,
+          "integrated_energy_drop": 0.3957564033089656,
+          "integrated_outward_energy": 0.3957659276754081,
+          "integrated_energy_time": 9.737153473725948,
+          "boundary_balance_relative": 2.4066234589854042e-05,
+          "poynting_vs_pole_rate_relative": 0.0018772523292099475,
+          "partial_kappa_per_um_c": {
+            "left": 0.010864374158069665,
+            "right": 0.010864385181750615,
+            "absorption": 0.018916171310940758
+          },
+          "partial_q": {
+            "left": 385.1013394455534,
+            "right": 385.10094869778175,
+            "absorption": 221.1803314601197
+          },
+          "energy_loss_fractions": {
+            "left": 0.26729961114760176,
+            "right": 0.26729988236668795,
+            "absorption": 0.4654005064857103
+          },
+          "positive_amplitude_decay_per_um_c": 0.020360687473364204
+        },
+        {
+          "window_um_c": [
+            25,
+            75
+          ],
+          "samples": 401,
+          "frequency_per_um": 0.6658869776096892,
+          "kappa_energy_per_um_c": 0.040713325894368074,
+          "q": 102.7646644446256,
+          "single_pole_probe_relative_residual": 4.3993619331700254e-05,
+          "integrated_energy_drop": 0.2848341794203037,
+          "integrated_outward_energy": 0.28489416323180616,
+          "integrated_energy_time": 7.009843156470787,
+          "boundary_balance_relative": 0.000210592042094602,
+          "poynting_vs_pole_rate_relative": 0.0017514930775715226,
+          "partial_kappa_per_um_c": {
+            "left": 0.010936825908573224,
+            "right": 0.010936823520444625,
+            "absorption": 0.01876836735688133
+          },
+          "partial_q": {
+            "left": 382.55077926034534,
+            "right": 382.5508627928678,
+            "absorption": 222.92249477019203
+          },
+          "energy_loss_fractions": {
+            "left": 0.2691014564111832,
+            "right": 0.26910139765109237,
+            "absorption": 0.46179714593772453
+          },
+          "positive_amplitude_decay_per_um_c": 0.020356662947184037
+        },
+        {
+          "window_um_c": [
+            35,
+            90
+          ],
+          "samples": 441,
+          "frequency_per_um": 0.6658866410203298,
+          "kappa_energy_per_um_c": 0.04070644206363685,
+          "q": 102.7819909331644,
+          "single_pole_probe_relative_residual": 8.272125962244095e-05,
+          "integrated_energy_drop": 0.19591524573477992,
+          "integrated_outward_energy": 0.19586872107676645,
+          "integrated_energy_time": 4.794383154800129,
+          "boundary_balance_relative": 0.00023747339232829277,
+          "poynting_vs_pole_rate_relative": 0.003619761741755807,
+          "partial_kappa_per_um_c": {
+            "left": 0.010968028823544819,
+            "right": 0.010968028002144754,
+            "absorption": 0.018917732859572226
+          },
+          "partial_q": {
+            "left": 381.4622687829416,
+            "right": 381.46229735080556,
+            "absorption": 221.1622920232267
+          },
+          "energy_loss_fractions": {
+            "left": 0.2684702914476888,
+            "right": 0.2684702713418413,
+            "absorption": 0.4630594372104698
+          },
+          "positive_amplitude_decay_per_um_c": 0.020353221031818424
+        }
+      ],
+      "failed_windows": [],
+      "errors": {
+        "frequency_vs_pole_relative": 0.0011634029546898628,
+        "q_vs_pole_relative": 0.01325344170517484,
+        "relative_window_q_span": 0.00036775474271550875,
+        "max_window_poynting_balance": 0.00023747339232829277,
+        "max_sum_rates_vs_ringdown_relative": 0.003619761741755807
+      }
+    }
+  ],
+  "gates": {
+    "all_passive_modes_resolved": true,
+    "frequency": true,
+    "q_vs_independent_pole": true,
+    "window_stability": true,
+    "energy_conservation": true,
+    "sum_partial_rates": true,
+    "mesh_stability": true,
+    "lossless_absorption_exact_zero": true,
+    "conductivity_reduces_q": true,
+    "stronger_front_reduces_its_escape": true,
+    "stronger_rear_reduces_its_escape": true,
+    "mirror_reversal_q": true,
+    "mirror_reversal_channels": true
+  },
+  "interventions": {
+    "max_fine_to_medium_relative_q": 0.004321226638979159,
+    "asymmetric_mirror_reversal_relative_q": 1.9202721763811326e-06,
+    "mirror_reversal_max_swapped_loss_share": 0.0003116117408371588
+  }
+}
