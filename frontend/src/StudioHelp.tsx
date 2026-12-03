@@ -1,10 +1,11 @@
+import {LoadedRingMeasurements} from './LoadedRingMeasurements';
 import {LocalGuides} from './LocalGuides';
 import type {Project} from './projectStore';
 import {useEffect,useRef,useState} from 'react';
 import './studioHelp.css';
 
 export function StudioHelp({close,startExample,openProject}:{close:()=>void;startExample?:()=>void;openProject?:(p:Project)=>Promise<void>}){
-  const [guides,setGuides]=useState(false);
+  const [page,setPage]=useState<'start'|'guides'|'ring'>('start');
   const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
     const popup=dialog.current;
@@ -14,10 +15,11 @@ export function StudioHelp({close,startExample,openProject}:{close:()=>void;star
   return <dialog className="storage-dialog studio-help" ref={dialog} aria-labelledby="studio-help-title" onCancel={close}>
     <div className="studio-row"><h2 id="studio-help-title">Studio help</h2><button className="studio-action" onClick={close} autoFocus>Close</button></div>
     <div className="studio-tools guide-pages" aria-label="Help sections">
-      <button className="studio-action" aria-pressed={!guides} onClick={()=>setGuides(false)}>Getting started</button>
-      <button className="studio-action" aria-pressed={guides} onClick={()=>setGuides(true)}>Local engineering guides</button>
+      <button className="studio-action" aria-pressed={page==='start'} onClick={()=>setPage('start')}>Getting started</button>
+      <button className="studio-action" aria-pressed={page==='guides'} onClick={()=>setPage('guides')}>Local engineering guides</button>
+      <button className="studio-action" aria-pressed={page==='ring'} onClick={()=>setPage('ring')}>Ring measurements</button>
     </div>
-    {guides?<LocalGuides openProject={openProject}/>:<>
+    {page==='ring'?<LoadedRingMeasurements/>:page==='guides'?<LocalGuides openProject={openProject}/>:<>
     <h3>Run a first example</h3>
     <ol>
       <li>Under <strong>Projects</strong>, name the project and choose <strong>Dielectric step · eigenmode expansion</strong>.</li>
