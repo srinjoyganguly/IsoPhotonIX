@@ -226,7 +226,7 @@ Use Python 3.11 for the controller and install its two lightweight dependencies:
 python -m pip install -r requirements-controller.txt
 ```
 
-Install the selected numerical engine separately. For BeamZ install BeamZ and JAX in an isolated interpreter. The CPU wheel lock and observed solver versions accompany the export. On NVIDIA use the matching CUDA-enabled JAX build and host driver. Select this interpreter with BEAMZ_PYTHON. For Meep use the provided
+For scalar wave optics the CPU solver uses NumPy. NVIDIA scalar propagation requires CUDA-enabled JAX with 64-bit complex transforms. Install the selected numerical engine separately. For BeamZ install BeamZ and JAX in an isolated interpreter. The CPU wheel lock and observed solver versions accompany the export. On NVIDIA use the matching CUDA-enabled JAX build and host driver. Select this interpreter with BEAMZ_PYTHON. For Meep use the provided
 official conda-forge `environment-meep.yml` (the PyPI package named `meep` is
 unrelated). For FDTDX use `requirements-fdtdx.txt` for CPU or
 `requirements-fdtdx-cuda.txt` for NVIDIA, with a compatible host driver. The

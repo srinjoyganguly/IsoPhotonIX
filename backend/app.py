@@ -951,6 +951,13 @@ def causal_layout_example():
     return normalize_project(example_causal_layout().model_dump()).model_dump()
 
 
+@app.get('/api/materials/uniaxial-layout/example')
+def uniaxial_layout_example():
+    from .causal_layout import example_uniaxial_layout
+    from .project import normalize_project
+    return normalize_project(example_uniaxial_layout().model_dump()).model_dump()
+
+
 @app.get('/api/jobs/{job_id}/layout-probe')
 def layout_field_probe(job_id: str):
     from .causal_layout import probe_response
@@ -961,6 +968,28 @@ def layout_field_probe(job_id: str):
         return probe_response(output)
     except (ValueError,KeyError,TypeError,OSError) as exc:
         raise HTTPException(409,'Stored point-probe measurement is inconsistent.') from exc
+
+
+@app.get('/api/jobs/{job_id}/layout-probe/polarization')
+def layout_polarization(job_id:str,plane:str,start_fs:float,stop_fs:float):
+    from .polarization import analyze_trace
+    trace=layout_field_probe(job_id)
+    try:
+        return analyze_trace(trace,plane=plane,start_fs=start_fs,stop_fs=stop_fs)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+
+
+@app.get('/api/jobs/{job_id}/layout-probe/polarization/export')
+def layout_polarization_export(job_id:str,plane:str,start_fs:float,stop_fs:float):
+    from .polarization_export import bundle
+    from fastapi.responses import Response
+    trace=layout_field_probe(job_id)
+    try:
+        archive=bundle(trace,plane=plane,start_fs=start_fs,stop_fs=stop_fs)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+    return Response(archive,media_type='application/zip',headers={'Content-Disposition':'attachment; filename="probe-polarization.zip"'})
 
 
 @app.get('/api/cavities/dbr/active-example')
@@ -1153,9 +1182,15 @@ def export(job_id: str):
                 array_note='Complex TE r/t and normal diffraction power are stored per wavelength and transverse order. '
                 measurement_note='The reconstructed complex electric[depth,x] field uses unit incident amplitude and the two exterior face phase references. '
 
+            if job['config'].get('study_type')=='scalar-angular-spectrum':
+                array_note='arrays.npz stores complex scalar fields on ordered (z, y, x) samples, physical coordinates, phase validity and input amplitude pupil. '
+                measurement_note='The launch field and optional thin-element transmission are prescribed in a homogeneous medium. Summed cropped intensity, full padded intensity and axial scalar flux have distinct meanings. '
             if job['config'].get('study_type')=='dbr-cavity-1d':
                 array_note='1D cavity. arrays.npz includes final Ex, epsilon, physical z, source-free Ex/time, energy, synchronized outward port power and core absorption. '
                 measurement_note='Positive energy decay kappa gives Q=omega/kappa. See the recorded comparison windows and qualifications. '
+            if job['config'].get('study_type')=='planar-eme':
+                array_note='arrays.npz contains unit-power fundamental S matrices, propagating-channel powers, native discrete transverse modes, directional amplitudes and complex Ez, Hx and Hy for both excitations. '
+                measurement_note='Each reference plane is the physical cross section specified in the studied project. Unqualified samples and weak phases are masked. Conducting sidewalls bound this scalar TE model. '
             if job['config'].get('study_type')=='causal-film-1d':
                 array_note='arrays.npz contains final Ex(z), high-frequency permittivity, physical z coordinates, complex electric amplitudes, flux measurements and validity arrays. '
                 measurement_note='Complex r and t use the physical film faces at normal incidence in vacuum; raw broadband DFT fields and independent reference/film fluxes are retained. '
@@ -1196,6 +1231,50 @@ def _archive_response(write, filename, *, kind='temporary'):
     except BaseException:
         lease.__exit__(None, None, None)
         raise
+
+
+@app.get('/api/wave-optics/example')
+def scalar_wave_example(kind:Literal['gaussian','circle','slit']='gaussian'):
+    from .scalar_wave import example_wave
+    from .project import normalize_project
+    return normalize_project(example_wave(kind).model_dump()).model_dump()
+
+
+@app.get('/api/wave-optics/target')
+def scalar_wave_target(device:Literal['cpu','gpu'],refresh:bool=False):
+    return capabilities(refresh=refresh,target=('angular-spectrum',device))['targets'][0]
+
+
+@app.get('/api/jobs/{job_id}/wave-optics')
+def scalar_wave_result(job_id:str,plane:int=Query(0,ge=0),samples:int=Query(128,ge=16,le=512)):
+    from .scalar_wave_results import response
+    job,output=completed_output(job_id)
+    if job['config'].get('study_type')!='scalar-angular-spectrum':
+        raise HTTPException(422,'Choose a completed scalar wave-optics study.')
+    try:return response(output,plane,samples,expected_config=job['config'])
+    except IndexError as exc:raise HTTPException(422,str(exc)) from exc
+    except (ValueError,KeyError,TypeError,OSError) as exc:raise HTTPException(409,'Stored scalar-wave measurements are inconsistent.') from exc
+
+
+@app.get('/api/modes/eme/example')
+def eme_example(kind:Literal['step','uniform','fresnel','taper']='step',segments:int=Query(8,ge=2,le=32)):
+    from .eme_project import example_eme
+    from .project import normalize_project
+    return normalize_project(example_eme(kind,segments).model_dump()).model_dump()
+
+
+@app.get('/api/modes/eme/target')
+def eme_target(refresh:bool=False):
+    return capabilities(refresh=refresh,target=('eigenmode-expansion','cpu'))['targets'][0]
+
+
+@app.get('/api/jobs/{job_id}/eme')
+def eme_result(job_id:str,port:int=Query(0,ge=0,le=1),component:Literal['Ez','Hx','Hy']='Ez'):
+    from .eme_results import response
+    job,output=completed_output(job_id)
+    if job['config'].get('study_type')!='planar-eme':raise HTTPException(422,'Choose a completed finite-wall TE mode-matching study.')
+    try:return response(output,port,component,expected_config=job['config'])
+    except (KeyError,OSError,ValueError) as exc:raise HTTPException(409,'Saved modal coefficients, geometry or fields failed verification.') from exc
 
 
 @app.get('/api/beamz/planar/example')

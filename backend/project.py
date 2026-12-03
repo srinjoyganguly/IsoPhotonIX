@@ -11,7 +11,9 @@ from pydantic import Field, StringConstraints, field_validator, model_validator
 
 from .causal_film import FilmSettings, FilmStudy
 from .dbr_study import DbrSettings,DbrStudy
+from .eme_project import EmeSettings,EmeStudy
 from .beamz_planar import BeamzPlanarSettings,BeamzPlanarStudy
+from .scalar_wave import ScalarWaveSettings,ScalarWaveStudy
 from .slab_modes import SlabModeSettings,SlabModeStudy
 from .geometry_draft import SOLID_KEYS, validate_geometry
 from .layout_study import LayoutSettings, LayoutStudy
@@ -49,7 +51,7 @@ class ProjectPortSettings(ModalPortSettings):
 class ProjectStudy(StrictModel):
     id: ID
     name: Name
-    settings: Annotated[LayoutSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | SlabModeSettings | BeamzPlanarSettings, Field(discriminator='study_type')]
+    settings: Annotated[LayoutSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | SlabModeSettings | EmeSettings | BeamzPlanarSettings | ScalarWaveSettings, Field(discriminator='study_type')]
 
     @field_validator('settings', mode='before')
     @classmethod
@@ -190,7 +192,7 @@ class Project(StrictModel):
     def unique_studies(self):
         if len({s.id for s in self.studies}) != len(self.studies):
             raise ValueError('Study IDs must be unique within a project.')
-        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, SlabModeSettings, BeamzPlanarSettings)) for s in self.studies):
+        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, SlabModeSettings, EmeSettings, BeamzPlanarSettings, ScalarWaveSettings)) for s in self.studies):
             raise ValueError('Specialized optical studies require project schema version 2.')
         if (self.process is not None or self.gds_hierarchy is not None) and self.schema_version < 2:
             raise ValueError('Process mappings and GDS hierarchy require project version 2.')
@@ -211,6 +213,10 @@ class Project(StrictModel):
             if study.id == study_id:
                 if isinstance(study.settings, ProjectPortSettings):
                     return _modal_config(self.geometry, study.settings)
+                if isinstance(study.settings,ScalarWaveSettings):
+                    return ScalarWaveStudy(geometry=self.geometry,**study.settings.model_dump())
+                if isinstance(study.settings,EmeSettings):
+                    return EmeStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings,BeamzPlanarSettings):
                     return BeamzPlanarStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings,SlabModeSettings):
@@ -259,6 +265,12 @@ def normalize_project(value):
         geometry, study = project_from_config(value)
         studies.append(study)
         version = 2
+    elif value.get('study_type')=='scalar-angular-spectrum':
+        native=ScalarWaveStudy.model_validate(value);geometry=native.geometry
+        studies.append({'id':'wave-1','name':'Scalar wave propagation','settings':native.model_dump(exclude={'geometry'})});version=2
+    elif value.get('study_type')=='planar-eme':
+        native=EmeStudy.model_validate(value);geometry=native.geometry
+        studies.append({'id':'eme-1','name':'Finite-wall modal scattering','settings':native.model_dump(exclude={'geometry'})});version=2
     elif value.get('study_type')=='beamz-planar':
         native=BeamzPlanarStudy.model_validate(value);geometry=native.geometry
         studies.append({'id':'pulse-1','name':'Planar pulse propagation','settings':native.model_dump(exclude={'geometry'})});version=2

@@ -1,9 +1,10 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { request } from './api';
+import { SlantedGratingFields, type SlantedDesign } from './SlantedGratingFields';
 import { StudioCommands } from './StudioCommands';
 import { ProjectStorage } from './ProjectStorage';
 import type { MaskContext } from './gdsModel';
-import { beamzPlanarStarter, slabModeStarter, finiteStripStarter, gapStarter, filmStarter, causalLayoutStarter, dbrStarter, periodicStarter, routedStripStarter, isFieldStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
+import { scalarWaveStarter, emeStarter, beamzPlanarStarter, slabModeStarter, finiteStripStarter, gapStarter, filmStarter, causalLayoutStarter, uniaxialLayoutStarter, dbrStarter, periodicStarter, routedStripStarter, isFieldStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
 import './studio.css';
 
 const GeometryEditor = lazy(() => import('./GeometryEditor').then(module => ({default:module.GeometryEditor})));
@@ -24,8 +25,9 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility }: {
   const [saving, setSaving] = useState(false);
   const [persistError, setPersistError] = useState(initial.revision === 0 ? 'Recent project storage is unavailable. Download a project file to keep your edits.' : '');
   const [fileError, setFileError] = useState('');
-  const [page, setPage] = useState<'design'|'studies'>('design');
-  const [visited, setVisited] = useState(false);
+  const waveBench=project.geometry.name==='Homogeneous scalar optical bench';
+  const [page, setPage] = useState<'design'|'studies'>(waveBench?'studies':'design');
+  const [visited, setVisited] = useState(waveBench);
   const [name, setName] = useState(project.name);
   const [commands, setCommands] = useState(false);
   const downloaded = useRef<Project | null>(null);
@@ -98,6 +100,7 @@ export default function ProjectStudio() {
   const [recents,setRecents] = useState<StoredProject[]>([]);
   const [name,setName] = useState('');
   const [template,setTemplate] = useState('empty');
+  const [slanted,setSlanted]=useState<SlantedDesign|null>(null);
   const [frontPairs,setFrontPairs]=useState(3),[rearPairs,setRearPairs]=useState(3);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
@@ -130,7 +133,13 @@ export default function ProjectStudio() {
     e.preventDefault(); if(!name.trim()) return;
     setBusy(true);setError('');setWarning('');
     try {
-      const starters: Record<string, typeof finiteStripStarter> = {beamz:beamzPlanarStarter, modes: slabModeStarter, strip: finiteStripStarter, gap: gapStarter, route: routedStripStarter, film: filmStarter, causal:causalLayoutStarter, periodic:()=>periodicStarter('te'),blazed:()=>periodicStarter('tm'), dbr:()=>dbrStarter(frontPairs,rearPairs)};
+      if(template==='slanted'){
+        if(!slanted) throw Error('Choose the geometry parameters and an execution target.');
+        const example=await request<Project>('/api/periodic/slanted/project',slanted);
+        await enter({...example,name:name.trim(),id:crypto.randomUUID()});
+        return;
+      }
+      const starters: Record<string, typeof finiteStripStarter> = {wave:scalarWaveStarter, eme:()=>emeStarter('step'), emeTaper:()=>emeStarter('taper'), beamz:beamzPlanarStarter, modes: slabModeStarter, strip: finiteStripStarter, gap: gapStarter, route: routedStripStarter, film: filmStarter, causal:causalLayoutStarter,uniaxial:uniaxialLayoutStarter, periodic:()=>periodicStarter('te'),blazed:()=>periodicStarter('tm'), dbr:()=>dbrStarter(frontPairs,rearPairs)};
       const starter = starters[template];
       const geometry = starter ? await starter() : undefined;
       await enter(await request<Project>('/api/projects/new',{name:name.trim(),geometry}));
@@ -160,7 +169,8 @@ export default function ProjectStudio() {
       <main className="studio-home"><h1>Projects</h1>
       <div className="project-actions"><section className="studio-card"><h2>New project</h2><form className="studio-form" onSubmit={create}>
         <label>Project name<input placeholder="Untitled photonic circuit" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
-        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option><option value="film">Dispersive planar film</option><option value="beamz">Planar waveguide pulse and gap</option><option value="modes">Guided modes of a dielectric slab</option><option value="dbr">DBR laser cavity</option><option value="causal">Patterned 3D dispersive guide</option><option value="periodic">Periodic diffraction cell</option><option value="blazed">Multilevel blazed diffraction grating</option></select></label>
+        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option><option value="film">Dispersive planar film</option><option value="wave">Scalar wave optics · beam and pupil</option><option value="eme">Dielectric step · eigenmode expansion</option><option value="emeTaper">Segmented taper · eigenmode expansion</option><option value="beamz">Planar waveguide pulse and gap</option><option value="modes">Guided modes of a dielectric slab</option><option value="dbr">DBR laser cavity</option><option value="causal">Patterned 3D dispersive guide</option><option value="uniaxial">Patterned anisotropic guide</option><option value="periodic">Periodic diffraction cell</option><option value="blazed">Multilevel blazed diffraction grating</option><option value="slanted">Slanted surface-relief grating</option></select></label>
+        {template==='slanted'&&<SlantedGratingFields change={setSlanted}/>}
         {template==='dbr'&&<div className="field-grid"><label>Front mirror pairs<select value={frontPairs} onChange={e=>setFrontPairs(Number(e.target.value))}><option>2</option><option>3</option></select></label>
           <label>Rear mirror pairs<select value={rearPairs} onChange={e=>setRearPairs(Number(e.target.value))}><option>2</option><option>3</option></select></label></div>}
         <button className="studio-action primary" disabled={busy || !name.trim()}>Create project</button></form></section>

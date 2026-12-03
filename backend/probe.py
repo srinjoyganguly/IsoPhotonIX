@@ -5,6 +5,21 @@ import sys
 
 
 def probe(solver, target):
+    if solver=='angular-spectrum':
+        import numpy as np
+        if target=='cpu':
+            x=np.zeros((8,8),dtype=complex);x[3,4]=1j
+            if not np.allclose(np.fft.ifft2(np.fft.fft2(x)),x):raise RuntimeError('Local NumPy complex FFT failed.')
+            return {'version':np.__version__,'device_name':'CPU / NumPy FFT','actual_platform':'cpu'}
+        import jax
+        import jax.numpy as jnp
+        device=jax.devices('cuda')[0]
+        with jax.enable_x64(),jax.default_device(device):
+            x=jnp.eye(8,dtype=jnp.complex128)*(1+1j)
+            y=jnp.fft.ifft2(jnp.fft.fft2(x)).block_until_ready()
+        if y.devices()!={device} or 'NVIDIA' not in device.device_kind.upper() or y.dtype!=np.complex128 or not np.allclose(y,x):
+            raise RuntimeError('Native complex128 NVIDIA Fourier transforms are unavailable.')
+        return {'version':jax.__version__,'device_name':device.device_kind,'actual_platform':'gpu'}
     if solver == 'fourier-modal':
         if target == 'cpu':
             import numpy as np
@@ -19,6 +34,13 @@ def probe(solver, target):
         if answer.devices()!={device} or device.platform!='gpu' or list(answer)!=[1.,1.]:
             raise RuntimeError('The complex128-capable NVIDIA linear solve is unavailable.')
         return {'version':jax.__version__,'device_name':device.device_kind,'actual_platform':'gpu'}
+    if solver=='eigenmode-expansion':
+        if target!='cpu':raise ValueError('Finite-wall TE mode matching requires CPU.')
+        import numpy as np
+        d,u=np.linalg.eigh(np.array([[2.,-1.],[-1.,2.]]))
+        if not np.allclose(d,[1.,3.]) or not np.allclose(u.T@u,np.eye(2)):
+            raise ValueError('Native CPU eigensystem probe failed.')
+        return {'version':np.__version__,'device_name':'CPU / NumPy LAPACK','actual_platform':'cpu'}
     if solver=='beamz':
         if target not in ('cpu','gpu'):raise ValueError('Select a supported BeamZ execution target.')
         import beamz

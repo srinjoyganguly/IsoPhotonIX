@@ -148,6 +148,9 @@ def compare_results(output, *, rtol=1e-6, atol=1e-12):
     requested_target_preserved = new_meta.get('config', {}).get('solver') == expected_config['solver'] and new_meta.get('config', {}).get('device') == expected_config['device']
     actual = str(new_meta.get('actual_device', '')).lower()
     actual_target_preserved = (actual.startswith(('cuda', 'gpu')) if expected_config['device'] == 'gpu' else actual.startswith('cpu'))
+    if expected_config.get('study_type') == 'scalar-angular-spectrum' and expected_config['device'] == 'gpu':
+        # The JAX worker records its bound CUDA device_kind (e.g. NVIDIA GeForce ...).
+        actual_target_preserved = (actual.startswith('nvidia ') and actual == str(old_meta.get('actual_device', '')).lower())
     recorded_times = {}
     for key in ('field_time_fs', 'simulated_time_fs', 'actual_duration_fs', 'time_steps', 'time_step_fs'):
         if key in old_meta:
@@ -197,7 +200,7 @@ def run(config, *, output=None, solver_python=None, timeout_seconds=1800, compar
     env.update(PYTHONUNBUFFERED='1', OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2',
                XLA_PYTHON_CLIENT_PREALLOCATE='false', MPLCONFIGDIR=str(output / '.matplotlib'),
                MPLBACKEND='Agg', PYTHONPATH=str(source))
-    if solver in ('fdtdx','fourier-modal','beamz'):
+    if solver in ('fdtdx','fourier-modal','beamz','angular-spectrum'):
         env['JAX_PLATFORMS'] = 'cuda' if device == 'gpu' else 'cpu'
     command = [str(executable), '-m', 'backend.worker', str(output / 'config.json'), str(output)]
     print(f'Running {solver} on explicitly selected {device}; results: {output}', flush=True)
@@ -241,6 +244,28 @@ def plot_results(output):
     import matplotlib.pyplot as plt
     output = Path(output)
     with np.load(output / 'arrays.npz', allow_pickle=False) as arrays:
+        if 'field_complex' in arrays and 'distance_um' in arrays:
+            field=arrays['field_complex'][-1];x,y=arrays['x_um'],arrays['y_um']
+            fig,axes=plt.subplots(1,2,figsize=(10,4))
+            values=[abs(field)**2,np.ma.masked_where(~arrays['phase_valid'][-1],np.angle(field))]
+            for ax,v,label in zip(axes,values,['Scalar intensity (relative units)','Qualified phase (rad)']):
+                im=ax.pcolormesh(x,y,v,shading='nearest',cmap='twilight' if 'phase' in label else 'viridis')
+                ax.set(xlabel='x (µm)',ylabel='y (µm)',title=label,aspect='equal');fig.colorbar(im,ax=ax)
+            fig.tight_layout();return fig
+        if 'outgoing_electric_amplitudes' in arrays:
+            import matplotlib.pyplot as plt
+            fig,axes=plt.subplots(1,2,figsize=(10,4));w=arrays['wavelength_um'];valid=arrays['valid_bin']
+            for row,label in [(0,'R₁'),(1,'T₂₁')]:
+                power=abs(arrays['s'][:,row,0])**2
+                axes[0].plot(w[valid],power[valid],'o-',label=label)
+                axes[0].plot(w[~valid],power[~valid],'x',label=label+' unqualified')
+            axes[0].set(xlabel='Vacuum wavelength (µm)',ylabel='Fundamental modal power');axes[0].legend()
+            selected=json.loads((output/'config.json').read_bytes())['field_wavelength_index']
+            if arrays['valid_bin'][selected] and 'electric_z' in arrays:
+                axes[1].pcolormesh(arrays['x_um'],arrays['y_um'],arrays['electric_z'][0].real,shading='nearest',cmap='RdBu_r')
+                axes[1].set(aspect='equal',xlabel='x (µm)',ylabel='y (µm)',title='Re Ez · left excitation')
+            else:axes[1].text(.1,.5,'Field masked at the selected wavelength.');axes[1].set_axis_off()
+            fig.tight_layout();return fig
         if 'device_frames' in arrays and 'transmission' in arrays:
             fig,axes=plt.subplots(1,2,figsize=(10,4))
             mask=arrays['valid_bin'];waves=arrays['wavelength_um']

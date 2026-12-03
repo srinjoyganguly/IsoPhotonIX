@@ -155,6 +155,12 @@ def example3d():
 def parse_study(value):
     # Preserve the v1 slab format and reject unknown versions, never downgrade.
     from .model import WaveguideConfig
+    if value.get('schema_version')==13:
+        from .scalar_wave import ScalarWaveStudy
+        return ScalarWaveStudy.model_validate(value)
+    if value.get('schema_version')==14:
+        from .eme_project import EmeStudy
+        return EmeStudy.model_validate(value)
     if value.get('schema_version')==12:
         from .beamz_planar import BeamzPlanarStudy
         return BeamzPlanarStudy.model_validate(value)

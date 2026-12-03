@@ -76,6 +76,8 @@ def build_passport(job, output):
                 pass
     config = json.loads((output / "config.json").read_text())
     metadata = json.loads((output / "metadata.json").read_text())
+    iswave=config.get('study_type')=='scalar-angular-spectrum'
+    iseme=config.get('study_type')=='planar-eme'
     isbeamz=config.get('study_type')=='beamz-planar'
     ismode=config.get('study_type')=='slab-modes'
     isperiodic=config.get('study_type') in ('periodic-te','periodic-tm')
@@ -87,9 +89,20 @@ def build_passport(job, output):
     is3d = islayout or ismodal or istaper or config.get("study_type") == "waveguide-3d"
     isports = config.get("study_type") == "waveguide-ports-2d"
     snapshot_ok = metadata.get("config") == config and job["config"] == config
-    if (isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
+    if (iswave or job['config'].get('study_type')=='scalar-angular-spectrum' or iseme or job['config'].get('study_type')=='planar-eme' or isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
         raise ValueError("Result configuration differs between saved files and the run snapshot.")
-    if isbeamz:
+    if iswave:
+        from .scalar_wave_results import read_arrays
+        wave=read_arrays(output,config,metadata)
+        field=wave['field_complex'];component='U';finite=True;shape_ok=True;nonzero=bool(np.any(field))
+        frame_count=0;coordinate_detail=f"{field.shape[0]} physical planes on {field.shape[2]} × {field.shape[1]} transverse samples"
+    elif iseme:
+        from .eme_results import read_arrays
+        eme=read_arrays(output,config,metadata)
+        component='Ez';field=eme.get('electric_z',np.empty(0));frame_count=0
+        finite=True;shape_ok=True;nonzero=bool(np.any(field))
+        coordinate_detail=f"{eme['s'].shape[0]} wavelengths, two physical incident directions"
+    elif isbeamz:
         from .beamz_planar_results import read_arrays
         planar=read_arrays(output,config,metadata)
         field=planar['device_frames'];component='Ez';finite=True;shape_ok=True;nonzero=bool(np.any(field))
@@ -104,8 +117,12 @@ def build_passport(job, output):
     elif isperiodic:
         from .periodic_results import read_arrays
         spectral=read_arrays(output,config)
-        field=spectral.get('electric',np.empty((0,0),dtype=complex))
-        component='Ey'; finite=bool(np.isfinite(field).all()); shape_ok=True
+        is_tm=config['study_type']=='periodic-tm'
+        field=spectral.get('magnetic' if is_tm else 'electric',np.empty((0,0),dtype=complex))
+        component='Hy' if is_tm else 'Ey'
+        if metadata.get('field_component')!=component:
+            raise ValueError('Recorded periodic field component differs from the selected polarization.')
+        finite=bool(np.isfinite(field).all()); shape_ok=True
         frame_count=0; nonzero=bool(np.any(field))
         coordinate_detail=f"{field.size} spectral field samples at the selected wavelength"
     elif isfilm or iscavity:
@@ -248,9 +265,32 @@ def build_passport(job, output):
         "reproduce": {"command": command, "notes": notes}, "reproduce_command": command,
         "reproduction_notes": notes, "limitations": limitations,
     }
+    if job.get('host_memory_observation'):
+        passport['numerical']['host_memory_observation']=job['host_memory_observation']
+    if job.get('queue',{}).get('resources'):
+        passport['numerical']['planned_resources']=job['queue']['resources']
     if is3d:
         passport["numerical"].update(dimensions="3D", components=["Ex", "Ey", "Ez"],
                                       array_order="component,z,y,x", field_sampling=metadata.get("field_sampling"))
+    if iswave:
+        passport['title']='Scalar wave propagation passport'
+        passport['numerical'].update(study_type='scalar-angular-spectrum',dimensions='2D transverse field on physical z planes',
+                                     propagation_distances_um=wave['distance_um'].tolist(),timings=metadata['timings'])
+        passport['checks'][0]={'label':'Finite native complex scalar fields','passed':True,'detail':coordinate_detail}
+        passport['checks'].append({'label':'Sampled angular transfer and window qualification','passed':bool(wave['plane_qualified'].all()),
+            'detail':f"{int(wave['plane_qualified'].sum())} of {len(wave['plane_qualified'])} optical planes meet all sampling limits."})
+        passport['source_assumptions']=['Specified coherent scalar input at the source plane. Normalized flux has arbitrary units.']
+        passport['limitations']=[metadata['scope'],'An under-resolved spectrum or truncated domain disqualifies a plane and its phase.']
+    if iseme:
+        good=int(eme['valid_bin'].sum());bins=len(eme['valid_bin'])
+        passport['title']='Finite-wall modal scattering passport'
+        passport['numerical'].update(dimensions='2D scalar TE with transverse PEC walls',study_type='planar-eme',
+                                     reference_planes_x_um=metadata['reference_planes_x_um'],mode_count=config['mode_count'])
+        passport['checks'][0]={'label':'Scattering and physical fields','passed':bool(eme['computed_bin'].any()),'detail':coordinate_detail}
+        passport['checks'].append({'label':'Bilateral modal qualification','passed':good==bins,'detail':f'{good} of {bins} samples passed retained-channel, flux, reciprocity and interface checks.'})
+        passport['source_assumptions']=['The fundamental mode of each port is separately excited with unit power and a fixed real electric gauge.']
+        passport['limitations']=['Isotropic piecewise-constant xy sections with physical transverse conducting walls and invariant z.',
+                                 'The fundamental 2×2 submatrix can transfer power to additional open modes. Weak or unresolved phases are masked.']
     if isbeamz:
         n=int(planar['valid_bin'].sum());total=len(planar['valid_bin'])
         passport['title']='Planar pulse propagation passport'
@@ -278,7 +318,7 @@ def build_passport(job, output):
         errors=np.abs(1-spectral['power_r'][mask].sum(axis=1)-spectral['power_t'][mask].sum(axis=1))
         passport['title']='Periodic diffraction run passport'
         passport['numerical'].update(study_type=config['study_type'],dimensions='2D',components=[metadata['field_component']],
-            retained_fourier_orders=len(spectral['orders']),wavelength_samples=len(mask),sampled_field_is_complex=True)
+            retained_fourier_orders=len(spectral['orders']),wavelength_samples=len(mask),sampled_field_is_complex=bool(field.size),field_omission_reason=metadata.get('field_reason'))
         passport['checks'][1]={'label':'Resolved diffraction samples','passed':bool(mask.all()),
             'detail':f'{int(mask.sum())} of {len(mask)} wavelengths furnished a resolved scattering matrix column.'}
         passport['checks'].append({'label':'Lossless normal power balance','passed':bool(mask.all() and np.all(errors<1e-9)),
@@ -319,6 +359,11 @@ def build_passport(job, output):
             passport['numerical']['point_probe']=metadata['field_probe']
         if metadata['geometry_translation'].get('native_lorentz'):
             passport['numerical']['native_material_probes']=metadata['material_probes']
+        if any(m['model']=='uniaxial' for m in config['geometry'].get('materials',[])):
+            from .causal_layout import tensor_records
+            with np.load(output/'arrays.npz',allow_pickle=False) as raw:
+                entries=tensor_records(raw,metadata)
+            if entries:passport['numerical']['constitutive_tensors']=entries
         passport['limitations'] = ['Finite structures driven by a point Ey current at the recorded position.',
             'Field amplitudes use solver-specific source units. Near-source samples are especially mesh-sensitive.',
             'Staircase geometry and PML need refinement for quantitative comparisons.',

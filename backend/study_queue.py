@@ -27,10 +27,12 @@ def implementation_id():
 
 
 def make_record(config_bytes, project_bytes, estimate, priority, after, sequence):
-    if estimate.get('work_type')=='planar-propagation':
+    if estimate.get('work_type')=='angular-spectrum':
+        resources={k:estimate[k] for k in ('work_type','cells','planes','fft_count','planning_memory_mib','planning_disk_mib')}
+    elif estimate.get('work_type')=='planar-propagation':
         resources={k:estimate[k] for k in ('work_type','cells','steps','stage_count','planning_memory_mib')}
         resources['planning_disk_mib']=max(32,math.ceil(estimate['cells']*128/2**20))
-    elif estimate.get('work_type')=='guided-modes':
+    elif estimate.get('work_type') in ('guided-modes','planar-eme'):
         resources={k:estimate[k] for k in ('work_type','cells','modes_requested','wavelengths','planning_memory_mib')}
         resources['planning_disk_mib']=32
     elif estimate.get('work_type') == 'spectral-boundary':
@@ -43,8 +45,20 @@ def make_record(config_bytes, project_bytes, estimate, priority, after, sequence
         if not all(type(v) is int and v > 0 for v in (cells, stages, steps)):
             raise ValueError('A queued study requires a physical size and timestep estimate.')
         resources={'cells':cells,'steps_per_stage':steps,'stages':stages,
-                   'planning_memory_mib':max(1,int(estimate['planning_memory_mib'])),
+                   'planning_memory_mib':max(1,math.ceil(estimate['planning_memory_mib'])),
                    'planning_disk_mib':max(32,math.ceil(cells*128/MIB))}
+    config=json.loads(config_bytes)
+    spectral=estimate.get('work_type')=='spectral-boundary'
+    accelerator=config.get('device')=='gpu'
+    jax_worker=config.get('solver') in ('fdtdx','beamz') or ((spectral or estimate.get('work_type')=='angular-spectrum') and accelerator)
+    # Fixed interpreter/compiler reservations supplement the study's physical
+    # allocation estimate. Fourier CPU budgets already include their runtime.
+    overhead=2048 if jax_worker and accelerator else 1024 if jax_worker else 0 if spectral else 256
+    resources['planning_host_mib']=resources['planning_memory_mib']+overhead
+    resources['host_runtime_reservation_mib']=overhead
+    if accelerator:
+        resources['planning_gpu_mib']=resources['planning_memory_mib']+1024
+        resources['gpu_runtime_reservation_mib']=1024
     return {'version': 1, 'sequence': sequence, 'priority': priority, 'after': list(after),
             'config_sha256': digest(config_bytes), 'project_sha256': digest(project_bytes),
             'implementation_sha256': implementation_id(), 'resources':resources}
@@ -96,10 +110,10 @@ def capacity(device, directory):
 
 def resource_state(requested, available, device):
     """Hold 20% of available memory and 10% of free disk outside the job's allowance."""
-    required = [('host', requested['planning_memory_mib'], .80),
+    required = [('host', requested.get('planning_host_mib',requested['planning_memory_mib']), .80),
                 ('disk', requested['planning_disk_mib'], .90)]
     if device == 'gpu':
-        required.append(('gpu', requested['planning_memory_mib'], .80))
+        required.append(('gpu', requested.get('planning_gpu_mib',requested['planning_memory_mib']), .80))
     for resource, amount, share in required:
         if amount > available[resource+'_total_mib'] * share:
             raise ValueError(f'{amount} MiB of planned {resource} capacity exceeds the machine admission limit.')

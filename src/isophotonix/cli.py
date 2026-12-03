@@ -23,12 +23,16 @@ def main(argv=None):
     add_circuit_cli(commands)
     from .cavity import add_cli as add_cavity_cli
     add_cavity_cli(commands)
+    from .wave_optics import add_cli as add_wave_cli
+    add_wave_cli(commands)
     from .materials import add_cli as add_material_cli
     add_material_cli(commands)
     from .sweeps import add_cli as add_sweep_cli
     add_sweep_cli(commands)
     from .mesh import add_cli as add_mesh_cli
     add_mesh_cli(commands)
+    from .eme import add_cli as add_eme_cli
+    add_eme_cli(commands)
     from .planar import add_cli as add_planar_cli
     add_planar_cli(commands)
     from .modes import add_cli as add_mode_cli
@@ -48,9 +52,9 @@ def main(argv=None):
     fetch.add_argument('id', help='exact reference path from datasets list')
     fetch.add_argument('--output', '-o', type=Path, required=True)
     fetch.add_argument('--from-file', type=Path, help='verify and copy a local source without a download')
-    restore=actions.add_parser('restore',help='restore optional calibration arrays at their historical source paths')
+    restore=actions.add_parser('restore',help='restore pinned references at their historical source paths')
     cohort=restore.add_mutually_exclusive_group(required=True)
-    cohort.add_argument('--id',help='one exact calibration array ID')
+    cohort.add_argument('--id',help='one exact reference ID from datasets list')
     cohort.add_argument('--regression',action='store_true',help='restore the six small numerical regression fixtures')
     cohort.add_argument('--all',action='store_true',help='restore every historical calibration array')
     restore.add_argument('--checkout',type=Path,default=Path.cwd(),help='existing source checkout (default: working directory)')
@@ -124,6 +128,12 @@ def main(argv=None):
     for command in (web, desktop, doctor, setup, run, references, cavity, beamz, calibration):
         command.add_argument('--data-dir', type=Path, help='location for local runs, settings and managed environments')
     args = parser.parse_args(argv)
+    if args.command == 'eme':
+        from .eme import run_cli
+        try:
+            return run_cli(args)
+        except (ValueError, KeyError, TypeError, OSError, IndexError) as exc:
+            parser.exit(1, str(exc)+chr(10))
     if args.command == 'planar-pulse':
         from .planar import run_cli
         try:
@@ -170,6 +180,10 @@ def main(argv=None):
             return run_cli(args)
         except (ValueError,KeyError,TypeError,OSError) as exc:
             parser.exit(1,f'Cavity study: {exc}\n')
+    if args.command == 'wave':
+        from .wave_optics import run_cli
+        try:return run_cli(args)
+        except (OSError,ValueError,KeyError,IndexError,TypeError) as exc:parser.exit(2,f'{exc}\n')
     if args.command == 'material':
         from .materials import run_cli
         try:

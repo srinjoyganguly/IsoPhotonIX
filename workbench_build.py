@@ -15,8 +15,8 @@ from setuptools.command.sdist import sdist
 
 ROOT = Path(__file__).resolve().parent
 MODULES = ('__init__ archive_io storage evidence dataset_catalog app benchmarks calibrated_geometry calibrations calibration_phase calibration_performance calibration_fields planar_port_layout calibration_replay capabilities compare3d causal_layout causal_film cavity_loss laser_rates dbr_cavity dbr_study dbr_results film_heat film_results compact_network direct_circuit circuit_models component_library geometry_draft process_stack mask_drc gds_exchange gds_worker gds_api jobs '
-           'layout_examples layout_grid voxel_material layout_study modal_mesh parameter_sweep sweep_results sweep_api sweep_export sweep_replay library_layout mode_benchmarks model passport ports ports3d ports_capabilities ports_probe probe '
-           'reproduce reproduction_runtime runtime solver_environment source_snapshot project project_api periodic periodic_scattering slanted_grating beamz_planar beamz_planar_geometry beamz_planar_solver beamz_planar_results slab_modes slab_mode_theory slab_mode_results periodic_project periodic_results propagation routing sparameters spectra study_queue study3d taper_geometry '
+           'layout_examples layout_grid voxel_material layout_study modal_mesh polarization polarization_export parameter_sweep design_objectives sweep_results sweep_api sweep_export sweep_replay library_layout mode_benchmarks model passport ports ports3d ports_capabilities ports_probe probe '
+           'reproduce reproduction_runtime runtime solver_environment source_snapshot project project_api periodic periodic_scattering slanted_grating eme_project eme_engine eme_results beamz_planar beamz_planar_geometry beamz_planar_solver beamz_planar_results scalar_wave scalar_wave_model scalar_wave_solver scalar_wave_results slab_modes slab_mode_theory slab_mode_results periodic_project periodic_results propagation routing sparameters spectra study_queue study3d taper_geometry '
            'taper_refinement taper_study taper_ports taper_port_geometry thin_film volume worker').split()
 ADAPTERS = ('fdtdx_adapter fdtdx3d_adapter fdtdx_ports_adapter fdtdx_ports3d_adapter fdtdx_taper fdtdx_layout '
             'meep_causal_film meep_adapter meep3d_adapter meep_ports_adapter meep_ports3d_adapter meep_taper meep_layout').split()
@@ -153,13 +153,22 @@ def source_files():
             continue
         tree=ast.parse((ROOT/name).read_bytes(),filename=name)
         for node in ast.walk(tree):
-            if not isinstance(node,ast.ImportFrom) or node.level!=1:
-                continue
-            siblings=[node.module.split('.')[0]] if node.module else [entry.name for entry in node.names]
-            for sibling in siblings:
-                dep='src/isophotonix/'+sibling+'.py'
-                if (ROOT/dep).is_file() and dep not in allowed:
-                    raise ValueError(f'{name} imports {dep}; review it for packaging/source-files.txt.')
+            if isinstance(node,ast.ImportFrom) and node.level==1:
+                siblings=[node.module.split('.')[0]] if node.module else [entry.name for entry in node.names]
+                for sibling in siblings:
+                    dep='src/isophotonix/'+sibling+'.py'
+                    if (ROOT/dep).is_file() and dep not in allowed:
+                        raise ValueError(f'{name} imports {dep}; review it for packaging/source-files.txt.')
+            if isinstance(node,ast.Import):
+                imports=[entry.name for entry in node.names]
+            elif isinstance(node,ast.ImportFrom) and not node.level and node.module:
+                imports=[node.module] if '.' in node.module else [node.module+'.'+entry.name for entry in node.names]
+            else:
+                imports=[]
+            for module in imports:
+                parts=module.split('.')
+                if len(parts)==2 and parts[0]=='backend' and (ROOT/'backend'/(parts[1]+'.py')).is_file() and parts[1] not in MODULES:
+                    raise ValueError(f'{name} imports {module}; review the backend runtime module list.')
     return paths
 
 

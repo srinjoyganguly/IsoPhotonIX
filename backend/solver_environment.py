@@ -15,6 +15,13 @@ def default_user_state():
 
 
 def solver_interpreter(solver, device, data_dir):
+    if solver=='angular-spectrum':
+        if device=='cpu':return os.environ.get('ISOPHOTONIX_WAVE_CPU_PYTHON') or sys.executable
+        if device=='gpu':return solver_interpreter('fdtdx','gpu',data_dir)
+        raise ValueError('Choose CPU or NVIDIA GPU for scalar wave optics.')
+    if solver=='eigenmode-expansion':
+        if device!='cpu':raise ValueError('Finite-wall TE mode matching requires CPU.')
+        return os.environ.get('ISOPHOTONIX_EME_PYTHON') or sys.executable
     if solver=='mpb':
         if device!='cpu':raise ValueError('MPB slab modes require CPU.')
         return os.environ.get('MPB_PYTHON') or solver_interpreter('meep','cpu',data_dir)

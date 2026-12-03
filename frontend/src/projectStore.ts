@@ -30,12 +30,23 @@ export type SlabModeStudy = {id:string; name:string; settings:{schema_version:11
   core_object_id:string; cladding_index:number; polarization:'TE'|'TM'; wavelength_um:number[]; mode_count:number; resolution:number}};
 export function isSlabModeStudy(s:ProjectStudy):s is SlabModeStudy {return s.settings.study_type==='slab-modes';}
 export async function slabModeStarter():Promise<GeometryDocument>{return (await request<Project>('/api/modes/slab/example')).geometry;}
+export type EmeStudy={id:string;name:string;settings:{schema_version:14;study_type:'planar-eme';solver:'eigenmode-expansion';device:'cpu';
+ section_object_ids:string[];cladding_index:number;left_plane_x_um:number;right_plane_x_um:number;wavelength_um:number[];mode_count:number;
+ resolution:number;field_wavelength_index:number;field_x_samples:number}};
+export function isEmeStudy(s:ProjectStudy):s is EmeStudy{return s.settings.study_type==='planar-eme';}
+export async function emeStarter(kind:'step'|'taper'):Promise<GeometryDocument>{return (await request<Project>('/api/modes/eme/example?kind='+kind)).geometry;}
 export type BeamzPlanarStudy={id:string;name:string;settings:{schema_version:12;study_type:'beamz-planar';solver:'beamz';device:'cpu'|'gpu';
   input_core_object_id:string;output_core_object_id:string;cladding_index:number;source_x_um:number;input_plane_x_um:number;output_plane_x_um:number;
   aperture_um:number;wavelength_um:number[];resolution:number;pml_um:number;duration_fs:number}};
 export function isBeamzPlanarStudy(s:ProjectStudy):s is BeamzPlanarStudy{return s.settings.study_type==='beamz-planar';}
 export async function beamzPlanarStarter():Promise<GeometryDocument>{return (await request<Project>('/api/beamz/planar/example')).geometry;}
-export type ProjectStudy = BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
+export type ScalarWaveStudy={id:string;name:string;settings:{schema_version:13;study_type:'scalar-angular-spectrum';solver:'angular-spectrum';device:'cpu'|'gpu';
+  wavelength_um:number;medium_index:number;points_x:number;points_y:number;padding_factor:number;distances_um:number[];
+  source_type:'gaussian'|'uniform';waist_um:number|null;aperture:'none'|'circle'|'slit';
+  aperture_width_um:number|null;aperture_height_um:number|null;focal_length_um:number|null}};
+export function isScalarWaveStudy(s:ProjectStudy):s is ScalarWaveStudy{return s.settings.study_type==='scalar-angular-spectrum';}
+export async function scalarWaveStarter():Promise<GeometryDocument>{return (await request<Project>('/api/wave-optics/example')).geometry;}
+export type ProjectStudy = ScalarWaveStudy | EmeStudy | BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
 export function isDbrStudy(study:ProjectStudy):study is DbrStudy{return study.settings.study_type==='dbr-cavity-1d';}
 export async function dbrStarter(left=3,right=3):Promise<GeometryDocument>{return (await request<Project>('/api/cavities/dbr/example?left_pairs='+left+'&right_pairs='+right)).geometry;}
 export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te'||study.settings.study_type==='periodic-tm';}
@@ -61,6 +72,10 @@ export async function finiteStripStarter(): Promise<GeometryDocument> {
 
 export async function periodicStarter(polarization:'te'|'tm'='te'):Promise<GeometryDocument>{
   return (await request<Project>('/api/periodic/example?polarization='+polarization)).geometry;
+}
+
+export async function uniaxialLayoutStarter():Promise<GeometryDocument> {
+  return (await request<Project>('/api/materials/uniaxial-layout/example')).geometry;
 }
 
 export async function causalLayoutStarter():Promise<GeometryDocument> {
