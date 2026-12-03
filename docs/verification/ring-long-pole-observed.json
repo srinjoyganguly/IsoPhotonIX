@@ -1,0 +1,306 @@
+{
+  "frozen_receipt_sha256": "5f26cfdf8ff3889860d272e0d0a1eb63faf859d1d2e3d4967e83dfdcfbaa37ef",
+  "new_native_acquisition_id": "a0b50bfac9fa4885822eb0fd2fca9a3f",
+  "new_field_sha256": "762cf0c42786e6c5da0aeb4cb5ea30911eecde6359dd4dba954b20551cfc79b3",
+  "filter_full_support_um_over_c": 240.82434428433407,
+  "windows": [
+    {
+      "window_um_over_c": [
+        3550.0,
+        4300.0
+      ],
+      "samples": 151,
+      "raw_to_straight_rms": [
+        9947565.079641614,
+        401929.9308580175,
+        10263648.998440461,
+        9679825.999003591
+      ],
+      "above_noise_control": true,
+      "models": {
+        "s350_d48_r4": {
+          "joint_relative_l2": 0.3181074076443777,
+          "channel_relative_l2": [
+            0.33198449405349173,
+            0.3182871818117304,
+            0.3003906431658468,
+            0.6000118161491252
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s350_d48_r6": {
+          "joint_relative_l2": 0.3539687517268557,
+          "channel_relative_l2": [
+            0.40470009971600834,
+            0.32278562309700065,
+            0.31151344721863855,
+            0.6371772246774748
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s350_d48_r8": {
+          "joint_relative_l2": 0.013989475593020832,
+          "channel_relative_l2": [
+            0.006198394098586494,
+            0.01773292005916394,
+            0.016819668234617374,
+            0.03035689942898096
+          ],
+          "forecast_error_pass": true,
+          "qualified": true
+        },
+        "s350_d72_r4": {
+          "joint_relative_l2": 0.35050287271088826,
+          "channel_relative_l2": [
+            0.3860652049280927,
+            0.3340563708814129,
+            0.317779240569748,
+            0.6354106887750507
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s350_d72_r6": {
+          "joint_relative_l2": 0.35707379024493796,
+          "channel_relative_l2": [
+            0.4046528593731963,
+            0.3291038265911168,
+            0.3167485560565419,
+            0.6289108263588585
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s350_d72_r8": {
+          "joint_relative_l2": 0.01068562243935711,
+          "channel_relative_l2": [
+            0.0035114653561842124,
+            0.01388322131952297,
+            0.013017927909650368,
+            0.016565126455926654
+          ],
+          "forecast_error_pass": true,
+          "qualified": true
+        },
+        "s500_d48_r4": {
+          "joint_relative_l2": 0.3431706398367906,
+          "channel_relative_l2": [
+            0.3996487011050682,
+            0.30846733713705077,
+            0.2943324359796802,
+            0.6675916925049681
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s500_d48_r6": {
+          "joint_relative_l2": 0.3728411561107956,
+          "channel_relative_l2": [
+            0.41776605904830694,
+            0.3488984076537586,
+            0.33329396857804366,
+            0.6637569374206069
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s500_d48_r8": {
+          "joint_relative_l2": 0.012019707074134177,
+          "channel_relative_l2": [
+            0.005410585107374428,
+            0.015358703913943462,
+            0.014295690030110268,
+            0.033173953702309536
+          ],
+          "forecast_error_pass": true,
+          "qualified": true
+        },
+        "s500_d72_r4": {
+          "joint_relative_l2": 0.358931566842639,
+          "channel_relative_l2": [
+            0.4116922313820676,
+            0.3281959738506452,
+            0.3130295438722484,
+            0.6768759248203016
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s500_d72_r6": {
+          "joint_relative_l2": 0.3677445266356486,
+          "channel_relative_l2": [
+            0.4121643690625074,
+            0.3438482284990669,
+            0.3288144579064852,
+            0.6591767756628575
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s500_d72_r8": {
+          "joint_relative_l2": 0.008331482787901393,
+          "channel_relative_l2": [
+            0.0036733280313074107,
+            0.010848047205649958,
+            0.00977124348748848,
+            0.013658322634046077
+          ],
+          "forecast_error_pass": true,
+          "qualified": true
+        }
+      },
+      "models_qualified": 4
+    },
+    {
+      "window_um_over_c": [
+        5000.0,
+        5750.0
+      ],
+      "samples": 151,
+      "raw_to_straight_rms": [
+        3607719.542903395,
+        140620.61681004614,
+        3438267.0953816148,
+        2219637.493594482
+      ],
+      "above_noise_control": true,
+      "models": {
+        "s350_d48_r4": {
+          "joint_relative_l2": 0.4490388651815905,
+          "channel_relative_l2": [
+            0.41891843181759464,
+            0.4836775872299959,
+            0.46334570992240176,
+            0.22744357803635173
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s350_d48_r6": {
+          "joint_relative_l2": 0.47845908031896944,
+          "channel_relative_l2": [
+            0.42571863091841267,
+            0.5268308611558452,
+            0.5112397065970591,
+            0.21881745194325755
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s350_d48_r8": {
+          "joint_relative_l2": 0.023983943798944488,
+          "channel_relative_l2": [
+            0.021296402656949587,
+            0.026898504636752626,
+            0.025221901332038256,
+            0.060861100598451026
+          ],
+          "forecast_error_pass": true,
+          "qualified": true
+        },
+        "s350_d72_r4": {
+          "joint_relative_l2": 0.48073518129658305,
+          "channel_relative_l2": [
+            0.4385041048875971,
+            0.5237222193581856,
+            0.5044917114131424,
+            0.20339492823462735
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s350_d72_r6": {
+          "joint_relative_l2": 0.48996670919443575,
+          "channel_relative_l2": [
+            0.4393368107481885,
+            0.5376377586685094,
+            0.5208054699491541,
+            0.19872683185678622
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s350_d72_r8": {
+          "joint_relative_l2": 0.01733089177388764,
+          "channel_relative_l2": [
+            0.010820351738121386,
+            0.02208946838297521,
+            0.020587396132899102,
+            0.03330392609742793
+          ],
+          "forecast_error_pass": true,
+          "qualified": true
+        },
+        "s500_d48_r4": {
+          "joint_relative_l2": 0.4612470422662732,
+          "channel_relative_l2": [
+            0.4293455446202554,
+            0.49587276285001375,
+            0.4781126049373417,
+            0.22736132324295852
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s500_d48_r6": {
+          "joint_relative_l2": 0.527064424291718,
+          "channel_relative_l2": [
+            0.48685308642548525,
+            0.569724820415664,
+            0.5487943365771291,
+            0.2352454790700725
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s500_d48_r8": {
+          "joint_relative_l2": 0.021668579495611406,
+          "channel_relative_l2": [
+            0.020618752891786083,
+            0.023004744723821805,
+            0.022034833171836965,
+            0.0722089945761704
+          ],
+          "forecast_error_pass": true,
+          "qualified": true
+        },
+        "s500_d72_r4": {
+          "joint_relative_l2": 0.4895121675219672,
+          "channel_relative_l2": [
+            0.4541808719576659,
+            0.5274952952614517,
+            0.5083640990509628,
+            0.23535320375354568
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s500_d72_r6": {
+          "joint_relative_l2": 0.5204550362664453,
+          "channel_relative_l2": [
+            0.4819594453047357,
+            0.5614503371423023,
+            0.5412444389141544,
+            0.23272899416407763
+          ],
+          "forecast_error_pass": false,
+          "qualified": false
+        },
+        "s500_d72_r8": {
+          "joint_relative_l2": 0.013785093935186031,
+          "channel_relative_l2": [
+            0.008919962262888503,
+            0.017392408004751933,
+            0.016273853135770074,
+            0.030651954397586303
+          ],
+          "forecast_error_pass": true,
+          "qualified": true
+        }
+      },
+      "models_qualified": 4
+    }
+  ]
+}
