@@ -1,0 +1,7 @@
+{
+  "experiment": "Out-of-sample forecasts of the extended ring's four native signed traces",
+  "frozen_before_long_device_exit": true,
+  "training": "Apply the exact registered short-r24 shared-pole frequency filter, training windows (350 or 500 to 1800 um/c), block depths (48,72) and ranks (4,6,8), fitted to the three physical ring-Hz time traces and the drop port. Preserve absolute complex channel phase and fitted amplitudes. Freeze SHA-256 of all twelve predicted four-channel traces before reading the extended run.",
+  "test": "Evaluate two independent unseen intervals, 3550..4300 and 5000..5750 um/c. Both begin beyond the complete short native capture and beyond the two-sided support of its low-pass filter. Use the same coordinate/time lattice, filter and complex demodulation. For each model and interval report per-channel and joint complex relative L2 and the measured late rms divided by the last 25 um/c of the matched straight-control raw signal. A forecast qualifies only if joint <=0.15, every channel <=0.25 and all four raw-signal/background ratios >=5. Preserve below-noise cases as unresolved, without time fitting, phase offset, scale fit, truncation or extrapolation of measured Maxwell results.",
+  "interpretation": "Separation of a physical pole or loaded Q still requires the previously registered stable mode-count and linewidth tests. Success for one chosen rank alone does not establish uniqueness or vendor agreement."
+}
