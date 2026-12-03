@@ -14,11 +14,600 @@
     "incidence_angle_deg": 10,
     "paliks": "Use the five real, lossless silicon/oxide permittivities stored in the official file and the pinned native 1550 nm constants. Hold the original central LP01 tangential momentum fixed by wavelength. The planar, homogeneous incident core represents an on-axis patch.",
     "controls": [
-      "Use independently converged 17 and 25 Fourier half-orders across 1500–1600 nm. Require <1 percentage-point change and energy closure 1e-7.",
+      "Use independently converged 17 and 25 Fourier half-orders across 1500\u20131600 nm. Require <1 percentage-point change and energy closure 1e-7.",
       "At 1550 nm the central and wavelength-specific materials are exactly the same. Check a planar-interface Fresnel limit and an omitted-substrate negative control.",
       "Compare actual single-core native Meep 2D TE flux at 1550 nm, 48 and 96 cells per exact pitch, with independent matched incidence. Withhold agreement unless final two time windows differ by <0.003 in R/T, energy closure <.01, and absolute R/T difference against the original Fourier result <.015. Report numerical failures.",
       "The reduced observation is total plane-wave reflected and transmitted power. Reproject the independently measured full fields onto the one valid filed guide mode as a separate test. No local diffraction result or material correction is applied to full fiber-to-guide efficiency."
     ],
-    "spectral_shape": "For the full spectrum use only published data within its actual range. Fit one diagnostic wavelength shift, no scale or offset, to the 40 nm device power at 1525 and 1575 nm within ±20 nm. Test its effect at the center wavelength and independently on all three interior 20 nm powers. Only accept a transferable shift if mean absolute residual decreases and at least two of three fine bins improve. No corrected full-device measurement is published."
+    "spectral_shape": "For the full spectrum use only published data within its actual range. Fit one diagnostic wavelength shift, no scale or offset, to the 40 nm device power at 1525 and 1575 nm within \u00b120 nm. Test its effect at the center wavelength and independently on all three interior 20 nm powers. Only accept a transferable shift if mean absolute residual decreases and at least two of three fine bins improve. No corrected full-device measurement is published."
+  },
+  "material_controls": {
+    "wavelength_um": [
+      1.5,
+      1.525,
+      1.55,
+      1.575,
+      1.6
+    ],
+    "filed_Si_real_epsilon": [
+      12.113767098181818,
+      12.102386552846498,
+      12.085214794079697,
+      12.066231279626518,
+      12.047841
+    ],
+    "filed_SiO2_real_epsilon": [
+      2.0868903295539103,
+      2.08606259835634,
+      2.0851426458070788,
+      2.0842260681762776,
+      2.083338133596439
+    ],
+    "native_fiber_phase_index": 1.440997125313867,
+    "incidence_tangential_wavevector_over_k0": 0.25022652483403823,
+    "study": {
+      "constant": {
+        "17": {
+          "total_R_T": [
+            [
+              0.44729587850530833,
+              0.5527041214946933
+            ],
+            [
+              0.9669798426790601,
+              0.033020157320950365
+            ],
+            [
+              0.4668078493827766,
+              0.5331921506172244
+            ],
+            [
+              0.0395340504635057,
+              0.9604659495364963
+            ],
+            [
+              0.10345311761626727,
+              0.8965468823837301
+            ]
+          ],
+          "reflected_zero_order_real_imag": [
+            [
+              -0.32471423004172995,
+              -0.5846849983655428
+            ],
+            [
+              -0.9542339354416454,
+              -0.23752355489637222
+            ],
+            [
+              -0.3237645356743096,
+              0.6016513731575581
+            ],
+            [
+              0.18963242760261664,
+              0.05977953550374959
+            ],
+            [
+              0.02663782051253848,
+              -0.3205363382435899
+            ]
+          ],
+          "measured_CPU_seconds": 0.08089800798916258
+        },
+        "25": {
+          "total_R_T": [
+            [
+              0.4472678216385097,
+              0.5527321783614882
+            ],
+            [
+              0.9669538452445017,
+              0.03304615475549735
+            ],
+            [
+              0.46689794795627576,
+              0.5331020520437287
+            ],
+            [
+              0.03954169303772506,
+              0.9604583069622752
+            ],
+            [
+              0.10343987030527103,
+              0.8965601296947274
+            ]
+          ],
+          "reflected_zero_order_real_imag": [
+            [
+              -0.3246833768837915,
+              -0.5846781391619218
+            ],
+            [
+              -0.9542011447096125,
+              -0.23760054856705812
+            ],
+            [
+              -0.3238708593197768,
+              0.6016690239988637
+            ],
+            [
+              0.18963418413504196,
+              0.059837857959339213
+            ],
+            [
+              0.026662557837627044,
+              -0.32051361642655096
+            ]
+          ],
+          "measured_CPU_seconds": 0.1886717499946826
+        }
+      },
+      "filed": {
+        "17": {
+          "total_R_T": [
+            [
+              0.4195196647806822,
+              0.5804803352193189
+            ],
+            [
+              0.9519577208835017,
+              0.048042279116496646
+            ],
+            [
+              0.4668078493827766,
+              0.5331921506172244
+            ],
+            [
+              0.03678220688935951,
+              0.9632177931106396
+            ],
+            [
+              0.11273763829690575,
+              0.8872623617030924
+            ]
+          ],
+          "reflected_zero_order_real_imag": [
+            [
+              -0.2949674092764374,
+              -0.5766401757122277
+            ],
+            [
+              -0.9352106012133184,
+              -0.2780986376480928
+            ],
+            [
+              -0.3237645356743096,
+              0.6016513731575581
+            ],
+            [
+              0.18833975736353772,
+              0.03619865585354311
+            ],
+            [
+              0.0072005441960033,
+              -0.33568704243712943
+            ]
+          ],
+          "measured_CPU_seconds": 0.05222009000135586
+        },
+        "25": {
+          "total_R_T": [
+            [
+              0.4194934745898344,
+              0.5805065254101645
+            ],
+            [
+              0.95192788782766,
+              0.04807211217233431
+            ],
+            [
+              0.46689794795627576,
+              0.5331020520437287
+            ],
+            [
+              0.036787799666034994,
+              0.9632122003339614
+            ],
+            [
+              0.11272419313062264,
+              0.8872758068693802
+            ]
+          ],
+          "reflected_zero_order_real_imag": [
+            [
+              -0.2949387701737928,
+              -0.5766321153371575
+            ],
+            [
+              -0.9351734685532901,
+              -0.2781698609513058
+            ],
+            [
+              -0.3238708593197768,
+              0.6016690239988637
+            ],
+            [
+              0.18834380317005325,
+              0.03625481310771352
+            ],
+            [
+              0.00722497655448224,
+              -0.33566649049973674
+            ]
+          ],
+          "measured_CPU_seconds": 0.20359736600948963
+        }
+      }
+    },
+    "flat_interface_analytic_R": 0.1748952528085428,
+    "flat_interface_computed_R": 0.1748952528085428,
+    "max_17_to_25_order_change": 9.00985734991755e-05,
+    "max_lossless_closure": 1.0436096431476471e-14,
+    "independent_Fourier_controls_qualified": true,
+    "filed_minus_constant_R_T_pp": [
+      [
+        -2.777434704867532,
+        2.7774347048676207
+      ],
+      [
+        -1.502595741684165,
+        1.5025957416836953
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.2753893371690068,
+        0.2753893371686189
+      ],
+      [
+        0.9284322825351604,
+        -0.9284322825347191
+      ]
+    ],
+    "no_silicon_substrate_center_R_T": [
+      0.1421819876431754,
+      0.8578180123568321
+    ],
+    "substrate_removal_change_pp": [
+      -32.471596031310035,
+      32.471596031310334
+    ],
+    "limits": "A central, infinitely repeated planar tooth returns total plane-wave power into exterior diffraction orders. Neither observable is a finite fiber-to-strip transmission or reciprocal LP01 coefficient.",
+    "independent_Meep_cells_per_exact_pitch": {
+      "48": {
+        "solver": "Meep 1.35.0",
+        "physical_length_unit_um": 0.6713,
+        "wavelength_um": 1.55,
+        "cells_per_period": 48,
+        "cells_per_um": 71.50305377625503,
+        "top_glass_index": 1.44427,
+        "tangential_bloch_cycles_per_period": 0.10837230072328377,
+        "LP01_phase_index": 1.440997125313867,
+        "native": {
+          "source": {
+            "signed_flux": [
+              [
+                -28.936186353924786,
+                -28.936204879030683
+              ],
+              [
+                -28.936183831840484,
+                -28.936211214843983
+              ]
+            ],
+            "steps": 46637,
+            "elapsed_wall_s": 5.866111313000147
+          },
+          "device": {
+            "signed_flux": [
+              [
+                14.162778357220164,
+                -14.776084496437182
+              ],
+              [
+                14.162077610517894,
+                -14.7741213956169
+              ]
+            ],
+            "steps": 46637,
+            "elapsed_wall_s": 5.742121668998152
+          }
+        },
+        "reflection_total": [
+          0.489448684909343,
+          0.48942451059957603
+        ],
+        "transmission_total": [
+          0.5106438117209946,
+          0.5105760138059364
+        ],
+        "max_time_difference": 6.779791505817645e-05,
+        "lossless_closure": 5.244055123476699e-07,
+        "homogeneous_reference_flux_ratio": 1.0000009463239403,
+        "postpulse_um_c": [
+          120.0,
+          240.0
+        ],
+        "native_receipt_sha256": "bb3fba59f9a94abeed32976c15ccc498bc92cf9f1349ee419db8aea519a0fab2",
+        "Meep_minus_Fourier_pp": [
+          2.252656264330027,
+          -2.252603823779231
+        ],
+        "time_energy_and_Fourier_gate": false
+      },
+      "96": {
+        "solver": "Meep 1.35.0",
+        "physical_length_unit_um": 0.6713,
+        "wavelength_um": 1.55,
+        "cells_per_period": 96,
+        "cells_per_um": 143.00610755251006,
+        "top_glass_index": 1.44427,
+        "tangential_bloch_cycles_per_period": 0.10837230072328377,
+        "LP01_phase_index": 1.440997125313867,
+        "native": {
+          "source": {
+            "signed_flux": [
+              [
+                -28.922945777763108,
+                -28.922942996247954
+              ],
+              [
+                -28.922945672246406,
+                -28.92294274367234
+              ]
+            ],
+            "steps": 93273,
+            "elapsed_wall_s": 106.74873724200006
+          },
+          "device": {
+            "signed_flux": [
+              [
+                13.754535908343254,
+                -15.170958685392954
+              ],
+              [
+                13.754036791373705,
+                -15.168920535016525
+              ]
+            ],
+            "steps": 93273,
+            "elapsed_wall_s": 86.05449077400408
+          }
+        },
+        "reflection_total": [
+          0.4755579191009715,
+          0.4755406640538577
+        ],
+        "transmission_total": [
+          0.5245302052551257,
+          0.5244597388837945
+        ],
+        "max_time_difference": 7.046637133123479e-05,
+        "lossless_closure": 4.029376521330619e-07,
+        "homogeneous_reference_flux_ratio": 0.99999989874565,
+        "postpulse_um_c": [
+          120.0,
+          240.0
+        ],
+        "native_receipt_sha256": "e5a9b01d47ee848083d24abc6295584dfefbf4b585b2cf4e6ee7f41c280c261f",
+        "Meep_minus_Fourier_pp": [
+          0.8642716097581937,
+          -0.8642313159934245
+        ],
+        "time_energy_and_Fourier_gate": true
+      }
+    }
+  },
+  "spectral_diagnostic": {
+    "filed_optical_S_file_sha256": "8d3c6ffc490831ddc616433a3b26a5a6fee4088840e0a81209f893a0dbc90233",
+    "comparison_wavelength_nm": [
+      1525.0,
+      1550.0,
+      1575.0
+    ],
+    "fit_wavelength_nm": [
+      1525,
+      1575
+    ],
+    "coarse_diagnostic_shift_nm": 13.200000000000003,
+    "at_search_edge": false,
+    "cases": {
+      "40": {
+        "full_spectrum_sha256": "c3799fbb551fcb14d231f3269bba77c17333350cb46faf76717bd0f09bc24c2c",
+        "original_residual_pp": [
+          9.987644761649817,
+          2.33080798216469,
+          -4.590189395156102
+        ],
+        "translated_vendor_curve_residual_pp": [
+          3.1467875284099445,
+          1.9478344977666706,
+          2.4013671433198933
+        ],
+        "bins_improved": 3,
+        "MAE_before_pp": 5.636214046323537,
+        "diagnostic_MAE_after_pp": 2.498663056498836
+      }
+    },
+    "transfer_to_fine_passed": null,
+    "limits": "The reported original values retain their actual wavelengths. The diagnostic shift compares the same native powers with the independently filed vendor response at wavelength + shift. The supported interval precludes shifting the two endpoint bins."
+  },
+  "measured_incoming_fiber": {
+    "40": {
+      "reference_raw_sha256": "ce21cb0092b86c4f59d52db1d28ab847ecc29152b9bb73ec77a20d93fe373bf2",
+      "mesh_nm": 40,
+      "plane_z_um": 0.8200000000000001,
+      "incident_physical_bounds_um": [
+        [
+          -7.16077181810879,
+          12.87999999999971
+        ],
+        [
+          -10.0,
+          10.0
+        ]
+      ],
+      "source_launch_x_um": 2.8582013154835044,
+      "source_z_um": 0.9901250394579352,
+      "predicted_launch_ray_x_um": 2.8282036809329782,
+      "material_fiber_axis_x_um": 2.8899181241809413,
+      "rows": [
+        {
+          "wavelength_um": 1.5,
+          "signed_flux_center_x_um": 2.8044774812606734,
+          "analytic_aperture_centroid_x_um": 2.82822359786558,
+          "centroid_difference_um": -0.023746116604906664,
+          "opposite_local_flux_fraction": 0.0,
+          "measured_signed_kx_rad_um": -1.0498479969867205,
+          "analytic_signed_kx_rad_um": -1.0482549596223947,
+          "apparent_angle_deg": 10.015353617092408,
+          "native_monitor_fraction_of_infinite_LP01": 0.99990425340791,
+          "capture_64_minus_128_nodes": 3.238493478607829e-06,
+          "capture_if_centered_on_material_axis": 0.9999042376576229
+        },
+        {
+          "wavelength_um": 1.525,
+          "signed_flux_center_x_um": 2.8045012842219053,
+          "analytic_aperture_centroid_x_um": 2.8282268923393135,
+          "centroid_difference_um": -0.023725608117408203,
+          "opposite_local_flux_fraction": 0.0,
+          "measured_signed_kx_rad_um": -1.0327362618432268,
+          "analytic_signed_kx_rad_um": -1.0310170801278116,
+          "apparent_angle_deg": 10.016846457525101,
+          "native_monitor_fraction_of_infinite_LP01": 0.999884645894268,
+          "capture_64_minus_128_nodes": 3.226318570859199e-06,
+          "capture_if_centered_on_material_axis": 0.999884630774838
+        },
+        {
+          "wavelength_um": 1.55,
+          "signed_flux_center_x_um": 2.8045118402319407,
+          "analytic_aperture_centroid_x_um": 2.8282306516578997,
+          "centroid_difference_um": -0.023718811425958997,
+          "opposite_local_flux_fraction": 0.0,
+          "measured_signed_kx_rad_um": -1.0161227226880645,
+          "analytic_signed_kx_rad_um": -1.0143352414863462,
+          "apparent_angle_deg": 10.017803823363362,
+          "native_monitor_fraction_of_infinite_LP01": 0.9998617126460685,
+          "capture_64_minus_128_nodes": 3.212371383676249e-06,
+          "capture_if_centered_on_material_axis": 0.9998616981949473
+        },
+        {
+          "wavelength_um": 1.575,
+          "signed_flux_center_x_um": 2.804500910024464,
+          "analytic_aperture_centroid_x_um": 2.8282349223543424,
+          "centroid_difference_um": -0.02373401232987815,
+          "opposite_local_flux_fraction": 0.0,
+          "measured_signed_kx_rad_um": -1.000000164096967,
+          "analytic_signed_kx_rad_um": -0.9981829818919393,
+          "apparent_angle_deg": 10.018392553002823,
+          "native_monitor_fraction_of_infinite_LP01": 0.9998350098546478,
+          "capture_64_minus_128_nodes": 3.1967760970585957e-06,
+          "capture_if_centered_on_material_axis": 0.999834996111959
+        },
+        {
+          "wavelength_um": 1.6,
+          "signed_flux_center_x_um": 2.804483649770653,
+          "analytic_aperture_centroid_x_um": 2.8282397534805197,
+          "centroid_difference_um": -0.023756103709866583,
+          "opposite_local_flux_fraction": 0.0,
+          "measured_signed_kx_rad_um": -0.9843568085082233,
+          "analytic_signed_kx_rad_um": -0.9825354930414362,
+          "apparent_angle_deg": 10.018727976450771,
+          "native_monitor_fraction_of_infinite_LP01": 0.9998040512982282,
+          "capture_64_minus_128_nodes": 3.1796486931190415e-06,
+          "capture_if_centered_on_material_axis": 0.9998040383067724
+        }
+      ],
+      "scope": "Centroid from signed native normal Poynting flux. Direction uses power-weighted nearest-neighbor Ey phase increments. Capture uses the weak-guidance LP01 with independent radial integral and a horizontally cut tilted aperture; it is a source-area sensitivity only."
+    },
+    "20": {
+      "reference_raw_sha256": "22253e6f1cc42810cd45b7f8ae2a906d0a2ef123fe926c1cccbb6e809131cbe2",
+      "mesh_nm": 20,
+      "plane_z_um": 0.8200000000000001,
+      "incident_physical_bounds_um": [
+        [
+          -7.094901054045049,
+          12.880000000002179
+        ],
+        [
+          -10.0,
+          10.0
+        ]
+      ],
+      "source_launch_x_um": 2.8582013154835044,
+      "source_z_um": 0.9901250394579352,
+      "predicted_launch_ray_x_um": 2.8282036809329782,
+      "material_fiber_axis_x_um": 2.8899181241809413,
+      "rows": [
+        {
+          "wavelength_um": 1.5,
+          "signed_flux_center_x_um": 2.8120158697837847,
+          "analytic_aperture_centroid_x_um": 2.8282439667993615,
+          "centroid_difference_um": -0.016228097015576814,
+          "opposite_local_flux_fraction": 0.0,
+          "measured_signed_kx_rad_um": -1.0497768398156928,
+          "analytic_signed_kx_rad_um": -1.0482549596223947,
+          "apparent_angle_deg": 10.014667792223822,
+          "native_monitor_fraction_of_infinite_LP01": 0.9999027329766362,
+          "capture_64_minus_128_nodes": 1.987562022298661e-06,
+          "capture_if_centered_on_material_axis": 0.9999019273381021
+        },
+        {
+          "wavelength_um": 1.525,
+          "signed_flux_center_x_um": 2.8120369045900415,
+          "analytic_aperture_centroid_x_um": 2.8282509548380528,
+          "centroid_difference_um": -0.016214050248011258,
+          "opposite_local_flux_fraction": 0.0,
+          "measured_signed_kx_rad_um": -1.0326581059105682,
+          "analytic_signed_kx_rad_um": -1.0310170801278116,
+          "apparent_angle_deg": 10.016080579663468,
+          "native_monitor_fraction_of_infinite_LP01": 0.9998827465572078,
+          "capture_64_minus_128_nodes": 1.9871268517324125e-06,
+          "capture_if_centered_on_material_axis": 0.999881978241114
+        },
+        {
+          "wavelength_um": 1.55,
+          "signed_flux_center_x_um": 2.8120463726957983,
+          "analytic_aperture_centroid_x_um": 2.8282589168898857,
+          "centroid_difference_um": -0.016212544194087464,
+          "opposite_local_flux_fraction": 0.0,
+          "measured_signed_kx_rad_um": -1.016046666928878,
+          "analytic_signed_kx_rad_um": -1.0143352414863462,
+          "apparent_angle_deg": 10.017046266382545,
+          "native_monitor_fraction_of_infinite_LP01": 0.9998593833750058,
+          "capture_64_minus_128_nodes": 1.98517631977424e-06,
+          "capture_if_centered_on_material_axis": 0.9998586546944483
+        },
+        {
+          "wavelength_um": 1.575,
+          "signed_flux_center_x_um": 2.8120363754562976,
+          "analytic_aperture_centroid_x_um": 2.8282679496610674,
+          "centroid_difference_um": -0.01623157420476984,
+          "opposite_local_flux_fraction": 0.0,
+          "measured_signed_kx_rad_um": -0.9999309674961218,
+          "analytic_signed_kx_rad_um": -0.9981829818919393,
+          "apparent_angle_deg": 10.017692162675443,
+          "native_monitor_fraction_of_infinite_LP01": 0.9998321945920706,
+          "capture_64_minus_128_nodes": 1.9818095263746116e-06,
+          "capture_if_centered_on_material_axis": 0.999831508025549
+        },
+        {
+          "wavelength_um": 1.6,
+          "signed_flux_center_x_um": 2.8120264913192803,
+          "analytic_aperture_centroid_x_um": 2.828278154999896,
+          "centroid_difference_um": -0.016251663680615813,
+          "opposite_local_flux_fraction": 0.0,
+          "measured_signed_kx_rad_um": -0.984297211595045,
+          "analytic_signed_kx_rad_um": -0.9825354930414362,
+          "apparent_angle_deg": 10.01811514426541,
+          "native_monitor_fraction_of_infinite_LP01": 0.9998006886966552,
+          "capture_64_minus_128_nodes": 1.977119133189653e-06,
+          "capture_if_centered_on_material_axis": 0.9998000468878505
+        }
+      ],
+      "scope": "Centroid from signed native normal Poynting flux. Direction uses power-weighted nearest-neighbor Ey phase increments. Capture uses the weak-guidance LP01 with independent radial integral and a horizontally cut tilted aperture; it is a source-area sensitivity only."
+    }
   }
 }
