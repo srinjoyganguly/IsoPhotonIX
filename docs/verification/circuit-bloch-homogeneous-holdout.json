@@ -1,0 +1,7 @@
+{
+  "schema": "isophotonix-circuit-bloch-homogeneous-excitation-holdout-v1",
+  "original_protocol_git": "7a5de87",
+  "observed_limitation": "The initial narrow guide-frequency pulse placed the known uniform guided frequency far outside its excitation band. In the first r16/one-cell control the maximum measured field was 1.18e-5, with differing early and late slope and large phase residual. Retain every original control and original gate.",
+  "single_change": "For homogeneous cells only, set the Gaussian center frequency to the continuum k/n from the fixed k=1.675 per um and n=3.48. This uses no fitted numerical frequency and does not insert an eigenfrequency into extraction. Keep the original pulse width, cutoff, periods, fields, original time windows, six native cases, homogeneous analytical Yee comparison, and all registered tolerances. Do not change any nominal/translated guide case.",
+  "gates": "The original extraction and analytic controls must all pass; separate the two campaigns."
+}
