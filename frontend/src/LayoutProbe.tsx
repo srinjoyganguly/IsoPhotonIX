@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {request} from './api';
+import {ProbePolarization} from './ProbePolarization';
 import './layoutProbe.css';
 
 type Point={x:number;y:number;z:number};
@@ -55,5 +56,6 @@ export function LayoutProbe({id}:{id:string}) {
           <p>This region has no homogeneous three-cell neighborhood for a native tensor check.</p>}</details>)}
     </section>}
     <button className="studio-action" onClick={()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));a.href=url;a.download='point-probe-'+id.slice(0,8)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}>Export probe trace JSON</button>
+    <ProbePolarization key={id} job={id} times={times} wavelength={data.wavelength_um}/>
   </section>;
 }

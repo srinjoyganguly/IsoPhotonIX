@@ -1,0 +1,613 @@
+{
+  "schema": "isophotonix-point-polarization-qualified-result",
+  "schema_version": 1,
+  "registered_protocol_sha256": "30871cf7c12edc4aad8a5ae9432779813e4dd2f153ebe39d25218fc31aa5fd3d",
+  "runs": {
+    "prior_45_fs": {
+      "job": "e6aa8bea63a34a17b67ab913c02c3007",
+      "source_project_sha256": "a6a5f4ab8207c03b3b71ef6f7e425fff8e7a8ea8703e400f4460647a534941ef",
+      "arrays_sha256": "69a598bac7583a7761dba2ab4f46d0a24e0ab7af9296a5c8176f6cc1b277ed6a",
+      "native_worker_seconds": 36.811430204001226,
+      "steps": 648,
+      "grid_xyz": [
+        101,
+        77,
+        58
+      ],
+      "planes": {
+        "xy": {
+          "schema": "isophotonix-point-polarization",
+          "schema_version": 1,
+          "status": "inconclusive",
+          "plane": "xy",
+          "axes": [
+            "Ex",
+            "Ey"
+          ],
+          "normal": "+z",
+          "convention": "E_j(t) = d_j + Re[a_j exp(\u2212i\u03c9(t\u2212t\u2080))]. S\u2083 = 2 Im(conj(a\u2081) a\u2082). Positive S\u2083 denotes temporal rotation from the first axis toward the second, viewed from the positive oriented plane normal toward the origin.",
+          "wavelength_um": 1.55,
+          "period_fs": 5.1702434755713575,
+          "probe_um": {
+            "x": 0.75,
+            "y": 0.15,
+            "z": 0.0
+          },
+          "source_um": {
+            "x": -0.8125,
+            "y": -0.16666666666666666,
+            "z": 0.0
+          },
+          "requested_window_fs": [
+            18.971457914394897,
+            44.82267529225168
+          ],
+          "sampled_window_fs": [
+            19.110442954060794,
+            44.82267529225168
+          ],
+          "sample_count": 75,
+          "limits": {
+            "minimum_cycles": 4.0,
+            "minimum_samples_per_cycle": 8.0,
+            "maximum_relative_residual": 0.05,
+            "maximum_half_window_phasor_drift": 0.05,
+            "minimum_projected_power_fraction": 1e-08,
+            "minimum_fit_signal_fraction": 1e-08,
+            "maximum_azimuth_circularity_projection": 0.02
+          },
+          "diagnostics": {
+            "sampled_cycles": 4.973118279569892,
+            "minimum_samples_per_cycle": 14.879999999999649,
+            "time_origin_fs": 19.110442954060794,
+            "projected_power_fraction": 0.9718305576150702,
+            "projected_fit_signal_fraction": 0.8993314399221877,
+            "relative_fit_residual": 0.16522538640606496,
+            "relative_half_window_phasor_drift": 0.21277679592865167
+          },
+          "failed_gates": [
+            "nonharmonic_residual",
+            "phasor_drift"
+          ],
+          "ellipse": null
+        },
+        "xz": {
+          "schema": "isophotonix-point-polarization",
+          "schema_version": 1,
+          "status": "inconclusive",
+          "plane": "xz",
+          "axes": [
+            "Ex",
+            "Ez"
+          ],
+          "normal": "\u2212y",
+          "convention": "E_j(t) = d_j + Re[a_j exp(\u2212i\u03c9(t\u2212t\u2080))]. S\u2083 = 2 Im(conj(a\u2081) a\u2082). Positive S\u2083 denotes temporal rotation from the first axis toward the second, viewed from the positive oriented plane normal toward the origin.",
+          "wavelength_um": 1.55,
+          "period_fs": 5.1702434755713575,
+          "probe_um": {
+            "x": 0.75,
+            "y": 0.15,
+            "z": 0.0
+          },
+          "source_um": {
+            "x": -0.8125,
+            "y": -0.16666666666666666,
+            "z": 0.0
+          },
+          "requested_window_fs": [
+            18.971457914394897,
+            44.82267529225168
+          ],
+          "sampled_window_fs": [
+            19.110442954060794,
+            44.82267529225168
+          ],
+          "sample_count": 75,
+          "limits": {
+            "minimum_cycles": 4.0,
+            "minimum_samples_per_cycle": 8.0,
+            "maximum_relative_residual": 0.05,
+            "maximum_half_window_phasor_drift": 0.05,
+            "minimum_projected_power_fraction": 1e-08,
+            "minimum_fit_signal_fraction": 1e-08,
+            "maximum_azimuth_circularity_projection": 0.02
+          },
+          "diagnostics": {
+            "sampled_cycles": 4.973118279569892,
+            "minimum_samples_per_cycle": 14.879999999999649,
+            "time_origin_fs": 19.110442954060794,
+            "projected_power_fraction": 0.04014697977799328,
+            "projected_fit_signal_fraction": 0.18278937192700462,
+            "relative_fit_residual": 0.2220103126805317,
+            "relative_half_window_phasor_drift": 0.21863175638632237
+          },
+          "failed_gates": [
+            "nonharmonic_residual",
+            "phasor_drift"
+          ],
+          "ellipse": null
+        },
+        "yz": {
+          "schema": "isophotonix-point-polarization",
+          "schema_version": 1,
+          "status": "inconclusive",
+          "plane": "yz",
+          "axes": [
+            "Ey",
+            "Ez"
+          ],
+          "normal": "+x",
+          "convention": "E_j(t) = d_j + Re[a_j exp(\u2212i\u03c9(t\u2212t\u2080))]. S\u2083 = 2 Im(conj(a\u2081) a\u2082). Positive S\u2083 denotes temporal rotation from the first axis toward the second, viewed from the positive oriented plane normal toward the origin.",
+          "wavelength_um": 1.55,
+          "period_fs": 5.1702434755713575,
+          "probe_um": {
+            "x": 0.75,
+            "y": 0.15,
+            "z": 0.0
+          },
+          "source_um": {
+            "x": -0.8125,
+            "y": -0.16666666666666666,
+            "z": 0.0
+          },
+          "requested_window_fs": [
+            18.971457914394897,
+            44.82267529225168
+          ],
+          "sampled_window_fs": [
+            19.110442954060794,
+            44.82267529225168
+          ],
+          "sample_count": 75,
+          "limits": {
+            "minimum_cycles": 4.0,
+            "minimum_samples_per_cycle": 8.0,
+            "maximum_relative_residual": 0.05,
+            "maximum_half_window_phasor_drift": 0.05,
+            "minimum_projected_power_fraction": 1e-08,
+            "minimum_fit_signal_fraction": 1e-08,
+            "maximum_azimuth_circularity_projection": 0.02
+          },
+          "diagnostics": {
+            "sampled_cycles": 4.973118279569892,
+            "minimum_samples_per_cycle": 14.879999999999649,
+            "time_origin_fs": 19.110442954060794,
+            "projected_power_fraction": 0.988022462606936,
+            "projected_fit_signal_fraction": 0.9067924805404975,
+            "relative_fit_residual": 0.16789873910966027,
+            "relative_half_window_phasor_drift": 0.2134267418940084
+          },
+          "failed_gates": [
+            "nonharmonic_residual",
+            "phasor_drift"
+          ],
+          "ellipse": null
+        }
+      }
+    },
+    "long_120_fs": {
+      "job": "832054b04ed04b4c9a392b97be6be10f",
+      "source_project_sha256": "09b7930617e8340c588fa5c1276b0739c2607605dfc0e74556d759de61c1cc89",
+      "arrays_sha256": "e978f1311baedde091914ed63c368e227ea8b616d860e9bdc42dac6289855345",
+      "native_worker_seconds": 22.903866412001662,
+      "steps": 1152,
+      "grid_xyz": [
+        68,
+        52,
+        39
+      ],
+      "planes": {
+        "xy": {
+          "schema": "isophotonix-point-polarization",
+          "schema_version": 1,
+          "status": "qualified",
+          "plane": "xy",
+          "axes": [
+            "Ex",
+            "Ey"
+          ],
+          "normal": "+z",
+          "convention": "E_j(t) = d_j + Re[a_j exp(\u2212i\u03c9(t\u2212t\u2080))]. S\u2083 = 2 Im(conj(a\u2081) a\u2082). Positive S\u2083 denotes temporal rotation from the first axis toward the second, viewed from the positive oriented plane normal toward the origin.",
+          "wavelength_um": 1.55,
+          "period_fs": 5.1702434755713575,
+          "probe_um": {
+            "x": 0.75,
+            "y": 0.15,
+            "z": 0.0
+          },
+          "source_um": {
+            "x": -0.8125,
+            "y": -0.15625,
+            "z": 0.03125
+          },
+          "requested_window_fs": [
+            94.23185689347795,
+            120.08307427133474
+          ],
+          "sampled_window_fs": [
+            94.4403344529768,
+            120.08307427133474
+          ],
+          "sample_count": 83,
+          "limits": {
+            "minimum_cycles": 4.0,
+            "minimum_samples_per_cycle": 8.0,
+            "maximum_relative_residual": 0.05,
+            "maximum_half_window_phasor_drift": 0.05,
+            "minimum_projected_power_fraction": 1e-08,
+            "minimum_fit_signal_fraction": 1e-08,
+            "maximum_azimuth_circularity_projection": 0.02
+          },
+          "diagnostics": {
+            "sampled_cycles": 4.959677419354838,
+            "minimum_samples_per_cycle": 16.53333333333328,
+            "time_origin_fs": 94.4403344529768,
+            "projected_power_fraction": 0.9802549495271679,
+            "projected_fit_signal_fraction": 0.9978426382501954,
+            "relative_fit_residual": 0.002642811766197626,
+            "relative_half_window_phasor_drift": 6.800257467112213e-06
+          },
+          "failed_gates": [],
+          "ellipse": {
+            "dc_projected": [
+              2.8339941607631217e-07,
+              2.49624569725364e-06
+            ],
+            "phasor_real": [
+              0.0024410199514770083,
+              0.013225453150948724
+            ],
+            "phasor_imag": [
+              0.049520946044062035,
+              -0.5018216384415018
+            ],
+            "S0_field_squared": 0.2544581520946637,
+            "normalized_stokes": [
+              -0.9806782949945508,
+              -0.19506860740513962,
+              -0.014775660107093996
+            ],
+            "poincare_radius": 1.0,
+            "signed_minor_major": -0.0073882333255767835,
+            "ellipticity_angle_deg": -0.4233068855168572,
+            "major_axis_azimuth_deg": -84.37501219252636
+          },
+          "independent": {
+            "signed_minor_major_via_real_svd": -0.007388233325576771,
+            "absolute_discrepancy": 1.214306433183765e-17
+          }
+        },
+        "xz": {
+          "schema": "isophotonix-point-polarization",
+          "schema_version": 1,
+          "status": "qualified",
+          "plane": "xz",
+          "axes": [
+            "Ex",
+            "Ez"
+          ],
+          "normal": "\u2212y",
+          "convention": "E_j(t) = d_j + Re[a_j exp(\u2212i\u03c9(t\u2212t\u2080))]. S\u2083 = 2 Im(conj(a\u2081) a\u2082). Positive S\u2083 denotes temporal rotation from the first axis toward the second, viewed from the positive oriented plane normal toward the origin.",
+          "wavelength_um": 1.55,
+          "period_fs": 5.1702434755713575,
+          "probe_um": {
+            "x": 0.75,
+            "y": 0.15,
+            "z": 0.0
+          },
+          "source_um": {
+            "x": -0.8125,
+            "y": -0.15625,
+            "z": 0.03125
+          },
+          "requested_window_fs": [
+            94.23185689347795,
+            120.08307427133474
+          ],
+          "sampled_window_fs": [
+            94.4403344529768,
+            120.08307427133474
+          ],
+          "sample_count": 83,
+          "limits": {
+            "minimum_cycles": 4.0,
+            "minimum_samples_per_cycle": 8.0,
+            "maximum_relative_residual": 0.05,
+            "maximum_half_window_phasor_drift": 0.05,
+            "minimum_projected_power_fraction": 1e-08,
+            "minimum_fit_signal_fraction": 1e-08,
+            "maximum_azimuth_circularity_projection": 0.02
+          },
+          "diagnostics": {
+            "sampled_cycles": 4.959677419354838,
+            "minimum_samples_per_cycle": 16.53333333333328,
+            "time_origin_fs": 94.4403344529768,
+            "projected_power_fraction": 0.029215148955279796,
+            "projected_fit_signal_fraction": 0.1722648174044846,
+            "relative_fit_residual": 0.010769198694095481,
+            "relative_half_window_phasor_drift": 0.0001004000686848779
+          },
+          "failed_gates": [],
+          "ellipse": {
+            "dc_projected": [
+              2.8339941607631217e-07,
+              -8.430332845528853e-06
+            ],
+            "phasor_real": [
+              0.0024410199514770083,
+              0.06745052246850829
+            ],
+            "phasor_imag": [
+              0.049520946044062035,
+              -0.02399831611612689
+            ],
+            "S0_field_squared": 0.007583774833186709,
+            "normalized_stokes": [
+              -0.3516994558580692,
+              -0.26998988471330915,
+              -0.8963330602525114
+            ],
+            "poincare_radius": 1.0,
+            "signed_minor_major": -0.6209953064352546,
+            "ellipticity_angle_deg": -31.84008693590492,
+            "major_axis_azimuth_deg": -71.24377695997464
+          },
+          "independent": {
+            "signed_minor_major_via_real_svd": -0.6209953064352551,
+            "absolute_discrepancy": 5.551115123125783e-16
+          }
+        },
+        "yz": {
+          "schema": "isophotonix-point-polarization",
+          "schema_version": 1,
+          "status": "qualified",
+          "plane": "yz",
+          "axes": [
+            "Ey",
+            "Ez"
+          ],
+          "normal": "+x",
+          "convention": "E_j(t) = d_j + Re[a_j exp(\u2212i\u03c9(t\u2212t\u2080))]. S\u2083 = 2 Im(conj(a\u2081) a\u2082). Positive S\u2083 denotes temporal rotation from the first axis toward the second, viewed from the positive oriented plane normal toward the origin.",
+          "wavelength_um": 1.55,
+          "period_fs": 5.1702434755713575,
+          "probe_um": {
+            "x": 0.75,
+            "y": 0.15,
+            "z": 0.0
+          },
+          "source_um": {
+            "x": -0.8125,
+            "y": -0.15625,
+            "z": 0.03125
+          },
+          "requested_window_fs": [
+            94.23185689347795,
+            120.08307427133474
+          ],
+          "sampled_window_fs": [
+            94.4403344529768,
+            120.08307427133474
+          ],
+          "sample_count": 83,
+          "limits": {
+            "minimum_cycles": 4.0,
+            "minimum_samples_per_cycle": 8.0,
+            "maximum_relative_residual": 0.05,
+            "maximum_half_window_phasor_drift": 0.05,
+            "minimum_projected_power_fraction": 1e-08,
+            "minimum_fit_signal_fraction": 1e-08,
+            "maximum_azimuth_circularity_projection": 0.02
+          },
+          "diagnostics": {
+            "sampled_cycles": 4.959677419354838,
+            "minimum_samples_per_cycle": 16.53333333333328,
+            "time_origin_fs": 94.4403344529768,
+            "projected_power_fraction": 0.9905299015175524,
+            "projected_fit_signal_fraction": 1.0030586577600704,
+            "relative_fit_residual": 0.0030458089054896443,
+            "relative_half_window_phasor_drift": 1.617303898239513e-05
+          },
+          "failed_gates": [],
+          "ellipse": {
+            "dc_projected": [
+              2.49624569725364e-06,
+              -8.430332845528853e-06
+            ],
+            "phasor_real": [
+              0.013225453150948724,
+              0.06745052246850829
+            ],
+            "phasor_imag": [
+              -0.5018216384415018,
+              -0.02399831611612689
+            ],
+            "S0_field_squared": 0.2571253615768456,
+            "normalized_stokes": [
+              0.9601323484680643,
+              0.1006119190951949,
+              0.26081241374056763
+            ],
+            "poincare_radius": 0.9999999999999998,
+            "signed_minor_major": 0.13270265963524858,
+            "ellipticity_angle_deg": 7.559136676398862,
+            "major_axis_azimuth_deg": 2.9910855709138104
+          },
+          "independent": {
+            "signed_minor_major_via_real_svd": 0.1327026596352484,
+            "absolute_discrepancy": 1.6653345369377348e-16
+          }
+        }
+      }
+    }
+  },
+  "supplemental_early_window_from_same_long_control": {
+    "xy": {
+      "schema": "isophotonix-point-polarization",
+      "schema_version": 1,
+      "status": "inconclusive",
+      "plane": "xy",
+      "axes": [
+        "Ex",
+        "Ey"
+      ],
+      "normal": "+z",
+      "convention": "E_j(t) = d_j + Re[a_j exp(\u2212i\u03c9(t\u2212t\u2080))]. S\u2083 = 2 Im(conj(a\u2081) a\u2082). Positive S\u2083 denotes temporal rotation from the first axis toward the second, viewed from the positive oriented plane normal toward the origin.",
+      "wavelength_um": 1.55,
+      "period_fs": 5.1702434755713575,
+      "probe_um": {
+        "x": 0.75,
+        "y": 0.15,
+        "z": 0.0
+      },
+      "source_um": {
+        "x": -0.8125,
+        "y": -0.15625,
+        "z": 0.03125
+      },
+      "requested_window_fs": [
+        18.86721913464547,
+        44.71843651250226
+      ],
+      "sampled_window_fs": [
+        19.075696694144323,
+        44.71843651250226
+      ],
+      "sample_count": 83,
+      "limits": {
+        "minimum_cycles": 4.0,
+        "minimum_samples_per_cycle": 8.0,
+        "maximum_relative_residual": 0.05,
+        "maximum_half_window_phasor_drift": 0.05,
+        "minimum_projected_power_fraction": 1e-08,
+        "minimum_fit_signal_fraction": 1e-08,
+        "maximum_azimuth_circularity_projection": 0.02
+      },
+      "diagnostics": {
+        "sampled_cycles": 4.959677419354837,
+        "minimum_samples_per_cycle": 16.53333333333328,
+        "time_origin_fs": 19.075696694144323,
+        "projected_power_fraction": 0.9796347614961365,
+        "projected_fit_signal_fraction": 0.8982774712750631,
+        "relative_fit_residual": 0.16323629468398781,
+        "relative_half_window_phasor_drift": 0.20788552199990556
+      },
+      "failed_gates": [
+        "nonharmonic_residual",
+        "phasor_drift"
+      ],
+      "ellipse": null
+    },
+    "xz": {
+      "schema": "isophotonix-point-polarization",
+      "schema_version": 1,
+      "status": "inconclusive",
+      "plane": "xz",
+      "axes": [
+        "Ex",
+        "Ez"
+      ],
+      "normal": "\u2212y",
+      "convention": "E_j(t) = d_j + Re[a_j exp(\u2212i\u03c9(t\u2212t\u2080))]. S\u2083 = 2 Im(conj(a\u2081) a\u2082). Positive S\u2083 denotes temporal rotation from the first axis toward the second, viewed from the positive oriented plane normal toward the origin.",
+      "wavelength_um": 1.55,
+      "period_fs": 5.1702434755713575,
+      "probe_um": {
+        "x": 0.75,
+        "y": 0.15,
+        "z": 0.0
+      },
+      "source_um": {
+        "x": -0.8125,
+        "y": -0.15625,
+        "z": 0.03125
+      },
+      "requested_window_fs": [
+        18.86721913464547,
+        44.71843651250226
+      ],
+      "sampled_window_fs": [
+        19.075696694144323,
+        44.71843651250226
+      ],
+      "sample_count": 83,
+      "limits": {
+        "minimum_cycles": 4.0,
+        "minimum_samples_per_cycle": 8.0,
+        "maximum_relative_residual": 0.05,
+        "maximum_half_window_phasor_drift": 0.05,
+        "minimum_projected_power_fraction": 1e-08,
+        "minimum_fit_signal_fraction": 1e-08,
+        "maximum_azimuth_circularity_projection": 0.02
+      },
+      "diagnostics": {
+        "sampled_cycles": 4.959677419354837,
+        "minimum_samples_per_cycle": 16.53333333333328,
+        "time_origin_fs": 19.075696694144323,
+        "projected_power_fraction": 0.03164201131794612,
+        "projected_fit_signal_fraction": 0.16143974201272068,
+        "relative_fit_residual": 0.2272640856819836,
+        "relative_half_window_phasor_drift": 0.20336336605204516
+      },
+      "failed_gates": [
+        "nonharmonic_residual",
+        "phasor_drift"
+      ],
+      "ellipse": null
+    },
+    "yz": {
+      "schema": "isophotonix-point-polarization",
+      "schema_version": 1,
+      "status": "inconclusive",
+      "plane": "yz",
+      "axes": [
+        "Ey",
+        "Ez"
+      ],
+      "normal": "+x",
+      "convention": "E_j(t) = d_j + Re[a_j exp(\u2212i\u03c9(t\u2212t\u2080))]. S\u2083 = 2 Im(conj(a\u2081) a\u2082). Positive S\u2083 denotes temporal rotation from the first axis toward the second, viewed from the positive oriented plane normal toward the origin.",
+      "wavelength_um": 1.55,
+      "period_fs": 5.1702434755713575,
+      "probe_um": {
+        "x": 0.75,
+        "y": 0.15,
+        "z": 0.0
+      },
+      "source_um": {
+        "x": -0.8125,
+        "y": -0.15625,
+        "z": 0.03125
+      },
+      "requested_window_fs": [
+        18.86721913464547,
+        44.71843651250226
+      ],
+      "sampled_window_fs": [
+        19.075696694144323,
+        44.71843651250226
+      ],
+      "sample_count": 83,
+      "limits": {
+        "minimum_cycles": 4.0,
+        "minimum_samples_per_cycle": 8.0,
+        "maximum_relative_residual": 0.05,
+        "maximum_half_window_phasor_drift": 0.05,
+        "minimum_projected_power_fraction": 1e-08,
+        "minimum_fit_signal_fraction": 1e-08,
+        "maximum_azimuth_circularity_projection": 0.02
+      },
+      "diagnostics": {
+        "sampled_cycles": 4.959677419354837,
+        "minimum_samples_per_cycle": 16.53333333333328,
+        "time_origin_fs": 19.075696694144323,
+        "projected_power_fraction": 0.9887232271859177,
+        "projected_fit_signal_fraction": 0.9024346921759633,
+        "relative_fit_residual": 0.16570176679618134,
+        "relative_half_window_phasor_drift": 0.20819248299164708
+      },
+      "failed_gates": [
+        "nonharmonic_residual",
+        "phasor_drift"
+      ],
+      "ellipse": null
+    }
+  }
+}

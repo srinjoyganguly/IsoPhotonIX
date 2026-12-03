@@ -1,0 +1,35 @@
+{
+  "schema": "isophotonix-point-polarization-replay-v1",
+  "installed": false,
+  "cases": {
+    "qualified": {
+      "original_arrays_sha256": "e978f1311baedde091914ed63c368e227ea8b616d860e9bdc42dac6289855345",
+      "analysis_sha256": "4e50a92508e8159f2547046c7485e0cea1d63b299c84837f94f29022e60fe20c",
+      "trace_sha256": "90027b24226eadaa3ab1954c0b6d6c2ef32cc1c2fcf411fc5090bc225e806f3f",
+      "result_sha256": "027b68b4aaf99cc3415d89444140d051ef870b3d31f9f9c16a81a412aa847040",
+      "status": "qualified",
+      "gates": [],
+      "cli_and_python_match": true,
+      "notebook_exact": true,
+      "executed_code_cells": 2,
+      "numpy": "2.4.6",
+      "executed_notebook_sha256": "20ad82b053bf8f4f65ad83757de1c2c71641e6ff048e0181eb052760acf9f828"
+    },
+    "inconclusive": {
+      "original_arrays_sha256": "69a598bac7583a7761dba2ab4f46d0a24e0ab7af9296a5c8176f6cc1b277ed6a",
+      "analysis_sha256": "f159f8a5e0529d40f93ad0284e04b6a517e9c3a5edb3505a34a39ad413096889",
+      "trace_sha256": "33892bc980959dab577decf6a6591d346f1468ab308b7b0f81484342aeea64ff",
+      "result_sha256": "71afcf5a8fbe1d9bfe297a63ff69cd747173ddd1790f4ca68cb8f8859f657dff",
+      "status": "inconclusive",
+      "gates": [
+        "nonharmonic_residual",
+        "phasor_drift"
+      ],
+      "cli_and_python_match": true,
+      "notebook_exact": true,
+      "executed_code_cells": 2,
+      "numpy": "2.4.6",
+      "executed_notebook_sha256": "c8ed9efaabcaa09a7aaf8b6ee3a176c06a4673f86b78e2a7663213b92542955d"
+    }
+  }
+}
