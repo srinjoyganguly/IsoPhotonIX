@@ -71,7 +71,7 @@ def half_ring_planar(xs, ys, dx, radius, width, gap, role):
     return silicon, nx, ny
 
 
-def half_ring_inverse(g, role):
+def half_ring_inverse(g, role, planar=half_ring_planar):
     """Build the loaded-ring physical model at native staggered electric locations."""
     shape = tuple(g['shape'])
     dx = 1/g['resolution']
@@ -82,7 +82,7 @@ def half_ring_inverse(g, role):
     inv = np.zeros((9,*shape), np.float32)
     for c in range(3):
         x, y, z = [nodes+(.5*dx if c == axis else 0.) for axis,nodes in enumerate(axes)]
-        fill, nx, ny = half_ring_planar(x, y, dx, radius, width, gap, role)
+        fill, nx, ny = planar(x, y, dx, radius, width, gap, role)
         slab = np.clip((np.minimum(z+dx/2,height/2)-np.maximum(z-dx/2,-height/2))/dx,0.,1.)
         below = np.clip((-height/2-(z-dx/2))/dx,0.,1.)
         for k, (depth, oxide) in enumerate(zip(slab, below)):

@@ -1,0 +1,121 @@
+{
+  "protocol_sha256": "12999a6cecb90cca5102053f4be2065e457af481fdbdbb5e207e69a3a55ab64d",
+  "native_full_tensor_sha256": "64a2b2ba007ba71409626848bee24a761af8746c8f47d62d116aad7ed6b51c53",
+  "curved": {
+    "east": [
+      {
+        "inverse_epsilon": {
+          "max_abs": 5.960464477539063e-08,
+          "count": 38988,
+          "both_sha256": [
+            "9e4eadb9be3a87b8104ea53e28c41fac84c70d84f77499aee77ee5bc44a966de",
+            "da8217fba3641ec7c0cbd07f1146aab12194e3f512f419a99d17ae15c46620d4"
+          ]
+        },
+        "reciprocal_links": {
+          "max_abs": 0.0,
+          "count": 17328,
+          "both_sha256": [
+            "dbef5752444dc6f8692fe08c443d49321f4b140a0ab904df4cf7c78eba435c4e",
+            "aaceb2bb13686d27c073485b65aab5d1a1cca104e492ce39851abe11ac45a710"
+          ]
+        }
+      },
+      {
+        "inverse_epsilon": {
+          "max_abs": 5.960464477539063e-08,
+          "count": 38988,
+          "both_sha256": [
+            "2f56ddb3fbe26a2a626059e33a54aa667a361debcc6d526d4065e5369b88367f",
+            "a282231c0c1a348e74baf65f1d0c7a2e31521b92fd29a993738449fa19b70425"
+          ]
+        },
+        "reciprocal_links": {
+          "max_abs": 1.4551915228366852e-11,
+          "count": 17328,
+          "both_sha256": [
+            "7b85f789ca4a9166c4feeadf004dc357e2bfd419055c7f27e5b46193c4b88bdf",
+            "1591bf7e59c7814410be6b9986c96a2bb428b47cc05edf7a89c3fbf0b3fa4138"
+          ]
+        }
+      },
+      {
+        "inverse_epsilon": {
+          "max_abs": 5.960464477539063e-08,
+          "count": 38988,
+          "both_sha256": [
+            "6d2aa4879cffd33a130bd88b0359fa3474b47b5504a7945e3b61f8bed0a589a1",
+            "6fde352c439d1d1a9c315a111b16e87bdb21495b05ab3fb41308ffe013907261"
+          ]
+        },
+        "reciprocal_links": {
+          "max_abs": 0.0,
+          "count": 17328,
+          "both_sha256": [
+            "4eede308f8d2325a7de25a1c410af95485433e84c51b23d71722843bbb3746b8",
+            "7596f78f989babb8f18678acec30cdbdb2a8ee48feb3dce58ea6f44b35c2ac41"
+          ]
+        }
+      }
+    ],
+    "west": [
+      {
+        "inverse_epsilon": {
+          "max_abs": 5.960464477539063e-08,
+          "count": 38988,
+          "both_sha256": [
+            "b357d35c5e90c5cade18374dfbd6d3ee02c0861d0e756d4e1a3c07f8450c4073",
+            "573d839b57d0b28901bafe9e1ee18ec1e25b16f1069f6f04fce6b48942c06c7a"
+          ]
+        },
+        "reciprocal_links": {
+          "max_abs": 0.0,
+          "count": 17328,
+          "both_sha256": [
+            "a820952367ecefd1172f8e3244d35c536e90a28721610fcc85a170494e6b5dc6",
+            "a820952367ecefd1172f8e3244d35c536e90a28721610fcc85a170494e6b5dc6"
+          ]
+        }
+      },
+      {
+        "inverse_epsilon": {
+          "max_abs": 5.960464477539063e-08,
+          "count": 38988,
+          "both_sha256": [
+            "13392a4466c8aa1a29d38d2790d30419dd77a737f080afa977362f0a7c5b8850",
+            "1064d69660f86d9aee15ab4d0c0be8901d4ee477d2c56402a0321d2e066d926b"
+          ]
+        },
+        "reciprocal_links": {
+          "max_abs": 1.4551915228366852e-11,
+          "count": 17328,
+          "both_sha256": [
+            "9e62852cc4b00d83c3506021041ed63c83d9fcb34c145d131b667df275540609",
+            "98a2bee798d5a82e1b061f213e749c94634519449d3c7a00074716437aaa779d"
+          ]
+        }
+      },
+      {
+        "inverse_epsilon": {
+          "max_abs": 5.960464477539063e-08,
+          "count": 38988,
+          "both_sha256": [
+            "fa2225000a0db71f445592a4c91f6f0629090495e7177eb8cd6f7d501d46b0cf",
+            "1135bb40e4e6006d53be8dc131dc260ff38b2758360b2acfe5f947113072c827"
+          ]
+        },
+        "reciprocal_links": {
+          "max_abs": 0.0,
+          "count": 17328,
+          "both_sha256": [
+            "c70fb6b0f1b55f735451b9d29687a442c93d1c5d3ccdf341d749a6b02bf7d52c",
+            "c70fb6b0f1b55f735451b9d29687a442c93d1c5d3ccdf341d749a6b02bf7d52c"
+          ]
+        }
+      }
+    ]
+  },
+  "straight_opposite_side_match": true,
+  "max_abs": 5.960464477539063e-08,
+  "qualified": true
+}

@@ -89,7 +89,7 @@ def acquire(vendor,r,role,launch,workdir,duration_scale=1):
     return acquire_config(config, f'{vendor}-r{r}-{role}-{launch}', workdir, half_ring_inverse)
 
 
-def acquire_config(config, stem, workdir, material_builder, extra_sources=(), terminal_boundaries=None, terminal_decay=None, waveform_probe=None):
+def acquire_config(config, stem, workdir, material_builder, extra_sources=(), terminal_boundaries=None, terminal_decay=None, waveform_probe=None, field_observer=None):
     """Measure complex modal waves on axis-normal registered planes in one CUDA volume."""
     started=time.monotonic()
     directory=Path(workdir); directory.mkdir(exist_ok=True,parents=True)
@@ -134,6 +134,10 @@ def acquire_config(config, stem, workdir, material_builder, extra_sources=(), te
         temporal_profile=fdtdx.GaussianPulseProfile(spectral_width=fdtdx.WaveCharacter(frequency=.14*LIGHT*1e6/(2*np.pi)),center_wave=source_wave),
         switch=fdtdx.OnOffSwitch(end_time=config.get('pulse_end_um_c',PULSE_END)*1e-6/LIGHT))
     pos=list(source_port['start']);pos[axis]-=sign*round(.5*r)
+    if 'source_grid_start' in config:
+        pos=list(config['source_grid_start'])
+        if len(pos)!=3 or any(not isinstance(i,int) or i<0 or i+n>m for i,n,m in zip(pos,source_port['size'],shape)):
+            raise ValueError('Explicit source aperture lies outside the simulation.')
     constraints=list(constraints)+[source.set_grid_coordinates(axes=(0,1,2),sides=('-','-','-'),coordinates=tuple(pos))]
     objects,arrays,params,sim,_=fdtdx.place_objects(object_list=[volume,*bounds.values(),*terminal_objects,source],
         config=sim,constraints=constraints,key=key)
@@ -205,11 +209,23 @@ def acquire_config(config, stem, workdir, material_builder, extra_sources=(), te
             coeff=w*transverse
             a=coeff[:,:2].sum(axis=(1,2,3)); b=coeff[:,2:].sum(axis=(1,2,3))
             signal.append(jnp.stack([a+b,a-b],axis=-1))
-        return following,jnp.stack(signal)
-    chunk=16; batches=sim.time_steps_total//(stride*chunk); state=(jnp.int32(0),arrays)
-    def evolve(st,mat):return jax.lax.scan(lambda carry,_:sample(carry,mat),st,None,length=chunk)
+        modal=jnp.stack(signal)
+        if field_observer is not None:
+            return following,(modal,field_observer.sample(new,old,interpolate_fields,jnp))
+        return following,modal
+    chunk=16
+    size=sim.time_steps_total//stride
+    if field_observer is None:
+        size=(size//chunk)*chunk
+    else:
+        field_observer.start(dt*stride,size)
+    state=(jnp.int32(0),arrays)
     jax.block_until_ready((state,weights,links))
-    with timer.compile(): compiled=jax.jit(evolve,donate_argnums=(0,)).lower(state,links).compile()
+    compiled={}
+    for count in {min(chunk,size),size%chunk}-{0}:
+        def evolve(st,mat):return jax.lax.scan(lambda carry,_:sample(carry,mat),st,None,length=count)
+        with timer.compile():
+            compiled[count]=jax.jit(evolve,donate_argnums=(0,)).lower(state,links).compile()
     traces=[]; diagnostics=[]
     check_fields = config.get('whole_field_diagnostic', False)
     @jax.jit
@@ -218,9 +234,13 @@ def acquire_config(config, stem, workdir, material_builder, extra_sources=(), te
                           jnp.mean(e**2)+jnp.mean(h**2)])
     timer.begin_steps()
     try:
-        for i in range(batches):
+        for first in range(0,size,chunk):
+            count=min(chunk,size-first)
             with timer.step():
-                state,signal=compiled(state,links);jax.block_until_ready((state,signal))
+                state,signal=compiled[count](state,links);jax.block_until_ready((state,signal))
+            if field_observer is not None:
+                signal,planes=signal
+                field_observer.accumulate(np.asarray(planes))
             signals=np.asarray(signal)
             finite=np.isfinite(signals).all()
             if check_fields:
@@ -245,6 +265,8 @@ def acquire_config(config, stem, workdir, material_builder, extra_sources=(), te
     traced=np.concatenate(traces)
     data=dict(time_um_c=dt*stride*np.arange(1,len(traced)+1),projections=traced,
               neff=np.asarray(mode_neff),basis_wavelengths_um=basis_um)
+    if field_observer is not None:
+        data.update(field_observer.arrays())
     if check_fields:
         data['field_statistics_step_peak_meansquare'] = np.asarray(diagnostics)
     with tempfile_file(arrays_file,'wb') as out:np.savez_compressed(out,**data)
