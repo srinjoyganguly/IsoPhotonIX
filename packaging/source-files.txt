@@ -19,7 +19,9 @@ frontend/src/ConnectionRoute.tsx
 frontend/src/DbrResults.tsx
 frontend/src/DesignObjective.tsx
 frontend/src/DiffractionResults.tsx
+frontend/src/ElectrostaticResults.tsx
 frontend/src/EmeResults.tsx
+frontend/src/EtchedProfileFields.tsx
 frontend/src/EvolutionPlayer.tsx
 frontend/src/FieldCanvas.tsx
 frontend/src/FilmHeatResults.tsx
@@ -49,10 +51,12 @@ frontend/src/ProbePolarization.tsx
 frontend/src/ProjectBeamzPlanar.tsx
 frontend/src/ProjectDbrStudy.tsx
 frontend/src/ProjectDiffraction.tsx
+frontend/src/ProjectElectrostatic.tsx
 frontend/src/ProjectEme.tsx
 frontend/src/ProjectFieldStudy.tsx
 frontend/src/ProjectFilmStudy.tsx
 frontend/src/ProjectModalStudy.tsx
+frontend/src/ProjectNativeGuide.tsx
 frontend/src/ProjectScalarWave.tsx
 frontend/src/ProjectSlabModes.tsx
 frontend/src/ProjectStorage.tsx
@@ -60,6 +64,7 @@ frontend/src/ProjectStudies.tsx
 frontend/src/ProjectStudio.tsx
 frontend/src/PropagationComparison.tsx
 frontend/src/PublicBenchmarks.tsx
+frontend/src/RunInputProvenance.tsx
 frontend/src/RunPassport.tsx
 frontend/src/ScalarWaveResults.tsx
 frontend/src/SlabModeResults.tsx
@@ -67,6 +72,7 @@ frontend/src/SlantedGratingFields.tsx
 frontend/src/SpatialComparison.tsx
 frontend/src/SpatialPhase.tsx
 frontend/src/StudioCommands.tsx
+frontend/src/StudioHelp.tsx
 frontend/src/Study3DPanel.tsx
 frontend/src/ThinFilm.tsx
 frontend/src/api.ts
@@ -77,6 +83,7 @@ frontend/src/connectionRoute.css
 frontend/src/designHistory.ts
 frontend/src/designRecovery.ts
 frontend/src/diffraction.css
+frontend/src/electrostatic.css
 frontend/src/emeResults.css
 frontend/src/filmResults.css
 frontend/src/gdsModel.ts
@@ -94,10 +101,13 @@ frontend/src/planarPulse.css
 frontend/src/portStudy.css
 frontend/src/projectStore.ts
 frontend/src/publicBenchmarks.css
+frontend/src/runInputProvenance.css
 frontend/src/scalarWave.css
 frontend/src/sketchGeometry.ts
 frontend/src/sketchHistory.ts
+frontend/src/storageGroups.css
 frontend/src/studio.css
+frontend/src/studioHelp.css
 frontend/src/study3d.css
 frontend/src/style.css
 frontend/src/sweep.css
@@ -118,7 +128,9 @@ src/isophotonix/cli.py
 src/isophotonix/comparison_export.py
 src/isophotonix/desktop.py
 src/isophotonix/diffraction.py
+src/isophotonix/electrostatics.py
 src/isophotonix/eme.py
+src/isophotonix/fabrication.py
 src/isophotonix/fdtdx_setup.py
 src/isophotonix/gds.py
 src/isophotonix/managed_setup.py
@@ -135,6 +147,7 @@ src/isophotonix/wave_optics.py
 src/photonics_workbench/__init__.py
 tests/test_beamz_planar.py
 tests/test_design_objectives.py
+tests/test_electrostatic_project.py
 tests/test_parameter_sweep.py
 tests/test_periodic_results.py
 tests/test_periodic_stack.py

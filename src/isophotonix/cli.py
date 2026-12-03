@@ -25,12 +25,16 @@ def main(argv=None):
     add_cavity_cli(commands)
     from .wave_optics import add_cli as add_wave_cli
     add_wave_cli(commands)
+    from .fabrication import add_cli as add_fabricate_cli
+    add_fabricate_cli(commands)
     from .materials import add_cli as add_material_cli
     add_material_cli(commands)
     from .sweeps import add_cli as add_sweep_cli
     add_sweep_cli(commands)
     from .mesh import add_cli as add_mesh_cli
     add_mesh_cli(commands)
+    from .electrostatics import add_cli as add_electrostatic_cli
+    add_electrostatic_cli(commands)
     from .eme import add_cli as add_eme_cli
     add_eme_cli(commands)
     from .planar import add_cli as add_planar_cli
@@ -128,6 +132,12 @@ def main(argv=None):
     for command in (web, desktop, doctor, setup, run, references, cavity, beamz, calibration):
         command.add_argument('--data-dir', type=Path, help='location for local runs, settings and managed environments')
     args = parser.parse_args(argv)
+    if args.command == 'electrostatics':
+        from .electrostatics import run_cli
+        try:
+            return run_cli(args)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            parser.exit(1, str(exc)+chr(10))
     if args.command == 'eme':
         from .eme import run_cli
         try:
@@ -180,6 +190,10 @@ def main(argv=None):
             return run_cli(args)
         except (ValueError,KeyError,TypeError,OSError) as exc:
             parser.exit(1,f'Cavity study: {exc}\n')
+    if args.command == 'fabricate':
+        from .fabrication import run_cli
+        try:return run_cli(args)
+        except (OSError,ValueError,KeyError,TypeError,RuntimeError) as exc:parser.exit(2,f'{exc}\n')
     if args.command == 'wave':
         from .wave_optics import run_cli
         try:return run_cli(args)

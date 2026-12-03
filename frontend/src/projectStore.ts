@@ -2,6 +2,12 @@ import { request } from './api';
 import type { MaskContext } from './gdsModel';
 import type { ComponentInstance, GeometryDocument, Vec3 } from './geometryModel';
 
+export type NativeGuideStudy = {id:string;name:string;settings: {
+  schema_version:2;study_type:'waveguide-3d';solver:'meep'|'fdtdx';device:'cpu'|'gpu';
+  wavelength_um:number;cladding_index:number;resolution:number;duration_fs:number;pml_um:number;
+}};
+export const isNativeGuideStudy=(s:ProjectStudy):s is NativeGuideStudy=>s.settings.study_type==='waveguide-3d';
+
 export type FieldSettings = {
   schema_version: 6; study_type: 'layout-3d'; solver: 'meep' | 'fdtdx'; device: 'cpu' | 'gpu';
   interface_sampling?: 'yee-average' | 'cell-center';
@@ -46,7 +52,17 @@ export type ScalarWaveStudy={id:string;name:string;settings:{schema_version:13;s
   aperture_width_um:number|null;aperture_height_um:number|null;focal_length_um:number|null}};
 export function isScalarWaveStudy(s:ProjectStudy):s is ScalarWaveStudy{return s.settings.study_type==='scalar-angular-spectrum';}
 export async function scalarWaveStarter():Promise<GeometryDocument>{return (await request<Project>('/api/wave-optics/example')).geometry;}
-export type ProjectStudy = ScalarWaveStudy | EmeStudy | BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
+export type ElectrostaticStudy = {id:string;name:string;settings:{
+  schema_version:15;study_type:'electrostatic-capacitance';solver:'electrostatic-fvm';device:'cpu';
+  bottom_V:number;top_V:number;background_epsilon_r:number;static_epsilon_by_id:Record<string,number>;ny:number;nz:number;
+}};
+export function isElectrostaticStudy(study:ProjectStudy):study is ElectrostaticStudy {
+  return study.settings.study_type==='electrostatic-capacitance';
+}
+export async function electrostaticStarter():Promise<GeometryDocument>{
+  return (await request<Project>('/api/electrostatics/example')).geometry;
+}
+export type ProjectStudy = ElectrostaticStudy | NativeGuideStudy | ScalarWaveStudy | EmeStudy | BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
 export function isDbrStudy(study:ProjectStudy):study is DbrStudy{return study.settings.study_type==='dbr-cavity-1d';}
 export async function dbrStarter(left=3,right=3):Promise<GeometryDocument>{return (await request<Project>('/api/cavities/dbr/example?left_pairs='+left+'&right_pairs='+right)).geometry;}
 export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te'||study.settings.study_type==='periodic-tm';}

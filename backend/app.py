@@ -59,6 +59,8 @@ app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.6", lifespan=lifespan
 
 from .gds_api import router as gds_router
 app.include_router(gds_router)
+from .etch_api import router as etch_profile_router
+app.include_router(etch_profile_router)
 app.include_router(project_api.router)
 
 @app.middleware("http")
@@ -382,6 +384,13 @@ def validate(config: WaveguideConfig):
 @app.get("/api/example3d")
 def get_example3d():
     return example3d().model_dump()
+
+
+@app.get('/api/guide/target')
+def guide_target(solver: Literal['meep', 'fdtdx'], device: Literal['cpu', 'gpu'], refresh: bool = False):
+    if solver == 'meep' and device != 'cpu':
+        raise HTTPException(422, 'The native Meep waveguide requires a CPU target.')
+    return capabilities(refresh, target=(solver, device))['targets'][0]
 
 
 @app.post("/api/validate3d")
@@ -1182,6 +1191,9 @@ def export(job_id: str):
                 array_note='Complex TE r/t and normal diffraction power are stored per wavelength and transverse order. '
                 measurement_note='The reconstructed complex electric[depth,x] field uses unit incident amplitude and the two exterior face phase references. '
 
+            if job['config'].get('study_type') == 'electrostatic-capacitance':
+                array_note = 'arrays.npz stores potential, relative static permittivity, signed electric fields and face displacement on the y-z cross section. '
+                measurement_note = 'Electrode charges and energy determine capacitance per metre of the invariant x extrusion. '
             if job['config'].get('study_type')=='scalar-angular-spectrum':
                 array_note='arrays.npz stores complex scalar fields on ordered (z, y, x) samples, physical coordinates, phase validity and input amplitude pupil. '
                 measurement_note='The launch field and optional thin-element transmission are prescribed in a homogeneous medium. Summed cropped intensity, full padded intensity and axial scalar flux have distinct meanings. '
@@ -1231,6 +1243,31 @@ def _archive_response(write, filename, *, kind='temporary'):
     except BaseException:
         lease.__exit__(None, None, None)
         raise
+
+
+@app.get('/api/electrostatics/example')
+def electrostatic_example():
+    from .electrostatic_project import example_capacitance
+    from .project import normalize_project
+    return normalize_project(example_capacitance().model_dump()).model_dump()
+
+
+@app.get('/api/electrostatics/target')
+def electrostatic_target(refresh: bool = False):
+    return capabilities(refresh=refresh, target=('electrostatic-fvm', 'cpu'))['targets'][0]
+
+
+@app.get('/api/jobs/{job_id}/electrostatics')
+def electrostatic_result(job_id: str, field: Literal['potential_V', 'Ey_V_per_m', 'Ez_V_per_m', 'epsilon_r'] = 'potential_V',
+                         samples: int = Query(128, ge=8, le=512)):
+    from .electrostatic_results import response
+    job, output = completed_output(job_id)
+    if job['config'].get('study_type') != 'electrostatic-capacitance':
+        raise HTTPException(422, 'Choose a completed electrostatic capacitance study.')
+    try:
+        return response(output, field, samples, expected_config=job['config'])
+    except (KeyError, OSError, ValueError, TypeError) as exc:
+        raise HTTPException(409, 'The saved static fields, boundary conditions or capacitance failed verification.') from exc
 
 
 @app.get('/api/wave-optics/example')

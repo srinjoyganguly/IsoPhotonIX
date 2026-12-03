@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { request } from './api';
+import './storageGroups.css';
 
 type Usage = { state_path: string; groups: { name: string; allocated_bytes: number; apparent_bytes:number; skipped_entries:number }[];
   managed: { eligible_bytes: number; entries: { path: string; kind: string; status: string; allocated_bytes: number }[] } };
@@ -34,15 +35,16 @@ export function ProjectStorage({ onClose }: { onClose: () => void }) {
   const [usage,setUsage] = useState<Usage | null>(null);
   const [error,setError] = useState('');
   useEffect(() => {
-    dialog.current?.showModal();
+    const popup=dialog.current;
+    popup?.showModal();
     let active = true;
     request<Usage>('/api/storage').then(value => { if (active) setUsage(value); }).catch(e => { if (active) setError(e.message); });
-    return () => { active = false; dialog.current?.close(); };
+    return () => { active = false; popup?.close(); };
   }, []);
   return <dialog ref={dialog} className="storage-dialog" aria-labelledby="storage-title" onCancel={onClose}>
     <div className="studio-row"><h2 id="storage-title">Local storage</h2><button className="studio-action" onClick={onClose}>Close</button></div>
     {error && <p className="studio-error" role="alert">{error}</p>}{!usage && !error && <p role="status">Measuring allocated space…</p>}
-    {usage && <><p className="storage-path">{usage.state_path}</p><dl className="storage-groups">{usage.groups.map(g => <div key={g.name}><dt>{g.name}</dt><dd>{sizes(g.allocated_bytes)} allocated · {sizes(g.apparent_bytes)} apparent{g.skipped_entries>0&&<strong className="storage-partial">Partial measurement · {g.skipped_entries} {g.skipped_entries===1?'entry':'entries'} skipped</strong>}</dd></div>)}</dl>
+    {usage && <><p className="storage-path">{usage.state_path}</p><dl className="storage-groups">{usage.groups.map(g => <div key={g.name}><dt>{g.name}</dt><dd>{g.skipped_entries>0&&g.allocated_bytes===0&&g.apparent_bytes===0?'Size unavailable':sizes(g.allocated_bytes)+' allocated · '+sizes(g.apparent_bytes)+' apparent'}{g.skipped_entries>0&&<strong className="storage-partial">Partial measurement · {g.skipped_entries} {g.skipped_entries===1?'entry':'entries'} skipped</strong>}</dd></div>)}</dl>
       <h3>Cleanup preview</h3><p>{sizes(usage.managed.eligible_bytes)} eligible. Saved solver results are protected.</p>
       {usage.managed.entries.length > 0 && <ul>{usage.managed.entries.map(e => <li key={e.path}>{e.path} · {e.status==='protected'?'size not measured':sizes(e.allocated_bytes)} · {e.status}</li>)}</ul>}
       <p>Inspect managed scratch at the command line with <code>isophotonix clean --dry-run</code>.</p></>}

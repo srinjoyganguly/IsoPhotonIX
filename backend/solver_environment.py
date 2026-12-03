@@ -38,7 +38,7 @@ def default_user_state():
 
 
 def solver_interpreter(solver, device, data_dir):
-    if solver not in ('meep','fdtdx','beamz','mpb','fourier-modal','angular-spectrum','eigenmode-expansion'):
+    if solver not in ('meep','fdtdx','beamz','mpb','fourier-modal','angular-spectrum','eigenmode-expansion','electrostatic-fvm'):
         raise ValueError('Unknown native solver.')
     if device is not None and device not in ('cpu','gpu'):
         raise ValueError('Choose CPU or NVIDIA GPU explicitly.')
@@ -50,6 +50,10 @@ def solver_interpreter(solver, device, data_dir):
         if device=='cpu':return os.environ.get('ISOPHOTONIX_WAVE_CPU_PYTHON') or sys.executable
         if device=='gpu':return solver_interpreter('fdtdx','gpu',data_dir)
         raise ValueError('Choose CPU or NVIDIA GPU for scalar wave optics.')
+    if solver == 'electrostatic-fvm':
+        if device != 'cpu':
+            raise ValueError('The electrostatic finite-volume solver requires an explicit CPU target.')
+        return os.environ.get('ISOPHOTONIX_ELECTROSTATIC_PYTHON') or solver_interpreter('meep', 'cpu', data_dir)
     if solver=='eigenmode-expansion':
         if device!='cpu':raise ValueError('Finite-wall TE mode matching requires CPU.')
         return os.environ.get('ISOPHOTONIX_EME_PYTHON') or sys.executable

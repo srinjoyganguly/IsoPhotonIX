@@ -1,7 +1,10 @@
+import {electrostaticStarter} from './projectStore';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { request } from './api';
 import { SlantedGratingFields, type SlantedDesign } from './SlantedGratingFields';
+import {EtchedProfileFields} from './EtchedProfileFields';
 import { StudioCommands } from './StudioCommands';
+import {StudioHelp} from './StudioHelp';
 import { ProjectStorage } from './ProjectStorage';
 import type { MaskContext } from './gdsModel';
 import { scalarWaveStarter, emeStarter, beamzPlanarStarter, slabModeStarter, finiteStripStarter, gapStarter, filmStarter, causalLayoutStarter, uniaxialLayoutStarter, dbrStarter, periodicStarter, routedStripStarter, isFieldStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
@@ -15,8 +18,8 @@ const normalized = (obj: unknown) => JSON.stringify(obj, (_,v) => v && typeof v 
 function Brand() {
   return <span className="studio-wordmark"><span className="studio-symbol" aria-hidden="true"><i/><i/><i/></span>IsoPhotonIX</span>;
 }
-function Session({ initial, theme, onLeave, onSelectFile, onUtility }: {
-  initial: StoredProject; theme: Theme; onLeave: () => void; onSelectFile: () => void; onUtility: () => void;
+function Session({ initial, theme, onLeave, onSelectFile, onUtility, onHelp }: {
+  initial: StoredProject; theme: Theme; onLeave: () => void; onSelectFile: () => void; onUtility: () => void; onHelp:()=>void;
 }) {
   const [project, setProject] = useState(initial.project);
   const current = useRef(project);
@@ -64,6 +67,11 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility }: {
     function key(e: KeyboardEvent) {
       if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
       const key = e.key.toLowerCase();
+      const modal=document.querySelector('dialog[open]');
+      if(modal&&(!modal.classList.contains('command-dialog')||key!=='k')){
+        if(['o','s','k'].includes(key))e.preventDefault();
+        return;
+      }
       if (key === 'k') { e.preventDefault(); setCommands(v=>!v); }
       if (key === 's') { e.preventDefault(); if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); requestAnimationFrame(() => void save()); }
       if (key === 'o') { e.preventDefault(); if (canLeave) onSelectFile(); }
@@ -77,11 +85,11 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility }: {
     {commands && <StudioCommands close={()=>setCommands(false)} commands={[
       {label:'Open design',run:()=>setPage('design')}, {label:'Configure studies and inspect results',run:studies},
       {label:'Save project file',shortcut:'Ctrl/⌘ S',run:save}, {label:'Open project file',shortcut:'Ctrl/⌘ O',run:onSelectFile,disabled:!canLeave},
-      {label:'Inspect local storage',run:onUtility}, {label:'Return to recent projects',run:onLeave,disabled:!canLeave},
+      {label:'Studio help',run:onHelp}, {label:'Inspect local storage',run:onUtility}, {label:'Return to recent projects',run:onLeave,disabled:!canLeave},
     ]}/>}
     <header className="studio-head"><Brand/><button className="studio-action back" disabled={!canLeave} onClick={onLeave}>‹ Projects</button>
       <input className="studio-project-name" aria-label="Project name" maxLength={120} value={name} onChange={e => setName(e.target.value)} onBlur={rename} onKeyDown={e => { if(e.key==='Enter') e.currentTarget.blur(); }}/>
-      <div className="head-actions"><button className="studio-action" aria-keyshortcuts="Control+K Meta+K" title="Search commands (Ctrl/⌘+K)" onClick={()=>setCommands(true)}>Commands</button><button className="studio-action" onClick={onUtility}>Storage</button><button className="studio-action" disabled={!canLeave} onClick={onSelectFile}>Open file</button>
+      <div className="head-actions"><button className="studio-action" aria-keyshortcuts="Control+K Meta+K" title="Search commands (Ctrl/⌘+K)" onClick={()=>setCommands(true)}>Commands</button><button className="studio-action" onClick={onUtility}>Storage</button><button className="studio-action" data-studio-help onClick={onHelp}>Help</button><button className="studio-action" disabled={!canLeave} onClick={onSelectFile}>Open file</button>
       <button className="studio-action primary" onClick={save} disabled={fileBusy}>Save project file</button></div></header>
     <main className="studio-main"><div className="studio-tabs"><nav aria-label="Project workspace"><button aria-pressed={page==='design'} onClick={() => setPage('design')}>Design</button>
       <button aria-pressed={page==='studies'} onClick={studies}>Studies &amp; results</button></nav><span role="status">{saving ? 'Saving in this browser…' : persistError ? 'Download to preserve edits' : 'Saved in this browser'}</span></div>
@@ -100,12 +108,27 @@ export default function ProjectStudio() {
   const [recents,setRecents] = useState<StoredProject[]>([]);
   const [name,setName] = useState('');
   const [template,setTemplate] = useState('empty');
+  const [etched,setEtched]=useState<Project|null>(null);
   const [slanted,setSlanted]=useState<SlantedDesign|null>(null);
   const [frontPairs,setFrontPairs]=useState(3),[rearPairs,setRearPairs]=useState(3);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
   const [warning,setWarning] = useState('');
   const [storage,setStorage] = useState(false);
+  const [help,setHelp] = useState(false);
+  const helpSource=useRef<HTMLElement|null>(null);
+  function openHelp(){
+    helpSource.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    setHelp(true);
+  }
+  function closeHelp(){
+    setHelp(false);
+    requestAnimationFrame(()=>{
+      const source=helpSource.current;
+      if(source?.isConnected&&source!==document.body)source.focus();
+      else document.querySelector<HTMLButtonElement>('[data-studio-help]')?.focus();
+    });
+  }
   const [theme,setTheme] = useState<Theme>(() => { try {return localStorage.getItem('isophotonix.theme') === 'dark' ? 'dark' : 'light';} catch {return 'light';} });
   const file = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -116,7 +139,7 @@ export default function ProjectStudio() {
   const selectFile = useCallback(()=>file.current?.click(),[]);
   useEffect(() => {
     if(opened) return;
-    function key(e: KeyboardEvent) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='o') {e.preventDefault();selectFile();} }
+    function key(e: KeyboardEvent) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='o') {e.preventDefault();if(!document.querySelector('dialog[open]'))selectFile();} }
     window.addEventListener('keydown',key); return ()=>window.removeEventListener('keydown',key);
   },[opened,selectFile]);
   async function enter(project: Project) {
@@ -133,13 +156,17 @@ export default function ProjectStudio() {
     e.preventDefault(); if(!name.trim()) return;
     setBusy(true);setError('');setWarning('');
     try {
+      if(template==='etched'){
+        if(!etched) throw Error('Preview the etch and select Meep CPU first.');
+        await enter({...etched,name:name.trim(),id:crypto.randomUUID()});return;
+      }
       if(template==='slanted'){
         if(!slanted) throw Error('Choose the geometry parameters and an execution target.');
         const example=await request<Project>('/api/periodic/slanted/project',slanted);
         await enter({...example,name:name.trim(),id:crypto.randomUUID()});
         return;
       }
-      const starters: Record<string, typeof finiteStripStarter> = {wave:scalarWaveStarter, eme:()=>emeStarter('step'), emeTaper:()=>emeStarter('taper'), beamz:beamzPlanarStarter, modes: slabModeStarter, strip: finiteStripStarter, gap: gapStarter, route: routedStripStarter, film: filmStarter, causal:causalLayoutStarter,uniaxial:uniaxialLayoutStarter, periodic:()=>periodicStarter('te'),blazed:()=>periodicStarter('tm'), dbr:()=>dbrStarter(frontPairs,rearPairs)};
+      const starters: Record<string, typeof finiteStripStarter> = {electrostatic:electrostaticStarter, wave:scalarWaveStarter, eme:()=>emeStarter('step'), emeTaper:()=>emeStarter('taper'), beamz:beamzPlanarStarter, modes: slabModeStarter, strip: finiteStripStarter, gap: gapStarter, route: routedStripStarter, film: filmStarter, causal:causalLayoutStarter,uniaxial:uniaxialLayoutStarter, periodic:()=>periodicStarter('te'),blazed:()=>periodicStarter('tm'), dbr:()=>dbrStarter(frontPairs,rearPairs)};
       const starter = starters[template];
       const geometry = starter ? await starter() : undefined;
       await enter(await request<Project>('/api/projects/new',{name:name.trim(),geometry}));
@@ -164,21 +191,26 @@ export default function ProjectStudio() {
   return <div className="studio" data-theme={theme}>
     <input hidden ref={file} type="file" accept=".json,application/json" aria-label="Open project file" onChange={e=>void openFile(e.target.files?.[0])}/>
     {(warning || error) && <div className={error?'studio-error':'studio-warning'} role={error?'alert':'status'}>{error || warning}<button onClick={()=>{setWarning('');setError('');}} aria-label="Dismiss project message">×</button></div>}
-    {opened ? <Session key={opened.project.id} initial={opened} theme={theme} onLeave={home} onSelectFile={selectFile} onUtility={()=>setStorage(true)}/> : <>
-      <header className="studio-head"><Brand/><div className="head-actions"><a className="studio-action" href="https://srinjoyganguly.github.io/IsoPhotonIX/" target="_blank" rel="noreferrer">Documentation ↗</a><button className="studio-action" onClick={()=>setStorage(true)}>Local storage</button><button className="studio-action" onClick={toggle}>{theme==='light'?'Dark':'Light'} appearance</button></div></header>
+    {opened ? <Session key={opened.project.id} initial={opened} theme={theme} onLeave={home} onSelectFile={selectFile} onUtility={()=>setStorage(true)} onHelp={openHelp}/> : <>
+      <header className="studio-head"><Brand/><div className="head-actions"><button className="studio-action" data-studio-help onClick={openHelp}>Help</button><button className="studio-action" onClick={()=>setStorage(true)}>Local storage</button><button className="studio-action" onClick={toggle}>{theme==='light'?'Dark':'Light'} appearance</button></div></header>
       <main className="studio-home"><h1>Projects</h1>
       <div className="project-actions"><section className="studio-card"><h2>New project</h2><form className="studio-form" onSubmit={create}>
         <label>Project name<input placeholder="Untitled photonic circuit" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
-        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option><option value="film">Dispersive planar film</option><option value="wave">Scalar wave optics · beam and pupil</option><option value="eme">Dielectric step · eigenmode expansion</option><option value="emeTaper">Segmented taper · eigenmode expansion</option><option value="beamz">Planar waveguide pulse and gap</option><option value="modes">Guided modes of a dielectric slab</option><option value="dbr">DBR laser cavity</option><option value="causal">Patterned 3D dispersive guide</option><option value="uniaxial">Patterned anisotropic guide</option><option value="periodic">Periodic diffraction cell</option><option value="blazed">Multilevel blazed diffraction grating</option><option value="slanted">Slanted surface-relief grating</option></select></label>
+        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option><option value="film">Dispersive planar film</option><option value="electrostatic">Dielectric-loaded electrodes · capacitance</option><option value="wave">Scalar wave optics · beam and pupil</option><option value="eme">Dielectric step · eigenmode expansion</option><option value="emeTaper">Segmented taper · eigenmode expansion</option><option value="beamz">Planar waveguide pulse and gap</option><option value="modes">Guided modes of a dielectric slab</option><option value="dbr">DBR laser cavity</option><option value="causal">Patterned 3D dispersive guide</option><option value="uniaxial">Patterned anisotropic guide</option><option value="periodic">Periodic diffraction cell</option><option value="blazed">Multilevel blazed diffraction grating</option><option value="etched">Etched strip or rib</option><option value="slanted">Slanted surface-relief grating</option></select></label>
+        {template==='etched'&&<EtchedProfileFields change={setEtched}/>}
         {template==='slanted'&&<SlantedGratingFields change={setSlanted}/>}
         {template==='dbr'&&<div className="field-grid"><label>Front mirror pairs<select value={frontPairs} onChange={e=>setFrontPairs(Number(e.target.value))}><option>2</option><option>3</option></select></label>
           <label>Rear mirror pairs<select value={rearPairs} onChange={e=>setRearPairs(Number(e.target.value))}><option>2</option><option>3</option></select></label></div>}
-        <button className="studio-action primary" disabled={busy || !name.trim()}>Create project</button></form></section>
+        <button className="studio-action primary" disabled={busy || !name.trim() || (template==='etched'&&!etched)}>Create project</button></form></section>
         <section className="studio-card open-card"><h2>Open project</h2><p>Open a local project file, geometry document, finite-layout field study or two-port study.</p>
         <button className="studio-action" onClick={selectFile} disabled={busy}>Choose file…</button></section></div>
         <section className="studio-recent"><h2>Recent projects</h2><p className="studio-muted">Saved in this browser on this device.</p>
         {recents.length ? <ul>{recents.map(r=><li key={r.project.id}><button onClick={()=>{setOpened(r);setWarning('');setError('');}}><strong>{r.project.name}</strong><span>{r.project.geometry.objects.length} solids · {r.project.studies.length} studies</span><time dateTime={new Date(r.savedAt).toISOString()}>{new Date(r.savedAt).toLocaleString()}</time></button></li>)}</ul> : <p className="recent-empty">Your projects will appear here after you create or open one.</p>}</section>
         <footer className="studio-foot"><span>IsoPhotonIX · Local photonics studio</span><a href={legacy}>Reference studies &amp; earlier tools ↗</a></footer></main></>}
+    {help&&<StudioHelp close={closeHelp} startExample={opened?undefined:()=>{
+      setTemplate('eme');setName(old=>old.trim()?old:'Dielectric step');setHelp(false);
+      requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.studio-home input[placeholder]')?.focus());
+    }}/>}
     {storage && <ProjectStorage onClose={()=>setStorage(false)}/>}
   </div>;
 }

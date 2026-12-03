@@ -80,6 +80,7 @@ def build_passport(job, output):
                 pass
     config = json.loads((output / "config.json").read_text())
     metadata = json.loads((output / "metadata.json").read_text())
+    isstatic = config.get('study_type') == 'electrostatic-capacitance'
     iswave=config.get('study_type')=='scalar-angular-spectrum'
     iseme=config.get('study_type')=='planar-eme'
     isbeamz=config.get('study_type')=='beamz-planar'
@@ -93,9 +94,16 @@ def build_passport(job, output):
     is3d = islayout or ismodal or istaper or config.get("study_type") == "waveguide-3d"
     isports = config.get("study_type") == "waveguide-ports-2d"
     snapshot_ok = metadata.get("config") == config and job["config"] == config
-    if (iswave or job['config'].get('study_type')=='scalar-angular-spectrum' or iseme or job['config'].get('study_type')=='planar-eme' or isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
+    if (isstatic or job['config'].get('study_type') == 'electrostatic-capacitance' or iswave or job['config'].get('study_type')=='scalar-angular-spectrum' or iseme or job['config'].get('study_type')=='planar-eme' or isbeamz or job['config'].get('study_type')=='beamz-planar' or ismode or job['config'].get('study_type')=='slab-modes' or iscavity or job['config'].get('study_type')=='dbr-cavity-1d' or isperiodic or job['config'].get('study_type') in ('periodic-te','periodic-tm') or isfilm or job['config'].get('study_type')=='causal-film-1d' or islayout or isports or ismodal or istaper or job["config"].get("study_type") in ("waveguide-ports-2d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d")) and not snapshot_ok:
         raise ValueError("Result configuration differs between saved files and the run snapshot.")
-    if iswave:
+    if isstatic:
+        from .electrostatic_results import read_arrays
+        static = read_arrays(output, config, metadata)
+        field = static['potential_V']
+        component = 'potential'
+        finite, shape_ok, nonzero, frame_count = True, True, bool(np.any(field)), 0
+        coordinate_detail = f"{len(static['y_um'])} y and {len(static['z_um'])} z cell centres"
+    elif iswave:
         from .scalar_wave_results import read_arrays
         wave=read_arrays(output,config,metadata)
         field=wave['field_complex'];component='U';finite=True;shape_ok=True;nonzero=bool(np.any(field))
@@ -276,6 +284,14 @@ def build_passport(job, output):
     if is3d:
         passport["numerical"].update(dimensions="3D", components=["Ex", "Ey", "Ez"],
                                       array_order="component,z,y,x", field_sampling=metadata.get("field_sampling"))
+    if isstatic:
+        passport['title'] = 'Electrostatic capacitance passport'
+        passport['numerical'].update(study_type='electrostatic-capacitance', dimensions='2D static y-z cross section',
+                                     capacitance=metadata['capacitance'])
+        passport['checks'][0] = {'label':'Finite signed potential and electric fields', 'passed':True, 'detail':coordinate_detail}
+        passport['checks'].append({'label':'Gauss law, electrode balance and energy-derived capacitance', 'passed':True,
+                                   'detail':'Reconstructed from the stored potential and signed displacement on every cell face.'})
+        passport['limitations'] = [metadata['scope'], 'Capacitance is per unit length. A finite-device measurement also depends on its end fields.']
     if iswave:
         passport['title']='Scalar wave propagation passport'
         passport['numerical'].update(study_type='scalar-angular-spectrum',dimensions='2D transverse field on physical z planes',

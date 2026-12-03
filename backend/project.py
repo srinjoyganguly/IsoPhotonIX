@@ -11,6 +11,7 @@ from pydantic import Field, StringConstraints, field_validator, model_validator
 
 from .causal_film import FilmSettings, FilmStudy
 from .dbr_study import DbrSettings,DbrStudy
+from .electrostatic_project import ElectrostaticSettings, ElectrostaticStudy
 from .eme_project import EmeSettings,EmeStudy
 from .beamz_planar import BeamzPlanarSettings,BeamzPlanarStudy
 from .scalar_wave import ScalarWaveSettings,ScalarWaveStudy
@@ -20,7 +21,7 @@ from .layout_study import LayoutSettings, LayoutStudy
 from .periodic_project import PeriodicSettings, compile_periodic, project_from_config
 from .process_stack import validate_process, validate_hierarchy
 from .ports3d import ModalPortSettings, ModalPortStudy
-from .study3d import StrictModel
+from .study3d import StrictModel, Waveguide3DConfig
 
 MAX_PROJECT_BYTES = 4 * 1024 * 1024
 ID = Annotated[str, StringConstraints(pattern=r'^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$')]
@@ -48,10 +49,52 @@ class ProjectPortSettings(ModalPortSettings):
         return self
 
 
+class ProjectWaveguideSettings(StrictModel):
+    """Native finite guide with its historical sheet excitation and six PML faces."""
+    schema_version: Literal[2] = 2
+    study_type: Literal['waveguide-3d'] = 'waveguide-3d'
+    solver: Literal['meep', 'fdtdx']
+    device: Literal['cpu', 'gpu']
+    wavelength_um: float = copy.deepcopy(Waveguide3DConfig.model_fields['wavelength_um'])
+    cladding_index: float = copy.deepcopy(Waveguide3DConfig.model_fields['cladding_index'])
+    resolution: int = copy.deepcopy(Waveguide3DConfig.model_fields['resolution'])
+    duration_fs: float = copy.deepcopy(Waveguide3DConfig.model_fields['duration_fs'])
+    pml_um: float = copy.deepcopy(Waveguide3DConfig.model_fields['pml_um'])
+
+    @model_validator(mode='after')
+    def native_target(self):
+        if self.solver == 'meep' and self.device != 'cpu':
+            raise ValueError('The native Meep waveguide requires a CPU target.')
+        return self
+
+
+def _native_waveguide(scene, settings):
+    """Preserve every solid, native material and reference geometry from the imported study."""
+    if scene['schema_version'] == 1:
+        return Waveguide3DConfig(geometry=scene, **settings.model_dump())
+    if scene.get('connections'):
+        raise ValueError('The native finite-waveguide study accepts only its core and optional substrate.')
+    materials = {material['id']: material for material in scene['materials']}
+    objects = []
+    for obj in scene['objects']:
+        if obj['kind'] != 'box':
+            raise ValueError('The native finite-waveguide study requires axis-aligned boxes.')
+        solid = {key: obj[key] for key in SOLID_KEYS}
+        material = materials.get(obj.get('material_id'))
+        if material is not None:
+            if material['model'] != 'constant-nk' or material['k'] != 0:
+                raise ValueError('The native finite-waveguide study requires constant lossless scalar materials.')
+            solid['refractive_index'] = material['n']
+        objects.append(solid)
+    geometry = {key: scene[key] for key in ('schema', 'units', 'name', 'mode', 'domain')}
+    geometry.update(schema_version=1, objects=objects)
+    return Waveguide3DConfig(geometry=geometry, **settings.model_dump())
+
+
 class ProjectStudy(StrictModel):
     id: ID
     name: Name
-    settings: Annotated[LayoutSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | SlabModeSettings | EmeSettings | BeamzPlanarSettings | ScalarWaveSettings, Field(discriminator='study_type')]
+    settings: Annotated[LayoutSettings | ProjectWaveguideSettings | ProjectPortSettings | FilmSettings | DbrSettings | PeriodicSettings | SlabModeSettings | ElectrostaticSettings | EmeSettings | BeamzPlanarSettings | ScalarWaveSettings, Field(discriminator='study_type')]
 
     @field_validator('settings', mode='before')
     @classmethod
@@ -192,7 +235,7 @@ class Project(StrictModel):
     def unique_studies(self):
         if len({s.id for s in self.studies}) != len(self.studies):
             raise ValueError('Study IDs must be unique within a project.')
-        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, SlabModeSettings, EmeSettings, BeamzPlanarSettings, ScalarWaveSettings)) for s in self.studies):
+        if self.schema_version == 1 and any(isinstance(s.settings, (ProjectWaveguideSettings, ProjectPortSettings, FilmSettings, DbrSettings, PeriodicSettings, SlabModeSettings, ElectrostaticSettings, EmeSettings, BeamzPlanarSettings, ScalarWaveSettings)) for s in self.studies):
             raise ValueError('Specialized optical studies require project schema version 2.')
         if (self.process is not None or self.gds_hierarchy is not None) and self.schema_version < 2:
             raise ValueError('Process mappings and GDS hierarchy require project version 2.')
@@ -211,10 +254,14 @@ class Project(StrictModel):
             study_id = self.studies[0].id
         for study in self.studies:
             if study.id == study_id:
+                if isinstance(study.settings, ProjectWaveguideSettings):
+                    return _native_waveguide(self.geometry, study.settings)
                 if isinstance(study.settings, ProjectPortSettings):
                     return _modal_config(self.geometry, study.settings)
                 if isinstance(study.settings,ScalarWaveSettings):
                     return ScalarWaveStudy(geometry=self.geometry,**study.settings.model_dump())
+                if isinstance(study.settings, ElectrostaticSettings):
+                    return ElectrostaticStudy(geometry=self.geometry, **study.settings.model_dump())
                 if isinstance(study.settings,EmeSettings):
                     return EmeStudy(geometry=self.geometry,**study.settings.model_dump())
                 if isinstance(study.settings,BeamzPlanarSettings):
@@ -257,7 +304,13 @@ def normalize_project(value):
         return Project.model_validate(value)
     studies = []
     version = 1
-    if value.get('study_type') == 'waveguide-ports-3d':
+    if value.get('study_type') == 'waveguide-3d':
+        native = Waveguide3DConfig.model_validate(value)
+        geometry = native.geometry.model_dump(by_alias=True)
+        studies.append({'id': 'guide-1', 'name': 'Finite-height waveguide field',
+                        'settings': native.model_dump(exclude={'geometry'})})
+        version = 2
+    elif value.get('study_type') == 'waveguide-ports-3d':
         geometry, study = _import_modal(ModalPortStudy.model_validate(value))
         studies.append(study)
         version = 2
@@ -268,6 +321,12 @@ def normalize_project(value):
     elif value.get('study_type')=='scalar-angular-spectrum':
         native=ScalarWaveStudy.model_validate(value);geometry=native.geometry
         studies.append({'id':'wave-1','name':'Scalar wave propagation','settings':native.model_dump(exclude={'geometry'})});version=2
+    elif value.get('study_type') == 'electrostatic-capacitance':
+        native = ElectrostaticStudy.model_validate(value)
+        geometry = native.geometry
+        studies.append({'id': 'electrostatic-1', 'name': 'Dielectric capacitance',
+                        'settings': native.model_dump(exclude={'geometry'})})
+        version = 2
     elif value.get('study_type')=='planar-eme':
         native=EmeStudy.model_validate(value);geometry=native.geometry
         studies.append({'id':'eme-1','name':'Finite-wall modal scattering','settings':native.model_dump(exclude={'geometry'})});version=2

@@ -34,6 +34,17 @@ def probe(solver, target):
         if answer.devices()!={device} or device.platform!='gpu' or list(answer)!=[1.,1.]:
             raise RuntimeError('The complex128-capable NVIDIA linear solve is unavailable.')
         return {'version':jax.__version__,'device_name':device.device_kind,'actual_platform':'gpu'}
+    if solver == 'electrostatic-fvm':
+        if target != 'cpu':
+            raise ValueError('Choose CPU for the electrostatic sparse solve.')
+        import scipy
+        import numpy as np
+        from scipy.sparse import csc_matrix
+        from scipy.sparse.linalg import spsolve
+        interior = spsolve(csc_matrix([[2., -1.], [-1., 2.]]), [0., 1.])
+        if not np.allclose(interior, [1/3, 2/3], atol=1e-14, rtol=0):
+            raise RuntimeError('Native equipotential boundary probe failed.')
+        return {'version': scipy.__version__, 'device_name': 'CPU / SciPy sparse direct', 'actual_platform': 'cpu'}
     if solver=='eigenmode-expansion':
         if target!='cpu':raise ValueError('Finite-wall TE mode matching requires CPU.')
         import numpy as np

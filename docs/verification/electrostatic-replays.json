@@ -1,0 +1,54 @@
+{
+  "schema": "isophotonix-electrostatic-export-replay-v1",
+  "project_id": "f51e4648dce1407bbd743e798eea39e7",
+  "study_type": "electrostatic-capacitance",
+  "solver": "electrostatic-fvm",
+  "bundle_sha256": "097612cc946e7cecd123e83caf6bca945412365f61035d5ada4d2427991e4914",
+  "reference_device": "CPU / SciPy sparse direct",
+  "replays": {
+    "python": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "y_um": 0.0,
+        "z_um": 0.0,
+        "potential_V": 0.0,
+        "Ey_V_per_m": 0.0,
+        "Ez_V_per_m": 0.0,
+        "epsilon_r": 0.0,
+        "Dy_faces_C_per_m2": 0.0,
+        "Dz_faces_C_per_m2": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU / SciPy sparse direct",
+      "timings": {
+        "linear_solve_seconds": 0.0038652680013910867,
+        "native_wall_seconds": 0.16307991599751404
+      }
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "y_um": 0.0,
+        "z_um": 0.0,
+        "potential_V": 0.0,
+        "Ey_V_per_m": 0.0,
+        "Ez_V_per_m": 0.0,
+        "epsilon_r": 0.0,
+        "Dy_faces_C_per_m2": 0.0,
+        "Dz_faces_C_per_m2": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU / SciPy sparse direct",
+      "timings": {
+        "linear_solve_seconds": 0.0037480699975276366,
+        "native_wall_seconds": 0.14784993800276425
+      },
+      "rendered_png_outputs": 1,
+      "executed_code_cells": 6
+    }
+  }
+}

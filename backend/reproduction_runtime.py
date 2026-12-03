@@ -251,6 +251,14 @@ def plot_results(output):
     import matplotlib.pyplot as plt
     output = Path(output)
     with np.load(output / 'arrays.npz', allow_pickle=False) as arrays:
+        if 'potential_V' in arrays and 'Dz_faces_C_per_m2' in arrays:
+            fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+            for ax, key, label, cmap in zip(axes, ['potential_V', 'Ez_V_per_m'], ['Potential (V)', 'Signed Ez (V/m)'], ['viridis', 'RdBu_r']):
+                im = ax.pcolormesh(arrays['y_um'], arrays['z_um'], arrays[key], shading='nearest', cmap=cmap)
+                ax.set(aspect='equal', xlabel='y (µm)', ylabel='z above bottom electrode (µm)', title=label)
+                fig.colorbar(im, ax=ax)
+            fig.tight_layout()
+            return fig
         if 'field_complex' in arrays and 'distance_um' in arrays:
             field=arrays['field_complex'][-1];x,y=arrays['x_um'],arrays['y_um']
             fig,axes=plt.subplots(1,2,figsize=(10,4))

@@ -1,2 +1,1 @@
 .run-inputs{border-left:3px solid var(--line);padding:.35rem .75rem;margin:.5rem 0;font-size:.86rem;line-height:1.4}.run-inputs p{margin:.25rem 0}.run-inputs.stale{border-color:var(--danger);background:var(--soft)}
-.storage-groups dd{min-width:0;margin:0;text-align:right}.storage-partial{display:block;color:var(--danger);font-size:.8rem}.storage-groups dt{overflow-wrap:anywhere}

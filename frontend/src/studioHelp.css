@@ -1,0 +1,3 @@
+.studio-help h3{font-size:1.05rem;margin:1.25rem 0 .5rem}.studio-help p,.studio-help li{font-size:.9rem;line-height:1.55}
+.studio-help ol{padding-left:1.5rem;margin:.5rem 0}.studio-help li+li{margin-top:.4rem}.studio-help details{margin:.8rem 0;border-top:1px solid var(--line);padding-top:.7rem}
+.studio-help summary{cursor:pointer;font-weight:600}.studio-help code{overflow-wrap:anywhere}.studio-help a{color:var(--accent)}
