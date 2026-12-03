@@ -1,0 +1,1684 @@
+{
+  "schema": "isophotonix-electrostatic-cross-section-qualification",
+  "schema_version": 1,
+  "protocol_sha256": "a0da21925dc7233df9991dd4ea6adfde00ea7cd7cf851120fa331f400165d5be",
+  "source_sha256": {
+    "scripts/qualify_electrostatic.py": "a887830aad6d5b3005df5b4b3bea3a1c3c14a8dbc3040a0d63b120456626528b",
+    "backend/electrostatic_solver.py": "8c10f449fde807ba8c876d768c5d90c92e1d7979123719f44482162c55d13b59"
+  },
+  "native_target": "CPU",
+  "python": "3.11.18",
+  "architecture": "x86_64",
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "supplemental_oblique_protocol_sha256": "953b1901bdbe1c310acf1af0fca65ddc30216b533b46d9ab63625fe876b24298",
+  "supplemental_oblique_FEM": {
+    "oblique-80x40": {
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/oblique-80x40.npz",
+        "bytes": 120399,
+        "sha256": "99a918e8f431c8fabeefa240b542e484383ab4f5437d67531d85d14f4162d093",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              81
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              41
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              41,
+              81
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              41,
+              81
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              41,
+              81
+            ],
+            "dtype": "float64"
+          },
+          "node_y_um": {
+            "shape": [
+              41,
+              81
+            ],
+            "dtype": "float64"
+          },
+          "node_z_um": {
+            "shape": [
+              41,
+              81
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "summary": {
+        "fraction_nonright_triangles": 0.99375,
+        "minimum_signed_triangle_area_um2": 0.0008452314925009227,
+        "elements": 6400,
+        "nodes": 3321,
+        "C_reaction_F_per_m": 4.4347937773937386e-11,
+        "C_energy_F_per_m": 4.4347937773937205e-11,
+        "top_charge_C_per_m": 2.88261595530593e-10,
+        "bottom_charge_C_per_m": -2.882615955305918e-10,
+        "energy_J_per_m": 9.368501854744235e-10,
+        "free_node_residual_C_per_m": 2.359229563388965e-25,
+        "wall_seconds": 0.01464799099994707
+      }
+    },
+    "oblique-160x80": {
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/oblique-160x80.npz",
+        "bytes": 475297,
+        "sha256": "256653ca9a46d8f237571e9f1b836a6bb87571634b07d39ab2791202cbd82fcf",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              161
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              81
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          },
+          "node_y_um": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          },
+          "node_z_um": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "summary": {
+        "fraction_nonright_triangles": 0.9984375,
+        "minimum_signed_triangle_area_um2": 0.00020688181275032322,
+        "elements": 25600,
+        "nodes": 13041,
+        "C_reaction_F_per_m": 4.4337837826588904e-11,
+        "C_energy_F_per_m": 4.4337837826589047e-11,
+        "top_charge_C_per_m": 2.881959458728279e-10,
+        "bottom_charge_C_per_m": -2.881959458728287e-10,
+        "energy_J_per_m": 9.366368240866936e-10,
+        "free_node_residual_C_per_m": 2.6737935051741603e-25,
+        "wall_seconds": 0.09677271499822382
+      },
+      "relative_capacitance_residuals": {
+        "versus_right_FE_fine": 1.1290107588823872e-06,
+        "versus_oblique_FE_coarse": 0.00022779521608562447,
+        "versus_FV_fine": 0.000401781078020913
+      },
+      "potential_V": {
+        "fine_FV": [
+          -0.5371211221063331,
+          1.47265156008475,
+          1.9099065187290212,
+          3.2205846264030833
+        ],
+        "oblique_FE": [
+          -0.5363938870843226,
+          1.46935239542027,
+          1.9094471698484345,
+          3.2201789224904322
+        ],
+        "maximum_normalized_difference": 0.0005075637945353834
+      },
+      "Ey_V_per_m": {
+        "fine_FV": [
+          -1066587.0786794857,
+          -140528.99123705673
+        ],
+        "oblique_FE": [
+          -1076976.4699259482,
+          -140263.0027374722
+        ],
+        "maximum_normalized_difference": 0.0031967357681423
+      },
+      "Ez_V_per_m": {
+        "fine_FV": [
+          -3426455.0276864897,
+          -2494976.3973283786
+        ],
+        "oblique_FE": [
+          -3442356.1314157653,
+          -2497029.8041407173
+        ],
+        "maximum_normalized_difference": 0.0048926473013155445
+      }
+    }
+  },
+  "native_finite_volume": {
+    "vacuum_uniform-40x20": {
+      "config": {
+        "ny": 40,
+        "nz": 20,
+        "width_um": 4,
+        "height_um": 2,
+        "bottom_V": -1.2,
+        "top_V": 5.3,
+        "background_epsilon_r": 1,
+        "rectangles": []
+      },
+      "summary": {
+        "capacitance_F_per_m": 1.770837563759995e-11,
+        "capacitance_energy_F_per_m": 1.7708375637600004e-11,
+        "bottom_charge_C_per_m": -1.1510444164440032e-10,
+        "top_charge_C_per_m": 1.1510444164439904e-10,
+        "energy_J_per_m": 3.740894353443001e-10,
+        "charge_imbalance_relative": 1.1116382580577966e-14,
+        "capacitance_difference_relative": 3.1019198867521927e-15,
+        "gauss_residual_relative": 8.326672684688674e-16,
+        "cell_residual_relative_to_local_diagonal": 3.3306690738754696e-16,
+        "max_cell_net_flux_C_per_m": 9.58437010126767e-26,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 800,
+        "ny": 40,
+        "nz": 20,
+        "dy_um": 0.1,
+        "dz_um": 0.1,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.002181374999054242,
+        "wall_seconds": 0.0044797360023949295,
+        "process_peak_rss_bytes": 78594048
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/vacuum_uniform-40x20.npz",
+        "bytes": 5735,
+        "sha256": "e5fd58828d764d14eb664f6dd1b1ee5458585eb5245710e5e7ac5503441fd8b5",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              40
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              20
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              20,
+              41
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              21,
+              40
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "analytic": {
+        "reference_capacitance_F_per_m": 1.77083756376e-11,
+        "C_relative": 2.886579864025407e-15,
+        "energy_C_relative": 2.220446049250313e-16,
+        "Vlinf_over_bias": 1.6397140056002313e-15,
+        "Elinf_over_bias_per_height": 1.3468357232900767e-14,
+        "Dfaces_linf_relative": 2.56675665840106e-14
+      }
+    },
+    "series-40x20": {
+      "config": {
+        "ny": 40,
+        "nz": 20,
+        "width_um": 4,
+        "height_um": 2,
+        "bottom_V": -1.2,
+        "top_V": 5.3,
+        "background_epsilon_r": 2,
+        "rectangles": [
+          {
+            "y_min_um": -2,
+            "y_max_um": 2,
+            "z_min_um": 0,
+            "z_max_um": 0.8,
+            "epsilon_r": 8
+          }
+        ]
+      },
+      "summary": {
+        "capacitance_F_per_m": 5.0595358964571345e-11,
+        "capacitance_energy_F_per_m": 5.059535896457142e-11,
+        "bottom_charge_C_per_m": -3.288698332697152e-10,
+        "top_charge_C_per_m": 3.288698332697123e-10,
+        "energy_J_per_m": 1.0688269581265714e-09,
+        "charge_imbalance_relative": 8.803276710275885e-15,
+        "capacitance_difference_relative": 1.5327133558069664e-15,
+        "gauss_residual_relative": 1.942890293094024e-16,
+        "cell_residual_relative_to_local_diagonal": 3.108624468950438e-16,
+        "max_cell_net_flux_C_per_m": 1.7890824189032985e-25,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 800,
+        "ny": 40,
+        "nz": 20,
+        "dy_um": 0.1,
+        "dz_um": 0.1,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.0021311479977157433,
+        "wall_seconds": 0.0035619859991129488,
+        "process_peak_rss_bytes": 78721024
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/series-40x20.npz",
+        "bytes": 5574,
+        "sha256": "14ed7b2a253c753c018296999151f772bbf03ce846ffa6d5ee042ee75d352762",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              40
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              20
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              20,
+              41
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              21,
+              40
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "analytic": {
+        "reference_capacitance_F_per_m": 5.0595358964571436e-11,
+        "C_relative": 1.7763568394002505e-15,
+        "energy_C_relative": 2.220446049250313e-16,
+        "Vlinf_over_bias": 1.2297855042001734e-15,
+        "Elinf_over_bias_per_height": 1.2035553271953877e-14,
+        "Dfaces_linf_relative": 1.2857331518229161e-14
+      }
+    },
+    "parallel-40x20": {
+      "config": {
+        "ny": 40,
+        "nz": 20,
+        "width_um": 4,
+        "height_um": 2,
+        "bottom_V": -1.2,
+        "top_V": 5.3,
+        "background_epsilon_r": 2,
+        "rectangles": [
+          {
+            "y_min_um": -1.6,
+            "y_max_um": -0.4,
+            "z_min_um": 0,
+            "z_max_um": 2,
+            "epsilon_r": 8
+          }
+        ]
+      },
+      "summary": {
+        "capacitance_F_per_m": 6.72918274228799e-11,
+        "capacitance_energy_F_per_m": 6.729182742288e-11,
+        "bottom_charge_C_per_m": -4.3739687824872145e-10,
+        "top_charge_C_per_m": 4.373968782487172e-10,
+        "energy_J_per_m": 1.4215398543083402e-09,
+        "charge_imbalance_relative": 9.69211453064745e-15,
+        "capacitance_difference_relative": 1.5365547426636252e-15,
+        "gauss_residual_relative": 7.549516567451064e-16,
+        "cell_residual_relative_to_local_diagonal": 5.329070518200751e-16,
+        "max_cell_net_flux_C_per_m": 6.951863113452817e-25,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 800,
+        "ny": 40,
+        "nz": 20,
+        "dy_um": 0.1,
+        "dz_um": 0.1,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.002051203999144491,
+        "wall_seconds": 0.0034581619984237477,
+        "process_peak_rss_bytes": 78721024
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/parallel-40x20.npz",
+        "bytes": 6129,
+        "sha256": "d1f84a8e635a5b0353290c736d4dbc4b7ab44a3238cd0023d05f6e53c68fd1fd",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              40
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              20
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              20,
+              41
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              21,
+              40
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "analytic": {
+        "reference_capacitance_F_per_m": 6.729182742288e-11,
+        "C_relative": 1.5543122344752192e-15,
+        "energy_C_relative": 0.0,
+        "Vlinf_over_bias": 1.503071171800212e-15,
+        "Elinf_over_bias_per_height": 1.6763806343078614e-14,
+        "Dfaces_linf_relative": 1.236281876752804e-14
+      }
+    },
+    "fringing-40x20": {
+      "config": {
+        "ny": 40,
+        "nz": 20,
+        "width_um": 4,
+        "height_um": 2,
+        "bottom_V": -1.2,
+        "top_V": 5.3,
+        "background_epsilon_r": 2,
+        "rectangles": [
+          {
+            "y_min_um": -1.5,
+            "y_max_um": -0.5,
+            "z_min_um": 0,
+            "z_max_um": 0.8,
+            "epsilon_r": 8
+          },
+          {
+            "y_min_um": -0.1,
+            "y_max_um": 1.3,
+            "z_min_um": 0.5,
+            "z_max_um": 1.5,
+            "epsilon_r": 3.5
+          }
+        ]
+      },
+      "summary": {
+        "capacitance_F_per_m": 4.429287205390297e-11,
+        "capacitance_energy_F_per_m": 4.429287205390304e-11,
+        "bottom_charge_C_per_m": -2.8790366835037104e-10,
+        "top_charge_C_per_m": 2.879036683503677e-10,
+        "energy_J_per_m": 9.356869221387018e-10,
+        "charge_imbalance_relative": 1.1672033419203024e-14,
+        "capacitance_difference_relative": 1.4590041774003847e-15,
+        "gauss_residual_relative": 3.3306690738754696e-16,
+        "cell_residual_relative_to_local_diagonal": 5.329070518200751e-16,
+        "max_cell_net_flux_C_per_m": 3.0669984324056547e-25,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 800,
+        "ny": 40,
+        "nz": 20,
+        "dy_um": 0.1,
+        "dz_um": 0.1,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.002079298999888124,
+        "wall_seconds": 0.0034578279992274474,
+        "process_peak_rss_bytes": 78721024
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/fringing-40x20.npz",
+        "bytes": 32694,
+        "sha256": "907c6d59aa112eef0258291494b75d68b2e3ecba29c8a9f1aa697d6bbfff05a5",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              40
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              20
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              20,
+              40
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              20,
+              41
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              21,
+              40
+            ],
+            "dtype": "float64"
+          }
+        }
+      }
+    },
+    "vacuum_uniform-80x40": {
+      "config": {
+        "ny": 80,
+        "nz": 40,
+        "width_um": 4,
+        "height_um": 2,
+        "bottom_V": -1.2,
+        "top_V": 5.3,
+        "background_epsilon_r": 1,
+        "rectangles": []
+      },
+      "summary": {
+        "capacitance_F_per_m": 1.7708375637599843e-11,
+        "capacitance_energy_F_per_m": 1.77083756376e-11,
+        "bottom_charge_C_per_m": -1.1510444164440077e-10,
+        "top_charge_C_per_m": 1.1510444164439717e-10,
+        "energy_J_per_m": 3.7408943534430004e-10,
+        "charge_imbalance_relative": 3.121570057980467e-14,
+        "capacitance_difference_relative": 8.940827908873969e-15,
+        "gauss_residual_relative": 1.2212453270876722e-15,
+        "cell_residual_relative_to_local_diagonal": 4.884981308350689e-16,
+        "max_cell_net_flux_C_per_m": 1.4057076148525915e-25,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 3200,
+        "ny": 80,
+        "nz": 40,
+        "dy_um": 0.05,
+        "dz_um": 0.05,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.010360942997067468,
+        "wall_seconds": 0.012459464000130538,
+        "process_peak_rss_bytes": 80760832
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/vacuum_uniform-80x40.npz",
+        "bytes": 15519,
+        "sha256": "ef49000ba3a8a10f9adb5e79c2a3613a470aef97f11d855dd6e43261b9f4b142",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              80
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              40
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              40,
+              81
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              41,
+              80
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "analytic": {
+        "reference_capacitance_F_per_m": 1.77083756376e-11,
+        "C_relative": 8.992806499463768e-15,
+        "energy_C_relative": 0.0,
+        "Vlinf_over_bias": 3.2794280112004626e-15,
+        "Elinf_over_bias_per_height": 4.3413960016690765e-14,
+        "Dfaces_linf_relative": 7.453013599852619e-14
+      }
+    },
+    "series-80x40": {
+      "config": {
+        "ny": 80,
+        "nz": 40,
+        "width_um": 4,
+        "height_um": 2,
+        "bottom_V": -1.2,
+        "top_V": 5.3,
+        "background_epsilon_r": 2,
+        "rectangles": [
+          {
+            "y_min_um": -2,
+            "y_max_um": 2,
+            "z_min_um": 0,
+            "z_max_um": 0.8,
+            "epsilon_r": 8
+          }
+        ]
+      },
+      "summary": {
+        "capacitance_F_per_m": 5.059535896457128e-11,
+        "capacitance_energy_F_per_m": 5.059535896457143e-11,
+        "bottom_charge_C_per_m": -3.2886983326971736e-10,
+        "top_charge_C_per_m": 3.2886983326970935e-10,
+        "energy_J_per_m": 1.0688269581265716e-09,
+        "charge_imbalance_relative": 2.4366212323084877e-14,
+        "capacitance_difference_relative": 2.9377005986300187e-15,
+        "gauss_residual_relative": 2.636779683484747e-16,
+        "cell_residual_relative_to_local_diagonal": 5.273559366969494e-16,
+        "max_cell_net_flux_C_per_m": 2.4280404256544763e-25,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 3200,
+        "ny": 80,
+        "nz": 40,
+        "dy_um": 0.05,
+        "dz_um": 0.05,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.008534019001672277,
+        "wall_seconds": 0.009709107998787658,
+        "process_peak_rss_bytes": 81534976
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/series-80x40.npz",
+        "bytes": 14614,
+        "sha256": "49efa85beb145b9f815fc788d185a59fd004490cd27146dfd1520459ab5b522c",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              80
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              40
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              40,
+              81
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              41,
+              80
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "analytic": {
+        "reference_capacitance_F_per_m": 5.0595358964571436e-11,
+        "C_relative": 3.1086244689504383e-15,
+        "energy_C_relative": 1.1102230246251565e-16,
+        "Vlinf_over_bias": 2.596213842200366e-15,
+        "Elinf_over_bias_per_height": 3.610665981586163e-14,
+        "Dfaces_linf_relative": 2.8352064373530972e-14
+      }
+    },
+    "parallel-80x40": {
+      "config": {
+        "ny": 80,
+        "nz": 40,
+        "width_um": 4,
+        "height_um": 2,
+        "bottom_V": -1.2,
+        "top_V": 5.3,
+        "background_epsilon_r": 2,
+        "rectangles": [
+          {
+            "y_min_um": -1.6,
+            "y_max_um": -0.4,
+            "z_min_um": 0,
+            "z_max_um": 2,
+            "epsilon_r": 8
+          }
+        ]
+      },
+      "summary": {
+        "capacitance_F_per_m": 6.729182742287932e-11,
+        "capacitance_energy_F_per_m": 6.729182742288e-11,
+        "bottom_charge_C_per_m": -4.373968782487249e-10,
+        "top_charge_C_per_m": 4.373968782487063e-10,
+        "energy_J_per_m": 1.4215398543083402e-09,
+        "charge_imbalance_relative": 4.25507467199153e-14,
+        "capacitance_difference_relative": 1.0179675170146516e-14,
+        "gauss_residual_relative": 1.2212453270876722e-15,
+        "cell_residual_relative_to_local_diagonal": 5.273559366969494e-16,
+        "max_cell_net_flux_C_per_m": 1.1245660918820732e-24,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 3200,
+        "ny": 80,
+        "nz": 40,
+        "dy_um": 0.05,
+        "dz_um": 0.05,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.012838604001444764,
+        "wall_seconds": 0.014534284997353097,
+        "process_peak_rss_bytes": 81534976
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/parallel-80x40.npz",
+        "bytes": 17705,
+        "sha256": "afdde2b1a9826b1ce3340badba6aa51438cc8d66aaa89d43ff0458fbc1f9072f",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              80
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              40
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              40,
+              81
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              41,
+              80
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "analytic": {
+        "reference_capacitance_F_per_m": 6.729182742288e-11,
+        "C_relative": 1.021405182655144e-14,
+        "energy_C_relative": 0.0,
+        "Vlinf_over_bias": 5.875641853400828e-15,
+        "Elinf_over_bias_per_height": 5.458983091207651e-14,
+        "Dfaces_linf_relative": 7.453013599852619e-14
+      }
+    },
+    "fringing-80x40": {
+      "config": {
+        "ny": 80,
+        "nz": 40,
+        "width_um": 4,
+        "height_um": 2,
+        "bottom_V": -1.2,
+        "top_V": 5.3,
+        "background_epsilon_r": 2,
+        "rectangles": [
+          {
+            "y_min_um": -1.5,
+            "y_max_um": -0.5,
+            "z_min_um": 0,
+            "z_max_um": 0.8,
+            "epsilon_r": 8
+          },
+          {
+            "y_min_um": -0.1,
+            "y_max_um": 1.3,
+            "z_min_um": 0.5,
+            "z_max_um": 1.5,
+            "epsilon_r": 3.5
+          }
+        ]
+      },
+      "summary": {
+        "capacitance_F_per_m": 4.432002372230982e-11,
+        "capacitance_energy_F_per_m": 4.432002372231018e-11,
+        "bottom_charge_C_per_m": -2.880801541950156e-10,
+        "top_charge_C_per_m": 2.8808015419501215e-10,
+        "energy_J_per_m": 9.362605011338026e-10,
+        "charge_imbalance_relative": 1.2023802280808883e-14,
+        "capacitance_difference_relative": 8.019606931696209e-15,
+        "gauss_residual_relative": 3.7470027081099033e-16,
+        "cell_residual_relative_to_local_diagonal": 5.995204332975846e-16,
+        "max_cell_net_flux_C_per_m": 3.4503732364563614e-25,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 3200,
+        "ny": 80,
+        "nz": 40,
+        "dy_um": 0.05,
+        "dz_um": 0.05,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.01030096899921773,
+        "wall_seconds": 0.011855741999170277,
+        "process_peak_rss_bytes": 81534976
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/fringing-80x40.npz",
+        "bytes": 123682,
+        "sha256": "b1dd3419187d9b210102880c72a7fda62f36ae4b66cf87b1661eed764da0647a",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              80
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              40
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              40,
+              81
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              41,
+              80
+            ],
+            "dtype": "float64"
+          }
+        }
+      }
+    },
+    "fringing-swap": {
+      "config": {
+        "ny": 80,
+        "nz": 40,
+        "width_um": 4,
+        "height_um": 2,
+        "bottom_V": 5.3,
+        "top_V": -1.2,
+        "background_epsilon_r": 2,
+        "rectangles": [
+          {
+            "y_min_um": -1.5,
+            "y_max_um": -0.5,
+            "z_min_um": 0,
+            "z_max_um": 0.8,
+            "epsilon_r": 8
+          },
+          {
+            "y_min_um": -0.1,
+            "y_max_um": 1.3,
+            "z_min_um": 0.5,
+            "z_max_um": 1.5,
+            "epsilon_r": 3.5
+          }
+        ]
+      },
+      "summary": {
+        "capacitance_F_per_m": 4.432002372230982e-11,
+        "capacitance_energy_F_per_m": 4.432002372231018e-11,
+        "bottom_charge_C_per_m": 2.880801541950156e-10,
+        "top_charge_C_per_m": -2.8808015419501215e-10,
+        "energy_J_per_m": 9.362605011338026e-10,
+        "charge_imbalance_relative": 1.2023802280808883e-14,
+        "capacitance_difference_relative": 8.019606931696209e-15,
+        "gauss_residual_relative": 3.7470027081099033e-16,
+        "cell_residual_relative_to_local_diagonal": 5.995204332975846e-16,
+        "max_cell_net_flux_C_per_m": 3.4503732364563614e-25,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 3200,
+        "ny": 80,
+        "nz": 40,
+        "dy_um": 0.05,
+        "dz_um": 0.05,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.009048892003193032,
+        "wall_seconds": 0.01052204699954018,
+        "process_peak_rss_bytes": 81534976
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/fringing-swap.npz",
+        "bytes": 123459,
+        "sha256": "609e8b2a9f02b7cc34f70248b86d5df1bca72637f3fad9ac4adf537296331f2d",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              80
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              40
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              40,
+              81
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              41,
+              80
+            ],
+            "dtype": "float64"
+          }
+        }
+      }
+    },
+    "fringing-offset": {
+      "config": {
+        "ny": 80,
+        "nz": 40,
+        "width_um": 4,
+        "height_um": 2,
+        "bottom_V": 16.05,
+        "top_V": 22.55,
+        "background_epsilon_r": 2,
+        "rectangles": [
+          {
+            "y_min_um": -1.5,
+            "y_max_um": -0.5,
+            "z_min_um": 0,
+            "z_max_um": 0.8,
+            "epsilon_r": 8
+          },
+          {
+            "y_min_um": -0.1,
+            "y_max_um": 1.3,
+            "z_min_um": 0.5,
+            "z_max_um": 1.5,
+            "epsilon_r": 3.5
+          }
+        ]
+      },
+      "summary": {
+        "capacitance_F_per_m": 4.432002372230982e-11,
+        "capacitance_energy_F_per_m": 4.432002372231018e-11,
+        "bottom_charge_C_per_m": -2.880801541950156e-10,
+        "top_charge_C_per_m": 2.8808015419501215e-10,
+        "energy_J_per_m": 9.362605011338026e-10,
+        "charge_imbalance_relative": 1.2023802280808883e-14,
+        "capacitance_difference_relative": 8.019606931696209e-15,
+        "gauss_residual_relative": 3.7470027081099033e-16,
+        "cell_residual_relative_to_local_diagonal": 5.995204332975846e-16,
+        "max_cell_net_flux_C_per_m": 3.4503732364563614e-25,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 3200,
+        "ny": 80,
+        "nz": 40,
+        "dy_um": 0.05,
+        "dz_um": 0.05,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.010493756999494508,
+        "wall_seconds": 0.012299715999688487,
+        "process_peak_rss_bytes": 81534976
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/fringing-offset.npz",
+        "bytes": 121811,
+        "sha256": "6dccc1bcff892a08be6d5a11cb20dd66ba12715ea509edc27b1bc18654dd3dfc",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              80
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              40
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              40,
+              80
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              40,
+              81
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              41,
+              80
+            ],
+            "dtype": "float64"
+          }
+        }
+      }
+    }
+  },
+  "independent_triangle_FEM": {
+    "rising": {
+      "summary": {
+        "fraction_nonright_triangles": 0.0,
+        "minimum_signed_triangle_area_um2": 0.0003124999999999978,
+        "elements": 25600,
+        "nodes": 13041,
+        "C_reaction_F_per_m": 4.433778776874949e-11,
+        "C_energy_F_per_m": 4.433778776874664e-11,
+        "top_charge_C_per_m": 2.881956204968717e-10,
+        "bottom_charge_C_per_m": -2.881956204968319e-10,
+        "energy_J_per_m": 9.366357666147728e-10,
+        "free_node_residual_C_per_m": 2.0446656216037696e-25,
+        "wall_seconds": 0.11235392700109514
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/triangles-rising.npz",
+        "bytes": 292666,
+        "sha256": "54fd932d50eea1de6c586ca3c01d22c0fa5f4b9297e03eb8e8a6839b03861e41",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              161
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              81
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          }
+        }
+      }
+    },
+    "falling": {
+      "summary": {
+        "fraction_nonright_triangles": 0.0,
+        "minimum_signed_triangle_area_um2": 0.0003124999999999978,
+        "elements": 25600,
+        "nodes": 13041,
+        "C_reaction_F_per_m": 4.4337787768748226e-11,
+        "C_energy_F_per_m": 4.433778776874663e-11,
+        "top_charge_C_per_m": 2.881956204968635e-10,
+        "bottom_charge_C_per_m": -2.881956204968413e-10,
+        "energy_J_per_m": 9.366357666147726e-10,
+        "free_node_residual_C_per_m": 2.6737935051741603e-25,
+        "wall_seconds": 0.1098252509982558
+      },
+      "raw": {
+        "local_path": "datasets/electrostatic-qualification/triangles-falling.npz",
+        "bytes": 292726,
+        "sha256": "cf6dfa74a5342bcd0b0694ab219f08284aad56b35f26efd070aa499939fdf6da",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              161
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              81
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              81,
+              161
+            ],
+            "dtype": "float64"
+          }
+        }
+      }
+    }
+  },
+  "matched_fringe_comparisons": {
+    "FV40-FE-rising": {
+      "C_relative_difference": 0.0010130346394543466,
+      "field_comparisons": {
+        "potential_V": {
+          "FV": [
+            -0.5382450102787462,
+            1.478251489876896,
+            1.910509458999416,
+            3.2211699833373446
+          ],
+          "FE": [
+            -0.5363939192327898,
+            1.4692727693934504,
+            1.909439617469928,
+            3.2201728727945143
+          ],
+          "max_normalized_difference": 0.0013813416128377694
+        },
+        "Ey_V_per_m": {
+          "FV": [
+            -1049728.2627049463,
+            -139939.50697031518
+          ],
+          "FE": [
+            -1077652.1064700237,
+            -141112.61965195145
+          ],
+          "max_normalized_difference": 0.008591951927716127
+        },
+        "Ez_V_per_m": {
+          "FV": [
+            -3409195.8983929097,
+            -2493104.9420880424
+          ],
+          "FE": [
+            -3437126.880255705,
+            -2495847.3359503355
+          ],
+          "max_normalized_difference": 0.00859414826547555
+        }
+      }
+    },
+    "FV40-FE-falling": {
+      "C_relative_difference": 0.0010130346394258138,
+      "field_comparisons": {
+        "potential_V": {
+          "FV": [
+            -0.5382450102787462,
+            1.478251489876896,
+            1.910509458999416,
+            3.2211699833373446
+          ],
+          "FE": [
+            -0.536393919232782,
+            1.4692727693934948,
+            1.909439617470052,
+            3.220172872794592
+          ],
+          "max_normalized_difference": 0.0013813416128309374
+        },
+        "Ey_V_per_m": {
+          "FV": [
+            -1049728.2627049463,
+            -139939.50697031518
+          ],
+          "FE": [
+            -1076100.6013151912,
+            -140872.12972789124
+          ],
+          "max_normalized_difference": 0.008114565726229204
+        },
+        "Ez_V_per_m": {
+          "FV": [
+            -3409195.8983929097,
+            -2493104.9420880424
+          ],
+          "FE": [
+            -3436333.148137262,
+            -2495893.8767028726
+          ],
+          "max_normalized_difference": 0.008349922998262283
+        }
+      }
+    },
+    "FV80-FE-rising": {
+      "C_relative_difference": 0.0004006525208772871,
+      "field_comparisons": {
+        "potential_V": {
+          "FV": [
+            -0.5371211221063331,
+            1.47265156008475,
+            1.9099065187290212,
+            3.2205846264030833
+          ],
+          "FE": [
+            -0.5363939192327898,
+            1.4692727693934504,
+            1.909439617469928,
+            3.2201728727945143
+          ],
+          "max_normalized_difference": 0.0005198139525076383
+        },
+        "Ey_V_per_m": {
+          "FV": [
+            -1066587.0786794857,
+            -140528.99123705673
+          ],
+          "FE": [
+            -1077652.1064700237,
+            -141112.61965195145
+          ],
+          "max_normalized_difference": 0.0034046239355501645
+        },
+        "Ez_V_per_m": {
+          "FV": [
+            -3426455.0276864897,
+            -2494976.3973283786
+          ],
+          "FE": [
+            -3437126.880255705,
+            -2495847.3359503355
+          ],
+          "max_normalized_difference": 0.0032836469443739895
+        }
+      }
+    },
+    "FV80-FE-falling": {
+      "C_relative_difference": 0.00040065252084864333,
+      "field_comparisons": {
+        "potential_V": {
+          "FV": [
+            -0.5371211221063331,
+            1.47265156008475,
+            1.9099065187290212,
+            3.2205846264030833
+          ],
+          "FE": [
+            -0.536393919232782,
+            1.4692727693934948,
+            1.909439617470052,
+            3.220172872794592
+          ],
+          "max_normalized_difference": 0.0005198139525008061
+        },
+        "Ey_V_per_m": {
+          "FV": [
+            -1066587.0786794857,
+            -140528.99123705673
+          ],
+          "FE": [
+            -1076100.6013151912,
+            -140872.12972789124
+          ],
+          "max_normalized_difference": 0.002927237734063242
+        },
+        "Ez_V_per_m": {
+          "FV": [
+            -3426455.0276864897,
+            -2494976.3973283786
+          ],
+          "FE": [
+            -3436333.148137262,
+            -2495893.8767028726
+          ],
+          "max_normalized_difference": 0.0030394216771607216
+        }
+      }
+    }
+  },
+  "bias_invariance_normalized_errors": {
+    "swap": {
+      "capacitance_F_per_m": 0.0,
+      "capacitance_energy_F_per_m": 0.0,
+      "energy_J_per_m": 0.0,
+      "bottom_charge_C_per_m": 0.0,
+      "top_charge_C_per_m": 0.0,
+      "potential_V": 1.3664283380001927e-16,
+      "Ey_V_per_m": 0.0,
+      "Ez_V_per_m": 0.0,
+      "Dy_faces_C_per_m2": 0.0,
+      "Dz_faces_C_per_m2": 0.0
+    },
+    "offset": {
+      "capacitance_F_per_m": 0.0,
+      "capacitance_energy_F_per_m": 0.0,
+      "energy_J_per_m": 0.0,
+      "bottom_charge_C_per_m": 0.0,
+      "top_charge_C_per_m": 0.0,
+      "potential_V": 5.465713352000771e-16,
+      "Ey_V_per_m": 0.0,
+      "Ez_V_per_m": 0.0,
+      "Dy_faces_C_per_m2": 0.0,
+      "Dz_faces_C_per_m2": 0.0
+    }
+  },
+  "restored_conditioning_rejections": {
+    "zero_bias": "Use finite, distinct bottom and top voltages to measure capacitance.",
+    "misaligned_rectangle": "Dielectric edges must lie on mesh faces. Refine the mesh to resolve this geometry.",
+    "negative_permittivity": "Every static relative permittivity must be positive.",
+    "overlap": "Dielectric rectangles may touch but cannot overlap.",
+    "single_cell_background_gap": "A dielectric feature or background gap has fewer than two cells.",
+    "single_cell_rectangle": "Each positive-area rectangle must span at least two cells on each axis."
+  },
+  "fringe_FE_diagonal_capacitance_relative_change": 2.853273173286652e-14,
+  "fringe_FV_mesh_capacitance_relative_change": 0.0006126275693572047,
+  "qualified": true,
+  "gates": {
+    "vacuum_uniform-40x20_analytical_fields_and_C": true,
+    "vacuum_uniform-40x20_charge_energy_Gauss": true,
+    "series-40x20_analytical_fields_and_C": true,
+    "series-40x20_charge_energy_Gauss": true,
+    "parallel-40x20_analytical_fields_and_C": true,
+    "parallel-40x20_charge_energy_Gauss": true,
+    "fringing-40x20_charge_energy_Gauss": true,
+    "vacuum_uniform-80x40_analytical_fields_and_C": true,
+    "vacuum_uniform-80x40_charge_energy_Gauss": true,
+    "series-80x40_analytical_fields_and_C": true,
+    "series-80x40_charge_energy_Gauss": true,
+    "parallel-80x40_analytical_fields_and_C": true,
+    "parallel-80x40_charge_energy_Gauss": true,
+    "fringing-80x40_charge_energy_Gauss": true,
+    "fringing-swap": true,
+    "fringing-offset": true,
+    "FE_rising_reaction_energy": true,
+    "FE_falling_reaction_energy": true,
+    "independent_FE_diagonal_flip": true,
+    "finite_volume_mesh_change": true,
+    "FV40-FE-rising": true,
+    "FV40-FE-falling": true,
+    "FV80-FE-rising": true,
+    "FV80-FE-falling": true,
+    "oblique-80x40_reaction_energy": true,
+    "oblique-160x80_reaction_energy": true,
+    "fine_oblique_C_crosschecks": true,
+    "fine_oblique_potential_V": true,
+    "fine_oblique_Ey_V_per_m": true,
+    "fine_oblique_Ez_V_per_m": true,
+    "invalid_controls": true
+  },
+  "scope": "Static 2D invariant scalar dielectric with full-width perfect electrodes and sidewall insulation. Fringing is evaluated inside the model between dielectric boundaries. Exterior electrode fringe and signed optical coupling are outside this study."
+}
