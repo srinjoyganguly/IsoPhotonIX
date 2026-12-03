@@ -1,0 +1,75 @@
+{
+  "procedure": "scripts/verify_grating_refinement_export.py",
+  "native_reference": "finite-fiber-tidy-direct.json",
+  "scope": "Acquisition-source downloads replay both previously computed native stages on their verified local content cache. No additional Maxwell steps are counted. The Tidy direct runs used the worker at cd4c1a6, before introduction of the residual-only control. Dataset records retain the complete exported ZIP and executed notebook.",
+  "cases": [
+    {
+      "geometry": "tidy3d",
+      "domain": "mirror-y",
+      "mesh": 12,
+      "passed": true,
+      "sha256": "e7deae75db2d545eec307d236ca98077625d8ab5ad01942b3f982eb5f06a84ab",
+      "size_bytes": 13175297,
+      "reference_arrays_sha256": "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+      "reference_report_sha256": "e56af0f6b3212cc3da0ab37f0fa99304dd920ffa504eaa9cbc22f217e8a12009",
+      "executed_notebook": {
+        "file": "grating-tidy3d-mirror-y-r12-executed.ipynb",
+        "sha256": "213d77f3fc43569308f536f44f56fc90d727eb6dca149374fd6dce5e9420d28b",
+        "change": "The printed absolute result directory was shortened to notebook-result."
+      },
+      "acquisition_worker_sha256": "f3cd5bf140bdea99d2bac451c4e0902ae51f93f0014ce0eda19d662c03d0ee2b",
+      "python": {
+        "stage_acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "matched_field_and_result_arrays": 51,
+        "archive_sha256": "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+        "all_array_bytes_equal": true
+      },
+      "notebook": {
+        "stage_acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "matched_field_and_result_arrays": 51,
+        "archive_sha256": "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+        "all_array_bytes_equal": true
+      }
+    },
+    {
+      "geometry": "tidy3d",
+      "domain": "mirror-y",
+      "mesh": 16,
+      "passed": true,
+      "sha256": "f3731b424c858028da5b8f4c9bf49bf7346dfbf6ffc317bdbc2801a370750955",
+      "size_bytes": 23489017,
+      "reference_arrays_sha256": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+      "reference_report_sha256": "0e9d128eb990b56370f3c7a579896e37b3b3f0807113c06e5c359cf0a3a58da7",
+      "executed_notebook": {
+        "file": "grating-tidy3d-mirror-y-r16-executed.ipynb",
+        "sha256": "6f19cf1a63fdf68acf87c05e2a827f7c2d76ce9ad647841bbc1e205ce228d74b",
+        "change": "The printed absolute result directory was shortened to notebook-result."
+      },
+      "acquisition_worker_sha256": "f3cd5bf140bdea99d2bac451c4e0902ae51f93f0014ce0eda19d662c03d0ee2b",
+      "python": {
+        "stage_acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "matched_field_and_result_arrays": 51,
+        "archive_sha256": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+        "all_array_bytes_equal": true
+      },
+      "notebook": {
+        "stage_acquisition": {
+          "reference": "cache-hit",
+          "device": "cache-hit"
+        },
+        "matched_field_and_result_arrays": 51,
+        "archive_sha256": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+        "all_array_bytes_equal": true
+      }
+    }
+  ]
+}
