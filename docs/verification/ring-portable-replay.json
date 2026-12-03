@@ -1,0 +1,114 @@
+{
+  "detached_source_checkout": {
+    "source_commit": "633f08c6924c26fba164bc428044a34509de7fb5",
+    "initial_private_dataset_directory_present": false,
+    "working_tree_files_byte_sum_before_cleanup": 57084832,
+    "source_SHA": "627e17b7b9542eb74791dbb2e20e3aacc7c5c8131e1ec6dc251a4c7fd291cb71",
+    "certificate_sha256": "1b3a8cc808e200d169b7816faa0cfbbe2b034cc9b72657e02438ee4fd248d095",
+    "material": {
+      "bottom-reference": {
+        "0.5": {
+          "material_sha256": "be46351716f06bc030bcf9773bc0846c2790a912f2bac09e8ec491c40315bbdd",
+          "source_section_sha256": "03fdda38aa05cf4dc448a0fbfea0fe9c6af9873dc0e58cf4f2f0ef3fd3be1b8b",
+          "native_planes_um": [
+            -3.85,
+            3.85,
+            -3.85,
+            3.85
+          ]
+        }
+      },
+      "top-reference": {
+        "0.5": {
+          "material_sha256": "be46351716f06bc030bcf9773bc0846c2790a912f2bac09e8ec491c40315bbdd",
+          "source_section_sha256": "03fdda38aa05cf4dc448a0fbfea0fe9c6af9873dc0e58cf4f2f0ef3fd3be1b8b",
+          "native_planes_um": [
+            -3.85,
+            3.85,
+            -3.85,
+            3.85
+          ]
+        }
+      },
+      "plus-half": {
+        "0.5": {
+          "material_sha256": "1f723e91471a63c37456002f0e65ab9f44dc12bea1aaacdb4bd282b439987821",
+          "source_section_sha256": "03fdda38aa05cf4dc448a0fbfea0fe9c6af9873dc0e58cf4f2f0ef3fd3be1b8b",
+          "native_planes_um": [
+            -3.85,
+            3.85,
+            -3.85,
+            3.85
+          ],
+          "new_links_sha256": "d1f5917963fe8223d009fa9e903e45c2b2a18bfb9b4288c03aae9789a3ced744"
+        }
+      }
+    },
+    "elapsed_seconds": 24.844610533000377,
+    "checkout_bytes_after_cleanup": 0
+  },
+  "real_export_check": {
+    "model": "registered r20, x and z shifted by half a cell",
+    "fresh_cuda_steps": 0,
+    "execution_details": "Executed the exported Python program and the exported Jupyter notebook against the original three retained NVIDIA acquisitions. A separate Jupyter kernel delegated the material and field work to the pinned native environment and rendered the measured drop spectrum.",
+    "field_data_shape": [
+      18661,
+      3
+    ],
+    "common_plane_S_shape": [
+      3,
+      1003,
+      4
+    ],
+    "matched_independent_acquisition_arrays": {
+      "wavelength_um": true,
+      "channel_order": true,
+      "common_s": true,
+      "native_s": true,
+      "power_valid": true,
+      "phase_valid": true,
+      "amplitude_floor": true,
+      "power": true,
+      "signed_ring_Hz": true
+    },
+    "maximum_absolute_complex_S_difference": 0.0,
+    "native_output_sha256": "6c1488d1ad5d93cec45a156d3db773dcf6859332001cddfc4f525417a2c0f522",
+    "independent_reduction_sha256": "554c6742ddf4afd36a0acb5fd6a05aa60a690b4d7295fbb2181ba5ca59d53f75",
+    "export_files_sha256": {
+      "ring.py": "3edd23df32ef0f72ff5d023d044069260cc9923d9283bae9f78a86b58d27b62a",
+      "ring.ipynb": "63d93066bf9b6e81cde5e91351a6534447c8f70e3737646731a776c509c1328a"
+    },
+    "notebook_cell_outputs": [
+      [],
+      [
+        "stream",
+        "stream",
+        "stream"
+      ],
+      [
+        "display_data"
+      ]
+    ],
+    "rendered_plot_dimensions_px": [
+      567,
+      435
+    ],
+    "kernel_executed_through_last_cell": true,
+    "solver_environment": {
+      "python": "3.11.15",
+      "fdtdx": "0.6.2",
+      "jax": "0.10.2",
+      "jaxlib": "0.10.2",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    }
+  },
+  "source_certificates": {
+    "20": "6715900e6cbf4c52d65336e263ae79843e25304115375a75d07730939521b807",
+    "24": "beae19f47d6de7d4c257547974b859f6abb523b1d51a831ace9b1ea9dcefd72e"
+  },
+  "observed_failures_corrected": [
+    "A second export reduction originally stopped on an existing output. Matching immutable files are now verified and reused; conflicting bytes are preserved and rejected.",
+    "A Jupyter virtual environment shared a Python binary with the native solver but lacked SciPy. The exporter now preserves the native environment path and delegates preparation and execution there."
+  ]
+}

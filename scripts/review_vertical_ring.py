@@ -23,10 +23,14 @@ def run(data,public,*,matched_wall=False):
     if mesh not in (20,24):raise ValueError("Unexpected matched mesh.")
     protocol=folder/("ring-vertical-device-protocol.json" if mesh==24 else "ring-vertical-r20-device-protocol.json")
     if matched_wall:
-        protocol=folder/"ring-matched-wall-device-protocol.json"
+        protocol=folder/("ring-matched-wall-device-protocol.json" if mesh==20 else "ring-matched-wall-r24-confirmation-protocol.json")
         qualification=folder/"ring-matched-wall.json"
-        if mesh!=20 or certificate["static_qualification_sha256"]!=digest(qualification) or not json.loads(qualification.read_bytes())["admit_full_gpu"]:
+        if certificate["static_qualification_sha256"]!=digest(qualification) or not json.loads(qualification.read_bytes())["admit_full_gpu"]:
             raise ValueError("Independent passive wall certification is missing.")
+        if mesh==24:
+            prior=json.loads((folder/"ring-matched-wall-device.json").read_bytes())
+            if not prior["matched_wall_comparison"]["r20_registered_structural_remedy_pass"]:
+                raise ValueError("The first optical wall test did not qualify a confirmation.")
     if certificate["protocol_sha256"]!=digest(protocol):raise ValueError("Material certificate differs from protocol.")
     tag=key(mesh,"plus-half")
     prereg=folder/"ring-vertical-registration.json";predict=json.loads(prereg.read_bytes())
