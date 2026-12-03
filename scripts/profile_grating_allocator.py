@@ -78,7 +78,7 @@ if __name__ == "__main__":
     parser.add_argument("--baseline-resolution", type=int, choices=(12, 14), default=14)
     parser.add_argument("--domain", choices=("full","mirror-y"), default="full")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--material-model", choices=("direct-yee","volume-average"))
+    parser.add_argument("--material-model", choices=("direct-yee","volume-average","residual-depth-only"))
     args = parser.parse_args()
     record = profile(args.geometry, args.resolution, args.baseline_resolution, args.domain, args.material_model)
     args.output.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")

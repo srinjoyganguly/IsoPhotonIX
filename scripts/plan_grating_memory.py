@@ -18,7 +18,7 @@ if __name__=='__main__':
     p.add_argument('--resolution',type=int,choices=(12,13,14,15,16,18,20,22,24),required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--grating-spectrum',choices=('standard','dense'),default='standard')
-    p.add_argument('--grating-material-model',choices=('volume-average','direct-yee'),default='volume-average')
+    p.add_argument('--grating-material-model',choices=('volume-average','direct-yee','residual-depth-only'),default='volume-average')
     p.add_argument('--reference',action='store_true',help='Compile the incident simulation instead of the device.')
     p.add_argument('--grating-domain',choices=('full','mirror-y'),default='full')
     p.add_argument('--observe-one-step',action='store_true',help='measure runtime allocation on an already executed mesh')

@@ -38,7 +38,7 @@ def monitoring_wavelengths(model):
 
 def settings(name, resolution, grating_material_model='volume-average', grating_spectrum='standard', grating_domain='full', resolve_weak_return=False):
     if resolve_weak_return:
-        use_control = ((name=='tidy3d' and resolution==16) or
+        use_control = ((name=='tidy3d' and (resolution==16 or grating_material_model=='residual-depth-only')) or
                        (name in ('tidy3d','lumerical') and grating_material_model=='direct-yee'))
         if not use_control or grating_domain!='mirror-y' or grating_spectrum!='standard':
             raise ValueError('Use the 16-cell mirror Tidy3D control or direct-Yee mirror vendor geometry.')
@@ -51,8 +51,10 @@ def settings(name, resolution, grating_material_model='volume-average', grating_
         raise ValueError('Choose a standard or dense grating spectrum.')
     if grating_spectrum=='dense' and (name!='lumerical' or resolution!=12):
         raise ValueError('The dense spectrum has a memory profile for the 12-cell Lumerical geometry only.')
-    if grating_material_model not in ('volume-average','direct-yee'):
+    if grating_material_model not in ('volume-average','direct-yee','residual-depth-only'):
         raise ValueError('Unknown grating material model.')
+    if grating_material_model=='residual-depth-only' and (name!='tidy3d' or not mirrors or resolution not in (12,14,16)):
+        raise ValueError('Depth isolation uses the mirror straight grating at the registered meshes.')
     if grating_material_model=='direct-yee' and name not in ('lumerical','tidy3d'):
         raise ValueError('Direct Yee-cell integration requires a supported published grating.')
     if name == 'lumerical' and resolution in ((12,14,16,18,20,22,24) if mirrors else (12,14,16)):
@@ -82,7 +84,7 @@ def settings(name, resolution, grating_material_model='volume-average', grating_
                 residual_slab_laterally_extended=matched)
     if mirrors:
         model['grating_domain']='mirror-y'
-    if matched and grating_material_model=='direct-yee':
+    if matched and grating_material_model!='volume-average':
         model['grating_material_model']=grating_material_model
     if matched and resolution >= 16:
         model['grating_allocator'] = 'platform'
@@ -269,6 +271,8 @@ def waist_source_type(m, lp):
 
 def memory_profile_name(m):
     qualifier = '-mirror' if m.get('grating_domain') == 'mirror-y' else ''
+    if m.get('grating_material_model')=='residual-depth-only':
+        return f"grating-memory-tidy3d-residual-depth{qualifier}-r{m['resolution']}.json"
     if m['geometry']=='tidy3d' and m.get('grating_material_model')=='direct-yee':
         return f"grating-memory-tidy3d-direct{qualifier}-r{m['resolution']}.json"
     if m['geometry']=='lumerical' and m['resolution']>20:
@@ -471,6 +475,9 @@ def native_stage(m, reference, *, memory_plan=False, observe_one_step=False, inc
     if not reference and m.get('grating_material_model')=='direct-yee':
         coverage = ansys.xy_coverage if fiber else straight_silicon_coverage
         ansys.silicon_on_yee_grid(m,axes,staggered,coverage)
+    elif not reference and m.get('grating_material_model')=='residual-depth-only':
+        from scripts.grating_residual_depth import apply
+        apply(m,axes,staggered)
     component_hash=tuple(digest(component) for component in staggered)
     port_section=1/staggered[:,px:px+1,sy:sy+py,sz:sz+pz] if (mirror and not reference) else None
     staggered=staggered[:,:,shift:,:]
@@ -737,6 +744,8 @@ def _locked_stage_archive(m, label, cache, wait_seconds, gpu_lock_fd, incident):
             sources.append(profile)
         if m.get('grating_spectrum') == 'dense':
             sources.append(ROOT/'docs/verification/v013-grating-dense-memory.json')
+    if m.get('grating_material_model')=='residual-depth-only':
+        sources.append(ROOT/'scripts/grating_residual_depth.py')
     sources.append(ROOT/"scripts/grating_mirror.py")
     identity={'settings':m,'stage':label,'cuda_identity':hardware,'sources':{p.name:file_hash(p) for p in sources},
               'versions':{name:importlib.metadata.version(name) for name in ('fdtdx','jax','jaxlib','numpy','tidy3d','scipy')}}
@@ -881,8 +890,8 @@ def main():
     parser.add_argument('--device',choices=['gpu'],required=True)
     parser.add_argument('--resolution',type=int,choices=(12,14,16,18,20,22,24),default=12)
     parser.add_argument('--geometry',choices=('compact','compact-narrow','tidy3d','lumerical','compact-radiation'),default='compact')
-    parser.add_argument('--grating-material-model',choices=('volume-average','direct-yee'),default='volume-average',
-                        help='Use volume averaging or integrate the silicon directly on the Yee cells.')
+    parser.add_argument('--grating-material-model',choices=('volume-average','direct-yee','residual-depth-only'),default='volume-average',
+                        help='Default volume averaging, full direct-cell integration, or the isolated residual-depth control.')
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--grating-spectrum',choices=('standard','dense'),default='standard',
                         help='Measure the published five samples, or 21 native wavelengths on the 12-cell Lumerical grid.')
