@@ -1,0 +1,1948 @@
+{
+  "schema": "isophotonix-periodic-te-qualification-results",
+  "protocol_sha256": "abb881f01a9bf2071e69bb55220e7fe63b3738378f388e04e4b57f0040c3998b",
+  "solver_source_sha256": "ff993766e6b4b6561ee36be720bf0b178fe3c2af46c1d7bc67696f08f036428d",
+  "gates": {
+    "continuum_energy_balance_absolute": 1e-10,
+    "uniform_film_complex_amplitude": 1e-10,
+    "fourier_15_to_31_power_absolute": 0.002,
+    "fourier_15_to_31_phase_rad": 0.02,
+    "meep_finest_total_R_and_T_absolute": 0.02,
+    "meep_finest_order_power_absolute": 0.02,
+    "meep_finest_phase_rad": 0.08,
+    "phase_min_power": 0.01,
+    "meep_independent_flux_closure_absolute": 0.005,
+    "meep_max_final_dft_relative_change": 0.0001
+  },
+  "studies": {
+    "tidy-tooth": {
+      "physical_scope": "Derived local planar tooth using the published etched cross-section. Oxide on both exterior sides. Finite taper, substrate cavity and Gaussian/fiber receiver are excluded. No numerical comparison of this cell's zero-order power with the published full-coupler efficiency.",
+      "vendor_geometry_source": "https://www.flexcompute.com/tidy3d/examples/notebooks/GratingCoupler/",
+      "basis_refinements": [
+        {
+          "half_orders": [
+            3,
+            7
+          ],
+          "maximum_power": 0.010298407271041476,
+          "maximum_eligible_phase_rad": 0.021106789554179883
+        },
+        {
+          "half_orders": [
+            7,
+            15
+          ],
+          "maximum_power": 0.00183596293611471,
+          "maximum_eligible_phase_rad": 0.0038470204105135347
+        },
+        {
+          "half_orders": [
+            15,
+            31
+          ],
+          "maximum_power": 0.00020247570139730886,
+          "maximum_eligible_phase_rad": 0.00042649494840464017
+        }
+      ],
+      "maximum_normal_power_residual": 5.495603971894525e-15,
+      "native_meshes": [
+        {
+          "file": "tidy-tooth-nx16.json",
+          "sha256": "eb386172f3c396f394a90459f69bff670af41413331317291962ac64b63b88b5",
+          "source_sha256": "8413536037d9eb0fe2e77839961b13c3db1de6561b6c7255e56a2458dcc8f897",
+          "protocol_sha256": "abb881f01a9bf2071e69bb55220e7fe63b3738378f388e04e4b57f0040c3998b",
+          "dimensions": [
+            16,
+            165
+          ],
+          "cells_per_period": 16,
+          "windows_um_c": [
+            320,
+            80
+          ],
+          "applied_period_um": 0.62,
+          "planes_um": {
+            "source": -2.05375,
+            "incident_monitor": -1.085,
+            "front": -0.13,
+            "rear": 0.13,
+            "transmission_monitor": 1.085
+          },
+          "stages": {
+            "reference": {
+              "wall_s": 0.7705636779992346,
+              "time_steps": 24087,
+              "time_um_c": 466.685625,
+              "dft_drift": [
+                4.968670476069923e-14,
+                2.9254381210425196e-14,
+                2.7157287380700313e-14,
+                4.788519646920406e-14,
+                7.202754739308299e-14
+              ]
+            },
+            "device": {
+              "wall_s": 0.7443554729998141,
+              "time_steps": 24087,
+              "time_um_c": 466.685625,
+              "dft_drift": [
+                2.5239708186829915e-07,
+                2.6348413173690117e-07,
+                3.2620267963338125e-07,
+                4.858822773184706e-07,
+                8.246077092960672e-07
+              ]
+            }
+          },
+          "meep_version": "1.35.0",
+          "actual_device": "CPU",
+          "total_wall_seconds": 1.5226769700002478,
+          "max_dft_drift": 8.246077092960672e-07,
+          "flux_closure": 1.3639290998956888e-05,
+          "maximum_spurious_reference_backward_amplitude": 0.003420215740419893,
+          "signed_orders": [
+            0
+          ],
+          "comparisons": {
+            "r": {
+              "order_power_error": [
+                [
+                  -0.028143665021845288
+                ],
+                [
+                  -0.023854300690851038
+                ],
+                [
+                  -0.015057719404760694
+                ],
+                [
+                  0.009969807526387153
+                ],
+                [
+                  0.13789470688015573
+                ]
+              ],
+              "maximum_order_power_error": 0.13789470688015573,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.15664432058242603
+                ],
+                [
+                  -0.19240083811051237
+                ],
+                [
+                  -0.25686917664946185
+                ],
+                [
+                  -0.36406614373360896
+                ],
+                [
+                  -0.5139727119333004
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.5139727119333004
+            },
+            "t": {
+              "order_power_error": [
+                [
+                  0.02814244313624037
+                ],
+                [
+                  0.023857294454824318
+                ],
+                [
+                  0.015066318624638253
+                ],
+                [
+                  -0.0099566429885809
+                ],
+                [
+                  -0.13788104114552457
+                ]
+              ],
+              "maximum_order_power_error": 0.13788104114552457,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.09247669052844121
+                ],
+                [
+                  -0.09705712899524264
+                ],
+                [
+                  -0.10787013521993964
+                ],
+                [
+                  -0.137926377841369
+                ],
+                [
+                  -0.25728079948215976
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.25728079948215976
+            }
+          },
+          "maximum_integrated_R_error": 0.13789470584386088,
+          "maximum_integrated_T_error": 0.13788106655285648,
+          "checks": {
+            "separate_integrated_flux": false,
+            "signed_orders": false,
+            "qualified_phases": false,
+            "flux_closure": true,
+            "temporal_drift": true
+          }
+        },
+        {
+          "file": "tidy-tooth-nx32.json",
+          "sha256": "ad1a804540d067d170f6d425a2d0fcdd100399c10d10b67f94b8b0ce57915fb5",
+          "source_sha256": "8413536037d9eb0fe2e77839961b13c3db1de6561b6c7255e56a2458dcc8f897",
+          "protocol_sha256": "abb881f01a9bf2071e69bb55220e7fe63b3738378f388e04e4b57f0040c3998b",
+          "dimensions": [
+            32,
+            330
+          ],
+          "cells_per_period": 32,
+          "windows_um_c": [
+            320,
+            80
+          ],
+          "applied_period_um": 0.62,
+          "planes_um": {
+            "source": -2.05375,
+            "incident_monitor": -1.1043749999999999,
+            "front": -0.13,
+            "rear": 0.13,
+            "transmission_monitor": 1.1043749999999999
+          },
+          "stages": {
+            "reference": {
+              "wall_s": 2.4350090400002955,
+              "time_steps": 48173,
+              "time_um_c": 466.6759375,
+              "dft_drift": [
+                1.9257553044719196e-14,
+                1.8970698009750025e-14,
+                1.2735973978567748e-14,
+                2.5171492247533487e-14,
+                3.1504053289343036e-14
+              ]
+            },
+            "device": {
+              "wall_s": 2.455338063999079,
+              "time_steps": 48173,
+              "time_um_c": 466.6759375,
+              "dft_drift": [
+                1.764885205182434e-07,
+                1.8877403171396436e-07,
+                2.51830311937054e-07,
+                4.185566293254468e-07,
+                7.62537107695236e-07
+              ]
+            }
+          },
+          "meep_version": "1.35.0",
+          "actual_device": "CPU",
+          "total_wall_seconds": 4.913596921000135,
+          "max_dft_drift": 7.62537107695236e-07,
+          "flux_closure": 7.929173855281135e-07,
+          "maximum_spurious_reference_backward_amplitude": 0.0008540108374969117,
+          "signed_orders": [
+            0
+          ],
+          "comparisons": {
+            "r": {
+              "order_power_error": [
+                [
+                  -0.004011357350232031
+                ],
+                [
+                  -0.0032509073774810993
+                ],
+                [
+                  -0.001331186175087401
+                ],
+                [
+                  0.0054544120856789
+                ],
+                [
+                  0.047559963124712334
+                ]
+              ],
+              "maximum_order_power_error": 0.047559963124712334,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.030265844248971444
+                ],
+                [
+                  -0.03794158450695549
+                ],
+                [
+                  -0.05277187105708181
+                ],
+                [
+                  -0.07888087366524778
+                ],
+                [
+                  -0.12413644674311818
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.12413644674311818
+            },
+            "t": {
+              "order_power_error": [
+                [
+                  0.004011088871233137
+                ],
+                [
+                  0.003250962335283769
+                ],
+                [
+                  0.0013316022956019191
+                ],
+                [
+                  -0.0054536194290677464
+                ],
+                [
+                  -0.04755918854701946
+                ]
+              ],
+              "maximum_order_power_error": 0.04755918854701946,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.02004249329034786
+                ],
+                [
+                  -0.0211410708575237
+                ],
+                [
+                  -0.02404308968192058
+                ],
+                [
+                  -0.03289721184679952
+                ],
+                [
+                  -0.07222289764461579
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.07222289764461579
+            }
+          },
+          "maximum_integrated_R_error": 0.047559963098640134,
+          "maximum_integrated_T_error": 0.047559188598308655,
+          "checks": {
+            "separate_integrated_flux": false,
+            "signed_orders": false,
+            "qualified_phases": false,
+            "flux_closure": true,
+            "temporal_drift": true
+          }
+        },
+        {
+          "file": "tidy-tooth-nx64.json",
+          "sha256": "6d5cbc45ff65b6c0843528290075b0e11b5b142bdec9be35043b424da70624d0",
+          "source_sha256": "8413536037d9eb0fe2e77839961b13c3db1de6561b6c7255e56a2458dcc8f897",
+          "protocol_sha256": "abb881f01a9bf2071e69bb55220e7fe63b3738378f388e04e4b57f0040c3998b",
+          "dimensions": [
+            64,
+            661
+          ],
+          "cells_per_period": 64,
+          "windows_um_c": [
+            320,
+            80
+          ],
+          "applied_period_um": 0.62,
+          "planes_um": {
+            "source": -2.05375,
+            "incident_monitor": -1.1043749999999999,
+            "front": -0.13,
+            "rear": 0.13,
+            "transmission_monitor": 1.1043749999999999
+          },
+          "stages": {
+            "reference": {
+              "wall_s": 11.240899469999931,
+              "time_steps": 96345,
+              "time_um_c": 466.67109375,
+              "dft_drift": [
+                9.966617267436651e-15,
+                8.300347239472431e-15,
+                1.1198967519142114e-14,
+                8.430677305720871e-15,
+                7.415324877861959e-15
+              ]
+            },
+            "device": {
+              "wall_s": 11.269555572000172,
+              "time_steps": 96345,
+              "time_um_c": 466.67109375,
+              "dft_drift": [
+                2.003982634377047e-07,
+                2.0960323076562886e-07,
+                2.803497413386558e-07,
+                4.840761900907943e-07,
+                9.609596974044434e-07
+              ]
+            }
+          },
+          "meep_version": "1.35.0",
+          "actual_device": "CPU",
+          "total_wall_seconds": 22.59221470400007,
+          "max_dft_drift": 9.609596974044434e-07,
+          "flux_closure": 5.932419666621058e-08,
+          "maximum_spurious_reference_backward_amplitude": 0.00021342881286121423,
+          "signed_orders": [
+            0
+          ],
+          "comparisons": {
+            "r": {
+              "order_power_error": [
+                [
+                  -0.002819298418648225
+                ],
+                [
+                  -0.0026841217526203665
+                ],
+                [
+                  -0.0025482039860072747
+                ],
+                [
+                  -0.0025424324287220135
+                ],
+                [
+                  -0.003858172817923
+                ]
+              ],
+              "maximum_order_power_error": 0.003858172817923,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.008564817431719683
+                ],
+                [
+                  -0.009877267011356503
+                ],
+                [
+                  -0.012092375107512404
+                ],
+                [
+                  -0.014709298495874453
+                ],
+                [
+                  -0.013135483864950812
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.014709298495874453
+            },
+            "t": {
+              "order_power_error": [
+                [
+                  0.002819305578499409
+                ],
+                [
+                  0.0026841117891550637
+                ],
+                [
+                  0.002548263296253128
+                ],
+                [
+                  0.002542450990509759
+                ],
+                [
+                  0.0038581688254154534
+                ]
+              ],
+              "maximum_order_power_error": 0.0038581688254154534,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.004727390714521259
+                ],
+                [
+                  -0.004570015900027277
+                ],
+                [
+                  -0.004340964275740728
+                ],
+                [
+                  -0.0038624357649378587
+                ],
+                [
+                  -0.0019450469138656977
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.004727390714521259
+            }
+          },
+          "maximum_integrated_R_error": 0.0038581728167424445,
+          "maximum_integrated_T_error": 0.0038581688252730117,
+          "checks": {
+            "separate_integrated_flux": true,
+            "signed_orders": true,
+            "qualified_phases": true,
+            "flux_closure": true,
+            "temporal_drift": true
+          }
+        }
+      ],
+      "finest_checks": {
+        "separate_integrated_flux": true,
+        "signed_orders": true,
+        "qualified_phases": true,
+        "flux_closure": true,
+        "temporal_drift": true,
+        "basis_power": true,
+        "basis_phase": true,
+        "fourier_normal_power_balance": true
+      },
+      "passed": true
+    },
+    "ansys-tooth": {
+      "physical_scope": "Local straightening of a curved tooth in the filed grating. Matched wavelength-independent index at the comparison anchor. Integrated chip/fiber efficiencies are distinct observables.",
+      "vendor_geometry_source": "https://optics.ansys.com/hc/en-us/articles/360042305334-Grating-coupler",
+      "basis_refinements": [
+        {
+          "half_orders": [
+            3,
+            7
+          ],
+          "maximum_power": 0.0007327012368866237,
+          "maximum_eligible_phase_rad": 0.0010805113138995098
+        },
+        {
+          "half_orders": [
+            7,
+            15
+          ],
+          "maximum_power": 6.64262481347988e-05,
+          "maximum_eligible_phase_rad": 0.00010214569180581734
+        },
+        {
+          "half_orders": [
+            15,
+            31
+          ],
+          "maximum_power": 8.949613599040784e-06,
+          "maximum_eligible_phase_rad": 1.458688134875828e-05
+        }
+      ],
+      "maximum_normal_power_residual": 2.1094237467877974e-15,
+      "native_meshes": [
+        {
+          "file": "ansys-tooth-nx16.json",
+          "sha256": "fbd4b15f3d92709759b7b38f4494b8e502055437ba814bc981e1d61353f83d74",
+          "source_sha256": "8413536037d9eb0fe2e77839961b13c3db1de6561b6c7255e56a2458dcc8f897",
+          "protocol_sha256": "abb881f01a9bf2071e69bb55220e7fe63b3738378f388e04e4b57f0040c3998b",
+          "dimensions": [
+            16,
+            153
+          ],
+          "cells_per_period": 16,
+          "windows_um_c": [
+            160,
+            40
+          ],
+          "applied_period_um": 0.6713,
+          "planes_um": {
+            "source": -2.05585625,
+            "incident_monitor": -1.0908625,
+            "front": -0.11,
+            "rear": 0.11,
+            "transmission_monitor": 1.0908625
+          },
+          "stages": {
+            "reference": {
+              "wall_s": 0.46705025899973407,
+              "time_steps": 12712,
+              "time_um_c": 266.673925,
+              "dft_drift": [
+                1.2574104811569115e-13,
+                1.1910053428337308e-13,
+                1.31300081755534e-13,
+                8.194458007202971e-14,
+                1.968461829270245e-13
+              ]
+            },
+            "device": {
+              "wall_s": 0.4545380879990262,
+              "time_steps": 12712,
+              "time_um_c": 266.673925,
+              "dft_drift": [
+                4.1831447123117934e-07,
+                4.915504804700743e-07,
+                5.427152508253411e-07,
+                7.305053050088194e-07,
+                1.3873567753222332e-06
+              ]
+            }
+          },
+          "meep_version": "1.35.0",
+          "actual_device": "CPU",
+          "total_wall_seconds": 0.9294521729989356,
+          "max_dft_drift": 1.3873567753222332e-06,
+          "flux_closure": 6.8694273194225275e-06,
+          "maximum_spurious_reference_backward_amplitude": 0.004076239541205299,
+          "signed_orders": [
+            0
+          ],
+          "comparisons": {
+            "r": {
+              "order_power_error": [
+                [
+                  0.02547646607265519
+                ],
+                [
+                  0.026634982107387406
+                ],
+                [
+                  0.028930214728895287
+                ],
+                [
+                  0.033358793139786014
+                ],
+                [
+                  0.04194919394172292
+                ]
+              ],
+              "maximum_order_power_error": 0.04194919394172292,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.0966302992996385
+                ],
+                [
+                  -0.08920808888872964
+                ],
+                [
+                  -0.08412942660926943
+                ],
+                [
+                  -0.0817364699383566
+                ],
+                [
+                  -0.08347740655662508
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.0966302992996385
+            },
+            "t": {
+              "order_power_error": [
+                [
+                  -0.025479152936849325
+                ],
+                [
+                  -0.026635988718956116
+                ],
+                [
+                  -0.028927877278701275
+                ],
+                [
+                  -0.03335312333667273
+                ],
+                [
+                  -0.04194233781823209
+                ]
+              ],
+              "maximum_order_power_error": 0.04194233781823209,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.07971848909701583
+                ],
+                [
+                  -0.07724287077182881
+                ],
+                [
+                  -0.07643917634464494
+                ],
+                [
+                  -0.07826424481705035
+                ],
+                [
+                  -0.08500624860189512
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.08500624860189512
+            }
+          },
+          "maximum_integrated_R_error": 0.041949187236421714,
+          "maximum_integrated_T_error": 0.04194231780910118,
+          "checks": {
+            "separate_integrated_flux": false,
+            "signed_orders": false,
+            "qualified_phases": false,
+            "flux_closure": true,
+            "temporal_drift": true
+          }
+        },
+        {
+          "file": "ansys-tooth-nx32.json",
+          "sha256": "2f453547f783e326cca0f140956ff9414289c15024e2fdeaa4e4c5fc7ba72a79",
+          "source_sha256": "8413536037d9eb0fe2e77839961b13c3db1de6561b6c7255e56a2458dcc8f897",
+          "protocol_sha256": "abb881f01a9bf2071e69bb55220e7fe63b3738378f388e04e4b57f0040c3998b",
+          "dimensions": [
+            32,
+            305
+          ],
+          "cells_per_period": 32,
+          "windows_um_c": [
+            160,
+            40
+          ],
+          "applied_period_um": 0.6713,
+          "planes_um": {
+            "source": -2.05585625,
+            "incident_monitor": -1.0908625,
+            "front": -0.11,
+            "rear": 0.11,
+            "transmission_monitor": 1.0908625
+          },
+          "stages": {
+            "reference": {
+              "wall_s": 1.2976335359999212,
+              "time_steps": 25424,
+              "time_um_c": 266.673925,
+              "dft_drift": [
+                3.792715110778023e-14,
+                4.301554296739551e-14,
+                3.84591176148645e-14,
+                3.251970792258883e-14,
+                6.096594576235438e-14
+              ]
+            },
+            "device": {
+              "wall_s": 1.2904032149999694,
+              "time_steps": 25424,
+              "time_um_c": 266.673925,
+              "dft_drift": [
+                3.872315747093345e-07,
+                4.7012857793994845e-07,
+                4.794549705928071e-07,
+                7.355724296578751e-07,
+                1.289163783172366e-06
+              ]
+            }
+          },
+          "meep_version": "1.35.0",
+          "actual_device": "CPU",
+          "total_wall_seconds": 2.6096899330004817,
+          "max_dft_drift": 1.289163783172366e-06,
+          "flux_closure": 3.6593856544975267e-07,
+          "maximum_spurious_reference_backward_amplitude": 0.0010095128503483583,
+          "signed_orders": [
+            0
+          ],
+          "comparisons": {
+            "r": {
+              "order_power_error": [
+                [
+                  0.005673117159263552
+                ],
+                [
+                  0.005682283628120621
+                ],
+                [
+                  0.005910685010792394
+                ],
+                [
+                  0.006598851682727447
+                ],
+                [
+                  0.008275855677405408
+                ]
+              ],
+              "maximum_order_power_error": 0.008275855677405408,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.023249815073422265
+                ],
+                [
+                  -0.021048391649896244
+                ],
+                [
+                  -0.019256662778758347
+                ],
+                [
+                  -0.017920566425001033
+                ],
+                [
+                  -0.017337163393329934
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.023249815073422265
+            },
+            "t": {
+              "order_power_error": [
+                [
+                  -0.005673480969453193
+                ],
+                [
+                  -0.005682615036787575
+                ],
+                [
+                  -0.005910754940146368
+                ],
+                [
+                  -0.006598828981599358
+                ],
+                [
+                  -0.008275699802653802
+                ]
+              ],
+              "maximum_order_power_error": 0.008275699802653802,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.019495553952099412
+                ],
+                [
+                  -0.01873205362500631
+                ],
+                [
+                  -0.018364148225611915
+                ],
+                [
+                  -0.01864643750126513
+                ],
+                [
+                  -0.02021285009610653
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.02021285009610653
+            }
+          },
+          "maximum_integrated_R_error": 0.008275855764636408,
+          "maximum_integrated_T_error": 0.008275699583226326,
+          "checks": {
+            "separate_integrated_flux": true,
+            "signed_orders": true,
+            "qualified_phases": true,
+            "flux_closure": true,
+            "temporal_drift": true
+          }
+        },
+        {
+          "file": "ansys-tooth-nx64.json",
+          "sha256": "91d1936a3ede76a5469cae31468ef201871d308687aa543abfe146be88ee45b5",
+          "source_sha256": "8413536037d9eb0fe2e77839961b13c3db1de6561b6c7255e56a2458dcc8f897",
+          "protocol_sha256": "abb881f01a9bf2071e69bb55220e7fe63b3738378f388e04e4b57f0040c3998b",
+          "dimensions": [
+            64,
+            610
+          ],
+          "cells_per_period": 64,
+          "windows_um_c": [
+            160,
+            40
+          ],
+          "applied_period_um": 0.6713,
+          "planes_um": {
+            "source": -2.0453671875,
+            "incident_monitor": -1.1013515625,
+            "front": -0.11,
+            "rear": 0.11,
+            "transmission_monitor": 1.1013515625
+          },
+          "stages": {
+            "reference": {
+              "wall_s": 5.448643089999678,
+              "time_steps": 50847,
+              "time_um_c": 266.66868046875,
+              "dft_drift": [
+                1.2515404717788262e-14,
+                1.251886235653391e-14,
+                1.725371756229593e-14,
+                9.876635028059627e-15,
+                1.5661478692978707e-14
+              ]
+            },
+            "device": {
+              "wall_s": 5.635647607999999,
+              "time_steps": 50847,
+              "time_um_c": 266.66868046875,
+              "dft_drift": [
+                4.046989254342247e-07,
+                5.274270176206849e-07,
+                5.319326982104475e-07,
+                8.312897455822967e-07,
+                1.4471889121119156e-06
+              ]
+            }
+          },
+          "meep_version": "1.35.0",
+          "actual_device": "CPU",
+          "total_wall_seconds": 11.159079409999322,
+          "max_dft_drift": 1.4471889121119156e-06,
+          "flux_closure": 7.430099013827629e-08,
+          "maximum_spurious_reference_backward_amplitude": 0.00025160746931556855,
+          "signed_orders": [
+            0
+          ],
+          "comparisons": {
+            "r": {
+              "order_power_error": [
+                [
+                  0.0016968346122762101
+                ],
+                [
+                  0.0018261325879027623
+                ],
+                [
+                  0.0020614719203361775
+                ],
+                [
+                  0.002493046610328009
+                ],
+                [
+                  0.0033082322250655993
+                ]
+              ],
+              "maximum_order_power_error": 0.0033082322250655993,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.007027175832453099
+                ],
+                [
+                  -0.006305106105313623
+                ],
+                [
+                  -0.00578584703429129
+                ],
+                [
+                  -0.0054965492528487765
+                ],
+                [
+                  -0.005565731986134267
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.007027175832453099
+            },
+            "t": {
+              "order_power_error": [
+                [
+                  -0.0016968327739783629
+                ],
+                [
+                  -0.001826058610887804
+                ],
+                [
+                  -0.002061434271482865
+                ],
+                [
+                  -0.0024931209291099155
+                ],
+                [
+                  -0.0033081759793180954
+                ]
+              ],
+              "maximum_order_power_error": 0.0033081759793180954,
+              "eligible_phases": [
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ],
+                [
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.0044609652378949085
+                ],
+                [
+                  -0.004371530468675054
+                ],
+                [
+                  -0.004434118079523297
+                ],
+                [
+                  -0.004740636137618394
+                ],
+                [
+                  -0.005513998516371651
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.005513998516371651
+            }
+          },
+          "maximum_integrated_R_error": 0.0033082322236390738,
+          "maximum_integrated_T_error": 0.0033081759900218666,
+          "checks": {
+            "separate_integrated_flux": true,
+            "signed_orders": true,
+            "qualified_phases": true,
+            "flux_closure": true,
+            "temporal_drift": true
+          }
+        }
+      ],
+      "finest_checks": {
+        "separate_integrated_flux": true,
+        "signed_orders": true,
+        "qualified_phases": true,
+        "flux_closure": true,
+        "temporal_drift": true,
+        "basis_power": true,
+        "basis_phase": true,
+        "fourier_normal_power_balance": true
+      },
+      "passed": true
+    },
+    "multiorder": {
+      "physical_scope": "Plane-wave finite depth grating with three propagating orders per exterior at normal incidence; tests symmetry and weak reflections.",
+      "vendor_geometry_source": null,
+      "basis_refinements": [
+        {
+          "half_orders": [
+            3,
+            7
+          ],
+          "maximum_power": 0.3624049461039198,
+          "maximum_eligible_phase_rad": 3.092450098134866
+        },
+        {
+          "half_orders": [
+            7,
+            15
+          ],
+          "maximum_power": 0.01819274607528909,
+          "maximum_eligible_phase_rad": 0.11545168327805552
+        },
+        {
+          "half_orders": [
+            15,
+            31
+          ],
+          "maximum_power": 0.0024231114541471976,
+          "maximum_eligible_phase_rad": 0.014879022202850008
+        }
+      ],
+      "maximum_normal_power_residual": 1.5543122344752192e-15,
+      "native_meshes": [
+        {
+          "file": "multiorder-nx16.json",
+          "sha256": "8c84255741e8fd57fab2eecea37300b846b1cd41abcfcb45fa8824d647e2d4e9",
+          "source_sha256": "8413536037d9eb0fe2e77839961b13c3db1de6561b6c7255e56a2458dcc8f897",
+          "protocol_sha256": "abb881f01a9bf2071e69bb55220e7fe63b3738378f388e04e4b57f0040c3998b",
+          "dimensions": [
+            16,
+            41
+          ],
+          "cells_per_period": 16,
+          "windows_um_c": [
+            160,
+            40
+          ],
+          "applied_period_um": 2.5,
+          "planes_um": {
+            "source": -2.03125,
+            "incident_monitor": -1.09375,
+            "front": -0.15,
+            "rear": 0.15,
+            "transmission_monitor": 1.09375
+          },
+          "stages": {
+            "reference": {
+              "wall_s": 0.13256692600043607,
+              "time_steps": 3414,
+              "time_um_c": 266.71875,
+              "dft_drift": [
+                3.965595485140886e-13,
+                2.5774669934583297e-13,
+                2.9871352805336044e-13,
+                2.9060002268192706e-13,
+                3.416961196240807e-13
+              ]
+            },
+            "device": {
+              "wall_s": 0.13859174000026542,
+              "time_steps": 3414,
+              "time_um_c": 266.71875,
+              "dft_drift": [
+                1.3394001889346907e-07,
+                1.384058175173923e-07,
+                1.8815737971361047e-07,
+                3.311524328482919e-07,
+                5.638910286240932e-07
+              ]
+            }
+          },
+          "meep_version": "1.35.0",
+          "actual_device": "CPU",
+          "total_wall_seconds": 0.2747111530006805,
+          "max_dft_drift": 5.638910286240932e-07,
+          "flux_closure": 0.02125347313256154,
+          "maximum_spurious_reference_backward_amplitude": 0.029323374224765216,
+          "signed_orders": [
+            -1,
+            0,
+            1
+          ],
+          "comparisons": {
+            "r": {
+              "order_power_error": [
+                [
+                  0.01774716035852466,
+                  0.03770598970971072,
+                  0.017747160358527504
+                ],
+                [
+                  0.01799271150196583,
+                  0.048127957814913795,
+                  0.017992711501967247
+                ],
+                [
+                  0.01431252670048622,
+                  0.06832329071083348,
+                  0.01431252670048374
+                ],
+                [
+                  -0.0013498286083308188,
+                  0.06799068891935547,
+                  -0.001349828608335735
+                ],
+                [
+                  -0.01214206006922654,
+                  -0.00509702504027542,
+                  -0.012142060069228477
+                ]
+              ],
+              "maximum_order_power_error": 0.06832329071083348,
+              "eligible_phases": [
+                [
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  null,
+                  -0.4442245600539339,
+                  null
+                ],
+                [
+                  null,
+                  -0.3920229607283988,
+                  null
+                ],
+                [
+                  null,
+                  -0.3825863767137116,
+                  null
+                ],
+                [
+                  -0.7464136389408914,
+                  -0.5006106160322625,
+                  -0.7464136389411128
+                ],
+                [
+                  -1.4809422791981164,
+                  -0.19272018869278734,
+                  -1.480942279198029
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 1.4809422791981164
+            },
+            "t": {
+              "order_power_error": [
+                [
+                  -0.08104142165333317,
+                  0.08772812856825674,
+                  -0.08104142165332512
+                ],
+                [
+                  -0.07468573194090597,
+                  0.06411799220424369,
+                  -0.07468573194091072
+                ],
+                [
+                  -0.07775238996188172,
+                  0.05722963651811841,
+                  -0.07775238996188813
+                ],
+                [
+                  -0.1295623784652567,
+                  0.19206316987714256,
+                  -0.1295623784652722
+                ],
+                [
+                  -0.038879257200290285,
+                  0.10525071191085644,
+                  -0.03887925720029235
+                ]
+              ],
+              "maximum_order_power_error": 0.19206316987714256,
+              "eligible_phases": [
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.24705226420000467,
+                  -0.3217258107113381,
+                  -0.24705226419999038
+                ],
+                [
+                  -0.2665870824457547,
+                  -0.29678537809293054,
+                  -0.26658708244578294
+                ],
+                [
+                  -0.3532101225002365,
+                  -0.24510437717569958,
+                  -0.3532101225002222
+                ],
+                [
+                  -0.520075440837177,
+                  -0.23746938216056043,
+                  -0.5200754408371288
+                ],
+                [
+                  0.6583495443731429,
+                  -0.36478550022086226,
+                  0.6583495443730606
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.6583495443731429
+            }
+          },
+          "maximum_integrated_R_error": 0.09760995348087842,
+          "maximum_integrated_T_error": 0.07876662615640884,
+          "checks": {
+            "separate_integrated_flux": false,
+            "signed_orders": false,
+            "qualified_phases": false,
+            "flux_closure": false,
+            "temporal_drift": true
+          }
+        },
+        {
+          "file": "multiorder-nx32.json",
+          "sha256": "d2d0370a49fa6695064b8531d80474c62baa7b9899b073ced6768b1cbbf55bb2",
+          "source_sha256": "8413536037d9eb0fe2e77839961b13c3db1de6561b6c7255e56a2458dcc8f897",
+          "protocol_sha256": "abb881f01a9bf2071e69bb55220e7fe63b3738378f388e04e4b57f0040c3998b",
+          "dimensions": [
+            32,
+            82
+          ],
+          "cells_per_period": 32,
+          "windows_um_c": [
+            160,
+            40
+          ],
+          "applied_period_um": 2.5,
+          "planes_um": {
+            "source": -2.03125,
+            "incident_monitor": -1.09375,
+            "front": -0.15,
+            "rear": 0.15,
+            "transmission_monitor": 1.09375
+          },
+          "stages": {
+            "reference": {
+              "wall_s": 0.2997598919992015,
+              "time_steps": 6827,
+              "time_um_c": 266.6796875,
+              "dft_drift": [
+                3.0080675968427705e-13,
+                1.610729137316006e-13,
+                1.7105413701331024e-13,
+                2.540615262066792e-13,
+                1.3377283730208554e-13
+              ]
+            },
+            "device": {
+              "wall_s": 0.26893723899956967,
+              "time_steps": 6827,
+              "time_um_c": 266.6796875,
+              "dft_drift": [
+                4.607701913710156e-07,
+                4.571378904963114e-07,
+                7.432998885474262e-07,
+                1.0859806365048498e-06,
+                1.5837863353078603e-06
+              ]
+            }
+          },
+          "meep_version": "1.35.0",
+          "actual_device": "CPU",
+          "total_wall_seconds": 0.5756741130007867,
+          "max_dft_drift": 1.5837863353078603e-06,
+          "flux_closure": 0.0043777137274455535,
+          "maximum_spurious_reference_backward_amplitude": 0.0068925301107277855,
+          "signed_orders": [
+            -1,
+            0,
+            1
+          ],
+          "comparisons": {
+            "r": {
+              "order_power_error": [
+                [
+                  0.005152295656593368,
+                  0.011152660461797935,
+                  0.0051522956565962195
+                ],
+                [
+                  0.004816253658193766,
+                  0.014538402224959363,
+                  0.004816253658195182
+                ],
+                [
+                  0.0027541502367087467,
+                  0.02143497961890145,
+                  0.0027541502367062452
+                ],
+                [
+                  -0.00333914976572193,
+                  0.0074150015030460675,
+                  -0.0033391497657268513
+                ],
+                [
+                  -2.9866136181243286e-05,
+                  -0.010918811186202824,
+                  -2.9866136183189645e-05
+                ]
+              ],
+              "maximum_order_power_error": 0.02143497961890145,
+              "eligible_phases": [
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.07720247054239274,
+                  -0.11748306858435179,
+                  -0.07720247054236351
+                ],
+                [
+                  -0.09787498976408208,
+                  -0.11459794454547993,
+                  -0.09787498976417053
+                ],
+                [
+                  -0.17957835767733804,
+                  -0.13714769412875705,
+                  -0.17957835767731326
+                ],
+                [
+                  -0.5188266869184338,
+                  -0.20908404852132503,
+                  -0.5188266869186549
+                ],
+                [
+                  -0.524518749669193,
+                  -0.02595844523768637,
+                  -0.5245187496691059
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.524518749669193
+            },
+            "t": {
+              "order_power_error": [
+                [
+                  -0.018408566264060955,
+                  0.015296095937169407,
+                  -0.018408566264052906
+                ],
+                [
+                  -0.017707708755184376,
+                  0.011180541442336989,
+                  -0.017707708755189122
+                ],
+                [
+                  -0.023890196464082913,
+                  0.02076172652066116,
+                  -0.023890196464089325
+                ],
+                [
+                  -0.05037305370906084,
+                  0.09989683678591177,
+                  -0.05037305370907626
+                ],
+                [
+                  0.0032030897325506028,
+                  0.004461411218415812,
+                  0.0032030897325485315
+                ]
+              ],
+              "maximum_order_power_error": 0.09989683678591177,
+              "eligible_phases": [
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.06268052892808279,
+                  -0.06835086856558802,
+                  -0.06268052892806848
+                ],
+                [
+                  -0.0772144684376046,
+                  -0.0579776717741852,
+                  -0.07721446843763283
+                ],
+                [
+                  -0.12296829492018971,
+                  -0.03669790058785551,
+                  -0.12296829492017537
+                ],
+                [
+                  -0.16426359410922603,
+                  -0.06665978621042319,
+                  -0.16426359410917754
+                ],
+                [
+                  0.3443586241930368,
+                  -0.10227116764249668,
+                  0.3443586241929546
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.3443586241930368
+            }
+          },
+          "maximum_integrated_R_error": 0.027329434088204596,
+          "maximum_integrated_T_error": 0.02332045552436024,
+          "checks": {
+            "separate_integrated_flux": false,
+            "signed_orders": false,
+            "qualified_phases": false,
+            "flux_closure": true,
+            "temporal_drift": true
+          }
+        },
+        {
+          "file": "multiorder-nx64.json",
+          "sha256": "03446bfcc96f2f2251bf127b6bded501b9a19ccd873cf041e61e8b0ddac03f7d",
+          "source_sha256": "8413536037d9eb0fe2e77839961b13c3db1de6561b6c7255e56a2458dcc8f897",
+          "protocol_sha256": "abb881f01a9bf2071e69bb55220e7fe63b3738378f388e04e4b57f0040c3998b",
+          "dimensions": [
+            64,
+            164
+          ],
+          "cells_per_period": 64,
+          "windows_um_c": [
+            160,
+            40
+          ],
+          "applied_period_um": 2.5,
+          "planes_um": {
+            "source": -2.03125,
+            "incident_monitor": -1.09375,
+            "front": -0.15,
+            "rear": 0.15,
+            "transmission_monitor": 1.09375
+          },
+          "stages": {
+            "reference": {
+              "wall_s": 0.7360734510002658,
+              "time_steps": 13654,
+              "time_um_c": 266.6796875,
+              "dft_drift": [
+                6.831081160745282e-14,
+                4.630451078563936e-14,
+                3.868267811469244e-14,
+                6.486833229122646e-14,
+                3.735876461619289e-14
+              ]
+            },
+            "device": {
+              "wall_s": 0.746570690000226,
+              "time_steps": 13654,
+              "time_um_c": 266.6796875,
+              "dft_drift": [
+                4.351829012731771e-07,
+                4.526938344459184e-07,
+                7.285539665286392e-07,
+                1.019334149609517e-06,
+                1.2987872274998105e-06
+              ]
+            }
+          },
+          "meep_version": "1.35.0",
+          "actual_device": "CPU",
+          "total_wall_seconds": 1.5031121510000958,
+          "max_dft_drift": 1.2987872274998105e-06,
+          "flux_closure": 0.0010460253752681004,
+          "maximum_spurious_reference_backward_amplitude": 0.0016712391094809735,
+          "signed_orders": [
+            -1,
+            0,
+            1
+          ],
+          "comparisons": {
+            "r": {
+              "order_power_error": [
+                [
+                  0.001309403934219893,
+                  0.002528711323327007,
+                  0.0013094039342227345
+                ],
+                [
+                  0.001252038952322728,
+                  0.0032408796293940806,
+                  0.0012520389523241575
+                ],
+                [
+                  0.0007727429882875975,
+                  0.004788203931624629,
+                  0.0007727429882851203
+                ],
+                [
+                  -0.0006833194063014403,
+                  0.001732967424412285,
+                  -0.0006833194063063461
+                ],
+                [
+                  -3.884724452333718e-05,
+                  -0.0006919335897024939,
+                  -3.884724452528007e-05
+                ]
+              ],
+              "maximum_order_power_error": 0.004788203931624629,
+              "eligible_phases": [
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.014311071539926048,
+                  -0.023670662868611372,
+                  -0.014311071539896407
+                ],
+                [
+                  -0.016183766709750243,
+                  -0.0219823787842838,
+                  -0.01618376670983807
+                ],
+                [
+                  -0.028247435032177557,
+                  -0.024936650332678417,
+                  -0.02824743503215288
+                ],
+                [
+                  -0.09006285908609542,
+                  -0.03538289787576311,
+                  -0.09006285908631692
+                ],
+                [
+                  -0.09104694578736512,
+                  -0.00011639159021573423,
+                  -0.09104694578727852
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.09104694578736512
+            },
+            "t": {
+              "order_power_error": [
+                [
+                  -0.0039153706942463284,
+                  0.0026795983023388814,
+                  -0.003915370694238279
+                ],
+                [
+                  -0.0036138205861731554,
+                  0.0014800098024237984,
+                  -0.0036138205861779016
+                ],
+                [
+                  -0.004556362791834356,
+                  0.0027784553071197315,
+                  -0.004556362791840768
+                ],
+                [
+                  -0.008240280920483664,
+                  0.016119502839029076,
+                  -0.008240280920499082
+                ],
+                [
+                  0.0008878625326129014,
+                  -0.0010008726473336171,
+                  0.0008878625326108301
+                ]
+              ],
+              "maximum_order_power_error": 0.016119502839029076,
+              "eligible_phases": [
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ]
+              ],
+              "phase_difference_rad": [
+                [
+                  -0.013061809329627642,
+                  -0.016856027760482964,
+                  -0.013061809329613375
+                ],
+                [
+                  -0.015632851732203388,
+                  -0.01484383683549221,
+                  -0.01563285173223162
+                ],
+                [
+                  -0.024703413559695065,
+                  -0.01051661378791203,
+                  -0.024703413559680722
+                ],
+                [
+                  -0.029505988020379972,
+                  -0.01630372781285797,
+                  -0.029505988020331508
+                ],
+                [
+                  0.04109063230907808,
+                  -0.019233768137646802,
+                  0.041090632308995845
+                ]
+              ],
+              "maximum_eligible_phase_error_rad": 0.04109063230907808
+            }
+          },
+          "maximum_integrated_R_error": 0.006439074648497356,
+          "maximum_integrated_T_error": 0.005510027163882825,
+          "checks": {
+            "separate_integrated_flux": true,
+            "signed_orders": true,
+            "qualified_phases": false,
+            "flux_closure": true,
+            "temporal_drift": true
+          }
+        }
+      ],
+      "finest_checks": {
+        "separate_integrated_flux": true,
+        "signed_orders": true,
+        "qualified_phases": false,
+        "flux_closure": true,
+        "temporal_drift": true,
+        "basis_power": false,
+        "basis_phase": true,
+        "fourier_normal_power_balance": true
+      },
+      "passed": false
+    }
+  }
+}

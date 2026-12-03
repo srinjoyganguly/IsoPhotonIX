@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-native-multiorder-refinement",
+  "primary": "periodic-te-protocol.json",
+  "observed": "For the synthetic three-order grating, the original 15 to 31 Fourier half-order change reached 0.0024231 power versus 0.002. At 64 cells per period the largest qualified reflected phase discrepancy was 0.09105 rad versus 0.08. The earlier signed phases and powers remain in the primary audit.",
+  "plan": "Repeat this one geometry at Fourier half-orders 47 and 63 and on independently sampled native Meep 128 and 256 cells per period. Keep the five wavelengths, native E and H receiver, material assignment, planes and 160+40 um/c observation window fixed. Apply the same power, phase, drift, flux balance and phase floor as the primary protocol to the final pair. Report earlier failures independently.",
+  "scope": "Purely numerical independent-solver benchmark with three propagating orders on each exterior. No vendor output is asserted for this synthetic design."
+}
+
