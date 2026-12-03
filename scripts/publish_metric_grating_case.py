@@ -53,7 +53,7 @@ def write_asset(path,content):
 
 def register(root,group,case,rows,assets):
     from backend.vendor_grating_sources import CASES,TREE
-    if case not in CASES or group not in ('cases','transients','portable_replays','studio_checks'):raise ValueError('Invalid measurement identity.')
+    if case not in CASES or group not in ('cases','transients','portable_replays','studio_checks','filed_receivers'):raise ValueError('Invalid measurement identity.')
     guard=Path(tempfile.gettempdir())/('isophotonix-metric-publication-'+hashlib.sha256(str(root.resolve()).encode()).hexdigest()[:20]+'.lock')
     with guard.open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
@@ -101,11 +101,28 @@ def register_transient(receipt,root):
              [field_asset(root,case,'transient',f)])
 
 
+def register_filed_receiver(receipt,root):
+    row=json.loads(receipt.read_bytes())
+    case=f"{row['geometry']}-{row['mesh_nm']}"
+    if row['geometry']!='lumerical' or row['mesh_nm'] not in (20,40):
+        raise ValueError('Only the two filed curved-fiber designs have a registered alternate receiver.')
+    observed=json.loads((root/f"docs/verification/finite-fiber-metric-lumerical-{row['mesh_nm']}nm.json").read_bytes())
+    source=json.loads((root/'docs/verification/v012-grating-commercial-references.json').read_bytes())['lumerical']
+    if row['project_sha256']!=source['project_sha256'] or row['source_archive_sha256']!=observed['stages']['device']['raw_sha256']:
+        raise ValueError('Alternate receiver uses a different native field or commercial project.')
+    check=row['comparison']
+    if not check['filed_positive_guide_valid'] or check['filed_fiber_absolute_gauge_valid']:
+        raise ValueError('Unexpected validity of the archived commercial mode.')
+    register(root,'filed_receivers',case,row,[])
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='action',required=True)
     r=sub.add_parser('spectrum');r.add_argument('--result',type=Path,required=True);r.add_argument('--native',type=Path,required=True)
     r.add_argument('--source',type=Path,required=True);r.add_argument('--root',type=Path,required=True)
     t=sub.add_parser('transient');t.add_argument('--receipt',type=Path,required=True);t.add_argument('--root',type=Path,required=True)
+    f=sub.add_parser('filed');f.add_argument('--receipt',type=Path,required=True);f.add_argument('--root',type=Path,required=True)
     a=p.parse_args()
-    if a.action=='spectrum':register_spectrum(a.result,a.native,a.source,a.root)
+    if a.action=='filed':register_filed_receiver(a.receipt,a.root)
+    elif a.action=='spectrum':register_spectrum(a.result,a.native,a.source,a.root)
     else:register_transient(a.receipt,a.root)

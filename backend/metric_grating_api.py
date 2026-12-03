@@ -71,6 +71,7 @@ def vendor_measurements():
     cases=[]
     registered=vendor_index()
     transients=vendor_index("transients")
+    receivers=vendor_index("filed_receivers")
     for case in CASES:
         geometry,mesh=case.split("-")
         mesh=int(mesh)
@@ -80,6 +81,11 @@ def vendor_measurements():
             measured=observed_asset(file,registered[case]["result_sha256"],96*1024)
             if measured["registered_source_tree"]!=TREE or measured["geometry"]!=geometry or measured["mesh_nm"]!=mesh:
                 raise ValueError("Inconsistent finite-grating result identity.")
+            if case in receivers:
+                receiver=receivers[case]
+                if geometry!="lumerical" or receiver["source_archive_sha256"]!=measured["stages"]["device"]["raw_sha256"]:
+                    raise ValueError("A filed mode refers to a different native grating device.")
+                measured={**measured,"filed_receiver":receiver["comparison"]}
         admission=([r for r in memory["admissions"] if r["mesh_nm"]==mesh] if geometry=="tidy3d" else [])
         cases.append(dict(id=case,geometry=geometry,mesh_nm=mesh,admission=admission,
                           export_sha256=exports[case]["sha256"],measured=measured,has_transient=case in transients))

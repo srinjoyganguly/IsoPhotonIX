@@ -95,6 +95,7 @@ async function main(){
               const m=c.measured.mesh_comparison, row=await rows.nth(i).locator('th,td').allTextContents();
               assert.equal(row[1],m.power_delta_pp[i].toFixed(3));
               assert.equal(row[2],Math.hypot(m.return_complex_delta.real[i],m.return_complex_delta.imag[i]).toFixed(5));
+              assert.equal(row[3],m.return_phase_delta_rad[i].toFixed(3));
               assert.equal(row[4],m.guide_phase_delta_rad[i].toFixed(3));
             }
             await panel.getByText(title,{exact:true}).click();
@@ -107,7 +108,13 @@ async function main(){
               const f=c.measured.commercial_complex, row=await rows.nth(i).locator('th,td').allTextContents();
               assert.equal(row[1],(100*f.weak_return_power[i]).toFixed(4)+'%');
               assert.equal(row[2],(100*f.vendor_power[i][0]).toFixed(4)+'%');
+              assert.equal(row[3],i===0?'—':f.adjacent_phase_delta_rad[i-1][0]?.toFixed(3)??'—');
               assert.equal(row[4],i===0?'—':f.adjacent_phase_delta_rad[i-1][1]?.toFixed(3)??'—');
+            }
+            if(c.measured.filed_receiver){
+              const info=await panel.getByLabel('Filed guide receiver check').innerText();
+              assert(info.includes(c.measured.filed_receiver.change_pp.toFixed(4)+' pp'));
+              assert(info.includes(c.measured.filed_receiver.guide_phase_difference_rad.toFixed(6)+' rad'));
             }
             await panel.getByText(title,{exact:true}).click();
           }

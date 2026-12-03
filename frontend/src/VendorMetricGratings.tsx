@@ -11,6 +11,7 @@ type Spectrum = {
   stages:{reference:NativeStage;device:NativeStage};
   mesh_comparison?:{power_qualified:boolean[]; return_phase_qualified:boolean[]; guide_phase_qualified:boolean[];
     power_delta_pp:number[]; return_complex_delta:Complex; guide_phase_delta_rad:number[]; return_phase_delta_rad:number[]}|null;
+  filed_receiver?:{nearest_wavelength_um:number;filed_wavelength_um:number;squared_area_weighted_Ey_overlap:number;change_pp:number;guide_phase_difference_rad:number};
   commercial_complex?:{weak_return_power:number[]; vendor_power:number[][]; adjacent_phase_delta_rad:(number|null)[][]}|null;
 };
 type VendorCase = {id:string;has_transient?:boolean;geometry:string;mesh_nm:number;export_sha256:string;
@@ -50,6 +51,7 @@ function GratingComparisons({s}:{s:Spectrum}){
           <td>{(100*filed.vendor_power[i][0]).toFixed(4)}%</td><td>{increment[0]?.toFixed(3)??'—'}</td>
           <td>{increment[1]?.toFixed(3)??'—'}</td></tr>;
       })}</tbody></table></div>
+      {s.filed_receiver&&<p aria-label="Filed guide receiver check">At {(1000*s.filed_receiver.nearest_wavelength_um).toFixed(0)} nm, projecting the same fields onto the filed {(1000*s.filed_receiver.filed_wavelength_um).toFixed(2)} nm guide mode changed power by {s.filed_receiver.change_pp.toFixed(4)} pp and phase by {s.filed_receiver.guide_phase_difference_rad.toFixed(6)} rad. The squared Ey mode overlap was {(100*s.filed_receiver.squared_area_weighted_Ey_overlap).toFixed(3)}%.</p>}
     </details>:<p>The published Tidy3D comparison supplies guide power. External fiber return and optical phase are unavailable for this design.</p>}
   </>;
 }

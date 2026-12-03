@@ -178,6 +178,53 @@
       "archive_sha256": "b446d4342c42544f11b0fe4cedd282ef96eb768e86978bbf98de9338226c4129",
       "endpoint": "registered full-grating evidence",
       "errors": []
+    },
+    "lumerical-40": {
+      "checked_widths_px": [
+        1440,
+        390
+      ],
+      "measured_frequencies": 5,
+      "longitudinal_signed_samples_per_view": 2,
+      "filed_relative_phase_channels_checked": [
+        "S11",
+        "S21"
+      ],
+      "filed_phase_increments_per_view": 8,
+      "archive_sha256": "cc8053eb9fad36c9024073e60f857f1be20a304686ff4e8ff077092fccbe4d54",
+      "errors": []
+    }
+  },
+  "filed_receivers": {
+    "lumerical-40": {
+      "scope": "The same native six measured fields are reprojected. The archived, valid Ansys guide mode frequency is 1.613 nm from the closest FDTD output; its single-frequency profile does not supply a broadband vendor phase reference.",
+      "geometry": "lumerical",
+      "mesh_nm": 40,
+      "project_sha256": "422335a903fe187c99910efca2eb38c1e85dbb7bbae021954fa1109e71a6e60f",
+      "source_archive_sha256": "f4c45f272025be37846875815b72a3aa784209a2462885703a019f0b1fedd767",
+      "receiver_gauge": "Real positive central strip Ey at y=0,z=0.11 micrometres.",
+      "comparison": {
+        "nearest_wavelength_um": 1.55,
+        "filed_wavelength_um": 1.5483870967741937,
+        "calculated_neff_at_filed_wavelength": 2.432374734519591,
+        "filed_neff": 2.4527933297367293,
+        "filed_positive_guide_valid": true,
+        "filed_fiber_absolute_gauge_valid": false,
+        "squared_area_weighted_Ey_overlap": 0.9978869351928606,
+        "orthogonal_Ex_negative_overlap": 1.7039952898112462e-17,
+        "native_guide_power": 0.42357246249952635,
+        "filed_receiver_guide_power": 0.42310412798827957,
+        "change_pp": -0.04683345112467818,
+        "guide_phase_difference_rad": -0.00024365866585350211,
+        "native_S21": [
+          -0.6506130984039005,
+          0.01658489327077207
+        ],
+        "filed_receiver_S21": [
+          -0.6502492566954726,
+          0.016734161325410578
+        ]
+      }
     }
   }
 }
