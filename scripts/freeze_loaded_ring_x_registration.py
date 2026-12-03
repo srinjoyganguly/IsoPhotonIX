@@ -50,7 +50,8 @@ def inputs(root, direction=False):
         p=docs/(n+'.json')
         if not p.is_file():raise FileNotFoundError(p)
         seen.add(p.relative_to(root))
-    if direction:seen.add(Path('docs/verification/loaded-ring-direction-protocol.json'))
+    if direction:
+        seen.update(Path('docs/verification')/n for n in ('loaded-ring-direction-protocol.json','loaded-ring-direction-analysis-protocol.json'))
     return sorted(seen)
 
 

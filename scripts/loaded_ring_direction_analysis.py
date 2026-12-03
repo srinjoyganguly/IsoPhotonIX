@@ -196,11 +196,16 @@ def native_control(role,fields,wi,wv,crop):
 def evaluate(data,baseline,outdir,receipt):
     fields,identities,timing=stage_data(data)
     exterior,inc=baseline_check(fields,baseline)
-    details={};small=[]
+    details={};small=[];control_rows={role:[] for role in ORDER[:-1]}
     for wi,wv in enumerate(WAVELENGTHS):
         controls={};sides={}
         for crop in (0,4):
             for role in ORDER[:-1]:controls[role,crop]=native_control(role,fields,wi,wv,crop)
+        for role in ORDER[:-1]:
+            rows=[controls[role,c] for c in (0,4)]
+            control_rows[role].append({'wavelength_nm':1000*wv,'failed':sorted({k for row in rows for k,v in row['gates'].items() if not v}),
+                'max_return_power':max(row['max_return_power'] for row in rows),
+                'full_aperture':rows[0] if wi==3 else None})
         for side in SIDES:
             reverse_index=1 if side=='east' else 0
             cases={}
@@ -238,6 +243,7 @@ def evaluate(data,baseline,outdir,receipt):
             sides[side]={'gates':gates,'qualified':all(gates.values()),'max_control_reverse_or_impurity':max(floors),
                 'counter_fraction_bent':fraction(primary['bend']),'counter_fraction_straight':fraction(primary['straight']),
                 'direct_signed_flux_over_incident':norm_flux(regions(fields['ring'][1],side,0,2,wi)[1])/abs(inc[2,wi])**2,
+                'worst_bent_reference_null_heldout_RMS':max((r.get('heldout_field_error',float('inf')) for c in (0,4) for w in range(3) for r in cases[c,w][1])),
                 'heldout_RMS_bent':primary['bend'].get('heldout_field_error'),'heldout_RMS_straight':primary['straight'].get('heldout_field_error'),
                 'relative_signed_flux_error_bent':primary['bend'].get('relative_signed_flux_error'),
                 'modal_plus_minus_over_incident':primary['bend'].get('power_plus_minus'),
@@ -249,7 +255,9 @@ def evaluate(data,baseline,outdir,receipt):
     raw.write_text(json.dumps(finite_json(details),separators=(',',':'),allow_nan=False)+'\n')
     pub=dict(protocol_sha256=digest(PROTOCOL),analysis_protocol_sha256=digest(ANALYSIS_PROTOCOL),source_sha256=digest(__file__),acquisitions=identities,timing=timing,
              total_CUDA_event_s=sum(v['cuda_s'] for v in timing.values()),total_native_wall_s=sum(v['wall_s'] for v in timing.values()),
-             external_replay=exterior,observations=small,full_diagnostics=dict(name=raw.name,sha256=digest(raw),bytes=raw.stat().st_size),
+             external_replay=exterior,observations=small,individually_driven_reference_controls=control_rows,
+             frozen_numerical_source=dict(name='registered-numerics.zip',bytes=(data/'registered-numerics.zip').stat().st_size,sha256=digest(data/'registered-numerics.zip')),
+             full_diagnostics=dict(name=raw.name,sha256=digest(raw),bytes=raw.stat().st_size),
              physical_scope='Signed cross-section flux and projection onto six physically driven finite reference states. A failed null, curvature dependence, or held-out spatial error prevents a unique directional attribution. Static dielectric absorption and intrinsic backscatter are not identified. The official Ansys data expose external ports, not internal directional fields.',
              interpolation_source='https://fdtdx.readthedocs.io/en/latest/api/fdtdx.PhasorPoyntingFluxDetector.html')
     receipt.write_text(json.dumps(finite_json(pub),indent=2,allow_nan=False)+'\n')
