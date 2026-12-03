@@ -1,0 +1,421 @@
+{
+  "meep_method": "https://meep.readthedocs.io/en/stable/Python_User_Interface/",
+  "source_sha256": "f40840b1c39d2ba3d6b84151da5dab2a25a7c385705fc9e3cc7b7440bb970b50",
+  "protocol_sha256": "59f6d8675d077d0cd80b7fea95953f9dee35c988731fcdc8d529719643150474",
+  "cases": {
+    "r24-positive": {
+      "mesh_cells_per_um": 24,
+      "physical_width_um": 8.8,
+      "native_grid_xy": [
+        211,
+        211
+      ],
+      "source_ratio_real_imag": [
+        0.0,
+        0.0
+      ],
+      "complex_fields": true,
+      "ratio_measurements": [
+        {
+          "radius_um": 3.0500000000000003,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            -3.7383794729994896e-07,
+            5.513802497932041e-07
+          ],
+          "error": 6.661643871473883e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.1,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            -3.143533243621063e-07,
+            5.58041846971695e-07
+          ],
+          "error": 6.40490995650281e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.15,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            -2.5586931654125303e-07,
+            5.706851727623025e-07
+          ],
+          "error": 6.254203974592027e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.0500000000000003,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            -3.3075770077663895e-07,
+            6.38099668128665e-07
+          ],
+          "error": 7.187293253297523e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.1,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            -2.712979111219604e-07,
+            6.447188726738775e-07
+          ],
+          "error": 6.994747896536477e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.15,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            -2.1218607475301454e-07,
+            6.574482809761778e-07
+          ],
+          "error": 6.908409169104152e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        }
+      ],
+      "native_dt_um_over_c": 0.020833333333333332,
+      "steps": 5143,
+      "native_time_um_over_c": 107.14583333333333,
+      "source_sha256": "f40840b1c39d2ba3d6b84151da5dab2a25a7c385705fc9e3cc7b7440bb970b50",
+      "protocol_sha256": "59f6d8675d077d0cd80b7fea95953f9dee35c988731fcdc8d529719643150474",
+      "field_sha256": "f9e77da28c7679ed8327170f9dba836939efe5065fc35639c4cfb33c6257bad3",
+      "cpu_process_seconds": 6.622837428,
+      "elapsed_wall_seconds": 6.710503811002127,
+      "meep_version": "1.35.0",
+      "all_six_pass": true
+    },
+    "r24-mixture": {
+      "mesh_cells_per_um": 24,
+      "physical_width_um": 8.8,
+      "native_grid_xy": [
+        211,
+        211
+      ],
+      "source_ratio_real_imag": [
+        0.22130496481827946,
+        0.15467421422712996
+      ],
+      "complex_fields": true,
+      "ratio_measurements": [
+        {
+          "radius_um": 3.0500000000000003,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            0.2213046381567209,
+            0.15467477748390632
+          ],
+          "error": 6.511266927032728e-07,
+          "relative_phase_error_rad": 2.4029849839120677e-06,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.1,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            0.22130469660894153,
+            0.1546747799058848
+          ],
+          "error": 6.260420933370926e-07,
+          "relative_phase_error_rad": 2.286317163166474e-06,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.15,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            0.2213047544967621,
+            0.1546747882280056
+          ],
+          "error": 6.11320002862079e-07,
+          "relative_phase_error_rad": 2.188758114862849e-06,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.0500000000000003,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            0.22130468613078233,
+            0.15467485909757656
+          ],
+          "error": 7.025130703087228e-07,
+          "relative_phase_error_rad": 2.5489534169001534e-06,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.1,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            0.22130474455603547,
+            0.15467486147989062
+          ],
+          "error": 6.837043164420435e-07,
+          "relative_phase_error_rad": 2.4322224142860494e-06,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.15,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.14583333333333,
+          "m": 21,
+          "ratio_real_imag": [
+            0.22130480306232642,
+            0.15467486984274553
+          ],
+          "error": 6.752753688177402e-07,
+          "relative_phase_error_rad": 2.3334747952508458e-06,
+          "pass_control": true
+        }
+      ],
+      "native_dt_um_over_c": 0.020833333333333332,
+      "steps": 5143,
+      "native_time_um_over_c": 107.14583333333333,
+      "source_sha256": "f40840b1c39d2ba3d6b84151da5dab2a25a7c385705fc9e3cc7b7440bb970b50",
+      "protocol_sha256": "59f6d8675d077d0cd80b7fea95953f9dee35c988731fcdc8d529719643150474",
+      "field_sha256": "70e8b190205768ab7609976f8231dc0146910a1f1002771238bc30045a7c0a8a",
+      "cpu_process_seconds": 5.465858377,
+      "elapsed_wall_seconds": 5.538320244002534,
+      "meep_version": "1.35.0",
+      "all_six_pass": true
+    },
+    "r32-positive": {
+      "mesh_cells_per_um": 32,
+      "physical_width_um": 8.8,
+      "native_grid_xy": [
+        282,
+        282
+      ],
+      "source_ratio_real_imag": [
+        0.0,
+        0.0
+      ],
+      "complex_fields": true,
+      "ratio_measurements": [
+        {
+          "radius_um": 3.0500000000000003,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            -6.069445152037153e-07,
+            -6.824717007554346e-10
+          ],
+          "error": 6.069448989022771e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.1,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            -5.929831874616998e-07,
+            6.267872171257433e-09
+          ],
+          "error": 5.930163124516835e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.15,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            -5.868789269472516e-07,
+            1.9237910616248e-08
+          ],
+          "error": 5.871941519630762e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.0500000000000003,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            -6.32358343454427e-07,
+            5.733646211003827e-08
+          ],
+          "error": 6.34952395399626e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.1,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            -6.184925453977742e-07,
+            6.420954845412832e-08
+          ],
+          "error": 6.218166086759832e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.15,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            -6.1232574976248e-07,
+            7.74037813285983e-08
+          ],
+          "error": 6.171986464552144e-07,
+          "relative_phase_error_rad": null,
+          "pass_control": true
+        }
+      ],
+      "native_dt_um_over_c": 0.015625,
+      "steps": 6858,
+      "native_time_um_over_c": 107.15625,
+      "source_sha256": "f40840b1c39d2ba3d6b84151da5dab2a25a7c385705fc9e3cc7b7440bb970b50",
+      "protocol_sha256": "59f6d8675d077d0cd80b7fea95953f9dee35c988731fcdc8d529719643150474",
+      "field_sha256": "bd397a114182aea43e07d7e5f97557b879ca4e6dcbcf7fb03c534946ff828067",
+      "cpu_process_seconds": 11.52788485,
+      "elapsed_wall_seconds": 11.680048252001143,
+      "meep_version": "1.35.0",
+      "all_six_pass": true
+    },
+    "r32-mixture": {
+      "mesh_cells_per_um": 32,
+      "physical_width_um": 8.8,
+      "native_grid_xy": [
+        282,
+        282
+      ],
+      "source_ratio_real_imag": [
+        0.22130496481827946,
+        0.15467421422712996
+      ],
+      "complex_fields": true,
+      "ratio_measurements": [
+        {
+          "radius_um": 3.0500000000000003,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            0.2213043730319951,
+            0.15467425511333593
+          ],
+          "error": 5.93197006231398e-07,
+          "relative_phase_error_rad": 1.3797334824067361e-06,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.1,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            0.2213043871193925,
+            0.1546742609337685
+          ],
+          "error": 5.795839146300755e-07,
+          "relative_phase_error_rad": 1.367512995214605e-06,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.15,
+          "after_source_um_over_c": 25,
+          "native_time_um_over_c": 82.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            0.22130439395866364,
+            0.154674273160989
+          ],
+          "error": 5.738936318911981e-07,
+          "relative_phase_error_rad": 1.3901204535192837e-06,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.0500000000000003,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            0.22130435222680814,
+            0.15467431341864477
+          ],
+          "error": 6.205701147757148e-07,
+          "relative_phase_error_rad": 1.600876154096614e-06,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.1,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            0.22130436621578056,
+            0.15467431917029484
+          ],
+          "error": 6.077318648444552e-07,
+          "relative_phase_error_rad": 1.5886556822430475e-06,
+          "pass_control": true
+        },
+        {
+          "radius_um": 3.15,
+          "after_source_um_over_c": 50,
+          "native_time_um_over_c": 107.15625,
+          "m": 21,
+          "ratio_real_imag": [
+            0.2213043731313687,
+            0.15467433161181277
+          ],
+          "error": 6.032185044718612e-07,
+          "relative_phase_error_rad": 1.611751754092313e-06,
+          "pass_control": true
+        }
+      ],
+      "native_dt_um_over_c": 0.015625,
+      "steps": 6858,
+      "native_time_um_over_c": 107.15625,
+      "source_sha256": "f40840b1c39d2ba3d6b84151da5dab2a25a7c385705fc9e3cc7b7440bb970b50",
+      "protocol_sha256": "59f6d8675d077d0cd80b7fea95953f9dee35c988731fcdc8d529719643150474",
+      "field_sha256": "06066926537e5f06583e82580b82d304c37eb9e566a0de92ab0ffc46782d7ed4",
+      "cpu_process_seconds": 11.047894994,
+      "elapsed_wall_seconds": 11.193592540999816,
+      "meep_version": "1.35.0",
+      "all_six_pass": true
+    }
+  },
+  "all_four_fullwave_cases_pass": true,
+  "comparison": "Square symmetry and mirror symmetry predict the same transfer for the two signed order-21 sectors of this isolated planar benchmark. The ratio is measured from simulated complex fields."
+}
