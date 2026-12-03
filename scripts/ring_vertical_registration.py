@@ -12,7 +12,7 @@ from scripts.ring_bent_operator import sample
 from scripts.ring_yee_phase import predictions
 
 
-def case(data,b,mesh,wave,subpixel,radius_crop):
+def case(data,b,mesh,wave,subpixel,radius_crop,bulk=(3.48,1.44)):
     receipt,path=read(data,key(mesh,"bottom-reference"))
     with np.load(path,allow_pickle=False) as raw:
         native=raw["permittivity_cross_section"][[1,2,0]]
@@ -28,7 +28,7 @@ def case(data,b,mesh,wave,subpixel,radius_crop):
     yt,zt=[v-dx/2 for v in grid]
     coords=yp,zp,yt,zt
     # Shift both interfaces together: evaluate the unchanged physical stack half a grid step below each point.
-    eps=area_operator((yp,zp-subpixel*dx,yt,zt-subpixel*dx),3.48,1.44)
+    eps=area_operator((yp,zp-subpixel*dx,yt,zt-subpixel*dx),*bulk)
     if subpixel==0:
         error=float(np.max(abs(np.asarray(eps)-native[:,y0:y1,z0:z1])))
     else:error=None
