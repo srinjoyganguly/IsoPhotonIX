@@ -1,0 +1,35 @@
+{
+  "schema": "isophotonix-fdfd-cell-refinement",
+  "version": 1,
+  "parent_protocol_sha256": "7103098017470d2d12b304bba04364d88ab41fcaf589fb0d0127cc1cbd07bf88",
+  "registered_before": "All new Nx160 and Nx192 FDFD configurations; the prior Nx32,64,128 matrix and its 65/69 original gates remain permanently separate.",
+  "cases": [
+    {
+      "name": "historical_multiorder",
+      "shift_fraction": 0,
+      "incidence_deg": 0
+    },
+    {
+      "name": "asymmetric",
+      "shift_fraction": 0,
+      "incidence_deg": 0
+    },
+    {
+      "name": "asymmetric",
+      "shift_fraction": 0.125,
+      "incidence_deg": 0
+    }
+  ],
+  "new_cells_per_period": [
+    160,
+    192
+  ],
+  "comparison_levels": [
+    128,
+    160,
+    192
+  ],
+  "acceptance": "Same signed face references, material/geometry, wavelength grids, beam, half-spaces, field and flux conventions, validity masks and 0.01 common phase power floor as the primary protocol. Both 128→160 and 160→192 must pass maximum eligible phase difference 0.06 rad and per-order absolute power 0.015 at all wavelengths. Compare Nx160 and Nx192 to the independent already acquired matched Meep reference using 0.02 absolute order and integrated power, 0.08 rad phase. For the translated copy, use the physical complex exp(−2πim/8) transformation of the original Meep spectrum with every receiver amplitude otherwise unchanged; label this an exact translated native reference, not a second native run. Raw FDFD translation gauge check per new mesh remains 1e−8 absolute on propagating complex fields and powers. No further levels are admitted through the current public solver.",
+  "native_sensitivity": "Independently quantify Meep mesh Nx128→256 on the registered historical geometry and Nx64→128 on the new asymmetric geometry. Compare raw signed powers, common eligible phases, flux and both original DFT windows; identify the limiting order and distinguish net mesh discrepancy from a rigorous continuum error bound. Infer no amplitude uncertainty from phase-floor-excluded channels. Inspect convergence near the original 1.575 µm historical m=−1 return. No new time-domain mesh/duration is warranted unless a native bin already fails the original DFT/flux checks; no new GPU work.",
+  "limitations": "Passing an added two-mesh test is a separate refinement result. It cannot retroactively change a failed earlier mesh or establish continuum, experimental or commercial-device agreement."
+}
