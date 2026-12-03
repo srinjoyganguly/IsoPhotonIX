@@ -78,10 +78,22 @@ def _existing(directory, name, row):
     return True
 
 
+def _packed_copy(root, row):
+    if root is None or row.get('lossless_offline_copy') != row['path'] + '.gz':
+        return None
+    path = Path(root) / row['lossless_offline_copy']
+    if path.parent.resolve() != path.absolute().parent:
+        raise ValueError('Indirect packed reference directory.')
+    return path if os.path.lexists(path) else None
+
+
 @contextmanager
-def _source(row,local_source,git_root):
+def _source(row,local_source,git_root,packed=None):
     if local_source is not None:
         with open_artifact(local_source) as source:yield source
+    elif packed is not None:
+        with open_artifact(packed) as sealed, gzip.GzipFile(fileobj=sealed) as source:
+            yield source
     elif git_root is not None:
         revision=row['revision']+':'+row['path']
         env={**os.environ,'GIT_NO_LAZY_FETCH':'1','GIT_TERMINAL_PROMPT':'0','GIT_ALLOW_PROTOCOL':'file'}
@@ -113,7 +125,8 @@ def fetch(root, identifier, output, *, local_source=None,git_root=None):
         owned = os.fstat(fd)
         try:
             with os.fdopen(fd, 'wb') as sink:
-                with _source(row,local_source,git_root) as stream:
+                packed = _packed_copy(root, row) if git_root is not None and local_source is None else None
+                with _source(row,local_source,git_root,packed) as stream:
                     _verify(stream, row, sink)
                 sink.flush()
                 os.fsync(sink.fileno())
@@ -207,16 +220,10 @@ def historical_report_bytes(path):
         return path.read_bytes() if path.is_file() else None
     cached = cache_path(root, row)
     local = path if os.path.lexists(path) else cached if os.path.lexists(cached) else None
-    if local is None and row.get('lossless_offline_copy') == row['path'] + '.gz':
-        packed = path.with_suffix(path.suffix + '.gz')
-        if os.path.lexists(packed):
-            with open_artifact(packed) as sealed, gzip.GzipFile(fileobj=sealed) as content:
-                data = BytesIO()
-                _verify(content, row, data)
-                return data.getvalue()
-    if local is None and not (root / '.git').exists():
+    packed = _packed_copy(root, row) if local is None else None
+    if local is None and packed is None and not (root / '.git').exists():
         raise FileNotFoundError('Archived reference ' + row['path'] + ' is needed to regenerate this index. Restore it with isophotonix datasets restore --id ' + row['path'] + ' --checkout . --download or import its verified copy.')
-    with _source(row, local, None if local else root) as stream:
+    with _source(row, local, None if local else root, packed) as stream:
         data = BytesIO()
         _verify(stream, row, data)
         return data.getvalue()

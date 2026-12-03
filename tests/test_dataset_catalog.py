@@ -78,6 +78,27 @@ class DatasetCatalogTests(unittest.TestCase):
                 historical_report_bytes(self.root/name)
             self.assertIsNone(historical_report_bytes(self.root/'docs/verification/unknown.json'))
 
+    def test_restore_packed_measurements_without_git_or_network(self):
+        import gzip
+        from backend.dataset_catalog import restore_arrays
+        name='docs/verification/measured.json'
+        manifest=self.root/'docs/datasets/manifest.json'
+        spec=json.loads(manifest.read_bytes())
+        spec['external_entries'][0].update(path=name,lossless_offline_copy=name+'.gz')
+        manifest.write_text(json.dumps(spec))
+        original=self.root/name
+        original.parent.mkdir()
+        packed=Path(str(original)+'.gz')
+        packed.write_bytes(gzip.compress(self.data))
+        with patch('backend.dataset_catalog.urlopen',side_effect=AssertionError('unexpected network')):
+            self.assertEqual(list(restore_arrays(self.root,self.root,identifier=name)),[original])
+            self.assertEqual(original.read_bytes(),self.data)
+            original.unlink()
+            packed.write_bytes(gzip.compress(self.data+b'x'))
+            with self.assertRaisesRegex(ValueError,'exceeds'):
+                list(restore_arrays(self.root,self.root,identifier=name))
+            self.assertFalse(original.exists())
+
     def test_installed_manifest_has_known_entry_and_unique_ids(self):
         row = catalog(ROOT)[ID]
         self.assertEqual(row['bytes'], 612338)
