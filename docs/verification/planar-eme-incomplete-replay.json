@@ -1,0 +1,90 @@
+{
+  "schema": "isophotonix-planar-eme-export-replay-v1",
+  "project_id": "b48406c7067144cf85e41fa2368dc32e",
+  "study_type": "planar-eme",
+  "solver": "eigenmode-expansion",
+  "bundle_sha256": "9bf3f4b9517fc05309572a6dec42188d0492687df24adc027d4ed2b78b89ce20",
+  "reference_device": "CPU / NumPy finite-wall TE mode matching",
+  "replays": {
+    "python": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "s": 0.0,
+        "all_channel_power": 0.0,
+        "outgoing_electric_amplitudes": 0.0,
+        "beta": 0.0,
+        "open_count": 0.0,
+        "interface_relative_jump": 0.0,
+        "condition": 0.0,
+        "reciprocity": 0.0,
+        "all_channel_power_error": 0.0,
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "electric_z": 0.0,
+        "magnetic_y": 0.0,
+        "magnetic_x": 0.0,
+        "epsilon_interior": 0.0,
+        "modal_shapes": 0.0,
+        "forward_left": 0.0,
+        "backward_right": 0.0,
+        "wavelength_um": 0.0,
+        "computed_bin": 0.0,
+        "valid_bin": 0.0,
+        "phase_valid": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU / NumPy finite-wall TE mode matching",
+      "timings": {
+        "per_frequency_cpu_s": [
+          0.011464058999990812,
+          0.01771276100043906,
+          0.009501010998064885
+        ],
+        "total_cpu_wall_s": 0.038677830998494755
+      }
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "s": 0.0,
+        "all_channel_power": 0.0,
+        "outgoing_electric_amplitudes": 0.0,
+        "beta": 0.0,
+        "open_count": 0.0,
+        "interface_relative_jump": 0.0,
+        "condition": 0.0,
+        "reciprocity": 0.0,
+        "all_channel_power_error": 0.0,
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "electric_z": 0.0,
+        "magnetic_y": 0.0,
+        "magnetic_x": 0.0,
+        "epsilon_interior": 0.0,
+        "modal_shapes": 0.0,
+        "forward_left": 0.0,
+        "backward_right": 0.0,
+        "wavelength_um": 0.0,
+        "computed_bin": 0.0,
+        "valid_bin": 0.0,
+        "phase_valid": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU / NumPy finite-wall TE mode matching",
+      "timings": {
+        "per_frequency_cpu_s": [
+          0.012326701998972567,
+          0.017382656998961465,
+          0.008516296002198942
+        ],
+        "total_cpu_wall_s": 0.038225655000132974
+      },
+      "rendered_png_outputs": 1,
+      "executed_code_cells": 6
+    }
+  }
+}

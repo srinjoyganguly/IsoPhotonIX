@@ -1,0 +1,444 @@
+{
+  "schema": "isophotonix-planar-eme-installed-studio-v1",
+  "procedure": "scripts/check_planar_eme_studio.cjs",
+  "cases": [
+    {
+      "case": "step",
+      "job": "ca50421d8ef54fc0a19935a7fd41545b",
+      "project_sha256": "110bfefe210bc004521a7176451f723023472d47ffb8b57ab1b2329a57397f13",
+      "registered_native_export_sha256": "328556910cd1662513058e3746e3752014c07dc14cbc2c3b462c50c196322918",
+      "probes": [
+        {
+          "port": 0,
+          "component": "Ez",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.5510981958007816
+        },
+        {
+          "port": 0,
+          "component": "Ez",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": -0.6943846959356825
+        },
+        {
+          "port": 0,
+          "component": "Ez",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        },
+        {
+          "port": 0,
+          "component": "Hx",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.8030302484180012
+        },
+        {
+          "port": 0,
+          "component": "Hx",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 1.144473332279361
+        },
+        {
+          "port": 0,
+          "component": "Hx",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        },
+        {
+          "port": 0,
+          "component": "Hy",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": -1.2589481070989619
+        },
+        {
+          "port": 0,
+          "component": "Hy",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 1.5666670831297067
+        },
+        {
+          "port": 0,
+          "component": "Hy",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        },
+        {
+          "port": 1,
+          "component": "Ez",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.9612201500416921
+        },
+        {
+          "port": 1,
+          "component": "Ez",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.13590161450706978
+        },
+        {
+          "port": 1,
+          "component": "Ez",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        },
+        {
+          "port": 1,
+          "component": "Hx",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": -0.20592118518808555
+        },
+        {
+          "port": 1,
+          "component": "Hx",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 1.253903926142757
+        },
+        {
+          "port": 1,
+          "component": "Hx",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        },
+        {
+          "port": 1,
+          "component": "Hy",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 2.0958858639007416
+        },
+        {
+          "port": 1,
+          "component": "Hy",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.26577493349889814
+        },
+        {
+          "port": 1,
+          "component": "Hy",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        }
+      ],
+      "valid": [
+        true,
+        true,
+        true
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ],
+      "field_wavelength_index": 1
+    },
+    {
+      "case": "taper",
+      "job": "19eceb8a511f418db9d1e5b59e438830",
+      "project_sha256": "46a35273608adde8413af37cde388700dad586c0c4bdf05d44fb871a880a9099",
+      "registered_native_export_sha256": "5282dc2ba6a6168f4cd82bfba2e3cceffcf0c4441dbcb75c360a2768153681b4",
+      "probes": [
+        {
+          "port": 0,
+          "component": "Ez",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.6498355033874069
+        },
+        {
+          "port": 0,
+          "component": "Ez",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": -0.7403281965539353
+        },
+        {
+          "port": 0,
+          "component": "Ez",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        },
+        {
+          "port": 0,
+          "component": "Hx",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.5538548811594453
+        },
+        {
+          "port": 0,
+          "component": "Hx",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 1.0266387484169808
+        },
+        {
+          "port": 0,
+          "component": "Hx",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        },
+        {
+          "port": 0,
+          "component": "Hy",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": -1.5345505693207024
+        },
+        {
+          "port": 0,
+          "component": "Hy",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 1.6484204191783847
+        },
+        {
+          "port": 0,
+          "component": "Hy",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        },
+        {
+          "port": 1,
+          "component": "Ez",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.9983298525842196
+        },
+        {
+          "port": 1,
+          "component": "Ez",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.21382727959546285
+        },
+        {
+          "port": 1,
+          "component": "Ez",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        },
+        {
+          "port": 1,
+          "component": "Hx",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.004835845011494454
+        },
+        {
+          "port": 1,
+          "component": "Hx",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 1.0207439536424745
+        },
+        {
+          "port": 1,
+          "component": "Hx",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        },
+        {
+          "port": 1,
+          "component": "Hy",
+          "part": "real",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 2.230995620209879
+        },
+        {
+          "port": 1,
+          "component": "Hy",
+          "part": "imag",
+          "indices": [
+            81,
+            106
+          ],
+          "value": 0.42917001010127304
+        },
+        {
+          "port": 1,
+          "component": "Hy",
+          "part": "epsilon",
+          "indices": [
+            81,
+            105
+          ],
+          "value": 5.759999999999995
+        }
+      ],
+      "valid": [
+        true,
+        true,
+        true
+      ],
+      "reasons": [
+        [],
+        [],
+        []
+      ],
+      "field_wavelength_index": 1
+    },
+    {
+      "case": "incomplete-basis",
+      "job": "ac60742af7e941c2bf0cfef07e4666b9",
+      "project_sha256": "881feae1a63e1cecedf56314fc174ef5cc12a947098acce91ce19148625146c4",
+      "registered_native_export_sha256": "9bf3f4b9517fc05309572a6dec42188d0492687df24adc027d4ed2b78b89ce20",
+      "probes": [],
+      "valid": [
+        false,
+        false,
+        false
+      ],
+      "reasons": [
+        [
+          "Retained basis omits propagating wall-confined channels.",
+          "Electric or magnetic interface jump exceeds 0.025."
+        ],
+        [
+          "Retained basis omits propagating wall-confined channels.",
+          "Electric or magnetic interface jump exceeds 0.025."
+        ],
+        [
+          "Retained basis omits propagating wall-confined channels.",
+          "Electric or magnetic interface jump exceeds 0.025."
+        ]
+      ],
+      "field_wavelength_index": 1
+    }
+  ],
+  "checks": [
+    "explicit CPU",
+    "reference plane order and section adjacency",
+    "GUI geometry edit then undo",
+    "save and reopen",
+    "design and completed code exports",
+    "both physical launches",
+    "all four complex S entries and phase masks",
+    "missing open modes",
+    "real and imaginary Ez, Hx, Hy and sampled permittivity",
+    "390 and 1440 px"
+  ],
+  "screenshot_sha256": "43db09dcdbc8f49d54bc2484a0232940baf667c3e412a72a6ca72b598470d91e"
+}

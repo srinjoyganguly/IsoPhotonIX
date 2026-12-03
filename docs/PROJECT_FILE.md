@@ -107,3 +107,7 @@ A schema-v9 TE or TM study binds the actual project boxes to dielectric layers a
 ## Guided planar pulse propagation
 
 Project v2 can bind a schema-12 BeamZ pulse study to two terminal strips or both ends of one continuous strip. The rest of the planar layout may contain separate polygons with holes, rings, disks and boxes. Study settings preserve the actual source and sampling planes, cladding index, aperture, frequencies via vacuum wavelength, mesh and duration. The scalar Ez model assumes the design extends uniformly in z. The run stores the native time-dependent fields, straight and device projections, timing, source snapshot and qualification masks. [Workflow and independently measured limits](BEAMZ_REFERENCE.md).
+
+## Bilateral mode-matching studies
+
+A project v2 schema-14 study binds contiguous physical boxes to its numerical sections from left to right. Both input directions, actual reference planes, finite transverse wall positions, retained basis, field wavelength and mesh are preserved. Unit-power complex coefficients, evanescent branches, field reconstruction and qualification masks are included in completed exports. [Editor, CLI, native comparisons and numerical limits](MODE_MATCHING.md).

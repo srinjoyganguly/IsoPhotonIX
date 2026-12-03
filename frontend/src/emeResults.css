@@ -1,0 +1,7 @@
+.studio-eme-results{max-width:100%}.studio-eme-results h3{font-size:1.25rem;margin:.5rem 0}
+.studio-eme-results .eme-table{overflow:auto;margin:.7rem 0}.studio-eme-results table{border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+.studio-eme-results th,.studio-eme-results td{border-bottom:1px solid #d9e1e3;padding:.4rem .7rem;text-align:left}
+.studio-eme-results th{background:#eaf1f3}.studio-eme-results caption{text-align:left;font-weight:600;padding:.3rem 0}
+.studio-eme-results figure{margin:.5rem 0;max-width:640px}.studio-eme-results canvas{display:block;width:auto;height:clamp(300px,55vh,530px);max-width:100%;border:1px solid #cddadd}
+.studio-eme-results label{display:grid;gap:.25rem;font-size:.83rem;max-width:26rem}.studio-eme-results .field-grid{gap:.45rem .9rem;max-width:660px}
+.studio-eme-results summary{cursor:pointer}.studio-eme-results details .eme-table{max-height:17rem}.studio-eme-results figcaption,.studio-eme-results output{font-size:.83rem}
