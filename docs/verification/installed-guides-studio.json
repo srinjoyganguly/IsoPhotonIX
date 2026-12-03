@@ -1,0 +1,107 @@
+{
+  "schema": "isophotonix-installed-guide-browser-v1",
+  "guides": [
+    {
+      "id": "strip-modes",
+      "resources": {
+        "document": {
+          "bytes": 9060,
+          "sha256": "3bbb1809dc36897dc6eccb6d9588c59960ab2e688b8d19f5af323b0a158f2358"
+        },
+        "project": {
+          "bytes": 1330,
+          "sha256": "0346dd420d9040ceb7c8c754dbf204f1dd09494d7b55481d6d8d9027578afd37"
+        }
+      }
+    },
+    {
+      "id": "gap-ports",
+      "resources": {
+        "document": {
+          "bytes": 12226,
+          "sha256": "9674c8ae57a6c805180c45be73d7f70617d2ff6c6d705bb2461e4b4bbe82e7b8"
+        },
+        "project": {
+          "bytes": 1934,
+          "sha256": "0c3f1147cf2b300e3e6845fd20eeb22d4ec3e123c86774a29fbb186a9471ca2a"
+        }
+      }
+    },
+    {
+      "id": "periodic-pair",
+      "resources": {
+        "document": {
+          "bytes": 4989,
+          "sha256": "825940a991938aed985e0053beac2b7cf67873a18972053e3695755d9faa591e"
+        },
+        "project": {
+          "bytes": 2395,
+          "sha256": "43539ffbc9d3f3bfa61d1baca818408beabeb01a27958b4de5f53b14e4d40703"
+        }
+      }
+    },
+    {
+      "id": "measured-ridge",
+      "resources": {
+        "document": {
+          "bytes": 8050,
+          "sha256": "ff7034779ccd7fd4c082133fed80dbe2f5f4dc81a6da9aec27862361dbadc07e"
+        },
+        "project": {
+          "bytes": 4765,
+          "sha256": "8a496c650edf78c2a3556f62668be2e977ddb78e0813c4683b8d5d607072cdf5"
+        }
+      }
+    },
+    {
+      "id": "mask-circuit",
+      "resources": {
+        "document": {
+          "bytes": 4614,
+          "sha256": "ad38a10b14a75b1c66a5b08843e06bb1bdf9147f75b95a3b69729bfba97c8154"
+        },
+        "project": {
+          "bytes": 7256,
+          "sha256": "f7e763e48289223c235c9a06f2986052465b92f4e853e395fef694ddc538b0ca"
+        }
+      }
+    },
+    {
+      "id": "electrostatic",
+      "resources": {
+        "document": {
+          "bytes": 4251,
+          "sha256": "2cfd94e970289bc86e43cdb32d40a5a572d959c4e83c2483308270e962ad46a2"
+        },
+        "project": {
+          "bytes": 2637,
+          "sha256": "7c660a5f1867ddbbd1e964e96188f2a640a9437a0bf7d2eeb8d86b9bc775ac2c"
+        }
+      }
+    },
+    {
+      "id": "planar-eme",
+      "resources": {
+        "document": {
+          "bytes": 5972,
+          "sha256": "f4b9cfe50cc96eb8dd957b2a61a414eb9c210395f7c7d4b570440f62aa0298ef"
+        },
+        "project": {
+          "bytes": 1913,
+          "sha256": "7fbe8ed3310ea40d78038fc70fdd14ed7644b36cd4593f00a4d99a998b51b196"
+        }
+      }
+    }
+  ],
+  "opened": "strip-modes",
+  "project_copy_has_new_id": true,
+  "matched_geometry_and_studies": true,
+  "keyboard": true,
+  "viewports": [
+    1440,
+    390
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "submitted_jobs": []
+}

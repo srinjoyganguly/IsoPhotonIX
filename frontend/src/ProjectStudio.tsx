@@ -227,7 +227,9 @@ export default function ProjectStudio() {
         <section className="studio-recent"><h2>Recent projects</h2><p className="studio-muted">Saved in this browser on this device.</p>
         {recents.length ? <ul>{recents.map(r=><li key={r.project.id}><button onClick={()=>{setOpened(r);setWarning('');setError('');}}><strong>{r.project.name}</strong><span>{r.project.geometry.objects.length} solids · {r.project.studies.length} studies</span><time dateTime={new Date(r.savedAt).toISOString()}>{new Date(r.savedAt).toLocaleString()}</time></button></li>)}</ul> : <p className="recent-empty">Your projects will appear here after you create or open one.</p>}</section>
         <footer className="studio-foot"><span>IsoPhotonIX · Local photonics studio</span><a href={legacy}>Reference studies &amp; earlier tools ↗</a></footer></main></>}
-    {help&&<StudioHelp close={closeHelp} startExample={opened?undefined:()=>{
+    {help&&<StudioHelp close={closeHelp} openProject={opened?undefined:async project=>{
+      await enter({...project,id:crypto.randomUUID()});setHelp(false);
+    }} startExample={opened?undefined:()=>{
       setTemplate('eme');setName(old=>old.trim()?old:'Dielectric step');setHelp(false);
       requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.studio-home input[placeholder]')?.focus());
     }}/>}

@@ -20,7 +20,7 @@ isophotonix doctor
 isophotonix web
 ```
 
-Open the local address printed by the launcher. Use `isophotonix desktop` for a dedicated window. If a solver is missing, install its profile with `isophotonix setup meep`, `isophotonix setup fdtdx-cpu` or `isophotonix setup fdtdx-cuda12`. GPU runs require a compatible NVIDIA driver. Existing registered workers can be reused. To build the frontend from source, use the pnpm version pinned in `frontend/package.json`, then run `pnpm install --frozen-lockfile` and `pnpm run build` inside `frontend`. Build the wheel from the repository root with `python -m pip wheel --no-deps --wheel-dir dist .`. [Installation and upgrades](docs/PACKAGING.md) · [Published releases](https://github.com/srinjoyganguly/IsoPhotonIX/releases)
+Open the local address printed by the launcher. In **Help → Local engineering guides**, search seven included workflows by component, method or application. Each guide includes a downloadable project and its scientific limits. From the Projects screen, **Open as new project** creates an editable copy. Use `isophotonix desktop` for a dedicated window. If a solver is missing, install its profile with `isophotonix setup meep`, `isophotonix setup fdtdx-cpu` or `isophotonix setup fdtdx-cuda12`. GPU runs require a compatible NVIDIA driver. Existing registered workers can be reused. To build the frontend from source, use the pnpm version pinned in `frontend/package.json`, then run `pnpm install --frozen-lockfile` and `pnpm run build` inside `frontend`. Build the wheel from the repository root with `python -m pip wheel --no-deps --wheel-dir dist .`. [Installation and upgrades](docs/PACKAGING.md) · [Published releases](https://github.com/srinjoyganguly/IsoPhotonIX/releases)
 
 ## Choose a study
 

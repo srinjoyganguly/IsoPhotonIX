@@ -111,7 +111,7 @@
 .strip-mode-map figcaption{font-weight:600;margin-bottom:.5rem}
 .strip-mode-map canvas{display:block;width:min(100%,440px);height:auto;image-rendering:pixelated;cursor:crosshair}
 .strip-mode-map .strip-mode-legend{width:min(100%,440px);margin:.5rem 0 1rem}
-.strip-mode-legend>div:first-child{height:.8rem;border:1px solid var(--border,#8995a4)}
+.strip-mode-legend>div:first-child{height:.8rem;border:1px solid var(--line,#8995a4)}
 .strip-mode-legend>div:last-child{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
 
 .strip-map-frame{position:relative;width:min(100%,440px)}

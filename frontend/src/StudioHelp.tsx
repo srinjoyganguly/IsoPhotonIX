@@ -1,7 +1,10 @@
-import {useEffect,useRef} from 'react';
+import {LocalGuides} from './LocalGuides';
+import type {Project} from './projectStore';
+import {useEffect,useRef,useState} from 'react';
 import './studioHelp.css';
 
-export function StudioHelp({close,startExample}:{close:()=>void;startExample?:()=>void}){
+export function StudioHelp({close,startExample,openProject}:{close:()=>void;startExample?:()=>void;openProject?:(p:Project)=>Promise<void>}){
+  const [guides,setGuides]=useState(false);
   const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
     const popup=dialog.current;
@@ -10,6 +13,11 @@ export function StudioHelp({close,startExample}:{close:()=>void;startExample?:()
   },[]);
   return <dialog className="storage-dialog studio-help" ref={dialog} aria-labelledby="studio-help-title" onCancel={close}>
     <div className="studio-row"><h2 id="studio-help-title">Studio help</h2><button className="studio-action" onClick={close} autoFocus>Close</button></div>
+    <div className="studio-tools guide-pages" aria-label="Help sections">
+      <button className="studio-action" aria-pressed={!guides} onClick={()=>setGuides(false)}>Getting started</button>
+      <button className="studio-action" aria-pressed={guides} onClick={()=>setGuides(true)}>Local engineering guides</button>
+    </div>
+    {guides?<LocalGuides openProject={openProject}/>:<>
     <h3>Run a first example</h3>
     <ol>
       <li>Under <strong>Projects</strong>, name the project and choose <strong>Dielectric step · eigenmode expansion</strong>.</li>
@@ -34,5 +42,6 @@ export function StudioHelp({close,startExample}:{close:()=>void;startExample?:()
       <p>In a project, use <kbd>Ctrl</kbd> or <kbd>⌘</kbd> with <kbd>K</kbd> for commands, <kbd>S</kbd> to save a project file or <kbd>O</kbd> to open one. <kbd>Esc</kbd> closes the current dialog.</p>
     </details>
     <p><a href="https://github.com/srinjoyganguly/IsoPhotonIX/tree/main/docs" target="_blank" rel="noreferrer">Browse published guides online ↗</a></p>
+    </>}
   </dialog>;
 }
