@@ -1,5 +1,5 @@
 {
-  "scope": "Measured same-role GPU baseline/executable profiling. Two finest 14,744,748-cell candidates performed zero electromagnetic propagation steps. Original upper E/H location is 0.9401128922 \u00b5m on both 40/20 nm full finite meshes. Final exact-0.930 \u00b5m implementation requires requalification.",
+  "scope": "Original and remeasured NVIDIA profiles for finite rectilinear grating acquisitions. Historical rows used a 0.9401128922 \u00b5m upper plane. Registered rows use 0.930 \u00b5m and an independent guide plane at -50.465 \u00b5m. A profile alone measures no optical spectrum.",
   "ladder": [
     {
       "layout": "compact",
@@ -235,5 +235,99 @@
         }
       }
     }
-  ]
+  ],
+  "registered_planes": {
+    "source_tree_sha256": "9fb6cbe57838170d0297cea88b720e0cee9e55562becc9b1edb65662e8721b06",
+    "guide_x_um": -50.465,
+    "upper_z_um": 0.93,
+    "admissions": [
+      {
+        "role": "reference",
+        "mesh_nm": 40,
+        "required_mib": 2457.265993162242,
+        "free_mib": 13521,
+        "cuda_profile_passed": true,
+        "cells": 5959800,
+        "admission_sha256": "52edba83ff98008bd498eed80817a6a7368ecb4e835508004e1d437bca3d1fe3",
+        "candidate_sha256": "2dc9eb8432b4b35dacf2601179c967c6a02d2311d54da739c956a1c5d1845628"
+      },
+      {
+        "role": "device",
+        "mesh_nm": 40,
+        "required_mib": 2930.462985645456,
+        "free_mib": 13506,
+        "cuda_profile_passed": true,
+        "cells": 5959800,
+        "admission_sha256": "e83eac3da8483ca5540fa29dd69ff94191f4551087b0107deaf30f905c0bfcc5",
+        "candidate_sha256": "5663f4bbb77f51894c93b1721cf4a7fdc7d17135388d7f70a8ca86c01a4475dc"
+      },
+      {
+        "role": "reference",
+        "mesh_nm": 20,
+        "required_mib": 3256.5683068559347,
+        "free_mib": 13506,
+        "cuda_profile_passed": true,
+        "cells": 14744748,
+        "admission_sha256": "e1e68f06068f1109e7386145c81bb9d08108750e9deded249bc449ed484edf52",
+        "candidate_sha256": "93484dee5e06910531064fce76ca26a4c95e071b97f0f9e270b39106e5282254"
+      },
+      {
+        "role": "device",
+        "mesh_nm": 20,
+        "required_mib": 4770.677131984295,
+        "free_mib": 13506,
+        "cuda_profile_passed": true,
+        "cells": 14744748,
+        "admission_sha256": "dc160307baec160e94136e1fcd62dcc5c18cc3320e9d1e92bb17b6d2cfbf68a6",
+        "candidate_sha256": "9912eb0edb9a257698c9e035fda16e51807ca7a2322e4feccbaf6679b105248a"
+      }
+    ],
+    "initial_incident_checkpoint": {
+      "scope": "Incomplete native incident or device acquisition. Fields and Yee/PML state are durable. The completed steps and elapsed CUDA time are measured. No unsampled time, guided power or commercial agreement is inferred.",
+      "geometry": "tidy3d",
+      "role": "reference",
+      "mesh_nm": 40,
+      "grid": [
+        860,
+        66,
+        105
+      ],
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "dt_fs": 0.054638858912007114,
+      "reached_step": 6589,
+      "observed_fs": 360.0154413712149,
+      "elapsed_cuda_seconds": 40.7186875,
+      "synced_seconds": 40.737769876999664,
+      "global_peak_mib": 3443,
+      "resource_samples": 304,
+      "current_restart_state_bytes": 172346874,
+      "verified_restart_sha256": "c057defbc09f2d1efb577a64124c73fc2a279c263fdf46f46a21da42577bd215",
+      "protocol_sha256": "9f0a8419c5aae9f6b87c28183cf0b82b9941e8d9ccd84c11b3c5b83fe92539e5",
+      "original_worker_sha256": "1179014647b7648d2845691f23428d0cb35d744ca42d335fb8dcc06fee421f6a",
+      "intervals": [
+        {
+          "cells": 5959800,
+          "grid_shape": [
+            860,
+            66,
+            105
+          ],
+          "steps": 6589,
+          "simulated_time_fs": 360.0154413712149,
+          "compile_seconds": 3.340633596999396,
+          "cuda_event_elapsed_seconds": 40.7186875,
+          "synchronized_step_seconds": 40.737769876999664,
+          "million_cell_steps_per_second": 963.9487463002031,
+          "upper_shape": [
+            5,
+            6,
+            435,
+            120,
+            1
+          ],
+          "field_sha256": "99c2bd0eec5f9f5d4b93b64f98885050c2aed970a9b47a36fc5a137daab46932"
+        }
+      ]
+    }
+  }
 }
