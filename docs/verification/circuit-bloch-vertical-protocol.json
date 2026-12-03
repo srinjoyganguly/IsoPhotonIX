@@ -1,0 +1,13 @@
+{
+  "schema": "isophotonix-circuit-bloch-vertical-holdout-v1",
+  "parent_protocol_git": "7a5de87",
+  "previous_native_data_git": "b5fb810",
+  "question": "Does vertical interface registration explain the alternating mesh trend once the original z-mirror is released?",
+  "preregistered": "Use the same original rail y=1.25, and change only vertical position. No vendor or measured index enters the model. At 16/20/28 cells per um and k=1.640,1.675,1.710 cycles/um run one-period cells without z symmetry at z=0, then repeat at z=+0.5/mesh um. The prism, source, signed probes and E/H observation slice move together. Preserve the 7 x 4 um transverse cell, PML, Courant, material, all other geometry and pulse. Keep all original native mode and temporal acceptance gates, index inversion and source-k bracket.",
+  "requirements": {
+    "unmirrored_reference": "At every k the unmirrored z=0 frequency must match its original mirrored frequency within 0.000020 per um; at 1550 nm the reconstructed n must agree within the narrower numerical interpolation gate of 0.00065. Require all mode, pulse and bracket controls on both geometries.",
+    "sensitivity": "For at least two meshes require change greater than 0.00155804312711 in index (0.12 rad over 19 um).",
+    "dominance": "Qualify vertical registration as capable of removing most alternating mesh variation only if the maximum of the two absolute index changes (16 to 20, 20 to 28) drops by at least 50 percent or both differences acquire the same sign while their maximum magnitude does not increase. If the alternate registration only changes or reverses the sign of the residual, report sensitivity but keep attribution and convergence open.",
+    "limits": "One logical CPU3 and one thread, 6 minute native stage cap. No GPU. Preserve all signed private traces and archived controls. Stop by 18:58 UTC on 2026-12-03; report partial stages explicitly if necessary."
+  }
+}
