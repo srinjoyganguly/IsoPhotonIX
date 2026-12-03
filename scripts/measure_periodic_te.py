@@ -10,7 +10,7 @@ import meep as mp
 import numpy as np
 
 
-def run(case, n, wavelengths, directory):
+def run(case, n, wavelengths, directory, window, extension, protocol_hash):
     start = time.perf_counter()
     period = case['period_um']
     resolution = n/period
@@ -48,6 +48,9 @@ def run(case, n, wavelengths, directory):
         flux = [sim.add_flux(freqs.tolist(),mp.FluxRegion(center=mp.Vector3(0,y),size=mp.Vector3(period,0),
                     direction=mp.Y),decimation_factor=1) for y in (left,right)]
         sim.init_sim()
+        grid=sim.fields.gv
+        if grid.nx()!=n or not np.isclose(grid.nx()/grid.a,period,rtol=0,atol=1e-12):
+            raise ValueError('Applied periodic grid differs from its registered period.')
         if name=='device':
             sim.load_minus_flux_data(flux[0],flux_reference)
         def components():
@@ -63,9 +66,9 @@ def run(case, n, wavelengths, directory):
                 output.append((values*weights)@harmonics.T / np.sum(weights))
             return np.stack(output)
         t0=time.perf_counter()
-        sim.run(until_after_sources=160)
+        sim.run(until_after_sources=window)
         before=components()
-        sim.run(until=40)
+        sim.run(until=extension)
         fields=components()
         if name=='reference':
             flux_reference=sim.get_flux_data(flux[0])
@@ -74,6 +77,7 @@ def run(case, n, wavelengths, directory):
                'time_um_c':float(sim.meep_time()),'dft_drift':drift.tolist()}
         result[name]={'fields':fields,'flux':np.asarray([mp.get_fluxes(q) for q in flux])}
         stages[name]=stage
+        applied_period=float(grid.nx()/grid.a)
         sim.reset_meep()
     a,b=result['reference'],result['device']
     central=int(np.flatnonzero(orders==0)[0])
@@ -90,7 +94,8 @@ def run(case, n, wavelengths, directory):
     flux_r=-b['flux'][0]/a['flux'][0]
     flux_t=b['flux'][1]/a['flux'][0]
     output={'case':case['id'], 'cells_per_period':n,'cells_per_um':resolution,'grid_xy':[n,round(span*resolution)],
-            'meep_version':mp.__version__,'device':'CPU','actual_period_um':period,
+            'meep_version':mp.__version__,'device':'CPU','actual_period_um':applied_period,
+            'settling_windows_um_c':[window,extension],'protocol_sha256':protocol_hash,
             'physical_planes_um':{'source':source_at,'incident_monitor':left,'front':y0,'rear':rear,'transmission_monitor':right},
             'orders':orders.tolist(),'wavelength_um':list(wavelengths),'r_real':r.real.tolist(),'r_imag':r.imag.tolist(),
             't_real':t.real.tolist(),'t_imag':t.imag.tolist(),'order_R':power_r.tolist(),'order_T':power_t.tolist(),
@@ -111,19 +116,28 @@ def main():
     p.add_argument('protocol',type=Path)
     p.add_argument('output',type=Path)
     p.add_argument('--meshes',nargs='+',type=int,default=[16,32,64])
+    p.add_argument('--cases',nargs='+')
+    p.add_argument('--window',type=int,default=160)
+    p.add_argument('--extension',type=int,default=40)
     args=p.parse_args()
+    if min(args.window,args.extension) < 1:
+        p.error('Use positive time windows.')
     protocol=json.loads(args.protocol.read_bytes())
     args.output.mkdir(exist_ok=True,parents=True)
     mp.verbosity(0)
+    protocol_hash=hashlib.sha256(args.protocol.read_bytes()).hexdigest()
     for case in protocol['cases']:
+        if args.cases and case['id'] not in args.cases:
+            continue
         for n in args.meshes:
             destination=args.output/f"{case['id']}-nx{n}.json"
             if destination.is_file():
                 cached=json.loads(destination.read_bytes())
-                if cached['implementation_sha256']!=hashlib.sha256(Path(__file__).read_bytes()).hexdigest():
+                if (cached['implementation_sha256']!=hashlib.sha256(Path(__file__).read_bytes()).hexdigest() or
+                    cached.get('protocol_sha256')!=protocol_hash or cached.get('settling_windows_um_c')!=[args.window,args.extension]):
                     raise ValueError('Existing result used different numerical source. Choose a new study directory.')
                 continue
-            run(case,n,protocol['wavelength_um'],args.output)
+            run(case,n,protocol['wavelength_um'],args.output,args.window,args.extension,protocol_hash)
 
 
 if __name__=='__main__':
