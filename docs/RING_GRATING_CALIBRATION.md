@@ -328,7 +328,16 @@ python -m scripts.recover_ring_baseline ring-replay/registered-numerics.zip
 python -m scripts.ring_vertical_device prepare ring-replay/r24/frozen --baseline ring-replay/registered-numerics.zip
 ```
 
-The expected archive hash is `72d6e742ba71a5ff2894090834aa81fb823a77a9753c238fc1a4746e19e611eb`. The source reconstruction needs a full Git history. The subsequent material certification uses the original z=0 reference and device field receipts. The native collection campaign measures a fresh memory budget on the selected NVIDIA device before computing new references and fields. The numerical archive contains project source and public verification scalars. The separate commercial project and spectral attachments must be acquired from their credited publisher when running comparisons. [Pinned source index](verification/ring-baseline-source-index.json) · [Original native acquisition program](../scripts/run_loaded_ring_x_registration.py) · [Translated acquisition program](../scripts/run_vertical_ring_campaign.py)
+The expected archive hash is `72d6e742ba71a5ff2894090834aa81fb823a77a9753c238fc1a4746e19e611eb`. The complete replay command below rebuilds the public source, recomputes physical materials and port hashes, and writes a verification record into a fresh directory. It can prepare a 20- or 24-cell registered ring without any prior field files. For the independent 20-cell revised-wall experiment select `--wall matched`. Comparison to the commercial files remains optional and requires the credited publisher attachments. [Pinned source index](verification/ring-baseline-source-index.json) · [Physical material certificates](verification/ring-registered-material-certificates.json)
+
+```bash
+python -m scripts.replay_registered_ring prepare ring-run --mesh 20 --wall registered
+python -m scripts.replay_registered_ring run ring-run --target nvidia
+python -m scripts.replay_registered_ring export ring-code --mesh 20 --wall registered
+```
+
+Use the published FDTDX/JAX NVIDIA environment for the second command. It verifies an explicit NVIDIA target, measures current memory headroom, acquires fresh matched straight references and then evolves the full device. The two exports, `ring-code/ring.py` and `ring-code/ring.ipynb`, perform the same physical preparation and acquisition. The notebook also plots the measured drop spectrum. From a separate Jupyter kernel, set `ISOPHOTONIX_RING_PYTHON` to the native solver interpreter. When executing outside the checkout, set `ISOPHOTONIX_SOURCE` to its root. `ISOPHOTONIX_RING_OUTPUT` selects the output directory for either export. A complete, matching acquisition is verified and reused without GPU stepping. The output includes four signed complex transfers at native and common planes, power and phase masks, recorded ring-field traces, three time windows, peak positions and native timings.
+
 
 ## Reproduce the planar Meep studies locally
 

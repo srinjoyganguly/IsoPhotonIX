@@ -27,6 +27,10 @@ def run(data):
         static=ROOT/"docs/verification/ring-matched-wall.json"
         if digest(static)!=certificate["static_qualification_sha256"] or not json.loads(static.read_bytes())["admit_full_gpu"]:
             raise ValueError("Independent physical wall qualification is missing.")
+        if mesh==24:
+            prior=ROOT/"docs/verification/ring-matched-wall-device.json"
+            if not prior.is_file() or not json.loads(prior.read_bytes())["matched_wall_comparison"]["r20_registered_structural_remedy_pass"]:
+                raise ValueError("The 20-cell dynamical wall result did not admit a finer GPU confirmation.")
         env["ISOPHOTONIX_RING_LINK_DIRECTORY"]=str(data/"wall")
     # The FDTDX CUDA import is responsible for the actual backend and verifies device.platform.
     # Match the archived profile's automatic backend selection, then explicitly select/verify GPU.
