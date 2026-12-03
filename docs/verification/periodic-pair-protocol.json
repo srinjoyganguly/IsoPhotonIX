@@ -1,0 +1,20 @@
+{
+  "schema": "isophotonix-periodic-pair-protocol",
+  "version": 1,
+  "scope": "Compare saved complex TE Ey diffraction at the physical front/rear faces of a bounded scalar periodic dielectric cell. Read-only comparison, no new solver or inferred convergence.",
+  "registration": "The original three-wavelength FDFD and native Meep/Fourier mesh campaigns were already inspected. These software acceptance checks precede the first paired saved-study workflow and its new Fourier project job.",
+  "eligibility": {
+    "inputs": "One saved Fourier TE and one scalar TE FDFD. Require original signed orders, actual device, unit incident Ey, matching x origin, boundary gauge, top/bottom index, incidence, period and physical material profile through all layers. Equivalent uniform layers and periodic x wrap accepted. Index and angle absolute tolerance 1e-12; dimensions absolute tolerance 1e-12 micrometres.",
+    "wavelength": "Use exact intersection without interpolation. Report unmatched wavelengths on either side and original reasons from native masks. At least one identical sample required.",
+    "orders": "Signed union, no reordering or fitting. Mark missing order, evanescent/grazing channels, original masks, and weak positive incident-normalized powers separately.",
+    "difference": "All differences FDFD minus Fourier. Native power, two complex amplitudes and their real/imaginary residual available at shared propagating orders. Signed cross phase arg(a_FDFD conj(a_Fourier)) and magnitude ratio only when both powers are strictly above 0.01. Each method's lossless energy-balance residual reported individually; continuum vs discrete flux conventions preserved.",
+    "numerics": "Differences describe this pair at its saved spatial and spectral resolutions. An agreement claim requires an independent convergence record."
+  },
+  "checks": [
+    "Identity and deliberate complex-amplitude scaling/phase rotation give expected signed residuals on both sides of the principal branch.",
+    "Weak, zero, evanescent, absent order, absent wavelength and independently masked bins preserve source qualification and withhold undefined quantities.",
+    "Reject altered polarization, physical reference planes, normalization, periodic registration, angle, exterior medium and layer profiles before comparing.",
+    "Paired waveguide-cell project and Python CLI/SDK return identical signed JSON on a completed Fourier CPU and FDFD CPU run.",
+    "Desktop/mobile Studio selects an actual saved companion, reports −1 transmitted output and exports its numerical comparison without triggering any GPU or native recompute."
+  ]
+}
