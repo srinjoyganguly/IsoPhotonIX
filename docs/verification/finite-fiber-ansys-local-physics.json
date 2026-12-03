@@ -1,0 +1,24 @@
+{
+  "registration_utc": "2026-12-03T18:38:00Z",
+  "vendor_source": "https://optics.ansys.com/hc/en-us/articles/360042305334-Grating-coupler",
+  "filed_project": "grating_coupler_3D.fsp",
+  "scope": "Screen source, reference-gauge, material dispersion, and local tooth scattering independently. Keep the full finite-fiber-to-strip acceptance gates unchanged.",
+  "local_tooth": {
+    "period_um": 0.6713,
+    "si_fill": 0.3992,
+    "si_residual_um": 0.12,
+    "etch_um": 0.1,
+    "oxide_above_si_um": 0.48,
+    "box_um": 1,
+    "incident_fiber_core_n": 1.44427,
+    "incidence_angle_deg": 10,
+    "paliks": "Use the five real, lossless silicon/oxide permittivities stored in the official file and the pinned native 1550 nm constants. Hold the original central LP01 tangential momentum fixed by wavelength. The planar, homogeneous incident core represents an on-axis patch.",
+    "controls": [
+      "Use independently converged 17 and 25 Fourier half-orders across 1500–1600 nm. Require <1 percentage-point change and energy closure 1e-7.",
+      "At 1550 nm the central and wavelength-specific materials are exactly the same. Check a planar-interface Fresnel limit and an omitted-substrate negative control.",
+      "Compare actual single-core native Meep 2D TE flux at 1550 nm, 48 and 96 cells per exact pitch, with independent matched incidence. Withhold agreement unless final two time windows differ by <0.003 in R/T, energy closure <.01, and absolute R/T difference against the original Fourier result <.015. Report numerical failures.",
+      "The reduced observation is total plane-wave reflected and transmitted power. Reproject the independently measured full fields onto the one valid filed guide mode as a separate test. No local diffraction result or material correction is applied to full fiber-to-guide efficiency."
+    ],
+    "spectral_shape": "For the full spectrum use only published data within its actual range. Fit one diagnostic wavelength shift, no scale or offset, to the 40 nm device power at 1525 and 1575 nm within ±20 nm. Test its effect at the center wavelength and independently on all three interior 20 nm powers. Only accept a transferable shift if mean absolute residual decreases and at least two of three fine bins improve. No corrected full-device measurement is published."
+  }
+}
