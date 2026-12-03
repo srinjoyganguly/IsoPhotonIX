@@ -1,0 +1,57 @@
+{
+  "schema": "isophotonix-dbr-studio-verification-v1",
+  "rows": [
+    {
+      "job": "2179b08ef75d4fcfbee919d5e14529c6",
+      "active": false,
+      "actual_device": "CPU",
+      "front_pairs": 3,
+      "rear_pairs": 2,
+      "q": 56.64233604990122,
+      "reference_q": 56.49259620071328,
+      "loss_shares": {
+        "left": 0.14444531674550085,
+        "right": 0.6023123274179957,
+        "absorption": 0.25324235583650345
+      },
+      "threshold_a_m2": null,
+      "measured_seconds": 2.2513351929992496,
+      "model_seconds": null,
+      "result_sha256": "6f50e7be78cb280854dde1c2d66bdb0fc42c0c418e1de03fd7fc0c39a229d504",
+      "code_sha256": "3f4af40463a59a116e502d6e00c662ccb27997eaf5a767749641765956c39fe1",
+      "result_bundle_sha256": "c91697c19ed6821fa83f6f58acc47f2b8acaee6e5687bf5a2b9e4137a3018514"
+    },
+    {
+      "job": "cc47fac5ae7b40b78f0a2cc94941af7a",
+      "active": true,
+      "actual_device": "CPU",
+      "front_pairs": 3,
+      "rear_pairs": 2,
+      "q": 56.64233604990122,
+      "reference_q": 56.49259620071328,
+      "loss_shares": {
+        "left": 0.14444531674550085,
+        "right": 0.6023123274179957,
+        "absorption": 0.25324235583650345
+      },
+      "threshold_a_m2": 42290915.06750533,
+      "measured_seconds": 1.9869047250031144,
+      "model_seconds": 3.333915879000415,
+      "result_sha256": "b4c63620bc191998cea4264e1eb2722e05642d8061bcb38973c6c70445159dfa",
+      "code_sha256": "35ecebea873d883c05442dfe8aeef81eaf0ac8750cc07ff64d22c2a11621ef59",
+      "result_bundle_sha256": "40dd9f3a7b97a2cb1b57fe82e79b8f97539a86baff5a499696eb2df8ff043467"
+    }
+  ],
+  "explicit_target": true,
+  "invalid_geometry_settings_rejected": true,
+  "native_energy_plots": true,
+  "all_three_fit_windows": true,
+  "invalid_active_currents_rejected": true,
+  "accessible_plot_and_form_labels": true,
+  "results_and_code_downloads": true,
+  "mobile_width_px": 390,
+  "desktop_width_px": 1440,
+  "missing_http_status": 404,
+  "pair_selector_present": true,
+  "screenshot_sha256": "811c04097a40099afb26d2a0c4e81aba9b7ba5ed4b6a6d70488e46607fdf402e"
+}
