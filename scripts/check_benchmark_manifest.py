@@ -48,7 +48,7 @@ def verify(index):
             raise ValueError(f'{key}: duplicated or self-referential comparison.')
         pairs.add(pair)
         claimed = []
-        for field in ('protocol_sha256','registered_protocol_sha256','preregistered_protocol_sha256'):
+        for field in ('protocol_sha256','registered_protocol_sha256','preregistered_protocol_sha256','preregistration_sha256'):
             if field not in result:
                 continue
             value = result[field]

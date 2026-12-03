@@ -1,0 +1,99 @@
+{
+  "procedure": "scripts/check_material_library_fdtdx.cjs",
+  "job_id": "6de5c386a57540939281bd64f8277584",
+  "config_solver": "fdtdx",
+  "explicit_target": "gpu",
+  "actual_device": "cuda:0",
+  "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+  "compiled_field_shape": [
+    96,
+    80,
+    80
+  ],
+  "time_steps": 315,
+  "actual_duration_fs": 15.01427709755667,
+  "material_fit_sha256": "c7be0dcc9c8f9e5a1c8f14ced2bb67cf8bfd7733257a3b5c858c7ae44a079fff",
+  "current_check": {
+    "convention": "Fixed impressed electric current; additive Ey step uses inverse epsilon_inf.",
+    "source_label": 1,
+    "epsilon_inf": 9.991743087768555,
+    "test_step": 266,
+    "profile_sample": -0.9999787581767384,
+    "actual_zero_field_delta_Ey": 0.05720369890332222,
+    "expected_zero_field_delta_Ey": 0.05720369510548755
+  },
+  "material_probes": [
+    {
+      "label": 1,
+      "object_id": "ridge",
+      "material_id": "continuous-42fdc2a2ff49",
+      "assigned_cells": 1056,
+      "position_um": [
+        -0.2625,
+        -0.0875,
+        -0.0625
+      ],
+      "native_epsilon": [
+        12.861365891353387,
+        0.008635034901028418
+      ],
+      "analytic_epsilon": [
+        12.862292457973062,
+        0.008666518323560937
+      ],
+      "complex_error": 0.0009271013464508769
+    }
+  ],
+  "update": {
+    "time_step_seconds": 4.766437173827514e-17,
+    "pole_count": 2,
+    "coefficient_axes": [
+      "scene label",
+      "pole",
+      "c1,c2,c3"
+    ],
+    "maximum_absolute_coefficient_error": 4.9583883665604844e-8,
+    "maximum_final_normalized_polarization": 0.3603101670742035,
+    "frequency_units": "Project cycles per micrometre converted to rad/s by 2πc×10⁶. Native SI timestep.",
+    "labels_present": [
+      0,
+      1
+    ],
+    "missing_label_coefficients": "zero-filled; inspect labels_present before using a coefficient row"
+  },
+  "max_abs_xyze": [
+    0.0011491989716887474,
+    0.0009301959071308374,
+    0.0002759277122095227
+  ],
+  "measured_samples": 316,
+  "performance": {
+    "schema": 1,
+    "acquisition_id": "2e0d0c97f617424c97b39a5070cbca47",
+    "platform": "gpu",
+    "device": "cuda:0",
+    "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "grid_shape": [
+      96,
+      80,
+      80
+    ],
+    "cells": 614400,
+    "spacing_um": 0.025,
+    "pml_cells": 20,
+    "steps": 315,
+    "dt_seconds": 4.766437173827514e-17,
+    "simulated_time_fs": 15.01427709755667,
+    "compile_seconds": 0.6243511739994574,
+    "synchronized_step_seconds": 1.0064311120004277,
+    "step_batches": 1,
+    "cuda_event_elapsed_seconds": 0.9983529052734375,
+    "cuda_event_note": null,
+    "kernel_active_seconds": null,
+    "kernel_count": null,
+    "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+    "stage_through_steps_seconds": 7.489909776999411,
+    "million_cell_steps_per_second": 192.29930165346255
+  },
+  "replay_sha256": "25dc99dca7e5a1846a44b1f3829b45b80582ad883d02be76b0ad4578a8b7373b"
+}

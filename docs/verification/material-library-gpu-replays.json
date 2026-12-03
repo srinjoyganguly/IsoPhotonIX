@@ -1,0 +1,76 @@
+{
+  "schema": "isophotonix-layout-field-export-replay-v1",
+  "project_id": "7f1c52a20727c55b6af8a92558af9830",
+  "study_type": "layout-3d",
+  "solver": "fdtdx",
+  "bundle_sha256": "25dc99dca7e5a1846a44b1f3829b45b80582ad883d02be76b0ad4578a8b7373b",
+  "reference_device": "cuda:0",
+  "replays": {
+    "python": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "field": 0.0,
+        "fields": 0.0,
+        "epsilon": 0.0,
+        "raw_fields": 0.0,
+        "raw_epsilon": 0.0,
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "z_um": 0.0,
+        "raw_x_um": 0.0,
+        "raw_y_um": 0.0,
+        "raw_z_um": 0.0,
+        "probe_electric": 0.0,
+        "probe_times_fs": 0.0,
+        "design_object_labels": 0.0,
+        "design_epsilon": 0.0,
+        "ade_c1_c2_c3_by_label": 0.0,
+        "design_x_um": 0.0,
+        "design_y_um": 0.0,
+        "design_z_um": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "cuda:0",
+      "timings": {
+        "initialization_s": 10.020983194997825,
+        "total_s": 11.74186365299829
+      }
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "field": 0.0,
+        "fields": 0.0,
+        "epsilon": 0.0,
+        "raw_fields": 0.0,
+        "raw_epsilon": 0.0,
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "z_um": 0.0,
+        "raw_x_um": 0.0,
+        "raw_y_um": 0.0,
+        "raw_z_um": 0.0,
+        "probe_electric": 0.0,
+        "probe_times_fs": 0.0,
+        "design_object_labels": 0.0,
+        "design_epsilon": 0.0,
+        "ade_c1_c2_c3_by_label": 0.0,
+        "design_x_um": 0.0,
+        "design_y_um": 0.0,
+        "design_z_um": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "cuda:0",
+      "timings": {
+        "initialization_s": 10.323050635000982,
+        "total_s": 12.215156607999234
+      },
+      "rendered_png_outputs": 1,
+      "executed_code_cells": 6
+    }
+  }
+}

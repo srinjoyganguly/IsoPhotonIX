@@ -433,6 +433,122 @@
       "protocol": "verification/strip-mode-area-refinement-protocol.json",
       "result": "verification/strip-mode-area-refinement.json",
       "scope": "120 and 150 cells per material wavelength. Quasi-TM adjacent-mesh and published-area gates remain open."
+    },
+    {
+      "id": "strip-vector-mpb",
+      "observable": "Full-vector finite rectangular guide modes, power, phase convention and effective area",
+      "targets": [
+        "MPB CPU",
+        "Tidy3D local CPU"
+      ],
+      "protocol": "verification/strip-vector-modes-protocol.json",
+      "result": "verification/strip-vector-modes.json",
+      "scope": "Thirteen native jobs including controlled changes of mesh, family and window. Quasi-TM area and rotation criteria remain open."
+    },
+    {
+      "id": "strip-vector-mpb-fine",
+      "observable": "Adjacent mesh convergence and axis interchange on a finite rectangular guide",
+      "targets": [
+        "MPB CPU"
+      ],
+      "protocol": "verification/strip-vector-modes-refinement-protocol.json",
+      "result": "verification/strip-vector-modes-refinement.json",
+      "scope": "Six further jobs. Refined quasi-TM area misses both registered adjacent 1% limits."
+    },
+    {
+      "id": "strip-vector-interface",
+      "observable": "Native inverse dielectric tensor under transverse axis interchange",
+      "targets": [
+        "MPB CPU"
+      ],
+      "protocol": "verification/strip-vector-inverse-tensor-protocol.json",
+      "result": "verification/strip-vector-inverse-tensor.json",
+      "scope": "Tests interface tensor rotation directly. The matching tensor does not explain the observed modal-area dependence."
+    },
+    {
+      "id": "lorentz-current-cuda",
+      "observable": "Matched fixed-current field in a passive patterned dispersive material",
+      "targets": [
+        "FDTDX CPU",
+        "FDTDX NVIDIA"
+      ],
+      "protocol": "verification/fdtdx-lorentz-layout-protocol.json",
+      "result": "verification/fdtdx-lorentz-fixed-current-gpu.json",
+      "scope": "Explicit CUDA execution and native archived ADE coefficients for the registered full and weak materials."
+    },
+    {
+      "id": "lorentz-common-site",
+      "observable": "Matched physical source sites on two Yee meshes for dispersive field phase",
+      "targets": [
+        "Meep CPU",
+        "FDTDX CPU"
+      ],
+      "protocol": "verification/fdtdx-lorentz-source-location-protocol.json",
+      "result": "verification/fdtdx-lorentz-source-location.json",
+      "scope": "Changing source location alone leaves the cross-solver phase outside the registered limit."
+    },
+    {
+      "id": "lorentz-meep-current-sites",
+      "observable": "Native source centroids on the actual Meep grid",
+      "targets": [
+        "Meep CPU"
+      ],
+      "protocol": "verification/fdtdx-lorentz-meep-source-support-protocol.json",
+      "result": "verification/fdtdx-lorentz-meep-source-support.json",
+      "scope": "Independent electric-current support measurement for the exact reference site experiment."
+    },
+    {
+      "id": "measured-silicon-ridge-targets",
+      "observable": "Native vector fields, time-domain probes and signed phase on matched physical silicon ridges",
+      "targets": [
+        "FDTDX CPU",
+        "FDTDX NVIDIA"
+      ],
+      "protocol": "verification/fitted-ridge-target-protocol.json",
+      "result": "verification/fitted-ridge-native-targets.json",
+      "scope": "Schinke 295 K fit at 0.95 µm. Direct comparison within FDTDX on the same grid."
+    },
+    {
+      "id": "fdfd-evanescent-audit",
+      "observable": "Total internal reflection, finite frustrated tunnelling and evanescent channel power",
+      "targets": [
+        "FDFD CPU",
+        "Independent discrete and continuum solutions"
+      ],
+      "protocol": "verification/fdfd-evanescent-audit-protocol.json",
+      "result": "verification/fdfd-evanescent-audit.json",
+      "scope": "Eighteen true native cases include critical-angle masks, both incidence signs and both exterior field planes."
+    },
+    {
+      "id": "upper-open-return",
+      "observable": "Measured complex upper-guide return from isolated bare and bus-loaded open arcs",
+      "targets": [
+        "FDTDX NVIDIA",
+        "Ansys and Tidy3D reference geometries"
+      ],
+      "protocol": "verification/open-ring-return-intervention-protocol.json",
+      "result": "verification/open-ring-return-intervention.json",
+      "scope": "Historical open-arc interventions cannot resolve a change in same-leg return at their registered floor. Their terminal fixture differs from the embedded tangent response."
+    },
+    {
+      "id": "strip-native-sweeps",
+      "observable": "Rectangular strip index, area, confinement and adjacent-mesh convergence",
+      "targets": [
+        "MPB CPU"
+      ],
+      "protocol": "verification/strip-vector-sweep-protocol.json",
+      "result": "verification/strip-vector-sweep.json",
+      "scope": "Seven native studies include a physical width change and an underconfined window. The 64→96 TM area change failed its predeclared 1% limit."
+    },
+    {
+      "id": "fdfd-active-indices",
+      "observable": "Exact single-material cells and both exterior indices in frequency-domain diffraction",
+      "targets": [
+        "FDFD CPU"
+      ],
+      "protocol": "verification/fdfd-active-material-protocol.json",
+      "result": "verification/fdfd-active-material.json",
+      "scope": "Four physically identical cells give identical native arrays at exact fill endpoints. Finite material fractions retain the strict resolution requirement."
     }
   ]
 }
