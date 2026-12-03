@@ -40,6 +40,8 @@ def native(output, mesh, periods, k, role, model_path, protocol_path, homogeneou
     started = time.monotonic()
     y = next(p["y"] for p in model["ports"] if p["name"] == "left_upper")
     y += (0.5 / mesh) if role == "shifted" else 0.
+    vertical = role in ("vertical-baseline", "vertical-shifted")
+    z = .5 / mesh if role == "vertical-shifted" else 0.
     sx = periods / mesh
     uniform = role == "homogeneous"
     if uniform:
@@ -50,7 +52,7 @@ def native(output, mesh, periods, k, role, model_path, protocol_path, homogeneou
     extent = model["straight_extent"]
     width, height = model["width"], model["height"]
     material = mp.Medium(index=model["core_index"])
-    vertices = [mp.Vector3(x, y + rel * width/2, -height/2)
+    vertices = [mp.Vector3(x, y + rel * width/2, z - height/2)
                 for x, rel in ((-extent,-1), (extent,-1), (extent,1), (-extent,1))]
     shape = [] if uniform else [mp.Prism(vertices, height=height, material=material)]
     if homogeneous_holdout and not uniform:
@@ -60,11 +62,11 @@ def native(output, mesh, periods, k, role, model_path, protocol_path, homogeneou
     source_size = mp.Vector3(0, *transverse) if uniform else mp.Vector3()
     sim = mp.Simulation(dimensions=3, resolution=mesh, Courant=.5, cell_size=size,
                         k_point=mp.Vector3(k), ensure_periodicity=False, geometry=shape,
-                        boundary_layers=pml, symmetries=[] if uniform else [mp.Mirror(mp.Z)],
+                        boundary_layers=pml, symmetries=[] if uniform or vertical else [mp.Mirror(mp.Z)],
                         default_material=material if uniform else mp.Medium(index=model["cladding_index"]),
-                        sources=[mp.Source(pulse, component=mp.Ey, center=mp.Vector3(0,y), size=source_size)])
+                        sources=[mp.Source(pulse, component=mp.Ey, center=mp.Vector3(0,y,z), size=source_size)])
     offsets = np.array([0., .125, -.125, .75, -.75]) if not uniform else np.array([0., .25/mesh])
-    points = [mp.Vector3(0, y + v) for v in offsets]
+    points = [mp.Vector3(0, y + v, z) for v in offsets]
     ts, values = [], []
     def collect(s):
         if s.meep_time() >= 110:
@@ -86,7 +88,7 @@ def native(output, mesh, periods, k, role, model_path, protocol_path, homogeneou
             field_metrics = {}
             field_slice = {}
         else:
-            center = mp.Vector3(0,y)
+            center = mp.Vector3(0,y,z)
             cross_section = mp.Vector3(0,1.5,1.)
             field_slice = {key: np.asarray(sim.get_array(center=center, size=cross_section,
                                                           component=component, cmplx=True))
@@ -110,10 +112,12 @@ def native(output, mesh, periods, k, role, model_path, protocol_path, homogeneou
                          confinement=field_metrics["exterior_ratio"]<=g["exterior_Ey_to_center_amplitude_at_y_plus_minus_0p75_max"])
         info=dict(schema="isophotonix-circuit-bloch-native-frequency-v1",solver="Meep "+mp.__version__,target="CPU"+",".join(map(str,affinity)),
                   mesh=mesh,k_cycles_per_um=k,periods=periods,role=role,physical_cell_um=[sx,*transverse],
-                  rail_y_um=y,dt=float(sim.fields.dt),steps=int(sim.timestep()),samples=len(t),fits=fits,
+                  rail_y_um=y,rail_z_um=z,z_mirror=not (uniform or vertical),dt=float(sim.fields.dt),steps=int(sim.timestep()),samples=len(t),fits=fits,
                   field=field_metrics,late_frequency_per_um=fine,raw_sha256=digest(raw),protocol_sha256=digest(protocol_path),
                   model_sha256=digest(model_path),wall_seconds=time.monotonic()-started,gates=gates)
         info["excitation_per_um"] = pulse_frequency
+        if vertical:
+            info["vertical_protocol_sha256"] = digest(Path("docs/verification/circuit-bloch-vertical-protocol.json"))
         if homogeneous_holdout:
             info["holdout_sha256"] = digest(Path("docs/verification/circuit-bloch-homogeneous-holdout.json"))
         if uniform:
@@ -132,7 +136,7 @@ if __name__ == "__main__":
     parser.add_argument("mesh",type=int,choices=(16,20,28))
     parser.add_argument("periods",type=int,choices=(1,2))
     parser.add_argument("k",type=float,choices=(1.64,1.675,1.71))
-    parser.add_argument("role",choices=("homogeneous","nominal","shifted"))
+    parser.add_argument("role",choices=("homogeneous","nominal","shifted","vertical-baseline","vertical-shifted"))
     parser.add_argument("--model",type=Path,default=Path("examples/hierarchical-coupler/lead-model.json"))
     parser.add_argument("--protocol",type=Path,default=Path("docs/verification/circuit-bloch-cell-protocol.json"))
     parser.add_argument("--homogeneous-holdout",action="store_true")

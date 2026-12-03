@@ -17,9 +17,10 @@ def run(mesh, k, role, output, cpu=None):
     for name, checksum in sealed.items():
         if sha256((ROOT/name).read_bytes()).hexdigest() != checksum:
             raise ValueError(f"The exported input changed: {name}")
-    records = json.loads(gzip.decompress((PROOF/"circuit-bloch-native-frequencies.json.gz").read_bytes()))
+    archive = "circuit-bloch-vertical-native.json.gz" if role.startswith("vertical-") else "circuit-bloch-native-frequencies.json.gz"
+    records = json.loads(gzip.decompress((PROOF/archive).read_bytes()))
     reference = next(row for row in records if row["role"] == role and row["mesh"] == mesh
-                     and row["periods"] == 1 and row["k_cycles_per_um"] == k and row["campaign"] == "original")
+                     and row["periods"] == 1 and row["k_cycles_per_um"] == k and row.get("campaign","original") == "original")
     output = output.resolve()
     if output.exists():
         raise FileExistsError("Use a fresh directory to preserve the earlier measurement.")
@@ -51,7 +52,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mesh",type=int,choices=(16,20,28),default=16)
     parser.add_argument("--k",type=float,choices=(1.64,1.675,1.71),default=1.675)
-    parser.add_argument("--role",choices=("nominal","shifted"),default="nominal")
+    parser.add_argument("--role",choices=("nominal","shifted","vertical-baseline","vertical-shifted"),default="nominal")
     parser.add_argument("--output",type=Path,default=Path("bloch-measurement"))
     parser.add_argument("--cpu",type=int,default=None,help="Optional logical CPU affinity for replays")
     args=parser.parse_args()

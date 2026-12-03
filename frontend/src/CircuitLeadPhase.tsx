@@ -14,6 +14,9 @@ type Lead = {stages:{mesh:number;launch:string;settled:boolean;channels:Channel[
     index_budget:number;rows:{mesh:number;nominal:{phase_index:number};translated:{phase_index:number};
     travelling_Ey_phase_indices:number[];phase_error_over_19um_rad:number[];half_y_cell_index_change:number;
     guide_repeat_pass:boolean;homogeneous_holdout_pass:boolean}[]};
+  vertical_comparison:{native_stages:number;all_source_and_baseline_gates_pass:boolean;
+    sensitivity_pass:boolean;vertical_dominance_pass:boolean;largest_mesh_step_ratio:number;
+    rows:{mesh:number;baseline:{index:number};shifted:{index:number};half_z_cell_change:number}[]};
   qualification:Record<string,{wavelength_um:number;qualified:boolean}[]>;
   mesh_change:{meshes:number[];wavelength_um:number;signed_19um_phase_change_rad:number;within_012_rad:boolean}[]};
 
@@ -72,7 +75,15 @@ export function CircuitLeadPhase() {
             <td>{row.translated.phase_index.toFixed(7)}</td><td>{row.half_y_cell_index_change.toFixed(7)}</td></tr>;
         })}
       </tbody></table></div>
-      <p>The transverse grid changes the measured phase even with the same physical guide. Continuum convergence remains open. The {data.bloch_comparison.native_stage_count} native controls include {data.bloch_comparison.original_homogeneous_failures} uniform-medium runs that failed the first pulse test. A pulse centered on the independent uniform-medium prediction passed at all three meshes.</p>
+      <h5>Moving the rail vertically</h5>
+      <p>Both vertical runs use the full height of the simulation cell. The first keeps the rail centered and checks the original mirror-symmetric calculation. The second moves the rail and its receivers by half a vertical cell.</p>
+      <div className="circuit-table" tabIndex={0}><table aria-label="Measured vertical grid translation"><thead><tr>
+        <th>Cells/µm</th><th>Centered index</th><th>Translated index</th><th>Index shift</th></tr></thead><tbody>
+        {data.vertical_comparison.rows.map(row => <tr key={row.mesh}><th>{row.mesh}</th>
+          <td>{row.baseline.index.toFixed(7)}</td><td>{row.shifted.index.toFixed(7)}</td><td>{row.half_z_cell_change.toFixed(7)}</td></tr>)}
+      </tbody></table></div>
+      <p>The larger of the two successive mesh changes is {(100*data.vertical_comparison.largest_mesh_step_ratio).toFixed(1)}% of its centered value. The registered test for eliminating most of the alternating mesh change {data.vertical_comparison.vertical_dominance_pass?'passed':'remains open'}.</p>
+      <p>The same physical guide gives different phase on a translated grid. The outer absorbers stayed fixed, so the translation also changes their distance from the rail. Continuum convergence remains open. The {data.bloch_comparison.native_stage_count} native controls include {data.bloch_comparison.original_homogeneous_failures} uniform-medium runs that failed the first pulse test. A pulse centered on the independent uniform-medium prediction passed at all three meshes.</p>
     </details>
     <CircuitTerminalPhase launch={launch} wave={Number(wave)}/>
     <div className="mask-tools"><button className="studio-action" type="button" onClick={() => saveCircuitJson(data,'travelling-phase.json')}>Download travelling phase data</button>

@@ -1,0 +1,112 @@
+{
+  "schema": "isophotonix-bloch-vertical-phase-registration-v1",
+  "wavelength_um": 1.55,
+  "protocol_sha256": "b83e0caefd15420e8fef3b50e4141c0cacd4839b7e041caff547f51e12968d3f",
+  "lateral_record_sha256": "786f3423d7bf82addb4ad5c130223f7734d6e3862c666bc462635da346c083fd",
+  "native_receipts_sha256": "8f0bade9c13a28115979dc8e8831cbcf40b61a1608d6b9667a5f24a3d3adc72b",
+  "native_stages": 18,
+  "meep_steps": 150528,
+  "native_wall_seconds": 319.5287219190068,
+  "rows": [
+    {
+      "mesh": 16,
+      "baseline": {
+        "frequencies_per_um": [
+          0.6391962339966274,
+          0.6474382040065917,
+          0.6556813815158106
+        ],
+        "index": 2.5812637746268865,
+        "linear_index": 2.5812601043219536,
+        "source_pass": true,
+        "interpolation_pass": true
+      },
+      "shifted": {
+        "frequencies_per_um": [
+          0.6307315872663923,
+          0.6387992509218652,
+          0.646870413061286
+        ],
+        "index": 2.6390141622774697,
+        "linear_index": 2.6390097082336554,
+        "source_pass": true,
+        "interpolation_pass": true
+      },
+      "unmirrored_minus_original_index": -8.881784197001252e-16,
+      "max_original_frequency_error": 2.220446049250313e-16,
+      "reference_pass": true,
+      "half_z_cell_change": 0.05775038765058316
+    },
+    {
+      "mesh": 20,
+      "baseline": {
+        "frequencies_per_um": [
+          0.6352891344590293,
+          0.6435481611670718,
+          0.6518176429373272
+        ],
+        "index": 2.6068379513283215,
+        "linear_index": 2.6068049346135327,
+        "source_pass": true,
+        "interpolation_pass": true
+      },
+      "shifted": {
+        "frequencies_per_um": [
+          0.6408444154846754,
+          0.6492220531074587,
+          0.6576088850691048
+        ],
+        "index": 2.5699616592326224,
+        "linear_index": 2.569938904810191,
+        "source_pass": true,
+        "interpolation_pass": true
+      },
+      "unmirrored_minus_original_index": -8.881784197001252e-16,
+      "max_original_frequency_error": 3.3306690738754696e-16,
+      "reference_pass": true,
+      "half_z_cell_change": -0.03687629209569909
+    },
+    {
+      "mesh": 28,
+      "baseline": {
+        "frequencies_per_um": [
+          0.6393561018892405,
+          0.6477858152361563,
+          0.6562321563625747
+        ],
+        "index": 2.579371127378982,
+        "linear_index": 2.5793228793503036,
+        "source_pass": true,
+        "interpolation_pass": true
+      },
+      "shifted": {
+        "frequencies_per_um": [
+          0.6422570557425373,
+          0.6507506261237045,
+          0.6592603528930719
+        ],
+        "index": 2.560561458744113,
+        "linear_index": 2.560532255782214,
+        "source_pass": true,
+        "interpolation_pass": true
+      },
+      "unmirrored_minus_original_index": 0.0,
+      "max_original_frequency_error": 0.0,
+      "reference_pass": true,
+      "half_z_cell_change": -0.018809668634869325
+    }
+  ],
+  "all_source_and_baseline_gates_pass": true,
+  "baseline_mesh_index_changes": [
+    0.025574176701435025,
+    -0.027466823949339414
+  ],
+  "shifted_mesh_index_changes": [
+    -0.06905250304484722,
+    -0.009400200488509647
+  ],
+  "largest_mesh_step_ratio": 2.5140330448183454,
+  "sensitivity_pass": true,
+  "vertical_dominance_pass": false,
+  "continuum_qualified": false
+}

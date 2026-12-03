@@ -32,7 +32,12 @@ def measurement():
     if (sha256(native).hexdigest() != bloch["native_receipt_archive_sha256"]
             or sha256((ROOT / PROOF / "hierarchy-travelling-phase.json").read_bytes()).hexdigest() != bloch["travelling_receipt_sha256"]):
         raise ValueError("The periodic-cell evidence differs from its native measurements or travelling reference.")
-    return {**result, 'longitudinal_dispersion': dispersion, 'bloch_comparison': bloch}
+    vertical = json.loads((ROOT / PROOF / "circuit-bloch-vertical-comparison.json").read_bytes())
+    if (sha256((ROOT / PROOF / "circuit-bloch-vertical-native.json.gz").read_bytes()).hexdigest() != vertical["native_receipts_sha256"]
+            or sha256((ROOT / PROOF / "circuit-bloch-comparison.json").read_bytes()).hexdigest() != vertical["lateral_record_sha256"]):
+        raise ValueError("The vertical comparison differs from its native controls or baseline.")
+    return {**result, 'longitudinal_dispersion': dispersion, 'bloch_comparison': bloch,
+            'vertical_comparison': vertical}
 
 
 def terminal_measurement():
@@ -90,9 +95,10 @@ def bundle():
     text += " Run review-terminal.py or terminal-phase.ipynb to recompute the 48 terminal comparisons from the bundled measured amplitudes."
     for name in ("circuit-bloch-cell-protocol.json", "circuit-bloch-homogeneous-holdout.json",
                  "circuit-bloch-comparison.json", "circuit-bloch-native-frequencies.json.gz",
-                 "hierarchy-travelling-phase.json"):
+                 "hierarchy-travelling-phase.json", "circuit-bloch-vertical-comparison.json",
+                 "circuit-bloch-vertical-protocol.json", "circuit-bloch-vertical-native.json.gz"):
         files[PROOF+name] = (ROOT / PROOF / name).read_bytes()
-    for script in ("scripts/measure_circuit_bloch.py", "scripts/review_circuit_bloch.py"):
+    for script in ("scripts/measure_circuit_bloch.py", "scripts/review_circuit_bloch.py", "scripts/review_circuit_bloch_vertical.py"):
         files[script] = (ROOT/script).read_bytes()
     files["replay-bloch.py"] = (ROOT / BASE / "replay-bloch.py").read_bytes()
     bloch_text = ("Run replay-bloch.py or bloch-guide.ipynb to launch an independent fixed-wavevector "
