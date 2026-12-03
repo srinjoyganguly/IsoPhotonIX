@@ -44,6 +44,15 @@
       "proof": "finite-fiber-tidy-finer.json",
       "arrays_sha256": "99a49cca9e62a45ef85b63ecd57dbaa4229e702f70c5b2f8464b313f2fb5c6b3",
       "memory_profile": "grating-memory-tidy3d-direct-mirror-r17.json"
+    },
+    {
+      "geometry": "tidy3d",
+      "material": "residual-and-tooth-depth",
+      "domain": "mirror-y",
+      "resolution": 12,
+      "proof": "finite-fiber-tooth-control.json",
+      "arrays_sha256": "74d75af09558153adb05063e058e44ac90b4c5eef075ec2d4b0f537c0281b698",
+      "memory_profile": null
     }
   ]
 }

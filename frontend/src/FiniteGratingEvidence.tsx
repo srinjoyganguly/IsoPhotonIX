@@ -83,7 +83,11 @@ export function FiniteGratingEvidence({routes,onConfigure}:{routes:FiniteGrating
   const route=routes.find(r=>r.arrays_sha256===selected) || routes[0];
   const data=route.measured, pair=data.mesh_pair;
   const source=sources[route.geometry as keyof typeof sources];
-  const label=(r:FiniteGratingRoute)=>`${sources[r.geometry as keyof typeof sources].device} · ${r.resolution} cells/µm · ${r.material==='residual-depth-only'?'residual film control':'direct material integration'}`;
+  const materialLabels:Record<string,string>={
+    'direct-yee':'direct material integration','residual-depth-only':'residual film control',
+    'residual-and-tooth-depth':'residual film and tooth control',
+  };
+  const label=(r:FiniteGratingRoute)=>`${sources[r.geometry as keyof typeof sources].device} · ${r.resolution} cells/µm · ${materialLabels[r.material]||r.material}`;
   return <section aria-label="Measured finite grating comparison">
     <h3>Finite-grating power comparison</h3>
     <label>Recorded grating <select value={route.arrays_sha256} onChange={e=>setSelected(e.target.value)}>

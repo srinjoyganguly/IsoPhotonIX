@@ -140,7 +140,7 @@ class Calibration(BaseModel):
     duration_um_c: float | None = Field(default=None, exclude_if=lambda v: v is None)
     ring_interface: Literal['legacy','exact-area','wall-tensor','reciprocal-wall'] | None = Field(default=None, exclude_if=lambda v: v is None)
     ring_material: Literal['constant','palik-ade'] | None = Field(default=None, exclude_if=lambda v: v is None)
-    grating_material_model: Literal['volume-average','direct-yee','residual-depth-only'] | None = Field(default=None, exclude_if=lambda v: v is None)
+    grating_material_model: Literal['volume-average','direct-yee','residual-depth-only','residual-and-tooth-depth'] | None = Field(default=None, exclude_if=lambda v: v is None)
     grating_domain: Literal['full','mirror-y'] | None = Field(default=None, exclude_if=lambda v: v is None)
     grating_resolve_return: bool | None = Field(default=None, exclude_if=lambda v: v is None)
     grating_spectrum: Literal['standard','dense'] | None = Field(default=None, exclude_if=lambda v: v is None)
@@ -319,8 +319,10 @@ def specification(config):
                 args.append('--on-demand-memory')
                 if research['memory_profile']:
                     helpers.append('docs/verification/'+research['memory_profile'])
-                if research['material']=='residual-depth-only':
+                if research['material'] in ('residual-depth-only','residual-and-tooth-depth'):
                     helpers.append('scripts/grating_residual_depth.py')
+                if research['material']=='residual-and-tooth-depth':
+                    helpers.append('scripts/grating_tooth_depth.py')
             elif config.resolution >= 16 and config.geometry_3d in ('lumerical','tidy3d'):
                 mirror='-mirror' if config.grating_domain=='mirror-y' else ''
                 helpers += [f'docs/verification/v014-grating-memory-{config.geometry_3d}{mirror}-r{config.resolution}.json']

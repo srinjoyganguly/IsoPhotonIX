@@ -196,6 +196,7 @@ export function CalibratedComponents({active}:{active:boolean}) {
           <option value="volume-average">Volume averaging (baseline)</option>
           {(materialMeshes.full?.['direct-yee']?.length||materialMeshes['mirror-y']?.['direct-yee']?.length)?<option value="direct-yee">Direct electric-field cell integration</option>:null}
           {Boolean(materialMeshes['mirror-y']?.['residual-depth-only']?.length)&&<option value="residual-depth-only">Residual etch depth only</option>}
+          {Boolean(materialMeshes['mirror-y']?.['residual-and-tooth-depth']?.length)&&<option value="residual-and-tooth-depth">Residual film and tooth depths</option>}
         </select></label>}
         {key==='grating-3d' && Boolean(materialMeshes?.['mirror-y']?.[gratingMaterial]?.length) && <label>Simulation domain
           <select value={gratingDomain} onChange={e=>{setGratingDomain(e.target.value);setGratingSpectrum('standard');setMesh('');}}>

@@ -65,7 +65,9 @@ class MeasuredGratingRoutes(unittest.TestCase):
                     if r['memory_profile']:
                         self.assertEqual(r['memory_profile'],memory_profile_name(model))
                         self.assertTrue((folder/'source/docs/verification'/r['memory_profile']).is_file())
-                    if r['material']=='residual-depth-only':
+                    if r['material']=='residual-and-tooth-depth':
+                        self.assertTrue((folder/'source/scripts/grating_tooth_depth.py').is_file())
+                    if r['material'] in ('residual-depth-only','residual-and-tooth-depth'):
                         self.assertTrue((folder/'source/scripts/grating_residual_depth.py').is_file())
 
     def test_center_detector_maps_old_and_corrected_x_axes_to_the_same_field(self):
