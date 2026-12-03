@@ -1,0 +1,6 @@
+{
+  "parent_protocol_sha256": "a29874a471dced338b3746c439617aae7a269c7be85b3e7904d618281cf8bd1e",
+  "target": "Repeat only the weak 500 nm insert (index 1.98) on the measured 1.5 um-wide guide under an explicitly selected NVIDIA BeamZ runtime at 24 and 48 cells/um. Keep all original CPU and Meep inputs except the selected device.",
+  "gates": "Every wavelength must retain its original valid-bin and weak-phase mask. Compare native signed transmission and reflection against CPU <=0.002 absolute complex amplitude, T and R power <=0.002 absolute, same registered independent Meep |r| criterion <=0.003. Require identical rasterized permittivity and reference planes. Record actual CUDA event and synchronized intervals, cells, steps and version for both physical stages. A missing device or failed scaled budget leaves GPU coverage open.",
+  "scope": "The test covers the two weak-device meshes only. The wide cladding-gap and null are separately CPU-qualified."
+}
