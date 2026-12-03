@@ -25,7 +25,9 @@ async function main(){
     await target.selectOption('fdtdx/cpu');
     await launch.selectOption('1');await launch.selectOption('2');
     await modes.selectOption('1');await modes.selectOption('2');
-    await button('Apply settings').click();
+    try{await button('Apply settings').click({timeout:90000});}
+    catch(error){throw new Error('Study admission did not enable. '+await page.locator('form').last().innerText()+' '+error.message);}
+
     const download=page.waitForEvent('download');await button('Save project file').click();
     const saved=JSON.parse(await fs.readFile(await (await download).path()));
     assert.equal(saved.studies[0].settings.sheet_source.mode_band,2);assert.equal(saved.studies[0].settings.sheet_mode_count,2);
