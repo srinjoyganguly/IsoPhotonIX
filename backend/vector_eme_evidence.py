@@ -187,7 +187,18 @@ def third_launch_rows(records, hashes):
         run=records[key]
         if run["sources"]["protocol"]!=hashes[RECORDS["p_launch"]+".json"] or width!=round(run["sources"]["width_um"]*1000):
             raise ValueError("The native third-mode launch lost its original protocol or material width.")
-        band=max(run["candidates"],key=lambda b:min(v[2] for v in b["overlap"]))
+        candidates=run["candidates"]
+        if len(candidates)!=2 or [b["band"] for b in candidates]!=[1,2]:
+            raise ValueError("The independent source requires both native bands.")
+        for i,candidate in enumerate(candidates):
+            scores=candidate["overlap"]
+            margin=min(row[2]-max(*row[:2],candidates[1-i]["overlap"][j][2]) for j,row in enumerate(scores))
+            admitted=(min(row[2] for row in scores)>=.95 and margin>=.05 and candidate["group_velocity"]>0
+                      and abs(candidate["frequency"]*records["p0"]["wavelength_um"]-1)<=1e-5
+                      and candidate["real_n"]>math.sqrt(records["p0"]["epsilon_cladding"]))
+            if candidate["admitted"]!=admitted:
+                raise ValueError("Native source admission contradicts its measured field, flux, frequency or light line.")
+        band=max(candidates,key=lambda b:min(v[2] for v in b["overlap"]))
         row=dict(width_nm=width,real_n=band["real_n"],overlap=min(v[2] for v in band["overlap"]),admitted=band["admitted"],
                  straight_purity=None,straight_through=None,straight_ok=None)
         if width==500 and "straight_500" in records:
@@ -195,6 +206,12 @@ def third_launch_rows(records, hashes):
             if test["physical_source_sha256"]!=hashes[RECORDS[key]+".json"]:
                 raise ValueError("The propagated fields came from a different independent source.")
             point=next(m for m in test["measurements"] if m["aperture_um"]==5.)
+            recomputed=(abs(point["through_power"]-1)<=.02 and point["negative_incident_ratio"]<=.02
+                       and point["relative_temporal_complex_change"]<=.005 and min(point["native_mode_fraction"])>=.98
+                       and min(min(point["incident_and_output_mpb_field_overlaps"]),min(v[2] for v in point["input_and_output_EME_mode_overlaps"]))>=.95
+                       and test["aperture_4_to_5_complex_delta"]<=.01)
+            if test["physical_purity_gate"]!=recomputed:
+                raise ValueError("The independent straight decision contradicts its native power, identity or temporal controls.")
             row.update(straight_purity=point["native_mode_fraction"][-1],straight_through=point["through_power"],straight_ok=test["physical_purity_gate"])
         rows.append(row)
     return rows

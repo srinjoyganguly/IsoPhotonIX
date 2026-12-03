@@ -88,3 +88,14 @@ class VectorEvidenceTest(unittest.TestCase):
         with patch.dict(parsed["radiation"]["measured"][0],{"external_fields_sha256":"0"*64}):
             with self.assertRaisesRegex(ValueError,"original physical terminal fields"):
                 verified_summary(raw,parsed)
+
+    def test_independent_launch_cannot_promote_a_below_cutoff_mode_or_failed_through(self):
+        raw,records=read_records(Path(__file__).resolve().parents[1]/"docs"/"verification")
+        if "straight_500" not in records:
+            self.skipTest("The independent native straight is unavailable.")
+        with patch.dict(records["launch_460"]["candidates"][0],{"admitted":True}):
+            with self.assertRaisesRegex(ValueError,"light line"):
+                verified_summary(raw,records)
+        with patch.dict(records["straight_500"],{"physical_purity_gate":True}):
+            with self.assertRaisesRegex(ValueError,"straight decision"):
+                verified_summary(raw,records)

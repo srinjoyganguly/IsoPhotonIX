@@ -10,7 +10,7 @@ type Guide={neff_by_extinction:number[][];field_status:string;method:string;mesh
 type Weak={window_um:number;width_um:number;native_n:number[];tidy_n:number[];EH_overlap:number;native_continuity:number;scattering_phase_status:string};
 type RadiationRow={window_um:number;auxiliary:number;third_left:number|null;third_right:number|null;status:string};
 type LaunchRow={width_nm:number;real_n:number;overlap:number;admitted:boolean;straight_purity:number|null;straight_through:number|null;straight_ok:boolean|null};
-type Evidence={third_launch?:LaunchRow[];radiation?:RadiationRow[];weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
+type Evidence={third_launch?:LaunchRow[];radiation?:RadiationRow[];weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number;completed_extinction_stages?:number;measured_single_stages?:{identity_pass:boolean;overlaps:number[]}[]}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
   flux_calibrated:(Direction&{mesh:number;span_um:number;field_T:number;calibrated_T:number;mpb_T:number})[]};
 const endpoint='/api/modes/vector-eme/benchmarks';
 const power=(n:number)=>n.toExponential(3);
@@ -84,7 +84,11 @@ export function VectorEmeEvidence(){
         <tbody>{guides.map(r=><tr key={r.mesh+'-'+r.span_um+'-'+r.offset_cells}><th scope="row">{r.mesh}</th><td>{r.span_um}</td><td>{r.offset_cells}</td><td>{decimal(r.neff,6)}</td>
           <td>{r.field_status==='Withheld'?'Withheld':decimal(r.alpha_per_um,7)}</td><td data-field-overlap>{decimal(r.identity)}</td><td data-field-status>{r.field_status}</td><td>{r.field_status==='Withheld'?'Withheld':percent(r.index_error)+' / '+percent(r.loss_error)}</td></tr>)}</tbody></table></div>
       <p>{method==='Single index target'?'The 28-cell/µm index-targeted solution is orthogonal to the native quasi-TM field. Its index and loss differences compare different modes.':method==='Mirror-symmetry tracking'?'The solver uses the physical quasi-TM mirror symmetries of the centered core. The neutral-grid control checks its mode against the full-domain solution.':method==='Shared interface tensor'?'The two independent Maxwell solvers use the same analytical subcell material rule. Every complex diagonal permittivity sample was verified before propagation. This control isolates numerical solver differences.':'Tracking ranks four independently solved modes by measured field overlap. Grid offsets move the sampling lines while the physical silicon dimensions stay fixed.'} A dash indicates an unavailable same-mesh comparison or field-identity test.</p>
-      {method==='Field tracking'&&data.pending_full_domain_modes?.length>0&&<p role="status">Full-domain field identification is still pending at {data.pending_full_domain_modes.map(r=>r.resolution).join(', ')} cells/µm.</p>}
+      {method==='Field tracking'&&data.pending_full_domain_modes?.length>0&&<p role="status">{data.pending_full_domain_modes.map(r=>{
+        const field=r.measured_single_stages?.[0];
+        return <span key={r.resolution+'-'+r.grid_offset_cells}>{r.resolution} cells/µm · {r.completed_extinction_stages??0}/2 extinction runs recorded.
+          {field&&!field.identity_pass&&' The completed run missed the target field. Its best E/H overlap was '+Math.max(...field.overlaps).toFixed(6)+'.'} </span>;
+      })}</p>}
       <details><summary>Signed complex propagation indices</summary>
         <p>Each pair uses the exp(iβx − iωt) convention. The measured change in Im(nₑff) removes residual lossless boundary leakage when calculating material attenuation.</p>
         <div className="vector-evidence-table" role="region" aria-label="Measured complex indices" tabIndex={0}><table><thead><tr>
