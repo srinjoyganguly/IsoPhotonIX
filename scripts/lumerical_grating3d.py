@@ -96,7 +96,7 @@ def epsilon(m, axes, reference):
     return eps
 
 
-def silicon_on_yee_grid(m, axes, staggered):
+def silicon_on_yee_grid(m, axes, staggered, coverage=None):
     """Integrate the etched chip directly on the electric-component control volumes.
 
     The existing background, fiber and substrate are retained. Each new sample below
@@ -104,6 +104,8 @@ def silicon_on_yee_grid(m, axes, staggered):
     interfaces use the parallel (Ex/Ey) or series (Ez) dielectric mixture. A lateral
     average combines the ridge, residual-film and oxide columns within the Yee cell.
     """
+    if coverage is None:
+        coverage = xy_coverage
     dx=1/m['resolution']
     silicon, oxide = m['n_si']**2, m['n_oxide']**2
     film_height=m['height']-m['etch']
@@ -115,7 +117,7 @@ def silicon_on_yee_grid(m, axes, staggered):
         # FDTDX's Ex/Ey/Ez lie on the negative half-step of their two transverse
         # axes relative to the scalar cell centers (the convention used by aligned).
         xs, ys, zs=(axis-(0. if i==component else .5*dx) for i,axis in enumerate(axes))
-        base, ridge=xy_coverage(m,xs,ys)
+        base, ridge=coverage(m,xs,ys)
         for k in np.flatnonzero((zs>=-1.5*dx)&(zs<=m['height']+1.5*dx)):
             z=zs[k]
             ridge_fraction=fraction(z,m['height'])

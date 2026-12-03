@@ -53,8 +53,9 @@ def measure(geometry, model, role, mesh, observe, domain):
                         sampled_peak_used_mib=max(samples), samples=len(samples), lock_wait_seconds=waited)
 
 
-def profile(geometry, mesh, base_mesh, domain):
-    model = "direct-yee" if geometry == "lumerical" else "volume-average"
+def profile(geometry, mesh, base_mesh, domain, model=None):
+    if model is None:
+        model = "direct-yee" if geometry == "lumerical" else "volume-average"
     roles = {}
     for role in ("reference", "device"):
         base, _ = measure(geometry, model, role, base_mesh, False, domain)
@@ -73,10 +74,11 @@ def profile(geometry, mesh, base_mesh, domain):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--geometry", choices=("lumerical", "tidy3d"), required=True)
-    parser.add_argument("--resolution", type=int, choices=(15,16,18,20), required=True)
+    parser.add_argument("--resolution", type=int, choices=(15,16,18,20,22,24), required=True)
     parser.add_argument("--baseline-resolution", type=int, choices=(12, 14), default=14)
     parser.add_argument("--domain", choices=("full","mirror-y"), default="full")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--material-model", choices=("direct-yee","volume-average"))
     args = parser.parse_args()
-    record = profile(args.geometry, args.resolution, args.baseline_resolution, args.domain)
+    record = profile(args.geometry, args.resolution, args.baseline_resolution, args.domain, args.material_model)
     args.output.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")

@@ -39,7 +39,10 @@ class GratingInterfaces(unittest.TestCase):
         refined=grating.settings('lumerical',14,'direct-yee')
         self.assertEqual(refined.pop('grating_material_model'),'direct-yee')
         self.assertEqual(refined,original)
-        for name in ('compact','tidy3d','compact-radiation'):
+        tidy=grating.settings('tidy3d',12,'direct-yee')
+        self.assertEqual(tidy.pop('grating_material_model'),'direct-yee')
+        self.assertEqual(tidy,grating.settings('tidy3d',12))
+        for name in ('compact','compact-radiation'):
             with self.assertRaises(ValueError):
                 grating.settings(name,12,'direct-yee')
 

@@ -37,8 +37,11 @@ def monitoring_wavelengths(model):
 
 
 def settings(name, resolution, grating_material_model='volume-average', grating_spectrum='standard', grating_domain='full', resolve_weak_return=False):
-    if resolve_weak_return and (name,resolution,grating_domain,grating_spectrum)!=('tidy3d',16,'mirror-y','standard'):
-        raise ValueError('Weak-return duration control requires the standard 16-cell mirror Tidy3D grating.')
+    if resolve_weak_return:
+        use_control = ((name=='tidy3d' and resolution==16) or
+                       (name in ('tidy3d','lumerical') and grating_material_model=='direct-yee'))
+        if not use_control or grating_domain!='mirror-y' or grating_spectrum!='standard':
+            raise ValueError('Use the 16-cell mirror Tidy3D control or direct-Yee mirror vendor geometry.')
     if grating_domain not in ('full','mirror-y') or (grating_domain == 'mirror-y' and name not in ('lumerical','tidy3d')):
         raise ValueError('The y mirror requires a symmetric benchmark grating.')
     mirrors = grating_domain == 'mirror-y'
@@ -50,9 +53,9 @@ def settings(name, resolution, grating_material_model='volume-average', grating_
         raise ValueError('The dense spectrum has a memory profile for the 12-cell Lumerical geometry only.')
     if grating_material_model not in ('volume-average','direct-yee'):
         raise ValueError('Unknown grating material model.')
-    if grating_material_model=='direct-yee' and name!='lumerical':
-        raise ValueError('Direct Yee-cell integration is supported for the Lumerical curved grating.')
-    if name == 'lumerical' and resolution in ((12,14,16,18,20) if mirrors else (12,14,16)):
+    if grating_material_model=='direct-yee' and name not in ('lumerical','tidy3d'):
+        raise ValueError('Direct Yee-cell integration requires a supported published grating.')
+    if name == 'lumerical' and resolution in ((12,14,16,18,20,22,24) if mirrors else (12,14,16)):
         model=ansys.model(resolution)
         if grating_spectrum=='dense':
             model['grating_spectrum']='dense'
@@ -60,11 +63,13 @@ def settings(name, resolution, grating_material_model='volume-average', grating_
             model['grating_material_model']=grating_material_model
         if mirrors:
             model['grating_domain']='mirror-y'
+        if resolve_weak_return:
+            model['resolve_weak_return']=True
         if resolution >= 16 and grating_material_model == 'direct-yee':
             model['grating_allocator'] = 'platform'
         return model
     matched = name == 'tidy3d'
-    allowed=(12,14,16) if matched else (12,16)
+    allowed=((12,14,16,18,20) if mirrors else (12,14,16)) if matched else (12,16)
     if name not in ('tidy3d', 'compact', 'compact-narrow', 'compact-radiation') or resolution not in allowed:
         raise ValueError('Choose a supported grating and mesh.')
     model = dict(geometry=name, resolution=resolution, period=.62, fill=.8, teeth=20 if matched else 8,
@@ -77,7 +82,9 @@ def settings(name, resolution, grating_material_model='volume-average', grating_
                 residual_slab_laterally_extended=matched)
     if mirrors:
         model['grating_domain']='mirror-y'
-    if matched and resolution == 16:
+    if matched and grating_material_model=='direct-yee':
+        model['grating_material_model']=grating_material_model
+    if matched and resolution >= 16:
         model['grating_allocator'] = 'platform'
     if resolve_weak_return:
         model['resolve_weak_return'] = True
@@ -134,6 +141,48 @@ def material(m, reference):
         if full:
             eps[:,:,k] += delta*(full*taper_xy + etched*base_xy + (full-etched)*teeth_xy)
     return eps
+
+
+def straight_silicon_coverage(m, xs, ys):
+    """Cell-integrated xy fractions of the residual film and full-height silicon."""
+    dx = 1 / m['resolution']
+    xs, ys = np.asarray(xs, dtype=float), np.asarray(ys, dtype=float)
+    x0, x1 = xs - dx / 2, xs + dx / 2
+    y0, y1 = ys - dx / 2, ys + dx / 2
+
+    def span(lo, hi, left, right):
+        return np.maximum(0., np.minimum(hi, right) - np.maximum(lo, left)) / dx
+
+    guide_half, ridge_half = m['guide_width'] / 2, m['width'] / 2
+    length = m['taper']
+    strip = span(x0, x1, -np.inf, -length)[:, None] * span(y0, y1, -guide_half, guide_half)
+    left = np.clip(x0, -length, 0.)
+    right = np.clip(x1, -length, 0.)
+    slope = (ridge_half - guide_half) / length
+    h_left = (guide_half + slope * (length + left))[:, None]
+    h_right = (guide_half + slope * (length + right))[:, None]
+
+    def positive_mean(a, b):
+        # Integral mean of max(f,0) for a line segment with endpoint values a,b.
+        lo, hi = np.minimum(a, b), np.maximum(a, b)
+        crossed = np.zeros_like(hi)
+        np.divide(.5 * hi**2, hi - lo, out=crossed, where=(lo < 0) & (hi > 0))
+        return np.where(lo >= 0, .5 * (lo + hi), np.where(hi > 0, crossed, 0.))
+
+    def above(boundary):
+        return (positive_mean(h_left-boundary, h_right-boundary)
+                - positive_mean(-h_left-boundary, -h_right-boundary))
+
+    taper = (right - left)[:, None] * (above(y0) - above(y1)) / dx**2
+    tooth_frac = np.zeros_like(xs)
+    for j in range(m['teeth']):
+        start = j * m['period']
+        tooth_frac += span(x0, x1, start, start + m['period'] * m['fill'])
+    base = strip + taper + span(x0, x1, 0., np.inf)[:, None]
+    ridge = strip + taper + tooth_frac[:, None] * span(y0, y1, -ridge_half, ridge_half)
+    if np.min(ridge) < -1e-10 or np.max(base) > 1 + 1e-10 or np.max(ridge-base) > 1e-10:
+        raise ValueError('Invalid continuous silicon area fraction.')
+    return np.clip(base, 0., 1.), np.clip(ridge, 0., 1.)
 
 
 def aligned(eps):
@@ -220,6 +269,10 @@ def waist_source_type(m, lp):
 
 def memory_profile_name(m):
     qualifier = '-mirror' if m.get('grating_domain') == 'mirror-y' else ''
+    if m['geometry']=='tidy3d' and m.get('grating_material_model')=='direct-yee':
+        return f"grating-memory-tidy3d-direct{qualifier}-r{m['resolution']}.json"
+    if m['geometry']=='lumerical' and m['resolution']>20:
+        return f"grating-memory-lumerical{qualifier}-r{m['resolution']}.json"
     return f"v014-grating-memory-{m['geometry']}{qualifier}-r{m['resolution']}.json"
 
 
@@ -416,7 +469,8 @@ def native_stage(m, reference, *, memory_plan=False, observe_one_step=False, inc
     eps_hash=digest(eps)
     staggered=aligned(eps)
     if not reference and m.get('grating_material_model')=='direct-yee':
-        ansys.silicon_on_yee_grid(m,axes,staggered)
+        coverage = ansys.xy_coverage if fiber else straight_silicon_coverage
+        ansys.silicon_on_yee_grid(m,axes,staggered,coverage)
     component_hash=tuple(digest(component) for component in staggered)
     port_section=1/staggered[:,px:px+1,sy:sy+py,sz:sz+pz] if (mirror and not reference) else None
     staggered=staggered[:,:,shift:,:]
@@ -825,10 +879,10 @@ def run(m, output, cache):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device',choices=['gpu'],required=True)
-    parser.add_argument('--resolution',type=int,choices=(12,14,16,18,20),default=12)
+    parser.add_argument('--resolution',type=int,choices=(12,14,16,18,20,22,24),default=12)
     parser.add_argument('--geometry',choices=('compact','compact-narrow','tidy3d','lumerical','compact-radiation'),default='compact')
     parser.add_argument('--grating-material-model',choices=('volume-average','direct-yee'),default='volume-average',
-                        help='Use volume averaging or integrate the Lumerical silicon directly on the Yee cells.')
+                        help='Use volume averaging or integrate the silicon directly on the Yee cells.')
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--grating-spectrum',choices=('standard','dense'),default='standard',
                         help='Measure the published five samples, or 21 native wavelengths on the 12-cell Lumerical grid.')

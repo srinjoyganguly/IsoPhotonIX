@@ -1,0 +1,97 @@
+{
+  "protocol_sha256": "1648361cf25802cc6f5eeb46e767728de538164953726ed2fff5f8d41afe4577",
+  "full_output_sha256": "e33ea46871b8c3dfd88b2af9b91816b92b8398d9439a2d4cf5679b0ec8ffd0ee",
+  "scope": "Finite native output and upper illumination readouts cropped on their original grid. Cropping may reveal clipped flux but cannot measure fields beyond the stored aperture.",
+  "cases": [
+    {
+      "receipt_sha256": "85b95c869d3322887b37888765a3d03b3226fe645821407d33edfa50e0f4951e",
+      "arrays_sha256": "5121f0f82599afcf0d538301cdc4110b687f37939bfbb561ae99b65cc6603ef8",
+      "geometry": "lumerical",
+      "cells_per_um": 12,
+      "strict_all_crops_pass": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_abs_over_five_wavelengths_and_all_crops": {
+        "guide_power_change": 1.0223252424779172e-05,
+        "illumination_power_change": 2.5519780794125424e-06,
+        "return_absolute_change": 2.232137163747748e-05
+      }
+    },
+    {
+      "receipt_sha256": "63712268abf3fa589da8e49fe4b0230d7972825745381578c8158b3da333f8f0",
+      "arrays_sha256": "bfc5f0a1301f223a576ecbf8bf61fa8acded3b389d18bdbdbbd7e2af8f054d03",
+      "geometry": "lumerical",
+      "cells_per_um": 16,
+      "strict_all_crops_pass": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_abs_over_five_wavelengths_and_all_crops": {
+        "guide_power_change": 3.7180415984328086e-06,
+        "illumination_power_change": 1.7251143286101112e-06,
+        "return_absolute_change": 1.5995042511457098e-05
+      }
+    },
+    {
+      "receipt_sha256": "cf20625c97ae73d8b2ceff8c104db87d6fca9afe93cc65e5e94aa08657b6d556",
+      "arrays_sha256": "7cf219dd6ab6e135b6011bfa692fa12a4b66c42f6fca46b52abc965576eb828c",
+      "geometry": "lumerical",
+      "cells_per_um": 20,
+      "strict_all_crops_pass": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_abs_over_five_wavelengths_and_all_crops": {
+        "guide_power_change": 3.4131348886079493e-06,
+        "illumination_power_change": 1.4297911039018452e-06,
+        "return_absolute_change": 1.3198351423959502e-05
+      }
+    },
+    {
+      "receipt_sha256": "b972b83a97964d64d1c809eb4421fe83f80127033df9bc4a0f2baf8522ed17c5",
+      "arrays_sha256": "80b4a4ae94b4af1102101f910e225ace4dffb6e2d0b680ec1e0cf5b5e75a2ef3",
+      "geometry": "tidy3d",
+      "cells_per_um": 12,
+      "strict_all_crops_pass": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_abs_over_five_wavelengths_and_all_crops": {
+        "guide_power_change": 0.00015601648032698145,
+        "illumination_power_change": 0.0005260808171092535,
+        "return_absolute_change": 0.00016656132214278867
+      }
+    },
+    {
+      "receipt_sha256": "d4753d59c9efddf34c9275ef149ffb1cc834bf065d58bbeed863e7ff788de7b1",
+      "arrays_sha256": "568b10df4690c861348204f73e50ef56602c7632f16502945d542e6229f47cbb",
+      "geometry": "tidy3d",
+      "cells_per_um": 16,
+      "strict_all_crops_pass": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_abs_over_five_wavelengths_and_all_crops": {
+        "guide_power_change": 0.00013858508416325632,
+        "illumination_power_change": 0.0003436137379954074,
+        "return_absolute_change": 0.00011416267023243362
+      }
+    }
+  ]
+}

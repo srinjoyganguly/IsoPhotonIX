@@ -1,0 +1,41 @@
+{
+  "protocol_sha256": "1648361cf25802cc6f5eeb46e767728de538164953726ed2fff5f8d41afe4577",
+  "engine": "gdstk",
+  "version": "1.0.0",
+  "continuous_geometry": "Finite taper and teeth, laterally extended residual film.",
+  "cases": [
+    {
+      "cells_per_um": 12,
+      "independent_polygon_samples": 84,
+      "max_area_fraction_error": 8.000021756160436e-10,
+      "component_max_mirror_epsilon_error": [
+        1.3322676295501878e-13,
+        2.1227464230832993e-13,
+        2.6645352591003757e-13
+      ],
+      "max_recovered_thickness_error_um": 1.2906342661267445e-15
+    },
+    {
+      "cells_per_um": 16,
+      "independent_polygon_samples": 84,
+      "max_area_fraction_error": 7.105427357601002e-15,
+      "component_max_mirror_epsilon_error": [
+        7.105427357601002e-14,
+        7.105427357601002e-14,
+        7.105427357601002e-14
+      ],
+      "max_recovered_thickness_error_um": 0.0
+    },
+    {
+      "cells_per_um": 18,
+      "independent_polygon_samples": 84,
+      "max_area_fraction_error": 1.7588082101838154e-09,
+      "component_max_mirror_epsilon_error": [
+        3.1885605267234496e-13,
+        3.161915174132446e-13,
+        3.161915174132446e-13
+      ],
+      "max_recovered_thickness_error_um": 2.498001805406602e-16
+    }
+  ]
+}
