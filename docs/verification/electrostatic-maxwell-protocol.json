@@ -1,0 +1,54 @@
+{
+  "schema": "isophotonix-external-electrostatic-qualification-protocol",
+  "version": 1,
+  "scope": "Reproduce the independent simulated two-electrode matrix entry from Ansys Maxwell 2D 2020 R2, workshop 2.2, Example 3, Planar Capacitor XY. This case checks the dimensional charge normalization, material card, boundary polarity and uniform bias field. It cannot establish patterned/fringing or optical validity.",
+  "source": {
+    "workshop": "https://innovationspace.ansys.com/courses/wp-content/uploads/sites/5/2021/07/MAXW_GS_2020R2_EN_WS02.2.pdf#page=23",
+    "setup": "Example 3: 25-by-2 mm copper DownPlate overlaid by 25-by-3 mm air Region, lower copper at 0 V, top region edge at 1 V; adaptive percentage 0.5. The unit-metre-depth Matrix1 capacitance, LastAdaptive pass 2, displayed 221.49 pF.",
+    "boundary": "https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/maxwell/content/Maxwell/DefaultBoundaryConditionsfora2DElectrostaticSolver.htm",
+    "air_library": "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v242/en/PDFs/HFSS%2020%20GHz%20Waveguide%20Combiner.pdf#page=49",
+    "air_secondary": "https://innovationspace.ansys.com/courses/wp-content/uploads/2021/07/HFSS_3DLGS_2019R3_EN_WS4.1_BGA-1.pdf#page=13",
+    "material_evidence": "Workshop identifies Air by name rather than printing its numeric property. Independent Ansys Electronics Desktop system-library Air entry reports epsilon_r 1.0006; same named material is an explicit cross-release assumption. The workshop gives an elementary vacuum approximation separately."
+  },
+  "mapping": "Restrict the electric domain to the air above the equipotential copper (source Y=2..3 mm); map original X=0..25 mm to local centered y and Y-2mm to z. Default unassigned left/right outer edges are Neumann. Infinite-depth sectional C' multiplied by 1 m gives the displayed total C; separately present finite 25-mm-depth idealized value as a scaling illustration only.",
+  "config": {
+    "width_um": 25000,
+    "height_um": 1000,
+    "bottom_V": 0,
+    "top_V": 1,
+    "background_epsilon_r": 1.0006,
+    "rectangles": []
+  },
+  "grids_ny_nz": [
+    [
+      100,
+      8
+    ],
+    [
+      200,
+      16
+    ]
+  ],
+  "control": "At each mesh repeat with vacuum epsilon_r=1.0 as a fixed material sensitivity control, retaining its residual against the filed air result. Do not estimate epsilon from the result.",
+  "reference_last_adaptive_C_pF_per_m": 221.49,
+  "printed_resolution_pF_per_m": 0.01,
+  "gates": {
+    "registered_air_difference_within_half_printed_increment_pF_per_m": 0.005,
+    "mesh_difference_relative_max": 1e-9,
+    "uniform_C_vs_independent_analytic_relative_max": 1e-9,
+    "terminal_energy_and_Gauss_relative_max": 1e-9,
+    "uniform_Ez_analytic_V_per_m": -1000,
+    "uniform_electric_field_relative_error_max": 1e-9
+  },
+  "rejected": [
+    {
+      "url": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.acdc.capacitor_dc/capacitor_dc.html",
+      "published_C_pF_approx": 43,
+      "reason": "Finite circular metal disks, attached leads and exterior air allow edge fields; neither the domain nor the terminal depth normalization matches."
+    },
+    {
+      "url": "https://garfieldpp.web.cern.ch/tutorials/pdf/garfield_elmer_doc.pdf#page=15",
+      "reason": "Electrodes are inside a separate gas volume, inducing exterior fringing and a different boundary-value problem."
+    }
+  ]
+}
