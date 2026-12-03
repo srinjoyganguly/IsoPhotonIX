@@ -1,0 +1,9 @@
+{
+  "schema": "isophotonix-published-metrology-dispersion-v1",
+  "source": "https://biblio.ugent.be/publication/7065396/file/7065407.pdf",
+  "pdf_sha256": "9ee78e16804b75c040c9d5faed4c1602313203463af3b7d6125242bd07b9ef2f",
+  "registration": "Use the native raster of Dwivedi et al. Fig. 7 at nominal 1530,1540,1550,1560,1570 nm. The upper graph explicitly distinguishes the physical widths by marker series and Table I identifies both observed indices at 1550 nm. The labels printed beside the upper and lower group-index series in the lower graph appear reversed relative to Table I. Test both assignments against the measured Table I values and the derivative ng=neff−λ*dneff/dλ of each upper measured series. Retain the original figure labels and report any ambiguity. Do not use the plotted group labels to tune a material or geometric parameter.",
+  "measurement": "Calibrate vertical and horizontal coordinates from labeled ticks in each native raster axis separately. Estimate phase and group indices from the marker centers. Fit a line to all five phase-index markers and leave one out for sensitivity. At 1550 nm, compare all marker offsets with digitization precision and published Table I uncertainties. Audit the authors' solid FEM lines separately. Verify the coordinates by an independent estimator or manual pixel readout.",
+  "local": "Evaluate the existing independently measured SEM trapezoids and pinned bulk indices using second-order vector FEM at all five wavelengths. Compute group index at the three central wavelengths with a centered ±10 nm derivative, compare with the prior ±2.5 nm calculation at 1550 nm, and retain the original tolerances. Do not fit dimensions or indices to the original plot.",
+  "limit": "The three structures share a process. Plotted and tabulated values from the same experiment are not independent process replicates. No foundry characterization or manufacturing yield inferred."
+}
