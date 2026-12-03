@@ -1,0 +1,191 @@
+{
+  "reference_sha256": "7403f5cf190c9932a071c304d551ef873ed1d07dd0720a22b014708451727a7c",
+  "physical_source_sha256": "672b25cadb24b05a1bbc49db34dbb4c396cd9ce84e4bf6834a1acf8187d823a7",
+  "actual_steps": 6197,
+  "full_grid": [
+    192,
+    192,
+    192
+  ],
+  "cpu_wall_s": 2044.3849829460014,
+  "physical_reference_planes": [
+    -1.25,
+    -1.0,
+    1.0,
+    1.25
+  ],
+  "width_nm": 500,
+  "aperture_4_to_5_complex_delta": 0.0014706788630306183,
+  "aperture_gate": true,
+  "measurements": [
+    {
+      "aperture_um": 3.0,
+      "source_overlap_fraction_of_quadrature": 1.0,
+      "negative_incident_ratio": 0.0002615713012020649,
+      "n_from_two_propagating_planes": [
+        1.5109317556504083,
+        1.5107622681569675
+      ],
+      "source_mpb_n": 1.4893596804416838,
+      "net_transmission": 0.9963878925732251,
+      "native_mode_fraction": [
+        0.9881753645970446,
+        0.9908832063043456
+      ],
+      "incident_and_output_mpb_field_overlaps": [
+        0.9945029821529154,
+        0.989789326776325
+      ],
+      "input_and_output_EME_mode_overlaps": [
+        [
+          1.722104596147045e-07,
+          2.119581130123034e-06,
+          0.9952007907612215
+        ],
+        [
+          1.716390777881346e-07,
+          2.1166420688462163e-06,
+          0.9947763403047999
+        ],
+        [
+          1.713205137267075e-07,
+          2.179386964178232e-06,
+          0.9980622846509295
+        ],
+        [
+          1.707378009476259e-07,
+          2.17257885369354e-06,
+          0.9973464844282304
+        ]
+      ],
+      "through_signed": [
+        -0.9239300478455486,
+        0.3904724336808792
+      ],
+      "through_power": 1.006115454776546,
+      "relative_temporal_complex_change": 2.8471164900247386e-06,
+      "field_reference_overlap": 0.9980622846509295,
+      "projected_phase_convention": "positive axial power, positive real combined tangential overlap with the independently measured third EME port",
+      "gates": {
+        "straight_through": true,
+        "backward": true,
+        "temporal": true,
+        "native_purity": true,
+        "propagated_identity": true
+      }
+    },
+    {
+      "aperture_um": 4.0,
+      "source_overlap_fraction_of_quadrature": 1.0,
+      "negative_incident_ratio": 9.254075695503399e-05,
+      "n_from_two_propagating_planes": [
+        1.5110361809416117,
+        1.5103538929962133
+      ],
+      "source_mpb_n": 1.4893596804416838,
+      "net_transmission": 0.996081118987533,
+      "native_mode_fraction": [
+        0.9953682589437319,
+        0.9866214600709479
+      ],
+      "incident_and_output_mpb_field_overlaps": [
+        0.9944951160457963,
+        0.9890087462801294
+      ],
+      "input_and_output_EME_mode_overlaps": [
+        [
+          1.715867661729151e-07,
+          2.1122464737115113e-06,
+          0.9946919343210892
+        ],
+        [
+          1.7101751107011728e-07,
+          2.1094239443800253e-06,
+          0.9943091032899651
+        ],
+        [
+          1.7072879478370433e-07,
+          2.173525644223617e-06,
+          0.997061924842213
+        ],
+        [
+          1.7014821090437445e-07,
+          2.1664452042812177e-06,
+          0.9963779877776794
+        ]
+      ],
+      "through_signed": [
+        -0.9233036243267068,
+        0.393466921912832
+      ],
+      "through_power": 1.0073058013343912,
+      "relative_temporal_complex_change": 2.7305826453064487e-06,
+      "field_reference_overlap": 0.997061924842213,
+      "projected_phase_convention": "positive axial power, positive real combined tangential overlap with the independently measured third EME port",
+      "gates": {
+        "straight_through": true,
+        "backward": true,
+        "temporal": true,
+        "native_purity": true,
+        "propagated_identity": true
+      }
+    },
+    {
+      "aperture_um": 5.0,
+      "source_overlap_fraction_of_quadrature": 0.99687744140625,
+      "negative_incident_ratio": 0.00011878797642682896,
+      "n_from_two_propagating_planes": [
+        1.5109422211071712,
+        1.5099855070092778
+      ],
+      "source_mpb_n": 1.4893596804416838,
+      "net_transmission": 0.9982514249599539,
+      "native_mode_fraction": [
+        0.9965672585495579,
+        0.9847614029505984
+      ],
+      "incident_and_output_mpb_field_overlaps": [
+        0.9944437869730075,
+        0.9885686706508598
+      ],
+      "input_and_output_EME_mode_overlaps": [
+        [
+          1.7150016370534011e-07,
+          2.1113167191086775e-06,
+          0.9946109843341121
+        ],
+        [
+          1.709312006025566e-07,
+          2.108472554359154e-06,
+          0.9942345099521781
+        ],
+        [
+          1.7049376066233926e-07,
+          2.1707375819758515e-06,
+          0.9965028544076486
+        ],
+        [
+          1.69914011552756e-07,
+          2.1636794937570884e-06,
+          0.995857168671029
+        ]
+      ],
+      "through_signed": [
+        -0.9245457249222908,
+        0.3942543750407163
+      ],
+      "through_power": 1.01022130971083,
+      "relative_temporal_complex_change": 2.693117562967899e-06,
+      "field_reference_overlap": 0.9965028544076486,
+      "projected_phase_convention": "positive axial power, positive real combined tangential overlap with the independently measured third EME port",
+      "gates": {
+        "straight_through": true,
+        "backward": true,
+        "temporal": true,
+        "native_purity": true,
+        "propagated_identity": true
+      }
+    }
+  ],
+  "physical_purity_gate": true
+}
