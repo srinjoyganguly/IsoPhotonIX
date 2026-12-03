@@ -136,7 +136,7 @@ def observations(raw, mesh, span, polarization):
     return dict(mesh=mesh,span_um=span,polarization=polarization,straight=controls,step=rows,bilateral=bilateral)
 
 
-def simulated(root, mesh):
+def measured_bases(root, mesh):
     bases=[]
     for w in (.5,.46):
         folder=root/f"r{mesh}-w{w}-m64"
@@ -158,6 +158,11 @@ def simulated(root, mesh):
                     gauge=np.exp(-1j*np.angle(anchor));e=e*gauge;h=h*gauge
                 group.append(dict(E=e,H=h,beta=b,n_eff=b*1.55/(2*np.pi),dA=1/mesh**2))
         bases.append(group)
+    return bases
+
+
+def simulated(root, mesh):
+    bases=measured_bases(root,mesh)
     out={}
     for L in (0.,1.,1.25):
         net=vector_network(bases,[L,L]);S=net["S"];k=len(bases[0])
