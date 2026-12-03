@@ -53,7 +53,7 @@ def write_asset(path,content):
 
 def register(root,group,case,rows,assets):
     from backend.vendor_grating_sources import CASES,TREE
-    if case not in CASES or group not in ('cases','transients'):raise ValueError('Invalid measurement identity.')
+    if case not in CASES or group not in ('cases','transients','portable_replays','studio_checks'):raise ValueError('Invalid measurement identity.')
     guard=Path(tempfile.gettempdir())/('isophotonix-metric-publication-'+hashlib.sha256(str(root.resolve()).encode()).hexdigest()[:20]+'.lock')
     with guard.open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
