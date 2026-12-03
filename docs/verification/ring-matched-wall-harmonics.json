@@ -1,0 +1,141 @@
+{
+  "protocol_sha256": "8a468b98d2251b11e97969d0f78e1aee2f342926d8809d9e740a8a5c00f6cf4b",
+  "source_sha256": "55fb49ef126a38a40165906dad974361f6939897b1af47d9e60c59ba2dd952c7",
+  "certificate_sha256": "1b3a8cc808e200d169b7816faa0cfbbe2b034cc9b72657e02438ee4fd248d095",
+  "native_link_sha256": "d1f5917963fe8223d009fa9e903e45c2b2a18bfb9b4288c03aae9789a3ced744",
+  "angular_trials": {
+    "m23-sigma0.14": {
+      "parent": {
+        "normalized_counter_element_re_im": [
+          -5.5361652891255356e-05,
+          1.544136758461417e-17
+        ],
+        "magnitude": 5.5361652891255356e-05,
+        "signed_coelement": -4631.211593260879,
+        "independent_sparse_residual": 4.534439550553674e-16
+      },
+      "candidate": {
+        "normalized_counter_element_re_im": [
+          -6.156891240140598e-05,
+          -1.731804041808624e-13
+        ],
+        "magnitude": 6.156891240140598e-05,
+        "signed_coelement": -4630.010345985871,
+        "independent_sparse_residual": 3.92869476833034e-16
+      },
+      "amplitude_ratio": 1.1121220047808777,
+      "squared_ratio": 1.2368153535178388
+    },
+    "m24-sigma0.14": {
+      "parent": {
+        "normalized_counter_element_re_im": [
+          -7.534671474791548e-05,
+          4.954393350419957e-17
+        ],
+        "magnitude": 7.534671474791548e-05,
+        "signed_coelement": -4631.241534023385,
+        "independent_sparse_residual": 9.81912416992192e-16
+      },
+      "candidate": {
+        "normalized_counter_element_re_im": [
+          -4.969129129304055e-05,
+          3.308045575121346e-13
+        ],
+        "magnitude": 4.969129129304055e-05,
+        "signed_coelement": -4630.048448190814,
+        "independent_sparse_residual": 3.4061825469976355e-17
+      },
+      "amplitude_ratio": 0.6595017640688214,
+      "squared_ratio": 0.4349425768098874
+    },
+    "m25-sigma0.14": {
+      "parent": {
+        "normalized_counter_element_re_im": [
+          -0.00016012076707241723,
+          -4.130803474258731e-17
+        ],
+        "magnitude": 0.00016012076707241723,
+        "signed_coelement": -4631.272718971566,
+        "independent_sparse_residual": 2.421468801416024e-16
+      },
+      "candidate": {
+        "normalized_counter_element_re_im": [
+          -0.00017134696332466815,
+          -3.6535299252996445e-13
+        ],
+        "magnitude": 0.00017134696332466815,
+        "signed_coelement": -4630.088133265815,
+        "independent_sparse_residual": 1.9643159519985979e-16
+      },
+      "amplitude_ratio": 1.0701108073456436,
+      "squared_ratio": 1.145137139997945
+    },
+    "m23-sigma0.28": {
+      "parent": {
+        "normalized_counter_element_re_im": [
+          -6.674569880164303e-05,
+          1.7483297359861372e-17
+        ],
+        "magnitude": 6.674569880164303e-05,
+        "signed_coelement": -6669.289594590618,
+        "independent_sparse_residual": 3.495494535422754e-16
+      },
+      "candidate": {
+        "normalized_counter_element_re_im": [
+          -8.582885323384483e-05,
+          -8.864909129871248e-13
+        ],
+        "magnitude": 8.582885323384483e-05,
+        "signed_coelement": -6665.6580079248115,
+        "independent_sparse_residual": 6.822242533666204e-16
+      },
+      "amplitude_ratio": 1.2859083772411122,
+      "squared_ratio": 1.6535603546588704
+    },
+    "m24-sigma0.28": {
+      "parent": {
+        "normalized_counter_element_re_im": [
+          -0.00019697945401245476,
+          4.713385084581662e-17
+        ],
+        "magnitude": 0.00019697945401245476,
+        "signed_coelement": -6669.435540159391,
+        "independent_sparse_residual": 2.8006023208587565e-16
+      },
+      "candidate": {
+        "normalized_counter_element_re_im": [
+          -2.10465872574755e-05,
+          1.4891265796824649e-12
+        ],
+        "magnitude": 2.1046587257475553e-05,
+        "signed_coelement": -6665.837726503551,
+        "independent_sparse_residual": 1.364484718538827e-16
+      },
+      "amplitude_ratio": 0.10684661181030994,
+      "squared_ratio": 0.011416198455343063
+    },
+    "m25-sigma0.28": {
+      "parent": {
+        "normalized_counter_element_re_im": [
+          -0.00020433740606625987,
+          -3.7611754929759924e-17
+        ],
+        "magnitude": 0.00020433740606625987,
+        "signed_coelement": -6669.587550023296,
+        "independent_sparse_residual": 3.067201713695071e-16
+      },
+      "candidate": {
+        "normalized_counter_element_re_im": [
+          -0.0002445764551277501,
+          -1.6203211129002443e-12
+        ],
+        "magnitude": 0.0002445764551277501,
+        "signed_coelement": -6666.024911096606,
+        "independent_sparse_residual": 1.3643783118250723e-16
+      },
+      "amplitude_ratio": 1.196924536902666,
+      "squared_ratio": 1.4326283470396615
+    }
+  },
+  "scope": "Static matrix element of trial radial displacement fields. All four linked edges and the true z placement are included. The trial shape has no mode-dependent bend loss, radiation, bus excitation or physical cavity round-trip phase."
+}
