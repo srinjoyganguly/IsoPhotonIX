@@ -1,0 +1,217 @@
+{
+  "protocol_sha256": "32eede4c2adabf34e4fdc6adb0f780aa94a3b11c191177a634097f3e49509afd",
+  "scope": "Relative complex centerline Ey shape on two measured meshes. Port power, unwrapped delay and external phase are outside this observable.",
+  "fractions": [
+    0.02,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.98
+  ],
+  "cases": [
+    {
+      "geometry": "lumerical",
+      "material": "direct-yee",
+      "meshes": [
+        20,
+        22
+      ],
+      "archives": [
+        "7cf219dd6ab6e135b6011bfa692fa12a4b66c42f6fca46b52abc965576eb828c",
+        "b38d87172ea6d1a907be5e311c90a40c84578a46fad5125ed2deb985fd2a2355"
+      ],
+      "taper_x_um": [
+        -25.0,
+        -1.1515199645763587
+      ],
+      "sampled_x_um": [
+        -24.523030399291528,
+        -22.615151996457637,
+        -19.037879991144088,
+        -13.07575998228818,
+        -7.113639973432271,
+        -3.5363679681187214,
+        -1.6284895652848306
+      ],
+      "z_interval_um": [
+        -0.3,
+        0.75
+      ],
+      "coarse_quadrature_squared_shape_overlap": [
+        0.9998511572961339,
+        0.9998108971823008,
+        0.9997911548494459,
+        0.9998299177443403,
+        0.999898739341757,
+        0.9995699883466072,
+        0.9991628411001968
+      ],
+      "fine_quadrature_squared_shape_overlap": [
+        0.9995955926078129,
+        0.9995559660564823,
+        0.9995404252936135,
+        0.9995649251142354,
+        0.9995716832309606,
+        0.9995646154562734,
+        0.9986151880275209
+      ],
+      "strong_both_meshes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "raw_complex_overlap_phase_rad": [
+        0.01976133882558606,
+        0.04331476208733136,
+        0.046720070814624086,
+        0.08668667349329286,
+        0.1233217852316367,
+        0.1542746119972063,
+        0.17859746657510495
+      ],
+      "quadrature_change_rad": [
+        0.0007252932256159861,
+        0.0006170849189107154,
+        0.000699442037474518,
+        0.000668928261723295,
+        0.0007323738030394142,
+        0.0007577776412530102,
+        0.0
+      ],
+      "qualified": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "relative_to_wide_end_rad": [
+        -0.15883612774951889,
+        -0.13528270448777355,
+        -0.13187739576048085,
+        -0.09191079308181209,
+        -0.05527568134346825,
+        -0.02432285457789865,
+        0.0
+      ],
+      "resolved_over_point_one_rad": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "geometry": "tidy3d",
+      "material": "direct-yee",
+      "meshes": [
+        12,
+        16
+      ],
+      "archives": [
+        "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+        "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba"
+      ],
+      "taper_x_um": [
+        -50.0,
+        0.0
+      ],
+      "sampled_x_um": [
+        -49.0,
+        -45.0,
+        -37.5,
+        -25.0,
+        -12.5,
+        -5.0,
+        -1.0
+      ],
+      "z_interval_um": [
+        -0.3,
+        0.75
+      ],
+      "coarse_quadrature_squared_shape_overlap": [
+        0.9915478946998926,
+        0.9904169517339585,
+        0.9694663451776224,
+        0.7974158188585092,
+        0.9497733751497381,
+        0.8238384118835462,
+        0.42322828875838336
+      ],
+      "fine_quadrature_squared_shape_overlap": [
+        0.991049628915856,
+        0.9896541972566548,
+        0.9657829537676759,
+        0.802889568184923,
+        0.9479243438521573,
+        0.8361350957205345,
+        0.44222009774471915
+      ],
+      "strong_both_meshes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "raw_complex_overlap_phase_rad": [
+        0.2892265902558149,
+        2.0780410624520873,
+        -0.6683377942511759,
+        -0.4443071993357314,
+        -1.5766700190862084,
+        2.3413296679584645,
+        -1.1887248352759325
+      ],
+      "quadrature_change_rad": [
+        0.004880646051812931,
+        0.00604466619303512,
+        0.004551951420114553,
+        0.009105405973659053,
+        0.004622245923512125,
+        0.0053037582703519,
+        0.0
+      ],
+      "qualified": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "relative_to_wide_end_rad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "resolved_over_point_one_rad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}
