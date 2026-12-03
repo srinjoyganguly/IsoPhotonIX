@@ -1,0 +1,357 @@
+{
+  "certificate_sha256": "ee313ce40ff319a165e0fa6893cdb83c4237a21b75f359504bdddb0bbc92c9e3",
+  "cases": {
+    "dual-right": {
+      "actual_drive": "right",
+      "apertures": {
+        "left": {
+          "start": [
+            25,
+            19,
+            17
+          ],
+          "size": [
+            1,
+            36,
+            36
+          ],
+          "halo_cells": 1,
+          "source_diagonal_sha256": "8111aa04fc5736076f2983abb885f247f20f1237276a462fc052f37f9b46a947",
+          "ranges": [
+            [
+              24,
+              27
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "tensor_elements": 38988,
+          "link_elements": 17328,
+          "all_nine_rows_sha256": "e226b165acb2586034a3364d1fa527a29512394a134356d883fe7821ccd3b9cf",
+          "all_four_links_sha256": "8a7a46161e6cb39702e0508bb0b7ec57d2a62449f2e2e62811aa2ce19c26fc83"
+        },
+        "right": {
+          "start": [
+            211,
+            19,
+            17
+          ],
+          "size": [
+            1,
+            36,
+            36
+          ],
+          "halo_cells": 1,
+          "source_diagonal_sha256": "8111aa04fc5736076f2983abb885f247f20f1237276a462fc052f37f9b46a947",
+          "ranges": [
+            [
+              210,
+              213
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "tensor_elements": 38988,
+          "link_elements": 17328,
+          "all_nine_rows_sha256": "e226b165acb2586034a3364d1fa527a29512394a134356d883fe7821ccd3b9cf",
+          "all_four_links_sha256": "8a7a46161e6cb39702e0508bb0b7ec57d2a62449f2e2e62811aa2ce19c26fc83"
+        }
+      }
+    },
+    "bare-left": {
+      "actual_drive": "left",
+      "apertures": {
+        "left": {
+          "start": [
+            25,
+            19,
+            17
+          ],
+          "size": [
+            1,
+            36,
+            36
+          ],
+          "halo_cells": 1,
+          "source_diagonal_sha256": "8111aa04fc5736076f2983abb885f247f20f1237276a462fc052f37f9b46a947",
+          "ranges": [
+            [
+              24,
+              27
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "tensor_elements": 38988,
+          "link_elements": 17328,
+          "all_nine_rows_sha256": "e226b165acb2586034a3364d1fa527a29512394a134356d883fe7821ccd3b9cf",
+          "all_four_links_sha256": "8a7a46161e6cb39702e0508bb0b7ec57d2a62449f2e2e62811aa2ce19c26fc83"
+        },
+        "right": {
+          "start": [
+            211,
+            19,
+            17
+          ],
+          "size": [
+            1,
+            36,
+            36
+          ],
+          "halo_cells": 1,
+          "source_diagonal_sha256": "8111aa04fc5736076f2983abb885f247f20f1237276a462fc052f37f9b46a947",
+          "ranges": [
+            [
+              210,
+              213
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "tensor_elements": 38988,
+          "link_elements": 17328,
+          "all_nine_rows_sha256": "e226b165acb2586034a3364d1fa527a29512394a134356d883fe7821ccd3b9cf",
+          "all_four_links_sha256": "8a7a46161e6cb39702e0508bb0b7ec57d2a62449f2e2e62811aa2ce19c26fc83"
+        }
+      }
+    },
+    "bare-right": {
+      "actual_drive": "right",
+      "apertures": {
+        "left": {
+          "start": [
+            25,
+            19,
+            17
+          ],
+          "size": [
+            1,
+            36,
+            36
+          ],
+          "halo_cells": 1,
+          "source_diagonal_sha256": "8111aa04fc5736076f2983abb885f247f20f1237276a462fc052f37f9b46a947",
+          "ranges": [
+            [
+              24,
+              27
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "tensor_elements": 38988,
+          "link_elements": 17328,
+          "all_nine_rows_sha256": "e226b165acb2586034a3364d1fa527a29512394a134356d883fe7821ccd3b9cf",
+          "all_four_links_sha256": "8a7a46161e6cb39702e0508bb0b7ec57d2a62449f2e2e62811aa2ce19c26fc83"
+        },
+        "right": {
+          "start": [
+            211,
+            19,
+            17
+          ],
+          "size": [
+            1,
+            36,
+            36
+          ],
+          "halo_cells": 1,
+          "source_diagonal_sha256": "8111aa04fc5736076f2983abb885f247f20f1237276a462fc052f37f9b46a947",
+          "ranges": [
+            [
+              210,
+              213
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "tensor_elements": 38988,
+          "link_elements": 17328,
+          "all_nine_rows_sha256": "e226b165acb2586034a3364d1fa527a29512394a134356d883fe7821ccd3b9cf",
+          "all_four_links_sha256": "8a7a46161e6cb39702e0508bb0b7ec57d2a62449f2e2e62811aa2ce19c26fc83"
+        }
+      }
+    },
+    "dual-notch-left": {
+      "actual_drive": "left",
+      "apertures": {
+        "left": {
+          "start": [
+            25,
+            19,
+            17
+          ],
+          "size": [
+            1,
+            36,
+            36
+          ],
+          "halo_cells": 1,
+          "source_diagonal_sha256": "8111aa04fc5736076f2983abb885f247f20f1237276a462fc052f37f9b46a947",
+          "ranges": [
+            [
+              24,
+              27
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "tensor_elements": 38988,
+          "link_elements": 17328,
+          "all_nine_rows_sha256": "e226b165acb2586034a3364d1fa527a29512394a134356d883fe7821ccd3b9cf",
+          "all_four_links_sha256": "8a7a46161e6cb39702e0508bb0b7ec57d2a62449f2e2e62811aa2ce19c26fc83"
+        },
+        "right": {
+          "start": [
+            211,
+            19,
+            17
+          ],
+          "size": [
+            1,
+            36,
+            36
+          ],
+          "halo_cells": 1,
+          "source_diagonal_sha256": "8111aa04fc5736076f2983abb885f247f20f1237276a462fc052f37f9b46a947",
+          "ranges": [
+            [
+              210,
+              213
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "tensor_elements": 38988,
+          "link_elements": 17328,
+          "all_nine_rows_sha256": "e226b165acb2586034a3364d1fa527a29512394a134356d883fe7821ccd3b9cf",
+          "all_four_links_sha256": "8a7a46161e6cb39702e0508bb0b7ec57d2a62449f2e2e62811aa2ce19c26fc83"
+        }
+      }
+    },
+    "bare-notch-left": {
+      "actual_drive": "left",
+      "apertures": {
+        "left": {
+          "start": [
+            25,
+            19,
+            17
+          ],
+          "size": [
+            1,
+            36,
+            36
+          ],
+          "halo_cells": 1,
+          "source_diagonal_sha256": "8111aa04fc5736076f2983abb885f247f20f1237276a462fc052f37f9b46a947",
+          "ranges": [
+            [
+              24,
+              27
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "tensor_elements": 38988,
+          "link_elements": 17328,
+          "all_nine_rows_sha256": "e226b165acb2586034a3364d1fa527a29512394a134356d883fe7821ccd3b9cf",
+          "all_four_links_sha256": "8a7a46161e6cb39702e0508bb0b7ec57d2a62449f2e2e62811aa2ce19c26fc83"
+        },
+        "right": {
+          "start": [
+            211,
+            19,
+            17
+          ],
+          "size": [
+            1,
+            36,
+            36
+          ],
+          "halo_cells": 1,
+          "source_diagonal_sha256": "8111aa04fc5736076f2983abb885f247f20f1237276a462fc052f37f9b46a947",
+          "ranges": [
+            [
+              210,
+              213
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "tensor_elements": 38988,
+          "link_elements": 17328,
+          "all_nine_rows_sha256": "e226b165acb2586034a3364d1fa527a29512394a134356d883fe7821ccd3b9cf",
+          "all_four_links_sha256": "8a7a46161e6cb39702e0508bb0b7ec57d2a62449f2e2e62811aa2ce19c26fc83"
+        }
+      }
+    }
+  },
+  "mesh_cells_per_um": 20,
+  "source_x_um": [
+    -4.65,
+    4.65
+  ],
+  "total_same_native_values": 563160,
+  "scope": "All nine native inverse dielectric rows and four reciprocal links match the original two-bus material byte for byte on both mirrored lower-launch apertures plus a full one-cell halo, including the unused opposite launch for each device. Native source waveforms and mode profiles have independent acquisition digests."
+}

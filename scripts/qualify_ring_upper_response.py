@@ -59,11 +59,16 @@ def load_fields(data,prior,baseline,certificate):
     with ZipFile(data/'registered-numerics.zip') as z:manifest=json.loads(z.read('frozen-manifest.json'))
     geometry_sha=digest(certificate)
     if geometry['protocol_sha256']!=digest(PROTOCOL):raise ValueError('Different upper-half scientific protocol.')
+    source_halos=json.loads((ROOT/'docs/verification/ring-upper-source-halos.json').read_bytes())
+    if source_halos['certificate_sha256']!=geometry_sha:raise ValueError('The independently audited source halos refer to a different geometry.')
     live={'dual-left':observations['ring']};info={};timing={}
     original=live['dual-left'][0]
     for role in ORDER:
         mp=data/(role+'.json');rf=data/(role+'-resource.json');npz=data/(role+'.npz')
         m=json.loads(mp.read_bytes());r=json.loads(rf.read_bytes())
+        audit=source_halos['cases'][role];source=audit['apertures'][audit['actual_drive']]
+        if m['source_material_hash']!=source['source_diagonal_sha256'] or m['config']['source_grid_start']!=source['start']:
+            raise ValueError('Native source optics differ from the audited physical source plane.')
         if m['config']!=configuration(role) or m['material_sha256']!=geometry['cases'][role]['material_sha256']:
             raise ValueError('Upper device geometry or model identity differs.')
         if digest(npz)!=m['arrays_sha256'] or r['stage_sha256']!=digest(mp) or r['geometry_certificate_sha256']!=geometry_sha:
@@ -229,7 +234,8 @@ def run(data,prior,baseline,certificate,output):
         analysis_sources={p:digest(ROOT/p) for p in ('scripts/qualify_ring_upper_response.py','scripts/upper_ring_network.py','scripts/upper_ring_guide_transfer.py','scripts/upper_ring_reciprocity.py','scripts/loaded_ring_direction_analysis.py')},
         supplement_sha256=digest(ROOT/'docs/verification/ring-upper-guide-transfer-protocol.json'),
         reciprocity_protocol_sha256=digest(ROOT/'docs/verification/ring-upper-reciprocity-protocol.json'),
-        protocol_sha256=digest(PROTOCOL),geometry_sha256=digest(certificate),native_straight_reference_sha256=ref_sha,
+        protocol_sha256=digest(PROTOCOL),geometry_sha256=digest(certificate),
+        all_source_halos_sha256=digest(ROOT/'docs/verification/ring-upper-source-halos.json'),native_straight_reference_sha256=ref_sha,
         previous_native_ids=ids,new_native_ids=new,new_native_timings=times,
         new_cuda_seconds=sum(t['cuda_event_elapsed_seconds'] for t in times.values()),new_worker_wall_seconds=sum(t['worker_wall_s'] for t in times.values()),
         complex_encoding='[real,imaginary]; rows and columns ordered east, west. Incoming +y, outgoing -y on both upper-facing ports.',
