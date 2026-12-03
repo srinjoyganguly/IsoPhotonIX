@@ -312,6 +312,7 @@ frontend/src/PublicEbeamRules.tsx
 frontend/src/ResonanceAction.tsx
 frontend/src/ResonanceInspector.tsx
 frontend/src/ResonancePlot.tsx
+frontend/src/RingSpectra.tsx
 frontend/src/RunInputProvenance.tsx
 frontend/src/RunPassport.tsx
 frontend/src/ScalarWaveResults.tsx

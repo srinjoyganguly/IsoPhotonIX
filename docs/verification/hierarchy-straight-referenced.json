@@ -2,7 +2,7 @@
   "schema": "isophotonix-straight-referenced-circuit-v1",
   "protocol_sha256": "8d2f3073d81b329048b38050510abd4dd40a43f095c7afc28c84c7bb05afd346",
   "original_four_port_sha256": "3dc0ae69abe48481fabfc7bc088546ad4d22a85d51f010b81d456c4f6910dfbb",
-  "travelling_phase_sha256": "d30621249bceb3c216665c5165f0807d0bea4349b2741295d618384f7ce52574",
+  "travelling_phase_sha256": "e8621c147b1c3918ab45837ab82c7c4cb557440e42508b56f0cb8b89b8bf68f1",
   "phase_tolerance_rad": 0.12,
   "straight_references": [
     {

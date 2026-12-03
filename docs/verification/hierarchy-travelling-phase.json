@@ -1024,6 +1024,508 @@
           "signed_port_gate": true
         }
       ]
+    },
+    {
+      "mesh": 28,
+      "launch": "left_upper",
+      "settled": true,
+      "total_steps": 9409,
+      "wall_seconds": 6332.715366480003,
+      "model_sha256": "65a76344c80d9b43f6d5db278258d3e442ac97af488ab008cd71bd9380b02430",
+      "raw_sha256": "17170dd945b7557d1c8928479ef0428a73a96076184e6d23968aab2c89e0c174",
+      "channels": [
+        {
+          "wavelength_um": 1.5995872033023737,
+          "Ey": [
+            {
+              "index": 2.5287918622090126,
+              "rms_rad": 0.00011779154132961506,
+              "min_to_max": 0.999416448761552
+            },
+            {
+              "index": 2.528799238147831,
+              "rms_rad": 0.00017311967083346404,
+              "min_to_max": 0.999416448761552
+            },
+            {
+              "index": 2.5287914164268783,
+              "rms_rad": 8.126489068667932e-05,
+              "min_to_max": 0.9997232339517441
+            },
+            {
+              "index": 2.5287889857920893,
+              "rms_rad": 6.0636030996877015e-05,
+              "min_to_max": 0.99976307134458
+            }
+          ],
+          "Hz": [
+            {
+              "index": 2.5287919770701177,
+              "rms_rad": 0.00016223597348218608,
+              "min_to_max": 0.9991920430667294
+            },
+            {
+              "index": 2.528801436477084,
+              "rms_rad": 0.0002394377622221855,
+              "min_to_max": 0.9991920430667294
+            },
+            {
+              "index": 2.5287915482554677,
+              "rms_rad": 0.00011364592763780105,
+              "min_to_max": 0.9996010805820656
+            },
+            {
+              "index": 2.5287885100395417,
+              "rms_rad": 8.010113858359696e-05,
+              "min_to_max": 0.9996980056302253
+            }
+          ],
+          "port_pairs": [
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -1.875913364432752e-05,
+              "late_change_rad": 1.5111735564404548e-07,
+              "power_ratio": 1.0000097203361595
+            },
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -1.3705370901924667e-05,
+              "late_change_rad": -2.3278458297118569e-07,
+              "power_ratio": 1.0000022238255113
+            },
+            {
+              "distance_um": 12.0,
+              "phase_error_rad": -3.246450454625506e-05,
+              "late_change_rad": -8.166722728452169e-08,
+              "power_ratio": 1.0000119441832869
+            }
+          ],
+          "early_Ey_index": 2.528791863183691,
+          "late_Ey_index": 2.5287918622090126,
+          "embedded_port_indices": [
+            2.4999703834330873,
+            2.499970383433197,
+            2.4999703834331792
+          ],
+          "independent_FEM_index": 2.5021079242672815,
+          "measured_minus_port": 0.028821478775857834,
+          "measured_minus_FEM": 0.026683937941731184,
+          "max_backward_to_forward": 0.009385236968557231,
+          "local_field_gate": true,
+          "signed_port_gate": true
+        },
+        {
+          "wavelength_um": 1.55,
+          "Ey": [
+            {
+              "index": 2.579371447840811,
+              "rms_rad": 2.632717404495217e-05,
+              "min_to_max": 0.9998853637911644
+            },
+            {
+              "index": 2.579372506695183,
+              "rms_rad": 2.6983285587736577e-05,
+              "min_to_max": 0.999889120068751
+            },
+            {
+              "index": 2.5793714241543744,
+              "rms_rad": 1.872073963212256e-05,
+              "min_to_max": 0.9999113335312669
+            },
+            {
+              "index": 2.5793709817986232,
+              "rms_rad": 3.116205699471213e-05,
+              "min_to_max": 0.9998945664416402
+            }
+          ],
+          "Hz": [
+            {
+              "index": 2.579371541766701,
+              "rms_rad": 3.259072171790727e-05,
+              "min_to_max": 0.9998408430981178
+            },
+            {
+              "index": 2.579373176238433,
+              "rms_rad": 3.8700080913332985e-05,
+              "min_to_max": 0.9998408430981178
+            },
+            {
+              "index": 2.579371625690414,
+              "rms_rad": 2.3685015604377502e-05,
+              "min_to_max": 0.9999034864388223
+            },
+            {
+              "index": 2.579371250378437,
+              "rms_rad": 3.26282848196814e-05,
+              "min_to_max": 0.9998826973676053
+            }
+          ],
+          "port_pairs": [
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -1.4278046907416024e-07,
+              "late_change_rad": -7.89003551203531e-08,
+              "power_ratio": 1.0000034232524229
+            },
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -2.7249022554049637e-06,
+              "late_change_rad": 8.41894005882208e-09,
+              "power_ratio": 1.0000007650959033
+            },
+            {
+              "distance_um": 12.0,
+              "phase_error_rad": -2.867682724447817e-06,
+              "late_change_rad": -7.048141504497223e-08,
+              "power_ratio": 1.000004188350945
+            }
+          ],
+          "early_Ey_index": 2.5793714557302643,
+          "late_Ey_index": 2.579371447840811,
+          "embedded_port_indices": [
+            2.549197188402525,
+            2.5491971884057487,
+            2.5491971884024958
+          ],
+          "independent_FEM_index": 2.5510611143551247,
+          "measured_minus_port": 0.030174259437221185,
+          "measured_minus_FEM": 0.028310333485686456,
+          "max_backward_to_forward": 0.01009285640620004,
+          "local_field_gate": true,
+          "signed_port_gate": true
+        },
+        {
+          "wavelength_um": 1.5033947623666344,
+          "Ey": [
+            {
+              "index": 2.62632254962392,
+              "rms_rad": 0.0001607903431907406,
+              "min_to_max": 0.999179969494565
+            },
+            {
+              "index": 2.626329651660107,
+              "rms_rad": 0.0002384302315458697,
+              "min_to_max": 0.999179969494565
+            },
+            {
+              "index": 2.6263207790339336,
+              "rms_rad": 0.00011441774654467268,
+              "min_to_max": 0.9996311390391771
+            },
+            {
+              "index": 2.6263190379631234,
+              "rms_rad": 7.783140577720312e-05,
+              "min_to_max": 0.9996906035317686
+            }
+          ],
+          "Hz": [
+            {
+              "index": 2.6263227172255186,
+              "rms_rad": 0.00023692108474068633,
+              "min_to_max": 0.9987914187791349
+            },
+            {
+              "index": 2.6263319702570542,
+              "rms_rad": 0.0003524265824728968,
+              "min_to_max": 0.9987914187791349
+            },
+            {
+              "index": 2.6263195707968636,
+              "rms_rad": 0.00017085734284266144,
+              "min_to_max": 0.9994350835572399
+            },
+            {
+              "index": 2.62631722669453,
+              "rms_rad": 0.00010973064911255432,
+              "min_to_max": 0.9995801897908941
+            }
+          ],
+          "port_pairs": [
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -3.162959176244766e-05,
+              "late_change_rad": -8.842156089447361e-08,
+              "power_ratio": 1.000019560657141
+            },
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -1.3441649076741999e-05,
+              "late_change_rad": -4.346297962302568e-09,
+              "power_ratio": 1.0000084797576745
+            },
+            {
+              "distance_um": 12.0,
+              "phase_error_rad": -4.5071240839174066e-05,
+              "late_change_rad": -9.27678588621926e-08,
+              "power_ratio": 1.000028040580685
+            }
+          ],
+          "early_Ey_index": 2.6263225571612923,
+          "late_Ey_index": 2.62632254962392,
+          "embedded_port_indices": [
+            2.594692384848321,
+            2.5946923848430927,
+            2.594692384841995
+          ],
+          "independent_FEM_index": 2.5962941287836947,
+          "measured_minus_port": 0.0316301647794508,
+          "measured_minus_FEM": 0.0300284208402255,
+          "max_backward_to_forward": 0.010774603050240411,
+          "local_field_gate": true,
+          "signed_port_gate": true
+        }
+      ]
+    },
+    {
+      "mesh": 28,
+      "launch": "right_upper",
+      "settled": true,
+      "total_steps": 9409,
+      "wall_seconds": 6243.790028397998,
+      "model_sha256": "65a76344c80d9b43f6d5db278258d3e442ac97af488ab008cd71bd9380b02430",
+      "raw_sha256": "ad2e4e420747554c0105f2a35724cde38da2e6198a427e9f631b3c0657edda80",
+      "channels": [
+        {
+          "wavelength_um": 1.5995872033023737,
+          "Ey": [
+            {
+              "index": 2.5287918622071017,
+              "rms_rad": 0.00011779115521202559,
+              "min_to_max": 0.9994164506633056
+            },
+            {
+              "index": 2.5287889857995687,
+              "rms_rad": 6.063586753091357e-05,
+              "min_to_max": 0.9997630718981081
+            },
+            {
+              "index": 2.528791416427475,
+              "rms_rad": 8.126461555169817e-05,
+              "min_to_max": 0.9997232348955314
+            },
+            {
+              "index": 2.528799238120782,
+              "rms_rad": 0.00017311909601173855,
+              "min_to_max": 0.9994164506633056
+            }
+          ],
+          "Hz": [
+            {
+              "index": 2.5287919770677214,
+              "rms_rad": 0.00016223542992523427,
+              "min_to_max": 0.9991920457152412
+            },
+            {
+              "index": 2.528788510050233,
+              "rms_rad": 8.01008920932303e-05,
+              "min_to_max": 0.9996980064000515
+            },
+            {
+              "index": 2.5287915482556835,
+              "rms_rad": 0.00011364553537758836,
+              "min_to_max": 0.9996010819553492
+            },
+            {
+              "index": 2.5288014364409244,
+              "rms_rad": 0.00023943696016555236,
+              "min_to_max": 0.9991920457152412
+            }
+          ],
+          "port_pairs": [
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -1.3705712594724325e-05,
+              "late_change_rad": -2.3284144804214542e-07,
+              "power_ratio": 1.000002223911744
+            },
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -1.875161707434933e-05,
+              "late_change_rad": 1.511549328305179e-07,
+              "power_ratio": 1.0000097212499277
+            },
+            {
+              "distance_um": 12.0,
+              "phase_error_rad": -3.2457329669061565e-05,
+              "late_change_rad": -8.168651514455566e-08,
+              "power_ratio": 1.0000119451832912
+            }
+          ],
+          "early_Ey_index": 2.52879186318178,
+          "late_Ey_index": 2.5287918622071017,
+          "embedded_port_indices": [
+            2.4999703838376526,
+            2.4999703838376974,
+            2.499970383837644
+          ],
+          "independent_FEM_index": 2.5021079242672815,
+          "measured_minus_port": 0.02882147836943716,
+          "measured_minus_FEM": 0.026683937939820268,
+          "max_backward_to_forward": 0.009382954892173516,
+          "local_field_gate": true,
+          "signed_port_gate": true
+        },
+        {
+          "wavelength_um": 1.55,
+          "Ey": [
+            {
+              "index": 2.579371447842357,
+              "rms_rad": 2.6327450769555848e-05,
+              "min_to_max": 0.9998853622932115
+            },
+            {
+              "index": 2.5793709817930006,
+              "rms_rad": 3.116211125565192e-05,
+              "min_to_max": 0.9998945658859224
+            },
+            {
+              "index": 2.5793714241553896,
+              "rms_rad": 1.8720954869866807e-05,
+              "min_to_max": 0.9999113328109428
+            },
+            {
+              "index": 2.579372506715498,
+              "rms_rad": 2.6983864414300016e-05,
+              "min_to_max": 0.9998891178251954
+            }
+          ],
+          "Hz": [
+            {
+              "index": 2.5793715417690835,
+              "rms_rad": 3.25911890278656e-05,
+              "min_to_max": 0.9998408399774225
+            },
+            {
+              "index": 2.579371250370597,
+              "rms_rad": 3.2628400042376714e-05,
+              "min_to_max": 0.9998826965809062
+            },
+            {
+              "index": 2.5793716256928123,
+              "rms_rad": 2.3685385422056603e-05,
+              "min_to_max": 0.9999034855193473
+            },
+            {
+              "index": 2.5793731762699195,
+              "rms_rad": 3.8700908549535036e-05,
+              "min_to_max": 0.9998408399774225
+            }
+          ],
+          "port_pairs": [
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -2.7222156535075242e-06,
+              "late_change_rad": 8.431549938406928e-09,
+              "power_ratio": 1.0000007619853624
+            },
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -1.4338713811221922e-07,
+              "late_change_rad": -7.893771767135712e-08,
+              "power_ratio": 1.000003425559076
+            },
+            {
+              "distance_um": 12.0,
+              "phase_error_rad": -2.8656027915949362e-06,
+              "late_change_rad": -7.050616771226928e-08,
+              "power_ratio": 1.000004187547049
+            }
+          ],
+          "early_Ey_index": 2.5793714557318106,
+          "late_Ey_index": 2.579371447842357,
+          "embedded_port_indices": [
+            2.5491971897253203,
+            2.549197189726825,
+            2.549197189724858
+          ],
+          "independent_FEM_index": 2.5510611143551247,
+          "measured_minus_port": 0.0301742581166895,
+          "measured_minus_FEM": 0.02831033348723233,
+          "max_backward_to_forward": 0.010088481723872863,
+          "local_field_gate": true,
+          "signed_port_gate": true
+        },
+        {
+          "wavelength_um": 1.5033947623666344,
+          "Ey": [
+            {
+              "index": 2.626322549625793,
+              "rms_rad": 0.00016079079624098386,
+              "min_to_max": 0.9991799672274883
+            },
+            {
+              "index": 2.6263190379542674,
+              "rms_rad": 7.783160031682465e-05,
+              "min_to_max": 0.9996906028596144
+            },
+            {
+              "index": 2.626320779031103,
+              "rms_rad": 0.00011441808915944198,
+              "min_to_max": 0.9996311379309819
+            },
+            {
+              "index": 2.6263296516826666,
+              "rms_rad": 0.00023843090110010545,
+              "min_to_max": 0.9991799672274883
+            }
+          ],
+          "Hz": [
+            {
+              "index": 2.6263227172279886,
+              "rms_rad": 0.00023692175929114967,
+              "min_to_max": 0.9987914154830455
+            },
+            {
+              "index": 2.626317226680944,
+              "rms_rad": 0.00010973095798439457,
+              "min_to_max": 0.999580188788701
+            },
+            {
+              "index": 2.626319570791684,
+              "rms_rad": 0.00017085786038248662,
+              "min_to_max": 0.9994350818659125
+            },
+            {
+              "index": 2.626331970287306,
+              "rms_rad": 0.00035242757118157257,
+              "min_to_max": 0.9987914154830455
+            }
+          ],
+          "port_pairs": [
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -1.3411752001260337e-05,
+              "late_change_rad": -4.345691926013954e-09,
+              "power_ratio": 1.0000085390920188
+            },
+            {
+              "distance_um": 6.0,
+              "phase_error_rad": -3.173245517437392e-05,
+              "late_change_rad": -8.845251160464864e-08,
+              "power_ratio": 1.0000196918539126
+            },
+            {
+              "distance_um": 12.0,
+              "phase_error_rad": -4.514420717572603e-05,
+              "late_change_rad": -9.279820369088334e-08,
+              "power_ratio": 1.0000282311140818
+            }
+          ],
+          "early_Ey_index": 2.6263225571631654,
+          "late_Ey_index": 2.626322549625793,
+          "embedded_port_indices": [
+            2.594692383598988,
+            2.5946923836068096,
+            2.594692383599007
+          ],
+          "independent_FEM_index": 2.5962941287836947,
+          "measured_minus_port": 0.03163016602419111,
+          "measured_minus_FEM": 0.030028420842098225,
+          "max_backward_to_forward": 0.010769574683734002,
+          "local_field_gate": true,
+          "signed_port_gate": true
+        }
+      ]
     }
   ],
   "qualification": {
@@ -1060,6 +1562,23 @@
         "opposite_direction_difference": 5.3372417596619925e-11,
         "qualified": true
       }
+    ],
+    "28": [
+      {
+        "wavelength_um": 1.5995872033023737,
+        "opposite_direction_difference": 1.9109158699848194e-12,
+        "qualified": true
+      },
+      {
+        "wavelength_um": 1.55,
+        "opposite_direction_difference": 1.545874539488068e-12,
+        "qualified": true
+      },
+      {
+        "wavelength_um": 1.5033947623666344,
+        "opposite_direction_difference": 1.872724197937714e-12,
+        "qualified": true
+      }
     ]
   },
   "mesh_change": [
@@ -1088,6 +1607,33 @@
       ],
       "wavelength_um": 1.5033947623666344,
       "signed_19um_phase_change_rad": 1.9268128959082869,
+      "within_012_rad": false
+    },
+    {
+      "meshes": [
+        20,
+        28
+      ],
+      "wavelength_um": 1.5995872033023737,
+      "signed_19um_phase_change_rad": -1.9237014111426587,
+      "within_012_rad": false
+    },
+    {
+      "meshes": [
+        20,
+        28
+      ],
+      "wavelength_um": 1.55,
+      "signed_19um_phase_change_rad": -2.115466471661437,
+      "within_012_rad": false
+    },
+    {
+      "meshes": [
+        20,
+        28
+      ],
+      "wavelength_um": 1.5033947623666344,
+      "signed_19um_phase_change_rad": -2.3232886699766433,
       "within_012_rad": false
     }
   ]
