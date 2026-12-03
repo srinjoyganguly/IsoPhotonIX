@@ -12,7 +12,7 @@ type RadiationRow={window_um:number;auxiliary:number;third_left:number|null;thir
 type LaunchRow={width_nm:number;real_n:number;overlap:number;admitted:boolean;straight_purity:number|null;straight_through:number|null;straight_ok:boolean|null};
 type SourceMesh={width_nm:number;mesh:number;span_um:number;aperture_um:number;real_n:number;light_line_surplus:number;E_H_overlap:number;admitted:boolean};
 type RefinedWeak={
-  lower_bounds?:{mesh:number;span_um:number;pml_um:number;auxiliary:number;bounds:number[];outer_cladding:number[];pml_fraction:number[]}[];
+  lower_bounds?:{mesh:number;span_um:number;pml_um:number;auxiliary:number;bounds:number[];outer_cladding:number[];pml_fraction:number[];matching_weak_sector?:(number|null)[]}[];
   straights:{width_nm:number;steps:number;cpu_seconds:number;through_power:number;native_purity:number;qualified:boolean}[];
   junction:{half_length_um:number;width_nm:number;continuity:number;complex_through_mesh_change:number;continuity_pass:boolean}[];
   scattering:{input_width_nm:number;meep_T:number;eme_T:number;meep_R:number;eme_R:number;reflection_floor:number;signed_phase_difference_rad:number;qualified:boolean;criteria:Gates}[];
@@ -150,9 +150,9 @@ export function VectorEmeEvidence(){
         {Boolean(data.refined_weak!.lower_bounds?.length)&&<details><summary>Smallest possible field mismatch in each basis</summary>
           <p>Two independent matrix calculations give the smallest discontinuity possible with the measured outgoing fields. A result above 10% means that changing their amplitudes alone cannot qualify the port.</p>
           <div role="region" aria-label="Measured lower bounds on field mismatch" className="vector-evidence-table" tabIndex={0}><table>
-            <thead><tr><th>Cells/µm</th><th>Window (µm)</th><th>Extra modes</th><th>500 nm input</th><th>460 nm input</th><th>Outer cladding share (500 / 460 nm)</th></tr></thead>
+            <thead><tr><th>Cells/µm</th><th>Window (µm)</th><th>Extra modes</th><th>Symmetry-matched extras (500 / 460 nm)</th><th>500 nm input</th><th>460 nm input</th><th>Outer cladding share (500 / 460 nm)</th></tr></thead>
             <tbody>{data.refined_weak!.lower_bounds!.map(r=><tr key={r.mesh+'-'+r.span_um+'-'+r.auxiliary}><th scope="row">{r.mesh}</th><td>{r.span_um}</td>
-              <td>{r.auxiliary}</td><td data-basis-lower-left>{percent(r.bounds[0])}</td><td>{percent(r.bounds[1])}</td>
+              <td>{r.auxiliary}</td><td>{r.matching_weak_sector?.map(n=>n??'—').join(' / ')??'—'}</td><td data-basis-lower-left>{percent(r.bounds[0])}</td><td>{percent(r.bounds[1])}</td>
               <td>{percent(r.outer_cladding[0])} / {percent(r.outer_cladding[1])}</td></tr>)}</tbody>
           </table></div>
         </details>}

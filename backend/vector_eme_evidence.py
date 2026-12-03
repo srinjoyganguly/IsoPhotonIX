@@ -51,6 +51,8 @@ RECORDS = {
     "straight_500": "vector-eme-third-meep-straight-500",
     "p_radiation": "vector-eme-open-radiation-basis-protocol",
     "radiation": "vector-eme-open-radiation-basis",
+    "p_complete_radiation": "vector-eme-radiation-completeness-protocol",
+    "complete_radiation": "vector-eme-radiation-completeness",
     "p_junction_bound": "vector-eme-junction-lower-bound-protocol",
     "junction_bound": "vector-eme-junction-lower-bound",
     "p_matched_weak": "vector-eme-matched-third-r32-protocol",
@@ -65,7 +67,7 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
+OPTIONAL = {"p_complete_radiation", "complete_radiation", "p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
 
 
 def read_records(directory):
@@ -296,6 +298,40 @@ def junction_bound_rows(records,hashes):
                          bounds=[g["best_possible"] for g in weak],
                          outer_cladding=[g["irreducible_mismatch"]["by_region"]["outer_cladding"] for g in weak],
                          pml_fraction=[g["irreducible_mismatch"]["by_region"]["PML"] for g in weak]))
+    extension=records.get("complete_radiation")
+    if extension is not None:
+        if (extension["protocol_sha256"]!=hashes[RECORDS["p_complete_radiation"]+".json"] or
+                extension["original_native_radiation_source_sha256"]!=hashes[RECORDS["radiation"]+".json"]):
+            raise ValueError("The complete radiation pool uses different native candidate fields or admission controls.")
+        for window in extension["windows"]:
+            parity=window["signed_yz_mirror_overlaps"]
+            if [len(side)-3 for side in parity]!=window["admitted_by_side"]:
+                raise ValueError("The admitted radiation pool is missing a measured transverse field.")
+            for step in window["steps"]:
+                if "planes" not in step:
+                    continue
+                count=step["auxiliary"]
+                sector=[]
+                for side in parity:
+                    signs=side[2]
+                    sector.append(sum(all(abs(v)>=.95 and v*w>0 for v,w in zip(pair,signs))
+                                      for pair in side[3:3+count]) if min(map(abs,signs))>=.95 else None)
+                if sector!=step["matching_weak_sector"]:
+                    raise ValueError("The reported auxiliary mirror sector differs from the signed native fields.")
+                key=(20,window["span_um"],count)
+                case=next((r for r in rows if (r["mesh"],r["span_um"],r["auxiliary"])==key),None)
+                weak=[p for p in step["field_bounds"] if p["mode"]==3]
+                if case is None:
+                    case=dict(mesh=20,span_um=window["span_um"],pml_um=.75,auxiliary=count,
+                        bounds=[p["best_possible"] for p in weak],
+                        outer_cladding=[p["irreducible_mismatch"]["by_region"]["outer_cladding"] for p in weak],
+                        pml_fraction=[p["irreducible_mismatch"]["by_region"]["PML"] for p in weak])
+                    rows.append(case)
+                if any(not math.isclose(a,b["best_possible"],abs_tol=1e-9) or
+                           b["best_possible"]>b["reciprocal"]+1e-9 or b["gate_attainable"]!=(b["best_possible"]<=.10)
+                       for a,b in zip(case["bounds"],weak)):
+                    raise ValueError("The enlarged radiation-basis lower bound no longer matches its physical port.")
+                case["matching_weak_sector"]=sector
     return rows
 
 

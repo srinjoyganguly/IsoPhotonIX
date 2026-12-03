@@ -149,3 +149,12 @@ class VectorEvidenceTest(unittest.TestCase):
         with patch.dict(weak,{"gate_attainable":not weak["gate_attainable"]}):
             with self.assertRaisesRegex(ValueError,"attainable continuity"):
                 verified_summary(raw,records)
+
+    def test_extra_radiation_count_is_measured_from_native_mirror_signs(self):
+        raw,records=read_records(Path(__file__).resolve().parents[1]/"docs"/"verification")
+        if "complete_radiation" not in records:
+            self.skipTest("The complete radiation pool is unavailable in this checkpoint.")
+        last=records["complete_radiation"]["windows"][-1]["steps"][-1]
+        with patch.dict(last,{"matching_weak_sector":[0,0]}):
+            with self.assertRaisesRegex(ValueError,"signed native fields"):
+                verified_summary(raw,records)
