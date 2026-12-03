@@ -69,12 +69,40 @@ def spacer_phase(model):
             for i in range(len(w)) if model['valid_bin'][i] for out,inc in ((1,0),(0,1))]
 
 
+def differential_reference(state,resolution,models):
+    """Diagnostic only: native straight-reference length ratio with no device scattering."""
+    ref={}
+    for name in ('short_pair','long_pair','spacer'):
+        folder=state/name/f'r{resolution}'
+        jobdir=state/'runs'/load(folder/'submitted.json')['job']
+        with np.load(jobdir/'sparameters.npz',allow_pickle=False) as data:
+            ref[name]=data['reference_through']
+    mask=np.logical_and.reduce([models[k]['valid_bin'] for k in ref])
+    rows=[]
+    for i,wave in enumerate(models['spacer']['wavelength_um']):
+        if not mask[i]:continue
+        for direction,port_index in [('forward',0),('reverse',1)]:
+            # The two vacuum-interruption reference solves each contain only continuous guide.
+            long=ref['long_pair'][i,port_index];short=ref['short_pair'][i,port_index]
+            if abs(short)<1e-8:continue
+            delta_length=2.
+            transfer=long/short
+            neff=models['spacer']['ports'][port_index]['neff_real'][i]
+            phase=float(np.angle(transfer*np.exp(-2j*np.pi*neff*delta_length/wave)))
+            rows.append({'wavelength_um':wave,'direction':direction,'reference_span_difference_um':delta_length,
+                'measured_transfer':[transfer.real,transfer.imag],'mpb_neff':neff,
+                'measured_neff_branch_nearest_mpb':neff+phase*wave/(2*np.pi*delta_length),
+                'relative_phase_vs_mpb_rad':phase,
+                'relative_phase_vs_independent_two_um_guide_rad':float(np.angle(transfer*ref['spacer'][i,port_index].conjugate()))})
+    return rows
+
+
 def analyze(state,protocol,output):
     if not output:raise ValueError('Choose --receipt for the derived evaluation.')
     receipt={'schema':'isophotonix-fabricated-circuit-qualification-result','schema_version':1,
              'registered_protocol_sha256':sha(PROTOCOL),'source_freeze_manifest_sha256':sha(state/'runtime-source.json'),
              'negative_mask_control':load(state/'negative-spacing/blocked.json'),'native_cases':[],
-             'comparisons':{},'mesh_residual_changes':{},'measured_spacer_vs_modal_index':{},'passed_all_primary_gates':True}
+             'comparisons':{},'mesh_residual_changes':{},'measured_spacer_vs_modal_index':{},'supplemental_differential_straight_reference':{},'passed_all_primary_gates':True}
     residuals={}
     for r in protocol['native']['meshes']:
         models={}
@@ -109,6 +137,7 @@ def analyze(state,protocol,output):
                 supplemental_native_dielectric=interior_material(jobdir/'arrays.npz',geom['rail_bounds_um'],cfg),
                 guided_checks=meta['modal_checks'],maximum_singular_value=maxsv,reciprocity_abs_max=reciprocity,passed=ok))
             receipt['passed_all_primary_gates'] &=ok
+        receipt['supplemental_differential_straight_reference'][str(r)]=differential_reference(state,r,models)
         receipt['measured_spacer_vs_modal_index'][str(r)]=spacer_phase(models['spacer'])
         for kind,target in [('zero','short_pair'),('measured','long_pair'),('analytic','long_pair')]:
             net=network(models['primitive'],models['spacer'],kind);result=solve_circuit(net)

@@ -1,0 +1,22 @@
+{
+  "schema": "isophotonix-fabricated-installed-interface-v1",
+  "wheel_sha256": "167146eb9610f6c0212c8939e09e6b5589055cc16c1f97bbfbaca6a07a94d6a4",
+  "installed_cli_project_sha256": "ecb39740b743237cd78ad45419be71484949689c9ccef261b3a4975cdd28b398",
+  "installed_cli_mask_report_sha256": "3d56a180c4d93f19d6c685dd7fa2e6a79862edf11d3aecfdd43a211bad6cb92a",
+  "installed_cli_comparison_sha256": "eb0f4b170920301469fd7bda37d888b8f3f11c02ccf678c8be7237856512e281",
+  "offline_bundle_sha256": "6b862519669a4c085bdb3fe4a941366fd57cfce7c89ba1b2afdd31a30a6f860b",
+  "all_installed_results_match_source": true,
+  "python": {
+    "matches_saved_result": true,
+    "comparison_status": "pass",
+    "channel_samples": {
+      "pass": 20,
+      "fail": 0,
+      "inconclusive": 0
+    }
+  },
+  "notebook_cells": 2,
+  "notebook_matches_saved": true,
+  "numpy": "2.4.6",
+  "executed_notebook_sha256": "1d5c62191c83fcf7a3a8b84cc8cc1eb9886bbc5049bb73da96fe1c4300b4a89d"
+}

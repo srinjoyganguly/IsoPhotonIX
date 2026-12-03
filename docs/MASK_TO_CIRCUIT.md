@@ -58,3 +58,21 @@ The comparator requires a serial two-port circuit, distinct direct full-device j
 The registered limits are absolute power error 0.035, complex coefficient error 0.06 and wrapped phase error 0.12 rad when both powers exceed 0.02. Below that threshold a stricter absolute complex error of 0.04 applies and phase is omitted. Masked wavelengths remain inconclusive. A physically resolved mismatch yields a failed comparison even when the network solver and independent transfer calculation agree. The original data and observed residuals remain in the report. [Prospective protocol](verification/fabricated-circuit-protocol.json)
 
 Python exposes the same operations through `isophotonix.gds.mask_to_ports`, `isophotonix.circuit.model_from_job`, `compare_direct` and `comparison_bundle`. The CLI and SDK return the same numerical rows.
+
+### Measured double-gap benchmark
+
+All 80 comparisons passed the predeclared primary limits. Each row below covers four complex channels at five native wavelengths. Power is normalized modal power. Phase is a principal difference in radians for the eligible channels.
+
+| Gap centre spacing (µm) | Cells/µm | Largest absolute power difference | Largest eligible phase difference (rad) |
+|---:|---:|---:|---:|
+| 3.5 | 16 | 0.020758 | 0.061694 |
+| 3.5 | 20 | 0.020284 | 0.061110 |
+| 5.5, measured 2 µm spacer | 16 | 0.010306 | 0.040353 |
+| 5.5, measured 2 µm spacer | 20 | 0.009590 | 0.041844 |
+
+An independent transfer calculation reproduced the compact scattering calculation to 3.1 × 10⁻¹⁶. Across the two meshes, the largest change in complex residual was 0.00295. The eight two-port jobs consumed 2,459 native Meep CPU wall-seconds across 32 directional reference and device stages. The largest domain contained 1,140,750 cells. The receipt includes the spatial discretization, time steps, native versions and each stage timing. [Native project and circuit comparisons](verification/fabricated-circuit.json)
+
+A separate check replaced the measured spacer with a 2 µm phase advance from the native port eigenmode index. Four of 20 channel–wavelength comparisons failed on the coarser mesh and all 20 failed on the finer mesh. At 20 cells/µm the largest errors were 0.0651 in modal power and 0.365 rad in eligible phase. Across all five wavelengths a separate 9 µm to 7 µm straight-reference ratio agreed with the independently simulated 2 µm spacer to within 0.00071 rad. The phase computed from the port eigenmode index differed by as much as 0.297 rad. This isolates a propagation-phase discrepancy between the port eigenmode estimate and the time-domain guide. Its dependence on transverse mode domain and grid registration requires further controls. A mesh increase alone did not resolve it. [Native spectra and differential straight-reference test](verification/fabricated-circuit.json)
+
+
+The installed package regenerated the short-mask project, DRC audit and compact comparison identically to the source checkout. The standalone compact-comparison Python script and its two-cell notebook both reproduced the saved rows exactly. The longer, full-wave Python and six-cell Jupyter replays each ran the four native Meep stages from the archived project. The field volumes and mode-validity masks were bitwise identical. The largest complex scattering variation was 2.50 × 10⁻⁸, with maximum power variation 2.29 × 10⁻⁸ and eligible phase variation below 1.80 × 10⁻⁹ rad. Both passed the native pointwise tolerance, although strict bitwise scattering parity failed. [Installed interface](verification/fabricated-circuit-installed.json) · [Full-wave export replays](verification/fabricated-circuit-native-replay.json)
