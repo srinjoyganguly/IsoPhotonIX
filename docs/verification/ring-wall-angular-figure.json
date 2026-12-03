@@ -1,0 +1,13 @@
+{
+  "input_sha256": "1d18815bc5fcd5fb68378a0a40b8ef2e7986bcae0d8dbfa3577919b93b34382a",
+  "source_sha256": "7e52892298e1830e1d34c2c793f67817e2af09788c7c6cf624c3ade9c91786d5",
+  "sha256": "2e11cb7e22d7e1edc0a545c1cef6161cd69cd72f9325245b801f83b7525de5a7",
+  "bytes": 75561,
+  "dimensions": [
+    1617,
+    808
+  ],
+  "matplotlib": "3.10.9",
+  "local_path": "datasets/calibration-figures/ring-wall-angular.png",
+  "scope": "Measured four-port power ratios at each device central maximum. The two squared m=24 geometry proxies share only an ordering test, with no fitted absolute scale or electromagnetic power interpretation."
+}
