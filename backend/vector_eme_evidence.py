@@ -34,6 +34,10 @@ RECORDS = {
     "recovery": "vector-eme-open-port-identity",
     "p_weak_tidy": "vector-eme-third-tidy-protocol",
     "weak_tidy": "vector-eme-third-tidy",
+    "p_launch": "vector-eme-third-meep-source-protocol",
+    "launch_460": "vector-eme-third-meep-source-460",
+    "launch_500": "vector-eme-third-meep-source-500",
+    "straight_500": "vector-eme-third-meep-straight-500",
     "p_radiation": "vector-eme-open-radiation-basis-protocol",
     "radiation": "vector-eme-open-radiation-basis",
     "p_default": "vector-lossy-default-refinement-protocol",
@@ -43,7 +47,7 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation"}
+OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500"}
 
 
 def read_records(directory):
@@ -174,6 +178,28 @@ def radiation_rows(records):
     return rows
 
 
+def third_launch_rows(records, hashes):
+    rows=[]
+    for width in (460,500):
+        key=f"launch_{width}"
+        if key not in records:
+            continue
+        run=records[key]
+        if run["sources"]["protocol"]!=hashes[RECORDS["p_launch"]+".json"] or width!=round(run["sources"]["width_um"]*1000):
+            raise ValueError("The native third-mode launch lost its original protocol or material width.")
+        band=max(run["candidates"],key=lambda b:min(v[2] for v in b["overlap"]))
+        row=dict(width_nm=width,real_n=band["real_n"],overlap=min(v[2] for v in band["overlap"]),admitted=band["admitted"],
+                 straight_purity=None,straight_through=None,straight_ok=None)
+        if width==500 and "straight_500" in records:
+            test=records["straight_500"]
+            if test["physical_source_sha256"]!=hashes[RECORDS[key]+".json"]:
+                raise ValueError("The propagated fields came from a different independent source.")
+            point=next(m for m in test["measurements"] if m["aperture_um"]==5.)
+            row.update(straight_purity=point["native_mode_fraction"][-1],straight_through=point["through_power"],straight_ok=test["physical_purity_gate"])
+        rows.append(row)
+    return rows
+
+
 def weak_port_rows(records):
     if "recovery" not in records or "weak_tidy" not in records:
         return []
@@ -249,6 +275,7 @@ def verified_summary(raw, measurements):
     if "radiation" in measurements and measurements["radiation"]["independent_tidy_reference_sha256"]!=hashes[RECORDS["weak_tidy"]+".json"]:
         raise ValueError("The radiation basis study references a different independently measured third mode.")
     value = summarize(measurements)
+    value["third_launch"]=third_launch_rows(measurements,hashes)
     value["source_sha256"] = hashes
     return value
 
@@ -269,7 +296,9 @@ def bundle(raw, measurements):
             {"id":"cutoff","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
                 "[(r['width_um'], r['window_um'], r['native_n'], r['tidy_n'], r['EH_overlap'], r['scattering_phase_status']) for r in report['weak_modes']]"]},
             {"id":"radiation","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
-                "[(r['window_um'],r['auxiliary'],r['third_left'],r['third_right'],r['status']) for r in report['radiation']]"]}]}
+                "[(r['window_um'],r['auxiliary'],r['third_left'],r['third_right'],r['status']) for r in report['radiation']]"]},
+            {"id":"launch","cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":[
+                "[(r['width_nm'],r['real_n'],r['overlap'],r['admitted'],r['straight_purity'],r['straight_through']) for r in report['third_launch']]"]}]}
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in raw.items():

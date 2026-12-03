@@ -62,7 +62,10 @@ nbformat.write(book,'executed.ipynb')
         radiation=[(r["window_um"],r["auxiliary"],r["third_left"],r["third_right"],r["status"]) for r in expected["radiation"]]
         if displayed("radiation")!=radiation:
             raise ValueError("The original six-port radiation-basis rows changed in independent notebook replay.")
-        return dict(notebook_radiation_rows=len(radiation),notebook_weak_mode_rows=len(weak),local_endpoint=endpoint, python_summary_equal=True, notebook_signed_step_rows=len(periodic),
+        launches=[(r["width_nm"],r["real_n"],r["overlap"],r["admitted"],r["straight_purity"],r["straight_through"]) for r in expected["third_launch"]]
+        if displayed("launch")!=launches:
+            raise ValueError("The source light-line and propagation checks changed in the independent notebook.")
+        return dict(notebook_independent_launches=len(launches),notebook_radiation_rows=len(radiation),notebook_weak_mode_rows=len(weak),local_endpoint=endpoint, python_summary_equal=True, notebook_signed_step_rows=len(periodic),
             notebook_independent_mode_rows=len(guides),missing=expected["missing"],source_sha256=expected["source_sha256"],
             python_sha256=hashlib.sha256((folder/"inspect_evidence.py").read_bytes()).hexdigest(),
             notebook_sha256=hashlib.sha256((folder/"inspect.ipynb").read_bytes()).hexdigest())

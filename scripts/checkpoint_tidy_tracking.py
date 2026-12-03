@@ -17,14 +17,17 @@ def checkpoint(raw,native,output):
     rows=[];pending=[]
     for mesh,offset in ((28,0.),(40,0.),(40,-.25),(40,.25),(80,0.)):
         paths=[raw/f'r{mesh}-offset{offset}-k{k}'/'receipt.json' for k in (0.,.001)]
-        if not all(p.is_file() for p in paths):
-            pending.append(dict(resolution=mesh,grid_offset_cells=offset,
-                                completed_extinction_stages=sum(p.is_file() for p in paths)))
-            continue
-        pair=[json.loads(p.read_bytes()) for p in paths]
-        for p,r in zip(paths,pair):
+        present=[p for p in paths if p.is_file()]
+        pair=[json.loads(p.read_bytes()) for p in present]
+        for p,r in zip(present,pair):
             if r['config']['code_sha256']!=sha(SOURCE) or r['config']['protocol_sha256']!=sha(PROTOCOL) or r['fields_sha256']!=sha(p.with_name('fields.npz')):
                 raise ValueError("The signed, full-domain field acquisition is inconsistent.")
+        if len(present)!=2:
+            partial=dict(resolution=mesh,grid_offset_cells=offset,completed_extinction_stages=len(present))
+            if pair:
+                partial['measured_single_stages']=pair
+            pending.append(partial)
+            continue
         idx=[complex(*r['n_complex'][r['selected_candidate']]) for r in pair]
         alpha=4*math.pi/1.55*(idx[1].imag-idx[0].imag)
         row=dict(resolution=mesh,grid_offset_cells=offset,measurements=pair,real_index=idx[0].real,

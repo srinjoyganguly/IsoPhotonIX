@@ -1,4 +1,5 @@
 {
+  "notebook_independent_launches": 2,
   "notebook_radiation_rows": 8,
   "notebook_weak_mode_rows": 4,
   "local_endpoint": "/api/modes/vector-eme/benchmarks",
@@ -17,7 +18,7 @@
     "vector-lossy-tidy-protocol.json": "efcf0d64d6c6c1642b76c5ec8847ffbc5714508af95c46b2990be38b5b0dd5db",
     "vector-lossy-tidy.json": "0cfa7cbf8d46e96be2a60bc160f037b9239c40f207a31fdf215e4b86f9db1eb6",
     "vector-lossy-tidy-tracking-protocol.json": "6fb3be7e4894f540419298aad37db2ed6e7f9c30cc1843c6bd46131c0cbe11cc",
-    "vector-lossy-tidy-tracking.json": "e5f6ce7126a4ceed661e5a2e550a332f5c272841eea170323326820eb0751d15",
+    "vector-lossy-tidy-tracking.json": "d228c28bf277bba929a1d052e4756f3e797dec3f0133ff28d65d9f70409877ca",
     "vector-lossy-shared-tensor-protocol.json": "abdd811153e004dbe04c9986c3443ea0ede6c56b2f7ae19ca06005b039834405",
     "vector-lossy-shared-tensor.json": "e6cf751ec22c489b690cf009f37ea32fba3cbb0d7a83e18eb39e69f38a5fca68",
     "vector-lossy-shared-tensor-refinement-protocol.json": "0565630b04a86a22d906292e0697b081aa96c03ae5a7ebee80595441b475430f",
@@ -28,13 +29,17 @@
     "vector-eme-open-port-identity.json": "86d3ddab4270ddea0b729a71063bc157621680371cf5af25d3adc1bab135bfea",
     "vector-eme-third-tidy-protocol.json": "f4daab7800890e80b5a47a119d8093b34627077b18bdbca5e229089f45d21376",
     "vector-eme-third-tidy.json": "2ea3b0d7f8d53fba3cfbf5e2318e679ded55f091a48ada34501d9add09a1a89e",
+    "vector-eme-third-meep-source-protocol.json": "d2aeb98945eaf60345cef1f64b86be17afbdde8361600324dfd4cb5217d863c4",
+    "vector-eme-third-meep-source-460.json": "8a2d850d074b379f0ea0e5204bd969636b95c9e9e2419a2352da8638aa574904",
+    "vector-eme-third-meep-source-500.json": "5fafebabccb2b9d1aa3889d0586757a643e2dbf0f0c320149c677f8319ee54f4",
+    "vector-eme-third-meep-straight-500.json": "60045a6069d291278c4496bc0f9ad5f8d733ef3c210bd1ddc1c6c9976a2dc503",
     "vector-eme-open-radiation-basis-protocol.json": "9a893f47431c7def9d82ebee305954541ba457f15932c41e7a1455499bd6b83f",
     "vector-eme-open-radiation-basis.json": "274cfb245cc977c91bfe106a0b120677e1427106f4c7b7e1792b670f6cb9e987",
     "vector-lossy-default-refinement-protocol.json": "16582f853b0ff8213eacb27f21f7ab063cfd3cd5c3a1fa69daaa287aaf5acea9",
     "vector-lossy-default-refinement.json": "cd4ab20502970c245af986229f0b1d12cb990b3a9162b394c0582d1a776f4c4f",
     "vector-lossy-parity-protocol.json": "f27966cde3d8102fbb6bf7a7ac9053e98949efa87ebfbb38489c5479d37c1910",
-    "vector-lossy-parity.json": "18a8e4c25b5ca40d99b24d945d8ddf7d16aa1ccd1e2ca181919144cb8764b621"
+    "vector-lossy-parity.json": "0fe140b1d33dd8537e52e91d9acb793cc4e51f2e84b1d94cf45be680d6aaca16"
   },
-  "python_sha256": "b436d78d6209bcc5b4faec39dee102d514eaff65a0b711ab2989bf3919fefdd8",
-  "notebook_sha256": "bc60ef3e1ee932d0f2824cf2952241e6c1406968a706d8bc0bc96983e5e7fcf5"
+  "python_sha256": "d46169ec8d1df88340e468352f9cb6344e271c44665ff3d35a0bb2b710bd1db3",
+  "notebook_sha256": "cc246aa9b8c758b23b78fb6bec76176d44c2032ceb57626ed4f2dcfad9e34be3"
 }

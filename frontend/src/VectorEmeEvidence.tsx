@@ -9,7 +9,8 @@ type OpenStep=Direction&{eme_R:number;apertures:{aperture_um:number;mpb_R:number
 type Guide={neff_by_extinction:number[][];field_status:string;method:string;mesh:number;span_um:number;offset_cells:number;neff:number;alpha_per_um:number;identity:number|null;loss_error:number|null;index_error:number|null};
 type Weak={window_um:number;width_um:number;native_n:number[];tidy_n:number[];EH_overlap:number;native_continuity:number;scattering_phase_status:string};
 type RadiationRow={window_um:number;auxiliary:number;third_left:number|null;third_right:number|null;status:string};
-type Evidence={radiation?:RadiationRow[];weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
+type LaunchRow={width_nm:number;real_n:number;overlap:number;admitted:boolean;straight_purity:number|null;straight_through:number|null;straight_ok:boolean|null};
+type Evidence={third_launch?:LaunchRow[];radiation?:RadiationRow[];weak_modes:Weak[];pending_full_domain_modes:{resolution:number;grid_offset_cells:number}[];periodic:Step[];open:OpenStep[];pending_matched:unknown[];tidy:Guide[];excluded_port:string;
   flux_calibrated:(Direction&{mesh:number;span_um:number;field_T:number;calibrated_T:number;mpb_T:number})[]};
 const endpoint='/api/modes/vector-eme/benchmarks';
 const power=(n:number)=>n.toExponential(3);
@@ -105,6 +106,14 @@ export function VectorEmeEvidence(){
           <thead><tr><th>Window (µm)</th><th>Extra modes</th><th>Left incidence</th><th>Right incidence</th><th>Result</th></tr></thead>
           <tbody>{data.radiation!.map(r=><tr key={r.window_um+'-'+r.auxiliary}><th scope="row">{r.window_um}</th><td>{r.auxiliary}</td>
             <td data-radiation-left>{r.third_left===null?'—':percent(r.third_left)}</td><td>{r.third_right===null?'—':percent(r.third_right)}</td><td>{r.status}</td></tr>)}</tbody>
+        </table></div>
+      </details>}
+      {Boolean(data.third_launch?.length)&&<details><summary>Independent Meep source and propagation checks</summary>
+        <p>Both launches target the same third port field. A guided source needs a phase index above the silica light line of 1.457737. The 5 µm aperture straight-run power tolerance is 2% and the minimum modal fraction is 98%.</p>
+        <div role="region" aria-label="Independent guided source admission" className="vector-evidence-table" tabIndex={0}><table>
+          <thead><tr><th>Width (nm)</th><th>Source nₑff</th><th>Field overlap</th><th>Source</th><th>Output modal fraction</th><th>Straight power</th></tr></thead>
+          <tbody>{data.third_launch!.map(r=><tr key={r.width_nm}><th scope="row">{r.width_nm}</th><td>{r.real_n.toFixed(6)}</td><td>{r.overlap.toFixed(6)}</td>
+            <td data-native-launch>{r.admitted?'Admitted':'Withheld'}</td><td>{percent(r.straight_purity)}</td><td>{percent(r.straight_through)}{r.straight_ok===false?' · failed':''}</td></tr>)}</tbody>
         </table></div>
       </details>}
       <a href={endpoint+'?archive=true'} download="vector-waveguide-evidence.zip">Download measured records and offline Python / notebook review</a>
