@@ -313,5 +313,169 @@
     "signed_excess_fs": 0.008064731462809505,
     "passed": false,
     "interpretation": "The threshold is applied to actual physical sampling times. Compare the signed excess with the native time steps and the 120 fs observation width; maintain the preregistered Boolean result."
+  },
+  "axial_taper_dispersion": {
+    "scope": "Diagnostic scalar effective-index approximation to the unetched finite taper. The solver uses actual nonuniform z material values, a lateral TM slab, actual time steps and each physical x cell. It excludes guided-mode mixing, grating radiation and vector sidewall corrections.",
+    "wavelength_nm": [
+      1500.0,
+      1525.0,
+      1550.0,
+      1575.0,
+      1600.0
+    ],
+    "cases": {
+      "40": {
+        "native_receipt_sha256": "d16e5effa4621080c3ca1b976cda3e48d80f91b1275a509a1d96205728bfc40b",
+        "dt_fs": 0.054638858912007114,
+        "phase_rad": [
+          677.1261513447009,
+          660.9357057322205,
+          645.4762465682411,
+          630.6929516072704,
+          616.537060547855
+        ],
+        "center_model": {
+          "phase_rad": 645.4762465682411,
+          "native_local_beta_rad_per_um": [
+            12.882812721764813,
+            12.894858729632505
+          ],
+          "pitch_limits_nm": [
+            42.46198561613746,
+            103.91482985838607
+          ],
+          "vertical_slab_index": 2.950197865941691,
+          "integrated_length_um": 50.465
+        },
+        "group_delay_fs": [
+          771.0230035064251,
+          771.0227182581849
+        ],
+        "continuous_axial_group_delay_fs": 607.7440735777672,
+        "native_spatial_carriers": [
+          {
+            "detector_time_fs": 359.9608025123029,
+            "source_sha256": "52018667bee2074ac39e21f932a3c545cdb37f1ef1c84ed67cbc5e48137ad17b",
+            "x_um": -10.0,
+            "z_um": 0.13,
+            "native_abs_kx_rad_per_um_by_window_um": {
+              "6.0": 12.885,
+              "8.0": 12.89
+            }
+          },
+          {
+            "detector_time_fs": 599.9893097127501,
+            "source_sha256": "f24e3fc45fa7f085816a170c11043461db470652199848edf12633ca81abf0dc",
+            "x_um": -27.0,
+            "z_um": 0.13,
+            "native_abs_kx_rad_per_um_by_window_um": {
+              "6.0": 12.865,
+              "8.0": 12.885
+            }
+          }
+        ],
+        "vertical_wall_span_1p15_1p45_index_change": -5.930633761863646e-11
+      },
+      "20": {
+        "native_receipt_sha256": "efb9432859cf478b241077d237f78ace7cfa068e3388b573a8477a5a7a52143f",
+        "dt_fs": 0.039647286997248773,
+        "phase_rad": [
+          654.7805260470052,
+          640.2987387998246,
+          626.3796017083947,
+          612.9891648749364,
+          600.0963744832354
+        ],
+        "center_model": {
+          "phase_rad": 626.3796017083947,
+          "native_local_beta_rad_per_um": [
+            12.493474578873029,
+            12.504295612009647
+          ],
+          "pitch_limits_nm": [
+            21.22068637276179,
+            81.89530613976359
+          ],
+          "vertical_slab_index": 2.9532626660355863,
+          "integrated_length_um": 50.465
+        },
+        "group_delay_fs": [
+          696.363316068757,
+          696.3632027043493
+        ],
+        "continuous_axial_group_delay_fs": 608.8386602608897,
+        "native_spatial_carriers": [
+          {
+            "detector_time_fs": 359.9973659350189,
+            "source_sha256": "0b9a4ccb2584fe3bf50a8976bb3ddd569575280fb5763ae00a440089f5a4baf1",
+            "x_um": -10.0,
+            "z_um": 0.13,
+            "native_abs_kx_rad_per_um_by_window_um": {
+              "6.0": 12.52,
+              "8.0": 12.525
+            }
+          },
+          {
+            "detector_time_fs": 599.9823941293657,
+            "source_sha256": "9a9f5e2b5870e6222b739e7d237376967fbb9144270e7648e10c63458185dbd1",
+            "x_um": -27.0,
+            "z_um": 0.13,
+            "native_abs_kx_rad_per_um_by_window_um": {
+              "6.0": 12.725000000000001,
+              "8.0": 12.705
+            }
+          }
+        ],
+        "vertical_wall_span_1p15_1p45_index_change": -5.1820769897403807e-11
+      }
+    },
+    "fine_minus_coarse_phase_unwrapped_rad": [
+      -22.345625297695733,
+      -20.63696693239592,
+      -19.09664485984638,
+      -17.703786732334038,
+      -16.440686064619626
+    ],
+    "fine_minus_coarse_phase_principal_rad": [
+      2.787115931022613,
+      -1.7874110108571621,
+      -0.24708893830761905,
+      1.1457691892047215,
+      2.408869856919133
+    ],
+    "measured_S21_principal_change_rad": [
+      2.6260041842686417,
+      -1.9994503692658403,
+      -0.4656515799285085,
+      0.9691850218510416,
+      2.2929393680626533
+    ],
+    "measured_minus_model_principal_rad": [
+      -0.16111174675397166,
+      -0.21203935840867846,
+      -0.2185626416208891,
+      -0.1765841673536784,
+      -0.11593048885647833
+    ],
+    "fixed_fine_transverse_and_dt_x_only_unwrapped_rad": [
+      -23.29308152296005,
+      -21.542380728775925,
+      -19.962943028051313,
+      -18.533581615137564,
+      -17.23632280910749
+    ],
+    "zero_axial_dispersion_control_rad": [
+      -0.00018187182990914152,
+      -0.00018413544046325114,
+      -0.00018630655995366396,
+      -0.0001883783991161181,
+      -0.000190343902204404
+    ],
+    "center_predicted_one_way_group_delay_change_fs": -74.6595155538356,
+    "symmetric_slab_control": {
+      "analytic_neff": 2.956229146171818,
+      "independent_nodal_neff": 2.9562090566284738
+    },
+    "limits": "A real snapshot gives spatial carrier magnitude only. Broadband excitation and finite windows limit interpretation. Principal S21 includes all source, grating and taper effects, including multiple branches. The independent propagation estimate does not de-embed native S or auto-award a calibration gate."
   }
 }

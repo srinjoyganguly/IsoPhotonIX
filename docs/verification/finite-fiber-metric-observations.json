@@ -136,6 +136,17 @@
       "archive_sha256": "8d4aa05647a1dd36314461494653f19948bfc0a2b0bcdaf2d57694844deb6d9b",
       "endpoint": "registered full-grating evidence",
       "errors": []
+    },
+    "tidy3d-20": {
+      "checked_widths_px": [
+        1440,
+        390
+      ],
+      "measured_frequencies": 5,
+      "longitudinal_signed_samples_per_view": 2,
+      "archive_sha256": "b446d4342c42544f11b0fe4cedd282ef96eb768e86978bbf98de9338226c4129",
+      "endpoint": "registered full-grating evidence",
+      "errors": []
     }
   }
 }
