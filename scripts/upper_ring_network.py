@@ -55,8 +55,11 @@ def passive_metric(u,cross):
 
 
 def identify(inputs,outputs,cross):
-    a=np.array(inputs,complex);b=np.array(outputs,complex);norm=np.linalg.norm(a,axis=0)
-    if a.shape!=(2,2) or b.shape!=(2,2) or not np.isfinite(a).all() or not np.isfinite(b).all() or np.min(norm)<=1e-20:
+    a=np.array(inputs,complex);b=np.array(outputs,complex)
+    if a.shape!=(2,2) or b.shape!=(2,2) or not np.isfinite(a).all() or not np.isfinite(b).all():
+        return dict(usable=False,acquisition_gate=False,reason='unresolved input or invalid matrix')
+    norm=np.linalg.norm(a,axis=0)
+    if np.min(norm)<=1e-20:
         return dict(usable=False,acquisition_gate=False,reason='unresolved input or invalid matrix')
     values=np.linalg.svd(a,compute_uv=False);unit=np.linalg.svd(a/norm,compute_uv=False)
     if min(values)<1e-12*max(values) or min(unit)<1e-12*max(unit):
@@ -72,7 +75,8 @@ def identify(inputs,outputs,cross):
 
 def holdout(u,a,b,training):
     norm=np.linalg.norm(a)
-    if norm<=1e-20:return dict(qualified=False,reason='unresolved held-out input')
+    if not np.isfinite(norm) or norm<=1e-20 or not np.isfinite(b).all():
+        return dict(qualified=False,reason='unresolved held-out input or output')
     prediction=u@a
     residual=np.linalg.norm(prediction-b)/norm
     dp=max(abs(abs(prediction)**2-abs(b)**2))/norm**2

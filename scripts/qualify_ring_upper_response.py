@@ -121,6 +121,9 @@ def observations_at(k,crop,w,live,refs,external_data):
     for role,(_,a) in live.items():
         inc=external_data[role][0][w,k];samples[role]={}
         for side in SIDES:
+            if not np.isfinite(inc) or abs(inc)<=1e-25:
+                samples[role][side]=dict(usable=False,healthy=False,reason='unresolved external incident')
+                continue
             fed=[regions(refs[side+'-'+s][1],side,crop,w,k) for s in ('plus','minus')]
             measure=measure_tangent(regions(a,side,crop,w,k)/inc,*fed)
             samples[role][side]=measure
@@ -142,6 +145,8 @@ def matrices_at(cases,samples,cross,method):
         a=np.array([samples[remote][s][method][0] for s in SIDES])
         b=np.array([samples[remote][s][method][1] for s in SIDES])
         result['holdout']=holdout(result['U'],a,b,inputs);result['holdout']['input']=a
+        if 'complex_error_per_input' not in result['holdout']:
+            result.update(usable=False,reason='unresolved independent holdout excitation')
     return result
 
 

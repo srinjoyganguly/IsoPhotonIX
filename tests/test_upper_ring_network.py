@@ -34,6 +34,26 @@ class UpperNetworkChecks(unittest.TestCase):
         self.assertAlmostEqual(projective_sine(np.array([1j,0]),np.array([-1+2j,0])),0.)
 
 
+class FailedExcitationChecks(unittest.TestCase):
+    def test_zero_external_or_remote_excitation_is_undefined(self):
+        from scripts.qualify_ring_upper_response import observations_at,matrices_at,SIDES
+        missing={'left':(np.zeros((3,1)),)}
+        samples,cross=observations_at(0,0,0,{'left':(None,{})},{},missing)
+        self.assertFalse(samples['left']['east']['usable'])
+        self.assertTrue(np.isnan(cross).all())
+        drives=('left','right','holdout');a=np.eye(2)
+        # A finite reflected wave on a held-out input with no incoming flux cannot certify prediction.
+        projections={}
+        for j,drive in enumerate(drives):
+            projections[drive]={side:{'usable':True,'c':(0. if j==2 else a[i,j],.4)}
+                                for i,side in enumerate(SIDES)}
+        sample=matrices_at(drives,projections,np.zeros(2),'c')
+        self.assertFalse(sample['usable'])
+        self.assertFalse(sample['holdout']['qualified'])
+        self.assertFalse(identify(1+1j,np.eye(2),np.zeros(2))['usable'])
+        self.assertFalse(holdout(np.eye(2),np.ones(2),[np.nan,0],np.eye(2))['qualified'])
+
+
 class MeasuredFieldNetwork(unittest.TestCase):
     def test_curved_field_mixture_to_intervention_and_failed_remote_control(self):
         from scripts.loaded_ring_direction_analysis import norm_flux
