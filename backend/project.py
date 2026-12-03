@@ -198,6 +198,9 @@ def _import_modal(study):
     return scene, {'id': 'ports-1', 'name': 'Finite-height two-port scattering', 'settings': params}
 
 
+from .material_fit import FitOrigin
+
+
 class Project(StrictModel):
     schema_name: Literal['isophotonix-project'] = Field(alias='schema')
     schema_version: Literal[1, 2]
@@ -205,6 +208,7 @@ class Project(StrictModel):
     name: Name
     geometry: dict
     studies: list[ProjectStudy] = Field(max_length=64)
+    material_fit: FitOrigin | None = Field(default=None, exclude_if=lambda v: v is None)
     process: dict | None = Field(default=None, exclude_if=lambda v: v is None)
     gds_hierarchy: dict | None = Field(default=None, exclude_if=lambda v: v is None)
 
@@ -239,6 +243,8 @@ class Project(StrictModel):
             raise ValueError('Specialized optical studies require project schema version 2.')
         if (self.process is not None or self.gds_hierarchy is not None) and self.schema_version < 2:
             raise ValueError('Process mappings and GDS hierarchy require project version 2.')
+        if self.material_fit is not None and self.schema_version < 2:
+            raise ValueError('A measured material provenance record requires project version 2.')
         if self.gds_hierarchy is not None and self.process is None:
             raise ValueError('A GDS cell hierarchy requires an explicit process mapping.')
         encoded = canonical_bytes(self.model_dump())

@@ -18,6 +18,8 @@ class FilmHeatSettings(StrictModel):
 class FilmSettings(StrictModel):
     schema_version: Literal[8] = 8
     study_type: Literal['causal-film-1d'] = 'causal-film-1d'
+    interface_sampling: Literal['native-block','tangential-cell-average'] = Field(
+        default='native-block', exclude_if=lambda v:v=='native-block')
     heat_flow: FilmHeatSettings | None = Field(default=None,exclude_if=lambda v:v is None)
     film_object_id: str = Field(pattern=r'^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$')
     wavelength_min_um: float = Field(1.42,ge=.5,le=3.)
@@ -59,6 +61,8 @@ class FilmStudy(FilmSettings):
         if not lo<=self.wavelength_min_um<self.wavelength_max_um<=hi:
             raise ValueError('Use increasing wavelengths entirely inside the declared material band.')
         f0,f1=1/self.wavelength_max_um,1/self.wavelength_min_um
+        if self.heat_flow and self.interface_sampling!='native-block':
+            raise ValueError('The spatial heating probe currently requires native-block interface sampling.')
         if self.heat_flow and self.heat_flow.wavelength_index>=self.frequency_points:
             raise ValueError('Select an existing spectral bin for monochromatic heating.')
         if not .035<=(f1-f0)/((f1+f0)/2)<=.35:

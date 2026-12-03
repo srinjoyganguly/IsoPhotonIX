@@ -1,0 +1,76 @@
+{
+  "schema": "isophotonix-causal-film-export-replay-v1",
+  "project_id": "c53907d9-88a3-40f0-b159-12a253165c34",
+  "study_type": "causal-film-1d",
+  "solver": "meep",
+  "bundle_sha256": "111ebcd39b102e310d1f2925aa2ead4f7d9e9b35faf5067da126e2ef8f1932bc",
+  "reference_device": "CPU",
+  "replays": {
+    "python": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "field": 0.0,
+        "epsilon": 0.0,
+        "z_um": 0.0,
+        "wavelength_um": 0.0,
+        "frequency_per_um": 0.0,
+        "r": 0.0,
+        "t": 0.0,
+        "R": 0.0,
+        "T": 0.0,
+        "A": 0.0,
+        "flux_R": 0.0,
+        "flux_T": 0.0,
+        "drift": 0.0,
+        "valid_bin": 0.0,
+        "reference_dft_mid": 0.0,
+        "reference_dft_final": 0.0,
+        "film_dft_mid": 0.0,
+        "film_dft_final": 0.0,
+        "reference_flux": 0.0,
+        "film_flux": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU",
+      "timings": {
+        "synchronized_solver_wall_s": 3.0173160880003707
+      }
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "field": 0.0,
+        "epsilon": 0.0,
+        "z_um": 0.0,
+        "wavelength_um": 0.0,
+        "frequency_per_um": 0.0,
+        "r": 0.0,
+        "t": 0.0,
+        "R": 0.0,
+        "T": 0.0,
+        "A": 0.0,
+        "flux_R": 0.0,
+        "flux_T": 0.0,
+        "drift": 0.0,
+        "valid_bin": 0.0,
+        "reference_dft_mid": 0.0,
+        "reference_dft_final": 0.0,
+        "film_dft_mid": 0.0,
+        "film_dft_final": 0.0,
+        "reference_flux": 0.0,
+        "film_flux": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU",
+      "timings": {
+        "synchronized_solver_wall_s": 2.897521301998495
+      },
+      "rendered_png_outputs": 1,
+      "executed_code_cells": 6
+    }
+  }
+}

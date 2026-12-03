@@ -1,0 +1,21 @@
+{
+  "schema": "isophotonix-native-measured-material-studio-v1",
+  "job_id": "e52a3ad7d39449e281247937d408dcad",
+  "project_id": "c53907d9-88a3-40f0-b159-12a253165c34",
+  "first_fit": "fixed rejected relative absorption limit; explicit exploratory override required",
+  "evaluated_method": "continuous-variable-projection",
+  "weighting": "absolute-and-relative",
+  "model_face_sampling": "tangential-cell-average",
+  "native_device": "CPU",
+  "actual_solver": "Meep",
+  "native_seconds": 2.9756097699973907,
+  "sample_count": 9,
+  "source_table_samples": 17,
+  "current_material_verified": true,
+  "viewports": [
+    1440,
+    390
+  ],
+  "page_errors": [],
+  "external_requests": []
+}

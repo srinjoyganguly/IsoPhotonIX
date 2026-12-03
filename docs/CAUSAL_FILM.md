@@ -41,3 +41,5 @@ The first 32/48/64-mesh campaign missed its preregistered power, absorption and 
 The finest film measured 18.99–43.41% absorption across the band. The maximum difference between the native flux and field-derived powers was 1.62×10⁻⁸. Two independent continuum formulas for complex r and t agreed within 6.39×10⁻¹⁶. The 1,536-cell finest model took 76,398 steps per stage and 2.26 s in the native worker for the pair. Both standalone exports reran the physics and reproduced all saved arrays exactly. [Original protocol](verification/causal-film-protocol.json) · [Refinement protocol](verification/causal-film-refinement-protocol.json) · [All nine runs](verification/causal-film.json) · [Python and notebook replay](verification/causal-film-replay.json)
 
 General three-dimensional dispersive geometry, anisotropy, Drude free-carrier response and comparison to measured material samples require separate implementations and validation.
+
+A material can also come from a measured optical table. Studio saves the table, held-out checks, fit controls and native film provenance together. [Measured materials and interface calibration](MEASURED_MATERIALS.md)

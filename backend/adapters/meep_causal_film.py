@@ -10,6 +10,13 @@ C_UM_PER_FS=.299792458
 LEFT,RIGHT,SOURCE=-1.5,1.5,-2.25
 
 
+def film_fill(z, thickness, pitch):
+    """Fraction of the tangential electric dual cell occupied by the physical z film."""
+    low = max(z-pitch/2, -thickness/2)
+    high = min(z+pitch/2, thickness/2)
+    return max(0., min(1., (high-low)/pitch))
+
+
 def run(config,output_dir):
     import meep as mp
     if (config.get('study_type'),config.get('solver'),config.get('device'))!=('causal-film-1d','meep','cpu'):
@@ -22,14 +29,30 @@ def run(config,output_dir):
     n=config['frequency_points'];fc=(fmin+fmax)/2;fw=fmax-fmin
     frequencies=np.linspace(fmin,fmax,n)[::-1]
     after=config['after_source_fs']*C_UM_PER_FS
-    medium=mp.Medium(epsilon=material['epsilon_inf'],E_susceptibilities=[
-            mp.LorentzianSusceptibility(frequency=p['resonance_per_um'],gamma=p['gamma_per_um'],sigma=p['delta_epsilon'])
+    def medium_at_fraction(fill):
+        return mp.Medium(epsilon=1.+fill*(material['epsilon_inf']-1.),E_susceptibilities=[
+            mp.LorentzianSusceptibility(frequency=p['resonance_per_um'],gamma=p['gamma_per_um'],sigma=fill*p['delta_epsilon'])
             for p in material['poles']])
+    medium=medium_at_fraction(1.)
+    sampling=config.get('interface_sampling','native-block')
+    if sampling not in ('native-block','tangential-cell-average'):
+        raise ValueError('Unsupported normal-incidence film interface sampling.')
+    from functools import lru_cache
+    cached_medium=lru_cache(maxsize=16)(medium_at_fraction)
+    def tangential_medium(point):
+        fill=film_fill(point.z,thickness,1/resolution)
+        if fill<=1e-13:return mp.air
+        if fill>=1.-1e-13:return medium
+        return cached_medium(fill)
+
     started=time.perf_counter()
     def measure(device,incident_flux=None):
         begin=time.perf_counter()
-        sim=mp.Simulation(dimensions=1,cell_size=mp.Vector3(z=size),resolution=resolution,
-            geometry=[mp.Block(center=mp.Vector3(),size=mp.Vector3(mp.inf,mp.inf,thickness),material=medium)] if device else [],
+        if device and sampling=='tangential-cell-average':
+            geometry_args={'default_material':tangential_medium,'extra_materials':[medium],'eps_averaging':False}
+        else:
+            geometry_args={'geometry':[mp.Block(center=mp.Vector3(),size=mp.Vector3(mp.inf,mp.inf,thickness),material=medium)] if device else []}
+        sim=mp.Simulation(dimensions=1,cell_size=mp.Vector3(z=size),resolution=resolution,**geometry_args,
             boundary_layers=[mp.PML(pml)],sources=[mp.Source(mp.GaussianSource(fc,fwidth=2*fw,cutoff=6.),
                                         component=mp.Ex,center=mp.Vector3(z=SOURCE))])
         try:
@@ -100,5 +123,5 @@ def run(config,output_dir):
             'stage_records':{s:{k:d[k] for k in ('steps','time_fs','wall_seconds')} for s,d in [('reference',ref),('film',dev)]},
             'source_z_um':SOURCE,'monitors_z_um':[LEFT,RIGHT],'face_z_um':[-thickness/2,thickness/2],
             'thresholds':{'max_dft_change':1e-5,'min_reference_power_fraction':1e-6},
-            'material_record':material,'epsilon_note':'Stored Meep Dielectric sample is high-frequency epsilon; frequency-dependent permittivity is reconstructed from the declared native Lorentz poles.',
+            'material_record':material,'interface_sampling':sampling,'epsilon_note':'Stored Meep Dielectric sample is high-frequency epsilon; frequency-dependent permittivity is reconstructed from the declared native Lorentz poles.',
             'total_seconds':time.perf_counter()-started}

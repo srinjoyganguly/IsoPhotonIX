@@ -8,10 +8,12 @@ from backend.causal_layout import example_causal_layout,example_uniaxial_layout,
 from backend.film_results import film_response
 from backend.geometry_draft import evaluate_material,validate_material
 from backend.project import normalize_project
+from backend.material_fit import FitRequest, example_table, fit_optical_table, film_from_fit
+from backend.material_fit_export import fit_bundle
 from backend.polarization import analyze_trace
 from backend.polarization_export import bundle as _polarization_bundle
 
-__all__=['new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','new_uniaxial_layout_project','evaluate_material','validate_material','analyze_probe_polarization','polarization_bundle']
+__all__=['example_table','fit_optical_table','film_from_fit','fit_bundle','new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','new_uniaxial_layout_project','evaluate_material','validate_material','analyze_probe_polarization','polarization_bundle']
 
 
 def new_causal_film_project():
@@ -67,6 +69,21 @@ def add_cli(commands):
         ellipse.add_argument('--start-fs',type=float,required=True)
         ellipse.add_argument('--stop-fs',type=float,required=True)
         ellipse.add_argument('--output','-o',type=Path,required=command=='polarization-export')
+    for operation in ('fit','fit-film','fit-export'):
+        fit = actions.add_parser(operation,help='fit a passive material from a measured optical table')
+        source = fit.add_mutually_exclusive_group()
+        source.add_argument('--table',type=Path,help='JSON table with name, source, wavelength_um, n and k')
+        source.add_argument('--example',choices=['silicon-295K','green-300K'],default='silicon-295K')
+        fit.add_argument('--method',choices=['fixed-dictionary','continuous-variable-projection'],default='fixed-dictionary')
+        fit.add_argument('--weighting',choices=['absolute','absolute-and-relative'],default='absolute')
+        fit.add_argument('--max-poles',type=int,choices=[1,2],default=2)
+        fit.add_argument('--output','-o',type=Path,required=operation!='fit')
+        if operation=='fit-film':
+            fit.add_argument('--interface-sampling',choices=['native-block','tangential-cell-average'],default='native-block')
+            fit.add_argument('--allow-failed-fit',action='store_true')
+            fit.add_argument('--thickness',type=float,default=.35,help='film thickness in micrometres')
+            fit.add_argument('--resolution',type=int,default=128,help='cells per micrometre')
+            fit.add_argument('--band',type=float,nargs=2,metavar=('MIN_UM','MAX_UM'))
     inspect=actions.add_parser('spectrum',help='inspect a completed causal-film job directory')
     inspect.add_argument('input',type=Path)
     inspect.add_argument('--output','-o',type=Path)
@@ -74,6 +91,26 @@ def add_cli(commands):
 
 def run_cli(args):
     starters={'example':new_causal_film_project,'layout-example':new_causal_layout_project,'heat-example':new_film_heat_project,'uniaxial-example':new_uniaxial_layout_project}
+    if args.operation in ('fit','fit-film','fit-export'):
+        from .project import save_project
+        from backend.project import parse_json
+        if args.table is not None and args.table.stat().st_size>256*1024:
+            raise ValueError('Limit measured material tables to 256 KiB.')
+        table=parse_json(args.table.read_bytes()) if args.table is not None else example_table(args.example)
+        inputs=FitRequest(table=table,method=args.method,weighting=args.weighting,max_poles=args.max_poles)
+        if args.operation=='fit-film':
+            project=film_from_fit(inputs,allow_failed_fit=args.allow_failed_fit,thickness_um=args.thickness,
+                                  resolution=args.resolution,wavelengths=args.band,interface_sampling=args.interface_sampling)
+            save_project(project,args.output)
+        elif args.operation=='fit-export':
+            data=fit_bundle(inputs)
+            with args.output.open('xb') as stream:stream.write(data)
+        else:
+            data=json.dumps(fit_optical_table(inputs),indent=2,allow_nan=False)+'\n'
+            if args.output is None:print(data,end='')
+            else:
+                with args.output.open('x') as stream:stream.write(data)
+        return 0
     if args.operation in starters:
         from .project import save_project
         project=starters[args.operation]()

@@ -1,0 +1,764 @@
+{
+  "schema": "isophotonix-tangential-film-interface-v1",
+  "protocol_sha256": "2cc43eee8e0c682f52d11facfcf4cdda014b7d959f7b9bbdbe5b69a3ff2d3afb",
+  "physical_thickness_um": 0.35,
+  "source_table": "https://doi.org/10.1063/1.4923379",
+  "wavelength_um": [
+    0.81,
+    0.8252010723860591,
+    0.840983606557377,
+    0.8573816155988858,
+    0.8744318181818183,
+    0.8921739130434784,
+    0.9106508875739646,
+    0.9299093655589123,
+    0.9500000000000001
+  ],
+  "cases": [
+    {
+      "method": "fixed-dictionary",
+      "sampling": "native-block",
+      "resolution": 128,
+      "grid_cells": 1024,
+      "steps": 45282,
+      "native_seconds": 1.4117500579995976,
+      "device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "configuration_sha256": "76facdc7cf3ba735b0e3c02f28c89f6922275ec627f88bd00bec4d207911d052",
+      "array_sha256": "1abf5c5a4ff26353c6cea4b513169e2f4153a3708bf3352e5fbe240636d91437",
+      "source_errors": {
+        "max_power": 0.061133602788407765,
+        "max_complex": 0.0892279048393597,
+        "max_absorption": 0.004477285881669513,
+        "max_eligible_phase_rad": 0.09147337669390636
+      },
+      "source_gates": {
+        "max_power": false,
+        "max_complex": false,
+        "max_absorption": true,
+        "max_eligible_phase_rad": false
+      },
+      "fitted_errors": {
+        "max_power": 0.06043208651083193,
+        "max_complex": 0.09199468677855213,
+        "max_absorption": 0.002192853622565605,
+        "max_eligible_phase_rad": 0.09383971389711157
+      },
+      "fitted_gates": {
+        "max_power": false,
+        "max_complex": false,
+        "max_absorption": true,
+        "max_eligible_phase_rad": false
+      },
+      "native_R": [
+        0.44942436752795045,
+        0.25666053603739725,
+        0.05783690183890689,
+        0.010062045444729965,
+        0.16175417412852683,
+        0.36344731781162565,
+        0.5180388229474715,
+        0.6180867166599731,
+        0.6787906242263385
+      ],
+      "native_T": [
+        0.5212682055102955,
+        0.7119729402111468,
+        0.9100777685126497,
+        0.9622859671487387,
+        0.8187317292841804,
+        0.6239971486272778,
+        0.47376730157793634,
+        0.3762194167859153,
+        0.3169410792212909
+      ],
+      "native_A": [
+        0.029307426961754035,
+        0.03136652375145599,
+        0.03208532964844346,
+        0.027651987406531298,
+        0.01951409658729275,
+        0.01255553356109651,
+        0.00819387547459216,
+        0.005693866554111637,
+        0.0042682965523705985
+      ],
+      "maximum_dft_drift": 1.0502221368217236e-12
+    },
+    {
+      "method": "fixed-dictionary",
+      "sampling": "native-block",
+      "resolution": 160,
+      "grid_cells": 1280,
+      "steps": 56603,
+      "native_seconds": 1.6413536750005733,
+      "device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "configuration_sha256": "14bd5cf5c9f2d0334ab6279c7ad03df4a4d1e6a380d6769a644101358b2413df",
+      "array_sha256": "2883b6d05b8936c09d3052505419bd168e146290f18866f56c1417294bf52c2c",
+      "source_errors": {
+        "max_power": 0.13699715235930132,
+        "max_complex": 0.22866594439099514,
+        "max_absorption": 0.007353346467318667,
+        "max_eligible_phase_rad": 0.23222164333356998
+      },
+      "source_gates": {
+        "max_power": false,
+        "max_complex": false,
+        "max_absorption": true,
+        "max_eligible_phase_rad": false
+      },
+      "fitted_errors": {
+        "max_power": 0.13542550546372673,
+        "max_complex": 0.22694652186345426,
+        "max_absorption": 0.006328570398444366,
+        "max_eligible_phase_rad": 0.22985530613036478
+      },
+      "fitted_gates": {
+        "max_power": false,
+        "max_complex": false,
+        "max_absorption": true,
+        "max_eligible_phase_rad": false
+      },
+      "native_R": [
+        0.263034537207713,
+        0.06503720908096404,
+        0.006422732691915109,
+        0.14663446787581794,
+        0.34674651231457937,
+        0.5046444686619097,
+        0.6084500240884433,
+        0.6722863764587321,
+        0.7089751157886626
+      ],
+      "native_T": [
+        0.699136611809523,
+        0.8971285552179835,
+        0.9612261784445443,
+        0.8305733220424301,
+        0.6386662307042902,
+        0.48592896969695054,
+        0.38507977604883903,
+        0.3229281484421546,
+        0.2872120399828472
+      ],
+      "native_A": [
+        0.037828850982764006,
+        0.03783423570105249,
+        0.032351088863540656,
+        0.02279221008175203,
+        0.014587256981130392,
+        0.009426561641139752,
+        0.006470199862717685,
+        0.004785475099113257,
+        0.0038128442284902087
+      ],
+      "maximum_dft_drift": 1.6377574634675495e-12
+    },
+    {
+      "method": "fixed-dictionary",
+      "sampling": "native-block",
+      "resolution": 256,
+      "grid_cells": 2048,
+      "steps": 90563,
+      "native_seconds": 2.860776163997798,
+      "device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "configuration_sha256": "4edd4f05186a30411df9f883cfc4a0528fb314487c3e619985d3a73df01f2e0b",
+      "array_sha256": "0a8bc6538c029cd77d7cb6a41f983738f07658bd9b3fbb65f83d79bebd3204a7",
+      "source_errors": {
+        "max_power": 0.052460567234388744,
+        "max_complex": 0.08653409781083492,
+        "max_absorption": 0.004873752208293891,
+        "max_eligible_phase_rad": 0.08729270977287082
+      },
+      "source_gates": {
+        "max_power": false,
+        "max_complex": false,
+        "max_absorption": true,
+        "max_eligible_phase_rad": false
+      },
+      "fitted_errors": {
+        "max_power": 0.05274933420877065,
+        "max_complex": 0.08449847822104045,
+        "max_absorption": 0.0022609342811776845,
+        "max_eligible_phase_rad": 0.08492637256966562
+      },
+      "fitted_gates": {
+        "max_power": false,
+        "max_complex": false,
+        "max_absorption": true,
+        "max_eligible_phase_rad": false
+      },
+      "native_R": [
+        0.3508964394184603,
+        0.14347911531779467,
+        0.00474357251240111,
+        0.06959234275377375,
+        0.2638786438688338,
+        0.44509203825009624,
+        0.5706072227773397,
+        0.6494454266694066,
+        0.696213536273103
+      ],
+      "native_T": [
+        0.6153423457160423,
+        0.8213137486482529,
+        0.9622966179882583,
+        0.9051358529054494,
+        0.719429996725572,
+        0.5442137220323496,
+        0.42223070216547837,
+        0.34540477116447316,
+        0.29979348902417075
+      ],
+      "native_A": [
+        0.033761214865497324,
+        0.035207136033952424,
+        0.03295980949934063,
+        0.025271804340776804,
+        0.016691359405594186,
+        0.010694239717554122,
+        0.007162075057181971,
+        0.00514980216612021,
+        0.0039929747027262485
+      ],
+      "maximum_dft_drift": 1.0827404810802044e-12
+    },
+    {
+      "method": "fixed-dictionary",
+      "sampling": "native-block",
+      "resolution": 320,
+      "grid_cells": 2560,
+      "steps": 113204,
+      "native_seconds": 3.905858785001328,
+      "device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "configuration_sha256": "219b4a89ab1f4a1946d9bf3cc0cb429d2fbc356808e147f4774ef9889b74fe98",
+      "array_sha256": "d9ab9cc99e71e25f9277e873a7f46039776516b7447a01db7f0bca97381d4ab3",
+      "source_errors": {
+        "max_power": 0.0721578382080007,
+        "max_complex": 0.11983089174214698,
+        "max_absorption": 0.005432803332785063,
+        "max_eligible_phase_rad": 0.12180399689675213
+      },
+      "source_gates": {
+        "max_power": false,
+        "max_complex": false,
+        "max_absorption": true,
+        "max_eligible_phase_rad": false
+      },
+      "fitted_errors": {
+        "max_power": 0.07285935448557654,
+        "max_complex": 0.11786666128295037,
+        "max_absorption": 0.003172845446210104,
+        "max_eligible_phase_rad": 0.11943765969354692
+      },
+      "fitted_gates": {
+        "max_power": false,
+        "max_complex": false,
+        "max_absorption": true,
+        "max_eligible_phase_rad": false
+      },
+      "native_R": [
+        0.33053244036021273,
+        0.12336909504098878,
+        0.0013190727863632056,
+        0.08564258897490576,
+        0.2831467777086144,
+        0.45919963259376595,
+        0.5795043472876804,
+        0.6547269947345538,
+        0.6991026596805124
+      ],
+      "native_T": [
+        0.6347944336092575,
+        0.8407687430485479,
+        0.9657737369856012,
+        0.8896446578088086,
+        0.7006730993848812,
+        0.5304189741864732,
+        0.41350398442162917,
+        0.3402126343942496,
+        0.29694890115634426
+      ],
+      "native_A": [
+        0.034673126030529744,
+        0.03586216191046332,
+        0.032907190228035565,
+        0.024712753216285632,
+        0.01618012290650439,
+        0.010381393219760837,
+        0.006991668290690423,
+        0.005060370871196651,
+        0.0039484391631433025
+      ],
+      "maximum_dft_drift": 1.4886872601205792e-12
+    },
+    {
+      "method": "fixed-dictionary",
+      "sampling": "tangential-cell-average",
+      "resolution": 128,
+      "grid_cells": 1024,
+      "steps": 45282,
+      "native_seconds": 1.3333047180021822,
+      "device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "configuration_sha256": "fe3370644c9f10ed42a8497c5d56686b99adc2ccc5c0c5b88a1e810a8a6f2ece",
+      "array_sha256": "028a3fa58606c0559af8a65d14f4c4bd8107db00711c676fd2e3be900b7905cd",
+      "source_errors": {
+        "max_power": 0.02052866576554027,
+        "max_complex": 0.030118310152680808,
+        "max_absorption": 0.0039788112402919795,
+        "max_eligible_phase_rad": 0.031008543424951792
+      },
+      "source_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "fitted_errors": {
+        "max_power": 0.019827149487964435,
+        "max_complex": 0.03270653834340157,
+        "max_absorption": 0.0007022919857296861,
+        "max_eligible_phase_rad": 0.03337488062815703
+      },
+      "fitted_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "native_R": [
+        0.4162050774474015,
+        0.21605559901452975,
+        0.03301242612897999,
+        0.025368999055164414,
+        0.19696829503381713,
+        0.3930459497435003,
+        0.5371769908822362,
+        0.6293593961334761,
+        0.6848967174569671
+      ],
+      "native_T": [
+        0.5529969339540085,
+        0.75119408509192,
+        0.934403769581199,
+        0.9476935589248763,
+        0.784523490738076,
+        0.5950882881082616,
+        0.45501274397323643,
+        0.36514714462547876,
+        0.3109348441470298
+      ],
+      "native_A": [
+        0.030797988598589954,
+        0.032750315893550264,
+        0.032583804289820995,
+        0.02693744201995929,
+        0.01850821422810678,
+        0.01186576214823798,
+        0.0078102651445273175,
+        0.005493459241045107,
+        0.00416843839600306
+      ],
+      "maximum_dft_drift": 2.5296364687786184e-12
+    },
+    {
+      "method": "fixed-dictionary",
+      "sampling": "tangential-cell-average",
+      "resolution": 160,
+      "grid_cells": 1280,
+      "steps": 56603,
+      "native_seconds": 1.8362118939985521,
+      "device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "configuration_sha256": "0da578bb0b84b6f8898d3567179ed1e11c48ff37836585d8fba94a89d599110b",
+      "array_sha256": "e0085520e918529bf85085abf86e01fa3b55b917d7e7f7079794cdc7b10ed31f",
+      "source_errors": {
+        "max_power": 0.01434989552552357,
+        "max_complex": 0.019543185799135547,
+        "max_absorption": 0.0040574472577511456,
+        "max_eligible_phase_rad": 0.023173792344560382
+      },
+      "source_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "fitted_errors": {
+        "max_power": 0.011097971983431681,
+        "max_complex": 0.02001283978903174,
+        "max_absorption": 0.00043752386585005354,
+        "max_eligible_phase_rad": 0.020430166122640064
+      },
+      "fitted_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "native_R": [
+        0.40710778794587005,
+        0.2069883429922889,
+        0.02902854943805154,
+        0.028296187123323963,
+        0.20119781247671026,
+        0.3953443945828022,
+        0.5377698521607003,
+        0.6289788757752244,
+        0.6839943563287992
+      ],
+      "native_T": [
+        0.5618294553356604,
+        0.7601068450396359,
+        0.9384662822895866,
+        0.9450114504947427,
+        0.7804951772824356,
+        0.5928953517281959,
+        0.45446610290513856,
+        0.3655453340616282,
+        0.31184174930681025
+      ],
+      "native_A": [
+        0.031062756718469586,
+        0.032904811968075154,
+        0.03250516827236183,
+        0.0266923623819334,
+        0.018307010240854238,
+        0.01176025368900202,
+        0.007764044934161163,
+        0.00547579016314742,
+        0.004163894364390519
+      ],
+      "maximum_dft_drift": 1.7908628741176474e-12
+    },
+    {
+      "method": "fixed-dictionary",
+      "sampling": "tangential-cell-average",
+      "resolution": 256,
+      "grid_cells": 2048,
+      "steps": 90563,
+      "native_seconds": 3.057257907999883,
+      "device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "configuration_sha256": "cd89ab458cff3d795ccfd3c196f619f1ed4792c2869a4d9a64fd762d66c36b02",
+      "array_sha256": "2be32593923acfc51ac6d5edb880a4bf07d171fcb9971e17ef7fa8e95f4d61db",
+      "source_errors": {
+        "max_power": 0.0075801280057130604,
+        "max_complex": 0.008606936045387512,
+        "max_absorption": 0.003957402320953207,
+        "max_eligible_phase_rad": 0.01420386647100717
+      },
+      "source_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "fitted_errors": {
+        "max_power": 0.004319058869338949,
+        "max_complex": 0.007847240180054341,
+        "max_absorption": 0.00017048239721140224,
+        "max_eligible_phase_rad": 0.008007780846176336
+      },
+      "fitted_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "native_R": [
+        0.40207242798684856,
+        0.20054750839590427,
+        0.025601966675811244,
+        0.031961764662444554,
+        0.20813824973381412,
+        0.401313808304032,
+        0.5419557725755466,
+        0.6317930663476943,
+        0.6858978200111565
+      ],
+      "native_T": [
+        0.5665977738260431,
+        0.7662871999078472,
+        0.941792820115029,
+        0.941462532809258,
+        0.773725409762625,
+        0.5870486613518416,
+        0.4503536276189552,
+        0.3627737177525554,
+        0.3099632178105506
+      ],
+      "native_A": [
+        0.03132979818710824,
+        0.03316529169624849,
+        0.03260521320915977,
+        0.02657570252829744,
+        0.018136340503560833,
+        0.011637530344126401,
+        0.007690599805498188,
+        0.005433215899750321,
+        0.004138962178292904
+      ],
+      "maximum_dft_drift": 1.493695832230344e-12
+    },
+    {
+      "method": "fixed-dictionary",
+      "sampling": "tangential-cell-average",
+      "resolution": 320,
+      "grid_cells": 2560,
+      "steps": 113204,
+      "native_seconds": 3.996015400000033,
+      "device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "configuration_sha256": "9587ecedfcac45cf11bf909ec1699552047fabc7fba5c61dc67795851dd5d74e",
+      "array_sha256": "2c3dc15b3cb891cd2521f37db6e178c45cd3e09d1ba74c7661bc925a73345677",
+      "source_errors": {
+        "max_power": 0.006241302960175887,
+        "max_complex": 0.006648770115295751,
+        "max_absorption": 0.00394893061589896,
+        "max_eligible_phase_rad": 0.012180921133614618
+      },
+      "source_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "fitted_errors": {
+        "max_power": 0.002778130583298677,
+        "max_complex": 0.005014283387772706,
+        "max_absorption": 0.00011022961344664406,
+        "max_eligible_phase_rad": 0.0051170022673724495
+      },
+      "fitted_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "native_R": [
+        0.40064067250891805,
+        0.1989181908470757,
+        0.024834936606283817,
+        0.0327739542756863,
+        0.20951765387684326,
+        0.4023979860397508,
+        0.5426450057830078,
+        0.6322031167835375,
+        0.6861309496283475
+      ],
+      "native_T": [
+        0.567969276520209,
+        0.7678658204335227,
+        0.9425513784795022,
+        0.9406865232277608,
+        0.7723865847170879,
+        0.5859908008828075,
+        0.44967899656719884,
+        0.3623715343512377,
+        0.3097343185174571
+      ],
+      "native_A": [
+        0.031390050970872996,
+        0.03321598871940157,
+        0.032613684914214014,
+        0.026539522496552892,
+        0.018095761406068833,
+        0.011611213077441618,
+        0.007675997649793376,
+        0.005425348865224833,
+        0.004134731854195384
+      ],
+      "maximum_dft_drift": 1.2748521468847277e-12
+    },
+    {
+      "method": "continuous-variable-projection",
+      "sampling": "tangential-cell-average",
+      "resolution": 128,
+      "grid_cells": 1024,
+      "steps": 45282,
+      "native_seconds": 1.3136806600014097,
+      "device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "configuration_sha256": "3b151082886f989001c11c160fee8dadddcf389f182f04e2bf7e34dbbee673e0",
+      "array_sha256": "89d539f66977692bccb30ab28d276be0f7d822f2f9de78ff9303ec8e9805622f",
+      "source_errors": {
+        "max_power": 0.021160157766847765,
+        "max_complex": 0.03065825707226787,
+        "max_absorption": 0.0008083986310769564,
+        "max_eligible_phase_rad": 0.03214759810683104
+      },
+      "source_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "fitted_errors": {
+        "max_power": 0.01977172403640773,
+        "max_complex": 0.03257511417879537,
+        "max_absorption": 0.0006933381510413339,
+        "max_eligible_phase_rad": 0.033316451292872265
+      },
+      "fitted_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "native_R": [
+        0.41650810045516684,
+        0.21595025264809137,
+        0.03312599516990511,
+        0.025390716806869267,
+        0.19735986668287078,
+        0.3937898576960874,
+        0.5379357845681606,
+        0.6300010523911761,
+        0.6854585724930333
+      ],
+      "native_T": [
+        0.552395063446952,
+        0.7476930236470164,
+        0.9299542790798455,
+        0.9448948507280488,
+        0.7833124870473489,
+        0.594645231831585,
+        0.4549981818342517,
+        0.36538940354244387,
+        0.31129290620583144
+      ],
+      "native_A": [
+        0.031096836097881164,
+        0.03635672370489218,
+        0.03691972575024938,
+        0.029714432465081986,
+        0.01932764626978034,
+        0.01156491047232755,
+        0.007066033597587673,
+        0.0046095440663800336,
+        0.003248521301135232
+      ],
+      "maximum_dft_drift": 9.068466041145675e-12
+    },
+    {
+      "method": "continuous-variable-projection",
+      "sampling": "tangential-cell-average",
+      "resolution": 256,
+      "grid_cells": 2048,
+      "steps": 90563,
+      "native_seconds": 2.902048083000409,
+      "device": "CPU",
+      "native_versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "configuration_sha256": "eaaa57643a50022e3517b72f80e4b157a2bc5a72aa772590c583ecac1bd10240",
+      "array_sha256": "56306940075c7bf956fc1ad7859da70b9c573301ab4aa7a6157bfeb76acf45e2",
+      "source_errors": {
+        "max_power": 0.006394297778679614,
+        "max_complex": 0.007760784089183793,
+        "max_absorption": 0.0011961457610553117,
+        "max_eligible_phase_rad": 0.009354201464618433
+      },
+      "source_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "fitted_errors": {
+        "max_power": 0.00430666898245724,
+        "max_complex": 0.007815480263105279,
+        "max_absorption": 0.00016821149011159164,
+        "max_eligible_phase_rad": 0.007993864696368478
+      },
+      "fitted_gates": {
+        "max_power": true,
+        "max_complex": true,
+        "max_absorption": true,
+        "max_eligible_phase_rad": true
+      },
+      "native_R": [
+        0.4023900027812053,
+        0.20048519759414088,
+        0.025725229171479798,
+        0.031971365470562924,
+        0.20852052132460647,
+        0.4020425391603026,
+        0.5427018125509675,
+        0.6324282922435638,
+        0.6864587033346512
+      ],
+      "native_T": [
+        0.5659879159320129,
+        0.7627056504789052,
+        0.9373332424231879,
+        0.9387128916878749,
+        0.7725395795355916,
+        0.586614468834765,
+        0.45034005416219214,
+        0.3630125037039172,
+        0.31031563717099486
+      ],
+      "native_A": [
+        0.03162208128678179,
+        0.036809151926954,
+        0.03694152840533227,
+        0.029315742841562242,
+        0.018939899139801986,
+        0.011342992004932384,
+        0.006958133286840362,
+        0.004559204052519028,
+        0.0032256594943539385
+      ],
+      "maximum_dft_drift": 8.00139389642901e-12
+    }
+  ],
+  "fixed_complex_error_ratio_to_native_block": {
+    "128": 0.35552638406315934,
+    "256": 0.0928684201806175
+  },
+  "registered_controls_passed": true
+}
