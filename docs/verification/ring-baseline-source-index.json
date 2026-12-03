@@ -1,0 +1,282 @@
+{
+  "expected_archive_sha256": "72d6e742ba71a5ff2894090834aa81fb823a77a9753c238fc1a4746e19e611eb",
+  "git_head": "7f90016080ffd61436099ff969557fa41387dfcc",
+  "scope": "Content-addressed complete local Python imports and required native/Ansys evidence manifests. The file digests capture working tree content independently of the recorded Git HEAD. The commercial FSP/S inputs are independently hashed and supplied by the caller.",
+  "files": [
+    {
+      "path": "backend/__init__.py",
+      "git_blob": "d1a460ddbb399f18cdacfc196228156837b01e69",
+      "sha256": "046df2e3976bba3b7042d9396ad9fbace7408b8dd96fc3fde3b5ded8d3c4e242"
+    },
+    {
+      "path": "backend/adapters/fdtdx3d_adapter.py",
+      "git_blob": "8dca9a154aa702e52cda9dbee5bcc6dc1e6d954c",
+      "sha256": "a9706783c229897a7a4057fb5b24d32b838194635e7004e00bda2bee32f1c5e8"
+    },
+    {
+      "path": "backend/adapters/fdtdx_adapter.py",
+      "git_blob": "5019dffa92bb4564307148c1ad945e8292bed725",
+      "sha256": "ddd5474bb05fcacbdcbdd780d875f40773891990963ea457581b07f3f0ccc30a"
+    },
+    {
+      "path": "backend/adapters/fdtdx_ports3d_adapter.py",
+      "git_blob": "025023345713d3ddd8e2ef39152b888d389e771c",
+      "sha256": "c2d4dc47567d880e598d3fc3228fdac45807de4cecec32c07cbb69586d9c67df"
+    },
+    {
+      "path": "backend/adapters/fdtdx_ports_adapter.py",
+      "git_blob": "d570d326595e8bba6d543974be09536a8a953b80",
+      "sha256": "8ea9a80bad1892cc670b2d2042825bd7ef17fb128cf0a6f4f98512422843c33f"
+    },
+    {
+      "path": "backend/adapters/fdtdx_taper.py",
+      "git_blob": "cfe19af525e15f2b4c9c34cb560e11054d985887",
+      "sha256": "3e92a38b3fa2d2bbcd739ac3430e10078cd89f40832bbc4ebae826f7cc0e5583"
+    },
+    {
+      "path": "backend/archive_io.py",
+      "git_blob": "07436362b3c27c6b9fea380a0e4cd2a6c6a72452",
+      "sha256": "da6fa929dbfd348b1dfd2af6e51a91095d5d5bf78b14fb8a69ec708b31f8dc0b"
+    },
+    {
+      "path": "backend/calibrated_geometry.py",
+      "git_blob": "121ed5a9025f46c16be8ad8e13d3798e2188ecf0",
+      "sha256": "01cd64d4474d675daa6d4b77da81d59324ad04fbfe83fc3672a891bf30c57fa9"
+    },
+    {
+      "path": "backend/component_library.py",
+      "git_blob": "267c4e87999573f8f6232deece06b4e97ed48d71",
+      "sha256": "ed3a444c424f29ae20fa2c767012e795c090870e6ba77d0e8bddb85ea87b645c"
+    },
+    {
+      "path": "backend/dataset_catalog.py",
+      "git_blob": "38f0375378d1fef3e84a9054c1be7b0b751f44e9",
+      "sha256": "8c9877117f43b554876c8cce300c6eabd94cd14980887841f2ecfd4039006bfd"
+    },
+    {
+      "path": "backend/geometry_draft.py",
+      "git_blob": "69b63cb5abb6943c96a2fa839c059cba05c40dd8",
+      "sha256": "980b3a6559651f8e72f9523289bdf6311a8317e1872a9a1086068b29457e8dbb"
+    },
+    {
+      "path": "backend/planar_port_layout.py",
+      "git_blob": "b8890fff4e2607fbfc1a07f34b7929b3af1ec6ce",
+      "sha256": "b5231e9cb659e91313fdedbdbdd28c7f919a9a43ea476364fe02ab12248c23d4"
+    },
+    {
+      "path": "backend/sparameters.py",
+      "git_blob": "c5f0f313eff75b3f390f38965c56ef8a92914c47",
+      "sha256": "3f438b144954a70b6eb34d0a56f2f2f186b8c62265647e4c465aa2f0b8d41e3a"
+    },
+    {
+      "path": "backend/taper_geometry.py",
+      "git_blob": "7e177f582ce7233b3a46f566d263772342cf0bcd",
+      "sha256": "f5faad2ed60b56d8c1e4105acc4bd13a37879742bb85c46b5beb13af80260aa6"
+    },
+    {
+      "path": "backend/taper_port_geometry.py",
+      "git_blob": "435753d0f3a3e1feabd85b04a57346e4c2e6fce5",
+      "sha256": "0b44ce98215f8cd65d51c5d9e6a4975284221651e0a5c4543a8583457fb2e8f3"
+    },
+    {
+      "path": "docs/verification/isolated-ring-vendor-references.json",
+      "git_blob": "280c859cb91642a40039c96da10c9de7474d7cfe",
+      "sha256": "0e0a6d6b689bd5424c541ec5ebd0c126482baf7e603b7b885781c91d275ccd2c"
+    },
+    {
+      "path": "docs/verification/loaded-ring-x-registration-memory-protocol.json",
+      "git_blob": "7502e7f0b9aec3d88cb756acc9a70b90ecc08ea3",
+      "sha256": "1f3d1417ae2f454d9fb8305045d1f6c80f7ee1eee36534907a6a7e294a120bc6"
+    },
+    {
+      "path": "docs/verification/loaded-ring-x-registration-protocol.json",
+      "git_blob": "a5db8a1624136715e0de36594d4edfbc37520e9b",
+      "sha256": "a6f3f0658c305faa8eea8a5f50f3a2b8e3586100aae17a93ba46d841ef4e67a6"
+    },
+    {
+      "path": "docs/verification/v014-ring-memory-lumerical-r24-reciprocal.json",
+      "git_blob": "ab325ffa2e599a367fedf88b227bbe5c4885ac62",
+      "sha256": "6db68c5e02e7df92f0b445ad35818b26801994bdb30cd4d16961cc214df71fc1"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r20-t3200-reciprocal-wall.json",
+      "git_blob": "94cd5ee1bcd069a1e6ddb2935aaa28a1d9d33a5a",
+      "sha256": "c2ff363adb6c85dd332d330b2efe9b3f3b71d7da529795e07eacdb3de79cd46b"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r24-t3200-reciprocal-wall.json",
+      "git_blob": "8dd5a8c0e862e3032aadf1c8b5f7faac39a4a08b",
+      "sha256": "6123d0f6028b887397706a3f1ca33a5d5815fd278ceea416f357d2c13adef7f6"
+    },
+    {
+      "path": "scripts/audit_ring_vendor_project.py",
+      "git_blob": "5aac0bb1b2b5b98224d47406033f542660dceb5c",
+      "sha256": "0d19a35eae3bb6e38d307887a6b447519a27f37655c1808e669f1fbad8d446e7"
+    },
+    {
+      "path": "scripts/calibrate_fdtdx_multiport.py",
+      "git_blob": "eb09463a7c04c8fc2dca3c8bff2a50fcfb5166ae",
+      "sha256": "85e9481474baa016591d5a3b91f8b60e3f6ce9b8774e95fcc2c4707e09ef1c74"
+    },
+    {
+      "path": "scripts/calibrate_finite_grating.py",
+      "git_blob": "069f6343ace58409c1be56fd38a1d418458c257f",
+      "sha256": "52e07f091300f86fd7f00d56169047208d719c5221fd08f05cb40d743c29bbc0"
+    },
+    {
+      "path": "scripts/calibrate_layout_ports3d.py",
+      "git_blob": "f79a0cf9df336fbac60a08c7562d25e943d574f0",
+      "sha256": "0a799829e12721acda1d0c65188812f2c731eec3d8bba9db100a8e6952bcee4b"
+    },
+    {
+      "path": "scripts/calibrate_loaded_ring3d.py",
+      "git_blob": "5a2c826090d777097639d775123935a461146f7a",
+      "sha256": "06914e8f69b6698b7fa9b4a042d13716f1cff6b60e8200758931b48dffa86e7f"
+    },
+    {
+      "path": "scripts/calibrate_ring.py",
+      "git_blob": "3819a3029e89e7744f520d812d547f968ed3ca28",
+      "sha256": "50b544c7d7ea35efd7c826925ba435b4a25412e9a259b177b36d4fe13b245b8e"
+    },
+    {
+      "path": "scripts/calibration_checkpoint.py",
+      "git_blob": "6b67bcfc28056c9b772e8fdef3637ea928165963",
+      "sha256": "509bc378033beba68ac8d05c03f7ce7cb29c0df923a7eadceabb8de6e5c444ad"
+    },
+    {
+      "path": "scripts/compare_grating_port_basis.py",
+      "git_blob": "380513abf64b92df33601a4e218dcfdf6ecc9e7c",
+      "sha256": "db5d45ad021a74a87681cff801ed6281f1a8da6b22371723b17e5bb11bce91e7"
+    },
+    {
+      "path": "scripts/compare_loaded_ring3d.py",
+      "git_blob": "3486d394770a866c84ee0890a5f003054535bf50",
+      "sha256": "9d122853c46a93402fc383c9fe668839c5918a7825b5aeb9090e53f91ac0ec06"
+    },
+    {
+      "path": "scripts/curved_ring_coupler.py",
+      "git_blob": "c6efd52e454ee652f23e94b85bd9d675e02a2691",
+      "sha256": "8e5f97568c810761a00fb031be19d0544092a0b003cdeb9da122de44e3d7b105"
+    },
+    {
+      "path": "scripts/freeze_loaded_ring_x_registration.py",
+      "git_blob": "b5ab4fe37f702c9d7a421abb8cd5e40655ad0b03",
+      "sha256": "f476f2a7f831bc08f666562d79bc1f5af71af668137a58751feb99063880045f"
+    },
+    {
+      "path": "scripts/gpu_timing.py",
+      "git_blob": "f8efe5718db8e1a2b443bd41ca158a4b6890a281",
+      "sha256": "7150612d42ed0dbb5cfe2ab9c0feda5fa1b74d8e307ac36b62da21395f34633b"
+    },
+    {
+      "path": "scripts/grating_angular_spectrum.py",
+      "git_blob": "7f96842862b5e8fe567d2a950bd74d0e928a1e37",
+      "sha256": "6cb92ee07a20d8eb7862413c0a4cf167f95806639b9374de3f42bddfabc50e5e"
+    },
+    {
+      "path": "scripts/grating_cuda_identity.py",
+      "git_blob": "56b65b73ebc76b648cdc7b3f2b158fc185aed99e",
+      "sha256": "b6361ca12ebf470b5ae5d3ed02946b5026a49ff3142825c4afec0abc5b35b4c0"
+    },
+    {
+      "path": "scripts/grating_emission.py",
+      "git_blob": "830e030de9f70131794be53fdc3ce1248fd00f3a",
+      "sha256": "43cf1048a5374cdba38f8d55c57355f338a769873897ac31e9aee0aa2d781f76"
+    },
+    {
+      "path": "scripts/grating_mirror.py",
+      "git_blob": "6e5c38a362850d082c904186789a7ea7bb0882d6",
+      "sha256": "201bc4850163a537ccd875417d15467637dedea6c24bb741bbf72b67ea64fad5"
+    },
+    {
+      "path": "scripts/isolated_ring_bend_material.py",
+      "git_blob": "050150765d517390c82e719c0fdef3bc5ca6d1a2",
+      "sha256": "eb5e0edbce56c05219b927a6bc7eeeb929f1ab64f16f89235f984141baaf0821"
+    },
+    {
+      "path": "scripts/loaded_ring_x_registration.py",
+      "git_blob": "c7b07c90060812574bea6d61916d9cb9a2ff5f82",
+      "sha256": "b94ca5ff1a952a938ded2cbfd4d0acea374206afdc7d6d5597763daba181371a"
+    },
+    {
+      "path": "scripts/loaded_ring_x_spectra.py",
+      "git_blob": "6410ce36a23b060fffdfe9a05573c1096b6f559e",
+      "sha256": "661f2050b5878590f3b073dbf8cd5fd8e9276064ed0d0181c03c3277242444be"
+    },
+    {
+      "path": "scripts/lumerical_grating3d.py",
+      "git_blob": "7fbb87a90eb99a349c141634d871ef5f287f1c1a",
+      "sha256": "ef53a9a84d36e45eec85e20161f3bd1b67432e75c283c124b12eb78bc3607b9a"
+    },
+    {
+      "path": "scripts/measure_loaded_ring_losses.py",
+      "git_blob": "84d84b2e40b83d94e31124efafc2d02253dad1e2",
+      "sha256": "82437d514e203760a84c84bea376ded18eb75ad857972f84acf82940ce05effa"
+    },
+    {
+      "path": "scripts/phase_component_comparison.py",
+      "git_blob": "e790ee834aba28adf9f7ddd1d3397bb987d70db7",
+      "sha256": "b8c4ee55eceebf6990bf8568fc9a3d344994a3b446bab3b7fd6cc91457d0f1b0"
+    },
+    {
+      "path": "scripts/phase_polygon_material.py",
+      "git_blob": "d899928bae67703592df231eafb72343989824c1",
+      "sha256": "3e950002898d94f5a7e0e947603e1eb2afd0888f8420083ded9655ba6a102c64"
+    },
+    {
+      "path": "scripts/phase_ring_basis.py",
+      "git_blob": "ee00c7ca9e9cc0c7cc09331c94d58126a6e109f2",
+      "sha256": "19000ea3a91e18dfbee13d5a7c05a7573352712d7f2fe650096118f9443b75a9"
+    },
+    {
+      "path": "scripts/phase_stability_check.py",
+      "git_blob": "08cfbc6bad8e660e14ebcd81f0906ce449c7d97c",
+      "sha256": "c2fca4bb558501f9d3896f5b4bb9657689bc5a56188aaf8c96f6bf383453551e"
+    },
+    {
+      "path": "scripts/profile_ring_wall_memory.py",
+      "git_blob": "f8825ead681625ed8c5cc10e985105dca5d6babc",
+      "sha256": "fba2db1f1d53cbe40773071c8ba646c8e9f82981eb804799c24aacbd2d7a492c"
+    },
+    {
+      "path": "scripts/qualify_loaded_ring_x_registration.py",
+      "git_blob": "b075f90c5a40fb0ca192e449a94fed0db4fe027f",
+      "sha256": "999db5c75d9f311dbf253df1e810a7e00b16892259ba2916a379e30246c01d69"
+    },
+    {
+      "path": "scripts/reciprocal_ring_wall.py",
+      "git_blob": "c89f3415b80ece5e8f26fdc9077ee2aab86f9df0",
+      "sha256": "2637d8eb250f463f3ac5590155a1ea0d4b26c3056b4f423ac24fe236ab143ede"
+    },
+    {
+      "path": "scripts/reference_finite_grating.py",
+      "git_blob": "82e2f7f0b4916e731ee88b8d5cb09fbe8fe2fb60",
+      "sha256": "4768b264d30e3b33247455585f7b9c69db94d84a2a3ac1ea1f7b7420d076514e"
+    },
+    {
+      "path": "scripts/ring_ade_stage.py",
+      "git_blob": "47a81e7f8ac4c5cf6fd5704a233db54bfc750186",
+      "sha256": "362825c1a93720212ea90e0d8c643116aadb3eb1423d601d54ff7dfda9b92e1a"
+    },
+    {
+      "path": "scripts/ring_palik_dispersion.py",
+      "git_blob": "11097df1c31ad27e8e7f7950aa1cfe9a84264667",
+      "sha256": "c4022b31af93243b2c6951c5bbf0d1e7dfcfddb2f1b46475ec66087a508aab0e"
+    },
+    {
+      "path": "scripts/ring_stage_provenance.py",
+      "git_blob": "fae29e8ded84e5ee74407387696563f4ce590d05",
+      "sha256": "240e2a40950cc0aff03e57233519ca530312e0da1dc6754a4a0b7c4774058f51"
+    },
+    {
+      "path": "scripts/ring_wall_tensor.py",
+      "git_blob": "35e6a758e48f620962f6fd7e4f0f996995dd8c17",
+      "sha256": "2052e099bb8f72e6e358f4171521f605a054525b1a49eb61b98bb0b2943895d2"
+    },
+    {
+      "path": "scripts/run_loaded_ring_x_registration.py",
+      "git_blob": "533f3adbaab881e431ff021d9394e88b94f49494",
+      "sha256": "7b9b2d6e1c79bf6ee7817d95882cc7f7bf1fbe8fed38ea68f2a156a2c25863af"
+    }
+  ]
+}

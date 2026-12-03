@@ -289,6 +289,18 @@ The complete grating campaign includes actual reference/device modal amplitudes 
 
 The complete ring campaign retains both vendors’ loaded spectra, the rejected short-time controls, PML/clearance/aperture changes, bare-ring poles at three meshes and four-port complex amplitudes. The checks qualify reference normalization, passivity and observation-window consistency. Absolute bare-ring wavelength convergence has a separate reported flag and remains unresolved for the non-aligned meshes. [Complete campaign](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-ring.json) · [Complete original arrays](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-ring-arrays.npz)
 
+## Recover the exact GPU ring solver source
+
+From a full clone of the published feature branch, run the following in the repository root. The first command reconstructs the original numerical program from 55 Git blobs and verifies the SHA-256 digest of the complete archive. The second prepares the half-cell vertical material variant. Neither command starts a simulation. Use a fresh local output directory.
+
+```bash
+mkdir -p ring-replay/r24
+python -m scripts.recover_ring_baseline ring-replay/registered-numerics.zip
+python -m scripts.ring_vertical_device prepare ring-replay/r24/frozen --baseline ring-replay/registered-numerics.zip
+```
+
+The expected archive hash is `72d6e742ba71a5ff2894090834aa81fb823a77a9753c238fc1a4746e19e611eb`. The source reconstruction needs a full Git history. The subsequent material certification uses the original z=0 reference and device field receipts. The native collection campaign measures a fresh memory budget on the selected NVIDIA device before computing new references and fields. The numerical archive contains project source and public verification scalars. The separate commercial project and spectral attachments must be acquired from their credited publisher when running comparisons. [Pinned source index](verification/ring-baseline-source-index.json) · [Original native acquisition program](../scripts/run_loaded_ring_x_registration.py) · [Translated acquisition program](../scripts/run_vertical_ring_campaign.py)
+
 ## Reproduce the planar Meep studies locally
 
 Run the programs with the managed Meep/MPB interpreter from the workbench source checkout and choose fresh output directories:
