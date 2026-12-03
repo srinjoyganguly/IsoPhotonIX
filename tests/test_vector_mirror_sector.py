@@ -36,6 +36,16 @@ class VectorMirrorSectorTest(unittest.TestCase):
         self.assertEqual(mirror["full_unknowns"],4608)
         self.assertEqual(mirror["solved_unknowns"],1200)
         self.assertLess(mirror["full_operator_invariance_error"],1e-10)
+        from backend.passport import _vector_mirror_record
+        config={"mirror_sector":"even-even"}
+        stored={"wavelengths":[{"wavelength_um":1.55,"modes":[[{"transverse_mirror":mirror}]]}]}
+        arrays={f:reduced[f][None,None].copy() for f in ("E","H")}
+        self.assertLess(_vector_mirror_record(config,stored,arrays)["maximum_stored_EH_parity_residual"],1e-7)
+        arrays["E"][0,0,1,10,5]+=1.
+        with self.assertRaisesRegex(ValueError,"violate their declared transverse mirror"):
+            _vector_mirror_record(config,stored,arrays)
+        with self.assertRaisesRegex(ValueError,"no matching original project setting"):
+            _vector_mirror_record({},stored,arrays)
         with self.assertRaisesRegex(ValueError,"centered in both"):
             solve_vector_section(dict(shape,center_um=[.05,0]),**options,mirror_sector="even-even")
         with self.assertRaisesRegex(ValueError,"mirror parity"):
