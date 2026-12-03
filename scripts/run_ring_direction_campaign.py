@@ -25,6 +25,13 @@ def verified_source(directory,expected=None):
     with ZipFile(archive) as bundle:
         if bundle.testzip() is not None:raise ValueError('CRC failure in frozen source.')
         manifest=json.loads(bundle.read('frozen-manifest.json'))
+        if not expected:
+            # Without an explicitly identified historical release, run only source that
+            # is already present with the same bytes in this local project.
+            for name,value in manifest['files'].items():
+                check=ROOT/PurePosixPath(name)
+                if not check.is_file() or check.resolve()!=check or not check.is_relative_to(ROOT) or digest(check)!=value:
+                    raise ValueError('Archived code differs from the checkout. Use the recorded acquisition SHA for a historical replay.')
         names=set(bundle.namelist())
         if names!=set(manifest['files'])|{'frozen-manifest.json'}:raise ValueError('Unexpected source archive members.')
         with tempfile.TemporaryDirectory(dir=directory,prefix='.verify-ring-sources-') as temp:
@@ -51,6 +58,7 @@ def verify_members(bundle,manifest,names,stage,restore):
             with path.open('xb') as stream:stream.write(contents)
         if path.is_symlink() or path.resolve()!=path or path.read_bytes()!=contents:
             raise ValueError('Extracted native source differs: '+n)
+    if any(p.is_symlink() for p in stage.rglob('*')):raise ValueError('Unexpected link in the numerical source checkout.')
     if {p.relative_to(stage).as_posix() for p in stage.rglob('*') if p.is_file()}!=names:
         raise ValueError('Unexpected files in the native source checkout.')
 
