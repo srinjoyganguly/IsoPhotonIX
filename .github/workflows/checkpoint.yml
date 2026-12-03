@@ -21,14 +21,14 @@ jobs:
           python -m pip install -r requirements-api.txt 'setuptools>=77,<81' wheel
           python -m pip check
           python scripts/check_dependency_advisories.py
-          for file in LICENSE CREDITS.md frontend/THIRD_PARTY_NOTICES.txt docs/licenses/{BEAMZ-APACHE-2.0,FDTDX-MIT,MEEP-GPL-2.0,MPB-GPL-2.0}.txt; do test -s "$file"; done
+          for file in LICENSE CREDITS.md frontend/THIRD_PARTY_NOTICES.txt docs/licenses/{BEAMZ-APACHE-2.0,FDTDX-MIT,MEEP-GPL-2.0,MPB-GPL-2.0,GDSTK-BSL-1.0,KLAYOUT-GPL-3.0}.txt; do test -s "$file"; done
       - name: Static checks, physics controls and API regression suite
         run: |
           python -m compileall -q backend scripts src
           python -m tabnanny backend src
           python scripts/check_guide_links.py
-          python scripts/check_size_budget.py --verify-archives --verify-external
-          PYTHONPATH=src python -m isophotonix datasets fetch docs/verification/v011-ring-arrays.npz --output docs/verification/v011-ring-arrays.npz
+          python scripts/check_size_budget.py --verify-archives --verify-remote-tree
+          PYTHONPATH=src python -m isophotonix datasets restore --regression --checkout . --download
           PYTHONPATH=src python -m unittest discover -s tests -v
       - name: TypeScript, browser-independent geometry tests and production UI
         working-directory: frontend
@@ -39,7 +39,7 @@ jobs:
           pnpm run build
       - name: Install and open the built product in a browser
         run: |
-          python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist .
+          python scripts/build_local_release.py --output dist
           python scripts/check_size_budget.py --wheel dist/*.whl
           python -m pip install --no-deps dist/*.whl
           npm install --prefix "$RUNNER_TEMP/browser-check" playwright@1.62.1

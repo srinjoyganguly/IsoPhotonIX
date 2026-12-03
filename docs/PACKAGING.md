@@ -376,3 +376,17 @@ The results panel can save the rule deck, native report, and a Python/Jupyter re
 ```sh
 isophotonix gds drc project.json --process process.json --rules mask-rules.json --output mask-report.json
 ```
+
+
+### Verified local build
+
+From the source checkout, build the frontend with its locked pnpm dependencies. Then use the project Python environment with the build requirements from pyproject.toml.
+
+```sh
+(cd frontend && pnpm install --frozen-lockfile && pnpm run build)
+python scripts/build_local_release.py --output dist
+```
+
+The command compares two independent wheel and source builds, rebuilds the wheel offline from the source archive and checks the three wheel hashes. It preserves existing files with different bytes. Set SOURCE_DATE_EPOCH to a stable release timestamp for release-specific archive dates. The default epoch is 1 January 1980. The reproducibility claim applies to the same build tool versions and compiled frontend. The source archive includes the reviewed SDK, editable frontend sources, lockfile and shipped production assets. Its portable periodic tests run with `python -m unittest discover -s tests` in the extracted archive after installing its documented dependencies. The source allowlist lives in [packaging/source-files.txt](../packaging/source-files.txt).
+
+Historical local development packages that predate deterministic builds can use `scripts/local_artifact_recovery.py` to verify reconstruction from a Git revision, matching original frontend build and a small local recovery recipe. Keep the original until the restored archive matches its full SHA-256. Public releases and user-run data have separate retention policies.

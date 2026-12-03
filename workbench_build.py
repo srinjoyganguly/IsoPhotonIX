@@ -1,7 +1,11 @@
 """Copy only explicitly selected application files into release artifacts."""
 from html.parser import HTMLParser
 from pathlib import Path
+import gzip
 import json
+import os
+import tarfile
+import tempfile
 import re
 import shutil
 
@@ -15,7 +19,7 @@ MODULES = ('__init__ archive_io storage evidence dataset_catalog app benchmarks 
            'taper_refinement taper_study taper_ports taper_port_geometry thin_film volume worker').split()
 ADAPTERS = ('fdtdx_adapter fdtdx3d_adapter fdtdx_ports_adapter fdtdx_ports3d_adapter fdtdx_taper fdtdx_layout '
             'meep_causal_film meep_adapter meep3d_adapter meep_ports_adapter meep_ports3d_adapter meep_taper meep_layout').split()
-FILES = ('docs/datasets/manifest.json', 'docs/licenses/GDSTK-BSL-1.0.txt', 'examples/process-mask-project.json', 'examples/measured-gap-network.json', 'LICENSE', 'CREDITS.md', 'frontend/THIRD_PARTY_NOTICES.txt', 'frontend/dist/index.html',
+FILES = ('docs/datasets/manifest.json', 'docs/licenses/GDSTK-BSL-1.0.txt', 'docs/licenses/KLAYOUT-GPL-3.0.txt', 'examples/process-mask-project.json', 'examples/measured-gap-network.json', 'LICENSE', 'CREDITS.md', 'frontend/THIRD_PARTY_NOTICES.txt', 'frontend/dist/index.html',
          'docs/licenses/FDTDX-MIT.txt','docs/licenses/MEEP-GPL-2.0.txt', 'docs/licenses/MPB-GPL-2.0.txt', 'docs/licenses/BEAMZ-APACHE-2.0.txt',
          'docs/verification/v014-ring-wall-stability.json','docs/verification/v014-ring-meshes.json',
          'scripts/reciprocal_ring_wall.py','scripts/run_reciprocal_ring3d.py',
@@ -124,13 +128,40 @@ def copy_payload(destination):
             shutil.copyfile(ROOT / name, target)
 
 
+def source_files():
+    """Human-reviewed source inputs shared by wheels and source distributions."""
+    manifest=ROOT/'packaging/source-files.txt'
+    paths=manifest.read_text().splitlines()
+    if sorted(set(paths))!=paths or 'packaging/source-files.txt' not in paths:
+        raise ValueError('The packaging source list must be sorted, unique and self-contained.')
+    for name in paths:
+        path=Path(name)
+        if path.is_absolute() or '..' in path.parts or path.as_posix()!=name or not name:
+            raise ValueError(f'Invalid package source path: {name}')
+        source=ROOT/path
+        if source.resolve()!=source or not source.is_file():
+            raise ValueError(f'Missing or irregular package source: {name}')
+    return paths
+
+
 class ApplicationBuild(build_py):
+    def find_package_modules(self, package, package_dir):
+        admitted=set(source_files())
+        return [row for row in super().find_package_modules(package,package_dir)
+                if (Path(row[2]).resolve().relative_to(ROOT).as_posix() in admitted)]
+
     def run(self):
         # Remove the previous distribution's modules and payload on incremental
         # builds. The compatibility package contains only its namespace shim.
         legacy = Path(self.build_lib) / 'photonics_workbench'
         if legacy.is_dir() and legacy.resolve() != ROOT / 'src/photonics_workbench':
             shutil.rmtree(legacy)
+        sdk=Path(self.build_lib)/'isophotonix'
+        if sdk.resolve()==ROOT/'src/isophotonix':
+            raise ValueError('Use a build directory separate from SDK sources.')
+        modules={Path(name).name for name in source_files() if name.startswith('src/isophotonix/')}
+        if sdk.is_dir() and any(p.name not in modules|{'_app','__pycache__'} or p.is_symlink() for p in sdk.iterdir()):
+            raise ValueError('Unexpected files in a previous wheel build. Select a new empty build directory.')
         super().run()
         destination = Path(self.build_lib) / 'isophotonix/_app'
         # Remove stale hashed bundles from previous builds in this build area.
@@ -140,6 +171,50 @@ class ApplicationBuild(build_py):
 
 
 class ApplicationSdist(sdist):
+    """Stage only reviewed inputs; never sweep local tests, run data or private files."""
     def make_release_tree(self, base_dir, files):
-        super().make_release_tree(base_dir, files)
-        copy_payload(Path(base_dir))
+        destination=Path(base_dir)
+        destination.mkdir()
+        for name in source_files():
+            target=destination/name
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ROOT/name,target)
+        copy_payload(destination)
+        self.distribution.metadata.write_pkg_info(base_dir)
+
+    def make_distribution(self):
+        destination=Path(self.dist_dir).resolve()
+        destination.mkdir(parents=True,exist_ok=True)
+        base=self.distribution.get_fullname()
+        epoch=int(os.environ.get('SOURCE_DATE_EPOCH','315532800'))
+        if not 0<=epoch<=2**32-1:
+            raise ValueError('SOURCE_DATE_EPOCH is outside the range supported by gzip.')
+        self.archive_files=[]
+        with tempfile.TemporaryDirectory(prefix='isophotonix-sdist-') as scratch:
+            stage=Path(scratch)/base
+            self.make_release_tree(stage,())
+            for fmt in self.formats:
+                if fmt=='gztar':
+                    path=destination/(base+'.tar.gz')
+                    # Deterministic gzip header, ordered regular files and stable
+                    # archive metadata, independent of host identity and checkout timestamps.
+                    tmp=Path(scratch)/(base+'.tar.gz')
+                    with tmp.open('wb') as stream, gzip.GzipFile(filename='',fileobj=stream,mode='wb',mtime=epoch) as compressed:
+                        with tarfile.open(mode='w',fileobj=compressed,format=tarfile.PAX_FORMAT) as archive:
+                            for item in [stage,*sorted(stage.rglob('*'))]:
+                                info=tarfile.TarInfo(item.relative_to(stage.parent).as_posix())
+                                info.mtime=epoch
+                                if item.is_dir():
+                                    info.type=tarfile.DIRTYPE
+                                    info.mode=0o755
+                                    archive.addfile(info)
+                                else:
+                                    info.mode=0o644
+                                    info.size=item.stat().st_size
+                                    with item.open('rb') as content:
+                                        archive.addfile(info,content)
+                    self.copy_file(str(tmp),str(path))
+                else:
+                    path=Path(self.make_archive(str(destination/base),fmt,root_dir=str(stage.parent),base_dir=base))
+                self.archive_files.append(str(path))
+                self.distribution.dist_files.append(('sdist','',str(path)))
