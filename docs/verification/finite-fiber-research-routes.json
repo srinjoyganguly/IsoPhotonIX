@@ -17,6 +17,15 @@
       "proof": "finite-fiber-tidy-direct.json",
       "arrays_sha256": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
       "memory_profile": "grating-memory-tidy3d-direct-mirror-r16.json"
+    },
+    {
+      "geometry": "lumerical",
+      "material": "direct-yee",
+      "domain": "mirror-y",
+      "resolution": 22,
+      "proof": "finite-fiber-ansys-refinement.json",
+      "arrays_sha256": "b38d87172ea6d1a907be5e311c90a40c84578a46fad5125ed2deb985fd2a2355",
+      "memory_profile": "grating-memory-lumerical-mirror-r22.json"
     }
   ]
 }

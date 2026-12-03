@@ -1,0 +1,700 @@
+{
+  "protocol_sha256": "1648361cf25802cc6f5eeb46e767728de538164953726ed2fff5f8d41afe4577",
+  "commercial_reference_sha256": "e36c4f699040b718b8c6656b3eed9bc87e50ac7795b7a80a93565c3e8c5417d2",
+  "vendor_S_parameter_sha256": "8d3c6ffc490831ddc616433a3b26a5a6fee4088840e0a81209f893a0dbc90233",
+  "comparison": "Positive-phase leads to common physical planes; relative spectral increments only for external Ansys phases. Tidy3D publishes guide power only. Null entries withhold unresolved phase or time histories.",
+  "cases": [
+    {
+      "geometry": "lumerical",
+      "mesh": 20,
+      "material": "direct-yee",
+      "wavelength_um": [
+        1.5,
+        1.525,
+        1.55,
+        1.575,
+        1.6
+      ],
+      "valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "arrays_sha256": "7cf219dd6ab6e135b6011bfa692fa12a4b66c42f6fca46b52abc965576eb828c",
+      "receipt_sha256": "cf20625c97ae73d8b2ceff8c104db87d6fca9afe93cc65e5e94aa08657b6d556",
+      "stages": {
+        "reference": {
+          "acquisition_id": "d76738f19e754520b493d63b10bfbb50",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            866,
+            213,
+            76
+          ],
+          "cells": 14018808,
+          "steps": 4410,
+          "simulated_time_fs": 420.39975873158676,
+          "compile_seconds": 1.1365629049978452,
+          "synchronized_step_seconds": 140.13924289298302,
+          "cuda_event_elapsed_seconds": 140.13978515624999,
+          "kernel_active_seconds": null,
+          "stage_through_steps_seconds": 158.07285971699457,
+          "source_eh_sha256": "35cbdbfc4722b4a5a8ff8cf5846d1bcf8c1fcbc7b9fa9f0a53a4a853c7be307d",
+          "source_delay_sha256": "cc45305fa468cf7ee980872fa15779e4711647a22512a8b7f60247bad47a9a80",
+          "arrays_sha256": "c106baabcdf3e45510b93fabcf719c017faa4dd106ea85ec528287b7b6b0de1a",
+          "settled": true
+        },
+        "device": {
+          "acquisition_id": "c80e1334c58e4f4d876a67a267c2f539",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            866,
+            213,
+            76
+          ],
+          "cells": 14018808,
+          "steps": 12600,
+          "simulated_time_fs": 1201.1421678045335,
+          "compile_seconds": 0.9419676499965135,
+          "synchronized_step_seconds": 392.0338920590002,
+          "cuda_event_elapsed_seconds": 392.03531250000003,
+          "kernel_active_seconds": null,
+          "stage_through_steps_seconds": 414.95921228200314,
+          "source_eh_sha256": "35cbdbfc4722b4a5a8ff8cf5846d1bcf8c1fcbc7b9fa9f0a53a4a853c7be307d",
+          "source_delay_sha256": "cc45305fa468cf7ee980872fa15779e4711647a22512a8b7f60247bad47a9a80",
+          "arrays_sha256": "ae6f1fdb5eae81da48e0ab2fd89de722b0e51052e39b10c74ab06aba384b330b",
+          "settled": true
+        }
+      },
+      "planes": {
+        "center_x_um": 2.8907997590844836,
+        "sample_z_um": 0.8249999999999997,
+        "guide_x_um": -25.549999999999997,
+        "target_fiber_z_um": 0.9901250394579352,
+        "target_axis_x_um": 2.9199157587314675,
+        "file_port_center_x_um": 2.8582013154835044,
+        "target_guide_x_um": -25.5,
+        "fiber_lead_um": 0.16767235935427136,
+        "guide_lead_um": -0.04999999999999716,
+        "guide_translation_sensitivity": {
+          "guide_length_um": -0.04999999999999716,
+          "time_step_seconds": 9.53287434765503e-17,
+          "estimated_yee_minus_continuous_rad": [
+            -0.0056364701623185095,
+            -0.005176641645162822,
+            -0.004755281567120836,
+            -0.004368913361805689,
+            -0.004020954355107025
+          ],
+          "max_abs_rad": 0.0056364701623185095
+        },
+        "phase_convention": "Native DFT +i\u03c9t; incoming LP01 field has positive Ey on its axis. The commercial FSP marks the cached fiber basis invalid."
+      },
+      "native_S11_S21_real": [
+        [
+          0.03468583732023494,
+          -0.3615371842964327
+        ],
+        [
+          0.03270000967956529,
+          -0.5142389940800963
+        ],
+        [
+          0.042635281316850425,
+          -0.20610100965309505
+        ],
+        [
+          -0.04509787026377814,
+          0.1548493403048583
+        ],
+        [
+          -0.0474123556009905,
+          0.27464832981706355
+        ]
+      ],
+      "native_S11_S21_imag": [
+        [
+          -0.004357232983629223,
+          -0.2399966274361782
+        ],
+        [
+          -0.006793517502323865,
+          0.2287909953053762
+        ],
+        [
+          -0.050689807319050095,
+          0.5877566419949376
+        ],
+        [
+          -0.06562459641702673,
+          0.5637525100943258
+        ],
+        [
+          0.03273276985895035,
+          0.3644451950122378
+        ]
+      ],
+      "native_S11_S21_power": [
+        [
+          0.0012220927898794294,
+          0.18830751680973246
+        ],
+        [
+          0.001115442513098044,
+          0.3167870625653339
+        ],
+        [
+          0.004387223779009399,
+          0.3879354963891904
+        ],
+        [
+          0.0063404055572262,
+          0.3417952108305028
+        ],
+        [
+          0.0033193656862737842,
+          0.20825200523881054
+        ]
+      ],
+      "phase_qualified": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "return_time_windows": {
+        "max_reference_plane_relative_l2_change": [
+          2.9961794737923183e-05,
+          2.3192447430307557e-05,
+          2.139423205053351e-05,
+          2.3534042369732064e-05,
+          3.021288462464978e-05
+        ],
+        "max_absolute_return_change": [
+          2.1418553959744465e-06,
+          2.11479802137326e-06,
+          4.587370562027255e-06,
+          9.209759406683322e-06,
+          1.8204697661553654e-05
+        ],
+        "max_phase_change_rad": [
+          4.4530417649691404e-05,
+          4.467724818391033e-05,
+          5.5515989951277616e-05,
+          7.503519718926653e-05,
+          0.0002502855155658391
+        ],
+        "amplitude_qualified": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "phase_qualified": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "reference_l2_limit": 0.002,
+        "absolute_amplitude_limit": 0.001,
+        "phase_amplitude_floor": 0.005,
+        "phase_limit_rad": 0.05,
+        "consecutive_changes": 2
+      },
+      "all_aperture_crops_pass": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_crop_change": {
+        "guide_power_change": 3.4131348886079493e-06,
+        "illumination_power_change": 1.4297911039018452e-06,
+        "return_absolute_change": 1.3198351423959502e-05
+      },
+      "vendor_S21_power": [
+        0.15061306067750885,
+        0.29454587861600057,
+        0.4002656827642284,
+        0.37022350201649884,
+        0.2237287914242699
+      ],
+      "vendor_delta_percentage_points": [
+        3.769445613222361,
+        2.224118394933333,
+        -1.2330186375038021,
+        -2.842829118599605,
+        -1.5476786185459361
+      ],
+      "vendor_mean_abs_pp": 2.3234180765610075,
+      "vendor_power_pass": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "vendor_S11_S21_spectral_phase_increments": {
+        "reflection": {
+          "count": 3,
+          "rms": 0.11441626621267448,
+          "max_abs": 0.1909130456817473
+        },
+        "guide": {
+          "count": 4,
+          "rms": 0.021256654451472918,
+          "max_abs": 0.04049949113752738
+        }
+      },
+      "vendor_S11_power": [
+        0.001268209874007498,
+        0.0008574615401667274,
+        0.004187484351639351,
+        0.007300020054434153,
+        0.004036927671417264
+      ]
+    },
+    {
+      "geometry": "lumerical",
+      "mesh": 22,
+      "material": "direct-yee",
+      "wavelength_um": [
+        1.5,
+        1.525,
+        1.55,
+        1.575,
+        1.6
+      ],
+      "valid_bins": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "arrays_sha256": "b38d87172ea6d1a907be5e311c90a40c84578a46fad5125ed2deb985fd2a2355",
+      "receipt_sha256": "070f837c852bab02d359dc31bca11953fad431eb84050501baa28df940e4c7d4",
+      "stages": {
+        "reference": {
+          "acquisition_id": "90d2f817b0764a7cbf9b36cd0843d6de",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            954,
+            235,
+            85
+          ],
+          "cells": 19056150,
+          "steps": 4851,
+          "simulated_time_fs": 420.3997587315867,
+          "compile_seconds": 6.970445309999377,
+          "synchronized_step_seconds": 322.6073095189986,
+          "cuda_event_elapsed_seconds": 316.80601562499993,
+          "kernel_active_seconds": null,
+          "stage_through_steps_seconds": 446.4106547270003,
+          "source_eh_sha256": "c20fa0cffbdc95aff171626d13cd83ec76703081a8d2a51f0e86520e090ddc55",
+          "source_delay_sha256": "4df522ab38fc749b1a8db104414d033e016d7a48664c6b7e49900a1040fb4b21",
+          "arrays_sha256": "2112575d76bf94dc48ca92641b97156d16e430c9517a7beaca95e3a3697d51d7",
+          "settled": true
+        },
+        "device": {
+          "acquisition_id": "1a595cd8f9e24ac1ae399b3670a577e6",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            954,
+            235,
+            85
+          ],
+          "cells": 19056150,
+          "steps": 14553,
+          "simulated_time_fs": 1261.1992761947602,
+          "compile_seconds": 5.264147312000205,
+          "synchronized_step_seconds": 968.9253029569973,
+          "cuda_event_elapsed_seconds": 951.0850078125001,
+          "kernel_active_seconds": null,
+          "stage_through_steps_seconds": 1108.6882344389996,
+          "source_eh_sha256": "c20fa0cffbdc95aff171626d13cd83ec76703081a8d2a51f0e86520e090ddc55",
+          "source_delay_sha256": "4df522ab38fc749b1a8db104414d033e016d7a48664c6b7e49900a1040fb4b21",
+          "arrays_sha256": "7277c1cfd8cae0e1f7f364c6f30854f1e2acc513a450418b393b77d1575a6d41",
+          "settled": true
+        }
+      },
+      "planes": {
+        "center_x_um": 2.89039901594651,
+        "sample_z_um": 0.8227272727272728,
+        "guide_x_um": -25.500000000000004,
+        "target_fiber_z_um": 0.9901250394579352,
+        "target_axis_x_um": 2.9199157587314675,
+        "file_port_center_x_um": 2.8582013154835044,
+        "target_guide_x_um": -25.5,
+        "fiber_lead_um": 0.16998014710855683,
+        "guide_lead_um": -3.552713678800501e-15,
+        "guide_translation_sensitivity": {
+          "guide_length_um": -3.552713678800501e-15,
+          "time_step_seconds": 8.666249406959115e-17,
+          "estimated_yee_minus_continuous_rad": [
+            -3.345277008734449e-16,
+            -3.0749213979251164e-16,
+            -2.8270081677656553e-16,
+            -2.5995219704299534e-16,
+            -2.39442355012039e-16
+          ],
+          "max_abs_rad": 3.345277008734449e-16
+        },
+        "phase_convention": "Native DFT +i\u03c9t; incoming LP01 field has positive Ey on its axis. The commercial FSP marks the cached fiber basis invalid."
+      },
+      "native_S11_S21_real": [
+        [
+          0.03469060681580703,
+          -0.39747269109876104
+        ],
+        [
+          0.028919211909809527,
+          -0.4648516338658418
+        ],
+        [
+          0.03761909033171272,
+          -0.10858179317705705
+        ],
+        [
+          -0.04601462196291542,
+          0.23443036714137466
+        ],
+        [
+          -0.041760036107610345,
+          0.31022685419352886
+        ]
+      ],
+      "native_S11_S21_imag": [
+        [
+          -0.008134190279332964,
+          -0.15889065500083155
+        ],
+        [
+          -0.009768836678242838,
+          0.3155371551029277
+        ],
+        [
+          -0.04981969960518753,
+          0.6135156438290961
+        ],
+        [
+          -0.0595702041436355,
+          0.5290421975633492
+        ],
+        [
+          0.030804095903314878,
+          0.3162543966212749
+        ]
+      ],
+      "native_S11_S21_power": [
+        [
+          0.0012696032527493122,
+          0.18323078041588445
+        ],
+        [
+          0.0009317509875306519,
+          0.31565073775819164
+        ],
+        [
+          0.0038971984261366843,
+          0.38819145103257546
+        ],
+        [
+          0.005665954656104425,
+          0.3348432438406976
+        ],
+        [
+          0.0026927929401295396,
+          0.1962575444450997
+        ]
+      ],
+      "phase_qualified": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "return_time_windows": {
+        "max_reference_plane_relative_l2_change": [
+          2.840070266133733e-05,
+          2.1752962542062214e-05,
+          2.0041452112936997e-05,
+          2.204317062916381e-05,
+          2.8410537410040047e-05
+        ],
+        "max_absolute_return_change": [
+          1.447215324051515e-06,
+          1.4640682778221513e-06,
+          2.870817432156902e-06,
+          5.518348855389157e-06,
+          1.0582208559946961e-05
+        ],
+        "max_phase_change_rad": [
+          3.398556482383857e-05,
+          1.4268892558634093e-05,
+          1.033038887464541e-05,
+          3.291074994035302e-05,
+          0.0001945215228912871
+        ],
+        "amplitude_qualified": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "phase_qualified": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "reference_l2_limit": 0.002,
+        "absolute_amplitude_limit": 0.001,
+        "phase_amplitude_floor": 0.005,
+        "phase_limit_rad": 0.05,
+        "consecutive_changes": 2
+      },
+      "all_aperture_crops_pass": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_crop_change": {
+        "guide_power_change": 3.5642934955726346e-06,
+        "illumination_power_change": 1.2160861185273042e-06,
+        "return_absolute_change": 1.0704814746849627e-05
+      },
+      "vendor_S21_power": [
+        0.15061306067750885,
+        0.29454587861600057,
+        0.4002656827642284,
+        0.37022350201649884,
+        0.2237287914242699
+      ],
+      "vendor_delta_percentage_points": [
+        3.26177197383756,
+        2.110485914219107,
+        -1.2074231731652951,
+        -3.538025817580126,
+        -2.7471246979170196
+      ],
+      "vendor_mean_abs_pp": 2.5729663153438214,
+      "vendor_power_pass": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "vendor_S11_S21_spectral_phase_increments": {
+        "reflection": {
+          "count": 4,
+          "rms": 0.0720000085621541,
+          "max_abs": 0.12253432216924942
+        },
+        "guide": {
+          "count": 4,
+          "rms": 0.016534081904071282,
+          "max_abs": 0.023367083031383518
+        }
+      },
+      "vendor_S11_power": [
+        0.001268209874007498,
+        0.0008574615401667274,
+        0.004187484351639351,
+        0.007300020054434153,
+        0.004036927671417264
+      ]
+    }
+  ],
+  "mesh_pairs": [
+    {
+      "geometry": "lumerical",
+      "material": "direct-yee",
+      "meshes": [
+        20,
+        22
+      ],
+      "wavelength_um": [
+        1.5,
+        1.525,
+        1.55,
+        1.575,
+        1.6
+      ],
+      "power_delta_pp": [
+        -0.5076736393848008,
+        -0.11363248071422638,
+        0.025595464338507012,
+        -0.6951966989805214,
+        -1.199446079371083
+      ],
+      "power_pass": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "S11_complex_difference": [
+        0.0037769603071329374,
+        0.004811128347319504,
+        0.005091096093485166,
+        0.006123405872385926,
+        0.005972311016883819
+      ],
+      "S11_time_eligible": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "S11_difference_pass": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "S11_S21_phase_delta_rad": [
+        [
+          -0.10535203492065041,
+          -0.2057382955332821
+        ],
+        [
+          -0.12092397551950576,
+          -0.1777350173148342
+        ],
+        [
+          -0.052545252007007846,
+          -0.16209102489720967
+        ],
+        [
+          -0.05562064698510856,
+          -0.1490546267819219
+        ],
+        [
+          -0.031303500667438595,
+          -0.1299718104308959
+        ]
+      ],
+      "S11_S21_phase_pass": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    }
+  ],
+  "filed_guide_mode_1550_nm": {
+    "source": "https://optics.ansys.com/hc/en-us/articles/360042305334-Grating-coupler",
+    "published_ports": {
+      "project_sha256": "422335a903fe187c99910efca2eb38c1e85dbb7bbae021954fa1109e71a6e60f",
+      "frequency_hz": 193615962458333.3,
+      "wavelength_um": 1.5483870967741937,
+      "fiber_neff": 1.4409918443078993,
+      "guide_neff": 2.4527933297367293,
+      "stored_mode_valid_flags": {
+        "fiber": false,
+        "guide": true
+      },
+      "guide_plane_x_um": -25.5,
+      "guide_samples_yz": [
+        59,
+        34
+      ],
+      "core_interval_step_nm": {
+        "y": 42.918454935622314,
+        "z": 43.09745742150019
+      }
+    },
+    "comparisons": [
+      {
+        "receipt": "report.json",
+        "received_arrays_sha256": "b38d87172ea6d1a907be5e311c90a40c84578a46fad5125ed2deb985fd2a2355",
+        "resolution": 22,
+        "material_model": "direct-yee",
+        "guide_neff_interpolated_to_filed_frequency": 2.4615584111982773,
+        "guide_neff_minus_published": 0.008765081461548085,
+        "local_detector_coordinate": "FDTDX E_z co-location (i,j,k+1/2)",
+        "local_detector_x_um": -25.500000000000004,
+        "native_power_fraction_at_1550": 0.3881914510325752,
+        "registered_grid_diagnostic": {
+          "y_offset_cells": 0.0,
+          "z_offset_cells": 0.0,
+          "ey_shape_overlap": 0.9969252714404625,
+          "reprojected_power_fraction": 0.38900629518490576,
+          "reprojected_minus_native_receiver_phase_rad": 0.0009919857892030774
+        },
+        "filed_mode_ey_anchor_phase_rad": 0.0,
+        "max_abs_receiver_phase_change_over_half_cell_offsets_rad": 0.001107496213150661,
+        "half_cell_axis_uncertainty_power_fraction": [
+          0.37894926701853227,
+          0.38900629518490576
+        ]
+      }
+    ],
+    "scope": "A diagnostic reprojects the unchanged 1550 nm local output phasors on the filed lossless strip E/H basis from the nearby stored frequency. It retains the native incident-power normalization and uses bilinear interpolation and vacuum-impedance-scaled H. The offset range covers \u00b1half a native cell on both transverse axes; it is a registration sensitivity, not a vendor rerun or an error bar. No commercial field arrays are distributed."
+  },
+  "stage_sources_match": true,
+  "unchanged_admission_policy": "grating-memory-lumerical-mirror-r22.json"
+}
