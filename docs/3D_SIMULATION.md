@@ -7,7 +7,7 @@ own schema, access guides and validation. [Finite-height taper fields](TAPER_FIE
 This milestone connects a supported geometry from the 3D editor to real Meep
 CPU and FDTDX CPU/NVIDIA GPU calculations. It evolves Maxwell fields in all
 three spatial dimensions and saves Ex, Ey, Ez and the actual material volume.
-There is no invariant or periodic z direction in this study. The earlier 2D
+The standard sheet study uses absorbing boundaries on all six faces. The earlier 2D
 slab workflow remains separate.
 
 ## Complete the local journey
@@ -44,6 +44,18 @@ slab workflow remains separate.
 The 3D viewport remains a geometry view. Field slices below it come from the
 saved solver volume; the application does not paint an invented field onto the
 preview. This increment records final-time 3D fields, not a 3D time animation.
+
+## Edit the source and inspect six field components
+
+Open a finite-height project in Studio, choose **Studies & results**, then **Edit study**. Select a target and enable **Edit sheet source**. Set the X position in micrometres, Ey or Ez polarization and signed amplitude. FDTDX exposes the propagation direction of its E/H plane. The Meep electric-current sheet emits toward both ends of the guide. The initial settings use the original Ey excitation.
+
+Select **Add field probe** for each physical coordinate, apply the settings and run. Each receiver displays signed time traces of Ex, Ey, Ez, Hx, Hy and Hz. The native solver also accumulates their complex phasors at the drive wavelength. Open **Local spectral energy flow** to inspect the real and imaginary parts of ½ E × H* along each axis. A negative real X component indicates energy flowing toward decreasing X at that point. Numerical values use the solver's source and frequency-transform normalizations. Port power requires integration over a receiver aperture and a matched incident reference.
+
+**Export run Python + notebook** preserves the physical positions, native source and full traces. FDTDX averages adjacent H half-steps, collocates the six fields and interpolates to the requested physical point. Meep records the E/H clocks separately and also exports a synchronized trace. Both compare the native DFT with an independent sum of all measured samples. [Signed probe checks](verification/guide-sheet-point-receivers.json) · [Studio interaction and export](verification/guide-sheet-probe-studio.json).
+
+![Signed electric-field slices for physically reversed FDTDX sources and the signed power-flow density at both receivers](verification/guide-sheet-launch.webp)
+
+The figure shows two independent FDTDX CPU calculations on a 160 × 80 × 80 grid. A central Ez sheet drives opposite directions in the same finite-height dielectric guide. The Ez slices share a scale and recording time. The two point receivers lie at x = ±1 µm, y = 0.09 µm and z = −0.06 µm. At 14 cells/µm the complex-mirror residual was 6.35%, above the 5% criterion. At 20 cells/µm the residual fell to 4.38%. The negative half-amplitude experiment and both polarizations passed their independent signed-field tests. [Source controls](verification/guide-sheet-source-controls.json) · [Two-mesh result](verification/guide-sheet-source-mesh.json).
 
 ## Supported physical model
 
