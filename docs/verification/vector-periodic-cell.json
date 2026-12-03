@@ -1,0 +1,814 @@
+{
+  "schema": "isophotonix-vector-periodic-qualification-v1",
+  "protocol": "vector-periodic-cell-protocol.json",
+  "limits": {
+    "analytic_uniform_complex": 0.035,
+    "symmetry_forbidden_cross_amplitude": 0.005,
+    "mirror_cross_sign_complex": 0.02,
+    "reciprocity_transposed_complex": 0.025,
+    "fine_cross_method_complex": 0.04,
+    "mesh_change_complex": 0.035,
+    "lossless_energy": 0.025,
+    "minimum_demonstrated_cross_amplitude": 0.02
+  },
+  "qualification": "pass",
+  "checks": [
+    {
+      "check": "positive time-domain mesh r",
+      "value": 0.0010019840431824216,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "positive time-domain mesh t",
+      "value": 0.0025299223520241798,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "positive Fourier order r",
+      "value": 0.006498258434083549,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "positive Fourier order t",
+      "value": 0.007620030320852729,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "positive raster r",
+      "value": 0.00017338788494049355,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "positive raster t",
+      "value": 0.00020145584131006723,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "positive independent r",
+      "value": 0.011155295206570489,
+      "limit": 0.04,
+      "passed": true
+    },
+    {
+      "check": "positive independent t",
+      "value": 0.012710383104726919,
+      "limit": 0.04,
+      "passed": true
+    },
+    {
+      "check": "positive r25 late field",
+      "value": 1.8974442654280032e-08,
+      "limit": 0.001,
+      "passed": true
+    },
+    {
+      "check": "positive r25 energy",
+      "value": 5.18906127222607e-06,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "positive r25 reciprocity r",
+      "value": 1.3877787807814457e-17,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "r25 mirror sign r",
+      "value": 6.206335383118183e-17,
+      "limit": 0.02,
+      "passed": true
+    },
+    {
+      "check": "positive r25 reciprocity t",
+      "value": 4.0066192677714933e-11,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "r25 mirror sign t",
+      "value": 5.551115123125783e-17,
+      "limit": 0.02,
+      "passed": true
+    },
+    {
+      "check": "positive r50 late field",
+      "value": 1.6518662039825637e-09,
+      "limit": 0.001,
+      "passed": true
+    },
+    {
+      "check": "positive r50 energy",
+      "value": 2.815589645877026e-07,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "positive r50 reciprocity r",
+      "value": 7.152448122690996e-18,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "r50 mirror sign r",
+      "value": 6.206335383118183e-17,
+      "limit": 0.02,
+      "passed": true
+    },
+    {
+      "check": "positive r50 reciprocity t",
+      "value": 0.0,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "r50 mirror sign t",
+      "value": 2.220446049250313e-16,
+      "limit": 0.02,
+      "passed": true
+    },
+    {
+      "check": "negative time-domain mesh r",
+      "value": 0.0010019840431823063,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "negative time-domain mesh t",
+      "value": 0.0025299223520241798,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "negative Fourier order r",
+      "value": 0.006498258434108923,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "negative Fourier order t",
+      "value": 0.007620030320874593,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "negative raster r",
+      "value": 0.00017338788497912416,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "negative raster t",
+      "value": 0.00020145584134274527,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "negative independent r",
+      "value": 0.01115529520655125,
+      "limit": 0.04,
+      "passed": true
+    },
+    {
+      "check": "negative independent t",
+      "value": 0.012710383104706114,
+      "limit": 0.04,
+      "passed": true
+    },
+    {
+      "check": "negative r25 late field",
+      "value": 1.8974442654280032e-08,
+      "limit": 0.001,
+      "passed": true
+    },
+    {
+      "check": "negative r25 energy",
+      "value": 5.18906127222607e-06,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "negative r25 reciprocity r",
+      "value": 1.4821483875836085e-17,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "negative r25 reciprocity t",
+      "value": 4.0066186295849546e-11,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "negative r50 late field",
+      "value": 1.6518662039825637e-09,
+      "limit": 0.001,
+      "passed": true
+    },
+    {
+      "check": "negative r50 energy",
+      "value": 2.815589645877026e-07,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "negative r50 reciprocity r",
+      "value": 0.0,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "negative r50 reciprocity t",
+      "value": 0.0,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "aligned time-domain mesh r",
+      "value": 0.0015842173157466885,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "aligned time-domain mesh t",
+      "value": 0.0028455394100465907,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "aligned Fourier order r",
+      "value": 0.005931325308859985,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "aligned Fourier order t",
+      "value": 0.007075619188816564,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "aligned raster r",
+      "value": 0.0042328409837939975,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "aligned raster t",
+      "value": 0.0054352702671731515,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "aligned independent r",
+      "value": 0.011903826162076577,
+      "limit": 0.04,
+      "passed": true
+    },
+    {
+      "check": "aligned independent t",
+      "value": 0.01377807916186533,
+      "limit": 0.04,
+      "passed": true
+    },
+    {
+      "check": "aligned r25 late field",
+      "value": 1.8974442654280032e-08,
+      "limit": 0.001,
+      "passed": true
+    },
+    {
+      "check": "aligned r25 energy",
+      "value": 6.203276179839179e-06,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "aligned r25 reciprocity r",
+      "value": 1.8109786593156467e-18,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "aligned r25 forbidden cross r",
+      "value": 1.0631215152570588e-18,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "aligned r25 reciprocity t",
+      "value": 8.544944954551477e-19,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "aligned r25 forbidden cross t",
+      "value": 4.3185693033355933e-19,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "aligned r50 late field",
+      "value": 2.7520781336085113e-09,
+      "limit": 0.001,
+      "passed": true
+    },
+    {
+      "check": "aligned r50 energy",
+      "value": 3.0931226102648424e-07,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "aligned r50 reciprocity r",
+      "value": 3.795588930788786e-19,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "aligned r50 forbidden cross r",
+      "value": 5.51635163887198e-19,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "aligned r50 reciprocity t",
+      "value": 6.006292597520478e-19,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "aligned r50 forbidden cross t",
+      "value": 4.614099397108522e-19,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "film time-domain mesh r",
+      "value": 0.007739481462125004,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "film time-domain mesh t",
+      "value": 0.006262737984799889,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "film Fourier order r",
+      "value": 0.0,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "film Fourier order t",
+      "value": 0.0,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "film raster r",
+      "value": 0.0,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "film raster t",
+      "value": 0.0,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "film independent r",
+      "value": 0.0025241266818529793,
+      "limit": 0.04,
+      "passed": true
+    },
+    {
+      "check": "film independent t",
+      "value": 0.0020503984883637064,
+      "limit": 0.04,
+      "passed": true
+    },
+    {
+      "check": "film r25 late field",
+      "value": 1.8974442654280032e-08,
+      "limit": 0.001,
+      "passed": true
+    },
+    {
+      "check": "film r25 energy",
+      "value": 1.833530885964052e-05,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "film r25 reciprocity r",
+      "value": 8.100520526888132e-33,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "film r25 forbidden cross r",
+      "value": 1.0162951628998992e-32,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "r25 analytic film r",
+      "value": 0.010263595252235197,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "film r25 reciprocity t",
+      "value": 1.224366449999931e-32,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "film r25 forbidden cross t",
+      "value": 7.274678866317326e-33,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "r25 analytic film t",
+      "value": 0.008313084000751928,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "film r50 late field",
+      "value": 1.2181838905620456e-09,
+      "limit": 0.001,
+      "passed": true
+    },
+    {
+      "check": "film r50 energy",
+      "value": 2.4925194930247585e-07,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "film r50 reciprocity r",
+      "value": 2.3233526592399468e-32,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "film r50 forbidden cross r",
+      "value": 1.219773684384231e-32,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "r50 analytic film r",
+      "value": 0.002524126681853002,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "film r50 reciprocity t",
+      "value": 3.399710732610916e-33,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "film r50 forbidden cross t",
+      "value": 5.9921017857446074e-33,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "r50 analytic film t",
+      "value": 0.0020503984883638382,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "empty time-domain mesh r",
+      "value": 0.0,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "empty time-domain mesh t",
+      "value": 1.1102230246251565e-16,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "empty Fourier order r",
+      "value": 0.0,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "empty Fourier order t",
+      "value": 0.0,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "empty raster r",
+      "value": 0.0,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "empty raster t",
+      "value": 0.0,
+      "limit": 0.035,
+      "passed": true
+    },
+    {
+      "check": "empty independent r",
+      "value": 2.279736185397266e-16,
+      "limit": 0.04,
+      "passed": true
+    },
+    {
+      "check": "empty independent t",
+      "value": 2.2887833992611187e-16,
+      "limit": 0.04,
+      "passed": true
+    },
+    {
+      "check": "empty r25 late field",
+      "value": 1.8974442654280032e-08,
+      "limit": 0.001,
+      "passed": true
+    },
+    {
+      "check": "empty r25 energy",
+      "value": 2.220446049250313e-16,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "empty r25 reciprocity r",
+      "value": 0.0,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "empty r25 forbidden cross r",
+      "value": 0.0,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "empty r25 reciprocity t",
+      "value": 6.0926549528065385e-33,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "empty r25 forbidden cross t",
+      "value": 7.690981423909989e-33,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "empty r50 late field",
+      "value": 1.2181838905620456e-09,
+      "limit": 0.001,
+      "passed": true
+    },
+    {
+      "check": "empty r50 energy",
+      "value": 0.0,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "empty r50 reciprocity r",
+      "value": 0.0,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "empty r50 forbidden cross r",
+      "value": 0.0,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "empty r50 reciprocity t",
+      "value": 9.441894071886277e-33,
+      "limit": 0.025,
+      "passed": true
+    },
+    {
+      "check": "empty r50 forbidden cross t",
+      "value": 8.401166003143108e-33,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "check": "demonstrated transmitted cross amplitude",
+      "value": 0.040117046528437596,
+      "minimum": 0.02,
+      "passed": true
+    }
+  ],
+  "methods": {
+    "time_domain": "1.35.0",
+    "Fourier_modal": "0.1.2"
+  },
+  "fine_rotated_response": {
+    "schema": "isophotonix-vector-periodic-result-v1",
+    "config": {
+      "schema": "isophotonix-vector-periodic-cell-v1",
+      "device": "cpu",
+      "period_um": 1.0,
+      "wavelength_um": 1.55,
+      "width_um": 0.68,
+      "length_um": 0.26,
+      "height_um": 0.24,
+      "index": 2.0,
+      "rotation_deg": 30,
+      "resolution": 50,
+      "structure": "post"
+    },
+    "solver": "Meep",
+    "version": "1.35.0",
+    "actual_device": "CPU",
+    "matrix_order": "outgoing x,y; incident x,y; [real,imag]",
+    "t": [
+      [
+        [
+          0.9610575826047973,
+          0.20822330561684121
+        ],
+        [
+          -0.012723172908274204,
+          0.038046002330218404
+        ]
+      ],
+      [
+        [
+          -0.012723172908274204,
+          0.038046002330218404
+        ],
+        [
+          0.9780911774018943,
+          0.15764053539854522
+        ]
+      ]
+    ],
+    "r": [
+      [
+        [
+          -0.16135828025102616,
+          0.06350743384004737
+        ],
+        [
+          -0.035409492595267364,
+          0.008850240646516742
+        ]
+      ],
+      [
+        [
+          -0.03540949259526736,
+          0.008850240646516743
+        ],
+        [
+          -0.1135756569952842,
+          0.051437948242914595
+        ]
+      ]
+    ],
+    "zero_order_power_sum": [
+      0.9999998471902183,
+      0.9999997184410354
+    ],
+    "stages": [
+      {
+        "polarization": "x",
+        "reference_steps": 11715,
+        "device_steps": 11715,
+        "late_field_change_over_incident": 1.6518661975874833e-09,
+        "cpu_worker_elapsed_s": 478.79360368000016
+      },
+      {
+        "polarization": "y",
+        "reference_steps": 11715,
+        "device_steps": 11715,
+        "late_field_change_over_incident": 1.6518662039825637e-09,
+        "cpu_worker_elapsed_s": 1599.7577379910003
+      }
+    ],
+    "settled": true,
+    "reference": "Empty-cell forward transmission and reflection at incident film face in air.",
+    "implementation_sha256": "ee6fc572986b6f733d9cebcd21e6b9a6e8d20212cac729a217a3431fc8fae514",
+    "elapsed_s": 2078.551940361
+  },
+  "analytic_film": {
+    "t": [
+      [
+        [
+          0.5078457025054041,
+          0.6438668727329514
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5078457025054041,
+          0.6438668727329514
+        ]
+      ]
+    ],
+    "r": [
+      [
+        [
+          -0.5458803210731362,
+          -0.1718803877961979
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          -0.5458803210731362,
+          -0.1718803877961979
+        ]
+      ]
+    ]
+  },
+  "actual_Fourier_orders": [
+    49,
+    97
+  ],
+  "total_Meep_worker_elapsed_s": 10524.920291312003,
+  "Fourier_worker_elapsed_s": 6.245065397000417,
+  "project_replay": {
+    "studio": {
+      "field": [
+        18,
+        18
+      ],
+      "peak_received": 0.04484048133463887,
+      "sums": [
+        1.000029145520063,
+        1.0000204661645262
+      ],
+      "source": "y",
+      "component": "x",
+      "errors": []
+    },
+    "array_max_abs_difference": {
+      "archived GUI": {
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "weights": 0.0,
+        "transmitted_e_x": 0.0,
+        "transmitted_e_y": 0.0,
+        "t": 0.0,
+        "r": 0.0
+      },
+      "Python": {
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "weights": 0.0,
+        "transmitted_e_x": 0.0,
+        "transmitted_e_y": 0.0,
+        "t": 0.0,
+        "r": 0.0
+      },
+      "notebook": {
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "weights": 0.0,
+        "transmitted_e_x": 0.0,
+        "transmitted_e_y": 0.0,
+        "t": 0.0,
+        "r": 0.0
+      }
+    },
+    "notebook_code_cells": 6,
+    "original_job_arrays_sha256": "59d34db6cee5660e4632e9b2847679b05c1fb384676f8c239a7afce664cd60c2"
+  }
+}
