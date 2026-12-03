@@ -2811,6 +2811,50 @@
       "role": "historical native ring measurement",
       "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r24-t3200.json",
+      "revision": "4519c2350aa08a30988ba8bbe85e15937b150769",
+      "title": "v012-ring3d-lumerical-r24-t3200",
+      "bytes": 111439,
+      "sha256": "5ba8e7e5107e2e9f96357d749f979d6fba5121f9ffa3178c1e50f15278aa896c",
+      "git_blob": "9849aea5a4df2db07ff72a559ae99c2fdeb641f9",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-tidy3d-r20-t4800.json",
+      "revision": "4519c2350aa08a30988ba8bbe85e15937b150769",
+      "title": "v012-ring3d-tidy3d-r20-t4800",
+      "bytes": 116230,
+      "sha256": "241b9b5ca0e8b795c187c8ce818f6f17029d508b9979dd74df0b3fc7c5d0227b",
+      "git_blob": "5e66e6bbb950a1aa6e5e1078e94aa4eda3fc681c",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r16-t3200-wall-tensor.json",
+      "revision": "4519c2350aa08a30988ba8bbe85e15937b150769",
+      "title": "v014-ring3d-lumerical-r16-t3200-wall-tensor",
+      "bytes": 231959,
+      "sha256": "d2cdf57adcba592739a9b01925daee3233c93fe9345e4e94901fecadde76a16a",
+      "git_blob": "70f03be2d0b4defc0dc5e3bc23f8122c39490a29",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r16-t6000-wall-tensor.json",
+      "revision": "4519c2350aa08a30988ba8bbe85e15937b150769",
+      "title": "v014-ring3d-lumerical-r16-t6000-wall-tensor",
+      "bytes": 233260,
+      "sha256": "363509fc2da7c51d75f247a584f17b361366907172734e145bb95419a23529e4",
+      "git_blob": "890f5a4f031336c2a305b1c61a33d3d48c027963",
+      "role": "historical native ring measurement",
+      "licensing": "Project evidence; see CREDITS.md and original vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-03"
     }
   ],
   "calibration_arrays": {

@@ -206,3 +206,7 @@ test-results/
 /docs/verification/v012-ring3d-lumerical-r20-t3200.json
 /docs/verification/v012-ring3d-tidy3d-r16-t2700.json
 /docs/verification/v012-ring3d-tidy3d-r16-t4800.json
+/docs/verification/v012-ring3d-lumerical-r24-t3200.json
+/docs/verification/v012-ring3d-tidy3d-r20-t4800.json
+/docs/verification/v014-ring3d-lumerical-r16-t3200-wall-tensor.json
+/docs/verification/v014-ring3d-lumerical-r16-t6000-wall-tensor.json
