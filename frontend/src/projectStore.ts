@@ -6,7 +6,7 @@ export type FieldSettings = {
   schema_version: 6; study_type: 'layout-3d'; solver: 'meep' | 'fdtdx'; device: 'cpu' | 'gpu';
   interface_sampling?: 'yee-average' | 'cell-center';
   wavelength_um: number; resolution: number; duration_fs: number; pml_um: number;
-  cladding_index: number; source_um: Vec3;
+  cladding_index: number; source_um: Vec3; field_probe_um?: Vec3;
 };
 export type ModalSettings = {
   schema_version: 4; study_type: 'waveguide-ports-3d'; solver: FieldSettings['solver']; device: FieldSettings['device'];
@@ -14,9 +14,14 @@ export type ModalSettings = {
   wavelength_min_um: number; wavelength_max_um: number; frequency_points: number; resolution: number;
   pml_um: number; max_after_sources_fs: number; decay_by: number; spectrum_tolerance: number;
 };
+export type FilmSettings = {schema_version:8;study_type:'causal-film-1d';film_object_id:string;wavelength_min_um:number;
+  wavelength_max_um:number;frequency_points:number;resolution:number;after_source_fs:number;pml_um:number;solver:'meep';device:'cpu'};
+export type FilmStudy={id:string;name:string;settings:FilmSettings};
 export type FieldStudy = { id: string; name: string; settings: FieldSettings };
 export type ModalStudy = { id: string; name: string; settings: ModalSettings };
-export type ProjectStudy = FieldStudy | ModalStudy;
+export type ProjectStudy = FieldStudy | ModalStudy | FilmStudy;
+export function isFilmStudy(study:ProjectStudy):study is FilmStudy {return study.settings.study_type==='causal-film-1d';}
+export function isFieldStudy(study:ProjectStudy):study is FieldStudy {return study.settings.study_type==='layout-3d';}
 export type StudyTarget = { solver: FieldSettings['solver']; device: FieldSettings['device']; available: boolean; reason?: string; device_name?: string };
 export function isModalStudy(study: ProjectStudy): study is ModalStudy {
   return study.settings.study_type === 'waveguide-ports-3d';
@@ -33,6 +38,16 @@ export async function finiteStripStarter(): Promise<GeometryDocument> {
     component_id: 'strip', parameters: {length_um: 3, width_um: .5, height_um: .35},
   });
   return built.geometry;
+}
+
+export async function causalLayoutStarter():Promise<GeometryDocument> {
+  const example=await request<Project>('/api/materials/causal-layout/example');
+  return example.geometry;
+}
+
+export async function filmStarter():Promise<GeometryDocument> {
+  const example=await request<{geometry:GeometryDocument}>('/api/materials/causal-film/example');
+  return example.geometry;
 }
 
 export async function gapStarter(): Promise<GeometryDocument> {

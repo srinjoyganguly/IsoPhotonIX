@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { request } from './api';
-import type { ModalSettings, ModalStudy, Project, StudyTarget } from './projectStore';
+import type { ModalSettings, ModalStudy, Project, ProjectStudy, StudyTarget } from './projectStore';
 
 const defaults = {cladding_index:1, wavelength_min_um:1.45, wavelength_max_um:1.65,
   frequency_points:5, resolution:16, pml_um:.75, max_after_sources_fs:600, decay_by:1e-7, spectrum_tolerance:1e-4};
@@ -17,13 +17,13 @@ type Admission = {
   estimate:{grid:number[];stage_count:number;planning_memory_mib:number}; warnings:string[];
 };
 
-export function useModalAdmission(project:Project, study:ModalStudy | undefined) {
+export function useStudyAdmission<T>(project:Project, study:ProjectStudy | undefined, validationEndpoint?:string) {
   const input = useMemo(() => {
     if (!study) return null;
     const studies=project.studies.some(s=>s.id===study.id) ? project.studies.map(s=>s.id===study.id?study:s) : [...project.studies,study];
     return {studyId:study.id, project:{...project,schema_version:2,studies}};
   },[project,study]);
-  const [response,setResponse] = useState<{input:typeof input;data?:Admission;error?:string}>();
+  const [response,setResponse] = useState<{input:typeof input;data?:T;error?:string}>();
   useEffect(()=>{
     if (!input) return;
     let live=true;
@@ -31,14 +31,18 @@ export function useModalAdmission(project:Project, study:ModalStudy | undefined)
       try {
         const config=await request<unknown>('/api/projects/'+encodeURIComponent(input.studyId)+'/config',input.project);
         if (!live) return;
-        const data=await request<Admission>('/api/ports3d/validate',config);
+        const data=validationEndpoint ? await request<T>(validationEndpoint,config) : config as T;
         if (live) setResponse({input,data});
       } catch(e) {if(live)setResponse({input,error:(e as Error).message});}
     },180);
     return ()=>{live=false;clearTimeout(timer);};
-  },[input]);
+  },[input,validationEndpoint]);
   return {checking:!!input && response?.input!==input, data: response?.input===input ? response.data : undefined,
     error:response?.input===input ? response.error : undefined};
+}
+
+export function useModalAdmission(project:Project,study:ModalStudy|undefined) {
+  return useStudyAdmission<Admission>(project,study,'/api/ports3d/validate');
 }
 
 export function ModalAdmission({value}: {value:ReturnType<typeof useModalAdmission>}) {

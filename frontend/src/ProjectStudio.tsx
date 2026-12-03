@@ -3,7 +3,7 @@ import { request } from './api';
 import { StudioCommands } from './StudioCommands';
 import { ProjectStorage } from './ProjectStorage';
 import type { MaskContext } from './gdsModel';
-import { finiteStripStarter, gapStarter, routedStripStarter, isModalStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
+import { finiteStripStarter, gapStarter, filmStarter, causalLayoutStarter, routedStripStarter, isFieldStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
 import './studio.css';
 
 const GeometryEditor = lazy(() => import('./GeometryEditor').then(module => ({default:module.GeometryEditor})));
@@ -88,7 +88,7 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility }: {
         onCheckMask:async(geometry,mask)=>{await request<Project>('/api/projects/validate',geometryUpdate(geometry,mask));},
         onChange:(geometry,mask)=>update(geometryUpdate(geometry,mask)),onStudy:studies }}
       slabConfig={{length_um:8,height_um:4,core_width_um:.5,core_index:3.48}} onSimulation={studies}/></Suspense></div>
-    {visited && <div hidden={page!=='studies'}><Suspense fallback={<p role="status">Opening studies…</p>}><ProjectStudies project={project} onChange={list=>update({...current.current,schema_version:list.some(isModalStudy)?2:current.current.schema_version,studies:list})}/></Suspense></div>}
+    {visited && <div hidden={page!=='studies'}><Suspense fallback={<p role="status">Opening studies…</p>}><ProjectStudies project={project} onChange={list=>update({...current.current,schema_version:list.some(s=>!isFieldStudy(s))?2:current.current.schema_version,studies:list})}/></Suspense></div>}
     <footer className="studio-foot"><span>Length unit · µm</span><a href={legacy}>Reference studies &amp; earlier tools ↗</a></footer></main>
   </>;
 }
@@ -129,7 +129,7 @@ export default function ProjectStudio() {
     e.preventDefault(); if(!name.trim()) return;
     setBusy(true);setError('');setWarning('');
     try {
-      const starters: Record<string, typeof finiteStripStarter> = {strip: finiteStripStarter, gap: gapStarter, route: routedStripStarter};
+      const starters: Record<string, typeof finiteStripStarter> = {strip: finiteStripStarter, gap: gapStarter, route: routedStripStarter, film: filmStarter, causal:causalLayoutStarter};
       const starter = starters[template];
       const geometry = starter ? await starter() : undefined;
       await enter(await request<Project>('/api/projects/new',{name:name.trim(),geometry}));
@@ -159,7 +159,7 @@ export default function ProjectStudio() {
       <main className="studio-home"><h1>Projects</h1>
       <div className="project-actions"><section className="studio-card"><h2>New project</h2><form className="studio-form" onSubmit={create}>
         <label>Project name<input placeholder="Untitled photonic circuit" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
-        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option></select></label>
+        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option><option value="film">Dispersive planar film</option><option value="causal">Patterned 3D dispersive guide</option></select></label>
         <button className="studio-action primary" disabled={busy || !name.trim()}>Create project</button></form></section>
         <section className="studio-card open-card"><h2>Open project</h2><p>Open a local project file, geometry document, finite-layout field study or two-port study.</p>
         <button className="studio-action" onClick={selectFile} disabled={busy}>Choose file…</button></section></div>

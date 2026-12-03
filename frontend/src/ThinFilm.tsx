@@ -11,7 +11,7 @@ const phasor = ([re,im]:[number,number]) => `${number(re)} ${im < 0 ? '−' : '+
 
 export function ThinFilm({material, thickness}:{material:MaterialRecord;thickness:number}) {
   const bounds = material.model === 'tabulated-nk' ? [material.wavelength_um[0],material.wavelength_um.at(-1)!]
-    : [Math.max(.001,material.reference_wavelength_um*.9), Math.min(1000,material.reference_wavelength_um*1.1)];
+    : material.model==='lorentz' ? material.valid_band_um : [Math.max(.001,material.reference_wavelength_um*.9), Math.min(1000,material.reference_wavelength_um*1.1)];
   const [start,setStart] = useState(String(bounds[0])), [end,setEnd] = useState(String(bounds[1]));
   const [incident,setIncident] = useState('1'), [substrate,setSubstrate] = useState('1.45');
   const [samples,setSamples] = useState('51'), [selected,setSelected] = useState(0);

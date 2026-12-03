@@ -1,0 +1,263 @@
+{
+  "schema": "isophotonix-causal-layout-probe-studio-v1",
+  "procedure": "scripts/check_layout_probe_studio.cjs",
+  "job_id": "eb5a368c87f44e878ab0cd6add7948cb",
+  "native_study": {
+    "schema_version": 6,
+    "study_type": "layout-3d",
+    "source_um": {
+      "x": -0.8,
+      "y": -0.17,
+      "z": 0
+    },
+    "field_probe_um": {
+      "x": 0.7,
+      "y": 0.15,
+      "z": 0
+    },
+    "wavelength_um": 1.55,
+    "cladding_index": 1,
+    "resolution": 16,
+    "duration_fs": 45,
+    "pml_um": 0.5,
+    "solver": "meep",
+    "device": "cpu",
+    "geometry": {
+      "schema": "isophotonix-geometry",
+      "schema_version": 2,
+      "units": "um",
+      "name": "Patterned finite passive Lorentz waveguide",
+      "mode": "draft-3d",
+      "domain": {
+        "x": 4.2,
+        "y": 3.2,
+        "z": 2.4
+      },
+      "objects": [
+        {
+          "id": "patterned-guide",
+          "name": "Rotated finite guide with aperture",
+          "visible": true,
+          "kind": "polygon",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 2.16,
+            "y": 0.46,
+            "z": 0.32
+          },
+          "radius": 0.5,
+          "inner_radius": 0,
+          "rotation_deg": 12,
+          "refractive_index": 2.0950937605231092,
+          "vertices": [
+            {
+              "x": -1.08,
+              "y": -0.23
+            },
+            {
+              "x": 1.08,
+              "y": -0.23
+            },
+            {
+              "x": 1.08,
+              "y": 0.23
+            },
+            {
+              "x": -1.08,
+              "y": 0.23
+            }
+          ],
+          "holes": [
+            [
+              {
+                "x": -0.17,
+                "y": 0.025
+              },
+              {
+                "x": -0.17,
+                "y": 0.16
+              },
+              {
+                "x": 0.11,
+                "y": 0.16
+              },
+              {
+                "x": 0.11,
+                "y": 0.025
+              }
+            ]
+          ],
+          "material_id": "guide-lorentz"
+        },
+        {
+          "id": "cylinder",
+          "name": "Raised finite cylinder",
+          "visible": true,
+          "kind": "cylinder",
+          "position": {
+            "x": 0.38,
+            "y": 0.41,
+            "z": 0.12
+          },
+          "size": {
+            "x": 0.42,
+            "y": 0.42,
+            "z": 0.32
+          },
+          "radius": 0.21,
+          "inner_radius": 0,
+          "rotation_deg": 0,
+          "refractive_index": 1.7846073681863195,
+          "material_id": "inclusion-lorentz"
+        }
+      ],
+      "materials": [
+        {
+          "id": "guide-lorentz",
+          "name": "Synthetic guide oscillator",
+          "model": "lorentz",
+          "reference_wavelength_um": 1.55,
+          "source": "Synthetic oscillator for independent normal-incidence Maxwell verification.",
+          "notes": "One passive pole for the entire qualified band; no experimental material fit.",
+          "epsilon_inf": 2.25,
+          "valid_band_um": [
+            1.35,
+            1.75
+          ],
+          "poles": [
+            {
+              "delta_epsilon": 0.8,
+              "resonance_per_um": 0.81,
+              "gamma_per_um": 0.06
+            }
+          ]
+        },
+        {
+          "id": "inclusion-lorentz",
+          "name": "Synthetic inclusion oscillator",
+          "model": "lorentz",
+          "reference_wavelength_um": 1.55,
+          "source": "Synthetic oscillator for independent normal-incidence Maxwell verification.",
+          "notes": "One passive pole for the entire qualified band; no experimental material fit.",
+          "epsilon_inf": 2.25,
+          "valid_band_um": [
+            1.35,
+            1.75
+          ],
+          "poles": [
+            {
+              "delta_epsilon": 0.35,
+              "resonance_per_um": 0.81,
+              "gamma_per_um": 0.06
+            }
+          ]
+        }
+      ],
+      "components": []
+    }
+  },
+  "solver": "meep",
+  "actual_device": "CPU",
+  "probe_um": {
+    "x": 0.7,
+    "y": 0.15,
+    "z": 0
+  },
+  "actual_source_um": {
+    "x": -0.8125,
+    "y": -0.15625,
+    "z": 0.03125
+  },
+  "measured_times": 144,
+  "maximum_abs_components": [
+    0.20183582320703436,
+    0.5311171015410306,
+    0.030327119836166018
+  ],
+  "recorded_samples": [
+    {
+      "i": 0,
+      "time_fs": 0.3127163392482676,
+      "electric": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 143,
+      "time_fs": 45.03115285175053,
+      "electric": [
+        0.20183582320703436,
+        -0.5311171015410306,
+        -0.022546244460760045
+      ]
+    },
+    {
+      "i": 142,
+      "time_fs": 44.71843651250226,
+      "electric": [
+        0.17856074813867479,
+        -0.49874073337524705,
+        -0.012561755447553825
+      ]
+    }
+  ],
+  "time_range_fs": [
+    0.3127163392482676,
+    45.03115285175053
+  ],
+  "field_component_order": [
+    "Ex",
+    "Ey",
+    "Ez"
+  ],
+  "trace_export_sha256": "a5f8605b3f327a71f7de53fcc56d2509c58e8d78debdbca66cfc167c8c0a44de",
+  "bundle_sha256": "f6d0221d88475c86ff87ef5c088279e70a161b37c8fbc61c41243ddfcf22c56f",
+  "screenshot_sha256": "8e0e9a84284b57e4381b668f5643dc07dfc58d419db2463f15d2e3a92bcc011a",
+  "checked": {
+    "unsupported_targets_disabled": true,
+    "probe_admission_and_recovery": true,
+    "save_reopen": true,
+    "actual_yz_field_slice": true,
+    "mobile_width_px": 390,
+    "desktop_width_px": 1440,
+    "native_vector_readouts": true,
+    "trace_json_and_runnable_bundle": true
+  },
+  "acquisition_arrays_sha256": "d5fedc2ddd47a9654450a268b1394cf98c18740417fb44f6983121c6fd575198",
+  "replay_completed_bundle_sha256": "d31a32f27a5a39ff23f8b185d1dc2233a21f7dffcc97f2183dfd3113b4dbe3c3",
+  "replays": {
+    "python": {
+      "all_arrays_exact": true,
+      "physical_results_passed": true,
+      "recorded_implementation_preserved": true,
+      "versions_match": true,
+      "maximum_probe_field_discrepancy": 0.0
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "physical_results_passed": true,
+      "recorded_implementation_preserved": true,
+      "versions_match": true,
+      "maximum_probe_field_discrepancy": 0.0,
+      "executed_cells": 6,
+      "physical_plot_rendered": true
+    }
+  },
+  "grid_shape": [
+    68,
+    52,
+    39
+  ],
+  "time_steps": 432,
+  "replay_scratch_allocated_bytes": {
+    "before_cleanup": 10686464,
+    "after_cleanup": 0
+  },
+  "worker_elapsed_s": 5.201
+}

@@ -6,9 +6,11 @@
 export type Vec3 = { x: number; y: number; z: number };
 export type GeometryKind = 'box' | 'cylinder' | 'ring' | 'polygon';
 export type Vec2 = { x: number; y: number };
+export type LorentzPole = { delta_epsilon:number; resonance_per_um:number; gamma_per_um:number };
 export type MaterialRecord = { id: string; name: string; reference_wavelength_um: number; source: string; notes: string } & (
   { model: 'constant-nk'; n: number; k: number } |
-  { model: 'tabulated-nk'; wavelength_um: number[]; n: number[]; k: number[] }
+  { model: 'tabulated-nk'; wavelength_um: number[]; n: number[]; k: number[] } |
+  { model: 'lorentz'; epsilon_inf:number; valid_band_um:[number,number]; poles:LorentzPole[] }
 );
 export type LayoutPort = { name: string; x: number; y: number; z: number; angle_deg: number; width_um: number };
 export type PortEndpoint = { component_id: string; port: string };
@@ -123,9 +125,22 @@ const normalizedAngle = (value: unknown, label: string) => ((number(value, label
 export function validateMaterial(value: unknown): MaterialRecord {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Material must be a record.');
   const model = (value as Record<string, unknown>).model;
-  if (model !== 'constant-nk' && model !== 'tabulated-nk') throw new Error('Material model must be constant-nk or tabulated-nk. Gain is not implemented.');
-  const item = record(value, 'Material', ['id', 'name', 'model', 'reference_wavelength_um', 'source', 'notes', 'n', 'k', ...(model === 'tabulated-nk' ? ['wavelength_um'] : [])]);
+  if (model !== 'constant-nk' && model !== 'tabulated-nk' && model !== 'lorentz') throw new Error('Choose a supported passive scalar material model.');
+  const keys = model === 'lorentz' ? ['epsilon_inf','valid_band_um','poles'] : model === 'constant-nk' ? ['n','k'] : ['n','k','wavelength_um'];
+  const item = record(value, 'Material', ['id', 'name', 'model', 'reference_wavelength_um', 'source', 'notes', ...keys]);
   const common = { id: identifier(item.id, 'Material id'), name: name(item.name, 'Material name'), reference_wavelength_um: positive(item.reference_wavelength_um, Number.MAX_VALUE, 'Reference wavelength'), source: text(item.source, 1024, 'Material source'), notes: text(item.notes, 2000, 'Material notes') };
+  if (model === 'lorentz') {
+    if (!Array.isArray(item.valid_band_um) || item.valid_band_um.length!==2) throw Error('Declare the two vacuum-wavelength bounds.');
+    const lo=number(item.valid_band_um[0],'Lower material wavelength',.2,5), hi=number(item.valid_band_um[1],'Upper material wavelength',.2,5);
+    if (lo>=hi || common.reference_wavelength_um<lo || common.reference_wavelength_um>hi) throw Error('Reference wavelength must lie within the increasing material band.');
+    if (!Array.isArray(item.poles) || item.poles.length<1 || item.poles.length>4) throw Error('Use one to four passive Lorentz oscillators.');
+    const poles=item.poles.map(p=>{
+      const v=record(p,'Lorentz oscillator',['delta_epsilon','resonance_per_um','gamma_per_um']);
+      return {delta_epsilon:number(v.delta_epsilon,'Oscillator strength',1e-8,20),
+        resonance_per_um:number(v.resonance_per_um,'Resonance frequency',.05,5),gamma_per_um:number(v.gamma_per_um,'Damping frequency',.0001,5)};
+    });
+    return {...common,model,epsilon_inf:number(item.epsilon_inf,'High-frequency permittivity',1,20),valid_band_um:[lo,hi],poles};
+  }
   if (model === 'constant-nk') return { ...common, model, n: positive(item.n, 20, 'Refractive index n'), k: number(item.k, 'Extinction coefficient k', 0, 20) };
   if (!Array.isArray(item.wavelength_um) || !Array.isArray(item.n) || !Array.isArray(item.k) || item.wavelength_um.length < 2 || item.wavelength_um.length > 2048 || item.n.length !== item.wavelength_um.length || item.k.length !== item.wavelength_um.length) throw new Error('Tabulated n/k requires 2–2048 matching wavelength, n and k samples.');
   const wavelength_um = item.wavelength_um.map(w => positive(w, Number.MAX_VALUE, 'Material wavelength'));
@@ -139,6 +154,20 @@ export function evaluateMaterial(value: MaterialRecord, wavelengthUm: number): {
   const material = validateMaterial(value);
   const wavelength = positive(wavelengthUm, Number.MAX_VALUE, 'Wavelength');
   if (material.model === 'constant-nk') return { n: material.n, k: material.k };
+  if (material.model === 'lorentz') {
+    if (wavelength<material.valid_band_um[0] || wavelength>material.valid_band_um[1]) throw Error('Wavelength is outside the declared causal material band.');
+    const f=1/wavelength;
+    let real=material.epsilon_inf, imaginary=0;
+    for (const p of material.poles) {
+      const f0Squared=p.resonance_per_um**2, detuning=f0Squared-f*f, damping=p.gamma_per_um*f;
+      const weight=p.delta_epsilon*f0Squared/(detuning**2+damping**2);
+      real+=weight*detuning;imaginary+=weight*damping;
+    }
+    // Passive principal square root. Divide by the larger component to avoid cancellation.
+    const radius=Math.hypot(real,imaginary);
+    if(real>=0){const n=Math.sqrt((radius+real)/2);return {n,k:imaginary/(2*n)};}
+    const k=Math.sqrt((radius-real)/2);return {n:imaginary/(2*k),k};
+  }
   const waves = material.wavelength_um;
   if (wavelength < waves[0] || wavelength > waves.at(-1)!) throw new Error('Wavelength is outside the material table; extrapolation is not allowed.');
   for (let i = 0; i < waves.length - 1; i++) if (wavelength <= waves[i + 1]) {

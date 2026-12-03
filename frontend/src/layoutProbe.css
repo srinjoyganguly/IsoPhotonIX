@@ -1,0 +1,5 @@
+.layout-probe{margin:16px 0;border-top:1px solid var(--line);padding-top:12px}
+.layout-probe label{display:grid;gap:4px;font-size:13px;margin:8px 0}.layout-probe select{width:max-content;max-width:100%}
+.layout-probe svg{display:block;width:100%;max-height:240px;background:var(--soft);border:1px solid var(--line);border-radius:4px}
+.layout-probe svg path{fill:none}.layout-probe .axis{stroke:var(--line)}.layout-probe .trace{stroke:var(--accent);stroke-width:1.5}
+.layout-probe svg circle{fill:var(--ink)}.layout-probe svg text{fill:var(--ink);font-size:10px}

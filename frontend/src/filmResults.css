@@ -1,0 +1,11 @@
+.film-measured-plot{width:100%;max-height:240px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:4px}
+.film-measured-plot text{fill:var(--ink);font-size:10px}.film-measured-plot path{fill:none}.film-measured-plot .axis{stroke:var(--line)}
+.film-measured-plot .reference,.film-measured-plot .ref-point{stroke:#ad6535;stroke-width:2}.film-measured-plot .reference{stroke-dasharray:5 4}
+.film-measured-plot circle{fill:var(--accent)}.film-measured-plot .measured{stroke:var(--accent);stroke-width:1.35}
+.film-measured-legend{display:flex;gap:18px;font-size:13px;margin:7px 0}.film-measured-legend span+span{color:#975327}
+.studio[data-theme=dark] .film-measured-legend span+span{color:#f5ad75}
+.film-measured-result select,.film-measured-result input{min-width:0;max-width:100%}.film-measured-result .circuit-fields{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.film-measured-result label{display:grid;gap:4px;font-size:13px}.film-values{overflow-x:auto}
+.film-values table{text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}.film-values caption{text-align:left;font-weight:600}
+.film-values td,.film-values th{border-bottom:1px solid var(--line);padding:5px 12px}
+.lorentz-controls{display:grid;gap:8px;min-width:0}.lorentz-controls fieldset{min-width:0;margin:0;border:1px solid currentColor;border-radius:4px}

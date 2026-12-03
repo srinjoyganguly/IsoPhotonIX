@@ -1,0 +1,726 @@
+{
+  "schema": "isophotonix-causal-film-studio-verification-v1",
+  "procedure": "scripts/check_film_studio.cjs",
+  "method": "Installed Studio and headless Chrome. Edit a real film, run vacuum-reference and device pulses, inspect stored field samples and spectra, then repeat with a near-vacuum Lorentz material. Errors are against the infinite homogeneous slab solution in vacuum.",
+  "jobs": [
+    {
+      "id": "1c169ede86514e45b5353d12d722ca08",
+      "condition": "edited passive oscillator",
+      "project_sha256": "c7e3c6beb8422f82cf70498adc9ad3b094511e305af920a3a0536562585bdcea",
+      "spectrum_json_sha256": "5d1d5ecb01ac5b53a3daee4b89fdeec6b2f63044f7af42a4308fb4b0b93e76f3",
+      "solver": "Meep",
+      "device": "CPU",
+      "resolution": 192,
+      "finite_z_cells": 1536,
+      "thickness_um": 0.625,
+      "native_study": {
+        "schema_version": 8,
+        "study_type": "causal-film-1d",
+        "film_object_id": "film",
+        "wavelength_min_um": 1.42,
+        "wavelength_max_um": 1.68,
+        "frequency_points": 9,
+        "resolution": 192,
+        "after_source_fs": 480,
+        "pml_um": 1,
+        "solver": "meep",
+        "device": "cpu",
+        "geometry": {
+          "schema": "isophotonix-geometry",
+          "schema_version": 2,
+          "units": "um",
+          "name": "Passive Lorentz film in vacuum",
+          "mode": "draft-3d",
+          "domain": {
+            "x": 2,
+            "y": 2,
+            "z": 8
+          },
+          "objects": [
+            {
+              "id": "film",
+              "name": "Planar film",
+              "visible": true,
+              "kind": "box",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 2,
+                "y": 2,
+                "z": 0.625
+              },
+              "radius": 1,
+              "inner_radius": 0,
+              "rotation_deg": 0,
+              "refractive_index": 2.093126329974822,
+              "material_id": "synthetic-lorentz"
+            }
+          ],
+          "materials": [
+            {
+              "id": "synthetic-lorentz",
+              "name": "Synthetic passive Lorentz dielectric",
+              "model": "lorentz",
+              "reference_wavelength_um": 1.55,
+              "source": "Synthetic oscillator for independent normal-incidence Maxwell verification.",
+              "notes": "One passive pole for the entire qualified band; no experimental material fit.",
+              "epsilon_inf": 2.25,
+              "valid_band_um": [
+                1.35,
+                1.75
+              ],
+              "poles": [
+                {
+                  "delta_epsilon": 0.8,
+                  "resonance_per_um": 0.81,
+                  "gamma_per_um": 0.065
+                }
+              ]
+            }
+          ],
+          "components": []
+        }
+      },
+      "time_stable_samples": 9,
+      "wavelength_um": [
+        1.42,
+        1.4480121396054628,
+        1.4771517027863774,
+        1.5074881516587677,
+        1.5390967741935484,
+        1.5720593080724876,
+        1.6064646464646466,
+        1.6424096385542168,
+        1.68
+      ],
+      "measured": {
+        "R": [
+          0.07880241617002445,
+          0.06315871412422248,
+          0.0931845230035975,
+          0.1475810411932467,
+          0.20295420151300414,
+          0.24689498374195257,
+          0.27595260119882575,
+          0.29074363969804656,
+          0.293065785875103
+        ],
+        "T": [
+          0.27668173272222113,
+          0.356704844393679,
+          0.4136236939588845,
+          0.44595900087321266,
+          0.4628488094857054,
+          0.4738718516345366,
+          0.4851527560663576,
+          0.4998368830115495,
+          0.5193379350645054
+        ],
+        "A": [
+          0.6445158511077544,
+          0.5801364414820985,
+          0.49319178303751804,
+          0.40645995793354067,
+          0.33419698900129047,
+          0.2792331646235109,
+          0.2388946427348166,
+          0.209419477290404,
+          0.18759627906039156
+        ],
+        "flux_R": [
+          0.07880241137191453,
+          0.0631587136803897,
+          0.09318452425024891,
+          0.14758104005344144,
+          0.20295419361077102,
+          0.24689497447256314,
+          0.275952604641682,
+          0.2907436641967572,
+          0.2930658232535651
+        ],
+        "flux_T": [
+          0.2766817327221951,
+          0.35670484439368094,
+          0.4136236939588903,
+          0.4459590008732231,
+          0.46284880948570845,
+          0.4738718516345312,
+          0.48515275606637215,
+          0.4998368830115287,
+          0.5193379350644632
+        ],
+        "r_real": [
+          -0.2804757898499982,
+          -0.24164411634758975,
+          -0.26546541582403027,
+          -0.33007924541176914,
+          -0.4038961602677661,
+          -0.46694421877393366,
+          -0.5113780926790209,
+          -0.5358196665603058,
+          -0.541347790648588
+        ],
+        "r_imag": [
+          0.0116510719697412,
+          -0.06904227081154708,
+          -0.15070711995447394,
+          -0.19654193685227536,
+          -0.19955473743802518,
+          -0.1698766620096868,
+          -0.1201875514635039,
+          -0.06034007478657392,
+          0.002890576931276413
+        ],
+        "t_real": [
+          0.5230130014188455,
+          0.5829529719636591,
+          0.5598331900308613,
+          0.4788188827285173,
+          0.37316032000098637,
+          0.26347170308488765,
+          0.1576369292944293,
+          0.056752986889214416,
+          -0.04062773405160427
+        ],
+        "t_imag": [
+          0.05602796684756484,
+          -0.12988716977598752,
+          -0.31656041018856723,
+          -0.4655013194565909,
+          -0.5688586687943386,
+          -0.635967383839836,
+          -0.6784565974246111,
+          -0.7047098562463151,
+          -0.7195049147089528
+        ]
+      },
+      "analytic": {
+        "R": [
+          0.07589576737668755,
+          0.06593340569552796,
+          0.10029946236170353,
+          0.15591923493785936,
+          0.2102700039270063,
+          0.2522830932390964,
+          0.2792936541116747,
+          0.2922219378791843,
+          0.2929380197325995
+        ],
+        "T": [
+          0.28085286501695,
+          0.3592617495555772,
+          0.4137422381389203,
+          0.444379424214481,
+          0.46075926599025857,
+          0.4721292479287483,
+          0.484201505007568,
+          0.49985633875859276,
+          0.5203695066840736
+        ],
+        "A": [
+          0.6432513676063625,
+          0.5748048447488948,
+          0.4859582994993762,
+          0.3997013408476597,
+          0.3289707300827352,
+          0.27558765883215525,
+          0.2365048408807573,
+          0.20792172336222287,
+          0.18669247358332697
+        ],
+        "r_real": [
+          -0.27548421910771215,
+          -0.24259793950468658,
+          -0.27171371125062876,
+          -0.338359045744242,
+          -0.411532396240587,
+          -0.4727277756929259,
+          -0.5150412227092617,
+          -0.5374764022163963,
+          -0.541207834087372
+        ],
+        "r_imag": [
+          -0.002052413043611777,
+          -0.08414062897083897,
+          -0.16269948211384536,
+          -0.2035494807188299,
+          -0.20226490247071235,
+          -0.1697396339324295,
+          -0.11843222965824575,
+          -0.05780185931008565,
+          0.005665691048326641
+        ],
+        "t_real": [
+          0.5282234444303143,
+          0.5816193448523888,
+          0.5528010968831735,
+          0.4693455894731533,
+          0.363802114101586,
+          0.25525776769068786,
+          0.15062485066756645,
+          0.05061124949919094,
+          -0.04631085030516813
+        ],
+        "t_imag": [
+          0.0428118881985438,
+          -0.14484711681305665,
+          -0.32886651611813644,
+          -0.47338582768876736,
+          -0.5730683098597192,
+          -0.6379441354556957,
+          -0.6793479663390045,
+          -0.7051913500481436,
+          -0.7198783312672259
+        ]
+      },
+      "phase_valid": {
+        "r": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "t": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "phase_masked_r": 0,
+      "phase_masked_t": 0,
+      "max_abs_power_residual": {
+        "R": 0.00833819374461267,
+        "T": 0.004171132294728874,
+        "A": 0.007233483538141849
+      },
+      "max_r_amplitude": 0.5413555078459099,
+      "max_analytic_r_amplitude": 0.5412374892157781,
+      "inspected_table_values": 162,
+      "stored_field_samples": 1536,
+      "final_field_time_fs": 663.6361912746985,
+      "measured_stages": {
+        "reference": {
+          "steps": 76398,
+          "time_fs": 663.6361912746985,
+          "wall_seconds": 1.0222823540007084
+        },
+        "film": {
+          "steps": 76398,
+          "time_fs": 663.6361912746985,
+          "wall_seconds": 1.1914574549991812
+        }
+      },
+      "source_and_monitor_planes_um": [
+        -2.25,
+        -1.5,
+        1.5
+      ],
+      "completed_bundle_sha256": "574a102ec09058e51fd0fa89608ca40f6ebc965a7cfe149032feda69fc2d47f7",
+      "acquisition_sha256": {
+        "arrays.npz": "1acfcf1cb77be0bc55a2800d439ab447c4f25825ae94529f581c88f1537b6747",
+        "config.json": "34089c8c1bd5d9a3684739b6bb7e001ab8458ddad5e3188b72010169f684e23f",
+        "metadata.json": "8e80fe3d96f10db9bc84f3888d41d58cae6e1ff4baa2aa953216905495a3988c"
+      },
+      "replays": {
+        "python": {
+          "all_arrays_exact": true,
+          "physical_results_passed": true,
+          "frozen_solver_preserved": true,
+          "versions_match": true,
+          "largest_abs_field_amplitude_or_power_difference": 0.0
+        },
+        "notebook": {
+          "all_arrays_exact": true,
+          "physical_results_passed": true,
+          "frozen_solver_preserved": true,
+          "versions_match": true,
+          "largest_abs_field_amplitude_or_power_difference": 0.0,
+          "executed_cells": 6,
+          "plot_rendered": true
+        }
+      }
+    },
+    {
+      "id": "15f34a59bc934714805717dbfbd5974d",
+      "condition": "near-vacuum phase-mask control",
+      "project_sha256": "12a7da992cf055a679cedee816846f917484b797896bcc4dea8c3f4b87330302",
+      "spectrum_json_sha256": "5030d8c30285c74067b8e28a02af7e6977574774e22727c5b6dad1fdf5df6928",
+      "solver": "Meep",
+      "device": "CPU",
+      "resolution": 192,
+      "finite_z_cells": 1536,
+      "thickness_um": 0.625,
+      "native_study": {
+        "schema_version": 8,
+        "study_type": "causal-film-1d",
+        "film_object_id": "film",
+        "wavelength_min_um": 1.42,
+        "wavelength_max_um": 1.68,
+        "frequency_points": 9,
+        "resolution": 192,
+        "after_source_fs": 480,
+        "pml_um": 1,
+        "solver": "meep",
+        "device": "cpu",
+        "geometry": {
+          "schema": "isophotonix-geometry",
+          "schema_version": 2,
+          "units": "um",
+          "name": "Passive Lorentz film in vacuum",
+          "mode": "draft-3d",
+          "domain": {
+            "x": 2,
+            "y": 2,
+            "z": 8
+          },
+          "objects": [
+            {
+              "id": "film",
+              "name": "Planar film",
+              "visible": true,
+              "kind": "box",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 2,
+                "y": 2,
+                "z": 0.625
+              },
+              "radius": 1,
+              "inner_radius": 0,
+              "rotation_deg": 0,
+              "refractive_index": 1.0000000049700943,
+              "material_id": "synthetic-lorentz"
+            }
+          ],
+          "materials": [
+            {
+              "id": "synthetic-lorentz",
+              "name": "Synthetic passive Lorentz dielectric",
+              "model": "lorentz",
+              "reference_wavelength_um": 1.55,
+              "source": "Synthetic oscillator for independent normal-incidence Maxwell verification.",
+              "notes": "One passive pole for the entire qualified band; no experimental material fit.",
+              "epsilon_inf": 1.00000001,
+              "valid_band_um": [
+                1.35,
+                1.75
+              ],
+              "poles": [
+                {
+                  "delta_epsilon": 1e-08,
+                  "resonance_per_um": 0.05,
+                  "gamma_per_um": 0.065
+                }
+              ]
+            }
+          ],
+          "components": []
+        }
+      },
+      "time_stable_samples": 9,
+      "wavelength_um": [
+        1.42,
+        1.4480121396054628,
+        1.4771517027863774,
+        1.5074881516587677,
+        1.5390967741935484,
+        1.5720593080724876,
+        1.6064646464646466,
+        1.6424096385542168,
+        1.68
+      ],
+      "measured": {
+        "R": [
+          3.339265318489383e-18,
+          4.292160703196457e-18,
+          5.336565454640027e-18,
+          6.4602304985152146e-18,
+          7.65009399457537e-18,
+          8.892309106224716e-18,
+          1.017236499304929e-17,
+          1.147543560485057e-17,
+          1.2786202540874544e-17
+        ],
+        "T": [
+          0.9999999999869944,
+          0.9999999999864861,
+          0.9999999999859395,
+          0.9999999999853613,
+          0.9999999999847435,
+          0.9999999999840856,
+          0.9999999999833646,
+          0.9999999999826046,
+          0.9999999999818052
+        ],
+        "A": [
+          1.3005596599668934e-11,
+          1.351385670034233e-11,
+          1.4060530517667758e-11,
+          1.463873466889254e-11,
+          1.5256462759793976e-11,
+          1.5914380924186844e-11,
+          1.663535975637842e-11,
+          1.7395418439036803e-11,
+          1.8194779016766915e-11
+        ],
+        "flux_R": [
+          3.3392594182709073e-18,
+          4.2921750027721e-18,
+          5.336590468492542e-18,
+          6.460227293647964e-18,
+          7.65010307816617e-18,
+          8.892250096304105e-18,
+          1.0172370742514459e-17,
+          1.1475358460719304e-17,
+          1.2786260913691258e-17
+        ],
+        "flux_T": [
+          0.9999999999869955,
+          0.9999999999864763,
+          0.999999999985927,
+          0.9999999999853636,
+          0.9999999999847411,
+          0.9999999999840804,
+          0.9999999999833629,
+          0.9999999999825984,
+          0.999999999981802
+        ],
+        "r_real": [
+          -6.700653169603737e-10,
+          -8.616342976303685e-10,
+          -1.0716753757442904e-09,
+          -1.2977990498069366e-09,
+          -1.5373356903992317e-09,
+          -1.7875748261824968e-09,
+          -2.0455996654769847e-09,
+          -2.308451329419939e-09,
+          -2.5730756860431472e-09
+        ],
+        "r_imag": [
+          -1.7000817008297506e-09,
+          -1.884077238422958e-09,
+          -2.046479255615204e-09,
+          -2.1853942721704535e-09,
+          -2.2992809679550014e-09,
+          -2.3868148958441105e-09,
+          -2.447015938168311e-09,
+          -2.479211177884991e-09,
+          -2.4830392777336672e-09
+        ],
+        "t_real": [
+          -0.9301019007302677,
+          -0.9091302827935208,
+          -0.8855572250416596,
+          -0.8594501808333014,
+          -0.830883854427595,
+          -0.7999399872210036,
+          -0.7667071238475448,
+          -0.731280358811922,
+          -0.6937610643803843
+        ],
+        "t_imag": [
+          0.3673015848658129,
+          0.41651185924803974,
+          0.46453030166228676,
+          0.5112195092628673,
+          0.556445882756164,
+          0.6000800086896299,
+          0.641997029763215,
+          0.6820770021035097,
+          0.7202052384783113
+        ]
+      },
+      "analytic": {
+        "R": [
+          3.3389622356848505e-18,
+          4.291870134376112e-18,
+          5.33623850677586e-18,
+          6.459900623584542e-18,
+          7.649768115692845e-18,
+          8.89198275971177e-18,
+          1.0172073611646878e-17,
+          1.1475123601416436e-17,
+          1.2785942348682298e-17
+        ],
+        "T": [
+          0.9999999999871128,
+          0.9999999999865985,
+          0.9999999999860529,
+          0.9999999999854732,
+          0.9999999999848563,
+          0.9999999999841995,
+          0.9999999999834992,
+          0.9999999999827509,
+          0.9999999999819507
+        ],
+        "A": [
+          1.2887246825243892e-11,
+          1.3401502130250265e-11,
+          1.3947065724551067e-11,
+          1.4526824188010323e-11,
+          1.514366410049206e-11,
+          1.5800472041860303e-11,
+          1.650080072579385e-11,
+          1.7249091044391207e-11,
+          1.804933980054102e-11
+        ],
+        "r_real": [
+          -6.703677810419311e-10,
+          -8.61944804876816e-10,
+          -1.0719996995377418e-09,
+          -1.2981073229095228e-09,
+          -1.53765762491449e-09,
+          -1.7878857455436608e-09,
+          -2.045903540656337e-09,
+          -2.3087327699936356e-09,
+          -2.5733394347445916e-09
+        ],
+        "r_imag": [
+          -1.6998733111104981e-09,
+          -1.883858085876423e-09,
+          -2.046229496162845e-09,
+          -2.185135694137372e-09,
+          -2.2989948117025353e-09,
+          -2.386513633020679e-09,
+          -2.446702334567232e-09,
+          -2.478886160793583e-09,
+          -2.4827135360872153e-09
+        ],
+        "t_real": [
+          -0.9301019007302284,
+          -0.9091302827934897,
+          -0.8855572250416445,
+          -0.8594501808333059,
+          -0.8308838544276277,
+          -0.7999399872210642,
+          -0.7667071238476464,
+          -0.731280358812064,
+          -0.6937610643805593
+        ],
+        "t_imag": [
+          0.36730158486607317,
+          0.41651185924824263,
+          0.4645303016624374,
+          0.511219509262969,
+          0.5564458827562166,
+          0.6000800086896441,
+          0.6419970297631984,
+          0.6820770021034647,
+          0.7202052384782439
+        ]
+      },
+      "phase_valid": {
+        "r": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "t": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "phase_masked_r": 9,
+      "phase_masked_t": 0,
+      "max_abs_power_residual": {
+        "R": 3.2987493067245844e-22,
+        "T": 1.4632739464559563e-13,
+        "A": 1.4632739464559563e-13
+      },
+      "max_r_amplitude": 3.5757799905579403e-09,
+      "max_analytic_r_amplitude": 3.57574360779437e-09,
+      "inspected_table_values": 162,
+      "stored_field_samples": 1536,
+      "final_field_time_fs": 663.6361912746985,
+      "measured_stages": {
+        "reference": {
+          "steps": 76398,
+          "time_fs": 663.6361912746985,
+          "wall_seconds": 1.0012392000007821
+        },
+        "film": {
+          "steps": 76398,
+          "time_fs": 663.6361912746985,
+          "wall_seconds": 1.2607334990007075
+        }
+      },
+      "source_and_monitor_planes_um": [
+        -2.25,
+        -1.5,
+        1.5
+      ],
+      "completed_bundle_sha256": "5ece8b6432e09066dba8908d7a2ef1df5c575b0940622c963892575cab920ac2",
+      "acquisition_sha256": {
+        "arrays.npz": "87b68c2efbdf508568385e0b595bbb215afd43f8b97a7bd44dc58498a18c4945",
+        "config.json": "fe52c2d38cd8a72e01c4a5d1b1c7a9ad7f17d8d268427596ab111bf41ae0637a",
+        "metadata.json": "ae7f4ebf95860f53bfc933e7d8a727bfffc223e841730cbb66568763b660d017"
+      },
+      "replays": {
+        "python": {
+          "all_arrays_exact": true,
+          "physical_results_passed": true,
+          "frozen_solver_preserved": true,
+          "versions_match": true,
+          "largest_abs_field_amplitude_or_power_difference": 0.0
+        },
+        "notebook": {
+          "all_arrays_exact": true,
+          "physical_results_passed": true,
+          "frozen_solver_preserved": true,
+          "versions_match": true,
+          "largest_abs_field_amplitude_or_power_difference": 0.0,
+          "executed_cells": 6,
+          "plot_rendered": true
+        }
+      }
+    }
+  ],
+  "checked": {
+    "explicit_execution_target": true,
+    "material_editor": true,
+    "geometry_validation_and_undo": true,
+    "project_saved_and_reopened": true,
+    "measured_and_analytic_tables": true,
+    "spectral_phase_masks": true,
+    "mobile_width_px": 390,
+    "desktop_width_px": 1440,
+    "actual_field_probes": true,
+    "project_and_completed_code_exports": true
+  },
+  "screenshot_sha256": "33153cee58976634c72d36f075ed7fc84c5e9b500daa06a88045c078ce3ac688",
+  "replay_scratch_allocated_bytes": {
+    "before_cleanup": 4366336,
+    "after_cleanup": 0
+  }
+}
