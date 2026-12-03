@@ -1,0 +1,8 @@
+{
+  "question": "Does the shared constitutive-grid result also converge under actual transverse refinement?",
+  "parent": "docs/verification/vector-lossy-shared-tensor-protocol.json",
+  "prior": "Both matrix solvers meet same-grid agreement at 28 and 40 cells/um. The 28-to-40 mesh changes of 0.8832% index and 3.9499% attenuation exceed 0.5% and 3%.",
+  "extension": "Acquire both native full-vector and independent local Tidy3D modes at 56 and 80 cells/um, k=0,0.001, with the same 3 um window, 0.4 um absorber onset, 500 x 220 nm silicon core and wavelength 1.55 um. Use the previously implemented native section solver and shared-tensor acquisition without modifying their physical model or selecting a new wavelength. Tidy3D uses exactly ceil(0.4*r) absorber cells; preserve this explicit difference from the native continuous PML profile.",
+  "identity": "Retain the native eigenfield and its signed index on each fine mesh. Check overlap against the existing r40 native E/H field on the fixed physical aperture, and check the Tidy3D three-candidate selection against that same-mesh native field. Both must meet the prior 0.95 overlap threshold and the Tidy3D margin must reach 0.05.",
+  "thresholds": "Test 40-to-56 and 56-to-80 individually for each solver: <=0.5% change in real index and <=3% in material-induced incremental attenuation. Require both successive refinements for a fine-grid convergence claim. Test the original 0.5% real index / 5% absorption cross-solver thresholds independently on both new meshes. Keep original default-binary vendor failures distinct. Record all CPU solver times and measured raw data SHA-256."
+}
