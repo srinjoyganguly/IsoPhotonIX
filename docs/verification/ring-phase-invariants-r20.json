@@ -1,0 +1,156 @@
+{
+  "protocol_sha256": "50e7c5b54bbdb04b670d1354c47c6ad8d080c69bb35be6957e576ab681cb0bce",
+  "source_sha256": "dcf85c432caf0f57c1263de3c2bf8f3ff9345cb84e56ce5ad5a52be17361f1a2",
+  "receipt_sha256": "f7c88e6e2018441098f6126c0ce209ac925ce2f5779f8472a3049f7a3b1ccee7",
+  "spectra_sha256": "554c6742ddf4afd36a0acb5fd6a05aa60a690b4d7295fbb2181ba5ca59d53f75",
+  "mesh": 20,
+  "reference_x_um": [
+    -4.2,
+    4.2,
+    -4.2,
+    4.2
+  ],
+  "pairs": {
+    "reflection/through": {
+      "jointly_eligible": 67,
+      "shared_phase_cannot_meet_both": 65,
+      "pair_relative_phase_abs_rad": {
+        "median": 1.8406226063755085,
+        "p95": 2.8955790540022166,
+        "maximum": 3.122229783549772
+      },
+      "selected_signed_residual_rad": {
+        "1.5483870967741937": null,
+        "1.5500920771652973": null
+      }
+    },
+    "reflection/drop": {
+      "jointly_eligible": 71,
+      "shared_phase_cannot_meet_both": 67,
+      "pair_relative_phase_abs_rad": {
+        "median": 1.365051751990262,
+        "p95": 2.251716907489489,
+        "maximum": 2.308617435838454
+      },
+      "selected_signed_residual_rad": {
+        "1.5483870967741937": null,
+        "1.5500920771652973": null
+      }
+    },
+    "reflection/add_side": {
+      "jointly_eligible": 68,
+      "shared_phase_cannot_meet_both": 0,
+      "pair_relative_phase_abs_rad": {
+        "median": 0.017768565876365792,
+        "p95": 0.1085998885880329,
+        "maximum": 0.13880505884662847
+      },
+      "selected_signed_residual_rad": {
+        "1.5483870967741937": null,
+        "1.5500920771652973": null
+      }
+    },
+    "through/drop": {
+      "jointly_eligible": 992,
+      "shared_phase_cannot_meet_both": 104,
+      "pair_relative_phase_abs_rad": {
+        "median": 0.0099503357649901,
+        "p95": 2.0452618411331596,
+        "maximum": 2.9432690028645205
+      },
+      "selected_signed_residual_rad": {
+        "1.5483870967741937": 2.687949875581264,
+        "1.5500920771652973": 2.228335925725209
+      }
+    },
+    "through/add_side": {
+      "jointly_eligible": 70,
+      "shared_phase_cannot_meet_both": 70,
+      "pair_relative_phase_abs_rad": {
+        "median": 1.6224459589515696,
+        "p95": 2.802747062405636,
+        "maximum": 3.0912629583370554
+      },
+      "selected_signed_residual_rad": {
+        "1.5483870967741937": null,
+        "1.5500920771652973": null
+      }
+    },
+    "drop/add_side": {
+      "jointly_eligible": 74,
+      "shared_phase_cannot_meet_both": 73,
+      "pair_relative_phase_abs_rad": {
+        "median": 1.2552841084746333,
+        "p95": 2.253398401273567,
+        "maximum": 2.3148399743304178
+      },
+      "selected_signed_residual_rad": {
+        "1.5483870967741937": null,
+        "1.5500920771652973": null
+      }
+    }
+  },
+  "phase_advance": {
+    "reflection": {
+      "eligible_2nm_segments": 28,
+      "within_0p10_rad": 1,
+      "absolute_phase_advance_difference_rad": {
+        "median": 1.722060621430638,
+        "p95": 2.290567952067801,
+        "maximum": 2.3032809202122357
+      },
+      "absolute_group_delay_difference_fs": {
+        "median": 1137.7835672202677,
+        "p95": 1513.2929355175218,
+        "maximum": 1521.6331591851808
+      },
+      "median_signed_group_delay_difference_fs": -1137.7835672202677
+    },
+    "through": {
+      "eligible_2nm_segments": 926,
+      "within_0p10_rad": 738,
+      "absolute_phase_advance_difference_rad": {
+        "median": 0.012442581707362906,
+        "p95": 1.3357118223026887,
+        "maximum": 1.6954096650768489
+      },
+      "absolute_group_delay_difference_fs": {
+        "median": 8.062906030325369,
+        "p95": 850.370161531815,
+        "maximum": 1117.212682186469
+      },
+      "median_signed_group_delay_difference_fs": -0.15480608230338114
+    },
+    "drop": {
+      "eligible_2nm_segments": 970,
+      "within_0p10_rad": 717,
+      "absolute_phase_advance_difference_rad": {
+        "median": 0.025302584833728204,
+        "p95": 1.209535735503891,
+        "maximum": 1.6370053640538322
+      },
+      "absolute_group_delay_difference_fs": {
+        "median": 16.004527948689134,
+        "p95": 761.9140004013849,
+        "maximum": 1022.6085335605712
+      },
+      "median_signed_group_delay_difference_fs": 0.1746193457155519
+    },
+    "add_side": {
+      "eligible_2nm_segments": 28,
+      "within_0p10_rad": 0,
+      "absolute_phase_advance_difference_rad": {
+        "median": 1.8002282605593767,
+        "p95": 2.2999635963391443,
+        "maximum": 2.3168154178416493
+      },
+      "absolute_group_delay_difference_fs": {
+        "median": 1185.1166940753242,
+        "p95": 1519.3836175940792,
+        "maximum": 1530.574552397404
+      },
+      "median_signed_group_delay_difference_fs": -1129.0477925092991
+    }
+  },
+  "scope": "Common input phase cancels algebraically for each pair. A failure above 0.20 rad proves that an arbitrary common rotation cannot meet 0.10 rad simultaneously in both channels. Phase advances compare contiguous eligible 2 nm bands and cancel constant port phases."
+}

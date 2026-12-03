@@ -4,6 +4,26 @@ The ring studies launch a guided mode and measure transmission, reflection and t
 
 ## Loaded ring with the filed vertical mesh registration
 
+The independently acquired 20 and 24 cells/µm devices used the filed vertical placement, the same physical 400 × 180 nm strip, 100 nm gaps and 3.1 µm radius, and independently acquired straight references. Peak drop power agrees within **0.00353**, but the central wavelengths differ by **2.400 nm**, exceeding the registered 0.30 nm mesh limit. The 24-cell peak lies 0.308 nm above the Ansys value, while the 20-cell peak lies 2.092 nm below. The closer commercial wavelength at 24 cells/µm cannot qualify a mesh-independent device.
+
+| Observable | 20 cells/µm | 24 cells/µm | Ansys reference |
+| --- | ---: | ---: | ---: |
+| Short-wavelength peak and drop power | 1522.300 nm / 0.34884 | 1524.100 nm / 0.78663, window failed | 1524.637 nm / 0.31634 |
+| Central peak and drop power | 1548.000 nm / 0.67130 | 1550.400 nm / 0.67483 | 1550.092 nm / 0.71532 |
+| Long-wavelength peak and drop power | 1575.200 nm / 0.58608 | 1577.600 nm / 0.74988 | 1577.241 nm / 0.66292 |
+| Fine central drop linewidth / spectral Q | 1.62440 nm / 953.02 | 1.56160 nm / 992.82 | Q 1091.09 |
+| Loaded peak motion from its original registration | +2.900 nm | +5.200 nm | — |
+| Predicted motion from the local bent guide | +1.017 to +1.073 nm | +6.005 to +6.341 nm | — |
+
+All three 20-cell peaks pass the original time-window test. Neither full device produced a unique qualifying central time-domain pole. The matched 20-cell straight references gained 0.103436 rad over 7.7 µm, consistent with the independently predicted index change within 5.1 × 10⁻⁸. The isolated bend prediction missed the full-device displacement in opposite directions on the two meshes. [20-cell GPU measurements](verification/ring-vertical-r20-device.json) · [Matched straight transfers](verification/ring-vertical-straight-r20.json) · [Cross-mesh comparison](verification/ring-vertical-two-mesh.json)
+
+![Native central drop and reflected power, with through and drop differences measured at identical wavelengths on the two meshes](verification/ring-vertical-two-mesh.png)
+
+At the **same Ansys resonance wavelength**, the 20-cell reflection/through/drop/add-side powers are **0.00105 / 0.88546 / 0.09038 / 0.00106**. The small reflected power there reflects the detuning. At the **native 20-cell peak**, the four powers are **0.04524 / 0.03535 / 0.67130 / 0.04521**. The two reverse waves are nearly equal and opposite over 17 jointly eligible central bins. Their amplitude ratio spans 0.99932–1.00192, with a maximum 0.00149 rad deviation from their mean relative phase. The two-anchor model meets the joint power/phase bound in 19/21 final-window points on each reverse channel, and 15/21 in the earliest window. [Counter-propagating fields](verification/ring-counterchannels-r20.json) · [Held-out complex fields](verification/ring-backscatter-ratio-r20.json)
+
+At common ±3.85 µm planes, phase agrees between meshes within 0.10 rad at **734/972 through**, **678/964 drop**, **0/33 reflection**, and **0/35 add-side** eligible bins. At the separate Ansys planes, 104/992 eligible 20-cell through/drop relative phases exceed 0.20 rad. At the filed port-mode wavelength (1548.387 nm), the 20-cell device operates close to its own resonance. Its through and drop phase residuals are +0.781 and −1.906 rad. The conditional bare-lead estimate is −0.379 to −0.313 rad. A common bare-lead phase cannot explain that near-resonant pair. [Commercial phase tests](verification/ring-phase-invariants-r20.json) · [Filed axial-grid budget](verification/ring-axial-lead-phase-r20.json)
+
+The 20-cell GPU device took **958.267 CUDA-event seconds** for 111,966 time steps on 3,601,360 cells. The two 5,244-step straight references took **42.034 and 41.917 CUDA-event seconds**. The two smaller capacity probes added 4.947 seconds. These durations are recorded separately from compilation, host setup and board observations. [40 distinct measured ring GPU acquisitions](verification/ring-gpu-acquisitions.csv)
 The Ansys project places the silicon mid-height halfway between neighboring longitudinal-electric samples. On the native **24 cells/µm** mesh, translating the entire silicon/oxide stack by 20.833 nm while preserving its physical dimensions moved the central peak **from 1545.200 to 1550.400 nm**. The published central peak is **1550.092077 nm**. The measured error fell from 4.892077 to **0.307923 nm**. Each simulation used two newly matched straight-guide references and a source frozen from the lower one for its device. In the new three acquisitions the ring and buses retained their 400 × 180 nm cross-section, 100 nm gaps and 3.1 µm radius. [Protocol](verification/ring-vertical-device-protocol.json) · [Native comparison](verification/ring-vertical-device.json) · [Published Ansys example](https://optics.ansys.com/hc/en-us/articles/360042800213-Ring-resonator-getting-started-Final-parameter-extraction)
 
 ![Actual original and half-cell FDTDX drop spectra and four-channel commercial power errors](verification/ring-vertical-device.png)
