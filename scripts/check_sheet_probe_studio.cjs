@@ -22,7 +22,7 @@ async function main() {
     });
     await button('Studies & results').click();
     await button('Edit study').click();
-    await page.getByLabel('Execution target',{exact:true}).selectOption('fdtdx/'+platform);
+    await page.getByRole('combobox',{name:/^Execution target/}).selectOption('fdtdx/'+platform);
     await button('Add field probe').click();
     await page.getByLabel('Probe 1 X (µm)',{exact:true}).fill('10');
     await page.getByRole('alert').filter({hasText:/probe.*nonabsorbing/i}).waitFor();

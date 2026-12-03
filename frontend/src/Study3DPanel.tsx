@@ -134,7 +134,10 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
   const [volume, setVolume] = useState<Volume | null>(null);
   const [slice, setSlice] = useState<Slice | null>(null);
   const [plane, setPlane] = useState<Plane>('xy');
-  const [component, setComponent] = useState<Component>('Ey');
+  const [component, setComponent] = useState<Component>(()=>{
+    const source=job.result?.source as {component?:string}|undefined;
+    return source?.component==='Ez'?'Ez':source?.component==='Ex'?'Ex':'Ey';
+  });
   const [index, setIndex] = useState<number | null>(null);
   const [material, setMaterial] = useState(false);
   const [error, setError] = useState('');

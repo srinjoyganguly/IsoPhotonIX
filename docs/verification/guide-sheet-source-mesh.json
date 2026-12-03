@@ -1,0 +1,193 @@
+{
+  "protocol": "docs/verification/guide-sheet-mirror-protocol.json",
+  "coarse": {
+    "resolution": 14,
+    "grid": [
+      112,
+      56,
+      56
+    ],
+    "time_steps": 330,
+    "simulated_time_fs": 44.94069335323084,
+    "measurements": [
+      {
+        "schema": 1,
+        "acquisition_id": "490641dfb3b74b97afee950f62eb9096",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          112,
+          56,
+          56
+        ],
+        "cells": 351232,
+        "spacing_um": 0.07142857142857142,
+        "pml_cells": 10,
+        "steps": 330,
+        "dt_seconds": 1.3618391925221467e-16,
+        "simulated_time_fs": 44.94069335323084,
+        "compile_seconds": 0.9311884800008556,
+        "synchronized_step_seconds": 4.135053465000965,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 12.341677329997765,
+        "million_cell_steps_per_second": 28.03024458596038
+      },
+      {
+        "schema": 1,
+        "acquisition_id": "553ec385b46c464fbd65671949dcefac",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          112,
+          56,
+          56
+        ],
+        "cells": 351232,
+        "spacing_um": 0.07142857142857142,
+        "pml_cells": 10,
+        "steps": 330,
+        "dt_seconds": 1.3618391925221467e-16,
+        "simulated_time_fs": 44.94069335323084,
+        "compile_seconds": 0.9189502539993555,
+        "synchronized_step_seconds": 3.753743776000192,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 11.648053807999531,
+        "million_cell_steps_per_second": 30.87758965890432
+      }
+    ],
+    "complex_mirror_error": 0.06352737435427573,
+    "signed_forward_x_flux": [
+      -0.0006217298971919894,
+      0.1889657114725019
+    ],
+    "signed_reverse_x_flux": [
+      -0.1881275891246499,
+      0.0006185535161582923
+    ],
+    "qualified_source_frequency_dft": true,
+    "downstream_resolved_components": [
+      "Ez",
+      "Hx",
+      "Hy"
+    ],
+    "downstream_complex_ratio_magnitudes": [
+      1.0025085526299995,
+      1.0500631452706048,
+      0.9932539814694976
+    ],
+    "downstream_phase_residual_rad": [
+      -0.04516840683277038,
+      -0.03732084229325505,
+      -0.04399633948360842
+    ]
+  },
+  "fine": {
+    "resolution": 20,
+    "grid": [
+      160,
+      80,
+      80
+    ],
+    "time_steps": 472,
+    "simulated_time_fs": 44.99516692093174,
+    "measurements": [
+      {
+        "schema": 1,
+        "acquisition_id": "df1b06545feb441dbd033a6e77c4aa6b",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          160,
+          80,
+          80
+        ],
+        "cells": 1024000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 472,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 44.99516692093174,
+        "compile_seconds": 0.8112578920008673,
+        "synchronized_step_seconds": 16.755989384000713,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 24.85896598999898,
+        "million_cell_steps_per_second": 28.84508869774654
+      },
+      {
+        "schema": 1,
+        "acquisition_id": "25382e225cc84dd9bd692a5d6ad9f408",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          160,
+          80,
+          80
+        ],
+        "cells": 1024000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 472,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 44.99516692093174,
+        "compile_seconds": 0.7668729520009947,
+        "synchronized_step_seconds": 17.783758384997782,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 25.739661182997224,
+        "million_cell_steps_per_second": 27.17805705276176
+      }
+    ],
+    "complex_mirror_error": 0.04375185177391833,
+    "signed_forward_x_flux": [
+      -0.0005247531643941408,
+      0.20876750005626302
+    ],
+    "signed_reverse_x_flux": [
+      -0.20813498709872563,
+      0.0005497984176675132
+    ],
+    "qualified_source_frequency_dft": true,
+    "downstream_resolved_components": [
+      "Ez",
+      "Hx",
+      "Hy"
+    ],
+    "downstream_complex_ratio_magnitudes": [
+      1.0018229056806596,
+      1.0384353493679617,
+      0.9952756389347835
+    ],
+    "downstream_phase_residual_rad": [
+      -0.03024015593675999,
+      -0.02027936301593773,
+      -0.030436034917799955
+    ]
+  },
+  "relative_error_reduction": 0.31129135717264866,
+  "registered_relative_improvement_pass": true,
+  "registered_absolute_fine_pass": true,
+  "interpretation": "The signed amplitude and polarization controls passed at coarse resolution. The coarse mirror test missed 5%; the independent finer mesh passed. This two-mesh trend is consistent with discretization in the launch and finite grid. It does not identify a unique source of the residual."
+}

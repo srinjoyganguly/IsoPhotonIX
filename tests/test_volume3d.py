@@ -37,6 +37,17 @@ class Volume3DTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def test_vector_field_can_be_pure_ez(self):
+        data=fixture()
+        data["fields"][:2]=0.
+        data["field"]=data["fields"][1].copy()
+        self.assertTrue(np.any(validate_volume(data)["fields"][2]))
+        data=fixture()
+        data["fields"][:]=0.
+        data["field"]=data["fields"][1].copy()
+        with self.assertRaisesRegex(ValueError,"nonzero electric field vector"):
+            validate_volume(data)
+
     def test_every_plane_component_and_coordinate_matches_saved_samples(self):
         volume = stored_volume(self.output)
         for component, ci in [('Ex', 0), ('Ey', 1), ('Ez', 2)]:

@@ -1,0 +1,35 @@
+{
+  "procedure": "scripts/check_sheet_probe_studio.cjs",
+  "requested_target": "fdtdx/cpu",
+  "coordinates_um": [
+    [
+      -0.317,
+      0.089,
+      -0.043
+    ],
+    [
+      0.693,
+      -0.107,
+      0.073
+    ]
+  ],
+  "validation_prevented_invalid_submission": true,
+  "project_round_trip": true,
+  "field_rows": 12,
+  "displayed_row_sha256": [
+    "b785215629fecb85f884d3357a4ffa12d8730a76818cc8f1f5b25b3903934f34",
+    "0a71798be99a389c980b392e7365aae072269611a1cd05a9d789c1a5b756f38f"
+  ],
+  "exports": {
+    "results": {
+      "bytes": 9426544,
+      "sha256": "d8181ecfab5f83620ced1b35a800f0031ef4ceaba19b49f33516f7973fbc87ff"
+    },
+    "python_and_notebook": {
+      "bytes": 9769523,
+      "sha256": "a2435d459d7e9bd365059faf50c57806298fafd1f6477dc50b3cf0ffdf8d9273"
+    }
+  },
+  "page_errors": [],
+  "external_requests": []
+}

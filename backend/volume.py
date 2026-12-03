@@ -31,8 +31,8 @@ def validate_volume(arrays, allow_zero=False):
         raise ValueError("Saved 3D grid exceeds the supported output limit.")
     if not np.array_equal(field, fields[1]):
         raise ValueError("The primary 3D field must be the recorded Ey component.")
-    if (not allow_zero and not np.any(field)) or np.any(epsilon < 1):
-        raise ValueError("Expected a nonzero Ey field and positive dielectric material grid.")
+    if (not allow_zero and not np.any(fields)) or np.any(epsilon < 1):
+        raise ValueError("Expected a nonzero electric field vector and positive dielectric material grid.")
     for value in result.values():
         value.setflags(write=False)
     return result
