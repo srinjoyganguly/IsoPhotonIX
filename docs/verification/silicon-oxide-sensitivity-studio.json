@@ -1,0 +1,98 @@
+{
+  "browser": [
+    {
+      "width": 1440,
+      "samples": 5,
+      "disjoint_nm": [
+        810,
+        830
+      ],
+      "native_film_absorption_at_810": [
+        0.1260988137226583,
+        0.162607303922782
+      ],
+      "native_oxide_rows": [
+        [
+          800,
+          0.0031657139111849197
+        ],
+        [
+          810,
+          0.028966895109078794
+        ],
+        [
+          820,
+          0.0014699195604409576
+        ],
+        [
+          830,
+          0.026997775770687515
+        ],
+        [
+          840,
+          -0.002322745081946853
+        ]
+      ],
+      "published_uncertainty_rows": 5,
+      "required_jellison_halfwidth": [
+        0.00018325086850064405,
+        0.0016459706972746955,
+        8.211175408460048e-05,
+        0.0014868708891498435,
+        0
+      ],
+      "thickness_response_verified": true,
+      "errors": [],
+      "external": []
+    },
+    {
+      "width": 390,
+      "samples": 5,
+      "disjoint_nm": [
+        810,
+        830
+      ],
+      "native_film_absorption_at_810": [
+        0.1260988137226583,
+        0.162607303922782
+      ],
+      "native_oxide_rows": [
+        [
+          800,
+          0.0031657139111849197
+        ],
+        [
+          810,
+          0.028966895109078794
+        ],
+        [
+          820,
+          0.0014699195604409576
+        ],
+        [
+          830,
+          0.026997775770687515
+        ],
+        [
+          840,
+          -0.002322745081946853
+        ]
+      ],
+      "published_uncertainty_rows": 5,
+      "required_jellison_halfwidth": [
+        0.00018325086850064405,
+        0.0016459706972746955,
+        8.211175408460048e-05,
+        0.0014868708891498435,
+        0
+      ],
+      "thickness_response_verified": true,
+      "errors": [],
+      "external": []
+    }
+  ],
+  "actual_download_sha256": "67d3024e309cf95358f170f40aa93aa101455d8aae2138f50b484ecb82a001fd",
+  "exported_source_sha256": "7e5352d306625dd3aad78702e95c1cf4fd648d4cee731634ca2d84c1bb6715af",
+  "full_gui_python_jupyter_json_identical": true,
+  "calculated_sha256": "276e10d3d977dbbaea0a60e31f00ea41487d9d50698b0b75b0bf3bf2c2f1bb51"
+}
