@@ -10,6 +10,7 @@ export type LorentzPole = { delta_epsilon:number; resonance_per_um:number; gamma
 export type MaterialRecord = { id: string; name: string; reference_wavelength_um: number; source: string; notes: string } & (
   { model: 'constant-nk'; n: number; k: number } |
   { model: 'tabulated-nk'; wavelength_um: number[]; n: number[]; k: number[] } |
+  { model:'uniaxial'; n_ordinary:number; n_extraordinary:number; polar_deg:number; azimuth_deg:number } |
   { model: 'lorentz'; epsilon_inf:number; valid_band_um:[number,number]; poles:LorentzPole[] }
 );
 export type LayoutPort = { name: string; x: number; y: number; z: number; angle_deg: number; width_um: number };
@@ -125,10 +126,13 @@ const normalizedAngle = (value: unknown, label: string) => ((number(value, label
 export function validateMaterial(value: unknown): MaterialRecord {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Material must be a record.');
   const model = (value as Record<string, unknown>).model;
-  if (model !== 'constant-nk' && model !== 'tabulated-nk' && model !== 'lorentz') throw new Error('Choose a supported passive scalar material model.');
-  const keys = model === 'lorentz' ? ['epsilon_inf','valid_band_um','poles'] : model === 'constant-nk' ? ['n','k'] : ['n','k','wavelength_um'];
+  if (model !== 'constant-nk' && model !== 'tabulated-nk' && model !== 'lorentz' && model !== 'uniaxial') throw new Error('Choose a supported dielectric material model.');
+  const keys = model==='uniaxial' ? ['n_ordinary','n_extraordinary','polar_deg','azimuth_deg'] : model === 'lorentz' ? ['epsilon_inf','valid_band_um','poles'] : model === 'constant-nk' ? ['n','k'] : ['n','k','wavelength_um'];
   const item = record(value, 'Material', ['id', 'name', 'model', 'reference_wavelength_um', 'source', 'notes', ...keys]);
   const common = { id: identifier(item.id, 'Material id'), name: name(item.name, 'Material name'), reference_wavelength_um: positive(item.reference_wavelength_um, Number.MAX_VALUE, 'Reference wavelength'), source: text(item.source, 1024, 'Material source'), notes: text(item.notes, 2000, 'Material notes') };
+  if (model==='uniaxial') return {...common,model,n_ordinary:number(item.n_ordinary,'Ordinary principal index',1,5),
+    n_extraordinary:number(item.n_extraordinary,'Extraordinary principal index',1,5),
+    polar_deg:number(item.polar_deg,'Polar angle from +z',0,180),azimuth_deg:number(item.azimuth_deg,'Azimuth from +x',-360,360)};
   if (model === 'lorentz') {
     if (!Array.isArray(item.valid_band_um) || item.valid_band_um.length!==2) throw Error('Declare the two vacuum-wavelength bounds.');
     const lo=number(item.valid_band_um[0],'Lower material wavelength',.2,5), hi=number(item.valid_band_um[1],'Upper material wavelength',.2,5);
@@ -150,9 +154,14 @@ export function validateMaterial(value: unknown): MaterialRecord {
 }
 export const validateMaterialRecord = validateMaterial;
 
+export function materialReferenceIndex(material:MaterialRecord):number {
+  return material.model==='uniaxial'?material.n_ordinary:evaluateMaterial(material,material.reference_wavelength_um).n;
+}
+
 export function evaluateMaterial(value: MaterialRecord, wavelengthUm: number): { n: number; k: number } {
   const material = validateMaterial(value);
   const wavelength = positive(wavelengthUm, Number.MAX_VALUE, 'Wavelength');
+  if (material.model === 'uniaxial') throw new Error('A uniaxial dielectric requires a tensor optical model.');
   if (material.model === 'constant-nk') return { n: material.n, k: material.k };
   if (material.model === 'lorentz') {
     if (wavelength<material.valid_band_um[0] || wavelength>material.valid_band_um[1]) throw Error('Wavelength is outside the declared causal material band.');
@@ -362,7 +371,7 @@ export function validateGeometryDocument(value: unknown): GeometryDocument {
     if (item.material_id !== undefined) {
       const id = identifier(item.material_id, 'Material reference'), material = materialById.get(id);
       if (!material) throw new Error('An object refers to a missing material.');
-      const n = evaluateMaterial(material, material.reference_wavelength_um).n;
+      const n = materialReferenceIndex(material);
       if (Math.abs(object.refractive_index - n) > Math.max(1e-12, 1e-9 * Math.max(Math.abs(object.refractive_index), Math.abs(n)))) throw new Error('Object preview index differs from its material at the reference wavelength.');
       object.material_id = id;
     }

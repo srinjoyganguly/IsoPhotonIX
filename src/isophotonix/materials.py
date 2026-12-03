@@ -4,12 +4,12 @@ from pathlib import Path
 from ._resources import activate_backend
 activate_backend()
 from backend.causal_film import example_film,example_film_heat
-from backend.causal_layout import example_causal_layout,probe_response
+from backend.causal_layout import example_causal_layout,example_uniaxial_layout,probe_response
 from backend.film_results import film_response
 from backend.geometry_draft import evaluate_material,validate_material
 from backend.project import normalize_project
 
-__all__=['new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','evaluate_material','validate_material']
+__all__=['new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','new_uniaxial_layout_project','evaluate_material','validate_material']
 
 
 def new_causal_film_project():
@@ -22,6 +22,10 @@ def new_film_heat_project():
 
 def new_causal_layout_project():
     return normalize_project(example_causal_layout().model_dump())
+
+
+def new_uniaxial_layout_project():
+    return normalize_project(example_uniaxial_layout().model_dump())
 
 
 def read_layout_probe(directory):
@@ -41,6 +45,8 @@ def add_cli(commands):
     heat.add_argument('--output','-o',type=Path,required=True)
     layout=actions.add_parser('layout-example',help='create a finite Lorentz guide with a native field probe')
     layout.add_argument('--output','-o',type=Path,required=True)
+    crystal=actions.add_parser('uniaxial-example',help='create a finite guide with real dielectric tensors and a vector field probe')
+    crystal.add_argument('--output','-o',type=Path,required=True)
     probe=actions.add_parser('probe',help='inspect the saved native 3D field probe')
     probe.add_argument('input',type=Path)
     probe.add_argument('--output','-o',type=Path)
@@ -50,7 +56,7 @@ def add_cli(commands):
 
 
 def run_cli(args):
-    starters={'example':new_causal_film_project,'layout-example':new_causal_layout_project,'heat-example':new_film_heat_project}
+    starters={'example':new_causal_film_project,'layout-example':new_causal_layout_project,'heat-example':new_film_heat_project,'uniaxial-example':new_uniaxial_layout_project}
     if args.operation in starters:
         from .project import save_project
         project=starters[args.operation]()

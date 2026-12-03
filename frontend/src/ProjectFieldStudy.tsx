@@ -12,16 +12,16 @@ type Coordinates = Record<typeof axes[number],string>;
 function strings(p:{x:number;y:number;z:number}):Coordinates{return {x:String(p.x),y:String(p.y),z:String(p.z)};}
 function point(p:Coordinates){return {x:Number(p.x),y:Number(p.y),z:Number(p.z)};}
 const finite=(s:string)=>s.trim().length>0 && Number.isFinite(Number(s));
-export function hasCausalSolid(project:Project) {
+export function hasCausalSolid(project:Project, model:'lorentz'|'uniaxial'='lorentz') {
   const assigned=new Set(project.geometry.objects.map(o=>o.material_id));
-  return project.geometry.materials?.some(m=>m.model==='lorentz'&&assigned.has(m.id))??false;
+  return project.geometry.materials?.some(m=>m.model===model&&assigned.has(m.id))??false;
 }
 function PointInputs({legend,probe,p,onChange}:{legend:string;probe?:boolean;p:Coordinates;onChange:(v:Coordinates)=>void}) {
   return <fieldset><legend>{legend}</legend><div className="source-grid">{axes.map(k=><label key={k}>{k.toUpperCase()}
     <input name={probe?'probe-'+k:k} aria-label={probe?'Probe '+k.toUpperCase():k.toUpperCase()} type="number" step="any" required value={p[k]} onChange={e=>onChange({...p,[k]:e.target.value})}/></label>)}</div></fieldset>;
 }
 export function ProjectFieldStudy({project,study,targets,onApply}:{project:Project;study?:FieldStudy;targets:StudyTarget[];onApply:(s:FieldStudy)=>void}) {
-  const s=study?.settings,causal=hasCausalSolid(project);
+  const s=study?.settings,crystal=hasCausalSolid(project,'uniaxial'),causal=crystal||hasCausalSolid(project);
   const [id]=useState(()=>study?.id??crypto.randomUUID());
   const [name,setName]=useState(study?.name??'Finite layout fields');
   const [route,setRoute]=useState(s?s.solver+'/'+s.device:'');
@@ -53,7 +53,7 @@ export function ProjectFieldStudy({project,study,targets,onApply}:{project:Proje
       <input type="number" name={k} required min={lo} max={hi} step={step} value={values[k]} onChange={e=>setValues({...values,[k]:e.target.value})}/></label>)}</div>
     <label>Dielectric interface sampling<select name="sampling" value={sampling} onChange={e=>setSampling(e.target.value==='yee-average'?'yee-average':'cell-center')}>
       <option value="cell-center">Cell centre</option><option value="yee-average" disabled={causal}>Yee-component average</option></select>
-      <small>{causal?'Native Lorentz polarizations use the cell-centred material assignment.':'Yee averaging improved mirror symmetry in a centred strip test. Check convergence for your layout.'}</small></label>
+      <small>{crystal?'Native tensor media use the labelled cell-centre material grid.':causal?'Native Lorentz polarizations use the cell-centred material assignment.':'Yee averaging improved mirror symmetry in a centred strip test. Check convergence for your layout.'}</small></label>
     <PointInputs legend="Ey dipole position (µm)" p={source} onChange={setSource}/>
     <label><span><input type="checkbox" checked={needsProbe} disabled={causal||target?.solver==='fdtdx'} onChange={e=>setRecordProbe(e.target.checked)}/> Record electric field at a point</span></label>
     {needsProbe&&<PointInputs legend="Electric-field probe position (µm)" probe p={probe} onChange={setProbe}/>}

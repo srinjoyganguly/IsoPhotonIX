@@ -45,6 +45,8 @@ def film_spectrum(config):
     if not isinstance(config, dict) or set(config) != fields:
         raise ValueError('Supply one film material, thickness, incident index, substrate index and wavelengths.')
     material = validate_material(config['material'])
+    if material['model']=='uniaxial':
+        raise ValueError('The scalar thin-film model requires isotropic material. Use a vector finite-field study for a uniaxial tensor.')
     thickness = _in_range(config['thickness_um'], 0, 1000, 'Film thickness (µm)')
     incident = _in_range(config['incident_index'], 0.001, 20, 'Lossless incident index')
     substrate = _in_range(config['substrate_index'], 0.001, 20, 'Lossless substrate index')

@@ -6,7 +6,7 @@ import math
 import uuid
 
 from .component_library import build_component, get_catalog
-from .geometry_draft import validate_geometry, evaluate_material, geometry_bounds
+from .geometry_draft import validate_geometry, material_reference_index, geometry_bounds
 
 
 def upgrade_geometry(value):
@@ -39,7 +39,7 @@ def _instance(component_id, parameters, placement, material):
     instance = copy.deepcopy(geometry['components'][0])
     identifier = 'component-' + uuid.uuid4().hex[:16]
     ids = {item['id']: f'{identifier}-{index + 1}' for index, item in enumerate(geometry['objects'])}
-    n = evaluate_material(material, material['reference_wavelength_um'])['n']
+    n = material_reference_index(material)
     objects = []
     for original in geometry['objects']:
         item = copy.deepcopy(original)

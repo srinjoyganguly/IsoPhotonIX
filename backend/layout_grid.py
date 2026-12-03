@@ -20,10 +20,18 @@ def layout_spec(config):
     materials = {m['id']: m for m in scene.get('materials', [])}
     bounds = [geometry_bounds(obj) for obj in objects]
     uses_lorentz = False
+    uses_tensor = False
     largest_index = config['cladding_index']
     for obj in objects:
         model = materials.get(obj.get('material_id'))
-        if model and model['model'] == 'lorentz':
+        if model and model['model']=='uniaxial':
+            if (config['solver'],config['device'])!=('meep','cpu'):
+                raise ValueError('Rotated finite dielectric tensors require explicit Meep CPU execution.')
+            if not config.get('field_probe_um') or config.get('interface_sampling','cell-center')!='cell-center':
+                raise ValueError('Select a physical electric probe and cell-center sampling for anisotropic material.')
+            largest_index=max(largest_index,model['n_ordinary'],model['n_extraordinary'])
+            uses_tensor=True
+        elif model and model['model'] == 'lorentz':
             if (config['solver'],config['device']) != ('meep','cpu'):
                 raise ValueError('Finite causal Lorentz solids require explicit Meep CPU execution.')
             if not config.get('field_probe_um'):
@@ -77,6 +85,8 @@ def layout_spec(config):
             'requested_source_um':dict(source), 'pml_um':pml, 'grid_spacing_um':1/resolution,
             'planning_memory_mib':round(cells*1024/2**20),
             'note':'Planning estimate. The finite structure ends inside cladding on every side.'}
+    if uses_tensor:
+        spec['native_uniaxial']=True
     if uses_lorentz:
         spec['native_lorentz'] = True
     if probe:
@@ -143,7 +153,7 @@ def rasterize(config, *, include_labels=False):
     spec = layout_spec(config)
     axes = [(np.arange(n)+.5-n/2)/config['resolution'] for n in spec['grid']]
     epsilon = np.full(spec['grid'],config['cladding_index']**2,dtype=np.float32)
-    labels = np.zeros(epsilon.shape,dtype=np.uint8) if include_labels or spec.get('native_lorentz') else None
+    labels = np.zeros(epsilon.shape,dtype=np.uint8) if include_labels or spec.get('native_lorentz') or spec.get('native_uniaxial') else None
     materials = {m['id']:m for m in config['geometry'].get('materials',[])}
     records = []
     for label,obj in enumerate(config['geometry']['objects'],1):
@@ -157,7 +167,12 @@ def rasterize(config, *, include_labels=False):
         if count == 0:
             raise ValueError(f"{obj['name']} covers zero cell centres. Refine the grid or enlarge the feature.")
         material = materials.get(obj.get('material_id'),{})
-        slab[footprint,:] = material['epsilon_inf'] if material.get('model')=='lorentz' else obj['refractive_index']**2
+        if material.get('model')=='uniaxial':
+            # Meep Dielectric exports the harmonic average of principal permittivities.
+            scalar_view=3/(2/material['n_ordinary']**2+1/material['n_extraordinary']**2)
+        else:
+            scalar_view=material['epsilon_inf'] if material.get('model')=='lorentz' else obj['refractive_index']**2
+        slab[footprint,:]=scalar_view
         if labels is not None:
             labels[tuple(sections)][footprint,:] = label
         records.append({'id':obj['id'], 'sampled_cells_before_overlaps':count})
@@ -167,7 +182,7 @@ def rasterize(config, *, include_labels=False):
         counts = np.bincount(labels.ravel(),minlength=1+len(records))
         for i,(record,obj) in enumerate(zip(records,config['geometry']['objects']),1):
             record.update(label=i,material_id=obj.get('material_id'),assigned_cells=int(counts[i]))
-        if spec.get('native_lorentz'):
+        if spec.get('native_lorentz') or spec.get('native_uniaxial'):
             spec['native_cuboids'] = len(cuboid_ranges(labels))
             spec['label_xyz_sha256'] = hashlib.sha256(labels.tobytes(order='C')).hexdigest()
         if include_labels:

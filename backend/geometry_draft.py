@@ -59,19 +59,25 @@ def _angle(value, label='Angle'):
 
 
 def validate_material(value):
-    """Validate passive scalar optical design data; no implicit fit/extrapolation."""
+    """Validate passive scalar optical data and real uniaxial tensors."""
     if not isinstance(value, dict):
         raise ValueError('Material must be a record.')
     common = {'id', 'name', 'model', 'reference_wavelength_um', 'source', 'notes'}
     model = value.get('model')
-    if model not in ('constant-nk', 'tabulated-nk', 'lorentz'):
-        raise ValueError('Choose a supported passive scalar model: constant-nk, tabulated-nk or lorentz.')
-    extra={'constant-nk':{'n','k'}, 'tabulated-nk':{'wavelength_um','n','k'},'lorentz':{'epsilon_inf','poles','valid_band_um'}}
+    if model not in ('constant-nk', 'tabulated-nk', 'lorentz', 'uniaxial'):
+        raise ValueError('Choose a supported optical model: constant-nk, tabulated-nk, lorentz or uniaxial.')
+    extra={'constant-nk':{'n','k'}, 'tabulated-nk':{'wavelength_um','n','k'},'lorentz':{'epsilon_inf','poles','valid_band_um'},
+           'uniaxial':{'n_ordinary','n_extraordinary','polar_deg','azimuth_deg'}}
     _record(value, common | extra[model], label='Material')
     result = {'id': _id(value['id'], 'Material id'), 'name': _name(value['name'], 'Material name'), 'model': model,
               'reference_wavelength_um': _number(value['reference_wavelength_um'], 0, math.inf, 'Reference wavelength', positive=True),
               'source': _text(value['source'], 1024, 'Material source'), 'notes': _text(value['notes'], 2000, 'Material notes')}
-    if model=='lorentz':
+    if model=='uniaxial':
+        result.update(n_ordinary=_number(value['n_ordinary'],1.,5.,'Ordinary principal index'),
+                      n_extraordinary=_number(value['n_extraordinary'],1.,5.,'Extraordinary principal index'),
+                      polar_deg=_number(value['polar_deg'],0.,180.,'Optic-axis angle from +z'),
+                      azimuth_deg=_number(value['azimuth_deg'],-360.,360.,'Optic-axis azimuth from +x'))
+    elif model=='lorentz':
         eps=_number(value['epsilon_inf'],1.,20.,'High-frequency permittivity')
         band=value['valid_band_um']
         if not isinstance(band,list) or len(band)!=2:
@@ -105,10 +111,30 @@ def validate_material(value):
     return result
 
 
+def uniaxial_tensor(material):
+    """Real symmetric relative permittivity in the scene Cartesian frame."""
+    theta=math.radians(material['polar_deg'])
+    phi=math.radians(material['azimuth_deg'])
+    axis=[math.sin(theta)*math.cos(phi), math.sin(theta)*math.sin(phi), math.cos(theta)]
+    ordinary=material['n_ordinary']**2
+    contrast=material['n_extraordinary']**2-ordinary
+    return [[(ordinary if i==j else 0.)+contrast*axis[i]*axis[j] for j in range(3)] for i in range(3)]
+
+
+def material_reference_index(material):
+    """Scalar geometry preview; anisotropic field evolution uses the entire tensor."""
+    if material['model']=='uniaxial':
+        return material['n_ordinary']
+    return evaluate_material(material,material['reference_wavelength_um'])['n']
+
+
 def evaluate_material(value, wavelength_um):
-    """Return n/k at a wavelength, linearly interpolating only inside tables."""
+    """Return scalar optical constants or a lab-frame tensor; interpolate only inside material tables."""
     material = validate_material(value)
     wavelength = _number(wavelength_um, 0, math.inf, 'Wavelength', positive=True)
+    if material['model']=='uniaxial':
+        return {'n_ordinary':material['n_ordinary'],'n_extraordinary':material['n_extraordinary'],
+                'epsilon_relative_xyz':uniaxial_tensor(material),'axis_frame':'scene Cartesian'}
     if material['model'] == 'constant-nk':
         return {key: material[key] for key in ('n', 'k')}
     if material['model']=='lorentz':
@@ -271,7 +297,7 @@ def validate_geometry(value):
             if material_id not in material_by_id:
                 raise ValueError('An object refers to a missing material.')
             material = material_by_id[material_id]
-            index = evaluate_material(material, material['reference_wavelength_um'])['n']
+            index = material_reference_index(material)
             if not math.isclose(solid['refractive_index'], index, rel_tol=1e-9, abs_tol=1e-12):
                 raise ValueError('Object preview index differs from its material at the reference wavelength.')
             solid['material_id'] = material_id

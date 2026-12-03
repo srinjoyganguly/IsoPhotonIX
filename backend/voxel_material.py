@@ -36,6 +36,11 @@ def cuboid_ranges(labels, limit=4096):
 
 
 def native_medium(mp, material):
+    if material.get('model')=='uniaxial':
+        from .geometry_draft import uniaxial_tensor
+        e=uniaxial_tensor(material)
+        return mp.Medium(epsilon_diag=mp.Vector3(e[0][0],e[1][1],e[2][2]),
+                         epsilon_offdiag=mp.Vector3(e[0][1],e[0][2],e[1][2]))
     return mp.Medium(epsilon=material['epsilon_inf'], E_susceptibilities=[
         mp.LorentzianSusceptibility(frequency=p['resonance_per_um'], gamma=p['gamma_per_um'],
                                     sigma=p['delta_epsilon']) for p in material['poles']])

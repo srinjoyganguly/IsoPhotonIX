@@ -42,7 +42,9 @@ def run(config, output_dir):
     scene = config['geometry']
     materials = {m['id']:m for m in scene.get('materials', [])}
     causal = any(materials.get(o.get('material_id'),{}).get('model')=='lorentz' for o in scene['objects'])
-    if causal:
+    tensor=any(materials.get(o.get('material_id'),{}).get('model')=='uniaxial' for o in scene['objects'])
+    native_materials=causal or tensor
+    if native_materials:
         spec, axes, epsilon, labels = rasterize(config, include_labels=True)
     else:
         spec, axes, epsilon = rasterize(config)
@@ -69,17 +71,21 @@ def run(config, output_dir):
     point = mp.Vector3(*(spec['source_um'][a] for a in 'xyz'))
     mp.verbosity(0)
     material_args = {'epsilon_func':eps_at}
-    if causal:
+    if native_materials:
         media = {}
         for i,obj in enumerate(scene['objects'],1):
             material = materials.get(obj.get('material_id'),{})
-            media[i] = native_medium(mp, material) if material.get('model')=='lorentz' else mp.Medium(index=obj['refractive_index'])
+            media[i] = native_medium(mp, material) if material.get('model') in ('lorentz','uniaxial') else mp.Medium(index=obj['refractive_index'])
         ranges = cuboid_ranges(labels)
         spec['native_cuboid_total_padding_cells'] = 1e-10 if len(ranges)>1 else 0.
         material_args = {'geometry':native_cuboids(mp, ranges, counts, resolution, media),
                          'default_material':mp.Medium(index=config['cladding_index'])}
         sampling = ('Native passive Lorentz polarization in disjoint cell-centre cuboids. '
                     'Material labels preserve individual oscillator strengths. epsilon and design_epsilon record epsilon_inf.')
+        if tensor:
+            sampling=('Disjoint labeled cell-center cuboids with native dielectric tensors. The scalar Dielectric view is '
+                      '3/trace(inverse permittivity) in a homogeneous tensor. Per-object lab-frame tensors and native '
+                      'sampled inverses are recorded separately; scalar Lorentz volumes use high-frequency epsilon.')
     probe = config.get('field_probe_um')
     extra_arrays, extra_meta = {}, {}
     if probe:
@@ -111,7 +117,7 @@ def run(config, output_dir):
                 'components':['Ex','Ey','Ez'],'field_units':'Arbitrary source units'}
         else:
             sim.run(until=config['duration_fs']*C_UM_PER_FS)
-        if causal:
+        if native_materials:
             extra_arrays['design_object_labels'] = labels.transpose(2,1,0)
             homogeneous = np.ones(labels.shape,dtype=bool)
             for dx in (-1,0,1):
@@ -119,12 +125,32 @@ def run(config, output_dir):
                     for dz in (-1,0,1):
                         homogeneous &= labels==np.roll(labels,(dx,dy,dz),(0,1,2))
             bulk_points=[]
+            tensors=[]
             for i,obj in enumerate(scene['objects'],1):
                 material=materials.get(obj.get('material_id'),{})
-                if material.get('model')!='lorentz':
+                if material.get('model') not in ('lorentz','uniaxial'):
                     continue
                 cells=np.argwhere(homogeneous & (labels==i))
                 row = {'object_id':obj['id'],'material_id':material['id'],'homogeneous_cells':len(cells)}
+                if material.get('model')=='uniaxial':
+                    from ..geometry_draft import uniaxial_tensor
+                    expected_tensor=np.asarray(uniaxial_tensor(material))
+                    row.update(label=i,epsilon_relative_xyz=expected_tensor.tolist(),axis_frame='scene Cartesian',
+                               n_ordinary=material['n_ordinary'],n_extraordinary=material['n_extraordinary'],
+                               polar_deg=material['polar_deg'],azimuth_deg=material['azimuth_deg'])
+                    if len(cells):
+                        center=cells[len(cells)//2]
+                        coords=[float(axis[j]) for axis,j in zip(axes,center)]
+                        inv=np.asarray([[sim.fields.get_chi1inv(c,d,mp.vec(*coords)) for d in (mp.X,mp.Y,mp.Z)]
+                                        for c in (mp.Ex,mp.Ey,mp.Ez)],dtype=complex)
+                        if not np.isfinite(inv).all() or np.max(abs(inv.imag))>1e-10:
+                            raise ValueError('The native reciprocal dielectric tensor is not finite and real.')
+                        error=float(abs(inv-np.linalg.inv(expected_tensor)).max())
+                        if error>1e-7:
+                            raise ValueError(f'Native inverse dielectric tensor differs in {obj["name"]} by {error:.5g}.')
+                        row.update(position_um=coords,native_inverse_epsilon_xyz=inv.real.tolist(),maximum_inverse_error=error)
+                    tensors.append(row)
+                    continue
                 if len(cells):
                     index=cells[len(cells)//2]
                     coords=[float(axis[j]) for axis,j in zip(axes,index)]
@@ -136,7 +162,14 @@ def run(config, output_dir):
                     row.update(position_um=coords,native_epsilon=[measured.real,measured.imag],
                                analytic_epsilon=[expected_c.real,expected_c.imag],complex_error=abs(measured-expected_c))
                 bulk_points.append(row)
-            extra_meta['material_probes']=bulk_points
+            if tensors:
+                sampled=[row for row in tensors if 'native_inverse_epsilon_xyz' in row]
+                extra_arrays['tensor_sample_labels']=np.array([r['label'] for r in sampled],dtype=np.int16)
+                extra_arrays['tensor_sample_positions_um']=np.array([r['position_um'] for r in sampled],float).reshape(-1,3)
+                extra_arrays['tensor_native_inverse_xyz']=np.array([r['native_inverse_epsilon_xyz'] for r in sampled],float).reshape(-1,3,3)
+                extra_meta['dielectric_tensors']=tensors
+            if causal:
+                extra_meta['material_probes']=bulk_points
         vol = mp.Volume(center=mp.Vector3(),size=mp.Vector3(*d))
         fields = np.stack([np.asarray(sim.get_array(component=c,vol=vol),dtype=np.float32).transpose(2,1,0)
                            for c in (mp.Ex,mp.Ey,mp.Ez)])
@@ -153,6 +186,9 @@ def run(config, output_dir):
             for iy in (-1,0,1):
                 for ix in (-1,0,1):
                     bulk &= expected == np.roll(expected,(iz,iy,ix),(0,1,2))
+                    if tensor:
+                        lab=extra_arrays['design_object_labels']
+                        bulk &= lab==np.roll(lab,(iz,iy,ix),(0,1,2))
         bulk_error = float(np.max(abs(actual[bulk]-expected[bulk])))
         if bulk_error > 1e-5:
             raise RuntimeError(f'Meep dielectric differs inside homogeneous grid regions by {bulk_error}.')

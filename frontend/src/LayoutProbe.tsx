@@ -3,7 +3,9 @@ import {request} from './api';
 import './layoutProbe.css';
 
 type Point={x:number;y:number;z:number};
-type Trace={times_fs:number[];field_components:('Ex'|'Ey'|'Ez')[];electric:[number,number,number][];position_um:Point|number[];source_um:Point|number[];wavelength_um:number};
+type TensorProbe={object_id:string;material_id:string;polar_deg:number;azimuth_deg:number;epsilon_relative_xyz:number[][];
+  native_inverse_epsilon_xyz?:number[][];homogeneous_cells:number;maximum_inverse_error?:number;position_um?:number[]};
+type Trace={dielectric_tensors?:TensorProbe[];times_fs:number[];field_components:('Ex'|'Ey'|'Ez')[];electric:[number,number,number][];position_um:Point|number[];source_um:Point|number[];wavelength_um:number};
 const fmt=(v:number)=>String(Number(v.toPrecision(7)));
 const xyz=(point:Point|number[])=>Array.isArray(point)?point:[point.x,point.y,point.z];
 
@@ -45,6 +47,13 @@ export function LayoutProbe({id}:{id:string}) {
     <dl className="study-summary"><div><dt>Time</dt><dd data-probe-time={times[index]}>{fmt(times[index])} fs</dd></div>
       {data.field_components.map((key,i)=><div key={key}><dt>{key}</dt><dd data-probe-component={key} data-value={data.electric[index][i]}>{fmt(data.electric[index][i])}</dd></div>)}</dl>
     <p className="studio-muted">Native Meep interpolation at the requested probe coordinate. Electric fields use arbitrary source units.</p>
+    {!!data.dielectric_tensors?.length&&<section aria-label="Constitutive tensor samples"><h3>Dielectric tensors</h3>
+      {data.dielectric_tensors.map(row=><details key={row.object_id}><summary>{row.object_id} · polar {row.polar_deg}° · azimuth {row.azimuth_deg}°</summary>
+        <table aria-label={row.object_id+' relative permittivity'}><caption>Relative permittivity ε in scene x, y, z</caption><tbody>
+          {row.epsilon_relative_xyz.map((values,i)=><tr key={i}><th scope="row">{['x','y','z'][i]}</th>{values.map((v,j)=><td key={j}>{fmt(v)}</td>)}</tr>)}</tbody></table>
+        {row.position_um?<p>Native inverse tensor sampled at ({row.position_um.map(fmt).join(', ')}) µm. Maximum component error {row.maximum_inverse_error?.toExponential(2)}.</p>:
+          <p>This region has no homogeneous three-cell neighborhood for a native tensor check.</p>}</details>)}
+    </section>}
     <button className="studio-action" onClick={()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));a.href=url;a.download='point-probe-'+id.slice(0,8)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}>Export probe trace JSON</button>
   </section>;
 }

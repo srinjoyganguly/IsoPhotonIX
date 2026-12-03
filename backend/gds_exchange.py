@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 import tempfile
 
-from .geometry_draft import EPS, evaluate_material, geometry_bounds, validate_geometry, validate_polygon
+from .geometry_draft import EPS, material_reference_index, geometry_bounds, validate_geometry, validate_polygon
 from .process_stack import canonical_sha, mapped_layer, validate_hierarchy, validate_process
 
 MAX_GDS_BYTES=4*1024*1024
@@ -271,7 +271,7 @@ def _scene(cell,h,stack):
             objects.append({'id':f'boundary-{len(objects)+1}','name':row['name'],'kind':'polygon','visible':True,
                   'position':dict(x=x,y=y,z=(low+high)/2),'size':dict(x=max(xmax-xmin,.001),y=max(ymax-ymin,.001),z=high-low),
                   'radius':1.,'inner_radius':0.,'rotation_deg':0.,'material_id':material['id'],
-                  'refractive_index':evaluate_material(material,material['reference_wavelength_um'])['n'],
+                  'refractive_index':material_reference_index(material),
                   'vertices':local,'holes':[]})
             if len(objects)>512:raise ValueError('Flattened GDS exceeds the editable limit of 512 solids.')
     bounds=[geometry_bounds(o) for o in objects]
