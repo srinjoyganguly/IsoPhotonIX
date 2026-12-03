@@ -1,0 +1,5 @@
+{
+  "controls": "A 0.23 um homogeneous layer with active n=2.25 at both exact stripe endpoints, dormant n=8, 0.8 um period, 32 cells, +30 degree incidence at 1.55 um, n=2.25/1 external half spaces. The continuously occupied medium and map must be identical to explicit single-material controls at both fills and displaced stripe centers +/-0.37. Save actual optical fields and signed scattering for four native solves.",
+  "gates": "All native material maps, reference amplitudes, signed order powers, masks and actual complete complex electric field must agree bitwise with the same homogeneous control. Check finite nonzero reflection. Any strictly positive high-index fraction, including the nearest floats to zero and one, requires the high-index mesh criterion. Both exterior half-spaces always participate. A missing/invalid index remains rejected even if its physical area is zero.",
+  "limits": "Only exact geometric limits are simplified. A small nonzero fill is never rounded to a homogeneous film."
+}
