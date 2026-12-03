@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "scope": "Exact archived r24 nominal-window 180-degree isolated bend (single descending-leg launch) and 100 nm open curved coupler (bus launch) for Ansys/Tidy3D geometry. Two independent signed straight sources per geometry; eight native GPU runs in total. This is a matched physical waveform test; no closed-ring replay or reciprocal reverse column is assumed.",
+  "raw_inputs": [
+    {
+      "stem": "lumerical-r24-bus-reference-bus",
+      "original_id": "a4cafce50d66425caaeac04bc9e5d35d",
+      "original_receipt_sha256": "2b752fbd730491c654ee89027418061b6dafd32979795a3271bcd267fe029c83",
+      "original_trace_sha256": "a47094bdb42a787ebc6a0ef297568d29f7495ea253ca7cccc622a44b1c588652",
+      "duration_um_c": 160.0,
+      "initial_pulse_end_um_c": 57.14285714285714
+    },
+    {
+      "stem": "lumerical-r24-leg-reference-leg",
+      "original_id": "335619bccccf4dd38d596b3079969cc0",
+      "original_receipt_sha256": "a47ed8f9dc98645a775f08f62fb4efeac387c97dc99ba7cfc9ec2289464d4bdf",
+      "original_trace_sha256": "5a75495998bddd6a105d6e0ba545b9f8170f17737d501f3e06294a964eb8c94b",
+      "duration_um_c": 160.0,
+      "initial_pulse_end_um_c": 57.14285714285714
+    },
+    {
+      "stem": "lumerical-r24-bend-leg",
+      "original_id": "ddeac9c9044748ff880f22ca8fb344f7",
+      "original_receipt_sha256": "d6799fa63c04fc22a0af9237f975f394546457dd44569a2044b5d4d6b1680945",
+      "original_trace_sha256": "c29350b9a5d4d93e499a9fc3a40f8af3597c481a1887c3dd1c2a71fa72f1585f",
+      "duration_um_c": 160.0,
+      "initial_pulse_end_um_c": 57.14285714285714
+    },
+    {
+      "stem": "lumerical-r24-coupler-bus",
+      "original_id": "dd93b03e14ff446d8b94a394812ec36a",
+      "original_receipt_sha256": "df85a0719386290c1437e7ac739e2ff051a0e6676d524146224a7beb5ee589f0",
+      "original_trace_sha256": "4941446574aed79fb6de8f238bdaf2bedd55e366fb41ec1e2e519df3b635126f",
+      "duration_um_c": 160.0,
+      "initial_pulse_end_um_c": 57.14285714285714
+    },
+    {
+      "stem": "tidy3d-r24-bus-reference-bus",
+      "original_id": "94afc3cd23634fd1b9c443b238b94d15",
+      "original_receipt_sha256": "27cc41efad6194641b793369474e541da22a87e73d129f6833429f211c4c2a9e",
+      "original_trace_sha256": "c5e02e320168875d68952f84568d23b0d7952dcd868e54fe993c7757ebdf347a",
+      "duration_um_c": 190.0,
+      "initial_pulse_end_um_c": 57.14285714285714
+    },
+    {
+      "stem": "tidy3d-r24-leg-reference-leg",
+      "original_id": "ae58eb2eb0d74626839ffec79a156bee",
+      "original_receipt_sha256": "b68cb75cacf43eaa3e931e4260acf2ae62b0526959ca5d8a4a4696d1399fc878",
+      "original_trace_sha256": "31fd8535163871c5ec9457309044c655ee0405aa106f557c544419a7c97143e1",
+      "duration_um_c": 190.0,
+      "initial_pulse_end_um_c": 57.14285714285714
+    },
+    {
+      "stem": "tidy3d-r24-bend-leg",
+      "original_id": "db53cdf0b0564976a916de0e140b3709",
+      "original_receipt_sha256": "e9da73a11e7b6ff2a72640129a63b0da4ae21fc4950579b381b922e90704e57d",
+      "original_trace_sha256": "c63674d86fe377db0f350a2e326fde7215c3a164e6ead5ac966c4421339d7378",
+      "duration_um_c": 190.0,
+      "initial_pulse_end_um_c": 57.14285714285714
+    },
+    {
+      "stem": "tidy3d-r24-coupler-bus",
+      "original_id": "4b29cc59d0f9419d93672406aab5ce40",
+      "original_receipt_sha256": "d0ef3d5095890f84ec5c83a16b7269d7dd6b03292813d4dff51aa16da760f065",
+      "original_trace_sha256": "97116de519bd461d7868a1a8e18a607407cbf46be75b3b011b3d1f670413b9a4",
+      "duration_um_c": 190.0,
+      "initial_pulse_end_um_c": 57.14285714285714
+    }
+  ],
+  "change": "Replay original config snapshot verbatim except source switch end from 8/0.14 to 12/0.14 um/c. Preserve original 160/190 um/c duration, mesh, coordinate system, all source and monitor placements/signs/apertures, reciprocal numerical material rule, modes, spectrum and dtype. Require native material volume, source material and mode profile hashes, plane hashes, grid/steps and package versions to agree. Source code versions are explicitly recorded; numerical replay compatibility has a separate unchanged-input control.",
+  "measurements": "Reconstruct all measured bend and bus-launch coupler channels with the original overlap convention. Compute unsubtracted source/incident spectral ratio, normalized optical amplitudes, absolute power changes, wrapped 12-minus-8 phase, and direct weak reflection magnitude/phase eligibility across 1.50\u20131.60 um. Compare 80% vs full windows with existing honest quality masks for each waveform, preserving both agreement and new failures. No phase fit, wavelength shift, discarded bins, interpolation between unmatched stages or assumed equality between isolated and loaded results.",
+  "gates": "Preregister waveform sensitivity on jointly qualified channels: abs power change <=0.02 and abs wrapped phase change <=0.10 rad. Report full 201-bin masks/counts and exact center values, numerical weak returns even when phase ineligible. Classifying a stable observable under this single perturbation does not establish mesh/material or commercial calibration.",
+  "provenance": "Each source/target needs a distinct CUDA acquisition record, native real duration/grid, actual event and synchronized stepping plus stage wall time. Source provenance and SHA-256 on every raw compressed modal trace. Primary finite-width matched arc qualification proceeds first; no paid or remote solver execution."
+}

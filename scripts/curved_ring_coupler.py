@@ -89,7 +89,7 @@ def acquire(vendor,r,role,launch,workdir,duration_scale=1):
     return acquire_config(config, f'{vendor}-r{r}-{role}-{launch}', workdir, half_ring_inverse)
 
 
-def acquire_config(config, stem, workdir, material_builder, extra_sources=()):
+def acquire_config(config, stem, workdir, material_builder, extra_sources=(), terminal_boundaries=None, terminal_decay=None, waveform_probe=None):
     """Measure complex modal waves on axis-normal registered planes in one CUDA volume."""
     started=time.monotonic()
     directory=Path(workdir); directory.mkdir(exist_ok=True,parents=True)
@@ -124,14 +124,18 @@ def acquire_config(config, stem, workdir, material_builder, extra_sources=()):
     bnd=fdtdx.BoundaryConfig(**{f'thickness_grid_{s}{a}':pml for s in ('min','max') for a in 'xyz'},
                              **{f'boundary_type_{s}{a}':'pml' for s in ('min','max') for a in 'xyz'})
     bounds,constraints=fdtdx.boundary_objects_from_config(bnd,volume)
+    terminal_objects = []
+    if terminal_boundaries is not None:
+        terminal_objects, terminal_constraints = terminal_boundaries(fdtdx, g)
+        constraints = [*constraints, *terminal_constraints]
     source_wave=fdtdx.WaveCharacter(wavelength=1.55e-6)
     source=fdtdx.ModePlaneSource(name='launch',partial_grid_shape=tuple(source_port['size']),mode_index=0,
         filter_pol='te',direction=direction,wave_character=source_wave,
         temporal_profile=fdtdx.GaussianPulseProfile(spectral_width=fdtdx.WaveCharacter(frequency=.14*LIGHT*1e6/(2*np.pi)),center_wave=source_wave),
-        switch=fdtdx.OnOffSwitch(end_time=PULSE_END*1e-6/LIGHT))
+        switch=fdtdx.OnOffSwitch(end_time=config.get('pulse_end_um_c',PULSE_END)*1e-6/LIGHT))
     pos=list(source_port['start']);pos[axis]-=sign*round(.5*r)
     constraints=list(constraints)+[source.set_grid_coordinates(axes=(0,1,2),sides=('-','-','-'),coordinates=tuple(pos))]
-    objects,arrays,params,sim,_=fdtdx.place_objects(object_list=[volume,*bounds.values(),source],
+    objects,arrays,params,sim,_=fdtdx.place_objects(object_list=[volume,*bounds.values(),*terminal_objects,source],
         config=sim,constraints=constraints,key=key)
     inverse=material_builder(g,role)
     material_hash=fingerprint(inverse)
@@ -150,6 +154,7 @@ def acquire_config(config, stem, workdir, material_builder, extra_sources=()):
     native=native.aset('_E',jax.device_put(e,target)).aset('_H',jax.device_put(h,target))
     objects=objects.aset('object_list',[native if item.name=='launch' else item for item in objects.object_list])
     source_sha=fingerprint(np.stack([e,h]))
+    waveform = waveform_probe(native,sim) if waveform_probe is not None else None
     native_ep_sha=fingerprint(np.asarray(native._inv_permittivity))
     if not max(g['top_index'],g['substrate_index'])<float(np.real(n))<g['silicon_index']:raise ValueError('Unguided launch mode.')
     weights=[]; bases={}; mode_neff=[];edges=[]; signatures=[]
@@ -175,9 +180,19 @@ def acquire_config(config, stem, workdir, material_builder, extra_sources=()):
         del raw_links
     del inverse
     dt=sim.time_step_duration*LIGHT*1e6; stride=max(1,int(.2/dt))
+    attenuation = None
+    if terminal_decay is not None:
+        attenuation = jax.device_put(terminal_decay(g, dt), target)
     def step(carry,mat):
-        if is_device:return forward_lossless_xy(carry,sim,objects,mat)
-        return forward(state=carry,config=sim,objects=objects,key=key,record_detectors=False,record_boundaries=False,simulate_boundaries=True)
+        if is_device:
+            time_index, updated = forward_lossless_xy(carry,sim,objects,mat)
+        else:
+            time_index, updated = forward(state=carry,config=sim,objects=objects,key=key,
+                record_detectors=False,record_boundaries=False,simulate_boundaries=True)
+        if attenuation is not None:
+            f = updated.fields
+            updated = updated.aset('fields',f.aset('E',f.E*attenuation).aset('H',f.H*attenuation))
+        return time_index, updated
     def sample(carry,mat):
         prior=jax.lax.fori_loop(0,stride-1,lambda i,st:step(st,mat),carry)
         following=step(prior,mat); old=prior[1].fields; new=following[1].fields
@@ -195,25 +210,49 @@ def acquire_config(config, stem, workdir, material_builder, extra_sources=()):
     def evolve(st,mat):return jax.lax.scan(lambda carry,_:sample(carry,mat),st,None,length=chunk)
     jax.block_until_ready((state,weights,links))
     with timer.compile(): compiled=jax.jit(evolve,donate_argnums=(0,)).lower(state,links).compile()
-    traces=[]
+    traces=[]; diagnostics=[]
+    check_fields = config.get('whole_field_diagnostic', False)
+    @jax.jit
+    def field_statistics(e, h):
+        return jnp.stack([jnp.maximum(jnp.max(abs(e)),jnp.max(abs(h))),
+                          jnp.mean(e**2)+jnp.mean(h**2)])
     timer.begin_steps()
-    for i in range(batches):
-        with timer.step():
-            state,signal=compiled(state,links);jax.block_until_ready((state,signal))
-        signals=np.asarray(signal)
-        if not np.isfinite(signals).all():raise ValueError('Nonfinite numerical signal.')
-        traces.append(signals)
-    timer.end_steps()
+    try:
+        for i in range(batches):
+            with timer.step():
+                state,signal=compiled(state,links);jax.block_until_ready((state,signal))
+            signals=np.asarray(signal)
+            finite=np.isfinite(signals).all()
+            if check_fields:
+                f = state[1].fields
+                stats=np.asarray(field_statistics(f.E,f.H)).tolist()
+                diagnostics.append([int(state[0]),*[float(v) if np.isfinite(v) else None for v in stats]])
+                finite = finite and np.isfinite(stats).all()
+            if not finite:
+                if check_fields:
+                    timer.end_steps()
+                    perf=timer.report(shape=shape,steps=int(state[0]),dt_seconds=sim.time_step_duration,spacing_um=dx,pml_cells=pml)
+                    failed=dict(config=config,sources=sources,versions=versions,device=str(target),device_name=target.device_kind,
+                                reason='Nonfinite modal signal or whole-volume field norm',diagnostics=diagnostics,
+                                performance=perf,wall_s=time.monotonic()-started)
+                    with tempfile_file(directory/(stem+'.failed.json'),'w') as out:json.dump(failed,out,allow_nan=False)
+                raise ValueError('Nonfinite numerical signal.')
+            traces.append(signals)
+    finally:
+        timer.end_steps()
     if state[1].fields.E.device!=target:raise RuntimeError('Final field left requested GPU.')
     steps=int(state[0]); perf=timer.report(shape=shape,steps=steps,dt_seconds=sim.time_step_duration,spacing_um=dx,pml_cells=pml)
     traced=np.concatenate(traces)
     data=dict(time_um_c=dt*stride*np.arange(1,len(traced)+1),projections=traced,
               neff=np.asarray(mode_neff),basis_wavelengths_um=basis_um)
+    if check_fields:
+        data['field_statistics_step_peak_meansquare'] = np.asarray(diagnostics)
     with tempfile_file(arrays_file,'wb') as out:np.savez_compressed(out,**data)
     report=dict(config=config,sources=sources,versions=versions,device=str(target),device_name=target.device_kind,
                 source_profile_hash=source_sha,source_material_hash=native_ep_sha,source_neff=float(np.real(n)),
                 plane_material_hash=signatures,mode_edge_fraction=edges,material_sha256=material_hash,
                 performance=perf,wall_s=time.monotonic()-started,arrays_sha256=file_sha(arrays_file))
+    if waveform is not None: report['source_waveform'] = waveform
     if config.get('study')=='straight-registration':
         report['quasi_te_fraction']=[bases[h][1]['ey_transverse_fraction'] for h in signatures]
         report['precision']='float32 FDTD; complex128 host Fourier projection'

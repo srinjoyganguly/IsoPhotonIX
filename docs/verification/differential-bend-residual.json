@@ -1,0 +1,533 @@
+{
+  "schema": 1,
+  "protocol_sha256": "2e4ced501bf102c8212f6c9b7b411526e9cf278bad4270967473a29bd92b631a",
+  "cases": {
+    "90": {
+      "source_and_aperture_digests_match": true,
+      "stages": {
+        "damped": {
+          "raw_sha256": "1b1a32bdcdbf4aff43494eee43b61ba2fbb1c748540d032ba4a468e469000f88",
+          "whole_field_residual": 0.00014193935382863306,
+          "qualifies_original_1e_minus4_decay_gate": false,
+          "center_through_power": 1.0000165606800566,
+          "center_back_amp": 0.01386332078715569,
+          "spatial": {
+            "reference": "lumerical-r20-90-x-nominal-t2-matched-loss",
+            "reference_arrays_sha256": "1b1a32bdcdbf4aff43494eee43b61ba2fbb1c748540d032ba4a468e469000f88",
+            "source_sha256": "4cc7f0399a5a7ffafd35af983b32baea3e334b7974b98aa0299cadd86fd96a80",
+            "material_sha256": "b09d64b4842095ac8f62748dd06a084bac9eb079a0b79e5c2c8d8d5295a4afaa",
+            "protocol_sha256": "2e4ced501bf102c8212f6c9b7b411526e9cf278bad4270967473a29bd92b631a",
+            "worker_sha256": "e464718006f082078045bfc12b9516b5457a6c05129edd872f46e1df241e57db",
+            "worker_wall_s": 64.76115353400019,
+            "energy_scope": "Unweighted sum of E and normalized H mean-square in native units.",
+            "samples": 224,
+            "sample_dt_um_c": 0.17147302994931884,
+            "window_um_c": 38.40995870864742,
+            "regions": {
+              "external_pml": {
+                "sample_sites": 814500,
+                "fraction_of_total": 0.00014572128368731712,
+                "electric_fraction": 0.31953630680620176,
+                "mean_field_fraction": 0.9918131718926345
+              },
+              "remaining_interior": {
+                "sample_sites": 289480,
+                "fraction_of_total": 0.20058945011165036,
+                "electric_fraction": 0.4211719680447851,
+                "mean_field_fraction": 0.9268425909930738
+              },
+              "terminal_supports_interior": {
+                "sample_sites": 170520,
+                "fraction_of_total": 0.012678582168024043,
+                "electric_fraction": 0.5137834411736477,
+                "mean_field_fraction": 0.925760999302968
+              },
+              "five_cell_source_aperture": {
+                "sample_sites": 8000,
+                "fraction_of_total": 0.7865862464366384,
+                "electric_fraction": 0.40212996137970913,
+                "mean_field_fraction": 0.9996702567976942
+              }
+            },
+            "whole": {
+              "sample_sites": 1282500,
+              "fraction_of_total": 1.0,
+              "electric_fraction": 0.40735315919022347,
+              "mean_field_fraction": 0.9841235858224076
+            },
+            "peak_mean_square_voxel_index_xyz": [
+              50,
+              47,
+              45
+            ],
+            "final_norm_difference_relative": 9.87908689180513e-08,
+            "timing": {
+              "schema": 1,
+              "acquisition_id": "3d8046f158a34dde8da0462636a41f0d",
+              "platform": "gpu",
+              "device": "cuda:0",
+              "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+              "grid_shape": [
+                150,
+                95,
+                90
+              ],
+              "cells": 1282500,
+              "spacing_um": 0.05,
+              "pml_cells": 15,
+              "steps": 8736,
+              "dt_seconds": 9.532874347655028e-17,
+              "simulated_time_fs": 832.7919030111432,
+              "compile_seconds": 1.4821971469991695,
+              "synchronized_step_seconds": 52.60291157099164,
+              "step_batches": 91,
+              "cuda_event_elapsed_seconds": 50.85387774658203,
+              "cuda_event_note": null,
+              "kernel_active_seconds": null,
+              "kernel_count": null,
+              "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+              "stage_through_steps_seconds": 54.11905751999984,
+              "million_cell_steps_per_second": 212.99049169321088
+            }
+          },
+          "native_time_trace": {
+            "window_um_c": 39.95321597819131,
+            "late_mean_over_pulse_peak": -0.0017282743171516323,
+            "late_ac_rms_over_peak": 0.00028070052181147304,
+            "late_demeaned_hann_optical_fft_bin_count": 1,
+            "late_demeaned_hann_optical_fraction": 1.4982149948297417e-12,
+            "first_two_samples_over_peak": [
+              0.0,
+              1.200199230057295e-12
+            ],
+            "global_log_norm_slope_per_um_c": -6.498338028438642e-05
+          },
+          "native_performance": {
+            "schema": 1,
+            "acquisition_id": "fb07a08572d24652895f5fe9aa35ef0d",
+            "platform": "gpu",
+            "device": "cuda:0",
+            "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "grid_shape": [
+              150,
+              95,
+              90
+            ],
+            "cells": 1282500,
+            "spacing_um": 0.05,
+            "pml_cells": 15,
+            "steps": 8736,
+            "dt_seconds": 9.532874347655028e-17,
+            "simulated_time_fs": 832.7919030111432,
+            "compile_seconds": 1.269109592998575,
+            "synchronized_step_seconds": 47.92786386499756,
+            "step_batches": 91,
+            "cuda_event_elapsed_seconds": 46.35148519897461,
+            "cuda_event_note": null,
+            "kernel_active_seconds": null,
+            "kernel_count": null,
+            "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+            "stage_through_steps_seconds": 56.82725815400045,
+            "million_cell_steps_per_second": 233.76631246406106
+          },
+          "native_wall_s": 60.67472877900036
+        },
+        "continuous": {
+          "raw_sha256": "934c607dc384ace42391a38863bed20a13a862a58d8db197983ac8ef04d31082",
+          "whole_field_residual": 0.00013082204320723616,
+          "qualifies_original_1e_minus4_decay_gate": false,
+          "center_through_power": 1.0000755854964323,
+          "center_back_amp": 4.3371263902751115e-05,
+          "spatial": {
+            "reference": "lumerical-r20-90-continuous-null-t2",
+            "reference_arrays_sha256": "934c607dc384ace42391a38863bed20a13a862a58d8db197983ac8ef04d31082",
+            "source_sha256": "4cc7f0399a5a7ffafd35af983b32baea3e334b7974b98aa0299cadd86fd96a80",
+            "material_sha256": "58c28fc302bdb7ab3500a16c4c9a793117fbe345ce70bc07a030d2eb8919bf64",
+            "protocol_sha256": "2e4ced501bf102c8212f6c9b7b411526e9cf278bad4270967473a29bd92b631a",
+            "worker_sha256": "e464718006f082078045bfc12b9516b5457a6c05129edd872f46e1df241e57db",
+            "worker_wall_s": 59.1518691149995,
+            "energy_scope": "Unweighted sum of E and normalized H mean-square in native units.",
+            "samples": 224,
+            "sample_dt_um_c": 0.17147302994931884,
+            "window_um_c": 38.40995870864742,
+            "regions": {
+              "external_pml": {
+                "sample_sites": 814500,
+                "fraction_of_total": 0.001575387438526579,
+                "electric_fraction": 0.22520951607632733,
+                "mean_field_fraction": 0.4529184059909103
+              },
+              "remaining_interior": {
+                "sample_sites": 289480,
+                "fraction_of_total": 0.19606127065444987,
+                "electric_fraction": 0.411863311256289,
+                "mean_field_fraction": 0.9381771327211426
+              },
+              "terminal_supports_interior": {
+                "sample_sites": 170520,
+                "fraction_of_total": 0.042630967183668954,
+                "electric_fraction": 0.33506244307093175,
+                "mean_field_fraction": 0.6634065867027824
+              },
+              "five_cell_source_aperture": {
+                "sample_sites": 8000,
+                "fraction_of_total": 0.7597323747233549,
+                "electric_fraction": 0.4023528389972326,
+                "mean_field_fraction": 0.9993511376633021
+              }
+            },
+            "whole": {
+              "sample_sites": 1282500,
+              "fraction_of_total": 1.0,
+              "electric_fraction": 0.4010697502466085,
+              "mean_field_fraction": 0.972174800134314
+            },
+            "peak_mean_square_voxel_index_xyz": [
+              50,
+              47,
+              45
+            ],
+            "final_norm_difference_relative": 0.0,
+            "timing": {
+              "schema": 1,
+              "acquisition_id": "1a2194b36ca34ea28aa8ba1c7ddc828c",
+              "platform": "gpu",
+              "device": "cuda:0",
+              "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+              "grid_shape": [
+                150,
+                95,
+                90
+              ],
+              "cells": 1282500,
+              "spacing_um": 0.05,
+              "pml_cells": 15,
+              "steps": 8736,
+              "dt_seconds": 9.532874347655028e-17,
+              "simulated_time_fs": 832.7919030111432,
+              "compile_seconds": 1.4704410369995458,
+              "synchronized_step_seconds": 46.4169892630016,
+              "step_batches": 91,
+              "cuda_event_elapsed_seconds": 44.86551040649416,
+              "cuda_event_note": null,
+              "kernel_active_seconds": null,
+              "kernel_count": null,
+              "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+              "stage_through_steps_seconds": 47.915541667998696,
+              "million_cell_steps_per_second": 241.37541400020325
+            }
+          },
+          "native_time_trace": {
+            "window_um_c": 39.95321597819131,
+            "late_mean_over_pulse_peak": -0.0019751220090233673,
+            "late_ac_rms_over_peak": 0.0004634690249633776,
+            "late_demeaned_hann_optical_fft_bin_count": 1,
+            "late_demeaned_hann_optical_fraction": 9.264215186242099e-13,
+            "first_two_samples_over_peak": [
+              0.0,
+              1.2003808040908658e-12
+            ],
+            "global_log_norm_slope_per_um_c": -8.150971285766779e-05
+          },
+          "native_performance": {
+            "schema": 1,
+            "acquisition_id": "2d98047d14994d6f944ddc53bfb76e1c",
+            "platform": "gpu",
+            "device": "cuda:0",
+            "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "grid_shape": [
+              150,
+              95,
+              90
+            ],
+            "cells": 1282500,
+            "spacing_um": 0.05,
+            "pml_cells": 15,
+            "steps": 8736,
+            "dt_seconds": 9.532874347655028e-17,
+            "simulated_time_fs": 832.7919030111432,
+            "compile_seconds": 1.2604792459987948,
+            "synchronized_step_seconds": 47.97870488401168,
+            "step_batches": 91,
+            "cuda_event_elapsed_seconds": 46.383141479492195,
+            "cuda_event_note": null,
+            "kernel_active_seconds": null,
+            "kernel_count": null,
+            "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+            "stage_through_steps_seconds": 57.46233920800114,
+            "million_cell_steps_per_second": 233.51860011822808
+          },
+          "native_wall_s": 61.544267365999985
+        }
+      },
+      "residual_damped_over_continuous": 1.0849804081089445,
+      "preregistered_factor_two_consistency": true,
+      "abs_center_through_change": 3.5516173054675004e-05,
+      "abs_center_backward_change": 0.013847580955199713
+    },
+    "270": {
+      "source_and_aperture_digests_match": true,
+      "stages": {
+        "damped": {
+          "raw_sha256": "9d168d8e3d11f7ebdaaa60151e96a92b01c333032ccb1c7d8a7e2e35f9320038",
+          "whole_field_residual": 0.00011285748499704709,
+          "qualifies_original_1e_minus4_decay_gate": false,
+          "center_through_power": 1.0000252855256448,
+          "center_back_amp": 0.0157504771509591,
+          "spatial": {
+            "reference": "lumerical-r20-270-x-nominal-t2-matched-loss",
+            "reference_arrays_sha256": "9d168d8e3d11f7ebdaaa60151e96a92b01c333032ccb1c7d8a7e2e35f9320038",
+            "source_sha256": "5d1f009c689b62570879715fb7cfde9beea4e4f9e4a05cb2a4bfd3f1ea3e428b",
+            "material_sha256": "b09d64b4842095ac8f62748dd06a084bac9eb079a0b79e5c2c8d8d5295a4afaa",
+            "protocol_sha256": "2e4ced501bf102c8212f6c9b7b411526e9cf278bad4270967473a29bd92b631a",
+            "worker_sha256": "e464718006f082078045bfc12b9516b5457a6c05129edd872f46e1df241e57db",
+            "worker_wall_s": 61.54159062799954,
+            "energy_scope": "Unweighted sum of E and normalized H mean-square in native units.",
+            "samples": 224,
+            "sample_dt_um_c": 0.17147302994931884,
+            "window_um_c": 38.40995870864742,
+            "regions": {
+              "external_pml": {
+                "sample_sites": 814500,
+                "fraction_of_total": 0.00013373371657211228,
+                "electric_fraction": 0.2860989131194866,
+                "mean_field_fraction": 0.9915334663944146
+              },
+              "remaining_interior": {
+                "sample_sites": 289480,
+                "fraction_of_total": 0.19992617486595465,
+                "electric_fraction": 0.27982860143466104,
+                "mean_field_fraction": 0.9038378863537071
+              },
+              "terminal_supports_interior": {
+                "sample_sites": 170520,
+                "fraction_of_total": 0.013711514264520016,
+                "electric_fraction": 0.21278491891833232,
+                "mean_field_fraction": 0.8989261915551918
+              },
+              "five_cell_source_aperture": {
+                "sample_sites": 8000,
+                "fraction_of_total": 0.7862285771529531,
+                "electric_fraction": 0.26213876074013903,
+                "mean_field_fraction": 0.9995714459084101
+              }
+            },
+            "whole": {
+              "sample_sites": 1282500,
+              "fraction_of_total": 1.0,
+              "electric_fraction": 0.2650019112982616,
+              "mean_field_fraction": 0.9790507277507415
+            },
+            "peak_mean_square_voxel_index_xyz": [
+              100,
+              47,
+              45
+            ],
+            "final_norm_difference_relative": 0.0,
+            "timing": {
+              "schema": 1,
+              "acquisition_id": "99fe4009a6ce4976bc3f45c02f47606b",
+              "platform": "gpu",
+              "device": "cuda:0",
+              "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+              "grid_shape": [
+                150,
+                95,
+                90
+              ],
+              "cells": 1282500,
+              "spacing_um": 0.05,
+              "pml_cells": 15,
+              "steps": 8736,
+              "dt_seconds": 9.532874347655028e-17,
+              "simulated_time_fs": 832.7919030111432,
+              "compile_seconds": 1.4596651970005041,
+              "synchronized_step_seconds": 48.892669257991656,
+              "step_batches": 91,
+              "cuda_event_elapsed_seconds": 47.284187805175776,
+              "cuda_event_note": null,
+              "kernel_active_seconds": null,
+              "kernel_count": null,
+              "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+              "stage_through_steps_seconds": 50.383323538000695,
+              "million_cell_steps_per_second": 229.1533714569835
+            }
+          },
+          "native_time_trace": {
+            "window_um_c": 39.95321597819131,
+            "late_mean_over_pulse_peak": -0.0013082009768124677,
+            "late_ac_rms_over_peak": 0.0002735572052712813,
+            "late_demeaned_hann_optical_fft_bin_count": 1,
+            "late_demeaned_hann_optical_fraction": 8.814643046714201e-13,
+            "first_two_samples_over_peak": [
+              0.0,
+              5.058387347844396e-13
+            ],
+            "global_log_norm_slope_per_um_c": -0.00022177382068040992
+          },
+          "native_performance": {
+            "schema": 1,
+            "acquisition_id": "3af2fa5d6eaf48ffbe13187b0496f73a",
+            "platform": "gpu",
+            "device": "cuda:0",
+            "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "grid_shape": [
+              150,
+              95,
+              90
+            ],
+            "cells": 1282500,
+            "spacing_um": 0.05,
+            "pml_cells": 15,
+            "steps": 8736,
+            "dt_seconds": 9.532874347655028e-17,
+            "simulated_time_fs": 832.7919030111432,
+            "compile_seconds": 1.3203789430008328,
+            "synchronized_step_seconds": 48.024856276995706,
+            "step_batches": 91,
+            "cuda_event_elapsed_seconds": 46.36918289184569,
+            "cuda_event_note": null,
+            "kernel_active_seconds": null,
+            "kernel_count": null,
+            "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+            "stage_through_steps_seconds": 57.009403448999365,
+            "million_cell_steps_per_second": 233.29419114507104
+          },
+          "native_wall_s": 61.45269186099904
+        },
+        "continuous": {
+          "raw_sha256": "c431a71ea849dacb5cd2ab81ef2729da483ffd1a338f18e4d2b3ed812a4d9a47",
+          "whole_field_residual": 0.00010387805019078315,
+          "qualifies_original_1e_minus4_decay_gate": false,
+          "center_through_power": 1.00006468838781,
+          "center_back_amp": 1.8732680641746777e-05,
+          "spatial": {
+            "reference": "lumerical-r20-270-continuous-null-t2",
+            "reference_arrays_sha256": "c431a71ea849dacb5cd2ab81ef2729da483ffd1a338f18e4d2b3ed812a4d9a47",
+            "source_sha256": "5d1f009c689b62570879715fb7cfde9beea4e4f9e4a05cb2a4bfd3f1ea3e428b",
+            "material_sha256": "58c28fc302bdb7ab3500a16c4c9a793117fbe345ce70bc07a030d2eb8919bf64",
+            "protocol_sha256": "2e4ced501bf102c8212f6c9b7b411526e9cf278bad4270967473a29bd92b631a",
+            "worker_sha256": "e464718006f082078045bfc12b9516b5457a6c05129edd872f46e1df241e57db",
+            "worker_wall_s": 58.60563708900008,
+            "energy_scope": "Unweighted sum of E and normalized H mean-square in native units.",
+            "samples": 224,
+            "sample_dt_um_c": 0.17147302994931884,
+            "window_um_c": 38.40995870864742,
+            "regions": {
+              "external_pml": {
+                "sample_sites": 814500,
+                "fraction_of_total": 0.001944383587481817,
+                "electric_fraction": 0.13942890148262033,
+                "mean_field_fraction": 0.3739819100917586
+              },
+              "remaining_interior": {
+                "sample_sites": 289480,
+                "fraction_of_total": 0.19369782481949238,
+                "electric_fraction": 0.27599109670721356,
+                "mean_field_fraction": 0.9168644852275936
+              },
+              "terminal_supports_interior": {
+                "sample_sites": 170520,
+                "fraction_of_total": 0.04791216254468352,
+                "electric_fraction": 0.17400573520913987,
+                "mean_field_fraction": 0.6111519179231554
+              },
+              "five_cell_source_aperture": {
+                "sample_sites": 8000,
+                "fraction_of_total": 0.7564456290483422,
+                "electric_fraction": 0.25564540195772667,
+                "mean_field_fraction": 0.999299331039131
+              }
+            },
+            "whole": {
+              "sample_sites": 1282500,
+              "fraction_of_total": 1.0,
+              "electric_fraction": 0.2554488163356732,
+              "mean_field_fraction": 0.9635190418373384
+            },
+            "peak_mean_square_voxel_index_xyz": [
+              100,
+              47,
+              45
+            ],
+            "final_norm_difference_relative": 0.0,
+            "timing": {
+              "schema": 1,
+              "acquisition_id": "3bd5f3e8986a4467b89b3f4569935772",
+              "platform": "gpu",
+              "device": "cuda:0",
+              "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+              "grid_shape": [
+                150,
+                95,
+                90
+              ],
+              "cells": 1282500,
+              "spacing_um": 0.05,
+              "pml_cells": 15,
+              "steps": 8736,
+              "dt_seconds": 9.532874347655028e-17,
+              "simulated_time_fs": 832.7919030111432,
+              "compile_seconds": 1.4290719639993767,
+              "synchronized_step_seconds": 46.218244629990295,
+              "step_batches": 91,
+              "cuda_event_elapsed_seconds": 44.67193783569334,
+              "cuda_event_note": null,
+              "kernel_active_seconds": null,
+              "kernel_count": null,
+              "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+              "stage_through_steps_seconds": 47.672602276999896,
+              "million_cell_steps_per_second": 242.41336056129558
+            }
+          },
+          "native_time_trace": {
+            "window_um_c": 39.95321597819131,
+            "late_mean_over_pulse_peak": -0.0015156985897698762,
+            "late_ac_rms_over_peak": 0.0004346453471785653,
+            "late_demeaned_hann_optical_fft_bin_count": 1,
+            "late_demeaned_hann_optical_fraction": 1.7397047794276727e-12,
+            "first_two_samples_over_peak": [
+              0.0,
+              5.058793661186906e-13
+            ],
+            "global_log_norm_slope_per_um_c": -0.0001477673201794866
+          },
+          "native_performance": {
+            "schema": 1,
+            "acquisition_id": "6589c76ee1f44be79a0e0e12e20f9022",
+            "platform": "gpu",
+            "device": "cuda:0",
+            "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+            "grid_shape": [
+              150,
+              95,
+              90
+            ],
+            "cells": 1282500,
+            "spacing_um": 0.05,
+            "pml_cells": 15,
+            "steps": 8736,
+            "dt_seconds": 9.532874347655028e-17,
+            "simulated_time_fs": 832.7919030111432,
+            "compile_seconds": 1.445683291000023,
+            "synchronized_step_seconds": 46.74540124400119,
+            "step_batches": 91,
+            "cuda_event_elapsed_seconds": 45.185827636718756,
+            "cuda_event_note": null,
+            "kernel_active_seconds": null,
+            "kernel_count": null,
+            "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+            "stage_through_steps_seconds": 56.028284473000895,
+            "million_cell_steps_per_second": 239.67961985218372
+          },
+          "native_wall_s": 59.89217460600048
+        }
+      },
+      "residual_damped_over_continuous": 1.086442080783883,
+      "preregistered_factor_two_consistency": true,
+      "abs_center_through_change": 3.184099605073577e-05,
+      "abs_center_backward_change": 0.015733369030173135
+    }
+  },
+  "scope": "Direct native field measurement on the Ansys r20 straight controls. Whole-volume mean-square uses solver E/H field units without a permittivity weight. The spatial mean-field fraction is the energy of the temporal mean divided by temporal mean-square over the recorded late window. It describes near-static fields at this duration and resolution. No subtraction or refitting enters a bend acceptance gate."
+}
