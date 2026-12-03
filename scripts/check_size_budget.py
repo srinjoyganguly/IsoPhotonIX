@@ -18,7 +18,11 @@ def git(*args, input=None):
 
 
 def check(wheel=None):
-    exceptions = {e['path']: e for e in json.loads(MANIFEST.read_text())['entries']}
+    manifest = json.loads(MANIFEST.read_text())
+    exceptions = {e['path']: e for e in manifest['entries']}
+    relocated = {e['path']: e for e in manifest.get('external_entries', [])}
+    if exceptions.keys() & relocated.keys():
+        raise ValueError('A file is present in both local and external inventories.')
     entries = []
     for row in filter(None, git('ls-files', '--stage', '-z').split(b'\0')):
         state, path = row.decode().split('\t', 1)
@@ -28,7 +32,9 @@ def check(wheel=None):
         entries.append((path, oid))
     sizes = git('cat-file', '--batch-check=%(objectsize)', input=''.join(oid+'\n' for _, oid in entries).encode()).splitlines()
     problems = []
-    missing = exceptions.keys() - {name for name, _ in entries}
+    tracked = {name for name, _ in entries}
+    problems.extend(f'verified external file is still tracked: {name}' for name in sorted(relocated.keys() & tracked))
+    missing = exceptions.keys() - tracked
     problems.extend(f'protected file removed without verified relocation: {name}' for name in sorted(missing))
     source = protected = 0
     for (name, oid), rawsize in zip(entries, sizes, strict=True):
@@ -63,6 +69,7 @@ def check(wheel=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--wheel', type=Path)
+    parser.add_argument('--verify-external', action='store_true', help='retrieve relocated files and verify their registered digests')
     parser.add_argument('--verify-archives', action='store_true', help='rehash the working copies of listed evidence')
     args = parser.parse_args()
     if args.verify_archives:
@@ -73,4 +80,14 @@ if __name__ == '__main__':
             with path.open('rb') as stream:
                 if hashlib.file_digest(stream, 'sha256').hexdigest() != entry['sha256']:
                     raise SystemExit(f'Digest mismatch: {path}')
+    if args.verify_external:
+        import sys
+        import tempfile
+        sys.path.insert(0, str(ROOT))
+        from backend.dataset_catalog import fetch
+        entries = json.loads(MANIFEST.read_text()).get('external_entries', [])
+        with tempfile.TemporaryDirectory(prefix='isophotonix-catalog-audit-') as directory:
+            for i, entry in enumerate(entries):
+                fetch(ROOT, entry['path'], Path(directory) / str(i))
+        print(f'Verified {len(entries)} immutable external files.')
     check(args.wheel)

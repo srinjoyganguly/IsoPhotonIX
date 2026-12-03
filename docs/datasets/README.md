@@ -11,6 +11,18 @@ isophotonix web
 
 Use the same `--data-dir` for both commands if overriding the default state directory. The importer checks the file length (18,336,848 bytes) and SHA-256 `b4be6e0bc88bf82d2b3efccc78028f237b3d80af5056c0ca8ee37314112f0289`. It refuses a changed file and preserves existing data. [Full reference JSON](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v012-calibrated-index.json) · [Dataset inventory with SHA-256, Git IDs and retrieval template](manifest.json)
 
+## Find and restore a reference
+
+The installed catalog lists version-pinned files with their sizes, SHA-256 digests and original Git revision. Network access is used only when you explicitly fetch one. Choose a new output in an existing directory. A verified existing file can be reused offline. A different existing output is preserved.
+
+```bash
+isophotonix datasets list --filter v011-ring
+isophotonix datasets fetch docs/verification/v011-ring-arrays.npz -o ring-arrays.npz
+isophotonix datasets list --filter component-library-mobile --json
+```
+
+Use `--from-file FILE` for an offline transfer with the same checks. Developers running the complete archived calibration receipt audit should restore the ring archive to `docs/verification/v011-ring-arrays.npz` first. See the [original numerical receipt](../verification/v011-ring.json) and [archived files with their retrieval records](manifest.json). This first relocation covers four earlier screenshots and the 107-array ring archive. The original commit and its history remain accessible. The numerical result, including its failed convergence checks, is preserved.
+
 ## Inspect and clean
 
 ```bash
@@ -28,7 +40,7 @@ The source target is below 25 MiB excluding individually inventoried legacy arti
 
 ```bash
 python scripts/check_size_budget.py --verify-archives
-python scripts/check_size_budget.py --wheel dist/isophotonix-0.14.0a1-py3-none-any.whl
+python scripts/check_size_budget.py --wheel dist/isophotonix-0.14.0a3-py3-none-any.whl
 ```
 
 Each retained historic file has an independent digest. Before moving any of these out of Git, verify retrieval from a versioned source and review its licensing and reproduction path. A single gallery import does not restore every archived simulation volume.

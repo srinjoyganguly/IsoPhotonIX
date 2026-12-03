@@ -145,12 +145,6 @@
       "git_blob": "1a76c27b6f9420dfde6fec8fef8e3cc36b814641"
     },
     {
-      "path": "docs/verification/v011-ring-arrays.npz",
-      "bytes": 5415333,
-      "sha256": "b60e8f1590a4f62cd0cc7096bf9417f6bab73fe521289bfe341a5f21e91e64d7",
-      "git_blob": "ad37e960a56947de8b0c1cf7930325fd336add05"
-    },
-    {
       "path": "docs/verification/v011-ring-bare-fsr-arrays.npz",
       "bytes": 475988,
       "sha256": "dfab5a9fd21ed472a9d0b708c77ff181c10cdd9b3bb2a1660e312e6abde9a02e",
@@ -569,6 +563,59 @@
       "bytes": 1942,
       "sha256": "aed8811aecbf2285bc3d18e3544c33eda66e343678e3a2b3fe1b62f88f68af9e",
       "git_blob": "86f763406fb4c0f404751704ea7ff636c36e89f7"
+    }
+  ],
+  "external_entries": [
+    {
+      "path": "docs/isophotonix-studio.png",
+      "title": "Earlier IsoPhotonIX Studio overview",
+      "bytes": 176310,
+      "sha256": "42c282a3701b0be00777144d5a98b83613baf864a89c6623752b74817bcccc55",
+      "git_blob": "72123cf00a223b925303897f0d2d7daede3f6c25",
+      "role": "archived application screenshot",
+      "licensing": "Project documentation; see baseline LICENSE and CREDITS.md",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/public-benchmarks.png",
+      "title": "Earlier public benchmark workspace",
+      "bytes": 295686,
+      "sha256": "a94b65278b2c81d244dbc3978c8ddf89406d7e0358f16b1805210bec71bdcea3",
+      "git_blob": "e288cc5e26bd1ee861f91c2e7f8a743c0c291ff7",
+      "role": "archived application screenshot",
+      "licensing": "Project documentation; see baseline LICENSE and CREDITS.md",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/component-library-mobile.png",
+      "title": "Component library on a narrow viewport",
+      "bytes": 612338,
+      "sha256": "68eff89bb1f91c908b7fc0e4c8ffa8d46085525682ddae1f2ce23f0884a5a6bd",
+      "git_blob": "13e541e3a318871d40cd61b94680da6b8ef37de2",
+      "role": "archived application screenshot",
+      "licensing": "Project documentation; see baseline LICENSE and CREDITS.md",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/component-library-ui.png",
+      "title": "Earlier component library interface",
+      "bytes": 178274,
+      "sha256": "32752070a3e57883dde6a28799b669066a2f78a16777c3d9d24002188a6c6125",
+      "git_blob": "daebf3b0111d32086da97ac0e4dbea488775c2d7",
+      "role": "archived application screenshot",
+      "licensing": "Project documentation; see baseline LICENSE and CREDITS.md",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-ring-arrays.npz",
+      "bytes": 5415333,
+      "sha256": "b60e8f1590a4f62cd0cc7096bf9417f6bab73fe521289bfe341a5f21e91e64d7",
+      "git_blob": "ad37e960a56947de8b0c1cf7930325fd336add05",
+      "title": "Loaded and isolated ring reference campaign",
+      "role": "Numerical archive of 107 arrays. Includes Meep fields, monitor samples and wavelength grid.",
+      "licensing": "Project numerical output; see accompanying vendor-reference provenance in docs/verification/v011-ring.json, baseline LICENSE and CREDITS.md.",
+      "reproduction_guide": "docs/RING_GRATING_CALIBRATION.md",
+      "retrieval_checked": "2026-12-03"
     }
   ]
 }

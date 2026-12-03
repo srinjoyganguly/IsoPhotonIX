@@ -1,0 +1,111 @@
+"""Retrieve one immutable, digest-verified reference file on explicit request."""
+from contextlib import contextmanager
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+from urllib.request import urlopen
+from uuid import uuid4
+
+from .archive_io import open_artifact
+
+
+def catalog(root):
+    manifest = json.loads((Path(root) / 'docs/datasets/manifest.json').read_bytes())
+    revision = manifest['baseline_commit']
+    if not re.fullmatch('[0-9a-f]{40}', revision):
+        raise ValueError('Dataset catalog must identify an immutable revision.')
+    rows = {}
+    for item in [*manifest['entries'], *manifest.get('external_entries', [])]:
+        name = item['path']
+        if (not re.fullmatch(r'docs/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+', name)
+                or '..' in Path(name).parts or name in rows or not re.fullmatch('[0-9a-f]{64}', item['sha256'])
+                or type(item['bytes']) is not int or item['bytes'] <= 0):
+            raise ValueError('Invalid identity, size or checksum in the dataset catalog.')
+        rows[name] = {**item, 'revision': revision,
+                      'url': f'https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/{revision}/{name}'}
+    return rows
+
+
+@contextmanager
+def _directory(path):
+    flags = os.O_DIRECTORY | os.O_RDONLY | os.O_NOFOLLOW
+    path = Path(path).absolute()
+    if '..' in path.parts:
+        raise ValueError('Choose a canonical output directory.')
+    directory = os.open('/', flags)
+    try:
+        for part in path.parts[1:]:
+            child = os.open(part, flags, dir_fd=directory)
+            os.close(directory)
+            directory = child
+        yield directory
+    finally:
+        os.close(directory)
+
+
+def _verify(source, row, sink=None):
+    size, digest = 0, hashlib.sha256()
+    while block := source.read(min(1024 * 1024, row['bytes'] - size + 1)):
+        size += len(block)
+        if size > row['bytes']:
+            raise ValueError('Reference exceeds the registered size.')
+        digest.update(block)
+        if sink is not None:
+            sink.write(block)
+    if size != row['bytes'] or digest.hexdigest() != row['sha256']:
+        raise ValueError('Reference size or SHA-256 differs from the catalog.')
+
+
+def _existing(directory, name, row):
+    try:
+        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+    except FileNotFoundError:
+        return False
+    with os.fdopen(fd, 'rb') as stream:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_size != row['bytes']:
+            raise ValueError('An existing output differs from the registered reference.')
+        _verify(stream, row)
+    return True
+
+
+def fetch(root, identifier, output, *, local_source=None):
+    """Publish a complete, verified reference. Preserve a different existing output."""
+    row = catalog(root).get(identifier)
+    if row is None:
+        raise ValueError('Unknown dataset ID. Use isophotonix datasets list to see available files.')
+    output = Path(output).expanduser().absolute()
+    if output.name in ('', '.', '..'):
+        raise ValueError('Select an output filename inside an existing directory.')
+    with _directory(output.parent) as directory:
+        if _existing(directory, output.name, row):
+            return output
+        name = '.isophotonix-reference-' + uuid4().hex
+        fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=directory)
+        owned = os.fstat(fd)
+        try:
+            with os.fdopen(fd, 'wb') as sink:
+                source = open_artifact(local_source) if local_source is not None else urlopen(row['url'], timeout=45)
+                with source as stream:
+                    _verify(stream, row, sink)
+                sink.flush()
+                os.fsync(sink.fileno())
+            if not os.path.samestat(owned, os.stat(name, dir_fd=directory, follow_symlinks=False)):
+                raise ValueError('The reference staging file changed.')
+            try:
+                os.link(name, output.name, src_dir_fd=directory, dst_dir_fd=directory, follow_symlinks=False)
+            except FileExistsError:
+                if not _existing(directory, output.name, row):
+                    raise ValueError('Output changed during publication.')
+            os.fsync(directory)
+        finally:
+            try:
+                current = os.stat(name, dir_fd=directory, follow_symlinks=False)
+            except FileNotFoundError:
+                current = None
+            if current is not None and os.path.samestat(owned, current):
+                os.unlink(name, dir_fd=directory)
+    return output

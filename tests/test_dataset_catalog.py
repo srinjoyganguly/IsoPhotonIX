@@ -1,0 +1,66 @@
+import concurrent.futures
+from io import BytesIO
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from backend.dataset_catalog import catalog, fetch
+
+ROOT = Path(__file__).resolve().parents[1]
+ID = 'docs/verification/component-library-mobile.png'
+
+
+class DatasetCatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.out = self.root / 'retrieved'
+        import hashlib
+        self.data = b'finite verified reference'
+        manifest = {'baseline_commit': '1' * 40, 'entries': [],
+                    'external_entries': [{'path': ID, 'bytes': len(self.data),
+                                          'sha256': hashlib.sha256(self.data).hexdigest()}]}
+        target = self.root / 'docs/datasets'
+        target.mkdir(parents=True)
+        (target / 'manifest.json').write_text(json.dumps(manifest))
+
+    def test_installed_manifest_has_known_entry_and_unique_ids(self):
+        row = catalog(ROOT)[ID]
+        self.assertEqual(row['bytes'], 612338)
+        self.assertIn('/' + row['revision'] + '/' + ID, row['url'])
+
+    def test_concurrent_readers_recover_verified_file_without_second_download(self):
+        source = self.root / 'source'
+        source.write_bytes(self.data)
+        def get(_):
+            return fetch(self.root, ID, self.out, local_source=source)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+            self.assertEqual(list(pool.map(get, range(15))), [self.out] * 15)
+        source.unlink()
+        self.assertEqual(get(0), self.out)
+        self.assertEqual(self.out.read_bytes(), self.data)
+        self.assertEqual(list(self.root.glob('.isophotonix-reference-*')), [])
+
+    def test_corrupt_short_and_oversize_transfers_leave_no_output(self):
+        for content in (self.data[:-1], self.data + b'x', b'x' * len(self.data)):
+            with self.subTest(content=content), patch('backend.dataset_catalog.urlopen', return_value=BytesIO(content)):
+                with self.assertRaises(ValueError):
+                    fetch(self.root, ID, self.out)
+                self.assertFalse(self.out.exists())
+                self.assertEqual(list(self.root.glob('.isophotonix-reference-*')), [])
+
+    def test_preserves_existing_output_and_refuses_links_and_unknown_ids(self):
+        self.out.write_bytes(b'previous result')
+        with self.assertRaises(ValueError):
+            fetch(self.root, ID, self.out)
+        self.assertEqual(self.out.read_bytes(), b'previous result')
+        link = self.root / 'alias'
+        link.symlink_to(self.out)
+        with self.assertRaises(OSError):
+            fetch(self.root, ID, link)
+        with self.assertRaises(ValueError):
+            fetch(self.root, 'unregistered', self.root/'new')
+        self.assertEqual(self.out.read_bytes(), b'previous result')

@@ -28,7 +28,8 @@ def verify_archives():
             continue
         path = BASE / name
         if not path.is_file() or path.resolve().parent != BASE.resolve():
-            raise ValueError(f"Numerical archive missing for {file.name}: {name}")
+            raise ValueError(f"Numerical archive missing for {file.name}: {name}. For catalogued archives run: "
+                             f"isophotonix datasets fetch docs/verification/{name} -o docs/verification/{name}")
         with path.open("rb") as stream:
             actual = hashlib.file_digest(stream, "sha256").hexdigest()
         if actual != expected:

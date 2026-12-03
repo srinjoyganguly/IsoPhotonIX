@@ -18,3 +18,6 @@ test-results/
 /src/*.egg-info/
 /.isophotonix-scratch-v1/
 /datasets/
+
+# Optional historical dataset restored by its catalog ID for offline audits.
+/docs/verification/v011-ring-arrays.npz

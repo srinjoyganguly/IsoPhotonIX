@@ -27,7 +27,8 @@ jobs:
           python -m compileall -q backend scripts src
           python -m tabnanny backend src
           python scripts/check_guide_links.py
-          python scripts/check_size_budget.py --verify-archives
+          python scripts/check_size_budget.py --verify-archives --verify-external
+          PYTHONPATH=src python -m isophotonix datasets fetch docs/verification/v011-ring-arrays.npz --output docs/verification/v011-ring-arrays.npz
           python -m unittest discover -s tests -v
       - name: TypeScript, browser-independent geometry tests and production UI
         working-directory: frontend

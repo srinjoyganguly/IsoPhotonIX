@@ -15,10 +15,19 @@ def main(argv=None):
     resources = activate_backend()
     from backend.storage import add_cli, storage_command
     add_cli(commands)
-    datasets = commands.add_parser('datasets', help='install an optional full-resolution reference gallery')
-    datasets.add_argument('operation', choices=('import-spatial',))
-    datasets.add_argument('source', type=Path, help='local pinned spatial reference JSON')
+    datasets = commands.add_parser('datasets', help='inspect and retrieve pinned optional reference files')
     datasets.add_argument('--data-dir', type=Path)
+    actions = datasets.add_subparsers(dest='operation', required=True)
+    spatial = actions.add_parser('import-spatial', help='install the full historical spatial reference')
+    spatial.add_argument('source', type=Path)
+    spatial.add_argument('--data-dir', type=Path, default=argparse.SUPPRESS)
+    listing = actions.add_parser('list', help='list immutable reference IDs, sizes and checksums')
+    listing.add_argument('--filter', default='', help='show IDs containing this text')
+    listing.add_argument('--json', action='store_true')
+    fetch = actions.add_parser('fetch', help='retrieve one reference and verify its size and SHA-256')
+    fetch.add_argument('id', help='exact reference path from datasets list')
+    fetch.add_argument('--output', '-o', type=Path, required=True)
+    fetch.add_argument('--from-file', type=Path, help='verify and copy a local source without a download')
     web = commands.add_parser('web', help='serve the local workbench on 127.0.0.1')
     web.add_argument('--port', type=int, default=8000)
     desktop = commands.add_parser('desktop', help='launch the local workbench in a dedicated browser app window')
@@ -89,10 +98,21 @@ def main(argv=None):
         command.add_argument('--data-dir', type=Path, help='location for local runs, settings and managed environments')
     args = parser.parse_args(argv)
     if args.command == 'datasets':
+        from backend.dataset_catalog import catalog, fetch
         from backend.evidence import import_reference
         from backend.solver_environment import default_user_state
         try:
-            print(import_reference(args.source, args.data_dir or default_user_state()))
+            if args.operation == 'list':
+                rows = [row for name, row in catalog(resources).items() if args.filter.lower() in name.lower()]
+                if args.json:
+                    print(json.dumps(rows, indent=2))
+                else:
+                    for row in rows:
+                        print(f"{row['bytes']:>10}  {row['sha256']}  {row['path']}")
+            elif args.operation == 'fetch':
+                print(fetch(resources, args.id, args.output, local_source=args.from_file))
+            else:
+                print(import_reference(args.source, args.data_dir or default_user_state()))
         except (ValueError, OSError) as error:
             parser.exit(1, f'Dataset import stopped: {error}\n')
         return 0
