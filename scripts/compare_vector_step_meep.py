@@ -95,6 +95,8 @@ def observations(raw, mesh, span, polarization):
                 drift_t=float(abs(tt[-1]-tt[0])),drift_r=float(abs(rr[-1]-rr[0])),
                 raw_backwards_ratio=pair(b[-1,i,1]/inc[-1]),incident_through_change=pair(b[-1,i,0]/inc[-1]-1)))
         native_in = r["native_alpha"][-1,0,0]
+        mpb_device = d["mpb_k_cycles_per_um"][-1]*1.55
+        mpb_reference = np.array([refs[src]["mpb_k_cycles_per_um"][-1,0],refs[dst]["mpb_k_cycles_per_um"][-1,1]])*1.55
         mr = abs(d["native_scattered_alpha"][-1,1]/native_in)
         mt = abs(d["native_alpha"][-1,-1,0]/native_in)
         a0,a1=measured
@@ -105,6 +107,8 @@ def observations(raw, mesh, span, polarization):
              weak_r_repeatability_floor=float(max(a0["drift_r"],a1["drift_r"],delta_r,independent_r)),
              independent_modulus_r_delta=float(independent_r),independent_modulus_t_delta=float(abs(mt-np.sqrt(a0["T"]))),
              local_r_plane_change=float(delta_r),local_t_plane_change=float(delta_t),
+             MPB_device_terminal_neff=mpb_device.tolist(),MPB_uniform_terminal_neff=mpb_reference.tolist(),
+             MPB_terminal_neff_delta=(mpb_device-mpb_reference).tolist(),
              material_samples=rec["epsilon_probe"],cpu_wall_s=rec["cpu_wall_s"],
              archive_sha256=rec["archive_sha256"],actual_steps=rec["actual_steps"],full_grid_cells=rec["mesh_cells"]))
     return dict(mesh=mesh,span_um=span,polarization=polarization,straight=controls,step=rows)
