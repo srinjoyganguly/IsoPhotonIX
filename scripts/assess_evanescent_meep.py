@@ -1,4 +1,4 @@
-"""Compare measured transient TE phasors at two licensed-independent physical interfaces."""
+"""Compare measured transient TE phasors at reflecting and evanescent optical interfaces."""
 import argparse
 import hashlib
 import json
@@ -93,11 +93,13 @@ def main(data,fdfd,output):
             if kind=='TIR':
                 gates['TIR']=all(abs(v['T'])<=.003 and abs(v['R']-1)<=.01 and abs(v['t'])>.1 for v in windows)
             else:gates['barrier']=all(.01<v['T']<1 and v['energy_error']<=.012 for v in windows)
+            if 'maximum_bulk_epsilon_error' in meta:
+                gates['bulk_including_outer_edges']=meta['maximum_bulk_epsilon_error']<=1e-8
             if mesh==80:
                 gates['fine_complex']=max(last[k] for k in ('max_complex_error_continuum','max_complex_error_FDFD128'))<=.035
                 gates['fine_power']=max(last[k] for k in ('max_power_error_continuum','max_power_error_FDFD128'))<=.015
             rows.append(dict(case=kind,resolution_cells_per_um=mesh,windows=windows,max_complex_window_change=drift,
-                gates=gates,qualified=all(gates.values())))
+                gates=gates,optical_gates_pass=all(v for k,v in gates.items() if k!='bulk_including_outer_edges'),qualified=all(gates.values())))
     result=dict(protocol_sha256=sha(PROTOCOL),FDFD_receipt_sha256=sha(fdfd),raw_root=str(data),stage_ids=proof,
         native_CPU_wall_s=sum(x['cpu_wall_s'] for x in proof),controls=rows,source_sha256=sha(Path(__file__)))
     output.write_text(json.dumps(serial(result),indent=2,allow_nan=False)+'\n')
@@ -106,7 +108,36 @@ def main(data,fdfd,output):
         print(r['case'],r['resolution_cells_per_um'],r['qualified'],w['R'],w['T'],w['max_complex_error_continuum'],w['max_power_error_continuum'],r['gates'])
 
 
+def pair(previous,current,output):
+    branches={}
+    for name,report in (("initial",previous),("bounded",current)):
+        data=json.loads(report.read_bytes());branches[name]={"detailed_path":str(report),"detailed_sha256":sha(report),
+            "total_native_CPU_wall_s":data["native_CPU_wall_s"],"native_ids":[],"optical_controls":[]}
+        for m in data["stage_ids"]:
+            branches[name]["native_ids"].append({k:m[k] for k in ("case","resolution","source_sha256","sha256","cpu_wall_s","cells","windows")})
+        for r in data["controls"]:
+            a=r["windows"][-1]
+            sm={k:a[k] for k in ("r","t","R","T","EH_R","EH_T","incident_ratio","rear_in",
+                "max_complex_error_continuum","max_complex_error_FDFD128","max_power_error_FDFD128")}
+            obs=next(m for m in data["stage_ids"] if (m["case"],m["resolution"])==(r["case"],r["resolution_cells_per_um"]))
+            for key in ("bulk_errors_y_expected_measured","unchanged_front_PML_epsilon","maximum_bulk_epsilon_error","checked_bulk_locations"):
+                if key in obs:sm[key]=obs[key]
+            sm.update(case=r["case"],resolution=r["resolution_cells_per_um"],gates=r["gates"],qualified=r["qualified"],
+                max_complex_window_change=r["max_complex_window_change"],
+                max_held_plane_residual=max(max(w["front_residual"],w["rear_residual"]) for w in r["windows"]))
+            branches[name]["optical_controls"].append(sm)
+    result={"protocol_sha256":sha(PROTOCOL),"boundary_protocol_sha256":sha(Path("docs/verification/fdfd-evanescent-meep-boundary-protocol.json")),
+        "source_sha256":sha(Path(__file__)),"branches":branches,
+        "interpretation":"Truncating the rear dielectric at the outer boundary restored incident normalization. In TIR the two outermost half-cell scalar dielectric samples mix the opposite indices and fail the registered all-bulk requirement. All other registered optical checks pass in the bounded pair. Both finite-barrier cases pass every gate. Preserve original and bounded TIR failures independently."}
+    output.write_text(json.dumps(result,separators=(",",":"),allow_nan=False)+"\n")
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    for key in ('data','fdfd','output'):p.add_argument('--'+key,required=True,type=Path)
-    args=p.parse_args();main(args.data,args.fdfd,args.output)
+    p.add_argument('--data',type=Path);p.add_argument('--fdfd',type=Path)
+    p.add_argument('--paired-reports',type=Path,nargs=2)
+    p.add_argument('--output',type=Path,required=True)
+    a=p.parse_args()
+    if a.paired_reports:pair(*a.paired_reports,a.output)
+    elif a.data and a.fdfd:main(a.data,a.fdfd,a.output)
+    else:p.error('Specify an acquisition and FDFD reference, or initial and bounded detailed reports.')
