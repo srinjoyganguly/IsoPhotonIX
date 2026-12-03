@@ -1,4 +1,4 @@
-"""Attach a passive angular field receiver to a hash-verified native r20 source tree."""
+"""Attach a passive angular field receiver to a hash-verified native traveling-wave or temporal-doublet ring."""
 import argparse
 import hashlib
 import json
@@ -11,12 +11,18 @@ PROTOCOL = ROOT / "docs/verification/ring-frequency-azimuth-protocol.json"
 RECEIVER = "scripts/ring_azimuthal_receiver.py"
 
 
-def prepare(parent, data):
+def prepare(parent, data, long_doublet=False):
     parent, data = Path(parent).resolve(), Path(data).resolve()
     source = parent/"frozen"
     material = json.loads((parent/"certificate.json").read_bytes())
     revised = "static_qualification_sha256" in material
-    if material != certificate(20, "matched" if revised else "registered"):
+    protocol = (ROOT/"docs/verification/ring-long-azimuth-protocol.json") if long_doublet else PROTOCOL
+    if long_doublet:
+        parent_record=json.loads((ROOT/"docs/verification/ring-r24-duration.json").read_bytes())
+        if (digest(parent/"certificate.json")!=parent_record["geometry_sha256"] or material.get("duration_scale")!=2
+            or not parent_record["duration_only_test"]["all_physical_time_checks_pass"]):
+            raise ValueError("The temporal doublet observer requires the measured doubled-duration r24 parent.")
+    elif material != certificate(20, "matched" if revised else "registered"):
         raise ValueError("The observer requires the acquired registered r20 primary model.")
     bind_tree(parent,material)
     parent_manifest = json.loads((source/"vertical-manifest.json").read_bytes())
@@ -48,10 +54,10 @@ def prepare(parent, data):
     replace(reciprocal, "'"+name+"')", "'"+name+"','"+RECEIVER+"')")
     replace(reciprocal, "required=max(estimates)", "required=max(estimates)+128  # registered passive receiver headroom in MiB")
     files[RECEIVER]=(ROOT/RECEIVER).read_bytes()
-    files[str(PROTOCOL.relative_to(ROOT))]=PROTOCOL.read_bytes()
+    files[str(protocol.relative_to(ROOT))]=protocol.read_bytes()
     hashes = {n:hashlib.sha256(v).hexdigest() for n,v in files.items()}
     manifest = (json.dumps(dict(files=hashes,parent_sha256=digest(source/"vertical-manifest.json"),
-                                observer_protocol_sha256=digest(PROTOCOL)),sort_keys=True)+"\n").encode()
+                                observer_protocol_sha256=digest(protocol)),sort_keys=True)+"\n").encode()
     for name,payload in files.items():
         dest=data/"frozen"/name
         if not dest.resolve().is_relative_to((data/"frozen").resolve()):
@@ -67,7 +73,7 @@ def prepare(parent, data):
         if not list((data/"wall").glob("*.npz")):
             raise ValueError("The measured curved operator is missing.")
     return dict(model="revised" if revised else "original",parent_certificate_sha256=digest(parent/"certificate.json"),
-                observer_certificate_sha256=digest(data/"certificate.json"),observer_protocol_sha256=digest(PROTOCOL),
+                observer_certificate_sha256=digest(data/"certificate.json"),observer_protocol_sha256=digest(protocol),
                 frozen_manifest_sha256=digest(data/"frozen/vertical-manifest.json"))
 
 
@@ -75,6 +81,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("parent",type=Path)
     parser.add_argument("data",type=Path)
+    parser.add_argument("--long-doublet",action="store_true")
     args=parser.parse_args()
-    record=prepare(args.parent,args.data)
+    record=prepare(args.parent,args.data,args.long_doublet)
     put(args.data/"observer.json",(json.dumps(record,indent=2)+"\n").encode())

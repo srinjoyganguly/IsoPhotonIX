@@ -1,0 +1,95 @@
+{
+  "procedure_sha256": "149ebc936c0582e3ec4d0f3598a9764c4612995c59efa1f14c1e693b689bd1b8",
+  "protocol_sha256": "1ccfc3dd46b3f48ba89e0699657ca6ac590f18fdb09d71404e3a0483e9b55ac3",
+  "manufactured_controls": [
+    {
+      "known_modes": 1,
+      "actual_fit": {
+        "train": [
+          600,
+          2400
+        ],
+        "depth": 48,
+        "rank": 3,
+        "central_pole_counts": [
+          1,
+          0
+        ]
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "known_modes": 2,
+      "actual_fit": {
+        "train": [
+          600,
+          2400
+        ],
+        "depth": 48,
+        "rank": 4,
+        "central_pole_counts": [
+          1,
+          1
+        ],
+        "whole_radius_RMS": [
+          7.817970033132527e-06
+        ],
+        "eligible_forecast_angle_fraction": [
+          1.0
+        ],
+        "forecast_pass": true,
+        "branches": [
+          {
+            "wavelength_nm": 1551.4899997792388,
+            "radii": [
+              {
+                "order": 24,
+                "pair_fraction": 0.9999999999999976,
+                "negative_fraction": 0.06794857676517276,
+                "negative_fraction_subsampling_spread": 4.543150855518263e-10,
+                "normalized_pair_abs": [
+                  0.9654281036073203,
+                  0.26066947800840196
+                ],
+                "relative_phase_rad": 0.6100045222107695,
+                "normalized_complex_subsampling_error": 4.357318112755953e-10
+              }
+            ]
+          },
+          {
+            "wavelength_nm": 1551.9400007071804,
+            "radii": [
+              {
+                "order": 24,
+                "pair_fraction": 0.9999999999999997,
+                "negative_fraction": 0.8221439524978192,
+                "negative_fraction_subsampling_spread": 2.2308677127824694e-10,
+                "normalized_pair_abs": [
+                  0.421729827617375,
+                  0.9067215407708252
+                ],
+                "relative_phase_rad": -0.8299990726974219,
+                "normalized_complex_subsampling_error": 1.3317237147138045e-10
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        {
+          "fraction_error": 1.8902147020660731e-06,
+          "phase_error_rad": 4.52221076940873e-06,
+          "found_order": 24
+        },
+        {
+          "fraction_error": 7.777534883901538e-07,
+          "phase_error_rad": 9.273025780576206e-07,
+          "found_order": 24
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "controls_passed": true
+}
