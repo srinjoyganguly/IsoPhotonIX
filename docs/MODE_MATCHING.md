@@ -105,6 +105,24 @@ In the lossless 80-cell/µm local Tidy3D calculation, the mode near the physical
 
 The binary-guide control uses the installed Tidy3D 2.11.2 CPU mode solver with its optional subpixel plugin absent. Flexcompute documents that its separate local subpixel plugin requires an API key and a standard Python virtual environment. IsoPhotonIX's shared-tensor control uses the public custom-material interface directly, and its results and scope are recorded separately above. [Tidy3D 2.11.2 configuration](https://docs.flexcompute.com/projects/tidy3d/en/v2.11.2/configuration/reference.html) · [Plugin installation and authentication](https://docs.flexcompute.com/projects/tidy3d/en/v2.11.2/install.html)
 
+#### Replaying the open-guide field comparison
+
+Studio's **Download evidence** includes the original measured JSON, a standard-library Python reviewer and a Jupyter notebook. To regenerate the physical fields from source, run the following from the repository root with a new output directory. Set `MODE_PYTHON` to the NumPy/SciPy solver interpreter and `TIDY_PYTHON` to the local Tidy3D 2.11.2 interpreter. The figure also uses Matplotlib and Pillow. This local CPU run stores the field arrays and a source-checked completion receipt after each stage.
+
+```bash
+export PYTHONPATH="$PWD:$PWD/scripts"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export CUDA_VISIBLE_DEVICES="" JAX_PLATFORMS=cpu
+out="$PWD/datasets/open-guide-reproduction"
+"$MODE_PYTHON" scripts/measure_open_vector_modes.py "$out/native"
+"$TIDY_PYTHON" scripts/check_open_lossy_tidy.py "$out/single" "$out/native" "$out/single.json"
+"$TIDY_PYTHON" scripts/track_open_lossy_tidy.py "$out/four" "$out/native" "$out/four.json"
+"$TIDY_PYTHON" scripts/check_lossy_mode_cluster.py "$out/four" "$out/native" "$out/bounds.json"
+"$TIDY_PYTHON" scripts/plot_lossy_mode_cluster.py "$out/native" "$out/four" "$out/single" "$out/fields.webp"
+```
+
+Repeat the same command and directory to resume completed stages with matching acquisition code and inputs. The lossless 80-cell/µm four-mode stage took 9,317.7 seconds on the measured machine. Near-degenerate individual eigenvectors can rotate between eigensolver builds. The projection bound tests the full four-candidate span.
+
 ### Recovering a near-cutoff external port
 
 Increasing the open-boundary thickness from 0.5 to 0.75 µm exposed a boundary-localized solution with nₑff = 3.18088 + 1.38049i. Nearly all of its electric intensity occupied the numerical absorber. Sorting three returned eigenvalues by index shifted both ordinary port labels and displaced the weak third physical mode. Its small eigenvalue residual did not identify it as a guided port. The original signed fields, overlaps, and unchanged 6.0 and 7.5 µm transverse-window controls are retained. [Original controlled failure](verification/vector-eme-near-cutoff-window.json)
