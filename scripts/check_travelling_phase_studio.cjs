@@ -21,7 +21,9 @@ async function main() {
       const [item]=await Promise.all([page.waitForEvent('download'),control.click()]);return fs.readFile(await item.path());
     }
     const raw=await download(panel.getByRole('button',{name:'Download travelling phase data'}));
-    const result=JSON.parse(raw);let rows=0,terminals=0;
+    const result=JSON.parse(raw);let rows=0,terminals=0,dispersionRows=0;
+    await panel.getByText('How much phase error does the longitudinal grid explain?',{exact:true}).click();
+    const dispersion=panel.getByRole('table',{name:'Longitudinal grid prediction'});
     const terminal=panel.getByRole('region',{name:'Measured terminal phase',exact:true});
     const terminalRaw=JSON.parse(await download(terminal.getByRole('button',{name:'Download measured terminal phases'})));
     const report=await page.request.get(origin+'/api/hierarchy/example/travelling-phase');
@@ -40,6 +42,11 @@ async function main() {
             assert.deepEqual(received,[v.raw_delta_rad.toFixed(5),v.straight_referenced_delta_rad.toFixed(5),v.eligible?(v.passes?'Passed':'Open'):'Withheld']);terminals++;
           }
         }
+        for(const d of result.longitudinal_dispersion.guide.filter(d=>d.fem_cells===14 && d.wavelength_um===column.wavelength_um)) {
+          const observations=await dispersion.locator('tbody tr').filter({has:page.getByRole('rowheader',{name:String(d.mesh),exact:true})}).locator('td').allTextContents();
+          assert.deepEqual(observations,[d.predicted_index.toFixed(6),d.residual_19um_phase_rad.toFixed(4),d.within_012_rad?'Passed':'Open']);
+          dispersionRows++;
+        }
         for(const stage of selected) {
           const c=stage.channels.find(v=>v.wavelength_um===column.wavelength_um);
           const ok=result.qualification[stage.mesh].find(w=>w.wavelength_um===c.wavelength_um).qualified;
@@ -55,7 +62,7 @@ async function main() {
       const bounds=await panel.evaluate(e=>{const r=e.getBoundingClientRect();return [r.left,r.right,innerWidth];});
       assert.ok(bounds[0]>=-1 && bounds[1]<=bounds[2]+1,JSON.stringify(bounds));
     }
-    assert.deepEqual(errors,[]);await fs.writeFile(prefix+'.json',JSON.stringify({rows,terminals,measured_meshes:[...new Set(result.stages.map(s=>s.mesh))],raw_stages:result.stages.map(s=>s.raw_sha256),protocol:result.protocol_sha256,desktop_width:1440,phone_width:390,python_notebook_export:true},null,2)+'\n');
+    assert.deepEqual(errors,[]);await fs.writeFile(prefix+'.json',JSON.stringify({rows,terminals,dispersionRows,measured_meshes:[...new Set(result.stages.map(s=>s.mesh))],raw_stages:result.stages.map(s=>s.raw_sha256),protocol:result.protocol_sha256,desktop_width:1440,phone_width:390,python_notebook_export:true},null,2)+'\n');
     console.log(rows,'directional wavelength rows matched');
   } finally {await browser.close();}
 }

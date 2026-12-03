@@ -5,7 +5,11 @@ import {saveCircuitJson} from './circuitModel';
 
 type Channel = {wavelength_um:number; late_Ey_index:number; embedded_port_indices:number[];
   independent_FEM_index:number; Ey:{rms_rad:number}[]; Hz:{index:number}[]; port_pairs:{phase_error_rad:number}[]};
+type Dispersion = {homogeneous_passes:number; homogeneous:unknown[];
+  guide:{mesh:number;fem_cells:number;wavelength_um:number;predicted_index:number;
+    residual_19um_phase_rad:number;within_012_rad:boolean}[]};
 type Lead = {stages:{mesh:number;launch:string;settled:boolean;channels:Channel[]}[];
+  longitudinal_dispersion:Dispersion;
   qualification:Record<string,{wavelength_um:number;qualified:boolean}[]>;
   mesh_change:{meshes:number[];wavelength_um:number;signed_19um_phase_change_rad:number;within_012_rad:boolean}[]};
 
@@ -43,6 +47,15 @@ export function CircuitLeadPhase() {
           <td>{c.independent_FEM_index.toFixed(6)}</td><td>{(1000*c.Ey[0].rms_rad).toFixed(3)}</td><td>{pass?'Passed':'Open'}</td></tr>;
       })}</tbody></table></div>
     {changes.map(row => <p key={row.meshes.join('-')}>{row.meshes.join(' → ')} cells/µm changes the phase across the 19 µm terminal separation by {row.signed_19um_phase_change_rad.toFixed(4)} rad. Mesh tolerance 0.12 rad · {row.within_012_rad?'passed':'open'}.</p>)}
+    <details><summary>How much phase error does the longitudinal grid explain?</summary>
+      <p>The grid prediction passed {data.longitudinal_dispersion.homogeneous_passes} of {data.longitudinal_dispersion.homogeneous.length} uniform-medium controls. For the physical strip, it uses a separate finite-element solution of the cross-section at each mesh frequency. The residual compares that prediction with the mean of both measured launch directions over 19 µm.</p>
+      <div className="circuit-table" tabIndex={0}><table aria-label="Longitudinal grid prediction"><thead><tr>
+        <th>Cells/µm</th><th>Predicted index</th><th>Residual (rad)</th><th>Within 0.12 rad</th></tr></thead><tbody>
+        {data.longitudinal_dispersion.guide.filter(row => row.fem_cells === 14 && String(row.wavelength_um) === wave).map(row =>
+          <tr key={row.mesh}><th>{row.mesh}</th><td>{row.predicted_index.toFixed(6)}</td>
+          <td>{row.residual_19um_phase_rad.toFixed(4)}</td><td>{row.within_012_rad?'Passed':'Open'}</td></tr>)}
+      </tbody></table></div>
+    </details>
     <CircuitTerminalPhase launch={launch} wave={Number(wave)}/>
     <div className="mask-tools"><button className="studio-action" type="button" onClick={() => saveCircuitJson(data,'travelling-phase.json')}>Download travelling phase data</button>
       <a className="studio-action" href="/api/hierarchy/example/travelling-phase.zip" download="guide-phase.zip">Export guide phase Python + notebook</a></div>

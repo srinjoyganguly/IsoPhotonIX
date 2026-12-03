@@ -23,7 +23,11 @@ def measurement():
         s["model_sha256"] == sha256(model).hexdigest() for s in result["stages"]
     ):
         raise ValueError("The measured waveguide differs from the bundled protocol or geometry.")
-    return result
+    dispersion = json.loads((ROOT / PROOF / 'hierarchy-longitudinal-yee.json').read_bytes())
+    protocol = (ROOT / PROOF / 'hierarchy-longitudinal-yee-protocol.json').read_bytes()
+    if sha256(protocol).hexdigest() != dispersion['protocol_sha256']:
+        raise ValueError('The longitudinal comparison differs from its registered physical controls.')
+    return {**result, 'longitudinal_dispersion': dispersion}
 
 
 def terminal_measurement():
@@ -44,6 +48,7 @@ def bundle():
         raise ValueError("A numerical source differs from the measured acquisition.")
     files.update({
         "scripts/__init__.py": b"",
+        "longitudinal-protocol.json": (ROOT / PROOF / "hierarchy-longitudinal-yee-protocol.json").read_bytes(),
         "model.json": (ROOT / BASE / "lead-model.json").read_bytes(),
         "design.gds": (ROOT / BASE / "design.gds").read_bytes(),
         "reference.json": json.dumps(reference,indent=2,allow_nan=False).encode(),

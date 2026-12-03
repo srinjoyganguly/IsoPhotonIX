@@ -53,6 +53,8 @@ FILES += ('docs/verification/hierarchy-straight-referenced.json','docs/verificat
           'docs/verification/hierarchy-travelling-phase.json', 'docs/verification/hierarchy-travelling-phase-protocol.json',
           'docs/verification/vector-eme-matched-third-r32.json','docs/verification/vector-eme-matched-third-r32-protocol.json',
           'docs/verification/vector-eme-third-meep-straight-460-r32.json',
+          'docs/verification/vector-eme-third-meep-step-r32.json',
+          'docs/verification/hierarchy-longitudinal-yee.json','docs/verification/hierarchy-longitudinal-yee-protocol.json',
           'scripts/measure_circuit_lead_phase.py','scripts/qualify_circuit_lead_phase.py')
 FILES += ('examples/ebeam-public/controls.gds', 'examples/ebeam-public/SiEPIC_EBeam_DRC.lydrc',
           'docs/verification/finite-fiber-metric-observations.json')
