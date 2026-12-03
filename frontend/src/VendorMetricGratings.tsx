@@ -100,6 +100,7 @@ export function VendorMetricGratings(){
       {active.measured&&<NonuniformStripField key={active.id} endpoint={`/api/benchmarks/metric-gratings/vendor/${active.id}/field`} title="Inspect the measured 1550 nm full-device field"/>}
       <a className="button secondary compact" href={`/api/benchmarks/metric-gratings/vendor/${active.id}/replay.zip`} download>Download full grating Python and notebook</a>
       <small>SHA-256 <code className="wrap">{active.export_sha256}</code></small>
+      <a href="/api/benchmarks/metric-gratings/vendor/timings.csv" download>Download measured grating GPU timings (CSV)</a>
     </>}
   </details>;
 }

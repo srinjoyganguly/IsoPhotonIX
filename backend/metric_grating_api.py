@@ -1,5 +1,7 @@
 """Recorded nonuniform-mesh grating controls and immutable Python/Jupyter source downloads."""
+import csv
 from hashlib import sha256
+from io import StringIO
 import json
 
 from fastapi import APIRouter, HTTPException
@@ -91,6 +93,26 @@ def vendor_measurements():
                           export_sha256=exports[case]["sha256"],measured=measured,has_transient=case in transients))
     return dict(cases=cases,source_tree_sha256=TREE,initial_reference=memory["initial_incident_checkpoint"],
                 initial_source_check=memory["initial_incident_spatial_check"])
+
+
+@router.get("/vendor/timings.csv")
+def vendor_timings():
+    """Download only completed native reference and device stages, using the original acquisition clocks."""
+    fields = ("cells", "steps", "dt_seconds", "observed_fs", "elapsed_cuda_seconds",
+              "synchronized_seconds", "compile_seconds", "global_framebuffer_peak_mib",
+              "gpu", "jax", "raw_sha256", "telemetry_sha256")
+    out = StringIO(newline="")
+    writer = csv.writer(out)
+    writer.writerow(("case", "mesh_nm", "stage", "nx", "ny", "nz", *fields))
+    for case in vendor_measurements()["cases"]:
+        if case["measured"] is None:
+            continue
+        for name in ("reference", "device"):
+            stage = case["measured"]["stages"][name]
+            writer.writerow((case["id"], case["mesh_nm"], name, *stage["shape"],
+                             *(stage[key] for key in fields)))
+    return Response(out.getvalue(), media_type="text/csv",
+                    headers={"Content-Disposition": 'attachment; filename="grating-gpu-timings.csv"'})
 
 
 @router.get("/vendor/{case}/replay.zip")
