@@ -55,6 +55,17 @@ async function inspect(browser,origin,width,output){
     assert(archive.includes(Buffer.from('circuit.s4p'))&&archive.includes(Buffer.from('optical-basis.json')));
     if(width===1440)await fs.writeFile(output+'.zip',python);
     for(const name of ['network.ipynb','run.py','placements.json','schematic.json','design.gds'])assert(python.includes(Buffer.from(name)));
+    await d.getByText('Inspect the direct 3D electromagnetic field',{exact:true}).click();
+    const measured=d.getByRole('region',{name:'Direct mask field'});
+    await measured.getByRole('combobox',{name:'Ey display'}).selectOption('imaginary');
+    await measured.getByRole('img').focus();
+    await page.keyboard.press('ArrowRight');
+    const field=JSON.parse(await download('Download complex field samples'));
+    assert.deepEqual(field.acquisition.native_shape_xy,[306,74]);
+    assert.equal(field.real.length,37);assert.equal(field.imaginary[0].length,153);
+    assert(field.acquisition.maximum_complex_remeasurement_error<1e-9);
+    const [nativeExport]=await Promise.all([page.waitForEvent('download'),d.getByRole('link',{name:'Export direct Meep CPU simulation'}).click()]);
+    const raw=await fs.readFile(await nativeExport.path());assert(raw.includes(Buffer.from('fullwave.ipynb'))&&raw.includes(Buffer.from('design.gds')));
     const saved=await download('Save assembly');
     assert.equal(JSON.parse(saved).network.instances.length,2);
     await d.getByRole('spinbutton',{name:'second origin x (µm)',exact:true}).fill('7');
@@ -67,7 +78,7 @@ async function inspect(browser,origin,width,output){
     assert.deepEqual(JSON.parse(await download('Save compact model')),model);
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     return {viewport_css_px:width,ports:model.ports.map(p=>p.name),wavelength_um:model.wavelength_um,
-      verified_native_coefficients:verified,gds_bytes:m.length,positive_lvs:true,connected_silicon_paths:2,swapped_lvs_rejected:true,
+      verified_native_coefficients:verified,gds_bytes:m.length,positive_lvs:true,connected_silicon_paths:2,native_field_shape:field.acquisition.native_shape_xy,swapped_lvs_rejected:true,
       hierarchy_python_and_notebook_exported:true,displaced_reference_rejected:true,reopened_model_identical:true,errors,external};
   }finally{await page.close();}
 }

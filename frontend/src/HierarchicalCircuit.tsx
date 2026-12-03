@@ -1,3 +1,4 @@
+import {HierarchicalField} from './HierarchicalField';
 import {useEffect,useRef,useState} from 'react';
 import {request} from './api';
 import {CircuitResults} from './CircuitResults';
@@ -135,7 +136,9 @@ export function HierarchicalCircuit(){
       <table><thead><tr><th>Cells per µm</th><th>Passing samples</th><th>Largest power error</th><th>Largest strong-channel phase error</th></tr></thead>
         <tbody>{Object.entries(example.benchmark.meshes).map(([mesh,{correct:c}])=><tr key={mesh}><td>{mesh}</td><td>{c.qualification_counts.pass} / {Object.values(c.qualification_counts).reduce((a,b)=>a+b,0)}</td>
         <td>{(100*c.max_abs_delta_power).toFixed(3)} pp</td><td>{c.max_abs_delta_phase_rad==null?'—':c.max_abs_delta_phase_rad.toFixed(4)+' rad'}</td></tr>)}</tbody></table>
-      <p>Each sample checks one input, one output and one wavelength at matched port planes.</p></section>}
+      <p>Each sample checks one input, one output and one wavelength at matched port planes.</p>
+      <HierarchicalField/>
+      <a className="studio-action" href="/api/hierarchy/example/fullwave" download="four-port-meep.zip">Export direct Meep CPU simulation</a></section>}
     <details><summary>Import Touchstone with its optical basis</summary><fieldset className="circuit-fields" disabled={busy}>
       <label>Touchstone 2.0<input type="file" aria-label="Touchstone file" onChange={e=>setTouchFile(e.target.files?.[0])}/></label>
       <label>Optical basis JSON<input type="file" accept=".json" onChange={e=>setBasisFile(e.target.files?.[0])}/></label>

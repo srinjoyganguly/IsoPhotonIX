@@ -28,6 +28,18 @@ def example():
                 benchmark=json.loads((ROOT/'docs/verification/hierarchical-four-port.json').read_bytes()))
 
 
+@router.get('/example/field')
+def example_field():
+    return json.loads((ROOT/'docs/verification/hierarchical-mask-plane.json').read_bytes())
+
+
+@router.get('/example/fullwave')
+def fullwave():
+    from .hierarchy_export import fullwave_example
+    return Response(fullwave_example(),media_type='application/zip',
+                    headers={'Content-Disposition':'attachment; filename="four-port-meep.zip"'})
+
+
 def evaluate(action, data):
     if action == 'import-touchstone':
         if set(data) != {'text','basis'} or not isinstance(data['text'],str):

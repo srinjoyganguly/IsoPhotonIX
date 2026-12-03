@@ -67,3 +67,50 @@ print(model['name'], len(model['ports']), 'ports;', sum(model['valid_bin']), 'qu
         for name, content in files.items():
             archive.writestr(name, content)
     return stream.getvalue()
+
+
+def fullwave_example():
+    """Package the actual independently simulated four-port mask and native CPU solver source."""
+    import hashlib
+    import inspect
+    from scripts import calibrate_multiport as native
+
+    root=Path(__file__).resolve().parents[1]
+    fixture=root/'examples/hierarchical-coupler'
+    original=json.loads((fixture/'direct-em.json').read_bytes())
+    reference=original['reference']
+    identity='\n'.join(inspect.getsource(f) for f in (native.build_simulation,native.run_until_settled,
+                       native.project,native.measure_column,native.matrix_diagnostics))
+    if hashlib.sha256(identity.encode()).hexdigest()!=reference['implementation_sha256']:
+        raise ValueError('The archived native four-port implementation has changed.')
+    notes=('The four external ports enclose two finite-height silicon directional couplers. The native '
+           'Meep CPU solver computes an independent straight reference and a device run per input. '
+           'The default takes all four inputs. One run can take hours. Use MEEP_PYTHON to select the '
+           'local Meep 1.35 environment in environment-meep.yml. Run python fullwave.py --workers 2 or '
+           'open fullwave.ipynb in a local Python 3.11 kernel. A completed or interrupted output resumes '
+           'only when its physical settings and native implementation match. To run one input, choose '
+           '--launch left_lower and a different output directory. The default measures all 48 original '
+           'signed coefficients at the four physical planes. The comparison is applied only to the '
+           'unchanged study. solver-project.json contains the actual extruded mask polygons, materials, '
+           'cell and ports. The supplied design.gds records the original drawn layout. '
+           'After a complete four-port result, the supplied scripts/measure_hierarchy_field.py can '
+           'independently reacquire the center-plane Ey field with the original left_lower source. '
+           'Run it from this directory with PYTHONPATH=. in the native Meep interpreter.\n')
+    nb=_notebook([_cell('markdown','# Full-wave four-port circuit\n\n'+notes,'physics'),
+                  _cell('code',"from pathlib import Path\nfrom fullwave import run\n"
+                        "OUTPUT=Path('native-output')\nWORKERS=1\nLAUNCH=None\n"
+                        "RESULT=run(OUTPUT,workers=WORKERS,launch=LAUNCH)\nRESULT\n",'real-solver')])
+    files={'README.md':notes.encode(),'fullwave.py':(root/'scripts/run_placed_mask.py').read_bytes(),
+           'fullwave.ipynb':nb,'solver-project.json':(json.dumps(original['study'],indent=2)+'\n').encode(),
+           'native-reference.json':(json.dumps(reference,indent=2)+'\n').encode(),'backend/__init__.py':b'',
+           'scripts/__init__.py':b'','design.gds':(fixture/'design.gds').read_bytes()}
+    for name in ('backend/calibrated_geometry.py','scripts/calibrate_multiport.py','scripts/calibration_checkpoint.py',
+                 'scripts/measure_hierarchy_field.py','environment-meep.yml','environment-meep-linux-64.lock',
+                 'LICENSE','docs/licenses/MEEP-GPL-2.0.txt'):
+        files[name]=(root/name).read_bytes()
+    files['manifest.json']=(json.dumps({k:hashlib.sha256(v).hexdigest() for k,v in files.items()},indent=2)+'\n').encode()
+    stream=BytesIO()
+    with ZipFile(stream,'w',ZIP_DEFLATED) as archive:
+        for filename,content in files.items():
+            archive.writestr(filename,content)
+    return stream.getvalue()
