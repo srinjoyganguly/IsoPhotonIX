@@ -149,6 +149,80 @@
         "compile_seconds": 4.8505929359998845
       },
       "field_and_two_references_cuda_seconds": 2072.779725372316
+    },
+    {
+      "id": "r24-long",
+      "label": "24 cells/\u00b5m \u00b7 double duration",
+      "mesh": 24,
+      "peaks": [
+        {
+          "wavelength_nm": 1525.4,
+          "drop_power": 0.8333389160352329,
+          "stable": true,
+          "window_power_span": 0.0021750829777700265,
+          "window_position_span_nm": 0.0
+        },
+        {
+          "wavelength_nm": 1551.7,
+          "drop_power": 0.650296275943695,
+          "stable": true,
+          "window_power_span": 0.00018837682602701467,
+          "window_position_span_nm": 0.0
+        },
+        {
+          "wavelength_nm": 1579.0,
+          "drop_power": 0.7671834017926626,
+          "stable": true,
+          "window_power_span": 5.5874793361776476e-05,
+          "window_position_span_nm": 0.0
+        }
+      ],
+      "source_url": "https://github.com/srinjoyganguly/IsoPhotonIX/blob/d0dd048b4c246a758c22f9cfff51999143684ded/docs/verification/ring-r24-duration.json",
+      "source_sha256": "caf6d4319e216bfbfdcadec93c44d80352434cf47dc7165c163b8d2d99308348",
+      "central_error_nm": 1.6079228347027765,
+      "central_drop_error": -0.06502554234530511,
+      "vendor_selected_bin_nm": 1550.0920771652973,
+      "vendor_selected_bin_native_power": [
+        0.002347923975217041,
+        0.8495443734869814,
+        0.11382852742274194,
+        0.002465428763113976
+      ],
+      "commercial_phase": {
+        "reflection": {
+          "eligible": 33,
+          "within_0p10": 0
+        },
+        "through": {
+          "eligible": 1003,
+          "within_0p10": 60
+        },
+        "drop": {
+          "eligible": 1003,
+          "within_0p10": 48
+        },
+        "add_side": {
+          "eligible": 31,
+          "within_0p10": 1
+        }
+      },
+      "structural_gate": false,
+      "duration_holdout": true,
+      "clock": {
+        "acquisition_id": "a0b50bfac9fa4885822eb0fd2fca9a3f",
+        "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+        "cells": 6250272,
+        "steps": 268728,
+        "grid_shape": [
+          284,
+          262,
+          84
+        ],
+        "simulated_time_fs": 21347.91881413867,
+        "cuda_event_elapsed_seconds": 3659.481043334961,
+        "compile_seconds": 3.3328172649999033
+      },
+      "field_and_two_references_cuda_seconds": 3805.494571563721
     }
   ],
   "lumerical": {
