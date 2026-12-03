@@ -251,6 +251,27 @@ def plot_results(output):
     import matplotlib.pyplot as plt
     output = Path(output)
     with np.load(output / 'arrays.npz', allow_pickle=False) as arrays:
+        if 'forward_left' in arrays and 'backward_right' in arrays and 'power_rt' in arrays:
+            config=json.loads((output/'config.json').read_text())
+            by_id={q['id']:q for q in config['geometry']['objects']}
+            section=by_id[config['section_object_ids'][0]];length=section['size']['x']
+            w=config['field_wavelength_index'];beta=arrays['beta'][w,0]
+            phase=np.exp(.5j*beta*length)
+            f=arrays['forward_left'][0,:,0]*phase;b=arrays['backward_right'][0,:,0]*phase
+            modes=arrays['E'][0]
+            e=np.einsum('m,mayz->ayz',f,modes)+np.einsum('m,a,mayz->ayz',b,[-1,1,1],modes)
+            e[1]=(e[1]+np.roll(e[1],1,axis=0))/2;e[2]=(e[2]+np.roll(e[2],1,axis=1))/2
+            intensity=(abs(e)**2).sum(axis=0);domain=config['geometry']['domain']
+            y=(np.arange(intensity.shape[0])/intensity.shape[0]-.5)*domain['y']
+            z=(np.arange(intensity.shape[1])/intensity.shape[1]-.5)*domain['z']
+            fig,axes=plt.subplots(1,2,figsize=(10,4),constrained_layout=True)
+            image=axes[0].pcolormesh(y,z,intensity.T,shading='nearest',cmap='viridis')
+            axes[0].set(xlabel='y (µm)',ylabel='z (µm)',aspect='equal',title='First section midpoint · electric intensity')
+            fig.colorbar(image,ax=axes[0])
+            for i,title in enumerate(('Reflected','Transmitted')):
+                axes[1].plot(arrays['wavelength_um'],arrays['power_rt'][:,0,i],'o-',label=title)
+            axes[1].set(xlabel='Vacuum wavelength (µm)',ylabel='Port power / incident power',title='Left fundamental mode')
+            axes[1].legend();return fig
         if 'displacement' in arrays and 'power_x' in arrays and 'electric' in arrays:
             fig,axes=plt.subplots(1,2,figsize=(9,4),constrained_layout=True)
             intensity=(abs(arrays['electric'])**2).sum(axis=0)

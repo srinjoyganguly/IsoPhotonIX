@@ -13,7 +13,7 @@ import numpy as np
 from backend.reproduce import study_bundle
 
 
-def replay(folder,controller,scratch):
+def replay(folder,controller,scratch,*,require_bitwise=True):
     read=lambda name:json.loads((folder/name).read_bytes())
     export=study_bundle(read('config.json'),folder,project_snapshot=((folder/'project.json').read_bytes(),read('project-origin.json')))
     results={}
@@ -42,8 +42,15 @@ def replay(folder,controller,scratch):
             with np.load(folder/'arrays.npz',allow_pickle=False) as a,np.load(output/'arrays.npz',allow_pickle=False) as b:
                 if set(a.files)!=set(b.files):raise ValueError('Native replay array keys changed.')
                 exact=all(np.array_equal(a[k],b[k]) for k in a.files)
-                if not exact:raise ValueError('At least one native array changed under replay.')
-                results[kind]=dict(native_arrays=len(a.files),bitwise_equal=exact,reference_passed=checked['passed'])
+                differences={}
+                for key in a.files:
+                    if not np.array_equal(a[key],b[key]):
+                        delta=np.abs(a[key]-b[key])
+                        differences[key]={'max_abs':float(np.max(delta,initial=0)),
+                                          'relative_l2':float(np.linalg.norm(delta)/max(np.linalg.norm(a[key]),1e-30))}
+                if not exact and require_bitwise:raise ValueError(f'Native replay array differences: {differences}')
+                results[kind]=dict(native_arrays=len(a.files),bitwise_equal=exact,reference_passed=checked['passed'],
+                                   differences=differences)
     return dict(bundle_sha256=hashlib.sha256(export).hexdigest(),results=results)
 
 

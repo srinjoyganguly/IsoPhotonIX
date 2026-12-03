@@ -56,6 +56,16 @@ def probe(solver, target):
         if not np.allclose(interior, [1/3, 2/3], atol=1e-14, rtol=0):
             raise RuntimeError('Native equipotential boundary probe failed.')
         return {'version': scipy.__version__, 'device_name': 'CPU / SciPy sparse direct', 'actual_platform': 'cpu'}
+    if solver=='vector-eme':
+        if target!='cpu':raise ValueError('Choose the local sparse full-vector CPU solver.')
+        import numpy as np
+        import scipy
+        from scipy.sparse import diags
+        from scipy.sparse.linalg import eigs
+        a=diags(np.arange(1.,9.)+.02j,format='csc')
+        value=eigs(a,k=1,sigma=4.1,v0=np.ones(8),return_eigenvectors=False)[0]
+        if abs(value-(4+.02j))>1e-10:raise RuntimeError('Complex shift-invert eigenvalue probe failed.')
+        return {'version':scipy.__version__,'device_name':'CPU / SciPy complex eigensolver','actual_platform':'cpu'}
     if solver=='eigenmode-expansion':
         if target!='cpu':raise ValueError('Finite-wall TE mode matching requires CPU.')
         import numpy as np

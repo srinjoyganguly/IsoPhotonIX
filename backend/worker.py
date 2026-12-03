@@ -8,7 +8,7 @@ from pathlib import Path
 def main():
     config_path, output = map(Path, sys.argv[1:3])
     config = json.loads(config_path.read_text())
-    if config["solver"] not in ("meep", "fdtdx", "fourier-modal","fdfd","mpb","eigenmode-expansion","electrostatic-fvm","beamz","angular-spectrum"):
+    if config["solver"] not in ("meep", "fdtdx", "fourier-modal","fdfd","mpb","eigenmode-expansion","vector-eme","electrostatic-fvm","beamz","angular-spectrum"):
         raise ValueError("Unknown solver")
     from .source_snapshot import capture_implementation, verify_implementation
     implementation = capture_implementation(output)
@@ -54,6 +54,21 @@ def main():
         read_arrays(output,config,metadata);verify_implementation(output,implementation)
         (output/'metadata.json').write_text(json.dumps(metadata,indent=2,allow_nan=False))
         print('Recorded complex scalar fields, sampling masks, conserved axial flux and padded-window diagnostics.',flush=True)
+        return
+    if version==23 or config['solver']=='vector-eme':
+        if (version,config.get('study_type'),config['solver'],config['device'])!=(23,'vector-eme','vector-eme','cpu'):
+            raise ValueError('Full-vector EME requires its explicit local CPU target.')
+        # Native sparse factorization and degenerate eigenspaces are sensitive to
+        # threaded reduction order. Set this before importing numerical libraries.
+        import os
+        for key in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS','BLIS_NUM_THREADS'):
+            os.environ[key]='1'
+        from .vector_eme_results import acquire,read_arrays
+        metadata=acquire(config,output)
+        metadata.update(config=config,requested_solver='vector-eme',requested_device='cpu',implementation_snapshot=implementation)
+        read_arrays(output,config,metadata);verify_implementation(output,implementation)
+        (output/'metadata.json').write_text(json.dumps(metadata,indent=2,allow_nan=False))
+        print('Recorded six vector field components, complex modal propagation constants and bidirectional scattering.',flush=True)
         return
     if version==14 or config['solver']=='eigenmode-expansion':
         if (version,config.get('study_type'),config['solver'],config['device'])!=(14,'planar-eme','eigenmode-expansion','cpu'):

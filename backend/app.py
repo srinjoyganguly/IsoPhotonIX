@@ -1308,6 +1308,27 @@ def scalar_wave_result(job_id:str,plane:int=Query(0,ge=0),samples:int=Query(128,
     except (ValueError,KeyError,TypeError,OSError) as exc:raise HTTPException(409,'Stored scalar-wave measurements are inconsistent.') from exc
 
 
+@app.get('/api/modes/vector-eme/example')
+def vector_eme_example(kind:Literal['step','uniform','lossy']='step'):
+    from .vector_eme_project import vector_example
+    from .project import normalize_project
+    return normalize_project(vector_example(kind).model_dump()).model_dump()
+
+
+@app.get('/api/modes/vector-eme/target')
+def vector_eme_target(refresh:bool=False):
+    return capabilities(refresh=refresh,target=('vector-eme','cpu'))['targets'][0]
+
+
+@app.get('/api/jobs/{job_id}/vector-eme')
+def vector_eme_result(job_id:str,section:int=Query(0,ge=0),channel:int=Query(0,ge=0),fraction:float=Query(.5,ge=0,le=1)):
+    from .vector_eme_results import response
+    job,output=completed_output(job_id)
+    if job['config'].get('study_type')!='vector-eme':raise HTTPException(422,'Choose a completed full-vector expansion.')
+    try:return response(output,section,channel,fraction,expected_config=job['config'])
+    except (KeyError,OSError,ValueError) as exc:raise HTTPException(409,str(exc)) from exc
+
+
 @app.get('/api/modes/eme/example')
 def eme_example(kind:Literal['step','uniform','fresnel','taper']='step',segments:int=Query(8,ge=2,le=32)):
     from .eme_project import example_eme

@@ -3,7 +3,7 @@ import {request} from './api';
 import type {Project} from './projectStore';
 import './studyRecommendation.css';
 
-export type NewStudyKind='field'|'modal'|'film'|'periodic'|'dbr'|'modes'|'eme'|'beamz'|'wave'|'electrostatic'|'vector';
+export type NewStudyKind='field'|'modal'|'film'|'periodic'|'dbr'|'modes'|'eme'|'vector-eme'|'beamz'|'wave'|'electrostatic'|'vector';
 type Bindings={distances_um?:number[];waist_um?:number;core_object_ids?:string[];substrate_object_id?:string|null;input_core_object_id?:string;output_core_object_id?:string};
 export type StudyChoice={studyId?:string;form?:NewStudyKind;studyType:string;bindings?:Bindings};
 type Route={title:string;study_type:string;form:NewStudyKind|'guide';study_name:string|null;study_id:string|null;
