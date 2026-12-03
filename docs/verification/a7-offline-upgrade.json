@@ -1,0 +1,57 @@
+{
+  "procedure": "scripts/verify_local_upgrade.py",
+  "offline": true,
+  "wheels": [
+    {
+      "file": "photonics_workbench-0.9.0a1-py3-none-any.whl",
+      "bytes": 517829,
+      "sha256": "ed36808180bd614840fd2bd962a146fe4288f9dd632affd9c056066484552794"
+    },
+    {
+      "file": "isophotonix-0.14.0a5-py3-none-any.whl",
+      "bytes": 2714373,
+      "sha256": "c9274dc624c7471086b53e4ebf4a6ff1ad1ea8ad8330d8a38c0cfbc873611162"
+    },
+    {
+      "file": "isophotonix-0.14.0a7-py3-none-any.whl",
+      "bytes": 3185206,
+      "sha256": "19dce9b69ee46b5bac162dcef72cdf333852fde86236883169122330793e862e"
+    }
+  ],
+  "pip_check": [
+    "No broken requirements found.",
+    "No broken requirements found.",
+    "No broken requirements found."
+  ],
+  "distribution_version": "0.14.0a7",
+  "installed_compatibility_import": "photonics_workbench isophotonix",
+  "native_historical_config_preserved": true,
+  "cleanup_safeguards": {
+    "dry_run_eligible_bytes": 122880,
+    "removed_temporary_bytes": 122880,
+    "removed_build_bytes": 122880,
+    "unrecognized_notes_preserved": true,
+    "active_export_lease_preserved": true,
+    "dry_run_statuses": [
+      "active",
+      "eligible",
+      "out-of-scope",
+      "protected"
+    ],
+    "final_statuses": [
+      "protected",
+      "removed"
+    ]
+  },
+  "packaged_application_files_verified": 317,
+  "all_non_record_wheel_members_verified": 350,
+  "no_build_host_home_in_text_resources": true,
+  "unchanged_user_files": {
+    "historical-waveguide.json": "e3bafa93cdafb91503f298c3ff437f1621ce770c66ca849c7f5d4038e669c3c6",
+    "user-notes": "4055a93332c8e832c06707f1c2f100525247d867c72931272f997e2d0c55d8ac"
+  },
+  "allocated_bytes_before_install": 24576,
+  "allocated_bytes_before_cleanup": 89870336,
+  "temporary_install_cleaned": true,
+  "allocated_bytes_after_cleanup": 0
+}

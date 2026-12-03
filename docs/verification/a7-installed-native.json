@@ -1,0 +1,68 @@
+{
+  "schema": "isophotonix-a7-local-installation-v1",
+  "wheel_sha256": "19dce9b69ee46b5bac162dcef72cdf333852fde86236883169122330793e862e",
+  "version": "0.14.0a7",
+  "controller_python": "3.11.15",
+  "source_tree_on_pythonpath": false,
+  "existing_project_cli": {
+    "data": "datasets/installed-product-qualification/final",
+    "guided_mode": {
+      "native_versions": {
+        "meep": "1.35.0",
+        "mpb": "1.12.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "device": "CPU",
+      "grid_yz": [
+        144,
+        144
+      ],
+      "n_eff": 2.4422488284717874,
+      "mode_area_um2": 0.19083783340477772,
+      "qualification": true,
+      "original_config_sha256": "2a29a15c1c7176a3b4b31c25f45eabdabbaa63075bb74340a8f3fadc78b0ba7e",
+      "installed_run_config_sha256": "2a29a15c1c7176a3b4b31c25f45eabdabbaa63075bb74340a8f3fadc78b0ba7e",
+      "identical_physics_config": true,
+      "matched_reference_id": "69ad74892ea048c39476565ef831bd75",
+      "reference_arrays_sha256": "8e9e956dfc2652ee6ec7ec32c35d29f6dc06650d281ec438683c6471687ffd88",
+      "new_arrays_sha256": "73d1fe92e5030ca56115d51460aa4a02439ee3fa5399c105727efe614351da02",
+      "maximum_absolute_differences": {
+        "y_um": 0.0,
+        "z_um": 0.0,
+        "epsilon": 0.0,
+        "electric": 2.450148652287667e-08,
+        "magnetic": 1.3475131449688133e-08,
+        "displacement": 1.0995205659066471e-07,
+        "power_x": 6.783301476076531e-08
+      }
+    },
+    "mask": {
+      "engine": "KLayout",
+      "version": "0.30.2",
+      "positive_violations": 0,
+      "negative_diagnostic": "Mask rules fail: 1 violation(s); no modal project created.",
+      "negative_emitted_project": false
+    }
+  },
+  "independent_wheel_test": {
+    "report": "datasets/installed-product-qualification/wheel-smoke-final/report.json",
+    "report_sha256": "a9a5b98792c082689878938743ed93ba565856bd813490b785f3a876aefea062",
+    "measured": {
+      "field_shape_zyx": [
+        42,
+        72,
+        118
+      ],
+      "standalone_python_all_arrays_exact": true,
+      "cli_run_all_arrays_exact": true,
+      "calibrated_program_exports": 11,
+      "installed_grating_coupling": 0.5823413109784932,
+      "recorded_same_mesh_coupling": 0.5823413109784932,
+      "installed_layout_max_complex_difference": 7.662456412643984e-11,
+      "cavity_four_modes_equal_to_packaged_reference": true,
+      "saved_run_after_restart": true,
+      "installed_cuda_study": null
+    }
+  }
+}
