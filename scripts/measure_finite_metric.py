@@ -207,6 +207,10 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
     import jax.numpy as jnp
     from fdtdx.fdtd.forward import forward
 
+    if device=='gpu' and stage!='plan' and domain!='mirror-y':
+        raise ValueError('GPU memory admission covers the measured electric-mirror domain only. Full-domain comparison is available on compact CPU controls.')
+    if stage=='run' and layout not in ('tidy3d','lumerical'):
+        raise ValueError('Choose smoke or settling for an eight-tooth compact control.')
     if stage in ('plan','probe') and device!='gpu':
         raise ValueError('CUDA memory admission explicitly requires the GPU.')
     if stage in ('smoke','settling') and layout not in ('compact','ansys-compact'):
