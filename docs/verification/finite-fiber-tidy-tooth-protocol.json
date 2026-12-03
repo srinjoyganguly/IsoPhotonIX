@@ -1,0 +1,18 @@
+{
+  "geometry": "Original finite-width 20-tooth straight Tidy3D grating, 12 cells/\u00b5m, original tilted Gaussian, positive-y mirror, direct film residual control as the fixed baseline.",
+  "prior": {
+    "path": "finite-fiber-depth-control.json",
+    "sha256": "000c6da8b74bd4777b35f19c2c47964ac451b89b8cc8980c452a20cb430c0467"
+  },
+  "material_partition": {
+    "path": "finite-fiber-tidy-material-partition.json",
+    "sha256": "ded03afc61e6add4a56918f87a4c2b63c6c4190adfab6376bc73ac6664f46a47"
+  },
+  "acceptance": {
+    "path": "finite-fiber-registration-protocol.json",
+    "sha256": "1648361cf25802cc6f5eeb46e767728de538164953726ed2fff5f8d41afe4577"
+  },
+  "intervention": "Correct vertical subcell sampling of only the full-height 260 nm columns in the 20 positive-x silicon teeth. Add this on top of the measured residual-100-nm correction. Keep tooth-edge lateral averaging, 50 \u00b5m taper, 500 nm terminal, materials, air beam, aperture, reference and duration criteria unchanged. For Ex/Ey change double center interpolation to exact thickness integration on the staggered vertical volumes. Use the series dielectric mixture in Ez on the unshifted vertical volumes.",
+  "nulls": "Require all corrected components strictly equal to the measured film-only assignment outside the support of straddling tooth-edge cells, unchanged launch E/H/delay, incident and receiver fields within 1e-6 relative L2 and receiver/source planes identical. Confirm pure tooth and pure film analytic limits before launch.",
+  "measurement": "If scheduled run both matched native stages on CUDA with measured r12 budget and unchanged settling, then compare all five complex S11/S21 bands, fixed-geometry native field and signed powers with the residual-only and fully direct acquisitions. Publish commercial errors without treating agreement from a single model as convergence. This pair tests the effect of tooth vertical averaging conditional on the corrected 100 nm film. It cannot identify the taper optical effect without a separate matched perturbation."
+}
