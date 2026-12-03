@@ -126,7 +126,7 @@ class ProjectPortTests(unittest.TestCase):
         tools = TestClient(app)
         with tempfile.TemporaryDirectory() as directory:
             manager = JobManager(Path(directory))
-            with patch('backend.app.manager',manager), patch.object(manager,'_run'), \
+            with patch('backend.app.manager',manager), patch.object(manager,'_schedule'), \
                  patch('backend.app.capabilities',side_effect=AssertionError('Expected the modal-specific probe.')), \
                  patch('backend.app.port_capabilities') as modal:
                 modal.return_value = {'targets':[{'solver':'meep','device':'cpu','available':False,'reason':'MPB unavailable'}]}

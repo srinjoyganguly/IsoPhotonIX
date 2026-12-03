@@ -1,0 +1,131 @@
+"""Immutable queue inputs and conservative launch admission for local project studies."""
+import hashlib
+import json
+import math
+import os
+import stat
+import tempfile
+from pathlib import Path
+import shutil
+import subprocess
+
+from .source_snapshot import numerical_source_files
+
+PRIORITIES = {'high': 0, 'normal': 1, 'low': 2}
+MIB = 1024**2
+LIMIT = 32
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def implementation_id():
+    files = numerical_source_files()
+    return digest(json.dumps({name: digest(data) for name, data in files.items()},
+                             sort_keys=True, separators=(',', ':')).encode())
+
+
+def make_record(config_bytes, project_bytes, estimate, priority, after, sequence):
+    cells = estimate['cells']
+    steps = estimate.get('maximum_steps_per_stage', estimate.get('estimated_steps'))
+    stages = estimate.get('stage_count', 1)
+    if not all(type(v) is int and v > 0 for v in (cells, stages, steps)):
+        raise ValueError('A queued study requires a physical size and timestep estimate.')
+    return {'version': 1, 'sequence': sequence, 'priority': priority, 'after': list(after),
+            'config_sha256': digest(config_bytes), 'project_sha256': digest(project_bytes),
+            'implementation_sha256': implementation_id(),
+            'resources': {'cells': cells, 'steps_per_stage': steps, 'stages': stages,
+                          'planning_memory_mib': max(1, int(estimate['planning_memory_mib'])),
+                          'planning_disk_mib': max(32, math.ceil(cells*128/MIB))}}
+
+
+def check_inputs(job, output):
+    record = job['queue']
+    raw = (output/'config.json').read_bytes()
+    if digest(raw) != record['config_sha256'] or json.loads(raw) != job['config']:
+        raise ValueError('Queued configuration changed. Review the design and submit a new run.')
+    if digest((output/'project.json').read_bytes()) != record['project_sha256']:
+        raise ValueError('Queued project changed. Review the design and submit a new run.')
+    if implementation_id() != record['implementation_sha256']:
+        raise ValueError('Numerical implementation changed while this study was queued. Resubmit with the current implementation.')
+
+
+def _gpu_memory():
+    tool = shutil.which('nvidia-smi')
+    if tool is None:
+        raise ValueError('NVIDIA memory telemetry is unavailable for the queued GPU study.')
+    try:
+        result = subprocess.run([tool, '--query-gpu=uuid,memory.total,memory.free',
+                                 '--format=csv,noheader,nounits'], check=True, timeout=5, capture_output=True, text=True)
+        cards = [line.split(',') for line in result.stdout.strip().splitlines()]
+        if len(cards) != 1:
+            raise ValueError('The queue currently qualifies a host with one visible NVIDIA GPU.')
+        identifier, total, free = (s.strip() for s in cards[0])
+        if not identifier.startswith('GPU-') or not (0 <= int(free) <= int(total)):
+            raise ValueError('Invalid NVIDIA memory observation.')
+        return identifier, int(total), int(free)
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        raise ValueError(f'Cannot admit a GPU job from this device reading: {error}') from error
+
+
+def capacity(device, directory):
+    values = {}
+    for line in Path('/proc/meminfo').read_text().splitlines():
+        key, _, value = line.partition(':')
+        if key in ('MemAvailable', 'MemTotal'):
+            values[key] = int(value.split()[0]) // 1024
+    disk = shutil.disk_usage(directory)
+    result = {'host_total_mib': values['MemTotal'], 'host_free_mib': values['MemAvailable'],
+              'disk_total_mib': disk.total//MIB, 'disk_free_mib': disk.free//MIB}
+    if device == 'gpu':
+        identifier, total, free = _gpu_memory()
+        result.update(gpu_uuid=identifier, gpu_total_mib=total, gpu_free_mib=free)
+    return result
+
+
+def resource_state(requested, available, device):
+    """Hold 20% of available memory and 10% of free disk outside the job's allowance."""
+    required = [('host', requested['planning_memory_mib'], .80),
+                ('disk', requested['planning_disk_mib'], .90)]
+    if device == 'gpu':
+        required.append(('gpu', requested['planning_memory_mib'], .80))
+    for resource, amount, share in required:
+        if amount > available[resource+'_total_mib'] * share:
+            raise ValueError(f'{amount} MiB of planned {resource} capacity exceeds the machine admission limit.')
+        if amount > available[resource+'_free_mib'] * share:
+            return f'Waiting for {resource} capacity ({amount} MiB planned).'
+    return None
+
+
+def gpu_slot():
+    """One private Linux user-level GPU lease shared by independent local run stores."""
+    runtime = os.environ.get('XDG_RUNTIME_DIR')
+    base = Path(runtime) if runtime else Path(tempfile.gettempdir())
+    if not base.is_absolute() or base.resolve() != base:
+        raise ValueError('The GPU lease requires a canonical runtime directory.')
+    location = base / f'isophotonix-gpu-{os.geteuid()}'
+    location.mkdir(mode=0o700, exist_ok=True)
+    directory = os.open(location, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY)
+    try:
+        info = os.fstat(directory)
+        if info.st_uid != os.geteuid() or info.st_mode & 0o077:
+            raise ValueError('The GPU lease directory must be private to this user.')
+        fd = os.open('worker.lock', os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600, dir_fd=directory)
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid() or info.st_nlink != 1:
+            os.close(fd)
+            raise ValueError('Invalid local GPU lease file.')
+        return fd
+    finally:
+        os.close(directory)
+
+def verify_target(config):
+    from .capabilities import capabilities
+    from .ports_capabilities import port_capabilities
+    requested = (config['solver'], config['device'])
+    discover = port_capabilities if config.get('study_type') == 'waveguide-ports-3d' else capabilities
+    targets = discover(target=requested)['targets']
+    target = next((row for row in targets if (row['solver'], row['device']) == requested), None)
+    if target is None or not target['available']:
+        raise ValueError((target or {}).get('reason', 'The selected solver is unavailable at launch.'))

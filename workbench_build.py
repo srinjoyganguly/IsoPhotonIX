@@ -9,13 +9,13 @@ from setuptools.command.build_py import build_py
 from setuptools.command.sdist import sdist
 
 ROOT = Path(__file__).resolve().parent
-MODULES = ('__init__ archive_io storage evidence dataset_catalog app benchmarks calibrated_geometry calibrations calibration_phase calibration_performance calibration_fields planar_port_layout calibration_replay capabilities compare3d component_library geometry_draft process_stack gds_exchange gds_worker gds_api jobs '
+MODULES = ('__init__ archive_io storage evidence dataset_catalog app benchmarks calibrated_geometry calibrations calibration_phase calibration_performance calibration_fields planar_port_layout calibration_replay capabilities compare3d compact_network circuit_models component_library geometry_draft process_stack gds_exchange gds_worker gds_api jobs '
            'layout_examples layout_grid layout_study library_layout mode_benchmarks model passport ports ports3d ports_capabilities ports_probe probe '
-           'reproduce reproduction_runtime runtime solver_environment source_snapshot project project_api propagation routing sparameters spectra study3d taper_geometry '
+           'reproduce reproduction_runtime runtime solver_environment source_snapshot project project_api propagation routing sparameters spectra study_queue study3d taper_geometry '
            'taper_refinement taper_study taper_ports taper_port_geometry thin_film volume worker').split()
 ADAPTERS = ('fdtdx_adapter fdtdx3d_adapter fdtdx_ports_adapter fdtdx_ports3d_adapter fdtdx_taper fdtdx_layout '
             'meep_adapter meep3d_adapter meep_ports_adapter meep_ports3d_adapter meep_taper meep_layout').split()
-FILES = ('docs/datasets/manifest.json', 'docs/licenses/GDSTK-BSL-1.0.txt', 'examples/process-mask-project.json', 'LICENSE', 'CREDITS.md', 'frontend/THIRD_PARTY_NOTICES.txt', 'frontend/dist/index.html',
+FILES = ('docs/datasets/manifest.json', 'docs/licenses/GDSTK-BSL-1.0.txt', 'examples/process-mask-project.json', 'examples/measured-gap-network.json', 'LICENSE', 'CREDITS.md', 'frontend/THIRD_PARTY_NOTICES.txt', 'frontend/dist/index.html',
          'docs/licenses/FDTDX-MIT.txt','docs/licenses/MEEP-GPL-2.0.txt', 'docs/licenses/MPB-GPL-2.0.txt', 'docs/licenses/BEAMZ-APACHE-2.0.txt',
          'docs/verification/v014-ring-wall-stability.json','docs/verification/v014-ring-meshes.json',
          'scripts/reciprocal_ring_wall.py','scripts/run_reciprocal_ring3d.py',

@@ -53,7 +53,7 @@ async def lifespan(app):
         manager.shutdown()
 
 
-app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.4", lifespan=lifespan)
+app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.5", lifespan=lifespan)
 
 from .gds_api import router as gds_router
 app.include_router(gds_router)
@@ -87,7 +87,7 @@ async def propagation_analysis(request: Request, format: Literal['json', 'csv'] 
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "version": "0.14.0-preview.4", "compute": "local"}
+    return {"status": "ok", "version": "0.14.0-preview.5", "compute": "local"}
 
 
 class LibraryPlacement(BaseModel):
@@ -718,12 +718,38 @@ def export_project_program(study_id: str, project=Depends(project_api.opened), c
     return code_archive(data, f'isophotonix-{study_id}-python-notebook.zip')
 
 
+@app.get('/api/queue')
+def queue_status():
+    return manager.queue_status()
+
+
+@app.post('/api/projects/{study_id}/queue', status_code=202)
+def queue_project(study_id: str, priority: str = 'normal', after: list[str] = Query(default=[]),
+                  project=Depends(project_api.opened), config=Depends(project_api.compiled)):
+    estimate = config.estimate() if isinstance(config, ModalPortStudy) else config.layout()
+    return submit_checked(config, project_snapshot(project, study_id), queue_options=(priority, after, estimate))
+
+
 @app.post('/api/projects/{study_id}/jobs', status_code=202)
 def submit_project(study_id: str, project=Depends(project_api.opened), config=Depends(project_api.compiled)):
     return submit_checked(config, project_snapshot(project, study_id))
 
 
-def submit_checked(config, snapshot=None):
+def submit_checked(config, snapshot=None, *, queue_options=None):
+    if queue_options is not None:
+        # Device discovery can allocate GPU memory. Defer computational probes
+        # until this job holds the hardware lease.
+        from .runtime import interpreter
+        import os
+        executable = Path(interpreter(config.solver, config.device))
+        if not executable.is_file() or not os.access(executable, os.X_OK):
+            raise HTTPException(409, 'The selected local solver interpreter is unavailable.')
+        try:
+            return manager.submit(config.model_dump(), project_snapshot=snapshot, queue_options=queue_options)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(409, str(exc)) from exc
     if isinstance(config, ModalPortStudy):
         targets = port_capabilities(target=(config.solver, config.device))['targets']
     else:
@@ -735,6 +761,8 @@ def submit_checked(config, snapshot=None):
         if snapshot is not None:
             return manager.submit(config.model_dump(), project_snapshot=snapshot)
         return manager.submit(config.model_dump())
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(409, str(exc)) from exc
 
@@ -859,6 +887,33 @@ def modal_output(job_id):
 def modal_spectrum(job_id: str):
     values,metadata = modal_output(job_id)
     return sparameters_response(values,metadata)
+
+
+@app.get('/api/jobs/{job_id}/compact-model')
+def compact_job_model(job_id: str):
+    from .circuit_models import model_from_job
+    _,output=completed_output(job_id)
+    try:
+        return model_from_job(output)
+    except (KeyError,OSError,ValueError,TypeError) as exc:
+        raise HTTPException(422,str(exc)) from exc
+
+
+@app.post('/api/circuits/{action}')
+async def evaluate_circuit(action: str, request: Request):
+    from .compact_network import solve_circuit
+    from .circuit_models import network_bundle
+    from fastapi.concurrency import run_in_threadpool
+    if action not in ('solve','export'):
+        raise HTTPException(404,'Unknown circuit action.')
+    value = await project_api.read_document(request,'Circuit')
+    try:
+        if action=='solve':
+            return await run_in_threadpool(solve_circuit,value)
+        data=await run_in_threadpool(network_bundle,value)
+        return code_archive(data,'isophotonix-circuit-python-notebook.zip')
+    except (ValueError,KeyError,TypeError,OverflowError) as exc:
+        raise HTTPException(422,str(exc)) from exc
 
 
 @app.get('/api/jobs/{job_id}/sparameters.csv')

@@ -71,3 +71,17 @@ isophotonix compare-propagation comparison.json --format csv --output results.cs
 From Python or a notebook, `from isophotonix.propagation import read_propagation, compare_propagation` exposes the same calculation. `read_propagation("comparison.json")` evaluates a file. `compare_propagation(document)` accepts its decoded object. The local Studio posts the same JSON to `/api/analysis/propagation`. Inputs use schema `isophotonix-propagation-comparison`, integer version 1 and a `comparisons` list. Each row carries `id`, `propagation_length_um`, `phase_tolerance_rad`, `case` and `reference`. Each measurement carries its `name`, `guide_id`, `mode_id`, `wavelength_um`, `n_eff` and boolean `qualified`. An unqualified measurement may have a null index and an explanatory `reason`.
 
 Download the [120 measured comparison inputs](verification/straight-registration-comparison-input.json) and open the file in **Compare propagation**. The paired results use actual orthogonal, mesh and fractional-position waveguide runs. Each row gives its path length and tolerance. [Studio view](../frontend/evidence/propagation-comparison.png)
+
+## Schedule local project studies
+
+Open **Studies & results → Schedule a study**, choose a priority and optionally a prerequisite from the same project, then select **Add to local queue**. **Cancel run** operates on the selected waiting or active job. The ordinary Run action retains its immediate-admission behavior. The local queue stores up to 32 waiting project studies, with one active numerical worker per run store. Higher priorities go first among eligible jobs, with submission order breaking ties. Up to eight earlier jobs in the same project can be prerequisites through the API or CLI. A failed or cancelled prerequisite stops its dependent study.
+
+```bash
+isophotonix queue submit experiment.isophotonix.json --study field-1 --priority normal
+isophotonix queue status
+isophotonix queue cancel JOB_ID
+```
+
+Use a running local Studio and pass `--port` to select its loopback port. Repeat `--after JOB_ID` to specify more than one prerequisite. The API accepts the project document at `POST /api/projects/{study_id}/queue?priority=normal&after=JOB_ID`; `GET /api/queue` lists waiting and active IDs, targets and reasons. The queue compares the saved physical configuration, project digest and numerical source identity before starting the worker. Closing Studio retains explicitly queued work. A running job interrupted by shutdown or service failure remains visibly incomplete. The next Studio launch restores the waiting jobs. A Linux file lease inherited by the worker protects against a surviving worker after a service crash. Independent local stores share a private GPU worker lease within the same user runtime directory.
+
+Launch checks use free host memory, free disk and, for GPU jobs, driver-reported free memory on a single-NVIDIA host. They reserve 20% of available memory and 10% of available disk and record the observations at admission. Per-study memory and disk values are planning allowances. External GPU clients, containers and other users can change availability independently. A change of solver implementation or failure of the explicitly selected target requires reviewing and resubmitting the study. [Measured queue restart and worker replay](verification/project-queue.json) · [NVIDIA telemetry fields](https://docs.nvidia.com/deploy/nvidia-smi/index.html).

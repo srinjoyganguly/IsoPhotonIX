@@ -107,7 +107,7 @@ class ProjectTests(unittest.TestCase):
         value = self.project.model_dump()
         capabilities = {'targets': [{'solver':'meep','device':'cpu','available':True}]}
         with patch('backend.app.manager', manager), patch('backend.app.capabilities', return_value=capabilities), \
-                patch.object(manager, '_run'):
+                patch.object(manager, '_schedule'):
             result = self.client.post('/api/projects/field-1/jobs', json=value)
         self.assertEqual(result.status_code, 202, result.text)
         job = result.json()
@@ -153,7 +153,7 @@ class ProjectTests(unittest.TestCase):
         from backend.project import snapshot
         config = self.project.compile().model_dump()
         manager = JobManager(self.root)
-        with patch.object(manager, '_run'):
+        with patch.object(manager, '_schedule'):
             job = manager.submit(config, project_snapshot=snapshot(self.project, 'field-1'))
         manager.jobs[job['id']]['status'] = 'completed'
         output = self.root / job['id']

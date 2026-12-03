@@ -1,0 +1,12 @@
+.studio .circuit-dialog{width:min(950px,calc(100% - 28px));overflow-y:auto}
+.circuit-fields,.circuit-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:10px 0}
+.circuit-dialog label{display:grid;gap:4px;font-size:13px;min-width:0}
+.circuit-dialog input,.circuit-dialog select{width:100%;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:4px;padding:7px;background:var(--paper);color:var(--ink);font:inherit}
+.circuit-dialog fieldset{min-width:0;border:1px solid var(--line);padding:12px;border-radius:6px;margin:0}.circuit-dialog legend{font-size:14px;font-weight:650;padding:0 5px}
+.circuit-source>*+*{margin-top:7px}.circuit-source-info{display:grid;gap:5px;overflow-wrap:anywhere}.circuit-source-info small{color:var(--muted)}
+.circuit-dialog .studio-muted{font-size:13px;line-height:1.45}.circuit-results{margin:16px 0 10px;border-top:1px solid var(--line)}
+.circuit-spectrum{width:100%;max-height:245px;background:var(--soft);color:var(--ink);display:block;border:1px solid var(--line);border-radius:5px;margin:10px 0}
+.circuit-spectrum path{stroke:var(--line);fill:none}.circuit-spectrum .circuit-line{stroke:var(--accent);stroke-width:2}
+.circuit-spectrum circle{fill:var(--accent)}.circuit-spectrum text{font-size:11px;fill:currentColor}
+.circuit-table{overflow:auto}.circuit-table table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.circuit-table td,.circuit-table th{border-bottom:1px solid var(--line);text-align:left;padding:6px 10px}.circuit-table caption{text-align:left;font-weight:650;padding:7px 0}

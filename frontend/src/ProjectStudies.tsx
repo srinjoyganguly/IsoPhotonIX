@@ -7,9 +7,10 @@ import { CodeExport } from './CodeExport';
 import { isModalStudy, type FieldStudy, type Project, type ProjectStudy, type StudyTarget as Target } from './projectStore';
 import { ProjectModalForm, ModalAdmission, useModalAdmission } from './ProjectModalStudy';
 
+const MeasuredCircuit = lazy(()=>import('./MeasuredCircuit').then(m=>({default:m.MeasuredCircuit})));
 const MatrixResults = lazy(()=>import('./ModalPorts').then(m=>({default:m.MatrixResults})));
 
-type Job = { id: string; status: string; error?: string; logs?: string; result?: Record<string, unknown>; config?: {study_type:string}; project?: { id: string; study_id: string } };
+type Job = { id: string; status: string; waiting_for?: string; error?: string; logs?: string; result?: Record<string, unknown>; config?: {study_type:string}; project?: { id: string; study_id: string } };
 const targetKey = (t: Pick<Target, 'solver' | 'device'>) => t.solver + '/' + t.device;
 const targetsLabel = (t: Pick<Target, 'solver' | 'device'>) => (t.solver === 'meep' ? 'Meep' : 'FDTDX') + ' · ' + t.device.toUpperCase();
 const controls = [
@@ -65,6 +66,8 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const modalStudy=study && isModalStudy(study)?study:undefined;
   const validation=useModalAdmission(project,editing ? undefined : modalStudy);
   const [compareOpen, setCompareOpen] = useState(false);
+  const [circuitOpen,setCircuitOpen]=useState(false);
+  const circuitButton=useRef<HTMLButtonElement>(null);
   const compareButton = useRef<HTMLButtonElement>(null);
   const endpoint=modal?'/api/ports3d/capabilities':'/api/capabilities';
   const [capability,setCapability]=useState<{endpoint:string;targets:Target[]}>();
@@ -74,6 +77,8 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const [jobs, setJobs] = useState<Job[]>([]);
   const [jobId, setJobId] = useState('');
   const [busy, setBusy] = useState(false);
+  const [priority, setPriority] = useState('normal');
+  const [prerequisite, setPrerequisite] = useState('');
   const [retry, setRetry] = useState(0);
   const [pageSize, setPageSize] = useState(0);
   const job = jobs.find(j => j.id === jobId && j.project?.study_id === id);
@@ -114,12 +119,23 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
     onChange(study ? project.studies.map(s => s.id === value.id ? value : s) : [...project.studies, value]);
     setId(value.id); setEditing(false); setError('');
   }
-  async function run() {
+  async function run(enqueue = false) {
     if (!study || (modal && !validation.data?.valid)) return;
     setBusy(true); setError('');
     try {
-      const value = await request<Job>('/api/projects/' + study.id + '/jobs', project);
+      const query = new URLSearchParams({priority});
+      if (prerequisite) query.append('after',prerequisite);
+      const endpoint = enqueue ? '/queue?' + query : '/jobs';
+      const value = await request<Job>('/api/projects/' + study.id + endpoint, project);
       setJobs(old => [value, ...old.filter(j => j.id !== value.id)]); setJobId(value.id);
+    } catch(e) { setError((e as Error).message); }
+    finally { setBusy(false); }
+  }
+  async function cancel(jobId: string) {
+    setBusy(true); setError('');
+    try {
+      const updated = await request<Job>('/api/jobs/' + jobId + '/cancel', {});
+      setJobs(old => old.map(j => j.id === jobId ? updated : j));
     } catch(e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
@@ -144,7 +160,11 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
     {project.studies.map(s => <button key={s.id} aria-pressed={id === s.id} className="study-link" onClick={() => select(s.id)}>{s.name}<small>{targetsLabel(s.settings)}</small></button>)}
     <button className="studio-action" disabled={(!id && newKind==='field') || busy || project.studies.length >= 64} onClick={() => {setNewKind('field');select('');}}>New field study</button>
     <button className="studio-action" disabled={(!id && newKind==='modal') || busy || project.studies.length >= 64} onClick={() => {setNewKind('modal');select('');}}>New two-port study</button>
-    <div className="study-analysis"><h3>Analysis</h3><button className="studio-action" ref={compareButton} onClick={() => setCompareOpen(true)}>Compare propagation</button></div>
+    <div className="study-analysis"><h3>Analysis</h3><button className="studio-action" ref={compareButton} onClick={() => setCompareOpen(true)}>Compare propagation</button>
+      <button className="studio-action" ref={circuitButton} onClick={()=>setCircuitOpen(true)}>Measured optical circuit</button></div>
+    {circuitOpen&&<Suspense fallback={<p role="status">Opening circuit analysis…</p>}><MeasuredCircuit onClose={()=>{
+      setCircuitOpen(false);requestAnimationFrame(()=>circuitButton.current?.focus());
+    }}/></Suspense>}
     {compareOpen && <PropagationComparison onClose={() => { setCompareOpen(false); requestAnimationFrame(() => compareButton.current?.focus()); }}/>}
   </aside><article className="studio-card study-content">
     <h2>{study?.name ?? (modal?'New two-port study':'New field study')}</h2>
@@ -159,14 +179,29 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
         : [['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um + ' µm'],['Resolution',study.settings.resolution + ' cells/µm'],['Duration',study.settings.duration_fs + ' fs']]
       ).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       {modal && <ModalAdmission value={validation}/>}
-      <div className="studio-tools"><button className="studio-action primary" disabled={busy || !available || !!running || (modal && !validation.data?.valid)} onClick={run}>{busy ? 'Submitting…' : modal ? 'Run two-port study' : 'Run field study'}</button>
+      <div className="studio-tools"><button className="studio-action primary" disabled={busy || !available || !!running || (modal && !validation.data?.valid)} onClick={()=>void run()}>{busy ? 'Submitting…' : modal ? 'Run two-port study' : 'Run field study'}</button>
         <button className="studio-action" onClick={() => setEditing(true)}>Edit study</button><CodeExport value={project} projectStudyId={study.id} disabled={modal && !validation.data?.valid} /></div>
+      <details className="studio-queue"><summary>Schedule a study</summary>
+        <label>Queue priority<select value={priority} onChange={e=>setPriority(e.target.value)}>
+          <option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option>
+        </select></label>
+        <label>Run after<select value={prerequisite} onChange={e=>setPrerequisite(e.target.value)}>
+          <option value="">No prerequisite</option>
+          {jobs.filter(j=>j.project?.id===project.id && ['running','queued','completed'].includes(j.status)).map(j=>
+            <option key={j.id} value={j.id}>{j.id.slice(0,12)} · {j.status}</option>)}
+        </select></label>
+        <button className="studio-action" disabled={busy || !available || (modal && !validation.data?.valid)}
+          onClick={()=>void run(true)}>Add to local queue</button>
+      </details>
       {!available && <p className="studio-muted">The selected execution target must be available to run.</p>}
     </>}
     {error && <p className="studio-error" role="alert">{error}</p>}
     {previous.length > 0 && <label className="studio-run-list">Saved runs<select value={jobId} onChange={e => void selectJob(e.target.value)}><option value="">Inspect a run…</option>{previous.map(j=><option key={j.id} value={j.id}>{j.id.slice(0,12)} · {j.status}</option>)}</select></label>}
     {pageSize === 100 && <button className="studio-action" onClick={loadOlder}>Load older project runs</button>}
     {job && <section className="study-results"><h3>Run <code>{job.id.slice(0,12)}</code></h3><p role="status">Run status · {job.status}</p>
+      {job.waiting_for && job.status==='queued' && <p>{job.waiting_for}</p>}
+      {['queued','running'].includes(job.status) && <button className="studio-action" disabled={busy}
+        onClick={()=>void cancel(job.id)}>Cancel run</button>}
       <details className="run-log"><summary>Worker log</summary><pre>{job.logs || 'No worker output recorded yet.'}</pre></details>
       {job.error && <p role="alert" className="studio-error">{job.error}</p>}{job.status === 'completed' && <>
         {job.config?.study_type==='waveguide-ports-3d' ? <>

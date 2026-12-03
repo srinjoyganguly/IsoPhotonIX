@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "baseline": "53c31c15db0c48b2ae080db9fa75a40a",
+  "solver": "Meep",
+  "actual_device": "cpu",
+  "native_archive_sha256": "ff4bdf7de64087131f948169509aad2e226f5bb6b6edd544d2817834a8f9349c",
+  "jobs": [
+    {
+      "id": "f88ee3b9b8ed4b11af3d0dd6196158ae",
+      "started_at": "2026-12-03T00:28:30.345174+00:00",
+      "elapsed_s": 20.462,
+      "admission": {
+        "host_total_mib": 31722,
+        "host_free_mib": 30132,
+        "disk_total_mib": 1031018,
+        "disk_free_mib": 747593
+      },
+      "queue": {
+        "version": 1,
+        "sequence": 1,
+        "priority": "normal",
+        "after": [],
+        "config_sha256": "da65b4e43ecc52d6aefc482e3ef21291ce8c4b5ce679e072d4973d5427b5d407",
+        "project_sha256": "54f30ec1edc8092417c115b1842f248507afd6673bdeed41162ef6c709f25d67",
+        "implementation_sha256": "c7edc154651877f1e92ef0d33755ef74b1156a7ebcdab25693b835d011746838",
+        "resources": {
+          "cells": 880393,
+          "steps_per_stage": 624,
+          "stages": 1,
+          "planning_memory_mib": 860,
+          "planning_disk_mib": 108
+        }
+      }
+    },
+    {
+      "id": "048357e0fcf44658a2297c4a9b6bdcd0",
+      "started_at": "2026-12-03T00:28:49.749046+00:00",
+      "elapsed_s": 21.697,
+      "admission": {
+        "host_total_mib": 31722,
+        "host_free_mib": 29802,
+        "disk_total_mib": 1031018,
+        "disk_free_mib": 747580
+      },
+      "queue": {
+        "version": 1,
+        "sequence": 2,
+        "priority": "high",
+        "after": [
+          "f88ee3b9b8ed4b11af3d0dd6196158ae"
+        ],
+        "config_sha256": "da65b4e43ecc52d6aefc482e3ef21291ce8c4b5ce679e072d4973d5427b5d407",
+        "project_sha256": "54f30ec1edc8092417c115b1842f248507afd6673bdeed41162ef6c709f25d67",
+        "implementation_sha256": "c7edc154651877f1e92ef0d33755ef74b1156a7ebcdab25693b835d011746838",
+        "resources": {
+          "cells": 880393,
+          "steps_per_stage": 624,
+          "stages": 1,
+          "planning_memory_mib": 860,
+          "planning_disk_mib": 108
+        }
+      }
+    }
+  ],
+  "cancelled_job": "7dc390d8a56c4786a973a41507ae3887",
+  "real_solver_runs": 2,
+  "restart_restored_job_ids": true,
+  "native_arrays_bit_identical": true,
+  "fixed_inputs_and_implementation_verified": true,
+  "worker_slots": 1,
+  "wall_seconds": 46.081442778000564,
+  "independent_installed_execution": {
+    "package": "0.14.0a5",
+    "wall_seconds": 46.28955666500042,
+    "jobs": [
+      {
+        "id": "470d27723c1142a89f3312d462dabc72",
+        "started_at": "2026-12-03T00:39:08.707296+00:00",
+        "elapsed_s": 22.121,
+        "admission": {
+          "host_total_mib": 31722,
+          "host_free_mib": 29928,
+          "disk_total_mib": 1031018,
+          "disk_free_mib": 747583
+        },
+        "queue": {
+          "version": 1,
+          "sequence": 1,
+          "priority": "normal",
+          "after": [],
+          "config_sha256": "da65b4e43ecc52d6aefc482e3ef21291ce8c4b5ce679e072d4973d5427b5d407",
+          "project_sha256": "54f30ec1edc8092417c115b1842f248507afd6673bdeed41162ef6c709f25d67",
+          "implementation_sha256": "c7edc154651877f1e92ef0d33755ef74b1156a7ebcdab25693b835d011746838",
+          "resources": {
+            "cells": 880393,
+            "steps_per_stage": 624,
+            "stages": 1,
+            "planning_memory_mib": 860,
+            "planning_disk_mib": 108
+          }
+        }
+      },
+      {
+        "id": "06455d75247846fe9b6a5cbb5eb9ff49",
+        "started_at": "2026-12-03T00:39:28.807207+00:00",
+        "elapsed_s": 20.806,
+        "admission": {
+          "host_total_mib": 31722,
+          "host_free_mib": 29780,
+          "disk_total_mib": 1031018,
+          "disk_free_mib": 747571
+        },
+        "queue": {
+          "version": 1,
+          "sequence": 2,
+          "priority": "high",
+          "after": [
+            "470d27723c1142a89f3312d462dabc72"
+          ],
+          "config_sha256": "da65b4e43ecc52d6aefc482e3ef21291ce8c4b5ce679e072d4973d5427b5d407",
+          "project_sha256": "54f30ec1edc8092417c115b1842f248507afd6673bdeed41162ef6c709f25d67",
+          "implementation_sha256": "c7edc154651877f1e92ef0d33755ef74b1156a7ebcdab25693b835d011746838",
+          "resources": {
+            "cells": 880393,
+            "steps_per_stage": 624,
+            "stages": 1,
+            "planning_memory_mib": 860,
+            "planning_disk_mib": 108
+          }
+        }
+      }
+    ],
+    "cancelled_job": "d0273231c08244508e240ef8f214349e",
+    "native_arrays_bit_identical": true
+  },
+  "browser": {
+    "installed_package": "0.14.0a5",
+    "priorities": [
+      "low",
+      "high"
+    ],
+    "queued_cancellation": true,
+    "prerequisite_failure_propagated": true,
+    "held_worker_lease": true,
+    "numerical_workers_launched": 0
+  }
+}

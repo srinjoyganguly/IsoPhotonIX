@@ -1,0 +1,58 @@
+{
+  "schema": "isophotonix-compact-network-qualification-v1",
+  "source": {
+    "kind": "native-job",
+    "label": "meep cpu finite-height two-port",
+    "job_id": "3b11062cc6974a6fbf21dc1076759e17",
+    "config_sha256": "76c4f95519f8e10b0367e5668bf50c2d580ee50af1acac992ae08dc89181acfb",
+    "metadata_sha256": "e8e33b07d986b57f13c54d8ed4270b9b1a718d09ea961466bf45c96ef236ff52",
+    "sparameters_sha256": "64ed02ae4892dfcee5e9d47f004aa983d558a1d354c48daac442e8827988dbec",
+    "implementation_sha256": "c813df7abb9bccf68bb912f418ceecd996c2fb84a99b16e4a1150bb600e9294e",
+    "project_sha256": "96282f6a6fbff47e53d6feb20af7b2e020ad4720c7a746a46f4bab32bcd77349"
+  },
+  "native_samples_verified": true,
+  "max_abs_amplitude_tolerance": 1e-12,
+  "errors": {
+    "transfer_matrix_max_abs": 2.237726045655905e-16,
+    "multiple_reflections_max_abs": 2.237726045655905e-16,
+    "python_max_abs": 0.0,
+    "jupyter_max_abs": 0.0
+  },
+  "all_bins_qualified": true,
+  "export_solver_sha256": "68b2eaa343d0cb4e340067e6bbea897e838a55b3f65d6c22f108206435335abc",
+  "case": "Two independently positioned identical measured 0.375 \u00b5m finite-height gap components; zero extra line between local monitor planes.",
+  "wavelength_um": [
+    1.45,
+    1.4953125,
+    1.5435483870967743,
+    1.5950000000000002,
+    1.6500000000000004
+  ],
+  "transmission_power": [
+    0.2053816035655237,
+    0.25835086516967076,
+    0.37380282995927855,
+    0.26110577027833004,
+    0.29521338727624796
+  ],
+  "transmission_phase_rad": [
+    0.29591192310092684,
+    -1.5027745835885011,
+    2.6037693248680287,
+    0.5497164220119783,
+    -1.2734839793171717
+  ],
+  "external_max_singular_value": 0.7854853705988227,
+  "reciprocity_passed_bins": 1,
+  "passivity_passed_bins": 5,
+  "maximum_reciprocity_abs": 2.2845107565162674e-06,
+  "conditioning": [
+    1.1922161669905962,
+    1.583940227168418,
+    2.10906373385784,
+    1.3170477320939018,
+    1.377443542465964
+  ],
+  "scope": "Verified single-mode network reduction and software replay. The assembled circuit was not separately simulated electromagnetically.",
+  "passed": true
+}

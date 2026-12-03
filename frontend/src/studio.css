@@ -99,3 +99,6 @@
 .studio .study-results .modal-settlement>div,.studio .study-results .modal-table th,.studio .study-results .modal-table td{border-color:var(--line)}
 .studio .study-results .modal-metric,.studio .study-results .modal-sample{display:block}
 .studio .study-results pre{max-height:28rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.studio-queue { margin-block: .8rem; }
+.studio-queue > label { display: inline-grid; gap: .25rem; margin: .7rem .7rem .5rem 0; }

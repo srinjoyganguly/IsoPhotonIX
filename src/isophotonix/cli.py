@@ -15,8 +15,12 @@ def main(argv=None):
     resources = activate_backend()
     from backend.storage import add_cli, storage_command
     add_cli(commands)
+    from .queue import add_commands as add_queue_commands
+    add_queue_commands(commands)
     from .gds import add_cli as add_gds_cli
     add_gds_cli(commands)
+    from .circuit import add_cli as add_circuit_cli
+    add_circuit_cli(commands)
     datasets = commands.add_parser('datasets', help='inspect and retrieve pinned optional reference files')
     datasets.add_argument('--data-dir', type=Path)
     actions = datasets.add_subparsers(dest='operation', required=True)
@@ -99,6 +103,20 @@ def main(argv=None):
     for command in (web, desktop, doctor, setup, run, references, cavity, beamz, calibration):
         command.add_argument('--data-dir', type=Path, help='location for local runs, settings and managed environments')
     args = parser.parse_args(argv)
+    if args.command == 'queue':
+        from .queue import command
+        from http.client import HTTPException
+        try:
+            command(args)
+        except (ValueError, OSError, HTTPException) as error:
+            parser.exit(1, f'Local queue: {error}\n')
+        return 0
+    if args.command == 'circuit':
+        from .circuit import run_cli
+        try:
+            return run_cli(args)
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            parser.exit(2, f'{exc}\n')
     if args.command == 'gds':
         from .gds import run_cli
         try:

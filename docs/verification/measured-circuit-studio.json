@@ -1,0 +1,99 @@
+{
+  "schema": "isophotonix-measured-circuit-studio-verification-v1",
+  "method": "Installed local Studio, headless Google Chrome and Playwright. Use the certified Meep acquisition for A and the independently exported same measured model file for B. Cascade at zero added guide length and 0.3 µm. Compare each complex S21 against an independent repeated-reflection closed form, all central matrix entries and all native plotted transmission phase samples against the qualified output. Separate analytically constructed control for masked rows and singular closures.",
+  "network_input": {
+    "native_example": "examples/measured-gap-network.json",
+    "sha256": "fdb97f94329b663439e734ac4d8fd75f1d6ba1f4d294a0527b185d7028ab1570",
+    "model_json_pointer": "/models/gap",
+    "source": {
+      "kind": "native-job",
+      "label": "meep cpu finite-height two-port",
+      "job_id": "3b11062cc6974a6fbf21dc1076759e17",
+      "config_sha256": "76c4f95519f8e10b0367e5668bf50c2d580ee50af1acac992ae08dc89181acfb",
+      "metadata_sha256": "e8e33b07d986b57f13c54d8ed4270b9b1a718d09ea961466bf45c96ef236ff52",
+      "sparameters_sha256": "64ed02ae4892dfcee5e9d47f004aa983d558a1d354c48daac442e8827988dbec",
+      "implementation_sha256": "c813df7abb9bccf68bb912f418ceecd996c2fb84a99b16e4a1150bb600e9294e",
+      "project_sha256": "96282f6a6fbff47e53d6feb20af7b2e020ad4720c7a746a46f4bab32bcd77349"
+    },
+    "studio_model_bindings": {
+      "first": "/models/gap",
+      "second": "/models/gap"
+    },
+    "instances": [
+      {
+        "id": "A",
+        "model": "first"
+      },
+      {
+        "id": "B",
+        "model": "second"
+      }
+    ],
+    "connections": [
+      {
+        "a": [
+          "A",
+          "p2"
+        ],
+        "b": [
+          "B",
+          "p1"
+        ],
+        "length_um": 0.3
+      }
+    ],
+    "external_ports": [
+      {
+        "name": "input",
+        "endpoint": [
+          "A",
+          "p1"
+        ]
+      },
+      {
+        "name": "output",
+        "endpoint": [
+          "B",
+          "p2"
+        ]
+      }
+    ]
+  },
+  "observed": {
+    "passed": true,
+    "native_job": "3b11062cc6974a6fbf21dc1076759e17",
+    "wavelengths": 5,
+    "added_guide_um": [
+      0,
+      0.3
+    ],
+    "input_download_sha256": "5a0d756eb3d55aa9ffa49529ffeb7f816543f875c36694b49d9244ae6896db9e",
+    "response_download_sha256": "baa52b3e065b4d6e127233de08f2df15d9a5e029d1dc7e901ef3174dcc46e865",
+    "max_closed_form_s21_error": 1.7554167342883506e-16,
+    "max_chrome_node_atan2_delta_rad": 2.220446049250313e-16,
+    "gui_matrix_and_phase_match": true,
+    "middle_wavelength_um": 1.5435483870967743,
+    "middle_reciprocity_residual": 1.1715723322471205e-06,
+    "middle_reciprocal": false,
+    "diagnostic_tolerance": 1e-06,
+    "portable_network_and_bundle": true,
+    "tested_analytical_statuses": [
+      "ill-conditioned",
+      "masked",
+      "qualified",
+      "qualified",
+      "qualified"
+    ],
+    "unresolved_zero_reflection": true,
+    "width_px": [
+      1440,
+      390
+    ],
+    "solver_jobs": 0
+  },
+  "artifacts": {
+    "docs/verification/measured-circuit-studio.png": "afef8a572bc0911123e4d0acf12cecbd566b4a513a24ef3aaaa91b80a25eba47",
+    "scripts/check_circuit_studio.cjs": "dafdcee8b3ef0d555766d9b7ff7b38f08a827d36e5a63c10aefada7a7f0bb6a2"
+  },
+  "interpretation": "Successful network closure and the reported tolerance for reciprocity test distinct properties. The 0.3 µm central response is qualified and passive; its 1.17157e-6 reciprocity residual exceeds 1e-6. This is algebra on measured component S matrices, not a full-device FDTD acquisition or evidence of commercial agreement."
+}
