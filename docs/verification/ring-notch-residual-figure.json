@@ -1,0 +1,14 @@
+{
+  "local_path": "datasets/calibration-figures/ring-notch-residual.png",
+  "dimensions": [
+    1468,
+    1122
+  ],
+  "bytes": 101603,
+  "receipt_sha256": "637c42a5b3bed3ae67e7842008c8b29f30f4e1e0ec63338507adb97ecec7689a",
+  "native_maps_sha256": "848b887b64f902d34a07966f8d2f105b37c3b35935728076b2691374910743a0",
+  "source_sha256": "e1cae3b8ab2e3da4b2851dcdfd7bab278f77af52b274bf529300208064b71c58",
+  "sha256": "a1a311b9d7cad1f18196372238f6d2a3c862d601e7c3e826c768a55f04eef2c4",
+  "matplotlib": "3.10.9",
+  "meaning": "Outlines mark the true 0.40 by 0.18 micrometre core. Each panel shows the residual normalized by the maximum measured E or H magnitude on its own plane, with shared colour limits. Integrated fractions are provided separately."
+}

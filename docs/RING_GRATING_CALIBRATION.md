@@ -142,6 +142,40 @@ JAX_PLATFORMS=cpu "$FDTDX_GPU_PYTHON" scripts/check_ring_circulation_longitudina
 
 The earlier Ansys and Tidy3D open-semicircle experiments placed their input on a straight extension at y = +0.75 µm. Pairing the isolated semicircle and its bus-loaded counterpart on that same input changed complex reflection magnitude by 0.00040–0.00421 across the 45 available wavelength/mesh/duration combinations. Every change was below its registered three-times-error threshold of 0.015–0.0686. A separate reduction reproduced all ten original 1550 nm complex coefficients to 4.60 × 10⁻¹⁷. At y = +0.75 µm the recorded material crosses the straight extension, while the full ring continues to curve. Its return therefore includes the straight-to-bend transition. The closed-ring experiment measures the curved fields at y = 0 to compare an upper half with and without its bus. [Matched open-semiring data and plane comparison](verification/open-ring-return-intervention.json) · [Prerecorded eligibility tests](verification/open-ring-return-intervention-protocol.json)
 
+### Closed-ring upper section and 100 nm bus intervention
+
+Five further full-height NVIDIA runs at 20 cells/µm measured the upper semicircle with its 100 nm bus gap and with the upper bus removed. Lower-left and lower-right launches separately illuminated each geometry. Two additional launches included a lower-arc notch to test predictions against a different incoming field. The original two-bus lower-left run supplied the sixth dataset. East and west y = 0 planes use the same signed curved-guide reference states throughout. Both incoming directions point along +y. All nine dielectric tensor rows and four reciprocal links were compared on both mirrored source apertures and their halos, covering 563,160 values. The five new stages took **4,329.61 CUDA-event seconds** and **4,481.87 native worker seconds**. The experiment used the Ansys geometry. The available Tidy3D comparison in the preceding section uses the open semicircle and external leg. [Predeclared experiment](verification/ring-upper-response-protocol.json) · [Mirrored source checks](verification/ring-upper-source-halos.json) · [Native matrices, signed phases, gates and timings](verification/ring-upper-response.json)
+
+**None of the nine wavelengths qualified for attribution of the closed-ring return.** In the two-bus case the projected held-out return agreed within 0.0243 per unit incident tangent amplitude. The east cut still missed **25.9–41.6%** of the measured combined tangential E/H field. Removing the upper bus gave a similar **26.4–42.5%** error. Every unnotched drive stayed below 4.83% over both cuts, all wavelengths, both apertures and all three time windows. The bus-absent estimates also failed four power-variation checks, three complex-variation checks, two held-out prediction checks and one signed passivity check. At the local drop peak of 1545.675 nm the projected magnitude of the bus-induced change in the east return was **0.00279**, against a **0.0580** detection threshold. Decomposing the actual two-bus lower-left drive gave component magnitudes 0.0171 from same-side return and 0.1964 from propagation from the opposite cut. All 108 drive/side/wavelength interpretations retain their unqualified status. [Coherent return paths and fixed-input counterfactual](verification/ring-loaded-return-paths.json) · [Projected response figure](verification/ring-upper-response-figure.json)
+
+At 1545.675 nm the east electric-field residual was **45.6%** of the measured electric norm and the magnetic residual **15.9%**. Of the squared electric residual, **68.2%** lay in silica below the core and **1.6%** inside the silicon. The corresponding magnetic fractions were 65.4% and 17.0%. The missing signed flux was +0.08655 per unit total fitted traveling-state power. Direct residual-field flux contributed +0.08748 and coherent interference −0.00093. With the upper bus removed, the corresponding contributions were +0.08383 and −0.00089. Across the full registered window and aperture set, the two east residual maps had normalized complex overlap above **0.99963** in E and **0.99977** in H. The same lower perturbation excites a nearly identical spatial pattern in both upper geometries. These samples cannot distinguish substrate radiation from another unmeasured field. A stronger follow-up would first qualify a smooth lower phase section for low reflection, low off-guide flux and adequate independent illumination, then repeat the held-out upper-field test. [Residual spectra and region-wise signed measurements](verification/ring-notch-residual.json) · [East/west native residual maps](verification/ring-notch-residual-figure.json)
+
+The timing CSV combines 22 distinct ring acquisitions. It records CUDA-event, host and compilation times separately and leaves kernel-active time empty where it was unavailable. Regenerate it with `python3 scripts/export_ring_gpu_timings.py`. [Per-stage GPU timing CSV](verification/ring-gpu-acquisitions.csv)
+
+To reproduce these measurements, use a checkout containing the registered Git history, the previous signed-direction data and the unshifted native ring references. The acquisition command reconstructs its frozen source and resumes verified stages. The remaining commands read the completed native fields on the CPU. The large diagnostic tables and original plots stay in the selected local data directories.
+
+```sh
+export PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+dir=datasets/ring-upper-response
+prior=datasets/loaded-ring-direction
+cert=docs/verification/ring-upper-response-geometry.json
+.venv/bin/python scripts/run_ring_upper_response.py run --data "$dir" \
+  --source-commit 6d1d3d26d65c036a3c500977939f9b442cba9b2e \
+  --expected-sha256 ff4591387409c9c5f7a06b7bc5aa1e59980002eeaa4bdac9da991ffd099e3cd6 \
+  --worker "${FDTDX_GPU_PYTHON:?set an absolute solver Python path}" --certificate "$cert"
+export JAX_PLATFORMS=cpu
+"$FDTDX_GPU_PYTHON" scripts/qualify_ring_upper_response.py --data "$dir" --prior "$prior" \
+  --baseline "${RING_BASELINE:?set the completed native ring directory}" --certificate "$cert" --output "$dir/network.json"
+"$FDTDX_GPU_PYTHON" scripts/qualify_ring_loaded_paths.py --receipt "$dir/network.json" \
+  --detail "$dir/upper-network-per-fit.json" --output "$dir/paths.json" --raw "$dir/upper-paths-per-fit.json"
+"$FDTDX_GPU_PYTHON" scripts/localize_upper_ring_residual.py --data "$dir" --prior "$prior" \
+  --baseline "$RING_BASELINE" --certificate "$cert" --receipt "$dir/network.json" --output "$dir/residual.json"
+.local/meep-conda/bin/python scripts/plot_ring_upper_response.py --receipt "$dir/network.json" \
+  --output datasets/calibration-figures/ring-upper-response.png
+.local/meep-conda/bin/python scripts/plot_upper_residual.py --receipt "$dir/residual.json" --data "$dir" \
+  --output datasets/calibration-figures/ring-notch-residual.png
+```
+
 ## Planar Meep ring add/drop filter
 
 The Meep model propagates a planar magnetic Hz field. It uses the published lateral ring and bus layout, and evaluates the symmetric vertical slab's fundamental TE index at 1.55 µm from the declared core thickness. The in-plane solver holds that index fixed over the sweep. This removes vertical radiation and vertical index dispersion. Those omissions matter for both free spectral range (FSR) and linewidth. An independent finite-height MPB strip calculation reports the straight-guide group-delay estimate λ²/(2πR n_g). This estimate also omits bend and coupling phase. Its value is kept separate from the measured ring spectrum.

@@ -1,0 +1,13 @@
+{
+  "input_sha256": "8bb8dcd2451ef190bbb9bf30e028eb0870fdd2111911ce92a67f301090abce51",
+  "source_sha256": "526353670b0ef7e8f22c0d35deb04fd5f18786ff88410932670e54def881ee48",
+  "sha256": "7d162a08c19dfd4f6caccca6d5438498320d9ef6e7dbdf501a44842bd0aab537",
+  "bytes": 234697,
+  "dimensions": [
+    2244,
+    1171
+  ],
+  "matplotlib": "3.10.9",
+  "local_path": "datasets/calibration-figures/ring-upper-response.png",
+  "scope": "Geometry derives from native tensor differences. Open bus-change markers did not meet all registered physical and uncertainty criteria. Reference-state amplitudes are measured on the two common curved ports."
+}
