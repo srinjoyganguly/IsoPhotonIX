@@ -24,10 +24,14 @@ def case_config(solver,device,mesh,duration,weak):
 
 def run(state,device,meshes,duration,solver,roles):
     if sha(PROTOCOL)!=DIGEST:raise ValueError('The preregistration differs from the approved acquisition.')
+    if 28 in meshes or duration==120:
+        if sha(PROTOCOL.with_name('fdtdx-lorentz-phase-refinement-protocol.json'))!='7159d5838e1794167efb366e60e062007c260aa7a099a2a02ccc83645ce0fada' or any((n,duration) not in ((24,120),(28,90)) for n in meshes) or device!='cpu':raise ValueError('Choose a registered additional CPU case.')
+    if state.name.endswith('fixed-current') and sha(PROTOCOL.with_name('fdtdx-fixed-current-protocol.json'))!='cc2926b3a7de44e4b87f95205a273bfc8c1058e7a3f5d7005aa4650252f7a298':raise ValueError('Fixed-current registration differs.')
     state.mkdir(parents=True,exist_ok=True)
     worker=freeze(state);sys.path.insert(0,str(worker))
-    os.environ['FDTDX_PYTHON']=str(Path.home()/'miniconda3/envs/fdtdx-gpu/bin/python')
-    os.environ['MEEP_PYTHON']=str((ROOT/'.local/meep-conda/bin/python').absolute())
+    from backend.solver_environment import solver_interpreter
+    os.environ['FDTDX_PYTHON']=str(Path(solver_interpreter('fdtdx',device,ROOT)).absolute())
+    os.environ['MEEP_PYTHON']=str(Path(solver_interpreter('meep','cpu',ROOT)).absolute())
     os.environ['ISOPHOTONIX_DATA_DIR']=str(state)
     from backend.app import app,manager
     from backend.project import normalize_project
@@ -62,7 +66,7 @@ def run(state,device,meshes,duration,solver,roles):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--state',required=True,type=Path)
     p.add_argument('--device',required=True,choices=['cpu','gpu']);p.add_argument('--solver',choices=['fdtdx','meep'],default='fdtdx')
-    p.add_argument('--meshes',nargs='+',choices=[16,24],type=int,default=[16,24]);p.add_argument('--duration',type=int,choices=[45,90],default=45)
+    p.add_argument('--meshes',nargs='+',choices=[16,24,28],type=int,default=[16,24]);p.add_argument('--duration',type=int,choices=[45,90,120],default=45)
     p.add_argument('--roles',nargs='+',choices=['full','weak'],default=['full','weak']);a=p.parse_args()
     if a.device=='cpu':os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     run(a.state.resolve(),a.device,a.meshes,a.duration,a.solver,a.roles)

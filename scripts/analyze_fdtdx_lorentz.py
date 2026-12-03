@@ -75,7 +75,7 @@ def raw_probe(a,pos,n):
 def fdtdx_checks(a,m,n):
     cfg=m['config'];dt=m['dispersive_update']['time_step_seconds']*1e15;times=a['probe_times_fs'];probe=a['probe_electric']
     labs=a['design_object_labels'];lookup=a['ade_c1_c2_c3_by_label'].astype(float);scene=cfg['geometry']
-    materials={mat['id']:mat for mat in scene['materials']};records=[];observed=[]
+    materials={mat['id']:mat for mat in scene['materials']};records=[]
     checksum=__import__('hashlib').sha256(labs.transpose(2,1,0).tobytes(order='C')).hexdigest()
     assert checksum==m['geometry_translation']['label_xyz_sha256']
     assert labs.shape==a['design_epsilon'].shape and lookup.shape[0]==1+len(scene['objects'])
@@ -97,8 +97,8 @@ def fdtdx_checks(a,m,n):
 
 
 def analyze(state,out,device):
-    orig=load(PROTOCOL);assert sha(PROTOCOL)==DIGEST
-    records={};pairs={};gates={};all_late={};sources={}
+    assert sha(PROTOCOL)==DIGEST
+    records={};pairs={};gates={};all_late={}
     for n in ((16,24) if device=='cpu' else (16,)):
         for solver in (('fdtdx','meep') if device=='cpu' else ('fdtdx',)):
             for d in ((45,90) if device=='cpu' else (90,)):
@@ -111,6 +111,9 @@ def analyze(state,out,device):
                             'actual_device':m['actual_device'],'device_name':m['device_name'],'native_versions':m['versions'],
                             'time_steps':m['time_steps'],'grid_xyz':m['grid_shape'],'actual_duration_fs':m['actual_duration_fs'],
                             'timings':m['timings'],'source_um':m['source']['position_um'],'probe_um':m['field_probe']['position_um'],'late_window':fit}
+                        if device=='gpu':
+                            kick=m['source']['current_check'];rel=abs(kick['actual_zero_field_delta_Ey']/kick['expected_zero_field_delta_Ey']-1.)
+                            rec['current_check']=kick;gates[case+'_fixed_native_source']=rel<=2.e-6
                         if solver=='fdtdx':
                             rec['physical_checks']=fdtdx_checks(a,m,n);rec['performance']=m['performance']
                             rec['storage_labels_xyz_epsilon_sha256']=m['geometry_translation']['epsilon_xyz_sha256']

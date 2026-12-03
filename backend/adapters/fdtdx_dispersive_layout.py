@@ -100,7 +100,15 @@ def run(config,output_dir):
     bc=fdtdx.BoundaryConfig(**{f'thickness_grid_{s}{a}':pml for s in ('min','max') for a in 'xyz'},
         **{f'boundary_type_{s}{a}':'pml' for s in ('min','max') for a in 'xyz'})
     bounds,constraints=fdtdx.boundary_objects_from_config(bc,volume)
-    source=fdtdx.PointDipoleSource(name='current',partial_grid_shape=(1,1,1),polarization=1,
+    @autoinit
+    class ImpressedCurrent(fdtdx.PointDipoleSource):
+        def apply(self,key,inv_permittivities,inv_permeabilities,dispersive_c1=None,dispersive_c2=None,dispersive_c3=None):
+            # Ampère advances epsilon_inf E + P. A fixed impressed J therefore
+            # adds the same current divided by epsilon_inf in every ADE medium.
+            # The polarization coefficients still enter every native E update.
+            return super().apply(key,inv_permittivities,inv_permeabilities)
+
+    source=ImpressedCurrent(name='current',partial_grid_shape=(1,1,1),polarization=1,
         temporal_profile=fdtdx.SingleFrequencyProfile(num_startup_periods=4),
         wave_character=fdtdx.WaveCharacter(wavelength=config['wavelength_um']*1e-6))
     objects,arrays,params,sim,_=fdtdx.place_objects(object_list=[volume,scene,source,*bounds.values()],config=sim,key=jax.random.PRNGKey(0),
@@ -124,6 +132,21 @@ def run(config,output_dir):
             sample=tuple(np.unravel_index(np.argmax(labels==lab),shape))
             table[lab,:,j]=current[(slice(None),*sample)]
     if epsilon_error>1e-5 or max_error>3e-6:raise ValueError('Native epsilon_inf or Lorentz pole placement disagrees with the physical labels.')
+    ijk=tuple(spec['source_grid_index'])
+    source_label=int(labels[ijk]);epsilon_infinity=float(actual_eps[(0,*ijk)])
+    placed=objects.sources[0]
+    period=config['wavelength_um']*1e-6/299792458.
+    sample_candidates=np.arange(max(2,min(nsteps,round(5*period/dt)+2)))
+    samples=-np.cos(2*np.pi*sample_candidates*dt/period)*np.clip(sample_candidates*dt/(4*period),0,1)
+    sample_step=int(np.argmax(abs(samples)))
+    kick=placed.update_E(arrays.fields.E,arrays.inv_permittivities,arrays.inv_permeabilities,jnp.asarray(sample_step),False)
+    measured_kick=float((kick-arrays.fields.E)[(1,*ijk)])
+    expected_kick=-sim.courant_number*samples[sample_step]/epsilon_infinity
+    if not np.isclose(measured_kick,expected_kick,rtol=2e-6,atol=1e-12):
+        raise ValueError('The placed FDTDX source does not apply the declared fixed impressed electric current.')
+    current_check={'convention':'Fixed impressed electric current; additive Ey step uses inverse epsilon_inf.',
+        'source_label':source_label,'epsilon_inf':epsilon_infinity,'test_step':sample_step,'profile_sample':float(samples[sample_step]),
+        'actual_zero_field_delta_Ey':measured_kick,'expected_zero_field_delta_Ey':float(expected_kick)}
     indices,weights=probe_stencil(shape,config['resolution'],config['field_probe_um'])
     ids=jax.device_put(indices,target);w=jax.device_put(weights.astype(np.float32),target)
     def sample(E):
@@ -170,7 +193,7 @@ def run(config,output_dir):
         'field_component':'Ey','field_components':['Ex','Ey','Ez'],'field_shape':field_shape,'field_peaks':peaks,
         'field_units':'arbitrary point-current source units','array_order':'component,z,y,x','grid_shape':list(shape),'precision':'float32',
         'actual_duration_fs':float(times[-1]),'simulated_time_fs':float(times[-1]),'time_steps':nsteps,'geometry_translation':spec,
-        'source':{'type':'Ey soft electric point dipole, native ramped sinusoid','requested_um':spec['requested_source_um'],
+        'source':{'current_check':current_check,'type':'Ey fixed impressed electric point current, native ramped sinusoid','requested_um':spec['requested_source_um'],
                   'position_um':spec['source_um'],'wavelength_um':config['wavelength_um'],'startup_periods':4},
         'field_probe':{'position_um':config['field_probe_um'],'components':['Ex','Ey','Ez'],'samples':len(times),
                       'method':'Trilinear interpolation of each native staggered electric component at the exact physical point after each full step, including initial zeros.'},
