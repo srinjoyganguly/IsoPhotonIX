@@ -78,6 +78,16 @@ FILES += tuple('docs/verification/'+name+'.json' for name in (
     'strip-mode-area-refinement-protocol','strip-operator-sampling','strip-area-independent-fem-protocol','strip-area-independent-fem'))
 
 
+FILES += (
+    'backend/hierarchy_gpu_evidence.py', 'scripts/qualify_fdtdx_hierarchy.py',
+    'docs/verification/hierarchy-fdtdx-protocol.json', 'docs/verification/hierarchy-fdtdx-preflight.json',
+    'docs/verification/hierarchy-fdtdx-gpu.json', 'docs/verification/hierarchy-fdtdx-refinement-protocol.json',
+    'docs/verification/vector-lossy-parity.json', 'docs/verification/vector-lossy-tidy-tracking.json',
+    'docs/verification/silicon-experimental-uncertainty-protocol.json',
+    'docs/verification/silicon-experimental-uncertainty.json',
+)
+
+
 class FrontendAssets(HTMLParser):
     def __init__(self):
         super().__init__()

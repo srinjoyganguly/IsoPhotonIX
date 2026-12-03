@@ -13,6 +13,7 @@ LICENSE
 MANIFEST.in
 README.md
 SECURITY.md
+backend/calibrated_geometry.py
 backend/hierarchy_export.py
 backend/mask_continuity.py
 backend/material_comparison_export.py
@@ -106,6 +107,7 @@ docs/verification/fitted-ridge-native-targets.json
 docs/verification/fitted-ridge-target-protocol.json
 docs/verification/fitted-ridge-wizard.json
 docs/verification/fixed-current-yee-interface.json
+docs/verification/hierarchy-native-replays.json
 docs/verification/historical-support-recovery.json
 docs/verification/installed-guides-studio.json
 docs/verification/material-film-interface-protocol.json
@@ -238,6 +240,7 @@ frontend/src/GpuPerformance.tsx
 frontend/src/GuideExperimentControls.tsx
 frontend/src/HierarchicalCircuit.tsx
 frontend/src/HierarchicalField.tsx
+frontend/src/HierarchyGpuEvidence.tsx
 frontend/src/ImportMeasuredMaterial.tsx
 frontend/src/LayoutProbe.tsx
 frontend/src/LocalGuides.tsx
