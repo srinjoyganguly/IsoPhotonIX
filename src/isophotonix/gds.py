@@ -9,7 +9,7 @@ from backend.gds_exchange import MAX_GDS_BYTES
 from backend.gds_worker import dispatch
 from backend.process_stack import suggest_process, validate_process
 
-__all__=['export_gds','import_gds','suggest_process','validate_process']
+__all__=['export_gds','import_gds','check_mask_drc','suggest_process','validate_process']
 
 
 def export_gds(geometry,process,path,*,sidecar_path=None,hierarchy=None):
@@ -42,16 +42,23 @@ def import_gds(path,process,*,sidecar=None,top_cell=None):
     return dispatch('import',{'gds_base64':base64.b64encode(data).decode(),'process':process,
                               'sidecar':sidecar,'top_cell':top_cell})
 
+def check_mask_drc(geometry, process, rules, *, hierarchy=None):
+    """Run a user-specified mask rule deck on the exact local GDS stream. Dimensions use µm."""
+    return dispatch('drc', {'geometry':geometry,'process':process,'rules':rules,'hierarchy':hierarchy})
+
+
 def add_cli(commands):
     parser=commands.add_parser('gds',help='exchange local GDSII masks with explicit physical process layers')
     sub=parser.add_subparsers(dest='operation',required=True)
-    for action in ('stack','export','import'):
+    for action in ('stack','export','import','drc'):
         command=sub.add_parser(action)
         command.add_argument('input',type=Path,help='GDS file for import; editable project or geometry JSON otherwise')
         command.add_argument('--output','-o',type=Path,required=True,help='new output file, never overwrites')
         if action!='stack':
             command.add_argument('--process',type=Path,required=True,help='reviewed version-1 process mapping JSON')
+        if action in ('export','import'):
             command.add_argument('--sidecar',type=Path,help='identity JSON to create (export) or read (import)')
+        if action=='drc':command.add_argument('--rules',required=True,type=Path,help='user mask rule deck JSON')
         if action=='import':command.add_argument('--top-cell',help='root for a multi-cell library')
 
 
@@ -71,6 +78,11 @@ def run_cli(args):
         print(json.dumps(result['report'],indent=2))
         return 0
     document=normalize_project(read_json(args.input)).model_dump()
+    if args.operation=='drc':
+        result=check_mask_drc(document['geometry'],read_json(args.process),read_json(args.rules),hierarchy=document.get('gds_hierarchy'))
+        with args.output.open('x') as stream:
+            json.dump(result,stream,indent=2,allow_nan=False);stream.write('\n')
+        print(result['status'],result['total_violations'],'violations');return 0
     if args.operation=='stack':
         proposed=suggest_process(document['geometry'])
         with args.output.open('x') as stream:

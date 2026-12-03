@@ -1,5 +1,5 @@
 """Local GDS JSON endpoints; uploaded names never select server paths."""
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.concurrency import run_in_threadpool
 
 from .gds_worker import MAX_JSON,dispatch
@@ -11,7 +11,7 @@ router=APIRouter(prefix='/api/gds')
 
 @router.post('/{action}')
 async def exchange(action:str,request:Request):
-    if action not in ('stack','validate','import','export'):
+    if action not in ('stack','validate','import','export','drc','drc-bundle'):
         raise HTTPException(404,'Unknown GDS action.')
     if request.headers.get('content-type','').partition(';')[0].strip().lower()!='application/json':
         raise HTTPException(415,'Send an application/json GDS request.')
@@ -26,6 +26,11 @@ async def exchange(action:str,request:Request):
             if set(payload)!={'process'}:raise ValueError('Supply one process document.')
             return await run_in_threadpool(validate_process,payload['process'])
         if action=='stack':return await run_in_threadpool(suggest_process,**payload)
+        if action=='drc-bundle':
+            from .mask_drc import reproduction_bundle
+            report=await run_in_threadpool(dispatch,'drc',payload)
+            data=await run_in_threadpool(reproduction_bundle,payload,report)
+            return Response(data,media_type='application/zip',headers={'Content-Disposition':'attachment; filename="mask-drc.zip"'})
         return await run_in_threadpool(dispatch,action,payload)
     except (ValueError,TypeError,KeyError,OverflowError) as exc:
         raise HTTPException(422,str(exc)) from exc

@@ -1,0 +1,8 @@
+.mask-rules{margin:12px 0;min-width:0}.mask-rules>p,.drc-report>p{line-height:1.5}
+.drc-rule{margin:7px 0;padding:5px 0;border-bottom:1px solid var(--line,#bec8cf)}.drc-rule>label{display:flex;align-items:center;gap:5px}
+.drc-limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:7px;margin:7px 0}
+.drc-limits label,.drc-report>label{display:grid;gap:3px}.drc-limits input,.drc-report select{width:100%;min-width:0}
+.drc-report .mask-table{overflow-x:auto}.drc-report table caption{text-align:left;font-weight:600}
+.drc-marker{display:flex;align-items:center;gap:12px;margin:8px 0;flex-wrap:wrap}.drc-marker svg{width:200px;max-width:100%;background:#f4f6f8;border:1px solid #acbec7;border-radius:4px}
+.drc-marker line{stroke-width:2}.drc-marker .edge-0{stroke:#a55323;fill:#a55323}.drc-marker .edge-1{stroke:#00685e;fill:#00685e}
+.drc-marker figcaption{flex:1 1 12em;font-size:12px}.drc-marker figcaption span{display:block}

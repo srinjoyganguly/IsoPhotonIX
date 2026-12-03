@@ -1,0 +1,181 @@
+{
+  "schema": "isophotonix-mask-rules-studio-v1",
+  "procedure": "scripts/check_mask_rules_studio.cjs",
+  "project": "examples/process-mask-project.json",
+  "engine": "KLayout",
+  "version": "0.30.2",
+  "tested_process_sha256": "2857b616d76623917867a8a5df87f2b8c156f7437f0fadd527062491b47c48dd",
+  "stream_sha256": "c256b3341122e505bed06b0c935a35666434fd44bac56250cd4ff4f540342b66",
+  "precision_um": 0.001,
+  "reference_count": 3,
+  "cell_count": 3,
+  "exact_equality": {
+    "rules": {
+      "schema": "isophotonix-mask-rules",
+      "schema_version": 1,
+      "layers": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "min_width_um": 0.5,
+          "min_space_um": 0.2,
+          "min_thickness_um": 0.22
+        },
+        {
+          "layer": 30,
+          "datatype": 1,
+          "min_width_um": 0.2,
+          "min_space_um": 0.2
+        }
+      ]
+    },
+    "status": "pass",
+    "total_violations": 0
+  },
+  "one_nm_over_limit": {
+    "rules": {
+      "schema": "isophotonix-mask-rules",
+      "schema_version": 1,
+      "layers": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "min_width_um": 0.501,
+          "min_space_um": 0.2,
+          "min_thickness_um": 0.221
+        },
+        {
+          "layer": 30,
+          "datatype": 1,
+          "min_width_um": 0.2,
+          "min_space_um": 0.2
+        }
+      ]
+    },
+    "status": "fail",
+    "total_violations": 3,
+    "layers": [
+      {
+        "layer": 7,
+        "datatype": 3,
+        "name": "Generic dielectric · n = 2 layer 1",
+        "z_min_um": -0.11,
+        "z_max_um": 0.11,
+        "thickness_um": 0.22,
+        "mask_area_um2": 2,
+        "merged_polygons": 2,
+        "checks": {
+          "width": {
+            "minimum_um": 0.501,
+            "violations": 2
+          },
+          "space": {
+            "minimum_um": 0.2,
+            "violations": 0
+          },
+          "thickness": {
+            "minimum_um": 0.221,
+            "violations": 1
+          }
+        },
+        "status": "fail"
+      },
+      {
+        "layer": 30,
+        "datatype": 1,
+        "name": "Silicon approximation · n = 3.48 layer 2",
+        "z_min_um": 0.49,
+        "z_max_um": 0.71,
+        "thickness_um": 0.21999999999999997,
+        "mask_area_um2": 11.280391999999999,
+        "merged_polygons": 2,
+        "checks": {
+          "width": {
+            "minimum_um": 0.2,
+            "violations": 0
+          },
+          "space": {
+            "minimum_um": 0.2,
+            "violations": 0
+          }
+        },
+        "status": "pass"
+      }
+    ],
+    "markers": [
+      {
+        "layer": 7,
+        "datatype": 3,
+        "rule": "width",
+        "distance_dbu": 500,
+        "first_um": [
+          [
+            -4,
+            0.25
+          ],
+          [
+            -2,
+            0.25
+          ]
+        ],
+        "second_um": [
+          [
+            -2,
+            -0.25
+          ],
+          [
+            -4,
+            -0.25
+          ]
+        ]
+      },
+      {
+        "layer": 7,
+        "datatype": 3,
+        "rule": "width",
+        "distance_dbu": 500,
+        "first_um": [
+          [
+            0.75,
+            -1
+          ],
+          [
+            0.75,
+            1
+          ]
+        ],
+        "second_um": [
+          [
+            1.25,
+            1
+          ],
+          [
+            1.25,
+            -1
+          ]
+        ]
+      }
+    ]
+  },
+  "native_report_sha256": "c5be858b49793f0b396c48d20500aace8744c4b8dbed13f1f3ca0c3b1c085a55",
+  "downloaded_code_sha256": "e458a441cfd9c8dfae33e27c88ecd113339f9b87202187cdd4eb96fb18db16bd",
+  "screenshot_sha256": "286be6088ab98fc324ff35aff2dcc6fd54d9f2fcb706a6f381cbfd31a156a1e2",
+  "verified": {
+    "off_grid_rule_rejected": true,
+    "previous_scene_preserved": true,
+    "edited_rule_invalidates_old_output": true,
+    "rule_deck_roundtrip": true,
+    "desktop_width_px": 1440,
+    "mobile_width_px": 390
+  },
+  "replay": {
+    "bundle_sha256": "e458a441cfd9c8dfae33e27c88ecd113339f9b87202187cdd4eb96fb18db16bd",
+    "same_installed_package": true,
+    "python_report_exact": true,
+    "executed_notebook_report_exact": true,
+    "installed_cli_report_exact": true,
+    "violation_count": 3,
+    "replay_scratch_allocated_before_cleanup": 73728,
+    "replay_scratch_allocated_after_cleanup": 0
+  }
+}

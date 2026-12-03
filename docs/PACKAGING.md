@@ -364,3 +364,15 @@ reference screenshots remain excluded.
    other platforms require their own installation and numerical evidence.
 
 A browser interrupted a native compact-grating study after its incident reference had been recorded, then resumed the original job. The checksum and timestamp of the native reference and the captured source manifest were preserved. The resumed result measured the same central coupling as the original run. [Browser resume verification](verification/v011-browser-resume.json).
+
+### Local physical mask checks
+
+Install the optional rule engine with `pip install "IsoPhotonIX[drc]"`, or set `ISOPHOTONIX_DRC_PYTHON` to a local Python with gdstk 1.0.0 and KLayout 0.30.2. Open **Design → Process layers & GDS**, apply a process layer map, then open **Design-rule checks**. Enter a width and a spacing limit for each selected layer/datatype. A thickness limit uses the layer map's vertical interval. The deck is user supplied.
+
+The checker reads the exported GDS, resolves instances in physical coordinates and merges touching edges. Lateral limits use integer multiples of the stream database unit. A dimension exactly on the threshold passes. Within-layer spacing includes holes and notches. The engine retains point contacts and can flag vertices that snap to acute angles when a rotated mask is rounded. Empty selected layers give an inconclusive result. Every violation is counted, with up to 256 edge-pair markers displayed.
+
+The results panel can save the rule deck, native report, and a Python/Jupyter replay containing the inputs. The CLI runs a local check on a saved project.
+
+```sh
+isophotonix gds drc project.json --process process.json --rules mask-rules.json --output mask-report.json
+```

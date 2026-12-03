@@ -1,5 +1,6 @@
 import {useRef, useState} from 'react';
 import {request} from './api';
+import {MaskRules} from './MaskRules';
 import {geometryBounds, validateGeometryDocument, type GeometryDocument} from './geometryModel';
 import {geometryFootprint} from './PlanSketch';
 import type {GdsHierarchy, MaskContext, MaskReport, ProcessLayer, ProcessStack} from './gdsModel';
@@ -125,6 +126,7 @@ export function MaskExchange({scene,context,apply}:Props) {
           {active && !draft && <button type="button" onClick={()=>jsonDownload(active,base+'-process.json')}>Download layer map</button>}</div>
         {draft && <p>Review the layer numbers, material and vertical interval, then apply the map.</p>}</>}
     </fieldset>
+    {active&&!draft&&<MaskRules key={JSON.stringify(active.layers)} scene={scene} stack={active} hierarchy={context.gds_hierarchy}/>}
     <fieldset disabled={busy || !!draft || !active}><legend>Export this design</legend>
       {control('Prepare GDS export',prepareExport,!active || !!draft)}
       {current?.output && <><Report report={current.output.report}/><div className="mask-tools">

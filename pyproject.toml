@@ -14,6 +14,7 @@ dynamic = ["dependencies"]
 
 [project.optional-dependencies]
 gds = ["gdstk==1.0.0"]
+drc = ["gdstk==1.0.0", "klayout==0.30.2"]
 
 [project.urls]
 Repository = "https://github.com/srinjoyganguly/IsoPhotonIX"

@@ -15,13 +15,20 @@ def execute(action,payload):
         return export_mask(**payload)
     if action=='import':
         return import_mask(**payload)
+    if action=='drc':
+        from .mask_drc import check_mask
+        return check_mask(**payload)
     raise ValueError('Unknown mask action.')
 
 
 def dispatch(action,payload):
     """Use an installed optional extra or the explicitly registered local GDS/FDTDX environment."""
     import importlib.util
-    if os.environ.get('ISOPHOTONIX_GDS_PYTHON'):
+    if action=='drc' and os.environ.get('ISOPHOTONIX_DRC_PYTHON'):
+        chosen=os.environ['ISOPHOTONIX_DRC_PYTHON']
+    elif action=='drc' and all(importlib.util.find_spec(module) is not None for module in ('gdstk','klayout')):
+        chosen=sys.executable
+    elif os.environ.get('ISOPHOTONIX_GDS_PYTHON'):
         chosen=os.environ['ISOPHOTONIX_GDS_PYTHON']
     elif importlib.util.find_spec('gdstk') is not None:
         chosen=sys.executable

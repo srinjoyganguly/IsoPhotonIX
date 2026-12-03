@@ -1,0 +1,1333 @@
+{
+  "schema": "isophotonix-mask-drc-qualification-v1",
+  "source": "scripts/verify_mask_drc.py",
+  "cases": [
+    {
+      "case": "rectangular-equality",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 0.39999999999999997,
+          "merged_polygons": 2,
+          "checks": {
+            "width": {
+              "minimum_um": 0.2,
+              "violations": 0
+            },
+            "space": {
+              "minimum_um": 0.1,
+              "violations": 0
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "gds_sha256": "ba3971004000617fe95ab283cc2483b570fbf9eb2df410250836da7b3d4843e0",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.2,
+            "min_space_um": 0.1,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    },
+    {
+      "case": "one-dbu-over-width-space-thickness",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          2,
+          1,
+          1,
+          2
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 0.39999999999999997,
+          "merged_polygons": 2,
+          "checks": {
+            "width": {
+              "minimum_um": 0.201,
+              "violations": 2
+            },
+            "space": {
+              "minimum_um": 0.101,
+              "violations": 1
+            },
+            "thickness": {
+              "minimum_um": 0.221,
+              "violations": 1
+            }
+          },
+          "status": "fail"
+        }
+      ],
+      "status": "fail",
+      "gds_sha256": "ba3971004000617fe95ab283cc2483b570fbf9eb2df410250836da7b3d4843e0",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.201,
+            "min_space_um": 0.101,
+            "min_thickness_um": 0.221
+          }
+        ]
+      },
+      "edges": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 200,
+          "first_um": [
+            [
+              0.0,
+              0.2
+            ],
+            [
+              1.0,
+              0.2
+            ]
+          ],
+          "second_um": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 200,
+          "first_um": [
+            [
+              0.0,
+              0.5
+            ],
+            [
+              1.0,
+              0.5
+            ]
+          ],
+          "second_um": [
+            [
+              1.0,
+              0.3
+            ],
+            [
+              0.0,
+              0.3
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "space",
+          "distance_dbu": 100,
+          "first_um": [
+            [
+              1.0,
+              0.3
+            ],
+            [
+              0.0,
+              0.3
+            ]
+          ],
+          "second_um": [
+            [
+              0.0,
+              0.2
+            ],
+            [
+              1.0,
+              0.2
+            ]
+          ]
+        }
+      ],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    },
+    {
+      "case": "common-edge-join",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 0.39999999999999997,
+          "merged_polygons": 1,
+          "checks": {
+            "width": {
+              "minimum_um": 0.2,
+              "violations": 0
+            },
+            "space": {
+              "minimum_um": 0.1,
+              "violations": 0
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "gds_sha256": "ebb6b16d36545cf59089ac5699c7df6d0da95285cb2830ad63156cdd65b5bb29",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.2,
+            "min_space_um": 0.1,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    },
+    {
+      "case": "corner-contact",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          0,
+          2,
+          0,
+          2
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 0.39999999999999997,
+          "merged_polygons": 2,
+          "checks": {
+            "width": {
+              "minimum_um": 0.2,
+              "violations": 0
+            },
+            "space": {
+              "minimum_um": 0.1,
+              "violations": 2
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "fail"
+        }
+      ],
+      "status": "fail",
+      "gds_sha256": "0cf779b766a602e0f96c4f93966f528fadeebb1e8c4bade7f4b10d5cc609a66e",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.2,
+            "min_space_um": 0.1,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "space",
+          "distance_dbu": 0,
+          "first_um": [
+            [
+              1.0,
+              0.2
+            ],
+            [
+              1.0,
+              0.3
+            ]
+          ],
+          "second_um": [
+            [
+              1.0,
+              0.2
+            ],
+            [
+              1.0,
+              0.1
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "space",
+          "distance_dbu": 0,
+          "first_um": [
+            [
+              1.1,
+              0.2
+            ],
+            [
+              1.0,
+              0.2
+            ]
+          ],
+          "second_um": [
+            [
+              0.9,
+              0.2
+            ],
+            [
+              1.0,
+              0.2
+            ]
+          ]
+        }
+      ],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    },
+    {
+      "case": "hole-rim-and-opening-equality",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 5.359999999999999,
+          "merged_polygons": 1,
+          "checks": {
+            "width": {
+              "minimum_um": 0.2,
+              "violations": 0
+            },
+            "space": {
+              "minimum_um": 0.4,
+              "violations": 0
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "gds_sha256": "a24ce1fbbd15445e70081cf6457f2680deeeae37b38666ecd04b8140681db05c",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.2,
+            "min_space_um": 0.4,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    },
+    {
+      "case": "hole-rim-and-opening-under-limit",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          2,
+          1,
+          0,
+          1
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 5.359999999999999,
+          "merged_polygons": 1,
+          "checks": {
+            "width": {
+              "minimum_um": 0.201,
+              "violations": 2
+            },
+            "space": {
+              "minimum_um": 0.401,
+              "violations": 1
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "fail"
+        }
+      ],
+      "status": "fail",
+      "gds_sha256": "a24ce1fbbd15445e70081cf6457f2680deeeae37b38666ecd04b8140681db05c",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.201,
+            "min_space_um": 0.401,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 200,
+          "first_um": [
+            [
+              -0.22,
+              1.0
+            ],
+            [
+              0.22,
+              1.0
+            ]
+          ],
+          "second_um": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              -0.2,
+              0.8
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 200,
+          "first_um": [
+            [
+              0.22,
+              -1.0
+            ],
+            [
+              -0.22,
+              -1.0
+            ]
+          ],
+          "second_um": [
+            [
+              -0.2,
+              -0.8
+            ],
+            [
+              0.2,
+              -0.8
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "space",
+          "distance_dbu": 400,
+          "first_um": [
+            [
+              0.2,
+              -0.8
+            ],
+            [
+              0.2,
+              0.8
+            ]
+          ],
+          "second_um": [
+            [
+              -0.2,
+              0.8
+            ],
+            [
+              -0.2,
+              -0.8
+            ]
+          ]
+        }
+      ],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    },
+    {
+      "case": "three-four-five-rotation-width-equality",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 0.19999999999999998,
+          "merged_polygons": 1,
+          "checks": {
+            "width": {
+              "minimum_um": 0.2,
+              "violations": 0
+            },
+            "space": {
+              "minimum_um": 0.1,
+              "violations": 0
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "gds_sha256": "849108b4a71d165944af63c398b17ea975c8f467810afff08e37e7ab4da66c8e",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.2,
+            "min_space_um": 0.1,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    },
+    {
+      "case": "three-four-five-rotation-subminimum",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 0.19999999999999998,
+          "merged_polygons": 1,
+          "checks": {
+            "width": {
+              "minimum_um": 0.201,
+              "violations": 1
+            },
+            "space": {
+              "minimum_um": 0.1,
+              "violations": 0
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "fail"
+        }
+      ],
+      "status": "fail",
+      "gds_sha256": "849108b4a71d165944af63c398b17ea975c8f467810afff08e37e7ab4da66c8e",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.201,
+            "min_space_um": 0.1,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 200,
+          "first_um": [
+            [
+              -0.46,
+              -0.22
+            ],
+            [
+              0.34,
+              0.38
+            ]
+          ],
+          "second_um": [
+            [
+              0.46,
+              0.22
+            ],
+            [
+              -0.34,
+              -0.38
+            ]
+          ]
+        }
+      ],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    },
+    {
+      "case": "thirty-degree-grid-acute-corners",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          2,
+          0,
+          0,
+          1
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 0.200684,
+          "merged_polygons": 1,
+          "checks": {
+            "width": {
+              "minimum_um": 0.198,
+              "violations": 2
+            },
+            "space": {
+              "minimum_um": 0.1,
+              "violations": 0
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "fail"
+        }
+      ],
+      "status": "fail",
+      "gds_sha256": "c6bc1d1dbb5952e2fc0752e4e699fefec474540e43781e4c22e1415505a65eac",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.198,
+            "min_space_um": 0.1,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 0,
+          "first_um": [
+            [
+              -0.383,
+              -0.337
+            ],
+            [
+              -0.482,
+              -0.165
+            ]
+          ],
+          "second_um": [
+            [
+              -0.212,
+              -0.23800000000000002
+            ],
+            [
+              -0.383,
+              -0.337
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 0,
+          "first_um": [
+            [
+              0.212,
+              0.23800000000000002
+            ],
+            [
+              0.383,
+              0.337
+            ]
+          ],
+          "second_um": [
+            [
+              0.383,
+              0.337
+            ],
+            [
+              0.482,
+              0.165
+            ]
+          ]
+        }
+      ],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    },
+    {
+      "case": "thirty-degree-grid-acute-corners-and-width",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          3,
+          0,
+          0,
+          1
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 0.200684,
+          "merged_polygons": 1,
+          "checks": {
+            "width": {
+              "minimum_um": 0.202,
+              "violations": 3
+            },
+            "space": {
+              "minimum_um": 0.1,
+              "violations": 0
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "fail"
+        }
+      ],
+      "status": "fail",
+      "gds_sha256": "c6bc1d1dbb5952e2fc0752e4e699fefec474540e43781e4c22e1415505a65eac",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.202,
+            "min_space_um": 0.1,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 0,
+          "first_um": [
+            [
+              -0.383,
+              -0.337
+            ],
+            [
+              -0.483,
+              -0.163
+            ]
+          ],
+          "second_um": [
+            [
+              -0.20800000000000002,
+              -0.23600000000000002
+            ],
+            [
+              -0.383,
+              -0.337
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 0,
+          "first_um": [
+            [
+              0.20800000000000002,
+              0.23600000000000002
+            ],
+            [
+              0.383,
+              0.337
+            ]
+          ],
+          "second_um": [
+            [
+              0.383,
+              0.337
+            ],
+            [
+              0.483,
+              0.163
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 201,
+          "first_um": [
+            [
+              -0.483,
+              -0.163
+            ],
+            [
+              0.383,
+              0.337
+            ]
+          ],
+          "second_um": [
+            [
+              0.483,
+              0.163
+            ],
+            [
+              -0.383,
+              -0.337
+            ]
+          ]
+        }
+      ],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    },
+    {
+      "case": "hierarchy-two-rotations-and-upper-ring",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "name": "Generic dielectric \u00b7 n = 2 layer 1",
+          "z_min_um": -0.11,
+          "z_max_um": 0.11,
+          "thickness_um": 0.22,
+          "mask_area_um2": 2.0,
+          "merged_polygons": 2,
+          "checks": {
+            "width": {
+              "minimum_um": 0.501,
+              "violations": 2
+            },
+            "space": {
+              "minimum_um": 0.2,
+              "violations": 0
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "fail"
+        },
+        {
+          "layer": 30,
+          "datatype": 1,
+          "name": "Silicon approximation \u00b7 n = 3.48 layer 2",
+          "z_min_um": 0.49,
+          "z_max_um": 0.71,
+          "thickness_um": 0.21999999999999997,
+          "mask_area_um2": 11.280391999999999,
+          "merged_polygons": 2,
+          "checks": {
+            "width": {
+              "minimum_um": 0.2,
+              "violations": 0
+            },
+            "space": {
+              "minimum_um": 0.2,
+              "violations": 0
+            },
+            "thickness": {
+              "minimum_um": 0.22,
+              "violations": 0
+            }
+          },
+          "status": "pass"
+        }
+      ],
+      "status": "fail",
+      "gds_sha256": "c256b3341122e505bed06b0c935a35666434fd44bac56250cd4ff4f540342b66",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 7,
+            "datatype": 3,
+            "min_width_um": 0.501,
+            "min_space_um": 0.2,
+            "min_thickness_um": 0.22
+          },
+          {
+            "layer": 30,
+            "datatype": 1,
+            "min_width_um": 0.2,
+            "min_space_um": 0.2,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 500,
+          "first_um": [
+            [
+              -4.0,
+              0.25
+            ],
+            [
+              -2.0,
+              0.25
+            ]
+          ],
+          "second_um": [
+            [
+              -2.0,
+              -0.25
+            ],
+            [
+              -4.0,
+              -0.25
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "datatype": 3,
+          "rule": "width",
+          "distance_dbu": 500,
+          "first_um": [
+            [
+              0.75,
+              -1.0
+            ],
+            [
+              0.75,
+              1.0
+            ]
+          ],
+          "second_um": [
+            [
+              1.25,
+              1.0
+            ],
+            [
+              1.25,
+              -1.0
+            ]
+          ]
+        }
+      ],
+      "source_grid_um": 0.001,
+      "reference_count": 3,
+      "cell_count": 3
+    },
+    {
+      "case": "unoccupied-layer",
+      "expected_width_space_thickness_and_polygons": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "measured": [
+        {
+          "layer": 90,
+          "datatype": 3,
+          "name": "Unoccupied mask",
+          "z_min_um": 2.0,
+          "z_max_um": 2.22,
+          "thickness_um": 0.2200000000000002,
+          "mask_area_um2": 0.0,
+          "merged_polygons": 0,
+          "checks": {
+            "width": {
+              "minimum_um": 0.2,
+              "violations": 0
+            },
+            "space": {
+              "minimum_um": 0.1,
+              "violations": 0
+            }
+          },
+          "status": "empty"
+        }
+      ],
+      "status": "inconclusive",
+      "gds_sha256": "ba3971004000617fe95ab283cc2483b570fbf9eb2df410250836da7b3d4843e0",
+      "rules": {
+        "schema": "isophotonix-mask-rules",
+        "schema_version": 1,
+        "layers": [
+          {
+            "layer": 90,
+            "datatype": 3,
+            "min_width_um": 0.2,
+            "min_space_um": 0.1,
+            "min_thickness_um": 0.22
+          }
+        ]
+      },
+      "edges": [],
+      "source_grid_um": 0.001,
+      "reference_count": 0,
+      "cell_count": 1
+    }
+  ],
+  "native_batch": {
+    "version": "KLayout 0.30.2",
+    "cases": [
+      {
+        "name": "rectangular-equality",
+        "native_counts": [
+          [
+            0,
+            0,
+            2,
+            0.39999999999999997
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "one-dbu-over-width-space-thickness",
+        "native_counts": [
+          [
+            2,
+            1,
+            2,
+            0.39999999999999997
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "common-edge-join",
+        "native_counts": [
+          [
+            0,
+            0,
+            1,
+            0.39999999999999997
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "corner-contact",
+        "native_counts": [
+          [
+            0,
+            2,
+            2,
+            0.39999999999999997
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "hole-rim-and-opening-equality",
+        "native_counts": [
+          [
+            0,
+            0,
+            1,
+            5.359999999999999
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "hole-rim-and-opening-under-limit",
+        "native_counts": [
+          [
+            2,
+            1,
+            1,
+            5.359999999999999
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "three-four-five-rotation-width-equality",
+        "native_counts": [
+          [
+            0,
+            0,
+            1,
+            0.19999999999999998
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "three-four-five-rotation-subminimum",
+        "native_counts": [
+          [
+            1,
+            0,
+            1,
+            0.19999999999999998
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "thirty-degree-grid-acute-corners",
+        "native_counts": [
+          [
+            2,
+            0,
+            1,
+            0.200684
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "thirty-degree-grid-acute-corners-and-width",
+        "native_counts": [
+          [
+            3,
+            0,
+            1,
+            0.200684
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "hierarchy-two-rotations-and-upper-ring",
+        "native_counts": [
+          [
+            2,
+            0,
+            2,
+            2.0
+          ],
+          [
+            0,
+            0,
+            2,
+            11.280391999999999
+          ]
+        ],
+        "cell_count": 3,
+        "reference_count": 3,
+        "dbu_um": 0.001
+      },
+      {
+        "name": "unoccupied-layer",
+        "native_counts": [
+          [
+            0,
+            0,
+            0,
+            0.0
+          ]
+        ],
+        "cell_count": 1,
+        "reference_count": 0,
+        "dbu_um": 0.001
+      }
+    ]
+  },
+  "analytic_controls": "Explicit rectangle widths, gaps, shared edges, corner contact, inner wall, hole dimensions and process thickness. An integer-grid 3:4:5 rotation preserves the exact width. At 30 degrees independent quantized-edge dot products predict two acute-corner markers; a third marker appears only when the interior normal width falls below the rule. The separate installed KLayout reader checks the same exported hierarchy without using the Python binding.",
+  "scratch_allocated_bytes": {
+    "initial": 4096,
+    "before_cleanup": 69632,
+    "after_cleanup": 0
+  },
+  "passed": true
+}
