@@ -1,0 +1,250 @@
+{
+  "acquisition_id": "6a23fe16425d43129736751458b4d9eb",
+  "mesh_cells_per_um": 24,
+  "measured_fields_sha256": "3cd6ef43b042fcb4f3eacfc146252cb6ece22e31d4e9949aac2bc3609f02a3b6",
+  "native_receipt_sha256": "0da1bb67b220c11148d31ea1c7b112f7d2ea79c1d0b0bae2810c5781187f3176",
+  "source_off_um_over_c": 85.71428571428571,
+  "synthetic_test": {
+    "analytic_order": 24,
+    "minimum_weight": 0.9999939076021519,
+    "passed": true
+  },
+  "samples": [
+    {
+      "time_um_over_c": 128.0331956954914,
+      "radius_um": 3.0500000000000003,
+      "leading_weight_change_512_to_1024": 5.749000292643025e-05,
+      "quadrature_pass": true,
+      "top": [
+        {
+          "m": 24,
+          "weight": 0.2757267362758059
+        },
+        {
+          "m": 23,
+          "weight": 0.2636259345926671
+        },
+        {
+          "m": 25,
+          "weight": 0.1871855754913105
+        },
+        {
+          "m": 22,
+          "weight": 0.12967271908031744
+        },
+        {
+          "m": 26,
+          "weight": 0.07592950284455136
+        }
+      ],
+      "field_squared_in_orders_1_to_80": 8.09703101751554e-05,
+      "fft_vs_direct_ratio_error": 2.220446049250313e-16
+    },
+    {
+      "time_um_over_c": 128.0331956954914,
+      "radius_um": 3.1,
+      "leading_weight_change_512_to_1024": 0.0001405820163004612,
+      "quadrature_pass": true,
+      "top": [
+        {
+          "m": 24,
+          "weight": 0.2764839610564954
+        },
+        {
+          "m": 23,
+          "weight": 0.26182843673344347
+        },
+        {
+          "m": 25,
+          "weight": 0.1894441912625565
+        },
+        {
+          "m": 22,
+          "weight": 0.1275315560891069
+        },
+        {
+          "m": 26,
+          "weight": 0.07752963366734732
+        }
+      ],
+      "field_squared_in_orders_1_to_80": 8.028688930939882e-05,
+      "fft_vs_direct_ratio_error": 0.0
+    },
+    {
+      "time_um_over_c": 128.0331956954914,
+      "radius_um": 3.15,
+      "leading_weight_change_512_to_1024": 8.029645232970894e-05,
+      "quadrature_pass": true,
+      "top": [
+        {
+          "m": 24,
+          "weight": 0.2759849389234125
+        },
+        {
+          "m": 23,
+          "weight": 0.26302872569360225
+        },
+        {
+          "m": 25,
+          "weight": 0.1879421342487766
+        },
+        {
+          "m": 22,
+          "weight": 0.1289461265270718
+        },
+        {
+          "m": 26,
+          "weight": 0.0764673016570882
+        }
+      ],
+      "field_squared_in_orders_1_to_80": 7.656699346470316e-05,
+      "fft_vs_direct_ratio_error": 0.0
+    },
+    {
+      "time_um_over_c": 3199.877264443122,
+      "radius_um": 3.0500000000000003,
+      "leading_weight_change_512_to_1024": 0.000141156857163649,
+      "quadrature_pass": true,
+      "top": [
+        {
+          "m": 26,
+          "weight": 0.5723147833155764
+        },
+        {
+          "m": 27,
+          "weight": 0.27892685784499904
+        },
+        {
+          "m": 25,
+          "weight": 0.06263851845063026
+        },
+        {
+          "m": 28,
+          "weight": 0.04560754758552502
+        },
+        {
+          "m": 29,
+          "weight": 0.02230259994002074
+        }
+      ],
+      "field_squared_in_orders_1_to_80": 4.640599742447994e-08,
+      "fft_vs_direct_ratio_error": 6.661338147750939e-16
+    },
+    {
+      "time_um_over_c": 3199.877264443122,
+      "radius_um": 3.1,
+      "leading_weight_change_512_to_1024": 9.729859719798117e-05,
+      "quadrature_pass": true,
+      "top": [
+        {
+          "m": 26,
+          "weight": 0.5707676005457372
+        },
+        {
+          "m": 27,
+          "weight": 0.2802394067805642
+        },
+        {
+          "m": 25,
+          "weight": 0.06209453734359406
+        },
+        {
+          "m": 28,
+          "weight": 0.04626702048378347
+        },
+        {
+          "m": 29,
+          "weight": 0.022744125319352906
+        }
+      ],
+      "field_squared_in_orders_1_to_80": 4.707677767513542e-08,
+      "fft_vs_direct_ratio_error": 6.661338147750939e-16
+    },
+    {
+      "time_um_over_c": 3199.877264443122,
+      "radius_um": 3.15,
+      "leading_weight_change_512_to_1024": 0.00018203290746432454,
+      "quadrature_pass": true,
+      "top": [
+        {
+          "m": 26,
+          "weight": 0.571752591901421
+        },
+        {
+          "m": 27,
+          "weight": 0.2789491629915095
+        },
+        {
+          "m": 25,
+          "weight": 0.06270246612021876
+        },
+        {
+          "m": 28,
+          "weight": 0.04594273535402226
+        },
+        {
+          "m": 29,
+          "weight": 0.0224505787248805
+        }
+      ],
+      "field_squared_in_orders_1_to_80": 4.422380648955289e-08,
+      "fft_vs_direct_ratio_error": 6.661338147750939e-16
+    }
+  ],
+  "robust_leading_positive_order": false,
+  "leading_orders": [
+    24,
+    26
+  ],
+  "three_probe_fit": {
+    "angles_rad": [
+      0.006756653935785245,
+      -1.5707963267948966,
+      1.5707963267948966
+    ],
+    "magnitude_radius_cells": [
+      74.00168916991016,
+      73.5,
+      74.5
+    ],
+    "two_sign_condition": {
+      "22": {
+        "condition": 14.253449432230862,
+        "condition_le_3": false
+      },
+      "23": {
+        "condition": 1.46425416179927,
+        "condition_le_3": true
+      },
+      "24": {
+        "condition": 13.062628737432107,
+        "condition_le_3": false
+      },
+      "25": {
+        "condition": 1.473113636046003,
+        "condition_le_3": true
+      },
+      "26": {
+        "condition": 12.054771300374345,
+        "condition_le_3": false
+      },
+      "27": {
+        "condition": 1.4826461917544644,
+        "condition_le_3": true
+      },
+      "28": {
+        "condition": 11.190671553598314,
+        "condition_le_3": false
+      },
+      "29": {
+        "condition": 1.4928410675348054,
+        "condition_le_3": true
+      }
+    },
+    "direction_identified": false,
+    "limit": "The three stored points have no independent calibrated traveling-field radial weighting."
+  },
+  "interpretation": "Broadband spatial electric-field amplitudes. The stored real frames do not distinguish clockwise from counterclockwise propagation or assign a central-resonance frequency.",
+  "protocol_sha256": "b0a7c25387580b8463fc1a0dbf87b40d621b926da3e2c4f618719317a8fcc677",
+  "analysis_sha256": "c03809f6bd429c6def478c6becb07ffd8d293bbead97d29a9c1a8ece65ccce1c"
+}

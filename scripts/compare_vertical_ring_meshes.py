@@ -9,9 +9,11 @@ from scripts.loaded_ring_x_registration import ROOT,digest
 from scripts.loaded_ring_x_spectra import CHANNELS,EXACT_ANSYS,MODE_WAVELENGTH,WAVES
 
 
-def load(data,mesh):
+def load(data,mesh,matched_wall=False):
     folder=ROOT/"docs/verification"
     path=folder/("ring-vertical-device.json" if mesh==24 else "ring-vertical-r20-device.json")
+    if matched_wall:
+        path=folder/("ring-matched-wall-r24-device.json" if mesh==24 else "ring-matched-wall-device.json")
     m=json.loads(path.read_bytes())
     archive=data/"z-registered-spectra.npz"
     if digest(archive)!=m["dense_local_spectra_sha256"]:raise ValueError("Preserved device spectrum differs from the recorded analysis.")
@@ -30,9 +32,10 @@ def span(mask,error,limit):
         p95=float(np.percentile(sample,95)) if len(sample) else None,maximum=float(max(sample)) if len(sample) else None)
 
 
-def run(a20,a24):
+def run(a20,a24,*,matched_wall=False):
     root=ROOT/"docs/verification"
-    a,y,h20=load(a20,20);b,z,h24=load(a24,24)
+    a,y,h20=load(a20,20,matched_wall);b,z,h24=load(a24,24,matched_wall)
+    protocol=root/("ring-matched-wall-r24-confirmation-protocol.json" if matched_wall else "ring-vertical-r20-device-protocol.json")
     p,q=y["common_s"][-1],z["common_s"][-1]
     pw=y["native_power_mask"]&z["native_power_mask"]
     ph=y["native_phase_mask"]&z["native_phase_mask"]&(abs(p)>y["amplitude_floor"])&(abs(q)>z["amplitude_floor"])
@@ -52,7 +55,7 @@ def run(a20,a24):
         selected.append(dict(wavelength_um=float(WAVES[i]),r20_s=complex_parts(p[i]),r24_s=complex_parts(q[i]),
             eligible_power=pw[i].tolist(),eligible_phase=ph[i].tolist(),absolute_power_residual=power[i].tolist(),
             absolute_phase_residual_rad=[float(val) if valid else None for val,valid in zip(phase[i],ph[i])]))
-    return dict(protocol_sha256=digest(root/"ring-vertical-r20-device-protocol.json"),source_sha256=digest(Path(__file__)),
+    return dict(protocol_sha256=digest(protocol),source_sha256=digest(Path(__file__)),
         r20_receipt_sha256=h20,r24_receipt_sha256=h24,common_planes_um=[-3.85,3.85,-3.85,3.85],spectral_bins=len(WAVES),
         r20_z_shift_nm=25.,r24_z_shift_nm=1000*.5/24,r20_x_shift_nm=25.,r24_x_shift_nm=1000*.5/24,
         r20_central=central[0],r24_central=central[1],
@@ -65,4 +68,5 @@ def run(a20,a24):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("r20",type=Path);p.add_argument("r24",type=Path);p.add_argument("output",type=Path)
-    a=p.parse_args();a.output.write_text(json.dumps(run(a.r20,a.r24),indent=2,allow_nan=False)+"\n")
+    p.add_argument("--matched-wall",action="store_true")
+    a=p.parse_args();a.output.write_text(json.dumps(run(a.r20,a.r24,matched_wall=a.matched_wall),indent=2,allow_nan=False)+"\n")
