@@ -8,7 +8,8 @@ async function main() {
   const [origin, fixture, output, platform='cpu', drive='default'] = process.argv.slice(2);
   assert(['cpu','gpu'].includes(platform));
   assert(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
-  const custom = drive === "signed-reverse";
+  const guided = drive === "guided-reverse";
+  const custom = drive === "signed-reverse" || guided;
   assert(custom || drive === "default");
   const points = custom?[[-1,.09,-.06],[1,.09,-.06]]:[[-.317, .089, -.043], [.693, -.107, .073]];
   const browser = await chromium.launch({headless:true, channel:process.env.ISOPHOTONIX_BROWSER_CHANNEL || undefined});
@@ -28,9 +29,17 @@ async function main() {
     if(custom){
       await page.getByRole('checkbox',{name:'Edit sheet source'}).check();
       await page.getByLabel('Sheet X (µm)',{exact:true}).fill('0');
-      await page.getByRole('combobox',{name:/^Sheet polarization/}).selectOption('Ez');
+      await page.getByRole('combobox',{name:/^Sheet polarization/}).selectOption(guided?'Ey':'Ez');
       await page.getByLabel('Signed sheet amplitude',{exact:true}).fill('-0.5');
       await page.getByRole('combobox',{name:/^Plane direction/}).selectOption('-');
+    }
+    if(guided){
+      await page.getByLabel('Duration (fs)',{exact:true}).fill('100');
+      const coordinates=[-1,-.5,.5,1];
+      for(const [i,x] of coordinates.entries()){
+        await button('Add modal receiver').click();
+        await page.getByLabel('Modal receiver '+(i+1)+' X (µm)',{exact:true}).fill(String(x));
+      }
     }
     await button('Add field probe').click();
     await page.getByLabel('Probe 1 X (µm)',{exact:true}).fill('10');
@@ -51,7 +60,8 @@ async function main() {
     assert.equal(settings.solver,'fdtdx');
     assert.equal(settings.device,platform);
     assert.deepEqual(settings.sheet_probes_um.map(p=>[p.x_um,p.y_um,p.z_um]),points);
-    if(custom)assert.deepEqual(settings.sheet_source,{x_um:0,component:'Ez',amplitude:-.5,direction:'-'});
+    if(custom)assert.deepEqual(settings.sheet_source,{x_um:0,component:guided?'Ey':'Ez',amplitude:-.5,direction:'-'});
+    if(guided)assert.deepEqual(settings.sheet_modal_x_um,[-1,-.5,.5,1]);
     const worker = page.waitForResponse(r=>r.request().method()==='POST' && r.url().endsWith('/jobs') && r.ok());
     await button('Run native waveguide study').click();
     const id = (await (await worker).json()).id;
@@ -75,6 +85,14 @@ async function main() {
       }
       hashes.push(crypto.createHash('sha256').update(await card.locator(':scope > table > tbody').innerText()).digest('hex'));
     }
+    if(guided){
+      const modes=page.locator('section').filter({has:page.getByRole('heading',{name:'Directional modal powers',exact:true})}).last();
+      assert.equal(await modes.locator('tbody tr').count(),8);
+      const left=modes.locator(':scope > details').first().locator('tbody tr');
+      const upper=Number(await left.first().locator('td').last().innerText());
+      const lower=Number(await left.last().locator('td').last().innerText());
+      assert(lower>9*upper);
+    }
     const exports = {};
     for (const [name,endpoint] of [['results','export'],['python_and_notebook','reproduce']]) {
       const response = await page.request.get(origin+'/api/jobs/'+id+'/'+endpoint);
@@ -87,7 +105,7 @@ async function main() {
     assert.equal(external.length,0);
     await fs.writeFile(output,JSON.stringify({procedure:'scripts/check_sheet_probe_studio.cjs',requested_target:'fdtdx/'+platform,
       private_job_id:id,coordinates_um:points,validation_prevented_invalid_submission:true,
-      project_round_trip:true,sheet_source:settings.sheet_source,flow_rows:custom?6:undefined,field_rows:12,displayed_row_sha256:hashes,exports,page_errors:errors,external_requests:external},null,2)+'\n');
+      project_round_trip:true,sheet_source:settings.sheet_source,modal_rows:guided?8:undefined,flow_rows:custom?6:undefined,field_rows:12,displayed_row_sha256:hashes,exports,page_errors:errors,external_requests:external},null,2)+'\n');
   } finally {
     await browser.close();
   }

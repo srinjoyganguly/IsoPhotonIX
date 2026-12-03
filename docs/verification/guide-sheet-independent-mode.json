@@ -1,0 +1,112 @@
+{
+  "protocol": "docs/verification/guide-sheet-independent-mode-protocol.json",
+  "meep_version": "1.35.0",
+  "independent_solver": "MPB full-vector fixed-frequency first band, periodic in Y and Z; native Meep/MPB subpixel geometry.",
+  "meshes": {
+    "14": {
+      "nominal_cad": {
+        "neff": 1.538595618222132,
+        "actual_core_width_height_um": [
+          0.75,
+          0.5
+        ],
+        "actual_core_center_yz_um": [
+          0.0,
+          0.0
+        ],
+        "transverse_aperture_um": [
+          2.5714285714285716,
+          2.5714285714285716
+        ],
+        "ey_fraction_transverse": 0.9824808345703819,
+        "frequency_residual_per_um": 3.7680969455777813e-13,
+        "group_velocity_over_c": 0.46171578855452544,
+        "fdtdx_neff": 1.5253177881240845,
+        "index_difference": 0.013277830098047616,
+        "measured_phase_error_rad": {
+          "fwd": -0.009039098853183953,
+          "rev": -0.00866549457261073
+        },
+        "gate": true
+      },
+      "realized_voxels": {
+        "neff": 1.5114151446154216,
+        "actual_core_width_height_um": [
+          0.7142857142857143,
+          0.5
+        ],
+        "actual_core_center_yz_um": [
+          0.0,
+          -0.03571428571428571
+        ],
+        "transverse_aperture_um": [
+          2.5714285714285716,
+          2.5714285714285716
+        ],
+        "ey_fraction_transverse": 0.9815405202587391,
+        "frequency_residual_per_um": 5.387912338505885e-13,
+        "group_velocity_over_c": 0.4681709060072302,
+        "fdtdx_neff": 1.5253177881240845,
+        "index_difference": -0.013902643508662882,
+        "measured_phase_error_rad": {
+          "fwd": 0.04605120837516001,
+          "rev": 0.046424812655733234
+        },
+        "gate": true
+      }
+    },
+    "20": {
+      "nominal_cad": {
+        "neff": 1.539182370785582,
+        "actual_core_width_height_um": [
+          0.75,
+          0.5
+        ],
+        "actual_core_center_yz_um": [
+          0.0,
+          0.0
+        ],
+        "transverse_aperture_um": [
+          2.5,
+          2.5
+        ],
+        "ey_fraction_transverse": 0.982361564784778,
+        "frequency_residual_per_um": 3.0158098240917752e-12,
+        "group_velocity_over_c": 0.4617406100169732,
+        "fdtdx_neff": 1.541893720626831,
+        "index_difference": -0.002711349841248989,
+        "measured_phase_error_rad": {
+          "fwd": 0.014680311769769878,
+          "rev": 0.014852715060959636
+        },
+        "gate": true
+      },
+      "realized_voxels": {
+        "neff": 1.535592111742093,
+        "actual_core_width_height_um": [
+          0.75,
+          0.5
+        ],
+        "actual_core_center_yz_um": [
+          -0.025,
+          0.0
+        ],
+        "transverse_aperture_um": [
+          2.5,
+          2.5
+        ],
+        "ey_fraction_transverse": 0.9830446034236273,
+        "frequency_residual_per_um": 1.8141044222375058e-13,
+        "group_velocity_over_c": 0.46313669063206886,
+        "fdtdx_neff": 1.541893720626831,
+        "index_difference": -0.006301608884738075,
+        "measured_phase_error_rad": {
+          "fwd": 0.02195717076042099,
+          "rev": 0.022129574051610746
+        },
+        "gate": true
+      }
+    }
+  },
+  "all_realized_gates_pass": true
+}

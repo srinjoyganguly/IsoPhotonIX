@@ -1,0 +1,511 @@
+{
+  "protocol": "docs/verification/guide-sheet-modal-receiver-protocol.json",
+  "physical_runs": {
+    "r14-fwd-100": {
+      "mesh": 14,
+      "direction": 1,
+      "duration_fs": 99.95899673112557,
+      "steps": 734,
+      "grid": [
+        112,
+        56,
+        56
+      ],
+      "aperture_shape": [
+        4,
+        6,
+        36,
+        36
+      ],
+      "actual_receiver_x_um": [
+        -1.0,
+        -0.5,
+        0.5,
+        1.0
+      ],
+      "native_effective_index": 1.5253177881240845,
+      "absolute_error_known_complex_mixture": 9.604293939236401e-16,
+      "relative_error_reintegrated_signed_flux": 6.846000833251445e-08,
+      "native_net_flux": [
+        -0.001960336282217794,
+        -0.0038213902440892384,
+        0.1792764221306658,
+        0.16002358282090817
+      ],
+      "selected_mode_signed_net_flux": [
+        -0.00018439773079007886,
+        -0.0001998608649652058,
+        0.15271877539786738,
+        0.14031255234721512
+      ],
+      "unselected_signed_flux": [
+        -0.001775938551427715,
+        -0.0036215293791240326,
+        0.026557646732798423,
+        0.019711030473693048
+      ],
+      "downstream_directional_purity": [
+        0.9999953899815857,
+        0.999999010654996
+      ],
+      "downstream_selected_power": [
+        0.15271947944072548,
+        0.14031269116501247
+      ],
+      "downstream_complex_ratio": [
+        -0.9580247267267998,
+        0.03081483931402619
+      ],
+      "expected_phase_advance_rad": 3.09156590810352,
+      "wrapped_phase_residual_rad": 0.017872858238196992,
+      "edge_mode_intensity_fraction": 0.000789427082054317,
+      "performance": {
+        "schema": 1,
+        "acquisition_id": "b2243016435b4b1a8cd3fc177b8befa3",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          112,
+          56,
+          56
+        ],
+        "cells": 351232,
+        "spacing_um": 0.07142857142857142,
+        "pml_cells": 10,
+        "steps": 734,
+        "dt_seconds": 1.3618391925221467e-16,
+        "simulated_time_fs": 99.95899673112557,
+        "compile_seconds": 1.6946823880025477,
+        "synchronized_step_seconds": 20.094208925998828,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 36.50492015099735,
+        "million_cell_steps_per_second": 12.829780408346442
+      },
+      "arrays_sha256": "f7e27689e9a40a3b0d766f462fe823c22747fecb2443d6490ec24599296bed3f",
+      "checks": {
+        "real_six_component_apertures": true,
+        "power_unit_complex_mixture": true,
+        "net_transverse_flux_reintegration": true,
+        "expected_downstream_flux": true,
+        "expected_direction_purity": true,
+        "longitudinal_phase": true
+      },
+      "qualified": true
+    },
+    "r14-rev-100": {
+      "mesh": 14,
+      "direction": -1,
+      "duration_fs": 99.95899673112557,
+      "steps": 734,
+      "grid": [
+        112,
+        56,
+        56
+      ],
+      "aperture_shape": [
+        4,
+        6,
+        36,
+        36
+      ],
+      "actual_receiver_x_um": [
+        -1.0,
+        -0.5,
+        0.5,
+        1.0
+      ],
+      "native_effective_index": 1.5253177881240845,
+      "absolute_error_known_complex_mixture": 9.604293939236401e-16,
+      "relative_error_reintegrated_signed_flux": 8.732063987376736e-08,
+      "native_net_flux": [
+        -0.15978628200232556,
+        -0.17880502938799508,
+        0.003988471930885294,
+        0.0019465740703410964
+      ],
+      "selected_mode_signed_net_flux": [
+        -0.14009540668607368,
+        -0.1526612646381063,
+        0.00019976851831699725,
+        0.00019594313027214105
+      ],
+      "unselected_signed_flux": [
+        -0.019690875316251882,
+        -0.026143764749888776,
+        0.0037887034125682964,
+        0.0017506309400689554
+      ],
+      "downstream_directional_purity": [
+        0.9999959585497477,
+        0.9999992328569058
+      ],
+      "downstream_selected_power": [
+        0.15266188161599978,
+        0.14009551415946234
+      ],
+      "downstream_complex_ratio": [
+        -0.9574750294752756,
+        0.030439075745140185
+      ],
+      "expected_phase_advance_rad": 3.09156590810352,
+      "wrapped_phase_residual_rad": 0.018246462518770212,
+      "edge_mode_intensity_fraction": 0.000789427082054317,
+      "performance": {
+        "schema": 1,
+        "acquisition_id": "265d7ea9b9284027a60a5b3505e54030",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          112,
+          56,
+          56
+        ],
+        "cells": 351232,
+        "spacing_um": 0.07142857142857142,
+        "pml_cells": 10,
+        "steps": 734,
+        "dt_seconds": 1.3618391925221467e-16,
+        "simulated_time_fs": 99.95899673112557,
+        "compile_seconds": 1.7445062299993879,
+        "synchronized_step_seconds": 20.493044391001604,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 38.60870506200081,
+        "million_cell_steps_per_second": 12.580087325297583
+      },
+      "arrays_sha256": "c2f6ce676bec5cc4c2e108b248e2603bae176296cb5a0010ea9d41badce9030d",
+      "checks": {
+        "real_six_component_apertures": true,
+        "power_unit_complex_mixture": true,
+        "net_transverse_flux_reintegration": true,
+        "expected_downstream_flux": true,
+        "expected_direction_purity": true,
+        "longitudinal_phase": true
+      },
+      "qualified": true
+    },
+    "r14-fwd-60": {
+      "mesh": 14,
+      "direction": 1,
+      "duration_fs": 60.057108390226674,
+      "steps": 441,
+      "grid": [
+        112,
+        56,
+        56
+      ],
+      "aperture_shape": [
+        4,
+        6,
+        36,
+        36
+      ],
+      "actual_receiver_x_um": [
+        -1.0,
+        -0.5,
+        0.5,
+        1.0
+      ],
+      "native_effective_index": 1.5253177881240845,
+      "absolute_error_known_complex_mixture": 9.604293939236401e-16,
+      "relative_error_reintegrated_signed_flux": 9.434202371414977e-08,
+      "native_net_flux": [
+        -0.0014503485856783938,
+        -0.0029671457125164343,
+        0.1443232415369303,
+        0.11929137684686965
+      ],
+      "selected_mode_signed_net_flux": [
+        -0.00013454324055689945,
+        -0.00015847471723077976,
+        0.12383929606040257,
+        0.10519791245783947
+      ],
+      "unselected_signed_flux": [
+        -0.0013158053451214943,
+        -0.0028086709952856548,
+        0.020483945476527723,
+        0.014093464389030183
+      ],
+      "downstream_directional_purity": [
+        0.9999911848110465,
+        0.9999978212232309
+      ],
+      "downstream_selected_power": [
+        0.12384038774644404,
+        0.10519814166160606
+      ],
+      "downstream_complex_ratio": [
+        -0.9212721350377509,
+        0.026892223316735908
+      ],
+      "expected_phase_advance_rad": 3.09156590810352,
+      "wrapped_phase_residual_rad": 0.020844717572979843,
+      "edge_mode_intensity_fraction": 0.000789427082054317,
+      "performance": {
+        "schema": 1,
+        "acquisition_id": "ff84f672041c454db2f63814b632fed5",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          112,
+          56,
+          56
+        ],
+        "cells": 351232,
+        "spacing_um": 0.07142857142857142,
+        "pml_cells": 10,
+        "steps": 441,
+        "dt_seconds": 1.3618391925221467e-16,
+        "simulated_time_fs": 60.057108390226674,
+        "compile_seconds": 2.0284225449977384,
+        "synchronized_step_seconds": 12.701046584999858,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 24.854478905999713,
+        "million_cell_steps_per_second": 12.19531878443242
+      },
+      "arrays_sha256": "e8048ec9e40a1233448f48827c28cd47e5f9accb58e853ae6a085365b84be82c",
+      "checks": {
+        "real_six_component_apertures": true,
+        "power_unit_complex_mixture": true,
+        "net_transverse_flux_reintegration": true,
+        "expected_downstream_flux": true,
+        "expected_direction_purity": true,
+        "longitudinal_phase": true
+      },
+      "qualified": true
+    },
+    "r20-fwd-100": {
+      "mesh": 20,
+      "direction": 1,
+      "duration_fs": 99.99985190690126,
+      "steps": 1049,
+      "grid": [
+        160,
+        80,
+        80
+      ],
+      "aperture_shape": [
+        4,
+        6,
+        50,
+        50
+      ],
+      "actual_receiver_x_um": [
+        -1.0,
+        -0.5,
+        0.5,
+        1.0
+      ],
+      "native_effective_index": 1.541893720626831,
+      "absolute_error_known_complex_mixture": 1.8356436624712563e-16,
+      "relative_error_reintegrated_signed_flux": 8.312582422409508e-08,
+      "native_net_flux": [
+        -0.0017017196088694579,
+        -0.003456797314119791,
+        0.19360159218307527,
+        0.1731971046677479
+      ],
+      "selected_mode_signed_net_flux": [
+        -8.623630255535656e-05,
+        -9.789798784245713e-05,
+        0.16870017806047582,
+        0.15491203868076192
+      ],
+      "unselected_signed_flux": [
+        -0.0016154833063141013,
+        -0.003358899326277334,
+        0.02490141412259944,
+        0.018285065986985982
+      ],
+      "downstream_directional_purity": [
+        0.9999975827779986,
+        0.99999959174827
+      ],
+      "downstream_selected_power": [
+        0.1687005858482293,
+        0.15491210192392135
+      ],
+      "downstream_complex_ratio": [
+        -0.9582370949084333,
+        0.006942766370096288
+      ],
+      "expected_phase_advance_rad": 3.125162571185474,
+      "wrapped_phase_residual_rad": 0.00918485580681512,
+      "edge_mode_intensity_fraction": 0.0004983067628927529,
+      "performance": {
+        "schema": 1,
+        "acquisition_id": "3675dba30fef44d5ba03ee13bd341aa3",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          160,
+          80,
+          80
+        ],
+        "cells": 1024000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1049,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 99.99985190690126,
+        "compile_seconds": 2.66699213499669,
+        "synchronized_step_seconds": 103.60914418299944,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 134.50275524700191,
+        "million_cell_steps_per_second": 10.367579121228323
+      },
+      "arrays_sha256": "1ae40ba9569167c2937dba629fd4ff8cca9b62a2f3ee185d56e735f4aee021e7",
+      "checks": {
+        "real_six_component_apertures": true,
+        "power_unit_complex_mixture": true,
+        "net_transverse_flux_reintegration": true,
+        "expected_downstream_flux": true,
+        "expected_direction_purity": true,
+        "longitudinal_phase": true
+      },
+      "qualified": true
+    },
+    "r20-rev-100": {
+      "mesh": 20,
+      "direction": -1,
+      "duration_fs": 99.99985190690126,
+      "steps": 1049,
+      "grid": [
+        160,
+        80,
+        80
+      ],
+      "aperture_shape": [
+        4,
+        6,
+        50,
+        50
+      ],
+      "actual_receiver_x_um": [
+        -1.0,
+        -0.5,
+        0.5,
+        1.0
+      ],
+      "native_effective_index": 1.541893720626831,
+      "absolute_error_known_complex_mixture": 1.8356436624712563e-16,
+      "relative_error_reintegrated_signed_flux": 8.142263708011318e-08,
+      "native_net_flux": [
+        -0.17301260474401398,
+        -0.1932473655166797,
+        0.0035792181148008337,
+        0.0016958091284878288
+      ],
+      "selected_mode_signed_net_flux": [
+        -0.15476415994842527,
+        -0.1686718427908282,
+        9.177912595959068e-05,
+        9.263699049202762e-05
+      ],
+      "unselected_signed_flux": [
+        -0.01824844479558871,
+        -0.024575522725851506,
+        0.003487438988841243,
+        0.0016031721379958011
+      ],
+      "downstream_directional_purity": [
+        0.9999977108406379,
+        0.9999996739962876
+      ],
+      "downstream_selected_power": [
+        0.168672228909324,
+        0.15476421040214886
+      ],
+      "downstream_complex_ratio": [
+        -0.957861269827235,
+        0.006774896484840562
+      ],
+      "expected_phase_advance_rad": 3.125162571185474,
+      "wrapped_phase_residual_rad": 0.009357259098004878,
+      "edge_mode_intensity_fraction": 0.0004983067628927529,
+      "performance": {
+        "schema": 1,
+        "acquisition_id": "4dd91059412b46c790b4dd0b64abbb30",
+        "platform": "cpu",
+        "device": "cpu:0",
+        "device_kind": "cpu",
+        "grid_shape": [
+          160,
+          80,
+          80
+        ],
+        "cells": 1024000,
+        "spacing_um": 0.05,
+        "pml_cells": 15,
+        "steps": 1049,
+        "dt_seconds": 9.532874347655028e-17,
+        "simulated_time_fs": 99.99985190690126,
+        "compile_seconds": 3.0104702200005704,
+        "synchronized_step_seconds": 116.5244835880003,
+        "step_batches": 1,
+        "cuda_event_elapsed_seconds": null,
+        "cuda_event_note": "CPU execution",
+        "kernel_active_seconds": null,
+        "kernel_count": null,
+        "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+        "stage_through_steps_seconds": 143.17399844700049,
+        "million_cell_steps_per_second": 9.218457502871257
+      },
+      "arrays_sha256": "c00b117743189f606b10202e97d2a458dbc55bffeafc55e4c6a02041e571935b",
+      "checks": {
+        "real_six_component_apertures": true,
+        "power_unit_complex_mixture": true,
+        "net_transverse_flux_reintegration": true,
+        "expected_downstream_flux": true,
+        "expected_direction_purity": true,
+        "longitudinal_phase": true
+      },
+      "qualified": true
+    }
+  },
+  "directional_power_mirror": {
+    "14": {
+      "relative_differences": [
+        0.00037714785917700974,
+        0.001547807284907117
+      ],
+      "passed": true
+    },
+    "20": {
+      "relative_differences": [
+        0.00016809034042599704,
+        0.000954680234376577
+      ],
+      "passed": true
+    }
+  },
+  "coarse_duration_phase_drift_rad": 0.002971859334782851,
+  "duration_gate": true,
+  "both_long_meshes_qualified": true,
+  "qualified": true,
+  "convention": "Physical +X/-X amplitudes share the phase anchor of the local fundamental quasi-TE branch. Residual signed power includes radiation and other modes. No independently normalized S parameters are inferred."
+}
