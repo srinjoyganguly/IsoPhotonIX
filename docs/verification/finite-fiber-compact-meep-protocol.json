@@ -1,0 +1,13 @@
+{
+  "scope": "Independent Meep 3D Maxwell finite-width cross-check of the eight-tooth compact grating. Compare five guided powers to the existing frozen 40 nm rectilinear FDTDX source/device reference. Full Tidy3D and focusing Ansys commercial devices keep their registered NVIDIA route.",
+  "preregistered_reference": "finite-fiber-metric-decay.json",
+  "geometry": "Eight 620 nm periods at 80% ridge fill, width 3 µm, 3 µm linear taper into a 500 × 260 nm guide. Top etch 160 nm, 100 nm residual film limited to the 3 µm grating width, source axis x=1.8 µm, waist 1.5 µm in air and tilt 14.5°. Same physical bounds, finite illumination and monitor regions. Signed upper fields at z=0.930 µm, output at x=-3.465 µm. Use one y electric mirror, user CPU14, native smoothing and PML. Register the realized physical monitor bounds and coordinates.",
+  "source": "Meep's documented GaussianBeam3DSource uses a complex point-source beam and a finite Gaussian temporal envelope. FDTDX uses a sampled transverse Gaussian with staggered frequency-dependent delays. Use a separate physical reference for each Meep mesh, compare the measured Ey and H vector shape/momentum against the vendor analytic profile, and report power with the native flux convention. Keep any disagreement when launch or receiver differs. No cloud computation.",
+  "measurements": "Uniform native Meep at 18 then 24 cells/µm, each reference and device. Native full-vector backward MPB strip mode decomposition, separate measured source-plane Poynting flux and independent six-field checks. Capture the final three post-source windows and real elapsed CPU propagation time per interval. Retain lower-resolution, unconverged and negative results. Use an exact forward-versus-backward port sign control and field-array source fingerprints.",
+  "gates": "Assess after the source has ended. For two successive windows require incident relative flux change <=0.002, absolute guide-power change <=0.003 and change in normalized weak S11 <=0.001. Flag 18→24 mesh power bins outside 1 pp. Compare independently qualified final native Meep and FDTDX powers at each of the five wavelengths with a 2 pp comparison limit, without declaring an unconditional vendor result. Treat normalized field overlap and source truncation explicitly. If directed source agreement or mode language fails, preserve its numerical spectrum and withhold cross-method power qualification.",
+  "references": [
+    "https://meep.readthedocs.io/en/latest/Python_User_Interface/#gaussianbeam3dsource",
+    "https://meep.readthedocs.io/en/latest/Python_Tutorials/Mode_Decomposition/",
+    "https://www.flexcompute.com/tidy3d/examples/notebooks/GratingCoupler/"
+  ]
+}
