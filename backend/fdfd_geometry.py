@@ -17,6 +17,13 @@ class Layer:
     fill:float
     centre_fraction:float
 
+    def active_indices(self):
+        if self.fill == 0:
+            return (self.groove_index,)
+        if self.fill == 1:
+            return (self.ridge_index,)
+        return (self.ridge_index, self.groove_index)
+
 
 @dataclass(frozen=True)
 class NativeCell:
@@ -76,7 +83,7 @@ def native_cell(config):
                     number(config.get('incidence_deg',0.),-45.,45.,'Incidence angle'),waves,idx,tuple(layers))
     grid=cell.layout()
     if grid['cells']>24_000:raise ValueError('The direct sparse worker supports up to 24,000 physical cells per wavelength.')
-    high=max(cell.top_index,cell.bottom_index,*(max(l.ridge_index,l.groove_index) for l in cell.layers))
+    high=max(cell.top_index, cell.bottom_index, *(n for layer in cell.layers for n in layer.active_indices()))
     if 8*high*max(grid['cell_pitch_um'])>min(waves):
         raise ValueError('Use at least eight cells per shortest material wavelength on both physical axes.')
     return cell

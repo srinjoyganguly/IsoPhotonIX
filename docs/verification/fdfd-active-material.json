@@ -1,0 +1,56 @@
+{
+  "protocol": "docs/verification/fdfd-active-material-protocol.json",
+  "before_fix": "Both exact endpoints with a dormant index of 8 were rejected for underresolution on the same 32-cell physical control.",
+  "after_fix": [
+    {
+      "case": "empty-control",
+      "native_seconds": 0.0066610059948288836,
+      "array_sha256": "bbd5098cfc8c854e1dc9c3415212cd9b8f7fc4ca4826a2226cb16d4333e0e47b",
+      "single_material_arrays_identical": true,
+      "reflectance": 1.0
+    },
+    {
+      "case": "empty-ridge",
+      "native_seconds": 0.004403819999424741,
+      "array_sha256": "bbd5098cfc8c854e1dc9c3415212cd9b8f7fc4ca4826a2226cb16d4333e0e47b",
+      "single_material_arrays_identical": true,
+      "reflectance": 1.0
+    },
+    {
+      "case": "full-control",
+      "native_seconds": 0.004151650995481759,
+      "array_sha256": "bbd5098cfc8c854e1dc9c3415212cd9b8f7fc4ca4826a2226cb16d4333e0e47b",
+      "single_material_arrays_identical": true,
+      "reflectance": 1.0
+    },
+    {
+      "case": "full-ridge",
+      "native_seconds": 0.003867665000143461,
+      "array_sha256": "bbd5098cfc8c854e1dc9c3415212cd9b8f7fc4ca4826a2226cb16d4333e0e47b",
+      "single_material_arrays_identical": true,
+      "reflectance": 1.0
+    }
+  ],
+  "rejects": {
+    "nonzero-ridge": "Use at least eight cells per shortest material wavelength on both physical axes.",
+    "nonzero-groove": "Use at least eight cells per shortest material wavelength on both physical axes.",
+    "top": "Use at least eight cells per shortest material wavelength on both physical axes.",
+    "bottom": "Use at least eight cells per shortest material wavelength on both physical axes.",
+    "invalid-dormant-index": "Ridge index must be a finite number within [1.0, 8.0]."
+  },
+  "raw": "datasets/fdfd-active-material",
+  "matched_arrays": [
+    "depth_um",
+    "epsilon",
+    "grid_field",
+    "orders",
+    "power_r",
+    "power_t",
+    "r",
+    "t",
+    "valid_bin",
+    "wavelength_um",
+    "x_um"
+  ],
+  "CPU_s": 0.019084141989878844
+}

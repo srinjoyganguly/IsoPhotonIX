@@ -22,11 +22,15 @@ def material_grid(spec):
     for layer in spec.layers:
         rear=front+layer.thickness_um
         depth_fraction=np.maximum(0.,np.minimum(depth_edges[1:],rear)-np.maximum(depth_edges[:-1],front))/dz
-        center=layer.centre_fraction*spec.period_um;half=layer.fill*spec.period_um/2
-        cover=np.zeros(nx)
-        for shift in (-spec.period_um,0.,spec.period_um):
-            cover+=np.maximum(0.,np.minimum(edges[1:],center+shift+half)-np.maximum(edges[:-1],center+shift-half))/dx
-        stripe=layer.groove_index**2+np.clip(cover,0.,1.)*(layer.ridge_index**2-layer.groove_index**2)
+        active = layer.active_indices()
+        if len(active) == 1:
+            stripe = np.full(nx, active[0]**2)
+        else:
+            center=layer.centre_fraction*spec.period_um;half=layer.fill*spec.period_um/2
+            cover=np.zeros(nx)
+            for shift in (-spec.period_um,0.,spec.period_um):
+                cover+=np.maximum(0.,np.minimum(edges[1:],center+shift+half)-np.maximum(edges[:-1],center+shift-half))/dx
+            stripe=layer.groove_index**2+np.clip(cover,0.,1.)*(layer.ridge_index**2-layer.groove_index**2)
         epsilon+=depth_fraction[:,None]*stripe[None,:]
         front=rear
     return x,z,epsilon

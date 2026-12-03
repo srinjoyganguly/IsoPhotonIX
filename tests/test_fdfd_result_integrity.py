@@ -59,3 +59,16 @@ class FrequencyDomainResultIntegrity(unittest.TestCase):
                 record = {**native,"array_sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
                 with self.subTest(key=key,order=order), self.assertRaisesRegex(ValueError,"Outgoing FDFD powers"):
                     read_arrays(folder,source,record)
+
+    def test_active_material_endpoints_and_nonzero_limits(self):
+        import numpy as np
+        from backend.fdfd_geometry import native_cell
+        from backend.fdfd_periodic import material_grid
+        from scripts.qualify_fdfd_active_material import setup
+        first = material_grid(native_cell(setup(0.,8.,2.25,.37)))[2]
+        second = material_grid(native_cell(setup(1.,2.25,8.,-.37)))[2]
+        np.testing.assert_array_equal(first,second)
+        for conf in (setup(np.nextafter(0.,1.),8.,2.25),setup(np.nextafter(1.,0.),2.25,8.),
+                     {**setup(0.,8.,2.25),"top_index":8.},{**setup(1.,2.25,8.),"bottom_index":8.}):
+            with self.assertRaisesRegex(ValueError,"shortest material wavelength"):
+                native_cell(conf)
