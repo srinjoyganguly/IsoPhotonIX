@@ -66,6 +66,28 @@ def cross_method_launch(meep,fdtdx_dir,gold):
                 registered_area_covered=float(weight.sum()/fw.sum()),fdtdx_source_sha256=sha(path))
 
 
+def native_receiver(path,md,meep,basis,pin,sdk_power,native_power):
+    """Reproject one field with both receivers and one common electromagnetic quadrature."""
+    with np.load(path,allow_pickle=False) as modes:
+        if str(modes['device_sha256'])!=md['raw_sha256']:
+            raise ValueError('The native MPB profile belongs to a different Maxwell grid.')
+        np.testing.assert_equal(modes['weight'],meep['port_weight'])
+        np.testing.assert_equal(modes['wavelength_um'],WAVE)
+        e,h=np.split(modes['fields'],2,axis=1)
+        fit=overlaps(modes['fields'],*basis,modes['weight'])
+        weight=np.sqrt(modes['weight']);fields=meep['output'][-1]
+        waves,p0=modal_amplitudes(fields*weight,e*weight,h*weight,1.)
+        np.testing.assert_allclose(p0,1.,atol=1e-12)
+        power=abs(waves[:,1])**2/pin
+        flux=-.5*np.sum(np.real(fields[:,1]*fields[:,5].conj()-fields[:,2]*fields[:,4].conj())*modes['weight'],axis=(1,2))/pin
+        return dict(mode_profile_sha256=sha(path),native_effective_index=modes['effective_index'].tolist(),
+                    native_group_velocity_over_c=modes['group_velocity'].tolist(),native_edge_ey_fraction=modes['edge_ey_power_fraction'].tolist(),
+                    sdk_to_mpb_vector_mode_overlap=fit,same_field_mpb_projection_power=power.tolist(),
+                    sdk_minus_mpb_same_quadrature_pp=(100*(sdk_power-power)).tolist(),
+                    same_mode_direct_minus_native_monitor_pp=(100*(power-native_power)).tolist(),centered_plane_net_forward_toward_output=flux.tolist(),
+                    scope='Both local modal bases are integrated against the same six recorded Meep field components and incident normalization. The native mode-monitor amplitude additionally uses Meep native staggered fields and its flux normalization; this comparison cannot separate their individual contributions. Total aperture flux can include radiation and near fields.')
+
+
 def measure(directory,res,modes,neff,fdtdx,fdtdx_dir):
     import tidy3d as td
     mr,s=measured(directory,res,'reference');md,d=measured(directory,res,'device')
@@ -105,7 +127,8 @@ def measure(directory,res,modes,neff,fdtdx,fdtdx_dir):
     m21=np.max(abs(np.diff(d['power'][-3:],axis=0)),axis=0)
     min_flux=np.max(abs(np.diff(s['native_flux'][-3:],axis=0))/s['native_flux'][-1],axis=0)
     time_gate=(min_flux<=.002)&(m21<=.003)&(m11<=.001)
-    return dict(mesh_cells_per_um=res,roles={'reference':mr,'device':md},native_mpb_guide_power=pn.tolist(),local_tidy_receiver_power=ps.tolist(),
+    same_mode=native_receiver(directory/f'meep-compact-r{res}-native-mode.npz',md,d,basis,pin,ps,pn)
+    return dict(independent_receiver_control=same_mode,mesh_cells_per_um=res,roles={'reference':mr,'device':md},native_mpb_guide_power=pn.tolist(),local_tidy_receiver_power=ps.tolist(),
                local_tidy_receiver_minus_native_pp=(100*(ps-pn)).tolist(),native_forward_to_backward_guide_power=(forward/backward).tolist(),
                native_mpb_minus_fdtdx_pp=(100*differences).tolist(),common_tidy_receiver_minus_fdtdx_pp=(100*(ps-gold)).tolist(),
                matched_meep_fdtdx_mpb_power_qualified=(ok&direction&time_gate&(abs(differences)<=.02)).tolist(),

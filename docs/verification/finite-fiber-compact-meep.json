@@ -436,11 +436,80 @@
         true,
         true
       ],
-      "source_convention": "Native Meep complex-point Gaussian fixed at the nominal carrier and driven by its Gaussian time source. FDTDX uses independently normalized projected waist samples and frequency-dependent propagation delays. Matched full physical incident references supply each normalization."
+      "source_convention": "Native Meep complex-point Gaussian fixed at the nominal carrier and driven by its Gaussian time source. FDTDX uses independently normalized projected waist samples and frequency-dependent propagation delays. Matched full physical incident references supply each normalization.",
+      "independent_receiver_control": {
+        "mode_profile_sha256": "f58c420ea2a95e8d0041057075ec0550c45c6cffdfb5ebc0f60d8e79e65c9cba",
+        "native_effective_index": [
+          2.4936659996203576,
+          2.468975406576842,
+          2.444099834907158,
+          2.4190477542434143,
+          2.393828750814389
+        ],
+        "native_group_velocity_over_c": [
+          0.25192078029733145,
+          0.25119822843781703,
+          0.2504988288705675,
+          0.24982689116917955,
+          0.24918807781927105
+        ],
+        "native_edge_ey_fraction": [
+          6.113318045211699e-06,
+          8.766973417608253e-06,
+          1.2459673217122656e-05,
+          1.7566422957594252e-05,
+          2.4563132137986444e-05
+        ],
+        "sdk_to_mpb_vector_mode_overlap": {
+          "electric": [
+            0.9930228796678626,
+            0.9928982153333478,
+            0.9927618972256086,
+            0.9926135293954593,
+            0.9924525619885719
+          ],
+          "magnetic": [
+            0.9958352515896907,
+            0.9958940783668272,
+            0.9959425249925323,
+            0.9959804414486831,
+            0.9960071228260245
+          ]
+        },
+        "same_field_mpb_projection_power": [
+          0.12036082051775665,
+          0.1909710773025446,
+          0.23455163707691712,
+          0.2554056753505822,
+          0.27860369034093024
+        ],
+        "sdk_minus_mpb_same_quadrature_pp": [
+          -0.1859413372788568,
+          -0.20895785487923813,
+          -0.2585086975600309,
+          -0.2743703282264143,
+          -0.3774418427276216
+        ],
+        "same_mode_direct_minus_native_monitor_pp": [
+          3.066749977330721,
+          4.629479197120712,
+          5.406030158027889,
+          5.6058884811239995,
+          5.820713770038857
+        ],
+        "centered_plane_net_forward_toward_output": [
+          0.14853014223032732,
+          0.2210531377287924,
+          0.2762062189515293,
+          0.3017245580122589,
+          0.3157361507381629
+        ],
+        "scope": "Both local modal bases are integrated against the same six recorded Meep field components and incident normalization. The native mode-monitor amplitude additionally uses Meep native staggered fields and its flux normalization; this comparison cannot separate their individual contributions. Total aperture flux can include radiation and near fields."
+      }
     }
   ],
   "unmeasured_resolutions_cells_um": [
     24
   ],
-  "limits": "The 18 cells/\u00b5m guide power disagreement remains when using a common independently solved local receiver. The native Meep and SDK receiver estimators differ on the identical Maxwell field. Both optics and receiver registration are being refined."
+  "limits": "The independently solved MPB and Tidy3D modes agree much more closely when projected with identical centered-field quadrature than Meep native mode-monitor amplitudes agree with that quadrature. This limits assignment of the measured disagreement to modal shape. Finer spatial sampling, native staggering and finite-aperture normalization remain separate tests."
 }
