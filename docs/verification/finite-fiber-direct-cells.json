@@ -27,6 +27,17 @@
       "max_recovered_thickness_error_um": 0.0
     },
     {
+      "cells_per_um": 17,
+      "independent_polygon_samples": 84,
+      "max_area_fraction_error": 5.97539018265536e-10,
+      "component_max_mirror_epsilon_error": [
+        7.460698725481052e-14,
+        7.638334409421077e-14,
+        7.549516567451064e-14
+      ],
+      "max_recovered_thickness_error_um": 3.608224830031759e-16
+    },
+    {
       "cells_per_um": 18,
       "independent_polygon_samples": 84,
       "max_area_fraction_error": 1.7588082101838154e-09,

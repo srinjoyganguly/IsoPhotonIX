@@ -62,5 +62,5 @@ if __name__=='__main__':
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     result=dict(protocol_sha256=sha(PROTOCOL),engine='gdstk',version=gdstk.__version__,
-                continuous_geometry='Finite taper and teeth, laterally extended residual film.',cases=[audit(r) for r in (12,16,18)])
+                continuous_geometry='Finite taper and teeth, laterally extended residual film.',cases=[audit(r) for r in (12,16,17,18)])
     with args.output.open('x') as stream:json.dump(result,stream,indent=2,allow_nan=False);stream.write('\n')
