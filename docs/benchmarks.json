@@ -570,6 +570,36 @@
       "protocol": "verification/fdfd-evanescent-meep-protocol.json",
       "result": "verification/fdfd-evanescent-meep.json",
       "scope": "Twelve time-domain stages. Both finite-barrier meshes pass, while two outermost absorber material samples keep the total-internal-reflection fixture unqualified."
+    },
+    {
+      "id": "ring-upper-response",
+      "observable": "Complex upper-ring tangent response and held-out electric and magnetic fields under independent illumination",
+      "targets": [
+        "FDTDX NVIDIA"
+      ],
+      "protocol": "verification/ring-upper-response-protocol.json",
+      "result": "verification/ring-upper-response.json",
+      "scope": "Bus-present and bare upper arcs of the 100 nm gap ring at fixed grid registration, with field completeness, signed flux, reciprocity and independent lower-geometry controls. Attribution requires every registered gate."
+    },
+    {
+      "id": "ring-loaded-return-paths",
+      "observable": "Same-side and opposite-side terms in the measured complex return",
+      "targets": [
+        "FDTDX NVIDIA"
+      ],
+      "protocol": "verification/ring-loaded-return-paths-protocol.json",
+      "result": "verification/ring-loaded-return-paths.json",
+      "scope": "Coherent field decomposition at the measured tangent planes, conditioned on independent fits and the measured incident vector."
+    },
+    {
+      "id": "ring-notch-residual",
+      "observable": "Location of the tangent electric and magnetic residuals under a lower-arc perturbation",
+      "targets": [
+        "FDTDX NVIDIA"
+      ],
+      "protocol": "verification/ring-notch-residual-protocol.json",
+      "result": "verification/ring-notch-residual.json",
+      "scope": "Exploratory field localization and signed Poynting balance. The material aperture and mesh delimit this comparison."
     }
   ]
 }

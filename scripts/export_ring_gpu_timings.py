@@ -1,0 +1,72 @@
+"""Export measured acquisition costs from the three loaded-ring studies as a single CSV."""
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+import sys
+
+EVIDENCE = Path(__file__).resolve().parents[1] / "docs" / "verification"
+FIELDS = (
+    "receipt", "stage", "acquisition_id", "device_kind", "nx", "ny", "nz", "cells",
+    "spacing_um", "steps", "dt_seconds", "simulated_time_fs", "compile_seconds",
+    "synchronized_step_seconds", "cuda_event_elapsed_seconds", "kernel_active_seconds",
+    "wall_seconds", "wall_scope", "million_cell_steps_per_cuda_event_second",
+)
+
+
+def native_times(report, source):
+    if source == "loaded-ring-x-registration.json":
+        for stage, entry in report["native_acquisitions"].items():
+            yield stage, entry["performance"], entry["wall_s"], "native through field export"
+    elif source == "loaded-ring-direction.json":
+        names = {
+            "acquisition_id": "id", "device_kind": "device", "grid_shape": "grid_shape",
+            "cells": "cells", "steps": "steps", "spacing_um": "spacing_um", "dt_seconds": "dt_seconds",
+            "simulated_time_fs": "simulated_duration_fs", "compile_seconds": "compilation_s",
+            "synchronized_step_seconds": "synchronized_stepping_s", "cuda_event_elapsed_seconds": "cuda_s",
+            "kernel_active_seconds": "kernel_active_s",
+        }
+        for stage, entry in report["timing"].items():
+            yield stage, {name: entry[key] for name, key in names.items()}, entry["wall_s"], "native stage"
+    else:
+        for stage, entry in report["new_native_timings"].items():
+            yield stage, entry, entry["worker_wall_s"], "complete worker process"
+
+
+def rows(base):
+    seen = set()
+    for source in ("loaded-ring-x-registration.json", "loaded-ring-direction.json", "ring-upper-response.json"):
+        report = json.loads((base / source).read_bytes())
+        for stage, perf, wall, scope in native_times(report, source):
+            identity = perf["acquisition_id"]
+            shape = perf["grid_shape"]
+            cells, steps, elapsed = perf["cells"], perf["steps"], perf["cuda_event_elapsed_seconds"]
+            if not identity or identity in seen:
+                raise ValueError(f"Missing or duplicate acquisition identity in {source}/{stage}")
+            if (len(shape) != 3 or cells != math.prod(shape) or steps <= 0 or not math.isfinite(elapsed)
+                    or elapsed <= 0 or not math.isclose(steps * perf["dt_seconds"] * 1e15, perf["simulated_time_fs"])):
+                raise ValueError(f"Inconsistent native clock or grid in {source}/{stage}")
+            seen.add(identity)
+            yield dict(receipt=source, stage=stage, nx=shape[0], ny=shape[1], nz=shape[2],
+                       wall_seconds=wall, wall_scope=scope, million_cell_steps_per_cuda_event_second=cells*steps/elapsed/1e6,
+                       **{k: perf[k] for k in FIELDS if k in perf})
+
+
+def export(base, stream):
+    measured = list(rows(base))
+    writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(measured)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="CSV destination. Defaults to standard output.")
+    parser.add_argument("--evidence", type=Path, default=EVIDENCE)
+    args = parser.parse_args()
+    if args.output:
+        with args.output.open("w", newline="", encoding="utf-8") as handle:
+            export(args.evidence, handle)
+    else:
+        export(args.evidence, sys.stdout)
