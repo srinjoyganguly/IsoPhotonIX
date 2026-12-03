@@ -1,0 +1,93 @@
+/** Verify visible signed-port and modal comparisons and their offline evidence in real Chromium. */
+const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
+const fs=require('node:fs/promises');
+const {inflateRawSync}=require('node:zlib');
+const {chromium}=require('playwright');
+
+function archiveEntries(bytes){
+  const entries=new Map();
+  let offset=0;
+  while (bytes.readUInt32LE(offset)===0x04034b50) {
+    const flags=bytes.readUInt16LE(offset+6),method=bytes.readUInt16LE(offset+8);
+    assert.equal(flags&0x8,0,'The in-memory Python archive specifies entry sizes in its local headers');
+    const size=bytes.readUInt32LE(offset+18),nameLength=bytes.readUInt16LE(offset+26),extraLength=bytes.readUInt16LE(offset+28);
+    const name=bytes.subarray(offset+30,offset+30+nameLength).toString();
+    const start=offset+30+nameLength+extraLength,data=bytes.subarray(start,start+size);
+    assert.ok(!entries.has(name));assert.ok(method===0||method===8);
+    entries.set(name,method===8?inflateRawSync(data):data);
+    offset=start+size;
+  }
+  assert.equal(bytes.readUInt32LE(offset),0x02014b50);
+  return entries;
+}
+
+async function main(){
+  const [origin,output]=process.argv.slice(2);
+  assert.equal(new URL(origin).hostname,'127.0.0.1');
+  const browser=await chromium.launch({headless:true,channel:process.env.ISOPHOTONIX_BROWSER_CHANNEL||'chrome'});
+  const views=[];
+  let hashes;
+  try {
+    for (const viewport of [{width:1440,height:900},{width:390,height:844}]){
+      const page=await browser.newPage({viewport,acceptDownloads:true});
+      const errors=[],launches=[],external=[];
+      page.on('pageerror',error=>errors.push(error.message));
+      page.on('request',request=>{
+        if(request.method()==='POST'&&/\/jobs(?:\?|$)/.test(request.url()))launches.push(request.url());
+        if(/^https?:/.test(request.url())&&new URL(request.url()).origin!==origin)external.push(request.url());
+      });
+      await page.goto(origin);
+      await page.getByLabel('Project name',{exact:true}).fill('Measured open guide');
+      await page.getByRole('combobox',{name:'Starting geometry',exact:true}).selectOption('vectorEme');
+      await page.getByRole('button',{name:'Create project',exact:true}).click();
+      await page.getByRole('button',{name:'Studies & results',exact:true}).click();
+      const panel=page.locator('details[aria-label="Independent waveguide evidence"]').first();
+      await panel.locator(':scope > summary').focus();await page.keyboard.press('Enter');
+      const response=await page.request.get(origin+'/api/modes/vector-eme/benchmarks');assert.ok(response.ok());
+      const report=await response.json(),tested=[];
+      await panel.getByRole('region',{name:'Periodic step measurements'}).waitFor();
+      for(const pol of ['TE','TM']){
+        await panel.getByLabel('Step polarization').selectOption(pol);
+        for(const geometry of ['Prism and block','Matched material']){
+          await panel.getByLabel('Meep geometry').selectOption(geometry);
+          const expected=report.periodic.filter(r=>r.pol===pol&&r.geometry===geometry);
+          assert.deepEqual(await panel.locator('[data-step-mpb]').allTextContents(),expected.map(r=>r.mpb_R.toExponential(3)));
+          tested.push({pol,geometry,rows:expected.length});
+        }
+        const apertures=report.open.filter(r=>r.pol===pol).flatMap(r=>r.apertures.map(a=>a.mpb_R.toExponential(3)));
+        assert.deepEqual(await panel.locator('[data-open-r]').allTextContents(),apertures);
+      }
+      const guideChecks=[];
+      for(const method of [...new Set(report.tidy.map(r=>r.method))]){
+        await panel.getByLabel('Mode selection').selectOption(method);
+        const expected=report.tidy.filter(r=>r.method===method).map(r=>r.identity===null?'—':r.identity.toFixed(4));
+        assert.deepEqual(await panel.locator('[data-field-overlap]').allTextContents(),expected);
+        guideChecks.push({method,field_overlaps:expected});
+      }
+      const link=panel.getByRole('link',{name:'Download measured records and offline Python / notebook review'});
+      const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);
+      const stream=await download.createReadStream(),chunks=[];
+      for await(const chunk of stream)chunks.push(chunk);
+      const entries=archiveEntries(Buffer.concat(chunks));
+      assert.deepEqual(JSON.parse(entries.get('summary.json')),report);
+      assert.ok(entries.has('inspect_evidence.py')&&entries.has('inspect.ipynb'));
+      for(const [filename,digest] of Object.entries(report.source_sha256)){
+        assert.equal(createHash('sha256').update(entries.get('measurements/'+filename)).digest('hex'),digest);
+      }
+      hashes=report.source_sha256;
+      const layout=await panel.evaluate(el=>{
+        const b=el.getBoundingClientRect();
+        return {panel_width_px:Math.round(b.width),viewport_width_px:document.documentElement.clientWidth,
+          controls_fit:[...el.querySelectorAll('select')].every(c=>c.getBoundingClientRect().right<=b.right+1),
+          horizontal_tables:[...el.querySelectorAll('.vector-evidence-table')].filter(t=>t.scrollWidth>t.clientWidth+1).length};
+      });
+      assert.ok(layout.controls_fit);assert.deepEqual(errors,[]);assert.deepEqual(launches,[]);assert.deepEqual(external,[]);
+      views.push({viewport,layout,tested,guideChecks,open_mesh_rows:report.open.length,archive_members:entries.size,
+                 downloaded:download.suggestedFilename(),native_jobs_submitted:launches.length,page_errors:errors});
+      await page.close();
+    }
+  } finally {await browser.close();}
+  await fs.writeFile(output,JSON.stringify({source_sha256:hashes,views},null,2)+'\n');
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});
