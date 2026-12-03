@@ -1,5 +1,6 @@
 """Compare independently acquired native hierarchy matrices at matched physical faces and frequencies."""
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -116,6 +117,25 @@ def compare(root,native,fixture,prior):
     original_sources=read(transport/"native-source-sha256.json")
     if any(digest(transport/name)!=expected for name,expected in original_sources.items()):
         raise ValueError("The transported native worker or immutable geometry bytes changed.")
+    field_check=read(root/"reproject-r16.json")
+    if field_check["full_tensor_sha256"]!=modes["full_tensor_sha256"]:
+        raise ValueError("The independent E/H reconstruction used another material grid.")
+    archives={s["name"]:s["archive_sha256"] for s in stages}
+    if {s["stage"]:s["archive_sha256"] for s in field_check["input_fields"]}!=archives:
+        raise ValueError("The independent E/H reconstruction used different CUDA fields.")
+    field_error=float(np.max(abs(decode(field_check["independent_matrix"])-measured)))
+    if field_error>2e-5 or abs(field_error-field_check["matrix_max_abs_difference"])>1e-10:
+        raise ValueError("The independent GPU field projection differs from the retained complex matrix.")
+    with (root/"gpu-telemetry.csv").open() as f:
+        board=list(csv.DictReader(f))
+    if len(board)<2:
+        raise ValueError("At least two contemporaneous physical board measurements are required.")
+    board_peaks={k:max(float(r[k]) for r in board) for k in board[0] if k!="utc"}
+    resources=dict(total_steps=sum(s["performance"]["steps"] for s in stages),
+        cuda_event_elapsed_seconds=sum(s["performance"]["cuda_event_elapsed_seconds"] for s in stages),
+        exclusive_kernel_seconds=None,
+        board=dict(samples=len(board),start_utc=board[0]["utc"],end_utc=board[-1]["utc"],peaks=board_peaks,
+            coverage="First partial stage through final process exit; board-wide sampled values.",raw_sha256=digest(root/"gpu-telemetry.csv")))
     return dict(schema="isophotonix-two-coupler-fdtdx-gpu-evidence-v1",transported_source_sha256=original_sources,protocol_sha256=digest(Path('docs/verification/hierarchy-fdtdx-protocol.json')),
         mask=mask,source=provenance,solver=dict(actual_device=gp["actual_device"],device_name=gp["device_name"],versions=gp["versions"],
             numerical_sha256=gp["numerical_sha256"],native_meep_archive=ref["array_sha256"],native_meep_monitor_archives=projections["native_archive_sha256"]),
@@ -123,7 +143,7 @@ def compare(root,native,fixture,prior):
         setup=report["sampled_setup_checks"],native_cpu_through_max_power_error=cpu["power_error"],
         compared_meep_source=projections["method"],thresholds=limits,counts=counts,samples=rows,stages=stages,
         synchronized_gpu_seconds=sum(s["performance"]["synchronized_step_seconds"] for s in stages),
-        gpu_compile_seconds=sum(s["performance"]["compile_seconds"] for s in stages),gpu_mesh_count=1,
+        gpu_compile_seconds=sum(s["performance"]["compile_seconds"] for s in stages),gpu_mesh_count=1,resources=resources,independent_raw_projection=field_check,
         qualification="Independent fixed-mesh cross-engine comparison. Cross-mesh CUDA phase qualification requires a second GPU mesh.")
 
 
