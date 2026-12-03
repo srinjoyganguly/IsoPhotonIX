@@ -1,0 +1,16 @@
+{
+  "schema": "isophotonix.grating-delayed-return.v1",
+  "registration_utc": "2026-12-03T17:51:00Z",
+  "case": "Tidy3D 20-tooth finite device and 50 um taper",
+  "exploratory_grid_nm": 40,
+  "independent_grid_nm": 20,
+  "observations": "The 40 nm original device shows an increase in weak reflected field between 1.68 and 1.92 ps after a quieter interval. Some 20 nm reference intervals are available; the 20 nm device has not been evaluated.",
+  "analysis": {
+    "scale": "For each existing device window after the first, take the absolute complex difference of consecutive port coefficients times 120 fs divided by the actual interval length. Summarize its root mean square over the five registered wavelengths.",
+    "guided": "Find the largest guided S21 interval after the first measured window.",
+    "return": "Find the largest S11 interval with midpoint at least 1550 fs. Test if its midpoint falls within 240 fs of the 40 nm maximum.",
+    "negative": "Compare the maximum late S11 interval to the median of the predetermined intervals with midpoints from 1250 to 1550 fs. Require at least threefold on both grids before describing a recurrent delayed return.",
+    "arrival": "Use the incident reference total-energy peak time and the strongest guide interval to estimate a double pass, with a tolerance of 240 fs. The incident reference integrates energy throughout the domain and is not a source-plane arrival timestamp. Two direct chip-interior absolute-Ey-squared snapshots are a separate spatial direction check.",
+    "limits": "These tests identify optical arrival signatures. Resolving the origin requires a separate termination-distance or PML perturbation with a fixed port and a longer freshly evolved case. Preserve failed time and commercial power gates."
+  }
+}
