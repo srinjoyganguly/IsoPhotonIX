@@ -1,0 +1,201 @@
+{
+  "project_sha256": "6132a406d16606f4a20122eb362e7a5895a3a9ad91492e035789b8d1698634b4",
+  "source_sha256": "6198421447e84afea347180caa3f1d8e028415eec5c08b62ea8195c39d072456",
+  "tidy3d": "2.11.2",
+  "wave_um": 1.5483870967741937,
+  "curl_checks": {
+    "faraday_z": {
+      "neff": 1.9325164947263525,
+      "imag_neff": 0.0,
+      "relative_residual": 3.39817394275548e-10
+    },
+    "ampere_y": {
+      "neff": 1.9325165381511529,
+      "imag_neff": 0.0,
+      "relative_residual": 1.4749970147287274e-08
+    }
+  },
+  "shape": [
+    55,
+    34
+  ],
+  "native_core_n": 3.476558727709872,
+  "native_substrate_n": 1.4440231286977714,
+  "schemes": {
+    "native_port": {
+      "mode": {
+        "neff": 1.9325165055836608,
+        "imag_neff": 0.0,
+        "TE_fraction": 0.9448401035020636,
+        "native_E_overlap": 0.9999999652141354,
+        "native_H_overlap": 0.9999999960744302,
+        "edge_E_norm_fraction": 1.0005930532808015e-07
+      },
+      "candidates": [
+        {
+          "neff": 1.9325165055836608,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.9448401035020636,
+          "native_E_overlap": 0.9999999652141354,
+          "native_H_overlap": 0.9999999960744302,
+          "edge_E_norm_fraction": 1.0005930532808015e-07
+        },
+        {
+          "neff": 1.4216703079592787,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.034788462148085945,
+          "native_E_overlap": 0.003221125984363528,
+          "native_H_overlap": 0.0035611167921420065,
+          "edge_E_norm_fraction": 0.05925402246607488
+        },
+        {
+          "neff": 1.3579042542078836,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.9995073984348153,
+          "native_E_overlap": 0.029896732017686563,
+          "native_H_overlap": 0.10204043839478251,
+          "edge_E_norm_fraction": 0.06010219185172709
+        },
+        {
+          "neff": 1.3479425621958763,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.6372581377061407,
+          "native_E_overlap": 0.004832979434112833,
+          "native_H_overlap": 0.005966177069092936,
+          "edge_E_norm_fraction": 0.09927485445109253
+        }
+      ],
+      "medium_format": "diagonal"
+    },
+    "nominal_area_filed_bulk": {
+      "mode": {
+        "neff": 1.9286188753160587,
+        "imag_neff": 0.0,
+        "TE_fraction": 0.945667134304298,
+        "native_E_overlap": 0.997196514618292,
+        "native_H_overlap": 0.9999300320226592,
+        "edge_E_norm_fraction": 1.0020814149350003e-07
+      },
+      "candidates": [
+        {
+          "neff": 1.9286188753160587,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.945667134304298,
+          "native_E_overlap": 0.997196514618292,
+          "native_H_overlap": 0.9999300320226592,
+          "edge_E_norm_fraction": 1.0020814149350003e-07
+        },
+        {
+          "neff": 1.4169359387413314,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.024404902790724176,
+          "native_E_overlap": 0.004125961117152856,
+          "native_H_overlap": 0.00014008664034407566,
+          "edge_E_norm_fraction": 0.07100705900550629
+        },
+        {
+          "neff": 1.3579194773061547,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.99966358207139,
+          "native_E_overlap": 0.030205868176769457,
+          "native_H_overlap": 0.10283876286198278,
+          "edge_E_norm_fraction": 0.060228692439609946
+        },
+        {
+          "neff": 1.3452676720882473,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.862479308737896,
+          "native_E_overlap": 0.004636138961477467,
+          "native_H_overlap": 0.0026074927164478003,
+          "edge_E_norm_fraction": 0.09301314854934042
+        }
+      ],
+      "medium_format": "diagonal"
+    },
+    "nominal_area_fixed_bulk": {
+      "mode": {
+        "neff": 1.9316913655143608,
+        "imag_neff": 0.0,
+        "TE_fraction": 0.9458099916020298,
+        "native_E_overlap": 0.997199411641191,
+        "native_H_overlap": 0.999918463467904,
+        "edge_E_norm_fraction": 9.268831181291142e-08
+      },
+      "candidates": [
+        {
+          "neff": 1.9316913655143608,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.9458099916020298,
+          "native_E_overlap": 0.997199411641191,
+          "native_H_overlap": 0.999918463467904,
+          "edge_E_norm_fraction": 9.268831181291142e-08
+        },
+        {
+          "neff": 1.4131003033959928,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.024951593917343393,
+          "native_E_overlap": 0.004195131475672073,
+          "native_H_overlap": 0.00011269041797767841,
+          "edge_E_norm_fraction": 0.07029383576677795
+        },
+        {
+          "neff": 1.3538041408206876,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.9996773174204229,
+          "native_E_overlap": 0.03145815636959487,
+          "native_H_overlap": 0.10213736945104593,
+          "edge_E_norm_fraction": 0.06019212845346299
+        },
+        {
+          "neff": 1.341195109895766,
+          "imag_neff": 0.0,
+          "TE_fraction": 0.8553390798320964,
+          "native_E_overlap": 0.0047448852411032675,
+          "native_H_overlap": 0.0025690496476924473,
+          "edge_E_norm_fraction": 0.09311223523689653
+        }
+      ],
+      "medium_format": "diagonal"
+    }
+  },
+  "ports": [
+    {
+      "port": 1,
+      "neff": 1.9325164936753623,
+      "common_grid_E_overlap": 1.0000000000000002,
+      "common_grid_H_overlap": 0.9999999999999998,
+      "reconstruction_minus_filed_neff": 1.1908298569451858e-08,
+      "qualified": true
+    },
+    {
+      "port": 2,
+      "neff": 1.9325164936753572,
+      "common_grid_E_overlap": 1.0000000000000002,
+      "common_grid_H_overlap": 0.9999999999999998,
+      "reconstruction_minus_filed_neff": 1.1908303676477772e-08,
+      "qualified": true
+    },
+    {
+      "port": 3,
+      "neff": 1.9325164936753654,
+      "common_grid_E_overlap": 1.0000000000000002,
+      "common_grid_H_overlap": 0.9999999999999998,
+      "reconstruction_minus_filed_neff": 1.190829546082739e-08,
+      "qualified": true
+    },
+    {
+      "port": 4,
+      "neff": 1.9325164936753585,
+      "common_grid_E_overlap": 1.0,
+      "common_grid_H_overlap": 1.0,
+      "reconstruction_minus_filed_neff": 1.1908302344210142e-08,
+      "qualified": true
+    }
+  ],
+  "protocols": {
+    "ring-filed-mode-protocol.json": "1566a5b33e2d40e0dc1499d6a298a59c8b5da01c922aac64d0f2da51ee0a85c2",
+    "ring-filed-mode-controls.json": "17a104a3c939487d29cd6b3c202fca6a8eb1a56e09e57224ed73582785e427f4"
+  },
+  "boundary": "Independent solver with outer PEC, no PML. Edge sample electric norm bounds field amplitude only.",
+  "scope": "The driven source contains staggered native tensors. Four monitors supply colocalized exported modal fields. The absolute cavity model and spectrum revision are separate questions."
+}

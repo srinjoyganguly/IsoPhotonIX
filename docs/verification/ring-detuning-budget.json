@@ -1,0 +1,315 @@
+{
+  "provenance": {
+    "v013-ring-project-audit.json": "eabaa8f2e629c4f550d7d70a990b269e2c597aa78cceb3a3257e63dce1b36030",
+    "loaded-ring-x-registration.json": "e7ff546aefebd96b10aba7636b3bc71d1fd94df5d991a4045f00c6c371689aac",
+    "ring-filed-mode.json": "5765c278545674f40fbf46bbce5b4d0a6b994fb71a4dde7dd67742f607ae1ce5",
+    "8ecd616d66708f1648ddde8626545b02729bbd2e:docs/verification/v013-ring-ports-tidy3d.json": "972d1bda355c141735bb0deef7942479bd0fbce6b9d6441a04496247e41b4a94",
+    "8ecd616d66708f1648ddde8626545b02729bbd2e:docs/verification/v013-ring-ports-mpb.json": "7734abd22426dd14268b362fa99b37f6ab78ffd734da39015ca8edd52c57bca4"
+  },
+  "source_spectrum_sha256": "497d0ed797b82d5887bd67ee1630712fb5ac38de0eee6a7b99d55e63fc938bd8",
+  "source_sha256": "b5b82d1bb49ccdec2c860d39eeca3a51939a70afe74b70c86080c6446c73ffb4",
+  "radius_um": 3.1,
+  "circumference_um": 19.477874452256717,
+  "central_target_minus_local_nm": 4.892077165297382,
+  "worst_case_half_bin_sampling_nm": 0.15018537090078493,
+  "central_local_minus_vendor_GHz": 612.3106393994274,
+  "peaks": {
+    "vendor": {
+      "peaks_um": [
+        1.5246371801131047,
+        1.5500920771652973,
+        1.57724074834012
+      ],
+      "peak_sampling_halfwidth_nm": [
+        0.09692199163652271,
+        0.10018537090078494,
+        0.10372544217157609
+      ],
+      "slopes": [
+        {
+          "FSR_GHz": 3229.0,
+          "delay_fs": 309.6934035305048,
+          "loaded_group_index": 4.766626199299636
+        },
+        {
+          "FSR_GHz": 3329.0,
+          "delay_fs": 300.39050765995796,
+          "loaded_group_index": 4.623441272916348
+        }
+      ]
+    },
+    "r20-zero-t1": {
+      "peaks_um": [
+        1.5195,
+        1.5457,
+        1.5729
+      ],
+      "qualified": [
+        false,
+        true,
+        true
+      ],
+      "slopes": [
+        {
+          "FSR_GHz": 3344.2295721172413,
+          "delay_fs": 299.02253372124125,
+          "loaded_group_index": 4.602386189592289
+        },
+        {
+          "FSR_GHz": 3354.0017711106047,
+          "delay_fs": 298.15130350061554,
+          "loaded_group_index": 4.588976705412408
+        }
+      ]
+    },
+    "r20-plus-half-t1": {
+      "peaks_um": [
+        1.5194,
+        1.5451,
+        1.5722
+      ],
+      "qualified": [
+        true,
+        true,
+        true
+      ],
+      "slopes": [
+        {
+          "FSR_GHz": 3281.898245040764,
+          "delay_fs": 304.70170777265497,
+          "loaded_group_index": 4.689796833523505
+        },
+        {
+          "FSR_GHz": 3344.456944375852,
+          "delay_fs": 299.00220473211135,
+          "loaded_group_index": 4.602073297257202
+        }
+      ]
+    },
+    "r20-minus-half-t1": {
+      "peaks_um": [
+        1.5194,
+        1.5451,
+        1.5722
+      ],
+      "qualified": [
+        true,
+        true,
+        true
+      ],
+      "slopes": [
+        {
+          "FSR_GHz": 3281.898245040764,
+          "delay_fs": 304.70170777265497,
+          "loaded_group_index": 4.689796833523505
+        },
+        {
+          "FSR_GHz": 3344.456944375852,
+          "delay_fs": 299.00220473211135,
+          "loaded_group_index": 4.602073297257202
+        }
+      ]
+    },
+    "r24-zero-t1": {
+      "peaks_um": [
+        1.5184,
+        1.5448,
+        1.5722
+      ],
+      "qualified": [
+        false,
+        true,
+        true
+      ],
+      "slopes": [
+        {
+          "FSR_GHz": 3374.163894753612,
+          "delay_fs": 296.3697174149929,
+          "loaded_group_index": 4.561555537201443
+        },
+        {
+          "FSR_GHz": 3382.1371361389174,
+          "delay_fs": 295.67103867988345,
+          "loaded_group_index": 4.550801868167163
+        }
+      ]
+    },
+    "r24-plus-half-t1": {
+      "peaks_um": [
+        1.5187,
+        1.5452,
+        1.5726
+      ],
+      "qualified": [
+        false,
+        true,
+        true
+      ],
+      "slopes": [
+        {
+          "FSR_GHz": 3385.3991782077355,
+          "delay_fs": 295.3861412967584,
+          "loaded_group_index": 4.546416888328928
+        },
+        {
+          "FSR_GHz": 3380.401571613591,
+          "delay_fs": 295.82284199526714,
+          "loaded_group_index": 4.553138339180105
+        }
+      ]
+    },
+    "r24-minus-half-t1": {
+      "peaks_um": [
+        1.5187,
+        1.5452,
+        1.5726
+      ],
+      "qualified": [
+        false,
+        true,
+        true
+      ],
+      "slopes": [
+        {
+          "FSR_GHz": 3385.3991782077355,
+          "delay_fs": 295.3861412967584,
+          "loaded_group_index": 4.546416888328928
+        },
+        {
+          "FSR_GHz": 3380.401571613591,
+          "delay_fs": 295.82284199526714,
+          "loaded_group_index": 4.553138339180105
+        }
+      ]
+    }
+  },
+  "required_phase_budget": {
+    "r24-plus-half-t1": {
+      "positive_extra_phase_rad": [
+        1.1364276442404642,
+        1.1381077458994848
+      ],
+      "required_distributed_delta_n": [
+        0.014393879266966083,
+        0.014415159267112803
+      ]
+    },
+    "vendor": {
+      "positive_extra_phase_rad": [
+        1.1914714192952058,
+        1.1556807488447642
+      ],
+      "required_distributed_delta_n": [
+        0.01509105823524569,
+        0.014637737170804547
+      ]
+    }
+  },
+  "conditional_contributions": {
+    "native_minus_nominal_area_same_filed_bulk": {
+      "delta_n": 0.003897630267602148,
+      "linear_peak_shift_nm": {
+        "r24-plus-half-t1": [
+          1.3288895290353404,
+          1.3269277907812678
+        ],
+        "vendor": [
+          1.2674972915680816,
+          1.3067508465872233
+        ]
+      }
+    },
+    "filed_bulk_minus_fixed_bulk_same_area": {
+      "delta_n": -0.0030724901983021358,
+      "linear_peak_shift_nm": {
+        "r24-plus-half-t1": [
+          -1.047559612446082,
+          -1.0460131800901518
+        ],
+        "vendor": [
+          -0.9991642965953471,
+          -1.030107755765225
+        ]
+      }
+    },
+    "native_minus_fixed_area_same_grid": {
+      "delta_n": 0.0008251400693000122,
+      "linear_peak_shift_nm": {
+        "r24-plus-half-t1": [
+          0.2813299165892584,
+          0.2809146106911159
+        ],
+        "vendor": [
+          0.2683329949727344,
+          0.2766430908219984
+        ]
+      }
+    },
+    "cubic_centerline_length_minus_circle_equivalent_index": {
+      "delta_n": 7.363398472147643e-05,
+      "linear_peak_shift_nm": {
+        "r24-plus-half-t1": [
+          0.025105365198663958,
+          0.025068304062868543
+        ],
+        "vendor": [
+          0.02394554377761817,
+          0.024687121472806103
+        ]
+      }
+    },
+    "tidy3d_r128_filed_material_minus_fixed": {
+      "delta_n": -0.0029687062699972344,
+      "linear_peak_shift_nm": {
+        "r24-plus-half-t1": [
+          -1.012174682081359,
+          -1.0106804857992315
+        ],
+        "vendor": [
+          -0.9654140845426051,
+          -0.9953123219084338
+        ]
+      }
+    },
+    "tidy3d_filed_native_minus_r128_filed_bulk": {
+      "delta_n": 0.022855471133284677,
+      "linear_peak_shift_nm": {
+        "r24-plus-half-t1": [
+          7.792528840575949,
+          7.781025324603768
+        ],
+        "vendor": [
+          7.432528426246265,
+          7.6627089287624095
+        ]
+      }
+    },
+    "mpb_r128_filed_material_minus_fixed": {
+      "delta_n": -0.002997409488781244,
+      "linear_peak_shift_nm": {
+        "r24-plus-half-t1": [
+          -1.0219609892148849,
+          -1.0204523461539616
+        ],
+        "vendor": [
+          -0.9747482823936497,
+          -1.0049355937096502
+        ]
+      }
+    },
+    "mpb_filed_native_minus_r128_filed_bulk": {
+      "delta_n": 0.020761205478210698,
+      "linear_peak_shift_nm": {
+        "r24-plus-half-t1": [
+          7.078493001112319,
+          7.068043561788685
+        ],
+        "vendor": [
+          6.751479721423019,
+          6.960568594802488
+        ]
+      }
+    }
+  },
+  "limits": "Finite-difference delays include bus and bend phase. The local short-wavelength neighbor at r24 has unresolved peak power across time windows, so its spacing is descriptive. Half-bin sum is a sampling scale under a locally smooth isolated peak, not a full uncertainty bound. Straight-lead values cannot be assigned as the curved mode, and correlated terms may not be added. Ansys archives have no common originating run identifier."
+}
