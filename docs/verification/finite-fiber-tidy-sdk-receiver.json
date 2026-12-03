@@ -1,0 +1,77 @@
+{
+  "reference": "https://www.flexcompute.com/tidy3d/examples/notebooks/GratingCoupler/",
+  "beam_reference": "https://docs.flexcompute.com/projects/tidy3d/en/v2.12.0/api/analytic_beams.html",
+  "SDK_version": "2.11.2",
+  "scope": "Client-side CPU ModeSolver on the reconstructed published monitor aperture and automatic grid, with local subpixel extension disabled. This is an independent decomposition of actual FDTDX E/H fields, distinct from the remote published 3D solve.",
+  "beam_scope": "Finite-aperture squared normalized vector overlaps with the SDK analytic Gaussian on the actual recorded air plane. Independent global amplitude and phase cancel. This isolates incident profile shape. The full-device measurements supply the coupled power.",
+  "rows": [
+    {
+      "mesh": 12,
+      "arrays_sha256": "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+      "normalized_vector_overlap": {
+        "E": [
+          0.9953120195806411,
+          0.9951494879814387,
+          0.9950029743939379,
+          0.9948981829729864,
+          0.994834757171268
+        ],
+        "H": [
+          0.9961679583944302,
+          0.9960976722257183,
+          0.9960475813091073,
+          0.995994657312037,
+          0.9959192605513553
+        ]
+      },
+      "guide_receiver_delta_pp": [
+        -0.0037522802688941693,
+        -0.015946943662183306,
+        -0.04900980135599947,
+        -0.24711327169055775,
+        -0.40595763069025126
+      ],
+      "guide_Ey_overlap": [
+        0.9926051731721056,
+        0.992565853692246,
+        0.9925171256817047,
+        0.9924593630714614,
+        0.9923929569445338
+      ]
+    },
+    {
+      "mesh": 16,
+      "arrays_sha256": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+      "normalized_vector_overlap": {
+        "E": [
+          0.9955044083720298,
+          0.9953458946232632,
+          0.9951936218789069,
+          0.9950779977844465,
+          0.9950055008025108
+        ],
+        "H": [
+          0.9962252811212209,
+          0.9961462402811028,
+          0.9960917784752895,
+          0.9960411241536045,
+          0.9959730697532523
+        ]
+      },
+      "guide_receiver_delta_pp": [
+        0.02475243751061916,
+        0.06728634472211448,
+        0.1184918433901172,
+        -0.008298899119529857,
+        -0.024625321897941976
+      ],
+      "guide_Ey_overlap": [
+        0.9921772046747773,
+        0.9922134826313824,
+        0.9922450411768892,
+        0.9922722803899886,
+        0.9922956238771975
+      ]
+    }
+  ]
+}
