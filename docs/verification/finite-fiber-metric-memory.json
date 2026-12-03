@@ -328,6 +328,117 @@
           "field_sha256": "99c2bd0eec5f9f5d4b93b64f98885050c2aed970a9b47a36fc5a137daab46932"
         }
       ]
+    },
+    "initial_incident_spatial_check": {
+      "partial_incident_source_sha256": "99c2bd0eec5f9f5d4b93b64f98885050c2aed970a9b47a36fc5a137daab46932",
+      "steps": 6589,
+      "gui_spectrum_available": false,
+      "matching_source": {
+        "geometry": "tidy3d",
+        "actual_z_um": 0.93,
+        "raw_sha256": "99c2bd0eec5f9f5d4b93b64f98885050c2aed970a9b47a36fc5a137daab46932",
+        "wavelength_um": [
+          1.5,
+          1.525,
+          1.55,
+          1.575,
+          1.6
+        ],
+        "matched_vector_overlap": {
+          "electric": [
+            0.9953732775168919,
+            0.9951983012585566,
+            0.995050219578484,
+            0.9949562052591252,
+            0.9949114738119726
+          ],
+          "magnetic": [
+            0.996150599935035,
+            0.9960709130745878,
+            0.996014024831686,
+            0.9959536268203126,
+            0.9958678633852338
+          ]
+        },
+        "normal_incidence_negative": {
+          "electric": [
+            0.0002534782032422749,
+            0.000330059397048314,
+            0.00042446418651290906,
+            0.000539750108613957,
+            0.0006790735698781533
+          ],
+          "magnetic": [
+            0.000249316742781445,
+            0.0003259513363408805,
+            0.00042060072716606063,
+            0.0005360228281636668,
+            0.0006750765026260828
+          ]
+        },
+        "description": "Publicly specified downward Gaussian, TE polarization, physical waist, registered plane and tilt. Negative control places the beam at normal incidence.",
+        "definition": "Squared normalized complex E and H inner products on the recorded physical area; arbitrary amplitude and a global phase cancel separately per field. This measures beam shape, not delivered guide power."
+      },
+      "finite_aperture": {
+        "source_sha256": "99c2bd0eec5f9f5d4b93b64f98885050c2aed970a9b47a36fc5a137daab46932",
+        "wavelength_um": [
+          1.5,
+          1.525,
+          1.55,
+          1.575,
+          1.6
+        ],
+        "z_um": 0.93,
+        "nominal_square_um": [
+          [
+            -7.200000000000001,
+            14.4
+          ],
+          [
+            -10.8,
+            10.8
+          ]
+        ],
+        "native_measured_bounds_um": [
+          [
+            -8.330153226813332,
+            13.33
+          ],
+          [
+            -6.33,
+            6.33
+          ]
+        ],
+        "analytic_native_monitor_to_nominal_flux": [
+          0.9808750347222922,
+          0.9808747187259428,
+          0.9808743974925563,
+          0.9808740710214418,
+          0.9808737393119049
+        ],
+        "native_sample_weights_minus_continuous_relative": [
+          9.464961001826033e-05,
+          9.464959065486056e-05,
+          9.464957096305682e-05,
+          9.464955097682193e-05,
+          9.464953069593385e-05
+        ],
+        "nominal_32_to_64_point_quadrature_relative": [
+          -4.3298697960381105e-15,
+          -8.881784197001252e-15,
+          -8.770761894538737e-15,
+          -6.8833827526759706e-15,
+          -3.219646771412954e-15
+        ],
+        "scope": "Independent Tidy3D analytic vector Gaussian integrated on the measured finite rectangle and the nominal 4-waist square. Does not change the original native incident normalization or assume how commercial source absorption is normalized."
+      },
+      "phase_anchor_delta_rad": [
+        8.37019903437656e-05,
+        3.269681493366085e-05,
+        3.7266191845312496e-05,
+        3.214417444631142e-05,
+        2.375374285567716e-05
+      ]
     }
   }
 }
