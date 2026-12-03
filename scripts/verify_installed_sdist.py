@@ -33,7 +33,7 @@ def allocated(path):
     return int(subprocess.check_output(['du','-s','-B1',str(path)],text=True).split()[0])
 
 
-def run(archive,reference,wheelhouse,checkout):
+def run(archive,reference,wheelhouse,checkout,history_checkout=None):
     archive,reference,wheelhouse,checkout=(p.resolve() for p in (archive,reference,wheelhouse,checkout))
     report=audit_archive(archive,checkout)
     report.update(reference_wheel_bytes=reference.stat().st_size,reference_wheel_sha256=digest(reference))
@@ -90,6 +90,13 @@ def run(archive,reference,wheelhouse,checkout):
         assert value['sample_count']==1081 and value['unverified_samples']==1081
         report['normal_entrypoints']={'pip_check':True,'native_worker_execution_requested':False,
                                       'new_and_validate_local_project':True,'offline_diffraction_recommendations':admitted,'inspected_real_ring_samples':value['sample_count']}
+        if history_checkout is not None:
+            historical_report = work/'history.json'
+            invoke([python, project/'scripts/verify_installed_history.py',
+                    '--history-checkout', str(history_checkout.resolve()),
+                    '--proof', str(project/'docs/verification/archived-component-analyses.json'),
+                    '--output', str(historical_report)], work, env)
+            report['installed_historical_inputs_and_routes'] = json.loads(historical_report.read_bytes())
         report['temporary_allocated_bytes_before']=start
         report['temporary_allocated_bytes_before_cleanup']=allocated(work)
     report['temporary_allocated_bytes_after_cleanup']=0
@@ -101,6 +108,7 @@ if __name__=='__main__':
     for name in ('archive','reference-wheel','wheelhouse','output'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--checkout',type=Path,default=ROOT)
+    parser.add_argument('--history-checkout', type=Path, help='Optional full-history checkout for an offline wheel catalog/ledger/phase acceptance.')
     args=parser.parse_args()
-    result=run(args.archive,args.reference_wheel,args.wheelhouse,args.checkout)
+    result=run(args.archive,args.reference_wheel,args.wheelhouse,args.checkout,args.history_checkout)
     args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')

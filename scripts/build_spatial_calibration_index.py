@@ -2,13 +2,18 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from backend.dataset_catalog import analysis_archive, historical_report_bytes
 from tempfile import NamedTemporaryFile
 
 from backend.calibration_fields import field_plane
 
-BASE = Path(__file__).resolve().parents[1] / 'docs/verification'
+BASE = ROOT / 'docs/verification'
 RING_URLS = {'Lumerical':'https://optics.ansys.com/hc/en-us/articles/360042800213-Ring-resonator-getting-started-Final-parameter-extraction',
              'Tidy3D':'https://www.flexcompute.com/tidy3d/examples/notebooks/RingResonator/'}
 GRATING_URLS = {'Lumerical':'https://optics.ansys.com/hc/en-us/articles/360042305334-Grating-coupler',

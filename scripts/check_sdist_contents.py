@@ -16,7 +16,9 @@ except ModuleNotFoundError:  # direct invocation inside an extracted source arch
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY_GUIDES = ('README.md','SECURITY.md','CONTRIBUTING.md','CHANGELOG.md','CODE_OF_CONDUCT.md',
                 'docs/ARCHITECTURE.md','docs/PACKAGING.md','docs/PROJECT_FILE.md','docs/SPECTRAL_RESONANCES.md',
-                'docs/SOURCE_DISTRIBUTION.md')
+                'docs/SOURCE_DISTRIBUTION.md','docs/MEASURED_MATERIALS.md','docs/STRIP_VECTOR_MODES.md',
+                'docs/COMPONENT_REFERENCE_CHECKS.md','docs/FDTDX_DISPERSIVE_LAYOUT.md',
+                'docs/PERIODIC_FDFD_VALIDATION.md','docs/datasets/README.md')
 GOVERNANCE = ('.github/workflows/checkpoint.yml','.github/PULL_REQUEST_TEMPLATE.md','.github/ISSUE_TEMPLATE/bug.md',
               '.github/ISSUE_TEMPLATE/numerical-discrepancy.md','CITATION.cff','LICENSE','CREDITS.md',
               'scripts/check_benchmark_manifest.py','scripts/check_sdist_contents.py','docs/benchmarks.json')

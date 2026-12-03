@@ -1,10 +1,15 @@
 """Build the local GUI's reference tables from the committed numerical receipts."""
 import json
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from backend.dataset_catalog import historical_report_bytes
 
-BASE=Path(__file__).resolve().parents[1]/'docs/verification'
+BASE = ROOT / 'docs/verification'
 
 
 def read(name):

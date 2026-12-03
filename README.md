@@ -4,7 +4,7 @@ Design a photonic layout in 3D, run it on a local electromagnetic solver and ins
 
 ## Start a project
 
-The local development package includes a project workspace. Open **New project** to start with an empty scene, or **Open project** to import a saved design. Place a component, edit its dimensions, inspect it in 3D, then open **Studies & results**. Choose a field study or a finite-height two-port waveguide study, select a solver and device, check the numerical settings and run. The result belongs to the submitted design snapshot. **Save project file** downloads an editable copy. Recent projects are stored in the current browser profile. [Project format, migration and SDK](docs/PROJECT_FILE.md)
+The local development package includes a project workspace. Open **New project** to start with an empty scene, or **Open project** to import a saved design. Place a component, edit its dimensions, inspect it in 3D, then open **Studies & results**. Open **Find a study** to choose the physical quantity and see which methods accept the current geometry. Under **Studies & results**, select an execution target, check the numerical settings and run. The result belongs to the submitted design snapshot. **Save project file** downloads an editable copy. Recent projects are stored in the current browser profile. [Project format, migration and SDK](docs/PROJECT_FILE.md)
 
 Use **Studies & results → Compare propagation** to check measured guide indices against a phase tolerance and export the comparison. [Offline CLI and Python interface](docs/PROJECT_FILE.md#compare-propagation)
 
@@ -15,7 +15,7 @@ Use **Studies & results → Compare propagation** to check measured guide indice
 The tested development platform is Ubuntu 24.04 under WSL2 with Python 3.11. From a checkout with the frontend built, or from a built source distribution, install the application in a Python environment. A wheel includes the compiled interface.
 
 ```bash
-python -m pip install /path/to/isophotonix-0.14.0a6-py3-none-any.whl
+python -m pip install /path/to/isophotonix-0.14.0a7-py3-none-any.whl
 isophotonix doctor
 isophotonix web
 ```
@@ -28,12 +28,13 @@ Open the local address printed by the launcher. Use `isophotonix desktop` for a 
 |---|---|---|
 | Finite 3D layout | Meep CPU or FDTDX CPU/CUDA. Inspect signed electric-field components, dielectric samples and an immutable run snapshot. The dipole amplitude is arbitrary. | [3D layout and component guide](docs/LAYOUT_FIELDS.md) |
 | Guided ports | Dedicated modal studies measure complex amplitudes at specified port planes. Phase, settling and mesh checks belong to each case. | [Ports and S-parameters](docs/3D_PORTS.md) |
-| Periodic diffraction | Edit a TE/TM multilayer or slanted grating. Inspect the physical field, signed complex orders and normalized power. | [Periodic diffraction and published benchmarks](docs/PERIODIC_DIFFRACTION.md) |
+| Periodic diffraction | Inspect fields, signed diffraction orders and normalized power for a periodic TE/TM grating. For a TE cell, compare a saved Fourier result with the independent finite-difference CPU result on the same physical planes. | [Grating benchmarks](docs/PERIODIC_DIFFRACTION.md) · [Paired solver comparison](docs/PERIODIC_FDFD_VALIDATION.md) |
 | Design sweeps | Vary physical coordinates, rank measured band performance, and inspect modeled uniform process tolerances with an exact binomial interval. | [Parameter sweeps, uncertainty and batch replay](docs/PROJECT_SWEEPS.md) |
 | Calibrated components | Coupler, splitter, multimode joint, ring and grating presets. GPU execution, numerical convergence and agreement with a commercial reference each have their own evidence. Absolute ring powers and grating mesh gates remain open. | [Calibration checklist](docs/CALIBRATED_COMPONENTS.md) · [Commercial comparisons](docs/CALIBRATED_VENDOR_CHECKS.md) |
-| Circuit layout | Place, connect, move and delete instances, preview and insert a radius-checked strip or S-bend, and inspect both aligned port connections. | [Connections and limits](docs/CIRCUIT_CONNECTIONS.md) |
-| Modes and local propagation | Open a symmetric-slab MPB study, a finite dielectric step or taper for bilateral mode matching, or a BeamZ planar pulse. Compare signed channels and inspect the physical fields. | [Mode matching](docs/MODE_MATCHING.md) · [Project studies](docs/PROJECT_FILE.md) |
+| Circuit layout | Place and connect components, preview a radius-checked route, exchange process-layer GDS masks, check widths and spacing, and compare a compact two-gap circuit with direct simulation. | [Editing and routing](docs/CIRCUIT_CONNECTIONS.md) · [Mask-to-circuit example](docs/MASK_TO_CIRCUIT.md) |
+| Modes and local propagation | Inspect vector E, H and D fields, signed power and effective area for a uniform finite rectangular strip. Other studies cover symmetric slabs, planar steps and tapers, and BeamZ pulses. | [Vector strip modes](docs/STRIP_VECTOR_MODES.md) · [Reference areas](docs/COMPONENT_REFERENCE_CHECKS.md) · [Planar mode matching](docs/MODE_MATCHING.md) |
 | Free-space wave optics | Propagate a coherent beam through a pupil in a homogeneous medium on CPU or NVIDIA. Inspect measured intensity, phase qualification and finite-window error. | [Scalar wave optics](docs/SCALAR_WAVE_OPTICS.md) |
+| Measured optical materials | Fit tabulated n and k, inspect held-out errors, and use the same causal material in a planar film or finite 3D ridge. Inspect the native field and recover the measured table from the project. | [Measured silicon workflow](docs/MEASURED_MATERIALS.md) · [Dispersive solver qualification](docs/FDTDX_DISPERSIVE_LAYOUT.md) |
 | Electrode capacitance | Edit static permittivities and electrode voltages, then inspect signed CPU fields and charge/energy capacitance. | [Electrical workflow and Maxwell comparison](docs/ELECTROSTATICS.md) |
 | Mode, cavity and propagation references | Scoped MPB, passive Meep and BeamZ reference workflows are available in the reference workspace. | [Passive cavity](docs/PASSIVE_CAVITY.md) · [BeamZ](docs/BEAMZ_REFERENCE.md) |
 
