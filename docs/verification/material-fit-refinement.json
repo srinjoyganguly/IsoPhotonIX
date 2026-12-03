@@ -1,0 +1,1256 @@
+{
+  "schema": "isophotonix-passive-pole-refinement-qualification-v1",
+  "preregistered_protocol_sha256": "925e66fab87cef780c6b079ae70b09912f0ebd816d1f6a6b8522cefd0ddf3d2a",
+  "algorithm_sha256": "9d7bd61a0d1bb1c4795f536a99ca37f1d162588b80c369740d88a45e59b4947b",
+  "fixed_fit_module_sha256": "3e563eaa981542078ddd4dbfe6fb88527fadf0252636f30212f17b65d1c8e389",
+  "numpy": "2.4.6",
+  "retrospective_interpolations": {
+    "silicon-295K": {
+      "absolute": {
+        "transcription_sha256": "24d4d9e669629b0d0f6ada5fb7ea332cf9199d5c928c74b1b524ca3974fbdcb3",
+        "file_sha256": "257ce27ff688b154ed0ea5baad44a32e1a8f7ea80c648baa9d5dbca17a751bc9",
+        "temperature_K": 295,
+        "limits": {
+          "max_abs_n": 0.01,
+          "max_abs_k": 0.0005,
+          "max_relative_k": 0.15
+        },
+        "baseline": {
+          "qualified": false,
+          "checks": {
+            "abs_n": true,
+            "abs_k": true,
+            "relative_k": false
+          },
+          "training_sum_squares": 5.845960569533165,
+          "held_out_errors": {
+            "max_abs_n": 0.0027263709987055407,
+            "max_abs_k": 0.0004111816436776802,
+            "max_relative_k": 0.16090588033207565
+          }
+        },
+        "refined": {
+          "qualified": true,
+          "checks": {
+            "abs_n": true,
+            "abs_k": true,
+            "relative_k": true,
+            "passivity": true
+          },
+          "weighted_training_sum_squares": 0.7755065724425521,
+          "normalized_design_condition": 36.3099668338407,
+          "held_out_errors": {
+            "max_abs_n": 0.002881720648967079,
+            "max_abs_k": 0.00012108695935680695,
+            "max_relative_k": 0.0481193154458471
+          },
+          "refinement": {
+            "initial_dictionary_training_sum_squares": 5.845960569533155,
+            "selected_pole_count": 2,
+            "deterministic_starts": 8,
+            "training_evaluations": 2810,
+            "training_samples": 12,
+            "held_out_samples": 5,
+            "passivity_samples": 257,
+            "minimum_imaginary_epsilon_in_band": 0.008564293767368057,
+            "largest_pole_imaginary_frequency_per_um": -0.00010078677656087295,
+            "normalized_full_jacobian_condition": 1117.5444241617424,
+            "full_jacobian_rank": 7,
+            "parameter_count": 7,
+            "active_bound": true,
+            "local_identifiability_gate": false,
+            "scope": "Local sensitivity of effective parameters. These coefficients do not identify microscopic transitions."
+          },
+          "material": {
+            "id": "continuous-ebcc6a81bead",
+            "name": "Crystalline silicon fit",
+            "model": "lorentz",
+            "reference_wavelength_um": 0.88,
+            "source": "https://doi.org/10.1063/1.4923379",
+            "notes": "Continuous passive effective poles fitted to training samples. Original optical table SHA-256 12e0ba7cc437cfa89071f3056a689193ce977abeaa23185cdf209a26ffccd124.",
+            "epsilon_inf": 9.468395355971289,
+            "valid_band_um": [
+              0.8,
+              0.96
+            ],
+            "poles": [
+              {
+                "delta_epsilon": 0.007091695197770864,
+                "resonance_per_um": 1.2696584155761785,
+                "gamma_per_um": 0.2367328710333407
+              },
+              {
+                "delta_epsilon": 2.4540967900845923,
+                "resonance_per_um": 2.015735531217457,
+                "gamma_per_um": 0.00020157355312174586
+              }
+            ]
+          }
+        },
+        "held_out_samples": [
+          {
+            "wavelength_um": 0.81,
+            "n": 3.662,
+            "k": 0.004864,
+            "fit_n": 3.6614853012554662,
+            "fit_k": 0.00495121165108672,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.84,
+            "n": 3.641,
+            "k": 0.0037828,
+            "fit_n": 3.6408720798213667,
+            "fit_k": 0.00381660984840525,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.87,
+            "n": 3.622,
+            "k": 0.0028697,
+            "fit_n": 3.6229701696623997,
+            "fit_k": 0.0027486130406431932,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.9,
+            "n": 3.61,
+            "k": 0.0021092,
+            "fit_n": 3.607490419306441,
+            "fit_k": 0.002007706739861619,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.93,
+            "n": 3.597,
+            "k": 0.0014757,
+            "fit_n": 3.594118279351033,
+            "fit_k": 0.0015207899730432272,
+            "held_out": true,
+            "relative_k_eligible": true
+          }
+        ],
+        "one_core_wall_seconds": 0.5475895829986257
+      },
+      "absolute-and-relative": {
+        "transcription_sha256": "24d4d9e669629b0d0f6ada5fb7ea332cf9199d5c928c74b1b524ca3974fbdcb3",
+        "file_sha256": "257ce27ff688b154ed0ea5baad44a32e1a8f7ea80c648baa9d5dbca17a751bc9",
+        "temperature_K": 295,
+        "limits": {
+          "max_abs_n": 0.01,
+          "max_abs_k": 0.0005,
+          "max_relative_k": 0.15
+        },
+        "baseline": {
+          "qualified": false,
+          "checks": {
+            "abs_n": true,
+            "abs_k": true,
+            "relative_k": false
+          },
+          "training_sum_squares": 12.58237152927974,
+          "held_out_errors": {
+            "max_abs_n": 0.0038188154079570324,
+            "max_abs_k": 0.0004956932762597982,
+            "max_relative_k": 0.17273348303299932
+          }
+        },
+        "refined": {
+          "qualified": true,
+          "checks": {
+            "abs_n": true,
+            "abs_k": true,
+            "relative_k": true,
+            "passivity": true
+          },
+          "weighted_training_sum_squares": 2.4486018268088325,
+          "normalized_design_condition": 31.014712701015657,
+          "held_out_errors": {
+            "max_abs_n": 0.002845857047218292,
+            "max_abs_k": 0.0001802460117302459,
+            "max_relative_k": 0.08545705088670867
+          },
+          "refinement": {
+            "initial_dictionary_training_sum_squares": 12.582371529279715,
+            "selected_pole_count": 2,
+            "deterministic_starts": 8,
+            "training_evaluations": 2852,
+            "training_samples": 12,
+            "held_out_samples": 5,
+            "passivity_samples": 257,
+            "minimum_imaginary_epsilon_in_band": 0.007990334940433025,
+            "largest_pole_imaginary_frequency_per_um": -9.576850751932456e-05,
+            "normalized_full_jacobian_condition": 805.8226985713501,
+            "full_jacobian_rank": 7,
+            "parameter_count": 7,
+            "active_bound": true,
+            "local_identifiability_gate": false,
+            "scope": "Local sensitivity of effective parameters. These coefficients do not identify microscopic transitions."
+          },
+          "material": {
+            "id": "continuous-42fdc2a2ff49",
+            "name": "Crystalline silicon fit",
+            "model": "lorentz",
+            "reference_wavelength_um": 0.88,
+            "source": "https://doi.org/10.1063/1.4923379",
+            "notes": "Continuous passive effective poles fitted to training samples. Original optical table SHA-256 12e0ba7cc437cfa89071f3056a689193ce977abeaa23185cdf209a26ffccd124.",
+            "epsilon_inf": 9.991745604542652,
+            "valid_band_um": [
+              0.8,
+              0.96
+            ],
+            "poles": [
+              {
+                "delta_epsilon": 0.006610386722807782,
+                "resonance_per_um": 1.2625,
+                "gamma_per_um": 0.22080836029396167
+              },
+              {
+                "delta_epsilon": 1.9912439411918856,
+                "resonance_per_um": 1.9153701503864413,
+                "gamma_per_um": 0.00019153701503864907
+              }
+            ]
+          }
+        },
+        "held_out_samples": [
+          {
+            "wavelength_um": 0.81,
+            "n": 3.662,
+            "k": 0.004864,
+            "fit_n": 3.6616308571691887,
+            "fit_k": 0.005004830239078006,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.84,
+            "n": 3.641,
+            "k": 0.0037828,
+            "fit_n": 3.6407449648831554,
+            "fit_k": 0.0038369814763797357,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.87,
+            "n": 3.622,
+            "k": 0.0028697,
+            "fit_n": 3.622760544966329,
+            "fit_k": 0.002699404346732324,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.9,
+            "n": 3.61,
+            "k": 0.0021092,
+            "fit_n": 3.6073473809027217,
+            "fit_k": 0.001928953988269754,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.93,
+            "n": 3.597,
+            "k": 0.0014757,
+            "fit_n": 3.5941541429527817,
+            "fit_k": 0.0014366830111183506,
+            "held_out": true,
+            "relative_k_eligible": true
+          }
+        ],
+        "one_core_wall_seconds": 0.6047952629996871
+      }
+    },
+    "green-control": {
+      "absolute": {
+        "transcription_sha256": "4b785ec47ca9a5ac71626dc90194115fba00575689a52c2baf1e78676c752ce4",
+        "file_sha256": "b4e9110c5458ffb8ad45b854cdd2af287d068e331dfab24c0577fe8b8289e3ad",
+        "temperature_K": 300,
+        "limits": {
+          "max_abs_n": 0.01,
+          "max_abs_k": 0.0005,
+          "max_relative_k": 0.15
+        },
+        "baseline": {
+          "qualified": true,
+          "checks": {
+            "abs_n": true,
+            "abs_k": true,
+            "relative_k": true
+          },
+          "training_sum_squares": 6.352463979757526,
+          "held_out_errors": {
+            "max_abs_n": 0.0010471616153444607,
+            "max_abs_k": 0.00046051803040457603,
+            "max_relative_k": 0.1423479146407837
+          }
+        },
+        "refined": {
+          "qualified": true,
+          "checks": {
+            "abs_n": true,
+            "abs_k": true,
+            "relative_k": true,
+            "passivity": true
+          },
+          "weighted_training_sum_squares": 0.6852625633876626,
+          "normalized_design_condition": 50.101095129755336,
+          "held_out_errors": {
+            "max_abs_n": 0.0005796424290069879,
+            "max_abs_k": 0.00012755833277742308,
+            "max_relative_k": 0.04274886315808944
+          },
+          "refinement": {
+            "initial_dictionary_training_sum_squares": 6.352463979757523,
+            "selected_pole_count": 2,
+            "deterministic_starts": 8,
+            "training_evaluations": 2702,
+            "training_samples": 12,
+            "held_out_samples": 5,
+            "passivity_samples": 257,
+            "minimum_imaginary_epsilon_in_band": 0.008924300984576918,
+            "largest_pole_imaginary_frequency_per_um": -0.0001128666115470153,
+            "normalized_full_jacobian_condition": 2045.5019293761702,
+            "full_jacobian_rank": 7,
+            "parameter_count": 7,
+            "active_bound": true,
+            "local_identifiability_gate": false,
+            "scope": "Local sensitivity of effective parameters. These coefficients do not identify microscopic transitions."
+          },
+          "material": {
+            "id": "continuous-9a6a570be280",
+            "name": "Intrinsic silicon compilation fit",
+            "model": "lorentz",
+            "reference_wavelength_um": 0.88,
+            "source": "https://doi.org/10.1016/j.solmat.2008.06.009",
+            "notes": "Continuous passive effective poles fitted to training samples. Original optical table SHA-256 b49277190d619d754d75c58f2d23a992afb97f1da892bdc290c44bf0f01062c4.",
+            "epsilon_inf": 8.030134951814935,
+            "valid_band_um": [
+              0.8,
+              0.96
+            ],
+            "poles": [
+              {
+                "delta_epsilon": 0.007280276079843828,
+                "resonance_per_um": 1.2680605461241388,
+                "gamma_per_um": 0.23694495748804242
+              },
+              {
+                "delta_epsilon": 3.7932862631211317,
+                "resonance_per_um": 2.257332230940304,
+                "gamma_per_um": 0.0002257332230940306
+              }
+            ]
+          }
+        },
+        "held_out_samples": [
+          {
+            "wavelength_um": 0.81,
+            "n": 3.668,
+            "k": 0.0049955,
+            "fit_n": 3.6678195160719187,
+            "fit_k": 0.00509905327642757,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.84,
+            "n": 3.647,
+            "k": 0.0039439,
+            "fit_n": 3.6474958229421097,
+            "fit_k": 0.003956511999787014,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.87,
+            "n": 3.63,
+            "k": 0.0029839,
+            "fit_n": 3.629420357570993,
+            "fit_k": 0.0028563416672225768,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.9,
+            "n": 3.614,
+            "k": 0.0021701,
+            "fit_n": 3.613487034629094,
+            "fit_k": 0.00208794154653791,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.93,
+            "n": 3.6,
+            "k": 0.0015467,
+            "fit_n": 3.5995024325514797,
+            "fit_k": 0.0015820879297977822,
+            "held_out": true,
+            "relative_k_eligible": true
+          }
+        ],
+        "one_core_wall_seconds": 0.5014911520011083
+      },
+      "absolute-and-relative": {
+        "transcription_sha256": "4b785ec47ca9a5ac71626dc90194115fba00575689a52c2baf1e78676c752ce4",
+        "file_sha256": "b4e9110c5458ffb8ad45b854cdd2af287d068e331dfab24c0577fe8b8289e3ad",
+        "temperature_K": 300,
+        "limits": {
+          "max_abs_n": 0.01,
+          "max_abs_k": 0.0005,
+          "max_relative_k": 0.15
+        },
+        "baseline": {
+          "qualified": false,
+          "checks": {
+            "abs_n": true,
+            "abs_k": false,
+            "relative_k": false
+          },
+          "training_sum_squares": 13.266084866664249,
+          "held_out_errors": {
+            "max_abs_n": 0.0035827382538071717,
+            "max_abs_k": 0.0005361554786349936,
+            "max_relative_k": 0.17616103500791497
+          }
+        },
+        "refined": {
+          "qualified": true,
+          "checks": {
+            "abs_n": true,
+            "abs_k": true,
+            "relative_k": true,
+            "passivity": true
+          },
+          "weighted_training_sum_squares": 2.380846933272135,
+          "normalized_design_condition": 39.31461868771363,
+          "held_out_errors": {
+            "max_abs_n": 0.0008478334477746152,
+            "max_abs_k": 0.0001850980553407479,
+            "max_relative_k": 0.07602006643231281
+          },
+          "refinement": {
+            "initial_dictionary_training_sum_squares": 13.266084866664283,
+            "selected_pole_count": 2,
+            "deterministic_starts": 8,
+            "training_evaluations": 2517,
+            "training_samples": 12,
+            "held_out_samples": 5,
+            "passivity_samples": 257,
+            "minimum_imaginary_epsilon_in_band": 0.008346983027357407,
+            "largest_pole_imaginary_frequency_per_um": -0.00010355739966131253,
+            "normalized_full_jacobian_condition": 1258.3703119503273,
+            "full_jacobian_rank": 7,
+            "parameter_count": 7,
+            "active_bound": true,
+            "local_identifiability_gate": false,
+            "scope": "Local sensitivity of effective parameters. These coefficients do not identify microscopic transitions."
+          },
+          "material": {
+            "id": "continuous-054855e4262a",
+            "name": "Intrinsic silicon compilation fit",
+            "model": "lorentz",
+            "reference_wavelength_um": 0.88,
+            "source": "https://doi.org/10.1016/j.solmat.2008.06.009",
+            "notes": "Continuous passive effective poles fitted to training samples. Original optical table SHA-256 b49277190d619d754d75c58f2d23a992afb97f1da892bdc290c44bf0f01062c4.",
+            "epsilon_inf": 9.124291825401134,
+            "valid_band_um": [
+              0.8,
+              0.96
+            ],
+            "poles": [
+              {
+                "delta_epsilon": 0.006856034261348176,
+                "resonance_per_um": 1.2625,
+                "gamma_per_um": 0.22227252742137674
+              },
+              {
+                "delta_epsilon": 2.785405356333202,
+                "resonance_per_um": 2.071147993226249,
+                "gamma_per_um": 0.0002071147993226251
+              }
+            ]
+          }
+        },
+        "held_out_samples": [
+          {
+            "wavelength_um": 0.81,
+            "n": 3.668,
+            "k": 0.0049955,
+            "fit_n": 3.6680188185646383,
+            "fit_k": 0.00515345284918872,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.84,
+            "n": 3.647,
+            "k": 0.0039439,
+            "fit_n": 3.6473394964545007,
+            "fit_k": 0.003964737147525761,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.87,
+            "n": 3.63,
+            "k": 0.0029839,
+            "fit_n": 3.6291521665522253,
+            "fit_k": 0.002798801944659252,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.9,
+            "n": 3.614,
+            "k": 0.0021701,
+            "fit_n": 3.6133011205417316,
+            "fit_k": 0.002005128853835238,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.93,
+            "n": 3.6,
+            "k": 0.0015467,
+            "fit_n": 3.599543062827269,
+            "fit_k": 0.0014963734823378004,
+            "held_out": true,
+            "relative_k_eligible": true
+          }
+        ],
+        "one_core_wall_seconds": 0.5461643310009094
+      }
+    },
+    "silicon-disjoint-control": {
+      "absolute": {
+        "transcription_sha256": "24d4d9e669629b0d0f6ada5fb7ea332cf9199d5c928c74b1b524ca3974fbdcb3",
+        "file_sha256": "06c0c91a52027a4cc643c38c9a44585fb6e15871257333c8a6d5c295f91b059b",
+        "temperature_K": 295,
+        "limits": {
+          "max_abs_n": 0.01,
+          "max_abs_k": 0.0005,
+          "max_relative_k": 0.15
+        },
+        "baseline": {
+          "qualified": false,
+          "checks": {
+            "abs_n": true,
+            "abs_k": false,
+            "relative_k": true
+          },
+          "training_sum_squares": 12.632047752178348,
+          "held_out_errors": {
+            "max_abs_n": 0.004980628405789389,
+            "max_abs_k": 0.0006813146488302002,
+            "max_relative_k": 0.10314510080089022
+          }
+        },
+        "refined": {
+          "qualified": true,
+          "checks": {
+            "abs_n": true,
+            "abs_k": true,
+            "relative_k": true,
+            "passivity": true
+          },
+          "weighted_training_sum_squares": 7.737455048685928,
+          "normalized_design_condition": 63.25273260041656,
+          "held_out_errors": {
+            "max_abs_n": 0.0013263198735273818,
+            "max_abs_k": 0.0004992278454821553,
+            "max_relative_k": 0.0755787454934077
+          },
+          "refinement": {
+            "initial_dictionary_training_sum_squares": 12.632047752178348,
+            "selected_pole_count": 2,
+            "deterministic_starts": 8,
+            "training_evaluations": 1868,
+            "training_samples": 10,
+            "held_out_samples": 5,
+            "passivity_samples": 257,
+            "minimum_imaginary_epsilon_in_band": 0.050110139274946675,
+            "largest_pole_imaginary_frequency_per_um": -0.0001568809042860154,
+            "normalized_full_jacobian_condition": 4282.666491605902,
+            "full_jacobian_rank": 7,
+            "parameter_count": 7,
+            "active_bound": true,
+            "local_identifiability_gate": false,
+            "scope": "Local sensitivity of effective parameters. These coefficients do not identify microscopic transitions."
+          },
+          "material": {
+            "id": "continuous-4e03ed13bd79",
+            "name": "Crystalline silicon fit",
+            "model": "lorentz",
+            "reference_wavelength_um": 0.71,
+            "source": "https://doi.org/10.1063/1.4923379",
+            "notes": "Continuous passive effective poles fitted to training samples. Original optical table SHA-256 e2e5f070d17e4e6074c2541ccc9b1d7a12a92a4d70844c7e003e6927fa6b6529.",
+            "epsilon_inf": 2.1023134075878502,
+            "valid_band_um": [
+              0.64,
+              0.78
+            ],
+            "poles": [
+              {
+                "delta_epsilon": 0.08905706071631592,
+                "resonance_per_um": 1.939557304486755,
+                "gamma_per_um": 0.5818671913460266
+              },
+              {
+                "delta_epsilon": 9.440000745791654,
+                "resonance_per_um": 3.1376180857203058,
+                "gamma_per_um": 0.00031376180857203086
+              }
+            ]
+          }
+        },
+        "held_out_samples": [
+          {
+            "wavelength_um": 0.65,
+            "n": 3.835,
+            "k": 0.014447,
+            "fit_n": 3.8341326022361404,
+            "fit_k": 0.014339741613246451,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.68,
+            "n": 3.791,
+            "k": 0.012045,
+            "fit_n": 3.789834435920376,
+            "fit_k": 0.011592415365958068,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.71,
+            "n": 3.753,
+            "k": 0.009961,
+            "fit_n": 3.7523365719596407,
+            "fit_k": 0.009632286318937748,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.74,
+            "n": 3.719,
+            "k": 0.0081618,
+            "fit_n": 3.7203263198735272,
+            "fit_k": 0.0081926647745142,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.77,
+            "n": 3.693,
+            "k": 0.0066054,
+            "fit_n": 3.6927724638469837,
+            "fit_k": 0.007104627845482155,
+            "held_out": true,
+            "relative_k_eligible": true
+          }
+        ],
+        "one_core_wall_seconds": 0.7505683170020347
+      },
+      "absolute-and-relative": {
+        "transcription_sha256": "24d4d9e669629b0d0f6ada5fb7ea332cf9199d5c928c74b1b524ca3974fbdcb3",
+        "file_sha256": "06c0c91a52027a4cc643c38c9a44585fb6e15871257333c8a6d5c295f91b059b",
+        "temperature_K": 295,
+        "limits": {
+          "max_abs_n": 0.01,
+          "max_abs_k": 0.0005,
+          "max_relative_k": 0.15
+        },
+        "baseline": {
+          "qualified": false,
+          "checks": {
+            "abs_n": true,
+            "abs_k": false,
+            "relative_k": true
+          },
+          "training_sum_squares": 12.632047752178348,
+          "held_out_errors": {
+            "max_abs_n": 0.004980628405789389,
+            "max_abs_k": 0.0006813146488302002,
+            "max_relative_k": 0.10314510080089022
+          }
+        },
+        "refined": {
+          "qualified": true,
+          "checks": {
+            "abs_n": true,
+            "abs_k": true,
+            "relative_k": true,
+            "passivity": true
+          },
+          "weighted_training_sum_squares": 7.737455048685928,
+          "normalized_design_condition": 63.25273260041656,
+          "held_out_errors": {
+            "max_abs_n": 0.0013263198735273818,
+            "max_abs_k": 0.0004992278454821553,
+            "max_relative_k": 0.0755787454934077
+          },
+          "refinement": {
+            "initial_dictionary_training_sum_squares": 12.632047752178348,
+            "selected_pole_count": 2,
+            "deterministic_starts": 8,
+            "training_evaluations": 1868,
+            "training_samples": 10,
+            "held_out_samples": 5,
+            "passivity_samples": 257,
+            "minimum_imaginary_epsilon_in_band": 0.050110139274946675,
+            "largest_pole_imaginary_frequency_per_um": -0.0001568809042860154,
+            "normalized_full_jacobian_condition": 4282.666491605902,
+            "full_jacobian_rank": 7,
+            "parameter_count": 7,
+            "active_bound": true,
+            "local_identifiability_gate": false,
+            "scope": "Local sensitivity of effective parameters. These coefficients do not identify microscopic transitions."
+          },
+          "material": {
+            "id": "continuous-daf7cd169285",
+            "name": "Crystalline silicon fit",
+            "model": "lorentz",
+            "reference_wavelength_um": 0.71,
+            "source": "https://doi.org/10.1063/1.4923379",
+            "notes": "Continuous passive effective poles fitted to training samples. Original optical table SHA-256 e2e5f070d17e4e6074c2541ccc9b1d7a12a92a4d70844c7e003e6927fa6b6529.",
+            "epsilon_inf": 2.1023134075878502,
+            "valid_band_um": [
+              0.64,
+              0.78
+            ],
+            "poles": [
+              {
+                "delta_epsilon": 0.08905706071631592,
+                "resonance_per_um": 1.939557304486755,
+                "gamma_per_um": 0.5818671913460266
+              },
+              {
+                "delta_epsilon": 9.440000745791654,
+                "resonance_per_um": 3.1376180857203058,
+                "gamma_per_um": 0.00031376180857203086
+              }
+            ]
+          }
+        },
+        "held_out_samples": [
+          {
+            "wavelength_um": 0.65,
+            "n": 3.835,
+            "k": 0.014447,
+            "fit_n": 3.8341326022361404,
+            "fit_k": 0.014339741613246451,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.68,
+            "n": 3.791,
+            "k": 0.012045,
+            "fit_n": 3.789834435920376,
+            "fit_k": 0.011592415365958068,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.71,
+            "n": 3.753,
+            "k": 0.009961,
+            "fit_n": 3.7523365719596407,
+            "fit_k": 0.009632286318937748,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.74,
+            "n": 3.719,
+            "k": 0.0081618,
+            "fit_n": 3.7203263198735272,
+            "fit_k": 0.0081926647745142,
+            "held_out": true,
+            "relative_k_eligible": true
+          },
+          {
+            "wavelength_um": 0.77,
+            "n": 3.693,
+            "k": 0.0066054,
+            "fit_n": 3.6927724638469837,
+            "fit_k": 0.007104627845482155,
+            "held_out": true,
+            "relative_k_eligible": true
+          }
+        ],
+        "one_core_wall_seconds": 0.7215470689989161
+      }
+    }
+  },
+  "unseen_publication": {
+    "errors": {
+      "max_abs_n": 0.018255035116844454,
+      "max_abs_k": 0.002145447590423919,
+      "max_relative_k": 0.30649251291770274
+    },
+    "limits": {
+      "max_abs_n": 0.01,
+      "max_abs_k": 0.0005,
+      "max_relative_k": 0.15
+    },
+    "checks": {
+      "max_abs_n": false,
+      "max_abs_k": false,
+      "max_relative_k": false
+    },
+    "passed": false,
+    "relative_k_floor": 0.0001,
+    "samples": [
+      {
+        "wavelength_um": 0.8,
+        "observed_n": 3.682,
+        "fit_n": 3.6694091709676466,
+        "observed_k": 0.006,
+        "fit_k": 0.00518885275816985,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.805,
+        "observed_n": 3.676,
+        "fit_n": 3.665456509547672,
+        "observed_k": 0.007,
+        "fit_k": 0.0051187784240346425,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.81,
+        "observed_n": 3.673,
+        "fit_n": 3.6616308571691887,
+        "observed_k": 0.007,
+        "fit_k": 0.005004830239078006,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.815,
+        "observed_n": 3.669,
+        "fit_n": 3.657918021835087,
+        "observed_k": 0.007,
+        "fit_k": 0.004854552409576081,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.82,
+        "observed_n": 3.666,
+        "fit_n": 3.654306836434657,
+        "observed_k": 0.005,
+        "fit_k": 0.004676283537674724,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.825,
+        "observed_n": 3.662,
+        "fit_n": 3.6507889706516052,
+        "observed_k": 0.005,
+        "fit_k": 0.004478318872092104,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.83,
+        "observed_n": 3.663,
+        "fit_n": 3.647358506156995,
+        "observed_k": 0.006,
+        "fit_k": 0.004268279376800444,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.835,
+        "observed_n": 3.656,
+        "fit_n": 3.644011403204326,
+        "observed_k": 0.005,
+        "fit_k": 0.004052723755579075,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.84,
+        "observed_n": 3.659,
+        "fit_n": 3.6407449648831554,
+        "observed_k": 0.004,
+        "fit_k": 0.0038369814763797357,
+        "eligible_relative_k": true
+      }
+    ],
+    "source": "https://www.sciencedirect.com/science/article/pii/092534679290015F",
+    "transcription": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/e6d15e364f70de1cad8a96a20f75689f2fba8b21/database/data/main/Si/nk/Jellison.yml",
+    "transcription_sha256": "7f8217eeaac5ec7f79590a6471fc9fa4d0863f34bdbc61e4ed4666f5fa04be8a",
+    "frozen_model_sha256": "408547b5cebe74eafca5be3de955348aa1c053e30f7909c66d438a588e766e80",
+    "scope": "All in-band Jellison (100) room-temperature observations, 0.80\u20130.84 \u00b5m. Different sample and measurement conditions; no thermal calibration.",
+    "posthoc_coincident_observations": [
+      {
+        "wavelength_um": 0.8,
+        "Schinke_k": 0.0052655,
+        "Jellison_k": 0.006,
+        "Schinke_k_acceptance": [
+          0.004765500000000001,
+          0.0057655
+        ],
+        "Jellison_k_acceptance": [
+          0.0055,
+          0.006500000000000001
+        ],
+        "shared_admissible_k_exists": true
+      },
+      {
+        "wavelength_um": 0.81,
+        "Schinke_k": 0.004864,
+        "Jellison_k": 0.007,
+        "Schinke_k_acceptance": [
+          0.004364,
+          0.005364000000000001
+        ],
+        "Jellison_k_acceptance": [
+          0.006500000000000001,
+          0.0075
+        ],
+        "shared_admissible_k_exists": false
+      },
+      {
+        "wavelength_um": 0.82,
+        "Schinke_k": 0.0044836,
+        "Jellison_k": 0.005,
+        "Schinke_k_acceptance": [
+          0.0039836,
+          0.0049835999999999995
+        ],
+        "Jellison_k_acceptance": [
+          0.0045000000000000005,
+          0.0055
+        ],
+        "shared_admissible_k_exists": true
+      },
+      {
+        "wavelength_um": 0.83,
+        "Schinke_k": 0.0041235,
+        "Jellison_k": 0.006,
+        "Schinke_k_acceptance": [
+          0.0036235000000000004,
+          0.004623500000000001
+        ],
+        "Jellison_k_acceptance": [
+          0.0055,
+          0.006500000000000001
+        ],
+        "shared_admissible_k_exists": false
+      },
+      {
+        "wavelength_um": 0.84,
+        "Schinke_k": 0.0037828,
+        "Jellison_k": 0.004,
+        "Schinke_k_acceptance": [
+          0.0032827999999999998,
+          0.0042828
+        ],
+        "Jellison_k_acceptance": [
+          0.0035,
+          0.0045000000000000005
+        ],
+        "shared_admissible_k_exists": true
+      }
+    ]
+  },
+  "independent_forced_oscillator": {
+    "errors": {
+      "max_abs_n": 2.8683277975005694e-11,
+      "max_abs_k": 2.779540486663734e-12,
+      "max_relative_k": 1.0429834773617586e-10
+    },
+    "limits": {
+      "max_abs_n": 0.0005,
+      "max_abs_k": 0.0005,
+      "max_relative_k": 0.01
+    },
+    "checks": {
+      "max_abs_n": true,
+      "max_abs_k": true,
+      "max_relative_k": true
+    },
+    "passed": true,
+    "relative_k_floor": 0.0,
+    "samples": [
+      {
+        "wavelength_um": 0.6598214285714286,
+        "observed_n": 3.2134286933161276,
+        "fit_n": 3.2134286933147815,
+        "observed_k": 0.19264688079610667,
+        "fit_k": 0.192646880797985,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.6794642857142857,
+        "observed_n": 3.0516440270310987,
+        "fit_n": 3.051644027047324,
+        "observed_k": 0.14693141410844154,
+        "fit_k": 0.14693141410858238,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.6991071428571429,
+        "observed_n": 2.931846696718395,
+        "fit_n": 2.931846696742825,
+        "observed_k": 0.11776011736376417,
+        "fit_k": 0.11776011736239185,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.71875,
+        "observed_n": 2.8394706750148844,
+        "fit_n": 2.8394706750427567,
+        "observed_k": 0.09778942821645584,
+        "fit_k": 0.09778942821417333,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.7383928571428571,
+        "observed_n": 2.7660129134725957,
+        "fit_n": 2.766012913501279,
+        "observed_k": 0.08338634652794041,
+        "fit_k": 0.08338634652524152,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.7580357142857143,
+        "observed_n": 2.7061756187251125,
+        "fit_n": 2.706175618753064,
+        "observed_k": 0.0725738557083837,
+        "fit_k": 0.07257385570560416,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.7776785714285714,
+        "observed_n": 2.6564828212718172,
+        "fit_n": 2.6564828212980984,
+        "observed_k": 0.0641949250389243,
+        "fit_k": 0.06419492503627468,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.7973214285714285,
+        "observed_n": 2.6145565894405896,
+        "fit_n": 2.6145565894646214,
+        "observed_k": 0.05753242782018455,
+        "fit_k": 0.05753242781778858,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.8169642857142857,
+        "observed_n": 2.5787133408327096,
+        "fit_n": 2.5787133408541374,
+        "observed_k": 0.05212076640959726,
+        "fit_k": 0.052120766407521515,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.8366071428571429,
+        "observed_n": 2.547726428185536,
+        "fit_n": 2.5477264282041494,
+        "observed_k": 0.04764583038795247,
+        "fit_k": 0.04764583038622681,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.85625,
+        "observed_n": 2.5206801694014818,
+        "fit_n": 2.520680169417169,
+        "observed_k": 0.04388876969513933,
+        "fit_k": 0.04388876969377058,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.8758928571428571,
+        "observed_n": 2.496876653415584,
+        "fit_n": 2.4968766534282993,
+        "observed_k": 0.04069286173713,
+        "fit_k": 0.040692861736110926,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.8955357142857142,
+        "observed_n": 2.4757742855735025,
+        "fit_n": 2.475774285583245,
+        "observed_k": 0.03794318722785396,
+        "fit_k": 0.037943187227169,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.9151785714285714,
+        "observed_n": 2.456946111424248,
+        "fit_n": 2.456946111431049,
+        "observed_k": 0.03555372533302021,
+        "fit_k": 0.035553725332649305,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.9348214285714286,
+        "observed_n": 2.4400508524762206,
+        "fit_n": 2.440050852480133,
+        "observed_k": 0.03345891026565063,
+        "fit_k": 0.0334589102655716,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.9544642857142857,
+        "observed_n": 2.4248123370426558,
+        "fit_n": 2.4248123370437478,
+        "observed_k": 0.03160795966829235,
+        "fit_k": 0.031607959668482406,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.9741071428571428,
+        "observed_n": 2.411004610066257,
+        "fit_n": 2.4110046100646056,
+        "observed_k": 0.02996097518192032,
+        "fit_k": 0.02996097518235702,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 0.9937499999999999,
+        "observed_n": 2.398440967659706,
+        "fit_n": 2.398440967655396,
+        "observed_k": 0.02848620530253872,
+        "fit_k": 0.02848620530320048,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 1.0133928571428572,
+        "observed_n": 2.3869657565202744,
+        "fit_n": 2.386965756513393,
+        "observed_k": 0.027158088048989743,
+        "fit_k": 0.027158088049856192,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 1.033035714285714,
+        "observed_n": 2.3764481550966083,
+        "fit_n": 2.3764481550872447,
+        "observed_k": 0.025955827623664437,
+        "fit_k": 0.025955827624716595,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 1.0526785714285714,
+        "observed_n": 2.366777397611718,
+        "fit_n": 2.3667773975999618,
+        "observed_k": 0.024862343547207465,
+        "fit_k": 0.024862343548427732,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 1.0723214285714286,
+        "observed_n": 2.357859063661215,
+        "fit_n": 2.357859063647155,
+        "observed_k": 0.023863483993771,
+        "fit_k": 0.02386348399514319,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 1.0919642857142855,
+        "observed_n": 2.349612165069406,
+        "fit_n": 2.34961216505313,
+        "observed_k": 0.02294742941323926,
+        "fit_k": 0.022947429414748536,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 1.1116071428571428,
+        "observed_n": 2.341966836414741,
+        "fit_n": 2.3419668363963324,
+        "observed_k": 0.022104235136920208,
+        "fit_k": 0.02210423513855302,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 1.13125,
+        "observed_n": 2.334862487694137,
+        "fit_n": 2.33486248767368,
+        "observed_k": 0.021325476809699078,
+        "fit_k": 0.021325476811443048,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 1.150892857142857,
+        "observed_n": 2.3282463143863787,
+        "fit_n": 2.328246314363953,
+        "observed_k": 0.02060397280617117,
+        "fit_k": 0.020603972808015052,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 1.1705357142857142,
+        "observed_n": 2.3220720865234075,
+        "fit_n": 2.32207208649909,
+        "observed_k": 0.019933564919346593,
+        "fit_k": 0.019933564921280136,
+        "eligible_relative_k": true
+      },
+      {
+        "wavelength_um": 1.1901785714285715,
+        "observed_n": 2.3162991574822573,
+        "fit_n": 2.3162991574561222,
+        "observed_k": 0.019308943610114773,
+        "fit_k": 0.019308943612128662,
+        "eligible_relative_k": true
+      }
+    ],
+    "forced_ODE_vs_closed_form_abs_epsilon_max": 3.614624287906422e-15,
+    "material": {
+      "id": "continuous-71df5c93aa22",
+      "name": "Forced-oscillator dielectric fit",
+      "model": "lorentz",
+      "reference_wavelength_um": 0.925,
+      "source": "Independent two-state frequency-domain oscillator equations, registered coefficients.",
+      "notes": "Continuous passive effective poles fitted to training samples. Original optical table SHA-256 904fc1250731b8f42e33d8228d081d05cf2644bd6a391860cfdeb8bbe98193dd.",
+      "epsilon_inf": 2.2499999932490784,
+      "valid_band_um": [
+        0.65,
+        1.2
+      ],
+      "poles": [
+        {
+          "delta_epsilon": 1.800000000591209,
+          "resonance_per_um": 1.7500000000429767,
+          "gamma_per_um": 0.08500000003065357
+        },
+        {
+          "delta_epsilon": 0.7000000057831546,
+          "resonance_per_um": 2.6500000081764408,
+          "gamma_per_um": 0.17999999953282028
+        }
+      ]
+    },
+    "refinement": {
+      "initial_dictionary_training_sum_squares": 353.06960828848196,
+      "selected_pole_count": 2,
+      "deterministic_starts": 8,
+      "training_evaluations": 2740,
+      "training_samples": 20,
+      "held_out_samples": 9,
+      "passivity_samples": 257,
+      "minimum_imaginary_epsilon_in_band": 0.08797206981860556,
+      "largest_pole_imaginary_frequency_per_um": -0.04250000001532678,
+      "normalized_full_jacobian_condition": 234.64769305479038,
+      "full_jacobian_rank": 7,
+      "parameter_count": 7,
+      "active_bound": false,
+      "local_identifiability_gate": true,
+      "scope": "Local sensitivity of effective parameters. These coefficients do not identify microscopic transitions."
+    },
+    "disjoint_midpoints": 28,
+    "passivity": true
+  },
+  "classification": "Engineering interpolation gates, independent cross-publication transfer and synthetic verification are distinct. Effective pole identifiability has its own training-only gate. No directly measured film power or temperature trend was used."
+}
