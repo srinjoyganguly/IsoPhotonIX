@@ -1,0 +1,48 @@
+{
+  "schema": "isophotonix-installed-history-acceptance-v1",
+  "source_commit": "cc69749765b18460266d829d879ff063ebd0535e",
+  "source_date_epoch": 1796256000,
+  "reference_wheel_sha256": "19dce9b69ee46b5bac162dcef72cdf333852fde86236883169122330793e862e",
+  "reference_archive_sha256": "d35ea5d7c7103bd2d3fc685cd281aecdb825b306914bb09f77d9bf9129685bca",
+  "catalog_revision": "8ecd616d66708f1648ddde8626545b02729bbd2e",
+  "offline_restores": {
+    "docs/verification/v011-grating.json": "424183fa054d657cf6bb1db3539c370d756f67ea5249ae9dac90d51cebd8b428",
+    "docs/verification/v011-ring-loaded-lumerical-fine.json": "2072b027d8e3aa07768cf84f78eaecfb32faec18ca2738fe337cae6b002d3f3a",
+    "docs/verification/v011-ring-loaded-tidy3d-fine.json": "f2a89bc03cf354b85de9bf00cfcfb54c4de7deb5a3613ebce8f7b7facdccb69c",
+    "docs/verification/v011-ring-loaded-tidy3d-short-fine.json": "e8b16021ad3652e371e430ca210a6675cd3ac7344ac5f5bb6b6bd1a7f018f35c",
+    "docs/verification/v011-ring.json": "5dbe00fd31164b53032224f1a714918d7ca5fc787659dd4d4c041f625aa82c4c",
+    "docs/verification/v013-grating-notebook-replays-lumerical.ipynb": "7a0ab9d72277796359ed0bf1bd0244858b33a070d69c16f77c7ba8c5f9bb90fc",
+    "docs/verification/v013-grating-notebook-replays-tidy3d.ipynb": "106e70a543a9a1c8b929efb88be76e2e83c9bb9de52dae811a103a6fc2ee6733",
+    "docs/verification/v013-power-diagnostics.json": "6f8e6174581589b37226a1ceec2928c6fe6d8ec3b53831a8a21eb1bbd17efb4b",
+    "docs/verification/v014-power-diagnostics.json": "7c468dea3f0eecf3346dab5b0e1a83e325df266cd4043fe281b355ebc507e00c"
+  },
+  "gpu_ledger_uses": 218,
+  "gpu_ledger_sources": 84,
+  "gpu_ledger_csv_sha256": "0dd8d3bf1a830cb4d6edc172e79ec3b7daa3dbaf5d381f14059a12146864197a",
+  "phase_csv_digests": {
+    "v014-ring-phase-baseline.json": "95f7a3260a87780839ae586bd0232e91375c2afc216c29f34c3a7da0017df989",
+    "v014-ring-phase-wall.json": "47973276b156f825228e8b44ceb4a46139b216a171b1427cd6f469dbb5df7f7e",
+    "v014-ring-phase-tidy3d.json": "694da44a0b1f0c6d59f9e3f7f384e3ba7f4c5d4d86f87f44df3ad9a704ab691d",
+    "v014-ring-phase-wall-r16-t6000.json": "606cd4c1d27c464fa1d9034839d57c9f16d56c2489584a2f22bb21163230f5a7",
+    "v014-ring-phase-reciprocal.json": "197206e92faf77cec90146e96e3832186fcff14f8c2cd9d2a22a311deaa9ed23"
+  },
+  "tutorial_download_digests": {
+    "/api/guides/strip-modes/document": "3bbb1809dc36897dc6eccb6d9588c59960ab2e688b8d19f5af323b0a158f2358",
+    "/api/guides/strip-modes/project": "0346dd420d9040ceb7c8c754dbf204f1dd09494d7b55481d6d8d9027578afd37",
+    "/api/guides/gap-ports/document": "2bcd87ed0a98789fc67567002f532b8ce00717796952b9c754c82f03f58bf8d3",
+    "/api/guides/gap-ports/project": "0c3f1147cf2b300e3e6845fd20eeb22d4ec3e123c86774a29fbb186a9471ca2a",
+    "/api/guides/periodic-pair/document": "a71270cd9011956ce97f1f2822cdcfef4b80bec70996040640ae636bd41e2630",
+    "/api/guides/periodic-pair/project": "43539ffbc9d3f3bfa61d1baca818408beabeb01a27958b4de5f53b14e4d40703",
+    "/api/guides/measured-ridge/document": "ff7034779ccd7fd4c082133fed80dbe2f5f4dc81a6da9aec27862361dbadc07e",
+    "/api/guides/measured-ridge/project": "8a496c650edf78c2a3556f62668be2e977ddb78e0813c4683b8d5d607072cdf5",
+    "/api/guides/mask-circuit/document": "ad38a10b14a75b1c66a5b08843e06bb1bdf9147f75b95a3b69729bfba97c8154",
+    "/api/guides/mask-circuit/project": "f7e763e48289223c235c9a06f2986052465b92f4e853e395fef694ddc538b0ca",
+    "/api/guides/electrostatic/document": "2cfd94e970289bc86e43cdb32d40a5a572d959c4e83c2483308270e962ad46a2",
+    "/api/guides/electrostatic/project": "7c660a5f1867ddbbd1e964e96188f2a640a9437a0bf7d2eeb8d86b9bc775ac2c",
+    "/api/guides/planar-eme/document": "f4b9cfe50cc96eb8dd957b2a61a414eb9c210395f7c7d4b570440f62aa0298ef",
+    "/api/guides/planar-eme/project": "7fbe8ed3310ea40d78038fc70fdd14ed7644b36cd4593f00a4d99a998b51b196"
+  },
+  "listening_service_started": false,
+  "temporary_allocated_bytes_before_cleanup": 1306624,
+  "temporary_allocated_bytes_after_cleanup": 0
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "isophotonix-installed-source-acceptance-v1",
+  "source_commit": "cc69749765b18460266d829d879ff063ebd0535e",
+  "source_date_epoch": 1796256000,
+  "reference_wheel_sha256": "19dce9b69ee46b5bac162dcef72cdf333852fde86236883169122330793e862e",
+  "reference_archive_sha256": "d35ea5d7c7103bd2d3fc685cd281aecdb825b306914bb09f77d9bf9129685bca",
+  "required_files": 239,
+  "benchmark_entries": 57,
+  "benchmark_evidence_files": 110,
+  "protocol_digests_verified": 52,
+  "ci_programs": [
+    "scripts/build_local_release.py",
+    "scripts/check_benchmark_manifest.py",
+    "scripts/check_dependency_advisories.py",
+    "scripts/check_guide_links.py",
+    "scripts/check_installed_studio.cjs",
+    "scripts/check_sdist_contents.py",
+    "scripts/check_size_budget.py"
+  ],
+  "direct_guides": [
+    "README.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
+    "docs/ARCHITECTURE.md",
+    "docs/PACKAGING.md",
+    "docs/PROJECT_FILE.md",
+    "docs/PROJECT_SWEEPS.md",
+    "docs/SPECTRAL_RESONANCES.md",
+    "docs/SOURCE_DISTRIBUTION.md",
+    "docs/MEASURED_MATERIALS.md",
+    "docs/STRIP_VECTOR_MODES.md",
+    "docs/COMPONENT_REFERENCE_CHECKS.md",
+    "docs/FDTDX_DISPERSIVE_LAYOUT.md",
+    "docs/PERIODIC_FDFD_VALIDATION.md",
+    "docs/datasets/README.md"
+  ],
+  "checkout_only_targets": [
+    "DEVELOPMENT_STATUS.md"
+  ],
+  "archive_file_count": 815,
+  "archive_members": 842,
+  "archive_bytes": 4577615,
+  "archive_sha256": "d35ea5d7c7103bd2d3fc685cd281aecdb825b306914bb09f77d9bf9129685bca",
+  "reference_wheel_bytes": 3185206,
+  "source_tests": {
+    "collected": 113,
+    "passed": 102,
+    "skipped": 11,
+    "skip_evidence": [
+      "'Native BeamZ qualification dataset unavailable.'",
+      "'requires native SciPy'",
+      "'requires native SciPy'",
+      "'requires native SciPy'",
+      "'requires native SciPy'",
+      "'Native sparse SciPy worker required.'",
+      "'Native sparse SciPy worker required.'",
+      "'Native sparse SciPy worker required.'",
+      "'Native sparse SciPy worker required.'",
+      "'Native sparse SciPy worker required.'",
+      "'Optional native MPB unavailable.'"
+    ]
+  },
+  "wheel_from_sdist": {
+    "identical_uncompressed_files": 351,
+    "bytes": 3185206,
+    "sha256": "19dce9b69ee46b5bac162dcef72cdf333852fde86236883169122330793e862e",
+    "archive_byte_identical": true
+  },
+  "normal_entrypoints": {
+    "pip_check": true,
+    "native_worker_execution_requested": false,
+    "new_and_validate_local_project": true,
+    "offline_diffraction_recommendations": [
+      "diffraction-1",
+      "fdfd-1"
+    ],
+    "inspected_real_ring_samples": 1081
+  },
+  "temporary_allocated_bytes_before": 4096,
+  "temporary_allocated_bytes_before_cleanup": 161013760,
+  "temporary_allocated_bytes_after_cleanup": 0,
+  "installed_credits_and_material_file_digests": {
+    "docs/licenses/REFRACTIVEINDEX-CC0-1.0.txt": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+    "examples/material-fit/silicon-295K.json": "257ce27ff688b154ed0ea5baad44a32e1a8f7ea80c648baa9d5dbca17a751bc9",
+    "examples/material-fit/green-control.json": "b4e9110c5458ffb8ad45b854cdd2af287d068e331dfab24c0577fe8b8289e3ad",
+    "CREDITS.md": "8c14ca4f5c3c3a164e45ca84c216e7be4c6f6436be91ae3afaf39d226da947b4"
+  },
+  "source_observational_inputs_replay": {
+    "source_sha256": "d35ea5d7c7103bd2d3fc685cd281aecdb825b306914bb09f77d9bf9129685bca",
+    "retrospective_fit_cases": 6,
+    "source_control_sha256": "06c0c91a52027a4cc643c38c9a44585fb6e15871257333c8a6d5c295f91b059b",
+    "validated_gap_studies": [
+      "d67d0fb1-6052-44ce-ba94-b74e92f7228f"
+    ],
+    "differences_excluding_wall_times": [
+      [
+        "/fixed_fit_module_sha256",
+        "3e563eaa981542078ddd4dbfe6fb88527fadf0252636f30212f17b65d1c8e389",
+        "0f39c62d5e7ddc62fd933ae01ca83541ae6b5ee7fcec1c7f29a9241fa3742781"
+      ]
+    ],
+    "temporary_before_cleanup": 17735680,
+    "temporary_after_cleanup": 0,
+    "scientific_quantities_and_decisions_identical": true,
+    "source_hash_explanation": "The current fixed-fit module also contains the later 3D ridge workflow. The rerun reports the actual current module digest. All numerical arrays, fitted values, thresholds and acceptance decisions match the original source-distribution evidence exactly."
+  },
+  "historical_route_evidence": "a7-installed-history.json",
+  "superseded_source_archive": {
+    "source_commit": "79a4db0820e762cd0da3a1ce5ab220c8344a5831",
+    "archive_sha256": "5363ea7724d3892d8880bbb10087070ba8d58d12922fe226f64f6d4668705042",
+    "wheel_sha256": "19dce9b69ee46b5bac162dcef72cdf333852fde86236883169122330793e862e",
+    "offline_rebuild_and_normal_install": "passed",
+    "source_tests": {
+      "collected": 112,
+      "passed": 101,
+      "skipped": 11
+    },
+    "expanded_source_input_review": "rejected",
+    "findings": [
+      "The preregistered 15-point silicon control was absent from the source archive.",
+      "The documented editable finite-gap project and eight linked compact study receipts were absent."
+    ],
+    "corrected_source_commit": "cc69749765b18460266d829d879ff063ebd0535e"
+  }
+}
