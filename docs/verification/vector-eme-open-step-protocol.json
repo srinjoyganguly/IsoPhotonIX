@@ -1,0 +1,5 @@
+{
+  "schema":"isophotonix-vector-eme-open-junction-v1",
+  "basis":"The 460 nm terminal third mode retains 6.46 percent sampled intensity in the 3 um window absorber and 0.308 percent at 6 um. Test the expanded window on the actual junction. Keep existing physical 500-to-460 nm section, 220 nm height and 20 um length on each side. Use 6 um transverse square and 0.5 um absorber at both 20 and 24 cells per um. Retain three candidate power ports on both sides. Obtain independent periodic-window controls on exactly the same grids.",
+  "gates":"Use original 0.5 percent absorber share, 10 percent full-field continuity and 2 percent power/reciprocity criteria. Compare complex beta and through power per physical channel, including any signed apparent loss in the nominally lossless material. A below-light-line or unresolved source is not a qualified guided port. Keep all native rejections and the 64-mode smaller-window results separate."
+}
