@@ -173,10 +173,10 @@ if __name__=='__main__':
                 a=case[key];return np.asarray(a['real'])+1j*np.asarray(a['imag'])
             before,after=phasor(coarse),phasor(fine);phase_change=np.angle(after*before.conj())
             eligible=ok.copy()
-            for a in (coarse,fine):
-                phase=a['common_signed_phase_diagnostics'][component]
+            for result in (coarse,fine):
+                phase=result['common_signed_phase_diagnostics'][component]
                 eligible&=(np.asarray(phase['max_last_two_time_drift_rad'])<=.05)&(np.asarray(phase['minimum_time_window_amplitude'])>=.02)
-                eligible&=abs(np.asarray(a['phase_anchor_40_minus_80_rad']))<=.01
+                eligible&=abs(np.asarray(result['phase_anchor_40_minus_80_rad']))<=.01
             record['meep_18_to_24'][component]=dict(complex_delta=gauge(after-before),phase_delta_rad=phase_change.tolist(),
                 phase_available=eligible.tolist(),within_registered_component_phase_tolerance=(eligible&(abs(phase_change)<=.10)).tolist())
             if component=='s11':
