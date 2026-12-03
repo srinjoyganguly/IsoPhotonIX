@@ -1,0 +1,129 @@
+{
+  "schema": "isophotonix-periodic-fdfd-independent-controls",
+  "version": 1,
+  "registration": "Before FDFD evaluation and the new asymmetric native Meep acquisitions. Existing public Meep case, inputs and earlier RCWA comparisons are explicitly historical.",
+  "contract": "Lossless 2D isotropic nonmagnetic TE with Ey parallel to invariant bars, exp(-iωt); x centred on a grating period. Depth s increases from the illuminated front face to the transmitted rear face. Order m uses exp(i[kx+2πm/P]x); incident complex Ey=1 at s=0. Signed reflected and transmitted fields are referenced at s=0 and s=H, respectively. Weight |amplitude|² by outgoing-to-incident normal flux admittance. Record FDFD discrete flux/current and physical continuum references separately when they differ.",
+  "fdfd_grids": [
+    32,
+    64,
+    128
+  ],
+  "controls": {
+    "uniform": {
+      "period_um": 1.2,
+      "top_index": 1.15,
+      "bottom_index": 1.47,
+      "thickness_um": 0.47,
+      "ridge_index": 2.02,
+      "groove_index": 2.02,
+      "fill": 1,
+      "centre_fraction": 0,
+      "incidence_deg": [
+        -25,
+        0,
+        25
+      ],
+      "wavelength_um": [
+        1.31,
+        1.55,
+        1.67
+      ],
+      "reference": "Independent complex TE Fresnel film, positive outward kz. Analytic r=(r01+r12 exp(2iδ))/(1+r01*r12 exp(2iδ)); t=t01*t12 exp(iδ)/(1+r01*r12 exp(2iδ)); δ=kz1 H, admittances q=n cosθ."
+    },
+    "transparent": {
+      "period_um": 1.2,
+      "top_index": 1.4,
+      "bottom_index": 1.4,
+      "thickness_um": 0.47,
+      "ridge_index": 1.4,
+      "groove_index": 1.4,
+      "fill": 1,
+      "centre_fraction": 0,
+      "incidence_deg": [
+        -25,
+        0,
+        25
+      ],
+      "wavelength_um": [
+        1.31,
+        1.55,
+        1.67
+      ],
+      "reference": "No impedance mismatch. All reflected and nonzero transmitted orders vanish; t0=exp(+i kz H) in physical continuum. Report finite-difference dispersion separately."
+    },
+    "historical_multiorder": {
+      "protocol": "periodic-te-protocol.json",
+      "case": "multiorder",
+      "wavelength_um": [
+        1.5,
+        1.525,
+        1.55,
+        1.575,
+        1.6
+      ],
+      "mesh_selection": "Use the largest preregistered qualified native Meep mesh available from the existing verified physical receiver including E/H, subject to actual cell, digest, flux and DFT checks. Preserve all three propagating orders in each exterior. Do not select by FDFD agreement.",
+      "incidence_deg": [
+        0
+      ]
+    },
+    "asymmetric": {
+      "id": "fdfd-asymmetric",
+      "period_um": 2.4,
+      "top_index": 1,
+      "bottom_index": 1,
+      "groove_index": 1,
+      "ridge_index": 1.9,
+      "polarization": "TE",
+      "layers": [
+        {
+          "width_um": 0.84,
+          "thickness_um": 0.2,
+          "x_um": -0.3
+        },
+        {
+          "width_um": 1.32,
+          "thickness_um": 0.3,
+          "x_um": 0.24
+        }
+      ],
+      "wavelength_um": [
+        1.5,
+        1.55,
+        1.6
+      ],
+      "incidence_deg": [
+        0,
+        -20,
+        20
+      ],
+      "translation_fraction": 0.125,
+      "meep_normal_meshes": [
+        64,
+        128
+      ],
+      "meep_windows_um_c": [
+        160,
+        40
+      ],
+      "meep_long_extension_rule": "If a native wavelength misses 1e-4 relative complex-field settling, rerun the same mesh and geometry with 320+80 in separate storage. Keep first attempt; mark all still-failing bins inconclusive.",
+      "meep_receiver": "Two independent native Meep stages (uniform source and patterned structure), flux subtraction and signed Ez,Hx on two monitors. Shared homogeneous air for source/rear. Rotate project Ey into native Ez, project depth into native +y, x unchanged. Native I+ and I- fields determined from 0.5(E ± H/q), q=ky/k0, incident m=0 forward at measured location, de-embed each propagating order to the physical face using exact signed direction. Record raw receiver arrays and flux at both times, applied periods, plane positions, stage times/version and source hash. No eigenmode gauge alignment or reference phase fit.",
+      "oblique": "Compare FDFD vs Fourier-modal h31 and h63 for the identical finite stack and signed orders at fixed geometrical ±20° incidence. Each wavelength uses its own incident kx=(2π/λ)n sinθ. Mark near-cutoff wavevectors explicitly. No broadband Meep claim at oblique incidence."
+    }
+  },
+  "qualification": {
+    "positive_scope": "Evaluate every sampled wavelength, signed order and polarization requested. Store mesh-specific results including failed coarse meshes. A numerical reference requires all applicable independent controls in that part to pass, not just the native returned success flag.",
+    "mode_masks": "Check native propagating-order sets independently in each exterior at every wavelength, with kx_m=k0 n_top sinθ+2πm/P. Flag near Rayleigh cutoff |kz/k0|<1e-4. Native complex phase compare only where both per-order powers >0.01, report principal arg(A conj(B)), count eligible and withheld explicitly. Weak and negative-order channels remain in power comparisons. Nonfinite/unqualified samples fail admission; never coerce missing into zero.",
+    "fine_grid": "Acceptance claims use Nx128; Nx32/64 measured as diagnostics; compare Nx64→128 with maximum order-power delta .015 and eligible phase delta .06 rad. Report every earlier failed mesh; do not alter acceptance after results.",
+    "uniform": "Fine |complex amplitude − analytic| ≤0.015 for r0 and t0 over all samples, finest power max difference ≤0.008; parasitic total orders ≤1e−9. Transparent case reflected and parasitic power ≤1e−10 and t0 phase difference ≤0.012 rad. θ and −θ complex response at uniform geometry agree within 1e−10.",
+    "power": "FDFD discrete forward flux closure ≤1e−8 if conserved discrete flux is available; explicitly label continuum-current powers separately. Native time-domain independent |1−fluxR−fluxT|≤.005; native final complex DFT relative change ≤1e−4; near-grazing masked.",
+    "pattern": "Finest FDFD vs finest eligible native Meep normal-incidence per-order power absolute error ≤.02 and eligible phase ≤.08 rad. Include independently integrated total fluxR/fluxT with absolute error ≤.02. Provide raw signed per-wavelength residuals and matched reference planes/origins.",
+    "oblique": "Qualify independent Fourier spectra when h31→63 changes each propagating order's power ≤.003 and eligible phase ≤.025 rad. FDFD Nx128 vs h63 reference max per-order power error .025, eligible phase .09 rad. Include both incident signs. No vendor power data generated by these controls.",
+    "translation": "Shift every grating layer by +P/8 consistently. All meshes are exact integer translations. At all three angles, field r_m,t_m acquire exp(−2π i m /8), powers invariant. Fine amplitude absolute difference vs shifted original ≤1e−8 for all compared propagating orders. This checks global complex gauge including negative m and wrapped bars. Where the published interface omits evanescent fields, do not infer phase or power."
+  },
+  "references": [
+    "https://meep.readthedocs.io/en/latest/Python_Tutorials/Mode_Decomposition/",
+    "https://meep.readthedocs.io/en/latest/Python_User_Interface/",
+    "https://doi.org/10.1364/JOSA.71.000811"
+  ],
+  "limits": "Infinite 1D lattice, scalar TE, dielectric, finite stack. These controls do not measure an integrated fiber coupler, full 3D device, an experimental quantity, a commercial solver spectrum or a loss/gain/tensor system."
+}
