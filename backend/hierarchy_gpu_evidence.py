@@ -13,6 +13,7 @@ CAPSULE="examples/hierarchical-coupler/gpu-acquisition-sources.json"
 CUT16="docs/verification/hierarchy-fdtdx-ports-r16.json"
 CUT20="docs/verification/hierarchy-fdtdx-ports-r20.json"
 FINE="docs/verification/hierarchy-fdtdx-refinement.json"
+RELATIVE_PROTOCOL="docs/verification/hierarchy-relative-port-phase-protocol.json"
 NATIVE_FILES=(
     "scripts/qualify_fdtdx_hierarchy.py","scripts/calibrate_fdtdx_multiport.py","scripts/calibration_checkpoint.py",
     "scripts/phase_polygon_material.py","scripts/gpu_timing.py","backend/__init__.py","backend/calibrated_geometry.py",
@@ -59,9 +60,7 @@ def source_files(root, refined=False):
             raise ValueError("Complete acquisition source exceeds its registered size.")
         return files
     # The standalone download unpacks these exact members at their native paths.
-    files={path:(root/path).read_bytes() for path in names if path!="scripts/__init__.py"}
-    files["scripts/__init__.py"]=b""
-    return files
+    return {path:(root/path).read_bytes() for path in names}
 
 
 def read_field_cuts(root, file, stages, mask, ports, wavelengths, resolution):
@@ -177,6 +176,18 @@ def verified_result(root, resolution=16):
                  status=cross["status"],tests=cross["tests"],strong=cross["strong"])
     if any(dict(Counter(r[key]["status"] for r in rows))!=fine["results"][key] for key in ("gpu_mesh","meep_mesh","cross_engine")):
         raise ValueError("The finer mesh outcome counts disagree with their individual channels.")
+    rel=fine["relative_outputs"]
+    if rel["protocol_sha256"]!=sha256((root/RELATIVE_PROTOCOL).read_bytes()).hexdigest() or len(rel["rows"])!=12:
+        raise ValueError("The separately registered phase between physical outputs is incomplete.")
+    if {(r["wavelength_um"],r["incoming"]) for r in rel["rows"]}!={(w,p) for w in waves for p in ports}:
+        raise ValueError("A physical launch or band is missing from the differential output phase.")
+    index={(r["wavelength_um"],r["incoming"],r["outgoing"]):r for r in rows}
+    for row in rel["rows"]:
+        a=index[row["wavelength_um"],row["incoming"],row["bar"]]; b=index[row["wavelength_um"],row["incoming"],row["cross"]]
+        for key,value in row["normalized_cross_bar"].items():
+            product=complex(*b[key])*complex(*a[key]).conjugate()
+            if value is not None and (abs(product)==0 or abs(product/abs(product)-complex(*value))>1e-10):
+                raise ValueError("The reported relative phase differs from its retained signed output amplitudes.")
     fine.update(available_meshes=[16,20],gpu_mesh_count=2,counts=fine["results"]["cross_engine"],mask=original["mask"],
                 wavelength_um=waves,solver={"device_name":fine["device"],"versions":fine["version"]},
                 synchronized_gpu_seconds=fine["resources"]["synchronized_gpu_seconds"],gpu_compile_seconds=fine["resources"]["compile_seconds"],
@@ -215,6 +226,14 @@ if args.field_csv:
 if args.target=='review':
     print(json.dumps({'mask_sha256':old['mask']['mask_sha256'],'counts':old['counts'],'samples':old['samples']},indent=2))
 else:
+    def check_versions(interpreter, expected):
+        cmd="import json,sys;from importlib.metadata import version;print(json.dumps({n:version(n) for n in sys.argv[1:]}))"
+        found=json.loads(subprocess.check_output([interpreter,'-I','-c',cmd,*expected],text=True))
+        mismatches={k:(found[k],v) for k,v in expected.items() if found[k]!=v}
+        if mismatches:
+            raise ValueError(f'The saved acquisition requires its recorded package versions (installed, required): {mismatches}')
+    check_versions(args.solver_python,old['solver']['versions'])
+    check_versions(args.geometry_python,{'gdstk':'1.0.0','klayout':'0.30.2'})
     where=(args.output or Path(f'new-hierarchy-r{resolution}')).resolve()
     other=20 if resolution==16 else 16
     if (where/f'gpu-r{other}/run.json').is_file():
@@ -259,7 +278,7 @@ else:
 def replay_bundle(root,resolution=16):
     verified_result(root,resolution)
     files=source_files(root,refined=resolution==20)
-    resources=(RESULT,PREFLIGHT,CUT16,FINE,CUT20) if resolution==20 else (RESULT,PREFLIGHT,CUT16)
+    resources=(RESULT,PREFLIGHT,CUT16,FINE,CUT20,RELATIVE_PROTOCOL) if resolution==20 else (RESULT,PREFLIGHT,CUT16)
     for path in resources:
         files[path]=(root/path).read_bytes()
     files["review.py"]=Path(__file__).read_bytes()

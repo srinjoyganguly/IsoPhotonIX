@@ -16,11 +16,11 @@ from fastapi.testclient import TestClient
 from backend.app import app
 
 
-def audit(kernel, scratch):
+def audit(kernel, scratch, resolution=16):
     endpoint="/api/hierarchy/example/fdtdx"
     with TestClient(app) as client:
-        response=client.get(endpoint)
-        download=client.get(endpoint+"?archive=true")
+        response=client.get(endpoint,params={"resolution":resolution})
+        download=client.get(endpoint,params={"resolution":resolution,"archive":"true"})
         response.raise_for_status()
         download.raise_for_status()
     data=response.json()
@@ -76,12 +76,13 @@ nbformat.write(book,'executed.ipynb')
                     checksummed_archive_members=len(manifest),mask_sha256=expected["mask_sha256"],
                     native_nvidia_stage_count=len(data["stages"]),python_equal_rows=len(expected["samples"]),
                     notebook_equal_rows=len(target),counts=data["counts"],python_sha256=manifest["replay.py"],
-                    notebook_sha256=manifest["replay.ipynb"],result_sha256=manifest["docs/verification/hierarchy-fdtdx-gpu.json"])
+                    notebook_sha256=manifest["replay.ipynb"],result_sha256=manifest["docs/verification/hierarchy-fdtdx-gpu.json" if resolution==16 else "docs/verification/hierarchy-fdtdx-refinement.json"])
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("kernel","scratch","output"):
         p.add_argument(name,type=Path)
+    p.add_argument("--resolution",type=int,choices=(16,20),default=16)
     args=p.parse_args()
-    args.output.write_text(json.dumps(audit(args.kernel,args.scratch),indent=2,allow_nan=False)+"\n")
+    args.output.write_text(json.dumps(audit(args.kernel,args.scratch,args.resolution),indent=2,allow_nan=False)+"\n")

@@ -6,7 +6,9 @@ import {HierarchyPortField, type PortCuts} from './HierarchyPortField';
 type MeshChange={complex_difference:number;signed_power_difference:number;phase_difference_rad:number|null;status:string};
 type Sample={gpu_mesh?:MeshChange;meep_mesh?:MeshChange;wavelength_um:number;incoming:string;outgoing:string;fdtdx:number[];meep_serial:number[];
   power_fdtdx:number;power_meep:number;reported_phase_difference_rad:number|null;phase_withheld_reason:string|null;status:string};
-type Evidence={available_meshes:number[];field_cuts:PortCuts;ports:{name:string}[];samples:Sample[];counts:Record<string,number>;gpu_mesh_count:number;
+type RelativeOutput={wavelength_um:number;incoming:string;bar:string;cross:string;status:string;
+  wrapped_changes_rad:{cuda_mesh:number|null;meep_mesh:number|null;cross_r20:number|null}};
+type Evidence={relative_outputs?:{rows:RelativeOutput[]};available_meshes:number[];field_cuts:PortCuts;ports:{name:string}[];samples:Sample[];counts:Record<string,number>;gpu_mesh_count:number;
   synchronized_gpu_seconds:number;gpu_compile_seconds:number;solver:{device_name:string};stages:{performance:{cells:number;steps:number}}[]};
 const url='/api/hierarchy/example/fdtdx';
 const label=(name:string)=>name.replaceAll('_',' ');
@@ -38,6 +40,12 @@ export function HierarchyGpuEvidence(){
         <thead><tr><th>λ (µm)</th><th>FDTDX |ΔS|</th><th>Meep |ΔS|</th><th>Mesh checks</th></tr></thead>
         <tbody>{data.samples.filter(r=>r.incoming===input&&r.outgoing===output).map(r=><tr key={r.wavelength_um}><th scope="row">{r.wavelength_um.toFixed(6)}</th>
           <td>{r.gpu_mesh?.complex_difference.toPrecision(5)}</td><td>{r.meep_mesh?.complex_difference.toPrecision(5)}</td><td>{r.gpu_mesh?.status} / {r.meep_mesh?.status}</td></tr>)}</tbody></table></div>}
+      {data.relative_outputs&&<div className="vector-evidence-table" role="region" aria-label="Relative phase between guided outputs" tabIndex={0}><table>
+        <caption>Phase between the two opposite-face outputs for the selected input</caption>
+        <thead><tr><th>λ (µm)</th><th>GPU mesh Δ (rad)</th><th>Meep mesh Δ (rad)</th><th>GPU − Meep at 20 cells/µm (rad)</th><th>Check</th></tr></thead>
+        <tbody>{data.relative_outputs.rows.filter(r=>r.incoming===input).map(r=><tr key={r.wavelength_um}><th scope="row">{r.wavelength_um.toFixed(6)}</th>
+          {[r.wrapped_changes_rad.cuda_mesh,r.wrapped_changes_rad.meep_mesh,r.wrapped_changes_rad.cross_r20].map((value,i)=><td key={i}>{value===null?'Withheld':value.toFixed(5)}</td>)}
+          <td>{r.status}</td></tr>)}</tbody></table></div>}
       <HierarchyPortField cuts={data.field_cuts} input={input} output={output}/>
       <p>{data.solver.device_name} · {data.stages[0].performance.cells.toLocaleString()} cells · {Math.min(...stages).toLocaleString()}–{Math.max(...stages).toLocaleString()} steps per run.
         {' '}{data.synchronized_gpu_seconds.toFixed(1)} s synchronized stepping and {data.gpu_compile_seconds.toFixed(1)} s compilation across eight native stages.</p>

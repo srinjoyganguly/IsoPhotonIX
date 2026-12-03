@@ -11,6 +11,7 @@ from scripts.summarize_fdtdx_hierarchy import decode, digest, pairs, read
 
 COARSE=Path("docs/verification/hierarchy-fdtdx-gpu.json")
 PROTOCOL=Path("docs/verification/hierarchy-fdtdx-refinement-protocol.json")
+RELATIVE=Path("docs/verification/hierarchy-relative-port-phase-protocol.json")
 FIXTURE=Path("examples/hierarchical-coupler/direct-em.json")
 
 
@@ -61,6 +62,34 @@ def physical_stages(root, mode, plan):
             stages.append(dict(name=name,archive_sha256=r["archive_sha256"],source_profile_sha256=r["source_profile_sha256"],
                                settled=r["settled"],history=r["history"],performance=perf,mode_neff=r["mode_neff"][port["name"]]))
     return stages
+
+
+def relative_outputs(rows, directions, limits, controls):
+    samples={(r["wavelength_um"],r["incoming"],r["outgoing"]):r for r in rows}
+    result=[]
+    for wave in dict.fromkeys(r["wavelength_um"] for r in rows):
+        for source in directions:
+            far=[p for p in directions if p["inward_sign"]==-source["inward_sign"]]
+            bar=next(p for p in far if p["y"]==source["y"])
+            cross=next(p for p in far if p["y"]!=source["y"])
+            a=samples[wave,source["name"],bar["name"]];b=samples[wave,source["name"],cross["name"]]
+            changes={};q={};strong=True
+            for mode in ("fdtdx_r16","fdtdx","meep_serial_r16","meep_serial"):
+                t,c=complex(*a[mode]),complex(*b[mode])
+                strong=strong and min(abs(t)**2,abs(c)**2)>limits["weak_power_threshold"]
+                value=c*t.conjugate()
+                q[mode]=value/abs(value) if abs(value)>0 else None
+            for key,first,last in (("cuda_mesh","fdtdx","fdtdx_r16"),("meep_mesh","meep_serial","meep_serial_r16"),
+                                   ("cross_r16","fdtdx_r16","meep_serial_r16"),("cross_r20","fdtdx","meep_serial")):
+                changes[key]=float(np.angle(q[first]*q[last].conjugate())) if strong else None
+            passed=all(v is not None and abs(v)<=limits["phase_tolerance_rad"] for v in changes.values())
+            status="pass" if passed else "fail"
+            if not controls or not strong:status="inconclusive"
+            result.append(dict(wavelength_um=wave,incoming=source["name"],bar=bar["name"],cross=cross["name"],
+                               normalized_cross_bar={k:pairs(v) if v is not None else None for k,v in q.items()},
+                               wrapped_changes_rad=changes,passed_power_floor=bool(strong),status=status))
+    return dict(protocol_sha256=digest(RELATIVE),rows=result,counts=dict(Counter(r["status"] for r in result)),
+                identity="Relative phase of two outputs from the same launch, under the same modal gauges. Absolute scattering phases keep their independent qualification.")
 
 
 def compare(root,meep):
@@ -138,7 +167,7 @@ def compare(root,meep):
                 cpu_reference=lead,meep_config_sha256=digest(meep/"config.json"),meep_archive_sha256=mr["arrays_sha256"],
                 meep_native_field_sha256=mr["native_monitor_sha256"],meep_projection_sha256=digest(root/"meep-r20-fresh.json"),
                 version=plan["versions"],device=plan["device_name"],ports=gpu["sampled_ports"],thresholds=limits,native_gates=controls,
-                samples=rows,results={key:dict(Counter(r[key]["status"] for r in rows)) for key in ("gpu_mesh","meep_mesh","cross_engine")},
+                samples=rows,relative_outputs=relative_outputs(rows,provenance["ports"],limits,controls),results={key:dict(Counter(r[key]["status"] for r in rows)) for key in ("gpu_mesh","meep_mesh","cross_engine")},
                 native_checks=gpu["sampled_setup_checks"],stages=stages,resources=resources,independent_raw_projection=repro)
 
 
