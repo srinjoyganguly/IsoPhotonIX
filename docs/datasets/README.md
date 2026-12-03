@@ -31,7 +31,7 @@ isophotonix datasets restore --regression --checkout . --download
 isophotonix datasets restore --all --checkout .
 ```
 
-The regression group contains six archives totalling 285,024 bytes. A shallow checkout can use the download option with any restore selection. To transfer one archive from another workstation, use `datasets fetch ID --output PATH --from-file FILE`. Full-history clones retain the original Git objects. A shallow clone of the updated revision avoids transferring that history. Opening a project and starting a simulation both work offline. [Original archive identities](manifest.json) · [Calibration measurements and limits](../CALIBRATED_COMPONENTS.md)
+The regression group contains six archives totalling 285,024 bytes. The full suite also reads eight finite-grating field archives totalling 276,927,795 bytes. Retrieve these with `isophotonix datasets restore --grating-meshes --checkout . --download`. A shallow checkout can use the download option with any restore selection. To transfer one archive from another workstation, use `datasets fetch ID --output PATH --from-file FILE`. Full-history clones retain the original Git objects. A shallow clone of the updated revision avoids transferring that history. Opening a project and starting a simulation both work offline. [Original archive identities](manifest.json) · [Calibration measurements and limits](../CALIBRATED_COMPONENTS.md)
 
 ## Recover historical reports and figures
 

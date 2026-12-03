@@ -143,12 +143,12 @@ def cache_path(checkout,row):
     return Path(checkout) / 'datasets' / directory / (row['sha256'] + suffix)
 
 
-def restore_arrays(root,checkout,*,identifier=None,all_arrays=False,regression=False,download=False):
+def restore_arrays(root,checkout,*,identifier=None,all_arrays=False,regression=False,grating_meshes=False,download=False):
     """Restore the original paths used by historical analyses. Network is explicit."""
     checkout=Path(checkout).expanduser().absolute()
     if checkout.resolve()!=checkout or not (checkout/'docs/verification').is_dir():
         raise ValueError('Choose the root of an existing IsoPhotonIX source checkout.')
-    if sum(map(bool,(identifier,all_arrays,regression)))!=1:raise ValueError('Choose one catalog ID, --regression or --all.')
+    if sum(map(bool,(identifier,all_arrays,regression,grating_meshes)))!=1:raise ValueError('Choose one catalog ID, --regression, --grating-meshes or --all.')
     if identifier:
         row = catalog(root).get(identifier)
         if row is None:
@@ -156,7 +156,8 @@ def restore_arrays(root,checkout,*,identifier=None,all_arrays=False,regression=F
         selected = [row]
     else:
         rows = calibration_rows(root)
-        selected = rows if all_arrays else [row for row in rows if row.get('regression_fixture')]
+        flag = 'grating_mesh_fixture' if grating_meshes else 'regression_fixture'
+        selected = rows if all_arrays else [row for row in rows if row.get(flag)]
         if not selected:
             raise ValueError('The catalog has no matching calibration arrays.')
     for row in selected:

@@ -61,6 +61,7 @@ def main(argv=None):
     restore=actions.add_parser('restore',help='restore pinned references at their historical source paths')
     cohort=restore.add_mutually_exclusive_group(required=True)
     cohort.add_argument('--id',help='one exact reference ID from datasets list')
+    cohort.add_argument('--grating-meshes',action='store_true',help='restore the signed finite-grating arrays used by the full native evidence regression')
     cohort.add_argument('--regression',action='store_true',help='restore the six small numerical regression fixtures')
     cohort.add_argument('--all',action='store_true',help='restore every historical calibration array')
     restore.add_argument('--checkout',type=Path,default=Path.cwd(),help='existing source checkout (default: working directory)')
@@ -241,7 +242,7 @@ def main(argv=None):
                     for row in rows:
                         print(f"{row['bytes']:>10}  {row['sha256']}  {row['path']}")
             elif args.operation == 'restore':
-                for path in restore_arrays(resources,args.checkout,identifier=args.id,all_arrays=args.all,regression=args.regression,download=args.download):
+                for path in restore_arrays(resources,args.checkout,identifier=args.id,all_arrays=args.all,regression=args.regression,grating_meshes=args.grating_meshes,download=args.download):
                     print(path)
             elif args.operation == 'fetch':
                 print(fetch(resources, args.id, args.output, local_source=args.from_file))

@@ -1631,7 +1631,8 @@
       "sha256": "bfc5f0a1301f223a576ecbf8bf61fa8acded3b389d18bdbdbbd7e2af8f054d03",
       "git_blob": "4fd9c94663df0a243362070fd71a9b0d3568c800",
       "role": "Historical numerical arrays",
-      "identity_checked": "2026-12-03"
+      "identity_checked": "2026-12-03",
+      "grating_mesh_fixture": true
     },
     {
       "path": "docs/verification/v014-grating3d-lumerical-mirror-control-r12-arrays.npz",
@@ -1639,7 +1640,8 @@
       "sha256": "5121f0f82599afcf0d538301cdc4110b687f37939bfbb561ae99b65cc6603ef8",
       "git_blob": "45453d9b8daa9601e57e01525994e90b738ac186",
       "role": "Historical numerical arrays",
-      "identity_checked": "2026-12-03"
+      "identity_checked": "2026-12-03",
+      "grating_mesh_fixture": true
     },
     {
       "path": "docs/verification/v014-grating3d-lumerical-mirror-r20-arrays.npz",
@@ -1647,7 +1649,8 @@
       "sha256": "279a73cfb9f4275af0b3be37d0ccee6f4a81bcf99649b09f1a84f5b7ea8e5578",
       "git_blob": "47f3f8232181ed8150f028da6064650f7057a0b7",
       "role": "Historical numerical arrays",
-      "identity_checked": "2026-12-03"
+      "identity_checked": "2026-12-03",
+      "grating_mesh_fixture": true
     },
     {
       "path": "docs/verification/v014-grating3d-lumerical-mirror-r20-return-windows-arrays.npz",
@@ -1655,7 +1658,8 @@
       "sha256": "7cf219dd6ab6e135b6011bfa692fa12a4b66c42f6fca46b52abc965576eb828c",
       "git_blob": "d08cb1a7df517199a9bc82f6ac2bf48ce13b67a2",
       "role": "Historical numerical arrays",
-      "identity_checked": "2026-12-03"
+      "identity_checked": "2026-12-03",
+      "grating_mesh_fixture": true
     },
     {
       "path": "docs/verification/v014-grating3d-tidy3d-full-control-r12-arrays.npz",
@@ -1671,7 +1675,8 @@
       "sha256": "80b4a4ae94b4af1102101f910e225ace4dffb6e2d0b680ec1e0cf5b5e75a2ef3",
       "git_blob": "5f7b5977ba19ba9631d2925821178584e9b751d2",
       "role": "Historical numerical arrays",
-      "identity_checked": "2026-12-03"
+      "identity_checked": "2026-12-03",
+      "grating_mesh_fixture": true
     },
     {
       "path": "docs/verification/v014-grating3d-tidy3d-mirror-r16-arrays.npz",
@@ -1679,7 +1684,8 @@
       "sha256": "df4aa81c4b61a28e56ade1494e1de0f1c2e0bc3baea2785ae774f0777ffb4561",
       "git_blob": "d5f4d2053e792bbf41d5de57bbe54286e1e85c90",
       "role": "Historical numerical arrays",
-      "identity_checked": "2026-12-03"
+      "identity_checked": "2026-12-03",
+      "grating_mesh_fixture": true
     },
     {
       "path": "docs/verification/v014-grating3d-tidy3d-mirror-r16-resolved-return-arrays.npz",
@@ -1687,7 +1693,8 @@
       "sha256": "568b10df4690c861348204f73e50ef56602c7632f16502945d542e6229f47cbb",
       "git_blob": "08666c0acf75d9cc8f63b877ec8fd15baa035a6c",
       "role": "Historical numerical arrays",
-      "identity_checked": "2026-12-03"
+      "identity_checked": "2026-12-03",
+      "grating_mesh_fixture": true
     },
     {
       "path": "docs/verification/v014-grating3d-tidy3d-mirror-r16-return-windows-arrays.npz",
@@ -1695,7 +1702,8 @@
       "sha256": "ad9209240c70a49fa5134d442bbb9249d3a666443a7c3ee86faa0af02ed4ecc1",
       "git_blob": "7b9b35b8c439cca0ea64effd1e08c228959f5970",
       "role": "Historical numerical arrays",
-      "identity_checked": "2026-12-03"
+      "identity_checked": "2026-12-03",
+      "grating_mesh_fixture": true
     },
     {
       "path": "docs/verification/v014-original-wall-all-stability.json",
