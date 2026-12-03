@@ -1,0 +1,141 @@
+{
+  "method_sha256": "02cd791b9773d6d0f858ee2ac13c95af680eb847a19cbd1722ea776939338489",
+  "signed_doublet_receipt_sha256": "907fa77359b4d0719778201f4ea2ac5b1d9509bf1efb09c1eece0f03284a3c0e",
+  "native_fields": [
+    {
+      "archive_sha256": "1ed4834de727a78f7e0303aee1587da3f4ac510e6784b3c83124dc9e7ce8cb63",
+      "native_id": "1ca881ffbf6b4b2889ba24259d4f21e8",
+      "snapshot_times_um_over_c": [
+        3.0484094213212236,
+        128.0331956954914,
+        3199.877264443122
+      ]
+    },
+    {
+      "archive_sha256": "762cf0c42786e6c5da0aeb4cb5ea30911eecde6359dd4dba954b20551cfc79b3",
+      "native_id": "a0b50bfac9fa4885822eb0fd2fca9a3f",
+      "snapshot_times_um_over_c": [
+        3.0484094213212236,
+        128.0331956954914,
+        6399.945054475076
+      ]
+    }
+  ],
+  "source_switched_off_um_over_c": 85.71428571428571,
+  "duplicate_snapshots_bit_exact": true,
+  "postdrive_times_um_over_c": [
+    128.0331956954914,
+    3199.877264443122,
+    6399.945054475076
+  ],
+  "postdrive_design_shape": [
+    3,
+    4
+  ],
+  "matrix_rank": 3,
+  "real_residue_dimensions": 4,
+  "guaranteed_nullity": 1,
+  "unobservable_unit_vector": [
+    0.22187776820633348,
+    0.9488303165521892,
+    -0.22187776820633348,
+    0.035518197350452085
+  ],
+  "relative_null_response": 3.0676708478650085e-19,
+  "singular_values": [
+    1.4142136034812827,
+    0.007375892323205284,
+    1.9198517868993024e-05
+  ],
+  "row_normalized_singular_values": [
+    1.3278706904680353,
+    1.0190149210332096,
+    0.4453852490907452
+  ],
+  "eligible_Hz_phases_by_branch": [
+    3,
+    1
+  ],
+  "angular_singular_value_condition_by_order": {
+    "18": {
+      "existing_three": 17.427926925497157,
+      "dense_128": 1.0000000000000009,
+      "even_64": 1.0000000000000013,
+      "odd_64": 1.0000000000000009
+    },
+    "19": {
+      "existing_three": 1.448599455245797,
+      "dense_128": 1.0000000000000004,
+      "even_64": 1.0000000000000007,
+      "odd_64": 1.0000000000000004
+    },
+    "20": {
+      "existing_three": 15.682121283642488,
+      "dense_128": 1.0,
+      "even_64": 1.0000000000000024,
+      "odd_64": 1.0000000000000024
+    },
+    "21": {
+      "existing_three": 1.45607895825359,
+      "dense_128": 1.000000000000001,
+      "even_64": 1.0000000000000013,
+      "odd_64": 1.0000000000000007
+    },
+    "22": {
+      "existing_three": 14.253449432230862,
+      "dense_128": 1.000000000000002,
+      "even_64": 1.000000000000002,
+      "odd_64": 1.0000000000000027
+    },
+    "23": {
+      "existing_three": 1.46425416179927,
+      "dense_128": 1.0000000000000022,
+      "even_64": 1.0000000000000018,
+      "odd_64": 1.0000000000000024
+    },
+    "24": {
+      "existing_three": 13.062628737432107,
+      "dense_128": 1.0000000000000009,
+      "even_64": 1.0000000000000004,
+      "odd_64": 1.000000000000001
+    },
+    "25": {
+      "existing_three": 1.473113636046003,
+      "dense_128": 1.000000000000001,
+      "even_64": 1.0000000000000007,
+      "odd_64": 1.0000000000000007
+    },
+    "26": {
+      "existing_three": 12.054771300374345,
+      "dense_128": 1.0000000000000009,
+      "even_64": 1.0000000000000016,
+      "odd_64": 1.0000000000000027
+    },
+    "27": {
+      "existing_three": 1.4826461917544644,
+      "dense_128": 1.0000000000000007,
+      "even_64": 1.0000000000000013,
+      "odd_64": 1.0000000000000018
+    },
+    "28": {
+      "existing_three": 11.190671553598314,
+      "dense_128": 1.0000000000000002,
+      "even_64": 1.0000000000000016,
+      "odd_64": 1.0000000000000016
+    },
+    "29": {
+      "existing_three": 1.4928410675348054,
+      "dense_128": 1.0000000000000036,
+      "even_64": 1.0000000000000036,
+      "odd_64": 1.0000000000000036
+    },
+    "30": {
+      "existing_three": 10.44157881910113,
+      "dense_128": 1.000000000000001,
+      "even_64": 1.000000000000001,
+      "odd_64": 1.0000000000000016
+    }
+  },
+  "measured_phase_identity_qualified": false,
+  "scope": "Local real electric-plane residues for two known damped temporal poles. Each vector field component has independent unknown complex spatial residues. A common unknown broadband background only increases ambiguity. Angular matrix conditions describe a hypothetical passive signed Hz sampling design; they are independent of optical power and do not constitute a measured mode decomposition."
+}
