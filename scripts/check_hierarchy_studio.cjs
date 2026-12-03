@@ -54,6 +54,24 @@ async function inspect(browser,origin,width,output){
     const python=await download('Export circuit Python + notebook');
     assert(archive.includes(Buffer.from('circuit.s4p'))&&archive.includes(Buffer.from('optical-basis.json')));
     if(width===1440)await fs.writeFile(output+'.zip',python);
+    await d.getByText('Inspect Meep port sampling',{exact:true}).click();
+    const port=d.getByRole('region',{name:'Transverse port sampling'});
+    await port.getByText(/2.489387 to 2.550557/).waitFor();
+    const mesh=port.getByLabel('Resolution (cells/µm)',{exact:true});
+    const table=port.getByRole('table',{name:'Native transverse grid'});
+    await table.getByRole('cell',{name:'135',exact:true}).waitFor();
+    const originalGrid=JSON.parse(await download('Download port grid'));
+    assert.deepEqual(originalGrid.axes.map(a=>a.meep_fourier_cells),[105,135]);
+    await mesh.fill('20');
+    await table.getByRole('cell',{name:'135',exact:true}).waitFor({state:'detached'});
+    await table.waitFor();
+    const editedGrid=JSON.parse(await download('Download port grid'));
+    assert.deepEqual(editedGrid.axes.map(a=>a.meep_fourier_cells),[40,50]);
+    assert(editedGrid.axes.every(a=>a.centered_even_grid));
+    const modes=JSON.parse(await download('Download measured guide modes'));
+    assert.equal(modes.gates.both_fft_windows_agree_with_fem,true);
+    assert.equal(modes.gates.straight_phase_r20_r28,false);
+    await d.getByText('Inspect Meep port sampling',{exact:true}).click();
     for(const name of ['network.ipynb','run.py','placements.json','schematic.json','design.gds'])assert(python.includes(Buffer.from(name)));
     await d.getByText('Inspect the direct 3D electromagnetic field',{exact:true}).click();
     const measured=d.getByRole('region',{name:'Direct mask field'});
@@ -79,7 +97,7 @@ async function inspect(browser,origin,width,output){
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     return {viewport_css_px:width,ports:model.ports.map(p=>p.name),wavelength_um:model.wavelength_um,
       verified_native_coefficients:verified,gds_bytes:m.length,positive_lvs:true,connected_silicon_paths:2,native_field_shape:field.acquisition.native_shape_xy,swapped_lvs_rejected:true,
-      hierarchy_python_and_notebook_exported:true,displaced_reference_rejected:true,reopened_model_identical:true,errors,external};
+      sampled_native_indices:modes.native_indices['native-52-52'],original_fourier_dimensions:originalGrid.axes.map(a=>a.meep_fourier_cells),edited_fourier_dimensions:editedGrid.axes.map(a=>a.meep_fourier_cells),hierarchy_python_and_notebook_exported:true,displaced_reference_rejected:true,reopened_model_identical:true,errors,external};
   }finally{await page.close();}
 }
 async function main(){

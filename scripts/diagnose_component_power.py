@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from backend.dataset_catalog import historical_report_bytes, analysis_archive
+from backend.dataset_catalog import historical_report_bytes, analysis_archive, catalog
 
 from scripts.compare_loaded_ring3d import lumerical_port_spectra
 
@@ -154,11 +154,19 @@ def diagnose(directory, lumerical_file, names):
 
 
 def measured_controls(directory):
-    paths=sorted(p for revision in ('v013','v014') for case in ('ring3d','grating3d')
-                 for p in directory.glob(f'{revision}-{case}-*.json'))
+    paths={p for revision in ('v013','v014') for case in ('ring3d','grating3d')
+           for p in directory.glob(f'{revision}-{case}-*.json')}
+    root=Path(__file__).resolve().parents[1]
+    if directory.resolve()==root/'docs/verification':
+        paths.update(root/name for name,row in catalog(root).items()
+                     if row.get('role')=='historical native ring measurement'
+                     and Path(name).name.startswith(('v013-ring3d-','v014-ring3d-')))
     result=[]
-    for path in paths:
-        report=json.loads(path.read_text())
+    for path in sorted(paths):
+        receipt=historical_report_bytes(path)
+        if receipt is None:
+            raise FileNotFoundError(path)
+        report=json.loads(receipt)
         eligible = report.get('passed') or (path.name.startswith('v014-ring3d-') and report.get('measurement_complete')
                     and report.get('valid_bins',0)>0 and np.any(np.isclose(np.asarray(report['series'][report['vendor']]['wavelength_um'])
                         [np.asarray(report['series'][report['vendor']]['valid_bins'])],TARGET_UM,rtol=0,atol=1e-12)))

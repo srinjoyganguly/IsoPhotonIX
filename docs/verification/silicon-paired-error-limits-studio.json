@@ -1,0 +1,62 @@
+{
+  "schema": "isophotonix-paired-silicon-limits-studio-v1",
+  "browser": [
+    {
+      "width": 1440,
+      "samples": 5,
+      "disjoint_nm": [
+        810,
+        830
+      ],
+      "native_film_absorption_at_810": [
+        0.1260988137226583,
+        0.162607303922782
+      ],
+      "published_uncertainty_rows": 5,
+      "required_jellison_halfwidth": [
+        0.00018325086850064405,
+        0.0016459706972746955,
+        8.211175408460048e-05,
+        0.0014868708891498435,
+        0
+      ],
+      "thickness_response_verified": true,
+      "errors": [],
+      "external": []
+    },
+    {
+      "width": 390,
+      "samples": 5,
+      "disjoint_nm": [
+        810,
+        830
+      ],
+      "native_film_absorption_at_810": [
+        0.1260988137226583,
+        0.162607303922782
+      ],
+      "published_uncertainty_rows": 5,
+      "required_jellison_halfwidth": [
+        0.00018325086850064405,
+        0.0016459706972746955,
+        8.211175408460048e-05,
+        0.0014868708891498435,
+        0
+      ],
+      "thickness_response_verified": true,
+      "errors": [],
+      "external": []
+    }
+  ],
+  "python_and_executed_jupyter_identical": true,
+  "matched_full_reference": true,
+  "calculated_sha256": "553075bf8e1e3243cfd4c8f66ac26f53eadb541416ebea556e2a0bbe873d2ebd",
+  "sources": [
+    "https://isfh.de/en/datensaetze",
+    "https://github.com/LupoLab/optmat/blob/ce855a6e8d730876b05478941885c9011f7fd0bf/src/optmat/data/values/absorption/Si/jellison_1992__k_100.csv"
+  ],
+  "source_sha256": "6525a04d2d3f54ffca1532d9219a0db8249302ea980d7a3ed64d9df8c8faea63",
+  "uncertainty_samples": 5,
+  "independent_wavelengths": 4,
+  "overlapping_independent": 2
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "viewport_css_px": 1440,
+    "ports": [
+      "left_lower",
+      "left_upper",
+      "right_lower",
+      "right_upper"
+    ],
+    "wavelength_um": [
+      1.5033947623666344,
+      1.55,
+      1.5995872033023737
+    ],
+    "verified_native_coefficients": 48,
+    "gds_bytes": 3614,
+    "positive_lvs": true,
+    "connected_silicon_paths": 2,
+    "native_field_shape": [
+      306,
+      74
+    ],
+    "swapped_lvs_rejected": true,
+    "sampled_native_indices": [
+      2.438591575031769,
+      2.4893865098078085,
+      2.536441799250384
+    ],
+    "original_fourier_dimensions": [
+      105,
+      135
+    ],
+    "edited_fourier_dimensions": [
+      40,
+      50
+    ],
+    "hierarchy_python_and_notebook_exported": true,
+    "displaced_reference_rejected": true,
+    "reopened_model_identical": true,
+    "errors": [],
+    "external": []
+  },
+  {
+    "viewport_css_px": 390,
+    "ports": [
+      "left_lower",
+      "left_upper",
+      "right_lower",
+      "right_upper"
+    ],
+    "wavelength_um": [
+      1.5033947623666344,
+      1.55,
+      1.5995872033023737
+    ],
+    "verified_native_coefficients": 48,
+    "gds_bytes": 3614,
+    "positive_lvs": true,
+    "connected_silicon_paths": 2,
+    "native_field_shape": [
+      306,
+      74
+    ],
+    "swapped_lvs_rejected": true,
+    "sampled_native_indices": [
+      2.438591575031769,
+      2.4893865098078085,
+      2.536441799250384
+    ],
+    "original_fourier_dimensions": [
+      105,
+      135
+    ],
+    "edited_fourier_dimensions": [
+      40,
+      50
+    ],
+    "hierarchy_python_and_notebook_exported": true,
+    "displaced_reference_rejected": true,
+    "reopened_model_identical": true,
+    "errors": [],
+    "external": []
+  }
+]
