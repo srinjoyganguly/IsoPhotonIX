@@ -158,5 +158,56 @@
     "oas": "da2a3ec6db2f6cdfbe3bd40b4c340c7436f716890ef71a8b38e005e4d582a0bd"
   },
   "unknown_top_rejected": true,
-  "scope": "Public SiEPIC EBeam rule deck. Foundry acceptance depends on the fabrication provider."
+  "scope": "Public SiEPIC EBeam rule deck. Foundry acceptance depends on the fabrication provider.",
+  "studio": {
+    "runtime": "KLayout 0.30.2",
+    "categories": {
+      "Boundary": 1,
+      "Si_width": 1,
+      "Si_space": 1,
+      "SiN_width": 1,
+      "SiN_space": 1,
+      "M1_width": 1,
+      "M1_space": 1,
+      "M2_width": 1,
+      "M2_space": 1,
+      "MLOpen_width": 1,
+      "MLOpen_space": 1,
+      "M2_M1_overlap": 1,
+      "DT_Metal_separation": 1
+    },
+    "passing": {
+      "Boundary": 0,
+      "Si_width": 0,
+      "Si_space": 0,
+      "SiN_width": 0,
+      "SiN_space": 0,
+      "M1_width": 0,
+      "M1_space": 0,
+      "M2_width": 0,
+      "M2_space": 0,
+      "MLOpen_width": 0,
+      "MLOpen_space": 0,
+      "M2_M1_overlap": 0,
+      "DT_Metal_separation": 0
+    },
+    "coordinates_match_across_streams": true,
+    "missing_top_rejected": true,
+    "desktop_width": 1440,
+    "phone_width": 390,
+    "gds_sha256": "ffe7e90bd3d1c3d5d8d0472088c1805a19d614fb7ff0a75fbeb8546a4e929cb4",
+    "oasis_sha256": "da2a3ec6db2f6cdfbe3bd40b4c340c7436f716890ef71a8b38e005e4d582a0bd",
+    "original_deck_sha256": "341bdbd7c2aa3d67643e1f549a1c6162fdf153ed4831fe2437078b653ccab38b",
+    "procedure": "scripts/check_public_ebeam_studio.cjs",
+    "standalone_replays": {
+      "gds": {
+        "python_equals_executed_notebook": true,
+        "report_sha256": "eefe50a803224f613b92ecdb56a21cd5ad590dcb950475c394fd1dd07c25b0fc"
+      },
+      "oas": {
+        "python_equals_executed_notebook": true,
+        "report_sha256": "952ed4c3d37836c1063189b0c583c13f84087ecd80a6dca36b27112546defc2f"
+      }
+    }
+  }
 }

@@ -143,6 +143,7 @@ docs/verification/project-modal-studio.webp
 docs/verification/project-queue.json
 docs/verification/project-sweep-gap-replays.json
 docs/verification/project-sweep-grating-replays.json
+docs/verification/public-ebeam-complete-deck.json
 docs/verification/resonance-inspector-native.json
 docs/verification/resonance-inspector-protocol.json
 docs/verification/resonance-inspector-replays.json
@@ -413,6 +414,7 @@ scripts/check_measured_corner_studio.cjs
 scripts/check_measured_corners_fem.py
 scripts/check_measured_corners_tidy.py
 scripts/check_native_tests.py
+scripts/check_public_ebeam_studio.cjs
 scripts/check_ring_upper_source_halos.py
 scripts/check_sdist_contents.py
 scripts/check_sem_geometry_spread.py
