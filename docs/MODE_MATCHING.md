@@ -124,3 +124,15 @@ The admitted 500 nm source was independently time-stepped through a uniform phys
 The registered source aperture and mesh study measured sixteen native bands across eight width/grid/window combinations. At 460 nm width and 24 cells/µm, the 5 and 6.5 µm aperture indices were 1.457115 and 1.454007. At 32 cells/µm the same pair gave 1.458653 and 1.458704, both above silica by less than 0.001. Both 500 nm source settings passed on both meshes. Minimum overlap of the selected native field with the two independent EME port profiles was 0.96831 across all eight configurations. This isolates a mesh-dependent cutoff in the native launch. The registered time-domain comparison uses the 32-cell/µm, 5 µm source aperture, whose narrower-guide sign was independently reproduced at 6.5 µm. [Source mesh and aperture protocol](verification/vector-eme-third-meep-source-refinement-protocol.json) · [Independent band measurements](verification/vector-eme-third-meep-source-refinement.json)
 
 ![Signed native source and propagated third-mode fields, with 460 nm source cutoff across the two meshes](verification/vector-eme-third-meep-fields.png)
+
+### Reproduce the original near-cutoff projects
+
+The measured-waveguide download in Studio includes two editable project files in `weak-guided-port/`. Open `open-r24.json` for the original 24-cell/µm transverse model or `recovered-r20.json` for the 20-cell/µm independent port-recovery model. Each project has three tracked input modes on each side of the width step. A checksum-bound source capsule retains the original numerical implementation for each study.
+
+From that folder, `python replay.py` inspects the two configurations and sources. To calculate both studies from the supplied geometry and compare every original array, run the following command using a local interpreter with NumPy 2.4.6 and SciPy 1.17.1.
+
+```sh
+python replay.py --stage ports --solver-python /path/to/native/python --output weak-guide-run
+```
+
+Use `--stage sources` to add the two original native Meep/MPB launch measurements, or `--stage straight` to propagate the independently identified 500 nm mode through its original finite 3D guide. The latter stages require the recorded native Meep installation. The notebook exposes the same stages and plots the freshly calculated transverse field and signed-matrix power. The default review runs offline with Python's standard library.

@@ -11,6 +11,9 @@ import zipfile
 # The running service and the exported reviewer must use the same implementation,
 # even when a developer updates the checkout while an existing service is live.
 REVIEWER_SOURCE = Path(__file__).read_bytes()
+PORTABLE_ROOT = Path(__file__).resolve().parents[1]/"examples"/"weak-guided-port"
+PORTABLE_FILES = ("open-r24.json","recovered-r20.json","numerical-sources.json.gz","replay.py","replay.ipynb")
+PORTABLE_CAPSULE_SHA = "a65fb197bb64b04db384b484150380af4b654490191e073bee267a0a1d30fdbc"
 
 RECORDS = {
     "p0": "vector-eme-meep-step-protocol",
@@ -354,12 +357,24 @@ def bundle(raw, measurements):
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in raw.items():
             archive.writestr("measurements/"+name, data)
+        if PORTABLE_ROOT.is_dir():
+            files={n:(PORTABLE_ROOT/n).read_bytes() for n in PORTABLE_FILES}
+            hashes={n:hashlib.sha256(b).hexdigest() for n,b in files.items()}
+            if hashes["numerical-sources.json.gz"]!=PORTABLE_CAPSULE_SHA:
+                raise ValueError("The portable original weak-guide numerical source changed.")
+            for name,contents in files.items():
+                archive.writestr("weak-guided-port/"+name,contents)
+            archive.writestr("weak-guided-port/manifest.json",json.dumps(hashes,sort_keys=True))
         archive.writestr("inspect_evidence.py", REVIEWER_SOURCE)
         archive.writestr("inspect.ipynb", json.dumps(notebook, indent=2))
         archive.writestr("summary.json", json.dumps(summary, sort_keys=True, indent=2, allow_nan=False))
         archive.writestr("README.txt", "Run python inspect_evidence.py after extracting the archive, or open inspect.ipynb.\n"
             "The measurements directory contains solver-derived reports and preregistered controls. The script verifies their SHA-256 hashes and reconstructs the stored comparison.\n"
-            "A fresh native full-field acquisition requires the research solver environments and scripts from the IsoPhotonIX source repository.\n")
+            "When weak-guided-port is present, both editable Studio projects and their checksum-bound Python and Jupyter replay are enclosed. "
+            "To inspect them, run python weak-guided-port/replay.py. The ports stage reruns the two original six-port guides. "
+            "The sources stage adds independent Meep/MPB launch solves; straight also runs a fresh 500 nm three-dimensional guide. "
+            "Choose your local solver with --solver-python and an empty --output directory. Exact native versions are recorded in numerical-sources.json.gz. "
+            "Other independent benchmark acquisitions are available in the IsoPhotonIX research source.\n")
     return output.getvalue()
 
 
@@ -369,6 +384,13 @@ def verify_archive(folder):
     review = verified_summary(raw, measurements)
     if review != recorded:
         raise ValueError("Saved output or measured source bytes differ from the recorded review.")
+    physical=folder/"weak-guided-port"
+    if physical.is_dir():
+        manifest=json.loads((physical/"manifest.json").read_bytes())
+        if set(manifest)!=set(PORTABLE_FILES) or manifest["numerical-sources.json.gz"]!=PORTABLE_CAPSULE_SHA:
+            raise ValueError("Unexpected portable waveguide study or solver source.")
+        if any(hashlib.sha256((physical/name).read_bytes()).hexdigest()!=manifest[name] for name in PORTABLE_FILES):
+            raise ValueError("An exported physical waveguide project, notebook or measured numerical source changed.")
     return review
 
 

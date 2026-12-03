@@ -75,6 +75,20 @@ class VectorEvidenceTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"signed reference-plane"):
                 verified_summary(raw, parsed)
 
+    def test_portable_weak_projects_include_original_sources_and_detect_changed_field_code(self):
+        payload=TestClient(app).get('/api/modes/vector-eme/benchmarks?archive=true')
+        with tempfile.TemporaryDirectory() as place, zipfile.ZipFile(io.BytesIO(payload.content)) as archive:
+            root=Path(place);archive.extractall(root)
+            project=root/'weak-guided-port'
+            self.assertTrue((project/'replay.ipynb').is_file())
+            done=subprocess.run([sys.executable,'-I',str(project/'replay.py')],capture_output=True,text=True,timeout=30)
+            self.assertEqual(done.returncode,0,done.stderr)
+            self.assertEqual({k:v['signed_arrays'] for k,v in json.loads(done.stdout)['projects'].items()},
+                             {'open-r24':8,'recovered-r20':8})
+            cp=project/'numerical-sources.json.gz';cp.write_bytes(cp.read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError,'numerical source changed'):
+                verify_archive(root)
+
     def test_radiation_outcomes_bind_the_original_port_and_independent_field(self):
         measurements=Path(__file__).resolve().parents[1]/"docs"/"verification"
         raw,parsed=read_records(measurements)
