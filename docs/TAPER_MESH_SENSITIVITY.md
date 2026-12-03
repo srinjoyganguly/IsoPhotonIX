@@ -11,7 +11,7 @@ all four entries. **Download mesh comparison JSON** includes the per-wavelength
 changes, validity flags, solver versions, physical planes and file hashes.
 The browser and CLI use the same calculation.
 
-![Original workbench view of mesh changes for a finite taper](verification/v010-taper-mesh-browser.png)
+![Original workbench view of mesh changes for a finite taper](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-taper-mesh-browser.png)
 
 ## Compare exported results from the command line
 

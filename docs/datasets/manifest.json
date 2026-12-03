@@ -25,544 +25,16 @@
       "git_blob": "1048f44ac1514ca3363790e4956aafc7002272c7"
     },
     {
-      "path": "docs/verification/v010-passive-cavity-traces.npz",
-      "bytes": 48379,
-      "sha256": "9cba9354f552a609b3944a53b54b86de179dfc6ae63d7263514da3c89ca52a04",
-      "git_blob": "eeaba7e2a20a6866ee93e1d64fc02ace82f4f77a"
-    },
-    {
-      "path": "docs/verification/v011-grating-ansys-article-r28-arrays.npz",
-      "bytes": 1342,
-      "sha256": "ef1947bcbe3420acf877e1edeaf0192abce217d4444245b51d1c5c701f2aadbe",
-      "git_blob": "3412db2ed76e37f16091be05420ab0c4317803dd"
-    },
-    {
-      "path": "docs/verification/v011-grating-ansys-article-r40-arrays.npz",
-      "bytes": 1344,
-      "sha256": "e7fcdbfad5b510c8559b62964ecd836395f7658b512eb47b6d77d25a89a261db",
-      "git_blob": "c9be4c561b3b04f34340227924b04429a158d191"
-    },
-    {
-      "path": "docs/verification/v011-grating-ansys-output-r40-arrays.npz",
-      "bytes": 1737,
-      "sha256": "92ed96d1d54225ea39a1a4015b71ffd5ef4108f290eeabf2efa249e137f315b5",
-      "git_blob": "dae72348529b1ac4bde972da8be85ca3fe23ec26"
-    },
-    {
-      "path": "docs/verification/v011-grating-ansys-output-r60-arrays.npz",
-      "bytes": 1738,
-      "sha256": "c693365a5a833a9315fe292374a758e91d8333f0f29667a41b606c186d6ab332",
-      "git_blob": "e33373ba26e10ef9a21ab8d453b2598e4b69b1ae"
-    },
-    {
-      "path": "docs/verification/v011-grating-ansys-project-r40-arrays.npz",
-      "bytes": 1344,
-      "sha256": "bfd9bcdc45457be3c8c4f11d6c8fb77d25ab008166ad56986be36cc6f94a0516",
-      "git_blob": "6a4b340183c9d9170f6ea742ae948ef8e577da01"
-    },
-    {
-      "path": "docs/verification/v011-grating-ansys-project-r60-arrays.npz",
-      "bytes": 1340,
-      "sha256": "1be6dbe6b603c1f62abe852a097a56d3976dfae0ed49fec823d42f9d057a84e6",
-      "git_blob": "b4ca77cd2d932fb158508b81d8910ee44bd6d8e2"
-    },
-    {
-      "path": "docs/verification/v011-grating-arrays.npz",
-      "bytes": 30283,
-      "sha256": "7e2f5dea2c202540352a860bb1b6db70dfe84d226f505d8d752f65f4d9e4312e",
-      "git_blob": "1364fa1024575e085b6e4d171019db8fae4a6ba8"
-    },
-    {
-      "path": "docs/verification/v011-grating-compact-gui.npz",
-      "bytes": 1354,
-      "sha256": "1f545012226e9fe36e4ca24511d0591e3c21802c5f5aca4305e24dcc20039c03",
-      "git_blob": "7643fae4acc66d2e5c478855e0f8b7b14f4cfc4e"
-    },
-    {
-      "path": "docs/verification/v011-grating-compact-tidy3d-arrays.npz",
-      "bytes": 1352,
-      "sha256": "662e3be0c7a51548b02aa4798da77142e62f10392581e1f9bacabf29e0e03d35",
-      "git_blob": "717c084fd76676c376ab852f8ad2aefa2d57d1b9"
-    },
-    {
-      "path": "docs/verification/v011-grating-guided-lumerical-r40-arrays.npz",
-      "bytes": 2210,
-      "sha256": "d695d807c33e1f78d75b854ce1fbb57e28a0cbe6ccae708ba0f6e83b237baa99",
-      "git_blob": "cc32d923772870a270dc60ee86b782e6cd82f174"
-    },
-    {
-      "path": "docs/verification/v011-grating-guided-lumerical-r40-long-arrays.npz",
-      "bytes": 2198,
-      "sha256": "4ea6e6ac954609aa3f85e12c982ecc6e49331fecf6aba19dc0afa4751ea78232",
-      "git_blob": "c1a37ea9975b3c770d2f284143a69284939f8cd8"
-    },
-    {
-      "path": "docs/verification/v011-grating-guided-tidy3d-r40-arrays.npz",
-      "bytes": 2204,
-      "sha256": "894f213cde3b814215f19bf46b3c76dadfc95d69b7546f0c9045b2afd7e1b2ca",
-      "git_blob": "c6b2f9968b3ff4b56bbf82c52b124b6077154751"
-    },
-    {
-      "path": "docs/verification/v011-multimode-finite.npz",
-      "bytes": 14358,
-      "sha256": "621f797a75969f159f75938d12b313fdb13bbc3d2842e6a4ea222bc6bd0d0ae9",
-      "git_blob": "d07c278b483f46e73eb94445e2b2a315056bb365"
-    },
-    {
-      "path": "docs/verification/v011-multimode-planar.npz",
-      "bytes": 22823,
-      "sha256": "9f2277baeeb575ed943e05bed6c0a698c7a5a28925ce7d66b36fa4ba4509f628",
-      "git_blob": "be77de93a6fde4ef654e46c6e1cc80016c057b4b"
-    },
-    {
-      "path": "docs/verification/v011-published-splitter.npz",
-      "bytes": 12088,
-      "sha256": "42752ec86ecb826adfa386c0a8094d86ceaf81127e31b9f0185cb23f53763b54",
-      "git_blob": "2cb25c790a1de525181312413a921bb24abde3ac"
-    },
-    {
-      "path": "docs/verification/v011-published-y-photonforge-r20.npz",
-      "bytes": 2342,
-      "sha256": "602022f091b989cde75ff79f7a85c735392d86719f46e51e6a69550274706f67",
-      "git_blob": "73b0d0b9e26428916550bac11d911c550be21d7e"
-    },
-    {
-      "path": "docs/verification/v011-ring-aligned-lumerical-r50-arrays.npz",
-      "bytes": 241790,
-      "sha256": "e2c487ab3a7bdf6f620bb4cc37042b38bea118e4e01542e21c22eae59c6b31b1",
-      "git_blob": "a68da5acc7cf43af847180551a13b6d48f936de4"
-    },
-    {
-      "path": "docs/verification/v011-ring-aligned-tidy3d-r100-arrays.npz",
-      "bytes": 234678,
-      "sha256": "439f852c655ea2f86ccf60745516ddaf94b05105d04227fd1d6f1a6fcdfa5966",
-      "git_blob": "6aee3084cbc6da15c4febd75974e67a1800c6634"
-    },
-    {
-      "path": "docs/verification/v011-ring-aligned-tidy3d-r50-arrays.npz",
-      "bytes": 234079,
-      "sha256": "9fdc03afe966b3208563e8f930d85df2e34d7c12e9ac078827799da92650463c",
-      "git_blob": "1a76c27b6f9420dfde6fec8fef8e3cc36b814641"
-    },
-    {
-      "path": "docs/verification/v011-ring-bare-fsr-arrays.npz",
-      "bytes": 475988,
-      "sha256": "dfab5a9fd21ed472a9d0b708c77ff181c10cdd9b3bb2a1660e312e6abde9a02e",
-      "git_blob": "470840ccc25bf70b6e4c083c9d44b4c92cff65fc"
-    },
-    {
-      "path": "docs/verification/v011-ring-loaded-lumerical-fine-arrays.npz",
-      "bytes": 248570,
-      "sha256": "2a16b083344c157f9ecffc6043f4e5b3450eb3e513882498fe70bd255b47bdb5",
-      "git_blob": "089619c895ea44e3dd48ee97c9d448b3b68f5e95"
-    },
-    {
-      "path": "docs/verification/v011-ring-loaded-tidy3d-fine-arrays.npz",
-      "bytes": 301976,
-      "sha256": "a3e4bb2412a5b69cc23e2abe4f1603a67708bf070240491593176ec664480ff2",
-      "git_blob": "3f8c599fe0f5ee10861d03267a71a023f9373998"
-    },
-    {
-      "path": "docs/verification/v011-ring-loaded-tidy3d-short-fine-arrays.npz",
-      "bytes": 248726,
-      "sha256": "fc3cb352dda47d911b2f48ad3382ea10b29d3263b2e63c83ab2ed719e301bb99",
-      "git_blob": "9bf6fe1cc569fa6a07f590e605f74ef0d99b3564"
-    },
-    {
       "path": "docs/verification/v012-calibrated-index.json",
       "bytes": 18336848,
       "sha256": "b4be6e0bc88bf82d2b3efccc78028f237b3d80af5056c0ca8ee37314112f0289",
       "git_blob": "3bd4466a1cc2468221a3b7aed279a43233dd6424"
     },
     {
-      "path": "docs/verification/v012-coupler-cuda28-arrays.npz",
-      "bytes": 1145,
-      "sha256": "b60811f0119503203807cdf10b85922be515d500c60c5a2b1d0a8bc614fbc0bc",
-      "git_blob": "535a47f97c1a8b40c624e392d70abad1eb3fd521"
-    },
-    {
-      "path": "docs/verification/v012-grating-lumerical-rejected-source-pair-arrays.npz",
-      "bytes": 3501617,
-      "sha256": "34a191e7cc256c5521ce021b5f1256f32ab2dd7867889889ceba3f2d427df204",
-      "git_blob": "3d39de91cd1d771a0cde6818a91adeafad94c65e"
-    },
-    {
-      "path": "docs/verification/v012-grating-tidy-rejected-source-pair-arrays.npz",
-      "bytes": 3246810,
-      "sha256": "9e27dbb598d358d1df3d74ba2432de9e7e027be890d54043ec97a05971aeb7a1",
-      "git_blob": "396ab7d9894eafe8a1d7cad9ae5fa4ca5da98657"
-    },
-    {
-      "path": "docs/verification/v012-grating3d-compact-narrow-r12-arrays.npz",
-      "bytes": 2721748,
-      "sha256": "06ccef97782fe20d486c2f29c15689329d7432f9f3eeb6e01096b40bebf4c760",
-      "git_blob": "e4faedff46c09bb8de1285b500ee0c7ba725c5ab"
-    },
-    {
-      "path": "docs/verification/v012-grating3d-compact-r12-arrays.npz",
-      "bytes": 2713475,
-      "sha256": "6bb9403ab95ba82e3dd4077d74c4214ce59c1b61828f5e080c9b088c02b29458",
-      "git_blob": "e9e36c09e3d32c3b44f17e45b5f8993f61f187a8"
-    },
-    {
-      "path": "docs/verification/v012-grating3d-compact-r16-arrays.npz",
-      "bytes": 4567196,
-      "sha256": "5a727519c7b60446612a9025f2d58bcf69d2767e7e83c568dbd68e0ac3d55dae",
-      "git_blob": "e1ffa6580ed9752479b45f51647eacb619b19c2f"
-    },
-    {
-      "path": "docs/verification/v012-grating3d-compact-radiation-r12-arrays.npz",
-      "bytes": 4001196,
-      "sha256": "b41e0c2d21812aa97c205b1d982e412155e50fbde2ba3215989d912204ba7abb",
-      "git_blob": "0030f4f78d900148aea8e81fcfc44bf55d002c04"
-    },
-    {
-      "path": "docs/verification/v012-grating3d-lumerical-r12-arrays.npz",
-      "bytes": 27279163,
-      "sha256": "99ed493d7746c0a996b018e9a3fb0ca31a9669c26a95b6acdd4b18d0a6cc5992",
-      "git_blob": "c215c0e56835653379ea02058b7e5605659dc4a0"
-    },
-    {
-      "path": "docs/verification/v012-grating3d-lumerical-r14-arrays.npz",
-      "bytes": 37215893,
-      "sha256": "e7468cf762e887261a78fa51e3f1909926dc7eb6fdbcd1dfc031f71450b0ed0f",
-      "git_blob": "bc268d52ff02eedd551e613fa965f590614443c1"
-    },
-    {
-      "path": "docs/verification/v012-grating3d-tidy3d-r12-arrays.npz",
-      "bytes": 20010313,
-      "sha256": "70bedf2c162edf5b37fd9a370aeed26bfa60bcfbc29a56a31642d665d0da7e8c",
-      "git_blob": "4f0b85435ff4bc8664711c9956851eba8c425a20"
-    },
-    {
-      "path": "docs/verification/v012-grating3d-tidy3d-r14-arrays.npz",
-      "bytes": 27241497,
-      "sha256": "cf78e3912ec47ef4c71f286da6ffc92b3b3f4534a78e687b0bbb45b5548deeb9",
-      "git_blob": "5cefe8ad3af65b5c303e74e30a2608fb1c2ed427"
-    },
-    {
-      "path": "docs/verification/v012-layout-ports-arrays.npz",
-      "bytes": 555592,
-      "sha256": "cfb1403674301af8c4c21e009ae3f07489faa92bcc8a1981fd1c89a53221dc78",
-      "git_blob": "06e4cd55c38877462fe34e38ecad29652058d98d"
-    },
-    {
-      "path": "docs/verification/v012-layout-ports3d-arrays.npz",
-      "bytes": 784274,
-      "sha256": "cec8fda0b52744e0f3973864b513cff607d2273098529a3545e745879cbed390",
-      "git_blob": "68f2157295b2fcc504e0ea2c9e4a5fdc473d1bcd"
-    },
-    {
-      "path": "docs/verification/v012-planar-tm-arrays.npz",
-      "bytes": 2563328,
-      "sha256": "be8efbe0505949ec37f1549532be4aaf9a1cdc2791c3268fc4267c04fe9c5678",
-      "git_blob": "ac8b7ba1260053e2e34f785771af9f06f799f87f"
-    },
-    {
-      "path": "docs/verification/v012-ring3d-lumerical-r16-t1600-arrays.npz",
-      "bytes": 5884078,
-      "sha256": "412ad59b71043d9e492a98279727cd1645753e56f534b167ab3ba55ef5732e46",
-      "git_blob": "6ca8c685766e0928cf56bfd08f3ec3c18d3c7ecb"
-    },
-    {
-      "path": "docs/verification/v012-ring3d-lumerical-r16-t3200-aperture36c-arrays.npz",
-      "bytes": 8544605,
-      "sha256": "395b1a7f02f3cc27904fdb4a828dd2fbc7a4a95ff6070ef6b3fcef2cb0198137",
-      "git_blob": "3b15694552cc85b38bf632ef4b68ad2e6d0977f8"
-    },
-    {
-      "path": "docs/verification/v012-ring3d-lumerical-r16-t3200-arrays.npz",
-      "bytes": 7368210,
-      "sha256": "b792e3c8bd3be09921d2fb5fd78593e44873020a137046cc28aedff338388ab1",
-      "git_blob": "a0b927be961916e63a817f20353208f3d8330f1c"
-    },
-    {
-      "path": "docs/verification/v012-ring3d-lumerical-r16-t3200-pml14c-arrays.npz",
-      "bytes": 7548992,
-      "sha256": "c22e28276f6b118baf15c8e9c0a103eec20ef101c301475d9da21f9358c5ba51",
-      "git_blob": "13fd7851a52e4d8f7356a81046d2f5e1265c35db"
-    },
-    {
-      "path": "docs/verification/v012-ring3d-lumerical-r20-t3200-arrays.npz",
-      "bytes": 8624340,
-      "sha256": "39d2549a62f1191e340ba8faef4e4f2b7fef6fbff926111656ad05bb24a1e77f",
-      "git_blob": "7a943fdad717e024012028b1803beee9ce8eb796"
-    },
-    {
-      "path": "docs/verification/v012-ring3d-lumerical-r24-t3200-arrays.npz",
-      "bytes": 11965235,
-      "sha256": "eed5ae97b83f67346dcb5cd66c6eef355c8b6dad472f57bf65ba7c309f56b2ac",
-      "git_blob": "5c3ed19d89b28fc71fc522c0212c699a3c889d01"
-    },
-    {
-      "path": "docs/verification/v012-ring3d-tidy3d-r16-t2700-arrays.npz",
-      "bytes": 7153663,
-      "sha256": "5a9153ba942def2559b41672be2134204f6a195b0dca2230a2d2acde272f8712",
-      "git_blob": "99808033937f00d51626dd717f256908442d1e17"
-    },
-    {
-      "path": "docs/verification/v012-ring3d-tidy3d-r16-t4800-arrays.npz",
-      "bytes": 9087452,
-      "sha256": "e313e264c02f058e3e9eb9c3f4d72d05d7d6e7b45bd7e332807fa4cb04c9c154",
-      "git_blob": "d1dcdb393d763d4772be72d99dae3545e26fca91"
-    },
-    {
-      "path": "docs/verification/v012-ring3d-tidy3d-r20-t4800-arrays.npz",
-      "bytes": 11703617,
-      "sha256": "b68e412bdae7373222e74298a9eda1e58916990aee1cc3b6b7eb2249f8c5922c",
-      "git_blob": "570fde237b744be55234a072209d95d9a4725809"
-    },
-    {
-      "path": "docs/verification/v012-splitter-cuda28-arrays.npz",
-      "bytes": 1083,
-      "sha256": "5851c1b940115dc53d8425e833ae4efd4f21a13a024aae060d89f43cc1151858",
-      "git_blob": "05cac0ee6ff96f4d034c631ccf76defc7b1f87b5"
-    },
-    {
-      "path": "docs/verification/v013-grating-notebook-replays-changed-arrays.npz",
-      "bytes": 3375,
-      "sha256": "efef9489c2e90d8edc3f91884f3ee5af9f906beb8b1028458a20719284e03115",
-      "git_blob": "1dcde1290c8d8cea107f287f3d302bcd7ade3837"
-    },
-    {
-      "path": "docs/verification/v013-grating3d-lumerical-dense-direct-yee-r12-arrays.npz",
-      "bytes": 8085276,
-      "sha256": "864e36548d6dc5252e1aa4b7dbf84278726413357901cded377dae8a28c16379",
-      "git_blob": "ca0f350f3f7146385ad4e15f4c3a169a479d44c7"
-    },
-    {
-      "path": "docs/verification/v013-grating3d-lumerical-dense-volume-average-r12-arrays.npz",
-      "bytes": 8076762,
-      "sha256": "71957905800f740e29d182932d94df2425d1fbc2bac73c8e41a6f2017f64ac2c",
-      "git_blob": "b0c99bbea1aee2d59c9a063eb85f65829fc6da6c"
-    },
-    {
-      "path": "docs/verification/v013-grating3d-lumerical-direct-r12-arrays.npz",
-      "bytes": 27306897,
-      "sha256": "0fedb26012611136120e2ddf19c2a6245cf993fd52fd5cae77943b634c59e903",
-      "git_blob": "1173ad0b6145c2315fae09a50fc3b81e13c87d3e"
-    },
-    {
-      "path": "docs/verification/v013-grating3d-lumerical-direct-r14-arrays.npz",
-      "bytes": 37245689,
-      "sha256": "633edcea57fffbcb928c9e0de4c714c81606c4501fd78282446d576cbdf5081e",
-      "git_blob": "ea10f7629defd22079aa5541a179cb5d32895ded"
-    },
-    {
-      "path": "docs/verification/v013-palik-slab-r16-arrays.npz",
-      "bytes": 61684,
-      "sha256": "7a489035da39f5ac0104fb742d9a524e1e00fab3f4f41ab45001f83ae1d1867a",
-      "git_blob": "5381ba14ea744d68abaa09f8daa872c2a8016a2a"
-    },
-    {
-      "path": "docs/verification/v013-palik-slab-r48-arrays.npz",
-      "bytes": 181494,
-      "sha256": "d4874c4fd89ee2cde5f2613e6a09f94dcb1029be60473d37de4d8ae6a8a3c69d",
-      "git_blob": "b21730cfbf29c0366f4bbdc5f6d6be0159e2ebe1"
-    },
-    {
-      "path": "docs/verification/v013-palik-slab-r96-arrays.npz",
-      "bytes": 359118,
-      "sha256": "59666581b0cff1e8ee2ebad0f78af3ca3c2e85f98108673003e11cc575dbda25",
-      "git_blob": "bb30bf6132ca8389f0ffe743187cc58818dbc6a2"
-    },
-    {
-      "path": "docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area-arrays.npz",
-      "bytes": 7383405,
-      "sha256": "adf95f50b94eb001d1a9bea588c19e2007b3fbbf8013515efa3fd3cba667c687",
-      "git_blob": "22a03a700b3a74811a67427b0e83a3e399bcc67d"
-    },
-    {
-      "path": "docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area-palik-ade-arrays.npz",
-      "bytes": 7396736,
-      "sha256": "1b4c161f2a8a723483396e9d2a8dda23ad3d2e43dfb8ffbf8667d6b115417e3f",
-      "git_blob": "f5ceeae9617410284d5d1b8099aaec4755ba42e3"
-    },
-    {
-      "path": "docs/verification/v013-ring3d-lumerical-r20-t3200-exact-area-arrays.npz",
-      "bytes": 8634138,
-      "sha256": "b6a3af4430e24dfca00e5ab6e92eb2d2b8d949b740a14e886b39aa47577eed9a",
-      "git_blob": "d30b91258408a2e8c2887dff1a54eecf6fa078d3"
-    },
-    {
-      "path": "docs/verification/v013-ring3d-tidy3d-r16-t4800-exact-area-arrays.npz",
-      "bytes": 9195193,
-      "sha256": "a4b3df34ed864bec5ee5866cb0c5b48ace574d5d58f2080c653989531a95780c",
-      "git_blob": "0ce1c5488d5f3c5ee6ceb9ba0ca770727ed2c9a5"
-    },
-    {
-      "path": "docs/verification/v014-coupler-polygon-cuda16-arrays.npz",
-      "bytes": 1143,
-      "sha256": "f35ff9e819f67da5ab7cf9e9d3c4611af0f11da6487b6ca7b1cb2f0fb6b163b4",
-      "git_blob": "b23418e2de3b2863d14da447dcf763946c1c576f"
-    },
-    {
-      "path": "docs/verification/v014-coupler-polygon-cuda20-arrays.npz",
-      "bytes": 1142,
-      "sha256": "83e28d2eda3c23ab5165795a0c2697bcda967d51aede1848d3eb48032c081a99",
-      "git_blob": "c7f84295926a6ae97415f65f84d4f6ecb80c8824"
-    },
-    {
-      "path": "docs/verification/v014-coupler-polygon-cuda24-arrays.npz",
-      "bytes": 1143,
-      "sha256": "3cd76e5e55571560b03ba480265f5e8e544fbd3cccda7ec2b9e00eb83c7374e3",
-      "git_blob": "3c913f48e5ee5b95e496fa4bb7315da1283fcaec"
-    },
-    {
-      "path": "docs/verification/v014-coupler-polygon-cuda24-left_upper-arrays.npz",
-      "bytes": 1142,
-      "sha256": "acc8fd52e3986c3dd321c3afbf35e2f2b8465d2380b989e5ee9c9eac6b7198c2",
-      "git_blob": "8eb7f88d6d51b5f2e5729ba7d9f86852f615c5df"
-    },
-    {
-      "path": "docs/verification/v014-coupler-polygon-cuda24-right_lower-arrays.npz",
-      "bytes": 1144,
-      "sha256": "5f71201676a203560ade749b1383a6f98b63fa24351c11d4d3d721c5bd90aa18",
-      "git_blob": "34c075129ca7bbb1b142922109238a95d23122ca"
-    },
-    {
       "path": "docs/verification/v014-coupler-z-origin-monitors.zip",
       "bytes": 4799472,
       "sha256": "6517473d511ff4cb24acad7767cbfe6496fb2f97f33173aff75d97eff5c02165",
       "git_blob": "63cf7e0206983110dbfa103e4420438bf31f9374"
-    },
-    {
-      "path": "docs/verification/v014-grating3d-compact-narrow-return-windows-r12-arrays.npz",
-      "bytes": 2720313,
-      "sha256": "96f156d617460a05dac7e8a55a12bc306ccd9d8771ceb8a216c311291946e2ba",
-      "git_blob": "ca4cfe8c764c806652568599cb739e78df4ad0dc"
-    },
-    {
-      "path": "docs/verification/v014-grating3d-lumerical-direct-r16-arrays.npz",
-      "bytes": 48502209,
-      "sha256": "bfc5f0a1301f223a576ecbf8bf61fa8acded3b389d18bdbdbbd7e2af8f054d03",
-      "git_blob": "4fd9c94663df0a243362070fd71a9b0d3568c800"
-    },
-    {
-      "path": "docs/verification/v014-grating3d-lumerical-mirror-control-r12-arrays.npz",
-      "bytes": 20522283,
-      "sha256": "5121f0f82599afcf0d538301cdc4110b687f37939bfbb561ae99b65cc6603ef8",
-      "git_blob": "45453d9b8daa9601e57e01525994e90b738ac186"
-    },
-    {
-      "path": "docs/verification/v014-grating3d-lumerical-mirror-r20-arrays.npz",
-      "bytes": 57540604,
-      "sha256": "279a73cfb9f4275af0b3be37d0ccee6f4a81bcf99649b09f1a84f5b7ea8e5578",
-      "git_blob": "47f3f8232181ed8150f028da6064650f7057a0b7"
-    },
-    {
-      "path": "docs/verification/v014-grating3d-lumerical-mirror-r20-return-windows-arrays.npz",
-      "bytes": 57542410,
-      "sha256": "7cf219dd6ab6e135b6011bfa692fa12a4b66c42f6fca46b52abc965576eb828c",
-      "git_blob": "d08cb1a7df517199a9bc82f6ac2bf48ce13b67a2"
-    },
-    {
-      "path": "docs/verification/v014-grating3d-tidy3d-full-control-r12-arrays.npz",
-      "bytes": 19954501,
-      "sha256": "76732cbdb3999be434df9d1aca404ae51679d6095879755578590583577aa738",
-      "git_blob": "2df2452bafcaf6fa2debf70d973f0ba7f32370ea"
-    },
-    {
-      "path": "docs/verification/v014-grating3d-tidy3d-mirror-control-r12-arrays.npz",
-      "bytes": 14595697,
-      "sha256": "80b4a4ae94b4af1102101f910e225ace4dffb6e2d0b680ec1e0cf5b5e75a2ef3",
-      "git_blob": "5f7b5977ba19ba9631d2925821178584e9b751d2"
-    },
-    {
-      "path": "docs/verification/v014-grating3d-tidy3d-mirror-r16-arrays.npz",
-      "bytes": 26073098,
-      "sha256": "df4aa81c4b61a28e56ade1494e1de0f1c2e0bc3baea2785ae774f0777ffb4561",
-      "git_blob": "d5f4d2053e792bbf41d5de57bbe54286e1e85c90"
-    },
-    {
-      "path": "docs/verification/v014-grating3d-tidy3d-mirror-r16-resolved-return-arrays.npz",
-      "bytes": 26076030,
-      "sha256": "568b10df4690c861348204f73e50ef56602c7632f16502945d542e6229f47cbb",
-      "git_blob": "08666c0acf75d9cc8f63b877ec8fd15baa035a6c"
-    },
-    {
-      "path": "docs/verification/v014-grating3d-tidy3d-mirror-r16-return-windows-arrays.npz",
-      "bytes": 26075464,
-      "sha256": "ad9209240c70a49fa5134d442bbb9249d3a666443a7c3ee86faa0af02ed4ecc1",
-      "git_blob": "7b9b35b8c439cca0ea64effd1e08c228959f5970"
-    },
-    {
-      "path": "docs/verification/v014-ring3d-lumerical-r16-t3200-wall-tensor-arrays.npz",
-      "bytes": 6697759,
-      "sha256": "c41cf5bf28f74a52f8238ec508f980c83da1f6746e5c7eceb413dfa20e12c5dc",
-      "git_blob": "fce7a48e27623b7d6ea298b12095853f77b81085"
-    },
-    {
-      "path": "docs/verification/v014-ring3d-lumerical-r16-t6000-wall-tensor-arrays.npz",
-      "bytes": 9294860,
-      "sha256": "a4824eb537fd83aa85bbba08c27e47e27d5f8c17fa95b9ec0166d2a98fe3d2f3",
-      "git_blob": "042f291af0d34ac33d8670abe618d5525b2b971c"
-    },
-    {
-      "path": "docs/verification/v014-ring3d-lumerical-r20-t3200-reciprocal-wall-arrays.npz",
-      "bytes": 7768228,
-      "sha256": "3df5cd665236045d46adb3124acfd83031a9a5e7bbc6e3d1b04ab740db752b73",
-      "git_blob": "266c254ee4a5d47c8f5579f96c5ec54f5ad9fd05"
-    },
-    {
-      "path": "docs/verification/v014-ring3d-lumerical-r20-t3200-wall-tensor-arrays.npz",
-      "bytes": 7750102,
-      "sha256": "962f0c1571fc9bb268b600615b34d0d00b175e8e210f043faa30593ffcf543e4",
-      "git_blob": "20613ce1182d47ea09bc75280d4bc455c85e9ea0"
-    },
-    {
-      "path": "docs/verification/v014-ring3d-lumerical-r24-t3200-reciprocal-wall-arrays.npz",
-      "bytes": 10759877,
-      "sha256": "54bc09034fd81e6795d580062517bc5f11947585e3a97a2b44c6008e0d817bda",
-      "git_blob": "397f884768c3b18dc85d8ea13845faf4975fe66d"
-    },
-    {
-      "path": "docs/verification/v014-ring3d-lumerical-r24-t3200-wall-tensor-arrays.npz",
-      "bytes": 10739972,
-      "sha256": "ba326ba00e420a180e86239ebf7e78085515e16318338ebdd89b6bc4a69b930a",
-      "git_blob": "303acb51e82fcb414ff24126421f08cf7d1f8a56"
-    },
-    {
-      "path": "docs/verification/v014-ring3d-tidy3d-r16-t4800-wall-tensor-arrays.npz",
-      "bytes": 8594910,
-      "sha256": "4c4ddf9bab4dc4be22671f927209efa1061c1d25d96d7d196b74b84362049fe0",
-      "git_blob": "0b64bd4da21283adae27911e3cd4dd83ae8b05fb"
-    },
-    {
-      "path": "docs/verification/v014-ring3d-tidy3d-r20-t4800-wall-tensor-arrays.npz",
-      "bytes": 11059281,
-      "sha256": "9672ca93d6ffefb26b18ca55b99c5843ebb96ce902a37d484f9d9a79a50c69fd",
-      "git_blob": "c1df0bcd96b0ed8d4fe0635a92c03acf49924017"
-    },
-    {
-      "path": "docs/verification/v014-splitter-polygon-cuda16-arrays.npz",
-      "bytes": 1082,
-      "sha256": "b7f46e0c1fd3fd5e49bac1c1fd5dab2d68b4a4e5ad0f7fdedeee51b6e51528ab",
-      "git_blob": "ed3a31611c113a8c103cdacaa4af61be549d9ad6"
-    },
-    {
-      "path": "docs/verification/v014-splitter-polygon-cuda20-arrays.npz",
-      "bytes": 1083,
-      "sha256": "97c933ac4c70ea916f55567a6188a63c06dda08367df4dd13382de773bc62033",
-      "git_blob": "a7984ed3a836806112ec9475bf54fd9f697c5fd9"
-    },
-    {
-      "path": "docs/verification/v014-splitter-polygon-cuda24-arrays.npz",
-      "bytes": 1083,
-      "sha256": "f293e26fe01305903958b49075532f94234cda78a8d3a976f542cb2f353f5e8d",
-      "git_blob": "8a92c4463aff2e09874782f1fe2d1d37c8730eb1"
-    },
-    {
-      "path": "docs/verification/v014-splitter-polygon-cuda24-right_lower-arrays.npz",
-      "bytes": 1093,
-      "sha256": "b68ffd97d11a694d9e34d04aaf8568a0f2ee02dc9614145d77662ecf127fdccb",
-      "git_blob": "4a93207049b4be56fd7d64910dd5ebe6df560fce"
-    },
-    {
-      "path": "docs/verification/v014-splitter-polygon-matrix-gui16-arrays.npz",
-      "bytes": 1942,
-      "sha256": "aed8811aecbf2285bc3d18e3544c33eda66e343678e3a2b3fe1b62f88f68af9e",
-      "git_blob": "86f763406fb4c0f404751704ea7ff636c36e89f7"
     }
   ],
   "external_entries": [
@@ -616,6 +88,877 @@
       "licensing": "Project numerical output; see accompanying vendor-reference provenance in docs/verification/v011-ring.json, baseline LICENSE and CREDITS.md.",
       "reproduction_guide": "docs/RING_GRATING_CALIBRATION.md",
       "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v010-passive-cavity-traces.npz",
+      "bytes": 48379,
+      "sha256": "9cba9354f552a609b3944a53b54b86de179dfc6ae63d7263514da3c89ca52a04",
+      "git_blob": "eeaba7e2a20a6866ee93e1d64fc02ace82f4f77a",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-grating-ansys-article-r28-arrays.npz",
+      "bytes": 1342,
+      "sha256": "ef1947bcbe3420acf877e1edeaf0192abce217d4444245b51d1c5c701f2aadbe",
+      "git_blob": "3412db2ed76e37f16091be05420ab0c4317803dd",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-grating-ansys-article-r40-arrays.npz",
+      "bytes": 1344,
+      "sha256": "e7fcdbfad5b510c8559b62964ecd836395f7658b512eb47b6d77d25a89a261db",
+      "git_blob": "c9be4c561b3b04f34340227924b04429a158d191",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03",
+      "regression_fixture": true
+    },
+    {
+      "path": "docs/verification/v011-grating-ansys-output-r40-arrays.npz",
+      "bytes": 1737,
+      "sha256": "92ed96d1d54225ea39a1a4015b71ffd5ef4108f290eeabf2efa249e137f315b5",
+      "git_blob": "dae72348529b1ac4bde972da8be85ca3fe23ec26",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03",
+      "regression_fixture": true
+    },
+    {
+      "path": "docs/verification/v011-grating-ansys-output-r60-arrays.npz",
+      "bytes": 1738,
+      "sha256": "c693365a5a833a9315fe292374a758e91d8333f0f29667a41b606c186d6ab332",
+      "git_blob": "e33373ba26e10ef9a21ab8d453b2598e4b69b1ae",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03",
+      "regression_fixture": true
+    },
+    {
+      "path": "docs/verification/v011-grating-ansys-project-r40-arrays.npz",
+      "bytes": 1344,
+      "sha256": "bfd9bcdc45457be3c8c4f11d6c8fb77d25ab008166ad56986be36cc6f94a0516",
+      "git_blob": "6a4b340183c9d9170f6ea742ae948ef8e577da01",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-grating-ansys-project-r60-arrays.npz",
+      "bytes": 1340,
+      "sha256": "1be6dbe6b603c1f62abe852a097a56d3976dfae0ed49fec823d42f9d057a84e6",
+      "git_blob": "b4ca77cd2d932fb158508b81d8910ee44bd6d8e2",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-grating-arrays.npz",
+      "bytes": 30283,
+      "sha256": "7e2f5dea2c202540352a860bb1b6db70dfe84d226f505d8d752f65f4d9e4312e",
+      "git_blob": "1364fa1024575e085b6e4d171019db8fae4a6ba8",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03",
+      "regression_fixture": true
+    },
+    {
+      "path": "docs/verification/v011-grating-compact-gui.npz",
+      "bytes": 1354,
+      "sha256": "1f545012226e9fe36e4ca24511d0591e3c21802c5f5aca4305e24dcc20039c03",
+      "git_blob": "7643fae4acc66d2e5c478855e0f8b7b14f4cfc4e",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-grating-compact-tidy3d-arrays.npz",
+      "bytes": 1352,
+      "sha256": "662e3be0c7a51548b02aa4798da77142e62f10392581e1f9bacabf29e0e03d35",
+      "git_blob": "717c084fd76676c376ab852f8ad2aefa2d57d1b9",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03",
+      "regression_fixture": true
+    },
+    {
+      "path": "docs/verification/v011-grating-guided-lumerical-r40-arrays.npz",
+      "bytes": 2210,
+      "sha256": "d695d807c33e1f78d75b854ce1fbb57e28a0cbe6ccae708ba0f6e83b237baa99",
+      "git_blob": "cc32d923772870a270dc60ee86b782e6cd82f174",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-grating-guided-lumerical-r40-long-arrays.npz",
+      "bytes": 2198,
+      "sha256": "4ea6e6ac954609aa3f85e12c982ecc6e49331fecf6aba19dc0afa4751ea78232",
+      "git_blob": "c1a37ea9975b3c770d2f284143a69284939f8cd8",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-grating-guided-tidy3d-r40-arrays.npz",
+      "bytes": 2204,
+      "sha256": "894f213cde3b814215f19bf46b3c76dadfc95d69b7546f0c9045b2afd7e1b2ca",
+      "git_blob": "c6b2f9968b3ff4b56bbf82c52b124b6077154751",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-multimode-finite.npz",
+      "bytes": 14358,
+      "sha256": "621f797a75969f159f75938d12b313fdb13bbc3d2842e6a4ea222bc6bd0d0ae9",
+      "git_blob": "d07c278b483f46e73eb94445e2b2a315056bb365",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-multimode-planar.npz",
+      "bytes": 22823,
+      "sha256": "9f2277baeeb575ed943e05bed6c0a698c7a5a28925ce7d66b36fa4ba4509f628",
+      "git_blob": "be77de93a6fde4ef654e46c6e1cc80016c057b4b",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-published-splitter.npz",
+      "bytes": 12088,
+      "sha256": "42752ec86ecb826adfa386c0a8094d86ceaf81127e31b9f0185cb23f53763b54",
+      "git_blob": "2cb25c790a1de525181312413a921bb24abde3ac",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-published-y-photonforge-r20.npz",
+      "bytes": 2342,
+      "sha256": "602022f091b989cde75ff79f7a85c735392d86719f46e51e6a69550274706f67",
+      "git_blob": "73b0d0b9e26428916550bac11d911c550be21d7e",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-ring-aligned-lumerical-r50-arrays.npz",
+      "bytes": 241790,
+      "sha256": "e2c487ab3a7bdf6f620bb4cc37042b38bea118e4e01542e21c22eae59c6b31b1",
+      "git_blob": "a68da5acc7cf43af847180551a13b6d48f936de4",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-ring-aligned-tidy3d-r100-arrays.npz",
+      "bytes": 234678,
+      "sha256": "439f852c655ea2f86ccf60745516ddaf94b05105d04227fd1d6f1a6fcdfa5966",
+      "git_blob": "6aee3084cbc6da15c4febd75974e67a1800c6634",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-ring-aligned-tidy3d-r50-arrays.npz",
+      "bytes": 234079,
+      "sha256": "9fdc03afe966b3208563e8f930d85df2e34d7c12e9ac078827799da92650463c",
+      "git_blob": "1a76c27b6f9420dfde6fec8fef8e3cc36b814641",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-ring-bare-fsr-arrays.npz",
+      "bytes": 475988,
+      "sha256": "dfab5a9fd21ed472a9d0b708c77ff181c10cdd9b3bb2a1660e312e6abde9a02e",
+      "git_blob": "470840ccc25bf70b6e4c083c9d44b4c92cff65fc",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-ring-loaded-lumerical-fine-arrays.npz",
+      "bytes": 248570,
+      "sha256": "2a16b083344c157f9ecffc6043f4e5b3450eb3e513882498fe70bd255b47bdb5",
+      "git_blob": "089619c895ea44e3dd48ee97c9d448b3b68f5e95",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03",
+      "regression_fixture": true
+    },
+    {
+      "path": "docs/verification/v011-ring-loaded-tidy3d-fine-arrays.npz",
+      "bytes": 301976,
+      "sha256": "a3e4bb2412a5b69cc23e2abe4f1603a67708bf070240491593176ec664480ff2",
+      "git_blob": "3f8c599fe0f5ee10861d03267a71a023f9373998",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v011-ring-loaded-tidy3d-short-fine-arrays.npz",
+      "bytes": 248726,
+      "sha256": "fc3cb352dda47d911b2f48ad3382ea10b29d3263b2e63c83ab2ed719e301bb99",
+      "git_blob": "9bf6fe1cc569fa6a07f590e605f74ef0d99b3564",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-coupler-cuda28-arrays.npz",
+      "bytes": 1145,
+      "sha256": "b60811f0119503203807cdf10b85922be515d500c60c5a2b1d0a8bc614fbc0bc",
+      "git_blob": "535a47f97c1a8b40c624e392d70abad1eb3fd521",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating-lumerical-rejected-source-pair-arrays.npz",
+      "bytes": 3501617,
+      "sha256": "34a191e7cc256c5521ce021b5f1256f32ab2dd7867889889ceba3f2d427df204",
+      "git_blob": "3d39de91cd1d771a0cde6818a91adeafad94c65e",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating-tidy-rejected-source-pair-arrays.npz",
+      "bytes": 3246810,
+      "sha256": "9e27dbb598d358d1df3d74ba2432de9e7e027be890d54043ec97a05971aeb7a1",
+      "git_blob": "396ab7d9894eafe8a1d7cad9ae5fa4ca5da98657",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating3d-compact-narrow-r12-arrays.npz",
+      "bytes": 2721748,
+      "sha256": "06ccef97782fe20d486c2f29c15689329d7432f9f3eeb6e01096b40bebf4c760",
+      "git_blob": "e4faedff46c09bb8de1285b500ee0c7ba725c5ab",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating3d-compact-r12-arrays.npz",
+      "bytes": 2713475,
+      "sha256": "6bb9403ab95ba82e3dd4077d74c4214ce59c1b61828f5e080c9b088c02b29458",
+      "git_blob": "e9e36c09e3d32c3b44f17e45b5f8993f61f187a8",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating3d-compact-r16-arrays.npz",
+      "bytes": 4567196,
+      "sha256": "5a727519c7b60446612a9025f2d58bcf69d2767e7e83c568dbd68e0ac3d55dae",
+      "git_blob": "e1ffa6580ed9752479b45f51647eacb619b19c2f",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating3d-compact-radiation-r12-arrays.npz",
+      "bytes": 4001196,
+      "sha256": "b41e0c2d21812aa97c205b1d982e412155e50fbde2ba3215989d912204ba7abb",
+      "git_blob": "0030f4f78d900148aea8e81fcfc44bf55d002c04",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating3d-lumerical-r12-arrays.npz",
+      "bytes": 27279163,
+      "sha256": "99ed493d7746c0a996b018e9a3fb0ca31a9669c26a95b6acdd4b18d0a6cc5992",
+      "git_blob": "c215c0e56835653379ea02058b7e5605659dc4a0",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating3d-lumerical-r14-arrays.npz",
+      "bytes": 37215893,
+      "sha256": "e7468cf762e887261a78fa51e3f1909926dc7eb6fdbcd1dfc031f71450b0ed0f",
+      "git_blob": "bc268d52ff02eedd551e613fa965f590614443c1",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating3d-tidy3d-r12-arrays.npz",
+      "bytes": 20010313,
+      "sha256": "70bedf2c162edf5b37fd9a370aeed26bfa60bcfbc29a56a31642d665d0da7e8c",
+      "git_blob": "4f0b85435ff4bc8664711c9956851eba8c425a20",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-grating3d-tidy3d-r14-arrays.npz",
+      "bytes": 27241497,
+      "sha256": "cf78e3912ec47ef4c71f286da6ffc92b3b3f4534a78e687b0bbb45b5548deeb9",
+      "git_blob": "5cefe8ad3af65b5c303e74e30a2608fb1c2ed427",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-layout-ports-arrays.npz",
+      "bytes": 555592,
+      "sha256": "cfb1403674301af8c4c21e009ae3f07489faa92bcc8a1981fd1c89a53221dc78",
+      "git_blob": "06e4cd55c38877462fe34e38ecad29652058d98d",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-layout-ports3d-arrays.npz",
+      "bytes": 784274,
+      "sha256": "cec8fda0b52744e0f3973864b513cff607d2273098529a3545e745879cbed390",
+      "git_blob": "68f2157295b2fcc504e0ea2c9e4a5fdc473d1bcd",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-planar-tm-arrays.npz",
+      "bytes": 2563328,
+      "sha256": "be8efbe0505949ec37f1549532be4aaf9a1cdc2791c3268fc4267c04fe9c5678",
+      "git_blob": "ac8b7ba1260053e2e34f785771af9f06f799f87f",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r16-t1600-arrays.npz",
+      "bytes": 5884078,
+      "sha256": "412ad59b71043d9e492a98279727cd1645753e56f534b167ab3ba55ef5732e46",
+      "git_blob": "6ca8c685766e0928cf56bfd08f3ec3c18d3c7ecb",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r16-t3200-aperture36c-arrays.npz",
+      "bytes": 8544605,
+      "sha256": "395b1a7f02f3cc27904fdb4a828dd2fbc7a4a95ff6070ef6b3fcef2cb0198137",
+      "git_blob": "3b15694552cc85b38bf632ef4b68ad2e6d0977f8",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r16-t3200-arrays.npz",
+      "bytes": 7368210,
+      "sha256": "b792e3c8bd3be09921d2fb5fd78593e44873020a137046cc28aedff338388ab1",
+      "git_blob": "a0b927be961916e63a817f20353208f3d8330f1c",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r16-t3200-pml14c-arrays.npz",
+      "bytes": 7548992,
+      "sha256": "c22e28276f6b118baf15c8e9c0a103eec20ef101c301475d9da21f9358c5ba51",
+      "git_blob": "13fd7851a52e4d8f7356a81046d2f5e1265c35db",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r20-t3200-arrays.npz",
+      "bytes": 8624340,
+      "sha256": "39d2549a62f1191e340ba8faef4e4f2b7fef6fbff926111656ad05bb24a1e77f",
+      "git_blob": "7a943fdad717e024012028b1803beee9ce8eb796",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-lumerical-r24-t3200-arrays.npz",
+      "bytes": 11965235,
+      "sha256": "eed5ae97b83f67346dcb5cd66c6eef355c8b6dad472f57bf65ba7c309f56b2ac",
+      "git_blob": "5c3ed19d89b28fc71fc522c0212c699a3c889d01",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-tidy3d-r16-t2700-arrays.npz",
+      "bytes": 7153663,
+      "sha256": "5a9153ba942def2559b41672be2134204f6a195b0dca2230a2d2acde272f8712",
+      "git_blob": "99808033937f00d51626dd717f256908442d1e17",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-tidy3d-r16-t4800-arrays.npz",
+      "bytes": 9087452,
+      "sha256": "e313e264c02f058e3e9eb9c3f4d72d05d7d6e7b45bd7e332807fa4cb04c9c154",
+      "git_blob": "d1dcdb393d763d4772be72d99dae3545e26fca91",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-ring3d-tidy3d-r20-t4800-arrays.npz",
+      "bytes": 11703617,
+      "sha256": "b68e412bdae7373222e74298a9eda1e58916990aee1cc3b6b7eb2249f8c5922c",
+      "git_blob": "570fde237b744be55234a072209d95d9a4725809",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v012-splitter-cuda28-arrays.npz",
+      "bytes": 1083,
+      "sha256": "5851c1b940115dc53d8425e833ae4efd4f21a13a024aae060d89f43cc1151858",
+      "git_blob": "05cac0ee6ff96f4d034c631ccf76defc7b1f87b5",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-grating-notebook-replays-changed-arrays.npz",
+      "bytes": 3375,
+      "sha256": "efef9489c2e90d8edc3f91884f3ee5af9f906beb8b1028458a20719284e03115",
+      "git_blob": "1dcde1290c8d8cea107f287f3d302bcd7ade3837",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-grating3d-lumerical-dense-direct-yee-r12-arrays.npz",
+      "bytes": 8085276,
+      "sha256": "864e36548d6dc5252e1aa4b7dbf84278726413357901cded377dae8a28c16379",
+      "git_blob": "ca0f350f3f7146385ad4e15f4c3a169a479d44c7",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-grating3d-lumerical-dense-volume-average-r12-arrays.npz",
+      "bytes": 8076762,
+      "sha256": "71957905800f740e29d182932d94df2425d1fbc2bac73c8e41a6f2017f64ac2c",
+      "git_blob": "b0c99bbea1aee2d59c9a063eb85f65829fc6da6c",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-grating3d-lumerical-direct-r12-arrays.npz",
+      "bytes": 27306897,
+      "sha256": "0fedb26012611136120e2ddf19c2a6245cf993fd52fd5cae77943b634c59e903",
+      "git_blob": "1173ad0b6145c2315fae09a50fc3b81e13c87d3e",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-grating3d-lumerical-direct-r14-arrays.npz",
+      "bytes": 37245689,
+      "sha256": "633edcea57fffbcb928c9e0de4c714c81606c4501fd78282446d576cbdf5081e",
+      "git_blob": "ea10f7629defd22079aa5541a179cb5d32895ded",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-palik-slab-r16-arrays.npz",
+      "bytes": 61684,
+      "sha256": "7a489035da39f5ac0104fb742d9a524e1e00fab3f4f41ab45001f83ae1d1867a",
+      "git_blob": "5381ba14ea744d68abaa09f8daa872c2a8016a2a",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-palik-slab-r48-arrays.npz",
+      "bytes": 181494,
+      "sha256": "d4874c4fd89ee2cde5f2613e6a09f94dcb1029be60473d37de4d8ae6a8a3c69d",
+      "git_blob": "b21730cfbf29c0366f4bbdc5f6d6be0159e2ebe1",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-palik-slab-r96-arrays.npz",
+      "bytes": 359118,
+      "sha256": "59666581b0cff1e8ee2ebad0f78af3ca3c2e85f98108673003e11cc575dbda25",
+      "git_blob": "bb30bf6132ca8389f0ffe743187cc58818dbc6a2",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area-arrays.npz",
+      "bytes": 7383405,
+      "sha256": "adf95f50b94eb001d1a9bea588c19e2007b3fbbf8013515efa3fd3cba667c687",
+      "git_blob": "22a03a700b3a74811a67427b0e83a3e399bcc67d",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-ring3d-lumerical-r16-t3200-exact-area-palik-ade-arrays.npz",
+      "bytes": 7396736,
+      "sha256": "1b4c161f2a8a723483396e9d2a8dda23ad3d2e43dfb8ffbf8667d6b115417e3f",
+      "git_blob": "f5ceeae9617410284d5d1b8099aaec4755ba42e3",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-ring3d-lumerical-r20-t3200-exact-area-arrays.npz",
+      "bytes": 8634138,
+      "sha256": "b6a3af4430e24dfca00e5ab6e92eb2d2b8d949b740a14e886b39aa47577eed9a",
+      "git_blob": "d30b91258408a2e8c2887dff1a54eecf6fa078d3",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-ring3d-tidy3d-r16-t4800-exact-area-arrays.npz",
+      "bytes": 9195193,
+      "sha256": "a4b3df34ed864bec5ee5866cb0c5b48ace574d5d58f2080c653989531a95780c",
+      "git_blob": "0ce1c5488d5f3c5ee6ceb9ba0ca770727ed2c9a5",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-coupler-polygon-cuda16-arrays.npz",
+      "bytes": 1143,
+      "sha256": "f35ff9e819f67da5ab7cf9e9d3c4611af0f11da6487b6ca7b1cb2f0fb6b163b4",
+      "git_blob": "b23418e2de3b2863d14da447dcf763946c1c576f",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-coupler-polygon-cuda20-arrays.npz",
+      "bytes": 1142,
+      "sha256": "83e28d2eda3c23ab5165795a0c2697bcda967d51aede1848d3eb48032c081a99",
+      "git_blob": "c7f84295926a6ae97415f65f84d4f6ecb80c8824",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-coupler-polygon-cuda24-arrays.npz",
+      "bytes": 1143,
+      "sha256": "3cd76e5e55571560b03ba480265f5e8e544fbd3cccda7ec2b9e00eb83c7374e3",
+      "git_blob": "3c913f48e5ee5b95e496fa4bb7315da1283fcaec",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-coupler-polygon-cuda24-left_upper-arrays.npz",
+      "bytes": 1142,
+      "sha256": "acc8fd52e3986c3dd321c3afbf35e2f2b8465d2380b989e5ee9c9eac6b7198c2",
+      "git_blob": "8eb7f88d6d51b5f2e5729ba7d9f86852f615c5df",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-coupler-polygon-cuda24-right_lower-arrays.npz",
+      "bytes": 1144,
+      "sha256": "5f71201676a203560ade749b1383a6f98b63fa24351c11d4d3d721c5bd90aa18",
+      "git_blob": "34c075129ca7bbb1b142922109238a95d23122ca",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating3d-compact-narrow-return-windows-r12-arrays.npz",
+      "bytes": 2720313,
+      "sha256": "96f156d617460a05dac7e8a55a12bc306ccd9d8771ceb8a216c311291946e2ba",
+      "git_blob": "ca4cfe8c764c806652568599cb739e78df4ad0dc",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating3d-lumerical-direct-r16-arrays.npz",
+      "bytes": 48502209,
+      "sha256": "bfc5f0a1301f223a576ecbf8bf61fa8acded3b389d18bdbdbbd7e2af8f054d03",
+      "git_blob": "4fd9c94663df0a243362070fd71a9b0d3568c800",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating3d-lumerical-mirror-control-r12-arrays.npz",
+      "bytes": 20522283,
+      "sha256": "5121f0f82599afcf0d538301cdc4110b687f37939bfbb561ae99b65cc6603ef8",
+      "git_blob": "45453d9b8daa9601e57e01525994e90b738ac186",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating3d-lumerical-mirror-r20-arrays.npz",
+      "bytes": 57540604,
+      "sha256": "279a73cfb9f4275af0b3be37d0ccee6f4a81bcf99649b09f1a84f5b7ea8e5578",
+      "git_blob": "47f3f8232181ed8150f028da6064650f7057a0b7",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating3d-lumerical-mirror-r20-return-windows-arrays.npz",
+      "bytes": 57542410,
+      "sha256": "7cf219dd6ab6e135b6011bfa692fa12a4b66c42f6fca46b52abc965576eb828c",
+      "git_blob": "d08cb1a7df517199a9bc82f6ac2bf48ce13b67a2",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating3d-tidy3d-full-control-r12-arrays.npz",
+      "bytes": 19954501,
+      "sha256": "76732cbdb3999be434df9d1aca404ae51679d6095879755578590583577aa738",
+      "git_blob": "2df2452bafcaf6fa2debf70d973f0ba7f32370ea",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating3d-tidy3d-mirror-control-r12-arrays.npz",
+      "bytes": 14595697,
+      "sha256": "80b4a4ae94b4af1102101f910e225ace4dffb6e2d0b680ec1e0cf5b5e75a2ef3",
+      "git_blob": "5f7b5977ba19ba9631d2925821178584e9b751d2",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating3d-tidy3d-mirror-r16-arrays.npz",
+      "bytes": 26073098,
+      "sha256": "df4aa81c4b61a28e56ade1494e1de0f1c2e0bc3baea2785ae774f0777ffb4561",
+      "git_blob": "d5f4d2053e792bbf41d5de57bbe54286e1e85c90",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating3d-tidy3d-mirror-r16-resolved-return-arrays.npz",
+      "bytes": 26076030,
+      "sha256": "568b10df4690c861348204f73e50ef56602c7632f16502945d542e6229f47cbb",
+      "git_blob": "08666c0acf75d9cc8f63b877ec8fd15baa035a6c",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating3d-tidy3d-mirror-r16-return-windows-arrays.npz",
+      "bytes": 26075464,
+      "sha256": "ad9209240c70a49fa5134d442bbb9249d3a666443a7c3ee86faa0af02ed4ecc1",
+      "git_blob": "7b9b35b8c439cca0ea64effd1e08c228959f5970",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r16-t3200-wall-tensor-arrays.npz",
+      "bytes": 6697759,
+      "sha256": "c41cf5bf28f74a52f8238ec508f980c83da1f6746e5c7eceb413dfa20e12c5dc",
+      "git_blob": "fce7a48e27623b7d6ea298b12095853f77b81085",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r16-t6000-wall-tensor-arrays.npz",
+      "bytes": 9294860,
+      "sha256": "a4824eb537fd83aa85bbba08c27e47e27d5f8c17fa95b9ec0166d2a98fe3d2f3",
+      "git_blob": "042f291af0d34ac33d8670abe618d5525b2b971c",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r20-t3200-reciprocal-wall-arrays.npz",
+      "bytes": 7768228,
+      "sha256": "3df5cd665236045d46adb3124acfd83031a9a5e7bbc6e3d1b04ab740db752b73",
+      "git_blob": "266c254ee4a5d47c8f5579f96c5ec54f5ad9fd05",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r20-t3200-wall-tensor-arrays.npz",
+      "bytes": 7750102,
+      "sha256": "962f0c1571fc9bb268b600615b34d0d00b175e8e210f043faa30593ffcf543e4",
+      "git_blob": "20613ce1182d47ea09bc75280d4bc455c85e9ea0",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r24-t3200-reciprocal-wall-arrays.npz",
+      "bytes": 10759877,
+      "sha256": "54bc09034fd81e6795d580062517bc5f11947585e3a97a2b44c6008e0d817bda",
+      "git_blob": "397f884768c3b18dc85d8ea13845faf4975fe66d",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r24-t3200-wall-tensor-arrays.npz",
+      "bytes": 10739972,
+      "sha256": "ba326ba00e420a180e86239ebf7e78085515e16318338ebdd89b6bc4a69b930a",
+      "git_blob": "303acb51e82fcb414ff24126421f08cf7d1f8a56",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-tidy3d-r16-t4800-wall-tensor-arrays.npz",
+      "bytes": 8594910,
+      "sha256": "4c4ddf9bab4dc4be22671f927209efa1061c1d25d96d7d196b74b84362049fe0",
+      "git_blob": "0b64bd4da21283adae27911e3cd4dd83ae8b05fb",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-tidy3d-r20-t4800-wall-tensor-arrays.npz",
+      "bytes": 11059281,
+      "sha256": "9672ca93d6ffefb26b18ca55b99c5843ebb96ce902a37d484f9d9a79a50c69fd",
+      "git_blob": "c1df0bcd96b0ed8d4fe0635a92c03acf49924017",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-splitter-polygon-cuda16-arrays.npz",
+      "bytes": 1082,
+      "sha256": "b7f46e0c1fd3fd5e49bac1c1fd5dab2d68b4a4e5ad0f7fdedeee51b6e51528ab",
+      "git_blob": "ed3a31611c113a8c103cdacaa4af61be549d9ad6",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-splitter-polygon-cuda20-arrays.npz",
+      "bytes": 1083,
+      "sha256": "97c933ac4c70ea916f55567a6188a63c06dda08367df4dd13382de773bc62033",
+      "git_blob": "a7984ed3a836806112ec9475bf54fd9f697c5fd9",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-splitter-polygon-cuda24-arrays.npz",
+      "bytes": 1083,
+      "sha256": "f293e26fe01305903958b49075532f94234cda78a8d3a976f542cb2f353f5e8d",
+      "git_blob": "8a92c4463aff2e09874782f1fe2d1d37c8730eb1",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-splitter-polygon-cuda24-right_lower-arrays.npz",
+      "bytes": 1093,
+      "sha256": "b68ffd97d11a694d9e34d04aaf8568a0f2ee02dc9614145d77662ecf127fdccb",
+      "git_blob": "4a93207049b4be56fd7d64910dd5ebe6df560fce",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-splitter-polygon-matrix-gui16-arrays.npz",
+      "bytes": 1942,
+      "sha256": "aed8811aecbf2285bc3d18e3544c33eda66e343678e3a2b3fe1b62f88f68af9e",
+      "git_blob": "86f763406fb4c0f404751704ea7ff636c36e89f7",
+      "role": "Historical numerical arrays",
+      "identity_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v010-desktop-window.png",
+      "bytes": 293560,
+      "sha256": "b63a10a328231b57e5943842e463d1870de833786b90475af8edbd5f3c3fca3d",
+      "git_blob": "8ca46ec42afd42f2c79acd909ff7ba79baf879ab",
+      "role": "Historical documentation image",
+      "pixels": [
+        1877,
+        2003
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v015-circuit-planned.png",
+      "bytes": 207927,
+      "sha256": "d3176b83ad6a4723db29e9433a1afaae8c57b598859b08f3a748e23a9752385a",
+      "git_blob": "7f0250414435da5d802551dbdc45bcf0c0dd1960",
+      "role": "Historical documentation image",
+      "pixels": [
+        1468,
+        1115
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v015-circuit-aligned.png",
+      "bytes": 201622,
+      "sha256": "e4238364db40def1c0c66a4f52d027ba9826fcfa9d4a657be2181fcd684ef3c9",
+      "git_blob": "3e9f5e4a5db7f04f149cda37bd06fe57cc039043",
+      "role": "Historical documentation image",
+      "pixels": [
+        1468,
+        1115
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v015-circuit-fields.png",
+      "bytes": 79183,
+      "sha256": "a533aaa279ed36570f37fb4a203a70eef9f738b6b6ea324b6f1c4bed8e16fc08",
+      "git_blob": "ed4f061344782606ea5c8e846b161ab5f4cd6214",
+      "role": "Historical documentation image",
+      "pixels": [
+        1440,
+        960
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v010-editor-commands.png",
+      "bytes": 71603,
+      "sha256": "a9d0c575ab05143d88180031de63047eb8957813204794c97859e8ba83d16382",
+      "git_blob": "4e4d4a1cb6debee0bdd935b56c7784d47e1b9205",
+      "role": "Historical documentation image",
+      "pixels": [
+        922,
+        960
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v09-sketch-route.png",
+      "bytes": 48733,
+      "sha256": "867a94cca4915d5f0e6514d2bf926a9bd18c6a4247724a61c5a0894b0c2d5eb6",
+      "git_blob": "e789acbe4b2c3e012319f84d35a8a557fa4b7082",
+      "role": "Historical documentation image",
+      "pixels": [
+        942,
+        786
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v09-sketch-mobile.png",
+      "bytes": 30679,
+      "sha256": "70270e08c7055dc0a326c664c5c24fb3226d0436f75e865d110df52bf072a4c8",
+      "git_blob": "a09e9ee80bedef6c38a2bbd9da404520beffb109",
+      "role": "Historical documentation image",
+      "pixels": [
+        364,
+        513
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v08-taper-material-grid.png",
+      "bytes": 123924,
+      "sha256": "38147a28257701a7394e20d0eff45125a40f7df91a06619c2bb2db8229c01643",
+      "git_blob": "2126b256285e9e72a7be22c69bc37b1e0c91aeab",
+      "role": "Historical documentation image",
+      "pixels": [
+        1436,
+        1264
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v09-component-comparisons.png",
+      "bytes": 58995,
+      "sha256": "319f77faef0489e4cf098f4dc68cad0f1063ae363c1c95c82ff088c302e58529",
+      "git_blob": "6196132f2d6f78689f420398f3535d76b613adba",
+      "role": "Historical documentation image",
+      "pixels": [
+        1514,
+        500
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v010-taper-mesh-browser.png",
+      "bytes": 34129,
+      "sha256": "1cad97574832082f001c7dc774e6550f1ffdeba7829710b76147f30fda25d7a8",
+      "git_blob": "016e5dc4f3dbae18660a4130eee8a559095ee125",
+      "role": "Historical documentation image",
+      "pixels": [
+        958,
+        481
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v013-power-controls.png",
+      "bytes": 268725,
+      "sha256": "c726fae9a00edf68cd453f9f025489f98441abba613ed992a62f52f5bdac175d",
+      "git_blob": "fb59ed72c8597f170e5c9466b722f599ebf96df9",
+      "role": "Historical documentation image",
+      "pixels": [
+        1760,
+        1152
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
+    },
+    {
+      "path": "docs/verification/v014-grating-refinement.png",
+      "bytes": 255611,
+      "sha256": "f73762d325fe8a8dff239445a1859ff78aebd533d86ea945155e0f3846e2e941",
+      "git_blob": "e4aa924c6e4fb43108c0261a182a62d83b16e8d4",
+      "role": "Historical documentation image",
+      "pixels": [
+        1600,
+        1056
+      ],
+      "licensing": "Project documentation; see the original guide and baseline LICENSE and CREDITS.md.",
+      "retrieval_checked": "2026-12-03"
     }
-  ]
+  ],
+  "calibration_arrays": {
+    "endpoint": "/api/datasets/calibration",
+    "local_recovery": "isophotonix datasets restore --all --checkout .",
+    "provenance": "The original per-study receipts and baseline Git identities preserve the native results, including failed or unresolved gates. All 88 additional Git blobs were independently streamed and SHA-256 verified in this checkout and matched against the complete published Git tree. See docs/verification/calibration-archive-relocation.json."
+  }
 }

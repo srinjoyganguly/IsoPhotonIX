@@ -56,7 +56,7 @@ finish and its results persist. The report includes completion status, device,
 spectral validity, output hashes and the recorded response to duplicate
 launches. [Desktop window and run evidence](verification/v010-desktop-window.json).
 
-![Geometry and WebGL viewport in the dedicated application window](verification/v010-desktop-window.png)
+![Geometry and WebGL viewport in the dedicated application window](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-desktop-window.png)
 
 The qualified route is a Python launcher with a host browser, local web
 server and existing numerical environments. Native Windows and macOS solver

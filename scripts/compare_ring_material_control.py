@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from backend.dataset_catalog import analysis_archive
 
 import numpy as np
 
@@ -15,7 +16,7 @@ def digest(p):
 
 def read(path):
     r=json.loads(path.read_text())
-    a=path.parent/r['arrays_file']
+    a=analysis_archive(path.parent/r['arrays_file'])
     if digest(a)!=r['arrays_sha256'] or r['actual_device']!='cuda:0':
         raise ValueError('The native NVIDIA run or its array hash failed verification.')
     if r['vendor_comparison']['source']['attachment_sha256']!=ANSYS_SHA or r['vendor']!='lumerical':

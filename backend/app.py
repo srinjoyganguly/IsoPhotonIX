@@ -1183,6 +1183,12 @@ def _archive_response(write, filename, *, kind='temporary'):
         raise
 
 
+@app.get('/api/datasets/calibration')
+def historical_calibration_inventory():
+    from .dataset_catalog import calibration_inventory
+    return {'files':calibration_inventory(ROOT,manager.directory.parent)}
+
+
 @app.get('/api/storage')
 def storage_overview():
     try:

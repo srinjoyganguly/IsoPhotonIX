@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from backend.dataset_catalog import analysis_archive
 
 import numpy as np
 
@@ -25,7 +26,7 @@ def check_record(path, vendor, mesh, duration, method):
         raise ValueError(f'Unexpected measurement or interface for {path.name}.')
     if g['resolution']!=mesh or r['duration_um_c']!=duration:
         raise ValueError('A mesh or observation window changed.')
-    raw=path.parent/r['arrays_file']
+    raw=analysis_archive(path.parent/r['arrays_file'])
     if digest(raw)!=r['arrays_sha256']:
         raise ValueError('Changed field archive.')
     source=r['vendor_comparison']['source']

@@ -6,7 +6,7 @@ For the ring, resolving the straight 100 nm gap gives a mode splitting close to 
 
 The comparisons use physical wavelengths and incident guided power. No gain or wavelength offset is fitted to the vendor spectrum. Each candidate material or geometry change is measured against the unmodified workbench calculation at the same mesh. The published Tidy3D and Lumerical examples describe different devices.
 
-![Measured ring powers and grating efficiencies for the original and changed numerical models, alongside the published curves](verification/v013-power-controls.png)
+![Measured ring powers and grating efficiencies for the original and changed numerical models, alongside the published curves](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v013-power-controls.png)
 
 The ring panels compare drop power near 1550 nm. The grating panels use actual detector samples. Each panel compares the same physical observable in its own vendor example.
 

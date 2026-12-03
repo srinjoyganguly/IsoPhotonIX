@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
 from urllib.request import urlopen
 from uuid import uuid4
 
@@ -72,7 +73,26 @@ def _existing(directory, name, row):
     return True
 
 
-def fetch(root, identifier, output, *, local_source=None):
+@contextmanager
+def _source(row,local_source,git_root):
+    if local_source is not None:
+        with open_artifact(local_source) as source:yield source
+    elif git_root is not None:
+        revision=row['revision']+':'+row['path']
+        env={**os.environ,'GIT_NO_LAZY_FETCH':'1','GIT_TERMINAL_PROMPT':'0','GIT_ALLOW_PROTOCOL':'file'}
+        try:
+            blob=subprocess.check_output(['git','rev-parse','--verify',revision],cwd=git_root,env=env,stderr=subprocess.DEVNULL,text=True).strip()
+        except (FileNotFoundError,subprocess.CalledProcessError) as e:
+            raise ValueError('Pinned Git history is unavailable locally. Use --download, or transfer the catalog file with datasets fetch --from-file.') from e
+        if blob!=row['git_blob']:raise ValueError('Pinned Git object identity differs from the catalog.')
+        with subprocess.Popen(['git','cat-file','blob',blob],cwd=git_root,env=env,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as proc:
+            with proc.stdout as source:yield source
+            if proc.wait()!=0:raise ValueError('Reading the local pinned Git blob failed.')
+    else:
+        with urlopen(row['url'],timeout=45) as source:yield source
+
+
+def fetch(root, identifier, output, *, local_source=None,git_root=None):
     """Publish a complete, verified reference. Preserve a different existing output."""
     row = catalog(root).get(identifier)
     if row is None:
@@ -88,8 +108,7 @@ def fetch(root, identifier, output, *, local_source=None):
         owned = os.fstat(fd)
         try:
             with os.fdopen(fd, 'wb') as sink:
-                source = open_artifact(local_source) if local_source is not None else urlopen(row['url'], timeout=45)
-                with source as stream:
+                with _source(row,local_source,git_root) as stream:
                     _verify(stream, row, sink)
                 sink.flush()
                 os.fsync(sink.fileno())
@@ -109,3 +128,50 @@ def fetch(root, identifier, output, *, local_source=None):
             if current is not None and os.path.samestat(owned, current):
                 os.unlink(name, dir_fd=directory)
     return output
+
+def calibration_rows(root):
+    return [row for row in catalog(root).values() if row['path'].startswith('docs/verification/') and row['path'].endswith('.npz')]
+
+
+def cache_path(checkout,row):
+    return Path(checkout)/'datasets'/'calibration-arrays'/(row['sha256']+'.npz')
+
+
+def restore_arrays(root,checkout,*,identifier=None,all_arrays=False,regression=False,download=False):
+    """Restore the original paths used by historical analyses. Network is explicit."""
+    checkout=Path(checkout).expanduser().absolute()
+    if checkout.resolve()!=checkout or not (checkout/'docs/verification').is_dir():
+        raise ValueError('Choose the root of an existing IsoPhotonIX source checkout.')
+    if sum(map(bool,(identifier,all_arrays,regression)))!=1:raise ValueError('Choose one catalog ID, --regression or --all.')
+    rows=calibration_rows(root)
+    selected=rows if all_arrays else [r for r in rows if (r.get('regression_fixture') if regression else r['path']==identifier)]
+    if not selected:raise ValueError('Unknown calibration array ID. Run isophotonix datasets list --filter .npz.')
+    for row in selected:
+        cached=cache_path(checkout,row)
+        local=cached if os.path.lexists(cached) else None
+        yield fetch(root,row['path'],checkout/row['path'],local_source=local,
+                    git_root=None if local or download else checkout)
+
+
+def analysis_archive(path):
+    """Resolve an optional historical archive without network, preserving arbitrary user input paths."""
+    path=Path(path)
+    if path.is_file():return path
+    root=Path(__file__).resolve().parents[1]
+    parent=root/'docs/verification'
+    if path.absolute().parent==parent:
+        identifier='docs/verification/'+path.name
+        row=next((r for r in calibration_rows(root) if r['path']==identifier),None)
+        if row is not None:
+            cached=cache_path(root,row)
+            if cached.is_file():
+                with open_artifact(cached) as stream:_verify(stream,row)
+                return cached
+            raise FileNotFoundError('Optional calibration array '+identifier+' ('+row['sha256']+'). Restore with: isophotonix datasets restore --id '+identifier+' --checkout .; add --download for a shallow checkout.')
+    return path
+
+
+def calibration_inventory(root,state=None):
+    return [{'id':row['path'],'bytes':row['bytes'],'sha256':row['sha256'],'revision':row['revision'],
+             'url':row['url'],'checkout_file_present':(Path(root)/row['path']).is_file(),
+             'cache_file_present':any(cache_path(base,row).is_file() and not cache_path(base,row).is_symlink() for base in (root,state or root))} for row in calibration_rows(root)]

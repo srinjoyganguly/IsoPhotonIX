@@ -102,3 +102,7 @@
 
 .studio-queue { margin-block: .8rem; }
 .studio-queue > label { display: inline-grid; gap: .25rem; margin: .7rem .7rem .5rem 0; }
+
+.storage-dialog [aria-label="Historical numerical archives"] label{display:grid;gap:.35rem;margin:.7rem 0;font-size:.9rem}
+.storage-dialog [aria-label="Historical numerical archives"] select,.storage-dialog [aria-label="Historical numerical archives"] input{max-width:100%;min-width:0}
+.storage-dialog .archive-command,.storage-dialog .archive-digest{white-space:pre-wrap;overflow-wrap:anywhere}

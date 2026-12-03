@@ -1,0 +1,39 @@
+{
+  "schema": "isophotonix-calibration-archive-recovery-v1",
+  "baseline_commit": "8ecd616d66708f1648ddde8626545b02729bbd2e",
+  "method": "Fresh detached analysis directory, empty cache, exact archived paths restored by the normal package CLI from the source checkout from local Git history. Independently verify every member against SHA-256; exercise ZIP integrity and historical readouts. The published Git tree supplies independent blob IDs and byte counts.",
+  "published_tree": "https://api.github.com/repos/srinjoyganguly/IsoPhotonIX/git/trees/8ecd616d66708f1648ddde8626545b02729bbd2e?recursive=1",
+  "archives": 89,
+  "bytes": 708043460,
+  "regression_files": 6,
+  "regression_bytes": 285024,
+  "all_zip_members_crc_checked": 2757,
+  "independent_public_download": {
+    "id": "docs/verification/v011-grating-ansys-article-r40-arrays.npz",
+    "sha256": "e7fcdbfad5b510c8559b62964ecd836395f7658b512eb47b6d77d25a89a261db"
+  },
+  "reconstructed_grating_meshes": 5,
+  "fresh_restore_allocated_bytes": 709275648,
+  "checkpoint": {
+    "optionalized_original_paths": 88,
+    "newly_optional_bytes": 702628127,
+    "before_verification_dir_allocated_bytes": 752988160,
+    "after_verification_dir_allocated_bytes": 50167808,
+    "local_cache_allocated_bytes": 702832640,
+    "before_detaching_cache_allocated_bytes": 702832640,
+    "cache_storage": "One unchanged inode per original. Prior to detachment each old path and its cache object shared the same inode; detaching duplicate source names does not reclaim physical data bytes.",
+    "tracked_tree_before": "35bc90b45ed79727257fdca7db71306e235f3398",
+    "tracked_file_bytes_before": 763669692
+  },
+  "shallow_checkout": {
+    "without_local_git_or_network": "explicit missing-history message; zero partial outputs",
+    "explicit_public_restore_regression_bytes": 285024,
+    "public_files_restored": 6,
+    "network_free_verified_reuse": true
+  },
+  "historical_figures": {
+    "files": 12,
+    "bytes": 1674691,
+    "checks": "For every PNG, exact published HTTPS payload, pinned Git blob and local cache bytes matched. Existing inline images now refer directly to the same pinned public bytes."
+  }
+}

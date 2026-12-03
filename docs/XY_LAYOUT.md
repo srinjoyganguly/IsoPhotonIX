@@ -40,6 +40,6 @@ the drawn design locally. A field study separately checks material, source,
 sampling and compute limits for the complete scene. [Browser checks](verification/v09-sketch-browser.json)
 and [executed standalone export](verification/v09-sketch-export.json).
 
-![A rounded route preview in the XY workspace](verification/v09-sketch-route.png)
+![A rounded route preview in the XY workspace](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-sketch-route.png)
 
 [Whole-component deletion, editor undo and named-port alignment](EDITOR_RECOVERY.md).

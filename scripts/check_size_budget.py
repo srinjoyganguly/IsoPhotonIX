@@ -17,6 +17,24 @@ def git(*args, input=None):
     return subprocess.check_output(['git', *args], cwd=ROOT, input=input)
 
 
+def published_tree(manifest):
+    """Check the published identity/length of every catalog entry in one immutable Git tree."""
+    from urllib.request import Request,urlopen
+    revision=manifest['baseline_commit']
+    url='https://api.github.com/repos/srinjoyganguly/IsoPhotonIX/git/trees/'+revision+'?recursive=1'
+    req=Request(url,headers={'Accept':'application/vnd.github+json','User-Agent':'IsoPhotonIX-reference-audit'})
+    with urlopen(req,timeout=45) as response:
+        tree=json.load(response)
+    if tree.get('truncated') or tree['sha']!=revision:
+        raise ValueError('The published catalog baseline response was incomplete or had another identity.')
+    objects={r['path']:r for r in tree['tree'] if r['type']=='blob'}
+    for r in manifest['entries']+manifest.get('external_entries',[]):
+        actual=objects[r['path']]
+        if (actual['sha'],actual['size'])!=(r['git_blob'],r['bytes']):
+            raise ValueError('Published Git identity differs for '+r['path'])
+    return url
+
+
 def check(wheel=None):
     manifest = json.loads(MANIFEST.read_text())
     exceptions = {e['path']: e for e in manifest['entries']}
@@ -69,9 +87,12 @@ def check(wheel=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--wheel', type=Path)
+    parser.add_argument('--verify-remote-tree',action='store_true',help='compare all catalog identities against the pinned published Git tree without downloading the arrays')
     parser.add_argument('--verify-external', action='store_true', help='retrieve relocated files and verify their registered digests')
     parser.add_argument('--verify-archives', action='store_true', help='rehash the working copies of listed evidence')
     args = parser.parse_args()
+    if args.verify_remote_tree:
+        print('Published Git tree verified:',published_tree(json.loads(MANIFEST.read_bytes())))
     if args.verify_archives:
         for entry in json.loads(MANIFEST.read_text())['entries']:
             path = ROOT / entry['path']

@@ -42,6 +42,13 @@ def main(argv=None):
     fetch.add_argument('id', help='exact reference path from datasets list')
     fetch.add_argument('--output', '-o', type=Path, required=True)
     fetch.add_argument('--from-file', type=Path, help='verify and copy a local source without a download')
+    restore=actions.add_parser('restore',help='restore optional calibration arrays at their historical source paths')
+    cohort=restore.add_mutually_exclusive_group(required=True)
+    cohort.add_argument('--id',help='one exact calibration array ID')
+    cohort.add_argument('--regression',action='store_true',help='restore the six small numerical regression fixtures')
+    cohort.add_argument('--all',action='store_true',help='restore every historical calibration array')
+    restore.add_argument('--checkout',type=Path,default=Path.cwd(),help='existing source checkout (default: working directory)')
+    restore.add_argument('--download',action='store_true',help='permit a pinned public download if the local verified cache lacks the file')
     web = commands.add_parser('web', help='serve the local workbench on 127.0.0.1')
     web.add_argument('--port', type=int, default=8000)
     desktop = commands.add_parser('desktop', help='launch the local workbench in a dedicated browser app window')
@@ -157,7 +164,7 @@ def main(argv=None):
         except (ValueError, OSError, KeyError, TypeError) as exc:
             parser.exit(2, f'{exc}\n')
     if args.command == 'datasets':
-        from backend.dataset_catalog import catalog, fetch
+        from backend.dataset_catalog import catalog, fetch, restore_arrays
         from backend.evidence import import_reference
         from backend.solver_environment import default_user_state
         try:
@@ -168,6 +175,9 @@ def main(argv=None):
                 else:
                     for row in rows:
                         print(f"{row['bytes']:>10}  {row['sha256']}  {row['path']}")
+            elif args.operation == 'restore':
+                for path in restore_arrays(resources,args.checkout,identifier=args.id,all_arrays=args.all,regression=args.regression,download=args.download):
+                    print(path)
             elif args.operation == 'fetch':
                 print(fetch(resources, args.id, args.output, local_source=args.from_file))
             else:

@@ -19,5 +19,19 @@ test-results/
 /.isophotonix-scratch-v1/
 /datasets/
 
-# Optional historical dataset restored by its catalog ID for offline audits.
-/docs/verification/v011-ring-arrays.npz
+# Optional historical arrays restored into their original paths for offline analysis.
+/docs/verification/v0[0-9][0-9]-*.npz
+
+# Historical documentation figures restored from the pinned catalog.
+/docs/verification/v010-desktop-window.png
+/docs/verification/v015-circuit-planned.png
+/docs/verification/v015-circuit-aligned.png
+/docs/verification/v015-circuit-fields.png
+/docs/verification/v010-editor-commands.png
+/docs/verification/v09-sketch-route.png
+/docs/verification/v09-sketch-mobile.png
+/docs/verification/v08-taper-material-grid.png
+/docs/verification/v09-component-comparisons.png
+/docs/verification/v010-taper-mesh-browser.png
+/docs/verification/v013-power-controls.png
+/docs/verification/v014-grating-refinement.png

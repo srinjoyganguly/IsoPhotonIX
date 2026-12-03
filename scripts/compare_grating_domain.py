@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from backend.dataset_catalog import analysis_archive
 
 import numpy as np
 
@@ -19,6 +20,7 @@ def read(path):
         receipt, arrays = path/"report.json", path/"arrays.npz"
     else:
         receipt, arrays = path, path.with_name(path.stem+"-arrays.npz")
+    arrays=analysis_archive(arrays)
     report = json.loads(receipt.read_text())
     if not report["passed"] or file_hash(arrays) != report["arrays_sha256"]:
         raise ValueError(f"Unqualified grating receipt or changed fields: {receipt}")

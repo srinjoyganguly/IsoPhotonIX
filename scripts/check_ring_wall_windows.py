@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from backend.dataset_catalog import analysis_archive
 
 import numpy as np
 
@@ -50,7 +51,7 @@ def check_window(reference,device,wl,end):
 
 def load(path):
     report=json.loads(path.read_text())
-    archive=path.parent/report['arrays_file']
+    archive=analysis_archive(path.parent/report['arrays_file'])
     if digest(archive)!=report['arrays_sha256']:
         raise ValueError('Unexpected ring waveform archive.')
     with np.load(archive,allow_pickle=False) as data:

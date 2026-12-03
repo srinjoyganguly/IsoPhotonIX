@@ -9,7 +9,7 @@ point, cancel a draft, or commit a shape as one document edit. Select and
 drag to move a solid or an intact component, including its named port positions.
 You can reopen a polygon outline for vertex edits. [Drawing controls](XY_LAYOUT.md).
 
-![Drawing and inspecting a routed guide](verification/v09-sketch-route.png)
+![Drawing and inspecting a routed guide](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v09-sketch-route.png)
 
 The catalog has 27 families. A single, centered library taper defaults to its
 matched-access-guide study. Other version-2 layouts default to the finite scene.

@@ -46,7 +46,7 @@ Jupyter, choose a Meep-enabled kernel or set `MEEP_PYTHON` to the absolute
 path of that interpreter before starting Jupyter. Each execution requires a
 fresh output directory. A failed numerical tolerance produces a nonzero exit
 status with the completed measurements available for inspection.
-[Recorded raw traces](verification/v010-passive-cavity-traces.npz).
+[Recorded raw traces](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v010-passive-cavity-traces.npz).
 
 We executed both exported forms in separate runs. All twelve recorded arrays
 (times and signed Ex for six simulations), all fitted poles and the report

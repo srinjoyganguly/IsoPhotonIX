@@ -144,7 +144,7 @@ measured discrepancy. The largest late field increment across the regenerated
 outline's two output planes and five bins was 0.0000912 relative. The
 straight-through control returned 1.00093–1.00308 fundamental-mode power.
 [Regenerated-outline run](verification/v011-published-y-photonforge-r20.json) ·
-[Raw upper/lower and straight modes](verification/v011-published-y-photonforge-r20.npz) ·
+[Raw upper/lower and straight modes](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-published-y-photonforge-r20.npz) ·
 [Independent sinusoidal reconstruction](verification/v011-published-splitter.json).
 
 A fresh run of the documented command evolved its own straight reference

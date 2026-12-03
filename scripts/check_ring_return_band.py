@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from backend.dataset_catalog import analysis_archive
 
 import numpy as np
 from scipy.signal import find_peaks
@@ -56,7 +57,7 @@ def measure(path,reference_path=None,center_nm=1550.):
     if rejected:
         return dict(source_report=path.name,arrays_sha256=rejected['source_arrays_sha256'],
                     usable_spectrum=False,reason=rejected['reason'],windows=[],published=None)
-    report=json.loads(path.read_text()); raw=path.parent/report['arrays_file']
+    report=json.loads(path.read_text()); raw=analysis_archive(path.parent/report['arrays_file'])
     if digest(raw)!=report['arrays_sha256']:
         raise ValueError('Unexpected field archive.')
     with np.load(raw,allow_pickle=False) as arrays:

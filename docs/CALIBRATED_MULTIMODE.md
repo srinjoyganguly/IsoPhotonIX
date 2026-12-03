@@ -12,7 +12,7 @@ The silicon strip is 0.375 µm wide and shifts laterally by 0.125 µm. The core 
 | 48 | 0.001828 | 0.07289 |
 | 64 | 0.001243 | 0.03924 |
 
-At 1.55 µm the finest Meep run puts 27.62% of the left fundamental input into the transmitted first higher-order mode. The independent calculation gives 27.69%. The public working preset uses 48 cells/µm. The 32-cell result exceeds the 0.15 complex-amplitude acceptance limit, even though its power error is below half a percentage point. The data files include both the incoming and outgoing native projections from every launch and the measured matrices on each mesh. [Measurement and raw-array hashes](verification/v011-multimode-planar.json) · [Modal arrays](verification/v011-multimode-planar.npz) · [Native simulation](../scripts/calibrate_multimode.py) · [Audit and mesh comparison](../scripts/summarize_multimode.py).
+At 1.55 µm the finest Meep run puts 27.62% of the left fundamental input into the transmitted first higher-order mode. The independent calculation gives 27.69%. The public working preset uses 48 cells/µm. The 32-cell result exceeds the 0.15 complex-amplitude acceptance limit, even though its power error is below half a percentage point. The data files include both the incoming and outgoing native projections from every launch and the measured matrices on each mesh. [Measurement and raw-array hashes](verification/v011-multimode-planar.json) · [Modal arrays](https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/v011-multimode-planar.npz) · [Native simulation](../scripts/calibrate_multimode.py) · [Audit and mesh comparison](../scripts/summarize_multimode.py).
 
 ## Signed mode convention
 

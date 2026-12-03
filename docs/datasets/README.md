@@ -21,7 +21,17 @@ isophotonix datasets fetch docs/verification/v011-ring-arrays.npz -o ring-arrays
 isophotonix datasets list --filter component-library-mobile --json
 ```
 
-Use `--from-file FILE` for an offline transfer with the same checks. Developers running the complete archived calibration receipt audit should restore the ring archive to `docs/verification/v011-ring-arrays.npz` first. See the [original numerical receipt](../verification/v011-ring.json) and [archived files with their retrieval records](manifest.json). This first relocation covers four earlier screenshots and the 107-array ring archive. The original commit and its history remain accessible. The numerical result, including its failed convergence checks, is preserved.
+The 89 historical numerical archives cover the planar and three-dimensional component campaigns. They occupy 708,043,460 bytes. Their saved scientific receipts and plots stay in the checkout. An archive supplies the original arrays for numerical reanalysis. The Storage dialog lists each archive, its digest, availability and pinned download.
+
+From a source checkout, restore the original input paths for existing scripts and notebooks. A restore first checks an existing output, then the local content-addressed cache under `datasets/calibration-arrays/`. By default, missing data is recovered from the pinned Git commit in local history. Network access requires `--download`. Every path is published only after its size and SHA-256 match the inventory. Existing different data is preserved.
+
+```bash
+isophotonix datasets restore --id docs/verification/v014-grating3d-lumerical-direct-r16-arrays.npz --checkout .
+isophotonix datasets restore --regression --checkout . --download
+isophotonix datasets restore --all --checkout .
+```
+
+The regression group contains six archives totalling 285,024 bytes. A shallow checkout can use the download option with any restore selection. To transfer one archive from another workstation, use `datasets fetch ID --output PATH --from-file FILE`. Full-history clones retain the original Git objects. A shallow clone of the updated revision avoids transferring that history. Opening a project and starting a simulation both work offline. [Original archive identities](manifest.json) · [Calibration measurements and limits](../CALIBRATED_COMPONENTS.md)
 
 ## Inspect and clean
 

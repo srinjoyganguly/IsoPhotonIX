@@ -3,6 +3,11 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
+if __package__ in (None,''):
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+
+from backend.dataset_catalog import analysis_archive
 
 import numpy as np
 
@@ -30,7 +35,7 @@ def growth_diagnostic(report,archive):
 
 def inspect(path):
     r=json.loads(path.read_text())
-    arrays=path.parent/r.get('arrays_file','arrays.npz')
+    arrays=analysis_archive(path.parent/r.get('arrays_file','arrays.npz'))
     sha=hashlib.sha256(arrays.read_bytes()).hexdigest()
     if r['case_id']!='loaded-ring-3d' or r['actual_device']!='cuda:0' or sha!=r['arrays_sha256']:
         raise ValueError('Require a source-bound native NVIDIA ring archive.')

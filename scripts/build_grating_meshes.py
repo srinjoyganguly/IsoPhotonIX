@@ -2,6 +2,11 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
+if __package__ in (None,''):
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+
+from backend.dataset_catalog import analysis_archive
 
 BASE=Path(__file__).resolve().parents[1]/'docs/verification'
 
@@ -21,7 +26,7 @@ def collect(base):
         raw=base/run['arrays_file']
         if raw.parent!=base:
             raise ValueError('Grating field data must be in the published verification directory.')
-        with raw.open('rb') as stream:
+        with analysis_archive(raw).open('rb') as stream:
             if hashlib.file_digest(stream,'sha256').hexdigest()!=run['arrays_sha256']:
                 raise ValueError(f'Native field data changed for {path.name}.')
         material=model.get('grating_material_model','volume-average')

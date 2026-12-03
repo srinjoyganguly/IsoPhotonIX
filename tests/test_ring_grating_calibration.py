@@ -21,6 +21,16 @@ def load(name):
 
 
 class ResonatorAndGrating(unittest.TestCase):
+    def archived(self,path):
+        from backend.dataset_catalog import analysis_archive,fetch
+        try:return analysis_archive(path)
+        except FileNotFoundError:
+            tmp=tempfile.TemporaryDirectory()
+            self.addCleanup(tmp.cleanup)
+            try:return fetch(ROOT,path.relative_to(ROOT).as_posix(),Path(tmp.name)/path.name,git_root=ROOT)
+            except ValueError as e:
+                self.skipTest('Pinned regression data unavailable in this source copy. Run isophotonix datasets restore --regression --download. '+str(e))
+
     def test_peak_width_resolution_gate(self):
         # Synthetic Lorentzian tests only the extraction, never the numerical evidence.
         try:
@@ -133,7 +143,7 @@ class ResonatorAndGrating(unittest.TestCase):
         for report_name,prefix in [('v011-grating-compact-tidy3d','tidy_compact'),
                                    ('v011-grating-ansys-article-r40','lumerical')]:
             report=json.loads((folder/(report_name+'.json')).read_text())
-            archive=folder/report['arrays_file']
+            archive=self.archived(folder/report['arrays_file'])
             self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(),report['arrays_sha256'])
             with np.load(archive,allow_pickle=False) as raw:
                 power=abs(raw[prefix+'_device_modes'][:,1])**2/-raw[prefix+'_reference'][0]
@@ -141,7 +151,7 @@ class ResonatorAndGrating(unittest.TestCase):
         report=json.loads((folder/'v011-ring-loaded-lumerical-fine.json').read_text())
         series=report['series']['lumerical']
         prefix=series['cases']['fine']['array_prefix']
-        archive=folder/report['arrays_file']
+        archive=self.archived(folder/report['arrays_file'])
         self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(),report['arrays_sha256'])
         with np.load(archive,allow_pickle=False) as raw:
             reference,device=raw[prefix+'_reference_modes'],raw[prefix+'_device_modes']
@@ -154,7 +164,7 @@ class ResonatorAndGrating(unittest.TestCase):
     def test_canonical_meep_reports_retain_weak_bins_and_actual_fluxes(self):
         folder=ROOT/'docs/verification'
         grating=json.loads((folder/'v011-grating.json').read_text())
-        raw=folder/grating['arrays_file']
+        raw=self.archived(folder/grating['arrays_file'])
         self.assertEqual(hashlib.sha256(raw.read_bytes()).hexdigest(),grating['arrays_sha256'])
         with np.load(raw,allow_pickle=False) as arrays:
             for vendor,controls in grating['studies'].items():
@@ -185,7 +195,7 @@ class ResonatorAndGrating(unittest.TestCase):
             result=far['result']
             far_reports.append(far)
             self.assertEqual((result['output_x_um'],result['output_aperture_um']),(-40.,1.))
-            archive=folder/far['arrays_file']
+            archive=self.archived(folder/far['arrays_file'])
             self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(),far['arrays_sha256'])
             with np.load(archive,allow_pickle=False) as raw:
                 incoming=-raw['lumerical_reference'][0]
