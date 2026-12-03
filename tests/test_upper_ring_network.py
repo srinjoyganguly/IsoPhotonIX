@@ -102,3 +102,29 @@ class GuidedTransferChecks(unittest.TestCase):
         ext['dual-notch-left'][2]['upper_left']+=.14
         bad,_=qualify(points,ext,0,True)
         self.assertFalse(bad['qualified']);self.assertFalse(bad['gates']['resolved_next_drive'])
+
+
+class LorentzChecks(unittest.TestCase):
+    def test_unconjugated_field_reaction_sign_and_bilinearity(self):
+        from scripts.upper_ring_reciprocity import reaction,terminal_reaction
+        from scripts.loaded_ring_direction_analysis import norm_flux
+        ex=np.ones((8,6));ez=.3*ex
+        f=np.array([ex,ez,1.7*ez,-1.7*ex]);f=f/np.sqrt(norm_flux(f))
+        b=f.copy();b[2:]*=-1
+        self.assertAlmostEqual(reaction(f,b),-2.)
+        self.assertAlmostEqual(reaction(b,f),+2.)
+        self.assertAlmostEqual(abs(reaction((.2+.3j)*f,(-.5+.6j)*b)-(-2)*(.2+.3j)*(-.5+.6j)),0.)
+        self.assertEqual(terminal_reaction(np.array([1.]),np.array([0]),np.array([0]),np.array([1.])), -2.)
+
+    def test_independent_reference_phases_and_direct_determinant(self):
+        from scripts.upper_ring_reciprocity import weighted_cross
+        u=np.array([[.05j,.63+.1j],[.63+.1j,.04]])
+        a=np.array([[.97+.2j,.07],[.11j,.8-.3j]])
+        for alpha,beta in [(np.zeros(2),np.zeros(2)),(np.array([.4,-1.2]),np.array([.25,-.9]))]:
+            phase_in=np.exp(1j*alpha);phase_out=np.exp(1j*beta)
+            uu=np.diag(1/phase_out)@u@np.diag(phase_in);weights=-2*phase_in*phase_out
+            wc=weighted_cross(uu,weights)
+            np.testing.assert_allclose(wc[0],wc[1],atol=1e-14)
+            incoming=np.diag(1/phase_in)@a;outgoing=uu@incoming
+            pair=sum(weights*(incoming[:,0]*outgoing[:,1]-outgoing[:,0]*incoming[:,1]))
+            self.assertLess(abs(pair-np.linalg.det(incoming)*(wc[0]-wc[1])),1e-14)

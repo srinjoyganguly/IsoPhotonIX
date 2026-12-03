@@ -10,6 +10,7 @@ from scripts.loaded_ring_direction import FRACTIONS,ORDER as BASE_ROLES,SIDES,WA
 from scripts.loaded_ring_direction_analysis import modes,regions,stage_data
 from scripts.loaded_ring_x_registration import ROOT,digest,key,read
 from scripts.ring_upper_response import ORDER,PROTOCOL,configuration
+from scripts.upper_ring_reciprocity import qualify as qualify_reaction
 from scripts.upper_ring_guide_transfer import qualify as qualify_upper_guides
 from scripts.upper_ring_network import complex_list,holdout,identify,measure_tangent
 
@@ -212,13 +213,17 @@ def run(data,prior,baseline,certificate,output):
         families={name:qualify_family(name,points,externals,k) for name in STUDIES}
         exterior={role:{p:vec[-1,k] for p,vec in ext.items()} for role,(_,_,ext,_) in externals.items()}
         guide,guide_full=qualify_upper_guides(points,externals,k,families['dual']['qualified'])
-        results.append(dict(wavelength_nm=1000*wave,families=families,comparison=compare(families),upper_guided_transfer=guide,external_outgoing_over_incident=exterior))
-        full[f'{wave:.12f}']={'tangent':points,'external_guides':guide_full}
+        reaction={};reaction_full={}
+        for name,cases in STUDIES.items():
+            reaction[name],reaction_full[name]=qualify_reaction(name,cases,points,refs,live,externals,k,families[name]['qualified'])
+        results.append(dict(wavelength_nm=1000*wave,families=families,comparison=compare(families),upper_guided_transfer=guide,reciprocity=reaction,external_outgoing_over_incident=exterior))
+        full[f'{wave:.12f}']={'tangent':points,'external_guides':guide_full,'reciprocity':reaction_full}
     detailed=data/'upper-network-per-fit.json'
     detailed.write_text(json.dumps(serial(full),separators=(',',':'),allow_nan=False)+'\n')
     evidence=dict(schema='isophotonix-embedded-upper-two-port-v1',source_commit=SOURCE_COMMIT,native_source_sha256=SOURCE_SHA,
-        analysis_sources={p:digest(ROOT/p) for p in ('scripts/qualify_ring_upper_response.py','scripts/upper_ring_network.py','scripts/upper_ring_guide_transfer.py','scripts/loaded_ring_direction_analysis.py')},
+        analysis_sources={p:digest(ROOT/p) for p in ('scripts/qualify_ring_upper_response.py','scripts/upper_ring_network.py','scripts/upper_ring_guide_transfer.py','scripts/upper_ring_reciprocity.py','scripts/loaded_ring_direction_analysis.py')},
         supplement_sha256=digest(ROOT/'docs/verification/ring-upper-guide-transfer-protocol.json'),
+        reciprocity_protocol_sha256=digest(ROOT/'docs/verification/ring-upper-reciprocity-protocol.json'),
         protocol_sha256=digest(PROTOCOL),geometry_sha256=digest(certificate),native_straight_reference_sha256=ref_sha,
         previous_native_ids=ids,new_native_ids=new,new_native_timings=times,
         new_cuda_seconds=sum(t['cuda_event_elapsed_seconds'] for t in times.values()),new_worker_wall_seconds=sum(t['worker_wall_s'] for t in times.values()),
