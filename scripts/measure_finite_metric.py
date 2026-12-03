@@ -45,11 +45,18 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     from fdtdx.objects.object import RealCoordinateConstraint
     if version('fdtdx')!='0.6.3':
         raise ValueError('Metric-aware FDTDX version 0.6.3 is required.')
-    m=settings(layout,12)
-    axes=mesh(nm,layout)
-    x,y,old_z=axes
-    z,upper_i=center_observation(old_z)
-    axes=(x,y,z)
+    focusing=layout in ('lumerical','ansys-compact')
+    if focusing:
+        from scripts import metric_focusing_setup as fiber
+        from scripts.metric_focusing_grating import materials
+        m=fiber.parameters(layout)
+        axes,upper_i=fiber.axes(layout,nm)
+        x,y,z=axes
+    else:
+        m=settings(layout,12)
+        x,y,old_z=mesh(nm,layout)
+        z,upper_i=center_observation(old_z)
+        axes=(x,y,z)
     shape=tuple(len(a)-1 for a in axes)
     mid=shape[1]//2
     mirror=domain=='mirror-y'
@@ -61,10 +68,10 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     grid=fdtdx.RectilinearGrid(**{f'{a}_edges':jax.device_put(np.asarray(v*1e-6,dtype=np.float32),target)
                                   for a,v in zip('xyz',native_axes,strict=True)})
     bandwidth=.5*C*1e6*(1/WL[0]-1/WL[-1])
-    if layout=='compact':
+    if layout in ('compact','ansys-compact'):
         bandwidth=.18*C*1e6/1.55
     t_off=12/(2*np.pi*bandwidth)
-    time_limit=2e-12 if layout=='tidy3d' else (720.e-15 if stage=='settling' else 160.e-15)
+    time_limit=m['max_time_fs']*1e-15 if layout in ('tidy3d','lumerical') else (720.e-15 if stage=='settling' else 160.e-15)
     cfg=fdtdx.SimulationConfig(time=time_limit,grid=grid,backend=backend,courant_factor=.96,dtype=jnp.float32,
                                symmetry=(0,0,0))
     if cfg.backend!=backend:
@@ -88,15 +95,29 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     xin0,xin1=interior[0];yi0,yi1=interior[1]
     def clipx(c,hw):
         return max(xin0,coords(0,c-hw)),min(xin1,coords(0,c+hw)+1)
-    sx0,sx1=clipx(m['beam_x'],2*m['waist'])
-    sx2,sx3=clipx(m['beam_x'],2.2*m['waist'])
-    sy0,sy1=indices(y,-1,1)
-    sz0,sz1=indices(z,.13-.78,.13+.78)
-    outx=coords(0,-m['taper']-m['buffer']/2)
+    if focusing:
+        sx0,sx1=clipx(m['beam_x'],m['source_half_span'])
+        sx2,sx3=clipx(m['beam_x'],m['upper_half_span'])
+        sy0,sy1=indices(y,-1.25,1.25)
+        sz0,sz1=indices(z,-1.075,1.175)
+        outx=coords(0,m['output_x'])
+        from scripts.lumerical_grating3d import lp01
+        phase_index=lp01(m['fiber_radius'],m['fiber_core_n'],m['fiber_clad_n'],1.55)[2]
+    else:
+        sx0,sx1=clipx(m['beam_x'],2*m['waist'])
+        sx2,sx3=clipx(m['beam_x'],2.2*m['waist'])
+        sy0,sy1=indices(y,-1,1)
+        sz0,sz1=indices(z,.13-.78,.13+.78)
+        outx=coords(0,-m['taper']-m['buffer']/2)
     @autoinit
     class RegisteredSheet(fdtdx.UniformPlaneSource):
         horizontal_center_m:float=frozen_field()
         vertical_center_m:float=frozen_field()
+        def apply(self,key,inv_permittivities,inv_permeabilities,*args,**kwargs):
+            # The single LP01 modal phase index sets one delay across the core and tail.
+            if focusing:
+                inv_permittivities=inv_permittivities.at[:,*self.grid_slice].set(1/phase_index**2)
+            return super().apply(key,inv_permittivities,inv_permeabilities,*args,**kwargs)
         def _get_center(self,key):
             # Native reduction starts at the original y=0 plane. Tilted phase origin stays at physical beam center.
             return jnp.asarray([self.horizontal_center_m,self.vertical_center_m],dtype=self._config.dtype)
@@ -120,7 +141,7 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     detector('upper',(sx2,yi0,upper_i),(sx3-sx2,yi1-yi0,1))
     if role=='device':
         detector('output',(outx,sy0,sz0),(1,sy1-sy0,sz1-sz0))
-    if layout=='tidy3d' or stage=='settling':
+    if layout in ('tidy3d','lumerical') or stage=='settling':
         x0,x1=interior[0];y0,y1=interior[1];z0,z1=interior[2]
         energy=fdtdx.EnergyDetector(name='energy',partial_grid_shape=(x1-x0,y1-(mid if mirror else y0),z1-z0),
              exact_interpolation=True,reduce_volume=True,plot=False,switch=fdtdx.OnOffSwitch(interval=max(1,round(4e-15/cfg.time_step_duration))))
@@ -133,10 +154,11 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
     reduced_shape=native_shape
     if arr.fields.E.shape!=(3,*reduced_shape):
         raise ValueError('The native electric symmetry wall differs from requested physical topology.')
-    if role=='device':
+    if role=='device' or focusing:
         inv=np.empty((3,*reduced_shape),dtype=np.float32)
         for component in range(3):
-            for k,v in enumerate(permittivity_planes(native_axes,component,layout)):
+            planes=(materials(m,native_axes,component,role=='reference') if focusing else permittivity_planes(native_axes,component,layout))
+            for k,v in enumerate(planes):
                 inv[component,:,:,k]=v
         eps_sha=array_sha(inv)
         arr=arr.aset('inv_permittivities',jax.device_put(inv,target))
@@ -148,7 +170,10 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
         raise ValueError('Allocated electromagnetic arrays left the requested target.')
     actual_native=native['beam']
     xx=.5*(x[sx0:sx1]+x[sx0+1:sx1+1]); yy=.5*(y[yi0:yi1]+y[yi0+1:yi1+1])
-    e,h=sampled_gaussian_fields(xx,yy,m['beam_x'],m['waist'],m['angle_deg'])
+    if focusing:
+        e,h,_=fiber.initial_fields(m,xx,yy)
+    else:
+        e,h=sampled_gaussian_fields(xx,yy,m['beam_x'],m['waist'],m['angle_deg'])
     offset=mid-yi0 if mirror else 0
     if actual_native._E.shape!=e[:,:,offset:,:].shape:
         raise ValueError('Source mirror and physical aperture do not agree.')
@@ -162,9 +187,15 @@ def make(layout,nm,role,backend,stage,domain='mirror-y'):
                   epsilon_sha256=eps_sha,protocol_sha256=sha(PROTOCOL),worker_sha256=sha(Path(__file__).resolve()),
                   grid_implementation_sha256=sha(ROOT/'scripts/finite_grating_metric_grid.py'),
                   observation_implementation_sha256=sha(ROOT/'scripts/metric_observation_plane.py'))
+    if focusing:
+        metadata.update(curved_geometry_sha256=sha(ROOT/'scripts/metric_focusing_grating.py'),
+                        fiber_implementation_sha256=sha(ROOT/'scripts/metric_focusing_setup.py'),
+                        fiber_phase_index=phase_index,nominal_tooth_count=m['teeth'],
+                        source_center_x_um=m['beam_x'],source_center_y_um=0.)
+        metadata['protocol_sha256']=sha(ROOT/'docs/verification/finite-fiber-ansys-metric-protocol.json')
     positions=dict(mirror_middle=mid,upper_y_start=yi0,port_y_start=sy0,upper_x_edges_um=x[sx2:sx3+1],upper_y_edges_um=y[yi0:yi1+1],port_y_edges_um=y[sy0:sy1+1],
                    port_z_edges_um=z[sz0:sz1+1],edges_x_um=x,edges_y_um=y,edges_z_um=z,wavelength_um=WL)
-    if layout=='tidy3d' or stage=='settling':
+    if layout in ('tidy3d','lumerical') or stage=='settling':
         schedule=np.flatnonzero(np.asarray(native['energy']._is_on_at_time_step_arr))
         positions['energy_time_fs']=schedule*cfg.time_step_duration*1e15
     return target,cfg,key,native,arr,metadata,positions
@@ -178,11 +209,11 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
 
     if stage in ('plan','probe') and device!='gpu':
         raise ValueError('CUDA memory admission explicitly requires the GPU.')
-    if stage in ('smoke','settling') and layout!='compact':
+    if stage in ('smoke','settling') and layout not in ('compact','ansys-compact'):
         raise ValueError('Use the compact demonstrator for bounded physics smoke tests.')
-    if layout=='tidy3d' and stage=='run' and device!='gpu':
+    if layout in ('tidy3d','lumerical') and stage=='run' and device!='gpu':
         raise ValueError('Full finite-device acquisitions require the explicitly selected NVIDIA target.')
-    if device=='gpu' and stage!='plan' and not (layout=='compact' and nm==40 and stage=='probe' and domain=='mirror-y'):
+    if device=='gpu' and stage!='plan' and not (layout in ('compact','ansys-compact') and nm==40 and stage=='probe' and domain=='mirror-y'):
         from scripts.finite_metric_admission import accept
         accept(admission,nm,role,layout)
     target=jax.devices(device)[0]
@@ -232,7 +263,7 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
                 if not np.isfinite(p).all():
                     raise ValueError('Non-finite native electromagnetic fields.')
                 samples[name]=p
-            if layout=='tidy3d' or stage=='settling':
+            if layout in ('tidy3d','lumerical') or stage=='settling':
                 samples['energy_history']=np.asarray(st[1].detector_states['energy']['energy'])[:,0]
             return samples
         if stage=='probe':
@@ -250,7 +281,7 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
             m['evolution_implementation_sha256']=sha(ROOT/'scripts/finite_metric_evolution.py')
             m['restart_implementation_sha256']=sha(ROOT/'scripts/metric_native_checkpoint.py')
             duration=None
-            if layout=='tidy3d' or stage=='settling':
+            if layout in ('tidy3d','lumerical') or stage=='settling':
                 from scripts.metric_duration import Duration
                 m['duration_implementation_sha256']=sha(ROOT/'scripts/metric_duration.py')
                 duration=Duration(role,m,coords,output,stem)
@@ -282,7 +313,7 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--geometry',required=True,choices=('compact','tidy3d'));p.add_argument('--mesh-nm',required=True,type=int,choices=[40,20,10])
+    p.add_argument('--geometry',required=True,choices=('compact','tidy3d','ansys-compact','lumerical'));p.add_argument('--mesh-nm',required=True,type=int,choices=[40,20,10])
     p.add_argument('--role',choices=('reference','device'),required=True);p.add_argument('--device',choices=('cpu','gpu'),required=True)
     p.add_argument('--stage',choices=('plan','probe','smoke','settling','run'),required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--admission',type=Path);p.add_argument('--domain',choices=('full','mirror-y'),default='mirror-y')
@@ -295,14 +326,11 @@ if __name__=='__main__':
         with open(os.environ.get('PHOTONICS_GPU_LOCK','/tmp/photonics-v012-gpu.lock'),'a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
             from scripts.finite_metric_admission import ResourceMonitor
+            from scripts.metric_target_resources import continue_from, record
+            stem=f'{a.geometry}-{a.domain}-{a.mesh_nm}nm-{a.role}-{a.stage}-{a.device}'
+            start=continue_from(a.output,stem)
             with ResourceMonitor() as monitor:
                 result=run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain,a.max_new_windows)
-            if result=='paused':
-                raise SystemExit(0)
-            stem=f'{a.geometry}-{a.domain}-{a.mesh_nm}nm-{a.role}-{a.stage}-{a.device}'
-            raw=a.output/(stem+'.json')
-            with (a.output/(stem+'-telemetry.json')).open('x') as out:
-                json.dump(dict(native_report_sha256=sha(raw),telemetry=monitor.result()),out,indent=2)
-                out.write(chr(10))
+            record(a.output,stem,start,result=='paused',monitor.result())
     else:
         run(a.geometry,a.mesh_nm,a.role,a.device,a.stage,a.output,a.admission,a.domain,a.max_new_windows)

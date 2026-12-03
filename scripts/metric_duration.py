@@ -30,7 +30,7 @@ class Duration:
                     np.testing.assert_array_equal(raw[k],coords[k])
             self.reference_drift=ref['duration']['max_incident_relative_l2']
             self.reference_sha256=ref['raw_sha256']
-            self.basis,_=sdk_basis(coords)
+            self.basis,_=sdk_basis(coords,m["geometry"])
 
     def evaluate(self,checkpoint):
         rows=checkpoint.summaries()

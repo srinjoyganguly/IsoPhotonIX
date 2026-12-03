@@ -1,0 +1,541 @@
+{
+  "scope": "Four signed native Maxwell compact tilted-fiber controls. The 8-tooth device truncates the illuminated transverse aperture to a smaller physical domain. Its 150-fs endpoint tests the mirror operator and does not score commercial grating power. Full 38-period device rows are actual host assemblies with zero Maxwell steps.",
+  "protocol_sha256": "5c3cf569fe1cef518a518ddc44f6a203c425482f42b89c9fdf18ba2feed0785b",
+  "controls": {
+    "full": {
+      "reference": {
+        "geometry": "ansys-compact",
+        "domain": "full",
+        "role": "reference",
+        "requested_target": "cpu",
+        "half_y_shape": [
+          286,
+          134,
+          74
+        ],
+        "represented_shape": [
+          286,
+          134,
+          74
+        ],
+        "raw_sha256": "114bf03cdf35452f15accce7b840c398c646b55b2b452a6a5fcf0b30dca5c5fb",
+        "worker_sha256": "457d5ea70039d08fba285759fda2589e6fab9b8e58a3f183a03b0d76f8a6ebaa",
+        "fiber_implementation_sha256": "ac1af64e954f875e88963868a0e12be8b11c0e596e9d31261a2c0039fd1ce69e",
+        "curved_geometry_sha256": "c4061b2b4ec0fd8b1c91e97fa682a5773a0fc149092a3bb8236d0441b26506a5",
+        "source_eh_sha256": "8b2befbf0a9749fbbc814451dff672e9d11bb958e235ba78b939f6539cd7fde2",
+        "source_delay_sha256": "606245dbdc0dd1d1af5b5a9259fd278e0e7f113a8c1b622479b9429d5d4cb6b1",
+        "epsilon_sha256": "c5a84f9cbc7c65bed4a9ab438ae6bf01109748db0aa152fd0722caec610a4949",
+        "upper_z_colocated_um": 0.8200000000000001,
+        "output_x_lower_edge_um": -5.45,
+        "source_z_lower_edge_um": 0.9901250394579352,
+        "fiber_phase_index": 1.440997125313867,
+        "executed_steps": 2266,
+        "window_fs": [
+          60.049454816252094,
+          100.03828690998556,
+          150.0243270271524
+        ],
+        "cells": 2835976,
+        "steps": 2266,
+        "synchronized_step_seconds": 374.9281062049995,
+        "compile_seconds": 7.901535252000031,
+        "platform": "cpu"
+      },
+      "device": {
+        "geometry": "ansys-compact",
+        "domain": "full",
+        "role": "device",
+        "requested_target": "cpu",
+        "half_y_shape": [
+          286,
+          134,
+          74
+        ],
+        "represented_shape": [
+          286,
+          134,
+          74
+        ],
+        "raw_sha256": "ff7fda4713cf5ad8dec5e5b92c6bc4fe57d22bf0d20ec21f7c7a11cdcfd1179f",
+        "worker_sha256": "457d5ea70039d08fba285759fda2589e6fab9b8e58a3f183a03b0d76f8a6ebaa",
+        "fiber_implementation_sha256": "ac1af64e954f875e88963868a0e12be8b11c0e596e9d31261a2c0039fd1ce69e",
+        "curved_geometry_sha256": "c4061b2b4ec0fd8b1c91e97fa682a5773a0fc149092a3bb8236d0441b26506a5",
+        "source_eh_sha256": "8b2befbf0a9749fbbc814451dff672e9d11bb958e235ba78b939f6539cd7fde2",
+        "source_delay_sha256": "606245dbdc0dd1d1af5b5a9259fd278e0e7f113a8c1b622479b9429d5d4cb6b1",
+        "epsilon_sha256": "b30593b1f7f117cf3b6f45c704ba561ee0e77a53f821dba725d78987ebf35a07",
+        "upper_z_colocated_um": 0.8200000000000001,
+        "output_x_lower_edge_um": -5.45,
+        "source_z_lower_edge_um": 0.9901250394579352,
+        "fiber_phase_index": 1.440997125313867,
+        "executed_steps": 2266,
+        "window_fs": [
+          60.049454816252094,
+          100.03828690998556,
+          150.0243270271524
+        ],
+        "cells": 2835976,
+        "steps": 2266,
+        "synchronized_step_seconds": 258.1944984290021,
+        "compile_seconds": 3.825642821000656,
+        "platform": "cpu"
+      }
+    },
+    "mirror-y": {
+      "reference": {
+        "geometry": "ansys-compact",
+        "domain": "mirror-y",
+        "role": "reference",
+        "requested_target": "cpu",
+        "half_y_shape": [
+          286,
+          67,
+          74
+        ],
+        "represented_shape": [
+          286,
+          134,
+          74
+        ],
+        "raw_sha256": "85eca8b3513098b80bd3a7f66a365035d36576aae9f2ab5e61f4f579cea91703",
+        "worker_sha256": "457d5ea70039d08fba285759fda2589e6fab9b8e58a3f183a03b0d76f8a6ebaa",
+        "fiber_implementation_sha256": "ac1af64e954f875e88963868a0e12be8b11c0e596e9d31261a2c0039fd1ce69e",
+        "curved_geometry_sha256": "c4061b2b4ec0fd8b1c91e97fa682a5773a0fc149092a3bb8236d0441b26506a5",
+        "source_eh_sha256": "8b2befbf0a9749fbbc814451dff672e9d11bb958e235ba78b939f6539cd7fde2",
+        "source_delay_sha256": "1bb4f613ada884084f965fb88463dcbf046bf23a4c21ad810a99e27304e93e5d",
+        "epsilon_sha256": "478fd1bdcf79c0a3b7a912c3d38f4558eca1d0d58a5e39687785aa493cd25cff",
+        "upper_z_colocated_um": 0.8200000000000001,
+        "output_x_lower_edge_um": -5.45,
+        "source_z_lower_edge_um": 0.9901250394579352,
+        "fiber_phase_index": 1.440997125313867,
+        "executed_steps": 2266,
+        "window_fs": [
+          60.049454816252094,
+          100.03828690998556,
+          150.0243270271524
+        ],
+        "cells": 1417988,
+        "steps": 2266,
+        "synchronized_step_seconds": 85.45182240599752,
+        "compile_seconds": 1.5701864219990966,
+        "platform": "cpu"
+      },
+      "device": {
+        "geometry": "ansys-compact",
+        "domain": "mirror-y",
+        "role": "device",
+        "requested_target": "cpu",
+        "half_y_shape": [
+          286,
+          67,
+          74
+        ],
+        "represented_shape": [
+          286,
+          134,
+          74
+        ],
+        "raw_sha256": "f98f438611bad9dadd06b014d9480e1ce505b1a2718aa0e29db477716eceae89",
+        "worker_sha256": "457d5ea70039d08fba285759fda2589e6fab9b8e58a3f183a03b0d76f8a6ebaa",
+        "fiber_implementation_sha256": "ac1af64e954f875e88963868a0e12be8b11c0e596e9d31261a2c0039fd1ce69e",
+        "curved_geometry_sha256": "c4061b2b4ec0fd8b1c91e97fa682a5773a0fc149092a3bb8236d0441b26506a5",
+        "source_eh_sha256": "8b2befbf0a9749fbbc814451dff672e9d11bb958e235ba78b939f6539cd7fde2",
+        "source_delay_sha256": "1bb4f613ada884084f965fb88463dcbf046bf23a4c21ad810a99e27304e93e5d",
+        "epsilon_sha256": "6782e6cde6d72fe37162529808bbe439f3a77b7cb4ef0e8e6ffcde42f32f5249",
+        "upper_z_colocated_um": 0.8200000000000001,
+        "output_x_lower_edge_um": -5.45,
+        "source_z_lower_edge_um": 0.9901250394579352,
+        "fiber_phase_index": 1.440997125313867,
+        "executed_steps": 2266,
+        "window_fs": [
+          60.049454816252094,
+          100.03828690998556,
+          150.0243270271524
+        ],
+        "cells": 1417988,
+        "steps": 2266,
+        "synchronized_step_seconds": 106.2042910780001,
+        "compile_seconds": 1.5146240389985905,
+        "platform": "cpu"
+      }
+    }
+  },
+  "wavelength_um": [
+    1.5,
+    1.525,
+    1.55,
+    1.575,
+    1.6
+  ],
+  "mirror_equivalent": true,
+  "full_minus_mirror": {
+    "power_difference_pp": [
+      6.025342925985999e-06,
+      1.1895597062938634e-06,
+      2.3553981293167325e-06,
+      1.4779997087321917e-06,
+      1.3072466623076373e-06
+    ],
+    "s11_complex_difference": [
+      9.843093072833222e-07,
+      7.625690310623033e-07,
+      3.770761823087964e-07,
+      1.5176698304631553e-07,
+      2.1187726793697474e-07
+    ],
+    "s21_complex_difference": [
+      1.0254280003480555e-07,
+      5.766546647760099e-08,
+      7.3772235807124e-08,
+      7.26659804798538e-08,
+      5.438013194301538e-08
+    ],
+    "native_field_comparison": {
+      "reference_upper_relative_l2": [
+        4.0553616551006257e-05,
+        4.3472114070473126e-05,
+        4.124895867891917e-05,
+        3.497534359316904e-05,
+        2.7473394838235823e-05
+      ],
+      "device_upper_relative_l2": [
+        6.966912299576091e-05,
+        6.504308275362258e-05,
+        6.197202728426152e-05,
+        6.057588415777843e-05,
+        5.8168470423963485e-05
+      ],
+      "device_output_relative_l2": [
+        1.2109494998409846e-05,
+        1.1504131447379654e-05,
+        8.472869579168788e-06,
+        5.364598728639451e-06,
+        6.477273573422673e-06
+      ]
+    }
+  },
+  "compact_mirror": {
+    "guided_power": [
+      [
+        2.1216970469246655e-08,
+        2.3961654581988237e-08,
+        2.7431892878166125e-08,
+        3.178592909458077e-08,
+        3.723139172900089e-08
+      ],
+      [
+        6.406816971176465e-06,
+        6.432724333291672e-06,
+        6.497665522278286e-06,
+        6.7441339229974105e-06,
+        7.256931468267072e-06
+      ],
+      [
+        0.11607193513488534,
+        0.1287332663056677,
+        0.12856287782217068,
+        0.11625690836389178,
+        0.09519270376872199
+      ]
+    ],
+    "s11": {
+      "real": [
+        [
+          0.015337006548827317,
+          0.030710426020080964,
+          -0.014883520248809448,
+          -0.03960677377772513,
+          0.0014431554715783922
+        ],
+        [
+          0.008118469074009805,
+          0.04951914286185582,
+          -0.02961418801733727,
+          -0.04362579668183841,
+          0.01965162042369511
+        ],
+        [
+          0.011900021402953995,
+          0.04346802682193599,
+          -0.018452616034248248,
+          -0.06244573207776912,
+          0.04652833892030554
+        ]
+      ],
+      "imag": [
+        [
+          0.026701075738672968,
+          -0.016544095409905,
+          -0.03522549410885128,
+          0.0098986171407745,
+          0.042606622613410236
+        ],
+        [
+          0.042280459106784594,
+          -0.020647249909589455,
+          -0.04910992301525871,
+          0.02966111577979811,
+          0.036615497146770294
+        ],
+        [
+          0.020051179625265782,
+          0.0065018632193873166,
+          -0.0786958557253596,
+          0.05761377487433175,
+          0.01583482561764487
+        ]
+      ]
+    },
+    "s21": {
+      "real": [
+        [
+          0.00010575092017619298,
+          -6.0916822662781454e-05,
+          -0.00016561872652306024,
+          -7.352752448281197e-05,
+          0.00012049179166239704
+        ],
+        [
+          -0.0015924172012284057,
+          -0.0011253982476151425,
+          0.002540935276376934,
+          -0.000641361708806632,
+          -0.0023358099153409384
+        ],
+        [
+          0.33948892149039794,
+          -0.3321158868184624,
+          0.20680339628769157,
+          0.013890998186267904,
+          -0.2163321660119708
+        ]
+      ],
+      "imag": [
+        [
+          -0.00010016842492090569,
+          -0.00014230528907478975,
+          1.5265330150085994e-06,
+          0.0001624180785442626,
+          0.00015070872526495074
+        ],
+        [
+          -0.001967491913174831,
+          0.002272928313334241,
+          0.00020325708730954055,
+          -0.002516503344220716,
+          0.0013419849133511257
+        ],
+        [
+          -0.028621797989850036,
+          -0.13576562167372844,
+          0.29290823325070037,
+          -0.3406815940629621,
+          0.21998431243452585
+        ]
+      ]
+    }
+  },
+  "incident_control": {
+    "geometry": "ansys-compact",
+    "actual_z_um": 0.8200000000000001,
+    "raw_sha256": "85eca8b3513098b80bd3a7f66a365035d36576aae9f2ab5e61f4f579cea91703",
+    "wavelength_um": [
+      1.5,
+      1.525,
+      1.55,
+      1.575,
+      1.6
+    ],
+    "matched_vector_overlap": {
+      "electric": [
+        0.9859215441639309,
+        0.9857102423678551,
+        0.9853927453260463,
+        0.9849802230005655,
+        0.9845123611684033
+      ],
+      "magnetic": [
+        0.985333665264739,
+        0.9849425041550048,
+        0.9844739266030782,
+        0.9839838010598662,
+        0.9835444696849132
+      ],
+      "physical_fiber_axis": {
+        "electric": [
+          0.9855546537420671,
+          0.9853239214157625,
+          0.9849971490801724,
+          0.9845892982328094,
+          0.9841377214451222
+        ],
+        "magnetic": [
+          0.9849516419322505,
+          0.9845713193888966,
+          0.9841125506136783,
+          0.9836289919496392,
+          0.9831926170178942
+        ]
+      }
+    },
+    "normal_incidence_negative": {
+      "electric": [
+        0.002796287360270168,
+        0.004060776569395831,
+        0.005578886187204688,
+        0.007368815925880331,
+        0.009452846812906611
+      ],
+      "magnetic": [
+        0.00297570316939445,
+        0.0043155587799031435,
+        0.00592174017831591,
+        0.007800077560650442,
+        0.009957801780519665
+      ]
+    },
+    "description": "Independent LP01 per wavelength, matched TFSF center advanced to the observed horizontal slice at 10 degrees. The reconstructed fiber-axis alternative and the normal-incidence negative are retained.",
+    "definition": "Squared normalized complex E and H inner products on the recorded physical area; arbitrary amplitude and a global phase cancel separately per field. This measures beam shape, not delivered guide power."
+  },
+  "independent_output_strip": {
+    "material_approximation": "fixed central Palik indices",
+    "native_target": "strictly local Tidy3D transverse eigenproblem",
+    "neff": [
+      2.4828388973207036,
+      2.4568523486701475,
+      2.4306866231988633,
+      2.404352066364665,
+      2.3778602565726836
+    ]
+  },
+  "full_geometry_host_assemblies": {
+    "40": [
+      {
+        "geometry": "lumerical",
+        "role": "reference",
+        "local_tooth_nm": 40,
+        "half_y_shape": [
+          794,
+          142,
+          74
+        ],
+        "represented_shape": [
+          794,
+          284,
+          74
+        ],
+        "source_eh_sha256": "c2a353c36b6dc575ca65dd58e9d1a1560320d11700feabfdf07b77f4e9c8b3c8",
+        "source_delay_sha256": "380c2e0277fe0a6b3805934238159ab84a3579ce7c074309eec48132c8c7c3f8",
+        "source_z_lower_edge_um": 0.9901250394579352,
+        "upper_z_colocated_um": 0.8200000000000001,
+        "output_x_lower_edge_um": -25.5,
+        "epsilon_sha256": "694737f6826f40c0e677f623cc70e14148565d0ff6bb6fb1ac4583ec26cf95c3",
+        "dt_seconds": 6.63693790630055e-17,
+        "fiber_phase_index": 1.440997125313867,
+        "worker_sha256": "457d5ea70039d08fba285759fda2589e6fab9b8e58a3f183a03b0d76f8a6ebaa",
+        "curved_geometry_sha256": "c4061b2b4ec0fd8b1c91e97fa682a5773a0fc149092a3bb8236d0441b26506a5",
+        "fiber_implementation_sha256": "ac1af64e954f875e88963868a0e12be8b11c0e596e9d31261a2c0039fd1ce69e",
+        "protocol_sha256": "5c3cf569fe1cef518a518ddc44f6a203c425482f42b89c9fdf18ba2feed0785b",
+        "executed_steps": 0,
+        "stage": "actual host native assembly only",
+        "energy_records": 453,
+        "actual_host": "cpu:0"
+      },
+      {
+        "geometry": "lumerical",
+        "role": "device",
+        "local_tooth_nm": 40,
+        "half_y_shape": [
+          794,
+          142,
+          74
+        ],
+        "represented_shape": [
+          794,
+          284,
+          74
+        ],
+        "source_eh_sha256": "c2a353c36b6dc575ca65dd58e9d1a1560320d11700feabfdf07b77f4e9c8b3c8",
+        "source_delay_sha256": "380c2e0277fe0a6b3805934238159ab84a3579ce7c074309eec48132c8c7c3f8",
+        "source_z_lower_edge_um": 0.9901250394579352,
+        "upper_z_colocated_um": 0.8200000000000001,
+        "output_x_lower_edge_um": -25.5,
+        "epsilon_sha256": "95eec855e02edd71592b71bfe36b125870de92372cccfe4be38a7bb34fa6c513",
+        "dt_seconds": 6.63693790630055e-17,
+        "fiber_phase_index": 1.440997125313867,
+        "worker_sha256": "457d5ea70039d08fba285759fda2589e6fab9b8e58a3f183a03b0d76f8a6ebaa",
+        "curved_geometry_sha256": "c4061b2b4ec0fd8b1c91e97fa682a5773a0fc149092a3bb8236d0441b26506a5",
+        "fiber_implementation_sha256": "ac1af64e954f875e88963868a0e12be8b11c0e596e9d31261a2c0039fd1ce69e",
+        "protocol_sha256": "5c3cf569fe1cef518a518ddc44f6a203c425482f42b89c9fdf18ba2feed0785b",
+        "executed_steps": 0,
+        "stage": "actual host native assembly only",
+        "energy_records": 453,
+        "actual_host": "cpu:0"
+      }
+    ],
+    "20": [
+      {
+        "geometry": "lumerical",
+        "role": "reference",
+        "local_tooth_nm": 20,
+        "half_y_shape": [
+          1221,
+          187,
+          83
+        ],
+        "represented_shape": [
+          1221,
+          374,
+          83
+        ],
+        "source_eh_sha256": "862d1788ce6eaf043cd7443755cf9d4ac116e005e5a3c4dc9f746c622f22500b",
+        "source_delay_sha256": "f063ecb1797dfaa54a7d64cfbc7de3021736ed8f339c6745b4b10feb1eccd3ac",
+        "source_z_lower_edge_um": 0.9901250394579352,
+        "upper_z_colocated_um": 0.8200000000000001,
+        "output_x_lower_edge_um": -25.5,
+        "epsilon_sha256": "96b8602c1638c556037038854358cabbfa113f16fde3c4defb9d07cd9ed23ea4",
+        "dt_seconds": 4.035675927010771e-17,
+        "fiber_phase_index": 1.440997125313867,
+        "worker_sha256": "457d5ea70039d08fba285759fda2589e6fab9b8e58a3f183a03b0d76f8a6ebaa",
+        "curved_geometry_sha256": "c4061b2b4ec0fd8b1c91e97fa682a5773a0fc149092a3bb8236d0441b26506a5",
+        "fiber_implementation_sha256": "ac1af64e954f875e88963868a0e12be8b11c0e596e9d31261a2c0039fd1ce69e",
+        "protocol_sha256": "5c3cf569fe1cef518a518ddc44f6a203c425482f42b89c9fdf18ba2feed0785b",
+        "executed_steps": 0,
+        "stage": "actual host native assembly only",
+        "energy_records": 451,
+        "actual_host": "cpu:0"
+      },
+      {
+        "geometry": "lumerical",
+        "role": "device",
+        "local_tooth_nm": 20,
+        "half_y_shape": [
+          1221,
+          187,
+          83
+        ],
+        "represented_shape": [
+          1221,
+          374,
+          83
+        ],
+        "source_eh_sha256": "862d1788ce6eaf043cd7443755cf9d4ac116e005e5a3c4dc9f746c622f22500b",
+        "source_delay_sha256": "f063ecb1797dfaa54a7d64cfbc7de3021736ed8f339c6745b4b10feb1eccd3ac",
+        "source_z_lower_edge_um": 0.9901250394579352,
+        "upper_z_colocated_um": 0.8200000000000001,
+        "output_x_lower_edge_um": -25.5,
+        "epsilon_sha256": "22bec40529c3b00b17042af4df843aa6114552461d3322a5f36f851616ce8c98",
+        "dt_seconds": 4.035675927010771e-17,
+        "fiber_phase_index": 1.440997125313867,
+        "worker_sha256": "457d5ea70039d08fba285759fda2589e6fab9b8e58a3f183a03b0d76f8a6ebaa",
+        "curved_geometry_sha256": "c4061b2b4ec0fd8b1c91e97fa682a5773a0fc149092a3bb8236d0441b26506a5",
+        "fiber_implementation_sha256": "ac1af64e954f875e88963868a0e12be8b11c0e596e9d31261a2c0039fd1ce69e",
+        "protocol_sha256": "5c3cf569fe1cef518a518ddc44f6a203c425482f42b89c9fdf18ba2feed0785b",
+        "executed_steps": 0,
+        "stage": "actual host native assembly only",
+        "energy_records": 451,
+        "actual_host": "cpu:0"
+      }
+    ]
+  },
+  "optical_model": "Scalar real central Palik Si/oxide values, true inclined fiber/cladding, component-specific electric-cell filling, singly excited weak-guidance LP01 with matched reference, local vector strip receiver. Absolute phase of the original filed fiber eigenmode is invalid."
+}

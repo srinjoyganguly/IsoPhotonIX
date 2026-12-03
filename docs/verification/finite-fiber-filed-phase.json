@@ -1,0 +1,86 @@
+{
+  "source": "https://optics.ansys.com/hc/en-us/articles/360042305334-Grating-coupler",
+  "archive_sha256": "7cdfcc80e7a0646d9ef15f68c2dfc0a47b7cc8788175976cfa75ea07c55478d3",
+  "s_file_sha256": "8d3c6ffc490831ddc616433a3b26a5a6fee4088840e0a81209f893a0dbc90233",
+  "wavelength_um": [
+    1.5,
+    1.525,
+    1.55,
+    1.575,
+    1.6
+  ],
+  "channels": [
+    "S11",
+    "S21"
+  ],
+  "power": [
+    [
+      0.001268209874007498,
+      0.15061306067750885
+    ],
+    [
+      0.0008559222166240433,
+      0.29453348020291364
+    ],
+    [
+      0.0041842722460868394,
+      0.4002643826778796
+    ],
+    [
+      0.007288613552480933,
+      0.3702097475240158
+    ],
+    [
+      0.004036927671417264,
+      0.22372879142426996
+    ]
+  ],
+  "optical_reference_phase_valid": [
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ]
+  ],
+  "inside": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "adjacent_phase_rad": [
+    [
+      -0.04364516767674864,
+      -0.9641462253317454
+    ],
+    [
+      -0.4757389876872208,
+      -0.8043484690850844
+    ],
+    [
+      -1.2624989181502402,
+      -0.6114097784879692
+    ],
+    [
+      -1.5129056408609411,
+      -0.38202459318813536
+    ]
+  ],
+  "scope": "Four adjacent phase increments and five powers interpolated from the public Ansys optical S-parameter file. The originating filed fiber basis is flagged invalid at its absolute phase gauge."
+}

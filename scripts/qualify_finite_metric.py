@@ -16,8 +16,9 @@ def widths(edges, node, inset=0.):
     edges=np.asarray(edges)
     centers=edges[:-1] if node else (edges[:-1]+edges[1:])/2
     border=np.r_[edges[0],(centers[:-1]+centers[1:])/2,edges[-1]]
-    weights=np.maximum(0.,np.minimum(border[1:],edges[-1]-inset)-np.maximum(border[:-1],edges[0]+inset))
-    if not np.isclose(weights.sum(),edges[-1]-edges[0]-2*inset,atol=1e-11) or np.count_nonzero(weights)<3:
+    low,high=(inset,inset) if np.isscalar(inset) else inset
+    weights=np.maximum(0.,np.minimum(border[1:],edges[-1]-high)-np.maximum(border[:-1],edges[0]+low))
+    if not np.isclose(weights.sum(),edges[-1]-edges[0]-low-high,atol=1e-11) or np.count_nonzero(weights)<3:
         raise ValueError('Incomplete physical sampling aperture.')
     return weights
 
@@ -46,11 +47,17 @@ def native_pair(directory,geometry,mesh,device,stage,domain):
     return pair
 
 
-def sdk_basis(data):
+def sdk_basis(data,geometry="tidy3d"):
     from scipy.interpolate import RegularGridInterpolator
     import tidy3d as td
     from scripts.compare_grating_tidy_receiver import receiver
-    modes, neff=receiver()
+    if geometry in ("ansys-compact","lumerical"):
+        from scripts.metric_focusing_setup import strip_mode
+        modes,neff=strip_mode()
+        center_z=.11
+    else:
+        modes,neff=receiver()
+        center_z=.13
     y,z=data['port_y_edges_um'],data['port_z_edges_um']
     yy,zz=np.meshgrid(y[:-1],(z[1:]+z[:-1])/2,indexing='ij')
     basis=np.empty((2,len(WL),3,*yy.shape),dtype=complex)
@@ -61,7 +68,7 @@ def sdk_basis(data):
                 values=getattr(modes,letter+axis).sel(f=td.C_0/wave,method='nearest').isel(mode_index=0).squeeze().transpose('y','z')
                 interp=RegularGridInterpolator((values.y,values.z),values.values,bounds_error=False,fill_value=0)
                 basis[kind,f,ci]=interp((yy,zz))*(td.ETA_0 if kind else 1.)
-        center=basis[0,f,1,np.argmin(abs(y[:-1])),np.argmin(abs((z[1:]+z[:-1])/2-.13))]
+        center=basis[0,f,1,np.argmin(abs(y[:-1])),np.argmin(abs((z[1:]+z[:-1])/2-center_z))]
         if abs(center)<1e-6*np.max(abs(basis[0,f,1])):
             raise ValueError('The receiver modal phase is unresolved at its registered phase anchor.')
         basis[:,f]*=np.exp(-1j*np.angle(center))
@@ -70,8 +77,9 @@ def sdk_basis(data):
 
 def spectral(pair,basis,inset=0.):
     _,inc=pair['reference'];_,obj=pair['device']
-    u=np.sqrt(widths(inc['upper_x_edges_um'],True,inset)[:,None]*widths(inc['upper_y_edges_um'],True,inset)[None,:])
-    p=np.sqrt(widths(obj['port_y_edges_um'],True,inset)[:,None]*widths(obj['port_z_edges_um'],False,inset)[None,:])
+    cut=lambda axis:inset.get(axis,0.) if isinstance(inset,dict) else inset
+    u=np.sqrt(widths(inc['upper_x_edges_um'],True,cut('upper_x'))[:,None]*widths(inc['upper_y_edges_um'],True,cut('upper_y'))[None,:])
+    p=np.sqrt(widths(obj['port_y_edges_um'],True,cut('port_y'))[:,None]*widths(obj['port_z_edges_um'],False,cut('port_z'))[None,:])
     sampled=basis*p
     ports=[]
     for j in range(len(obj['upper'])):
@@ -94,7 +102,7 @@ def as_complex(values):
 def summarize(directory,geometry,mesh,device,stage,output_basis=None):
     pairs={v:native_pair(directory,geometry,mesh,device,stage,v) for v in ('full','mirror-y')}
     data=pairs['full']['device'][1]
-    basis,neff=sdk_basis(data)
+    basis,neff=sdk_basis(data,geometry)
     if output_basis:
         with output_basis.open('xb') as fp:
             np.savez_compressed(fp,basis=basis,neff=neff,y_edges_um=data['port_y_edges_um'],z_edges_um=data['port_z_edges_um'],wavelength_um=WL)
@@ -113,7 +121,7 @@ def summarize(directory,geometry,mesh,device,stage,output_basis=None):
         axes=tuple(range(1,x.ndim))
         fields[role+'_'+name+'_relative_l2']=(np.sqrt((abs(x-y)**2).sum(axis=axes)/(abs(x)**2).sum(axis=axes))).tolist()
     power=abs(a['power'][-1]-b['power'][-1]);back=abs(a['s11'][-1]-b['s11'][-1]);amp=abs(a['s21'][-1]-b['s21'][-1])
-    return dict(scope='Finite compact three-dimensional mirror-control. Local SDK projection onto the physical 500 nm output strip. The compact design has eight teeth. The vendor design has twenty teeth.',
+    return dict(scope=('Curved eight-tooth compact tilted-fiber control, with a separate local SDK projection onto the 500 nm strip. The nominal filed Ansys device has 38 curved periods.' if geometry=='ansys-compact' else 'Straight eight-tooth compact three-dimensional mirror control. Local SDK projection onto the physical 500 nm output strip. The Tidy3D device has twenty teeth.'),
                 wavelength_um=WL.tolist(),domains=results,native_field_comparison=fields,
                 power_difference_pp=(100*power).tolist(),s11_complex_difference=back.tolist(),s21_complex_difference=amp.tolist(),
                 equivalent=bool(np.max(power)<=.005 and np.max(back)<=.002 and np.max(amp)<=.01 and max(max(v) for v in fields.values())<=.01))
@@ -121,8 +129,9 @@ def summarize(directory,geometry,mesh,device,stage,output_basis=None):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--save-basis',type=Path);p.add_argument('--mesh-nm',type=int,default=40);a=p.parse_args()
-    r=summarize(a.data,'compact',a.mesh_nm,'cpu','smoke',a.save_basis)
+    p.add_argument('--save-basis',type=Path);p.add_argument('--mesh-nm',type=int,default=40)
+    p.add_argument('--geometry',choices=('compact','ansys-compact'),default='compact');a=p.parse_args()
+    r=summarize(a.data,a.geometry,a.mesh_nm,'cpu','smoke',a.save_basis)
     with a.output.open('x') as fp:
         json.dump(r,fp,indent=2,allow_nan=False);fp.write('\n')
     print(r['equivalent'],r['power_difference_pp'],r['native_field_comparison'])

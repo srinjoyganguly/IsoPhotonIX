@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from scripts.finite_metric_admission import qualify, sha, PROTOCOL
+from scripts.finite_metric_admission import qualify, sha, protocol
 
 
 def main(data,base,target):
@@ -17,7 +17,7 @@ def main(data,base,target):
         telemetry=data/(stem+'-telemetry.json')
         if report.exists() or telemetry.exists():
             m=json.loads(report.read_bytes());t=json.loads(telemetry.read_bytes())
-            if (m['protocol_sha256']!=sha(PROTOCOL) or sha(report)!=t['native_report_sha256']
+            if (m['protocol_sha256']!=sha(protocol(geom)) or sha(report)!=t['native_report_sha256']
                     or m['worker_sha256']!=sha(Path(__file__).with_name('measure_finite_metric.py'))
                     or m['grid_implementation_sha256']!=sha(Path(__file__).with_name('finite_grating_metric_grid.py'))):
                 raise ValueError('An existing native metric memory record is incompatible.')
@@ -30,7 +30,7 @@ def main(data,base,target):
         return report,telemetry
     for role in ('reference','device'):
         begin,_=native(geom_a,nm_a,role,'plan')
-        previous=None if (geom_a,nm_a)==('compact',40) else data/f'{geom_a}-{nm_a}nm-{role}-admission.json'
+        previous=None if geom_a in ('compact','ansys-compact') and nm_a==40 else data/f'{geom_a}-{nm_a}nm-{role}-admission.json'
         if previous is not None and not previous.exists():
             raise ValueError('Baseline requires prior measured resource admission.')
         step,tr=native(geom_a,nm_a,role,'probe',previous)

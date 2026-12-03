@@ -14,6 +14,13 @@ ROOT=Path(__file__).resolve().parents[1]
 PROTOCOL=ROOT/'docs/verification/finite-fiber-rectilinear-device-protocol.json'
 MIB=2**20
 
+def protocol(geometry):
+    if geometry in ('ansys-compact','lumerical'):
+        return ROOT/'docs/verification/finite-fiber-ansys-metric-protocol.json'
+    if geometry in ('compact','tidy3d'):
+        return PROTOCOL
+    raise ValueError('Unknown physical metric-grating benchmark.')
+
 
 def sha(path):
     with path.open('rb') as f:
@@ -52,11 +59,13 @@ class ResourceMonitor:
 
 def project(base,actual,telemetry,candidate):
     for v in (base,actual,candidate):
-        if v['protocol_sha256']!=sha(PROTOCOL) or v['fdtdx_version']!='0.6.3' or v['domain']!='mirror-y' or v['requested_target']!='gpu':
+        if v['protocol_sha256']!=sha(protocol(v['geometry'])) or v['protocol_sha256']!=candidate['protocol_sha256'] or v['fdtdx_version']!='0.6.3' or v['domain']!='mirror-y' or v['requested_target']!='gpu':
             raise ValueError('The profile uses a different physical protocol, solver, domain or target.')
         if v['role']!=candidate['role'] or v['worker_sha256']!=candidate['worker_sha256'] or v['grid_implementation_sha256']!=candidate['grid_implementation_sha256'] or v.get('observation_implementation_sha256')!=candidate.get('observation_implementation_sha256'):
             raise ValueError('Require the same native propagation operator, mesh code and role.')
-    if candidate['geometry']=='tidy3d' and candidate['local_tooth_nm']<40 and base['geometry']!='tidy3d':
+    if any(v.get(key)!=candidate.get(key) for v in (actual,base) for key in ('curved_geometry_sha256','fiber_implementation_sha256')):
+        raise ValueError('The physical curved silicon or fiber operator differs.')
+    if candidate['geometry'] in ('tidy3d','lumerical') and candidate['local_tooth_nm']<40 and base['geometry']!=candidate['geometry']:
         raise ValueError('Fine finite-grating admission needs a measured full twenty-tooth baseline.')
     if base['executed_steps'] or candidate['executed_steps'] or actual['executed_steps']!=1:
         raise ValueError('Memory qualification needs two abstract CUDA executables and one actual native step.')
@@ -91,7 +100,7 @@ def qualify(base_path,step_path,telemetry_path,candidate_path):
         raise ValueError('GPU peak telemetry belongs to another acquisition.')
     values=project(read(base_path),read(step_path),trace['telemetry'],read(candidate_path))
     current=free_gpu()
-    return dict(schema='isophotonix-native-rectilinear-admission-v1',protocol_sha256=sha(PROTOCOL),
+    return dict(schema='isophotonix-native-rectilinear-admission-v1',protocol_sha256=sha(protocol(values['geometry'])),
                 profile=values,at_profile=current,fits_at_profile=values['required_free_mib']<=current['free_mib'],
                 evidence={key:{'file':p.name,'sha256':sha(p)} for key,p in
                           [('baseline',base_path),('observed',step_path),('telemetry',telemetry_path),('candidate',candidate_path)]})
@@ -108,8 +117,16 @@ def accept(path,nm,role,geometry='tidy3d'):
             raise ValueError('Missing or changed native admission evidence.')
         evidence[k]=f
     fixed=qualify(evidence['baseline'],evidence['observed'],evidence['telemetry'],evidence['candidate'])
-    if a['profile']!=fixed['profile'] or a['protocol_sha256']!=sha(PROTOCOL):
+    if a['profile']!=fixed['profile'] or a['protocol_sha256']!=sha(protocol(geometry)):
         raise ValueError('Admission no longer reconstructs from the native measurements.')
+    native=json.loads(evidence['candidate'].read_bytes())
+    if (native['worker_sha256']!=sha(Path(__file__).with_name('measure_finite_metric.py')) or
+            native['grid_implementation_sha256']!=sha(Path(__file__).with_name('finite_grating_metric_grid.py')) or
+            native.get('observation_implementation_sha256')!=sha(Path(__file__).with_name('metric_observation_plane.py'))):
+        raise ValueError('Memory must be measured with the current worker, mesh, and physical observation plane.')
+    if geometry in ('ansys-compact','lumerical') and (native.get('curved_geometry_sha256')!=sha(Path(__file__).with_name('metric_focusing_grating.py')) or
+            native.get('fiber_implementation_sha256')!=sha(Path(__file__).with_name('metric_focusing_setup.py'))):
+        raise ValueError('The curved fiber or chip grid differs from its measured memory baseline.')
     p=fixed['profile']
     if (p['geometry'],p['mesh_nm'],p['role'])!=(geometry,nm,role):
         raise ValueError('Physical geometry, stage role and resolution must match the admitted one.')
