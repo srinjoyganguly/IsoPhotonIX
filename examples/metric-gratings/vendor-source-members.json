@@ -21,12 +21,12 @@
     "backend/adapters/fdtdx_guide_planes.py": {
       "bytes": 5291,
       "sha256": "629dcb6876a6e4dfc8019b2447ab75cd93a0adf4927706d7afea054df737a5ab",
-      "origin": "project"
+      "origin": "historical"
     },
     "backend/adapters/fdtdx_guide_probes.py": {
       "bytes": 3670,
       "sha256": "9afad5d16d84dc594dd26b9ceb484ee0c25e7a098bd93d9b64ef43275162fdeb",
-      "origin": "project"
+      "origin": "edit"
     },
     "backend/adapters/fdtdx_ports3d_adapter.py": {
       "bytes": 31741,
@@ -46,7 +46,7 @@
     "backend/adapters/guide_point_readout.py": {
       "bytes": 2967,
       "sha256": "8d36404b7dc6f409cf999d7d316efc16bc3e5b8da17d0cf8b7410a9bba11777c",
-      "origin": "project"
+      "origin": "edit"
     },
     "backend/archive_io.py": {
       "bytes": 2404,
@@ -374,6 +374,44 @@
           "    return {**probe_meta, **plane_meta, \"performance\": performance, \"solver\": \"fdtdx\", \"device\": requested, \"actual_device\": str(actual), \"device_name\": actual.device_kind,\n"
         ]
       ]
+    },
+    "backend/adapters/fdtdx_guide_probes.py": {
+      "base_sha256": "618f90f26755ae19300188457aebef7054424def980449abf724976abc06fe7b",
+      "replacements": [
+        [
+          3,
+          4,
+          "from .guide_point_readout import COMPONENTS, complex_poynting, summarize_points\n"
+        ],
+        [
+          63,
+          64,
+          "                probe_native_dft=phasors, probe_offline_dft=offline, probe_spectral_poynting=complex_poynting(phasors)), meta\n"
+        ]
+      ]
+    },
+    "backend/adapters/guide_point_readout.py": {
+      "base_sha256": "26a49eb92607a4ec8d8a35dfb29d7d2ecf279219830ff31d771452bbeda0376a",
+      "replacements": [
+        [
+          5,
+          5,
+          "\n\ndef complex_poynting(phasors):\n    \"\"\"One half E cross conjugate(H), in the recorded solver field normalization.\"\"\"\n    values = np.asarray(phasors)\n    if values.ndim != 2 or values.shape[1] != 6 or not np.isfinite(values).all():\n        raise ValueError(\"Expected six finite complex field components at each receiver.\")\n    return .5 * np.cross(values[:, :3], values[:, 3:].conj())\n"
+        ],
+        [
+          16,
+          16,
+          "    flow = complex_poynting(native)\n    comparison_flow = complex_poynting(offline)\n"
+        ],
+        [
+          24,
+          25,
+          "        flow_norm = np.linalg.norm(flow[i])\n        flow_residual = float(np.linalg.norm(flow[i] - comparison_flow[i]) / flow_norm) if flow_norm else None\n        rows.append(dict(position_um=point.tolist(), spectral_poynting_real=flow[i].real.tolist(),\n                         spectral_poynting_imag=flow[i].imag.tolist(), spectral_poynting_relative_residual=flow_residual, preview_min=preview[:, 0, i].T.tolist(),\n"
+        ]
+      ]
     }
+  },
+  "historical": {
+    "backend/adapters/fdtdx_guide_planes.py": "\"\"\"Single-frequency fundamental receive planes for a finite-height straight guide.\"\"\"\nfrom __future__ import annotations\n\nfrom importlib.metadata import version\n\nimport numpy as np\n\nfrom .fdtdx_ports3d_adapter import modal_amplitudes, port_basis\nfrom .guide_point_readout import COMPONENTS\n\n\ndef plane_indices(requested, layout):\n    nx = layout[\"shape\"][0]\n    dx = layout[\"dx_um\"]\n    pml = layout[\"pml_cells\"]\n    indices = [round(x / dx + nx / 2) for x in requested]\n    if len(set(indices)) != len(indices):\n        raise ValueError(\"Use distinct modal receiver planes on the actual grid.\")\n    if any(i <= pml or i >= nx - pml - 1 for i in indices):\n        raise ValueError(\"Move each modal receiver inside the nonabsorbing X domain.\")\n    if any(abs(i - layout[\"source_start\"][0]) < 2 for i in indices):\n        raise ValueError(\"Leave at least two grid cells between source and modal receivers.\")\n    return indices\n\n\ndef detectors(fdtdx, config, layout):\n    monitors, constraints = [], []\n    p = layout[\"pml_cells\"]\n    _, ny, nz = layout[\"shape\"]\n    indices = plane_indices(config.get(\"sheet_modal_x_um\", []), layout)\n    for j, ix in enumerate(indices):\n        detector = fdtdx.PhasorDetector(name=f\"sheet_modal_{j}\", partial_grid_shape=(1, ny-2*p, nz-2*p),\n                      wave_characters=(fdtdx.WaveCharacter(wavelength=config[\"wavelength_um\"]*1e-6),),\n                      components=COMPONENTS, exact_interpolation=True, scaling_mode=\"continuous\", plot=False)\n        monitors.append(detector)\n        constraints.append(detector.set_grid_coordinates(axes=(0,1,2), sides=(\"-\",\"-\",\"-\"), coordinates=(ix,p,p)))\n    return monitors, constraints\n\n\ndef readout(config, layout, arrays, dt):\n    requested = config.get(\"sheet_modal_x_um\", [])\n    if not requested:\n        return {}, {}\n    indices = plane_indices(requested, layout)\n    nx, ny, nz = layout[\"shape\"]\n    p, dx = layout[\"pml_cells\"], layout[\"dx_um\"]\n    objects = {r[\"id\"]:r for r in config[\"geometry\"][\"objects\"]}\n    clad = max(config[\"cladding_index\"],objects.get(\"substrate\",{}).get(\"refractive_index\",1.))\n    f = np.array([1/config[\"wavelength_um\"]])\n    ep = arrays.inv_permittivities[:,indices[0]:indices[0]+1,p:ny-p,p:nz-p]\n    basis, detail = port_basis(ep, f, f*299792458e6, dx, dt, clad, objects[\"core\"][\"refractive_index\"])\n    detail.update(mode_solver=\"Installed FDTDX compute_mode using the local Tidy3D mode solver\",\n                  tidy3d_version=version(\"tidy3d\"),mode_preparation_device=\"Local CPU callback\",\n                  maxwell_time_evolution_device=config[\"device\"])\n    ec, hc = basis[\"mode_e\"], basis[\"mode_h\"]\n    fields, coefficients, reports = [], [], []\n    coords = (np.asarray(indices) - nx/2) * dx\n    neff = float(basis[\"mode_neff\"][0].real)\n    for j, ix in enumerate(indices):\n        eps = arrays.inv_permittivities[:,ix:ix+1,p:ny-p,p:nz-p]\n        if not np.array_equal(np.asarray(ep),np.asarray(eps)):\n            raise ValueError(\"The guided receiver planes must share the registered straight-guide cross section.\")\n        state = np.asarray(arrays.detector_states[f\"sheet_modal_{j}\"][\"phasor\"])\n        if state.shape != (1,1,6,1,ny-2*p,nz-2*p) or not np.isfinite(state).all():\n            raise ValueError(\"Expected finite six-component native receive-plane phasors at the drive wavelength.\")\n        plane = state[0,0,:,0]\n        alpha, norm = modal_amplitudes(plane[None], ec, hc, dx**2)\n        alphas = alpha[0]\n        flux = .5*dx**2*np.real(np.sum(plane[1]*plane[5].conj()-plane[2]*plane[4].conj()))\n        flux_mode = abs(alphas[0])**2 - abs(alphas[1])**2\n        branches = [dict(sign=sign,neff=sign*neff,real=float(a.real),imag=float(a.imag),power=float(abs(a)**2))\n                    for a,sign in zip(alphas,(1,-1))]\n        reports.append(dict(requested_x_um=requested[j],x_um=float(coords[j]),total_flux=float(flux),\n                    selected_signed_modal_flux=float(flux_mode),residual_signed_flux=float(flux-flux_mode),\n                    modes=[dict(band=1,distinct_within_requested_bands=True,branches=branches)]))\n        fields.append(plane);coefficients.append(alphas)\n    data = dict(monitor_x_um=coords,monitor_requested_x_um=np.asarray(requested),\n                monitor_plane_y_um=(np.arange(p,ny-p)-ny/2)*dx,\n                monitor_plane_z_um=(np.arange(p,nz-p)+.5-nz/2)*dx,\n                monitor_plane_area_um2=np.asarray(dx**2),monitor_phasors=np.asarray(fields),\n                modal_bands=np.array([1]),modal_amplitudes=np.asarray(coefficients)[:,None,:],\n                receiver_mode_e=ec[0],receiver_mode_h=hc[0],receiver_neff=np.asarray(neff),\n                receiver_basis_power=np.asarray(norm[0]))\n    meta = dict(monitor_ports=reports,monitor_plane_sampling=\"Requested X is snapped to a native Ez plane. Y/Z apertures omit all PML cells; raw complex fields, gauge-fixed reciprocal basis and physical coordinates are exported.\",\n                modal_convention=\"FDTDX fundamental quasi-TE amplitudes are projected from six colocated phasors at the drive frequency. Columns are +X and -X in the same Ey-positive electric gauge. Squared amplitude is power in native source units. An S matrix requires an independent calibrated incident reference.\",\n                modal_basis=detail)\n    return data, meta\n"
   }
 }

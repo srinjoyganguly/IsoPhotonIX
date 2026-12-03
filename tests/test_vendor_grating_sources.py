@@ -14,7 +14,7 @@ from backend.vendor_grating_sources import CASES,EXPORT,ROOT,SOURCE,TREE,project
 class FullGratingSources(unittest.TestCase):
     def test_plain_package_and_corrupt_project_member(self):
         project=project_files(ROOT)
-        self.assertEqual(len(project),31)
+        self.assertEqual(len(project),28)
         indexes=json.loads((ROOT/BASE/'compact-40-members.json').read_bytes())
         with TemporaryDirectory() as stage:
             root=Path(stage)

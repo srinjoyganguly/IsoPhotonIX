@@ -57,6 +57,8 @@ def sources(root=ROOT):
             data=regular(root,name,100*1024);project.add(name)
         elif row['origin']=='compact':
             data=compact[name]
+        elif row['origin']=='historical':
+            data=index['historical'][name].encode()
         elif row['origin']=='edit':
             data=apply_edits(compact[name],index['edits'][name])
         else:
