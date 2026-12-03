@@ -84,7 +84,8 @@
       "python_raw_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279",
       "notebook_raw_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279",
       "bitwise_equal_arrays": 14,
-      "platform": "cpu"
+      "platform": "cpu",
+      "browser_download_fresh_computation_sha256": "443206dca42bc06b0924461dfd3210ff3632917340be3dac2666f091bcbdc279"
     },
     "device": {
       "raw_sha256": "112bf500fbce4884bb68bf90db8f0bf2bb10ed15b514ea7c16953610bb0452b9",
@@ -159,7 +160,8 @@
       "python_raw_sha256": "112bf500fbce4884bb68bf90db8f0bf2bb10ed15b514ea7c16953610bb0452b9",
       "notebook_raw_sha256": "112bf500fbce4884bb68bf90db8f0bf2bb10ed15b514ea7c16953610bb0452b9",
       "bitwise_equal_arrays": 15,
-      "platform": "cpu"
+      "platform": "cpu",
+      "browser_download_fresh_computation_sha256": "112bf500fbce4884bb68bf90db8f0bf2bb10ed15b514ea7c16953610bb0452b9"
     }
   },
   "source_index_sha256": "61fcb2becc6dc5de69bd92cf80c761f00f7cd10439157e05b643fb19e2cdbde6",
@@ -209,5 +211,34 @@
     "description": "Publicly specified downward Gaussian, TE polarization, physical waist, registered plane and tilt. Negative control places the beam at normal incidence.",
     "definition": "Squared normalized complex E and H inner products on the recorded physical area; arbitrary amplitude and a global phase cancel separately per field. This measures beam shape, not delivered guide power.",
     "scope": "Independent SDK overlap from the earlier compact reference with identical raw archive SHA."
+  },
+  "notebook_figure": {
+    "code_cells_executed": [
+      1,
+      2
+    ],
+    "measured_1550_nm_signed_Ey_png_sha256": "0a53a4b8319365d74c9af2460e9378b09fd4ea7dafdd3c7d37f0c2e82a8100f8",
+    "width_px": 716,
+    "height_px": 504,
+    "native_rows_reverified": 29
+  },
+  "studio": {
+    "views": [
+      {
+        "width": 1440,
+        "scientific_rows": 5,
+        "signed_coefficients": 10,
+        "archive_bytes": 166755,
+        "archive_sha256": "fe1a821312a925d95771815e2a2525e30a14c9bbb2b3688e17102ab350ae3589"
+      },
+      {
+        "width": 390,
+        "scientific_rows": 5,
+        "signed_coefficients": 10,
+        "archive_bytes": 166755,
+        "archive_sha256": "fe1a821312a925d95771815e2a2525e30a14c9bbb2b3688e17102ab350ae3589"
+      }
+    ],
+    "browser_errors": []
   }
 }

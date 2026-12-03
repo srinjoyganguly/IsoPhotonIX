@@ -537,5 +537,35 @@
       }
     ]
   },
-  "optical_model": "Scalar real central Palik Si/oxide values, true inclined fiber/cladding, component-specific electric-cell filling, singly excited weak-guidance LP01 with matched reference, local vector strip receiver. Absolute phase of the original filed fiber eigenmode is invalid."
+  "optical_model": "Scalar real central Palik Si/oxide values, true inclined fiber/cladding, component-specific electric-cell filling, singly excited weak-guidance LP01 with matched reference, local vector strip receiver. Absolute phase of the original filed fiber eigenmode is invalid.",
+  "commercial_strip_field_projection": {
+    "scope": "The same native six measured fields are reprojected. The archived, valid Ansys guide mode frequency is 1.613 nm from the closest FDTD output; its single-frequency profile does not supply a broadband vendor phase reference.",
+    "geometry": "ansys-compact",
+    "mesh_nm": 40,
+    "project_sha256": "422335a903fe187c99910efca2eb38c1e85dbb7bbae021954fa1109e71a6e60f",
+    "source_archive_sha256": "f98f438611bad9dadd06b014d9480e1ce505b1a2718aa0e29db477716eceae89",
+    "receiver_gauge": "Real positive central strip Ey at y=0,z=0.11 micrometres.",
+    "comparison": {
+      "nearest_wavelength_um": 1.55,
+      "filed_wavelength_um": 1.5483870967741937,
+      "calculated_neff_at_filed_wavelength": 2.432374734519591,
+      "filed_neff": 2.4527933297367293,
+      "filed_positive_guide_valid": true,
+      "filed_fiber_absolute_gauge_valid": false,
+      "squared_area_weighted_Ey_overlap": 0.9978869351928606,
+      "orthogonal_Ex_negative_overlap": 1.7039952898112462e-17,
+      "native_guide_power": 0.12856287782217068,
+      "filed_receiver_guide_power": 0.1286380944443338,
+      "change_pp": 0.007521662216311564,
+      "guide_phase_difference_rad": -7.20689259774082e-05,
+      "native_S21": [
+        0.20680339628769157,
+        0.29290823325070037
+      ],
+      "filed_receiver_S21": [
+        0.20688499855648565,
+        0.29297899552120926
+      ]
+    }
+  }
 }
