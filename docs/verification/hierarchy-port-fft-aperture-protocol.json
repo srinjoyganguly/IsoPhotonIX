@@ -1,0 +1,41 @@
+{
+  "schema": "isophotonix-native-port-sampling-v1",
+  "source": "https://github.com/NanoComp/meep/blob/v1.35.0/src/mpb.cpp#L434-L439",
+  "hypothesis": "Meep rounds each mode-solver sample count up to a Fourier-friendly size, retaining the physical aperture. Nominal 44/52 cells per µm therefore sample the transverse Maxwell tensor on a grid different from the underlying Yee lattice; ordinary coincident prism vs block reproduces the excursions. Keep geometry, wavelength, native Yee resolution, material, port centre and TE identity fixed. Independently change the eigensolve window by at most 0.10 µm per side to its closest smaller and larger even FFT-compatible native grid counts. This also perturbs the truncation window so both signs must agree before attribution.",
+  "cases": {
+    "44": [
+      [
+        84,
+        108
+      ],
+      [
+        90,
+        112
+      ]
+    ],
+    "52": [
+      [
+        100,
+        128
+      ],
+      [
+        108,
+        140
+      ]
+    ],
+    "20": [
+      [
+        40,
+        50
+      ]
+    ],
+    "28": [
+      [
+        56,
+        70
+      ]
+    ]
+  },
+  "acceptance": "Pass the repair on the straight lead only if both aperture signs on both anomalous grids are within 0.003 in effective index of the converged exact-rectangle finite elements at all three wavelengths, the signs agree within 0.001 of each other, and both baseline unchanged-aperture controls recover their original indices within 0.0001. Report the measured deltas and conditional phase over 19 µm. No relabeling or rephasing of any existing 4-port device spectrum. No full-device qualification from this experiment.",
+  "clarification": "At mesh 52 the y choices 100/108 and z 128/140 are even, Fourier-compatible bounds on the nominal counts 104/130. The larger z window changes by 0.19231 µm, just under 0.10 µm on either side of the centered guide."
+}
