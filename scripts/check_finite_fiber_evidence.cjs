@@ -33,6 +33,27 @@ async function main(){
         assert.deepEqual(values,[String(Math.round(d.wavelength_um[i]*1000)),(100*d.local_power[i]).toFixed(2)+'%',
           (100*d.vendor_power[i]).toFixed(2)+'%',(d.delta_pp[i]>0?'+':'')+d.delta_pp[i].toFixed(2)]);
       }
+      if(d.field_crop){
+        await panel.getByText('Inspect measured Ey field',{exact:true}).click();
+        const field=panel.getByRole('region',{name:'Measured field plane'});
+        const value=field.getByLabel('Field sample');
+        const waveform=field.getByRole('img');
+        await waveform.focus();
+        const before=await value.innerText();await waveform.press('ArrowRight');
+        assert.notEqual(await value.innerText(),before);
+        const crop=d.field_crop;
+        const samples=Buffer.from(crop.payload,'base64');
+        assert.equal(require('node:crypto').createHash('sha256').update(samples).digest('hex'),crop.sample_sha256);
+        const text=await value.innerText();
+        const numbers=text.match(/[-+]?[0-9]*[.]?[0-9]+(?:e[-+]?[0-9]+)?/gi).filter(q=>/[0-9]/.test(q)).map(Number);
+        const x=crop.horizontal_um.findIndex(x=>Math.abs(numbers[0]-x)<.000051);
+        const z=crop.vertical_um.findIndex(z=>Math.abs(numbers[1]-z)<.000051);
+        assert(x>=0&&z>=0);
+        const expected=samples.readFloatLE(4*(z*crop.horizontal_um.length+x));
+        assert(Math.abs(numbers[2]-expected)<=.000001*Math.max(1,Math.abs(expected)));
+        assert(await panel.getByText(route.arrays_sha256,{exact:true}).isVisible());
+        await panel.getByText('Inspect measured Ey field',{exact:true}).click();
+      }
       await panel.getByRole('button',{name:'Use these grating settings'}).click();
       assert.equal(await lab.getByLabel('3D geometry').inputValue(),route.geometry);
       assert.equal(await lab.getByLabel('Mesh resolution').inputValue(),String(route.resolution));

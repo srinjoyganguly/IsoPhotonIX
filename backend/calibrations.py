@@ -47,6 +47,8 @@ def grating_research_routes(*,with_measurements=True):
     routes=json.loads(path.read_bytes())['routes'] if path.is_file() else []
     if not with_measurements:
         return routes
+    crops_file=folder/'finite-fiber-field-crops.json'
+    crops={c['source_arrays_sha256']:c for c in json.loads(crops_file.read_bytes())['crops']} if crops_file.is_file() else {}
     proofs={}
     for r in routes:
         if r['proof'] not in proofs:
@@ -63,7 +65,7 @@ def grating_research_routes(*,with_measurements=True):
             vendor_power=case['vendor_S21_power'],delta_pp=case['vendor_delta_percentage_points'],
             valid_bins=case['valid_bins'],vendor_power_pass=case['vendor_power_pass'],mean_abs_pp=case['vendor_mean_abs_pp'],
             cells=stages[1]['cells'],steps=[s['steps'] for s in stages],cuda_seconds=[s['cuda_event_elapsed_seconds'] for s in stages],
-            crop_pass=case['all_aperture_crops_pass'],
+            crop_pass=case['all_aperture_crops_pass'],field_crop=crops.get(case['arrays_sha256']),
             vendor_guide_increment_rms_rad=external['guide']['rms'] if external else None,
             mesh_pair=dict(coarse=pair['meshes'][0],power_pass=pair['power_pass'],reflection_pass=pair['S11_difference_pass'],
                            guide_phase_pass=[s[1] for s in pair['S11_S21_phase_pass']]) if pair else None)

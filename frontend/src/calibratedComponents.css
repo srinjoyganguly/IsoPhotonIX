@@ -48,3 +48,6 @@
 .fiber-evidence-table caption{text-align:left;color:#b6cbd6;margin:.5rem 0}
 .fiber-evidence-table th,.fiber-evidence-table td{padding:.32rem .26rem;border-bottom:1px solid #2b414c;text-align:right}
 .fiber-evidence-table th:first-child{text-align:left}
+.fiber-field{margin:.8rem 0}
+.fiber-field summary{cursor:pointer}
+.fiber-field code{overflow-wrap:anywhere;font-size:.75rem}

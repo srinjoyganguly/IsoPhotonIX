@@ -1,3 +1,5 @@
+import base64
+import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -25,6 +27,12 @@ class MeasuredGratingRoutes(unittest.TestCase):
                 self.assertEqual(measured['local_power'],[v[1] for v in native['native_S11_S21_power']])
                 self.assertEqual(measured['vendor_power'],native['vendor_S21_power'])
                 self.assertEqual(measured['steps'],[native['stages'][k]['steps'] for k in ('reference','device')])
+                crop=measured['field_crop']
+                self.assertEqual(crop['source_arrays_sha256'],r['arrays_sha256'])
+                raw=base64.b64decode(crop['payload'],validate=True)
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),crop['sample_sha256'])
+                self.assertEqual(len(raw),4*len(crop['horizontal_um'])*len(crop['vertical_um']))
+                self.assertEqual((crop['component'],crop['sample_y_um'],crop['wavelength_um']),('Re(Ey)',0.,1.55))
                 if r['geometry']=='tidy3d':
                     self.assertIsNone(measured['vendor_guide_increment_rms_rad'])
                 if measured['mesh_pair']:
