@@ -22,9 +22,9 @@ def filled(z,h,lo,hi):
     return np.clip((np.minimum(z+.5*h,hi)-np.maximum(z-.5*h,lo))/h,0.,1.)
 
 
-def temporal_k(h):
+def temporal_k(h, wavelength=WAVE):
     cdt=.99*h/np.sqrt(3.)
-    return 2*np.sin(.5*K*cdt)/cdt
+    return 2*np.sin(.5*(2*np.pi/wavelength)*cdt)/cdt
 
 
 def outward_factor(beta,medium,h,kt):
@@ -37,8 +37,8 @@ def outward_factor(beta,medium,h,kt):
 
 
 @lru_cache(maxsize=512)
-def slab_index(mesh,epsilon_bytes,lower,upper,seed):
-    h=1/mesh; kt=temporal_k(h)
+def slab_index(mesh,epsilon_bytes,lower,upper,seed,wavelength=WAVE):
+    h=1/mesh; kt=temporal_k(h,wavelength)
     eps=np.frombuffer(epsilon_bytes,dtype='<f8')
     def equation(values):
         neff=complex(*values);beta=kt*neff
@@ -75,10 +75,10 @@ def make_vertical_stack(m,mesh,x,symmetric=False):
     return np.ascontiguousarray(eps,dtype='<f8'),lower,upper
 
 
-def local_index(m,mesh,x,width,symmetric=False):
-    h=1/mesh;kt=temporal_k(h);edge=m['n_oxide']
+def local_index(m,mesh,x,width,symmetric=False,wavelength=WAVE):
+    h=1/mesh;kt=temporal_k(h,wavelength);edge=m['n_oxide']
     eps,lower,upper=make_vertical_stack(m,mesh,x,symmetric)
-    nv=slab_index(mesh,eps.tobytes(),lower,upper,continuous_te(m,m['height'],WAVE))
+    nv=slab_index(mesh,eps.tobytes(),lower,upper,continuous_te(m,m['height'],wavelength),wavelength)
     # Symmetric TM lateral slab for dominant Ey normal to the sidewalls.
     # Treat real phase only in the lateral integral. The outgoing slab pole is retained separately.
     core=nv.real
@@ -86,10 +86,10 @@ def local_index(m,mesh,x,width,symmetric=False):
     u=brentq(lambda t:t*np.tan(t)-(core/edge)**2*np.sqrt(max(v*v-t*t,0.)),0,min(v,np.pi/2)-1e-12)
     transverse_beta=np.sqrt((kt*core)**2-(2*u/width)**2)
     beta=2*np.arcsin(h*transverse_beta/2)/h
-    return float(beta/K),nv
+    return float(beta/(2*np.pi/wavelength)),nv
 
 
-def study(mesh,count,*,constant_width=False):
+def study(mesh,count,*,constant_width=False,wavelength=WAVE):
     m=model(mesh)
     start=-m['radius'];length=np.sqrt(m['radius']**2-(m['width']/2)**2)
     a,b=FRACTIONS[0],FRACTIONS[-1]
@@ -97,9 +97,9 @@ def study(mesh,count,*,constant_width=False):
     xs=start+length*s
     widths=m['width']+(m['guide_width']-m['width'])*(1-s)**m['taper_exponent']
     if constant_width:widths[:]=m['guide_width']
-    solves=[local_index(m,mesh,x,w) for x,w in zip(xs,widths)]
+    solves=[local_index(m,mesh,x,w,wavelength=wavelength) for x,w in zip(xs,widths)]
     n=np.array([item[0] for item in solves]);iv=np.array([item[1] for item in solves])
-    increments=.5*(n[1:]+n[:-1])*K*np.diff(xs)
+    increments=.5*(n[1:]+n[:-1])*(2*np.pi/wavelength)*np.diff(xs)
     # Negative-x phase in the e^(-i omega t) field convention increases toward the narrow end.
     phase=np.r_[np.cumsum(increments[::-1])[::-1],0.]
     indices=np.searchsorted(s,FRACTIONS)

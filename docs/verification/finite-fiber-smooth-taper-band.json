@@ -1,0 +1,73 @@
+{
+  "protocol_sha256": "9e57e31bf58739e09554119d1650945f404804954f079282d9e670d02763ad5c",
+  "fine_pair_source_sha256": "27f46584d2d21ba8bb265f12cec4c70887aea419619bbe87e9b09b4920f560a5",
+  "monochrome_source_sha256": "ddb9a9bdf2bf6ed798d4a214397b14aacf4afa48559ecfec29a7a3945e86b46e",
+  "rows": [
+    {
+      "wavelength_um": 1.5,
+      "terminal_signed_index_errors": {
+        "20": 0.06330464109540879,
+        "22": 0.05167652539967671
+      },
+      "quadrature_change_rad": -0.0002171087960505247,
+      "smooth_mesh_phase_rad": -0.2121840376701698,
+      "full_port_phase_rad": -0.2057382955332821,
+      "qualified_comparison": true,
+      "full_minus_smooth_phase_rad": 0.0064457421368877,
+      "within_point_one": true
+    },
+    {
+      "wavelength_um": 1.525,
+      "terminal_signed_index_errors": {
+        "20": 0.0644737016235224,
+        "22": 0.05282858836219706
+      },
+      "quadrature_change_rad": -0.00020974638312054594,
+      "smooth_mesh_phase_rad": -0.18224100595926984,
+      "full_port_phase_rad": -0.1777350173148342,
+      "qualified_comparison": true,
+      "full_minus_smooth_phase_rad": 0.004505988644435632,
+      "within_point_one": true
+    },
+    {
+      "wavelength_um": 1.55,
+      "terminal_signed_index_errors": {
+        "20": 0.06592745600752759,
+        "22": 0.05423691779866724
+      },
+      "quadrature_change_rad": -0.00020261305553503917,
+      "smooth_mesh_phase_rad": -0.15527455045628358,
+      "full_port_phase_rad": -0.16209102489720967,
+      "qualified_comparison": true,
+      "full_minus_smooth_phase_rad": -0.00681647444092609,
+      "within_point_one": true
+    },
+    {
+      "wavelength_um": 1.575,
+      "terminal_signed_index_errors": {
+        "20": 0.06766200905454411,
+        "22": 0.055898766053270155
+      },
+      "quadrature_change_rad": -0.00019568886517618012,
+      "smooth_mesh_phase_rad": -0.13098299332932584,
+      "full_port_phase_rad": -0.1490546267819219,
+      "qualified_comparison": true,
+      "full_minus_smooth_phase_rad": -0.01807163345259608,
+      "within_point_one": true
+    },
+    {
+      "wavelength_um": 1.6,
+      "terminal_signed_index_errors": {
+        "20": 0.06967332373360913,
+        "22": 0.05781252449126706
+      },
+      "quadrature_change_rad": -0.00018895577898092597,
+      "smooth_mesh_phase_rad": -0.10909820928947056,
+      "full_port_phase_rad": -0.1299718104308959,
+      "qualified_comparison": true,
+      "full_minus_smooth_phase_rad": -0.020873601141425335,
+      "within_point_one": true
+    }
+  ],
+  "scope": "Secondary phase-budget diagnostic. The full port includes propagation, launch, tooth scattering and the remaining guide. The exported native complex S parameters are unchanged."
+}
