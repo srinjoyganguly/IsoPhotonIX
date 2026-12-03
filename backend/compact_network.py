@@ -59,11 +59,15 @@ def _model(m):
     if m['normalization']!='unit-modal-power' or m['phase_convention']!=PHASE_CONVENTION:
         raise ValueError('Use a declared unit-modal-power basis and the supported complex propagation convention.')
     source=m['source']
-    if not isinstance(source,dict) or source.get('kind') not in ('native-job','analytical','user-supplied'):
+    if not isinstance(source,dict) or source.get('kind') not in ('native-job','native-calibration','circuit-reduction','analytical','user-supplied'):
         raise ValueError('Declare the provenance of the measured or analytical component model.')
     allowed={'kind','label','job_id','config_sha256','sparameters_sha256','metadata_sha256','implementation_sha256','project_sha256'}
     if set(source)-allowed:raise ValueError('Unknown component provenance field.')
     _name(source.get('label'))
+    if source['kind']=='native-calibration' and not {'config_sha256','sparameters_sha256','metadata_sha256','implementation_sha256'} <= set(source):
+        raise ValueError('Native calibration lacks its field or acquisition digests.')
+    if source['kind']=='circuit-reduction' and not {'config_sha256','project_sha256'} <= set(source):
+        raise ValueError('A circuit reduction needs its source network and placement digests.')
     if source['kind']=='native-job':
         if not {'job_id','config_sha256','sparameters_sha256','metadata_sha256','implementation_sha256'}<=set(source):
             raise ValueError('Native-job component lacks its provenance digests.')
@@ -78,7 +82,11 @@ def _model(m):
     tables={}
     widths=_list(m['ports'],1,8,'Ports');p=len(widths)
     for pos,port in enumerate(widths):
-        _keys(port,('name','outward','profile_id','reference_plane_um','neff_real','neff_imag'),'Port')
+        required={'name','outward','profile_id','reference_plane_um','neff_real','neff_imag'}
+        if isinstance(port,dict) and 'center_y_um' in port:
+            _number(port['center_y_um'],-1e6,1e6,'Transverse port centre')
+            required.add('center_y_um')
+        _keys(port,required,'Port')
         key=_id(port['name']);_id(port['profile_id']);_number(port['reference_plane_um'],-1e6,1e6,'Local reference plane')
         if key in tables or port['outward'] not in ('-x','+x'):raise ValueError('Port names must be unique with explicit outward +/-x axes.')
         index=_vec(port['neff_real'],f,1e-6,100,'Real mode index')+1j*_vec(port['neff_imag'],f,0,100,'Passive imaginary mode index')

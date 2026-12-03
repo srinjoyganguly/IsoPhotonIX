@@ -112,6 +112,10 @@ def mask_to_ports(path, process, rules, template, *, top_cell=None):
 def add_cli(commands):
     parser=commands.add_parser('gds',help='exchange GDSII and OASIS masks with explicit physical process layers')
     sub=parser.add_subparsers(dest='operation',required=True)
+    lvs=sub.add_parser('lvs',help='compare named physical abutting pins with the schematic')
+    lvs.add_argument('input',type=Path)
+    lvs.add_argument('--schematic',required=True,type=Path)
+    lvs.add_argument('-o','--output',required=True,type=Path)
     for action in ('stack','export','import','drc','to-ports'):
         command=sub.add_parser(action)
         command.add_argument('input',type=Path,help='GDSII or OASIS file for import or to-ports; editable project or geometry JSON otherwise')
@@ -133,6 +137,14 @@ def run_cli(args):
         with path.open('rb') as f:data=f.read(MAX_PROJECT_BYTES+1)
         return parse_json(data)
     if args.output.exists():raise FileExistsError('Output already exists.')
+    if args.operation=='lvs':
+        with args.input.open('rb') as source:raw=source.read(MAX_GDS_BYTES+1)
+        if len(raw)>MAX_GDS_BYTES:raise ValueError('Mask exceeds 4 MiB.')
+        action='lvs-oasis' if raw.startswith(b'%SEMI-OASIS') else 'lvs'
+        checked=dispatch(action,{'mask_base64':base64.b64encode(raw).decode(),'schematic':read_json(args.schematic)})
+        with args.output.open('x') as f:json.dump(checked,f,indent=2,allow_nan=False);f.write('\n')
+        print(checked['status'])
+        return 0 if checked['status']=='pass' else 1
     if args.operation=='to-ports':
         if args.receipt.resolve()==args.output.resolve() or args.receipt.exists():
             raise FileExistsError('Choose distinct new output and receipt paths.')

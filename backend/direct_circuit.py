@@ -62,13 +62,7 @@ def compare_direct(network, direct_model, *, power_tolerance=.035, complex_toler
     Input files are local measurement records. Physical layout equivalence beyond the
     modal cross section, plane spacing and orientation requires the original designs.
     """
-    limits={'power_tolerance':power_tolerance,'complex_tolerance':complex_tolerance,
-            'phase_tolerance_rad':phase_tolerance_rad,'weak_power_threshold':weak_power_threshold,
-            'weak_complex_tolerance':weak_complex_tolerance}
-    if any(isinstance(v,bool) or not isinstance(v,Real) or not math.isfinite(v) or v<0 for v in limits.values()):
-        raise ValueError('Use finite, non-negative numerical tolerances.')
-    if weak_power_threshold>1 or phase_tolerance_rad>math.pi:
-        raise ValueError('Use a weak-power threshold in [0,1] and phase tolerance in [0,π] radians.')
+    limits=_limits(power_tolerance,complex_tolerance,phase_tolerance_rad,weak_power_threshold,weak_complex_tolerance)
     pred=solve_circuit(network)
     # Exercise the same model schema, native spectral masks and basis conventions for the direct record.
     ports=direct_model.get('ports',[]) if isinstance(direct_model,dict) else []
@@ -79,15 +73,35 @@ def compare_direct(network, direct_model, *, power_tolerance=.035, complex_toler
             'external_ports':[{'name':name,'endpoint':['device',p['name']]} for name,p in zip(('left','right'),ports)]})
     if direct_model['source'].get('job_id') in {m['source'].get('job_id') for m in network['models'].values()}:
         raise ValueError('The direct reference must come from a separate native full-device job.')
+    return compare_matrices(pred,direct,direct_model,limits,_serial_planes(network,direct_model))
+
+
+def _limits(power_tolerance,complex_tolerance,phase_tolerance_rad,weak_power_threshold,weak_complex_tolerance):
+    limits={'power_tolerance':power_tolerance,'complex_tolerance':complex_tolerance,
+            'phase_tolerance_rad':phase_tolerance_rad,'weak_power_threshold':weak_power_threshold,
+            'weak_complex_tolerance':weak_complex_tolerance}
+    if any(isinstance(v,bool) or not isinstance(v,Real) or not math.isfinite(v) or v<0 for v in limits.values()):
+        raise ValueError('Use finite, non-negative numerical tolerances.')
+    if weak_power_threshold>1 or phase_tolerance_rad>math.pi:
+        raise ValueError('Use a weak-power threshold in [0,1] and phase tolerance in [0,π] radians.')
+    return limits
+
+
+def compare_matrices(pred,direct,direct_model,limits,span):
+    power_tolerance=limits['power_tolerance']
+    complex_tolerance=limits['complex_tolerance']
+    phase_tolerance_rad=limits['phase_tolerance_rad']
+    weak_power_threshold=limits['weak_power_threshold']
+    weak_complex_tolerance=limits['weak_complex_tolerance']
+    n=len(direct['external_ports'])
     predicted_grid=np.asarray(pred['wavelength_um']);direct_grid=np.asarray(direct['wavelength_um'])
     if predicted_grid.shape!=direct_grid.shape or np.any(abs(predicted_grid-direct_grid)>4*np.spacing(np.maximum(predicted_grid,direct_grid))):
         raise ValueError('Native frequency grids differ; interpolation is unavailable.')
-    span=_serial_planes(network,direct_model)
     rows=[]
     for i,wave in enumerate(direct['wavelength_um']):
         valid=pred['valid_bin'][i] and direct['valid_bin'][i]
-        for a in range(2):
-            for b in range(2):
+        for a in range(n):
+            for b in range(n):
                 row=dict(wavelength_um=wave,channel=f'S{a+1}{b+1}',status='inconclusive')
                 if valid:
                     x,y=_sample(pred,i,a,b),_sample(direct,i,a,b)
@@ -110,7 +124,7 @@ def compare_direct(network, direct_model, *, power_tolerance=.035, complex_toler
     return {'schema':'isophotonix-direct-circuit-comparison','schema_version':1,
             'status':'fail' if counts['fail'] else 'inconclusive' if counts['inconclusive'] else 'pass',
             'reference_plane_span_um':span,'limits':limits,'direct_source':direct_model['source'],
-            'component_sources':pred['source_models'],'matched_frequency_count':(counts['pass']+counts['fail'])//4,
+            'component_sources':pred['source_models'],'matched_frequency_count':(counts['pass']+counts['fail'])//(n*n),
             'qualification_counts':counts,'robust_phase_count':sum(row.get('strong') is True for row in rows),
             'weak_count':sum(row.get('strong') is False for row in rows),'max_abs_delta_power':maxabs('signed_power_delta'),
             'max_abs_delta_complex':maxabs('complex_abs_delta'),'max_abs_delta_phase_rad':maxabs('signed_phase_delta_rad'),

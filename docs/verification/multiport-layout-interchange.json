@@ -1,0 +1,245 @@
+{
+  "schema": "isophotonix-multiport-interchange-validation-v1",
+  "native_meep": "1.35.0",
+  "resolution": 16,
+  "frequencies": 3,
+  "ports": 4,
+  "coefficients": 48,
+  "native_response_sha256": "f95f9dceb078393f1f1eae7df9576cda285ff0617c7989bfc45565477dd04a16",
+  "touchstone": {
+    "scikit_rf_version": "1.8.0",
+    "full_s_matrix_max_abs_error": 0.0,
+    "sha256": "e252bac9c9e9849f92add1f3981435ad0331787ab69f6186a552128b20a363bd",
+    "native_basis_sidecar_reimport_equal": true
+  },
+  "layout": {
+    "nominal": {
+      "schema": "isophotonix-abutment-lvs-result-v1",
+      "status": "pass",
+      "issues": [],
+      "dbu_um": 0.001,
+      "top_cell": "NETWORK",
+      "mask_sha256": "60dd4c4be5542f0b0308dc3e720985aa723d07f42506ba0c719d02a6ca4fcef5",
+      "physical_joins": [
+        [
+          [
+            "first",
+            "right_lower"
+          ],
+          [
+            "second",
+            "left_lower"
+          ]
+        ],
+        [
+          [
+            "first",
+            "right_upper"
+          ],
+          [
+            "second",
+            "left_upper"
+          ]
+        ]
+      ],
+      "physical_external_pins": [
+        [
+          "first",
+          "left_lower"
+        ],
+        [
+          "first",
+          "left_upper"
+        ],
+        [
+          "second",
+          "right_lower"
+        ],
+        [
+          "second",
+          "right_upper"
+        ]
+      ],
+      "verified_pin_count": 8,
+      "scope": "Rigidly placed cells, declared physical single-layer pins and direct abutments. Optical coupling inside a cell is represented by its compact model."
+    },
+    "swapped": {
+      "schema": "isophotonix-abutment-lvs-result-v1",
+      "status": "fail",
+      "issues": [
+        {
+          "type": "missing-join",
+          "endpoints": [
+            [
+              "first",
+              "right_lower"
+            ],
+            [
+              "second",
+              "left_upper"
+            ]
+          ]
+        },
+        {
+          "type": "missing-join",
+          "endpoints": [
+            [
+              "first",
+              "right_upper"
+            ],
+            [
+              "second",
+              "left_lower"
+            ]
+          ]
+        },
+        {
+          "type": "unexpected-join",
+          "endpoints": [
+            [
+              "first",
+              "right_lower"
+            ],
+            [
+              "second",
+              "left_lower"
+            ]
+          ]
+        },
+        {
+          "type": "unexpected-join",
+          "endpoints": [
+            [
+              "first",
+              "right_upper"
+            ],
+            [
+              "second",
+              "left_upper"
+            ]
+          ]
+        }
+      ],
+      "dbu_um": 0.001,
+      "top_cell": "NETWORK",
+      "mask_sha256": "60dd4c4be5542f0b0308dc3e720985aa723d07f42506ba0c719d02a6ca4fcef5",
+      "physical_joins": [
+        [
+          [
+            "first",
+            "right_lower"
+          ],
+          [
+            "second",
+            "left_lower"
+          ]
+        ],
+        [
+          [
+            "first",
+            "right_upper"
+          ],
+          [
+            "second",
+            "left_upper"
+          ]
+        ]
+      ],
+      "physical_external_pins": [
+        [
+          "first",
+          "left_lower"
+        ],
+        [
+          "first",
+          "left_upper"
+        ],
+        [
+          "second",
+          "right_lower"
+        ],
+        [
+          "second",
+          "right_upper"
+        ]
+      ],
+      "verified_pin_count": 8,
+      "scope": "Rigidly placed cells, declared physical single-layer pins and direct abutments. Optical coupling inside a cell is represented by its compact model."
+    },
+    "incomplete_physical_pin": {
+      "schema": "isophotonix-abutment-lvs-result-v1",
+      "status": "fail",
+      "issues": [
+        {
+          "type": "pin-mask-width-or-open",
+          "endpoint": [
+            "first",
+            "right_lower"
+          ]
+        },
+        {
+          "type": "pin-mask-width-or-open",
+          "endpoint": [
+            "second",
+            "right_lower"
+          ]
+        }
+      ],
+      "dbu_um": 0.001,
+      "top_cell": "NETWORK",
+      "mask_sha256": "cef35d2e3ea0c67da7de50bfd25e73c5e7b7df158af4ca884ecd4b51d167ddbc",
+      "physical_joins": [
+        [
+          [
+            "first",
+            "right_lower"
+          ],
+          [
+            "second",
+            "left_lower"
+          ]
+        ],
+        [
+          [
+            "first",
+            "right_upper"
+          ],
+          [
+            "second",
+            "left_upper"
+          ]
+        ]
+      ],
+      "physical_external_pins": [
+        [
+          "first",
+          "left_lower"
+        ],
+        [
+          "first",
+          "left_upper"
+        ],
+        [
+          "second",
+          "right_lower"
+        ],
+        [
+          "second",
+          "right_upper"
+        ]
+      ],
+      "verified_pin_count": 8,
+      "scope": "Rigidly placed cells, declared physical single-layer pins and direct abutments. Optical coupling inside a cell is represented by its compact model."
+    }
+  },
+  "physical_compact_reduction_equal": true,
+  "direct_native_duration_140": {
+    "valid_bins": [
+      false,
+      false,
+      false
+    ],
+    "qualification": "failed native settling"
+  },
+  "protocol": "cascaded-four-port-protocol.json"
+}
