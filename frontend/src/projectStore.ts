@@ -7,9 +7,21 @@ export type FieldSettings = {
   wavelength_um: number; resolution: number; duration_fs: number; pml_um: number;
   cladding_index: number; source_um: Vec3;
 };
-export type ProjectStudy = { id: string; name: string; settings: FieldSettings };
+export type ModalSettings = {
+  schema_version: 4; study_type: 'waveguide-ports-3d'; solver: FieldSettings['solver']; device: FieldSettings['device'];
+  core_object_ids: string[]; substrate_object_id: string | null; cladding_index: number;
+  wavelength_min_um: number; wavelength_max_um: number; frequency_points: number; resolution: number;
+  pml_um: number; max_after_sources_fs: number; decay_by: number; spectrum_tolerance: number;
+};
+export type FieldStudy = { id: string; name: string; settings: FieldSettings };
+export type ModalStudy = { id: string; name: string; settings: ModalSettings };
+export type ProjectStudy = FieldStudy | ModalStudy;
+export type StudyTarget = { solver: FieldSettings['solver']; device: FieldSettings['device']; available: boolean; reason?: string; device_name?: string };
+export function isModalStudy(study: ProjectStudy): study is ModalStudy {
+  return study.settings.study_type === 'waveguide-ports-3d';
+}
 export type Project = {
-  schema: 'isophotonix-project'; schema_version: 1; id: string; name: string;
+  schema: 'isophotonix-project'; schema_version: 1 | 2; id: string; name: string;
   geometry: GeometryDocument; studies: ProjectStudy[];
 };
 export type StoredProject = { project: Project; savedAt: number; revision: number };
@@ -20,6 +32,12 @@ export async function finiteStripStarter(): Promise<GeometryDocument> {
     component_id: 'strip', parameters: {length_um: 3, width_um: .5, height_um: .35},
   });
   return built.geometry;
+}
+
+export async function gapStarter(): Promise<GeometryDocument> {
+  const native = await request<unknown>('/api/ports3d/example?kind=gap');
+  const migrated = await request<Project>('/api/projects/validate', native);
+  return migrated.geometry;
 }
 
 let connection: Promise<IDBDatabase> | undefined;

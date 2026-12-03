@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEven
 import { request } from './api';
 import { StudioCommands } from './StudioCommands';
 import { ProjectStorage } from './ProjectStorage';
-import { finiteStripStarter, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
+import { finiteStripStarter, gapStarter, isModalStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
 import './studio.css';
 
 const GeometryEditor = lazy(() => import('./GeometryEditor').then(module => ({default:module.GeometryEditor})));
@@ -81,7 +81,7 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility }: {
     {(persistError || fileError) && <p className="studio-error" role="alert">{persistError || fileError}</p>}
     <div hidden={page!=='design'}><Suspense fallback={<p role="status">Opening geometry editor…</p>}><GeometryEditor project={{ id:project.id,geometry:project.geometry,theme,onChange:geometry=>update({...current.current,geometry}),onStudy:studies }}
       slabConfig={{length_um:8,height_um:4,core_width_um:.5,core_index:3.48}} onSimulation={studies}/></Suspense></div>
-    {visited && <div hidden={page!=='studies'}><Suspense fallback={<p role="status">Opening studies…</p>}><ProjectStudies project={project} onChange={list=>update({...current.current,studies:list})}/></Suspense></div>}
+    {visited && <div hidden={page!=='studies'}><Suspense fallback={<p role="status">Opening studies…</p>}><ProjectStudies project={project} onChange={list=>update({...current.current,schema_version:list.some(isModalStudy)?2:current.current.schema_version,studies:list})}/></Suspense></div>}
     <footer className="studio-foot"><span>Length unit · µm</span><a href={legacy}>Reference studies &amp; earlier tools ↗</a></footer></main>
   </>;
 }
@@ -121,7 +121,10 @@ export default function ProjectStudio() {
   async function create(e: FormEvent) {
     e.preventDefault(); if(!name.trim()) return;
     setBusy(true);setError('');setWarning('');
-    try {const body={name:name.trim(), ...(template==='strip' ? {geometry:await finiteStripStarter()} : {})}; await enter(await request<Project>('/api/projects/new',body));}
+    try {
+      const geometry = template==='strip' ? await finiteStripStarter() : template==='gap' ? await gapStarter() : undefined;
+      await enter(await request<Project>('/api/projects/new',{name:name.trim(),geometry}));
+    }
     catch(e) {setError((e as Error).message);}
     finally {setBusy(false);}
   }
@@ -147,9 +150,9 @@ export default function ProjectStudio() {
       <main className="studio-home"><h1>Projects</h1>
       <div className="project-actions"><section className="studio-card"><h2>New project</h2><form className="studio-form" onSubmit={create}>
         <label>Project name<input placeholder="Untitled photonic circuit" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
-        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option></select></label>
+        <label>Starting geometry<select value={template} onChange={e=>setTemplate(e.target.value)}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option></select></label>
         <button className="studio-action primary" disabled={busy || !name.trim()}>Create project</button></form></section>
-        <section className="studio-card open-card"><h2>Open project</h2><p>Open a local project file, geometry document or finite-layout study.</p>
+        <section className="studio-card open-card"><h2>Open project</h2><p>Open a local project file, geometry document, finite-layout field study or two-port study.</p>
         <button className="studio-action" onClick={selectFile} disabled={busy}>Choose file…</button></section></div>
         <section className="studio-recent"><h2>Recent projects</h2><p className="studio-muted">Saved in this browser on this device.</p>
         {recents.length ? <ul>{recents.map(r=><li key={r.project.id}><button onClick={()=>{setOpened(r);setWarning('');setError('');}}><strong>{r.project.name}</strong><span>{r.project.geometry.objects.length} solids · {r.project.studies.length} studies</span><time dateTime={new Date(r.savedAt).toISOString()}>{new Date(r.savedAt).toLocaleString()}</time></button></li>)}</ul> : <p className="recent-empty">Your projects will appear here after you create or open one.</p>}</section>

@@ -214,6 +214,8 @@ def run(config: dict, output_dir: Path) -> dict:
     mode_cache, device_bases = {}, {}
 
     def stage_run(stage_name, reverse, gap_um):
+        from scripts.gpu_timing import StageTiming
+        timing = StageTiming(target)
         stage_started = time.perf_counter()
         print(f'PORT_STAGE={stage_name}', flush=True)
         simulation = fdtdx.SimulationConfig(time=total_fs*1e-15, resolution=dx*1e-6,
@@ -328,33 +330,41 @@ def run(config: dict, output_dir: Path) -> dict:
                     record_detectors=True,record_boundaries=False,simulate_boundaries=True),state)
         state=(jnp.asarray(0,dtype=jnp.int32),arrays)
         first=min(simulation.time_steps_total,math.ceil((source_end_fs+40.)*1e-15/simulation.time_step_duration))
-        compile_start=time.perf_counter()
-        compiled=jax.jit(evolve).lower(state,jnp.asarray(first,dtype=jnp.int32)).compile()
-        compile_s=time.perf_counter()-compile_start
+        with timing.compile():
+            compiled=jax.jit(evolve).lower(state,jnp.asarray(first,dtype=jnp.int32)).compile()
         schedule=np.flatnonzero(np.asarray(objects['energy']._is_on_at_time_step_arr))
         previous=None;history=[];settled=False;end=first
         compute_start=time.perf_counter()
-        while True:
-            state=compiled(state,jnp.asarray(end,dtype=jnp.int32));step,final=state
-            jax.block_until_ready(final);step=int(step)
-            phasors={name:np.asarray(final.detector_states[name]['phasor'])[0] for name in ('left','right')}
-            if not all(np.isfinite(v).all() for v in phasors.values()):
-                raise RuntimeError('Recorded complex port fields are nonfinite.')
-            amplitudes = {name: modal_amplitudes(p, bases[name][0]['mode_e'], bases[name][0]['mode_h'], dx**2)[0]
-                          for name, p in phasors.items()}
-            energies,times,ratio=measured_energy_tail(np.asarray(final.detector_states['energy']['energy'])[:,0],
-                schedule,step,simulation.time_step_duration*1e15,40.)
-            spectral_change=None
-            if previous is not None:
-                scale=max(float(np.max(abs(v))) for v in amplitudes.values())
-                spectral_change=max(float(np.max(abs(amplitudes[name]-previous[name]))) for name in amplitudes)/scale if scale>0 else None
-                settled=bool(ratio<=config['decay_by'] and spectral_change is not None and spectral_change<=config['spectrum_tolerance'])
-            history.append({'time_fs':step*simulation.time_step_duration*1e15,'energy_ratio':ratio,
-                'spectral_relative_change':spectral_change,'settled':settled})
-            print(f'{stage_name}: {history[-1]}',flush=True)
-            if settled or step>=simulation.time_steps_total:break
-            previous={name:value.copy() for name,value in amplitudes.items()}
-            end=min(simulation.time_steps_total,step+math.ceil(40e-15/simulation.time_step_duration))
+        timing.begin_steps()
+        try:
+            while True:
+                with timing.step():
+                    state=compiled(state,jnp.asarray(end,dtype=jnp.int32))
+                    step,final=state
+                    jax.block_until_ready(final)
+                step=int(step)
+                phasors={name:np.asarray(final.detector_states[name]['phasor'])[0] for name in ('left','right')}
+                if not all(np.isfinite(v).all() for v in phasors.values()):
+                    raise RuntimeError('Recorded complex port fields are nonfinite.')
+                amplitudes = {name: modal_amplitudes(p, bases[name][0]['mode_e'], bases[name][0]['mode_h'], dx**2)[0]
+                              for name, p in phasors.items()}
+                energies,times,ratio=measured_energy_tail(np.asarray(final.detector_states['energy']['energy'])[:,0],
+                    schedule,step,simulation.time_step_duration*1e15,40.)
+                spectral_change=None
+                if previous is not None:
+                    scale=max(float(np.max(abs(v))) for v in amplitudes.values())
+                    spectral_change=max(float(np.max(abs(amplitudes[name]-previous[name]))) for name in amplitudes)/scale if scale>0 else None
+                    settled=bool(ratio<=config['decay_by'] and spectral_change is not None and spectral_change<=config['spectrum_tolerance'])
+                history.append({'time_fs':step*simulation.time_step_duration*1e15,'energy_ratio':ratio,
+                    'spectral_relative_change':spectral_change,'settled':settled})
+                print(f'{stage_name}: {history[-1]}',flush=True)
+                if settled or step>=simulation.time_steps_total:break
+                previous={name:value.copy() for name,value in amplitudes.items()}
+                end=min(simulation.time_steps_total,step+math.ceil(40e-15/simulation.time_step_duration))
+        finally:
+            timing.end_steps()
+        performance = timing.report(shape=shape, steps=step, dt_seconds=simulation.time_step_duration,
+                                    spacing_um=dx, pml_cells=pml)
         if final.fields.E.device!=target:
             raise RuntimeError('Final fields are not on the requested execution target; fallback refused.')
         elapsed=step*simulation.time_step_duration*1e15
@@ -365,7 +375,8 @@ def run(config: dict, output_dir: Path) -> dict:
             'time_steps':step,'reached_time_cap':step>=simulation.time_steps_total,'history':history,
             'actual_device':str(target),'source_mode_neff_real':source_neff.real,
             'source_eigenmode_gauge_factor':[float(source_gauge.real),float(source_gauge.imag)],
-            'source_ey_transverse_fraction':source_fraction,'compile_seconds':compile_s,
+            'source_ey_transverse_fraction':source_fraction,'compile_seconds':performance['compile_seconds'],
+            'performance':performance,
             'compute_seconds':time.perf_counter()-compute_start,'total_seconds':time.perf_counter()-stage_started,
             'settlement_definition':'Maximum sampled non-PML energy over final40fs / peak overrun; complex mode-amplitude change between40fs checks / peak current mode amplitude.'}
         np.savez_compressed(output/(stage_name.replace('_','-')+'-monitors.npz'),

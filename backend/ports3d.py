@@ -9,12 +9,10 @@ from .study3d import Geometry, StrictModel, Waveguide3DConfig, example3d
 STAGES = ('reference_forward', 'device_forward', 'reference_reverse', 'device_reverse')
 
 
-class ModalPortStudy(StrictModel):
+class ModalPortSettings(StrictModel):
+    """Numerical settings shared by native and project-bound 3D modal studies."""
     schema_version: Literal[4] = 4
     study_type: Literal['waveguide-ports-3d'] = 'waveguide-ports-3d'
-    geometry: Geometry
-    device_kind: Literal['straight', 'gap'] = 'gap'
-    gap_um: float = Field(.25, ge=0, le=1)
     cladding_index: float = Field(1., ge=1, le=2.5)
     wavelength_min_um: float = Field(1.45, ge=.8, le=2.8)
     wavelength_max_um: float = Field(1.65, ge=.8, le=2.8)
@@ -26,6 +24,11 @@ class ModalPortStudy(StrictModel):
     spectrum_tolerance: float = Field(1e-4, ge=1e-6, le=1e-2)
     solver: Literal['meep', 'fdtdx'] = 'meep'
     device: Literal['cpu', 'gpu'] = 'cpu'
+
+class ModalPortStudy(ModalPortSettings):
+    geometry: Geometry
+    device_kind: Literal['straight', 'gap'] = 'gap'
+    gap_um: float = Field(.25, ge=0, le=1)
 
     @property
     def core(self):

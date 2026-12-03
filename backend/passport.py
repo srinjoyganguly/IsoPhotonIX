@@ -22,6 +22,21 @@ def file_record(path):
     return {"name": path.name, "sha256": digest.hexdigest(), "size_bytes": path.stat().st_size}
 
 
+def _project_file(output, identity, config):
+    """Check the saved scene and compile the selected study exactly as at submission."""
+    project_file = file_record(output / 'project.json')
+    if project_file['sha256'] != identity['sha256']:
+        raise ValueError('Saved project differs from the project at submission.')
+    from .project import read_project
+    document = read_project(output / 'project.json')
+    selected = next((study for study in document.studies if study.id == identity['study_id']), None)
+    if document.id != identity['id'] or document.name != identity['name'] or selected is None:
+        raise ValueError('Saved project identity or study selection differs from the run record.')
+    if document.compile(selected.id).model_dump() != config:
+        raise ValueError('Saved project study differs from the executed physical configuration.')
+    return project_file
+
+
 @lru_cache(maxsize=2)
 def _stored_frames(filename, modified_ns, size):
     # NPZ members are compressed: cache two immutable frame arrays so scrubbing
@@ -231,17 +246,8 @@ def build_passport(job, output):
         passport['limitations'][2] = 'Two uniform incident references match their respective taper ends. Each output mode is normalized at its own port.'
         passport['numerical']['port_neff_real'] = modal['mode_neff_ports'].real.tolist()
     if 'project' in job:
-        project_file = file_record(output / 'project.json')
-        if project_file['sha256'] != job['project']['sha256']:
-            raise ValueError('Saved project differs from the project at submission.')
-        from .project import read_project
-        document = read_project(output / 'project.json')
         identity = job['project']
-        selected = next((study for study in document.studies if study.id == identity['study_id']), None)
-        if document.id != identity['id'] or document.name != identity['name'] or selected is None:
-            raise ValueError('Saved project identity or study selection differs from the run record.')
-        if {**selected.settings.model_dump(), 'geometry': document.geometry} != config:
-            raise ValueError('Saved project study differs from the executed physical configuration.')
+        project_file = _project_file(output, identity, config)
         files.append(project_file)
         passport['project'] = dict(identity)
     manifest = {"schema_version": 1, "algorithm": "sha256", "run_id": job["id"],

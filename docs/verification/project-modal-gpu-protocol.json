@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "scope": "Editable version-two project, 3D finite-height 0.375 um axial gap in a 0.75 x 0.5 um n=2 core in air. Mesh 16 cells/um, 0.75 um PML, five bins 1.45-1.65 um. Canonical project scene must compile exactly to the tested immutable historical native configuration.",
+  "baselines": {
+    "native_cuda_job": "8c27feb4ea9b4f2e8901dbea075eedff",
+    "independent_meep_job": "23e7365615d54fe7905376c290c9e180"
+  },
+  "process": "Run through the project submission route, verify requested GPU and actual NVIDIA, snapshot project and source hash, and require four separately settled reference/device launches on forward and reverse directions. Acquire CUDA event time per synchronized native stepping batch; record setup/compile and worker wall separately. Execute exported Python and Jupyter on the same explicitly selected NVIDIA device with fresh output paths.",
+  "measurement_gates": {
+    "native_replay_complex_s_abs_max": 1e-05,
+    "reciprocity_s12_minus_s21_abs_max": 0.002,
+    "fundamental_2x2_largest_singular_value_max": 1.01,
+    "mode_and_s_valid_bins": 5,
+    "incident_reference_required": true,
+    "source_device_relative_difference_max": 1e-05
+  },
+  "cross_solver_gates": {
+    "modal_power_abs_max": 0.02,
+    "direct_measured_phase_rad_max_where_both_channel_powers_exceed_0.01": 0.1,
+    "phase_alignment": "No fitted phase, sign flip or wavelength shift. Report signed per-channel phase with outstanding failures. Meep native and FDTDX overlap/gauge conventions may differ, particularly reflection. A near-pi residual is a diagnosis to investigate, not proof of equivalence."
+  },
+  "archive_context": "Historical FDTDX/Meep records and their phase discrepancy were known before this new project submission. Repeatability checks confirm integration, not continuum convergence. New comparisons must keep all bins and gate failures.",
+  "source_snapshot": "First-party numerical source transformations to add timing must be included in original job and exported worker. Previously acquired jobs replay their original separate implementation snapshot.",
+  "solver": "fdtdx",
+  "device": "gpu",
+  "same_target_reference": "8c27feb4ea9b4f2e8901dbea075eedff",
+  "other_solver_reference": "23e7365615d54fe7905376c290c9e180",
+  "acceptance": {
+    "exact_normalized_native_config": true,
+    "immutable_project_bytes_sha256": true,
+    "solver": "fdtdx",
+    "actual_device": "cuda:0",
+    "valid_bins": 5,
+    "valid_modes": 5,
+    "settled_stages": 4,
+    "finite_complex_s": true,
+    "max_abs_reciprocity_difference": 0.002,
+    "max_column_modal_power": 1.0201,
+    "nontrivial_reflection_and_transmission": true,
+    "same_target_max_abs_s_difference": 1e-05,
+    "export_matching_project_and_config": true,
+    "python_and_notebook_must_both_run_solver": true,
+    "export_all_valid_bins_identical": true,
+    "physical_results_passed": true,
+    "max_export_abs_s_difference": 2e-06
+  }
+}

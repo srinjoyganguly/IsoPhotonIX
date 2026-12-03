@@ -88,3 +88,14 @@
 .phase-table td,.phase-table th{padding:8px;text-align:left;border-bottom:1px solid var(--line)}
 .phase-table thead{background:var(--soft)}
 .phase-table small{display:block;color:var(--muted);font-weight:400}
+
+.studio-modal-admission{padding:0 14px 12px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+.studio-modal-admission .study-summary{margin:0;padding:12px 0;gap:12px 22px}
+.studio .study-content fieldset label+label{margin-top:10px}
+.studio .study-content fieldset small{display:block;margin-top:9px;color:var(--muted);line-height:1.5}
+.studio .study-results .modal-chart,.studio .study-results .modal-legend{background:#0c1823;border-radius:5px}
+.studio .study-results .modal-legend{padding:8px 12px}
+.studio .study-results .modal-settlement small,.studio .study-results .modal-table th,.studio .study-results .modal-table td{color:var(--ink)}
+.studio .study-results .modal-settlement>div,.studio .study-results .modal-table th,.studio .study-results .modal-table td{border-color:var(--line)}
+.studio .study-results .modal-metric,.studio .study-results .modal-sample{display:block}
+.studio .study-results pre{max-height:28rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}

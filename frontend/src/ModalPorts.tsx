@@ -104,7 +104,7 @@ function TaperMeshComparison({currentId, recentKey}:{currentId?:string; recentKe
   </details>;
 }
 
-function MatrixResults({job}:{job:Job}){
+export function MatrixResults({job}:{job:{id:string;config:{study_type:Study['study_type']}}}){
   const [data,setData]=useState<Spectrum|null>(null),[error,setError]=useState(''),[retry,setRetry]=useState(0),[index,setIndex]=useState(0),[metric,setMetric]=useState<Metric>('power');
   useEffect(()=>{let active=true;setData(null);setError('');request<Spectrum>(`/api/jobs/${job.id}/sparameters`).then(value=>{
     if(!active)return;

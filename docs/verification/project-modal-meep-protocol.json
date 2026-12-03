@@ -1,0 +1,32 @@
+{
+  "schema": "isophotonix-project-modal-qualification-v1",
+  "solver": "meep",
+  "device": "cpu",
+  "geometry": "Finite-height 0.375 µm centered gap between identical 0.75 × 0.5 µm cores of index 2 in air. Domain 8 × 4 × 4 µm. Ports x = ±1.75 µm. Import 0.25 µm gap as a canonical project, edit both actual solids, then compile.",
+  "mesh_cells_per_um": 16,
+  "after_source_budget_fs": 600,
+  "points": 5,
+  "same_target_reference": "23e7365615d54fe7905376c290c9e180",
+  "other_solver_reference": "8c27feb4ea9b4f2e8901dbea075eedff",
+  "acceptance": {
+    "exact_normalized_native_config": true,
+    "immutable_project_bytes_sha256": true,
+    "solver": "meep",
+    "actual_device": "CPU",
+    "valid_bins": 5,
+    "valid_modes": 5,
+    "settled_stages": 4,
+    "finite_complex_s": true,
+    "max_abs_reciprocity_difference": 0.03,
+    "max_column_modal_power": 1.05,
+    "nontrivial_reflection_and_transmission": true,
+    "same_target_max_abs_s_difference": 0.0001,
+    "export_matching_project_and_config": true,
+    "python_and_notebook_must_both_run_solver": true,
+    "export_all_valid_bins_identical": true,
+    "physical_results_passed": true,
+    "max_export_abs_s_difference": 0.000002
+  },
+  "comparison": "Independent FDTDX/CUDA historical run on matched physical geometry. Report per-channel power and wrapped phase on jointly valid bins, with same port-plane convention checked, without a cross-solver agreement gate. These are discrete-model and software reproducibility checks. No commercial or continuum qualification follows.",
+  "replay": "Full native fields, complex S and native monitor checks use the installed exported bundle’s documented physical_results_passed test and published tolerances; include diagnostic variations. Preserve original job and compact receipts; remove duplicate extracted bundle/replay arrays only after checking digests and numerical gates."
+}

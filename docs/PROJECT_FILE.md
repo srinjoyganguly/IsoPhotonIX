@@ -1,6 +1,6 @@
 # Portable IsoPhotonIX projects
 
-An IsoPhotonIX project stores one editable 3D scene and a list of named finite-layout field studies. Each study stores its source position, wavelength, cladding, mesh, duration, absorbing boundary and selected solver/device. Geometry is stored once. Moving a component changes the physical input for every subsequent field study in this project. Completed runs retain their original geometry and execution settings.
+An IsoPhotonIX project stores one editable 3D scene and a list of named finite-layout field and two-port scattering studies. Each study stores its source position, wavelength, cladding, mesh, duration, absorbing boundary and selected solver/device. Geometry is stored once. Moving a component changes the physical input for subsequent studies; each study checks whether its model still supports the edited scene. Completed runs retain their original geometry and execution settings.
 
 ## Create, import and run
 
@@ -13,13 +13,19 @@ isophotonix project validate migrated.isophotonix.json
 isophotonix run migrated.isophotonix.json --study field-1 --output my-field-run
 ```
 
-The new command creates a blank scene. An imported finite-layout configuration includes one study named `field-1`. Importing an earlier geometry draft preserves its objects, material assignments, component IDs, port connections and geometry schema, with an empty studies list. Repeating an import of the same normalized input gives the same project ID. Other historical study types remain available through their original standalone execution and export commands. A file containing multiple studies requires an explicit study ID for execution.
+The new command creates a blank scene. An imported finite-layout configuration includes one study named `field-1`. Importing an earlier geometry draft preserves its objects, material assignments, component IDs, port connections and geometry schema, with an empty studies list. Repeating an import of the same normalized input gives the same project ID. An imported finite-height straight/gap modal configuration becomes a version 2 project with a ports-1 study. Other historical study types remain available through their original standalone execution and export commands. A file containing multiple studies requires an explicit study ID for execution.
 
 ## Editable file and execution snapshot
 
 Version 1 has the top-level fields `schema` (`isophotonix-project`), `schema_version` (integer 1), `id`, `name`, `geometry` and `studies`. Each study has an `id`, a `name` and a `settings` object. The settings follow the finite-layout `layout-3d` schema version 6 with the geometry supplied by the project. Lengths are in µm, duration is in fs, and positions use the geometry's Cartesian x/y/z axes. The project reader accepts at most 4 MiB of JSON and 64 uniquely identified studies. Duplicate JSON keys, non-finite numbers, unsupported versions and unknown fields fail validation. Project documents contain data only.
 
 IsoPhotonIX allows structural validation and saving of an unfinished design. Compiling a study checks the current physical geometry, source, grid and simulation budget. The job submit route checks the explicitly selected target. Meep uses CPU. FDTDX supports a configured CPU or NVIDIA GPU. Future material, fabrication and circuit studies require their own physical models.
+
+## Two-port scattering from the editor
+
+Choose **New project → Starting geometry → Two-port waveguide gap**, then **Studies & results → New two-port study**. Bind the left and right core solids and, for a layered guide, the substrate. Choose an available **Execution target**, check the reported physical gap, port planes and aperture, and apply the study. The gap is set by the two guide ends in the editor. A single core supports a straight guide. Editing or deleting a bound solid causes the next compilation to validate that geometry.
+
+Project version 2 stores the shared geometry once. A two-port study uses the `waveguide-ports-3d` settings schema version 4 with the IDs of the bound solids. Lengths are in µm. A run launches reference and device simulations in both directions, then exposes four complex S-parameters, qualified phase samples, the convergence record and measured field slices. **Export code** from the completed run preserves the worker source and exact project. The finite-height port model currently requires a straight x-oriented guide or a centered axial gap with matching rectangular cross sections and compatible lossless materials. Additional solids and unsupported material models produce a validation error. Earlier field-only projects remain readable. [Measured Studio view](verification/project-modal-studio.png)
 
 ## Local Python API
 

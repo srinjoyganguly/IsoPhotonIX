@@ -32,9 +32,15 @@ def _probe(target):
         return {**base,'reason':clean_log(str(exc))}
 
 
-def port_capabilities(refresh=False):
+def port_capabilities(refresh=False, *, target=None):
     global _cache,_checked
     with _lock:
+        if target is not None:
+            if _cache is not None and not refresh and time.monotonic() - _checked < 60:
+                cached = [row for row in _cache["targets"] if (row["solver"], row["device"]) == target]
+                if cached:
+                    return {"targets": cached}
+            return {"targets": [_probe(target)]}
         if _cache is not None and not refresh and time.monotonic()-_checked < 60:
             return _cache
         with ThreadPoolExecutor(max_workers=3) as pool:

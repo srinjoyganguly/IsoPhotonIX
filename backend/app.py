@@ -53,7 +53,7 @@ async def lifespan(app):
         manager.shutdown()
 
 
-app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.2", lifespan=lifespan)
+app = FastAPI(title="IsoPhotonIX", version="0.14.0-preview.3", lifespan=lifespan)
 
 app.include_router(project_api.router)
 
@@ -85,7 +85,7 @@ async def propagation_analysis(request: Request, format: Literal['json', 'csv'] 
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "version": "0.14.0-preview.2", "compute": "local"}
+    return {"status": "ok", "version": "0.14.0-preview.3", "compute": "local"}
 
 
 class LibraryPlacement(BaseModel):
@@ -703,7 +703,11 @@ def submit_project(study_id: str, project=Depends(project_api.opened), config=De
 
 
 def submit_checked(config, snapshot=None):
-    target = next((t for t in capabilities(target=(config.solver,config.device))["targets"] if t["solver"] == config.solver and t["device"] == config.device), None)
+    if isinstance(config, ModalPortStudy):
+        targets = port_capabilities(target=(config.solver, config.device))['targets']
+    else:
+        targets = capabilities(target=(config.solver, config.device))['targets']
+    target = next((t for t in targets if t['solver'] == config.solver and t['device'] == config.device), None)
     if not target or not target["available"]:
         raise HTTPException(409, (target or {}).get("reason", "Requested execution target is unavailable."))
     try:

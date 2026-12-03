@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import { request } from './api';
 import { RunPassport } from './RunPassport';
 import { VolumeSlices } from './Study3DPanel';
 import { PropagationComparison } from './PropagationComparison';
 import { CodeExport } from './CodeExport';
-import type { FieldSettings, Project, ProjectStudy } from './projectStore';
+import { isModalStudy, type FieldStudy, type Project, type ProjectStudy, type StudyTarget as Target } from './projectStore';
+import { ProjectModalForm, ModalAdmission, useModalAdmission } from './ProjectModalStudy';
 
-type Target = { solver: FieldSettings['solver']; device: FieldSettings['device']; available: boolean; reason?: string; device_name?: string };
-type Job = { id: string; status: string; error?: string; logs?: string; result?: Record<string, unknown>; project?: { id: string; study_id: string } };
+const MatrixResults = lazy(()=>import('./ModalPorts').then(m=>({default:m.MatrixResults})));
+
+type Job = { id: string; status: string; error?: string; logs?: string; result?: Record<string, unknown>; config?: {study_type:string}; project?: { id: string; study_id: string } };
 const targetKey = (t: Pick<Target, 'solver' | 'device'>) => t.solver + '/' + t.device;
 const targetsLabel = (t: Pick<Target, 'solver' | 'device'>) => (t.solver === 'meep' ? 'Meep' : 'FDTDX') + ' · ' + t.device.toUpperCase();
 const controls = [
@@ -19,7 +21,7 @@ const controls = [
 ] as const;
 
 function StudyForm({ study, targets, onApply }: {
-  study?: ProjectStudy; targets: Target[]; onApply: (study: ProjectStudy) => void;
+  study?: FieldStudy; targets: Target[]; onApply: (study: ProjectStudy) => void;
 }) {
   const s = study?.settings;
   const [route, setRoute] = useState(s ? targetKey(s) : '');
@@ -58,9 +60,15 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const [id, setId] = useState(project.studies[0]?.id ?? '');
   const study = project.studies.find(s => s.id === id);
   const [editing, setEditing] = useState(!study);
+  const [newKind,setNewKind]=useState<'field'|'modal'>(()=>project.geometry.objects.some(o=>o.id==='core-right')?'modal':'field');
+  const modal=study ? isModalStudy(study) : newKind==='modal';
+  const modalStudy=study && isModalStudy(study)?study:undefined;
+  const validation=useModalAdmission(project,editing ? undefined : modalStudy);
   const [compareOpen, setCompareOpen] = useState(false);
   const compareButton = useRef<HTMLButtonElement>(null);
-  const [targets, setTargets] = useState<Target[]>([]);
+  const endpoint=modal?'/api/ports3d/capabilities':'/api/capabilities';
+  const [capability,setCapability]=useState<{endpoint:string;targets:Target[]}>();
+  const targets=capability?.endpoint===endpoint?capability.targets:[];
   const [error, setError] = useState('');
   const [targetError, setTargetError] = useState('');
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -72,10 +80,10 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   useEffect(() => {
     let active = true;
     setTargetError('');
-    request<{ targets: Target[] }>('/api/capabilities' + (retry ? '?refresh=true' : '')).then(r => { if (active) setTargets(r.targets); })
+    request<{ targets: Target[] }>(endpoint + (retry ? '?refresh=true' : '')).then(r => { if (active) setCapability({endpoint,targets:r.targets}); })
       .catch(e => { if (active) setTargetError(e.message); });
     return () => { active = false; };
-  }, [retry]);
+  }, [retry,endpoint]);
   useEffect(() => {
     let active = true;
     function refresh() {
@@ -107,7 +115,7 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
     setId(value.id); setEditing(false); setError('');
   }
   async function run() {
-    if (!study) return;
+    if (!study || (modal && !validation.data?.valid)) return;
     setBusy(true); setError('');
     try {
       const value = await request<Job>('/api/projects/' + study.id + '/jobs', project);
@@ -134,18 +142,25 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
   const previous = jobs.filter(j => j.project?.study_id === id);
   return <section className="study-workspace"><aside className="studio-card"><h2>Studies</h2>
     {project.studies.map(s => <button key={s.id} aria-pressed={id === s.id} className="study-link" onClick={() => select(s.id)}>{s.name}<small>{targetsLabel(s.settings)}</small></button>)}
-    <button className="studio-action" disabled={!id || busy || project.studies.length >= 64} onClick={() => select('')}>New field study</button>
+    <button className="studio-action" disabled={(!id && newKind==='field') || busy || project.studies.length >= 64} onClick={() => {setNewKind('field');select('');}}>New field study</button>
+    <button className="studio-action" disabled={(!id && newKind==='modal') || busy || project.studies.length >= 64} onClick={() => {setNewKind('modal');select('');}}>New two-port study</button>
     <div className="study-analysis"><h3>Analysis</h3><button className="studio-action" ref={compareButton} onClick={() => setCompareOpen(true)}>Compare propagation</button></div>
     {compareOpen && <PropagationComparison onClose={() => { setCompareOpen(false); requestAnimationFrame(() => compareButton.current?.focus()); }}/>}
   </aside><article className="studio-card study-content">
-    <h2>{!study ? 'New field study' : study.name}</h2>
-    <p className="studio-muted">Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.</p>
+    <h2>{study?.name ?? (modal?'New two-port study':'New field study')}</h2>
+    <p className="studio-muted">{modal ? 'Measure the fundamental guided mode at two physical planes. Each port launches a reference and a device run to determine complex transmission and reflection.' : 'Excite the current 3D layout with a local Ey dipole. The solver checks the geometry, mesh, source position and resource limits before running.'}</p>
     {targetError && <p className="studio-error" role="alert">{targetError}</p>}
     {(targetError || !targets.some(t => t.available)) && <button className="studio-action" onClick={() => setRetry(n => n + 1)}>Refresh execution targets</button>}
-    {editing || !study ? <StudyForm key={study?.id ?? 'new'} study={study} targets={targets} onApply={apply}/> : <>
-      <dl className="study-summary">{[['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um + ' µm'],['Resolution',study.settings.resolution + ' cells/µm'],['Duration',study.settings.duration_fs + ' fs']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <div className="studio-tools"><button className="studio-action primary" disabled={busy || !available || !!running} onClick={run}>{busy ? 'Submitting…' : 'Run field study'}</button>
-        <button className="studio-action" onClick={() => setEditing(true)}>Edit study</button><CodeExport value={project} projectStudyId={study.id} /></div>
+    {editing || !study ? (modal
+      ? <ProjectModalForm key={modalStudy?.id ?? 'new-modal'} project={project} study={modalStudy} targets={targets} onApply={apply}/>
+      : <StudyForm key={study?.id ?? 'new-field'} study={study && !isModalStudy(study)?study:undefined} targets={targets} onApply={apply}/>) : <>
+      <dl className="study-summary">{(isModalStudy(study)
+        ? [['Execution target',targetsLabel(study.settings)],['Wavelengths',study.settings.wavelength_min_um+'–'+study.settings.wavelength_max_um+' µm'],['Resolution',study.settings.resolution+' cells/µm'],['Samples',String(study.settings.frequency_points)]]
+        : [['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um + ' µm'],['Resolution',study.settings.resolution + ' cells/µm'],['Duration',study.settings.duration_fs + ' fs']]
+      ).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      {modal && <ModalAdmission value={validation}/>}
+      <div className="studio-tools"><button className="studio-action primary" disabled={busy || !available || !!running || (modal && !validation.data?.valid)} onClick={run}>{busy ? 'Submitting…' : modal ? 'Run two-port study' : 'Run field study'}</button>
+        <button className="studio-action" onClick={() => setEditing(true)}>Edit study</button><CodeExport value={project} projectStudyId={study.id} disabled={modal && !validation.data?.valid} /></div>
       {!available && <p className="studio-muted">The selected execution target must be available to run.</p>}
     </>}
     {error && <p className="studio-error" role="alert">{error}</p>}
@@ -154,7 +169,10 @@ export function ProjectStudies({ project, onChange }: { project: Project; onChan
     {job && <section className="study-results"><h3>Run <code>{job.id.slice(0,12)}</code></h3><p role="status">Run status · {job.status}</p>
       <details className="run-log"><summary>Worker log</summary><pre>{job.logs || 'No worker output recorded yet.'}</pre></details>
       {job.error && <p role="alert" className="studio-error">{job.error}</p>}{job.status === 'completed' && <>
-        <VolumeSlices key={job.id} job={job}/><div className="studio-tools"><a className="studio-action" href={'/api/jobs/' + job.id + '/export'}>Download results</a><a className="studio-action" href={'/api/jobs/' + job.id + '/reproduce'}>Download run Python + notebook</a></div><RunPassport key={job.id} jobId={job.id}/></>}
+        {job.config?.study_type==='waveguide-ports-3d' ? <>
+          <Suspense fallback={<p role="status">Opening the measured matrix…</p>}><MatrixResults key={job.id} job={{id:job.id,config:{study_type:'waveguide-ports-3d'}}}/></Suspense>
+          <details><summary>Inspect forward-device 3D fields</summary><VolumeSlices key={job.id} job={job}/></details>
+        </> : <VolumeSlices key={job.id} job={job}/>}<div className="studio-tools"><a className="studio-action" href={'/api/jobs/' + job.id + '/export'}>Download results</a><a className="studio-action" href={'/api/jobs/' + job.id + '/reproduce'}>Download run Python + notebook</a></div><RunPassport key={job.id} jobId={job.id}/></>}
     </section>}
   </article></section>;
 }

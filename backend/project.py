@@ -1,5 +1,7 @@
-"""Portable project v1. Editable geometry is bound to a study only at execution."""
+"""Portable projects. Editable scene objects bind to native studies at execution."""
+import copy
 import hashlib
+import math
 import json
 from pathlib import Path
 from typing import Annotated, Literal
@@ -7,8 +9,9 @@ from uuid import uuid4
 
 from pydantic import Field, StringConstraints, field_validator, model_validator
 
-from .geometry_draft import validate_geometry
+from .geometry_draft import SOLID_KEYS, validate_geometry
 from .layout_study import LayoutSettings, LayoutStudy
+from .ports3d import ModalPortSettings, ModalPortStudy
 from .study3d import StrictModel
 
 MAX_PROJECT_BYTES = 4 * 1024 * 1024
@@ -16,15 +19,127 @@ ID = Annotated[str, StringConstraints(pattern=r'^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120, pattern=r'^[^\x00-\x1f\x7f]+$')]
 
 
+ObjectId = Annotated[str, StringConstraints(pattern=r'^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$')]
+
+
+class ProjectPortSettings(ModalPortSettings):
+    solver: Literal['meep', 'fdtdx']
+    device: Literal['cpu', 'gpu']
+    core_object_ids: list[ObjectId] = Field(min_length=1, max_length=2)
+    substrate_object_id: ObjectId | None = None
+
+    @model_validator(mode='after')
+    def distinct_bindings(self):
+        if self.solver == 'meep' and self.device == 'gpu':
+            raise ValueError('Meep requires CPU; select FDTDX for the NVIDIA modal route.')
+        ids = list(self.core_object_ids)
+        if self.substrate_object_id is not None:
+            ids.append(self.substrate_object_id)
+        if len(ids) != len(set(ids)):
+            raise ValueError('Modal core and substrate bindings must use distinct object IDs.')
+        return self
+
+
 class ProjectStudy(StrictModel):
     id: ID
     name: Name
-    settings: LayoutSettings
+    settings: Annotated[LayoutSettings | ProjectPortSettings, Field(discriminator='study_type')]
+
+    @field_validator('settings', mode='before')
+    @classmethod
+    def legacy_field_settings(cls, value):
+        # Version 1 allowed field settings to omit the native study discriminator.
+        if isinstance(value, dict) and 'study_type' not in value:
+            return {'study_type': 'layout-3d', **value}
+        return value
+
+
+def _same(a, b):
+    # Matches the established native waveguide validator's length tolerance in µm.
+    return math.isclose(a, b, rel_tol=0, abs_tol=1e-8)
+
+
+def _join_core(left, right, span):
+    """Compile two physical rails into the worker's centered cladding interruption."""
+    for solid in (left, right):
+        if not all(_same(solid['position'][a], 0) for a in ('y', 'z')):
+            raise ValueError('Both gap segments must be centred in y and z.')
+    if (left['refractive_index'] != right['refractive_index'] or
+            any(not _same(left['size'][a], right['size'][a]) for a in ('y', 'z'))):
+        raise ValueError('Gap segments must have equal width, height and optical index.')
+    xl, xr = left['position']['x'], right['position']['x']
+    hl, hr = left['size']['x'] / 2, right['size']['x'] / 2
+    if not (_same(xl - hl, -span / 2) and _same(xr + hr, span / 2)):
+        raise ValueError('Bind left then right core segments; their outer faces must reach both x boundaries.')
+    lower, upper = xl + hl, xr - hr
+    if upper <= lower or not _same(lower, -upper):
+        raise ValueError('The core segments must enclose a positive cladding gap centred at x=0.')
+    core = {**left, 'size': {**left['size'], 'x': span}, 'position': {**left['position'], 'x': 0.}}
+    return core, upper - lower
+
+
+def _modal_config(scene, settings):
+    """Translate exactly the bound physical boxes; never drop an extra hidden solid."""
+    if scene['mode'] != 'draft-3d':
+        raise ValueError('Finite-height modal studies require a 3D geometry scene.')
+    if scene.get('connections'):
+        raise ValueError('Circuit connections are outside the bounded two-port straight-guide study.')
+    ids = settings.core_object_ids
+    expected = set(ids)
+    if settings.substrate_object_id is not None:
+        expected.add(settings.substrate_object_id)
+    if {o['id'] for o in scene['objects']} != expected:
+        raise ValueError('Every scene solid must be bound as a modal core segment or substrate; check all object IDs.')
+    materials = {m['id']: m for m in scene.get('materials', [])}
+    boxes = {}
+    for obj in scene['objects']:
+        if obj['kind'] != 'box' or obj['rotation_deg'] != 0:
+            raise ValueError('Modal studies admit only axis-aligned box cores and substrates.')
+        material = materials.get(obj.get('material_id'))
+        if material is not None and (material['model'] != 'constant-nk' or material['k'] != 0):
+            raise ValueError('Modal studies require a constant, lossless scalar optical index on every bound object.')
+        box = {key: obj[key] for key in SOLID_KEYS}
+        if material is not None:
+            box['refractive_index'] = material['n']
+        boxes[obj['id']] = box
+    core = boxes[ids[0]]
+    gap = 0.
+    if len(ids) == 2:
+        core, gap = _join_core(core, boxes[ids[1]], scene['domain']['x'])
+    objects = []
+    for obj in scene['objects']:
+        if obj['id'] == ids[0]:
+            objects.append({**core, 'id': 'core'})
+        elif obj['id'] == settings.substrate_object_id:
+            objects.append({**boxes[obj['id']], 'id': 'substrate'})
+    geometry = {key: scene[key] for key in ('schema', 'units', 'name', 'mode', 'domain')}
+    geometry.update(schema_version=1, objects=objects)
+    params = settings.model_dump(exclude={'core_object_ids', 'substrate_object_id'})
+    return ModalPortStudy(**params, geometry=geometry, device_kind='gap' if len(ids)==2 else 'straight', gap_um=gap)
+
+
+def _import_modal(study):
+    """Materialize a legacy study's implicit cladding gap in the shared scene."""
+    scene = study.geometry.model_dump(by_alias=True)
+    ids = ['core']
+    if study.device_kind == 'gap':
+        core = next(solid for solid in scene['objects'] if solid['id'] == 'core')
+        other = copy.deepcopy(core)
+        other.update(id='core-right', name=(core['name'][:70] + ' (right)'))
+        ids.append(other['id'])
+        extent = (scene['domain']['x'] - study.gap_um) / 2
+        centre = (scene['domain']['x'] + study.gap_um) / 4
+        core['size']['x'] = other['size']['x'] = extent
+        core['position']['x'], other['position']['x'] = -centre, centre
+        scene['objects'].insert(scene['objects'].index(core)+1, other)
+    params = study.model_dump(exclude={'geometry', 'gap_um', 'device_kind'})
+    params.update(core_object_ids=ids, substrate_object_id='substrate' if study.substrate else None)
+    return scene, {'id': 'ports-1', 'name': 'Finite-height two-port scattering', 'settings': params}
 
 
 class Project(StrictModel):
     schema_name: Literal['isophotonix-project'] = Field(alias='schema')
-    schema_version: Literal[1]
+    schema_version: Literal[1, 2]
     id: ID
     name: Name
     geometry: dict
@@ -46,6 +161,8 @@ class Project(StrictModel):
     def unique_studies(self):
         if len({s.id for s in self.studies}) != len(self.studies):
             raise ValueError('Study IDs must be unique within a project.')
+        if self.schema_version == 1 and any(isinstance(s.settings, ProjectPortSettings) for s in self.studies):
+            raise ValueError('Modal studies require project schema version 2.')
         encoded = canonical_bytes(self.model_dump())
         if len(encoded) > MAX_PROJECT_BYTES:
             raise ValueError('Normalized project exceeds 4 MiB.')
@@ -59,6 +176,8 @@ class Project(StrictModel):
             study_id = self.studies[0].id
         for study in self.studies:
             if study.id == study_id:
+                if isinstance(study.settings, ProjectPortSettings):
+                    return _modal_config(self.geometry, study.settings)
                 return LayoutStudy(geometry=self.geometry, **study.settings.model_dump())
         raise ValueError(f'Unknown project study: {study_id}')
 
@@ -82,13 +201,18 @@ def canonical_bytes(value):
 
 
 def normalize_project(value):
-    """Migrate scene-only or finite-layout JSON deterministically; refuse other inputs."""
+    """Migrate supported geometry, finite-field or two-port JSON deterministically."""
     if not isinstance(value, dict):
-        raise ValueError('Expected a project, geometry or finite-layout JSON object.')
+        raise ValueError('Expected an editable project, geometry, finite-layout or finite-height two-port JSON object.')
     if value.get('schema') == 'isophotonix-project':
         return Project.model_validate(value)
     studies = []
-    if value.get('study_type') == 'layout-3d':
+    version = 1
+    if value.get('study_type') == 'waveguide-ports-3d':
+        geometry, study = _import_modal(ModalPortStudy.model_validate(value))
+        studies.append(study)
+        version = 2
+    elif value.get('study_type') == 'layout-3d':
         legacy = LayoutStudy.model_validate(value)
         geometry = legacy.geometry
         settings = legacy.model_dump(exclude={'geometry'})
@@ -97,7 +221,7 @@ def normalize_project(value):
         geometry = validate_geometry(value)
     # Use only normalized content; repeated imports and JSON key reordering keep IDs stable.
     identifier = hashlib.sha256(canonical_bytes([geometry, studies])).hexdigest()[:32]
-    return Project(schema='isophotonix-project', schema_version=1, id=identifier,
+    return Project(schema='isophotonix-project', schema_version=version, id=identifier,
                    name=geometry['name'], geometry=geometry, studies=studies)
 
 
