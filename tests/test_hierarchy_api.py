@@ -37,3 +37,29 @@ class HierarchyApiTests(unittest.TestCase):
         self.assertEqual(len(row['samples']),48)
         self.assertEqual(row['external_ports'],[p['name'] for p in self.example['network']['external_ports']])
         self.assertEqual(self.client.post('/api/gds/lvs',json={'mask_base64':'ZmFrZQ==','schematic':self.example['schematic']}).status_code,422)
+
+    def test_portable_hierarchy_matches_separated_ports_and_keeps_mask(self):
+        import json
+        import subprocess
+        import sys
+        import tempfile
+        from pathlib import Path
+        from backend.hierarchy_api import example
+        original=example()
+        data={key:original[key] for key in ('network','placements','mask_base64','schematic')}
+        archive=self.client.post('/api/hierarchy/export',json=data)
+        self.assertEqual(archive.status_code,200,archive.content[:100])
+        with tempfile.TemporaryDirectory() as name, ZipFile(io.BytesIO(archive.content)) as files:
+            root=Path(name)
+            files.extractall(root)
+            self.assertEqual(files.read('design.gds')[:4],bytes.fromhex('00060002'))
+            self.assertEqual(json.loads(files.read('schematic.json')),data['schematic'])
+            self.assertEqual(json.loads(files.read('placements.json')),data['placements'])
+            code=files.read('run.py').decode()
+            book=json.loads(files.read('network.ipynb'))
+            self.assertEqual(''.join(book['cells'][1]['source']),code)
+            subprocess.run([sys.executable,'run.py'],cwd=root,check=True,capture_output=True)
+            self.assertEqual(json.loads((root/'calculated-model.json').read_bytes()),
+                             self.client.post('/api/hierarchy/reduce',json=self.assembly).json())
+        data['placements']={**data['placements'],'second':7}
+        self.assertEqual(self.client.post('/api/hierarchy/export',json=data).status_code,422)

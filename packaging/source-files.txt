@@ -13,6 +13,7 @@ LICENSE
 MANIFEST.in
 README.md
 SECURITY.md
+backend/hierarchy_export.py
 docs/3D_PORTS.md
 docs/ARCHITECTURE.md
 docs/BEAMZ_REFERENCE.md
@@ -219,6 +220,7 @@ frontend/src/GeometryViewport.css
 frontend/src/GeometryViewport.tsx
 frontend/src/GpuPerformance.tsx
 frontend/src/GuideExperimentControls.tsx
+frontend/src/HierarchicalCircuit.tsx
 frontend/src/ImportMeasuredMaterial.tsx
 frontend/src/LayoutProbe.tsx
 frontend/src/LocalGuides.tsx
@@ -347,6 +349,7 @@ scripts/check_finite_fiber_evidence.cjs
 scripts/check_fitted_ridge_studio.cjs
 scripts/check_guide_links.py
 scripts/check_half_open_interface.cjs
+scripts/check_hierarchy_studio.cjs
 scripts/check_installed_studio.cjs
 scripts/check_local_guides_studio.cjs
 scripts/check_material_assignment_studio.cjs
@@ -371,6 +374,7 @@ scripts/compare_basis_targets.py
 scripts/compare_fitted_ridge_targets.py
 scripts/curved_ring_coupler.py
 scripts/export_ring_gpu_timings.py
+scripts/format_spectral_evidence.py
 scripts/freeze_loaded_ring_x_registration.py
 scripts/inspect_tidy3d_strip.py
 scripts/isolated_ring_bend_material.py
@@ -464,6 +468,7 @@ tests/test_fitted_material_library.py
 tests/test_frontend_build_identity.py
 tests/test_guide_navigation.py
 tests/test_help_guides.py
+tests/test_hierarchy_api.py
 tests/test_measured_corner.py
 tests/test_measured_material_fit.py
 tests/test_mode_material_controls.py

@@ -42,7 +42,7 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.t
 
 FILES += tuple('examples/hierarchical-coupler/'+name for name in
                ('design.gds','network-r16.json','placements.json','schematic.json','swapped-schematic.json'))
-FILES += ('docs/verification/finite-fiber-field-crops.json','docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
+FILES += ('docs/verification/hierarchical-four-port.json','docs/verification/vector-periodic-cell.json','docs/verification/finite-fiber-field-crops.json','docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
           'docs/verification/multiport-layout-interchange.json')
 FILES += ('examples/finite-guide-multimode.json','examples/ebeam-optical-mask-rules.json','docs/licenses/SIEPIC-EBEAM-MIT.txt','scripts/grating_residual_depth.py','docs/verification/finite-fiber-research-routes.json')
 
@@ -139,7 +139,7 @@ def verify_frontend_identity(root, assets, admitted):
 
 
 ADAPTERS += ['meep_guide_ports']
-MODULES += ('guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
+MODULES += ('hierarchy_api','hierarchy_export','guide_experiment','help_guides','calibrated_network','optical_touchstone','layout_lvs','vector_periodic_cell','vector_cell_project','vector_cell_results','open_vector_modes','vector_eme','vector_eme_geometry','vector_eme_project','vector_eme_results')
 
 
 def runtime_files():

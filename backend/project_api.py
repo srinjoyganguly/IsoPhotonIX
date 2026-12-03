@@ -9,16 +9,16 @@ from .project import MAX_PROJECT_BYTES, NewProjectRequest, new_project, normaliz
 router = APIRouter(prefix='/api/projects')
 
 
-async def read_document(request: Request, kind: str):
+async def read_document(request: Request, kind: str, *, max_bytes=MAX_PROJECT_BYTES):
     if request.headers.get('content-type', '').partition(';')[0].strip().lower() != 'application/json':
         raise HTTPException(415, f'Send an application/json {kind.lower()} document.')
     body = bytearray()
     async for chunk in request.stream():
-        if len(body) + len(chunk) > MAX_PROJECT_BYTES:
-            raise HTTPException(413, f'{kind} JSON exceeds 4 MiB.')
+        if len(body) + len(chunk) > max_bytes:
+            raise HTTPException(413, f'{kind} JSON exceeds {max_bytes//(1024*1024)} MiB.')
         body.extend(chunk)
     try:
-        return await run_in_threadpool(parse_json, body)
+        return await run_in_threadpool(parse_json, body, max_bytes=max_bytes)
     except ValueError as exc:
         raise HTTPException(422, f'Invalid {kind.lower()} JSON: ' + str(exc)) from exc
 

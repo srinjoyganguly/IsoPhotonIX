@@ -9,6 +9,16 @@ from .project import parse_json
 router=APIRouter(prefix='/api/gds')
 
 
+def decode_native_mask(encoded):
+    import base64
+    if not isinstance(encoded,str):
+        raise ValueError('Supply a base64-encoded native mask.')
+    raw=base64.b64decode(encoded,validate=True)
+    if len(raw)>4*1024*1024 or not raw.startswith((b'%SEMI-OASIS',bytes.fromhex('00060002'))):
+        raise ValueError('Choose a native GDSII or OASIS mask up to 4 MiB.')
+    return raw
+
+
 @router.post('/{action}')
 async def exchange(action:str,request:Request):
     if action not in ('stack','validate','import','export','drc','drc-bundle','lvs','import-oasis','export-oasis'):
@@ -23,12 +33,9 @@ async def exchange(action:str,request:Request):
         payload=parse_json(body,max_bytes=MAX_JSON)
         if not isinstance(payload,dict):raise ValueError('GDS request must be an object.')
         if action=='lvs':
-            import base64
-            if set(payload)!={'mask_base64','schematic'} or not isinstance(payload['mask_base64'],str):
+            if set(payload)!={'mask_base64','schematic'}:
                 raise ValueError('Supply a GDSII or OASIS mask and its abutment schematic.')
-            raw=base64.b64decode(payload['mask_base64'],validate=True)
-            if len(raw)>4*1024*1024 or not raw.startswith((b'%SEMI-OASIS',b'\x00\x06\x00\x02')):
-                raise ValueError('Choose a native GDSII or OASIS mask up to 4 MiB.')
+            raw=decode_native_mask(payload['mask_base64'])
             native='lvs-oasis' if raw.startswith(b'%SEMI-OASIS') else 'lvs'
             return await run_in_threadpool(dispatch,native,payload)
         if action=='validate':

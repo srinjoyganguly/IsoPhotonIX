@@ -33,6 +33,16 @@ def evaluate(action, data):
         if set(data) != {'text','basis'} or not isinstance(data['text'],str):
             raise ValueError('Supply an ASCII Touchstone 2.0 file and its optical basis sidecar.')
         return import_touchstone(data['text'].encode('ascii'),data['basis'])
+    if action == 'export':
+        from .gds_api import decode_native_mask
+        from .hierarchy_export import bundle
+        if set(data) != {'network','placements','mask_base64','schematic'} or not isinstance(data['schematic'],dict):
+            raise ValueError('Supply the measured network, physical origins, native mask and connectivity schematic.')
+        model = reduce_hierarchy(data['network'],data['placements'])
+        output = bundle(data['network'],data['placements'],model,
+                        mask=decode_native_mask(data['mask_base64']),schematic=data['schematic'])
+        return Response(output,media_type='application/zip',
+                        headers={'Content-Disposition':'attachment; filename="hierarchical-circuit.zip"'})
     if set(data) != {'network','placements'}:
         raise ValueError('Supply the measured circuit and physical x origin of each child in µm.')
     model = reduce_hierarchy(data['network'],data['placements'])
@@ -49,9 +59,9 @@ def evaluate(action, data):
 
 @router.post('/{action}')
 async def compute(action:str, request: Request):
-    if action not in ('reduce','touchstone','import-touchstone'):
+    if action not in ('reduce','touchstone','import-touchstone','export'):
         raise HTTPException(404,'Unknown hierarchical circuit operation.')
-    data = await read_document(request,'Hierarchical circuit')
+    data = await read_document(request,'Hierarchical circuit',max_bytes=(12 if action=='export' else 4)*1024*1024)
     try:
         return await run_in_threadpool(evaluate,action,data)
     except (ValueError,KeyError,TypeError,OverflowError) as error:

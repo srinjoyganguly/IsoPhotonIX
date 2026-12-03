@@ -36,6 +36,7 @@ export function HierarchicalCircuit(){
   const [result,setResult]=useState<{matrix:CircuitResult;model:CompactModel}>();
   const [layout,setLayout]=useState<Checks>(),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const [touchFile,setTouchFile]=useState<File>(),[basisFile,setBasisFile]=useState<File>();
+  const [originText,setOriginText]=useState<Record<string,string>>({});
   const generation=useRef(0);
   useEffect(()=>{
     const ticket=++generation.current;
@@ -45,7 +46,7 @@ export function HierarchicalCircuit(){
     return ()=>{++generation.current;};
   },[]);
   function reset(value:Workspace,original=false){
-    setWork(loadWorkspace(value));setResult(undefined);setLayout(undefined);setError('');
+    setWork(loadWorkspace(value));setOriginText({});setResult(undefined);setLayout(undefined);setError('');
     setSchematicChoice(original?'nominal':'custom');setKnownOptics(original);
   }
   async function act(action:()=>Promise<void>){
@@ -73,6 +74,7 @@ export function HierarchicalCircuit(){
   const reportError=error&&<p className="studio-error" role="alert">{error}</p>;
   if(!work||!example)return <section>{reportError||<p role="status">Reading the measured four-port example…</p>}</section>;
   const {network,placements}=work;
+  const invalidOrigin=Object.values(originText).some(v=>!v.trim()||!Number.isFinite(Number(v)));
   const downloadMask=()=>{
     const raw=Uint8Array.from(atob(work.mask_base64),c=>c.charCodeAt(0));
     const oasis=String.fromCharCode(...raw.subarray(0,11)).startsWith('%SEMI-OASIS');
@@ -81,26 +83,29 @@ export function HierarchicalCircuit(){
   return <section aria-label="Hierarchical optical assembly">
     <fieldset className="circuit-source" disabled={busy}><legend>Hierarchical assembly</legend>
       <div className="studio-tools"><label className="studio-action">Open assembly<input type="file" aria-label="Open assembly JSON" accept=".json" onChange={e=>void pick(e.currentTarget.files?.[0],'workspace')}/></label>
-        <button className="studio-action" onClick={()=>saveCircuitJson(work,'optical-assembly.json')}>Save assembly</button>
+        <button className="studio-action" disabled={invalidOrigin} onClick={()=>saveCircuitJson(work,'optical-assembly.json')}>Save assembly</button>
         <button className="studio-action" onClick={()=>reset(example,true)}>Load two-coupler example</button></div>
       <p>{network.instances.length} child instances · {network.external_ports.length} external ports · {network.connections.length} internal connections</p>
       <div className="circuit-fields">{network.instances.map(q=><label key={q.id}>{q.id} origin x (µm)
-        <input type="number" step="any" key={String(placements[q.id])} defaultValue={placements[q.id]} onBlur={e=>{
-          const v=e.currentTarget.valueAsNumber;
-          if(!Number.isFinite(v)){e.currentTarget.value=String(placements[q.id]);setError('Enter a finite origin in µm.');}
-          else if(v!==placements[q.id])update({placements:{...placements,[q.id]:v}});
+        <input type="number" step="any" required value={originText[q.id]??placements[q.id]} onChange={e=>{
+          const raw=e.currentTarget.value,v=e.currentTarget.valueAsNumber;
+          setOriginText(previous=>({...previous,[q.id]:raw}));
+          setResult(undefined);setLayout(undefined);setKnownOptics(false);
+          if(Number.isFinite(v)){
+            setWork({...work,placements:{...placements,[q.id]:v}});setError('');
+          }else setError('Enter a finite origin in µm.');
         }}/></label>)}</div>
       <details><summary>Import circuit, mask or schematic</summary><div className="circuit-fields">
         <label>Measured network JSON<input type="file" accept=".json" onChange={e=>void pick(e.currentTarget.files?.[0],'network')}/></label>
         <label>GDSII or OASIS mask<input type="file" accept=".gds,.gdsii,.oas,.oasis" onChange={e=>void pick(e.currentTarget.files?.[0],'mask')}/></label>
         <label>Abutment schematic JSON<input type="file" accept=".json" onChange={e=>void pick(e.currentTarget.files?.[0],'schematic')}/></label>
       </div></details>
-      <div className="studio-tools"><button className="studio-action primary" onClick={()=>void act(async()=>{
+      <div className="studio-tools"><button className="studio-action primary" disabled={invalidOrigin} onClick={()=>void act(async()=>{
         setResult(undefined);
         const model=await request<CompactModel>('/api/hierarchy/reduce',{network,placements});
         const matrix=await request<CircuitResult>('/api/circuits/solve',network);setResult({model,matrix});
       })}>Solve hierarchical circuit</button>
-        <button className="studio-action" onClick={()=>void act(()=>archive('/api/circuits/export',network,'circuit-python-notebook.zip'))}>Export circuit Python + notebook</button>
+        <button className="studio-action" disabled={invalidOrigin} onClick={()=>void act(()=>archive('/api/hierarchy/export',{network,placements,mask_base64:work.mask_base64,schematic:work.schematic},'circuit-python-notebook.zip'))}>Export circuit Python + notebook</button>
         <button className="studio-action" onClick={downloadMask}>Download mask</button></div>
     </fieldset>
     <fieldset className="circuit-source" disabled={busy}><legend>Layout versus schematic</legend>
