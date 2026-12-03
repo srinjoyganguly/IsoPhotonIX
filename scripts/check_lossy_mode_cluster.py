@@ -80,7 +80,10 @@ def measure(raw, native_dir, require_all=True):
     if require_all and missing:
         raise ValueError(f"Full registered candidate set is pending: {missing}")
     return dict(protocol_sha256=sha(PROTOCOL), original_protocol_sha256=sha(ACQUISITION),
-                acquisition_source_sha256=sha(Path(__file__)), original_sites=[81,49], missing=missing, cases=rows)
+                analysis_source_sha256=sha(Path(__file__)), original_sites=list(POINTS.shape[:2]),
+                comparison_y_um=[float(POINTS[0,0,0]),float(POINTS[-1,0,0])],
+                comparison_z_um=[float(POINTS[0,0,1]),float(POINTS[0,-1,1])],
+                missing=missing, cases=rows)
 
 
 if __name__ == "__main__":
