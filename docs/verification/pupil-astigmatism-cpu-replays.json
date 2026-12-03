@@ -1,0 +1,104 @@
+{
+  "schema": "isophotonix-scalar-wave-native-replay-v1",
+  "job": "d4ad27fd056449499fd078303b3b5ca5",
+  "case": "normal-cpu",
+  "target": "cpu",
+  "passed": true,
+  "executions": {
+    "python": {
+      "source_bundle_sha256": "32e1d930320f6f5f41c19e8690c1f42f781398bd759a7e91744187a5039050c9",
+      "reference_actual_device": "CPU / NumPy",
+      "replay_actual_device": "CPU / NumPy",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "wall_seconds": 1.315633705999062,
+      "timings": {
+        "forward_fft_seconds": 0.008553133997338591,
+        "per_plane_wall_seconds": [
+          1.9020008039660752e-06,
+          0.02372792000096524,
+          0.01839052799914498
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.07604708800135995,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.02537550600391114
+      },
+      "relative_max_complex_difference": 0.0,
+      "bitwise_identical_arrays": {
+        "field_complex": true,
+        "phase_valid": true,
+        "x_um": true,
+        "y_um": true,
+        "distance_um": true,
+        "pupil_amplitude": true,
+        "plane_qualified": true,
+        "aberration_opd_waves": true,
+        "ideal_focal_field": true
+      },
+      "native_audit": {
+        "all_arrays_exact": true,
+        "physical_results_passed": true,
+        "actual_target_preserved": true,
+        "versions_match": true,
+        "recorded_implementation_preserved": true
+      },
+      "passed": true
+    },
+    "notebook": {
+      "source_bundle_sha256": "32e1d930320f6f5f41c19e8690c1f42f781398bd759a7e91744187a5039050c9",
+      "reference_actual_device": "CPU / NumPy",
+      "replay_actual_device": "CPU / NumPy",
+      "native_versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "wall_seconds": 4.060674096999719,
+      "timings": {
+        "forward_fft_seconds": 0.009222764998412458,
+        "per_plane_wall_seconds": [
+          1.3459975889418274e-06,
+          0.021130113000253914,
+          0.01816500299901236
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.07299364599748515,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.024475764999806415
+      },
+      "relative_max_complex_difference": 0.0,
+      "bitwise_identical_arrays": {
+        "field_complex": true,
+        "phase_valid": true,
+        "x_um": true,
+        "y_um": true,
+        "distance_um": true,
+        "pupil_amplitude": true,
+        "plane_qualified": true,
+        "aberration_opd_waves": true,
+        "ideal_focal_field": true
+      },
+      "native_audit": {
+        "all_arrays_exact": true,
+        "physical_results_passed": true,
+        "actual_target_preserved": true,
+        "versions_match": true,
+        "recorded_implementation_preserved": true
+      },
+      "executed_code_cells": 6,
+      "all_executed": true,
+      "plotted_field": true,
+      "passed": true
+    }
+  }
+}

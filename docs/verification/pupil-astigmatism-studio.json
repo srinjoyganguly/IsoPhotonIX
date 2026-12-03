@@ -1,0 +1,63 @@
+{
+  "schema": "isophotonix-primary-astigmatism-installed-studio",
+  "version": 1,
+  "passed": true,
+  "job": "a32f6fdd34544ef8bf39bc21d60d4139",
+  "project_id": "c4e1806c1fc04245b16b18408d23abba",
+  "explicit_target_required": true,
+  "out_of_bounds_rms_refused": true,
+  "pupil_opd_map_png_sha256": "a9bad77b024c001599e211940e03b171257ada90f63ca0911396eb440a988c08",
+  "nominal_focal_um": 80,
+  "sampled_rms_waves": 0.10004999909941993,
+  "on_axis_strehl": 0.6717237613111549,
+  "peak_strehl": 0.6717237613111549,
+  "nominal_plane_accepted": true,
+  "inspected_opd_waves": 0.00028957067992839327,
+  "actual_target": "CPU / NumPy",
+  "transverse_grid": [
+    192,
+    192
+  ],
+  "physical_pupil_diameter_um": 12,
+  "recorded_distances_um": [
+    0,
+    40,
+    80
+  ],
+  "focus_sampling_qualified": true,
+  "center": {
+    "xy_um": [
+      0,
+      0
+    ],
+    "field_re_im": [
+      0.863751769348235,
+      1.6095955897573206
+    ]
+  },
+  "keyboard_neighbor": {
+    "xy_um": [
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "field_re_im": [
+      0.852229529970781,
+      1.6078200281621842
+    ]
+  },
+  "dark_phase_withheld": true,
+  "full_resolution_json_shape": [
+    192,
+    192
+  ],
+  "download_sha256": {
+    "results": "42045847568ec9598da0f4ef420759f46916dd4c8532193dd46e9199047cdbf0",
+    "python_and_notebook": "f4fa3965a1a0bcf32d8cfe88495774901f9429e893e0f35ed149dd3db4b87f67"
+  },
+  "desktop_canvas_px": [
+    540,
+    540
+  ],
+  "mobile_canvas_px": 330,
+  "browser_errors": []
+}

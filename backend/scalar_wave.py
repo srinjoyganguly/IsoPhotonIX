@@ -5,6 +5,13 @@ from .geometry_draft import validate_geometry
 from .scalar_wave_model import physical
 
 
+class PrimaryAstigmatism(BaseModel):
+    model_config=ConfigDict(extra='forbid',strict=True,allow_inf_nan=False)
+    kind:Literal['primary-astigmatism']
+    rms_waves:float=Field(ge=-.30,le=.30)
+    axis_deg:float=Field(ge=-180,le=180)
+
+
 class ScalarWaveSettings(BaseModel):
     model_config=ConfigDict(extra='forbid',strict=True,allow_inf_nan=False)
     schema_version:Literal[13]=13
@@ -23,6 +30,7 @@ class ScalarWaveSettings(BaseModel):
     aperture_width_um:float|None
     aperture_height_um:float|None
     focal_length_um:float|None
+    aberration:PrimaryAstigmatism|None=Field(default=None,exclude_if=lambda value:value is None)
 
 
 class ScalarWaveStudy(ScalarWaveSettings):
@@ -39,8 +47,10 @@ class ScalarWaveStudy(ScalarWaveSettings):
 
 
 def example_wave(kind='gaussian'):
-    if kind not in ('gaussian','circle','slit'):
+    if kind not in ('gaussian','circle','slit','astigmatism'):
         raise ValueError('Select a Gaussian beam, circular pupil or finite slit.')
+    aberration={'kind':'primary-astigmatism','rms_waves':.1,'axis_deg':25.} if kind=='astigmatism' else None
+    if aberration:kind='circle'
     gauss=kind=='gaussian';L=32. if gauss else 48.
     scene=dict(schema='isophotonix-geometry',schema_version=2,name='Homogeneous scalar optical bench',mode='draft-3d',
                units='um',domain={'x':L,'y':L,'z':100.},objects=[],components=[],materials=[])
@@ -49,4 +59,4 @@ def example_wave(kind='gaussian'):
         distances_um=[0.,20.,45.,90.] if gauss else [0.,40.,80.],source_type='gaussian' if gauss else 'uniform',
         waist_um=3. if gauss else None,aperture='none' if gauss else kind,
         aperture_width_um={'gaussian':None,'circle':12.,'slit':8.}[kind],aperture_height_um=16. if kind=='slit' else None,
-        focal_length_um=None if gauss else 80.)
+        focal_length_um=None if gauss else 80.,aberration=aberration)

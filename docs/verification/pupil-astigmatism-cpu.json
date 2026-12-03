@@ -1,0 +1,883 @@
+{
+  "schema": "isophotonix-primary-astigmatism-qualification",
+  "version": 1,
+  "device": "cpu",
+  "passed": true,
+  "protocol_sha256": "a66464f09e8c953fdcad4848034b57104002cdd974be4c62a14c087f64431c0a",
+  "records": {
+    "zero": {
+      "job": "bf2e2dfa3bd64d319d8f64c5c9a23aef",
+      "arrays_sha256": "d5d7bbd8a5dd0bf939bbae0a6645052f9a367fbe6bdac3d10f9340d2c33bfcdd",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "d376a89323674c470e75419072bb571d8f0f1914eda7d017612e4a1f7bf064ee",
+      "actual_device": "CPU / NumPy",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "coefficient_waves": 0,
+      "angle_deg": 0,
+      "grid_per_axis": 192,
+      "padding": 3,
+      "input_power": 111.4710693359375,
+      "timings": {
+        "forward_fft_seconds": 0.007738244999927701,
+        "per_plane_wall_seconds": [
+          1.5069999790284783e-06,
+          0.01649282699872856,
+          0.016761601997131947
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.06333223499314045,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.022339560997352237
+      },
+      "wall_seconds": 0.1912191490009718,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 0.0,
+        "signed_coefficient_waves": 0.0,
+        "nominal_rms_waves": 0.0,
+        "sampled_rms_waves": 0.0,
+        "sampled_rms_opd_um": 0.0,
+        "pupil_mean_waves": 0.0,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "on_axis_intensity": 4.929954247371232,
+        "ideal_on_axis_intensity": 4.929954247371232,
+        "peak_intensity": 4.929954247371232,
+        "ideal_peak_intensity": 4.929954247371232,
+        "on_axis_strehl": 1.0,
+        "peak_strehl": 1.0,
+        "ideal_captured_fraction": 0.9798294741042956,
+        "actual_captured_fraction": 0.9798294741042956,
+        "airy_fwhm_samples_on_coarsest_axis": 17.347157333333335,
+        "checks": {
+          "field_plane": true,
+          "ideal_plane": true,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": true,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 1.0,
+      "analytic_origin_intensity": 1.0,
+      "direct_intensity_at_measured_peak": 1.0,
+      "absolute_on_axis_error": 0.0,
+      "absolute_peak_error": 0.0,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "on_axis_continuum": true,
+        "peak_continuum": true,
+        "legacy_arrays_bitwise": true,
+        "unit_strehl": true
+      }
+    },
+    "weak": {
+      "job": "b4856d48d710428ca6adc1aa3f6a701a",
+      "arrays_sha256": "92db6a53eb21bc93f9ebd1ff1de7871b9655922af6e02cc54e851cae46f543ef",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "8d247e2a376322cd49bb5fb15ceeca693fe3e77f43f99830e3b90e527f83e5e4",
+      "actual_device": "CPU / NumPy",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "coefficient_waves": 0.025,
+      "angle_deg": 0,
+      "grid_per_axis": 192,
+      "padding": 3,
+      "input_power": 111.4710693359375,
+      "timings": {
+        "forward_fft_seconds": 0.007077460999425966,
+        "per_plane_wall_seconds": [
+          1.619999238755554e-06,
+          0.01496794500053511,
+          0.017371763999108225
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.06355046200042125,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.024133292001351947
+      },
+      "wall_seconds": 0.19226064200120163,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 0.0,
+        "signed_coefficient_waves": 0.025,
+        "nominal_rms_waves": 0.025,
+        "sampled_rms_waves": 0.02502998416664852,
+        "sampled_rms_opd_um": 0.015838973980655185,
+        "pupil_mean_waves": 4.2945699647032374e-19,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "on_axis_intensity": 4.810937794084404,
+        "ideal_on_axis_intensity": 4.929954247371232,
+        "peak_intensity": 4.810937794084404,
+        "ideal_peak_intensity": 4.929954247371232,
+        "on_axis_strehl": 0.9758585075408578,
+        "peak_strehl": 0.9758585075408578,
+        "ideal_captured_fraction": 0.9798294741042956,
+        "actual_captured_fraction": 0.9797573434991461,
+        "airy_fwhm_samples_on_coarsest_axis": 17.347157333333335,
+        "checks": {
+          "field_plane": true,
+          "ideal_plane": true,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": true,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 0.9756130902688563,
+      "analytic_origin_intensity": 0.9756130902688561,
+      "direct_intensity_at_measured_peak": 0.9756130902688563,
+      "absolute_on_axis_error": 0.0002454172720014469,
+      "absolute_peak_error": 0.0002454172720014469,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "on_axis_continuum": true,
+        "peak_continuum": true,
+        "weak_wavefront_limit": true
+      }
+    },
+    "coarse": {
+      "job": "6fe7b7d8422644dda053fd15aed5369d",
+      "arrays_sha256": "6c5b0c92925c0a499a1aba9afe0a43cd945f3c56832d4dd662da7f2b947cf1fc",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "6c5183686e41be2eda4c3604c30531f377ace2d661afa3b9b96662ffb4246247",
+      "actual_device": "CPU / NumPy",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "coefficient_waves": 0.1,
+      "angle_deg": 25,
+      "grid_per_axis": 128,
+      "padding": 3,
+      "input_power": 110.65196228027344,
+      "timings": {
+        "forward_fft_seconds": 0.007279227000253741,
+        "per_plane_wall_seconds": [
+          1.2919990695081651e-06,
+          0.014605176002078224,
+          0.011698656999215018
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.050353407004877226,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.016770347003330244
+      },
+      "wall_seconds": 0.12488292100169929,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 25.0,
+        "signed_coefficient_waves": 0.1,
+        "nominal_rms_waves": 0.1,
+        "sampled_rms_waves": 0.10019409777248492,
+        "sampled_rms_opd_um": 0.06340282507042846,
+        "pupil_mean_waves": -2.0708286773143512e-18,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "on_axis_intensity": 3.3237371710192987,
+        "ideal_on_axis_intensity": 4.948805834425939,
+        "peak_intensity": 3.3237371710192987,
+        "ideal_peak_intensity": 4.948805834425939,
+        "on_axis_strehl": 0.6716240810859883,
+        "peak_strehl": 0.6716240810859883,
+        "ideal_captured_fraction": 0.9830045348706558,
+        "actual_captured_fraction": 0.9824321810099691,
+        "airy_fwhm_samples_on_coarsest_axis": 11.564771555555557,
+        "checks": {
+          "field_plane": true,
+          "ideal_plane": true,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": true,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 0.6713192947904844,
+      "analytic_origin_intensity": 0.6713192947904838,
+      "direct_intensity_at_measured_peak": 0.6713192947904844,
+      "absolute_on_axis_error": 0.00030478629550390046,
+      "absolute_peak_error": 0.00030478629550390046,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "on_axis_continuum": true,
+        "peak_continuum": true
+      }
+    },
+    "normal": {
+      "job": "d4ad27fd056449499fd078303b3b5ca5",
+      "arrays_sha256": "616fabde717781586f92491c742071d8c361ba545e370bbf54b7b5f67f479e14",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "742cda1ecdd875978d2d4c02b34092840e4820562da24bc80e9322629617ff94",
+      "actual_device": "CPU / NumPy",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "coefficient_waves": 0.1,
+      "angle_deg": 25,
+      "grid_per_axis": 192,
+      "padding": 3,
+      "input_power": 111.4710693359375,
+      "timings": {
+        "forward_fft_seconds": 0.009858233999693766,
+        "per_plane_wall_seconds": [
+          1.2309974408708513e-06,
+          0.01919491300213849,
+          0.017402730998583138
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.0720530409962521,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.025597162995836698
+      },
+      "wall_seconds": 0.2255606210019323,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 25.0,
+        "signed_coefficient_waves": 0.1,
+        "nominal_rms_waves": 0.1,
+        "sampled_rms_waves": 0.10009337531458876,
+        "sampled_rms_opd_um": 0.06333908789907176,
+        "pupil_mean_waves": 2.4540399798304212e-18,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "on_axis_intensity": 3.3195127838958745,
+        "ideal_on_axis_intensity": 4.929954247371232,
+        "peak_intensity": 3.3195127838958745,
+        "ideal_peak_intensity": 4.929954247371232,
+        "on_axis_strehl": 0.6733354139474858,
+        "peak_strehl": 0.6733354139474858,
+        "ideal_captured_fraction": 0.9798294741042956,
+        "actual_captured_fraction": 0.9792529774144747,
+        "airy_fwhm_samples_on_coarsest_axis": 17.347157333333335,
+        "checks": {
+          "field_plane": true,
+          "ideal_plane": true,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": true,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 0.6713192947904844,
+      "analytic_origin_intensity": 0.6713192947904838,
+      "direct_intensity_at_measured_peak": 0.6713192947904844,
+      "absolute_on_axis_error": 0.0020161191570013948,
+      "absolute_peak_error": 0.0020161191570013948,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "on_axis_continuum": true,
+        "peak_continuum": true
+      }
+    },
+    "fine": {
+      "job": "501959ca86894104aa15fbc82503ed37",
+      "arrays_sha256": "ec46cfb125af53ebdcf1c0d71ae1e2f3d0086146c549adf247f84dc395c7e4a2",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "9da347bfcea3dc40202e232e851c9b9b5f3725154aa52bc69f3cbc8e9b8f9777",
+      "actual_device": "CPU / NumPy",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "coefficient_waves": 0.1,
+      "angle_deg": 25,
+      "grid_per_axis": 256,
+      "padding": 3,
+      "input_power": 111.87113571166992,
+      "timings": {
+        "forward_fft_seconds": 0.01996727499863482,
+        "per_plane_wall_seconds": [
+          2.0500010577961802e-06,
+          0.030963789999077562,
+          0.0315383679990191
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.12249303999487893,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.04002360699814744
+      },
+      "wall_seconds": 0.3616636379992997,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 25.0,
+        "signed_coefficient_waves": 0.1,
+        "nominal_rms_waves": 0.1,
+        "sampled_rms_waves": 0.10005165809890804,
+        "sampled_rms_opd_um": 0.063312689244989,
+        "pupil_mean_waves": 1.7945438511222003e-18,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "on_axis_intensity": 3.3206335340748843,
+        "ideal_on_axis_intensity": 4.929979374453578,
+        "peak_intensity": 3.3206335340748843,
+        "ideal_peak_intensity": 4.929979374453578,
+        "on_axis_strehl": 0.6735593157411398,
+        "peak_strehl": 0.6735593157411398,
+        "ideal_captured_fraction": 0.9784342511766765,
+        "actual_captured_fraction": 0.9778581510972298,
+        "airy_fwhm_samples_on_coarsest_axis": 23.129543111111115,
+        "checks": {
+          "field_plane": true,
+          "ideal_plane": true,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": true,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 0.6713192947904844,
+      "analytic_origin_intensity": 0.6713192947904838,
+      "direct_intensity_at_measured_peak": 0.6713192947904844,
+      "absolute_on_axis_error": 0.0022400209506554525,
+      "absolute_peak_error": 0.0022400209506554525,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "on_axis_continuum": true,
+        "peak_continuum": true
+      }
+    },
+    "expanded": {
+      "job": "c1ed00211bef4f7c8e4c941ce5960386",
+      "arrays_sha256": "2a422cf7ada248e2e5ad6272fe93c6df43b0b38eb1bcfde563de875b30d2ca34",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "a2ba6e4f46b4e110d45f450865934de4d92c20ef1576b8103bd5fc33ccb2410d",
+      "actual_device": "CPU / NumPy",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "coefficient_waves": 0.1,
+      "angle_deg": 25,
+      "grid_per_axis": 192,
+      "padding": 4,
+      "input_power": 111.4710693359375,
+      "timings": {
+        "forward_fft_seconds": 0.014960677002818557,
+        "per_plane_wall_seconds": [
+          2.3470020096283406e-06,
+          0.032638459000736475,
+          0.030742741000722162
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.12074871500590234,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.04240683800162515
+      },
+      "wall_seconds": 0.2770041680014401,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 25.0,
+        "signed_coefficient_waves": 0.1,
+        "nominal_rms_waves": 0.1,
+        "sampled_rms_waves": 0.10009337531458876,
+        "sampled_rms_opd_um": 0.06333908789907176,
+        "pupil_mean_waves": 2.4540399798304212e-18,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "on_axis_intensity": 3.328778316750095,
+        "ideal_on_axis_intensity": 4.95401373762749,
+        "peak_intensity": 3.328778316750095,
+        "ideal_peak_intensity": 4.95401373762749,
+        "on_axis_strehl": 0.671935624939197,
+        "peak_strehl": 0.671935624939197,
+        "ideal_captured_fraction": 0.9796507164987202,
+        "actual_captured_fraction": 0.9790771995611522,
+        "airy_fwhm_samples_on_coarsest_axis": 17.347157333333335,
+        "checks": {
+          "field_plane": true,
+          "ideal_plane": true,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": true,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 0.6713192947904844,
+      "analytic_origin_intensity": 0.6713192947904838,
+      "direct_intensity_at_measured_peak": 0.6713192947904844,
+      "absolute_on_axis_error": 0.0006163301487126516,
+      "absolute_peak_error": 0.0006163301487126516,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "on_axis_continuum": true,
+        "peak_continuum": true
+      }
+    },
+    "signed-equivalent": {
+      "job": "469b29d2fdcd49b09bab33228d428e9a",
+      "arrays_sha256": "21bc5c8fbf4928fa2066f6c9ff714c13e04244333ae8f3a1b0d6098031bf4fd5",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "19e68b4d75a59488002917ff33b5ea18e6a909dfab7bd024cf02c62a129ad73b",
+      "actual_device": "CPU / NumPy",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "coefficient_waves": -0.1,
+      "angle_deg": 115,
+      "grid_per_axis": 192,
+      "padding": 3,
+      "input_power": 111.4710693359375,
+      "timings": {
+        "forward_fft_seconds": 0.01022761499916669,
+        "per_plane_wall_seconds": [
+          1.862998033175245e-06,
+          0.020822786002099747,
+          0.01747032300045248
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.07701557700056583,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.02849485299884691
+      },
+      "wall_seconds": 0.22285345300042536,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 115.0,
+        "signed_coefficient_waves": -0.1,
+        "nominal_rms_waves": 0.1,
+        "sampled_rms_waves": 0.10009337531458874,
+        "sampled_rms_opd_um": 0.06333908789907176,
+        "pupil_mean_waves": 2.4540399798304212e-18,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "on_axis_intensity": 3.3195127838958745,
+        "ideal_on_axis_intensity": 4.929954247371232,
+        "peak_intensity": 3.3195127838958745,
+        "ideal_peak_intensity": 4.929954247371232,
+        "on_axis_strehl": 0.6733354139474858,
+        "peak_strehl": 0.6733354139474858,
+        "ideal_captured_fraction": 0.9798294741042956,
+        "actual_captured_fraction": 0.9792529774144749,
+        "airy_fwhm_samples_on_coarsest_axis": 17.347157333333335,
+        "checks": {
+          "field_plane": true,
+          "ideal_plane": true,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": true,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 0.6713192947904844,
+      "analytic_origin_intensity": 0.6713192947904838,
+      "direct_intensity_at_measured_peak": 0.6713192947904844,
+      "absolute_on_axis_error": 0.0020161191570013948,
+      "absolute_peak_error": 0.0020161191570013948,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "on_axis_continuum": true,
+        "peak_continuum": true
+      }
+    },
+    "rotated": {
+      "job": "f76e766669e04ba1971ff12d2a7ea8d9",
+      "arrays_sha256": "49c8d863af90d2f3cdfcf0b690cf525be6501c761bcb1ca85fd52e808d4fe4e1",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "9c9f4e5adeff6ae1aca662ecd8069bc5a5af5328d07065897500d39146943ec5",
+      "actual_device": "CPU / NumPy",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "coefficient_waves": 0.1,
+      "angle_deg": 70,
+      "grid_per_axis": 192,
+      "padding": 3,
+      "input_power": 111.4710693359375,
+      "timings": {
+        "forward_fft_seconds": 0.007309347998671001,
+        "per_plane_wall_seconds": [
+          1.3479984772857279e-06,
+          0.02000258199768723,
+          0.015610306996677537
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.06446165899615153,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.02153942200311576
+      },
+      "wall_seconds": 0.20402571399972658,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 70.0,
+        "signed_coefficient_waves": 0.1,
+        "nominal_rms_waves": 0.1,
+        "sampled_rms_waves": 0.10010123586651899,
+        "sampled_rms_opd_um": 0.06334406205633322,
+        "pupil_mean_waves": -2.6994439778134636e-18,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "on_axis_intensity": 3.320806779267344,
+        "ideal_on_axis_intensity": 4.929954247371232,
+        "peak_intensity": 3.320806779267344,
+        "ideal_peak_intensity": 4.929954247371232,
+        "on_axis_strehl": 0.6735978900895635,
+        "peak_strehl": 0.6735978900895635,
+        "ideal_captured_fraction": 0.9798294741042956,
+        "actual_captured_fraction": 0.9790707462037688,
+        "airy_fwhm_samples_on_coarsest_axis": 17.347157333333335,
+        "checks": {
+          "field_plane": true,
+          "ideal_plane": true,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": true,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 0.6713192947904844,
+      "analytic_origin_intensity": 0.6713192947904838,
+      "direct_intensity_at_measured_peak": 0.6713192947904844,
+      "absolute_on_axis_error": 0.0022785952990791447,
+      "absolute_peak_error": 0.0022785952990791447,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "on_axis_continuum": true,
+        "peak_continuum": true
+      }
+    },
+    "strong": {
+      "job": "42d290eaa05b40728e905d2b218d0b34",
+      "arrays_sha256": "393a6d73971be6d08f81f0bddc08db6926862764234dd6ead023ef842e7799cd",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "b7d4ef9692d3cc64d4df90dcd5e9026168c3356d757134979d9f1d86eb3d51ae",
+      "actual_device": "CPU / NumPy",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "coefficient_waves": 0.225,
+      "angle_deg": 0,
+      "grid_per_axis": 192,
+      "padding": 3,
+      "input_power": 111.4710693359375,
+      "timings": {
+        "forward_fft_seconds": 0.007383518997812644,
+        "per_plane_wall_seconds": [
+          1.8320024537388235e-06,
+          0.015377611998701468,
+          0.015611430000717519
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.06017073099792469,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.021798170000693062
+      },
+      "wall_seconds": 0.17828070999894408,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 0.0,
+        "signed_coefficient_waves": 0.225,
+        "nominal_rms_waves": 0.225,
+        "sampled_rms_waves": 0.22526985749983666,
+        "sampled_rms_opd_um": 0.14255076582589665,
+        "pupil_mean_waves": -1.963231983864337e-18,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "on_axis_intensity": 0.6405554261653361,
+        "ideal_on_axis_intensity": 4.929954247371232,
+        "peak_intensity": 0.6405554261653361,
+        "ideal_peak_intensity": 4.929954247371232,
+        "on_axis_strehl": 0.12993131254856885,
+        "peak_strehl": 0.12993131254856885,
+        "ideal_captured_fraction": 0.9798294741042956,
+        "actual_captured_fraction": 0.973349149636095,
+        "airy_fwhm_samples_on_coarsest_axis": 17.347157333333335,
+        "checks": {
+          "field_plane": true,
+          "ideal_plane": true,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": true,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 0.12766896728061058,
+      "analytic_origin_intensity": 0.12766896728061047,
+      "direct_intensity_at_measured_peak": 0.12766896728061058,
+      "absolute_on_axis_error": 0.0022623452679582656,
+      "absolute_peak_error": 0.0022623452679582656,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "on_axis_continuum": true,
+        "peak_continuum": true
+      }
+    },
+    "underpadded": {
+      "job": "66fd0ec5f7444e82a415d6369a9e30c6",
+      "arrays_sha256": "ceede32eaed2244bc69cf9df418ec9ea57026fff97408e03828a4601cfc9caed",
+      "source_sha256": "937e12b71cd8acad13b2a5cedf784e448dae337eedcf002445e70a4a7c78f2a4",
+      "config_sha256": "7e60cc80bdd0e98688ff997d9dfb096ddaadd17e1998c05e4784bed9dac564bd",
+      "actual_device": "CPU / NumPy",
+      "versions": {
+        "numpy": "2.4.6",
+        "python": "3.11.15"
+      },
+      "coefficient_waves": 0.225,
+      "angle_deg": 0,
+      "grid_per_axis": 192,
+      "padding": 1,
+      "input_power": 111.4710693359375,
+      "timings": {
+        "forward_fft_seconds": 0.001356504999421304,
+        "per_plane_wall_seconds": [
+          1.0299991117790341e-06,
+          0.0021295650003594346,
+          0.002107654003339121
+        ],
+        "synchronized_fft_batches": 5,
+        "cuda_event_seconds": null,
+        "cuda_clock_note": "NumPy CPU execution",
+        "synchronized_fft_wall_seconds": 0.008681208000780316,
+        "scope": "One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback. Includes an additional forward and inverse transform of the matched clear reference pupil.",
+        "primary_cuda_event_seconds": null,
+        "reference_cuda_event_seconds": null,
+        "reference_fft_wall_seconds": 0.0030874839976604562
+      },
+      "wall_seconds": 0.10684555999978329,
+      "result": {
+        "mode": "primary-astigmatism",
+        "axis_deg": 0.0,
+        "signed_coefficient_waves": 0.225,
+        "nominal_rms_waves": 0.225,
+        "sampled_rms_waves": 0.22526985749983666,
+        "sampled_rms_opd_um": 0.14255076582589665,
+        "pupil_mean_waves": -1.963231983864337e-18,
+        "nominal_focal_distance_um": 80.0,
+        "focal_plane_index": 2,
+        "sampled_focal_peak_xy_um": [
+          0.0,
+          0.0
+        ],
+        "ideal_sampled_peak_xy_um": [
+          -0.25,
+          -0.25
+        ],
+        "on_axis_intensity": 0.7558737495193726,
+        "ideal_on_axis_intensity": 4.690663816032826,
+        "peak_intensity": 0.7558737495193726,
+        "ideal_peak_intensity": 4.857352321622082,
+        "on_axis_strehl": null,
+        "peak_strehl": null,
+        "ideal_captured_fraction": 1.0,
+        "actual_captured_fraction": 1.0,
+        "airy_fwhm_samples_on_coarsest_axis": 17.347157333333335,
+        "checks": {
+          "field_plane": false,
+          "ideal_plane": false,
+          "captured_power": true,
+          "interior_peaks": true,
+          "airy_fwhm_sampling": true,
+          "pupil_rms_sampling": true,
+          "positive_reference": true
+        },
+        "qualified": false,
+        "scope": "Both ratios use independent fields with equal incident pupil power at the declared focal plane. The peak is the maximum sampled inside that transverse image; no axial refocus or peak interpolation."
+      },
+      "direct_origin_intensity": 0.12766896728061058,
+      "analytic_origin_intensity": 0.12766896728061047,
+      "direct_intensity_at_measured_peak": 0.12766896728061058,
+      "absolute_on_axis_error": null,
+      "absolute_peak_error": null,
+      "checks": {
+        "sampling_admission": true,
+        "quadrature_vs_series": true,
+        "failed_quality_withheld": true
+      }
+    }
+  },
+  "case_passes": {
+    "zero": true,
+    "weak": true,
+    "coarse": true,
+    "normal": true,
+    "fine": true,
+    "expanded": true,
+    "signed-equivalent": true,
+    "rotated": true,
+    "strong": true,
+    "underpadded": true
+  },
+  "comparisons": {
+    "fine_on_axis_strehl": {
+      "absolute_difference": 0.0002239017936540577,
+      "pass": true
+    },
+    "fine_peak_strehl": {
+      "absolute_difference": 0.0002239017936540577,
+      "pass": true
+    },
+    "expanded_on_axis_strehl": {
+      "absolute_difference": 0.0013997890082887432,
+      "pass": true
+    },
+    "expanded_peak_strehl": {
+      "absolute_difference": 0.0013997890082887432,
+      "pass": true
+    },
+    "rotated_on_axis_strehl": {
+      "absolute_difference": 0.00026247614207774994,
+      "pass": true
+    },
+    "signed_quarter_turn": {
+      "relative_complex_l2": 2.1908015972771048e-16,
+      "pass": true
+    },
+    "incident_power_at_matching_mesh": {
+      "maximum_relative_difference": 0.0,
+      "pass": true
+    }
+  }
+}

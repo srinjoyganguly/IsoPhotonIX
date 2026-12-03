@@ -259,6 +259,19 @@ def plot_results(output):
                 fig.colorbar(im, ax=ax)
             fig.tight_layout()
             return fig
+        if 'ideal_focal_field' in arrays and 'aberration_opd_waves' in arrays:
+            settings=json.loads((output/'config.json').read_bytes())
+            plane=settings['distances_um'].index(settings['focal_length_um'])
+            x,y=arrays['x_um'],arrays['y_um']
+            actual=abs(arrays['field_complex'][plane])**2;ideal=abs(arrays['ideal_focal_field'])**2
+            opd=np.ma.masked_where(arrays['pupil_amplitude']==0,arrays['aberration_opd_waves'])
+            vmax=max(actual.max(),ideal.max())
+            fig,axes=plt.subplots(1,3,figsize=(12,4))
+            for ax,values,title in zip(axes,[opd,actual,ideal],['Pupil OPD (waves)','Aberrated focal intensity','Ideal focal intensity']):
+                options={'cmap':'RdBu_r','vmin':-max(float(abs(opd).max()),1e-16),'vmax':max(float(abs(opd).max()),1e-16)} if ax is axes[0] else {'cmap':'viridis','vmin':0,'vmax':vmax}
+                image=ax.pcolormesh(x,y,values,shading='nearest',**options)
+                ax.set(xlabel='x (µm)',ylabel='y (µm)',title=title,aspect='equal');fig.colorbar(image,ax=ax)
+            fig.tight_layout();return fig
         if 'field_complex' in arrays and 'distance_um' in arrays:
             field=arrays['field_complex'][-1];x,y=arrays['x_um'],arrays['y_um']
             fig,axes=plt.subplots(1,2,figsize=(10,4))

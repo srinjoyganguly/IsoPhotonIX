@@ -23,7 +23,7 @@ def config_for(kind,level,device):
     return c
 
 
-def acquire(state,device,only=None):
+def acquire_cases(state,device,case_configs):
     state.mkdir(parents=True,exist_ok=True)
     worker=freeze(state);sys.path.insert(0,str(worker))
     from backend.runtime import interpreter
@@ -35,11 +35,8 @@ def acquire(state,device,only=None):
     from fastapi.testclient import TestClient
     assert manager.directory.resolve()==state/'runs'
     with TestClient(app) as client:
-        cases=[('gaussian','coarse'),('gaussian','fine'),('circle','coarse'),('circle','fine'),('slit','coarse'),('slit','fine'),('wrap','coarse')]
-        if only:cases=[(k,l) for k,l in cases if k+'-'+l in only]
-        for kind,level in cases:
-            case=kind+'-'+level+'-'+device
-            config=config_for(kind,level,device);project=normalize_project(config).model_dump()
+        for case,config in case_configs():
+            project=normalize_project(config).model_dump()
             config_reply=client.post('/api/projects/wave-1/config',json=project);config_reply.raise_for_status()
             if config_reply.json()!=config:raise ValueError('Canonical propagation settings changed.')
             marker=state/(case+'.json')
@@ -65,6 +62,15 @@ def acquire(state,device,only=None):
             passport=client.get('/api/jobs/'+job+'/passport')
             if not passport.is_success:raise ValueError(passport.text)
             save(state/(case+'-interface.json'),receipt)
+
+
+def acquire(state,device,only=None):
+    def cases():
+        for kind,level in [('gaussian','coarse'),('gaussian','fine'),('circle','coarse'),('circle','fine'),
+                           ('slit','coarse'),('slit','fine'),('wrap','coarse')]:
+            name=kind+'-'+level
+            if not only or name in only:yield name+'-'+device,config_for(kind,level,device)
+    acquire_cases(state,device,cases)
 
 
 if __name__=='__main__':

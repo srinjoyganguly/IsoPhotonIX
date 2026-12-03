@@ -28,6 +28,9 @@ def launch(cfg,spec):
     else:aperture=np.ones_like(xx)
     k=2*np.pi*cfg['medium_index']/cfg['wavelength_um']
     phase=-k*radius2/(2*cfg['focal_length_um']) if cfg['focal_length_um'] is not None else np.zeros_like(xx)
+    if cfg.get('aberration') and cfg['aberration']['rms_waves']:
+        from .pupil_aberration import opd_waves
+        phase=phase+2*np.pi*opd_waves(cfg,x,y,aperture)
     return x,y,(illumination*aperture*np.exp(1j*phase)),aperture
 
 
@@ -111,30 +114,53 @@ def _solve(cfg,spec,xp,device=None):
     arrays={'field_complex':np.stack(fields),'phase_valid':np.stack(masks),'x_um':x,'y_um':y,'distance_um':np.asarray(cfg['distances_um'],float),
             'pupil_amplitude':pupil,'plane_qualified':np.array([d['qualified'] for d in diagnostics],bool)}
     timing={'forward_fft_seconds':forward_fft_seconds,'per_plane_wall_seconds':plane_times,
-            'synchronized_fft_batches':spec['fft_count'],'cuda_event_seconds':event.event_s if event else None,
+            'synchronized_fft_batches':len(cfg['distances_um']),'cuda_event_seconds':event.event_s if event else None,
             'cuda_clock_note':event.note if event else 'NumPy CPU execution',
             'synchronized_fft_wall_seconds':event.step_s if event else forward_fft_seconds+sum(plane_times[1:]),
             'scope':'One forward FFT then one transfer and inverse FFT per positive distance. CUDA events include dispatch and synchronization gaps. Per-plane wall time also includes host array and flux readback.'}
     return arrays,diagnostics,timing
 
 
+def _paired(cfg,spec,xp,device=None):
+    arrays,rows,timing=_solve(cfg,spec,xp,device)
+    if not cfg.get('aberration'):return arrays,rows,timing,{}
+    from .pupil_aberration import ideal_config,opd_waves,measurements
+    ideal=ideal_config(cfg)
+    reference,ref_rows,ref_timing=_solve(ideal,physical(ideal),xp,device)
+    x,y,pupil=arrays['x_um'],arrays['y_um'],arrays['pupil_amplitude']
+    opd=opd_waves(cfg,x,y,pupil)
+    idx=cfg['distances_um'].index(cfg['focal_length_um'])
+    field=reference['field_complex'][-1]
+    metric=measurements(cfg,x,y,pupil,opd,arrays['field_complex'][idx],field,rows[idx],ref_rows[-1])
+    metric['ideal_focal_quality']=ref_rows[-1]
+    arrays.update(aberration_opd_waves=opd,ideal_focal_field=field)
+    first=timing['cuda_event_seconds'];second=ref_timing['cuda_event_seconds']
+    timing.update(primary_cuda_event_seconds=first,reference_cuda_event_seconds=second,
+        cuda_event_seconds=(first+second if first is not None and second is not None else None),
+        reference_fft_wall_seconds=ref_timing['synchronized_fft_wall_seconds'],
+        synchronized_fft_wall_seconds=timing['synchronized_fft_wall_seconds']+ref_timing['synchronized_fft_wall_seconds'],
+        synchronized_fft_batches=spec['fft_count'])
+    timing['scope']+=' Includes an additional forward and inverse transform of the matched clear reference pupil.'
+    return arrays,rows,timing,{'aberration':metric}
+
+
 def acquire(cfg,output):
     spec=physical(cfg);start=time.perf_counter();versions={'numpy':np.__version__,'python':platform.python_version()}
     if cfg['device']=='cpu':
-        arrays,rows,timing=_solve(cfg,spec,np);actual='CPU / NumPy'
+        arrays,rows,timing,extra=_paired(cfg,spec,np);actual='CPU / NumPy'
     else:
         import jax
         import jax.numpy as jnp
         dev=jax.devices('cuda')[0]
         if dev.platform!='gpu' or 'NVIDIA' not in dev.device_kind.upper():raise ValueError('The angular-spectrum GPU path requires a verified NVIDIA CUDA device.')
         with jax.enable_x64(),jax.default_device(dev):
-            arrays,rows,timing=_solve(cfg,spec,jnp,dev)
+            arrays,rows,timing,extra=_paired(cfg,spec,jnp,dev)
         actual=dev.device_kind;versions.update(jax=jax.__version__,jaxlib=version('jaxlib'))
     if arrays['field_complex'].dtype!=np.complex128 or not np.isfinite(arrays['field_complex']).all():
         raise ValueError('The propagated scalar field must be finite complex128.')
     np.savez_compressed(Path(output)/'arrays.npz',**arrays)
     return dict(solver='angular-spectrum',device=cfg['device'],actual_device=actual,versions=versions,
-                geometry_summary=spec,planes=rows,timings=timing,total_seconds=time.perf_counter()-start,
+                geometry_summary=spec,planes=rows,timings=timing,**extra,total_seconds=time.perf_counter()-start,
                 precision='complex128',field_component='U',field_units='relative coherent scalar amplitude',
                 convention='exp(−iωt), propagation along +z, exact scalar kz including decaying evanescent orders.',
                 scope='Homogeneous scalar Helmholtz propagation with a paraxial thin phase lens when selected. Normalized optical field units.')

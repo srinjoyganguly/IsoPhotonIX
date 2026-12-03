@@ -68,6 +68,34 @@ def read_arrays(directory,cfg,meta):
             not np.allclose(row['second_moment_radius_xy_um'],widths,rtol=1e-11,atol=1e-12) or
             not np.array_equal(mask[plane],(power>power.max()*LIMITS['phase_relative_intensity_floor'])&ok)):
             raise ValueError('Stored scalar-wave diagnostics or physical phase masks differ from the measured fields.')
+    extra_names={'aberration_opd_waves','ideal_focal_field'}
+    if cfg.get('aberration'):
+        from .pupil_aberration import ideal_config,opd_waves,measurements
+        from .scalar_wave_solver import _solve
+        if not extra_names<=set(data) or 'aberration' not in meta:raise ValueError('Missing matched optical reference or wavefront error.')
+        ideal=ideal_config(cfg)
+        ref,ref_rows,_=_solve(ideal,physical(ideal),np)
+        idx=cfg['distances_um'].index(cfg['focal_length_um'])
+        ideal_field=data['ideal_focal_field'];opd=data['aberration_opd_waves']
+        focal_cfg={**cfg,'distances_um':[0.,cfg['focal_length_um']]}
+        actual_focal,actual_rows,_=_solve(focal_cfg,physical(focal_cfg),np)
+        predicted=actual_focal['field_complex'][-1]
+        if (ideal_field.shape!=(ny,nx) or ideal_field.dtype!=np.complex128 or opd.dtype!=np.float64 or
+                not np.array_equal(opd,opd_waves(cfg,x,y,pupil)) or
+                not np.allclose(ideal_field,ref['field_complex'][-1],rtol=1e-10,atol=5e-12*abs(ideal_field).max()) or
+                not np.allclose(u[idx],predicted,rtol=1e-10,atol=5e-12*abs(predicted).max())):
+            raise ValueError('Stored matched focal field or optical path error disagrees with the specified input pupil.')
+        expected=measurements(cfg,x,y,pupil,opd,u[idx],ideal_field,rows[idx],ref_rows[-1])
+        expected['ideal_focal_quality']=ref_rows[-1]
+        def same(a,b):
+            if isinstance(b,dict):return isinstance(a,dict) and a.keys()==b.keys() and all(same(a[k],v) for k,v in b.items())
+            if isinstance(b,list):return isinstance(a,list) and len(a)==len(b) and all(same(i,j) for i,j in zip(a,b))
+            if isinstance(b,(float,np.floating)):return type(a) in (int,float) and math.isclose(a,b,rel_tol=1e-10,abs_tol=5e-12)
+            return type(a)==type(b) and a==b
+        if not same(rows[idx],actual_rows[-1]):raise ValueError('Declared focal-plane sampling metrics differ from the specified optical pupil.')
+        if not same(meta['aberration'],expected):raise ValueError('Saved Strehl, pupil RMS or sampling qualification is inconsistent.')
+    elif extra_names & set(data) or 'aberration' in meta:
+        raise ValueError('A matched pupil result requires an explicit aberration configuration.')
     return data
 
 
@@ -82,7 +110,12 @@ def response(directory,plane=0,samples=128,expected_config=None):
         # Keep the exact centre sample as well as both physical edges.
         return np.unique(np.r_[np.round(np.linspace(0,n-1,samples-1)).astype(int),n//2])
     xx,yy=sampled(data['x_um']),sampled(data['y_um']);sel=np.ix_(yy,xx);u=data['field_complex'][plane][sel]
-    return dict(plane=plane,distances_um=data['distance_um'].tolist(),x_um=data['x_um'][xx].tolist(),y_um=data['y_um'][yy].tolist(),
+    extra={}
+    if 'aberration' in meta:
+        ideal=data['ideal_focal_field'][sel]
+        extra={'aberration':{**meta['aberration'],'opd_waves':data['aberration_opd_waves'][sel].tolist(),
+                'ideal_focal_real':ideal.real.tolist(),'ideal_focal_imag':ideal.imag.tolist()}}
+    return dict(plane=plane,**extra,distances_um=data['distance_um'].tolist(),x_um=data['x_um'][xx].tolist(),y_um=data['y_um'][yy].tolist(),
                 full_grid_xy=meta['geometry_summary']['grid_xy'],sample_indices_x=xx.tolist(),sample_indices_y=yy.tolist(),
                 field_real=u.real.tolist(),field_imag=u.imag.tolist(),phase_valid=data['phase_valid'][plane][sel].tolist(),
                 input_pupil=data['pupil_amplitude'][sel].tolist(),summary=meta['planes'][plane],all_planes=meta['planes'],

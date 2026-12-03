@@ -61,9 +61,17 @@ def physical(cfg):
         any(type(v) not in (int,float) or not math.isfinite(v) or v<0 or v>d['z'] for v in planes) or planes!=sorted(set(planes))):
         raise ValueError('List the input at zero and 1–11 strictly increasing physical distances within the bench z span.')
     if nx*ny*len(planes)>2_400_000:raise ValueError('Stored complex output exceeds 2.4 million samples.')
-    return {'work_type':'angular-spectrum','grid_xy':[nx,ny],'padded_grid_xy':[nx*pad,ny*pad],
+    from .pupil_aberration import admit
+    admit(cfg,dx,dy)
+    spec={'work_type':'angular-spectrum','grid_xy':[nx,ny],'padded_grid_xy':[nx*pad,ny*pad],
             'pitch_xy_um':[dx,dy],'window_xy_um':[d['x'],d['y']],'source_plane_z_um':-d['z']/2,
             'planes':len(planes),'cells':nx*ny*pad**2,'fft_count':1+len(planes)-1,
             'planning_memory_mib':max(8,math.ceil((nx*ny*pad**2*200+nx*ny*len(planes)*40)/2**20)),
             'planning_disk_mib':max(4,math.ceil(nx*ny*len(planes)*25/2**20)),
             'medium_wavelength_um':wave/n,'paraxial_lens':focal is not None,'limits':dict(LIMITS)}
+    if cfg.get('aberration') is not None:
+        if nx*ny*(len(planes)+1)>2_400_000:raise ValueError('Stored fields including the matched ideal pupil exceed 2.4 million samples.')
+        spec['fft_count']+=2
+        spec['planning_memory_mib']+=math.ceil(nx*ny*(len(planes)*17+80)/2**20)
+        spec['planning_disk_mib']+=math.ceil(nx*ny*24/2**20)
+    return spec
