@@ -1,0 +1,42 @@
+{
+  "schema": "isophotonix-diffraction-basis-study-protocol-v1",
+  "observable": "At every native wavelength and propagating signed order compare normalized reflected and transmitted normal power and eligible face-referenced complex phase between successive Fourier half-orders. Fix every other input, material, port medium, source phase, solver target and numerical implementation.",
+  "thresholds": {
+    "absolute_power_change": 0.005,
+    "wrapped_phase_change_rad": 0.08,
+    "phase_power_floor": 0.01,
+    "absolute_flux_closure": 1e-8
+  },
+  "decision": "Two consecutive adjacent refinements must meet the limits at every wavelength. Test all supplied levels. A later failure cancels an earlier recommendation. Report weak, floor-crossing, cutoff and invalid channels separately; a floor crossing, a grazing channel, a missing case or no qualified phase gives an inconclusive global decision. Stability with respect to Fourier order does not quantify staircase, volume, material or experimental uncertainty.",
+  "cases": [
+    {
+      "name": "normal TE uniform film",
+      "half_orders": [
+        3,
+        7,
+        15
+      ],
+      "expected": "pass analytic flat spectrum and circular phase at all three refinements"
+    },
+    {
+      "name": "registered Tidy3D-compatible TM multilevel example",
+      "source": "periodic_project.example_blazed (fixed geometry, indices and registered optical examples)",
+      "half_orders": [
+        7,
+        15,
+        31,
+        63
+      ],
+      "expected": "retain every level and observed mask; no assumed physical pass; compare dominant order at 416 nm to its independently filed value; selected order must agree with direct extraction from native arrays"
+    },
+    {
+      "name": "tight diagnostic",
+      "analysis": "re-evaluate the same physical TM sweep after acquisition at power 1e-12 and phase 1e-10 rad; retain real violations. This sensitivity variant represents a stricter requested tolerance."
+    },
+    {
+      "name": "partial, cross-target and altered point",
+      "analysis": "reject mismatched configuration, wavelength identities, metadata and specimens. Preserve partial state until acquisition completes. For NVIDIA, run the same declared compact TM project and compare power and eligible phase to the CPU; gate maximum absolute power difference 1e-9, circular phase difference 1e-8 rad and exact computed masks."
+    }
+  ],
+  "bounds": "3 to 8 strictly increasing integer half-orders, each at most 63. The user selects the full batch explicitly. Limit values to documented ranges. Adjacent-change diagnostics and masks do not estimate a statistical confidence interval or substitute for independent native FDTD measurement."
+}
