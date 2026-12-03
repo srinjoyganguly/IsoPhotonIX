@@ -1,0 +1,108 @@
+{
+  "mesh": 24,
+  "wavelength_um": 1.5483870967741937,
+  "protocol_sha256": "c634212b35503aa1bfa5d8290b8810ecaf8b7dfa6c2ca481a4237645e0ec6db4",
+  "source_sha256": "c5a047d07052ad8533a1e63e5d8c8254a7b415f2e0a8ec5f3da4c24c9fb66d77",
+  "filed_raw_sha256": "6132a406d16606f4a20122eb362e7a5895a3a9ad91492e035789b8d1698634b4",
+  "prior_operator_sha256": "77f29b95e2d8f79e21246a4a4b28b8601906c0ac47c4df0a66a716f07ec7f73d",
+  "originating_device_receipt_sha256": "0da1bb67b220c11148d31ea1c7b112f7d2ea79c1d0b0bae2810c5781187f3176",
+  "measured_device_spectra_sha256": "1a6cf303ce488a156fa418444479051e6b00c9188a9f2f90c0498913db7178e9",
+  "filed_axis": {
+    "extent_um": [
+      -4.199999999999999,
+      4.199999999999999
+    ],
+    "traversed_cells": 196,
+    "minimum_pitch_nm": 42.857142857137376,
+    "maximum_pitch_nm": 42.85714285714359,
+    "integrated_distance_um": 8.399999999999999
+  },
+  "filed_continuous_phase_index": 1.9325165055836608,
+  "filed_yee_time_endpoints": {
+    "0": {
+      "measured_grid_integrated_phase_rad": 66.1863228972176,
+      "path_mean_phase_index": 1.9417291159757561
+    },
+    "0.024805163469786305": {
+      "measured_grid_integrated_phase_rad": 66.11974466708298,
+      "path_mean_phase_index": 1.9397758893530406
+    }
+  },
+  "native_references": {
+    "bottom-reference": {
+      "acquisition_id": "b5e993dfd4584a058a95e12122dba05a",
+      "field_sha256": "e8b2229b6246cbdaff811cd47c49f0d1ff5b7f2a996d2469ad34d147b1d712ce",
+      "actual_reference_x_um": [
+        -3.875,
+        3.875
+      ],
+      "reconstructed_phase_index_all_windows": [
+        1.9313294996329498,
+        1.9313295031807727,
+        1.9313295031287654
+      ]
+    },
+    "top-reference": {
+      "acquisition_id": "5df6e80228ea404995f3f22f28659998",
+      "field_sha256": "5133a0eb34ecae81068da82e6a1e18482f63f5d19cbba5f695cbfa5c281019fd",
+      "actual_reference_x_um": [
+        -3.875,
+        3.875
+      ],
+      "reconstructed_phase_index_all_windows": [
+        1.9313295002813975,
+        1.9313295038199587,
+        1.9313295037638611
+      ]
+    }
+  },
+  "observed": {
+    "through": {
+      "eligible": true,
+      "optical_residual_rad_all_windows": [
+        -0.2652729073037086,
+        -0.26727226434672463,
+        -0.267186990813026
+      ],
+      "unwrapped_lead_phase_residual_filed_continuous_rad": [
+        -0.0404606175435589,
+        -0.04046049661145901,
+        -0.04046049838420629
+      ],
+      "conditional_filed_yee_interval_rad": [
+        -0.3544842375844439,
+        -0.2879058865177342
+      ],
+      "measured_within_conditional_interval": false,
+      "distance_from_final_observation_to_interval_rad": 0.020718895704708196,
+      "observation_minus_conditional_interval_rad": [
+        0.020718895704708196,
+        0.08729724677141792
+      ]
+    },
+    "drop": {
+      "eligible": true,
+      "optical_residual_rad_all_windows": [
+        -0.24811630123592945,
+        -0.24983691959473403,
+        -0.24744897084894144
+      ],
+      "unwrapped_lead_phase_residual_filed_continuous_rad": [
+        -0.040460606491961926,
+        -0.04046048571773042,
+        -0.040460487560181946
+      ],
+      "conditional_filed_yee_interval_rad": [
+        -0.35448422653284695,
+        -0.2879058756240056
+      ],
+      "measured_within_conditional_interval": false,
+      "distance_from_final_observation_to_interval_rad": 0.04045690477506417,
+      "observation_minus_conditional_interval_rad": [
+        0.04045690477506417,
+        0.10703525568390551
+      ]
+    }
+  },
+  "scope": "The standard Yee endpoints assume frozen bulk and a separable filed source mode along the straight path. Couplers, ring buildup, material-update dispersion and the actual code and timestep of the commercial S file can contribute independent phase. For drop, the equally split two-bus lead path excludes internal resonant circulation. No correction has been applied to either spectrum."
+}
