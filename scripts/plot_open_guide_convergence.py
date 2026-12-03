@@ -24,6 +24,19 @@ def draw(folder,output):
     native_n=[r["measurements"][0]["native_n"][0] for r in tensor]+[r["native_real_index"] for r in fine]
     local_a=[r["incremental_power_attenuation_per_um"] for r in [*tensor,*fine]]
     native_a=[r["native_incremental_power_attenuation_per_um"] for r in [*tensor,*fine]]
+    default_fine=folder/"vector-lossy-default-refinement.json"
+    if default_fine.is_file():
+        by_grid={r["resolution"]:r for r in neutral}
+        for measured in json.loads(default_fine.read_bytes())["cases"]:
+            if measured["gates"]["identity"]:
+                if measured["resolution"] in by_grid:
+                    current=by_grid[measured["resolution"]]
+                    if abs(current["real_index"]-measured["external_real_index"])>1e-6:
+                        raise ValueError("Identified four-mode and single-mode binary solutions disagree.")
+                else:
+                    by_grid[measured["resolution"]]=dict(resolution=measured["resolution"],
+                        real_index=measured["external_real_index"],incremental_power_attenuation_per_um=measured["external_alpha_per_um"])
+        neutral=[by_grid[key] for key in sorted(by_grid)]
     fig,axes=plt.subplots(2,2,figsize=(11.5,7.6),layout="constrained")
     blue,green,red,purple="#30569A","#08735E","#AA4B28","#6D4D88"
     for ax,l,n,field,label in ((axes[0,0],local_n,native_n,"real_index","Real effective index"),

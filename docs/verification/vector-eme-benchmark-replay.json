@@ -2,7 +2,7 @@
   "local_endpoint": "/api/modes/vector-eme/benchmarks",
   "python_summary_equal": true,
   "notebook_signed_step_rows": 8,
-  "notebook_independent_mode_rows": 15,
+  "notebook_independent_mode_rows": 16,
   "missing": [],
   "source_sha256": {
     "vector-eme-meep-step-protocol.json": "d0b52545c5e39d8dc8eb8aaa470df4edf6834cd78ad142976b396d7c8a62cf1a",
@@ -20,9 +20,11 @@
     "vector-lossy-shared-tensor.json": "e6cf751ec22c489b690cf009f37ea32fba3cbb0d7a83e18eb39e69f38a5fca68",
     "vector-lossy-shared-tensor-refinement-protocol.json": "0565630b04a86a22d906292e0697b081aa96c03ae5a7ebee80595441b475430f",
     "vector-lossy-shared-tensor-refinement.json": "78f2cbabb10b3b8b63acc301bce40a081ab7c01be17f04126b5374b3f4abe3ef",
+    "vector-lossy-default-refinement-protocol.json": "16582f853b0ff8213eacb27f21f7ab063cfd3cd5c3a1fa69daaa287aaf5acea9",
+    "vector-lossy-default-refinement.json": "cd4ab20502970c245af986229f0b1d12cb990b3a9162b394c0582d1a776f4c4f",
     "vector-lossy-parity-protocol.json": "f27966cde3d8102fbb6bf7a7ac9053e98949efa87ebfbb38489c5479d37c1910",
     "vector-lossy-parity.json": "18a8e4c25b5ca40d99b24d945d8ddf7d16aa1ccd1e2ca181919144cb8764b621"
   },
-  "python_sha256": "2be0b643bc9f9a644b293ceab2cbf784c072f9c3b263b74be2ec562c7df0a12a",
+  "python_sha256": "c0b765a451aeeff81e359fe10cca0e722dbf9b5a8281de798ea0962065e9afb4",
   "notebook_sha256": "69fc0c0458a91f0720d41afab36529215133dbc69cc53ab70a7fe08a85fedd6a"
 }

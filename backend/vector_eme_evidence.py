@@ -24,12 +24,14 @@ RECORDS = {
     "tensor": "vector-lossy-shared-tensor",
     "p_fine": "vector-lossy-shared-tensor-refinement-protocol",
     "fine": "vector-lossy-shared-tensor-refinement",
+    "p_default": "vector-lossy-default-refinement-protocol",
+    "default": "vector-lossy-default-refinement",
     "p_parity": "vector-lossy-parity-protocol",
     "parity": "vector-lossy-parity",
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity"}
+OPTIONAL = {"flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default"}
 
 
 def read_records(directory):
@@ -106,6 +108,19 @@ def tidy_rows(measurements):
         add(annotated,"Single index target",[m["n_eff"] for m in group["measurements"]],
             identity=identity,field_status=status if checks else "Unverified")
 
+    for result in measurements.get("default", {}).get("cases", []):
+        external=[r["external_n"] for r in result["observations"]]
+        row=next((r for r in rows if r["mesh"]==result["resolution"] and r["span_um"]==3),None)
+        if row is None:
+            group=dict(resolution=result["resolution"],incremental_power_attenuation_per_um=result["external_alpha_per_um"])
+            add(group,"Single index target",external,identity=None,field_status="Unverified")
+            row=rows[-1]
+        if row["neff_by_extinction"]!=external or not math.isclose(row["alpha_per_um"],result["external_alpha_per_um"],rel_tol=1e-10):
+            raise ValueError("The finer field audit refers to different stored external complex indices.")
+        row.update(identity=min(o["normalized_EH_overlap"] for o in result["observations"]),
+                   field_status="Identified" if result["gates"]["identity"] else "Withheld",
+                   index_error=result["relative_index_difference"],loss_error=result["relative_attenuation_difference"])
+    rows.sort(key=lambda row:(row["mesh"],row["span_um"]))
     studies = (("track","Field tracking"),("tensor","Shared interface tensor"),
                ("fine","Shared interface tensor"),("parity","Mirror-symmetry tracking"))
     for key, method in studies:
@@ -144,6 +159,7 @@ def summarize(measurements):
         pending_full_domain_modes=measurements.get("track", {}).get("pending", []),
         shared_tensor_mesh=measurements.get("tensor", {}).get("mesh"),
         shared_tensor_fine=measurements.get("fine", {}).get("changes"),
+        default_mesh_steps=measurements.get("default", {}).get("changes"),
         parity_invariance=measurements.get("parity", {}).get("neutral_symmetry_control"),
         missing=[name+".json" for key,name in RECORDS.items() if key not in measurements],
         excluded_port=measurements["matched"]["excluded_port"])
@@ -162,11 +178,13 @@ def verified_summary(raw, measurements):
         raise ValueError("The saved tracking measurements reference a different protocol.")
     if "tensor" in measurements and measurements["tensor"]["protocol_sha256"] != hashes[RECORDS["p_tensor"]+".json"]:
         raise ValueError("The shared-tensor comparison references a different protocol.")
-    for child, parent, protocol in (("fine","tensor","p_fine"),("parity","track","p_parity")):
+    for child, parent, protocol in (("fine","tensor","p_fine"),("parity","track","p_parity"),("default","tidy","p_default")):
         if child in measurements:
             digest = measurements[child].get("coarse_source_sha256", measurements[child].get("full_domain_sha256"))
             if digest != hashes[RECORDS[parent]+".json"] or measurements[child]["protocol_sha256"] != hashes[RECORDS[protocol]+".json"]:
                 raise ValueError("The refinement source measurements or registered controls changed.")
+    if "default" in measurements and measurements["default"]["native_fine_sha256"]!=hashes[RECORDS["fine"]+".json"]:
+        raise ValueError("The binary guide audit lost its original fine native basis.")
     value = summarize(measurements)
     value["source_sha256"] = hashes
     return value
