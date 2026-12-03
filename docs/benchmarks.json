@@ -549,6 +549,16 @@
       "protocol": "verification/fdfd-active-material-protocol.json",
       "result": "verification/fdfd-active-material.json",
       "scope": "Four physically identical cells give identical native arrays at exact fill endpoints. Finite material fractions retain the strict resolution requirement."
+    },
+    {
+      "id": "native-strip-cut-audit",
+      "observable": "Full-resolution complex transverse field profiles, physical axes and weak phase masks",
+      "targets": [
+        "MPB CPU"
+      ],
+      "protocol": "verification/strip-vector-cut-audit-protocol.json",
+      "result": "verification/strip-vector-cut-audit.json",
+      "scope": "Independent raw-array comparison across four meshes, including unequal native grid dimensions and decimation factors. All physical and plotted samples matched."
     }
   ]
 }
