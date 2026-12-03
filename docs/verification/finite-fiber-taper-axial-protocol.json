@@ -1,0 +1,56 @@
+{
+  "schema": "isophotonix.finite-taper-axial.v1",
+  "registered_utc": "2026-12-03T18:25:00Z",
+  "physical_target": "Full Tidy3D 20-tooth, 50 micrometre straight taper, unchanged Gaussian, upper and strip ports, tooth etch, dielectric and time step, on the native 20 nm transverse/tooth grid. Only the central longitudinal taper grid between original nodes nearest \u221249.6 and \u22129.5 \u00b5m changes. Original physical x nodes before and after this interval are retained, including the complete illumination/collection aperture. The axial cap is 40 nm in the interior, graded at both ends. It resolves approximately twelve cells per guided wavelength.",
+  "wavelength_nm": [
+    1500,
+    1525,
+    1550,
+    1575,
+    1600
+  ],
+  "original_20nm_device_archive_sha256": "a0be6520056671adf3c719da11aa771b380887f2431465ddcbf83f6a38052898",
+  "baseline_mesh_shape": [
+    1303,
+    92,
+    123
+  ],
+  "candidate_mesh_shape": [
+    1811,
+    92,
+    123
+  ],
+  "candidate_cells": 20493276,
+  "baseline_20nm_power": [
+    0.10187647231855225,
+    0.28637941311439175,
+    0.3811135075881473,
+    0.27053346570937437,
+    0.12757159586037972
+  ],
+  "predicted_guide_phase_unwrapped_rad": [
+    -18.88701442320803,
+    -17.65133840839735,
+    -16.516348453659475,
+    -15.472046975284684,
+    -14.509621633145457
+  ],
+  "predicted_guide_phase_principal_rad": [
+    -0.037458501669269825,
+    1.1982175131414088,
+    2.3332074678792845,
+    -2.905676360925511,
+    -1.9432510187862841
+  ],
+  "predicted_center_group_delay_change_fs": -55.51182714170102,
+  "prediction_script": "scripts/measure_metric_taper_dispersion.py",
+  "prediction_script_sha256": "1420c43fbe45aeb6d55bd3315ee6ef133c6f19e3911da03799afce86747053fb",
+  "conditions": [
+    "Complete the two original Ansys grating acquisitions and short reserved export replays first. Use a separately scoped CUDA admission including same-role full geometry, prior to evolving any candidate field.",
+    "Compare both freshly evolved source and device to the 20 nm original. Require identical source E/H and time offsets, timestep, beam/port sample coordinates, y/z material grid, and original x cells outside the selected taper interior.",
+    "Compare signed increments on the registered physical planes, without subtracting a fitted or predicted phase from a reported S-parameter. Require absolute wrapped diagnostic prediction residual \u22640.35 rad at four of five frequencies and RMS residual less than half that for a zero-change prediction to support longitudinal numerical dispersion.",
+    "Keep the unchanged existing vendor power, weak return and spatial phase gates independent. A passing dispersion attribution does not award commercial or spatial convergence. For an eligible neighbouring mesh, the original \u22640.1 rad phase and \u22641 pp power variation gates still apply.",
+    "Use the measured incident and output data to compare the primary guide arrival and late return windows in actual femtoseconds. The 120 fs bins cannot test a sub-window group-delay forecast."
+  ],
+  "commercial_limit": "The public Tidy3D reference supplies guided powers. Its absolute S21 phase and reflected fiber S11 are not available."
+}

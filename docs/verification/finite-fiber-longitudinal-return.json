@@ -477,5 +477,88 @@
       "independent_nodal_neff": 2.9562090566284738
     },
     "limits": "A real snapshot gives spatial carrier magnitude only. Broadband excitation and finite windows limit interpretation. Principal S21 includes all source, grating and taper effects, including multiple branches. The independent propagation estimate does not de-embed native S or auto-award a calibration gate."
+  },
+  "registered_taper_refinement_preflight": {
+    "registered_x_interval_um": [
+      -49.59052346930122,
+      -9.461823460826695
+    ],
+    "additional_x_cells": 508,
+    "base_and_ridge_area_um2": [
+      479.17251800000014,
+      390.4345000000002
+    ],
+    "fine_minus_original_area_um2": [
+      -5.684341886080802e-14,
+      0.0
+    ],
+    "exterior_x_nodes_bitwise_equal": true,
+    "protocol_sha256": "28fd342d2f01512084eac6fbb72ea2d924dc8618156f02dea3d8c078ca7e1bb8",
+    "native_host_constructions": {
+      "original": {
+        "half_y_shape": [
+          1303,
+          92,
+          123
+        ],
+        "dt_seconds": 3.964728699724877e-17,
+        "upper_z_colocated_um": 0.93,
+        "output_x_lower_edge_um": -50.465,
+        "source_z_lower_edge_um": 1.18,
+        "pml": {
+          "thickness_grid_minx": 9,
+          "thickness_grid_maxx": 9,
+          "thickness_grid_miny": 0,
+          "thickness_grid_maxy": 7,
+          "thickness_grid_minz": 9,
+          "thickness_grid_maxz": 9
+        },
+        "source_eh_sha256": "b117a5dfce88b3ce34e1967d1eb1114bf90d7656896ceab2ea41de544d72d540",
+        "source_delay_sha256": "dccba88a66a726b53a56ed611155b428638e32b302d7dbb37a7dcd81fbc33a3c",
+        "epsilon_sha256": "9ac01834221d5a33d61976ae6c36aba604d3f7d320dd6640be3ed3c9d1956055",
+        "apertures": {
+          "upper_x_edges_um": "9e53ec5e00ae59ec2dc82399d5edaab73c2c6a0173fc1388d326de981ccfb394",
+          "upper_y_edges_um": "5714933c7349311ae8767a06413716dda7bbc96dbac855d2de514058dd8c8d56",
+          "port_y_edges_um": "daf9a3ac735f5881b6c954bd35e2739f717876e53c179601aa1e279f0dd2df1b",
+          "port_z_edges_um": "c0895dae0b6e3556e7633c14baaa1ca86298941f3ac1d967c36113bc90cd6db9",
+          "edges_y_um": "c69c9a68046ef6af4ab21c02beebaca75b07e5773f6e37f446ad664a5b48575a",
+          "edges_z_um": "7abdd41ca55947994129fc465a7432753f1db02da6a3ed4320f8e4926499777a"
+        },
+        "common_negative_x_inverse_epsilon_sha256": "3f52a22b152a66cf2f8798fa3ecec9c3c3100fcaa5387bf94507ef2dbd47c613",
+        "common_positive_x_inverse_epsilon_sha256": "8523804676b42474af954f7bc1e2288b4dabf177bf26f58ec2b57227c23b828f"
+      },
+      "refined": {
+        "half_y_shape": [
+          1811,
+          92,
+          123
+        ],
+        "dt_seconds": 3.964728699724877e-17,
+        "upper_z_colocated_um": 0.93,
+        "output_x_lower_edge_um": -50.465,
+        "source_z_lower_edge_um": 1.18,
+        "pml": {
+          "thickness_grid_minx": 9,
+          "thickness_grid_maxx": 9,
+          "thickness_grid_miny": 0,
+          "thickness_grid_maxy": 7,
+          "thickness_grid_minz": 9,
+          "thickness_grid_maxz": 9
+        },
+        "source_eh_sha256": "b117a5dfce88b3ce34e1967d1eb1114bf90d7656896ceab2ea41de544d72d540",
+        "source_delay_sha256": "dccba88a66a726b53a56ed611155b428638e32b302d7dbb37a7dcd81fbc33a3c",
+        "epsilon_sha256": "1f8d73867d0e825b6049cebc8ba0944a7255aa1436f54905bb93e2a229b94340",
+        "apertures": {
+          "upper_x_edges_um": "9e53ec5e00ae59ec2dc82399d5edaab73c2c6a0173fc1388d326de981ccfb394",
+          "upper_y_edges_um": "5714933c7349311ae8767a06413716dda7bbc96dbac855d2de514058dd8c8d56",
+          "port_y_edges_um": "daf9a3ac735f5881b6c954bd35e2739f717876e53c179601aa1e279f0dd2df1b",
+          "port_z_edges_um": "c0895dae0b6e3556e7633c14baaa1ca86298941f3ac1d967c36113bc90cd6db9",
+          "edges_y_um": "c69c9a68046ef6af4ab21c02beebaca75b07e5773f6e37f446ad664a5b48575a",
+          "edges_z_um": "7abdd41ca55947994129fc465a7432753f1db02da6a3ed4320f8e4926499777a"
+        },
+        "common_negative_x_inverse_epsilon_sha256": "3f52a22b152a66cf2f8798fa3ecec9c3c3100fcaa5387bf94507ef2dbd47c613",
+        "common_positive_x_inverse_epsilon_sha256": "8523804676b42474af954f7bc1e2288b4dabf177bf26f58ec2b57227c23b828f"
+      }
+    }
   }
 }

@@ -9,17 +9,17 @@ import threading
 import time
 
 import numpy as np
+from scripts import metric_physical_study as studies
 
 ROOT=Path(__file__).resolve().parents[1]
 PROTOCOL=ROOT/'docs/verification/finite-fiber-rectilinear-device-protocol.json'
 MIB=2**20
 
-def protocol(geometry,terminal=None):
-    if terminal is not None:
-        from scripts.metric_terminal_control import PROTOCOL as terminal_protocol, STUDIES
-        if terminal not in STUDIES or geometry not in ('compact','tidy3d'):
-            raise ValueError('Unregistered terminal geometry or study.')
-        return terminal_protocol
+def protocol(geometry,study=None):
+    if study is not None:
+        if geometry not in ('compact','tidy3d'):
+            raise ValueError('Only the registered straight geometry supports this study.')
+        return studies.module(study).PROTOCOL
     if geometry in ('ansys-compact','lumerical'):
         return ROOT/'docs/verification/finite-fiber-ansys-metric-protocol.json'
     if geometry in ('compact','tidy3d'):
@@ -64,11 +64,11 @@ class ResourceMonitor:
 
 def project(base,actual,telemetry,candidate):
     for v in (base,actual,candidate):
-        if v['protocol_sha256']!=sha(protocol(v['geometry'],v.get('terminal_control'))) or v['protocol_sha256']!=candidate['protocol_sha256'] or v['fdtdx_version']!='0.6.3' or v['domain']!='mirror-y' or v['requested_target']!='gpu':
+        if v['protocol_sha256']!=sha(protocol(v['geometry'],v.get('physical_study'))) or v['protocol_sha256']!=candidate['protocol_sha256'] or v['fdtdx_version']!='0.6.3' or v['domain']!='mirror-y' or v['requested_target']!='gpu':
             raise ValueError('The profile uses a different physical protocol, solver, domain or target.')
         if v['role']!=candidate['role'] or v['worker_sha256']!=candidate['worker_sha256'] or v['grid_implementation_sha256']!=candidate['grid_implementation_sha256'] or v.get('observation_implementation_sha256')!=candidate.get('observation_implementation_sha256'):
             raise ValueError('Require the same native propagation operator, mesh code and role.')
-    if any(v.get(key)!=candidate.get(key) for v in (actual,base) for key in ('curved_geometry_sha256','fiber_implementation_sha256','terminal_control','terminal_implementation_sha256','base_grating_protocol_sha256')):
+    if any(v.get(key)!=candidate.get(key) for v in (actual,base) for key in ('curved_geometry_sha256','fiber_implementation_sha256','physical_study','study_implementation_sha256','study_dispatch_sha256','base_grating_protocol_sha256')):
         raise ValueError('The physical curved silicon or fiber operator differs.')
     if candidate['geometry'] in ('tidy3d','lumerical') and candidate['local_tooth_nm']<40 and base['geometry']!=candidate['geometry']:
         raise ValueError('Fine finite-grating admission needs a measured full twenty-tooth baseline.')
@@ -105,13 +105,13 @@ def qualify(base_path,step_path,telemetry_path,candidate_path):
         raise ValueError('GPU peak telemetry belongs to another acquisition.')
     values=project(read(base_path),read(step_path),trace['telemetry'],read(candidate_path))
     current=free_gpu()
-    return dict(schema='isophotonix-native-rectilinear-admission-v1',protocol_sha256=sha(protocol(values['geometry'],read(candidate_path).get('terminal_control'))),
+    return dict(schema='isophotonix-native-rectilinear-admission-v1',protocol_sha256=sha(protocol(values['geometry'],read(candidate_path).get('physical_study'))),
                 profile=values,at_profile=current,fits_at_profile=values['required_free_mib']<=current['free_mib'],
                 evidence={key:{'file':p.name,'sha256':sha(p)} for key,p in
                           [('baseline',base_path),('observed',step_path),('telemetry',telemetry_path),('candidate',candidate_path)]})
 
 
-def accept(path,nm,role,geometry='tidy3d',terminal=None):
+def accept(path,nm,role,geometry='tidy3d',study=None):
     if path is None:
         raise ValueError('A measured hardware-specific admission file is required.')
     a=json.loads(path.read_bytes())
@@ -122,13 +122,13 @@ def accept(path,nm,role,geometry='tidy3d',terminal=None):
             raise ValueError('Missing or changed native admission evidence.')
         evidence[k]=f
     fixed=qualify(evidence['baseline'],evidence['observed'],evidence['telemetry'],evidence['candidate'])
-    if a['profile']!=fixed['profile'] or a['protocol_sha256']!=sha(protocol(geometry,terminal)):
+    if a['profile']!=fixed['profile'] or a['protocol_sha256']!=sha(protocol(geometry,study)):
         raise ValueError('Admission no longer reconstructs from the native measurements.')
     native=json.loads(evidence['candidate'].read_bytes())
-    if native.get('terminal_control')!=terminal:
-        raise ValueError('Memory admission belongs to a different terminal control.')
-    if terminal is not None and (native.get('terminal_implementation_sha256')!=sha(Path(__file__).with_name('metric_terminal_control.py')) or native.get('base_grating_protocol_sha256')!=sha(PROTOCOL)):
-        raise ValueError('Memory controls require the measured geometry and base protocol.')
+    if native.get('physical_study')!=study:
+        raise ValueError('Memory admission belongs to a different physical study.')
+    if study is not None and any(native.get(key)!=val for key,val in studies.provenance(study,PROTOCOL,sha).items()):
+        raise ValueError('Memory controls require the recorded study, physical mesh and base protocol.')
     if (native['worker_sha256']!=sha(Path(__file__).with_name('measure_finite_metric.py')) or
             native['grid_implementation_sha256']!=sha(Path(__file__).with_name('finite_grating_metric_grid.py')) or
             native.get('observation_implementation_sha256')!=sha(Path(__file__).with_name('metric_observation_plane.py'))):

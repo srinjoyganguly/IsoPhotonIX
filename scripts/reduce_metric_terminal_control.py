@@ -87,7 +87,7 @@ def main():
     for study in ("duration","lead-6um"):
         folder=a.data/study; reg=folder/"native"/stem; spectral=folder/"spectrum.json"
         m=read(reg); r=read(spectral)
-        if m["terminal_control"]!=study or m["protocol_sha256"]!=sha(PROTOCOL):
+        if m["physical_study"]!=study or m["protocol_sha256"]!=sha(PROTOCOL):
             raise ValueError("Native device was produced by another control")
         if m["performance"]["platform"]!="gpu" or min(m["window_fs"][-1],3600)<2999.9:
             raise ValueError("Control lacks the registered minimum native GPU duration")

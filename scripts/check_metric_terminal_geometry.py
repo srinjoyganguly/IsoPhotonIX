@@ -56,9 +56,9 @@ def native_constructions(original_receipt):
     common = ("source_eh_sha256","source_delay_sha256","dt_seconds","upper_z_colocated_um",
               "output_x_lower_edge_um","source_z_lower_edge_um","pml")
     for study in ("duration","lead-6um"):
-        target,cfg,key,objects,arrays,meta,coords = make("tidy3d",40,"device","cpu","plan",terminal=study)
+        target,cfg,key,objects,arrays,meta,coords = make("tidy3d",40,"device","cpu","plan",study=study)
         data[study] = {k:meta[k] for k in (*common,"half_y_shape","epsilon_sha256","protocol_sha256",
-                                         "terminal_implementation_sha256")}
+                                         "study_implementation_sha256")}
         data[study]["aperture_coordinates_sha256"]={k:array_sha(coords[k]) for k in
              ("upper_x_edges_um","upper_y_edges_um","port_y_edges_um","port_z_edges_um")}
         del target,cfg,key,objects,arrays,meta,coords
