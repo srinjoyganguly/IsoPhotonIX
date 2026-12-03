@@ -11,7 +11,7 @@ PREFLIGHT="docs/verification/hierarchy-fdtdx-preflight.json"
 NATIVE_FILES=(
     "scripts/qualify_fdtdx_hierarchy.py","scripts/calibrate_fdtdx_multiport.py","scripts/calibration_checkpoint.py",
     "scripts/phase_polygon_material.py","scripts/gpu_timing.py","backend/__init__.py","backend/calibrated_geometry.py",
-    "backend/adapters/__init__.py","backend/adapters/fdtdx_ports_adapter.py","backend/adapters/fdtdx_ports3d_adapter.py",
+    "backend/adapters/fdtdx_ports_adapter.py","backend/adapters/fdtdx_ports3d_adapter.py",
     "backend/adapters/fdtdx3d_adapter.py","backend/adapters/fdtdx_adapter.py",
     "examples/hierarchical-coupler/design.gds","examples/hierarchical-coupler/direct-em.json","docs/verification/hierarchy-fdtdx-protocol.json",
     "requirements-fdtdx-cuda.txt","requirements-fdtdx.txt","environment-fdtdx-cuda12-linux-64.lock",
