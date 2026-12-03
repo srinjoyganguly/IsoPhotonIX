@@ -65,8 +65,9 @@ def run(config: dict, output_dir: Path) -> dict:
             material=mp.Medium(index=float(obj["refractive_index"])),
         ))
     experiment=config.get("experiment")
+    from .meep_guide_ports import GuidePointSampler
     if experiment:
-        from .meep_guide_ports import GuidePointSampler,setup,detectors,readout
+        from .meep_guide_ports import setup,detectors,readout
         sources,layers,aperture=setup(mp,config)
     else:
         sources=[mp.Source(mp.CustomSource(source_profile,start_time=0,center_frequency=1/wavelength),
@@ -78,7 +79,7 @@ def run(config: dict, output_dir: Path) -> dict:
         default_material=mp.Medium(index=float(config["cladding_index"])),geometry=material_objects,
         boundary_layers=layers,sources=sources)
     monitors=detectors(mp,sim,config,aperture) if experiment else []
-    probes=GuidePointSampler(mp,sim,config) if experiment and experiment.get("field_probes_um") else None
+    probes=GuidePointSampler(mp,sim,config) if config.get("sheet_probes_um") or (experiment and experiment.get("field_probes_um")) else None
     sim.init_sim()
     initialized = time.perf_counter()
     print("Meep 3D: evolving the full vector Maxwell fields", flush=True)
@@ -149,8 +150,8 @@ def run(config: dict, output_dir: Path) -> dict:
             "Exported field and permittivity volumes include the absorbing PML region.",
         ],
     }
+    result.update(observations)
     if experiment:
-        result.update(observations)
         result["native_reduction_threads"] = 1
         result["source"]={"type":"signed Gaussian dipoles or MPB modal sources","sources":experiment["sources"],
                           "frequency_per_um":1/wavelength,"fwidth_per_um":.6/wavelength,"cutoff":4}

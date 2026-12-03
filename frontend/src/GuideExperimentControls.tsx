@@ -5,8 +5,8 @@ type Source = {
   band?:number|null; direction?:1|-1|null; component?:'Ex'|'Ey'|'Ez'|null;
 };
 type Boundary='pml'|'periodic';
-type Probe={x_um:number;y_um:number;z_um:number};
-export type GuideExperiment={field_probes_um?:Probe[];sources:Source[];monitor_x_um:number[];bands:number[];y_boundary:Boundary;z_boundary:Boundary};
+export type GuidePoint={x_um:number;y_um:number;z_um:number};
+export type GuideExperiment={field_probes_um?:GuidePoint[];sources:Source[];monitor_x_um:number[];bands:number[];y_boundary:Boundary;z_boundary:Boundary};
 const launch=(kind:Source['kind'],x:number):Source=>({
   kind,x_um:x,y_um:0,z_um:0,amplitude:1,...(kind==='guided-mode'?{band:1,direction:1 as const}:{component:'Ey' as const}),
 });
@@ -25,10 +25,21 @@ function Numbers({label,values,change}:{label:string;values:number[];change:(v:n
     change(pieces.map(p=>p.trim()===''?NaN:Number(p)));
   }}/></label>;
 }
+export function GuidePointControls({probes,updateProbes}:{probes:GuidePoint[];updateProbes:(v:GuidePoint[])=>void}){
+  return <fieldset><legend>3D field probes</legend>
+    {probes.map((point,i)=><fieldset key={i}><legend>Field probe {i+1}</legend><div className="field-grid">
+      {(['x_um','y_um','z_um'] as const).map(k=><label key={k}>Probe {i+1} {k[0].toUpperCase()} (µm)
+        <input type="number" required step="any" value={Number.isFinite(point[k])?point[k]:''} onChange={e=>
+          updateProbes(probes.map((old,j)=>j===i?{...old,[k]:e.target.valueAsNumber}:old))}/></label>)}</div>
+      <button type="button" className="studio-action" onClick={()=>updateProbes(probes.filter((_,j)=>j!==i))}>Remove field probe {i+1}</button>
+    </fieldset>)}
+    {probes.length<4&&<button type="button" className="studio-action" onClick={()=>updateProbes([...probes,{x_um:0,y_um:0,z_um:0}])}>Add field probe</button>}
+  </fieldset>;
+}
 export function GuideExperimentControls({value,onChange}:{value:GuideExperiment;onChange:(v:GuideExperiment)=>void}){
   const sources=value.sources;
   const probes=value.field_probes_um??[];
-  const updateProbes=(field_probes_um:Probe[])=>onChange({...value,field_probes_um});
+  const updateProbes=(field_probes_um:GuidePoint[])=>onChange({...value,field_probes_um});
   const replace=(i:number,s:Source)=>onChange({...value,sources:sources.map((old,j)=>j===i?s:old)});
   return <fieldset><legend>Sources and modal receivers</legend>
     {sources.map((s,i)=><fieldset key={i}><legend>Source {i+1}</legend>
@@ -50,13 +61,7 @@ export function GuideExperimentControls({value,onChange}:{value:GuideExperiment;
     </fieldset>)}
     {sources.length<4&&<button type="button" className="studio-action" onClick={()=>onChange({...value,sources:[...sources,launch('electric-dipole',-1.5)]})}>Add source</button>}
     <Numbers label="Monitor X positions (µm, comma-separated)" values={value.monitor_x_um} change={v=>onChange({...value,monitor_x_um:v})}/>
-    {probes.map((point,i)=><fieldset key={i}><legend>Field probe {i+1}</legend><div className="field-grid">
-      {(['x_um','y_um','z_um'] as const).map(k=><label key={k}>Probe {i+1} {k[0].toUpperCase()} (µm)
-        <input type="number" required step="any" value={Number.isFinite(point[k])?point[k]:''} onChange={e=>
-          updateProbes(probes.map((old,j)=>j===i?{...old,[k]:e.target.valueAsNumber}:old))}/></label>)}</div>
-      <button type="button" className="studio-action" onClick={()=>updateProbes(probes.filter((_,j)=>j!==i))}>Remove field probe {i+1}</button>
-    </fieldset>)}
-    {probes.length<4&&<button type="button" className="studio-action" onClick={()=>updateProbes([...probes,{x_um:0,y_um:0,z_um:0}])}>Add field probe</button>}
+    <GuidePointControls probes={probes} updateProbes={updateProbes}/>
     <Numbers label="Measured bands (1–4, comma-separated)" values={value.bands} change={v=>onChange({...value,bands:v})}/>
     <div className="field-grid">{(['y_boundary','z_boundary'] as const).map(k=><label key={k}>{k[0].toUpperCase()} boundaries
       <select value={value[k]} onChange={e=>onChange({...value,[k]:e.target.value as Boundary})}>
@@ -120,6 +125,6 @@ export function GuidePointResults({rows,times}:{rows:unknown;times:unknown}){
   if(!Array.isArray(rows)||!rows.length||!Array.isArray(times)||!times.length)return null;
   return <section><h3>Measured point fields</h3>{(rows as PointRow[]).map((point,index)=>
     <ProbeCard key={point.position_um.join(',')} point={point} bins={times as number[][]} index={index}/>)}
-    <p>The results archive includes every native time sample, both leapfrog clocks and the synchronized E/H traces.</p>
+    <p>The results archive includes the signed E/H time traces, recorded time coordinates and complex phasors for each probe.</p>
   </section>;
 }

@@ -82,11 +82,15 @@ def grid_layout(config: dict) -> dict:
 def run(config: dict, output_dir: Path) -> dict:
     import numpy as np
 
+    from scripts.gpu_timing import StageTiming
+    from .fdtdx_guide_probes import detectors, readout
+
     layout = grid_layout(config)
     started = time.perf_counter()
     requested = config["device"]
     jax, jnp, fdtdx, target = _runtime(requested)
     print(f"FDTDX 3D: verified {target.device_kind} ({target}); constructing finite-height guide", flush=True)
+    timing = StageTiming(target)
     shape = tuple(layout["shape"])
     dx = layout["dx_um"]
     sim = fdtdx.SimulationConfig(time=config["duration_fs"] * 1e-15,
@@ -123,8 +127,10 @@ def run(config: dict, output_dir: Path) -> dict:
         wave_character=fdtdx.WaveCharacter(wavelength=config["wavelength_um"] * 1e-6))
     constraints.append(source.set_grid_coordinates(axes=(0, 1, 2), sides=("-", "-", "-"), coordinates=tuple(layout["source_start"])))
     key = jax.random.PRNGKey(0)
+    receivers, placements = detectors(fdtdx, config, layout)
+    constraints.extend(placements)
     objects, arrays, params, sim, _ = fdtdx.place_objects(
-        object_list=[volume, *material_objects, source, *boundaries.values()],
+        object_list=[volume, *material_objects, source, *receivers, *boundaries.values()],
         config=sim, constraints=constraints, key=key)
     arrays, objects, _ = fdtdx.apply_params(arrays, objects, params, key)
     jax.block_until_ready(arrays)
@@ -142,14 +148,18 @@ def run(config: dict, output_dir: Path) -> dict:
         raise RuntimeError("The initialized FDTDX material grid differs from the explicit geometry translation.")
     setup_s = time.perf_counter() - started
     print(f"FDTDX 3D: material grid verified; compiling {shape} cells, {sim.time_steps_total} time steps, six-face PML", flush=True)
-    compile_started = time.perf_counter()
-    compiled = jax.jit(lambda a: fdtdx.run_fdtd(arrays=a, objects=objects, config=sim, key=key, show_progress=False)).lower(arrays).compile()
-    compile_s = time.perf_counter() - compile_started
-    compute_started = time.perf_counter()
+    with timing.compile():
+        compiled = jax.jit(lambda a: fdtdx.run_fdtd(arrays=a, objects=objects, config=sim, key=key, show_progress=False)).lower(arrays).compile()
     print("FDTDX 3D: executing compiled Maxwell time evolution", flush=True)
-    final_step, final_arrays = compiled(arrays)
-    jax.block_until_ready(final_arrays)
-    compute_s = time.perf_counter() - compute_started
+    timing.begin_steps()
+    try:
+        with timing.step():
+            final_step, final_arrays = compiled(arrays)
+            jax.block_until_ready((final_step, final_arrays))
+    finally:
+        timing.end_steps()
+    performance = timing.report(shape=shape, steps=int(final_step), dt_seconds=sim.time_step_duration,
+                                spacing_um=dx, pml_cells=pml)
     actual = final_arrays.fields.E.device
     if actual != target:
         raise RuntimeError("FDTDX's 3D result fields are on a different execution device; fallback refused.")
@@ -164,11 +174,12 @@ def run(config: dict, output_dir: Path) -> dict:
     axes = {f"{axis}_um": (np.arange(count - 1) + .5) * dx - count * dx / 2 for axis, count in zip("xyz", shape)}
     raw_axes = {f"raw_{axis}_um": np.arange(count) * dx - count * dx / 2 for axis, count in zip("xyz", shape)}
     output_dir = Path(output_dir); output_dir.mkdir(parents=True, exist_ok=True)
+    probe_arrays, probe_meta = readout(config, layout, final_arrays.detector_states, int(final_step), sim.time_step_duration)
     np.savez_compressed(output_dir / "arrays.npz", field=fields[1], fields=fields, epsilon=epsilon,
-        raw_fields=raw_fields, raw_epsilon=raw_epsilon, **axes, **raw_axes)
+        raw_fields=raw_fields, raw_epsilon=raw_epsilon, **axes, **raw_axes, **probe_arrays)
     peaks = {name: float(np.max(np.abs(values))) for name, values in zip(("Ex", "Ey", "Ez"), fields)}
     print(f"FDTDX 3D: saved actual volumes {fields.shape[1:]}; max |Ey|={peaks['Ey']:.6g}", flush=True)
-    return {"solver": "fdtdx", "device": requested, "actual_device": str(actual), "device_name": actual.device_kind,
+    return {**probe_meta, "performance": performance, "solver": "fdtdx", "device": requested, "actual_device": str(actual), "device_name": actual.device_kind,
         "versions": {"fdtdx": importlib.metadata.version("fdtdx"), "jax": jax.__version__,
             "jaxlib": importlib.metadata.version("jaxlib"), "numpy": np.__version__},
         "dimensions": "3D", "field_component": "Ey", "field_components": ["Ex", "Ey", "Ez"],
@@ -178,7 +189,7 @@ def run(config: dict, output_dir: Path) -> dict:
         "material_sampling": "Scalar isotropic cell material values, cropped to the same common-centre grid as fields.",
         "grid_spacing_um": dx, "field_peaks": peaks, "time_steps": int(final_step),
         "time_step_fs": sim.time_step_duration * 1e15, "simulated_time_fs": int(final_step) * sim.time_step_duration * 1e15,
-        "setup_seconds": setup_s, "compile_seconds": compile_s, "compute_seconds": compute_s,
+        "setup_seconds": setup_s, "compile_seconds": timing.compile_s, "compute_seconds": timing.step_s,
         "total_seconds": time.perf_counter() - started,
         "source": {"type": "finite uniform E/H plane directed +x; not an eigenmode", "component": "Ey",
             "requested_x_um": layout["requested_source_x_um"], "x_um": (layout["source_start"][0] - shape[0] / 2) * dx,

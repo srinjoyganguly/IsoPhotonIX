@@ -34,6 +34,33 @@ class GuideExperimentTest(unittest.TestCase):
             with self.subTest(invalid=invalid),self.assertRaises(ValidationError):
                 Waveguide3DConfig.model_validate(base)
 
+    def test_sheet_probes_round_trip_on_all_three_explicit_targets(self):
+        points=[dict(x_um=.393,y_um=-.017,z_um=.071)]
+        for solver,device in (("meep","cpu"),("fdtdx","cpu"),("fdtdx","gpu")):
+            base=example3d().model_dump(by_alias=True)
+            self.assertNotIn("sheet_probes_um",base)
+            base.update(solver=solver,device=device,sheet_probes_um=points)
+            project=normalize_project(base)
+            self.assertEqual(project.studies[0].settings.model_dump()["sheet_probes_um"],points)
+            for invalid in (points*2,points*5,[dict(x_um=4.,y_um=.42,z_um=0.)]):
+                with self.subTest(solver=solver,device=device,points=invalid),self.assertRaises(ValidationError):
+                    Waveguide3DConfig.model_validate(dict(base,sheet_probes_um=invalid))
+        with self.assertRaises(ValidationError):
+            Waveguide3DConfig.model_validate(dict(self.cfg,sheet_probes_um=points))
+
+    def test_native_detector_trilinear_coordinates_reproduce_affine_vector(self):
+        import numpy as np
+        from backend.adapters.fdtdx_guide_probes import probe_grid
+        position=[.393,-.017,.071]
+        layout=dict(shape=[113,57,59],dx_um=1/14,pml_cells=10)
+        _,lo,weights=probe_grid(dict(zip(("x_um","y_um","z_um"),position)),layout)
+        indices=np.moveaxis(np.indices((2,2,2)),0,-1)+lo
+        coordinates=(indices+np.array([0.,0.,.5])-np.array(layout["shape"])/2)*layout["dx_um"]
+        recovery=np.einsum("ijk,ijkc->c",weights,2.4*coordinates-.51)
+        np.testing.assert_allclose(recovery,2.4*np.asarray(position)-.51,rtol=0,atol=2e-15)
+        self.assertTrue((weights>=0).all())
+        self.assertAlmostEqual(float(weights.sum()),1.)
+
     def test_reject_invalid_physics_before_worker_start(self):
         for changes in ({"monitor_x_um":[-1.5]}, {"monitor_x_um":[.01,.02]}, {"bands":[2,1]}, {"bands":[5]},
                         {"sources":[{"kind":"electric-dipole","component":"Ez","x_um":0.,"y_um":10.,"z_um":0.}]},

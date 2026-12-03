@@ -8,7 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .guide_experiment import GuideExperiment
+from .guide_experiment import GuideExperiment, GuidePoint
 
 
 class StrictModel(BaseModel):
@@ -57,6 +57,7 @@ class Waveguide3DConfig(StrictModel):
     device: Literal["cpu", "gpu"] = "cpu"
 
     experiment: GuideExperiment | None = Field(default=None,exclude_if=lambda value:value is None)
+    sheet_probes_um: list[GuidePoint] = Field(default_factory=list,max_length=4,exclude_if=lambda value:not value)
 
     @property
     def core(self):
@@ -113,6 +114,22 @@ class Waveguide3DConfig(StrictModel):
             raise ValueError("Each 3D PML must span at least eight grid cells.")
         if domain.x - 2 * self.pml_um < 4:
             raise ValueError("Leave at least 4 µm of propagation length between X PML layers.")
+        if self.sheet_probes_um:
+            if self.experiment:
+                raise ValueError("Put the point probes for custom sources inside the custom experiment.")
+            positions = [(p.x_um, p.y_um, p.z_um) for p in self.sheet_probes_um]
+            if len(set(positions)) != len(positions):
+                raise ValueError("Select distinct 3D field-probe locations.")
+            for axis, dim in enumerate("xyz"):
+                limit = getattr(domain, dim) / 2 - self.pml_um - 1 / self.resolution
+                if any(abs(pos[axis]) > limit for pos in positions):
+                    raise ValueError("Move each field probe at least one cell inside the nonabsorbing region.")
+            if self.solver == "fdtdx":
+                from .adapters.fdtdx_guide_probes import probe_grid
+                layout = {"shape": [round(getattr(domain, a) * self.resolution) for a in "xyz"],
+                          "dx_um": 1 / self.resolution, "pml_cells": round(self.pml_um * self.resolution)}
+                for probe in self.sheet_probes_um:
+                    probe_grid(probe.model_dump(), layout)
         if self.experiment:
             self.experiment.check_domain(self)
         estimate = self.estimate()

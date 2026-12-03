@@ -1,7 +1,7 @@
 import {useMemo, useState} from 'react';
 import {useStudyAdmission} from './ProjectModalStudy';
 import {useModeTarget} from './ProjectSlabModes';
-import {basicExperiment,GuideExperimentControls,type GuideExperiment} from './GuideExperimentControls';
+import {basicExperiment,GuideExperimentControls,GuidePointControls,type GuideExperiment,type GuidePoint} from './GuideExperimentControls';
 import type {NativeGuideStudy, Project} from './projectStore';
 
 type Settings=NativeGuideStudy['settings'];
@@ -18,11 +18,12 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
   const [name,setName]=useState(study.name),[target,setTarget]=useState(study.settings.solver+'/'+study.settings.device);
   const [parameters,setParameters]=useState(()=>Object.fromEntries(fields.map(([key])=>[key,String(study.settings[key])])));
   const [experiment,setExperiment]=useState<GuideExperiment|undefined>(study.settings.experiment);
+  const [sheetProbes,setSheetProbes]=useState<GuidePoint[]>(study.settings.sheet_probes_um??[]);
   const selected=useMemo(()=>{
     const [solver,device]=target.split('/') as [Settings['solver'],Settings['device']];
     const values=Object.fromEntries(fields.map(([key])=>[key,parameters[key].trim()===''?NaN:Number(parameters[key])]));
-    return {...study,name:name.trim(),settings:{...study.settings,...values,solver,device,experiment}};
-  },[experiment,name,parameters,study,target]);
+    return {...study,name:name.trim(),settings:{...study.settings,...values,solver,device,experiment,sheet_probes_um:!experiment&&sheetProbes.length?sheetProbes:undefined}};
+  },[experiment,name,parameters,sheetProbes,study,target]);
   const valid=!!name.trim()&&fields.every(([k,,min,max,step])=>selected.settings[k]>=min&&selected.settings[k]<=max&&(step==='any'||Number.isInteger(selected.settings[k])));
   const check=useStudyAdmission<unknown>(project,valid?selected:undefined);
   const available=useModeTarget(true,0,nativeGuideTarget(selected.settings));
@@ -39,6 +40,7 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
     }}><option value="sheet">Sheet source and final field</option><option value="custom">Custom sources and modal planes</option></select></label>
       {experiment&&<GuideExperimentControls value={experiment} onChange={setExperiment}/>}</>}
     {experiment&&target!=='meep/cpu'&&<p role="alert">Custom modal planes require Meep CPU. Select Meep CPU to edit or remove them.</p>}
+    {!experiment&&<GuidePointControls probes={sheetProbes} updateProbes={setSheetProbes}/>}
     {check.error&&<p className="studio-error" role="alert">{check.error}</p>}
     {available&&!available.available&&<p role="alert">{available.reason}</p>}
     <button className="studio-action primary" disabled={!valid||!check.data||!available?.available}>Apply settings</button>

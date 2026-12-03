@@ -104,7 +104,7 @@ class GuidePointSampler:
         self.frequency=1/cfg["wavelength_um"]
         self.components=[getattr(mp,name) for name in self.component_names]
         self.coords=np.asarray([[p[k] for k in ("x_um","y_um","z_um")]
-                                for p in cfg["experiment"]["field_probes_um"]])
+                                for p in ((cfg.get("experiment") or {}).get("field_probes_um") or cfg["sheet_probes_um"])])
         self.points=[mp.Vector3(*p) for p in self.coords]
         self.detectors=[sim.add_dft_fields(self.components,self.frequency,0,1,
             where=mp.Volume(center=p,size=mp.Vector3()),yee_grid=True,decimation_factor=1) for p in self.points]
@@ -138,26 +138,13 @@ class GuidePointSampler:
         common[:,:,3:]=(fields[:-1,:,3:]+fields[1:,:,3:])/2
         if not all(np.isfinite(a).all() for a in (clocks,fields,native,offline,common)):
             raise ValueError("Nonfinite measured point fields.")
-        rows=[]
-        bins=np.array_split(np.arange(len(common)),min(len(common),240))
-        preview=np.asarray([[np.min(common[b].real,axis=0),np.max(common[b].real,axis=0)] for b in bins])
-        for i,p in enumerate(self.coords):
-            norm=np.linalg.norm(native[i])
-            mask=(np.abs(native[i])>0)&(np.abs(native[i])>.01*np.max(np.abs(native[i])))
-            err=float(np.linalg.norm(native[i]-offline[i])/norm) if norm>0 else None
-            phases=abs(np.angle(offline[i,mask]*native[i,mask].conj()))
-            max_phase=float(max(phases)) if np.any(mask) else None
-            rows.append(dict(position_um=p.tolist(),preview_min=preview[:,0,i,:].T.tolist(),
-                preview_max=preview[:,1,i,:].T.tolist(),native_frequency_real=native[i].real.tolist(),
-                native_frequency_imag=native[i].imag.tolist(),peak_magnitude=np.max(abs(common[:,i]),axis=0).tolist(),
-                dft_vector_relative_residual=err,dft_max_resolved_phase_residual_rad=max_phase,
-                dft_check_qualified=bool(err is not None and err<=.01 and max_phase is not None and max_phase<=.05)))
+        from .guide_point_readout import summarize_points
+        metadata=summarize_points(self.coords,t[:-1]/self.c_um_per_fs,common,native,offline)
         arrays=dict(probe_xyz_um=self.coords,probe_e_time_fs=clocks[:,0]/self.c_um_per_fs,
             probe_h_time_fs=clocks[:,1]/self.c_um_per_fs,probe_signed_native_fields=fields,
             probe_synchronized_time_fs=t[:-1]/self.c_um_per_fs,probe_synchronized_fields=common,
             probe_native_dft=native,probe_offline_dft=offline)
-        metadata=dict(point_probes=rows,point_probe_preview_bounds_fs=[[float(t[b[0]]/self.c_um_per_fs),
-            float(t[b[-1]]/self.c_um_per_fs)] for b in bins],point_probe_components=list(self.component_names),point_probe_samples=len(t),
+        metadata.update(point_probe_samples=len(t),
             point_probe_synchronized_samples=len(t)-1,point_probe_frequency_per_um=self.frequency,
             point_probe_convention="Native traces have axes [time,point,Ex/Ey/Ez/Hx/Hy/Hz], with H lagging E by half a step. Synchronized H is the arithmetic mean of adjacent native half-time samples at each E time; the unsupported final common time is omitted. Native and independently integrated complex phasors use positive exponential with dt/sqrt(2*pi).")
         return arrays,metadata
