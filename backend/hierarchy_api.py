@@ -63,7 +63,8 @@ def reference_lead_modes():
 
 @router.get('/example/field')
 def example_field():
-    return json.loads((ROOT/'docs/verification/hierarchical-mask-plane.json').read_bytes())
+    from .dataset_catalog import historical_report_bytes
+    return json.loads(historical_report_bytes(ROOT/'docs/verification/hierarchical-mask-plane.json'))
 
 
 @router.get('/example/fdtdx')

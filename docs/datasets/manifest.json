@@ -3125,6 +3125,18 @@
       ],
       "decoded_rgba_sha256": "42a7b6b4301f68b07f6fee16fb4b377c887f4f1cec3c1aada2c35337cea1f934",
       "preview_bytes": 21336
+    },
+    {
+      "path": "docs/verification/hierarchical-mask-plane.json",
+      "title": "Finite-height hierarchical circuit field plane",
+      "revision": "500cc7674372cc04ad97f15508617d5497a688d7",
+      "bytes": 240292,
+      "sha256": "903b8879e46cc6b226135cc356ec8b6687ba502f630801ca2f6114137bb0187c",
+      "git_blob": "8b15fb5a89d75ddc1c894e35556c3c712da2314e",
+      "role": "original signed hierarchical circuit field",
+      "licensing": "IsoPhotonIX measurements under the project license. Numerical references and original sources are identified in the gallery.",
+      "retrieval_checked": "2026-12-03",
+      "lossless_offline_copy": "docs/verification/hierarchical-mask-plane.json.gz"
     }
   ],
   "calibration_arrays": {
