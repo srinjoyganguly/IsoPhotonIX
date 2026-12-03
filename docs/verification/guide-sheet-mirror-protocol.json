@@ -1,0 +1,5 @@
+{
+  "precondition": "Registered 14 cells/um signed drive controls distinguish the requested native direction by over 300:1 in downstream/upstream |local axial flux|. The forward/reverse complex parity residual is 0.0635273744, above the independent 0.05 gate.",
+  "unchanged_physics": "Same finite-height guide, polarization Ez, sheet at x=0, signed amplitude +1, point observations at (+/-1,0.09,-0.06) um, nominal six-face PML, 45 fs and exact same native start profile. Repeat both directed launches on FDTDX CPU at 20 cells/um. Each native time step and duration will be recorded.",
+  "discriminator": "Before acquisition, predict that refinement will reduce mirror residual by at least 20 percent relative if one-cell launch discretization dominates. Check 0.05 absolute as a second independent gate. Compute relative ratios and phase of the strongest downstream phasor components and compare the normal Poynting sign. Do not align measured phasors by fitting complex scale or shifting the receiver planes. PML and sub-cell material/source placement also vary with the native mesh; a two-mesh change alone cannot establish unique mechanism."
+}
