@@ -1,0 +1,37 @@
+{
+  "job": "97b96fcb63484a92811f5bc42df6ea74",
+  "mirror_sector": "even-even",
+  "native_controls": [
+    {
+      "wavelength_um": 1.55,
+      "section": 1,
+      "mode": 1,
+      "sector": "even-even",
+      "full_unknowns": 7200,
+      "solved_unknowns": 1860,
+      "full_operator_invariance_error": 9.388017565618867e-16
+    },
+    {
+      "wavelength_um": 1.55,
+      "section": 2,
+      "mode": 1,
+      "sector": "even-even",
+      "full_unknowns": 7200,
+      "solved_unknowns": 1860,
+      "full_operator_invariance_error": 9.492958174169754e-16
+    }
+  ],
+  "stored_field_parity_residual": 9.226776560842442e-16,
+  "signed_channels": 2,
+  "selected_reverse_x_um": 15,
+  "transverse_grid": [
+    60,
+    60
+  ],
+  "physical_reference_planes_um": [
+    -20,
+    20
+  ],
+  "page_errors": [],
+  "network_outside_localhost": []
+}
