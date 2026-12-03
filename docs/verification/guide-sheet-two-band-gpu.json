@@ -1,0 +1,433 @@
+{
+  "cases": {
+    "r18-b2-positive": {
+      "cpu": {
+        "mode_band": 2,
+        "direction": "+",
+        "source_x_um": 0.0,
+        "actual_x_um": [
+          0.5,
+          1.5
+        ],
+        "native_power": [
+          0.0022102959488899646,
+          0.00176629122736379
+        ],
+        "ratio": 0.7991197867646825,
+        "native_fraction": [
+          0.9999999430060169,
+          0.9999999518783774
+        ],
+        "forward_over_reverse": [
+          2103477.0462491955,
+          1599294.1299588887
+        ],
+        "phase_error_rad": 0.10101437393792351,
+        "mpb_group_velocity_over_c": 0.3567744386112797,
+        "mpb_beta_per_um": 8.352819678708093,
+        "predicted_full_window_ratio": 0.8129234572298172,
+        "wavelength_um": 1.55,
+        "native_mode_neff": [
+          2.229461908340454,
+          2.067035675048828
+        ],
+        "drive_turn_on_fs": 20.68097390228543,
+        "native_clock": {
+          "schema": 1,
+          "acquisition_id": "6d514f5363bd4371aef5e9c5a4d0edb0",
+          "platform": "cpu",
+          "device": "cpu:0",
+          "device_kind": "cpu",
+          "grid_shape": [
+            108,
+            81,
+            72
+          ],
+          "cells": 629856,
+          "spacing_um": 0.05555555555555555,
+          "pml_cells": 14,
+          "steps": 1039,
+          "dt_seconds": 1.0592082608505587e-16,
+          "simulated_time_fs": 110.05173830237305,
+          "compile_seconds": 3.232263100999262,
+          "synchronized_step_seconds": 146.9583083590005,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": null,
+          "cuda_event_note": "CPU execution",
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 180.77355894799985,
+          "million_cell_steps_per_second": 4.453102320702644
+        },
+        "window": null,
+        "field_sha256": "414c8fab0942640cb4cb3aecc9917c8ec949865bdbeedeb552b2952c4d538adc"
+      },
+      "gpu": {
+        "mode_band": 2,
+        "direction": "+",
+        "source_x_um": 0.0,
+        "actual_x_um": [
+          0.5,
+          1.5
+        ],
+        "native_power": [
+          0.0022102946749848742,
+          0.0017662902050171534
+        ],
+        "ratio": 0.7991197847993914,
+        "native_fraction": [
+          0.9999999430052828,
+          0.9999999518772066
+        ],
+        "forward_over_reverse": [
+          2103542.688810754,
+          1599190.6802940872
+        ],
+        "phase_error_rad": 0.10101432632419201,
+        "mpb_group_velocity_over_c": 0.3567744386112797,
+        "mpb_beta_per_um": 8.352819678708093,
+        "predicted_full_window_ratio": 0.8129234572298172,
+        "wavelength_um": 1.55,
+        "native_mode_neff": [
+          2.229461908340454,
+          2.067035675048828
+        ],
+        "drive_turn_on_fs": 20.68097390228543,
+        "native_clock": {
+          "schema": 1,
+          "acquisition_id": "8a0307cd47bd4738911b2e68189f1751",
+          "platform": "gpu",
+          "device": "cuda:0",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            108,
+            81,
+            72
+          ],
+          "cells": 629856,
+          "spacing_um": 0.05555555555555555,
+          "pml_cells": 14,
+          "steps": 1039,
+          "dt_seconds": 1.0592082608505587e-16,
+          "simulated_time_fs": 110.05173830237305,
+          "compile_seconds": 5.280498675001581,
+          "synchronized_step_seconds": 1.8003117449989077,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": 1.828538330078125,
+          "cuda_event_note": null,
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 49.63029629100129,
+          "million_cell_steps_per_second": 363.5039241497572
+        },
+        "window": null,
+        "field_sha256": "7ca6468e1dd9c577ef06bb425e1b63d040968e392b242bbf56f2fc1cec7c1f7e"
+      },
+      "signed_relative_l2": {
+        "field": 2.815319703586283e-06,
+        "fields": 3.0050371151446598e-06,
+        "modal_amplitudes": 8.983693104491963e-07,
+        "monitor_phasors": 9.269688803215104e-07,
+        "raw_fields": 3.6162991818855517e-06,
+        "receiver_basis_power": 4.42220866685974e-07,
+        "receiver_mode_e": 2.3195149986118564e-07,
+        "receiver_mode_h": 2.2964065635671094e-07,
+        "receiver_neff": 0.0
+      },
+      "exact_material_coordinates_and_clock": {
+        "epsilon": true,
+        "modal_bands": true,
+        "monitor_plane_area_um2": true,
+        "monitor_plane_y_um": true,
+        "monitor_plane_z_um": true,
+        "monitor_requested_x_um": true,
+        "monitor_x_um": true,
+        "raw_epsilon": true,
+        "raw_x_um": true,
+        "raw_y_um": true,
+        "raw_z_um": true,
+        "x_um": true,
+        "y_um": true,
+        "z_um": true
+      },
+      "each_transverse_plane_ex_ey_ez_hx_hy_hz_relative_l2": [
+        [
+          1.4533477951772511e-05,
+          2.553712147346232e-05,
+          3.2400121199316345e-06,
+          1.4822005141468253e-05,
+          6.0439751905505545e-06,
+          2.8294814910623245e-05
+        ],
+        [
+          1.030668499879539e-05,
+          1.6570054867770523e-05,
+          2.332967824258958e-06,
+          6.774978373869089e-06,
+          5.321317530615488e-06,
+          2.1645240849466063e-05
+        ],
+        [
+          8.88001693510887e-07,
+          9.198334964821697e-07,
+          9.184993814415066e-07,
+          9.123446034209337e-07,
+          8.797775876701053e-07,
+          8.993166602522251e-07
+        ],
+        [
+          9.59312842496729e-07,
+          9.181007953884546e-07,
+          9.648164223108324e-07,
+          9.20138461424358e-07,
+          9.764238484422094e-07,
+          9.646037142374553e-07
+        ]
+      ],
+      "native_volume_ex_ey_ez_relative_l2": [
+        3.788177764363354e-06,
+        3.490577682896401e-06,
+        1.1987131074420176e-05
+      ]
+    },
+    "r18-b2-positive-final10": {
+      "cpu": {
+        "mode_band": 2,
+        "direction": "+",
+        "source_x_um": 0.0,
+        "actual_x_um": [
+          0.5,
+          1.5
+        ],
+        "native_power": [
+          0.002944310953649519,
+          0.002945940851003423
+        ],
+        "ratio": 1.0005535751418795,
+        "native_fraction": [
+          0.9999999377840507,
+          0.999999937254636
+        ],
+        "forward_over_reverse": [
+          25566317.336197432,
+          21290654.91591983
+        ],
+        "phase_error_rad": 0.09603425661629349,
+        "mpb_group_velocity_over_c": 0.3567744386112797,
+        "mpb_beta_per_um": 8.352819678708093,
+        "predicted_full_window_ratio": 0.8129234572298172,
+        "wavelength_um": 1.55,
+        "native_mode_neff": [
+          2.229461908340454,
+          2.067035675048828
+        ],
+        "drive_turn_on_fs": 20.68097390228543,
+        "native_clock": {
+          "schema": 1,
+          "acquisition_id": "3375c5d0e9a244ceb3b89562b1380107",
+          "platform": "cpu",
+          "device": "cpu:0",
+          "device_kind": "cpu",
+          "grid_shape": [
+            108,
+            81,
+            72
+          ],
+          "cells": 629856,
+          "spacing_um": 0.05555555555555555,
+          "pml_cells": 14,
+          "steps": 1039,
+          "dt_seconds": 1.0592082608505587e-16,
+          "simulated_time_fs": 110.05173830237305,
+          "compile_seconds": 11.738382221999927,
+          "synchronized_step_seconds": 212.39093025799957,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": null,
+          "cuda_event_note": "CPU execution",
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 259.8100705100005,
+          "million_cell_steps_per_second": 3.0812068255694816
+        },
+        "window": {
+          "requested_cycles": 10,
+          "first_step": 551,
+          "stop_step_exclusive": 1039,
+          "samples": 488,
+          "dt_seconds": 1.0592082608505587e-16,
+          "first_sample_fs": 58.362375172865775,
+          "last_sample_fs": 109.94581747628798,
+          "interval_fs": 51.689363129507264,
+          "actual_cycles": 9.997471758096488,
+          "normalization": "2 / actual number of native active time steps",
+          "independently_checked": true
+        },
+        "field_sha256": "bc507edf368b35ed92a08b791fcf26c4718870acc570694a890bae827fdf5364"
+      },
+      "gpu": {
+        "mode_band": 2,
+        "direction": "+",
+        "source_x_um": 0.0,
+        "actual_x_um": [
+          0.5,
+          1.5
+        ],
+        "native_power": [
+          0.0029443093682308677,
+          0.0029459390132816313
+        ],
+        "ratio": 1.0005534897481723,
+        "native_fraction": [
+          0.9999999377856637,
+          0.9999999372519374
+        ],
+        "forward_over_reverse": [
+          25562919.659651022,
+          21288166.577943612
+        ],
+        "phase_error_rad": 0.09603419480586509,
+        "mpb_group_velocity_over_c": 0.3567744386112797,
+        "mpb_beta_per_um": 8.352819678708093,
+        "predicted_full_window_ratio": 0.8129234572298172,
+        "wavelength_um": 1.55,
+        "native_mode_neff": [
+          2.229461908340454,
+          2.067035675048828
+        ],
+        "drive_turn_on_fs": 20.68097390228543,
+        "native_clock": {
+          "schema": 1,
+          "acquisition_id": "3312a55422f84ef2b57e48ce8c4fc1eb",
+          "platform": "gpu",
+          "device": "cuda:0",
+          "device_kind": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+          "grid_shape": [
+            108,
+            81,
+            72
+          ],
+          "cells": 629856,
+          "spacing_um": 0.05555555555555555,
+          "pml_cells": 14,
+          "steps": 1039,
+          "dt_seconds": 1.0592082608505587e-16,
+          "simulated_time_fs": 110.05173830237305,
+          "compile_seconds": 3.6272006899998814,
+          "synchronized_step_seconds": 2.9825746799979242,
+          "step_batches": 1,
+          "cuda_event_elapsed_seconds": 2.974114013671875,
+          "cuda_event_note": null,
+          "kernel_active_seconds": null,
+          "kernel_count": null,
+          "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+          "stage_through_steps_seconds": 35.05014495600335,
+          "million_cell_steps_per_second": 219.41458444904904
+        },
+        "window": {
+          "requested_cycles": 10,
+          "first_step": 551,
+          "stop_step_exclusive": 1039,
+          "samples": 488,
+          "dt_seconds": 1.0592082608505587e-16,
+          "first_sample_fs": 58.362375172865775,
+          "last_sample_fs": 109.94581747628798,
+          "interval_fs": 51.689363129507264,
+          "actual_cycles": 9.997471758096488,
+          "normalization": "2 / actual number of native active time steps",
+          "independently_checked": true
+        },
+        "field_sha256": "f55f51679d166fe508c2e8736dd8ea7688e77fadcbd1fbfd74db84213ede0b49"
+      },
+      "signed_relative_l2": {
+        "field": 2.815319703586283e-06,
+        "fields": 3.0050371151446598e-06,
+        "modal_amplitudes": 1.105542273354086e-06,
+        "monitor_phasors": 1.129096176555322e-06,
+        "raw_fields": 3.6162991818855517e-06,
+        "receiver_basis_power": 4.42220866685974e-07,
+        "receiver_mode_e": 2.3195149986118564e-07,
+        "receiver_mode_h": 2.2964065635671094e-07,
+        "receiver_neff": 0.0
+      },
+      "exact_material_coordinates_and_clock": {
+        "epsilon": true,
+        "modal_bands": true,
+        "modal_sample_step": true,
+        "modal_sample_time_fs": true,
+        "monitor_plane_area_um2": true,
+        "monitor_plane_y_um": true,
+        "monitor_plane_z_um": true,
+        "monitor_requested_x_um": true,
+        "monitor_x_um": true,
+        "raw_epsilon": true,
+        "raw_x_um": true,
+        "raw_y_um": true,
+        "raw_z_um": true,
+        "x_um": true,
+        "y_um": true,
+        "z_um": true
+      },
+      "each_transverse_plane_ex_ey_ez_hx_hy_hz_relative_l2": [
+        [
+          5.390340447775088e-05,
+          6.0630507505265996e-05,
+          3.257921707700007e-05,
+          7.41839176043868e-05,
+          4.10621432820335e-05,
+          5.818021600134671e-05
+        ],
+        [
+          2.806535121635534e-05,
+          3.0429382604779676e-05,
+          4.4722863094648346e-05,
+          2.2958225599722937e-05,
+          4.3489577365107834e-05,
+          2.8208802177687176e-05
+        ],
+        [
+          1.0596935453577316e-06,
+          1.1160306030433276e-06,
+          1.0886526524700457e-06,
+          1.094429876502545e-06,
+          1.0948621138595627e-06,
+          1.0753986998679466e-06
+        ],
+        [
+          1.171027975033212e-06,
+          1.126994675360038e-06,
+          1.1201523193449248e-06,
+          1.12897203052853e-06,
+          1.1872127743117744e-06,
+          1.1847416772070574e-06
+        ]
+      ],
+      "native_volume_ex_ey_ez_relative_l2": [
+        3.788177764363354e-06,
+        3.490577682896401e-06,
+        1.1987131074420176e-05
+      ]
+    }
+  },
+  "cuda_volume_and_basis_unchanged": {
+    "raw_epsilon": true,
+    "raw_fields": true,
+    "fields": true,
+    "receiver_mode_e": true,
+    "receiver_mode_h": true,
+    "receiver_neff": true
+  },
+  "gpu_power_bias_reduction": 362.93394026530007,
+  "protocol_sha256": "5c21a1c23c96460f91aac0f8a28408321f67a0f5800e91880ae615bd7ad5db9e",
+  "method_sha256": "0d3b233913ac9cf9c65d70af3dd70602cbfd78351dd0a8ca79d17aeca699821d",
+  "gates": {
+    "r18-b2-positive": true,
+    "r18-b2-positive-final10": true,
+    "four_distinct_native_acquisitions": true,
+    "native_late_window": true
+  },
+  "qualified": true,
+  "scope": "Two registered real CPU/NVIDIA propagations per platform in a finite-height straight guide. Mode purity is conditional on the two selected guided bands."
+}
