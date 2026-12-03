@@ -45,4 +45,8 @@ def audit(data,exports):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("data","exports","output"):p.add_argument(name,type=Path)
-    a=p.parse_args();a.output.write_text(json.dumps(audit(a.data,a.exports),indent=2,allow_nan=False)+"\n")
+    a=p.parse_args()
+    report=audit(a.data,a.exports)
+    a.output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+    if not report["qualified"]:
+        raise SystemExit("Ring export verification failed. The measured report identifies each open check.")
