@@ -11,7 +11,7 @@ import tempfile
 import time
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 
-from backend.study_queue import gpu_lock_path
+from scripts.calibrate_layout_ports3d import gpu_lock_path
 from scripts.restore_ring_numerics import rebuild
 from scripts.ring_upper_response import ORDER,PROTOCOL,configuration
 from scripts.loaded_ring_x_registration import ROOT,digest
