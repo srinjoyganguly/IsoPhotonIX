@@ -1,0 +1,383 @@
+{
+  "schema": "isophotonix-planar-pulse-installed-studio-v1",
+  "procedure": "scripts/check_beamz_planar_studio.cjs",
+  "cases": [
+    {
+      "job_id": "c5a0189cc2a24ef4b2be7f7edaa66d92",
+      "target": "cpu",
+      "width_um": 0.125,
+      "study_sha256": "43898ce9dc62e7aa18f60755affcf101cae1225181f16b7bc1c4a356e21974e7",
+      "completed_export_sha256": "c745ef707e47e58ce884a7201822666e08052c8607bd975e0f6211d49b9f2e60",
+      "rows": [
+        {
+          "wavelength_um": 1.5,
+          "valid": true,
+          "reasons": [],
+          "r_real": 0.03476687789252191,
+          "r_imag": 0.22508786142661583,
+          "R": 0.051873281160000936,
+          "r_phase_rad": 1.41754823886671,
+          "t_real": -0.9528260759779846,
+          "t_imag": -0.18748414284670237,
+          "T": 0.9430278348825669,
+          "t_phase_rad": -2.9473082632319927,
+          "maximum_residual": 0.06766775525753617,
+          "condition": 198.79331299875557,
+          "late_change": 7.314758219052224e-7,
+          "analytic_reference_phase_error_rad": 0.0675025941163664,
+          "reference_center_modal_difference_rad": -0.009246106831195566
+        },
+        {
+          "wavelength_um": 1.55,
+          "valid": true,
+          "reasons": [],
+          "r_real": 0.1410740065201175,
+          "r_imag": 0.17104658131290038,
+          "R": 0.049158808294468795,
+          "r_phase_rad": 0.8811334378945017,
+          "t_real": -0.912334472583357,
+          "t_imag": 0.33710057307739427,
+          "T": 0.9459909862330599,
+          "t_phase_rad": 2.787659363393562,
+          "maximum_residual": 0.06218631726073196,
+          "condition": 199.00550981904064,
+          "late_change": 0.0000022887013249126042,
+          "analytic_reference_phase_error_rad": 0.060608411334825876,
+          "reference_center_modal_difference_rad": -0.0010941556622474328
+        },
+        {
+          "wavelength_um": 1.6,
+          "valid": true,
+          "reasons": [],
+          "r_real": 0.2006147534336253,
+          "r_imag": 0.07975706777043208,
+          "R": 0.046607469154571576,
+          "r_phase_rad": 0.3784040290590024,
+          "t_real": -0.6298369614197366,
+          "t_imag": 0.7429940580224658,
+          "T": 0.9487347682271379,
+          "t_phase_rad": 2.273954309707517,
+          "maximum_residual": 0.05981484381311793,
+          "condition": 199.2391076469661,
+          "late_change": 0.0000020336102708270003,
+          "analytic_reference_phase_error_rad": 0.05458463049876275,
+          "reference_center_modal_difference_rad": 0.005767738873207036
+        }
+      ],
+      "probes": [
+        {
+          "frame": 2,
+          "time_fs": 65.80645723437348,
+          "quantity": "ez",
+          "indices": [
+            125,
+            72
+          ],
+          "value": 0
+        },
+        {
+          "frame": 2,
+          "time_fs": 65.80645723437348,
+          "quantity": "epsilon",
+          "indices": [
+            124,
+            72
+          ],
+          "value": 4
+        },
+        {
+          "frame": 6,
+          "time_fs": 153.54839795478358,
+          "quantity": "ez",
+          "indices": [
+            125,
+            72
+          ],
+          "value": -5740.71875
+        },
+        {
+          "frame": 6,
+          "time_fs": 153.54839795478358,
+          "quantity": "epsilon",
+          "indices": [
+            124,
+            72
+          ],
+          "value": 4
+        }
+      ],
+      "stage_timings": {
+        "reference": {
+          "seconds": 16.48590494400196,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290,
+          "performance": {
+            "schema": 1,
+            "acquisition_id": "1c725dd9bff24cba9f08c2e50ee3b440",
+            "platform": "cpu",
+            "device": "TFRT_CPU_0",
+            "device_kind": "cpu",
+            "grid_shape": [
+              192,
+              144
+            ],
+            "cells": 27648,
+            "spacing_um": 0.041666666666666664,
+            "pml_cells": 18,
+            "steps": 2799,
+            "dt_seconds": 7.862181122498946e-17,
+            "simulated_time_fs": 220.06244961874552,
+            "compile_seconds": null,
+            "synchronized_step_seconds": 16.116734695999185,
+            "step_batches": 2,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_note": "CPU execution",
+            "kernel_active_seconds": null,
+            "kernel_count": null,
+            "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+            "stage_through_steps_seconds": 16.481532739002432,
+            "million_cell_steps_per_second": 4.801639628603582,
+            "scope": "Two native advance calls including JIT, source setup, stepping and monitor accumulation. Explicitly synchronized E/H. Final host-side modal decomposition and array serialization are outside the CUDA intervals."
+          }
+        },
+        "device": {
+          "seconds": 5.197700723001617,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290,
+          "performance": {
+            "schema": 1,
+            "acquisition_id": "58d9d36c5e9d4c07bf9e5f71e8cbcb28",
+            "platform": "cpu",
+            "device": "TFRT_CPU_0",
+            "device_kind": "cpu",
+            "grid_shape": [
+              192,
+              144
+            ],
+            "cells": 27648,
+            "spacing_um": 0.041666666666666664,
+            "pml_cells": 18,
+            "steps": 2799,
+            "dt_seconds": 7.862181122498946e-17,
+            "simulated_time_fs": 220.06244961874552,
+            "compile_seconds": null,
+            "synchronized_step_seconds": 4.524974195999675,
+            "step_batches": 2,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_note": "CPU execution",
+            "kernel_active_seconds": null,
+            "kernel_count": null,
+            "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+            "stage_through_steps_seconds": 5.1951829319987155,
+            "million_cell_steps_per_second": 17.102142166559563,
+            "scope": "Two native advance calls including JIT, source setup, stepping and monitor accumulation. Explicitly synchronized E/H. Final host-side modal decomposition and array serialization are outside the CUDA intervals."
+          }
+        }
+      }
+    },
+    {
+      "job_id": "40a0d8567ab34f11ac348316c489e37a",
+      "target": "cpu",
+      "width_um": 0.375,
+      "study_sha256": "81b7e9967ca5ad6cc5e52e61e5ed2bbc883a133f56f238533c3c6bd61bd855d9",
+      "completed_export_sha256": "1f38829d704b204f8069066791b667841531810d9eab8655625e601e1aae2eab",
+      "rows": [
+        {
+          "wavelength_um": 1.5,
+          "valid": false,
+          "reasons": [
+            "Single-mode reconstruction residual above 0.20"
+          ],
+          "r_real": 0.21809753352845526,
+          "r_imag": 0.18480884185958021,
+          "R": 0.08172084216067499,
+          "r_phase_rad": null,
+          "t_real": -0.8389359332206424,
+          "t_imag": 0.40426777287465576,
+          "T": 0.8672459322338245,
+          "t_phase_rad": null,
+          "maximum_residual": 0.22993098706566856,
+          "condition": 198.79331299875557,
+          "late_change": 0.0000032053901210157932,
+          "analytic_reference_phase_error_rad": 0.0675025941163664,
+          "reference_center_modal_difference_rad": -0.009246106831195566
+        },
+        {
+          "wavelength_um": 1.55,
+          "valid": false,
+          "reasons": [
+            "Single-mode reconstruction residual above 0.20"
+          ],
+          "r_real": 0.2920618954042888,
+          "r_imag": 0.05649464149066162,
+          "R": 0.08849179526430412,
+          "r_phase_rad": null,
+          "t_real": -0.521145190237585,
+          "t_imag": 0.7677926891447963,
+          "T": 0.8610979228119663,
+          "t_phase_rad": null,
+          "maximum_residual": 0.227334388841691,
+          "condition": 199.00550981904064,
+          "late_change": 0.00000474867378161306,
+          "analytic_reference_phase_error_rad": 0.060608411334825876,
+          "reference_center_modal_difference_rad": -0.0010941556622474328
+        },
+        {
+          "wavelength_um": 1.6,
+          "valid": false,
+          "reasons": [
+            "Single-mode reconstruction residual above 0.20"
+          ],
+          "r_real": 0.294104946386532,
+          "r_imag": -0.0872795803955562,
+          "R": 0.09411544464304923,
+          "r_phase_rad": null,
+          "t_real": -0.09668834037676258,
+          "t_imag": 0.9201081054711718,
+          "T": 0.8559475609185618,
+          "t_phase_rad": null,
+          "maximum_residual": 0.22524879693818498,
+          "condition": 199.2391076469661,
+          "late_change": 0.000004926704513391901,
+          "analytic_reference_phase_error_rad": 0.05458463049876275,
+          "reference_center_modal_difference_rad": 0.005767738873207036
+        }
+      ],
+      "probes": [
+        {
+          "frame": 2,
+          "time_fs": 65.80645723437348,
+          "quantity": "ez",
+          "indices": [
+            125,
+            72
+          ],
+          "value": 0
+        },
+        {
+          "frame": 2,
+          "time_fs": 65.80645723437348,
+          "quantity": "epsilon",
+          "indices": [
+            124,
+            72
+          ],
+          "value": 4
+        },
+        {
+          "frame": 6,
+          "time_fs": 153.54839795478358,
+          "quantity": "ez",
+          "indices": [
+            125,
+            72
+          ],
+          "value": 6083.98779296875
+        },
+        {
+          "frame": 6,
+          "time_fs": 153.54839795478358,
+          "quantity": "epsilon",
+          "indices": [
+            124,
+            72
+          ],
+          "value": 4
+        }
+      ],
+      "stage_timings": {
+        "reference": {
+          "seconds": 15.256258077999519,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290,
+          "performance": {
+            "schema": 1,
+            "acquisition_id": "725084ad2f8c4433afbac04761a2d26e",
+            "platform": "cpu",
+            "device": "TFRT_CPU_0",
+            "device_kind": "cpu",
+            "grid_shape": [
+              192,
+              144
+            ],
+            "cells": 27648,
+            "spacing_um": 0.041666666666666664,
+            "pml_cells": 18,
+            "steps": 2799,
+            "dt_seconds": 7.862181122498946e-17,
+            "simulated_time_fs": 220.06244961874552,
+            "compile_seconds": null,
+            "synchronized_step_seconds": 14.821427421000408,
+            "step_batches": 2,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_note": "CPU execution",
+            "kernel_active_seconds": null,
+            "kernel_count": null,
+            "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+            "stage_through_steps_seconds": 15.253195238001354,
+            "million_cell_steps_per_second": 5.221275239006405,
+            "scope": "Two native advance calls including JIT, source setup, stepping and monitor accumulation. Explicitly synchronized E/H. Final host-side modal decomposition and array serialization are outside the CUDA intervals."
+          }
+        },
+        "device": {
+          "seconds": 5.5344688830009545,
+          "device_kind": "cpu",
+          "actual_platform": "cpu",
+          "steps": 2799,
+          "dt_fs": 0.07862181122498946,
+          "initial_window_steps": 2290,
+          "performance": {
+            "schema": 1,
+            "acquisition_id": "06b6b12d8b474f3cbbab84151abb059c",
+            "platform": "cpu",
+            "device": "TFRT_CPU_0",
+            "device_kind": "cpu",
+            "grid_shape": [
+              192,
+              144
+            ],
+            "cells": 27648,
+            "spacing_um": 0.041666666666666664,
+            "pml_cells": 18,
+            "steps": 2799,
+            "dt_seconds": 7.862181122498946e-17,
+            "simulated_time_fs": 220.06244961874552,
+            "compile_seconds": null,
+            "synchronized_step_seconds": 4.912664941995899,
+            "step_batches": 2,
+            "cuda_event_elapsed_seconds": null,
+            "cuda_event_note": "CPU execution",
+            "kernel_active_seconds": null,
+            "kernel_count": null,
+            "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+            "stage_through_steps_seconds": 5.531680403000792,
+            "million_cell_steps_per_second": 15.752499491357455,
+            "scope": "Two native advance calls including JIT, source setup, stepping and monitor accumulation. Explicitly synchronized E/H. Final host-side modal decomposition and array serialization are outside the CUDA intervals."
+          }
+        }
+      }
+    }
+  ],
+  "checks": [
+    "explicit CPU target",
+    "invalid source spacing",
+    "physical boundary edit and undo",
+    "save and reopen",
+    "gap length edited at both terminals",
+    "true electric field and dielectric samples",
+    "retained unqualified spectrum and masked phases",
+    "signed raw complex coefficients",
+    "390 and 1440 px",
+    "design and measured-code downloads"
+  ],
+  "screenshot_sha256": "18aa2168fa230337c03f64397ce2eb67c436771f183377d61939ab30802a7606"
+}

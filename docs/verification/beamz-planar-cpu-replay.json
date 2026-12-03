@@ -1,9 +1,9 @@
 {
   "schema": "isophotonix-beamz-planar-export-replay-v1",
-  "project_id": "176feee4967f4c35bd3f99762143910d",
+  "project_id": "006f724977054c1a9ff9fd87f41f35ee",
   "study_type": "beamz-planar",
   "solver": "beamz",
-  "bundle_sha256": "7af764e125df085e3428fe278d9cb90251a852897e22d6fed7b3fb05acf03c84",
+  "bundle_sha256": "c745ef707e47e58ce884a7201822666e08052c8607bd975e0f6211d49b9f2e60",
   "reference_device": "CPU / BeamZ JAX",
   "replays": {
     "python": {
@@ -54,7 +54,7 @@
       "device": "CPU / BeamZ JAX",
       "timings": {
         "reference": {
-          "seconds": 20.982907195000735,
+          "seconds": 13.091119559001527,
           "device_kind": "cpu",
           "actual_platform": "cpu",
           "steps": 2799,
@@ -62,7 +62,7 @@
           "initial_window_steps": 2290,
           "performance": {
             "schema": 1,
-            "acquisition_id": "4d19245bcf7a4fd99a2a5deb464ceb4d",
+            "acquisition_id": "34b9c505b26e414dab9db176b6089c11",
             "platform": "cpu",
             "device": "TFRT_CPU_0",
             "device_kind": "cpu",
@@ -77,20 +77,20 @@
             "dt_seconds": 7.862181122498946e-17,
             "simulated_time_fs": 220.06244961874552,
             "compile_seconds": null,
-            "synchronized_step_seconds": 20.506984022002143,
+            "synchronized_step_seconds": 12.743376442998851,
             "step_batches": 2,
             "cuda_event_elapsed_seconds": null,
             "cuda_event_note": "CPU execution",
             "kernel_active_seconds": null,
             "kernel_count": null,
             "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
-            "stage_through_steps_seconds": 20.977643065998564,
-            "million_cell_steps_per_second": 3.773677880519681,
+            "stage_through_steps_seconds": 13.087461054001324,
+            "million_cell_steps_per_second": 6.072703913766583,
             "scope": "Two native advance calls including JIT, source setup, stepping and monitor accumulation. Explicitly synchronized E/H. Final host-side modal decomposition and array serialization are outside the CUDA intervals."
           }
         },
         "device": {
-          "seconds": 7.076090883998404,
+          "seconds": 5.100442826998915,
           "device_kind": "cpu",
           "actual_platform": "cpu",
           "steps": 2799,
@@ -98,7 +98,7 @@
           "initial_window_steps": 2290,
           "performance": {
             "schema": 1,
-            "acquisition_id": "10108159859d4291bb3912676b053637",
+            "acquisition_id": "b80fdd0529054a519b3cb913ea8cd01d",
             "platform": "cpu",
             "device": "TFRT_CPU_0",
             "device_kind": "cpu",
@@ -113,15 +113,15 @@
             "dt_seconds": 7.862181122498946e-17,
             "simulated_time_fs": 220.06244961874552,
             "compile_seconds": null,
-            "synchronized_step_seconds": 6.557187727001292,
+            "synchronized_step_seconds": 4.478226346996962,
             "step_batches": 2,
             "cuda_event_elapsed_seconds": null,
             "cuda_event_note": "CPU execution",
             "kernel_active_seconds": null,
             "kernel_count": null,
             "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
-            "stage_through_steps_seconds": 7.072943342998769,
-            "million_cell_steps_per_second": 11.80182041781961,
+            "stage_through_steps_seconds": 5.096729722998134,
+            "million_cell_steps_per_second": 17.280670069724035,
             "scope": "Two native advance calls including JIT, source setup, stepping and monitor accumulation. Explicitly synchronized E/H. Final host-side modal decomposition and array serialization are outside the CUDA intervals."
           }
         }
@@ -175,7 +175,7 @@
       "device": "CPU / BeamZ JAX",
       "timings": {
         "reference": {
-          "seconds": 18.552696075999847,
+          "seconds": 12.874052991999633,
           "device_kind": "cpu",
           "actual_platform": "cpu",
           "steps": 2799,
@@ -183,7 +183,7 @@
           "initial_window_steps": 2290,
           "performance": {
             "schema": 1,
-            "acquisition_id": "6fa5e17770414b8fab1c12bb932c6b3e",
+            "acquisition_id": "3673fae727a946c4a71ae19a7a7774e5",
             "platform": "cpu",
             "device": "TFRT_CPU_0",
             "device_kind": "cpu",
@@ -198,20 +198,20 @@
             "dt_seconds": 7.862181122498946e-17,
             "simulated_time_fs": 220.06244961874552,
             "compile_seconds": null,
-            "synchronized_step_seconds": 17.917541771003016,
+            "synchronized_step_seconds": 12.518808717002685,
             "step_batches": 2,
             "cuda_event_elapsed_seconds": null,
             "cuda_event_note": "CPU execution",
             "kernel_active_seconds": null,
             "kernel_count": null,
             "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
-            "stage_through_steps_seconds": 18.54777855899738,
-            "million_cell_steps_per_second": 4.319049621262188,
+            "stage_through_steps_seconds": 12.870729803002178,
+            "million_cell_steps_per_second": 6.181638664619546,
             "scope": "Two native advance calls including JIT, source setup, stepping and monitor accumulation. Explicitly synchronized E/H. Final host-side modal decomposition and array serialization are outside the CUDA intervals."
           }
         },
         "device": {
-          "seconds": 7.119053417998657,
+          "seconds": 4.7055497449982795,
           "device_kind": "cpu",
           "actual_platform": "cpu",
           "steps": 2799,
@@ -219,7 +219,7 @@
           "initial_window_steps": 2290,
           "performance": {
             "schema": 1,
-            "acquisition_id": "4ffb87a08a0a4b85804c12837182a900",
+            "acquisition_id": "a03501c813574900b6785d680e7b7593",
             "platform": "cpu",
             "device": "TFRT_CPU_0",
             "device_kind": "cpu",
@@ -234,15 +234,15 @@
             "dt_seconds": 7.862181122498946e-17,
             "simulated_time_fs": 220.06244961874552,
             "compile_seconds": null,
-            "synchronized_step_seconds": 6.599662811997405,
+            "synchronized_step_seconds": 4.121116778002033,
             "step_batches": 2,
             "cuda_event_elapsed_seconds": null,
             "cuda_event_note": "CPU execution",
             "kernel_active_seconds": null,
             "kernel_count": null,
             "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
-            "stage_through_steps_seconds": 7.112646644000051,
-            "million_cell_steps_per_second": 11.72586451830843,
+            "stage_through_steps_seconds": 4.702180520002003,
+            "million_cell_steps_per_second": 18.778102191396293,
             "scope": "Two native advance calls including JIT, source setup, stepping and monitor accumulation. Explicitly synchronized E/H. Final host-side modal decomposition and array serialization are outside the CUDA intervals."
           }
         }
