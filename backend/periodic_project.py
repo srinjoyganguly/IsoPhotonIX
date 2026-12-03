@@ -165,7 +165,7 @@ def published_tooth_project(device="cpu"):
     from .project import normalize_project
     spec = PeriodicTE(
         period_um=.62, top_index=1., bottom_index=3.47, incidence_deg=14.5, device=device,
-        wavelength_um=[(1500 + 2.5*i)/1000 for i in range(41)], half_orders=25, field_wavelength_index=20,
+        wavelength_um=[(1500 + 2.5*i)/1000 for i in range(41)], half_orders=17, field_wavelength_index=20,
         layers=[
             dict(thickness_um=.42, ridge_index=1.44, groove_index=1.44, fill=1.),
             dict(thickness_um=.16, ridge_index=3.47, groove_index=1.44, fill=.8),

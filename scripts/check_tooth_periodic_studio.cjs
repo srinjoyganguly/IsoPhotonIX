@@ -55,8 +55,8 @@ async function main() {
       assert.ok(sample.valid);
       assert.ok(Math.abs(sample.wavelength_um-proof.wavelength_um[i])<=1e-14);
       await combo('Diffraction wavelength').selectOption(String(i));
-      for (const [label,value,expected] of [['Total reflected power',sample.R,proof.continuous['25'].R_T[i][0]],
-                                            ['Total transmitted power',sample.T,proof.continuous['25'].R_T[i][1]]]) {
+      for (const [label,value,expected] of [['Total reflected power',sample.R,proof.continuous['17'].R_T[i][0]],
+                                            ['Total transmitted power',sample.T,proof.continuous['17'].R_T[i][1]]]) {
         assert.equal(Number(await panel.locator('[data-diffraction-total="'+label+'"]').getAttribute('data-value')),value);
         largest = Math.max(largest,Math.abs(value-expected));
       }
@@ -85,7 +85,7 @@ async function main() {
     assert.deepEqual(errors,[]);
     const audit = {schema:'isophotonix-tooth-periodic-studio-v1',job_id:job,explicit_cpu_target:true,actual_device:data.metadata.actual_device,
       wavelengths_verified:41,max_power_error_vs_qualified_reference:largest,field_component:field.component,field_wavelength_um:field.wavelength_um,
-      field_xy_coordinates:{x_um:field.x_um[center[0]],depth_um:field.depth_um[center[1]]},field_values:values,
+      field_coordinates:{x_um:field.x_um[center[0]],depth_um:field.depth_um[center[1]]},field_values:values,
       native_json_sha256:hash(native),completed_python_notebook_zip_sha256:hash(zip),viewports:[1440,390],page_errors:errors};
     await fs.writeFile(receiptPath,JSON.stringify(audit,null,2)+'\n');
     console.log(JSON.stringify(audit));

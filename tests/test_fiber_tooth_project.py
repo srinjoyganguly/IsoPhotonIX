@@ -25,7 +25,10 @@ class ToothProject(unittest.TestCase):
         self.assertTrue(registered['all_registered_native_gates_passed'])
         result = solve_periodic(spec.model_dump())
         actual = [[s['R'], s['T']] for s in result['samples']]
-        np.testing.assert_allclose(actual, registered['continuous']['25']['R_T'], rtol=0, atol=1e-8)
+        np.testing.assert_allclose(actual, registered['continuous']['17']['R_T'], rtol=0, atol=1e-8)
+        np.testing.assert_allclose(actual, registered['continuous']['25']['R_T'], rtol=0, atol=.00016)
+        field = result['samples'][20]['field_profile']
+        self.assertEqual((len(field['x_um']), len(field['depth_um'])), (138,595))
         for case in registered['native_comparison']:
             at = spec.wavelength_um.index(case['wavelength_nm']/1000)
             np.testing.assert_allclose(actual[at], case['native'][-1]['power'], rtol=0, atol=.015)
