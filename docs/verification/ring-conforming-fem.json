@@ -1,0 +1,325 @@
+{
+  "protocol_sha256": "ab427f5958599314ef85af5e0254c22e7025ae9f4508f267ac5eb81ed5577710",
+  "source_sha256": "6ab4f12fe09018588d7a159d0525f7d54c4106cc327197475bedb50041dfba4c",
+  "geometry_builder_and_pec_test_sha256": "f0d1f7e403599c05b45de75e48e09ba2166877f52d9a313e6dd67a3e104d4ad5",
+  "femwell_version": "0.1.12",
+  "skfem_version": "12.0.2",
+  "wavelength_um": 1.5483870967741937,
+  "native_operator_receipt_sha256": "cb8b9bc23a2a8b83fee8401386cc4f90871a614936150223acc2734b42309580",
+  "silicon_width_um": 0.4,
+  "silicon_height_um": 0.18,
+  "refractive_indices": {
+    "si": 3.48,
+    "oxide": 1.44,
+    "upper_air": 1.0
+  },
+  "analytic_controls": {
+    "1": {
+      "analytic_neff": 2.4151396037404456,
+      "measured_neff": 2.4151627258787562,
+      "absolute_error": 2.312213831068277e-05,
+      "a_um": 1.2,
+      "b_um": 0.6,
+      "index": 2.5,
+      "wavelength_um": 1.55,
+      "element_order": 1
+    },
+    "2": {
+      "analytic_neff": 2.4151396037404456,
+      "measured_neff": 2.4151396032455508,
+      "absolute_error": 4.948947918137492e-10,
+      "a_um": 1.2,
+      "b_um": 0.6,
+      "index": 2.5,
+      "wavelength_um": 1.55,
+      "element_order": 2
+    }
+  },
+  "cases": {
+    "order1-height8-span3-flip0": {
+      "order": 1,
+      "over_height": 8,
+      "span_um": 3,
+      "flipped": false,
+      "actual_element_areas_um2": [
+        0.07199999999999998,
+        4.2299999999999995,
+        4.698
+      ],
+      "expected_areas_um2": [
+        0.072,
+        4.2299999999999995,
+        4.698000000000001
+      ],
+      "elapsed_seconds": 4.521386303000327,
+      "modes": [
+        {
+          "neff": 1.905424753595023,
+          "imag": 0.0,
+          "te": 0.9383313664733569
+        },
+        {
+          "neff": 1.4143240983038357,
+          "imag": 0.0,
+          "te": 0.028750083470473378
+        },
+        {
+          "neff": 1.353035385886721,
+          "imag": 0.0,
+          "te": 0.9974680132764904
+        }
+      ],
+      "tracked": true,
+      "tracked_neff": 1.905424753595023,
+      "elements": 3312,
+      "dofs": 6789,
+      "peak_RSS_MiB": 148.5234375
+    },
+    "order1-height14-span3-flip0": {
+      "order": 1,
+      "over_height": 14,
+      "span_um": 3,
+      "flipped": false,
+      "actual_element_areas_um2": [
+        0.07200000000000001,
+        4.23,
+        4.698
+      ],
+      "expected_areas_um2": [
+        0.072,
+        4.2299999999999995,
+        4.698000000000001
+      ],
+      "elapsed_seconds": 13.15042150500085,
+      "modes": [
+        {
+          "neff": 1.910609056127465,
+          "imag": 0.0,
+          "te": 0.9403255891821557
+        },
+        {
+          "neff": 1.4141058307401764,
+          "imag": 0.0,
+          "te": 0.028381937852488263
+        },
+        {
+          "neff": 1.3531632142808518,
+          "imag": 0.0,
+          "te": 0.9976962317749921
+        }
+      ],
+      "tracked": true,
+      "tracked_neff": 1.910609056127465,
+      "elements": 6048,
+      "dofs": 12319,
+      "peak_RSS_MiB": 197.69140625
+    },
+    "order2-height6-span3-flip0": {
+      "order": 2,
+      "over_height": 6,
+      "span_um": 3,
+      "flipped": false,
+      "actual_element_areas_um2": [
+        0.07200000000000001,
+        4.23,
+        4.698
+      ],
+      "expected_areas_um2": [
+        0.072,
+        4.2299999999999995,
+        4.698000000000001
+      ],
+      "elapsed_seconds": 18.464434813999105,
+      "modes": [
+        {
+          "neff": 1.9148841407468786,
+          "imag": 0.0,
+          "te": 0.9422451908898851
+        },
+        {
+          "neff": 1.4139361955188667,
+          "imag": 0.0,
+          "te": 0.02719003531377471
+        },
+        {
+          "neff": 1.3533701238478029,
+          "imag": 0.0,
+          "te": 0.9996368996930733
+        }
+      ],
+      "tracked": true,
+      "tracked_neff": 1.9148841407468786,
+      "elements": 2368,
+      "dofs": 16853,
+      "peak_RSS_MiB": 223.3671875
+    },
+    "order2-height10-span3-flip0": {
+      "order": 2,
+      "over_height": 10,
+      "span_um": 3,
+      "flipped": false,
+      "actual_element_areas_um2": [
+        0.07200000000000001,
+        4.23,
+        4.698
+      ],
+      "expected_areas_um2": [
+        0.072,
+        4.2299999999999995,
+        4.698000000000001
+      ],
+      "elapsed_seconds": 31.362254325000322,
+      "modes": [
+        {
+          "neff": 1.9146299433541452,
+          "imag": 0.0,
+          "te": 0.9421463970128146
+        },
+        {
+          "neff": 1.4138278680346152,
+          "imag": 0.0,
+          "te": 0.027032056486415493
+        },
+        {
+          "neff": 1.3533709109803975,
+          "imag": 0.0,
+          "te": 0.9996382169836767
+        }
+      ],
+      "tracked": true,
+      "tracked_neff": 1.9146299433541452,
+      "elements": 4000,
+      "dofs": 28361,
+      "peak_RSS_MiB": 315.01953125
+    },
+    "order2-height14-span3-flip0": {
+      "order": 2,
+      "over_height": 14,
+      "span_um": 3,
+      "flipped": false,
+      "actual_element_areas_um2": [
+        0.07200000000000001,
+        4.23,
+        4.698
+      ],
+      "expected_areas_um2": [
+        0.072,
+        4.2299999999999995,
+        4.698000000000001
+      ],
+      "elapsed_seconds": 47.01821881400065,
+      "modes": [
+        {
+          "neff": 1.9145242224576224,
+          "imag": 0.0,
+          "te": 0.9420905351973342
+        },
+        {
+          "neff": 1.4137888653077446,
+          "imag": 0.0,
+          "te": 0.02697778422911465
+        },
+        {
+          "neff": 1.353370859626078,
+          "imag": 0.0,
+          "te": 0.9996386783699771
+        }
+      ],
+      "tracked": true,
+      "tracked_neff": 1.9145242224576224,
+      "elements": 6048,
+      "dofs": 42781,
+      "peak_RSS_MiB": 432.79296875
+    },
+    "order2-height14-span4-flip1": {
+      "order": 2,
+      "over_height": 14,
+      "span_um": 4,
+      "flipped": true,
+      "actual_element_areas_um2": [
+        0.07200000000000001,
+        7.640000000000001,
+        8.288
+      ],
+      "expected_areas_um2": [
+        0.072,
+        7.64,
+        8.288
+      ],
+      "elapsed_seconds": 69.73373655199975,
+      "modes": [
+        {
+          "neff": 1.914524284058798,
+          "imag": 0.0,
+          "te": 0.9420905662847135
+        },
+        {
+          "neff": 1.4216229275644596,
+          "imag": 0.0,
+          "te": 0.013482041903245366
+        },
+        {
+          "neff": 1.3913342955347638,
+          "imag": 0.0,
+          "te": 0.9998623290406539
+        }
+      ],
+      "tracked": true,
+      "tracked_neff": 1.914524284058798,
+      "elements": 7452,
+      "dofs": 52657,
+      "peak_RSS_MiB": 524.7421875
+    }
+  },
+  "qualified": false,
+  "high_order_finite_range": [
+    1.9145242224576224,
+    1.9146299433541452
+  ],
+  "high_order_spread": 0.00010572089652272076,
+  "wide_box_flipped_diagonal_difference": 6.160117549391941e-08,
+  "order1_vs_order2_finest_difference": 0.003915166330157538,
+  "coarse_comparison": {
+    "20": {
+      "continuous": {
+        "zero_index": 1.917563660224701,
+        "half_index": 1.9208163461114,
+        "half_cell_error_reduction_range": [
+          -0.003252685886699025,
+          -0.003252685886699025
+        ],
+        "ranking": "unresolved"
+      },
+      "full": {
+        "zero_index": 1.9272937141525253,
+        "half_index": 1.9306041505058678,
+        "half_cell_error_reduction_range": [
+          -0.003310436353342494,
+          -0.003310436353342494
+        ],
+        "ranking": "unresolved"
+      }
+    },
+    "24": {
+      "continuous": {
+        "zero_index": 1.9058241500722681,
+        "half_index": 1.9245381385816316,
+        "half_cell_error_reduction_range": [
+          -0.0013138437386548407,
+          -0.0011024019456093992
+        ],
+        "ranking": "unresolved"
+      },
+      "full": {
+        "zero_index": 1.9123894336885503,
+        "half_index": 1.9313298573553808,
+        "half_cell_error_reduction_range": [
+          -0.014670846128686188,
+          -0.014459404335640746
+        ],
+        "ranking": "unresolved"
+      }
+    }
+  },
+  "scope": "Independent full-vector, axially continuous, physical straight guide with interface-conforming triangles. This finite refinement bracket constrains local phase-index errors; it does not identify a resonant scattering site or replace the loaded-ring time-domain measurements."
+}
