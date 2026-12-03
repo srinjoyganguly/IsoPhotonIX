@@ -248,6 +248,7 @@ frontend/src/GuideExperimentControls.tsx
 frontend/src/HierarchicalCircuit.tsx
 frontend/src/HierarchicalField.tsx
 frontend/src/HierarchyGpuEvidence.tsx
+frontend/src/HierarchyPortField.tsx
 frontend/src/ImportMeasuredMaterial.tsx
 frontend/src/LayoutProbe.tsx
 frontend/src/LocalGuides.tsx
