@@ -14,6 +14,10 @@ async function main() {
       page.setDefaultTimeout(90000);
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
+      page.on('response',async response => {
+        if(response.status()>=400 && new URL(response.url()).pathname.startsWith('/api/'))
+          console.error('Studio response',response.status(),new URL(response.url()).pathname,(await response.text()).slice(0,600));
+      });
       const button = name => page.getByRole('button',{name,exact:true});
       await page.goto(origin);
       await page.getByLabel('Project name',{exact:true}).fill('Wider planar validation '+id+' '+Date.now());
@@ -41,7 +45,11 @@ async function main() {
       } else {
         assert.equal(objects.length,2);
       }
-      const [code] = await Promise.all([page.waitForEvent('download'),button('Export Python + notebook').click()]);
+      const exportCode=button('Export Python + notebook');
+      await exportCode.waitFor();
+      await page.waitForFunction(()=>[...document.querySelectorAll('button')].some(b=>b.textContent==='Export Python + notebook' && !b.disabled),{},{timeout:30000})
+        .catch(async error=>{throw new Error(error.message+' '+(await page.locator('main').innerText()).slice(-5000));});
+      const [code] = await Promise.all([page.waitForEvent('download'),exportCode.click()]);
       assert((await fs.readFile(await code.path())).toString('latin1').includes('study.ipynb'));
       assert.deepEqual(errors,[]);
       records.push({id,objects:objects.map(o=>({id:o.id,length_um:o.size.x,width_um:o.size.y,index:o.refractive_index})),device:study.device,exported_program:true});

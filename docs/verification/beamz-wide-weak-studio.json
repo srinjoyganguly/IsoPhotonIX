@@ -1,0 +1,48 @@
+{
+  "records": [
+    {
+      "id": "wide-gap",
+      "objects": [
+        {
+          "id": "launch",
+          "length_um": 3.9375,
+          "width_um": 1.5,
+          "index": 2
+        },
+        {
+          "id": "receive",
+          "length_um": 3.9375,
+          "width_um": 1.5,
+          "index": 2
+        }
+      ],
+      "device": "cpu",
+      "exported_program": true
+    },
+    {
+      "id": "weak-insert",
+      "objects": [
+        {
+          "id": "launch",
+          "length_um": 3.75,
+          "width_um": 1.5,
+          "index": 2
+        },
+        {
+          "id": "receive",
+          "length_um": 3.75,
+          "width_um": 1.5,
+          "index": 2
+        },
+        {
+          "id": "segment",
+          "length_um": 0.5,
+          "width_um": 1.5,
+          "index": 1.98
+        }
+      ],
+      "device": "cpu",
+      "exported_program": true
+    }
+  ]
+}
