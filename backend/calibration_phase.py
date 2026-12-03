@@ -1,7 +1,39 @@
 """Export plane-registered complex measurements and their original phase validity masks."""
 import csv
+import gzip
+import hashlib
+from pathlib import Path
 import io
 import math
+
+
+PACKED_PHASE = {
+    "v014-ring-phase-baseline.json": [
+        314435,
+        "f4a79cae2c6f44f7ec9c913dd8826e21ec43e42e05b31cea3069115da0c5291d"
+    ],
+    "v014-ring-phase-wall-r16-t6000.json": [
+        153786,
+        "48aae5f905518b2d250c465df172bb8a1d66f49f3ed8c799c60828c91e13e160"
+    ],
+    "v014-ring-phase-tidy3d.json": [
+        160875,
+        "df3c6580749cdf6c5fd4f075d809bbe0b888bedf68c9b645ac0117d4ca6a5a48"
+    ]
+}
+
+
+def phase_bytes(path):
+    """Read the original signed report, checking the inflated bytes against their acquisition."""
+    path = Path(path)
+    if path.name not in PACKED_PHASE:
+        return path.read_bytes()
+    size, expected = PACKED_PHASE[path.name]
+    with gzip.open(path.with_suffix(".json.gz"), "rb") as stream:
+        data = stream.read(size + 1)
+    if len(data) != size or hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError("The historical circuit phase report differs from its recorded source.")
+    return data
 
 
 def registered_csv(study):

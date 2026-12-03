@@ -234,12 +234,13 @@ def runtime_files():
             mirror='-mirror' if route['domain']=='mirror-y' else ''
             selected.add(f"docs/verification/v014-grating-memory-{route['geometry']}{mirror}-r{route['resolution']}.json")
     spatial=json.loads((ROOT/'docs/verification/v012-calibrated-index.json').read_text())
+    from backend.calibration_phase import PACKED_PHASE
     for group in spatial.values():
         for study in group.get('phase_studies',[]):
             name=study['receipt']
             if not re.fullmatch(r'v014-(?:ring|grating)-phase[-a-z0-9]*[.]json',name):
                 raise ValueError('Invalid phase report filename.')
-            selected.add('docs/verification/'+name)
+            selected.add('docs/verification/'+name+('.gz' if name in PACKED_PHASE else ''))
     for case in ('coupler','splitter'):
         for name in (f'v012-{case}-phase.json',f'v014-{case}-polygon-phase.json'):
             phase_file='docs/verification/'+name

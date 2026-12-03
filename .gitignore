@@ -227,3 +227,8 @@ test-results/
 /examples/metric-gratings/compact-source-1.json
 /examples/metric-gratings/compact-source-2.json
 /examples/metric-gratings/compact-source-3.json
+
+# Original signed ring reports retained locally and in the immutable public catalog.
+/docs/verification/v014-ring-phase-baseline.json
+/docs/verification/v014-ring-phase-wall-r16-t6000.json
+/docs/verification/v014-ring-phase-tidy3d.json

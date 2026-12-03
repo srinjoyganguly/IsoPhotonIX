@@ -2981,6 +2981,42 @@
       ],
       "decoded_rgba_sha256": "f1c3361da490bb886744652dd9476e2076879a0cb000f4d83281260b6426024f",
       "preview_bytes": 89028
+    },
+    {
+      "path": "docs/verification/v014-ring-phase-baseline.json",
+      "revision": "5d426360f8d5ec19407c01781e56580d3611a69f",
+      "title": "v014-ring-phase-baseline",
+      "bytes": 314435,
+      "sha256": "f4a79cae2c6f44f7ec9c913dd8826e21ec43e42e05b31cea3069115da0c5291d",
+      "git_blob": "14bc1d7c9f2cccae817db18e7684d722f1b15b25",
+      "role": "historical signed ring phase arrays",
+      "licensing": "IsoPhotonIX measurements under the project license. Vendor comparison values are attributed in the original study.",
+      "retrieval_checked": "2026-12-03",
+      "lossless_offline_copy": "docs/verification/v014-ring-phase-baseline.json.gz"
+    },
+    {
+      "path": "docs/verification/v014-ring-phase-wall-r16-t6000.json",
+      "revision": "5d426360f8d5ec19407c01781e56580d3611a69f",
+      "title": "v014-ring-phase-wall-r16-t6000",
+      "bytes": 153786,
+      "sha256": "48aae5f905518b2d250c465df172bb8a1d66f49f3ed8c799c60828c91e13e160",
+      "git_blob": "fdef36ecea0f0eafb2e73729a93fb4931fc36275",
+      "role": "historical signed ring phase arrays",
+      "licensing": "IsoPhotonIX measurements under the project license. Vendor comparison values are attributed in the original study.",
+      "retrieval_checked": "2026-12-03",
+      "lossless_offline_copy": "docs/verification/v014-ring-phase-wall-r16-t6000.json.gz"
+    },
+    {
+      "path": "docs/verification/v014-ring-phase-tidy3d.json",
+      "revision": "5d426360f8d5ec19407c01781e56580d3611a69f",
+      "title": "v014-ring-phase-tidy3d",
+      "bytes": 160875,
+      "sha256": "df3c6580749cdf6c5fd4f075d809bbe0b888bedf68c9b645ac0117d4ca6a5a48",
+      "git_blob": "4f22593f89b7874d19938063aa7d94762be1f301",
+      "role": "historical signed ring phase arrays",
+      "licensing": "IsoPhotonIX measurements under the project license. Vendor comparison values are attributed in the original study.",
+      "retrieval_checked": "2026-12-03",
+      "lossless_offline_copy": "docs/verification/v014-ring-phase-tidy3d.json.gz"
     }
   ],
   "calibration_arrays": {

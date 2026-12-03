@@ -17,7 +17,7 @@ from .storage import artifact, usage
 from .archive_io import copy_artifact, open_artifact
 from fastapi.staticfiles import StaticFiles
 
-from .calibration_phase import registered_csv
+from .calibration_phase import phase_bytes, registered_csv
 from .calibration_performance import stage_rows, timing_csv
 from .calibration_fields import field_plane
 from .calibrations import CASES, RING_MESHES, grating_meshes, reciprocal_ring_meshes, calibration_routes, Calibration, design_archive, result_zip
@@ -626,9 +626,10 @@ def download_phase(receipt: str):
     if not re.fullmatch(r'v014-(?:ring|grating)-phase[-a-z0-9]*[.]json',receipt):
         raise HTTPException(404,'Unknown registered phase study.')
     path=ROOT/'docs/verification'/receipt
-    if not path.is_file():
-        raise HTTPException(404,'Unknown registered phase study.')
-    study=json.loads(path.read_text())
+    try:
+        study=json.loads(phase_bytes(path))
+    except FileNotFoundError as exc:
+        raise HTTPException(404,'Unknown registered phase study.') from exc
     if study.get('component') not in ('ring','grating') or not study.get('native_samples'):
         raise HTTPException(404,'No registered wavelength samples in this report.')
     return Response(registered_csv(study),media_type='text/csv',

@@ -32,8 +32,10 @@ def subset(record, keys):
 def phase_studies():
     """Summaries only; full signed coefficients, plane registrations and masks are linked."""
     studies={'ring-3d':[],'grating-3d':[]}
-    for path in sorted(BASE.glob('v014-*-phase*.json')):
-        study=json.loads(path.read_text())
+    from backend.calibration_phase import PACKED_PHASE, phase_bytes
+    paths=set(BASE.glob('v014-*-phase*.json')) | {BASE/name for name in PACKED_PHASE}
+    for path in sorted(paths):
+        study=json.loads(phase_bytes(path))
         key=study.get('component','')+'-3d'
         if key not in studies or not study.get('native_samples'):
             continue
