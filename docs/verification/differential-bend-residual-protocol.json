@@ -1,0 +1,7 @@
+{
+ "schema":1,
+ "trigger":"At 1550 nm the Ansys r20 negative-x 250 um/c straight returned 1.12857485e-4 whole-volume residual against the preregistered 1e-4 threshold, despite a through-amplitude change 8.68e-5 and return-amplitude change 9.48e-6. Original qualification and masks are unchanged.",
+ "first_control":"At +/-x, repeat the 250 um/c compact Ansys r20 straight with the identical port cross section, source, outer CPML, grid, and field diagnostic. Extend the guide itself through the distant outer CPML; omit local attenuation. Verify source/plane identities, document terminal and path-length changes. A residual comparable within a factor of two supports a fixture-independent contribution but cannot prove its origin.",
+ "spatial_diagnostic":"At registered signed source and monitor planes, compare late-time synchronous mean fields with variance during the final 40 um/c. Save per-region total mean-square fractions (both E and H) and DC/coherent fractions for source slab, external PML, local damping supports and remaining interior. Compare the same no-load and damped straight terminal cases. Resolution 20, duration 250 um/c, both signs if feasible. Spatial patterns describe the observed residue. No removal of a DC or port residual is used to pass the sign-off threshold.",
+ "acceptance":"No phase, power or wavelength acceptance gate is changed by this analysis. Preserve the original signed measurements, terminal leakage, mask, timing, and explicit scientific limits."
+}

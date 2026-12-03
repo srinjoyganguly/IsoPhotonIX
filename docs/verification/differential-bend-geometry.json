@@ -1,0 +1,560 @@
+{
+  "schema": "isophotonix-differential-bend-geometry-audit-v1",
+  "method": "CPU double-precision coordinates and independent separable cosine-squared loss profiles. Compare the actual float32 split multiplier at the native dt. Each modal window and shifted source includes a one-cell halo. Count cells with positive physical core intersection and numerical loss rate >1e-10/um. Compare finite silicon area at three XY electric sampling offsets to R*w*angle+2*lead_length*w.",
+  "sha256_inputs": {
+    "docs/verification/differential-bend-protocol.json": "f7fb479a47ebe29de5cbcd8d68b4bebfdfaa472a01d9ff4e26583e99a7504310",
+    "docs/verification/differential-bend-termination-protocol.json": "f019ae2139b4dc831559b1bdcb1df82fa9db9c5dcf1b210738ea6a4c77957f05",
+    "docs/verification/differential-bend-aperture-protocol.json": "73fd13da3940394e593c2843672f1ad7035fd7f54bbe26dd2fd048d47035f8a6",
+    "scripts/differential_bend.py": "9dfa34abc55ec4a11769b660b52b211581b2c777d17344d85e3e6a3de8330dc6",
+    "scripts/isolated_ring_bend_material.py": "eb5e0edbce56c05219b927a6bc7eeeb929f1ab64f16f89235f984141baaf0821"
+  },
+  "mirror_method": "At each physical tangency compare the actual full float32 inverse-permittivity rows of the 90 and 270 degree devices, within \u00b10.50 um in x,y,z. Reflect native integer indices about x=0 at input and y=0 at output including the half-step offset for the Yee row. For R=diag(\u00b11,\u00b11,1) compare R eps_inverse R.T, which changes sign of off-diagonal xy/yx. The two loads start beyond this neighbourhood.",
+  "mirrored_transitions": [
+    {
+      "vendor": "lumerical",
+      "mesh": 20,
+      "scalars_compared": 88200,
+      "max_abs_delta_inverse_epsilon_r": {
+        "diagonal": 0.0,
+        "off_diagonal": 0.0
+      },
+      "within_1e_6_inverse_epsilon_r": true
+    },
+    {
+      "vendor": "lumerical",
+      "mesh": 24,
+      "scalars_compared": 146400,
+      "max_abs_delta_inverse_epsilon_r": {
+        "diagonal": 0.0,
+        "off_diagonal": 0.0
+      },
+      "within_1e_6_inverse_epsilon_r": true
+    },
+    {
+      "vendor": "tidy3d",
+      "mesh": 20,
+      "scalars_compared": 88200,
+      "max_abs_delta_inverse_epsilon_r": {
+        "diagonal": 0.0,
+        "off_diagonal": 0.0
+      },
+      "within_1e_6_inverse_epsilon_r": true
+    },
+    {
+      "vendor": "tidy3d",
+      "mesh": 24,
+      "scalars_compared": 150000,
+      "max_abs_delta_inverse_epsilon_r": {
+        "diagonal": 0.0,
+        "off_diagonal": 0.0
+      },
+      "within_1e_6_inverse_epsilon_r": true
+    }
+  ],
+  "cases": [
+    {
+      "case": "lumerical-20-90-x-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.09e-14
+    },
+    {
+      "case": "lumerical-20-90-x-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.24e-14
+    },
+    {
+      "case": "lumerical-20-90-y-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.09e-14
+    },
+    {
+      "case": "lumerical-20-90-y-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.29e-14
+    },
+    {
+      "case": "lumerical-20-90-arc-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 6.56e-09
+    },
+    {
+      "case": "lumerical-20-90-arc-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 6.56e-09
+    },
+    {
+      "case": "lumerical-20-90-isolation-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "lumerical-20-90-isolation-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "lumerical-20-270-x-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.09e-14
+    },
+    {
+      "case": "lumerical-20-270-x-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.24e-14
+    },
+    {
+      "case": "lumerical-20-270-y-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.09e-14
+    },
+    {
+      "case": "lumerical-20-270-y-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.29e-14
+    },
+    {
+      "case": "lumerical-20-270-arc-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 484,
+      "cross_sponge_other_core_xy_cells": [
+        26,
+        26
+      ],
+      "cross_sponge_peak_rate_per_um": 0.822273,
+      "within_area_check_2e_8_um2": false,
+      "max_area_residual_um2": 2.79e-08
+    },
+    {
+      "case": "lumerical-20-270-arc-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 729,
+      "cross_sponge_other_core_xy_cells": [
+        126,
+        126
+      ],
+      "cross_sponge_peak_rate_per_um": 7.1450336,
+      "within_area_check_2e_8_um2": false,
+      "max_area_residual_um2": 2.79e-08
+    },
+    {
+      "case": "lumerical-20-270-isolation-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 484
+    },
+    {
+      "case": "lumerical-20-270-isolation-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 729
+    },
+    {
+      "case": "lumerical-24-90-x-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.33e-15
+    },
+    {
+      "case": "lumerical-24-90-x-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 8.88e-16
+    },
+    {
+      "case": "lumerical-24-90-y-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 8.88e-16
+    },
+    {
+      "case": "lumerical-24-90-y-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.33e-15
+    },
+    {
+      "case": "lumerical-24-90-arc-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 2.66e-14
+    },
+    {
+      "case": "lumerical-24-90-arc-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 2.66e-14
+    },
+    {
+      "case": "lumerical-24-90-isolation-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "lumerical-24-90-isolation-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "lumerical-24-270-x-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.33e-15
+    },
+    {
+      "case": "lumerical-24-270-x-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 8.88e-16
+    },
+    {
+      "case": "lumerical-24-270-y-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 8.88e-16
+    },
+    {
+      "case": "lumerical-24-270-y-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.33e-15
+    },
+    {
+      "case": "lumerical-24-270-arc-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 729,
+      "cross_sponge_other_core_xy_cells": [
+        32,
+        32
+      ],
+      "cross_sponge_peak_rate_per_um": 0.5768246,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 6.22e-14
+    },
+    {
+      "case": "lumerical-24-270-arc-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 1089,
+      "cross_sponge_other_core_xy_cells": [
+        176,
+        176
+      ],
+      "cross_sponge_peak_rate_per_um": 6.75,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 6.04e-14
+    },
+    {
+      "case": "lumerical-24-270-isolation-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 729
+    },
+    {
+      "case": "lumerical-24-270-isolation-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 1089
+    },
+    {
+      "case": "tidy3d-20-90-x-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 2.66e-15
+    },
+    {
+      "case": "tidy3d-20-90-x-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.11e-15
+    },
+    {
+      "case": "tidy3d-20-90-y-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.11e-15
+    },
+    {
+      "case": "tidy3d-20-90-y-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.11e-15
+    },
+    {
+      "case": "tidy3d-20-90-arc-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 8.79e-14
+    },
+    {
+      "case": "tidy3d-20-90-arc-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 8.79e-14
+    },
+    {
+      "case": "tidy3d-20-90-isolation-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "tidy3d-20-90-isolation-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "tidy3d-20-270-x-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 2.66e-15
+    },
+    {
+      "case": "tidy3d-20-270-x-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.11e-15
+    },
+    {
+      "case": "tidy3d-20-270-y-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.11e-15
+    },
+    {
+      "case": "tidy3d-20-270-y-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.11e-15
+    },
+    {
+      "case": "tidy3d-20-270-arc-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.42e-13
+    },
+    {
+      "case": "tidy3d-20-270-arc-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.42e-13
+    },
+    {
+      "case": "tidy3d-20-270-isolation-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "tidy3d-20-270-isolation-moved",
+      "minimum_transverse_halo_clearance_um": 0.45,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "tidy3d-24-90-x-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.55e-14
+    },
+    {
+      "case": "tidy3d-24-90-x-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.91e-14
+    },
+    {
+      "case": "tidy3d-24-90-y-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.6e-14
+    },
+    {
+      "case": "tidy3d-24-90-y-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.91e-14
+    },
+    {
+      "case": "tidy3d-24-90-arc-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.69e-14
+    },
+    {
+      "case": "tidy3d-24-90-arc-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 2.04e-14
+    },
+    {
+      "case": "tidy3d-24-90-isolation-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "tidy3d-24-90-isolation-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "tidy3d-24-270-x-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.55e-14
+    },
+    {
+      "case": "tidy3d-24-270-x-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.91e-14
+    },
+    {
+      "case": "tidy3d-24-270-y-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.6e-14
+    },
+    {
+      "case": "tidy3d-24-270-y-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 3.91e-14
+    },
+    {
+      "case": "tidy3d-24-270-arc-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.65e-13
+    },
+    {
+      "case": "tidy3d-24-270-arc-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0,
+      "cross_sponge_other_core_xy_cells": [
+        0,
+        0
+      ],
+      "cross_sponge_peak_rate_per_um": 0.0,
+      "within_area_check_2e_8_um2": true,
+      "max_area_residual_um2": 1.69e-13
+    },
+    {
+      "case": "tidy3d-24-270-isolation-nominal",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0
+    },
+    {
+      "case": "tidy3d-24-270-isolation-moved",
+      "minimum_transverse_halo_clearance_um": 0.45833333,
+      "sponge_overlap_xy_cells": 0
+    }
+  ],
+  "case_count": 64,
+  "max_native_multiplier_residual": 2.9793415956547165e-08,
+  "transport": "For either signed tangent pair, laboratory +Ey becomes -Ex under +90 or -270 degrees. Identical orientation signs cancel in t270/t90. Absolute branch still requires an independent phase-index anchor.",
+  "root_spacing_at_1550nm": {
+    "lumerical": 0.15915494309189535,
+    "tidy3d": 0.09867606471697511
+  },
+  "limitation": "For the Ansys 270-degree fixture each sponge can attenuate the other guide within its own terminal. The arc, pre-terminal guide, source and monitor halos are clear. No-arc and moved-load controls remain essential. Geometry alone does not qualify a measured transfer."
+}

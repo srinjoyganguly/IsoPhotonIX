@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "scope": "Before inspecting any passive-sponge fields the independent grid review identified a z halo entering native outer CPML in the otherwise matched +/-1.75 um box. Preserve the existing single trial under datasets/differential-bend and use a fresh dataset for the primary campaign.",
+  "geometry": "All passive-sponge primary fixtures use z from -2.25 to +2.25 um, putting the 2 um modal aperture and its one-cell Yee collocation halo >=0.45 um away from external z CPML. The same transverse xy margins in the prior termination protocol apply. Native local CPML failure fixture retains its original shape and is diagnostic only.",
+  "centroid": "The raw pulse centroid may respond to broadband attenuation. Compare differential centroids after applying the same real raised-cosine bandpass to positive/negative Fourier components of both signals over 1.50\u20131.60 um. Also report the raw broadband diagnostic. Use a straight/curve measured modal phase slope on ascending vacuum k at 1548\u20131552 nm with a positive Fourier exponent; no commercial wavelength fitting."
+}
