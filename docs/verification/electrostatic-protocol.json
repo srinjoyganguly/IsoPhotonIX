@@ -1,0 +1,121 @@
+{
+  "schema": "isophotonix-electrostatic-cross-section-protocol",
+  "version": 1,
+  "problem": "Infinite x extrusion. Full-width perfect equipotential electrodes at bottom z=0 and top z=h; zero sidewall normal displacement. No free volume charge, real positive piecewise isotropic static permittivity.",
+  "solver": "Centered Cartesian finite volumes with harmonic material faces and half-cell electrode conductances. Sparse CPU direct solve. SI charges, energy and two capacitance calculations per unit x length.",
+  "registration": "Centered y; bottom-referenced z. Rectangles align to faces within numerical roundoff. No overlap or clipping. Each dielectric or background run spans at least two cells along its grid-normal direction.",
+  "grid_cells_yz": [
+    [
+      40,
+      20
+    ],
+    [
+      80,
+      40
+    ]
+  ],
+  "dimensions_um": {
+    "width": 4,
+    "height": 2
+  },
+  "potentials_V": {
+    "bottom": -1.2,
+    "top": 5.3
+  },
+  "cases": {
+    "vacuum_uniform": {
+      "background": 1,
+      "rectangles": []
+    },
+    "series": {
+      "background": 2,
+      "rectangles": [
+        [
+          -2,
+          2,
+          0,
+          0.8,
+          8
+        ]
+      ]
+    },
+    "parallel": {
+      "background": 2,
+      "rectangles": [
+        [
+          -1.6,
+          -0.4,
+          0,
+          2,
+          8
+        ]
+      ]
+    },
+    "fringing": {
+      "background": 2,
+      "rectangles": [
+        [
+          -1.5,
+          -0.5,
+          0,
+          0.8,
+          8
+        ],
+        [
+          -0.1,
+          1.3,
+          0.5,
+          1.5,
+          3.5
+        ]
+      ]
+    }
+  },
+  "independent_fringing": "Nodal conforming linear triangles. Two independent full-domain 160 by 80 FE discretizations with opposite fixed diagonals. Capacitance from nodal reaction, energy independently from triangle gradients. Compare bilinearly interpolated FV potential vs FE at four fixed vertices and centered D/(epsilon_0 epsilon_r) vs area-weighted FE element gradients at two fixed vertices.",
+  "potential_points_yz_um": [
+    [
+      -1,
+      0.4
+    ],
+    [
+      -0.3,
+      1
+    ],
+    [
+      0.7,
+      1
+    ],
+    [
+      1.6,
+      1.4
+    ]
+  ],
+  "field_points_yz_um": [
+    [
+      -0.3,
+      1
+    ],
+    [
+      0.8,
+      1
+    ]
+  ],
+  "gates": {
+    "C_charge_vs_energy_relative_max": 1e-9,
+    "relative_terminal_charge_imbalance_max": 1e-9,
+    "max_dimensionless_volume_flux_residual": 1e-9,
+    "uniform_series_parallel_C_both_meshes_relative_max": 1e-9,
+    "analytic_potentials_and_fields_normalized_max": 1e-9,
+    "fringing_two_FE_orientations_relative_C_max": 0.005,
+    "fringing_FV20_vs_FE_relative_C_max": 0.025,
+    "fringing_FV40_vs_FE_relative_C_max": 0.0125,
+    "fringing_FV_finer_to_coarser_C_relative_max": 0.015,
+    "point_potential_FV_vs_FE_abs_over_bias_max": 0.0125,
+    "sample_fringe_fields_abs_over_V_per_height_max": 0.09,
+    "terminal_bias_swap_and_offset_normalized_max": 1e-9,
+    "finite_arrays_required": true,
+    "invalid_geometry_and_bias_rejected": true
+  },
+  "bias_controls": "Fine-grid fringing device with terminals exchanged, and a second case with +17.25 V common offset. Signed E,D, individual electrode charges reverse on exchange and stay fixed under common offset. Energy and C invariant.",
+  "retained_evidence": "Raw FV primaries, two FE references, per-array metadata, checksums, hardware, timings, process peak resident memory and a small numerical receipt. Claims limited to the bounded open electrostatic problem. No vendor comparison, full-3D electrode edges, tensor materials, semiconductor, active devices or optical modulation."
+}
