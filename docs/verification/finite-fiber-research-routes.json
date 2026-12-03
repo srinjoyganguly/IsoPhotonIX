@@ -1,0 +1,22 @@
+{
+  "routes": [
+    {
+      "geometry": "tidy3d",
+      "material": "direct-yee",
+      "domain": "mirror-y",
+      "resolution": 12,
+      "proof": "finite-fiber-tidy-direct.json",
+      "arrays_sha256": "f29e9c515ebd07f5d5ac65eba58e05d4fb369723799b3caec6c2302cf752f475",
+      "memory_profile": null
+    },
+    {
+      "geometry": "tidy3d",
+      "material": "direct-yee",
+      "domain": "mirror-y",
+      "resolution": 16,
+      "proof": "finite-fiber-tidy-direct.json",
+      "arrays_sha256": "22771032e0df0748338c4300e10464d52dfb6860cb45d7536cf06ef01d823aba",
+      "memory_profile": "grating-memory-tidy3d-direct-mirror-r16.json"
+    }
+  ]
+}

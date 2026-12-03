@@ -41,20 +41,27 @@ RING_MESHES = {
 LAYOUT_CASES = ('layout-ports-2d','layout-ports-3d')
 
 
+def grating_research_routes():
+    path=ROOT/'docs/verification/finite-fiber-research-routes.json'
+    return json.loads(path.read_text())['routes'] if path.is_file() else []
+
+
+def grating_research_route(geometry,domain,material,resolution):
+    return next((r for r in grating_research_routes()
+                 if (r['geometry'],r['domain'],r['material'],r['resolution'])==(geometry,domain,material,resolution)),None)
+
+
 def grating_meshes(geometry, domain, material):
-    if material=='direct-yee' and geometry!='lumerical':
-        return []
     if geometry not in ('lumerical','tidy3d'):
-        return [] if domain=='mirror-y' else [12,16]
+        return [12,16] if domain=='full' and material=='volume-average' else []
     if domain=='mirror-y' and geometry=='lumerical' and material!='direct-yee':
         return []
-    defaults=[] if domain=='mirror-y' else [12,14]
+    defaults=[12,14] if domain=='full' and (material=='volume-average' or (geometry=='lumerical' and material=='direct-yee')) else []
     catalogue=ROOT/'docs/verification/v014-grating-meshes.json'
-    if catalogue.is_file():
-        routes=json.loads(catalogue.read_text())['qualified']
-        for row in routes:
-            if (row['geometry'],row['domain'],row['material'])==(geometry,domain,material):
-                defaults.append(row['resolution'])
+    previous=json.loads(catalogue.read_text())['qualified'] if catalogue.is_file() else []
+    for row in [*previous,*grating_research_routes()]:
+        if (row['geometry'],row['domain'],row['material'])==(geometry,domain,material):
+            defaults.append(row['resolution'])
     return sorted(set(defaults))
 
 
@@ -92,7 +99,7 @@ class Calibration(BaseModel):
     duration_um_c: float | None = Field(default=None, exclude_if=lambda v: v is None)
     ring_interface: Literal['legacy','exact-area','wall-tensor','reciprocal-wall'] | None = Field(default=None, exclude_if=lambda v: v is None)
     ring_material: Literal['constant','palik-ade'] | None = Field(default=None, exclude_if=lambda v: v is None)
-    grating_material_model: Literal['volume-average','direct-yee'] | None = Field(default=None, exclude_if=lambda v: v is None)
+    grating_material_model: Literal['volume-average','direct-yee','residual-depth-only'] | None = Field(default=None, exclude_if=lambda v: v is None)
     grating_domain: Literal['full','mirror-y'] | None = Field(default=None, exclude_if=lambda v: v is None)
     grating_resolve_return: bool | None = Field(default=None, exclude_if=lambda v: v is None)
     grating_spectrum: Literal['standard','dense'] | None = Field(default=None, exclude_if=lambda v: v is None)
@@ -144,8 +151,6 @@ class Calibration(BaseModel):
             ring = self.case == 'ring-3d'
             geometries = ('lumerical','tidy3d') if ring else ('compact','compact-narrow','compact-radiation','tidy3d','lumerical')
             self.geometry_3d = self.geometry_3d or geometries[0]
-            if self.grating_material_model=='direct-yee' and self.geometry_3d!='lumerical':
-                raise ValueError('Direct Yee-cell material sampling requires the Lumerical curved grating.')
             if self.geometry_3d not in geometries:
                 raise ValueError(f'Available {self.case} geometries: {", ".join(geometries)}.')
             if ring:
@@ -165,8 +170,13 @@ class Calibration(BaseModel):
                 raise ValueError('The measured dispersive ring uses the Lumerical geometry, exact area and 16 cells/µm.')
             if self.grating_spectrum=='dense' and (self.geometry_3d!='lumerical' or self.resolution!=12):
                 raise ValueError('The 21-sample spectrum requires the Lumerical grating at 12 cells/µm.')
-            if self.grating_resolve_return and (self.geometry_3d,self.grating_domain,self.resolution)!=('tidy3d','mirror-y',16):
-                raise ValueError('The bounded weak-return control uses the 16-cell Tidy3D mirror grating.')
+            research=grating_research_route(self.geometry_3d,self.grating_domain or 'full',self.grating_material_model or 'volume-average',self.resolution) if not ring else None
+            if research:
+                if self.grating_resolve_return is False:
+                    raise ValueError('These research meshes require the checked weak-return duration.')
+                self.grating_resolve_return=True
+            elif self.grating_resolve_return and (self.geometry_3d,self.grating_domain,self.resolution)!=('tidy3d','mirror-y',16):
+                raise ValueError('Select a measured weak-return duration control for this mesh and geometry.')
             if self.resolution not in meshes:
                 raise ValueError(f'Available {self.case} meshes: {meshes} cells/µm.')
             if ring and self.duration_um_c is None:
@@ -262,7 +272,15 @@ def specification(config):
                 helpers += ['scripts/ring_ade_stage.py','scripts/ring_palik_dispersion.py','docs/verification/v013-ring-project-audit.json']
         else:
             helpers += ['scripts/grating_mirror.py','scripts/grating_cuda_identity.py','scripts/grating_emission.py','scripts/lumerical_grating3d.py','scripts/grating_angular_spectrum.py', 'docs/verification/v012-grating-commercial-references.json','docs/verification/v012-grating-memory-budget.json']
-            if config.resolution >= 16 and config.geometry_3d in ('lumerical','tidy3d'):
+            research=grating_research_route(config.geometry_3d,config.grating_domain or 'full',
+                                           config.grating_material_model or 'volume-average',config.resolution)
+            if research:
+                args.append('--on-demand-memory')
+                if research['memory_profile']:
+                    helpers.append('docs/verification/'+research['memory_profile'])
+                if research['material']=='residual-depth-only':
+                    helpers.append('scripts/grating_residual_depth.py')
+            elif config.resolution >= 16 and config.geometry_3d in ('lumerical','tidy3d'):
                 mirror='-mirror' if config.grating_domain=='mirror-y' else ''
                 helpers += [f'docs/verification/v014-grating-memory-{config.geometry_3d}{mirror}-r{config.resolution}.json']
             if config.grating_spectrum=='dense':

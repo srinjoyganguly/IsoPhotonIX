@@ -571,11 +571,12 @@ def calibrated_presets():
                 receipts[case]['phase_check']=current[-1]
             checks.extend(current)
         receipts[case]['phase_checks']=checks
+    from .calibrations import grating_research_routes
     grating_options = {name:{domain:{material:grating_meshes(name,domain,material)
-                           for material in ('volume-average','direct-yee')}
+                           for material in ('volume-average','direct-yee','residual-depth-only')}
                            for domain in ('full','mirror-y')} for name in ('tidy3d','lumerical')}
     return [{'case':key,'name':title,'scope':scope,'routes':calibration_routes(key), 'evidence':receipts.get(key),
-             **({'grating_meshes':grating_options} if key=='grating-3d' else {}),
+             **({'grating_meshes':grating_options,'research_routes':grating_research_routes()} if key=='grating-3d' else {}),
              **({'ring_meshes':RING_MESHES,'reciprocal_meshes':{g:reciprocal_ring_meshes(g) for g in ('lumerical','tidy3d')}}
                 if key=='ring-3d' else {})}
             for key,(title,scope) in CASES.items()]

@@ -1,0 +1,43 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from backend.calibrations import Calibration, create_bundle, grating_research_routes
+from scripts.calibrate_finite_grating import memory_profile_name, settings
+
+ROOT=Path(__file__).resolve().parents[1]
+VERIFY=ROOT/'docs/verification'
+
+
+class MeasuredGratingRoutes(unittest.TestCase):
+    def test_each_exported_research_route_selects_the_recorded_physics(self):
+        routes=grating_research_routes()
+        self.assertTrue(routes)
+        for r in routes:
+            with self.subTest(route=(r['geometry'],r['material'],r['resolution'])):
+                proof=json.loads((VERIFY/r['proof']).read_text())
+                native=next(c for c in proof['cases'] if c['arrays_sha256']==r['arrays_sha256'])
+                self.assertEqual((r['geometry'],r['material'],r['resolution']),(native['geometry'],native['material'],native['mesh']))
+                self.assertTrue(all(native['valid_bins']))
+                self.assertTrue(all(s['settled'] and s['cuda_event_elapsed_seconds']>0 and s['steps']>0
+                                    for s in native['stages'].values()))
+                model=settings(r['geometry'],r['resolution'],r['material'],grating_domain=r['domain'],resolve_weak_return=True)
+                config=Calibration(case='grating-3d',solver='fdtdx',device='gpu',geometry_3d=r['geometry'],
+                                   grating_domain=r['domain'],grating_material_model=r['material'],resolution=r['resolution'])
+                self.assertTrue(config.grating_resolve_return)
+                with TemporaryDirectory() as scratch:
+                    folder=Path(scratch)/'program';create_bundle(config,folder)
+                    manifest=json.loads((folder/'manifest.json').read_text())
+                    self.assertIn('--resolve-weak-return',manifest['arguments'])
+                    self.assertIn('--on-demand-memory',manifest['arguments'])
+                    if r['memory_profile']:
+                        self.assertEqual(r['memory_profile'],memory_profile_name(model))
+                        self.assertTrue((folder/'source/docs/verification'/r['memory_profile']).is_file())
+                    if r['material']=='residual-depth-only':
+                        self.assertTrue((folder/'source/scripts/grating_residual_depth.py').is_file())
+
+    def test_unmeasured_full_width_direct_route_remains_unavailable(self):
+        with self.assertRaises(ValueError):
+            Calibration(case='grating-3d',solver='fdtdx',device='gpu',geometry_3d='tidy3d',
+                        grating_domain='full',grating_material_model='direct-yee',resolution=16)

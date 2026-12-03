@@ -13,7 +13,7 @@ import './calibratedComponents.css';
 type Evidence = { summary: string; dimension: string; routes: string[]; wavelengths_um: number[]; series: Series[];
   rejected?: {receipt:string;label:string;reason:string;diagnostic:string}[];
   limits: string; phase_check?:PhaseCheck;phase_checks?:PhaseCheck[]; phase_studies?:SpatialPhaseStudy[]; recorded?: {label:string; receipt:string;report:unknown;field?:FieldPlane;qualification?:string}[]; comparisons: {vendor: string; description: string; url: string}[] };
-type Preset = { case: string; name: string; scope: string; routes: string[]; ring_meshes?:Record<string,number[]>;reciprocal_meshes?:Record<string,number[]>;grating_meshes?: Record<string,Record<string,Record<string,number[]>>>; evidence?: Evidence };
+type Preset = { case: string; name: string; scope: string; routes: string[]; ring_meshes?:Record<string,number[]>;reciprocal_meshes?:Record<string,number[]>;research_routes?:{geometry:string;domain:string;material:string;resolution:number}[];grating_meshes?: Record<string,Record<string,Record<string,number[]>>>; evidence?: Evidence };
 type Job = { id: string; status: string; can_resume?:boolean;attempt?:number; created_at: string; error?: string; result?: {actual_device?:string;device_name?:string}; config: {case: string; solver: string; device: string} };
 type Target = {solver: string; device: string; available: boolean; reason?: string};
 
@@ -46,6 +46,8 @@ export function CalibratedComponents({active}:{active:boolean}) {
   const editableLayout=key==='layout-ports-2d' || key==='layout-ports-3d';
   const gpuComponent = key==='ring-3d' || key==='grating-3d';
   const denseGrating = gratingDomain==='full' && key==='grating-3d' && geometry3d==='lumerical' && (!mesh || mesh==='12');
+  const researchGrating=key==='grating-3d'&&selected?.research_routes?.some(r=>r.geometry===geometry3d&&r.domain===gratingDomain&&r.material===gratingMaterial&&r.resolution===Number(mesh||12));
+  const materialMeshes=selected?.grating_meshes?.[geometry3d];
   const boundedReturn=key==='grating-3d' && geometry3d==='tidy3d' && gratingDomain==='mirror-y' && mesh==='16';
   const dispersiveRing = key==='ring-3d' && geometry3d==='lumerical' && ringInterface==='exact-area' && (!mesh || mesh==='16');
   const ringMeshes={...selected?.ring_meshes,'reciprocal-wall':selected?.reciprocal_meshes?.[geometry3d] ?? []} as Record<string,number[]>;
@@ -110,9 +112,9 @@ export function CalibratedComponents({active}:{active:boolean}) {
     duration_um_c:key==='ring-3d'&&ringDuration?Number(ringDuration):null,
     ring_interface:key==='ring-3d' && ringInterface!=='legacy'?ringInterface:null,
     ring_material:dispersiveRing && ringMaterial==='palik-ade'?'palik-ade':null,
-    grating_material_model:key==='grating-3d' && geometry3d==='lumerical' && gratingMaterial!=='volume-average'?gratingMaterial:null,
+    grating_material_model:key==='grating-3d' && gratingMaterial!=='volume-average'?gratingMaterial:null,
     grating_domain:key==='grating-3d' && gratingDomain!=='full'?gratingDomain:null,
-    grating_resolve_return:boundedReturn && resolveReturn ? true : null,
+    grating_resolve_return:researchGrating || (boundedReturn && resolveReturn) ? true : null,
     grating_spectrum:denseGrating && gratingSpectrum==='dense'?'dense':null,
     geometry_3d:gpuComponent?geometry3d:null,port_distance_um:key==='multimode-tm'?Number(portDistance):null,
     grating_scope:key==='grating'?gratingScope:null,ring_scope:key==='ring'?ringScope:null};
@@ -182,13 +184,20 @@ export function CalibratedComponents({active}:{active:boolean}) {
         {dispersiveRing && <label>Ring material response<select value={ringMaterial} onChange={e=>setRingMaterial(e.target.value)}>
           <option value="constant">Constant index</option><option value="palik-ade">Palik dispersion control · 1500–1600 nm</option>
         </select></label>}
-        {key==='grating-3d' && geometry3d==='lumerical' && <label>Grating material sampling<select value={gratingMaterial} onChange={e=>{setGratingMaterial(e.target.value);setGratingDomain('full');setMesh('');}}>
-          <option value="volume-average">Volume averaging (baseline)</option><option value="direct-yee">Direct electric-field cell integration</option>
+        {key==='grating-3d' && materialMeshes && <label>Grating material sampling<select value={gratingMaterial} onChange={e=>{
+          const value=e.target.value;
+          setGratingMaterial(value);setGratingDomain(materialMeshes.full?.[value]?.length?'full':'mirror-y');setGratingSpectrum('standard');setMesh('');
+        }}>
+          <option value="volume-average">Volume averaging (baseline)</option>
+          {(materialMeshes.full?.['direct-yee']?.length||materialMeshes['mirror-y']?.['direct-yee']?.length)?<option value="direct-yee">Direct electric-field cell integration</option>:null}
+          {Boolean(materialMeshes['mirror-y']?.['residual-depth-only']?.length)&&<option value="residual-depth-only">Residual etch depth only</option>}
         </select></label>}
-        {key==='grating-3d' && Boolean(selected.grating_meshes?.[geometry3d]?.['mirror-y']?.[gratingMaterial]?.length) && <label>Simulation domain
+        {key==='grating-3d' && Boolean(materialMeshes?.['mirror-y']?.[gratingMaterial]?.length) && <label>Simulation domain
           <select value={gratingDomain} onChange={e=>{setGratingDomain(e.target.value);setGratingSpectrum('standard');setMesh('');}}>
-            <option value="full">Full width</option><option value="mirror-y">Half width · checked against the full 12-cell model</option>
+            {Boolean(materialMeshes?.full?.[gratingMaterial]?.length)&&<option value="full">Full width</option>}
+            <option value="mirror-y">Mirror-symmetric half width</option>
           </select></label>}
+        {researchGrating&&<p>Research mesh with measured incident and device fields. The worker checks the weak return before stopping. Commercial power and phase agreement remain under evaluation.</p>}
         {denseGrating && <label>Grating wavelengths<select value={gratingSpectrum} onChange={e=>setGratingSpectrum(e.target.value)}>
           <option value="standard">5 samples · 25 nm spacing</option><option value="dense">21 samples · 5 nm spacing</option>
         </select></label>}
@@ -211,7 +220,7 @@ export function CalibratedComponents({active}:{active:boolean}) {
         <option value="full">Both gratings and all sensitivity controls</option>
       </select></label>}{meshes.length>0 && <label>Mesh resolution<select value={mesh} onChange={e=>setMesh(e.target.value)}>
         <option value="">Preset mesh</option>{meshes.map(v=><option value={v} key={v}>{v} cells/µm</option>)}</select></label>}
-      {boundedReturn && <label><input type="checkbox" checked={resolveReturn} onChange={e=>setResolveReturn(e.target.checked)}/>
+      {boundedReturn && !researchGrating && <label><input type="checkbox" checked={resolveReturn} onChange={e=>setResolveReturn(e.target.checked)}/>
         Wait for weak reflection amplitude (up to 2,000 fs)</label>}
       {key==='multimode' && mesh==='32' && Number(offset)===.125 && <p>The recorded 32-cell mesh exceeded the complex-amplitude limit at this offset. Select 48 or 64 cells/µm for the qualified reference study.</p>}
       {key==='coupler' && target.startsWith('fdtdx:') && mesh==='12' && <p>The 125 nm rail gap spans 1.5 cells at this mesh. Cross-port power is sensitive to its sampled width.</p>}
