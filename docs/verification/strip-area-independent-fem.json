@@ -1,0 +1,180 @@
+{
+  "schema": "isophotonix-strip-area-independent-fem-v1",
+  "protocol_sha256": "9631505217b4fc9d8682a1b5e4de2b6de7c0f252e77fa17d9a4009e3f4a384d7",
+  "registration": "strip-area-independent-fem-protocol.json",
+  "analytic_control": {
+    "expected_neff": 1.5170772681376516,
+    "expected_area_um2": 0.19733333333333333,
+    "measured": {
+      "area_um2": 0.19733330441437774,
+      "transverse_only_area_um2": 0.19733330441437774,
+      "longitudinal_l2_fraction": 3.7194905211285035e-27,
+      "neff": [
+        1.5170772523484526,
+        0.0
+      ],
+      "quasi_te_fraction": 4.4283527329472364e-08
+    },
+    "protocol_sha256": "9631505217b4fc9d8682a1b5e4de2b6de7c0f252e77fa17d9a4009e3f4a384d7",
+    "femwell": "0.1.12",
+    "scikit_fem": "12.0.2"
+  },
+  "acquisitions": [
+    {
+      "elements": 2856,
+      "cells_over_height": 8,
+      "span_um": 3,
+      "flipped": false,
+      "silicon_area_um2": 0.10999999999999999,
+      "seconds": 7.339345540996874,
+      "modes": {
+        "quasi_TE": {
+          "area_um2": 0.1904765839413432,
+          "transverse_only_area_um2": 0.15028637369321082,
+          "longitudinal_l2_fraction": 0.23373275267153892,
+          "neff": [
+            2.4477028401704897,
+            5.205844955967141e-05
+          ],
+          "quasi_te_fraction": 0.9835678151309107
+        },
+        "quasi_TM": {
+          "area_um2": 0.3392579402117422,
+          "transverse_only_area_um2": 0.3291114114790918,
+          "longitudinal_l2_fraction": 0.3076175308215769,
+          "neff": [
+            1.7849336539848664,
+            0.00023451970476249262
+          ],
+          "quasi_te_fraction": 0.04378617255177228
+        }
+      },
+      "protocol_sha256": "9631505217b4fc9d8682a1b5e4de2b6de7c0f252e77fa17d9a4009e3f4a384d7",
+      "femwell": "0.1.12",
+      "scikit_fem": "12.0.2"
+    },
+    {
+      "elements": 5704,
+      "cells_over_height": 14,
+      "span_um": 3,
+      "flipped": false,
+      "silicon_area_um2": 0.11,
+      "seconds": 16.786500384998362,
+      "modes": {
+        "quasi_TE": {
+          "area_um2": 0.1904059571175153,
+          "transverse_only_area_um2": 0.1502516479770608,
+          "longitudinal_l2_fraction": 0.23370148764847182,
+          "neff": [
+            2.447662589644108,
+            5.2055033675323505e-05
+          ],
+          "quasi_te_fraction": 0.9835529068241226
+        },
+        "quasi_TM": {
+          "area_um2": 0.33903484889495406,
+          "transverse_only_area_um2": 0.32878887123336004,
+          "longitudinal_l2_fraction": 0.3075623722726476,
+          "neff": [
+            1.7848047928661868,
+            0.00023454921334910568
+          ],
+          "quasi_te_fraction": 0.04381246829987793
+        }
+      },
+      "protocol_sha256": "9631505217b4fc9d8682a1b5e4de2b6de7c0f252e77fa17d9a4009e3f4a384d7",
+      "femwell": "0.1.12",
+      "scikit_fem": "12.0.2"
+    },
+    {
+      "elements": 9744,
+      "cells_over_height": 22,
+      "span_um": 3,
+      "flipped": false,
+      "silicon_area_um2": 0.10999999999999999,
+      "seconds": 32.782838540999364,
+      "modes": {
+        "quasi_TE": {
+          "area_um2": 0.19038308719718688,
+          "transverse_only_area_um2": 0.15023990438863896,
+          "longitudinal_l2_fraction": 0.23369207872981465,
+          "neff": [
+            2.4476445955073687,
+            5.205567558956547e-05
+          ],
+          "quasi_te_fraction": 0.9835437294971106
+        },
+        "quasi_TM": {
+          "area_um2": 0.3389504937328005,
+          "transverse_only_area_um2": 0.32865926351918956,
+          "longitudinal_l2_fraction": 0.3075400775949142,
+          "neff": [
+            1.7847551096551224,
+            0.00023456299356911759
+          ],
+          "quasi_te_fraction": 0.04382350413254893
+        }
+      },
+      "protocol_sha256": "9631505217b4fc9d8682a1b5e4de2b6de7c0f252e77fa17d9a4009e3f4a384d7",
+      "femwell": "0.1.12",
+      "scikit_fem": "12.0.2"
+    },
+    {
+      "elements": 11520,
+      "cells_over_height": 22,
+      "span_um": 4,
+      "flipped": true,
+      "silicon_area_um2": 0.10999999999999999,
+      "seconds": 42.25447505900229,
+      "modes": {
+        "quasi_TE": {
+          "area_um2": 0.1903830870604036,
+          "transverse_only_area_um2": 0.15023990335345955,
+          "longitudinal_l2_fraction": 0.23369208114524798,
+          "neff": [
+            2.4476445954756563,
+            5.205567556781923e-05
+          ],
+          "quasi_te_fraction": 0.9835437294543379
+        },
+        "quasi_TM": {
+          "area_um2": 0.33895576346478234,
+          "transverse_only_area_um2": 0.32865058513422213,
+          "longitudinal_l2_fraction": 0.3075569483205828,
+          "neff": [
+            1.7847557997202284,
+            0.0002345622258022818
+          ],
+          "quasi_te_fraction": 0.04382395797911516
+        }
+      },
+      "protocol_sha256": "9631505217b4fc9d8682a1b5e4de2b6de7c0f252e77fa17d9a4009e3f4a384d7",
+      "femwell": "0.1.12",
+      "scikit_fem": "12.0.2"
+    }
+  ],
+  "comparison": {
+    "quasi_TE": {
+      "full_area_um2": 0.1903830870604036,
+      "last_mesh_relative_change": -0.00012011136980494046,
+      "window_and_triangulation_relative_change": -7.184633948393067e-10,
+      "published_um2": 0.19145485,
+      "relative_to_printed": -0.005597993153980714,
+      "finest_local_tidy_um2": 0.19056012805867728,
+      "relative_to_local_tidy": -0.0009290558317591017,
+      "printed_one_percent_pass": true
+    },
+    "quasi_TM": {
+      "full_area_um2": 0.33895576346478234,
+      "last_mesh_relative_change": -0.00024880970917442536,
+      "window_and_triangulation_relative_change": 1.5547202553989046e-05,
+      "published_um2": 0.35608204,
+      "relative_to_printed": -0.048096434561028814,
+      "finest_local_tidy_um2": 0.34053452274394286,
+      "relative_to_local_tidy": -0.004636121079411456,
+      "printed_one_percent_pass": false,
+      "one_sided_mpb_um2": 0.33874866345539556,
+      "relative_to_one_sided_mpb": 0.0006113677535263676
+    }
+  }
+}

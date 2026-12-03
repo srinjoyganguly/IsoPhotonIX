@@ -16,6 +16,11 @@ def read_strip_area(folder):
     primary,primary_hash=_file(folder,'strip-mode-area.json');fine,fine_hash=_file(folder,'strip-mode-area-refinement.json')
     protocol,protocol_hash=_file(folder,'strip-mode-area-protocol.json');_,extension_hash=_file(folder,'strip-mode-area-refinement-protocol.json')
     sampling,sampling_hash=_file(folder,'strip-operator-sampling.json')
+    fem,fem_hash=_file(folder,'strip-area-independent-fem.json')
+    _,fem_protocol_hash=_file(folder,'strip-area-independent-fem-protocol.json')
+    if fem['protocol_sha256']!=fem_protocol_hash:
+        raise ValueError('The independent finite-element areas refer to a different registered geometry.')
+
     if (primary['protocol_sha256']!=protocol_hash or fine['protocol_sha256']!=extension_hash
             or fine['primary_receipt_sha256']!=primary_hash):
         raise ValueError('The strip area measurements do not match their registered protocol or original result.')
@@ -45,5 +50,5 @@ def read_strip_area(folder):
             'fine_gates':fine['supplemental_gates'],'thresholds':limit,
             'lossless_minus_complex_area_um2':primary['lossless_minus_complex_area_um2'],
             'subpixel_smoothing_active':fine['native_field_records'][-1]['subpixel_smoothing_active'],
-            'hashes':{'original':primary_hash,'refinement':fine_hash,'operator_sampling':sampling_hash,
+            'conforming_fem':fem['comparison'],'hashes':{'conforming_fem':fem_hash,'fem_protocol':fem_protocol_hash,'original':primary_hash,'refinement':fine_hash,'operator_sampling':sampling_hash,
                       'protocol':protocol_hash,'refinement_protocol':extension_hash}}

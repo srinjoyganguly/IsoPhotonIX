@@ -149,6 +149,8 @@ docs/verification/slab-modes-local-tidy.json
 docs/verification/slab-modes-studio.json
 docs/verification/slab-modes.json
 docs/verification/straight-registration-comparison-input.json
+docs/verification/strip-area-independent-fem-protocol.json
+docs/verification/strip-area-independent-fem.json
 docs/verification/strip-interface-area.json
 docs/verification/strip-interface-quadrature-protocol.json
 docs/verification/strip-mode-area-studio.json

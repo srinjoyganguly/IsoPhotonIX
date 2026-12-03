@@ -70,7 +70,7 @@ FILES += tuple('examples/fabricated-circuit/'+name for name in
 
 FILES += tuple('docs/verification/'+name+'.json' for name in (
     'strip-mode-area','strip-mode-area-protocol','strip-mode-area-refinement',
-    'strip-mode-area-refinement-protocol','strip-operator-sampling'))
+    'strip-mode-area-refinement-protocol','strip-operator-sampling','strip-area-independent-fem-protocol','strip-area-independent-fem'))
 
 
 class FrontendAssets(HTMLParser):
