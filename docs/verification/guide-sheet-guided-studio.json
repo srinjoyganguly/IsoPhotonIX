@@ -1,0 +1,50 @@
+{
+  "procedure": "scripts/check_sheet_probe_studio.cjs",
+  "requested_target": "fdtdx/cpu",
+  "coordinates_um": [
+    [
+      -1,
+      0.09,
+      -0.06
+    ],
+    [
+      1,
+      0.09,
+      -0.06
+    ]
+  ],
+  "validation_prevented_invalid_submission": true,
+  "project_round_trip": true,
+  "sheet_source": {
+    "x_um": 0,
+    "component": "Ey",
+    "amplitude": -0.5,
+    "direction": "-"
+  },
+  "modal_rows": 8,
+  "flow_rows": 6,
+  "field_rows": 12,
+  "displayed_row_sha256": [
+    "0c8b4732db247c94d150637b8cfdf38c91a69bbebfb9b262694515457228d97d",
+    "bf81e5f73742e03d89b871938ab0b2f7b1b455a2d886ff649b5afb9ffdaf4065"
+  ],
+  "exports": {
+    "results": {
+      "bytes": 9829289,
+      "sha256": "f2f63c6d5e9c861291a1b3c3e664a3666cd01562d92dd9243fbe5ea4a430c2bc"
+    },
+    "python_and_notebook": {
+      "bytes": 10175516,
+      "sha256": "e3092f47f401a5ae3cdae28e82efd38804047b0e401bbf17c2d64deaf4c431df"
+    }
+  },
+  "page_errors": [],
+  "external_requests": [],
+  "all_normal_gui_and_direct_arrays_exact": true,
+  "total_checked_arrays": 29,
+  "row_definitions": {
+    "field_rows": "Six complex field components at each of two points.",
+    "flow_rows": "Real and reactive local spectral flow on three axes per receiver.",
+    "modal_rows": "Positive and negative quasi-TE amplitude, phase and power at four actual X planes."
+  }
+}
