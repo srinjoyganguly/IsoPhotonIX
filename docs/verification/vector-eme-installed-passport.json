@@ -1,0 +1,223 @@
+{
+  "installed_version": "0.14.0a8",
+  "installed_RECORD_sha256": "dd8d17ca3b9399f324e0310e4a3cae3572cc67d2b6c7db0667228c26f36f1db0",
+  "installed_resource_sha256": {
+    "app.py": "0c8292a8e470c6a45f160da6410145402a5be935d88bd08b985ba2c7278e8a45",
+    "passport.py": "a37d4045c04e263535ea3d63f6db00adf6c79f5b0c57b3aa66e2dff8c46821ef",
+    "reproduce.py": "6b7416e7f5acf5fdc59b086e75be96357fb685247b6a0533c4787d3cbd9d84ef",
+    "reproduction_runtime.py": "704c453c1f9b2cbb903c16cf7f3e54a8c76aa0b1698555cb899df3705d02341b"
+  },
+  "job": "b0497972145a4a1d87f4d1830be92b95",
+  "implementation_sha256": "002d7f76a186610992314df15d6493c5e7fa06cee1becf461cee89bc5a067751",
+  "original_arrays_sha256": "170db58fb8bb537017e80e74fad5ba499efe8bc2a159cada38f1ca30609ed0dc",
+  "project_sha256": "747a5ed9a1018372f078fa1d799f60bc24c3c5b0c065b84771c77213bea21190",
+  "original_source_files": 95,
+  "native_arrays": {
+    "E": {
+      "shape": [
+        2,
+        2,
+        3,
+        72,
+        72
+      ],
+      "dtype": "complex128"
+    },
+    "H": {
+      "shape": [
+        2,
+        2,
+        3,
+        72,
+        72
+      ],
+      "dtype": "complex128"
+    },
+    "forward_left": {
+      "shape": [
+        2,
+        2,
+        4
+      ],
+      "dtype": "complex128"
+    },
+    "backward_right": {
+      "shape": [
+        2,
+        2,
+        4
+      ],
+      "dtype": "complex128"
+    },
+    "S": {
+      "shape": [
+        1,
+        4,
+        4
+      ],
+      "dtype": "complex128"
+    },
+    "power_rt": {
+      "shape": [
+        1,
+        4,
+        2
+      ],
+      "dtype": "float64"
+    },
+    "beta": {
+      "shape": [
+        1,
+        2,
+        2
+      ],
+      "dtype": "complex128"
+    },
+    "wavelength_um": {
+      "shape": [
+        1
+      ],
+      "dtype": "float64"
+    }
+  },
+  "passport_inputs": [
+    {
+      "input_index": 0,
+      "side": "left",
+      "mode_number": 1,
+      "interface_residuals": [
+        0.09512161751448313
+      ],
+      "checks": {
+        "field_continuity": true,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 0.0,
+      "total_reflected_power": 5.7728310622528715e-09,
+      "total_transmitted_power": 0.999999994227169,
+      "same_mode_r": {
+        "real": -6.062757941269213e-05,
+        "imag": 4.579440661053031e-05
+      },
+      "same_mode_t": {
+        "real": -0.9064725494894316,
+        "imag": 0.42226474071286013
+      }
+    },
+    {
+      "input_index": 1,
+      "side": "left",
+      "mode_number": 2,
+      "interface_residuals": [
+        0.05702423607489089
+      ],
+      "checks": {
+        "field_continuity": true,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 0.0,
+      "total_reflected_power": 5.581621177876205e-06,
+      "total_transmitted_power": 0.9999944183788226,
+      "same_mode_r": {
+        "real": 0.0002048468790834311,
+        "imag": -0.0023536480055450053
+      },
+      "same_mode_t": {
+        "real": -0.8652171522488936,
+        "imag": 0.5013917608349161
+      }
+    },
+    {
+      "input_index": 2,
+      "side": "right",
+      "mode_number": 1,
+      "interface_residuals": [
+        0.09428828414671653
+      ],
+      "checks": {
+        "field_continuity": true,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 0.0,
+      "total_reflected_power": 5.77283106223248e-09,
+      "total_transmitted_power": 0.9999999942271689,
+      "same_mode_r": {
+        "real": 7.406445179517597e-05,
+        "imag": -1.694957352007824e-05
+      },
+      "same_mode_t": {
+        "real": -0.9064725494894317,
+        "imag": 0.4222647407128599
+      }
+    },
+    {
+      "input_index": 3,
+      "side": "right",
+      "mode_number": 2,
+      "interface_residuals": [
+        0.056940918341848654
+      ],
+      "checks": {
+        "field_continuity": true,
+        "passive_ports": true,
+        "mode_identity": true
+      },
+      "incident_terminal_pml_intensity_fraction": 0.0,
+      "total_reflected_power": 5.58162117787545e-06,
+      "total_transmitted_power": 0.9999944183788214,
+      "same_mode_r": {
+        "real": -0.002143948308125912,
+        "imag": -0.0009925254807608168
+      },
+      "same_mode_t": {
+        "real": -0.8652171522488928,
+        "imag": 0.501391760834916
+      }
+    }
+  ],
+  "reference_planes_x_um": [
+    -20.0,
+    20.0
+  ],
+  "stored_phase": "Forward E/H power normalized on their native Yee locations. exp(i beta x - i omega t).",
+  "passport_limitations": [
+    "The finite transverse basis and window limit discontinuity and radiation accuracy. Review each input and repeat over basis sizes, meshes and transverse windows.",
+    "The signed scattering matrix is referenced to the stated planes. Phase near a zero coefficient is sensitive to numerical error.",
+    "Passing internal checks does not establish scattering agreement with independent time-domain or commercial solvers. A power remainder can include truncation and radiation."
+  ],
+  "view": {
+    "section": 1,
+    "channel": 2,
+    "fraction": 0.75,
+    "x_um": 15.0,
+    "field_shape": [
+      72,
+      72
+    ],
+    "matches_GUI_intensity_coordinates_and_signed_coefficients": true,
+    "rendered_notebook_images": 1
+  },
+  "replay": {
+    "python": {
+      "all_arrays_bitwise": true,
+      "source_bound": true,
+      "actual_device": "CPU"
+    },
+    "notebook": {
+      "all_arrays_bitwise": true,
+      "source_bound": true,
+      "actual_device": "CPU"
+    }
+  },
+  "altered_plane_status": {
+    "passport": 409,
+    "export": 409,
+    "reproduce": 409
+  },
+  "archive_manifest_hashes_checked": 118,
+  "result_archive_sha256": "7311b5d175d10f0e4cdaa899b0b4648a62c71a2a61922be243314f335f57ce4b",
+  "code_archive_sha256": "8d18aa3863132b50b74743f7d7b8b7a337b462cbec89ac9cd5665b7c008ed98e"
+}
