@@ -1,0 +1,6 @@
+.wave-results{margin-top:1rem;border-top:1px solid var(--line)}
+.wave-canvas-wrap{margin:.7rem 0}
+.wave-canvas-wrap canvas{display:block;width:min(100%,540px);height:auto;max-height:640px;border:1px solid var(--line);border-radius:4px;image-rendering:pixelated;cursor:crosshair}
+.wave-results .field-grid{display:flex;flex-wrap:wrap;gap:12px}
+.wave-results label{display:grid;gap:4px}
+.wave-canvas-wrap p,.wave-results details{font-size:.88rem}
