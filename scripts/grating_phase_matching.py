@@ -1,4 +1,4 @@
-"""Screen vertical mesh dispersion in the Lumerical grating's two silicon slab sections."""
+"""Screen vertical mesh dispersion in the two silicon thicknesses of a finite grating."""
 import argparse
 import json
 import math
@@ -45,8 +45,10 @@ def sampled_te(m,height,wavelength,mesh, material_model='volume-average'):
     return 2*math.asin(math.sqrt(beta_grid_sq)*dx/2)/(k*dx)
 
 
-def screen(mesh,material_model='volume-average', material_samples=None):
-    m=settings('lumerical',12)
+def screen(mesh,material_model='volume-average', material_samples=None, geometry='lumerical'):
+    if geometry not in ('tidy3d','lumerical') or (geometry=='tidy3d' and material_samples is not None):
+        raise ValueError('Use the indexed material and illumination of one published grating.')
+    m=settings(geometry,12)
     def index(height,wavelength):
         medium=m
         if material_samples is not None:
@@ -61,10 +63,11 @@ def screen(mesh,material_model='volume-average', material_samples=None):
     def equation(wavelength):
         rib=index(m['height'],wavelength)
         film=index(m['height']-m['etch'],wavelength)
-        fiber=lp01(m['fiber_radius'],m['fiber_core_n'],m['fiber_clad_n'],wavelength)[2]
+        fiber=(1. if geometry=='tidy3d' else
+               lp01(m['fiber_radius'],m['fiber_core_n'],m['fiber_clad_n'],wavelength)[2])
         return m['fill']*rib+(1-m['fill'])*film-fiber*math.sin(math.radians(m['angle_deg']))-wavelength/m['period']
     bracket=(1.5,1.6) if material_samples is not None else (1.2,1.9)
-    return {'mesh_cells_per_um':mesh,'rib_te_neff_1550':index(.22,1.55),'film_te_neff_1550':index(.12,1.55),
+    return {'mesh_cells_per_um':mesh,'rib_te_neff_1550':index(m['height'],1.55),'film_te_neff_1550':index(m['height']-m['etch'],1.55),
             'estimated_first_order_wavelength_um':brentq(equation,*bracket)}
 
 

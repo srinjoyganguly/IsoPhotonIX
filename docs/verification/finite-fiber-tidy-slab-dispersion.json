@@ -1,0 +1,103 @@
+{
+  "derivation": "Independent TE0 slab equation and Yee tridiagonal eigenproblem, including temporal and longitudinal dispersion. Fill-weighted TE indices and air kx set the approximate first-order Bragg wavelength. Infinite lateral extent and symmetric oxide; excludes diffraction at teeth, finite taper, fiber coupling and receiver. These estimated wavelengths isolate mesh dispersion; they are not device spectra.",
+  "geometry": "tidy3d",
+  "nominal_silicon_um": 0.26,
+  "nominal_residual_um": 0.1,
+  "nominal_pitch_um": 0.62,
+  "results": {
+    "direct-yee": [
+      {
+        "mesh_cells_per_um": 12,
+        "rib_te_neff_1550": 3.1253363616702097,
+        "film_te_neff_1550": 2.300827656539374,
+        "estimated_first_order_wavelength_um": 1.642031093522177
+      },
+      {
+        "mesh_cells_per_um": 16,
+        "rib_te_neff_1550": 3.0065420824530933,
+        "film_te_neff_1550": 2.209964579337835,
+        "estimated_first_order_wavelength_um": 1.5950344485381356
+      },
+      {
+        "mesh_cells_per_um": 18,
+        "rib_te_neff_1550": 3.0041862824707053,
+        "film_te_neff_1550": 2.177688783829265,
+        "estimated_first_order_wavelength_um": 1.5916226131515807
+      },
+      {
+        "mesh_cells_per_um": 24,
+        "rib_te_neff_1550": 2.9806026184314116,
+        "film_te_neff_1550": 2.1865318768882522,
+        "estimated_first_order_wavelength_um": 1.584154280227305
+      },
+      {
+        "mesh_cells_per_um": 48,
+        "rib_te_neff_1550": 2.963362829731617,
+        "film_te_neff_1550": 2.1836433805997353,
+        "estimated_first_order_wavelength_um": 1.577678420625083
+      },
+      {
+        "mesh_cells_per_um": 96,
+        "rib_te_neff_1550": 2.9582490039739673,
+        "film_te_neff_1550": 2.183848419289324,
+        "estimated_first_order_wavelength_um": 1.5758049424176979
+      },
+      {
+        "mesh_cells_per_um": 192,
+        "rib_te_neff_1550": 2.956663587262483,
+        "film_te_neff_1550": 2.1833288577337417,
+        "estimated_first_order_wavelength_um": 1.5751617168374341
+      }
+    ],
+    "volume-average": [
+      {
+        "mesh_cells_per_um": 12,
+        "rib_te_neff_1550": 2.9728776285225833,
+        "film_te_neff_1550": 2.083556430477978,
+        "estimated_first_order_wavelength_um": 1.5704639591927008
+      },
+      {
+        "mesh_cells_per_um": 16,
+        "rib_te_neff_1550": 2.995997067668062,
+        "film_te_neff_1550": 2.135391316027947,
+        "estimated_first_order_wavelength_um": 1.5844724617882793
+      },
+      {
+        "mesh_cells_per_um": 18,
+        "rib_te_neff_1550": 2.9771288142054964,
+        "film_te_neff_1550": 2.1558191756469633,
+        "estimated_first_order_wavelength_um": 1.5795967174467707
+      },
+      {
+        "mesh_cells_per_um": 24,
+        "rib_te_neff_1550": 2.968322843592483,
+        "film_te_neff_1550": 2.15503967594259,
+        "estimated_first_order_wavelength_um": 1.576555118541172
+      },
+      {
+        "mesh_cells_per_um": 48,
+        "rib_te_neff_1550": 2.958359221131953,
+        "film_te_neff_1550": 2.1767287431549067,
+        "estimated_first_order_wavelength_um": 1.5750970160067461
+      },
+      {
+        "mesh_cells_per_um": 96,
+        "rib_te_neff_1550": 2.9562759928935485,
+        "film_te_neff_1550": 2.1815431402361405,
+        "estimated_first_order_wavelength_um": 1.574823740587882
+      },
+      {
+        "mesh_cells_per_um": 192,
+        "rib_te_neff_1550": 2.9562756757337625,
+        "film_te_neff_1550": 2.1829195461399062,
+        "estimated_first_order_wavelength_um": 1.5749727693934588
+      }
+    ]
+  },
+  "continuous": {
+    "mesh_cells_per_um": null,
+    "rib_te_neff_1550": 2.956229146171818,
+    "film_te_neff_1550": 2.1833280288066828,
+    "estimated_first_order_wavelength_um": 1.5749997029467677
+  }
+}
