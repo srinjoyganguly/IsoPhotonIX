@@ -1,0 +1,34 @@
+{
+  "schema": "isophotonix-bounded-design-and-tolerance-protocol-v1",
+  "physical_model": "Use the locally finite-depth but laterally periodic three-layer glass grating from the 416 nm Tidy3D example. Hold its glass index 1.46847 constant, air above/below, pitch 1.866 µm, thicknesses and box center positions fixed. Only the two ridge widths vary. This is an independent inverse-design exercise; no vendor optimum or foundry yield is assumed.",
+  "objective": "At normal incidence maximize the smallest signed -1 transmitted power across the three native TM wavelengths 0.406, 0.416 and 0.426 µm. Retain every candidate and every failed or masked wavelength. Compare against the unedited 0.519/1.721 µm design. Use power fraction, no fitted correction or mode relabeling.",
+  "search": {
+    "half_orders": 15,
+    "initial_axes_um": [
+      [
+        0.3,
+        0.4,
+        0.5
+      ],
+      [
+        1.2,
+        1.4,
+        1.6
+      ]
+    ],
+    "refinement": "One 3×3 refinement around the measured winner, retaining the registered bounds. Then run the original and selected designs at 31 and 63 half-orders. Report fine-basis difference, original-to-selected improvement and all per-wavelength powers. The selected design is a sampled optimum only.",
+    "basis_checks": {
+      "maximum_single_order_31_to_63": 0.002,
+      "improvement_confirmed_at_63": true
+    }
+  },
+  "independent": "Build independent analytic rectangular Meep materials from the measured design's fixed positions and widths. Calibrate the input from a separate reference. Use 128 then 256 cells/period, three native wavelengths and the same exterior field orientation. Require each propagating power within 0.015, each phase whose two powers exceed 0.01 within 0.08 rad, flux error below 0.005 and two-window DFT changes below 0.0001. Begin at 320+80 µm/c and repeat with 640+160 if necessary. Retain all initial failures.",
+  "tolerance": {
+    "model": "Independently and uniformly vary the selected top and second ridge widths over ±0.003 and ±0.005 µm about the nominal. No experimentally inferred process distribution.",
+    "draws": 32,
+    "generator": "numpy.random.Generator(PCG64), seed 416550, one row per independent design, no duplicate cases or clipping.",
+    "acceptance": "Every considered wavelength must transmit at least 0.25 of incident power in order -1. Return accepted, rejected and indeterminate counts. Report the two-sided 95% exact binomial interval, including conservative bounds if numerical masks occur. No statistical yield may be inferred from a deterministic grid.",
+    "independent_statistics": "Compare Clopper–Pearson endpoint calculation to scipy.stats.beta.ppf for boundary and interior cases. Check a selected realized sample at the refined Fourier basis. If it lies too close to the numerical error margin, label the classification numerically sensitive."
+  },
+  "reproducibility": "Save axes, seed, actual samples, original config hashes, execution target, trial order, mask and data provenance; verify browser and Python clients agree. Export original designs and native results including uncertainty assumptions."
+}
