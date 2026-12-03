@@ -1,0 +1,22 @@
+{
+  "schema": "isophotonix-mask-rules",
+  "schema_version": 1,
+  "layers": [
+    {
+      "layer": 1,
+      "datatype": 0,
+      "min_width_um": 0.058,
+      "min_space_um": 0.068,
+      "width_ignore_angle_deg": 80.0,
+      "space_ignore_angle_deg": 80.0
+    },
+    {
+      "layer": 4,
+      "datatype": 0,
+      "min_width_um": 0.118,
+      "min_space_um": 0.118,
+      "width_ignore_angle_deg": 80.0,
+      "space_ignore_angle_deg": 80.0
+    }
+  ]
+}

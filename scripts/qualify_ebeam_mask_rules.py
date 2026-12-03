@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import tempfile
 import urllib.request
 from xml.etree import ElementTree as ET
 
@@ -97,16 +96,19 @@ def external(executable, deck, layout, root):
     return records,out
 
 
-def product(layout):
+def product(layout, *, deck_angles=False):
     # The optical test rules use only native mask dimensions. The declared vertical
     # positions materialize the GDS table and are deliberately excluded from signoff.
     mats=[{'name':name,'layer':layer,'datatype':0,'z_min_um':0.,'z_max_um':.22,
-           'material':{'id':name.lower(),'name':name,'model':'constant-nk','n':n,'k':0.}}
+           'material':{'id':name.lower(),'name':name,'model':'constant-nk','reference_wavelength_um':1.55,'source':'Synthetic mask-audit material.','notes':'Vertical optical interpretation is outside these mask rules.','n':n,'k':0.}}
           for name,layer,n in [('Si',1,3.47),('SiN',4,2.)]]
     proc={'schema':'isophotonix-process','schema_version':1,'layers':mats}
     rules={'schema':'isophotonix-mask-rules','schema_version':1,'layers':[
       {'layer':l,'datatype':0,'min_width_um':w/1000,'min_space_um':s/1000}
       for l,w,s in LIMITS.values()]}
+    if deck_angles:
+        for rule in rules['layers']:
+            rule.update(width_ignore_angle_deg=80.,space_ignore_angle_deg=80.)
     actual=inspect_gds(layout.read_bytes(),proc,rules,'PUBLIC_RULE_CONTROLS')
     layers={1:'Si',4:'SiN'}
     if len(actual['markers'])!=actual['total_violations']:raise ValueError('Local edge markers were truncated.')
@@ -124,9 +126,12 @@ if __name__=='__main__':
     args.folder.mkdir(parents=True,exist_ok=True)
     deck=source(args.folder);layout,rows=specimens(args.folder)
     a,report=external(args.klayout,deck,layout,args.folder);b,own=product(layout)
+    configured,custom=product(layout,deck_angles=True)
     for i,row in enumerate(rows):
         row['upstream_native_markers']=[rule for j,rule in a if i==j]
         row['local_native_markers']=[rule for j,rule in b if i==j]
+        row['configured_native_markers']=[rule for j,rule in configured if i==j]
+        row['configured_matches_external']=sorted(row['configured_native_markers'])==sorted(row['upstream_native_markers'])
         if 'expected' in row:
             tag=row['layer']+'_'+row['rule']
             row['registered_pass']=((tag in row['upstream_native_markers'])==
@@ -136,8 +141,8 @@ if __name__=='__main__':
          'dbu_um':.001,'effective_limits_nm':{k:{'layer':l,'datatype':0,'width':w,'space':s} for k,(l,w,s) in LIMITS.items()},
          'external_report_sha256':hashlib.sha256(report.read_bytes()).hexdigest(),
          'gds_sha256':own['gds_sha256'],'local_engine':own['version'],'rows':rows,
-         'orthogonal_controls_pass':all(row['registered_pass'] for row in rows if 'expected' in row),
-         'scope':'External batch runs the complete upstream rules after binding input and report paths. Comparison covers optical width/space on 1/0 and 4/0 for named coupons. The upstream rules use 80 degree angle selection and a 2 nm tolerance. IsoPhotonIX default selection uses 90 degrees; other device-boundary, metal, enclosure and foundry rules are outside this comparison.'}
+         'all_configured_match':all(r['configured_matches_external'] for r in rows),'configured_rules':custom['rules'],'orthogonal_controls_pass':all(row['registered_pass'] for row in rows if 'expected' in row),
+         'scope':'External batch runs the complete upstream rules after binding input and report paths. Comparison covers optical width/space on 1/0 and 4/0 for named coupons. The upstream rules use 80 degree angle selection and a 2 nm tolerance. IsoPhotonIX default selection uses 90 degrees; explicitly selected 80 degree width and space checks are scored separately. Other device-boundary, metal, enclosure and foundry rules are outside this comparison.'}
     if not res['orthogonal_controls_pass']:print('One or more threshold controls failed.')
     with args.output.open('x') as f:json.dump(res,f,indent=2,allow_nan=False);f.write('\n')
     print(res['orthogonal_controls_pass'],[(r['layer'],r['upstream_native_markers'],r['local_native_markers']) for r in rows if r['rule']=='angle'])

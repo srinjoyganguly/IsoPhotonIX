@@ -34,7 +34,7 @@ def validate_rules(rules, process, precision):
     result = []
     for row in rows:
         keys = {'layer', 'datatype', 'min_width_um', 'min_space_um'}
-        if not isinstance(row, dict) or not keys <= set(row) <= keys | {'min_thickness_um'}:
+        if not isinstance(row, dict) or not keys <= set(row) <= keys | {'min_thickness_um', 'width_ignore_angle_deg', 'space_ignore_angle_deg'}:
             raise ValueError('Specify layer, datatype, minimum width and minimum spacing for each rule row.')
         tag = (row['layer'], row['datatype'])
         if any(type(v) is not int for v in tag) or tag not in mapped or tag in seen:
@@ -43,6 +43,13 @@ def validate_rules(rules, process, precision):
         clean = {k: row[k] for k in ('layer', 'datatype')}
         for k in ('min_width_um', 'min_space_um'):
             clean[k] = _minimum(row[k], k, precision)
+        for rule in ('width','space'):
+            key=rule+'_ignore_angle_deg'
+            if key in row:
+                angle=row[key]
+                if isinstance(angle,bool) or not isinstance(angle,Real) or not math.isfinite(angle) or not 0<angle<=180:
+                    raise ValueError(f'{key} must be finite, greater than zero and at most 180 degrees.')
+                clean[key]=float(angle)
         if 'min_thickness_um' in row:
             clean['min_thickness_um'] = _minimum(row['min_thickness_um'], 'min_thickness_um')
         result.append(clean)
@@ -85,9 +92,12 @@ def inspect_gds(raw, process, rules, top_cell):
                  'merged_polygons': region.size(), 'checks': {}}
         for name, check in [('width',region.width_check),('space',region.space_check)]:
             limit = row['min_'+name+'_um']
-            edges = check(round(limit/dbu))
+            angle = row.get(name+'_ignore_angle_deg')
+            edges = check(round(limit/dbu)) if angle is None else check(round(limit/dbu),ignore_angle=angle)
             count = edges.size()
             layer['checks'][name] = {'minimum_um': limit, 'violations': count}
+            if angle is not None:
+                layer['checks'][name]['ignore_angle_deg']=angle
             total_errors += count
             for pair in edges.each():
                 if len(markers) >= MAX_MARKERS:
@@ -110,7 +120,7 @@ def inspect_gds(raw, process, rules, top_cell):
             'reference_count':sum(1 for cell in layout.each_cell() for _ in cell.each_inst()),
             hash_key:hashlib.sha256(raw).hexdigest(),'process_sha256':canonical_sha(stack),'rules_sha256':canonical_sha(deck),
             'rules':deck,'layers':layers,'total_violations':total_errors,'markers':markers,'marker_limit':MAX_MARKERS,
-            'scope':'Merged drawn masks; native Euclidean edge-pair width and within-layer spacing with KLayout default angle and shielding, including notches and holes. Common-edge joins are continuous material. Point contacts retain minimum coherence. Grid rounding can create acute corners with zero-distance width markers. Thickness comes from the declared process z interval.',
+            'scope':'Merged drawn masks; native Euclidean edge-pair width and within-layer spacing with '+('specified per-rule angle limits' if any(k.endswith('_ignore_angle_deg') for l in deck['layers'] for k in l) else 'KLayout default angle')+' and shielding, including notches and holes. Common-edge joins are continuous material. Point contacts retain minimum coherence. Grid rounding can create acute corners with zero-distance width markers. Thickness comes from the declared process z interval.',
             'source':'https://www.klayout.de/doc/code/class_Region.html'}
 
 

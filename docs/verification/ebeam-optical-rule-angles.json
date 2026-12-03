@@ -1,0 +1,242 @@
+{
+  "upstream_revision": "363fbb52eefa8669100499ab531d3fe7befc4867",
+  "source_urls": {
+    "klayout/EBeam/drc/SiEPIC_EBeam_DRC.lydrc": "https://raw.githubusercontent.com/SiEPIC/SiEPIC_EBeam_PDK/363fbb52eefa8669100499ab531d3fe7befc4867/klayout/EBeam/drc/SiEPIC_EBeam_DRC.lydrc",
+    "LICENSE.md": "https://raw.githubusercontent.com/SiEPIC/SiEPIC_EBeam_PDK/363fbb52eefa8669100499ab531d3fe7befc4867/LICENSE.md"
+  },
+  "input_sha256": {
+    "klayout/EBeam/drc/SiEPIC_EBeam_DRC.lydrc": "341bdbd7c2aa3d67643e1f549a1c6162fdf153ed4831fe2437078b653ccab38b",
+    "LICENSE.md": "b8b85ca6b2c23e333309b9bd75ca1274cdc0de95e4ed973a81b8d1ac074aaa22"
+  },
+  "deck_authors": [
+    "Lukas Chrostowski",
+    "Mustafa Hammood"
+  ],
+  "license": "MIT; Lukas Chrostowski and contributors (2016\u20132020).",
+  "dbu_um": 0.001,
+  "effective_limits_nm": {
+    "Si": {
+      "layer": 1,
+      "datatype": 0,
+      "width": 58,
+      "space": 68
+    },
+    "SiN": {
+      "layer": 4,
+      "datatype": 0,
+      "width": 118,
+      "space": 118
+    }
+  },
+  "external_report_sha256": "48dfc47cffd5e5c3dac0eff48c2bffda81a61e52a618cf5a8493b9601822484d",
+  "gds_sha256": "1280c6a1eea674b0911de38bc0fa9d3467dc5cb7eaa8668263c719791f4ee8f0",
+  "local_engine": "0.30.2",
+  "rows": [
+    {
+      "layer": "Si",
+      "rule": "width",
+      "size_nm": 57,
+      "expected": true,
+      "upstream_native_markers": [
+        "Si_width"
+      ],
+      "local_native_markers": [
+        "Si_width"
+      ],
+      "configured_native_markers": [
+        "Si_width"
+      ],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "Si",
+      "rule": "width",
+      "size_nm": 58,
+      "expected": false,
+      "upstream_native_markers": [],
+      "local_native_markers": [],
+      "configured_native_markers": [],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "Si",
+      "rule": "width",
+      "size_nm": 59,
+      "expected": false,
+      "upstream_native_markers": [],
+      "local_native_markers": [],
+      "configured_native_markers": [],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "Si",
+      "rule": "space",
+      "size_nm": 67,
+      "expected": true,
+      "upstream_native_markers": [
+        "Si_space"
+      ],
+      "local_native_markers": [
+        "Si_space"
+      ],
+      "configured_native_markers": [
+        "Si_space"
+      ],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "Si",
+      "rule": "space",
+      "size_nm": 68,
+      "expected": false,
+      "upstream_native_markers": [],
+      "local_native_markers": [],
+      "configured_native_markers": [],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "Si",
+      "rule": "space",
+      "size_nm": 69,
+      "expected": false,
+      "upstream_native_markers": [],
+      "local_native_markers": [],
+      "configured_native_markers": [],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "Si",
+      "rule": "angle",
+      "nominal_interior_degree": 85.03,
+      "upstream_native_markers": [],
+      "local_native_markers": [
+        "Si_width",
+        "Si_width"
+      ],
+      "configured_native_markers": [],
+      "configured_matches_external": true
+    },
+    {
+      "layer": "SiN",
+      "rule": "width",
+      "size_nm": 117,
+      "expected": true,
+      "upstream_native_markers": [
+        "SiN_width"
+      ],
+      "local_native_markers": [
+        "SiN_width"
+      ],
+      "configured_native_markers": [
+        "SiN_width"
+      ],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "SiN",
+      "rule": "width",
+      "size_nm": 118,
+      "expected": false,
+      "upstream_native_markers": [],
+      "local_native_markers": [],
+      "configured_native_markers": [],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "SiN",
+      "rule": "width",
+      "size_nm": 119,
+      "expected": false,
+      "upstream_native_markers": [],
+      "local_native_markers": [],
+      "configured_native_markers": [],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "SiN",
+      "rule": "space",
+      "size_nm": 117,
+      "expected": true,
+      "upstream_native_markers": [
+        "SiN_space"
+      ],
+      "local_native_markers": [
+        "SiN_space"
+      ],
+      "configured_native_markers": [
+        "SiN_space"
+      ],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "SiN",
+      "rule": "space",
+      "size_nm": 118,
+      "expected": false,
+      "upstream_native_markers": [],
+      "local_native_markers": [],
+      "configured_native_markers": [],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "SiN",
+      "rule": "space",
+      "size_nm": 119,
+      "expected": false,
+      "upstream_native_markers": [],
+      "local_native_markers": [],
+      "configured_native_markers": [],
+      "configured_matches_external": true,
+      "registered_pass": true
+    },
+    {
+      "layer": "SiN",
+      "rule": "angle",
+      "nominal_interior_degree": 85.03,
+      "upstream_native_markers": [],
+      "local_native_markers": [
+        "SiN_width",
+        "SiN_width"
+      ],
+      "configured_native_markers": [],
+      "configured_matches_external": true
+    }
+  ],
+  "all_configured_match": true,
+  "configured_rules": {
+    "schema": "isophotonix-mask-rules",
+    "schema_version": 1,
+    "layers": [
+      {
+        "layer": 1,
+        "datatype": 0,
+        "min_width_um": 0.058,
+        "min_space_um": 0.068,
+        "width_ignore_angle_deg": 80.0,
+        "space_ignore_angle_deg": 80.0
+      },
+      {
+        "layer": 4,
+        "datatype": 0,
+        "min_width_um": 0.118,
+        "min_space_um": 0.118,
+        "width_ignore_angle_deg": 80.0,
+        "space_ignore_angle_deg": 80.0
+      }
+    ]
+  },
+  "orthogonal_controls_pass": true,
+  "scope": "External batch runs the complete upstream rules after binding input and report paths. Comparison covers optical width/space on 1/0 and 4/0 for named coupons. The upstream rules use 80 degree angle selection and a 2 nm tolerance. IsoPhotonIX default selection uses 90 degrees; explicitly selected 80 degree width and space checks are scored separately. Other device-boundary, metal, enclosure and foundry rules are outside this comparison.",
+  "external_KLayout_file_version": "0.28.12"
+}

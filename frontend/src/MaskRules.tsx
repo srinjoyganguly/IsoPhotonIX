@@ -4,16 +4,16 @@ import type {GeometryDocument} from './geometryModel';
 import type {GdsHierarchy,ProcessStack} from './gdsModel';
 import './maskRules.css';
 
-type Rule={layer:number;datatype:number;min_width_um:number;min_space_um:number;min_thickness_um?:number};
+type Rule={layer:number;datatype:number;min_width_um:number;min_space_um:number;min_thickness_um?:number;width_ignore_angle_deg?:number;space_ignore_angle_deg?:number};
 type Deck={schema:'isophotonix-mask-rules';schema_version:1;layers:Rule[]};
-type Row={active:boolean;width:string;space:string;thickness:string};
+type Row={active:boolean;width:string;space:string;thickness:string;widthAngle:string;spaceAngle:string};
 type Position=[number,number];
 type Marker={layer:number;datatype:number;rule:string;distance_dbu:number;first_um:[Position,Position];second_um:[Position,Position]};
 type Layer={layer:number;datatype:number;name:string;z_min_um:number;z_max_um:number;thickness_um:number;merged_polygons:number;mask_area_um2:number;status:string;
   checks:Record<string,{minimum_um:number;violations:number}>};
 type Report={status:string;engine:string;version:string;top_cell:string;precision_um:number;cell_count:number;reference_count:number;total_violations:number;
   gds_sha256:string;markers:Marker[];layers:Layer[];rules:Deck;scope:string;source:string};
-const initial=():Row=>({active:false,width:'',space:'',thickness:''});
+const initial=():Row=>({active:false,width:'',space:'',thickness:'',widthAngle:'',spaceAngle:''});
 const fmt=(v:number)=>String(Number(v.toPrecision(8)));
 const tag=(l:{layer:number;datatype:number})=>l.layer+'/'+l.datatype;
 function save(blob:Blob,filename:string){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
@@ -36,12 +36,12 @@ export function MaskRules({scene,stack,hierarchy}:{scene:GeometryDocument;stack:
   const [rows,setRows]=useState(()=>stack.layers.map((_,i)=>({...initial(),active:i===0})));
   const [busy,setBusy]=useState(false),[error,setError]=useState(''),[index,setIndex]=useState(0);
   const deck=useMemo<Deck>(()=>({schema:'isophotonix-mask-rules',schema_version:1,layers:stack.layers.flatMap((l,i)=>{
-    const r=rows[i];return !r?.active?[]:[{layer:l.layer,datatype:l.datatype,min_width_um:Number(r.width),min_space_um:Number(r.space),...(r.thickness.trim()?{min_thickness_um:Number(r.thickness)}:{})}];
+    const r=rows[i];return !r?.active?[]:[{layer:l.layer,datatype:l.datatype,min_width_um:Number(r.width),min_space_um:Number(r.space),...(r.thickness.trim()?{min_thickness_um:Number(r.thickness)}:{}),...(r.widthAngle.trim()?{width_ignore_angle_deg:Number(r.widthAngle)}:{}),...(r.spaceAngle.trim()?{space_ignore_angle_deg:Number(r.spaceAngle)}:{})}];
   })}),[rows,stack]);
   const inputs=useMemo(()=>({geometry:scene,process:stack,rules:deck,...(hierarchy?{hierarchy}:{})}),[scene,stack,deck,hierarchy]);
   const [last,setLast]=useState<{inputs:typeof inputs;report:Report}>();
   const result=last?.inputs===inputs?last.report:undefined;
-  const valid=deck.layers.length>0&&deck.layers.every(r=>r.min_width_um>0&&r.min_space_um>0&&(r.min_thickness_um===undefined||r.min_thickness_um>0));
+  const valid=deck.layers.length>0&&deck.layers.every(r=>r.min_width_um>0&&r.min_space_um>0&&(r.min_thickness_um===undefined||r.min_thickness_um>0)&&[r.width_ignore_angle_deg,r.space_ignore_angle_deg].every(v=>v===undefined||(Number.isFinite(v)&&v>0&&v<=180)));
   function edit(i:number,patch:Partial<Row>){setRows(v=>v.map((r,j)=>j===i?{...r,...patch}:r));setError('');}
   async function check(){
     if(busy||!valid)return;setBusy(true);setError('');setLast(undefined);
@@ -58,8 +58,9 @@ export function MaskRules({scene,stack,hierarchy}:{scene:GeometryDocument;stack:
       for(const r of d.layers){
         if(!r||typeof r!=='object'||!Number.isInteger(r.layer)||!Number.isInteger(r.datatype)||!allowed.has(tag(r))||newRows.has(tag(r))||
            ![r.min_width_um,r.min_space_um,...(r.min_thickness_um===undefined?[]:[r.min_thickness_um])].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=1000)||
-           Object.keys(r).some(k=>!['layer','datatype','min_width_um','min_space_um','min_thickness_um'].includes(k)))throw Error('Check the imported layer numbers, datatype and positive metric thresholds.');
-        newRows.set(tag(r),{active:true,width:String(r.min_width_um),space:String(r.min_space_um),thickness:r.min_thickness_um===undefined?'':String(r.min_thickness_um)});
+           ![r.width_ignore_angle_deg,r.space_ignore_angle_deg].every(v=>v===undefined||(typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=180))||
+           Object.keys(r).some(k=>!['layer','datatype','min_width_um','min_space_um','min_thickness_um','width_ignore_angle_deg','space_ignore_angle_deg'].includes(k)))throw Error('Check the imported layer numbers, datatype and positive metric thresholds.');
+        newRows.set(tag(r),{active:true,width:String(r.min_width_um),space:String(r.min_space_um),thickness:r.min_thickness_um===undefined?'':String(r.min_thickness_um),widthAngle:String(r.width_ignore_angle_deg??''),spaceAngle:String(r.space_ignore_angle_deg??'')});
       }
       setRows(stack.layers.map(r=>newRows.get(tag(r))??initial()));setError('');
     }catch(e){setError((e as Error).message);}
@@ -78,7 +79,9 @@ export function MaskRules({scene,stack,hierarchy}:{scene:GeometryDocument;stack:
       {stack.layers.map((l,i)=>{const r=rows[i];return <div className="drc-rule" key={tag(l)}>
         <label><input type="checkbox" checked={r.active} aria-label={'Check layer '+tag(l)} onChange={e=>edit(i,{active:e.target.checked})}/> {tag(l)} · {l.name}</label>
         {r.active&&<div className="drc-limits">{([['width','Minimum width'],['space','Minimum spacing'],['thickness','Minimum thickness (optional)']] as const).map(([k,name])=><label key={k}>{name} (µm)
-          <input aria-label={name+' '+tag(l)} type="number" min={0} step="any" value={r[k]} onChange={e=>edit(i,{[k]:e.target.value})}/></label>)}</div>}
+          <input aria-label={name+' '+tag(l)} type="number" min={0} step="any" value={r[k]} onChange={e=>edit(i,{[k]:e.target.value})}/></label>)}
+          {([['widthAngle','Width angle limit'],['spaceAngle','Spacing angle limit']] as const).map(([k,name])=><label key={k}>{name} (°)
+            <input aria-label={name+' '+tag(l)} type="number" min={0} max={180} step="any" placeholder="90" value={r[k]} onChange={e=>edit(i,{[k]:e.target.value})}/></label>)}</div>}
       </div>;})}
       <label>Load rule deck<input aria-label="Load DRC rule deck" type="file" accept=".json,application/json" onChange={e=>{void load(e.target.files?.[0]);e.target.value='';}}/></label>
       <div className="mask-tools"><button type="button" disabled={!valid} onClick={()=>void check()}>Check physical mask</button>
