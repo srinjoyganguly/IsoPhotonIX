@@ -1,0 +1,44 @@
+{
+  "runs": {
+    "registered": {
+      "identical_arrays": 38,
+      "array_count": 38,
+      "max_abs_differences": {},
+      "native_arrays_sha256": "cad6925ddc956b5e6363253618b5f0eddabb3b1571fa87046aad04cca70b7b9b"
+    },
+    "project": {
+      "identical_arrays": 38,
+      "array_count": 38,
+      "max_abs_differences": {},
+      "native_arrays_sha256": "cad6925ddc956b5e6363253618b5f0eddabb3b1571fa87046aad04cca70b7b9b"
+    },
+    "python": {
+      "identical_arrays": 38,
+      "array_count": 38,
+      "max_abs_differences": {},
+      "native_arrays_sha256": "cad6925ddc956b5e6363253618b5f0eddabb3b1571fa87046aad04cca70b7b9b"
+    },
+    "notebook": {
+      "identical_arrays": 38,
+      "array_count": 38,
+      "max_abs_differences": {},
+      "native_arrays_sha256": "cad6925ddc956b5e6363253618b5f0eddabb3b1571fa87046aad04cca70b7b9b"
+    }
+  },
+  "export_zip_sha256": "d3810d6fc2b689b3e4916308cc3120a914d2ec9fcd8778ae31c958eec545ecaa",
+  "executed_notebook_sha256": "72ae70bcbb6bd9faea7df6fc5e0259d25f6b1fb5ae4233880c5b0a751846e00a",
+  "rendered_png_output": true,
+  "returned_field_frame_sha256": "8891045f00a436bf4f24967fcaf84219a376347afb78d7ecd61568162d08bdba",
+  "solver_versions": {
+    "beamz": "0.6.2",
+    "jax": "0.9.0",
+    "jaxlib": "0.9.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "rendered_field_image_pixels": [
+    989,
+    408
+  ],
+  "note": "Confirmed by a separate live notebook execution using the normal inline plotting backend, exact native array hash and the returned frame checksum."
+}
