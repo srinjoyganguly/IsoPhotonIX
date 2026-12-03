@@ -141,6 +141,7 @@ async function main(){
             }
             await imported.locator('.geometry-3d-host canvas').waitFor();
             await imported.getByRole('button',{name:'Studies & results',exact:true}).click();
+            await imported.getByRole('button',{name:'Edit study',exact:true}).click();
             const saved=original.studies[0].settings;
             assert.equal(Number(await imported.getByLabel('Transverse cells per µm',{exact:true}).inputValue()),saved.resolution);
             assert.equal(Number(await imported.getByLabel('Excitable modes per end',{exact:true}).inputValue()),saved.mode_count);
