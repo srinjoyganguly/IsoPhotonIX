@@ -188,7 +188,11 @@ def native_control(role,fields,wi,wv,crop):
           incident=bool(min(ii)>.03),return_power=bool(max(ret)<=(.0025 if q else .02)),transfer=bool(min(t)>=.80 and max(t)<=1.05))
     flux_error=np.max(abs(np.asarray(signed).reshape(3,3)-(1-ret)[:,None]))
     if q:checks['absolute_flux_normalization']=bool(flux_error<=.05)
-    return dict(gates=checks,qualified=all(checks.values()),straight_guided_net_flux_error=float(flux_error) if q else None,axial_signed_index_range=[min(indices),max(indices)],
+    finite_indices=np.asarray(indices)[np.isfinite(indices)]
+    index_range=[finite_indices.min(),finite_indices.max()] if finite_indices.size else [None,None]
+    return dict(gates=checks,qualified=all(checks.values()),straight_guided_net_flux_error=float(flux_error) if q else None,
+                axial_signed_index_range=index_range,axial_index_windows_and_intervals=np.asarray(indices).reshape(3,2),
+                signed_flux_windows_and_planes=np.asarray(signed).reshape(3,3),unresolved_axial_phase_samples=int(6-finite_indices.size),
                 signed_flux_over_incident_range=[min(signed),max(signed)],max_return_power=max(ret),
                 guided_transfer_range=[min(t),max(t)],min_incident_fraction=min(ii))
 
