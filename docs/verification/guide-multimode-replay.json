@@ -1,0 +1,130 @@
+{
+  "source_sha256": "3aa68c9cf451801e97c2cdc0942044e15bdad081221c489b4f1c0c70be2dd3f7",
+  "browser": {
+    "positive": {
+      "planes": [
+        -0.5,
+        0.5
+      ],
+      "source_count": 1,
+      "bands": [
+        1,
+        2
+      ],
+      "row_sha256": "c8fa09cb7a1c7a55e732d3bf6d12dbc85600521dcd56512bbcc14a0dbe34c0af",
+      "page_errors": [],
+      "external_requests": []
+    },
+    "negative": {
+      "planes": [
+        -0.5,
+        0.5
+      ],
+      "source_count": 1,
+      "bands": [
+        1,
+        2
+      ],
+      "row_sha256": "fd9cfd9b88afcc6a312f895d45c7c17a9c4afcdf8021dc180096ea2dc5c8fd75",
+      "page_errors": [],
+      "external_requests": []
+    }
+  },
+  "gui_archive_hashes": {
+    "gui-plus.zip": "5dd4daad6de872d8d36b3c6bdd825b372a1cbba004f9569d1a47acea46cc485b",
+    "gui-minus.zip": "a1b5677146f524a271a9b87853065a47f71518fb688d3fbba3e9c8c450d63dd4",
+    "studio-bundle.zip": "db708c23ba879447dc84e56084f4ae9251108d56da1a88fe60e1800b73517a07"
+  },
+  "previous_two_thread_notebook_failure": {
+    "report_sha256": "921937ab047c666dd1e310cd16b02c6f5d3de1e499c3b77326084677bbfc1b80",
+    "all_arrays_exact": false,
+    "all_arrays_pointwise_passed": false,
+    "total_arrays": 13,
+    "maximum_errors": {
+      "modal_amplitudes": 1.989159154843478e-06,
+      "monitor_EH": 4.902087635067919e-06,
+      "field": 1.4551915228366852e-11,
+      "fields": 3.728928277269006e-11
+    },
+    "equal_times": true,
+    "requested_rtol": 1e-06,
+    "requested_atol": 1e-12,
+    "actual_target": "CPU",
+    "qualified": false
+  },
+  "native_reduction_threads": 1,
+  "signed_relative_residual": {
+    "fields": 0.0,
+    "monitor_EH": 0.0,
+    "modal_amplitudes": 1.320649700802894e-13
+  },
+  "replays": {
+    "Python": {
+      "report_sha256": "93a831b48bbcb0b6d41448786efd0457e9cba44a83c65de1844552238754d3e9",
+      "all_arrays_exact": true,
+      "all_arrays_pointwise_passed": true,
+      "total_arrays": 13,
+      "maximum_errors": {},
+      "equal_times": true,
+      "requested_rtol": 1e-06,
+      "requested_atol": 1e-12,
+      "actual_target": "CPU",
+      "qualified": true
+    },
+    "Jupyter": {
+      "report_sha256": "5ceeb3800c571476a91b75dafce1dc04222fa69107bb9a562598be2b3131def7",
+      "all_arrays_exact": false,
+      "all_arrays_pointwise_passed": true,
+      "total_arrays": 13,
+      "maximum_errors": {
+        "modal_amplitudes": 7.173963450933766e-07
+      },
+      "equal_times": true,
+      "requested_rtol": 1e-06,
+      "requested_atol": 1e-12,
+      "actual_target": "CPU",
+      "qualified": true
+    },
+    "Python independent worker 2": {
+      "report_sha256": "55fe300ea8630f190d582f2ae1cf68a42d58a6a2a63600c6dab7b909342d5b47",
+      "all_arrays_exact": false,
+      "all_arrays_pointwise_passed": true,
+      "total_arrays": 13,
+      "maximum_errors": {
+        "modal_amplitudes": 3.5159516087695997e-16
+      },
+      "equal_times": true,
+      "requested_rtol": 1e-06,
+      "requested_atol": 1e-12,
+      "actual_target": "CPU",
+      "qualified": true
+    },
+    "Python independent worker 3": {
+      "report_sha256": "93a831b48bbcb0b6d41448786efd0457e9cba44a83c65de1844552238754d3e9",
+      "all_arrays_exact": true,
+      "all_arrays_pointwise_passed": true,
+      "total_arrays": 13,
+      "maximum_errors": {},
+      "equal_times": true,
+      "requested_rtol": 1e-06,
+      "requested_atol": 1e-12,
+      "actual_target": "CPU",
+      "qualified": true
+    },
+    "Python independent worker 4": {
+      "report_sha256": "93a831b48bbcb0b6d41448786efd0457e9cba44a83c65de1844552238754d3e9",
+      "all_arrays_exact": true,
+      "all_arrays_pointwise_passed": true,
+      "total_arrays": 13,
+      "maximum_errors": {},
+      "equal_times": true,
+      "requested_rtol": 1e-06,
+      "requested_atol": 1e-12,
+      "actual_target": "CPU",
+      "qualified": true
+    }
+  },
+  "notebook_code_cells": 6,
+  "qualified": true,
+  "scope": "Two real editable Studio runs with identical parameters except the signed launch amplitude. Positive Studio result supplied both the Python and notebook replay references. Absolute runtime paths, temporary project files and native fields remain local."
+}

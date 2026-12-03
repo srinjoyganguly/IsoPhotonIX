@@ -7,6 +7,7 @@ Official API: https://meep.readthedocs.io/en/latest/Python_User_Interface/
 from __future__ import annotations
 
 import math
+import os
 import platform
 from pathlib import Path
 import time
@@ -28,6 +29,11 @@ def run(config: dict, output_dir: Path) -> dict:
         raise ValueError("This 3D study requires one core and an optional substrate.")
 
     started = time.perf_counter()
+    if config.get("experiment"):
+        # Meep seeds MPB deterministically. Fix the native reduction order as well
+        # so the launcher and modal gauge replay in separate worker processes.
+        for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "BLIS_NUM_THREADS"):
+            os.environ[variable] = "1"
     import meep as mp
     import numpy as np
 
@@ -137,6 +143,7 @@ def run(config: dict, output_dir: Path) -> dict:
     }
     if experiment:
         result.update(observations)
+        result["native_reduction_threads"] = 1
         result["source"]={"type":"signed Gaussian dipoles or MPB modal sources","sources":experiment["sources"],
                           "frequency_per_um":1/wavelength,"fwidth_per_um":.6/wavelength,"cutoff":4}
         result["boundaries"]={**observations["boundary_axes"],"pml_um":pml,"transverse_bloch_k":0.}
