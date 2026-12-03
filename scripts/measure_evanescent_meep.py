@@ -57,8 +57,8 @@ def collect(root,kind,resolution):
     if kind=='TIR':expected[yy>.115]=1.
     if kind=='tunnelling':expected[abs(yy)<.115]=1.
     actual=np.asarray([sim.get_epsilon_point(mp.Vector3(0,y)).real for y in yy])
-    if np.max(abs(expected-actual))>1e-8:
-        raise ValueError('Native half-space material differs from its registered index.')
+    mismatch=abs(expected-actual)>1e-8
+    failed_coordinates=[[float(y),float(e),float(v)] for y,e,v in zip(yy[mismatch],expected[mismatch],actual[mismatch])]
     samples={str(y):float(sim.get_epsilon_point(mp.Vector3(0,y)).real) for y in (-3.95,-3.75,-3.55)}
     values['bulk_y_um']=yy;values['bulk_epsilon']=actual
     for index,post in enumerate((45,85)):
@@ -75,6 +75,7 @@ def collect(root,kind,resolution):
         'protocol_sha256':sha(PROTOCOL),'source_sha256':sha(Path(__file__)),'windows':windows,
         'cpu_wall_s':windows[-1]['wall_seconds'],'cells':[round(resolution*PERIOD),8*resolution],
         'actual_dt_um_c':sim.fields.dt,'plane_positions_um':list(PLANES),'unchanged_front_PML_epsilon':samples,
+        'bulk_gate':not bool(np.any(mismatch)),'bulk_errors_y_expected_measured':failed_coordinates,
         'checked_bulk_locations':len(yy),'maximum_bulk_epsilon_error':float(np.max(abs(expected-actual))),
         'boundary_protocol_sha256':sha(Path('docs/verification/fdfd-evanescent-meep-boundary-protocol.json'))}
     sim.reset_meep();receipt.write_text(json.dumps(meta,indent=2)+'\n')
