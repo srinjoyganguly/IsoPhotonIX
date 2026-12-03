@@ -57,6 +57,8 @@ FILES += ('docs/verification/hierarchy-straight-referenced.json','docs/verificat
           'docs/verification/hierarchy-longitudinal-yee.json','docs/verification/hierarchy-longitudinal-yee-protocol.json',
           'scripts/measure_circuit_lead_phase.py','scripts/qualify_circuit_lead_phase.py',
           'scripts/measure_circuit_bloch.py','scripts/review_circuit_bloch.py','examples/hierarchical-coupler/replay-bloch.py',
+          'scripts/review_circuit_bloch_vertical.py','docs/verification/circuit-bloch-vertical-protocol.json',
+          'docs/verification/circuit-bloch-vertical-comparison.json','docs/verification/circuit-bloch-vertical-native.json.gz',
           'docs/verification/circuit-bloch-cell-protocol.json','docs/verification/circuit-bloch-homogeneous-holdout.json',
           'docs/verification/circuit-bloch-comparison.json','docs/verification/circuit-bloch-native-frequencies.json.gz',
           'scripts/check_lossy_mode_cluster.py','docs/verification/silicon-source-fit-protocol.json',
