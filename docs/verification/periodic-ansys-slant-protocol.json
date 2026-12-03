@@ -1,0 +1,19 @@
+{
+  "schema":"isophotonix-ansys-slanted-grating-qualification",
+  "source":"https://optics.ansys.com/hc/en-us/articles/15249616943123-Surface-Relief-Grating-for-Augmented-Reality-System",
+  "gallery":"https://api.lumerical.com/app-gallery/fetch-download-web?id=c118296f-surface-relief-grating-for-augmented-reality-system",
+  "archive_sha256":"afddd10e809d6a553898d6fc6c16710c085bc13fbb48c5e133808b8352f43ba8",
+  "model_sha256":"64a6b335dc6a4aa091a0ed74f63c9553b9dd3c76cec1a0ab6c2c3319e91721ef",
+  "optimization_figure":"https://optics.ansys.com/hc/article_attachments/15275960208403",
+  "figure_sha256":"9189ee518427128f45876f79f644bb60ad8e454c1966ec2d4ba5893ff7a64e33",
+  "source_geometry":"The saved structure-group fields contain the initial dimensions. The final parameter trend triplet starts at byte 468531 as three little-endian doubles in fill, height (m), slant (deg) order. Cross-checked each against the three displayed values on the publisher's optimization figure. Exact scalar best objective value at offset 467017.",
+  "wavelength_um":0.55,"period_um":0.393,"index_top":1.0,"index_ridge":1.8,"index_bottom":1.8,
+  "geometry":"Bottom left x=-period/2 at the substrate, bottom width=fill*period. Both sides lean toward +x as physical z increases, offset height*tan(angle) at the illuminated top, as filed. Exact periodic continuation at either edge, including bars that straddle the cell boundary. Constant high index occupies the infinite substrate. Pure s (electric along the bars), normal incidence from air. Compare signed transmitted order -1 to the original Ansys RCWA value. Positive and negative orders are never swapped by fitting.",
+  "cases":[{"id":"initial","fill":0.5,"height_um":0.3,"slant_deg":30.0,"vendor_minus_one":0.56,"reference_precision":"Article says about 56%"},
+           {"id":"optimized","fill":0.6008638790721254,"height_um":0.32936221063778595,"slant_deg":32.86777863413551,"vendor_minus_one":0.9469049454004812,"reference_precision":"Filed optimization objective, cross-checked against displayed 0.946905"}],
+  "spectral":{"half_orders":[7,15,31,47],"slices":[8,16,32,64],"capture":"Each horizontal slice samples its physical midpoint. Retain all power orders and phases; evanescent waves carry zero time-averaged exterior normal flux."},
+  "native":{"cells_per_period":[64,128,256],"settling_windows_um_c":[80,20],"geometry":"Exact independent native Meep prism, conformal subpixel averaging, no staircase copied from the Fourier solver. Separate all-air incident calibration, independent Poynting plane, normal signed E/H Fourier decomposition in the actual air and substrate media. Physical monitor coordinates are recorded at each mesh.","refinement":"If native final DFT relative change exceeds 0.0001 or flux closure exceeds 0.005 at finest mesh, repeat with 160+40 and then 320+80 um/c."},
+  "gates":{"absolute_order_power_error_initial":0.015,"absolute_order_power_error_optimized":0.010,"last_basis_pair_all_propagating_power":0.002,"last_slice_pair_all_propagating_power":0.002,"finest_native_all_order_power":0.015,"finest_native_eligible_phase_rad":0.08,"phase_power_floor":0.01,"energy_balance":1e-10,"native_flux_closure":0.005,"native_time_window":0.0001},
+  "limits":"The gallery's supplementary tabular ray-scattering JSON is not a phase-reference standard here. Its serialization and reference planes must be independently established before using it for signed complex comparisons. These tests assess the two specific periodic AR grating designs; they do not model the whole AR waveguide or telecom fiber grating."
+}
+
