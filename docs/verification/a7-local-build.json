@@ -1,0 +1,18 @@
+{
+  "schema": "isophotonix-local-release-v1",
+  "epoch": 1796256000,
+  "independent_build_pairs": 2,
+  "offline_source_to_wheel_byte_identical": true,
+  "wheel_members": 351,
+  "source_files": 815,
+  "artifacts": {
+    "isophotonix-0.14.0a7-py3-none-any.whl": {
+      "bytes": 3185206,
+      "sha256": "19dce9b69ee46b5bac162dcef72cdf333852fde86236883169122330793e862e"
+    },
+    "isophotonix-0.14.0a7.tar.gz": {
+      "bytes": 4577615,
+      "sha256": "d35ea5d7c7103bd2d3fc685cd281aecdb825b306914bb09f77d9bf9129685bca"
+    }
+  }
+}

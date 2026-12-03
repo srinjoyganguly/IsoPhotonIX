@@ -64,5 +64,131 @@
       "saved_run_after_restart": true,
       "installed_cuda_study": null
     }
+  },
+  "independent_native_replays": {
+    "private_receipt": "datasets/release-a7-independent-native/receipt.json",
+    "sha256": "304637070f16276087d334c2b4d920dc4bd202d00254c217968035a744d8dc24",
+    "source_archive_sha256": "d35ea5d7c7103bd2d3fc685cd281aecdb825b306914bb09f77d9bf9129685bca",
+    "jobs": {
+      "strip": {
+        "id": "969cbeb29a8140e1afa5698041aebd6b",
+        "solver": "mpb",
+        "actual_device": "CPU",
+        "dimensions": "2D cross-section",
+        "native_fields_sha256": "060a8ff6e8e8dbe2341e7a67382cc75cc92c9cb1a2771929b30772907444b37f",
+        "duration_s": 1.828,
+        "replays": {
+          "python": {
+            "gates": {
+              "actual_target_preserved": true,
+              "versions_match": true,
+              "physical_results_passed": true,
+              "recorded_implementation_preserved": true
+            },
+            "rendered_figures": null,
+            "elapsed_s": 2.281703569999081,
+            "max_absolute_differences": {
+              "y_um": 0.0,
+              "z_um": 0.0,
+              "epsilon": 0.0,
+              "electric": 0.0,
+              "magnetic": 0.0,
+              "displacement": 0.0,
+              "power_x": 0.0
+            }
+          },
+          "notebook": {
+            "gates": {
+              "actual_target_preserved": true,
+              "versions_match": true,
+              "physical_results_passed": true,
+              "recorded_implementation_preserved": true
+            },
+            "rendered_figures": 1,
+            "elapsed_s": 4.977505775997997,
+            "max_absolute_differences": {
+              "y_um": 0.0,
+              "z_um": 0.0,
+              "epsilon": 0.0,
+              "electric": 0.0,
+              "magnetic": 0.0,
+              "displacement": 0.0,
+              "power_x": 0.0
+            }
+          }
+        },
+        "qualified": true,
+        "n_eff": 1.7809002857838059,
+        "area_um2": 0.3573499024686577,
+        "native_csv_phase_counts": [
+          142,
+          144
+        ],
+        "bundle_sha256": "97f6d2cac93f13407c2c4db4c53d0a0a9331e98fa8f72c605b62b703ce7cd4c0"
+      },
+      "etched": {
+        "id": "8030165441eb4893983ae5aa44453d66",
+        "solver": "meep",
+        "actual_device": "CPU",
+        "dimensions": "3D",
+        "native_fields_sha256": "994937771c0007ffdef22fb9eca63b45ff4e9de46e8e4a70ae588662131e6737",
+        "duration_s": 9.941,
+        "replays": {
+          "python": {
+            "gates": {
+              "actual_target_preserved": true,
+              "versions_match": true,
+              "physical_results_passed": true,
+              "recorded_implementation_preserved": true
+            },
+            "rendered_figures": null,
+            "elapsed_s": 10.428190640996036,
+            "max_absolute_differences": {
+              "field": 0.0,
+              "fields": 0.0,
+              "epsilon": 0.0,
+              "x_um": 0.0,
+              "y_um": 0.0,
+              "z_um": 0.0,
+              "probe_times_fs": 0.0,
+              "probe_electric": 0.0,
+              "design_epsilon": 0.0,
+              "design_x_um": 0.0,
+              "design_y_um": 0.0,
+              "design_z_um": 0.0
+            }
+          },
+          "notebook": {
+            "gates": {
+              "actual_target_preserved": true,
+              "versions_match": true,
+              "physical_results_passed": true,
+              "recorded_implementation_preserved": true
+            },
+            "rendered_figures": 1,
+            "elapsed_s": 13.057218493006076,
+            "max_absolute_differences": {
+              "field": 0.0,
+              "fields": 0.0,
+              "epsilon": 0.0,
+              "x_um": 0.0,
+              "y_um": 0.0,
+              "z_um": 0.0,
+              "probe_times_fs": 0.0,
+              "probe_electric": 0.0,
+              "design_epsilon": 0.0,
+              "design_x_um": 0.0,
+              "design_y_um": 0.0,
+              "design_z_um": 0.0
+            }
+          }
+        },
+        "geometry_objects": 2,
+        "bundle_sha256": "4e507cc3ec1a2d2f12d1bbc76d44e9d04ec4b10275a37e20c194e1c3cf10ed08"
+      }
+    },
+    "example_and_source_files_checked": 9,
+    "temporary_stage_removed": true,
+    "temporary_bytes": 69193728
   }
 }
