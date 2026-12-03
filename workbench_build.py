@@ -83,7 +83,7 @@ FILES += (
     'docs/verification/hierarchy-port-dispersion.json', 'scripts/qualify_fdtdx_hierarchy.py',
     'scripts/export_metric_grating.py','scripts/rectilinear_grating_replay.py',
     'examples/metric-gratings/compact-40-members.json','examples/metric-gratings/compact-source-1.json',
-    'examples/metric-gratings/compact-field.json',
+    'examples/metric-gratings/compact-field.json','examples/metric-gratings/compact-40-export.json',
     'examples/metric-gratings/compact-source-2.json','examples/metric-gratings/compact-source-3.json',
     'docs/verification/finite-fiber-metric-portable.json','docs/verification/finite-fiber-ansys-curved-area.json',
     'examples/hierarchical-coupler/gpu-acquisition-sources.json', 'docs/verification/hierarchy-fdtdx-ports-r16.json',
