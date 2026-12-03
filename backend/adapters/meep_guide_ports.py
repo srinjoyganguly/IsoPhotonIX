@@ -138,12 +138,12 @@ class GuidePointSampler:
         common[:,:,3:]=(fields[:-1,:,3:]+fields[1:,:,3:])/2
         if not all(np.isfinite(a).all() for a in (clocks,fields,native,offline,common)):
             raise ValueError("Nonfinite measured point fields.")
-        from .guide_point_readout import summarize_points
+        from .guide_point_readout import complex_poynting, summarize_points
         metadata=summarize_points(self.coords,t[:-1]/self.c_um_per_fs,common,native,offline)
         arrays=dict(probe_xyz_um=self.coords,probe_e_time_fs=clocks[:,0]/self.c_um_per_fs,
             probe_h_time_fs=clocks[:,1]/self.c_um_per_fs,probe_signed_native_fields=fields,
             probe_synchronized_time_fs=t[:-1]/self.c_um_per_fs,probe_synchronized_fields=common,
-            probe_native_dft=native,probe_offline_dft=offline)
+            probe_native_dft=native,probe_offline_dft=offline,probe_spectral_poynting=complex_poynting(native))
         metadata.update(point_probe_samples=len(t),
             point_probe_synchronized_samples=len(t)-1,point_probe_frequency_per_um=self.frequency,
             point_probe_convention="Native traces have axes [time,point,Ex/Ey/Ez/Hx/Hy/Hz], with H lagging E by half a step. Synchronized H is the arithmetic mean of adjacent native half-time samples at each E time; the unsupported final common time is omitted. Native and independently integrated complex phasors use positive exponential with dt/sqrt(2*pi).")

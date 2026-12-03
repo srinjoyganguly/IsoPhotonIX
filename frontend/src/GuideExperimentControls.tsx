@@ -83,7 +83,7 @@ export function GuidePortResults({data}:{data:unknown}){
   </section>;
 }
 
-type PointRow={position_um:number[];native_frequency_real:number[];native_frequency_imag:number[];peak_magnitude:number[];
+type PointRow={position_um:number[];spectral_poynting_real?:number[];spectral_poynting_imag?:number[];spectral_poynting_relative_residual?:number|null;native_frequency_real:number[];native_frequency_imag:number[];peak_magnitude:number[];
   dft_vector_relative_residual:number|null;dft_check_qualified:boolean;preview_min:number[][];preview_max:number[][]};
 const pointComponents=['Ex','Ey','Ez','Hx','Hy','Hz'];
 const valueText=(x:number|null)=>x==null?'—':x.toPrecision(4);
@@ -117,6 +117,13 @@ function ProbeCard({point,bins,index}:{point:PointRow;bins:number[][];index:numb
     <table><thead><tr><th>Field</th><th>Peak |field|</th><th>DFT real</th><th>DFT imaginary</th></tr></thead>
       <tbody>{pointComponents.map((name,i)=><tr key={name}><td>{name}</td><td>{valueText(point.peak_magnitude[i])}</td>
         <td>{valueText(point.native_frequency_real[i])}</td><td>{valueText(point.native_frequency_imag[i])}</td></tr>)}</tbody></table>
+    {point.spectral_poynting_real&&point.spectral_poynting_imag&&<details><summary>Local spectral energy flow</summary>
+      <table><thead><tr><th>Axis</th><th>Real flow</th><th>Imaginary flow</th></tr></thead>
+        <tbody>{['X','Y','Z'].map((axis,i)=><tr key={axis}><td>{axis}</td>
+          <td>{valueText(point.spectral_poynting_real![i])}</td><td>{valueText(point.spectral_poynting_imag![i])}</td></tr>)}</tbody></table>
+      <p>½ E × H* at this point in solver phasor units. The real component gives signed local energy flow.
+        Relative difference from the time-trace calculation {valueText(point.spectral_poynting_relative_residual??null)}.</p>
+    </details>}
     <p>Independent time-trace DFT comparison {point.dft_check_qualified?'passed':'unresolved'} · relative vector difference {valueText(point.dft_vector_relative_residual)}.</p>
   </details>;
 }

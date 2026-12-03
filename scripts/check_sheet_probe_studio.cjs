@@ -5,10 +5,12 @@ const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 
 async function main() {
-  const [origin, fixture, output, platform='cpu'] = process.argv.slice(2);
+  const [origin, fixture, output, platform='cpu', drive='default'] = process.argv.slice(2);
   assert(['cpu','gpu'].includes(platform));
   assert(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
-  const points = [[-.317, .089, -.043], [.693, -.107, .073]];
+  const custom = drive === "signed-reverse";
+  assert(custom || drive === "default");
+  const points = custom?[[-1,.09,-.06],[1,.09,-.06]]:[[-.317, .089, -.043], [.693, -.107, .073]];
   const browser = await chromium.launch({headless:true, channel:process.env.ISOPHOTONIX_BROWSER_CHANNEL || undefined});
   try {
     const page = await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
@@ -23,6 +25,13 @@ async function main() {
     await button('Studies & results').click();
     await button('Edit study').click();
     await page.getByRole('combobox',{name:/^Execution target/}).selectOption('fdtdx/'+platform);
+    if(custom){
+      await page.getByRole('checkbox',{name:'Edit sheet source'}).check();
+      await page.getByLabel('Sheet X (µm)',{exact:true}).fill('0');
+      await page.getByRole('combobox',{name:/^Sheet polarization/}).selectOption('Ez');
+      await page.getByLabel('Signed sheet amplitude',{exact:true}).fill('-0.5');
+      await page.getByRole('combobox',{name:/^Plane direction/}).selectOption('-');
+    }
     await button('Add field probe').click();
     await page.getByLabel('Probe 1 X (µm)',{exact:true}).fill('10');
     await page.getByRole('alert').filter({hasText:/probe.*nonabsorbing/i}).waitFor();
@@ -42,21 +51,29 @@ async function main() {
     assert.equal(settings.solver,'fdtdx');
     assert.equal(settings.device,platform);
     assert.deepEqual(settings.sheet_probes_um.map(p=>[p.x_um,p.y_um,p.z_um]),points);
+    if(custom)assert.deepEqual(settings.sheet_source,{x_um:0,component:'Ez',amplitude:-.5,direction:'-'});
     const worker = page.waitForResponse(r=>r.request().method()==='POST' && r.url().endsWith('/jobs') && r.ok());
     await button('Run native waveguide study').click();
     const id = (await (await worker).json()).id;
     const heading = page.getByRole('heading',{name:'Measured point fields',exact:true});
     await heading.waitFor({timeout:420000});
     const section = page.locator('section').filter({has:heading}).last();
-    assert.equal(await section.locator('tbody tr').count(),12);
+    assert.equal(await section.locator(':scope > details > table > tbody > tr').count(),12);
     const hashes = [];
     for (const [i,point] of points.entries()) {
-      const card = section.locator('details').nth(i);
+      const card = section.locator(':scope > details').nth(i);
       assert((await card.locator('summary').textContent()).includes(point.join(', ')));
       await card.getByRole('combobox',{name:'Trace component'}).selectOption('5');
       assert.equal(await card.getByRole('img',{name:'Measured Hz signed time envelope'}).count(),1);
       assert((await card.textContent()).includes('comparison passed'));
-      hashes.push(crypto.createHash('sha256').update(await card.locator('tbody').innerText()).digest('hex'));
+      if(custom){
+        const flow=card.locator(':scope > details').filter({hasText:'Local spectral energy flow'});
+        await flow.locator('summary').click();
+        assert.equal(await flow.locator('tbody tr').count(),3);
+        const sx=Number(await flow.locator('tbody tr').first().locator('td').nth(1).innerText());
+        if(i===0)assert(sx<0);
+      }
+      hashes.push(crypto.createHash('sha256').update(await card.locator(':scope > table > tbody').innerText()).digest('hex'));
     }
     const exports = {};
     for (const [name,endpoint] of [['results','export'],['python_and_notebook','reproduce']]) {
@@ -70,7 +87,7 @@ async function main() {
     assert.equal(external.length,0);
     await fs.writeFile(output,JSON.stringify({procedure:'scripts/check_sheet_probe_studio.cjs',requested_target:'fdtdx/'+platform,
       private_job_id:id,coordinates_um:points,validation_prevented_invalid_submission:true,
-      project_round_trip:true,field_rows:12,displayed_row_sha256:hashes,exports,page_errors:errors,external_requests:external},null,2)+'\n');
+      project_round_trip:true,sheet_source:settings.sheet_source,flow_rows:custom?6:undefined,field_rows:12,displayed_row_sha256:hashes,exports,page_errors:errors,external_requests:external},null,2)+'\n');
   } finally {
     await browser.close();
   }

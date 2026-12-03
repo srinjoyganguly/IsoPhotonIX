@@ -1,7 +1,7 @@
 """FDTDX colocated six-component detectors at physical scene coordinates."""
 import numpy as np
 
-from .guide_point_readout import COMPONENTS, summarize_points
+from .guide_point_readout import COMPONENTS, complex_poynting, summarize_points
 
 
 def probe_grid(point, layout):
@@ -61,4 +61,4 @@ def readout(config, layout, state, steps, step_seconds):
                 point_probe_frequency_per_um=1. / config["wavelength_um"],
                 point_probe_convention="FDTDX colocates six Yee components at (i,j,k+1/2) and averages adjacent H half-steps before observation. The requested physical coordinates interpolate the surrounding eight detector locations. Both source-frequency phasors use exp(+i omega n dt) and 2/N on the native detector clock n=0..N-1.")
     return dict(probe_xyz_um=coords, probe_synchronized_time_fs=time_fs, probe_synchronized_fields=fields,
-                probe_native_dft=phasors, probe_offline_dft=offline), meta
+                probe_native_dft=phasors, probe_offline_dft=offline, probe_spectral_poynting=complex_poynting(phasors)), meta

@@ -63,6 +63,13 @@ class GuideExperimentTest(unittest.TestCase):
         with self.assertRaises(ValidationError):
             Waveguide3DConfig.model_validate(dict(self.cfg,sheet_source=drive))
 
+    def test_complex_poynting_handedness_and_phase(self):
+        import numpy as np
+        from backend.adapters.guide_point_readout import complex_poynting
+        fields=np.array([[0,0,2j,0,-3j,0],[0,2,0,0,0,4j],[0,0,-2j,0,-3j,0]],complex)
+        np.testing.assert_array_equal(complex_poynting(fields),[[3,0,0],[-4j,0,0],[-3,0,0]])
+        np.testing.assert_allclose(complex_poynting(fields*np.exp(.77j)),complex_poynting(fields),atol=1e-14)
+
     def test_native_detector_trilinear_coordinates_reproduce_affine_vector(self):
         import numpy as np
         from backend.adapters.fdtdx_guide_probes import probe_grid

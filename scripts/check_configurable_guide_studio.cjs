@@ -50,14 +50,14 @@ async function main(){
     const pointChecks=[];
     if(probeMode==='point-fields'){
       const probes=page.locator('section').filter({has:page.getByRole('heading',{name:'Measured point fields',exact:true})}).last();
-      await probes.waitFor();assert.equal(await probes.locator('tbody tr').count(),12);
+      await probes.waitFor();assert.equal(await probes.locator(':scope > details > table > tbody > tr').count(),12);
       for(let i=0;i<2;i++){
-        const card=probes.locator('details').nth(i);
+        const card=probes.locator(':scope > details').nth(i);
         assert((await card.locator('summary').textContent()).includes(points[i].join(', ')));
         await card.getByRole('combobox',{name:'Trace component'}).selectOption('5');
         assert.equal(await card.getByRole('img',{name:'Measured Hz signed time envelope'}).count(),1);
         assert((await card.textContent()).includes('comparison passed'));
-        pointChecks.push(await card.locator('tbody').innerText());
+        pointChecks.push(await card.locator(':scope > table > tbody').innerText());
       }
     }
     assert.equal(errors.length,0);assert.equal(remote.length,0);
