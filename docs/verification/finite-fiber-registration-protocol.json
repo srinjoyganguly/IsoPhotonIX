@@ -1,0 +1,28 @@
+{
+  "schema": "isophotonix-finite-fiber-registration-v1",
+  "baseline_commit": "197524d2f976476c82a8446fd9b21caf2eb5a7e6",
+  "scope": "Five wavelengths 1.500,1.525,1.550,1.575,1.600 µm. The two vendor geometries, sources and observables are separate. This registration precedes native measurements and follows the previously reported mesh failures.",
+  "physics": {
+    "tidy3d": "20 straight teeth, 620 nm pitch, 80% ridge fill, silicon 260 nm, etch 160 nm, 10.8 µm ridge width, 50 µm taper, infinite lateral residual slab to the right of x=0, 14.5° air Gaussian centered x=3.6 µm, 5.4 µm waist, oxide and substrate. Match negative-x fundamental output.",
+    "ansys": "38 curved teeth, 671.3 nm pitch, 39.92% ridge fraction, 220 nm silicon with 100 nm etch, 25 µm radius, 15 µm aperture. Keep physical tilted LP01 fiber and independent incident run; compare S21 and S11 in the published S matrix."
+  },
+  "sources": [
+    "https://www.flexcompute.com/tidy3d/examples/notebooks/GratingCoupler/",
+    "https://optics.ansys.com/hc/en-us/articles/360042305334-Grating-coupler",
+    "docs/verification/v012-grating-commercial-references.json"
+  ],
+  "interventions": [
+    "Receiver audit. At fixed fields shrink each measured output aperture transversely by one and two cells per edge, in y or z separately. Recompute a normalized power-wave overlap using the restricted matched basis, and record excluded raw forward flux. Independently crop the upper incident/reflection readout. Use the same matched reference and device grids. Report truncation sensitivity; this does not move the physical receiver or generate unmeasured fields.",
+    "Tidy3D. Compare existing center-volume interpolation against integration directly over each staggered electric cell of the same continuous silicon pattern, including arithmetic tangential and harmonic z-normal layering. Preserve non-silicon background, actual source, reference-plane coordinates and time sampling. Qualify area on analytical stripe, trapezoid and edge controls, min/max permittivity and y parity before Maxwell runs. Run direct integration first at 12 then 16 cells/µm; if resources allow add r18 or higher after measured memory admission. Do not change material indices, nominal etch or reference planes to fit vendor power.",
+    "Ansys. Keep the matched curved direct-yee geometry and measure one independently admitted finer mesh (target r22 or higher if feasible). A spatial memory plan and actual free-memory reserve must pass first. Compare with r16/r20 retained arrays and the unchanged filed five wavelengths.",
+    "Retain complex reciprocal return at the last three or more time windows. Compare same-plane power and phase with the earlier stops. If weak return fails at guided stop, continue to the existing physical deadline and retain failed runs. Apply the existing physical-plane deembedding and deterministic gauge before any intermesh phase comparison."
+  ],
+  "gates": {
+    "physical_grid": "Source and matched incident reference E/H amplitudes and delay fingerprints must agree within each measurement. All material fractions bounded; mirrored direct material components agree to 1e-5 outside the outer tangential guard.",
+    "readout": "Registered full output basis and incident flux must independently recover native full-aperture power to 1e-5 absolute. With 1- and 2-cell per-edge crops require ≤0.005 absolute coupling change and return amplitude change ≤0.001 for an aperture-insensitive classification. Finite crops only test measured support.",
+    "mesh": "For every bin absolute fiber-to-guide power change ≤0.01 across successive meshes. Keep 0.10 rad guided/qualified return phase limit; apply 0.02 amplitude floor for comparison. Compare weak return complex amplitude ≤0.005. Withhold broad convergence if a gate fails.",
+    "time": "Matched incident field final relative L2 change ≤0.002, reciprocal absolute change ≤0.001 for two consecutive windows and phase change ≤0.05 rad with amplitude ≥0.005. Use prior guided power/phase and decay limits unchanged.",
+    "vendor": "At every sampled wavelength absolute coupling error ≤0.02 (power fraction) for a matched absolute-power claim; report Tidy3D ±0.08 dB figure uncertainty separately. Report Ansys S11/S21 phase increments where matched. Tidy3D only publishes 3D fundamental power; its phase and reciprocal reflection cannot be externally scored from this example."
+  },
+  "provenance": "Retain native E/H, job/solver versions, source and array SHA256, grid, steps, compile, synchronized, elapsed CUDA/host and memory accounting. No extrapolated values count as acquisitions; tests may fail."
+}
