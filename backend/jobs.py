@@ -14,6 +14,37 @@ from . import study_queue
 from .runtime import ROOT, clean_log, data_root, interpreter, worker_env
 
 
+def wait_for_worker(process, timeout, observation):
+    """Bounded parent-side observation of the actual Linux worker process."""
+    status=Path('/proc')/str(process.pid)/'status'
+    deadline=time.monotonic()+timeout
+    while True:
+        try:
+            fields={}
+            for line in status.read_text().splitlines():
+                key,_,value=line.partition(':')
+                if key in ('VmRSS','VmHWM') and value.endswith(' kB'):
+                    fields[key]=int(value.split()[0])
+            if 'VmRSS' in fields:
+                observation['samples']+=1
+                observation['max_rss_kib']=max(observation['max_rss_kib'] or 0,fields['VmRSS'])
+                if 'VmHWM' in fields:
+                    observation['max_observed_kernel_hwm_kib']=max(observation['max_observed_kernel_hwm_kib'] or 0,fields['VmHWM'])
+        except (OSError,ValueError):
+            # A worker can exit before its first sample, or procfs may be unavailable.
+            pass
+        remaining=deadline-time.monotonic()
+        if remaining<=0:
+            code=process.poll()
+            if code is None:
+                raise subprocess.TimeoutExpired(process.args,timeout)
+            return code
+        try:
+            return process.wait(timeout=min(.25,remaining))
+        except subprocess.TimeoutExpired:
+            continue
+
+
 class JobManager:
     def __init__(self, directory=None, *, defer_recovery=False):
         self.directory = Path(directory or data_root()/"runs")
@@ -369,7 +400,17 @@ class JobManager:
                 limit = 1200 if config.get('study_type') in ('waveguide-ports-3d','taper-ports-3d') else 300
                 if config.get('study_type') == 'calibrated-component':
                     limit = 6*60*60
-                code = process.wait(timeout=limit)
+                observation={'source':'Linux procfs for primary worker PID; child and GPU memory excluded',
+                             'poll_interval_s':.25,'samples':0,'max_rss_kib':None,'max_observed_kernel_hwm_kib':None}
+                try:
+                    code=wait_for_worker(process,limit,observation)
+                finally:
+                    # Save this observation through the normal terminal transition for
+                    # failures, completions and cancellations, preserving older records.
+                    with self.lock:
+                        job['host_memory_observation']=observation
+                        if job['status']=='cancelled':
+                            self._save(job)
             except subprocess.TimeoutExpired:
                 os.killpg(process.pid, signal.SIGKILL)
                 process.wait()

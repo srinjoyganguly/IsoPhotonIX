@@ -1,0 +1,30 @@
+{
+  "schema": "isophotonix-worker-crash-recovery-v1",
+  "original_service_killed_by_test": true,
+  "original_worker_survived_service_crash": true,
+  "interrupted_record_status": "failed",
+  "duplicate_jobs": 0,
+  "independent_store_wait_reason": "Waiting for another local IsoPhotonIX GPU worker to exit.",
+  "concurrent_workers": false,
+  "terminal_failure_status": "failed",
+  "terminal_error": "Solver worker exited with code 7. See the run log for the cause; no fallback was attempted.",
+  "host_memory_observation": {
+    "source": "Linux procfs for primary worker PID; child and GPU memory excluded",
+    "poll_interval_s": 0.25,
+    "samples": 4,
+    "max_rss_kib": 34816,
+    "max_observed_kernel_hwm_kib": 34816
+  },
+  "planned_resources": {
+    "cells": 100,
+    "steps_per_stage": 15,
+    "stages": 1,
+    "planning_memory_mib": 1,
+    "planning_disk_mib": 32,
+    "planning_host_mib": 2049,
+    "host_runtime_reservation_mib": 2048,
+    "planning_gpu_mib": 1025,
+    "gpu_runtime_reservation_mib": 1024
+  },
+  "physical_scope": "Two real worker processes with an isolated shared Linux file lease. A controlled allocation and exit code exercise crash/recovery; no electromagnetic computation or GPU access was requested by the fixture."
+}
