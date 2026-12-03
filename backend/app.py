@@ -1207,6 +1207,9 @@ def export(job_id: str):
                 array_note='Complex TE r/t and normal diffraction power are stored per wavelength and transverse order. '
                 measurement_note='The reconstructed complex electric[depth,x] field uses unit incident amplitude and the two exterior face phase references. '
 
+            if job['config'].get('study_type') == 'vector-periodic-cell':
+                array_note = 'arrays.npz stores complex transmitted_e_x and transmitted_e_y on the x_um/y_um plane and the quadrature weights. Each field array has axes [outgoing electric component, x, y] for the indicated incident polarization. '
+                measurement_note = 'The complex r and t matrices use [outgoing, incident] Cartesian polarization. Transmission is relative to the empty cell. Reflection is referred to the input face. Inspect the measured plane integrals and normal-incidence zero-order powers in the passport. '
             if job['config'].get('study_type')=='periodic-fdfd':
                 array_note='grid_field[wavelength,depth,x] includes one exterior row at each end. Interior Ey uses depth_um and x_um cell centers. Signed discrete order power is normalized by incident normal flux.'
             if job['config'].get('study_type') == 'electrostatic-capacitance':

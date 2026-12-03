@@ -137,7 +137,14 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
     parser.add_argument('--assess',type=Path,help='score all stored native and Fourier-modal records against the frozen protocol')
+    parser.add_argument('--studio-replay',nargs=3,metavar=('BROWSER_JSON','ORIGINAL_JOB','EXECUTED_EXPORT'),type=Path,
+                        help='verify the browser, original native job and both executed exports')
     args=parser.parse_args()
     if args.assess:
-        with args.output.open('x') as f:json.dump(assess(args.assess),f,allow_nan=False,indent=2);f.write('\n')
+        result=assess(args.assess)
+        if args.studio_replay:
+            from scripts.verify_vector_cell_replay import verify
+            result['project_replay']=verify(*args.studio_replay)
+        with args.output.open('x') as f:json.dump(result,f,allow_nan=False,indent=2);f.write('\n')
+    elif args.studio_replay:parser.error('--studio-replay requires --assess')
     else:run_reference(args.output)
