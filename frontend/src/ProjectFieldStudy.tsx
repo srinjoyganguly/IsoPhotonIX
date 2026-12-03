@@ -37,7 +37,7 @@ export function ProjectFieldStudy({project,study,targets,onTargetChange,onApply}
     if(!target||!name.trim()||!controls.every(([k])=>finite(values[k]))||!axes.every(k=>finite(source[k])&&(!needsProbe||finite(probe[k]))))return;
     const settings=Object.fromEntries(controls.map(([k])=>[k,Number(values[k])])) as Pick<FieldSettings,typeof controls[number][0]>;
     return {id,name:name.trim(),settings:{...settings,schema_version:6,study_type:'layout-3d',solver:target.solver,device:target.device,
-      source_um:point(source),...(needsProbe?{field_probe_um:point(probe)}:{}),...(sampling==='yee-average'?{interface_sampling:'yee-average'}:{})}};
+      source_um:point(source),...(needsProbe?{field_probe_um:point(probe)}:{}),...(sampling!=='cell-center'?{interface_sampling:sampling}:{})}};
   },[target,name,id,values,source,probe,needsProbe,sampling]);
   const check=useStudyAdmission<unknown>(project,needsProbe?draft:undefined);
   const canApply=!!target?.available&&!!draft&&(!needsProbe||!!check.data);
@@ -51,9 +51,9 @@ export function ProjectFieldStudy({project,study,targets,onTargetChange,onApply}
       })}</select></label>
     <div className="field-grid">{controls.map(([k,title,lo,hi,step])=><label key={k}>{title}
       <input type="number" name={k} required min={lo} max={hi} step={step} value={values[k]} onChange={e=>setValues({...values,[k]:e.target.value})}/></label>)}</div>
-    <label>Dielectric interface sampling<select name="sampling" value={sampling} onChange={e=>setSampling(e.target.value==='yee-average'?'yee-average':'cell-center')}>
-      <option value="cell-center">Cell centre</option><option value="yee-average" disabled={causal}>Yee-component average</option></select>
-      <small>{crystal?'Native tensor media use the labelled cell-centre material grid.':causal?'Native Lorentz polarizations use the cell-centred material assignment.':'Yee averaging improved mirror symmetry in a centred strip test. Check convergence for your layout.'}</small></label>
+    <label>Dielectric interface sampling<select name="sampling" value={sampling} onChange={e=>setSampling(e.target.value==='yee-half-open'?'yee-half-open':e.target.value==='yee-average'?'yee-average':'cell-center')}>
+      <option value="cell-center">Cell centre</option>{causal&&!crystal&&<option value="yee-half-open">Match staggered cell faces across solvers</option>}<option value="yee-average" disabled={causal}>Yee-component average</option></select>
+      <small>{crystal?'Native tensor media use the labelled cell-centre material grid.':sampling==='yee-half-open'?'Native electric update sites on each voxel face receive the same Lorentz material label in both solvers.':causal?'Native Lorentz polarizations use the cell-centred material assignment.':'Yee averaging improved mirror symmetry in a centred strip test. Check convergence for your layout.'}</small></label>
     <PointInputs legend="Ey dipole position (µm)" p={source} onChange={setSource}/>
     <label><span><input type="checkbox" checked={needsProbe} disabled={causal||target?.solver==='fdtdx'} onChange={e=>setRecordProbe(e.target.checked)}/> Record electric field at a point</span></label>
     {needsProbe&&<PointInputs legend="Electric-field probe position (µm)" probe p={probe} onChange={setProbe}/>}

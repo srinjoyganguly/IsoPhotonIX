@@ -10,7 +10,7 @@ export const isNativeGuideStudy=(s:ProjectStudy):s is NativeGuideStudy=>s.settin
 
 export type FieldSettings = {
   schema_version: 6; study_type: 'layout-3d'; solver: 'meep' | 'fdtdx'; device: 'cpu' | 'gpu';
-  interface_sampling?: 'yee-average' | 'cell-center';
+  interface_sampling?: 'yee-average' | 'cell-center' | 'yee-half-open';
   wavelength_um: number; resolution: number; duration_fs: number; pml_um: number;
   cladding_index: number; source_um: Vec3; field_probe_um?: Vec3;
 };

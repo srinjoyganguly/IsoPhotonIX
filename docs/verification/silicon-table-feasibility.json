@@ -1,0 +1,264 @@
+{
+  "schema": "isophotonix-measured-material-comparison-v1",
+  "left": "Crystalline silicon",
+  "right": "Silicon (100), Jellison 1992",
+  "thickness_um": 1.0,
+  "max_abs_n": 0.01,
+  "max_abs_k": 0.0005,
+  "max_relative_k": 0.15,
+  "relative_k_floor": 0.0001,
+  "reporting_step_k": [
+    1e-07,
+    0.001
+  ],
+  "rows": [
+    {
+      "wavelength_um": 0.8,
+      "delta_n_right_minus_left": 0.0129999999999999,
+      "delta_k_right_minus_left": 0.0007344999999999999,
+      "common_n_within_absolute_limit": true,
+      "minimum_worst_absolute_k_error": 0.00036724999999999995,
+      "rounded_minimum_worst_absolute_k_error": 0.00011722499999999994,
+      "exact_k": {
+        "source_intervals": [
+          [
+            0.004765500000000001,
+            0.0057655
+          ],
+          [
+            0.0055,
+            0.006500000000000001
+          ]
+        ],
+        "joint_interval": [
+          0.0055,
+          0.0057655
+        ],
+        "infeasible_gap": 0.0
+      },
+      "rounded_k": {
+        "source_intervals": [
+          [
+            0.004765450000000001,
+            0.0057655499999999995
+          ],
+          [
+            0.004999999999999999,
+            0.007000000000000001
+          ]
+        ],
+        "joint_interval": [
+          0.004999999999999999,
+          0.0057655499999999995
+        ],
+        "infeasible_gap": 0.0
+      },
+      "film_flux_left": {
+        "R": 0.3978348844575676,
+        "T": 0.5152150368150676,
+        "A": 0.08695007872736471
+      },
+      "film_flux_right": {
+        "R": 0.4690930221423511,
+        "T": 0.4447591031559216,
+        "A": 0.08614787470172736
+      }
+    },
+    {
+      "wavelength_um": 0.81,
+      "delta_n_right_minus_left": 0.01100000000000012,
+      "delta_k_right_minus_left": 0.002136,
+      "common_n_within_absolute_limit": true,
+      "minimum_worst_absolute_k_error": 0.001068,
+      "rounded_minimum_worst_absolute_k_error": 0.0008179749999999999,
+      "exact_k": {
+        "source_intervals": [
+          [
+            0.004364,
+            0.005364000000000001
+          ],
+          [
+            0.006500000000000001,
+            0.0075
+          ]
+        ],
+        "joint_interval": null,
+        "infeasible_gap": 0.0011359999999999999
+      },
+      "rounded_k": {
+        "source_intervals": [
+          [
+            0.00436395,
+            0.00536405
+          ],
+          [
+            0.006,
+            0.008
+          ]
+        ],
+        "joint_interval": null,
+        "infeasible_gap": 0.0006359499999999997
+      },
+      "film_flux_left": {
+        "R": 0.044560102246273194,
+        "T": 0.8293410840310685,
+        "A": 0.1260988137226583
+      },
+      "film_flux_right": {
+        "R": 0.1046347891132307,
+        "T": 0.7327579069639873,
+        "A": 0.162607303922782
+      }
+    },
+    {
+      "wavelength_um": 0.82,
+      "delta_n_right_minus_left": 0.01100000000000012,
+      "delta_k_right_minus_left": 0.0005164000000000002,
+      "common_n_within_absolute_limit": true,
+      "minimum_worst_absolute_k_error": 0.0002582000000000001,
+      "rounded_minimum_worst_absolute_k_error": 8.175000000000077e-06,
+      "exact_k": {
+        "source_intervals": [
+          [
+            0.0039836,
+            0.0049835999999999995
+          ],
+          [
+            0.0045000000000000005,
+            0.0055
+          ]
+        ],
+        "joint_interval": [
+          0.0045000000000000005,
+          0.0049835999999999995
+        ],
+        "infeasible_gap": 0.0
+      },
+      "rounded_k": {
+        "source_intervals": [
+          [
+            0.003983550000000001,
+            0.004983649999999999
+          ],
+          [
+            0.004,
+            0.006
+          ]
+        ],
+        "joint_interval": [
+          0.004,
+          0.004983649999999999
+        ],
+        "infeasible_gap": 0.0
+      },
+      "film_flux_left": {
+        "R": 0.1522490528941766,
+        "T": 0.7460130265001123,
+        "A": 0.10173792060571119
+      },
+      "film_flux_right": {
+        "R": 0.08015184349718513,
+        "T": 0.7976792340559417,
+        "A": 0.12216892244687327
+      }
+    },
+    {
+      "wavelength_um": 0.83,
+      "delta_n_right_minus_left": 0.016999999999999904,
+      "delta_k_right_minus_left": 0.0018764999999999997,
+      "common_n_within_absolute_limit": true,
+      "minimum_worst_absolute_k_error": 0.0009382499999999998,
+      "rounded_minimum_worst_absolute_k_error": 0.0006882249999999998,
+      "exact_k": {
+        "source_intervals": [
+          [
+            0.0036235000000000004,
+            0.004623500000000001
+          ],
+          [
+            0.0055,
+            0.006500000000000001
+          ]
+        ],
+        "joint_interval": null,
+        "infeasible_gap": 0.0008764999999999988
+      },
+      "rounded_k": {
+        "source_intervals": [
+          [
+            0.0036234500000000007,
+            0.004623550000000001
+          ],
+          [
+            0.004999999999999999,
+            0.007000000000000001
+          ]
+        ],
+        "joint_interval": null,
+        "infeasible_gap": 0.00037644999999999866
+      },
+      "film_flux_left": {
+        "R": 0.4969932914995587,
+        "T": 0.44809643615931105,
+        "A": 0.05491027234113022
+      },
+      "film_flux_right": {
+        "R": 0.3972668235591133,
+        "T": 0.5104935329949231,
+        "A": 0.09223964344596369
+      }
+    },
+    {
+      "wavelength_um": 0.84,
+      "delta_n_right_minus_left": 0.017999999999999794,
+      "delta_k_right_minus_left": 0.0002172000000000003,
+      "common_n_within_absolute_limit": true,
+      "minimum_worst_absolute_k_error": 0.00010860000000000015,
+      "rounded_minimum_worst_absolute_k_error": 0.0,
+      "exact_k": {
+        "source_intervals": [
+          [
+            0.0032827999999999998,
+            0.0042828
+          ],
+          [
+            0.0035,
+            0.0045000000000000005
+          ]
+        ],
+        "joint_interval": [
+          0.0035,
+          0.0042828
+        ],
+        "infeasible_gap": 0.0
+      },
+      "rounded_k": {
+        "source_intervals": [
+          [
+            0.0032827499999999996,
+            0.0042828499999999995
+          ],
+          [
+            0.003,
+            0.005000000000000001
+          ]
+        ],
+        "joint_interval": [
+          0.0032827499999999996,
+          0.0042828499999999995
+        ],
+        "infeasible_gap": 0.0
+      },
+      "film_flux_left": {
+        "R": 0.6549464634234807,
+        "T": 0.31059985882319985,
+        "A": 0.03445367775331942
+      },
+      "film_flux_right": {
+        "R": 0.6136298071848276,
+        "T": 0.34567834657620267,
+        "A": 0.04069184623896971
+      }
+    }
+  ]
+}

@@ -36,8 +36,8 @@ def layout_spec(config):
                 raise ValueError('Choose Meep CPU or an explicit FDTDX CPU/NVIDIA target for passive Lorentz solids.')
             if not config.get('field_probe_um'):
                 raise ValueError('For a causal solid, select an explicit field probe in the finite layout.')
-            if config.get('interface_sampling','cell-center') != 'cell-center':
-                raise ValueError('Causal solids require the labelled cell-center material grid.')
+            if config.get('interface_sampling','cell-center') not in ('cell-center','yee-half-open'):
+                raise ValueError('Causal solids require a labelled cell-center or half-open Yee material grid.')
             nk = evaluate_material(model, config['wavelength_um'])
             largest_index = max(largest_index, nk['n'], nk['k'], math.sqrt(model['epsilon_inf']))
             courant=.5 if config['solver']=='meep' else .99/math.sqrt(3)
@@ -52,6 +52,8 @@ def layout_spec(config):
             largest_index = max(largest_index, obj['refractive_index'])
         if obj['size']['z'] * resolution < 2:
             raise ValueError(f"{obj['name']} is thinner than two grid cells. Increase thickness or resolution.")
+    if config.get('interface_sampling')=='yee-half-open' and not uses_lorentz:
+        raise ValueError('Half-open Yee sampling requires passive Lorentz solids.')
     if config['wavelength_um'] * resolution / largest_index < 10 or pml * resolution < 8:
         raise ValueError('Use at least ten cells per material wavelength and eight per PML.')
     grid = []

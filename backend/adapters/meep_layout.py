@@ -77,11 +77,15 @@ def run(config, output_dir):
             material = materials.get(obj.get('material_id'),{})
             media[i] = native_medium(mp, material) if material.get('model') in ('lorentz','uniaxial') else mp.Medium(index=obj['refractive_index'])
         ranges = cuboid_ranges(labels)
-        spec['native_cuboid_total_padding_cells'] = 1e-10 if len(ranges)>1 else 0.
-        material_args = {'geometry':native_cuboids(mp, ranges, counts, resolution, media),
+        half_open=config.get('interface_sampling')=='yee-half-open'
+        spec['native_cuboid_total_padding_cells'] = 1e-10 if len(ranges)>1 and not half_open else 0.
+        if half_open:spec['native_cuboid_face_tie_shift_cells']=-1e-7
+        material_args = {'geometry':native_cuboids(mp, ranges, counts, resolution, media, half_open=half_open),
                          'default_material':mp.Medium(index=config['cladding_index'])}
         sampling = ('Native passive Lorentz polarization in disjoint cell-centre cuboids. '
                     'Material labels preserve individual oscillator strengths. epsilon and design_epsilon record epsilon_inf.')
+        if half_open:
+            sampling += ' Electric update sites on each shared voxel face use the higher-index voxel.'
         if tensor:
             sampling=('Disjoint labeled cell-center cuboids with native dielectric tensors. The scalar Dielectric view is '
                       '3/trace(inverse permittivity) in a homogeneous tensor. Per-object lab-frame tensors and native '

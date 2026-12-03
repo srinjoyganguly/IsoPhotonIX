@@ -52,3 +52,19 @@ isophotonix guided-modes vector-cut strip-result --quantity Ez_phase --axis y --
 ```
 
 An independent readout check used the saved 96, 128 and 160 cells/µm fields and a new 4.375 × 2.75 µm transverse window. For that rectangular run MPB returned 420 y samples and 270 z samples. Studio displayed every third y and every second z sample. Every original coordinate and resolved field value in 72 native cuts and CSVs, including lines through planes omitted from the preview image, agreed with direct indexing of the complex solver arrays. The 1.065 s rectangular solve kept its own native grid and the measured phase-support masks for E, D and H. [Preregistered independent controls](verification/strip-vector-cut-audit-protocol.json) · [Native readout results](verification/strip-vector-cut-audit.json)
+
+### Integrating across a discontinuous field
+
+The native field viewer also computes an interface-integrated area from the saved, colocated complex E and D vectors. For each transverse cell touching a dielectric face, it interpolates tangential E and normal D, obtains normal E from the physical permittivity on each side and integrates the squared and fourth-power field on rectangles split at the exact boundary. The GUI and the Python field reader retain the historical nodal area alongside this derived quantity. It applies to a centered rectangular isotropic strip. Three corner treatments are available in the returned `derived_interface_area_um2` map.
+
+| Cells/µm | Native nodal area (µm²) | Interface-integrated area (µm²) |
+|---:|---:|---:|
+| 100 | 0.350846 | 0.338002 |
+| 150 | 0.339258 | 0.338405 |
+| 200 | 0.344712 | 0.338610 |
+| 250 | 0.339032 | 0.338722 |
+| 300 | 0.342723 | 0.338749 |
+
+All five results used native subpixel size 3 and the same 3 µm window. Moving the physical faces from a node to half a grid step explains much of the historical nodal oscillation. The largest adjacent change in the reconstructed area was 0.120%. Enlarging the window to 4 µm changed the area by about 0.013% at both tested meshes. Subpixel sizes 3 and 7 agreed, while size 1 gave substantially different indices and areas. The largest corner-convention spread was 0.168%. The third- and fourth-order integrals agreed to rounding, and separate tests reproduced analytic normal-displacement and tangential-field slab integrals.
+
+The finest interface estimate lies 0.524% below the local Tidy3D value of 0.340535 µm² and 4.87% below the printed example value of 0.356082 µm². The 1% local comparison passed. The printed comparison remains open. Both are kept distinct since the same printed vendor number and its locally reproduced value differ. The material model, geometry and acceptance limits were fixed before these measurements. [Eleven native MPB runs](verification/strip-interface-area.json) · [Registered integration method](verification/strip-interface-quadrature-protocol.json)

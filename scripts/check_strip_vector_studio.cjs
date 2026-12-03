@@ -75,6 +75,10 @@ async function main(){
     const result=await (await page.request.get(origin+'/api/jobs/'+job+'/strip-mode')).json();
     assert.equal(result.metadata.actual_device,'CPU');assert.equal(result.metadata.config.family,'quasi-TM');
     assert.equal(result.metadata.metrics.qualified,true);assert.equal(result.metadata.config.resolution,48);
+    const area=result.metadata.derived_interface_area_um2;
+    assert.deepEqual(Object.keys(area).sort(),['all-faces','y-priority','z-priority']);
+    assert(Object.values(area).every(v=>Number.isFinite(v)&&v>0));
+    await panel.getByText(/Native nodal area .*interface-integrated area/).waitFor();
     hashes.export=await download(page.getByRole('link',{name:'Download run Python + notebook'}),'native.zip');
     await panel.scrollIntoViewIfNeeded();await panel.screenshot({path:path.join(out,'desktop.png')});
     await page.setViewportSize({width:390,height:844});await panel.scrollIntoViewIfNeeded();
@@ -82,7 +86,7 @@ async function main(){
     await panel.screenshot({path:path.join(out,'mobile.png')});assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
     const record={schema:'isophotonix-strip-vector-studio-v1',procedure:'scripts/check_strip_vector_studio.cjs',job_id:job,
       hashes,native_grid:result.metadata.grid_shape_yz,scientific_colour_scales:true,family:result.metadata.config.family,actual_device:result.metadata.actual_device,
-      mode_metrics:result.metadata.metrics,samples:metrics,cuts,explicit_target:true,invalid_mesh_rejected:true,mobile_fit:true,page_errors:errors,remote_requests:remote};
+      mode_metrics:result.metadata.metrics,interface_areas_um2:area,samples:metrics,cuts,explicit_target:true,invalid_mesh_rejected:true,mobile_fit:true,page_errors:errors,remote_requests:remote};
     await fs.writeFile(receipt,JSON.stringify(record,null,2)+'\n');console.log(job,record.native_grid,record.mode_metrics.n_eff);
   } finally{await browser.close();}
 }

@@ -284,7 +284,10 @@ requirements-api.txt
 scripts/acquire_strip_mode_area.py
 scripts/analyze_strip_mode_area.py
 scripts/assess_evanescent_meep.py
+scripts/assess_mode_material_controls.py
+scripts/assess_strip_interface_area.py
 scripts/audit_fdfd_evanescent.py
+scripts/audit_lorentz_yee_faces.py
 scripts/audit_strip_field_cuts.py
 scripts/build_calibration_index.py
 scripts/build_gpu_performance_index.py
@@ -294,6 +297,7 @@ scripts/check_benchmark_manifest.py
 scripts/check_dependency_advisories.py
 scripts/check_fitted_ridge_studio.cjs
 scripts/check_guide_links.py
+scripts/check_half_open_interface.cjs
 scripts/check_installed_studio.cjs
 scripts/check_local_guides_studio.cjs
 scripts/check_material_assignment_studio.cjs
@@ -323,6 +327,8 @@ scripts/loaded_ring_x_registration.py
 scripts/loaded_ring_x_spectra.py
 scripts/localize_upper_ring_residual.py
 scripts/measure_evanescent_meep.py
+scripts/measure_lorentz_pml_control.py
+scripts/measure_tir_termination.py
 scripts/plot_fdfd_evanescent.py
 scripts/plot_loaded_ring_direction.py
 scripts/plot_registered_calibration.py
@@ -337,6 +343,7 @@ scripts/qualify_material_fit.py
 scripts/qualify_material_refinement.py
 scripts/qualify_ring_loaded_paths.py
 scripts/qualify_ring_upper_response.py
+scripts/qualify_strip_registration.py
 scripts/qualify_strip_vector_modes.py
 scripts/qualify_strip_vector_sweep.py
 scripts/replay_strip_vector_modes.py
@@ -393,6 +400,7 @@ tests/test_frontend_build_identity.py
 tests/test_guide_navigation.py
 tests/test_help_guides.py
 tests/test_measured_material_fit.py
+tests/test_mode_material_controls.py
 tests/test_parameter_sweep.py
 tests/test_periodic_results.py
 tests/test_periodic_stack.py

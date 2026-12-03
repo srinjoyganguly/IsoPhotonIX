@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from .strip_mode_geometry import strip_spec
+from .strip_quadrature import interface_mode_areas
 from .archive_io import open_artifact
 
 
@@ -126,10 +127,17 @@ def read_fields(directory,config,metadata):
     return arrays
 
 
-def _quantity(directory, config, quantity):
+def _quantity(directory, config, quantity, *, include_area=False):
     with open_artifact(Path(directory)/'metadata.json') as source:
         metadata = json.load(source)
     arrays = read_fields(directory, config, metadata)
+    if include_area:
+        spec = strip_spec(config)
+        corrected = interface_mode_areas(arrays['y_um'], arrays['z_um'], arrays['electric'], arrays['displacement'],
+                                         width_um=spec['width_um'], height_um=spec['height_um'],
+                                         epsilon_core=spec['core_index']**2, epsilon_cladding=spec['cladding_index']**2)
+        # Derived from this archive on read, so historic native metrics retain their original definition.
+        metadata['derived_interface_area_um2'] = corrected
     phase = None
     supported = None
     if quantity == 'intensity':
@@ -158,7 +166,7 @@ def _quantity(directory, config, quantity):
 
 
 def response(directory, config, quantity='intensity'):
-    metadata, y, z, values, phase, supported = _quantity(directory, config, quantity)
+    metadata, y, z, values, phase, supported = _quantity(directory, config, quantity, include_area=True)
     stride_y, stride_z = max(1,(len(y)+191)//192), max(1,(len(z)+191)//192)
     view = values[::stride_y,::stride_z].T
     domain = values if phase is None else values[supported]

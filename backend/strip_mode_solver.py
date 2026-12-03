@@ -44,10 +44,12 @@ def acquire(config, output_dir):
     return _solve(physical, output_dir)
 
 
-def _solve(physical, output_dir):
+def _solve(physical, output_dir, *, subpixel_mesh=3):
     import meep as mp
     from meep import mpb
 
+    if type(subpixel_mesh) is not int or subpixel_mesh not in (1,3,7):
+        raise ValueError('Choose a registered MPB subpixel sampling mesh of 1, 3 or 7.')
     started=time.perf_counter()
     width,height=physical['width_um'],physical['height_um']
     core,clad=physical['core_index'],physical['cladding_index']
@@ -65,7 +67,7 @@ def _solve(physical, output_dir):
     block=mp.Block(center=mp.Vector3(),size=mp.Vector3(mp.inf,width,height),material=mp.Medium(index=core))
     mode=mpb.ModeSolver(geometry_lattice=mp.Lattice(size=mp.Vector3(0,ly,lz)),geometry=[block],
                         default_material=mp.Medium(index=clad),resolution=resolution,num_bands=1,
-                        deterministic=True,tolerance=1e-10,mesh_size=3)
+                        deterministic=True,tolerance=1e-10,mesh_size=subpixel_mesh)
     raw={}
     points={'centre':(0.,0.),'core_interior':(.17*width,-.13*height),
             'upper_cladding':(0., .25*(lz+height)),'lateral_cladding':(.25*(ly+width),0.)}
@@ -164,7 +166,7 @@ def _solve(physical, output_dir):
     return {'solver':'mpb','device':'cpu','actual_device':'CPU','device_name':'CPU','dimensions':'2D cross-section',
             'versions':{'meep':mp.__version__,'mpb':'.'.join(map(str,mpb.__version__)),'numpy':np.__version__,'python':platform.python_version()},
             'reference_method':'Full-vector Hermitian Maxwell plane-wave expansion, transverse periodic supercell, fixed-frequency first parity band.',
-            'mesh_size':3,'grid_shape_yz':[ny,nz],'span_yz_um':[ly,lz],'point_samples':stored_points,
+            'mesh_size':subpixel_mesh,'grid_shape_yz':[ny,nz],'span_yz_um':[ly,lz],'point_samples':stored_points,
             'normalization':'Forward x-directed 0.5 Re(E×H*) integrated to one MPB power unit. One shared E/D/H gauge has real positive dominant E at its maximum.',
             'phase_convention':'exp(i beta x - i omega t), x=0 section; component order Ex,Ey,Ez and Hx,Hy,Hz on identical y,z nodes.',
             'metrics':metrics,'timings':{'native_solve_s':solve_seconds,'total_s':time.perf_counter()-started}}

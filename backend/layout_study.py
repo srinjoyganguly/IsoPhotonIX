@@ -16,7 +16,7 @@ class LayoutSettings(StrictModel):
     cladding_index: float = Field(1., ge=1., le=2.5)
     resolution: int = Field(16, ge=10, le=40)
     duration_fs: float = Field(35., ge=5., le=120.)
-    interface_sampling: Literal['cell-center', 'yee-average'] = Field(
+    interface_sampling: Literal['cell-center', 'yee-average', 'yee-half-open'] = Field(
         default='cell-center', exclude_if=lambda value: value == 'cell-center')
     pml_um: float = Field(.75, ge=.5, le=1.5)
     solver: Literal['meep','fdtdx']

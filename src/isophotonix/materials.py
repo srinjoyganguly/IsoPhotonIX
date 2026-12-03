@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from ._resources import activate_backend
 activate_backend()
+from backend.material_comparison import compare_optical_tables
 from backend.causal_film import example_film,example_film_heat
 from backend.causal_layout import example_causal_layout,example_uniaxial_layout,probe_response
 from backend.film_results import film_response
@@ -13,7 +14,7 @@ from backend.material_fit_export import fit_bundle
 from backend.polarization import analyze_trace
 from backend.polarization_export import bundle as _polarization_bundle
 
-__all__=['example_table','fit_optical_table','film_from_fit','assign_fitted_material','ridge_from_fit','fit_bundle','new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','new_uniaxial_layout_project','evaluate_material','validate_material','analyze_probe_polarization','polarization_bundle']
+__all__=['compare_optical_tables','example_table','fit_optical_table','film_from_fit','assign_fitted_material','ridge_from_fit','fit_bundle','new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','new_uniaxial_layout_project','evaluate_material','validate_material','analyze_probe_polarization','polarization_bundle']
 
 
 def new_causal_film_project():
@@ -92,6 +93,13 @@ def add_cli(commands):
             fit.add_argument('--thickness',type=float,default=.35,help='film thickness in micrometres')
             fit.add_argument('--resolution',type=int,default=128,help='cells per micrometre')
             fit.add_argument('--band',type=float,nargs=2,metavar=('MIN_UM','MAX_UM'))
+    compare=actions.add_parser('compare-tables',help='compare independent measurements at identical wavelengths and predict air/film/air powers')
+    compare.add_argument('left',type=Path)
+    compare.add_argument('right',type=Path)
+    compare.add_argument('--thickness-um',type=float,default=1.)
+    compare.add_argument('--k-step-left',type=float,default=0.,help='left table k reporting increment, zero for exact tabulated values')
+    compare.add_argument('--k-step-right',type=float,default=0.,help='right table k reporting increment')
+    compare.add_argument('--output','-o',type=Path)
     inspect=actions.add_parser('spectrum',help='inspect a completed causal-film job directory')
     inspect.add_argument('input',type=Path)
     inspect.add_argument('--output','-o',type=Path)
@@ -99,6 +107,18 @@ def add_cli(commands):
 
 def run_cli(args):
     starters={'example':new_causal_film_project,'layout-example':new_causal_layout_project,'heat-example':new_film_heat_project,'uniaxial-example':new_uniaxial_layout_project}
+    if args.operation=='compare-tables':
+        from backend.project import parse_json
+        tables=[]
+        for path in (args.left,args.right):
+            if path.stat().st_size>256*1024:raise ValueError('Limit each measured table to 256 KiB.')
+            tables.append(parse_json(path.read_bytes()))
+        comparison=compare_optical_tables(*tables,thickness_um=args.thickness_um,k_step_left=args.k_step_left,k_step_right=args.k_step_right)
+        text=json.dumps(comparison,indent=2,allow_nan=False)+'\n'
+        if args.output is None:print(text,end='')
+        else:
+            with args.output.open('x') as stream:stream.write(text)
+        return 0
     if args.operation in ('fit','fit-film','fit-export','fit-assign','fit-ridge'):
         from .project import save_project
         from backend.project import parse_json

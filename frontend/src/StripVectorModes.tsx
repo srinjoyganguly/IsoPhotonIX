@@ -40,7 +40,7 @@ export function StripModeForm({project,study,onApply}:{project:Project;study?:St
 }
 
 export type StripFieldResult={quantity:string;field:(number|null)[][];y_um:number[];z_um:number[];native_min:number|null;native_max:number|null;phase_support:{relative_amplitude_floor:number;resolved_nodes:number;total_nodes:number}|null;display_stride:number[];
-  metadata:{config:Config;actual_device:string;grid_shape_yz:number[];metrics:{qualified:boolean;qualification_reasons:string[];n_eff:number;
+  metadata:{config:Config;actual_device:string;derived_interface_area_um2?:Record<'all-faces'|'y-priority'|'z-priority',number>;grid_shape_yz:number[];metrics:{qualified:boolean;qualification_reasons:string[];n_eff:number;
     mode_area_um2:number;power_integral:number;energy_velocity_over_c:number;edge_intensity_fraction:number;relative_frequency_residual:number}}};
 const labels:Record<string,string>={intensity:'Electric intensity |E|²',power_x:'Signed forward power density',epsilon:'Relative permittivity'};
 for(const k of ['E','H','D'])for(const a of ['x','y','z']){
@@ -56,10 +56,12 @@ export function StripModeResults({id}:{id:string}){
   const m=result?.metadata.metrics;
   return <section className="studio-card" aria-label="Measured rectangular strip mode"><h3>Transverse vector mode</h3>
     <label>Displayed physical quantity<select value={quantity} onChange={e=>setQuantity(e.target.value)}>{Object.entries(labels).map(([k,s])=><option key={k} value={k}>{s}</option>)}</select></label>
-    {error?<p role="alert">{error}</p>:result&&m?<><p><strong>{result.metadata.config.family} · n_eff {fmt(m.n_eff)}</strong> · mode area {fmt(m.mode_area_um2)} µm²</p>
+    {error?<p role="alert">{error}</p>:result&&m?<><p><strong>{result.metadata.config.family} · n_eff {fmt(m.n_eff)}</strong></p>
+      <p>Native nodal area {fmt(m.mode_area_um2)} µm²{result.metadata.derived_interface_area_um2&&
+        <> · interface-integrated area {fmt(result.metadata.derived_interface_area_um2['all-faces'])} µm²</>}</p>
       <p role="status">{m.qualified?'Native mode checks passed':'Qualification withheld · '+m.qualification_reasons.join(', ')}</p>
       <StripFieldMap key={quantity} data={result} label={labels[quantity]} job={id}/><p>{result.metadata.grid_shape_yz.join(' × ')} native samples · edge intensity {fmt(100*m.edge_intensity_fraction)}% ·
       frequency residual {m.relative_frequency_residual.toExponential(2)} · normalized forward power {fmt(m.power_integral)}.</p>
-      <p>The area integrates all three electric components. This model extends the core uniformly along x. Refine the transverse grid and cladding window to check convergence.</p></>:<p role="status">Reading the native vector field…</p>}
+      <p>Both areas integrate all three electric components. The interface integral reconstructs the normal electric field from the displacement on each side of the core. This model extends the core uniformly along x. Refine the transverse grid and cladding window to check convergence.</p></>:<p role="status">Reading the native vector field…</p>}
   </section>;
 }

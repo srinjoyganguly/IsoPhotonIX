@@ -46,16 +46,20 @@ def native_medium(mp, material):
                                     sigma=p['delta_epsilon']) for p in material['poles']])
 
 
-def native_cuboids(mp, ranges, shape, resolution, media):
+def native_cuboids(mp, ranges, shape, resolution, media, *, half_open=False):
     geometry = []
     # Shared mathematically coplanar faces can differ by a few floating-point ulps
     # when Meep reconstructs centre ± size/2. Close microscopic internal cracks
     # using 1e-10 grid cells of total width, far below cell-centre resolution.
     # Retain the exact analytic boundaries for a single isolated cuboid.
-    padding = 1e-10 if len(ranges)>1 else 0.
+    # With half-open voxels, integer Yee coordinates on a shared face belong
+    # to the higher-index cell. A translation far below the lattice spacing resolves
+    # libctl face ties consistently; the physical cell counts and sizes are fixed.
+    shift = -1e-7 if half_open else 0.
+    padding = 1e-10 if len(ranges)>1 and not half_open else 0.
     for label, x0, x1, y0, y1, z0, z1 in ranges:
         intervals = ((x0,x1), (y0,y1), (z0,z1))
-        center = mp.Vector3(*((a+b-n)/(2*resolution) for (a,b),n in zip(intervals,shape)))
+        center = mp.Vector3(*(((a+b-n)*.5+shift)/resolution for (a,b),n in zip(intervals,shape)))
         size = mp.Vector3(*((b-a+padding)/resolution for a,b in intervals))
         geometry.append(mp.Block(center=center, size=size, material=media[label]))
     return geometry

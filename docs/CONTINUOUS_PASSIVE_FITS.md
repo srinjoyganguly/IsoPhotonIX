@@ -34,3 +34,15 @@ To repeat all six observational fits, the oscillator check and the external meas
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/qualify_material_refinement.py -o material-optics-results.json
 ```
+
+### Can one extinction curve satisfy both measurements?
+
+The installed command below compares exact shared wavelengths without a fit or interpolation. The reporting increments are the last printed k digits in this overlap. The command gives the source intervals admitted by the original absolute and relative k limits, their intersection, and the lowest possible worst absolute error at each wavelength. Treating rounding as a range measures sensitivity to tabulation precision. It does not estimate the experiments' measurement uncertainties.
+
+```sh
+isophotonix material compare-tables examples/material-fit/silicon-295K.json docs/verification/material-fit-independent-silicon.json --thickness-um 1 --k-step-left 0.0000001 --k-step-right 0.001
+```
+
+Even after rounding, the 810 and 830 nm samples have disjoint acceptable k intervals. At 810 nm a single predicted value must miss one measurement by at least 0.000817975. At 830 nm the lower bound is 0.000688225. Both exceed the absolute limit of 0.0005. Retuning poles cannot satisfy these pairs simultaneously. The independent nine-point fit transfer remains failed. Source-specific models should retain the sample identity, temperature and measurement provenance.
+
+A coherent 1 µm free-standing silicon film at normal incidence illustrates the consequence. Using Schinke and Jellison separately gives predicted absorptions of 12.61% and 16.26% at 810 nm, and 5.49% and 9.22% at 830 nm. A separate four-equation boundary solve checks the thin-film flux calculation. These are source-conditioned film predictions, not measured film powers. [Feasible intervals and film powers](verification/silicon-table-feasibility.json) · [Schinke measurements](https://doi.org/10.1063/1.4923379) · [Jellison measurements](https://www.sciencedirect.com/science/article/pii/092534679290015F)

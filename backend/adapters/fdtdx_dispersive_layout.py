@@ -66,7 +66,7 @@ def append_arrays(path,extra):
 
 
 def run(config,output_dir):
-    if (config.get('schema_version'),config.get('study_type'),config.get('solver'))!=(6,'layout-3d','fdtdx') or not config.get('field_probe_um') or config.get('interface_sampling','cell-center')!='cell-center':
+    if (config.get('schema_version'),config.get('study_type'),config.get('solver'))!=(6,'layout-3d','fdtdx') or not config.get('field_probe_um') or config.get('interface_sampling','cell-center') not in ('cell-center','yee-half-open'):
         raise ValueError('Select an explicit FDTDX target, physical point probe and cell-center passive Lorentz layout.')
     start=time.perf_counter();models=label_models(config)
     spec,axes,epsilon,labels=rasterize(config,include_labels=True)
