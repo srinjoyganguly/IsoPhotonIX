@@ -46,7 +46,7 @@ def field_power(fields, weights):
     return .5*np.sum(weights*(ey*hz.conj()-ez*hy.conj()).real,axis=(-2,-1))
 
 
-def observations(raw, mesh, span, polarization):
+def observations(raw, mesh, span, polarization, stage_reader=None):
     def load_stage(widths):
         key = f"r{mesh}-w{span}-{polarization}-" + "-".join(str(v) for v in widths)
         folder = raw / key
@@ -56,6 +56,8 @@ def observations(raw, mesh, span, polarization):
         with np.load(folder / "fields.npz", allow_pickle=False) as data:
             return {k: data[k] for k in ("fields", "weights", "y", "z", "native_alpha", "native_scattered_alpha",
                                           "mpb_k_cycles_per_um", "port_x_um")}, receipt
+    if stage_reader is not None:
+        load_stage = stage_reader
     refs, modes, controls, betas = {}, {}, [], {}
     for width in (500,460):
         r, rec = load_stage((width, width))
