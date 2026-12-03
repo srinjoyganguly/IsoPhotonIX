@@ -20,6 +20,8 @@ Use **Add field probe** to place up to four receivers at physical X, Y and Z coo
 
 The exported result includes the coordinates, two leapfrog time axes in femtoseconds, raw traces, aligned E/H samples and two independently computed phasor arrays. The native magnetic clock lags by half a time step. Averaging its adjacent samples aligns H with each electric sample except the last. The native monitor and time-history integral both use the positive Fourier sign and the native phase convention. The per-probe comparison reports amplitude and phase eligibility. [Acceptance criteria](verification/guide-field-probes-protocol.json)
 
+Swapping the electric source and receiver between a point in the dielectric core and a point in its cladding tests electromagnetic reciprocity independently. Across three real dipole runs, the cross-polarized response reached 15.59% of the co-polarized amplitude. The forward and reversed signed time histories agreed within 3.63 × 10⁻¹⁵ relative L2 error for both measured polarization pairs, and the complex carrier coefficients agreed within 1.54 × 10⁻¹⁵. [Native Green-function comparison](verification/guide-point-reciprocity.json)
+
 ## Open the editable gap project
 
 In Studio, open the finite-height gap starter from Help or choose **Two-port waveguide gap** in **New project**. Inspect the rails in Design, then open the port study under **Studies & results**. The steps below also describe the earlier reference workspace.

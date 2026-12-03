@@ -1,0 +1,100 @@
+{
+  "protocol_sha256": "18e41e04b1b15fabc1a20e73ba71a7879730bc5de056ebcf54d9c92b01babeb0",
+  "source_sha256": "f1aabd436bb31daaaff5e191a6aa4aff79497a7895d02ceaa7d1f035968ffedb",
+  "a_um": {
+    "x_um": -0.76,
+    "y_um": 0.22,
+    "z_um": 0.11
+  },
+  "b_um": {
+    "x_um": 0.74,
+    "y_um": -0.16,
+    "z_um": 0.29
+  },
+  "measurements": {
+    "a-ey": {
+      "native_hashes": {
+        "meep3d_adapter.py": "10912c43d95181204c92c0e39de68212700b37b6634c2a31a417779083fc24c3",
+        "meep_guide_ports.py": "fb76a59d850a24cf62cf4d9de490f0d31be12ea6eb88cf98f27244985066b7cf"
+      },
+      "field_sha256": "b5ba3f2be503f807d92bc228adaaba6a7c81e1cfde31dceecbc6210be2d2a1b9",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "compute_s": 119.98407205199874,
+      "target": "CPU",
+      "time_steps": 1260,
+      "samples": 1261,
+      "time_step_fs": 0.11913003399934002
+    },
+    "b-ey": {
+      "native_hashes": {
+        "meep3d_adapter.py": "10912c43d95181204c92c0e39de68212700b37b6634c2a31a417779083fc24c3",
+        "meep_guide_ports.py": "fb76a59d850a24cf62cf4d9de490f0d31be12ea6eb88cf98f27244985066b7cf"
+      },
+      "field_sha256": "8cb0d5e3e9af0abb31ead304cda2e07f02ff8a81f82adec6aa2d6262dadc53aa",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "compute_s": 112.01653171600083,
+      "target": "CPU",
+      "time_steps": 1260,
+      "samples": 1261,
+      "time_step_fs": 0.11913003399934002
+    },
+    "b-ez": {
+      "native_hashes": {
+        "meep3d_adapter.py": "10912c43d95181204c92c0e39de68212700b37b6634c2a31a417779083fc24c3",
+        "meep_guide_ports.py": "fb76a59d850a24cf62cf4d9de490f0d31be12ea6eb88cf98f27244985066b7cf"
+      },
+      "field_sha256": "c931c53b02d1bab3c356a783d7f873d7fed8863ac3db9c6f2684d8b1b62164c0",
+      "versions": {
+        "meep": "1.35.0",
+        "numpy": "2.4.6",
+        "python": "3.11.18"
+      },
+      "compute_s": 123.78807833100109,
+      "target": "CPU",
+      "time_steps": 1260,
+      "samples": 1261,
+      "time_step_fs": 0.11913003399934002
+    }
+  },
+  "green_function": {
+    "yy": {
+      "forward": [
+        0.2533429252429529,
+        0.0624000054586392
+      ],
+      "reverse": [
+        0.25334292524295304,
+        0.062400005458639204
+      ],
+      "magnitude_to_yy": 1.0,
+      "relative_time_l2": 1.0947831397925042e-15,
+      "relative_complex_error": 6.388220056336776e-16,
+      "absolute_phase_error_rad": 1.5289206086916845e-16,
+      "qualified": true
+    },
+    "zy_yz": {
+      "forward": [
+        0.0058647458935956924,
+        -0.04026152933057052
+      ],
+      "reverse": [
+        0.005864745893595689,
+        -0.04026152933057058
+      ],
+      "magnitude_to_yy": 0.15593778163800487,
+      "relative_time_l2": 3.629747538312613e-15,
+      "relative_complex_error": 1.5372775840476333e-15,
+      "absolute_phase_error_rad": 3.1110329284480845e-16,
+      "qualified": true
+    }
+  },
+  "qualified": true
+}
