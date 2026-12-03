@@ -1,0 +1,99 @@
+{
+  "procedure": "scripts/check_material_library_fdtdx.cjs",
+  "job_id": "628209748b4141de9f8cf20facd95847",
+  "config_solver": "fdtdx",
+  "explicit_target": "cpu",
+  "actual_device": "cpu:0",
+  "device_name": "cpu",
+  "compiled_field_shape": [
+    96,
+    80,
+    80
+  ],
+  "time_steps": 315,
+  "actual_duration_fs": 15.01427709755667,
+  "material_fit_sha256": "c7be0dcc9c8f9e5a1c8f14ced2bb67cf8bfd7733257a3b5c858c7ae44a079fff",
+  "current_check": {
+    "convention": "Fixed impressed electric current; additive Ey step uses inverse epsilon_inf.",
+    "source_label": 1,
+    "epsilon_inf": 9.991743087768555,
+    "test_step": 266,
+    "profile_sample": -0.9999787581767384,
+    "actual_zero_field_delta_Ey": 0.05720369890332222,
+    "expected_zero_field_delta_Ey": 0.05720369510548755
+  },
+  "material_probes": [
+    {
+      "label": 1,
+      "object_id": "ridge",
+      "material_id": "continuous-42fdc2a2ff49",
+      "assigned_cells": 1056,
+      "position_um": [
+        -0.2625,
+        -0.0875,
+        -0.0625
+      ],
+      "native_epsilon": [
+        12.861365891353387,
+        0.008635034901028418
+      ],
+      "analytic_epsilon": [
+        12.862292457973062,
+        0.008666518323560937
+      ],
+      "complex_error": 0.0009271013464508769
+    }
+  ],
+  "update": {
+    "time_step_seconds": 4.766437173827514e-17,
+    "pole_count": 2,
+    "coefficient_axes": [
+      "scene label",
+      "pole",
+      "c1,c2,c3"
+    ],
+    "maximum_absolute_coefficient_error": 4.9583883665604844e-8,
+    "maximum_final_normalized_polarization": 0.36030933260917664,
+    "frequency_units": "Project cycles per micrometre converted to rad/s by 2πc×10⁶. Native SI timestep.",
+    "labels_present": [
+      0,
+      1
+    ],
+    "missing_label_coefficients": "zero-filled; inspect labels_present before using a coefficient row"
+  },
+  "max_abs_xyze": [
+    0.0011491993209347129,
+    0.0009301960235461593,
+    0.0002759264607448131
+  ],
+  "measured_samples": 316,
+  "performance": {
+    "schema": 1,
+    "acquisition_id": "0bcd9deab88b44768b08f08a71604f7f",
+    "platform": "cpu",
+    "device": "cpu:0",
+    "device_kind": "cpu",
+    "grid_shape": [
+      96,
+      80,
+      80
+    ],
+    "cells": 614400,
+    "spacing_um": 0.025,
+    "pml_cells": 20,
+    "steps": 315,
+    "dt_seconds": 4.766437173827514e-17,
+    "simulated_time_fs": 15.01427709755667,
+    "compile_seconds": 0.5714439020011923,
+    "synchronized_step_seconds": 9.596856144002231,
+    "step_batches": 1,
+    "cuda_event_elapsed_seconds": null,
+    "cuda_event_note": "CPU execution",
+    "kernel_active_seconds": null,
+    "kernel_count": null,
+    "kernel_timing_note": "Native stepping records elapsed time. Exclusive kernel-active time was not acquired.",
+    "stage_through_steps_seconds": 15.02126232700175,
+    "million_cell_steps_per_second": 20.166604260391527
+  },
+  "replay_sha256": "301ebc94b9bec7e61322dce91dc72fd7dd25ccde377e76ed5a78bd8d9e551240"
+}

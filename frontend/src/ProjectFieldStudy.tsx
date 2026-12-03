@@ -45,7 +45,7 @@ export function ProjectFieldStudy({project,study,targets,onTargetChange,onApply}
     <label>Study name<input name="name" value={name} onChange={e=>setName(e.target.value)} maxLength={120} required/></label>
     <label>Execution target<select required value={route} onChange={e=>{setRoute(e.target.value);onTargetChange(e.target.value);}}>
       <option value="">Choose a local target…</option>{targets.map(t=>{
-        const compatible=(!causal&&!recordProbe)||t.solver==='meep'&&t.device==='cpu';
+        const compatible=(!causal&&!recordProbe)||t.solver==='meep'&&t.device==='cpu'||causal&&!crystal&&t.solver==='fdtdx';
         return <option value={t.solver+'/'+t.device} key={t.solver+'/'+t.device} disabled={t.checked!==false&&!t.available||!compatible}>
           {t.solver==='meep'?'Meep':'FDTDX'} · {t.device.toUpperCase()}{!compatible?' · unsupported for this study':t.checked!==false&&!t.available?' · unavailable':t.device_name?' · '+t.device_name:''}</option>;
       })}</select></label>

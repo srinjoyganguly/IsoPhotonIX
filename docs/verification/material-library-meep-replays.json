@@ -1,0 +1,64 @@
+{
+  "schema": "isophotonix-periodic-export-replay-v1",
+  "project_id": "7f1c52a20727c55b6af8a92558af9830",
+  "study_type": "layout-3d",
+  "solver": "meep",
+  "bundle_sha256": "d99dcd3b69d9111404acc1140608a51eca7d980e3188ac055c5de96a95d5be41",
+  "reference_device": "CPU",
+  "replays": {
+    "python": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "field": 0.0,
+        "fields": 0.0,
+        "epsilon": 0.0,
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "z_um": 0.0,
+        "probe_times_fs": 0.0,
+        "probe_electric": 0.0,
+        "design_object_labels": 0.0,
+        "design_epsilon": 0.0,
+        "design_x_um": 0.0,
+        "design_y_um": 0.0,
+        "design_z_um": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU",
+      "timings": {
+        "initialization_s": 0.5147454380021372,
+        "total_s": 10.246794418002537
+      }
+    },
+    "notebook": {
+      "all_arrays_exact": true,
+      "max_absolute_by_array": {
+        "field": 0.0,
+        "fields": 0.0,
+        "epsilon": 0.0,
+        "x_um": 0.0,
+        "y_um": 0.0,
+        "z_um": 0.0,
+        "probe_times_fs": 0.0,
+        "probe_electric": 0.0,
+        "design_object_labels": 0.0,
+        "design_epsilon": 0.0,
+        "design_x_um": 0.0,
+        "design_y_um": 0.0,
+        "design_z_um": 0.0
+      },
+      "physical_results_passed": true,
+      "source_preserved": true,
+      "versions_match": true,
+      "device": "CPU",
+      "timings": {
+        "initialization_s": 0.5156401319982251,
+        "total_s": 10.106070904999797
+      },
+      "rendered_png_outputs": 1,
+      "executed_code_cells": 6
+    }
+  }
+}

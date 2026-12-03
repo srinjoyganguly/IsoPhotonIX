@@ -1,0 +1,38 @@
+{
+  "procedure": "scripts/check_material_assignment_studio.cjs",
+  "input_project_sha256": "8199ae61738bdb7b8834997075291bcfcf208da6aab0ee173f164cda3fbfb0c3",
+  "input_measured_project_sha256": "c81001cec354c79460c2d5c1ec6924c1b778398672cc42a0b294fa722b67b230",
+  "assigned_project_sha256": "96845ce9012431460bd8e44efa13e4d22e78b5fb8497eada627e2b1657c9d47c",
+  "original_material_sha256": "c7be0dcc9c8f9e5a1c8f14ced2bb67cf8bfd7733257a3b5c858c7ae44a079fff",
+  "undo_redo_exact": true,
+  "save_reopen_exact": true,
+  "temperature_K": 295,
+  "job_id": "5a69c6b67b91417e8c1a7a2f08f7680f",
+  "solver": "meep",
+  "actual_device": "CPU",
+  "grid": [
+    96,
+    80,
+    80
+  ],
+  "wavelength_um": 0.95,
+  "simulated_duration_fs": 15.010384283916842,
+  "actual_field_samples": 72,
+  "source_um": {
+    "x": -0.175,
+    "y": 0.0125,
+    "z": 0
+  },
+  "probe_um": {
+    "x": 0.18,
+    "y": 0.025,
+    "z": 0.015
+  },
+  "maximum_abs_e_xyz": [
+    1.4091991826505605,
+    2.4944859291631776,
+    0.038525455589260627
+  ],
+  "archive_sha256": "d99dcd3b69d9111404acc1140608a51eca7d980e3188ac055c5de96a95d5be41",
+  "passed": true
+}

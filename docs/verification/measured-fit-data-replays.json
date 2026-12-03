@@ -1,0 +1,11 @@
+{
+  "schema": "isophotonix-measured-fit-offline-replays-v1",
+  "bundle_sha256": "23a69d5b46d1fbdad841f035fd9a53bc4b8e767ed85122cb1b392474dc95bce3",
+  "source_table_sha256": "12e0ba7cc437cfa89071f3056a689193ce977abeaa23185cdf209a26ffccd124",
+  "method": "continuous-variable-projection",
+  "weighting": "absolute-and-relative",
+  "samples": 17,
+  "all_python_result_values_equal": true,
+  "all_jupyter_result_values_equal": true,
+  "executed_cells": 3
+}

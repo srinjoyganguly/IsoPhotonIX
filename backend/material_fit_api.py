@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .material_fit import FitRequest, example_table, film_from_fit, fit_optical_table
 from .material_fit_export import fit_bundle
 from .project_api import document, opened, validation_error
-from .material_fit import original_material
+from .material_fit import original_material, assign_fitted_material, ridge_from_fit
 
 router = APIRouter(prefix='/api/materials/fit')
 
@@ -50,10 +50,45 @@ def film(value=Depends(document)):
         raise validation_error(exc) from exc
 
 
-@router.post('/original')
-def original(project=Depends(opened)):
+class RidgeRequest(BaseModel):
+    model_config=ConfigDict(strict=True,extra='forbid',allow_inf_nan=False)
+    inputs:FitRequest
+    target:Literal['meep/cpu','fdtdx/cpu','fdtdx/gpu']
+    wavelength_um:float=Field(ge=.5,le=3.)
+    allow_failed_fit:bool=False
+
+
+@router.post('/ridge')
+def ridge(value=Depends(document)):
     try:
-        return original_material(project)
+        req=RidgeRequest.model_validate(value)
+        return ridge_from_fit(req.inputs,target=req.target,wavelength_um=req.wavelength_um,
+                              allow_failed_fit=req.allow_failed_fit).model_dump()
+    except (ValueError,TypeError) as exc:
+        raise validation_error(exc) from exc
+
+
+class AssignRequest(BaseModel):
+    model_config=ConfigDict(strict=True,extra='forbid')
+    project:dict
+    inputs:FitRequest
+    object_ids:list[str]=Field(min_length=1,max_length=128)
+    allow_failed_fit:bool=False
+
+
+@router.post('/assign')
+def assign(value=Depends(document)):
+    try:
+        spec=AssignRequest.model_validate(value)
+        return assign_fitted_material(spec.project,spec.inputs,spec.object_ids,allow_failed_fit=spec.allow_failed_fit).model_dump()
+    except (ValueError,TypeError,KeyError) as exc:
+        raise validation_error(exc) from exc
+
+
+@router.post('/original')
+def original(material_id:str|None=None,project=Depends(opened)):
+    try:
+        return original_material(project,material_id)
     except (ValueError, TypeError) as exc:
         raise validation_error(exc) from exc
 

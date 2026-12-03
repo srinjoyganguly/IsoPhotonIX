@@ -9,11 +9,13 @@ export function MaterialFitOrigin({project}:{project:Project}){
   const [result,setResult]=useState<Result>(),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const seq=useRef(0);
   useEffect(()=>{seq.current++;setResult(undefined);setBusy(false);setError('');return()=>{seq.current++;};},[project]);
-  const origin=project.material_fit;
+  const [selected,setSelected]=useState('');
+  const origins=[...(project.material_fit?[project.material_fit]:[]),...(project.material_library??[])];
+  const origin=origins.find(v=>v.material_id===selected)??origins[0];
   if(!origin)return null;
   async function inspect(){
     const rev=++seq.current;setBusy(true);setError('');
-    try{const info=await request<Result>('/api/materials/fit/original',project);if(seq.current===rev)setResult(info);}
+    try{const info=await request<Result>('/api/materials/fit/original?material_id='+encodeURIComponent(origin.material_id),project);if(seq.current===rev)setResult(info);}
     catch(e){if(seq.current===rev)setError((e as Error).message);}
     finally{if(seq.current===rev)setBusy(false);}
   }
@@ -26,6 +28,8 @@ export function MaterialFitOrigin({project}:{project:Project}){
     finally{if(seq.current===rev)setBusy(false);}
   }
   return <details className="studio-card"><summary>Original measured material</summary>
+    {origins.length>1&&<label>Recorded material<select value={origin.material_id} onChange={e=>{seq.current++;setBusy(false);setError('');setResult(undefined);setSelected(e.target.value);}}>
+      {origins.map(r=><option key={r.material_id} value={r.material_id}>{r.inputs.table.name} · {r.inputs.method??'fixed-dictionary'} · {r.material_id}</option>)}</select></label>}
     <p>This project carries its source wavelengths and optical constants. Recompute the fit to check the current material.</p>
     <button type="button" className="studio-action" disabled={busy} onClick={()=>void inspect()}>Compare current material with fit</button>
     {result&&<div role="status"><strong>{result.current_material_matches_original?'Current material matches its recorded fit':result.material_present?'Current material differs from its recorded fit':'Fitted material is absent from this design'}</strong>

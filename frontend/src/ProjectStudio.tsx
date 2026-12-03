@@ -100,6 +100,13 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility, onHelp }: {
       <button aria-pressed={page==='recommend'} onClick={()=>setPage('recommend')}>Find a study</button></nav><span role="status">{saving ? 'Saving in this browser…' : persistError ? 'Download to preserve edits' : 'Saved in this browser'}</span></div>
     {(persistError || fileError) && <p className="studio-error" role="alert">{persistError || fileError}</p>}
     <div hidden={page!=='design'}><Suspense fallback={<p role="status">Opening geometry editor…</p>}><GeometryEditor project={{ id:project.id,geometry:project.geometry,theme,mask:{process:project.process,gds_hierarchy:project.gds_hierarchy},
+        materialLibrary:[...(project.material_fit?[project.material_fit]:[]),...(project.material_library??[])],
+        onImportFit:async(geometry,mask,inputs,solids,exploratory)=>{
+          const before=current.current;
+          const next=await request<Project>('/api/materials/fit/assign',{project:geometryUpdate(geometry,mask),inputs,object_ids:solids,allow_failed_fit:exploratory});
+          if(current.current!==before)throw Error('The design changed while the fit was being checked. Review the selected solid and try again.');
+          update(next);return next.geometry;
+        },
         onCheckMask:async(geometry,mask)=>{await request<Project>('/api/projects/validate',geometryUpdate(geometry,mask));},
         onChange:(geometry,mask)=>update(geometryUpdate(geometry,mask)),onStudy:studies }}
       slabConfig={{length_um:8,height_um:4,core_width_um:.5,core_index:3.48}} onSimulation={studies}/></Suspense></div>
@@ -165,7 +172,7 @@ export default function ProjectStudio() {
     setBusy(true);setError('');setWarning('');
     try {
       if(template==='fit'){
-        if(!fitted) throw Error('Evaluate the material and prepare the film first.');
+        if(!fitted) throw Error('Evaluate the material and prepare its study first.');
         await enter({...fitted,name:name.trim(),id:crypto.randomUUID()});return;
       }
       if(template==='etched'){

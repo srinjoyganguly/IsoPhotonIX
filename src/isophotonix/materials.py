@@ -1,4 +1,4 @@
-"""Set up and inspect passive causal-film projects; native execution uses the registered Meep CPU worker."""
+"""Create measured optical materials and inspect passive films and finite 3D fields."""
 import json
 from pathlib import Path
 from ._resources import activate_backend
@@ -8,12 +8,12 @@ from backend.causal_layout import example_causal_layout,example_uniaxial_layout,
 from backend.film_results import film_response
 from backend.geometry_draft import evaluate_material,validate_material
 from backend.project import normalize_project
-from backend.material_fit import FitRequest, example_table, fit_optical_table, film_from_fit
+from backend.material_fit import ridge_from_fit, FitRequest, example_table, fit_optical_table, film_from_fit, assign_fitted_material
 from backend.material_fit_export import fit_bundle
 from backend.polarization import analyze_trace
 from backend.polarization_export import bundle as _polarization_bundle
 
-__all__=['example_table','fit_optical_table','film_from_fit','fit_bundle','new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','new_uniaxial_layout_project','evaluate_material','validate_material','analyze_probe_polarization','polarization_bundle']
+__all__=['example_table','fit_optical_table','film_from_fit','assign_fitted_material','ridge_from_fit','fit_bundle','new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','new_uniaxial_layout_project','evaluate_material','validate_material','analyze_probe_polarization','polarization_bundle']
 
 
 def new_causal_film_project():
@@ -69,7 +69,7 @@ def add_cli(commands):
         ellipse.add_argument('--start-fs',type=float,required=True)
         ellipse.add_argument('--stop-fs',type=float,required=True)
         ellipse.add_argument('--output','-o',type=Path,required=command=='polarization-export')
-    for operation in ('fit','fit-film','fit-export'):
+    for operation in ('fit','fit-film','fit-export','fit-assign','fit-ridge'):
         fit = actions.add_parser(operation,help='fit a passive material from a measured optical table')
         source = fit.add_mutually_exclusive_group()
         source.add_argument('--table',type=Path,help='JSON table with name, source, wavelength_um, n and k')
@@ -78,6 +78,14 @@ def add_cli(commands):
         fit.add_argument('--weighting',choices=['absolute','absolute-and-relative'],default='absolute')
         fit.add_argument('--max-poles',type=int,choices=[1,2],default=2)
         fit.add_argument('--output','-o',type=Path,required=operation!='fit')
+        if operation=='fit-ridge':
+            fit.add_argument('--target',choices=['meep/cpu','fdtdx/cpu','fdtdx/gpu'],required=True)
+            fit.add_argument('--wavelength',type=float,default=.95,help='in-band vacuum wavelength in micrometres')
+            fit.add_argument('--allow-failed-fit',action='store_true')
+        if operation=='fit-assign':
+            fit.add_argument('--project',type=Path,required=True,help='existing editable design')
+            fit.add_argument('--solid',action='append',required=True,help='solid ID; repeat for multiple solids')
+            fit.add_argument('--allow-failed-fit',action='store_true')
         if operation=='fit-film':
             fit.add_argument('--interface-sampling',choices=['native-block','tangential-cell-average'],default='native-block')
             fit.add_argument('--allow-failed-fit',action='store_true')
@@ -91,7 +99,7 @@ def add_cli(commands):
 
 def run_cli(args):
     starters={'example':new_causal_film_project,'layout-example':new_causal_layout_project,'heat-example':new_film_heat_project,'uniaxial-example':new_uniaxial_layout_project}
-    if args.operation in ('fit','fit-film','fit-export'):
+    if args.operation in ('fit','fit-film','fit-export','fit-assign','fit-ridge'):
         from .project import save_project
         from backend.project import parse_json
         if args.table is not None and args.table.stat().st_size>256*1024:
@@ -101,6 +109,13 @@ def run_cli(args):
         if args.operation=='fit-film':
             project=film_from_fit(inputs,allow_failed_fit=args.allow_failed_fit,thickness_um=args.thickness,
                                   resolution=args.resolution,wavelengths=args.band,interface_sampling=args.interface_sampling)
+            save_project(project,args.output)
+        elif args.operation=='fit-ridge':
+            save_project(ridge_from_fit(inputs,target=args.target,wavelength_um=args.wavelength,
+                                        allow_failed_fit=args.allow_failed_fit),args.output)
+        elif args.operation=='fit-assign':
+            from .project import read_project
+            project=assign_fitted_material(read_project(args.project),inputs,args.solid,allow_failed_fit=args.allow_failed_fit)
             save_project(project,args.output)
         elif args.operation=='fit-export':
             data=fit_bundle(inputs)

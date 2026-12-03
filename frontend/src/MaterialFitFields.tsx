@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {request} from './api';
+import {useModeTarget} from './ProjectSlabModes';
 import type {Project} from './projectStore';
 
 type Table = {name:string;source:string;wavelength_um:number[];n:number[];k:number[];temperature_K?:number};
@@ -30,6 +31,9 @@ export function MaterialFitFields({change}:{change:(p:Project|null)=>void}){
   const [result,setResult]=useState<Fit>(),[error,setError]=useState(''),[busy,setBusy]=useState(false);
   const [override,setOverride]=useState(false),[target,setTarget]=useState(''),[thickness,setThickness]=useState('0.35');
   const [sampling,setSampling]=useState('native-block');
+  const [shape,setShape]=useState<'film'|'ridge'>('film'),[ridgeWave,setRidgeWave]=useState('0.95');
+  const [solver,device]=target.split('/');
+  const local=useModeTarget(!!target,0,'/api/guide/target?solver='+solver+'&device='+device);
   const [resolution,setResolution]=useState('128'),[lo,setLo]=useState(''),[hi,setHi]=useState('');
   const seq=useRef(0);
   function invalidate(fit=true){seq.current++;setBusy(false);setError('');change(null);if(fit){setResult(undefined);setOverride(false);}}
@@ -45,11 +49,15 @@ export function MaterialFitFields({change}:{change:(p:Project|null)=>void}){
       if(revision===seq.current)loadTable(json);
     }catch(e){if(revision===seq.current)setError((e as Error).message);}
   }
-  async function perform(action:'preview'|'film'|'export'){
+  async function perform(action:'preview'|'film'|'ridge'|'export'){
     const revision=++seq.current;setBusy(true);setError('');
     try{
       if(action==='preview'){change(null);setOverride(false);const fit=await request<Fit>('/api/materials/fit/preview',inputs);if(revision===seq.current)setResult(fit);}
       if(action==='film'){const project=await request<Project>('/api/materials/fit/film',{inputs,target,interface_sampling:sampling,thickness_um:Number(thickness),resolution:Number(resolution),wavelength_min_um:Number(lo),wavelength_max_um:Number(hi),allow_failed_fit:override});if(revision===seq.current)change(project);}
+      if(action==='ridge'){
+        const project=await request<Project>('/api/materials/fit/ridge',{inputs,target,wavelength_um:Number(ridgeWave),allow_failed_fit:override});
+        if(revision===seq.current)change(project);
+      }
       if(action==='export'){const answer=await fetch('/api/materials/fit/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(inputs)});
         if(!answer.ok)throw Error('Could not export this material fit.');const blob=await answer.blob();if(revision!==seq.current)return;
         const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='measured-material.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -71,10 +79,17 @@ export function MaterialFitFields({change}:{change:(p:Project|null)=>void}){
       <dl>{Object.entries(labels).map(([key,label])=><div key={key}><dt>{label}</dt><dd>{result.held_out_errors[key]?.toPrecision(4)??'Below absorption floor'} · limit {result.limits[key]}</dd></div>)}</dl>
       <p>{result.scope}</p>{result.refinement&&<p>Individual oscillator parameters {result.refinement.local_identifiability_gate?'passed':'missed'} the local identifiability check. The exported report includes the condition number and active bounds.</p>}
       <button type="button" className="studio-action" disabled={busy} onClick={()=>void perform('export')}>Export fit Python and notebook</button>
-      <h3>Planar film</h3><div className="field-grid">{([['Thickness (µm)',thickness,setThickness],['Cells per µm',resolution,setResolution],['Minimum wavelength (µm)',lo,setLo],['Maximum wavelength (µm)',hi,setHi]] as const).map(([label,value,update])=><label key={label}>{label}<input type="number" step="any" value={value} onChange={e=>{invalidate(false);update(e.target.value);}}/></label>)}
-      <label>Film interface sampling<select value={sampling} onChange={e=>{invalidate(false);setSampling(e.target.value);}}><option value="native-block">Native Meep block</option><option value="tangential-cell-average">Average tangential susceptibility over cells</option></select></label>
-      <label>Execution target<select value={target} onChange={e=>{invalidate(false);setTarget(e.target.value);}}><option value="">Choose a target</option><option value="meep/cpu">Meep · CPU</option></select></label></div>
-      {!result.qualified&&<label><input type="checkbox" checked={override} onChange={e=>{invalidate(false);setOverride(e.target.checked);}}/>Use this failed fit for an exploratory film</label>}
-      <button type="button" className="studio-action" disabled={busy||!target||(!result.qualified&&!override)} onClick={()=>void perform('film')}>Prepare film project</button>
+      <label>Study geometry<select value={shape} onChange={e=>{invalidate(false);setShape(e.target.value==='ridge'?'ridge':'film');setTarget('');}}>
+        <option value="film">Planar film spectrum</option><option value="ridge">Finite 3D ridge with a field probe</option></select></label>
+      <div className="field-grid">{shape==='film'&&([['Thickness (µm)',thickness,setThickness],['Cells per µm',resolution,setResolution],['Minimum wavelength (µm)',lo,setLo],['Maximum wavelength (µm)',hi,setHi]] as const).map(([label,value,update])=><label key={label}>{label}<input type="number" step="any" value={value} onChange={e=>{invalidate(false);update(e.target.value);}}/></label>)}
+      {shape==='film'&&<label>Film interface sampling<select value={sampling} onChange={e=>{invalidate(false);setSampling(e.target.value);}}><option value="native-block">Native Meep block</option><option value="tangential-cell-average">Average tangential susceptibility over cells</option></select></label>}
+      {shape==='ridge'&&<><p>550 × 200 × 170 nm ridge · 25 nm grid · 15 fs point-current study. Edit the solid and probe in the project.</p>
+        <label>Ridge wavelength (µm)<input type="number" min=".5" max="3" step="any" value={ridgeWave}
+          onChange={e=>{invalidate(false);setRidgeWave(e.target.value);}}/></label></>}
+      <label>Execution target<select value={target} onChange={e=>{invalidate(false);setTarget(e.target.value);}}><option value="">Choose a target</option><option value="meep/cpu">Meep · CPU</option>
+        {shape==='ridge'&&<><option value="fdtdx/cpu">FDTDX · CPU</option><option value="fdtdx/gpu">FDTDX · NVIDIA GPU</option></>}</select></label></div>
+      {target&&<p role="status">{local?.available?'Available locally · '+(local.device_name??target):local?.reason??'Checking the selected local target…'}</p>}
+      {!result.qualified&&<label><input type="checkbox" checked={override} onChange={e=>{invalidate(false);setOverride(e.target.checked);}}/>{shape==='film'?'Use this failed fit for an exploratory film':'Use this failed fit for an exploratory ridge'}</label>}
+      <button type="button" className="studio-action" disabled={busy||!target||!local?.available||(!result.qualified&&!override)} onClick={()=>void perform(shape)}>{shape==='film'?'Prepare film project':'Prepare 3D ridge project'}</button>
     </section>}</fieldset>;
 }

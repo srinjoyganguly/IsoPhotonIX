@@ -21,7 +21,7 @@ export type ModalSettings = {
   pml_um: number; max_after_sources_fs: number; decay_by: number; spectrum_tolerance: number;
 };
 export type FilmHeatSettings={wavelength_index:number;irradiance_w_m2:number;conductivity_w_m_k:number;front_temperature_k:number;rear_temperature_k:number};
-export type FilmSettings = {heat_flow?:FilmHeatSettings;schema_version:8;study_type:'causal-film-1d';film_object_id:string;wavelength_min_um:number;
+export type FilmSettings = {interface_sampling?:'native-block'|'tangential-cell-average';heat_flow?:FilmHeatSettings;schema_version:8;study_type:'causal-film-1d';film_object_id:string;wavelength_min_um:number;
   wavelength_max_um:number;frequency_points:number;resolution:number;after_source_fs:number;pml_um:number;solver:'meep';device:'cpu'};
 export type FilmStudy={id:string;name:string;settings:FilmSettings};
 export type FieldStudy = { id: string; name: string; settings: FieldSettings };
@@ -49,7 +49,8 @@ export async function beamzPlanarStarter():Promise<GeometryDocument>{return (awa
 export type ScalarWaveStudy={id:string;name:string;settings:{schema_version:13;study_type:'scalar-angular-spectrum';solver:'angular-spectrum';device:'cpu'|'gpu';
   wavelength_um:number;medium_index:number;points_x:number;points_y:number;padding_factor:number;distances_um:number[];
   source_type:'gaussian'|'uniform';waist_um:number|null;aperture:'none'|'circle'|'slit';
-  aperture_width_um:number|null;aperture_height_um:number|null;focal_length_um:number|null}};
+  aperture_width_um:number|null;aperture_height_um:number|null;focal_length_um:number|null;
+  aberration?:{kind:'primary-astigmatism';rms_waves:number;axis_deg:number}}};
 export function isScalarWaveStudy(s:ProjectStudy):s is ScalarWaveStudy{return s.settings.study_type==='scalar-angular-spectrum';}
 export async function scalarWaveStarter():Promise<GeometryDocument>{return (await request<Project>('/api/wave-optics/example')).geometry;}
 export type ElectrostaticStudy = {id:string;name:string;settings:{
@@ -62,7 +63,12 @@ export function isElectrostaticStudy(study:ProjectStudy):study is ElectrostaticS
 export async function electrostaticStarter():Promise<GeometryDocument>{
   return (await request<Project>('/api/electrostatics/example')).geometry;
 }
-export type ProjectStudy = ElectrostaticStudy | NativeGuideStudy | ScalarWaveStudy | EmeStudy | BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
+export type FdfdStudy={id:string;name:string;settings:{
+  schema_version:16;study_type:'periodic-fdfd';solver:'fdfd';device:'cpu';cells_per_period:number;
+  top_index:number;bottom_index:number;background_index:number;incidence_deg:number;wavelength_um:number[];field_wavelength_index:number;
+}};
+export const isFdfdStudy=(s:ProjectStudy):s is FdfdStudy=>s.settings.study_type==='periodic-fdfd';
+export type ProjectStudy = FdfdStudy | ElectrostaticStudy | NativeGuideStudy | ScalarWaveStudy | EmeStudy | BeamzPlanarStudy | SlabModeStudy | FieldStudy | ModalStudy | FilmStudy | PeriodicStudy | DbrStudy;
 export function isDbrStudy(study:ProjectStudy):study is DbrStudy{return study.settings.study_type==='dbr-cavity-1d';}
 export async function dbrStarter(left=3,right=3):Promise<GeometryDocument>{return (await request<Project>('/api/cavities/dbr/example?left_pairs='+left+'&right_pairs='+right)).geometry;}
 export function isPeriodicStudy(study:ProjectStudy):study is PeriodicStudy{return study.settings.study_type==='periodic-te'||study.settings.study_type==='periodic-tm';}
@@ -72,9 +78,10 @@ export type StudyTarget = { checked?:boolean; solver: FieldSettings['solver']; d
 export function isModalStudy(study: ProjectStudy): study is ModalStudy {
   return study.settings.study_type === 'waveguide-ports-3d';
 }
+export type MaterialOrigin = {inputs:{table:{name:string};method?:string};material_id:string;material_sha256:string;exploratory_override:boolean};
 export type Project = MaskContext & {
   schema: 'isophotonix-project'; schema_version: 1 | 2; id: string; name: string;
-  geometry: GeometryDocument; studies: ProjectStudy[];
+  geometry: GeometryDocument; studies: ProjectStudy[]; material_fit?:MaterialOrigin; material_library?:MaterialOrigin[];
 };
 export type StoredProject = { project: Project; savedAt: number; revision: number };
 

@@ -167,10 +167,11 @@ def material_digest(material):
     return hashlib.sha256(json.dumps(material,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
 
-def original_material(project):
-    origin=project.material_fit
-    if origin is None:
-        raise ValueError('This project has no measured optical table attached.')
+def original_material(project,material_id=None):
+    origins=([project.material_fit] if project.material_fit else [])+project.material_library
+    if not origins:raise ValueError('This project has no measured optical table attached.')
+    origin=origins[0] if material_id is None else next((r for r in origins if r.material_id==material_id),None)
+    if origin is None:raise ValueError('Choose a material present in the project library.')
     current=next((mat for mat in project.geometry.get('materials',[]) if mat['id']==origin.material_id),None)
     fit=fit_optical_table(origin.inputs)
     saved_match=current is not None and material_digest(current)==origin.material_sha256
@@ -188,21 +189,84 @@ def original_material(project):
             'fit':fit}
 
 
-def film_from_fit(request, *, thickness_um=.35, resolution=128, wavelengths=None, allow_failed_fit=False, interface_sampling='native-block'):
-    from .causal_film import FilmStudy,example_film
-    from .project import normalize_project
+def fitted_record(request,allow_failed_fit):
     if type(allow_failed_fit) is not bool:
         raise ValueError('The exploratory override must be an explicit boolean.')
-    if wavelengths is not None and (not isinstance(wavelengths,(tuple,list)) or len(wavelengths)!=2):
-        raise ValueError('Specify exactly two wavelength bounds.')
     spec=FitRequest.model_validate(request)
     result=fit_optical_table(spec)
     if not result['qualified'] and not allow_failed_fit:
         failures = ', '.join(key for key,state in result['checks'].items() if state is False)
-        raise ValueError('The held-out fit failed '+failures+'. Inspect the residuals and explicitly select an exploratory film to continue.')
+        raise ValueError('The held-out fit failed '+failures+'. Inspect the residuals and explicitly select exploratory use to continue.')
     mat = result['material'].copy()
     mat['notes'] += ' Weighting: '+result['weighting']+'. Held-out fit '+('passed.' if result['qualified'] else 'FAILED; exploratory use only.')
     mat['notes'] += ' Held-out errors and criteria: '+json.dumps({'errors':result['held_out_errors'],'limits':result['limits']},sort_keys=True)
+    return mat,FitOrigin(inputs=spec,material_id=mat['id'],material_sha256=material_digest(mat),
+                         exploratory_override=not result['qualified'])
+
+
+def assign_fitted_material(project,inputs,object_ids,*,allow_failed_fit=False):
+    from .project import normalize_project
+    prior=normalize_project(project.model_dump() if hasattr(project,'model_dump') else project)
+    if not isinstance(object_ids,(tuple,list)) or not 1<=len(object_ids)<=128 or not all(isinstance(i,str) for i in object_ids):
+        raise ValueError('Select one or more existing geometry solids.')
+    chosen=set(object_ids)
+    if len(chosen)!=len(object_ids) or not chosen<={o['id'] for o in prior.geometry['objects']}:
+        raise ValueError('Each selected solid must exist and appear exactly once.')
+    mat,origin=fitted_record(inputs,allow_failed_fit)
+    value=prior.model_dump();scene=value['geometry'];library=scene.setdefault('materials',[])
+    active=next((m for m in library if m['id']==origin.material_id),None)
+    if active is None:library.append(mat)
+    elif material_digest(active)!=origin.material_sha256:
+        raise ValueError('The existing material with this ID was edited. Preserve it under its own material ID first.')
+    existing=([prior.material_fit] if prior.material_fit else [])+prior.material_library
+    previous=next((r for r in existing if r.material_id==origin.material_id),None)
+    if previous is None:value.setdefault('material_library',[]).append(origin.model_dump())
+    elif previous!=origin:raise ValueError('The saved origin for this material differs from the imported fit.')
+    for component in scene.get('components',[]):
+        members=set(component['object_ids'])
+        if members & chosen:
+            if not members <= chosen:
+                raise ValueError('Select every solid in this component or convert it to editable solids before assigning only one member.')
+            component['material_id']=mat['id']
+    n=evaluate_material(mat,mat['reference_wavelength_um'])['n']
+    for obj in scene['objects']:
+        if obj['id'] in chosen:obj.update(material_id=mat['id'],refractive_index=n)
+    scene['schema_version']=2
+    scene.setdefault('components',[])
+    value['schema_version']=2
+    return normalize_project(value)
+
+
+def ridge_from_fit(inputs,*,target,wavelength_um=.95,allow_failed_fit=False):
+    """Create an editable, finite 550 × 200 × 170 nm ridge with a physical dipole and probe."""
+    from .layout_study import LayoutStudy
+    from .project import normalize_project
+    routes={'meep/cpu':('meep','cpu'),'fdtdx/cpu':('fdtdx','cpu'),'fdtdx/gpu':('fdtdx','gpu')}
+    if target not in routes:raise ValueError('Choose an explicit local target for the finite ridge.')
+    solver,device=routes[target]
+    ridge=dict(id='ridge',name='Finite optical ridge',kind='box',visible=True,
+               position=dict(x=0.,y=0.,z=0.),size=dict(x=.55,y=.20,z=.17),
+               radius=.21,inner_radius=0.,rotation_deg=0.,refractive_index=1.45)
+    scene=dict(schema='isophotonix-geometry',schema_version=2,units='um',mode='draft-3d',
+               name='Measured material ridge',domain=dict(x=2.4,y=2.,z=2.),objects=[ridge],materials=[],components=[])
+    # Compose before admitting the solver: FDTDX needs the assigned physical oscillator to enable its probe.
+    cfg=LayoutStudy(geometry=scene,wavelength_um=wavelength_um,resolution=40,duration_fs=15.,
+                    pml_um=.5,source_um=dict(x=-.18,y=.02,z=0.),solver='meep',device='cpu')
+    base=normalize_project(cfg.model_dump())
+    project=assign_fitted_material(base,inputs,['ridge'],allow_failed_fit=allow_failed_fit).model_dump()
+    project['name']='Measured material ridge'
+    project['studies'][0]['settings'].update(solver=solver,device=device,field_probe_um=dict(x=.18,y=.025,z=.015))
+    project=normalize_project(project)
+    project.compile()
+    return project
+
+
+def film_from_fit(request, *, thickness_um=.35, resolution=128, wavelengths=None, allow_failed_fit=False, interface_sampling='native-block'):
+    from .causal_film import FilmStudy,example_film
+    from .project import normalize_project
+    if wavelengths is not None and (not isinstance(wavelengths,(tuple,list)) or len(wavelengths)!=2):
+        raise ValueError('Specify exactly two wavelength bounds.')
+    mat,origin=fitted_record(request,allow_failed_fit)
     lo,hi=mat['valid_band_um']
     edges=wavelengths or (lo,hi)
     cfg=example_film().model_dump()
@@ -213,7 +277,5 @@ def film_from_fit(request, *, thickness_um=.35, resolution=128, wavelengths=None
     solid=geo['objects'][0];solid.update(material_id=mat['id'],refractive_index=evaluate_material(mat,mat['reference_wavelength_um'])['n'])
     solid['size']['z']=thickness_um
     project = normalize_project(FilmStudy.model_validate(cfg).model_dump()).model_dump()
-    digest = material_digest(mat)
-    project['material_fit'] = FitOrigin(inputs=spec, material_id=mat['id'], material_sha256=digest,
-                                        exploratory_override=not result['qualified']).model_dump()
+    project['material_fit']=origin.model_dump()
     return normalize_project(project)

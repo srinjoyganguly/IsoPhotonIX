@@ -6,7 +6,9 @@ import './layoutProbe.css';
 type Point={x:number;y:number;z:number};
 type TensorProbe={object_id:string;material_id:string;polar_deg:number;azimuth_deg:number;epsilon_relative_xyz:number[][];
   native_inverse_epsilon_xyz?:number[][];homogeneous_cells:number;maximum_inverse_error?:number;position_um?:number[]};
-type Trace={dielectric_tensors?:TensorProbe[];times_fs:number[];field_components:('Ex'|'Ey'|'Ez')[];electric:[number,number,number][];position_um:Point|number[];source_um:Point|number[];wavelength_um:number};
+type Trace={metadata:{solver:string;field_probe:{method?:string}};
+  dispersive_check?:{source_convention:string;validated_materials:number;coefficient_error:number;time_step_seconds:number;steps:number};
+  dielectric_tensors?:TensorProbe[];times_fs:number[];field_components:('Ex'|'Ey'|'Ez')[];electric:[number,number,number][];position_um:Point|number[];source_um:Point|number[];wavelength_um:number};
 const fmt=(v:number)=>String(Number(v.toPrecision(7)));
 const xyz=(point:Point|number[])=>Array.isArray(point)?point:[point.x,point.y,point.z];
 
@@ -47,7 +49,11 @@ export function LayoutProbe({id}:{id:string}) {
     <label>Probe time sample<input aria-label="Probe time sample" type="range" min={0} max={times.length-1} value={index} onChange={e=>setIndex(Number(e.target.value))}/></label>
     <dl className="study-summary"><div><dt>Time</dt><dd data-probe-time={times[index]}>{fmt(times[index])} fs</dd></div>
       {data.field_components.map((key,i)=><div key={key}><dt>{key}</dt><dd data-probe-component={key} data-value={data.electric[index][i]}>{fmt(data.electric[index][i])}</dd></div>)}</dl>
-    <p className="studio-muted">Native Meep interpolation at the requested probe coordinate. Electric fields use arbitrary source units.</p>
+    <p className="studio-muted">{data.metadata.solver==='fdtdx'?'Native FDTDX field components interpolated on their staggered grids.':'Native Meep interpolation at the requested probe coordinate.'} Electric fields use arbitrary source units.</p>
+    {data.dispersive_check&&<details><summary>Native dispersion and current check</summary>
+      <p>{data.dispersive_check.validated_materials} recorded material bindings · {data.dispersive_check.steps} time steps of {fmt(data.dispersive_check.time_step_seconds*1e15)} fs.
+        Maximum oscillator coefficient error {data.dispersive_check.coefficient_error.toExponential(2)}.</p>
+      <p>Source convention · {data.dispersive_check.source_convention}.</p></details>}
     {!!data.dielectric_tensors?.length&&<section aria-label="Constitutive tensor samples"><h3>Dielectric tensors</h3>
       {data.dielectric_tensors.map(row=><details key={row.object_id}><summary>{row.object_id} · polar {row.polar_deg}° · azimuth {row.azimuth_deg}°</summary>
         <table aria-label={row.object_id+' relative permittivity'}><caption>Relative permittivity ε in scene x, y, z</caption><tbody>

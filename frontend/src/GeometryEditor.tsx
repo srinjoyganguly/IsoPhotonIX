@@ -8,6 +8,8 @@ import { finiteStripStarter } from './projectStore';
 import { CodeExport } from './CodeExport';
 import { ComponentLibrary } from './ComponentLibrary';
 import { PortAlignment } from './PortAlignment';
+import {ImportMeasuredMaterial} from './ImportMeasuredMaterial';
+import type {MaterialOrigin} from './projectStore';
 import { MaterialEditor } from './MaterialEditor';
 import { MaskExchange } from './MaskExchange';
 import type { MaskContext } from './gdsModel';
@@ -69,6 +71,8 @@ function TextInput({ label, value, onCommit }: { label: string; value: string; o
 type ProjectGeometry = {
   id: string; geometry: GeometryDocument; mask: MaskContext;
   onChange: (geometry: GeometryDocument, mask: MaskContext) => void;
+  materialLibrary?:MaterialOrigin[];
+  onImportFit?:(geometry:GeometryDocument,mask:MaskContext,inputs:unknown,solids:string[],exploratory:boolean)=>Promise<GeometryDocument>;
   onCheckMask: (geometry: GeometryDocument, mask: MaskContext) => Promise<void>;
   theme: 'light' | 'dark'; onStudy: () => void;
 };
@@ -383,6 +387,13 @@ export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConf
           <NumericInput label="Rotation Z" unit="deg" step={5} value={selected.rotation_deg} onCommit={rotation_deg => editObject({ rotation_deg })}/>
           <NumericInput label="Refractive index" unit="n" step={.05} value={selected.refractive_index} onCommit={refractive_index => editObject({ refractive_index })}/>
           <MaterialEditor document={scene} object={selected} onApply={apply}/>
+          {project?.onImportFit&&<ImportMeasuredMaterial objectId={selected.id} component={!!selected.component_id} library={project.materialLibrary??[]} assign={async(inputs,exploratory)=>{
+            const component=scene.components?.find(c=>c.id===selected.component_id);
+            const next=await project.onImportFit!(scene,maskContext,inputs,component?.object_ids??[selected.id],exploratory);
+            const document=validateGeometryDocument(next);
+            maskByDocument.current.set(document,maskContext);changed.current=true;
+            setHistory(old=>commitDesign(old,document,selected.id));setError('');setMessage('Assigned the measured material to '+selected.name+'.');
+          }}/>}
           {selected.kind==='polygon'&&<PolygonEditor object={selected} onCommit={editObject}/>}
           <div className="geo-object-actions"><button onClick={duplicate} disabled={scene.objects.length >= (scene.schema_version===2?GEOMETRY_LIMITS.maxV2Objects:GEOMETRY_LIMITS.maxObjects)}>Duplicate</button></div>
         </div> : <p className="geo-empty">Select a shape to edit its dimensions, position, and material.</p>}

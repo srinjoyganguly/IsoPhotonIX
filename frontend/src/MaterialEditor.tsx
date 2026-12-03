@@ -97,7 +97,7 @@ export function MaterialEditor({document,object,onApply}:Props) {
       id:'solid-index', name:object.name, model:'constant-nk', n:object.refractive_index, k:0,
       reference_wavelength_um:1.55, source:'Selected solid scalar index', notes:'',
     }} thickness={object.size.z}/>}
-    <p className="material-note">Meep CPU evolves assigned Lorentz oscillators and uniaxial tensors in full 3D. The scalar film tool accepts isotropic optical data. Tabulated values interpolate within the supplied wavelength interval.</p>
+    <p className="material-note">Finite 3D Lorentz studies run on Meep CPU and on explicitly selected FDTDX CPU or NVIDIA targets. Meep CPU also supports rotated uniaxial tensors. The scalar film tool accepts isotropic optical data. Tabulated values interpolate within the supplied wavelength interval.</p>
     {error&&<p className="library-error" role="alert">{error} Previous material and geometry retained.</p>}{notice&&<p className="library-notice" role="status">{notice}</p>}
   </section>;
 }
