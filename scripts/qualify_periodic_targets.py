@@ -24,6 +24,24 @@ def get(base,route,value=None):
     return json.loads(http(base,route,value))
 
 
+def compare_device_arrays(cpu, gpu):
+    if set(cpu) != set(gpu) or not (np.all(cpu['valid_bin']) and np.all(gpu['valid_bin'])):
+        raise ValueError('Periodic benchmark arrays or qualified wavelengths differ.')
+    delta = {}
+    for key in cpu:
+        first, second = np.asarray(cpu[key]), np.asarray(gpu[key])
+        if (first.shape != second.shape or first.dtype != second.dtype or not first.size
+                or first.dtype.kind not in 'biufc' or not (np.isfinite(first).all() and np.isfinite(second).all())):
+            raise ValueError(f'Invalid periodic array shape, type or nonfinite data: {key}')
+        if first.dtype.kind in 'biu' or key in ('x_um','depth_um','wavelength_um','epsilon'):
+            if not np.array_equal(first,second):
+                raise ValueError('Periodic coordinate, material or discrete arrays differ: '+key)
+        delta[key] = float(np.max(np.abs(first.astype(complex)-second)))
+    if max(delta.values()) > 1e-9:
+        raise ValueError(f'CPU and GPU complex spectra or fields differ: {delta}')
+    return delta
+
+
 def receipt(base, store, case, device, notebook, interpreter):
     polarization = 'te' if case == 'slant' else case
     if case == 'slant':
@@ -86,18 +104,7 @@ def receipt(base, store, case, device, notebook, interpreter):
             other_config=json.loads(z.read('config.json'))
             if {**other_config,'device':'gpu'}!=config or set(cpu.files)!=set(arrays):
                 raise ValueError('The GPU and CPU studies have different geometries, basis, wavelengths or output keys.')
-            diff={}
-            for key,gpu in arrays.items():
-                ref=cpu[key]
-                if ref.shape!=gpu.shape or ref.dtype!=gpu.dtype or not np.array_equal(np.isnan(ref),np.isnan(gpu)):
-                    raise ValueError('Array shapes/types or unsolved-bin masks changed between devices.')
-                if ref.dtype.kind in 'biu' or key in ('x_um','depth_um','wavelength_um','epsilon'):
-                    if not np.array_equal(ref,gpu):
-                        raise ValueError('Coordinate, dielectric or discrete data changed between devices.')
-                okay=np.isfinite(ref)
-                diff[key]=float(np.max(np.abs(ref[okay].astype(complex)-gpu[okay]),initial=0))
-            if max(diff.values())>1e-9:
-                raise ValueError(f'CPU/GPU complex spectra or fields differ: {diff}')
+            diff=compare_device_arrays(cpu,arrays)
         result['maximum_absolute_differences_from_cpu']=diff
         with tempfile.TemporaryDirectory(prefix='isophotonix-periodic-bundle-') as temporary:
             bundle=Path(temporary)/'bundle.zip'

@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from qualify_periodic import compare
+from periodic_receipt import check_periodic_receiver, VECTOR_RECEIVER
 from backend.design_objectives import analyze
 from backend.periodic_results import measured_arrays
 from backend.sweep_results import result
@@ -70,7 +71,13 @@ def measure(directory,main):
     native=[]
     for file in sorted(directory.glob('native-*/*.json')):
         n=read(file)
-        assert n['protocol_sha256']==expected_hash and n['wavelength_um']==cfg['wavelength_um']
+        record=input_data['cases'][0]
+        mesh=int(file.stem.rsplit('nx',1)[1])
+        if mesh not in (128,256,384):
+            raise ValueError('Unregistered mesh in selected-design study.')
+        check_periodic_receiver(n,expected_hash,case=record['id'],wavelength_um=cfg['wavelength_um'],period_um=record['period_um'],
+            thickness_um=sum(l['thickness_um'] for l in record['layers']),top_index=record['top_index'],polarization='TM',
+            mesh=mesh,windows=([320,80],[640,160]),implementation=VECTOR_RECEIVER)
         differences=compare((data['orders'],spectra),n,.01)
         max_power=max(v['maximum_order_power_error'] for v in differences.values())
         phase=max(v['maximum_eligible_phase_error_rad'] for v in differences.values() if v['maximum_eligible_phase_error_rad'] is not None)
@@ -99,7 +106,9 @@ def measure(directory,main):
             'improvement_confirmed':delta>0,'tolerance_trials':uniform,'first_draw_refinement':sample,
             'first_draw_near_classification_margin':bool(sensitive),'independent_interval':read(directory/'statistical-reference.json'),
             'independent_native_input':input_data,'native':native,
-            'finest_registered_native_checked':any(v['mesh']==256 and v['window']==[640,160] for v in native),
+            'original_registered_native_checked':any(v['mesh']==256 and v['window']==[640,160] for v in native),
+            'refinement_protocol_sha256':hashlib.sha256((ROOT/'docs/verification/design-tolerance-refinement-protocol.json').read_bytes()).hexdigest(),
+            'finest_registered_native_checked':any(v['mesh']==384 and v['window']==[640,160] for v in native),
             'finest_available_native_passed':all(native[-1]['checks'].values()) if native else False}
 
 

@@ -10,6 +10,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from backend.periodic import example_blazed, solve_periodic
+from periodic_receipt import check_periodic_receiver, require_finite, TE_RECEIVER, VECTOR_RECEIVER
 
 
 def digest(path):
@@ -45,6 +46,8 @@ def compare(actual, reference, phase_floor):
         p = np.array([np.asarray(row['order_'+key.upper()])[ids] for row in rows])
         other = coefficients(reference,key)
         measured = np.asarray(reference['order_'+key.upper()])
+        for label, value in [('computed fields',c),('native fields',other),('computed power',p),('native power',measured)]:
+            require_finite(value, (len(rows), len(ids)), key+' '+label)
         mask=(p > phase_floor) & (measured > phase_floor)
         phase=np.angle(c*other.conj())
         values[key]=dict(order_power_error=(p-measured).tolist(),
@@ -97,8 +100,9 @@ def te_qualification(directory):
         for mesh in (16,32,64):
             path=directory/'eh'/f"{case['id']}-nx{mesh}.json"
             data=read(path)
-            if data['wavelength_um']!=config['wavelength_um'] or abs(data['actual_period_um']-case['period_um'])>1e-12:
-                raise ValueError('Independent Meep receiver has different wavelength or physical period.')
+            check_periodic_receiver(data,digest(protocol_path),case=case['id'],wavelength_um=config['wavelength_um'],
+                period_um=case['period_um'],thickness_um=case['etch_um']+case['residual_um'],top_index=case['top_index'],
+                polarization='TE',mesh=mesh,windows=([160,40],[320,80]),implementation=TE_RECEIVER)
             comparison=compare(series[31],data,gates['phase_min_power'])
             details=reference_record(path)
             details.update(signed_orders=data['orders'],comparisons=comparison)
@@ -134,6 +138,9 @@ def te_qualification(directory):
             for mesh in (128,256):
                 path=directory/'multiorder-fine'/f'multiorder-nx{mesh}.json'
                 d=read(path)
+                check_periodic_receiver(d,digest(protocol_path),case=case['id'],wavelength_um=config['wavelength_um'],
+                    period_um=case['period_um'],thickness_um=case['etch_um']+case['residual_um'],top_index=case['top_index'],
+                    polarization='TE',mesh=mesh,windows=([160,40],),implementation=VECTOR_RECEIVER)
                 compared=compare(refined_basis[63],d,gates['phase_min_power'])
                 receipt=reference_record(path)
                 receipt.update(comparisons=compared,orders=d['orders'],
@@ -203,8 +210,13 @@ def tm_qualification(directory):
     for name in ('blazed-native','blazed-long','blazed-extended'):
         for path in sorted((directory/name).glob('tidy-blazed-tm-nx*.json')):
             data=read(path)
-            if data['orders']!=list(range(-4,5)) or data['wavelength_um']!=config['wavelength_um'] or data['polarization']!='TM':
-                raise ValueError('Wrong signed orders, polarization or wavelengths in native receiver.')
+            mesh=int(path.stem.rsplit('nx',1)[1])
+            if mesh not in (128,256,384):
+                raise ValueError('Unregistered mesh in the three-mesh TM comparison.')
+            window={'blazed-native':[160,40],'blazed-long':[320,80],'blazed-extended':[640,160]}[name]
+            check_periodic_receiver(data,digest(protocol_path),case='tidy-blazed-tm',wavelength_um=config['wavelength_um'],
+                period_um=config['period_um'],thickness_um=sum(l['thickness_um'] for l in config['layers']),
+                top_index=config['top_index'],polarization='TM',mesh=mesh,windows=(window,),implementation=VECTOR_RECEIVER)
             details=reference_record(path)
             details['independent_comparison']=compare(solved[63],data,.01)
             details['order_T']=data['order_T'][0]

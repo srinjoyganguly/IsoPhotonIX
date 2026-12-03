@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from backend.periodic import solve_periodic
 from backend.slanted_grating import SlantedGrating
+from periodic_receipt import check_slant_receiver, source_digest
 
 
 def compact(row,h):
@@ -37,7 +38,7 @@ def diff(first,second,floor):
     return dict(maximum_power=maximum_power,maximum_eligible_phase_rad=maximum_phase,eligible_phases=qualified,by_port=detail)
 
 
-def measure(spec,data):
+def measure(spec,data,protocol_hash):
     gates=spec['gates']
     result={}
     half_orders=spec['spectral']['half_orders']
@@ -47,7 +48,9 @@ def measure(spec,data):
         grid={}
         for layers in depths:
             for h in half_orders:
-                config=SlantedGrating(**inputs,slices=layers,half_orders=h)
+                config=SlantedGrating(**inputs,slices=layers,half_orders=h,period_um=spec['period_um'],
+                    wavelength_um=[spec['wavelength_um']],top_index=spec['index_top'],ridge_index=spec['index_ridge'],
+                    bottom_index=spec['index_bottom'])
                 spectral=config.spectral()
                 native=solve_periodic(spectral.model_dump())
                 row=native['samples'][0]
@@ -61,9 +64,7 @@ def measure(spec,data):
         native=[]
         for path in data.glob(case['id']+'-*.json'):
             r=json.loads(path.read_bytes())
-            if (r['case']!=case or r['period_um']!=spec['period_um'] or r['wavelength_um']!=spec['wavelength_um'] or
-                r['orders']!=[-1,0,1]):
-                raise ValueError('Native reference geometry or order convention differs.')
+            check_slant_receiver(r,spec,case,protocol_hash)
             numerical=diff(last,r,gates['phase_power_floor'])
             native.append({k:r[k] for k in ('cells_per_period','windows_um_c','stages','max_final_dft_drift','flux_R','flux_T','order_T','order_R',
                 'elapsed_wall_s','source_and_planes_um','procedure_sha256','device','native_version','lossless_flux_error')}|
@@ -92,7 +93,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     protocol=ROOT/'docs/verification/periodic-ansys-slant-protocol.json'
     spec=json.loads(protocol.read_bytes())
-    results=measure(spec,args.data)
+    results=measure(spec,args.data,source_digest(protocol))
     report={'schema':'isophotonix-ansys-slant-results','protocol_sha256':hashlib.sha256(protocol.read_bytes()).hexdigest(),
             'source':spec['source'],'cases':results,'basis_note':'Power is compared with Ansys; phase here is referenced to our two material faces and compared only with native Meep.'}
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
