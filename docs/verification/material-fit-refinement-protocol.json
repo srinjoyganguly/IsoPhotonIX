@@ -1,0 +1,54 @@
+{
+  "schema": "isophotonix-continuous-passive-pole-protocol",
+  "version": 1,
+  "registration": "After the fixed-grid results and before any continuous-pole optimization, Jellison numerical evaluation or synthetic evaluation. Retain original 295 K/300 K observations and fixed-grid gates.",
+  "datasets": {
+    "observational": [
+      "examples/material-fit/silicon-295K.json",
+      "examples/material-fit/green-control.json",
+      "examples/material-fit/silicon-disjoint-control.json"
+    ],
+    "split": "The existing band endpoints are training. Hold out interior rows with zero-based index modulo 3 equal to 1. Use identical unchanged tables, thresholds and wavelengths in both reported weighting configurations.",
+    "primary": "absolute-and-relative weighting for Schinke 295 K 0.80–0.96 µm. Absolute weighting and unchanged Green 300 K and disjoint Schinke band separately reported. All these previously seen bands are retrospective."
+  },
+  "physics": {
+    "model": "epsilon_inf + sum(s f0^2/(f0^2-f^2-i gamma f)); f in cycles per µm; positive loss with exp(-i omega t). Select one or two positive poles above the training band, never fit holdouts.",
+    "bounds": {
+      "epsilon_infinity": [
+        1,
+        20
+      ],
+      "delta_epsilon": [
+        1e-8,
+        20
+      ],
+      "resonance": "[1.01,4] times highest training frequency, clipped to native [0.05,5]/µm",
+      "damping_over_resonance": [
+        0.0001,
+        0.3
+      ],
+      "damping_native_per_um": [
+        0.0001,
+        5
+      ],
+      "min_distinct_resonance_spacing_times_fmax": 0.005
+    },
+    "solver": "Bounded variable projection. Rank the original 7 resonance factors x 3 damping factors and pairs by weighted training squared complex-permittivity residual. For each pole count take up to four training-best starts separated by max-coordinate distance ≥0.18 on a normalized log-parameter box. Deterministic bounded Nelder–Mead in log(resonance) and log(gamma/resonance): initial simplex step 0.06 of normalized interval, reverse at upper bound; reflection 1, expansion 2, contraction 0.5, shrink 0.5; 350 iterations per start, or <=1e-8 normalized simplex diameter. Each evaluation re-solves epsilon_inf and strengths by box-constrained linear least squares, rejecting normalized linear condition >1e8. Preserve fixed-grid seeds as competing candidates; numerical training ties prefer fewer poles. No random starts, no selection on held-out/interpublication results.",
+    "weights": "Use original absolute or absolute-and-relative epsilon residual weights derived only from training n and k; identical absolute and relative engineering tolerances."
+  },
+  "gates": {
+    "holdout_abs_n": 0.01,
+    "holdout_abs_k": 0.0005,
+    "holdout_relative_k_when_k_gt_1e_4": 0.15,
+    "normalized_linear_condition_max": 100000000,
+    "passivity": "At 257 uniform wavelengths in-band Im(epsilon)>=-1e-12, canonical positive poles/strengths/damping, all complex poles lower-half-frequency plane. Check numerical square root branch.",
+    "identifiability": "Report scale-normalized full complex epsilon sensitivity Jacobian condition on training points. Above 1e8, rank loss, or any active parameter bound makes individual fitted pole parameters unqualified even if optical interpolation passes. These are effective oscillators, not identified transitions.",
+    "external": "Use only frozen Schinke 295 K red-band primary refined model at every in-band Jellison (1992) room-temperature (100) wavelength from 0.80 to 0.84 µm, source table previously unseen. Same three error bounds and k eligibility, no interpolation of Jellison or re-fitting. Report per-point comparisons, uncertainty/sampling differences, and count if too sparse. Scientific transfer and same-table interpolation get separate outcomes.",
+    "synthetic": "Separate analytical two-pole coupon with epsilon_inf=2.25, (resonance, gamma, strength)=(1.75,0.085,1.8) and (2.65,0.18,0.7) in cycles/µm. 29 evenly spaced wavelengths 0.65–1.20 µm. Independently solve damped oscillator 2x2 first-order forced frequency-domain equations. Test all 28 midpoint wavelengths unused in estimation. Require max abs n and k <=5e-4 and max relative k <=1%, nonnegative absorption, and closed-form versus independently solved oscillator within 1e-12. No temperature extrapolation, no measured-film implication."
+  },
+  "source": {
+    "paper": "https://www.sciencedirect.com/science/article/pii/092534679290015F",
+    "transcription": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/e6d15e364f70de1cad8a96a20f75689f2fba8b21/database/data/main/Si/nk/Jellison.yml",
+    "licence": "CC0-1.0 for refractiveindex.info numerical transcription. The Jellison optical sample and Schinke's 295 K data have different preparation, doping and temperature descriptions."
+  }
+}
