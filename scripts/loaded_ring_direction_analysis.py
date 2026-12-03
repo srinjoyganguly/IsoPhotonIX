@@ -139,9 +139,12 @@ def stage_data(data):
         traces=[]
         for path in sorted(data.glob(role+'*.telemetry.json')):
             info=json.loads(path.read_bytes())
-            if info['returncode']==0:traces.append((path,info))
-        if len(traces)!=1:raise ValueError('Missing or ambiguous completed telemetry record: '+role)
-        trace_path,trace=traces[0];ids['sampled_hardware']=digest(trace_path)
+            if info['returncode']==0 and info.get('stage_sha256')==ids['stage']:traces.append((path,info))
+        if traces:
+            trace_path,trace=max(traces,key=lambda item:len(item[1]['samples']))
+            ids['sampled_hardware']=digest(trace_path)
+        else:
+            trace={'fields':[],'samples':[],'errors':['No completed board-sampling record matches this native receipt.']}
         sample_summary={}
         for i,name in enumerate(trace['fields'][1:],1):
             x=[row[i] for row in trace['samples'] if row[i] is not None]

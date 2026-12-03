@@ -90,7 +90,7 @@ def device_sample():
     return values
 
 
-def observed_run(cmd,stage,env,stream,record):
+def observed_run(cmd,stage,env,stream,record,native_receipt):
     start=time.monotonic();samples=[];errors=[]
     with subprocess.Popen(cmd,cwd=stage,env=env,stdout=stream,stderr=subprocess.STDOUT) as worker:
         try:
@@ -106,7 +106,7 @@ def observed_run(cmd,stage,env,stream,record):
             raise
     with record.open('x') as f:
         json.dump(dict(fields=['wall_seconds','memory_used_MiB','memory_free_MiB','GPU_utilization_percent','board_power_W','temperature_C','SM_clock_MHz'],
-             samples=samples,returncode=code,errors=errors,wall_s=time.monotonic()-start,
+             samples=samples,returncode=code,stage_sha256=digest(native_receipt) if code==0 and native_receipt.is_file() else None,errors=errors,wall_s=time.monotonic()-start,
              scope='Approximately five-second whole-board NVIDIA samples include the desktop and other driver use. Maxima bound observed samples only; native CUDA event timing is recorded independently.'),f,separators=(',',':'),allow_nan=False)
     if code:raise subprocess.CalledProcessError(code,cmd)
 
@@ -127,7 +127,7 @@ def run(data,worker,geometry,expected):
                  '--directory',str(data),'--geometry',str(geometry)]
             with log.open('x') as stream:
                 print('Starting',case,flush=True)
-                observed_run(cmd,stage,env,stream,log.with_suffix('.telemetry.json'))
+                observed_run(cmd,stage,env,stream,log.with_suffix('.telemetry.json'),data/(case+'.json'))
             if not complete(data,case,stage,geometry):raise ValueError('Missing native stage outputs: '+case)
             record=json.loads((data/(case+'.json')).read_bytes())
             print(case,record['performance']['cuda_event_elapsed_seconds'],record['performance']['steps'],flush=True)
