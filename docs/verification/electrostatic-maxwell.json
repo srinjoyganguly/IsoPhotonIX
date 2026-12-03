@@ -1,0 +1,476 @@
+{
+  "schema": "isophotonix-electrostatic-maxwell-benchmark",
+  "protocol_sha256": "437c22ba563c017b0d09b8c0ef5de6468771884c87a1c8d17234ed238a0954a4",
+  "solver_sha256": "8c10f449fde807ba8c876d768c5d90c92e1d7979123719f44482162c55d13b59",
+  "qualification_sha256": "af0089ace3b21bc5fba8de3da1be59154c868ebff129248f5b64e3843927ecce",
+  "vendor_source": {
+    "workshop": "https://innovationspace.ansys.com/courses/wp-content/uploads/sites/5/2021/07/MAXW_GS_2020R2_EN_WS02.2.pdf#page=23",
+    "setup": "Example 3: 25-by-2 mm copper DownPlate overlaid by 25-by-3 mm air Region, lower copper at 0 V, top region edge at 1 V; adaptive percentage 0.5. The unit-metre-depth Matrix1 capacitance, LastAdaptive pass 2, displayed 221.49 pF.",
+    "boundary": "https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/maxwell/content/Maxwell/DefaultBoundaryConditionsfora2DElectrostaticSolver.htm",
+    "air_library": "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v242/en/PDFs/HFSS%2020%20GHz%20Waveguide%20Combiner.pdf#page=49",
+    "air_secondary": "https://innovationspace.ansys.com/courses/wp-content/uploads/2021/07/HFSS_3DLGS_2019R3_EN_WS4.1_BGA-1.pdf#page=13",
+    "material_evidence": "Workshop identifies Air by name rather than printing its numeric property. Independent Ansys Electronics Desktop system-library Air entry reports epsilon_r 1.0006; same named material is an explicit cross-release assumption. The workshop gives an elementary vacuum approximation separately."
+  },
+  "independently_inspected_2013_edition": {
+    "url": "https://oss.jishulink.com/caenet/forums/upload/2014/09/20/389/4798001606670.pdf#page=26",
+    "sha256": "f7384214644ff392c30f97a5f3587c6502fea471f308cbedbb760b80f22f0bb8",
+    "bytes": 833887,
+    "scope": "Ansys-authored release 14.5, 21 May 2013, Example 3 pp. 20\u201326. The geometry on p. 22, voltage assignments on p. 23 and second-pass 221.49 pF matrix on p. 26 independently corroborate the 2020 R2 workshop. The older adaptation criterion is 1%, the newer one 0.5%.",
+    "verified_local_file": "datasets/electrostatic-qualification/public-source/maxwell-workshop-2013.pdf"
+  },
+  "geometry_and_depth_mapping": "Restrict the electric domain to the air above the equipotential copper (source Y=2..3 mm); map original X=0..25 mm to local centered y and Y-2mm to z. Default unassigned left/right outer edges are Neumann. Infinite-depth sectional C' multiplied by 1 m gives the displayed total C; separately present finite 25-mm-depth idealized value as a scaling illustration only.",
+  "commercial_reference": "Published 2D Matrix1 pass 2, 221.49 pF for a one-metre extrusion. Relative to rounded displayed precision only.",
+  "gates": {
+    "air-100x8_analytic_and_conservation": true,
+    "air-100x8_registered_printed_matrix": true,
+    "vacuum-100x8_analytic_and_conservation": true,
+    "air-200x16_analytic_and_conservation": true,
+    "air-200x16_registered_printed_matrix": true,
+    "vacuum-200x16_analytic_and_conservation": true,
+    "vacuum_mesh": true,
+    "air_mesh": true
+  },
+  "qualification_pass": true,
+  "measurements": {
+    "air-100x8": {
+      "config": {
+        "width_um": 25000,
+        "height_um": 1000,
+        "bottom_V": 0,
+        "top_V": 1,
+        "background_epsilon_r": 1.0006,
+        "rectangles": [],
+        "ny": 100,
+        "nz": 8
+      },
+      "summary": {
+        "capacitance_F_per_m": 2.2148750828728232e-10,
+        "capacitance_energy_F_per_m": 2.2148750828728204e-10,
+        "bottom_charge_C_per_m": -2.214875082872812e-10,
+        "top_charge_C_per_m": 2.2148750828728346e-10,
+        "energy_J_per_m": 1.1074375414364102e-10,
+        "charge_imbalance_relative": 1.0153607793815534e-14,
+        "capacitance_difference_relative": 1.2837894911720872e-15,
+        "gauss_residual_relative": 1.686686857431325e-15,
+        "cell_residual_relative_to_local_diagonal": 6.023881633683305e-16,
+        "max_cell_net_flux_C_per_m": 3.735800693133703e-26,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 800,
+        "ny": 100,
+        "nz": 8,
+        "dy_um": 250.0,
+        "dz_um": 125.0,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.0014538420000462793,
+        "wall_seconds": 0.002684300998225808,
+        "process_peak_rss_bytes": 76972032
+      },
+      "native": {
+        "local_path": "datasets/electrostatic-qualification/maxwell/air-100x8.npz",
+        "bytes": 5761,
+        "sha256": "87647b179580e4f9e5f7f7c3ca938c5776750529009b1f1e0252cc0a6d297ad1",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              100
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              8
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              8,
+              100
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              8,
+              100
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              8,
+              100
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              8,
+              100
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              8,
+              101
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              9,
+              100
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "local_numeric_pF_per_m": 221.4875082872823,
+      "analytical_pF_per_m": 221.487508287282,
+      "vendor_matrix_pF_per_m": 221.49,
+      "local_minus_file_pF_per_m": -0.0024917127176991016,
+      "relative_signed_difference": -1.1249775239058654e-05,
+      "within_vendor_print_rounding": true,
+      "electric_field_normalized_linf": 8.981260180007666e-15,
+      "ideal_25mm_extrusion_from_local_pF": 5.537187707182058
+    },
+    "vacuum-100x8": {
+      "config": {
+        "width_um": 25000,
+        "height_um": 1000,
+        "bottom_V": 0,
+        "top_V": 1,
+        "background_epsilon_r": 1.0,
+        "rectangles": [],
+        "ny": 100,
+        "nz": 8
+      },
+      "summary": {
+        "capacitance_F_per_m": 2.2135469547000004e-10,
+        "capacitance_energy_F_per_m": 2.2135469546999998e-10,
+        "bottom_charge_C_per_m": -2.2135469546999975e-10,
+        "top_charge_C_per_m": 2.2135469547000035e-10,
+        "energy_J_per_m": 1.1067734773499999e-10,
+        "charge_imbalance_relative": 2.6858976901760128e-15,
+        "capacitance_difference_relative": 2.3355632088487106e-16,
+        "gauss_residual_relative": 1.1990408665951691e-15,
+        "cell_residual_relative_to_local_diagonal": 4.282288809268461e-16,
+        "max_cell_net_flux_C_per_m": 2.654133258812586e-26,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 800,
+        "ny": 100,
+        "nz": 8,
+        "dy_um": 250.0,
+        "dz_um": 125.0,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.0010442130005685613,
+        "wall_seconds": 0.0016193640003621113,
+        "process_peak_rss_bytes": 77365248
+      },
+      "native": {
+        "local_path": "datasets/electrostatic-qualification/maxwell/vacuum-100x8.npz",
+        "bytes": 5346,
+        "sha256": "5fd968336bac040ee3bac69880d19b222069e272d670288dabbc4859f6a439de",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              100
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              8
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              8,
+              100
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              8,
+              100
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              8,
+              100
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              8,
+              100
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              8,
+              101
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              9,
+              100
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "local_numeric_pF_per_m": 221.35469547000002,
+      "analytical_pF_per_m": 221.35469547000002,
+      "vendor_matrix_pF_per_m": 221.49,
+      "local_minus_file_pF_per_m": -0.13530452999998488,
+      "relative_signed_difference": -0.0006108832452931729,
+      "within_vendor_print_rounding": false,
+      "electric_field_normalized_linf": 5.229594535194337e-15,
+      "ideal_25mm_extrusion_from_local_pF": 5.533867386750001
+    },
+    "air-200x16": {
+      "config": {
+        "width_um": 25000,
+        "height_um": 1000,
+        "bottom_V": 0,
+        "top_V": 1,
+        "background_epsilon_r": 1.0006,
+        "rectangles": [],
+        "ny": 200,
+        "nz": 16
+      },
+      "summary": {
+        "capacitance_F_per_m": 2.2148750828728304e-10,
+        "capacitance_energy_F_per_m": 2.21487508287282e-10,
+        "bottom_charge_C_per_m": -2.214875082872789e-10,
+        "top_charge_C_per_m": 2.214875082872872e-10,
+        "energy_J_per_m": 1.10743754143641e-10,
+        "charge_imbalance_relative": 3.7463311515111854e-14,
+        "capacitance_difference_relative": 4.668325422443954e-15,
+        "gauss_residual_relative": 1.5313621514836674e-15,
+        "cell_residual_relative_to_local_diagonal": 7.656810757418337e-16,
+        "max_cell_net_flux_C_per_m": 3.3917758721756877e-26,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 3200,
+        "ny": 200,
+        "nz": 16,
+        "dy_um": 125.0,
+        "dz_um": 62.5,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.004143858001043554,
+        "wall_seconds": 0.005042402997787576,
+        "process_peak_rss_bytes": 79015936
+      },
+      "native": {
+        "local_path": "datasets/electrostatic-qualification/maxwell/air-200x16.npz",
+        "bytes": 14314,
+        "sha256": "17590d787a1bbcf60ce3d3a91c6080479217a566e0448525874c90c13cccad13",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              200
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              16
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              16,
+              200
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              16,
+              200
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              16,
+              200
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              16,
+              200
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              16,
+              201
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              17,
+              200
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "local_numeric_pF_per_m": 221.48750828728305,
+      "analytical_pF_per_m": 221.487508287282,
+      "vendor_matrix_pF_per_m": 221.49,
+      "local_minus_file_pF_per_m": -0.002491712716960137,
+      "relative_signed_difference": -1.1249775235722322e-05,
+      "within_vendor_print_rounding": true,
+      "electric_field_normalized_linf": 3.376499080331996e-14,
+      "ideal_25mm_extrusion_from_local_pF": 5.537187707182077
+    },
+    "vacuum-200x16": {
+      "config": {
+        "width_um": 25000,
+        "height_um": 1000,
+        "bottom_V": 0,
+        "top_V": 1,
+        "background_epsilon_r": 1.0,
+        "rectangles": [],
+        "ny": 200,
+        "nz": 16
+      },
+      "summary": {
+        "capacitance_F_per_m": 2.2135469547000024e-10,
+        "capacitance_energy_F_per_m": 2.2135469547e-10,
+        "bottom_charge_C_per_m": -2.2135469546999926e-10,
+        "top_charge_C_per_m": 2.213546954700012e-10,
+        "energy_J_per_m": 1.10677347735e-10,
+        "charge_imbalance_relative": 8.758362033182617e-15,
+        "capacitance_difference_relative": 1.0510034439819197e-15,
+        "gauss_residual_relative": 1.2878587085651815e-15,
+        "cell_residual_relative_to_local_diagonal": 4.662936703425658e-16,
+        "max_cell_net_flux_C_per_m": 2.8507357224283324e-26,
+        "boundary_conditions": "Bottom/top perfect equipotentials, insulated left/right, invariant along x",
+        "array_order": "z,y",
+        "cells": 3200,
+        "ny": 200,
+        "nz": 16,
+        "dy_um": 125.0,
+        "dz_um": 62.5,
+        "epsilon_0_F_per_m": 8.8541878188e-12,
+        "backend": "SciPy SuperLU CPU",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "linear_solve_seconds": 0.004423499998665648,
+        "wall_seconds": 0.005162813999049831,
+        "process_peak_rss_bytes": 79876096
+      },
+      "native": {
+        "local_path": "datasets/electrostatic-qualification/maxwell/vacuum-200x16.npz",
+        "bytes": 13747,
+        "sha256": "675f1686b50af7fe156b22e5ba76f6660e7ab7ff013bd5131341da94316ad735",
+        "arrays": {
+          "y_um": {
+            "shape": [
+              200
+            ],
+            "dtype": "float64"
+          },
+          "z_um": {
+            "shape": [
+              16
+            ],
+            "dtype": "float64"
+          },
+          "potential_V": {
+            "shape": [
+              16,
+              200
+            ],
+            "dtype": "float64"
+          },
+          "Ey_V_per_m": {
+            "shape": [
+              16,
+              200
+            ],
+            "dtype": "float64"
+          },
+          "Ez_V_per_m": {
+            "shape": [
+              16,
+              200
+            ],
+            "dtype": "float64"
+          },
+          "epsilon_r": {
+            "shape": [
+              16,
+              200
+            ],
+            "dtype": "float64"
+          },
+          "Dy_faces_C_per_m2": {
+            "shape": [
+              16,
+              201
+            ],
+            "dtype": "float64"
+          },
+          "Dz_faces_C_per_m2": {
+            "shape": [
+              17,
+              200
+            ],
+            "dtype": "float64"
+          }
+        }
+      },
+      "local_numeric_pF_per_m": 221.35469547000025,
+      "analytical_pF_per_m": 221.35469547000002,
+      "vendor_matrix_pF_per_m": 221.49,
+      "local_minus_file_pF_per_m": -0.1353045299997575,
+      "relative_signed_difference": -0.0006108832452921464,
+      "within_vendor_print_rounding": false,
+      "electric_field_normalized_linf": 1.057287590811029e-14,
+      "ideal_25mm_extrusion_from_local_pF": 5.533867386750007
+    }
+  },
+  "source_precision": "The worked example labels 5.53 pF as an approximate 25 mm plate value. Direct multiplication of its displayed 221.49 pF by 0.025 yields 5.53725 pF (5.54 to nearest 0.01 pF). Only its primary 1 m matrix entry was used for the registered comparison.",
+  "excluded_external_examples": [
+    {
+      "url": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.acdc.capacitor_dc/capacitor_dc.html",
+      "published_C_pF_approx": 43,
+      "reason": "Finite circular metal disks, attached leads and exterior air allow edge fields; neither the domain nor the terminal depth normalization matches."
+    },
+    {
+      "url": "https://garfieldpp.web.cern.ch/tutorials/pdf/garfield_elmer_doc.pdf#page=15",
+      "reason": "Electrodes are inside a separate gas volume, inducing exterior fringing and a different boundary-value problem."
+    }
+  ]
+}
