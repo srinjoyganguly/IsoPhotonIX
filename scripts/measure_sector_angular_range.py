@@ -4,6 +4,8 @@ import json
 from math import sqrt
 from pathlib import Path
 
+from backend.vector_eme_evidence import original_measurement_bytes
+from hashlib import sha256
 from scripts.measure_complete_radiation_pool import digest
 from scripts.measure_sector_radiation import PREVIOUS,acquire,reduce_window
 
@@ -28,7 +30,8 @@ def main():
         acquire(a.raw,a.window,protocol=PROTOCOL,folder_name=CACHE,offsets=shifts(a.raw,a.window))
         return
     if a.output is None:p.error("Select the compact public result file.")
-    parent=json.loads(CENTERED.read_bytes());anchor=json.loads(PREVIOUS.read_bytes())
+    parent_bytes=original_measurement_bytes(CENTERED)
+    parent=json.loads(parent_bytes);anchor=json.loads(PREVIOUS.read_bytes())
     if parent["previous_pool_sha256"]!=digest(PREVIOUS):raise ValueError("Original registered near-cutoff pool changed.")
     windows=[]
     for native,old in zip(anchor["windows"],parent["windows"]):
@@ -36,7 +39,7 @@ def main():
         result=reduce_window(a.raw,native,previous_sector=old,folder_name=CACHE,
                              offsets=shifts(a.raw,old["span_um"]),counts=(2,4,8,16))
         windows.append(result)
-    result=dict(protocol_sha256=digest(PROTOCOL),previous_sector_sha256=digest(CENTERED),
+    result=dict(protocol_sha256=digest(PROTOCOL),previous_sector_sha256=sha256(parent_bytes).hexdigest(),
                 cladding_transverse_k_fractions=list(FRACTIONS),windows=windows)
     a.output.write_text(json.dumps(result,separators=(",",":"),allow_nan=False)+"\n")
 

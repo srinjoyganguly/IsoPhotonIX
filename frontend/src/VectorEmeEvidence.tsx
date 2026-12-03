@@ -12,7 +12,7 @@ type RadiationRow={window_um:number;auxiliary:number;third_left:number|null;thir
 type LaunchRow={width_nm:number;real_n:number;overlap:number;admitted:boolean;straight_purity:number|null;straight_through:number|null;straight_ok:boolean|null};
 type SourceMesh={width_nm:number;mesh:number;span_um:number;aperture_um:number;real_n:number;light_line_surplus:number;E_H_overlap:number;admitted:boolean};
 type RefinedWeak={
-  sector_radiation?:{span_um:number;admitted:number[];new_modes:number;residual:number[];bound:number[];original_auxiliary:number}[];
+  sector_radiation?:{campaign:string;span_um:number;admitted:number[];new_modes:number;residual:number[];bound:number[];original_auxiliary:number}[];
   reciprocity?:{method:string;aperture_um:number|null;raw_complex_difference:number;weighted_relative_difference:number;weighted_phase_rad:number}[];
   lower_bounds?:{mesh:number;span_um:number;pml_um:number;auxiliary:number;bounds:number[];outer_cladding:number[];pml_fraction:number[];matching_weak_sector?:(number|null)[]}[];
   straights:{width_nm:number;steps:number;cpu_seconds:number;through_power:number;native_purity:number;qualified:boolean}[];
@@ -167,8 +167,8 @@ export function VectorEmeEvidence(){
         {Boolean(data.refined_weak!.sector_radiation?.length)&&<details><summary>Additional measured modes with the weak port symmetry</summary>
           <p>The 500 and 460 nm terminals each use their own finite-height Maxwell solve. Only independently resolved outgoing fields that meet the original absorber, flux and overlap checks enter this comparison.</p>
           <div role="region" aria-label="Symmetry-selected radiation convergence" className="vector-evidence-table" tabIndex={0}><table>
-            <thead><tr><th>Window (µm)</th><th>Original extras</th><th>New admitted (500 / 460 nm)</th><th>New per side</th><th>E/H mismatch (500 / 460 nm)</th><th>Smallest possible (500 / 460 nm)</th></tr></thead>
-            <tbody>{data.refined_weak!.sector_radiation!.map(r=><tr key={r.span_um+'-'+r.new_modes}><th scope="row">{r.span_um}</th><td>{r.original_auxiliary}</td>
+            <thead><tr><th>Search</th><th>Window (µm)</th><th>Original extras</th><th>New admitted (500 / 460 nm)</th><th>New per side</th><th>E/H mismatch (500 / 460 nm)</th><th>Smallest possible (500 / 460 nm)</th></tr></thead>
+            <tbody>{data.refined_weak!.sector_radiation!.map(r=><tr key={r.campaign+'-'+r.span_um+'-'+r.new_modes}><th scope="row">{r.campaign}</th><td>{r.span_um}</td><td>{r.original_auxiliary}</td>
               <td>{r.admitted.join(' / ')}</td><td>{r.new_modes}</td><td data-targeted-residual>{r.residual.map(percent).join(' / ')}</td><td>{r.bound.map(percent).join(' / ')}</td></tr>)}</tbody>
           </table></div>
         </details>}

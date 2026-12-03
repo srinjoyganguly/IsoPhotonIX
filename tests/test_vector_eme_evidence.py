@@ -158,3 +158,26 @@ class VectorEvidenceTest(unittest.TestCase):
         with patch.dict(last,{"matching_weak_sector":[0,0]}):
             with self.assertRaisesRegex(ValueError,"signed native fields"):
                 verified_summary(raw,records)
+
+    def test_two_packed_records_export_the_identical_original_numerical_bytes(self):
+        import gzip
+        from hashlib import sha256
+        from backend.vector_eme_evidence import PACKED_MEASUREMENTS,original_measurement_bytes
+        response=TestClient(app).get('/api/modes/vector-eme/benchmarks?archive=true')
+        self.assertEqual(response.status_code,200)
+        with zipfile.ZipFile(io.BytesIO(response.content)) as z,tempfile.TemporaryDirectory() as folder:
+            for name,(size,digest) in PACKED_MEASUREMENTS.items():
+                contents=z.read('measurements/'+name)
+                self.assertEqual(len(contents),size)
+                self.assertEqual(sha256(contents).hexdigest(),digest)
+                self.assertNotIn('measurements/'+name+'.gz',z.namelist())
+                logical=Path(folder)/name
+                packed=logical.with_suffix('.json.gz')
+                packed.write_bytes(gzip.compress(contents,mtime=0))
+                self.assertEqual(original_measurement_bytes(logical),contents)
+                packed.write_bytes(gzip.compress(contents[:-1]+b' ',mtime=0))
+                with self.assertRaisesRegex(ValueError,'original measured bytes'):
+                    original_measurement_bytes(logical)
+                packed.write_bytes(b'broken')
+                with self.assertRaisesRegex(ValueError,'cannot be decoded'):
+                    original_measurement_bytes(logical)

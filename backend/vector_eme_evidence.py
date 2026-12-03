@@ -1,5 +1,6 @@
 """Review the source measurements for the finite-height step and open guide offline."""
 import cmath
+import gzip
 import hashlib
 import io
 import json
@@ -51,6 +52,8 @@ RECORDS = {
     "straight_500": "vector-eme-third-meep-straight-500",
     "p_radiation": "vector-eme-open-radiation-basis-protocol",
     "radiation": "vector-eme-open-radiation-basis",
+    "p_wide_radiation": "vector-eme-wide-angle-protocol",
+    "wide_radiation": "vector-eme-wide-angle",
     "p_sector_radiation": "vector-eme-mirror-sector-protocol",
     "sector_radiation": "vector-eme-mirror-sector",
     "weak_reciprocity": "vector-eme-third-reciprocity",
@@ -70,16 +73,48 @@ RECORDS = {
 }
 # Ongoing campaigns can be absent from an intermediate checkpoint. Their
 # absence is explicitly reported in the review and the exported manifest.
-OPTIONAL = {"p_sector_radiation", "sector_radiation", "weak_reciprocity", "p_complete_radiation", "complete_radiation", "p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
+OPTIONAL = {"p_wide_radiation", "wide_radiation", "p_sector_radiation", "sector_radiation", "weak_reciprocity", "p_complete_radiation", "complete_radiation", "p_junction_bound", "junction_bound", "p_matched_weak", "matched_weak", "fine_straight_460", "fine_straight_500", "fine_weak_step", "flux", "open", "track", "p_tensor", "tensor", "p_fine", "fine", "p_parity", "parity", "p_default", "default", "p_weak_window", "weak_window", "p_recovery", "recovery", "p_weak_tidy", "weak_tidy", "p_radiation", "radiation", "p_launch", "launch_460", "launch_500", "straight_500", "p_launch_mesh", "launch_mesh"}
+
+
+# Preserve the byte-exact original JSONs for offline scientists while keeping the installed package compact.
+PACKED_MEASUREMENTS = {
+    'vector-eme-mirror-sector.json': (108435, 'a19e0d4213a792a45b721caa586726664362740c10f6f37b46a2bb351e2d481b'),
+    'vector-eme-wide-angle.json': (117139, 'ab3ad140cb113cfa2d93f88c15c4d9c8b87b9f9143a0cd67299e7dacc29fea8b'),
+}
+
+
+def original_measurement_bytes(path):
+    spec=PACKED_MEASUREMENTS.get(path.name)
+    if spec is None:
+        return path.read_bytes()
+    size,expected=spec
+    packed=path.with_suffix(".json.gz")
+    if packed.is_file():
+        if packed.stat().st_size>size+1024:
+            raise ValueError("Packed optical evidence exceeds its registered compressed-size bound.")
+        try:
+            with gzip.open(packed,"rb") as stream:
+                data=stream.read(size+1)
+        except (OSError,EOFError) as exc:
+            raise ValueError("The packed native optical record cannot be decoded.") from exc
+        if path.is_file() and path.read_bytes()!=data:
+            raise ValueError("Local plain and packed optical measurements disagree.")
+    else:
+        if path.stat().st_size!=size:
+            raise ValueError("The original numerical record changed size.")
+        data=path.read_bytes()
+    if len(data)!=size or hashlib.sha256(data).hexdigest()!=expected:
+        raise ValueError("Decoded optical evidence differs from its original measured bytes.")
+    return data
 
 
 def read_records(directory):
     raw, measurements = {}, {}
     for key, name in RECORDS.items():
         path = directory / (name + ".json")
-        if not path.is_file() and key in OPTIONAL:
+        if not path.is_file() and not (path.name in PACKED_MEASUREMENTS and path.with_suffix(".json.gz").is_file()) and key in OPTIONAL:
             continue
-        raw[path.name] = path.read_bytes()
+        raw[path.name] = original_measurement_bytes(path)
         measurements[key] = json.loads(raw[path.name])
     return raw, measurements
 
@@ -338,12 +373,13 @@ def junction_bound_rows(records,hashes):
     return rows
 
 
-def sector_radiation_rows(records,hashes):
-    study=records.get("sector_radiation")
+def sector_radiation_rows(records,hashes,*,wide=False):
+    key="wide_radiation" if wide else "sector_radiation"
+    study=records.get(key)
     if study is None:
         return []
-    if (study["protocol_sha256"]!=hashes[RECORDS["p_sector_radiation"]+".json"] or
-            study["previous_pool_sha256"]!=hashes[RECORDS["complete_radiation"]+".json"]):
+    if (study["protocol_sha256"]!=hashes[RECORDS["p_"+key]+".json"] or
+            study.get("previous_sector_sha256",study.get("previous_pool_sha256"))!=hashes[RECORDS["sector_radiation" if wide else "complete_radiation"]+".json"]):
         raise ValueError("The symmetry-targeted fields no longer reference their original native radiation pool.")
     rows=[]
     for window in study["windows"]:
@@ -362,7 +398,7 @@ def sector_radiation_rows(records,hashes):
         for step in window["measurements"]:
             if "field_bounds" not in step:continue
             ports=[r for r in step["field_bounds"] if r["mode"]==3]
-            rows.append(dict(span_um=window["span_um"],admitted=admitted,new_modes=step["new_modes"],
+            rows.append(dict(campaign="Wide angles" if wide else "Near cutoff",span_um=window["span_um"],admitted=admitted,new_modes=step["new_modes"],
                    residual=[r["reciprocal"] for r in ports],bound=[r["best_possible"] for r in ports],
                    original_auxiliary=window["original_common_auxiliary"]))
     return rows
@@ -455,7 +491,7 @@ def refined_weak_rows(records, hashes):
                     eme_T=power(match["EME_t"]),meep_R=power(direction["Meep_r"]),eme_R=power(match["EME_r"]),
                     reflection_floor=direction["reflection_floor"],signed_phase_difference_rad=phase,
                     qualified=match["qualified"],criteria=match["criteria"]))
-    return dict(straights=straights,junction=junction,scattering=scattering,lower_bounds=junction_bound_rows(records,hashes),reciprocity=reciprocity_rows(records,hashes),sector_radiation=sector_radiation_rows(records,hashes))
+    return dict(straights=straights,junction=junction,scattering=scattering,lower_bounds=junction_bound_rows(records,hashes),reciprocity=reciprocity_rows(records,hashes),sector_radiation=sector_radiation_rows(records,hashes)+sector_radiation_rows(records,hashes,wide=True))
 
 
 def weak_port_rows(records):
