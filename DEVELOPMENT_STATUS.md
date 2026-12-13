@@ -1,5 +1,13 @@
 # IsoPhotonIX development status
 
+## 13 December 2026 · Directional ring fields and axial taper
+
+**Scope and starting state.** Starting at `2049d83` on the existing WSL2 checkout, test the first two controls in the engineering review. The existing CUDA interpreter verified JAX 0.10.2 on the NVIDIA GeForce RTX 3080 Ti Laptop GPU (16,384 MiB, driver 621.47). The local app is shut. The two optical experiments have exclusive sequential use of the GPU. No dependency change.
+
+**Acquisition in progress.** `65dd9e7` records the [directional measurement protocol](docs/verification/ring-directional-cuts-protocol.json) and eight three-plane radial field receivers with one straight calibration. The new r24 lower-reference 7,552-step run took 76.415 CUDA s. The original four-port and Hz time series agree exactly on the common 787 samples. Patterned and r28 results are pending. The [grating protocol](docs/verification/finite-fiber-taper-axial-protocol.json) fixes source, teeth, time step and receiver. Only the taper interior will change.
+
+**Evidence preservation.** Starting checkout allocated/apparent 14,118,064,128 / 13,891,356,866 bytes. To retain the new experimental records within the existing 25 MiB source budget, `61f8876` losslessly packed five historical Meep and EME records. Their original published Git identities and offline byte-for-byte retrieval were checked. Reviewable source decreased by 122,765 bytes, with all original results retained locally. Nine catalogue tests and 1,514 guide links passed. Temporary verification trees were removed. Shared checkout during this operation 14,118,305,792 to 14,392,782,848 allocated bytes including the new native field archive. Protected runs remained 1,094,045,696 allocated bytes.
+
 ## Items 1–5 · 3 December 2026
 
 ### Evening checkpoint · Four grating cases, ten mode solves and the installed local package
