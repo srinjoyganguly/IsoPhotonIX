@@ -1,0 +1,9 @@
+{
+  "registered":"13 December 2026 after the first read raised KeyError 640 before any fit. The 640 nm row and 705 nm training index were inspected during diagnosis.",
+  "parent":"silicon-reserved-protocol.json",
+  "issue":"The CC0 file skips 640 nm. Keep this reserved position and use the paired Table 1 transcription for that row only. No interpolation or training on the missing sample. The pinned CC0 source already uses corrected n at 705 nm. Preserve its training value. All masks, bands, baselines and thresholds unchanged.",
+  "source":"G. E. Jellison Jr., Optical Materials 1, 41–47 (1992), Table 1. https://doi.org/10.1016/0925-3467(92)90015-F",
+  "transcription":"https://github.com/LupoLab/optmat/blob/ce855a6e8d730876b05478941885c9011f7fd0bf/src/optmat/data/values/absorption/Si/jellison_1992__k_100.csv",
+  "sha256":"ee9d64f6f801b2786657075d6d12e1b4e8acb094b657ea46132b60a2870aed9b",
+  "provenance":"Do not assign the CC0 transcription licence to this row or redistribute the input archive. The local bundle records both source locations. Combined digest uses the exact YAML then the CSV bytes."
+}
