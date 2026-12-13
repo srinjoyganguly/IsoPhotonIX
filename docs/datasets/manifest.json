@@ -3473,6 +3473,66 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-13",
       "lossless_offline_copy": "docs/verification/guide-sheet-two-band-product.json.gz"
+    },
+    {
+      "path": "docs/verification/uniaxial-slab-refinement.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Uniaxial slab refinement",
+      "bytes": 106711,
+      "sha256": "2949248fb5dc74b79d2ee2f247e67033ab83b31284cf89fae00cf94e7c8ec563",
+      "git_blob": "37c7171a68f07c8d87c60b9654401c09fd5a6883",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/uniaxial-slab-refinement.json.gz"
+    },
+    {
+      "path": "docs/verification/slab-modes-local-tidy.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Local slab modes",
+      "bytes": 45673,
+      "sha256": "c50a0dcdfabf1c7a4f5ba2ad025522f87744bfd57f32d8779c2d68c1620a8689",
+      "git_blob": "8538c10a5875c5de694c549b86c7c6ae767f3812",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/slab-modes-local-tidy.json.gz"
+    },
+    {
+      "path": "docs/verification/project-field-parity.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Field parity tests",
+      "bytes": 42190,
+      "sha256": "60b944521dc402e05703d85ff00df3a467751499b10714a3b0d0f4659a953874",
+      "git_blob": "44dcd20d34c5db588e99acf14e68aab1093c819b",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/project-field-parity.json.gz"
+    },
+    {
+      "path": "docs/verification/project-modal-gpu.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Modal GPU job",
+      "bytes": 31827,
+      "sha256": "8020182fe3854a8f2ff436f9d59d49df13b7634530bce29099ccef9fd6e6495c",
+      "git_blob": "42cdbac59c1b9dc0c73c0b1d789dc4e8612109f0",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/project-modal-gpu.json.gz"
+    },
+    {
+      "path": "docs/verification/mask-drc-klayout.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "KLayout mask checks",
+      "bytes": 29609,
+      "sha256": "e687b99868ce034b9b057fc275377591ad2e688875b85f01ca1ef01a0d220fd9",
+      "git_blob": "fc71cf326a9234d46b7e18882f5ce155edfb8f68",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/mask-drc-klayout.json.gz"
     }
   ],
   "calibration_arrays": {

@@ -108,4 +108,4 @@ A 24 fs test excites a 3 × 0.5 × 0.5 µm dielectric strip at 1550 nm. Its exac
 PYTHONPATH=src:. .venv/bin/python scripts/verify_project_symmetry.py --data-dir . --output /tmp/isophotonix-field-parity.json
 ```
 
-The receipt records field-array hashes and measurements, device identity, native CUDA-event intervals and the two grid sizes. These data qualify the tested mirror and device-repeatability observables. Absolute optical power and scattering phase require separate port and mesh-convergence measurements. [Measured results and acceptance limits](verification/project-field-parity.json).
+The receipt records field-array hashes and measurements, device identity, native CUDA-event intervals and the two grid sizes. These data qualify the tested mirror and device-repeatability observables. Absolute optical power and scattering phase require separate port and mesh-convergence measurements. [Measured results and acceptance limits](verification/project-field-parity.json.gz).

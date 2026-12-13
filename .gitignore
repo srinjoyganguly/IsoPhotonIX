@@ -276,3 +276,8 @@ test-results/
 /docs/verification/guide-sheet-source-mesh.json
 /docs/verification/guide-sheet-two-band-product.json
 /docs/verification/planar-eme-studio.json
+/docs/verification/uniaxial-slab-refinement.json
+/docs/verification/slab-modes-local-tidy.json
+/docs/verification/project-field-parity.json
+/docs/verification/project-modal-gpu.json
+/docs/verification/mask-drc-klayout.json

@@ -89,7 +89,7 @@ isophotonix run slab.isophotonix.json --study modes-1 --output slab-run
 isophotonix guided-modes spectrum slab-run --sample 2 --order 2 -o spectrum.json
 ```
 
-The optional native environment is available through `isophotonix setup meep`. The Python interface exposes `SlabModeStudy`, `slab_project` and `read_mode_result` in `isophotonix.modes`. The completed Studio export includes Python, a runnable Jupyter notebook, the original project and the complex vector fields. [Studio verification](verification/slab-modes-studio.json) · [MPB, finite-difference and published controls](verification/slab-modes.json) · [Independent signed FDTD propagation](verification/slab-modes-fdtd.json) · [Local Tidy3D mesh comparison](verification/slab-modes-local-tidy.json)
+The optional native environment is available through `isophotonix setup meep`. The Python interface exposes `SlabModeStudy`, `slab_project` and `read_mode_result` in `isophotonix.modes`. The completed Studio export includes Python, a runnable Jupyter notebook, the original project and the complex vector fields. [Studio verification](verification/slab-modes-studio.json) · [MPB, finite-difference and published controls](verification/slab-modes.json) · [Independent signed FDTD propagation](verification/slab-modes-fdtd.json) · [Local Tidy3D mesh comparison](verification/slab-modes-local-tidy.json.gz)
 
 ## Compare propagation
 
