@@ -3545,6 +3545,54 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-13",
       "lossless_offline_copy": "docs/verification/uniaxial-slab.json.gz"
+    },
+    {
+      "path": "docs/verification/v014-reciprocal-wall-cpu.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Reciprocal wall tensor tile on CPU",
+      "bytes": 43742,
+      "sha256": "3c52d46bc909ec0ae2f66dc6d38438cf76a1e318dba569460ff83de3803d63da",
+      "git_blob": "f890dda507715b63a2873d10424610de8970d797",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/v014-reciprocal-wall-cpu.json.gz"
+    },
+    {
+      "path": "docs/verification/finite-fiber-common-apertures.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Matched physical grating apertures",
+      "bytes": 35825,
+      "sha256": "7d71def64fbd61c3a947f58392463cc2a1ef963989079f199e2b1b8aa9b27355",
+      "git_blob": "263efb9828fdd016d39ae69e75cecb4872e285fb",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/finite-fiber-common-apertures.json.gz"
+    },
+    {
+      "path": "docs/verification/finite-fiber-tooth-control.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Grating tooth control",
+      "bytes": 29144,
+      "sha256": "2597b95a7fe59786b0943f0f58de7e2a4efeea176bd7ab38a8d16c01f8da17a8",
+      "git_blob": "02811cd3b6f2e7ed0b7dffdb61177ffdbe789d4b",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/finite-fiber-tooth-control.json.gz"
+    },
+    {
+      "path": "docs/verification/finite-fiber-depth-control.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Grating depth control",
+      "bytes": 21952,
+      "sha256": "000c6da8b74bd4777b35f19c2c47964ac451b89b8cc8980c452a20cb430c0467",
+      "git_blob": "c524058bba2f6698b2924c7659b11019e947a097",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/finite-fiber-depth-control.json.gz"
     }
   ],
   "calibration_arrays": {
