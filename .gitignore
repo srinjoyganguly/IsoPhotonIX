@@ -284,3 +284,5 @@ test-results/
 /docs/verification/uniaxial-slab.json
 /docs/verification/v014-reciprocal-wall-cpu.json
 /docs/verification/finite-fiber-common-apertures.json
+/docs/verification/ring-backscatter-ratio-r20.json
+/docs/verification/ring-backscatter-ratio-r24.json

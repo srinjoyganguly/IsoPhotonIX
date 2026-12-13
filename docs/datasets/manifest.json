@@ -3569,6 +3569,30 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-13",
       "lossless_offline_copy": "docs/verification/finite-fiber-common-apertures.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-backscatter-ratio-r20.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Twenty-cell ring backscatter and drop-port ratios",
+      "bytes": 21306,
+      "sha256": "64009ea967f13628e8cb275a7f47d662133217c695734aac15ebfd9a805b2563",
+      "git_blob": "aff7c5c72d67223ceb533fad7ba4014932e04d77",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/ring-backscatter-ratio-r20.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-backscatter-ratio-r24.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Twenty-four-cell ring backscatter and drop-port ratios",
+      "bytes": 19119,
+      "sha256": "85d09d0b3ff813390d9b476b03af370a6ab4a8e1d0942a32dbdd6ed349bea9b3",
+      "git_blob": "28650f093891892ed73bd0d0846484eef21601a3",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/ring-backscatter-ratio-r24.json.gz"
     }
   ],
   "calibration_arrays": {
