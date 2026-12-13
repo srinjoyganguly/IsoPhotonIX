@@ -61,3 +61,32 @@ class BendIsolationTest(unittest.TestCase):
         self.assertEqual(acquire.shortened(width)(),.28)
         with self.assertRaises(ValueError):
             acquire.shortened(width)
+
+    def test_nominal_gaussian_remains_a_stress_test(self):
+        # The symmetric shortest gate itself cuts the ideal displaced envelope.
+        t=np.linspace(0,90,901)
+        pulse=np.exp(-.5*(acquire.WIDTH*(t-45))**2)
+        result=[read.packet(t,pulse,45,h,d) for h,d in read.SHORT]
+        self.assertAlmostEqual(result[0]["edge_ratio"],np.exp(-.5*(6*.28)**2))
+        self.assertEqual([i for i,v in enumerate(result) if not v["isolated"]],[0,2])
+        self.assertAlmostEqual(1+np.sqrt(2*np.log(5))/.28,7.40758,places=4)
+
+    def test_overlap_blocks_a_strong_counterwave_claim(self):
+        def window(powers):
+            return dict(amplitudes_ri=read.encode(np.array(powers,dtype=complex)), direction_ok=True,
+                        opposite_share=read.wrong_fraction(np.array(powers,dtype=complex),0),
+                        orders=[dict(check=True,sign_consistent=True)]*3)
+        controls=[]
+        for sign,pair in enumerate(([1,0],[0,1])):
+            ctrl=dict(path=read.PRIMARY[sign],current_count=9,bands=[dict(windows=[window(pair) for _ in range(9)])])
+            for w in ctrl["bands"][0]["windows"]:
+                w["opposite_share"]=0.
+            read.evaluate(ctrl,None)
+            controls.append(ctrl)
+        row=dict(path="ccw",angle_deg=0,current_count=9,bands=[dict(windows=[window([1,.3]) for _ in range(9)])],
+                 packet=[dict(isolated=True,opposite_isolated=True) for _ in range(9)])
+        read.evaluate(row,{0:controls})
+        self.assertTrue(row["bands"][0]["summary"]["strong_simultaneous_reverse_claim"])
+        row["packet"][4]["opposite_isolated"]=False
+        read.evaluate(row,{0:controls})
+        self.assertFalse(row["bands"][0]["summary"]["strong_simultaneous_reverse_claim"])
