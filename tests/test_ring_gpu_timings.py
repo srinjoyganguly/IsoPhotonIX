@@ -44,6 +44,17 @@ class RingTimingExportTest(unittest.TestCase):
                 raw = stage["performance"]
                 key = source, f"r{record['mesh']}-{stage['role']}"
                 expected[key] = raw["acquisition_id"], raw["cuda_event_elapsed_seconds"]
+        source = "bend-isolation.json.gz"
+        with gzip.open(EVIDENCE / source) as f:
+            study = json.load(f)
+        for entry in study["excluded"]:
+            raw = entry["performance"]
+            expected[(source,entry["stage"])] = raw["acquisition_id"], raw["cuda_event_elapsed_seconds"]
+        for record in study["records"]:
+            for stage in record["stages"]:
+                raw = stage["performance"]
+                key = source, f"r{record['mesh']}-{stage['role']}"
+                expected[key] = raw["acquisition_id"], raw["cuda_event_elapsed_seconds"]
         self.assertEqual(len(rows), len(expected))
         self.assertEqual(len({r["acquisition_id"] for r in rows}), len(expected))
         for row in rows:

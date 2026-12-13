@@ -90,3 +90,40 @@ class BendIsolationTest(unittest.TestCase):
         row["packet"][4]["opposite_isolated"]=False
         read.evaluate(row,{0:controls})
         self.assertFalse(row["bands"][0]["summary"]["strong_simultaneous_reverse_claim"])
+
+    def test_native_integrity_and_published_decisions(self):
+        with gzip.open(acquire.PROTOCOL.with_name("bend-isolation.json.gz")) as f:
+            result=json.load(f)
+        self.assertEqual(result["protocol_sha256"],read.sha(acquire.PROTOCOL))
+        self.assertEqual(result["prior_passages_sha256"],read.sha(read.OLD))
+        self.assertEqual(result["reducer_sha256"],read.sha(read.__file__))
+        self.assertEqual([r["mesh"] for r in result["records"]],[24,28])
+        ids=set()
+        for rec in result["records"]:
+            self.assertTrue(all(v["passed"] for v in rec["straight"]))
+            self.assertEqual(tuple(v["role"] for v in rec["stages"]),acquire.ROLES)
+            self.assertEqual(rec["stages"][0]["operator"]["links_sha256"],rec["stages"][1]["operator"]["links_sha256"])
+            for stage in rec["stages"]:
+                perf=stage["performance"]
+                self.assertEqual(perf["platform"],"gpu")
+                self.assertGreater(perf["cuda_event_elapsed_seconds"],0)
+                ids.add(perf["acquisition_id"])
+            for kind in ("loaded","bends"):
+                for p in rec[kind]:
+                    self.assertEqual(len(p["packet"]),9)
+                    self.assertEqual(p["current_count"],sum(row["isolated"] for row in p["packet"]))
+                    for band in p["bands"]:
+                        reverse=[read.wrong_fraction(read.complex_pair(v),read.PRIMARY.index(p["path"]))
+                                 for v in band["windows"]]
+                        self.assertAlmostEqual(max(reverse),band["summary"]["max_opposite_share"],places=6)
+                        if kind=="loaded":
+                            self.assertFalse(band["summary"]["strong_simultaneous_reverse_claim"])
+                        else:
+                            self.assertTrue(all(w["direction_ok"] for w in band["windows"]))
+            self.assertEqual(len(rec["bends"]),6)
+            self.assertEqual(len(rec["loaded"]),8)
+        self.assertEqual(len(ids),8)
+        self.assertTrue(all(v["performance"]["acquisition_id"] not in ids for v in result["excluded"]))
+        rows=list(csv.DictReader(io.StringIO(read.table(result["records"]))))
+        self.assertEqual(len(rows),504)
+        self.assertEqual(len({tuple(list(row.values())[:7]) for row in rows}),504)

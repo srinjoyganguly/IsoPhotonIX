@@ -66,6 +66,8 @@ docs/UNIAXIAL_MATERIALS.md
 docs/benchmarks.json
 docs/datasets/README.md
 docs/verification/archived-component-analyses.json
+docs/verification/bend-isolation-protocol.json
+docs/verification/bend-isolation.json.gz
 docs/verification/component-recipe-native.json
 docs/verification/component-recipe-replays.json
 docs/verification/component-recipe-studio.json
