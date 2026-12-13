@@ -18,12 +18,15 @@ FIELDS = (
 
 
 def native_times(report, source):
-    if source == "bend-isolation.json.gz":
+    if source in ("bend-isolation.json.gz", "ring-junction.json.gz"):
+        scope = "complete single-junction worker" if source.startswith("ring-") else "complete short-pulse worker"
         for record in report["records"]:
             for entry in record["stages"]:
                 stage = f"r{record['mesh']}-{entry['role']}"
-                yield stage, entry["performance"], entry["worker_wall_seconds"], "complete short-pulse worker"
+                yield stage, entry["performance"], entry["worker_wall_seconds"], scope
         for entry in report["excluded"]:
+            if entry.get("steps") == 0:  # Rejected source before propagation, retained in the receipt.
+                continue
             yield entry["stage"], entry["performance"], entry["worker_wall_seconds"], "excluded empty aperture"
     elif source == "ring-directional-cuts.json.gz":
         for record in report["records"]:
@@ -66,7 +69,7 @@ def rows(base):
     sources=["loaded-ring-x-registration.json", "loaded-ring-direction.json", "ring-upper-response.json",
              "ring-smooth-control.json", "ring-gentle-control.json"]
     sources.extend(v for v in ("ring-phase-holdout.json","ring-vertical-device.json","ring-vertical-r20-device.json","ring-matched-wall-device.json","ring-matched-wall-r24-device.json","ring-r28-device.json","ring-r24-duration.json","ring-frequency-azimuth-original.json","ring-frequency-azimuth-revised.json") if (base/v).is_file())
-    sources.extend(["ring-directional-cuts.json.gz","bend-isolation.json.gz"])
+    sources.extend(["ring-directional-cuts.json.gz","bend-isolation.json.gz","ring-junction.json.gz"])
     for source in sources:
         data = (base / source).read_bytes()
         report = json.loads(gzip.decompress(data) if source.endswith(".gz") else data)

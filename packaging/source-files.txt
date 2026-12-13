@@ -153,6 +153,8 @@ docs/verification/resonance-inspector-studio.json
 docs/verification/ring-directional-cuts.json.gz
 docs/verification/ring-gentle-control.json
 docs/verification/ring-gpu-acquisitions.csv
+docs/verification/ring-junction-protocol.json
+docs/verification/ring-junction.json.gz
 docs/verification/ring-matched-wall-device.json
 docs/verification/ring-matched-wall-r24-device.json
 docs/verification/ring-notch-residual-figure.json
