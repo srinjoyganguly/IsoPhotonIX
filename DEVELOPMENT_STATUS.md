@@ -4,7 +4,35 @@
 
 **Scope and starting state.** Starting at `2049d83` on the existing WSL2 checkout, test the first two controls in the engineering review. The existing CUDA interpreter verified JAX 0.10.2 on the NVIDIA GeForce RTX 3080 Ti Laptop GPU (16,384 MiB, driver 621.47). The local app is shut. The two optical experiments have exclusive sequential use of the GPU. No dependency change.
 
-**Acquisition in progress.** `65dd9e7` records the [directional measurement protocol](docs/verification/ring-directional-cuts-protocol.json) and eight three-plane radial field receivers with one straight calibration. The new r24 lower-reference 7,552-step run took 76.415 CUDA s. The original four-port and Hz time series agree exactly on the common 787 samples. Patterned and r28 results are pending. The [grating protocol](docs/verification/finite-fiber-taper-axial-protocol.json) fixes source, teeth, time step and receiver. Only the taper interior will change.
+### 1 · Loaded ring at 24 and 28 cells/µm
+
+**Completed.** `65dd9e7` fixed the [protocol](docs/verification/ring-directional-cuts-protocol.json) before measurement. `76c0296` contains the [signed measurements](docs/verification/ring-directional-cuts.json.gz), analysis, export and tests. Four independent GPU runs used the 3.1 µm radius, 100 nm gaps, matched curved walls and original half-cell x/z registration with FDTDX 0.6.2. At eight angles we recorded both transverse electric and magnetic components on the centre and ±2° flanks. A matched straight launch at each mesh provided the background. The original port and probe signals reproduced exactly over **787, 944, 816 and 979** common samples in table order. The straight control recovered 99.8781% and 99.8870% net flux at 1550.092077 nm. Opposite projected shares were below 7 × 10⁻⁹ on the straights.
+
+| Mesh and role | Cells | Steps | Physical fs | Compile s | CUDA event s | Worker wall s | Peak board MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 24 straight | 6,250,272 | 7,552 | 599.94 | 1.680 | 76.415 | 118.77 | 7,763 |
+| 24 ring | 6,250,272 | 7,552 | 599.94 | 1.679 | 82.203 | 115.65 | 7,284 |
+| 28 straight | 9,752,832 | 8,811 | 599.96 | 3.117 | 148.058 | 185.41 | 7,301 |
+| 28 ring | 9,752,832 | 8,811 | 599.96 | 3.989 | 153.558 | 194.97 | 7,188 |
+
+**Signed first-transit flux** at the published wavelength, divided by the full incident spectral power. Each column uses its own predicted arrival time with half-width 17 µm/c. Positive is counterclockwise (CCW), viewed from +z. East and west are 0° and 180°. The east CW window is later than the CCW window. The order reverses in the west.
+
+| Mesh | East CCW window | East CW window | West CCW window | West CW window |
+| --- | ---: | ---: | ---: | ---: |
+| 24 | +0.115735 | −0.00000876 | +0.098150 | −0.00001192 |
+| 28 | +0.129793 | −0.00009338 | +0.107378 | −0.00001347 |
+
+**Interpretation.** Both directions are visible. The east clockwise (CW) magnitude changes by 10.66×. At each of these four mesh/position pairs, 7/9 CCW and 0/9 CW windows met the 20% edge and 6 µm/c timing limits. Some weak components even have the wrong sign across angular orders. None of the 24 arc comparisons met every individual window test. Repeating the east-side CCW arc from −45° to +45° around the ring suggests a −5.382 to −5.376 nm mesh shift, close to the previous −5.300 nm full-spectrum shift. That estimate assumes a uniform ring and fails the isolation criteria. It cannot localize scattering. The upper and lower junctions contain a second guide. A straight control alone cannot set a bent-guide leakage floor. Do not divide separate passage powers to infer backscatter.
+
+**Open.** The [existing spectrum](docs/verification/ring-r28-device.json) still misses the Lumerical central line by −3.692 nm. At the published wavelength, 3.298% reaches the drop port against 71.532%, despite a 76.994% maximum at 1546.4 nm. These short transits do not retest the 0.30 nm, 2 percentage point or 0.10 rad spectral limits. The Tidy3D ring has a different radius. Next, measure the same receiver's leakage on a matched one-way bend and isolate the reverse pulse from overlapping arrivals before assigning a site.
+
+**Replay and checks.** In the existing CUDA environment, run `python -m scripts.measure_ring_directional_cuts datasets/ring-directional-cuts` with the registered r24/r28 inputs, then `python -m scripts.reduce_ring_directional_cuts datasets/ring-directional-cuts docs/verification/ring-directional-cuts.json.gz`. Use `python -m scripts.export_ring_directional_fields datasets/ring-directional-cuts fields.zip` for the complex planes and all 576 windows. The raw arrays stay local. `python -m scripts.export_ring_gpu_timings` includes 460.234 CUDA event seconds for these four new stages, excluding compilation and host transfers. Kernel-active time was unavailable. The two focused test modules passed 6/6. A separate complex two-plane solve reproduced the east/west fields at both wavelengths. ZIP integrity, every nominal signed flux integral and all 576 rows passed verification.
+
+**Ring cleanup.** Checkout allocated/apparent bytes 15,481,245,696 / 15,254,147,617 → 15,481,237,504 / 15,254,137,929. Removed a reproducible console copy (12,288 allocated bytes) and retained the audit receipt, four native arrays, telemetry and failed criteria. The 93 user runs are unchanged.
+
+### 2 · Grating taper
+
+The [axial-only protocol](docs/verification/finite-fiber-taper-axial-protocol.json) fixes source, teeth, time step and receiver. `f7064ba` and `e770dee` check physical inputs and separate CUDA intervals from worker wall time. The registered grating runs are in progress.
 
 **Evidence preservation.** Starting checkout allocated/apparent 14,118,064,128 / 13,891,356,866 bytes. To retain the new experimental records within the existing 25 MiB source budget, `61f8876` losslessly packed five historical Meep and EME records. Their original published Git identities and offline byte-for-byte retrieval were checked. Reviewable source decreased by 122,765 bytes, with all original results retained locally. Nine catalogue tests and 1,514 guide links passed. Temporary verification trees were removed. Shared checkout during this operation 14,118,305,792 to 14,392,782,848 allocated bytes including the new native field archive. Protected runs remained 1,094,045,696 allocated bytes.
 
