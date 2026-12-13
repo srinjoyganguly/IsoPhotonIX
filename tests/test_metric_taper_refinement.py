@@ -64,3 +64,47 @@ class InteriorTaper(unittest.TestCase):
             self.assertEqual(actual["guide_window_fs"], [480., 600.])
             self.assertIsNone(actual["late_return_window_fs"])
             self.assertIsNone(actual["late_to_quiet_ratio"])
+
+    def test_published_axial_comparison_from_complex_coefficients(self):
+        import hashlib
+        import json
+
+        def read(name):
+            return json.loads((PROTOCOL.parent / f"finite-fiber-{name}.json").read_bytes())
+
+        old, new = read("metric-tidy3d-20nm"), read("taper-axial")
+        registered = json.loads(PROTOCOL.read_bytes())
+        self.assertEqual(new["protocol_sha256"], hashlib.sha256(PROTOCOL.read_bytes()).hexdigest())
+        for key in ("vendor_guide_power", "receiver_sha256", "commercial_reference_sha256"):
+            self.assertEqual(old[key], new[key])
+        self.assertEqual(new["wavelength_nm"], registered["wavelength_nm"])
+
+        def coeff(row, name):
+            return np.array(row[name]["real"]) + 1j * np.array(row[name]["imag"])
+
+        guide = coeff(new, "s21")
+        phase = np.angle(guide / coeff(old, "s21"))
+        delta = phase - registered["predicted_guide_phase_principal_rad"]
+        error = (delta + np.pi) % (2 * np.pi) - np.pi
+
+        def compare(key, data):
+            np.testing.assert_allclose(new[key], data, rtol=0, atol=1e-11, err_msg=key)
+
+        compare("native_guide_power", abs(guide)**2)
+        compare("vendor_signed_power_error_pp", 100 * (abs(guide)**2 - old["vendor_guide_power"]))
+        compare("phase_change_rad", phase)
+        compare("measured_minus_model_principal_rad", error)
+        compare("native_complex_return_change_magnitude", abs(coeff(new, "s11") - coeff(old, "s11")))
+        mask = new["phase_eligible"]
+        if not any(mask):
+            self.assertFalse(new["axial_dispersion_attribution_qualified"])
+            self.assertIsNone(new["model_RMS_residual_rad"])
+            return
+
+        def rms(a):
+            return float(np.sqrt(np.mean(a[mask]**2)))
+
+        compare("model_RMS_residual_rad", rms(error))
+        compare("zero_prediction_RMS_residual_rad", rms(phase))
+        self.assertEqual(new["axial_dispersion_attribution_qualified"],
+                         sum(abs(error[mask]) <= .35) >= 4 and rms(error) < rms(phase) / 2)

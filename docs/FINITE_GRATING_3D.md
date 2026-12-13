@@ -68,3 +68,42 @@ The matched Lumerical mesh change from 12 to 14 cells/µm increased the 1550 nm 
 For Tidy3D, the same refinement increased the 1550 nm transfer by 0.3664 percentage points. The largest mesh change was 3.7563 points at 1600 nm. The mean absolute difference across the five vendor samples increased from 2.5773 to 2.9480 points. Further convergence across the band remains open for both geometries. The export manifest identifies the Python and notebook bundles for both measured 14-cell examples, with their original numerical source, reference inputs and field-array hashes. [Mesh comparison](verification/v012-grating3d-vendor-mesh.json) · [Verified export manifest](verification/v012-grating3d-example-exports.json).
 
 For the first Tidy3D 14-cell pair, the native source amplitudes differed at float32 rounding level despite byte-identical Yee time delays and matching hardware. That pair failed the source gate. The recorded incident angular centroid was −14.50056° at 1550 nm. The replacement air-side source prescribes the same projected, sampled unit-energy Gaussian using deterministic amplitude arithmetic and retains the native phase delays. Relative E/H differences between the prescribed and original sources are below 1.9 × 10⁻⁷. The independent new reference retained the original time offsets and its measured 1550 nm propagation angle changed by +2.45 × 10⁻⁸ degrees. The new device and reference source fields and delays matched byte for byte. [Corrected native source measurement](verification/v012-grating3d-tidy-fixed-source.json) · [Rejected source diagnostic](verification/v012-grating-tidy-rejected-source-pair.json) · [Source comparison program](../scripts/compare_grating_launch_profiles.py).
+
+## Isolating dispersion along the straight taper
+
+The [registered test](verification/finite-fiber-taper-axial-protocol.json) changes only the longitudinal grid inside the 50 µm straight taper, between x = −49.591 and −9.462 µm. A graded 40 nm cap adds 508 cells along x. The 20 nm tooth and transverse mesh, beam, monitor planes, material model, time step and exterior x nodes stay fixed. Fresh reference and device runs use 1,811 × 92 × 123 cells each with mirror symmetry in y.
+
+[Measured complex coefficients, timing and checks](verification/finite-fiber-taper-axial.json) · [Original 20 nm result](verification/finite-fiber-metric-tidy3d-20nm.json)
+
+**The grid change explains most of the phase shift.** The model predicted the signed change in S21 phase at fixed planes, before the new run. All five wrapped residuals fell below 0.051 rad. RMS residual was 0.0472 rad versus 1.9504 rad for a zero-change prediction. The diagnostic passes its 0.35 rad and RMS limits. The table uses uncorrected fields. Positive power errors mean excess coupled power relative to the digitized Tidy3D curve.
+
+| nm | Original power % | Refined power % | Tidy3D % | Error, pp | Phase change, rad | Prediction, rad | abs(ΔS11) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1500 | 10.188 | 9.645 | 7.110 | +2.534 | +0.0134 | −0.0375 | 0.00160 |
+| 1525 | 28.638 | 27.376 | 25.905 | +1.471 | +1.2467 | +1.1982 | 0.01248 |
+| 1550 | 38.111 | 36.578 | 38.019 | −1.441 | +2.3819 | +2.3332 | 0.00690 |
+| 1575 | 27.053 | 25.960 | 27.448 | −1.488 | −2.8592 | −2.9057 | 0.01082 |
+| 1600 | 12.757 | 12.274 | 12.128 | +0.146 | −1.9022 | −1.9433 | 0.00542 |
+
+**Spatial convergence remains open.** All five time and aperture checks passed. Four points now agree within 2 percentage points (pp) of Tidy3D, up from three, yet mean absolute error grew from 1.385 to 1.416 pp. Only two points meet the 1 pp intermesh limit, one meets the 0.1 rad guide criterion and one meets the 0.005 complex return limit. Three of four eligible return phases pass 0.1 rad. At 1600 nm the original return magnitude of 0.016 falls below the 0.02 floor. The vendor plot supplies guide power only.
+
+Both meshes place the largest guide increment at 840–960 fs and the late return at 1560–1680 fs. The peak late increment relative to the quiet-window median fell from 67.83 to 11.52. The 120 fs bins cannot resolve the predicted −55.5 fs delay change. This test cannot locate the source of the late return.
+
+### Replay
+
+Use the repository checkout and the existing JAX/CUDA environment with the pinned FDTDX 0.6.3 overlay. The local baseline requires both 20 nm native field archives and receipts under `full-exact` and the corresponding `portable-execution/tidy3d-20/spectrum.json`. These large inputs stay outside Git. From the project root, run
+
+```bash
+base=datasets/finite-fiber-qualification/rectilinear
+export PYTHONPATH="$PWD/$base/sdk:$PWD/src"
+export XLA_PYTHON_CLIENT_PREALLOCATE=false XLA_PYTHON_CLIENT_ALLOCATOR=platform
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+JAX_PLATFORMS=cpu python -m scripts.check_metric_taper_refinement \
+  --original-native "$base/full-exact/tidy3d-mirror-y-20nm-device-run-gpu.json" \
+  --output "$base/taper-x-preflight.json"
+JAX_PLATFORMS=cuda,cpu python -m scripts.run_metric_taper_refinement \
+  --baseline "$base" --data "$base" --preflight "$base/taper-x-preflight.json" \
+  --output "$base/taper-interior-40nm/observations.json"
+```
+
+Each GPU worker takes the local lock and checks hardware placement. Matching completed stages are reused. For a new acquisition, set `--data` to a fresh local directory and place the output under its `taper-interior-40nm` subdirectory. To re-reduce both pairs of existing E/H archives, append `--analysis-only` to the last command, choose a distinct output file and use `JAX_PLATFORMS=cpu`. To inspect the arithmetic directly from Git without a GPU or raw archives, run `python -m unittest discover -s tests -p test_metric_taper_refinement.py`.
