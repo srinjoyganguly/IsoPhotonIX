@@ -13,7 +13,7 @@ from scripts.profile_finite_metric import main as memory_profile
 
 
 def acquire(parent, study):
-    mesh=20 if study==studies.TAPER else 40
+    mesh=20 if study==studies.TAPER or study in studies.ETCH else 40
     folder = parent / study
     native, memory = folder / "native", folder / "memory"
     for location in (native,memory):
@@ -41,7 +41,7 @@ def acquire(parent, study):
             "--role",role,"--stage","run","--device","gpu","--output",str(native),*studies.arguments(study),
             "--admission",str(memory/f"tidy3d-{mesh}nm-{role}-admission.json")],check=True)
         elapsed = time.perf_counter() - began
-        if study == studies.TAPER:
+        if study == studies.TAPER or study in studies.ETCH:
             row = json.loads(receipt.read_bytes())
             resumed = row["performance"]["resumed_after_step"]
             durable_json(folder / (role + "-wall.json"), {

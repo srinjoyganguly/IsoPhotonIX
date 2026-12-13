@@ -48,6 +48,9 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
         raise ValueError('Metric-aware FDTDX version 0.6.3 is required.')
     if study is not None and layout not in ('compact','tidy3d'):
         raise ValueError('Physical controls apply only to the registered straight grating family.')
+    if study in studies.ETCH and nm not in (20,40):
+        raise ValueError("Etch study requires the 20 nm tooth mesh or 40 nm admission ladder.")
+    etch = studies.module(study) if study in studies.ETCH and layout == "tidy3d" and nm == 20 else None
     focusing=layout in ('lumerical','ansys-compact')
     if focusing:
         from scripts import metric_focusing_setup as fiber
@@ -60,6 +63,8 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
         x,y,old_z=mesh(nm,layout)
         if study is not None and layout=='tidy3d':
             x=studies.mesh_x(x,m,nm,study)
+        if etch:
+            old_z = etch.vertical(old_z, study)
         z,upper_i=center_observation(old_z)
         axes=(x,y,z)
     shape=tuple(len(a)-1 for a in axes)
@@ -79,7 +84,8 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
     time_limit=m['max_time_fs']*1e-15 if layout in ('tidy3d','lumerical') else (720.e-15 if stage=='settling' else 160.e-15)
     if study in studies.TERMINALS and layout=='tidy3d':
         time_limit=3600.e-15
-    cfg=fdtdx.SimulationConfig(time=time_limit,grid=grid,backend=backend,courant_factor=.96,dtype=jnp.float32,
+    cfg=fdtdx.SimulationConfig(time=time_limit,grid=grid,backend=backend,
+                               courant_factor=etch.courant(grid) if etch else .96,dtype=jnp.float32,
                                symmetry=(0,0,0))
     if cfg.backend!=backend:
         raise RuntimeError('Native target selection changed.')
@@ -196,6 +202,23 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
                   observation_implementation_sha256=sha(ROOT/'scripts/metric_observation_plane.py'))
     if study is not None:
         metadata.update(studies.provenance(study,PROTOCOL,sha))
+    if etch:
+        if cfg.time_step_duration != etch.DT:
+            raise ValueError("Native timing changed on placement.")
+        metadata["courant_factor"] = cfg.courant_factor
+        sheet_z = coords(2, m["source_z"])
+        y0 = 0 if mirror else yi0
+        count = lambda i, end: positive_count(i, end-i, mid) if mirror else end-i
+        expected = {
+            "beam": ((sx0,sx1), (y0,y0+yi1-(mid if mirror else yi0)), (sheet_z,sheet_z+1)),
+            "upper": ((sx2,sx3), (y0,y0+count(yi0,yi1)), (upper_i,upper_i+1))}
+        if role == "device":
+            guide_y = 0 if mirror else sy0
+            expected["output"] = ((outx,outx+1), (guide_y,guide_y+count(sy0,sy1)), (sz0,sz1))
+        for name, bounds in expected.items():
+            if native[name].grid_slice_tuple != bounds:
+                raise ValueError(f"Placed {name} slice {native[name].grid_slice_tuple} differs from {bounds}")
+        metadata["verified_native_slices"] = expected
     if focusing:
         metadata.update(curved_geometry_sha256=sha(ROOT/'scripts/metric_focusing_grating.py'),
                         fiber_implementation_sha256=sha(ROOT/'scripts/metric_focusing_setup.py'),
@@ -266,6 +289,14 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
         if study in studies.TERMINALS and layout=='tidy3d' and stage=='run':
             from scripts.metric_terminal_control import windows
             ends=[min(math.ceil(t*1e-15/cfg.time_step_duration),cfg.time_steps_total) for t in windows()]
+        fixed = study in studies.ETCH and stage == "run"
+        if fixed:
+            if nm != 20:
+                raise ValueError("The 40 nm grating supports profile measurements only.")
+            last = studies.module(study).END_FS[role]
+            ends = [math.ceil(t*1e-15/cfg.time_step_duration) for t in range(360, last+1, 120)]
+            if ends[-1] > cfg.time_steps_total:
+                raise ValueError("The registered etch horizon exceeds the configured duration.")
         ends=list(dict.fromkeys(ends))
         def observe(st):
             samples={}
@@ -301,6 +332,8 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
                 from scripts.metric_duration import Duration
                 m['duration_implementation_sha256']=sha(ROOT/'scripts/metric_duration.py')
                 duration=Duration(role,m,coords,output,stem)
+                if fixed:
+                    duration = studies.module(study).FixedHorizon(duration, ends[-1])
                 if study in studies.TERMINALS and layout=='tidy3d' and role=='device':
                     from scripts.metric_terminal_control import MinimumDuration
                     duration=MinimumDuration(duration,m['dt_seconds'])

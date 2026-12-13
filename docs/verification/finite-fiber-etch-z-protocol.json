@@ -1,0 +1,38 @@
+{
+  "schema": "isophotonix.finite-etch-z.v1",
+  "registered_utc": "2026-12-13T16:09:06Z",
+  "baseline": "57b5642",
+  "axial_receipt_sha256": "6e7cae5f829e4b248a3eeab898581a6c8561c3fbf2f2140fcd694e5642069352",
+  "physical_device": "Same 20-tooth straight grating and 50 micrometre taper as the axial study. Same 260 nm silicon and 160 nm etch leaving a 100 nm residual slab. Only the sampling through z = 100 to 260 nm varies, across the whole tensor-product grid, including the strip and taper. No physical mask or depth change.",
+  "control_half_y_shape": [
+    1811,
+    92,
+    123
+  ],
+  "refined_half_y_shape": [
+    1811,
+    92,
+    125
+  ],
+  "etch_band_cells": [
+    8,
+    10
+  ],
+  "time_step_s": 3.6e-17,
+  "timing": "At the old time step nine vertical cells require CFL 1.00398, ten require 1.05491. Use a fresh 8-cell control and 10-cell candidate at the same 36 as step with exact native synchronization of source, monitor and stopping steps. The original axial result vs the 8-cell case assesses sensitivity to the step change separately.",
+  "fixed_windows_fs": [
+    600,
+    1920
+  ],
+  "wavelength_nm": [
+    1500,
+    1525,
+    1550,
+    1575,
+    1600
+  ],
+  "acquisition": "FDTDX 0.6.3, NVIDIA only. Independent per-role compact and 40 nm full geometry admission and target plan in each arm before propagation, with original 20 percent and 1024 MiB reserves. Preserve full E/H fields, hashes, CUDA interval, compilation and worker clock times.",
+  "measurements": "Freeze x, y, source and upper monitor sampling, PML, external z, guide aperture and physical planes. Compare the same local Tidy3D SDK receiver sampled at native z centers, then linearly transfer the candidate fields to the exact control centers and project again on the identical control basis. Repeat reciprocally as a sensitivity check. Quantify overlap and longitudinal field differences. No fitted phase offsets.",
+  "gates": "Original duration, physical crop, time drift and phase-anchor checks. Power change <= 1 percentage point. Absolute wrapped guide and eligible return phase changes <= 0.10 rad. Complex return change <= 0.005. Require >= 0.02 amplitude on both meshes and valid temporal phases for spatial phases. Require the same power and guide phase limits in both common-plane diagnostics for projection robustness. Digitized Tidy3D guide power only, <= 2 percentage points independently at five wavelengths. No vendor phase or return comparison.",
+  "taper_source_sha256": "f04dcaa50f178a931e811ef7aa6e2aa1e2b555dabe1464e58f14cca5c8edd20b"
+}

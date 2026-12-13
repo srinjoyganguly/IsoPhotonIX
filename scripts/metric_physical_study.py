@@ -1,13 +1,16 @@
 """Registered variants of the straight grating with distinct physical inputs and memory evidence."""
 from pathlib import Path
 
-from scripts import metric_taper_refinement, metric_terminal_control
+from scripts import metric_taper_refinement, metric_terminal_control, metric_etch_refinement
 
 TERMINALS = metric_terminal_control.STUDIES
 TAPER = metric_taper_refinement.STUDY
+ETCH = metric_etch_refinement.STUDIES
 
 
 def module(study):
+    if study in ETCH:
+        return metric_etch_refinement
     if study in TERMINALS:
         return metric_terminal_control
     if study == TAPER:
@@ -17,17 +20,22 @@ def module(study):
 
 def cli(parser):
     options=parser.add_mutually_exclusive_group()
+    options.add_argument("--etch-z", dest="physical_study", choices=ETCH)
     options.add_argument("--terminal-control",dest="physical_study",choices=TERMINALS)
     options.add_argument("--refine-taper-x",dest="physical_study",action="store_const",const=TAPER,
                          help="Independently refine the unetched straight taper at fixed 20 nm tooth mesh.")
 
 
 def arguments(study):
+    if study in ETCH:
+        return ["--etch-z", study]
     return ["--refine-taper-x"] if study==TAPER else ["--terminal-control",study]
 
 
 def mesh_x(x,model,nm,study):
     engine=module(study)
+    if study in ETCH:
+        return engine.taper_grid(x) if nm == 20 else x
     if study==TAPER:
         return engine.physical_grid(x) if nm==20 else x
     return engine.physical_grid(x,model["pml"],study)
