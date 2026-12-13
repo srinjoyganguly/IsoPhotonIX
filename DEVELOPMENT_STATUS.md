@@ -30,9 +30,11 @@
 
 **Ring cleanup.** Checkout allocated/apparent bytes 15,481,245,696 / 15,254,147,617 → 15,481,237,504 / 15,254,137,929. Removed a reproducible console copy (12,288 allocated bytes) and retained the audit receipt, four native arrays, telemetry and failed criteria. The 93 user runs are unchanged.
 
+**Offline audit.** The archived a8 timing command failed on a missing `ring-smooth-control.json`. `559d075` restores all timing inputs to future source builds. `dcf0505` appends the four rows to the [GPU ledger](docs/verification/ring-gpu-acquisitions.csv) with a test against stale entries. `scripts/build_local_release.py` made two independent local builds and an identical offline wheel from the source archive. The extracted source reproduced the 64-row CSV byte for byte. Both timing tests passed offline. Temporary verification directories of 31,600,640 allocated bytes each were removed after both checks. The existing installed package, distribution files and public releases were untouched.
+
 ### 2 · Grating taper
 
-The [axial-only protocol](docs/verification/finite-fiber-taper-axial-protocol.json) fixes source, teeth, time step and receiver. `f7064ba` and `e770dee` check physical inputs and separate CUDA intervals from worker wall time. The registered grating runs are in progress.
+The [axial-only protocol](docs/verification/finite-fiber-taper-axial-protocol.json) fixes source, teeth, time step and receiver. `f7064ba` and `e770dee` check physical inputs and separate CUDA intervals from worker wall time. The reference settled after 15,134 steps in 307.340 CUDA seconds. The 20,493,276-cell device is running.
 
 **Evidence preservation.** Starting checkout allocated/apparent 14,118,064,128 / 13,891,356,866 bytes. To retain the new experimental records within the existing 25 MiB source budget, `61f8876` losslessly packed five historical Meep and EME records. Their original published Git identities and offline byte-for-byte retrieval were checked. Reviewable source decreased by 122,765 bytes, with all original results retained locally. Nine catalogue tests and 1,514 guide links passed. Temporary verification trees were removed. Shared checkout during this operation 14,118,305,792 to 14,392,782,848 allocated bytes including the new native field archive. Protected runs remained 1,094,045,696 allocated bytes.
 
