@@ -11,7 +11,7 @@ from scripts import reduce_metric_collection as crop
 from scripts.check_metric_etch import read
 from scripts.measure_finite_metric import array_sha, sha
 from scripts.metric_etch_receiver import transfer
-from scripts.metric_etch_refinement import CONTROL, REFINED
+from scripts.metric_etch_refinement import CONTROL
 from scripts.qualify_finite_metric import as_complex, native_pair, spectral
 from scripts.reduce_finite_metric_device import reduce
 from scripts.reduce_metric_etch import clock, compare
@@ -24,7 +24,8 @@ def changes(history, steps):
     if history.shape!=(len(gaps),5) or np.any(np.diff(gaps)<=0):
         raise ValueError("Missing or misordered samples")
     i, = np.flatnonzero(gaps==53334)
-    if gaps[-1]!=70000 or gaps[i-3:i-1].tolist()!=[43334,46667]:
+    if (gaps[i-3:i-1].tolist()!=[43334,46667]
+            or gaps[i+1:].tolist()!=[56667,60000,63334,66667,70000]):
         raise ValueError("Original late interval or endpoint changed")
     return dict(late_1560_1680=as_complex(history[i-2]-history[i-3]),
                 extension=as_complex(history[-1]-history[i]),
@@ -86,6 +87,71 @@ def fixed_comparison(a,b):
                 phase_available=phase.tolist(),phase_pass=(phase & (abs(angle)<=.1)).tolist())
 
 
+def collection_budget(before,after,vendor):
+    """Isolate incident normalization from actual outgoing guide power.
+
+    The minimum change is conditional on the guide numerator staying fixed.
+    It is not an estimate of incident power outside the simulated domain.
+    """
+    p,q=(np.asarray(r["power"]) for r in (before,after))
+    a,b=(np.asarray(r["incident_power"]) for r in (before,after))
+    if not all(np.all(np.isfinite(v) & (v>0)) for v in (p,q,a,b)):
+        raise ValueError("Expected positive guide and incident powers")
+    normalization=100*p*(a/b-1)
+    numerator=100*(q*b-p*a)/b
+    np.testing.assert_allclose(normalization+numerator,100*(q-p),rtol=0,atol=1e-12)
+    return dict(incident_relative_change=(b/a-1).tolist(),guided_relative_change=(q*b/(p*a)-1).tolist(),
+                incident_contribution_pp=normalization.tolist(),guided_contribution_pp=numerator.tolist(),
+                extra_incident_fraction_to_upper_limit=np.maximum(p/(np.asarray(vendor)+.02)-1,0).tolist())
+
+
+def verify_tail(meta,raw,count,decision):
+    """Recompute the three 60 fs energy tails on the measured detector clock."""
+    times=raw["energy_time_fs"]
+    if not 3<=count<=len(meta["window_fs"]) or np.any(np.diff(times)<=0):
+        raise ValueError("Insufficient or nonmonotone energy samples")
+    tails=[]
+    for j in range(count-3,count):
+        used=times<meta["window_fs"][j]
+        trace=raw["energy_history"][j][used]
+        if not trace.size or not np.isfinite(trace).all() or np.max(trace)<=0:
+            raise ValueError("Invalid measured energy history")
+        last=times[used][-1]
+        tails.append(float(np.max(trace[times[used]>=last-60])/np.max(trace)))
+    np.testing.assert_allclose(tails,decision["energy_tail_fractions"],rtol=1e-12,atol=0)
+    if decision["qualified"] and (max(tails[-2:])>=1e-4 or meta["window_fs"][count-2]<=meta["source_ends_fs"]):
+        raise ValueError("Ineligible energy decay")
+
+
+def profile_log(memory,worker):
+    """Retain setup and one-step memory measurements separately from physical runs."""
+    stages={}
+    for case in ("compact-mirror-y-40nm","compact-mirror-y-20nm","tidy3d-mirror-y-40nm","tidy3d-mirror-y-20nm"):
+        for role in ("reference","device"):
+            for stage in (("plan",) if case=="tidy3d-mirror-y-20nm" else ("plan","probe")):
+                name=f"{case}-{role}-{stage}-gpu"
+                file=memory/(name+".json")
+                m=read(file)
+                tel=read(memory/(name+"-telemetry.json"))
+                steps=int(stage=="probe")
+                if (tel["native_report_sha256"]!=sha(file) or not tel["all_native_steps_observed"]
+                        or m["protocol_sha256"]!=sha(experiment.PROTOCOL) or m["worker_sha256"]!=worker
+                        or m["physical_study"]!=experiment.STUDY or m["requested_target"]!="gpu"
+                        or m["role"]!=role or m["measured_stage"]!=stage or m["executed_steps"]!=steps
+                        or f'{m["geometry"]}-{m["domain"]}-{m["local_tooth_nm"]}nm'!=case):
+                    raise ValueError("Unverified memory profile")
+                entry=dict(receipt_sha256=sha(file),shape=m["half_y_shape"],steps=steps,
+                           board_peak_mib=tel["telemetry"]["global_peak_mib"])
+                if steps:
+                    p=m["performance"]
+                    if (p["steps"]!=1 or p["platform"]!="gpu" or p["device"]!=m["actual_execution_device"]
+                            or p["grid_shape"]!=m["half_y_shape"] or not p["cuda_event_elapsed_seconds"]>0):
+                        raise ValueError("Invalid probe placement or time")
+                    entry["performance"]=p
+                stages[name]=entry
+    return stages
+
+
 def old_aperture_gauge(pair,delta):
     mr,r=pair["reference"]
     from scripts.metric_gaussian_phase import signs
@@ -124,6 +190,10 @@ def epoch(pair,basis,anchor,duration,coarse):
 
 def contrast(a,b):
     native=compare(a,b)
+    native["power_available"]=np.logical_and(a["temporal_aperture_power_qualified"],
+                                              b["temporal_aperture_power_qualified"]).tolist()
+    native["guide_phase_delta_rad"]=[v if eligible else None for v,eligible in
+        zip(native["guide_phase_delta_rad"],native["phase_available"],strict=True)]
     fixed=fixed_comparison(a["common"],b["common"])
     joint={k:np.logical_and(native[k],fixed[k]).tolist() for k in ("power_pass","phase_pass")}
     return dict(direct=native,common_20nm=fixed,joint=joint)
@@ -135,13 +205,18 @@ def analyze(root):
     record=read(folder/"spectrum.json")
     if reduce(folder/"native",20)!=record or plan["protocol_sha256"]!=sha(experiment.PROTOCOL):
         raise ValueError("Full native reduction or registration changed")
+    replay=crop.replay(root)
+    if replay!=read(root/"collection"/"replay.json"):
+        raise ValueError("Original physical inset replay changed")
     parent,original,basis=crop.registered(root)
     _,control,coarse_basis=crop.registered(root,CONTROL)
     coarse=view(control,coarse_basis,None)
     del control
     wide=native_pair(folder/"native","tidy3d",20,"gpu","run","mirror-y")
-    if array_sha(basis)!=record["receiver_sha256"]:
-        raise ValueError("Guide receiver changed")
+    if (array_sha(basis)!=record["receiver_sha256"] or parent["wavelength_um"]!=record["wavelength_um"]
+            or parent["commercial_reference_sha256"]!=record["commercial_reference_sha256"]
+            or parent["vendor_guide_power"]!=record["vendor_guide_power"]):
+        raise ValueError("Guide receiver, wavelength or reference changed")
     times={}
     intersections={}
     for role,(meta,coords) in wide.items():
@@ -149,17 +224,27 @@ def analyze(root):
             raise ValueError("Stale spectrum")
         path,delta=experiment.check_native(root,meta,coords)
         times[role]=clock(folder,role,meta,horizons=experiment.END_FS,protocol=experiment.PROTOCOL)
+        times[role]["intervals"]=[dict(start=w["start"],end=w["end"],sha256=w["sha256"],
+            **{k:w["performance"][k] for k in ("acquisition_id","compile_seconds",
+               "synchronized_step_seconds","cuda_event_elapsed_seconds")})
+            for w in meta["performance"]["measured_windows"]]
         before,fields=original[role]
         n=len(before["window_fs"])
         if meta["window_fs"][:n]!=before["window_fs"]:
             raise ValueError("Common clock differs")
         receipt=read(folder/(role+"-intersection.json"))
         w=meta["performance"]["measured_windows"][n-1]
-        if (receipt["original_sha256"]!=sha(path) or receipt["end"]!=before["executed_steps"]
+        planned=plan["stage"][role]
+        if (planned["control_sha256"]!=sha(path) or planned["added_cells"]!=delta
+                or receipt["original_sha256"]!=sha(path) or receipt["end"]!=before["executed_steps"]
                 or receipt["window_sha256"]!=w["sha256"] or receipt["added_cells"]!=delta
                 or plan["stage"][role]["metadata"]["worker_sha256"]!=meta["worker_sha256"]):
             raise ValueError("Changed prefix receipt")
         checks=intersection(fields,coords,delta)
+        verify_tail(meta,coords,n,receipt["duration"])
+        verify_tail(meta,coords,len(meta["window_fs"]),meta["duration"])
+        if set(checks)!=set(receipt["relative_l2"]) or not all(0<=v<=1e-5 for v in receipt["relative_l2"].values()):
+            raise ValueError("Ineligible intersection receipt")
         intersections[role]=dict(checkpoint=receipt,common=checks)
         if not all(all(v["passed"]) for v in checks.values()):
             raise ValueError("Non-equivalent intersection, withhold attribution")
@@ -185,7 +270,10 @@ def analyze(root):
             np.testing.assert_allclose(crop.complex_history(row["spectrum"][key]),v[j],rtol=0,atol=1e-11)
     return dict(protocol_sha256=sha(experiment.PROTOCOL),review_sha256=sha(Path(__file__)),
                 spectrum_sha256=sha(folder/"spectrum.json"),preflight_sha256=sha(root/"collection"/"preflight.json"),
-                replay=read(root/"collection"/"replay.json"),wavelength_um=record["wavelength_um"],
+                replay=replay,wavelength_um=record["wavelength_um"],vendor_power=record["vendor_guide_power"],
+                vendor_sha256=record["commercial_reference_sha256"],profiles=profile_log(folder/"memory",md["worker_sha256"]),
+                reference_duration=wide["reference"][0]["duration"],
+                collection_budget=collection_budget(replay["control"],at_1920,record["vendor_guide_power"]),
                 source_eh_sha256=md["source_eh_sha256"],delay_sha256=md["source_delay_sha256"],
                 epsilon_sha256=md["epsilon_sha256"],receiver_sha256=record["receiver_sha256"],
                 worker_sha256=md["worker_sha256"],fdtdx=md["fdtdx_version"],jax=md["jax_version"],

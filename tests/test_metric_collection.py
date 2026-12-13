@@ -86,7 +86,46 @@ class Collection(unittest.TestCase):
         self.assertEqual(result["extension"]["real"],[5]*5)
         with self.assertRaises(ValueError):
             changes(signal[:-1],steps[:-1])
+        with self.assertRaises(ValueError):
+            changes(np.delete(signal,5,axis=0),steps[:5]+steps[6:])
         state=dict(amplitude=as_complex(np.ones(2)),qualified=[True,True],phase_valid=[True,False])
         check=fixed_comparison(state,state)
         self.assertEqual(check["phase_delta_rad"],[0.,None])
         self.assertEqual(check["power_pass"],[True,True])
+
+    def test_incoming_support_and_outgoing_power_are_separable(self):
+        from scripts.review_metric_collection import collection_budget
+        p=dict(power=[.3,.3],incident_power=[4.,4.])
+        q=dict(power=[.24,.31],incident_power=[5.,4.])
+        budget=collection_budget(p,q,[.22,.30])
+        np.testing.assert_allclose(budget["incident_contribution_pp"],[-6,0])
+        np.testing.assert_allclose(budget["guided_contribution_pp"],[0,1],atol=1e-13)
+        np.testing.assert_allclose(budget["extra_incident_fraction_to_upper_limit"],[.25,0])
+        with self.assertRaises(ValueError):
+            collection_budget(p,dict(q,incident_power=[5.,0.]),[.22,.3])
+
+    def test_shared_fields_are_checked_per_window_and_wavelength(self):
+        from scripts.review_metric_collection import intersection
+        x=np.ones((3,5,6,7,3,1),complex)
+        y=np.pad(x,((0,0),(0,0),(0,0),(3,0),(0,0),(0,0)))
+        y[:,:,:,:3]=2j
+        self.assertTrue(intersection({"upper":x},{"upper":y},3)["upper"]["bitwise_equal"])
+        y[0,2,:,-1]+=1e-4j
+        row=intersection({"upper":x},{"upper":y},3)["upper"]
+        self.assertEqual(row["passed"],[True,True,False,True,True])
+        self.assertEqual(row["endpoint"],[0.]*5)
+        with self.assertRaises(ValueError):
+            intersection({"upper":x},{"upper":y},2)
+
+    def test_a_terminal_energy_spike_after_a_checkpoint_is_deferred(self):
+        from scripts.review_metric_collection import verify_tail
+        meta=dict(window_fs=[120,240,360,480],source_ends_fs=40)
+        trace=np.full(480,1e-6)
+        trace[0]=trace[360]=1.
+        data=dict(energy_time_fs=np.arange(len(trace)),energy_history=np.tile(trace,(4,1)))
+        verdict=dict(qualified=True,energy_tail_fractions=[1e-6]*3)
+        verify_tail(meta,data,3,verdict)
+        trace[450]=1
+        data["energy_history"][-1]=trace
+        with self.assertRaises(ValueError):
+            verify_tail(meta,data,4,dict(verdict,energy_tail_fractions=[1e-6,1e-6,1.]))
