@@ -6,7 +6,7 @@
 
 | Priority and area | Verified functionality | Open work and next test |
 | --- | --- | --- |
-| **1 · B · Ring** | [Loaded 3D spectra](docs/verification/ring-r28-device.json), two-mesh E/H receivers and independent signed-flux replay. [Bend and short-pulse tests](docs/verification/bend-isolation.json.gz) improved finer CW isolation from 0/9 to 4/9 using the original windows. | Isolate one bus–bend junction, then check the predicted return at a withheld cut. The peak is still 3.692 nm below Lumerical. Require ≤0.30 nm position, ≤2 percentage points power, ≤0.10 rad eligible phase and stable weak returns. |
+| **1 · B · Ring** | [Loaded 3D spectra](docs/verification/ring-r28-device.json), two-mesh E/H receivers and independent signed-flux replay. [Bend and short-pulse tests](docs/verification/bend-isolation.json.gz) improved finer CW isolation from 0/9 to 4/9 using the original windows. Flanking receivers improved the −45° and +45° sites on that mesh. | Isolate one bus–bend junction, then check the predicted return at a withheld cut. The peak is still 3.692 nm below Lumerical. Require ≤0.30 nm position, ≤2 percentage points power, ≤0.10 rad eligible phase and stable weak returns. |
 | **2 · B · Finite-width gratings** | Tidy3D and Ansys geometries at two resolutions with native E/H and executed exports. The [taper-only test](docs/verification/finite-fiber-taper-axial.json) met 4/5 Tidy3D power limits, 1/5 intermesh guide phases. **Running** vertical refinement at matched steps. | Refine the 160 nm etch band at the fixed taper. Check temporal sampling independently, preserve the receiver, then revisit aperture, late return and the distinct Ansys focusing design. |
 | **3 · B · Modes and materials** | Matched-source phase and two absorber regressions passed. [Sampled quasi-TM area](docs/verification/strip-interface-observation.json) 0.359028 µm² (+0.827% vs printed). The integral was 0.338956 µm². Silicon and film studies with exports. | Determine sampling convention and test remaining absorber orientations. [Silicon extinction](docs/verification/silicon-source-fit.json) misses the 15% held-out limit at 17.14%. Recheck 810/830 nm and use new withheld wavelengths. |
 | **4 · B · General optical simulation** | NVIDIA Python/notebook replays matched 25 field and timing arrays. BeamZ planar studies, periodic cells, [lossy-mode tests](docs/verification/vector-lossy-cluster.json) and vector expansion prototypes exist. | Untargeted overlap bounds 0.003281/0.008041 fail 0.95. Retest targeted 0.99539 across boundaries. Resolve radiation and weak-port errors in eigenmode expansion, then qualify broader 3D source, monitor, boundary and multimode combinations and oblique polarization mixing. |
@@ -49,6 +49,23 @@ Eight valid 3D simulations, plus the excluded attempt above. [Public amplitudes,
 **Reproduction and QA.** Use the existing FDTDX 0.6.2 CUDA interpreter with SciPy, original registered r24/r28 inputs, and the earlier directional receipts. Run `python -m scripts.measure_bend_isolation datasets/ring-leakage` then `python -m scripts.reduce_bend_isolation datasets/ring-leakage docs/verification/bend-isolation.json.gz --csv windows.csv`. A clean acquisition has no rejected-stage record. The first CI check on `dde28fc` failed because the reducer was missing from Git. `75e5311` added it, verified native sample clocks, required isolation in both channels and passed hosted CI. Seven bend tests, two timing tests, 504 CSV entries and independent integration of all nominal E/H fluxes passed. Two independent source/wheel builds and an offline source-to-wheel rebuild agreed. The extracted source reproduced the 73-row CSV exactly.
 
 **Cleanup.** The temporary packaging verification directory went from 31,801,344 / 29,178,332 bytes to zero. Removing the completed stop marker and the temporary preflight bytecode reduced checkout allocated/apparent bytes from 17,382,854,656 / 17,155,184,407 to 17,382,817,792 / 17,155,155,339. Raw fields, failed evidence and 93 original runs remain.
+
+### Held-out receiver check for Item 1
+
+**Secondary result** from the same arrays, without another GPU run. The [test definition](docs/verification/bend-time-reconstruction-protocol.json) in `239b6c1` followed the first short-pulse analysis. The [diagnostic](docs/verification/bend-time-reconstruction.json.gz) in `b35b5ee` used the ±2° flanks to reconstruct each direction across the pulse bandwidth. The centre traces were withheld. The independent straight-guide group delay determines the linear phase slope. Both channels use identical frequency filtering, the original nine time windows and the same predicted arrival.
+
+| Mesh and site | Baseline CW passes | After sorting by direction at orders 23 / 24 / 25 | Supported improvement |
+| --- | ---: | ---: | --- |
+| 24, −45° / 0° / +45° | 0 each | 0 / 0 / 0 at each | No |
+| 24, west | 1 | 1 / 1 / 1 | No independent control |
+| 28, −45° | 0 | 4 / 4 / 4 | Yes, finer mesh only |
+| 28, east | 4 | 5 / 5 / 4 | No, order dependent |
+| 28, +45° | 2 | 5 / 5 / 5 | Yes, finer mesh only |
+| 28, west | 4 | 4 / 4 / 4 | No independent control |
+
+At the two improved sites, even the weak CW channel had <4.9% relative trace error against the held-out signal across all orders. Forward energy still dominates those windows. Sorting by propagation direction helps isolate some returns on the 28-cell mesh, but does not establish the scattering site or a converged coefficient. This test measures integrated envelope energy, a different observable from the earlier single-frequency projections. The original results stand.
+
+Run `python -m scripts.check_bend_time_reconstruction datasets/ring-leakage docs/verification/bend-time-reconstruction.json.gz` with the same solver interpreter. All 11 bend tests passed. Two reductions gave identical numbers. Removed the 44,523-byte uncompressed preview after verification and retained the 11,451-byte archive. `dcb384e` preserved ten more historical reports in the offline catalog, verified all ten offline and saved 56,866 indexed bytes. Temporary verification directories were removed. During concurrent work the checkout changed from 17,382,825,984 / 17,155,174,534 to 17,383,198,720 / 17,155,414,971 allocated / apparent bytes.
 
 ### 2 · Vertical grating control
 
