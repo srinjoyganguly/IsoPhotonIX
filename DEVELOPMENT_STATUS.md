@@ -34,9 +34,50 @@
 
 ### 2 · Grating taper
 
-The [axial-only protocol](docs/verification/finite-fiber-taper-axial-protocol.json) fixes source, teeth, time step and receiver. `f7064ba` and `e770dee` check physical inputs and separate CUDA intervals from worker wall time. The reference settled after 15,134 steps in 307.340 CUDA seconds. The 20,493,276-cell device is running.
+The [axial-only protocol](docs/verification/finite-fiber-taper-axial-protocol.json) fixes source, teeth, time step and receiver. `f7064ba` and `e770dee` check physical inputs and separate CUDA intervals from worker wall time. [Measurements](docs/verification/finite-fiber-taper-axial.json) and [replay instructions](docs/FINITE_GRATING_3D.md#isolating-dispersion-along-the-straight-taper) at `57b5642`.
+
+**Completed on the same GPU.** The existing FDTDX 0.6.3 worker with JAX 0.10.2 added 508 longitudinal cells only between −49.590523 and −9.461823 µm of the Tidy3D straight taper. The maximum interior spacing is 40 nm. The 20 nm tooth mesh, etch, source, delay, time step, transverse axes, physical ports and exterior x nodes were unchanged. The mirror-domain grid grew from 1,303 × 92 × 123 to 1,811 × 92 × 123 (14,744,748 → 20,493,276 cells). Both runs met the registered stopping criteria and all five wavelength checks on time and aperture passed.
+
+| Stage | Steps | Physical fs | Compile s | Synchronized s | CUDA event s | Worker wall s | Peak board MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Reference | 15,134 | 600.02 | 2.182 | 307.345 | 307.340 | 341.98 | 5,255 |
+| Device | 48,428 | 1,920.04 | 2.234 | 968.258 | 968.255 | 1,056.09 | 5,359 |
+
+Grating pair **1,275.595 CUDA s**, **1,642.851 s elapsed** including 227.035 s admission and 17.735 s analysis. Total over all six new optical stages **1,735.829 CUDA s**. These events cover propagation intervals and exclude compilation, checkpoint I/O and analysis.
+
+| nm | Original % | Refined % | Tidy3D % | Error in points | Guide phase change rad | Prediction error rad |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1500 | 10.188 | 9.645 | 7.110 | +2.534 | +0.013 | +0.051 |
+| 1525 | 28.638 | 27.376 | 25.905 | +1.471 | +1.247 | +0.048 |
+| 1550 | 38.111 | 36.578 | 38.019 | −1.441 | +2.382 | +0.049 |
+| 1575 | 27.053 | 25.960 | 27.448 | −1.488 | −2.859 | +0.046 |
+| 1600 | 12.757 | 12.274 | 12.128 | +0.146 | −1.902 | +0.041 |
+
+**What changed.** Against the [digitized Tidy3D curve](docs/verification/v012-grating-commercial-references.json) (±0.08 dB readout uncertainty), 4/5 powers meet ±2 points, previously 3/5. RMS error fell from 1.871 to 1.606 points while mean absolute error rose from 1.385 to 1.416. The 1500 nm error remains too large and agreement worsened at 1550 and 1575 nm. This example supplies power only. The Ansys focusing grating uses another geometry.
+
+**Phase and reflection.** The registered taper model predicted the change in guide phase within 0.35 rad at 5/5 wavelengths, with 0.0472 rad RMS residual versus 1.9504 rad for zero change. This supports longitudinal numerical dispersion. No phase correction was applied. Mesh stability passed at only 2/5 for power (1 point), 1/5 for guide phase (0.10 rad) and 1/5 for complex return (0.005). Of four eligible return phases, three passed. The 1575 nm change was −0.155 rad. The original 1600 nm return amplitude of 0.01598 is below the 0.02 floor. The guide and late return stayed in 840–960 and 1560–1680 fs windows. These bins cannot resolve a predicted −55.51 fs delay. Next, keep this taper fixed and change only vertical etch sampling, with the same independent scattering and commercial tests.
 
 **Evidence preservation.** Starting checkout allocated/apparent 14,118,064,128 / 13,891,356,866 bytes. To retain the new experimental records within the existing 25 MiB source budget, `61f8876` losslessly packed five historical Meep and EME records. Their original published Git identities and offline byte-for-byte retrieval were checked. Reviewable source decreased by 122,765 bytes, with all original results retained locally. Nine catalogue tests and 1,514 guide links passed. Temporary verification trees were removed. Shared checkout during this operation 14,118,305,792 to 14,392,782,848 allocated bytes including the new native field archive. Protected runs remained 1,094,045,696 allocated bytes.
+
+### Verification and cleanup
+
+**Both experiments finished.** The WSL command `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v` ran 856 tests in 53.978 s with 74 declared skips and zero failures. The focused `test_*metric*.py` suite passed 18/18. `scripts/check_benchmark_manifest.py` resolved 57 records and `scripts/check_size_budget.py --verify-archives` passed. The initial CPU preflight correctly refused FDTDX 0.6.2 for the grating. Selecting the existing pinned 0.6.3 overlay fixed it before acquisition. The SDK advised optional subpixel averaging. We kept the same local receiver and hashes throughout. No remote solve, dependency or licence change. CPU reanalysis of both pairs reproduced the grating JSON byte for byte. A separate check using complex coefficient magnitudes and wrapped phase differences confirmed all masks and the six native timings. The GPU workers exited. The app stayed shut.
+
+**Storage in WSL, allocated / apparent bytes.** After verifying digests, grating scratch cleanup reduced its study directory from 361,185,280 / 360,979,678 to 361,107,456 / 360,912,220. Preserved both raw field pairs, failure logs and telemetry. Removed four reproducible bytecode files and one console transcript after recording test results and skips. Final checkout cleanup 15,842,631,680 / 15,615,424,019 → 15,842,394,112 / 15,615,197,512, reclaiming **237,568 / 226,507** bytes. Logs dropped from 188,416 / 157,355 to 40,960 / 11,420. No temporary build tree or resume file remains.
+
+The following nested or shared sizes are independent observations and must not be added. Session start → end, before the final documentation commit.
+
+| Area | Allocated bytes | Apparent bytes |
+| --- | ---: | ---: |
+| Git | 763,686,912 → 764,719,104 | 751,542,087 → 752,379,972 |
+| Managed results | 8,413,020,160 → 10,136,018,944 | 8,378,267,334 → 10,100,997,837 |
+| 93 protected runs, unchanged | 1,094,045,696 | 1,090,511,812 |
+| Build / distribution, unchanged | 4,747,264 / 19,767,296 | 4,162,484 / 19,749,558 |
+| Frontend / local solver, unchanged | 1,802,240 / 3,472,392,192 | 1,674,129 / 3,319,774,416 |
+| Project / CUDA environments, unchanged | 254,877,696 / 6,528,086,016 | 239,325,305 / 6,444,401,554 |
+| Shared user cache, unpruned | 6,764,171,264 → 6,773,927,936 | 6,740,344,095 → 6,750,060,033 |
+
+The Windows field export, plots and timing CSV are outside the checkout. No host disk compaction. The scientific priority remains independent bend leakage and pulse isolation for the ring, then an etch-only grating comparison. Items 3–5 retain their prior status.
 
 ## Items 1–5 · 3 December 2026
 
