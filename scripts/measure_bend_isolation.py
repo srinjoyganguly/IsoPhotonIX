@@ -27,6 +27,32 @@ def experiment_id(parent):
                 acquisition=obs.sha(__file__))
 
 
+FIRST_DRIVER = "3e2314c7394e026697b3df9d8581012619afc76bf4b4f1768c67c26427b4b2f7"
+
+
+def valid_stage(rec, parent, m, role, raw, main):
+    """Allow only verified first-run non-CW data across the receiver fix."""
+    identity = experiment_id(parent)
+    if role != "cw" and rec["identity"]["acquisition"] == FIRST_DRIVER:
+        identity["acquisition"] = FIRST_DRIVER
+    if (rec["identity"]!=identity or rec["mesh"]!=m or rec["role"]!=role
+            or rec["fields_sha256"]!=obs.sha(raw)):
+        raise ValueError("Unverified measurement")
+    target = aperture(main,role)
+    with np.load(raw, allow_pickle=False) as f:
+        for name, v in target.items():
+            if name in ("xyz_grid","u_um"):
+                np.testing.assert_allclose(f[name],v,atol=1e-13,rtol=0)
+            else:
+                np.testing.assert_array_equal(f[name],v)
+        # A translated lead can round a coordinate by a fraction of an ulp.
+        # The actual staggered lattice nodes and float32 weights must be identical.
+        for off in obs.OFFSETS:
+            for observed, expected in zip(obs.stencil(f["xyz_grid"],main["shape"],off),
+                                          obs.stencil(target["xyz_grid"],main["shape"],off),strict=True):
+                np.testing.assert_array_equal(observed,expected)
+
+
 def geometry(original, role):
     """Translate the straight input by a whole number of lateral cells."""
     if role not in ROLES:
@@ -151,7 +177,11 @@ def shortened(stage):
 
 
 def aperture(g, role):
+    if not np.isclose(g["bus_y_um"], 3.6) or g["ports"][0][1] >= g["shape"][1]//2:
+        raise ValueError("Anchor the receiver on the original lower-bus lattice")
     full = obs.surfaces(g)
+    if min(len(full["ui"]),len(full["zi"])) < g["resolution"]:
+        raise ValueError("Empty or truncated receiver")
     if role in ("ccw", "cw"):
         # The isolated bend exists on the east only, away from its two joins.
         for k in ("xyz_grid", "theta"):
@@ -182,7 +212,7 @@ def acquire(data, m, role, reserve, dry=False):
     info = {}
     if role in ("ccw","cw"):
         bend_patch(solver, main, g, loaded["native"], info)
-    grid = aperture(g,role)
+    grid = aperture(main,role)
     stage = shortened(obs.instrument(solver, obs.make_observer(grid,g,np) if dry else None))
     with np.load(path) as z:
         launch = {k:z[k] for k in SOURCE_KEYS}
@@ -223,7 +253,7 @@ def acquire(data, m, role, reserve, dry=False):
             raise ValueError("Original physical material changed")
         if role=="loaded" and meta["reciprocal_operator"]["links_sha256"]!=loaded["native"]["reciprocal_operator"]["links_sha256"]:
             raise ValueError("Loaded links changed")
-    if not np.isfinite(raw["cuts"]).all():
+    if raw["cuts"].size == 0 or not np.any(raw["cuts"]) or not np.isfinite(raw["cuts"]).all():
         raise ValueError("Nonfinite radial fields")
     from scripts.curved_ring_coupler import tempfile_file
     dest = data/f"r{m}-{role}.json"
@@ -288,9 +318,8 @@ def campaign(data, dry=False):
                     with log.open("x") as f:
                         observed_run(cmd,frozen,env,f,log.with_suffix(".telemetry.json"),dest)
                 rec = json.loads(dest.read_bytes())
-                if (rec["identity"]!=experiment_id(parent) or rec["mesh"]!=m or rec["role"]!=role
-                        or rec["fields_sha256"]!=obs.sha(dest.with_suffix(".npz"))):
-                    raise ValueError("Unverified measurement")
+                main = prepare(parent,m,role)[-1]
+                valid_stage(rec,parent,m,role,dest.with_suffix(".npz"),main)
                 print(dest.stem,rec["performance"]["cuda_event_elapsed_seconds"],flush=True)
 
 
