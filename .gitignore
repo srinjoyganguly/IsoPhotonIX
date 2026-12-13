@@ -244,3 +244,10 @@ test-results/
 /frontend/evidence/studio-projects.png
 /frontend/evidence/studio-fields.png
 /docs/verification/hierarchical-mask-plane.json
+
+# Retain the exact historical Meep and EME originals locally after offline restoration.
+/docs/verification/v011-meep-multiport-coupler.json
+/docs/verification/v011-meep-multiport-splitter.json
+/docs/verification/vector-eme-basis.json
+/docs/verification/vector-eme-supercell.json
+/docs/verification/vector-eme-step-basis-phase.json

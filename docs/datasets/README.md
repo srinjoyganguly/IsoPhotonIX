@@ -42,6 +42,8 @@ isophotonix datasets restore --id docs/verification/meep-ports3d.json --checkout
 isophotonix datasets restore --id docs/journey-blender.png --checkout .
 ```
 
+The initial Meep coupler and splitter matrices and three vector EME controls are also available offline as lossless gzip files. Restore the original JSON with the same command, for example `isophotonix datasets restore --id docs/verification/vector-eme-supercell.json --checkout .`. The catalog binds each restored file to its original SHA-256 and published commit.
+
 The historical validation collection contains 72 reports and one vector figure from the same published revision. These supporting files include saved interface checks, mesh investigations and independent reference comparisons. Each original can be restored by its exact path. The GPU timing sources, grating and ring mesh qualifications, current evidence and full gallery spectra remain available offline. The larger grating-mesh and spatial-index regeneration checks also require the pinned optional numerical archives. [Offline restoration and independent index checks](../verification/historical-support-recovery.json)
 
 ```bash

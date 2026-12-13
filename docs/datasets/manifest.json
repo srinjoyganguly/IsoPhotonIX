@@ -3137,6 +3137,66 @@
       "licensing": "IsoPhotonIX measurements under the project license. Numerical references and original sources are identified in the gallery.",
       "retrieval_checked": "2026-12-03",
       "lossless_offline_copy": "docs/verification/hierarchical-mask-plane.json.gz"
+    },
+    {
+      "path": "docs/verification/v011-meep-multiport-coupler.json",
+      "revision": "2049d8361e9ccb26465c11a846de02aeba7cacb6",
+      "title": "Initial four-port Meep coupler",
+      "bytes": 44587,
+      "sha256": "eaef733f0ff7b2927c55f7d4c2eb01d804c36b1699e48d41acc3aed221785f68",
+      "git_blob": "747b69170f83b7871483933d0363335120d80370",
+      "role": "Historical optical comparison",
+      "licensing": "Original IsoPhotonIX simulation results under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/v011-meep-multiport-coupler.json.gz"
+    },
+    {
+      "path": "docs/verification/v011-meep-multiport-splitter.json",
+      "revision": "2049d8361e9ccb26465c11a846de02aeba7cacb6",
+      "title": "Initial three-port Meep splitter",
+      "bytes": 23173,
+      "sha256": "4025ed84da735bfad5b5380d2e12d0c553bceefbdcc77afc812cb330fb77c8c0",
+      "git_blob": "b57f949e2cb5907b77824730f778c94bc4a4b47a",
+      "role": "Historical optical comparison",
+      "licensing": "Original IsoPhotonIX simulation results under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/v011-meep-multiport-splitter.json.gz"
+    },
+    {
+      "path": "docs/verification/vector-eme-basis.json",
+      "revision": "2049d8361e9ccb26465c11a846de02aeba7cacb6",
+      "title": "Vector EME basis size controls",
+      "bytes": 18268,
+      "sha256": "044b149c58fd0df549563ef6ce0071c35c1df5ff7e08abd892550c989a2d67e7",
+      "git_blob": "484bc1379e51337dafb99ecf42cc47d9f1547b1a",
+      "role": "Historical optical comparison",
+      "licensing": "Original IsoPhotonIX simulation results under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/vector-eme-basis.json.gz"
+    },
+    {
+      "path": "docs/verification/vector-eme-supercell.json",
+      "revision": "2049d8361e9ccb26465c11a846de02aeba7cacb6",
+      "title": "Vector EME supercell controls",
+      "bytes": 51806,
+      "sha256": "07e76f71d75f92b1bed7c457bb0ee2948da43b772db5d0126adfde9f37bc8e2b",
+      "git_blob": "d03d3159dff9721e827509480bcefc9e137d6d26",
+      "role": "Historical optical comparison",
+      "licensing": "Original IsoPhotonIX simulation results under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/vector-eme-supercell.json.gz"
+    },
+    {
+      "path": "docs/verification/vector-eme-step-basis-phase.json",
+      "revision": "2049d8361e9ccb26465c11a846de02aeba7cacb6",
+      "title": "Vector EME step basis phase controls",
+      "bytes": 28464,
+      "sha256": "7280b124639b8a91d80373fd863872c5383247bb7d39f065cc9d129862b64cf3",
+      "git_blob": "29d7fd44e8a4702f1837b32f2cb8f341dd32687d",
+      "role": "Historical optical comparison",
+      "licensing": "Original IsoPhotonIX simulation results under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/vector-eme-step-basis-phase.json.gz"
     }
   ],
   "calibration_arrays": {
