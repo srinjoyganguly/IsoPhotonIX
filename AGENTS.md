@@ -4,6 +4,8 @@ Read the root DEVELOPMENT_STATUS.md before starting every development session. C
 
 Record completed user workflows, implementation commit IDs, actual test commands, passes, failures and skips, scientific observables/units, predeclared tolerances, device placement, dependency and licence decisions, limitations, unresolved issues, ordered priorities and exact next implementation steps. Distinguish recorded benchmarks, new physical acquisitions, analytical checks and experimental measurements. Record the conditions and scope of every qualification. Never fall back silently from an explicit GPU request.
 
+Maintain the single nine-priority table at the top of DEVELOPMENT_STATUS.md. Preserve the original numbering, distinguish active work from prior evidence for each row, and update completed work, outstanding acceptance tests and next steps at each milestone.
+
 ## Checkpoint gate
 
 1. Use the existing canonical checkout, environments and lockfiles. Inspect local changes, active jobs and pinned data before work. Use scoped local commits. Public pushes, releases, history rewrites, remote deletions and virtual-disk compaction require separate authorisation.
