@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from scripts.metric_etch_receiver import centers, longitudinal, project, remap
+from scripts.metric_etch_receiver import centers, incident_difference, longitudinal, project, remap
 from scripts.metric_etch_refinement import DT
 from scripts.qualify_finite_metric import as_complex
 from scripts.reduce_metric_etch import compare, projection_masks, verify_schedule
@@ -101,3 +101,15 @@ class EtchMeasurement(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify_schedule(receipt,"reference")
             row[key] = value
+
+    def test_raw_pulse_sum_scales_with_count_not_integrated_power(self):
+        edges = np.linspace(0., 1., 6)
+        def pulse(stride):
+            incident = np.zeros((5,6,5,5),complex)
+            incident[:,1] = incident[:,3] = 1/stride
+            return dict(incident=incident,top=(edges,edges),dt=stride,gauge=np.ones(5))
+        result = incident_difference(pulse(2.),pulse(1.))
+        for key in ("raw_dft_relative_l2","integrated_power_ratio"):
+            np.testing.assert_allclose(result[key],1.)
+        for key in ("integrated_relative_l2","calibrated_relative_l2"):
+            np.testing.assert_allclose(result[key],0.,atol=1.e-13)

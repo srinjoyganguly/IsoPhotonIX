@@ -38,6 +38,7 @@ def plane(folder, row):
         raise ValueError("Unexpected local SDK receiver")
     gauge = row["common_physical_planes"]
     result = dict(incident=incident, top=top, y=ey, z=ez, mode=mode, fields=fields,
+                  dt=row["native"]["reference"]["dt_seconds"],
                   gauge=np.array(gauge["gauge_real"]) + 1j*np.array(gauge["gauge_imag"]))
     # Direct weighted reciprocal flux, independent of the production overlap routine.
     np.testing.assert_allclose(project(result, result, fields)[-1], complex_history(row["spectrum"]["s21"]),
@@ -69,7 +70,17 @@ def incident_difference(before, after):
     weight = widths(x, True)[:,None]*widths(y, True)[None,:]
     power = lambda f: np.sum(abs(f)**2*weight, axis=(1,2,3))
     a, b = before["incident"], after["incident"]
-    return dict(relative_l2=np.sqrt(power(b-a)/power(a)).tolist(),
+    # FDTDX 0.6.3 PhasorDetector pulse mode stores the sum, with no dt factor.
+    ratio = after["dt"]/before["dt"]
+    pa,pb = (-normal_flux(v*np.sqrt(weight),1.) for v in (a,b))
+    if not np.all((pa>0) & (pb>0)):
+        raise ValueError("Non-positive incident power")
+    x = a/(np.sqrt(pa)*before["gauge"])[:,None,None,None]
+    y = b/(np.sqrt(pb)*after["gauge"])[:,None,None,None]
+    return dict(raw_dft_relative_l2=np.sqrt(power(b-a)/power(a)).tolist(),
+                integrated_relative_l2=np.sqrt(power(b*ratio-a)/power(a)).tolist(),
+                integrated_power_ratio=(ratio**2*pb/pa).tolist(),
+                calibrated_relative_l2=np.sqrt(power(y-x)/power(x)).tolist(),
                 gauge_delta_rad=np.angle(after["gauge"]*before["gauge"].conj()).tolist())
 
 
