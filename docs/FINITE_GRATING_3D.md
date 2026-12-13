@@ -106,4 +106,38 @@ JAX_PLATFORMS=cuda,cpu python -m scripts.run_metric_taper_refinement \
   --output "$base/taper-interior-40nm/observations.json"
 ```
 
-Each GPU worker takes the local lock and checks hardware placement. Matching completed stages are reused. For a new acquisition, set `--data` to a fresh local directory and place the output under its `taper-interior-40nm` subdirectory. To re-reduce both pairs of existing E/H archives, append `--analysis-only` to the last command, choose a distinct output file and use `JAX_PLATFORMS=cpu`. To inspect the arithmetic directly from Git without a GPU or raw archives, run `python -m unittest discover -s tests -p test_metric_taper_refinement.py`.
+Each GPU worker takes the local lock and checks hardware placement. Matching completed stages are reused. For archives produced by an earlier worker revision, use the analysis-only option below. For a new GPU acquisition, set `--data` to a fresh local directory and place the output under its `taper-interior-40nm` subdirectory. To re-reduce both pairs of existing E/H archives, append `--analysis-only` to the last command, choose a distinct output file and use `JAX_PLATFORMS=cpu`. To inspect the arithmetic directly from Git without a GPU or raw archives, run `python -m unittest discover -s tests -p test_metric_taper_refinement.py`.
+
+## Changing only the vertical sampling through the etch
+
+The [registered comparison](verification/finite-fiber-etch-z-protocol.json) keeps the 160 nm etch and 100 nm residual slab. Both runs use the same refined taper grid in x. Only the layer from z = 100 to 260 nm changes, from eight 20 nm cells to ten 16 nm cells. This tensor-product mesh also resamples the same heights in the strip and taper. The experiment therefore measures sensitivity to vertical discretization across the chip. It cannot attribute a change to the grating teeth alone.
+
+The prior 39.6473 attosecond step would need a Courant factor of 1.05491 on the new grid. We reran the 20 nm control at the same safe 36 attoseconds as the candidate. Both incident and device measurements end at 600.012 and 1920.024 fs, respectively. The earlier axial reference and device ended 0.010 and 0.015 fs later, so the time-only comparison includes this sampling difference.
+
+[Native complex coefficients, masks, receiver checks and measured GPU clocks](verification/finite-fiber-etch-z.json) · [Earlier axial result](verification/finite-fiber-taper-axial.json)
+
+**All five wavelengths meet the vertical mesh limits.** The largest native changes are 0.03257 percentage points (pp) in guide power, 0.02060 rad in guide phase, 0.0009023 in complex return amplitude and 0.00566 rad in return phase. Across both common-grid checks, the largest power shift is 0.10643 pp. At 1550 nm this small change reverses sign between the two projections (−0.10643 vs +0.02574 pp). Both results meet the 1 pp limit. The sign of the correction remains uncertain.
+
+| nm | 20 nm power % | 16 nm power % | Tidy3D % | 16 nm error, pp | Native phase change, rad |
+|---:|---:|---:|---:|---:|---:|
+| 1500 | 9.6293 | 9.6427 | 7.1104 | +2.5324 | +0.01839 |
+| 1525 | 27.3556 | 27.3440 | 25.9047 | +1.4393 | +0.01874 |
+| 1550 | 36.5804 | 36.5478 | 38.0189 | −1.4712 | +0.01951 |
+| 1575 | 25.9765 | 25.9746 | 27.4482 | −1.4736 | +0.02047 |
+| 1600 | 12.2850 | 12.3170 | 12.1278 | +0.1891 | +0.02060 |
+
+**The short-wavelength mismatch remains.** At 1500 nm the vertical change adds only 0.0134 pp. Both meshes meet the 2 pp Tidy3D limit at four of five wavelengths. Changing the time step alone moved power by at most 0.02016 pp. FDTDX 0.6.3 stores pulsed phasors as a sum over samples. Across time steps the raw incident E/H difference reached 10.137% in relative L2, falling to 0.2325% after weighting by the step duration and 0.00355% after normalization to measured incident power and phase.
+
+The receiver plane stays at x = −50.465 µm. Its sampled height changes from 55 to 57 points. The independent reciprocal overlap check interpolates all six measured fields to the opposite grid and repeats the projection at the same physical aperture. Each direction holds one local SDK mode fixed. The joint mask requires both power and phase to pass on the native grids and on both common grids. Longitudinal Ex/Hx relative L2 uses the target norm after dividing each field by its own measured incident amplitude and input phase factor. No phase was fitted. Despite squared overlaps above 0.9998, the maximum measured Ex and Hx relative differences were 2.285% and 2.249%. The unetched-taper estimate of +0.02089 rad at 1550 nm covers one-way propagation only.
+
+### Reproduce the vertical comparison
+
+Use the CUDA environment and `base` exports above. This requires the original local `taper-interior-40nm` spectrum, stage receipts and two native E/H archives. Use a fresh `out` for fresh measurements. The final command can run independently on CPU after both GPU pairs complete.
+
+```bash
+out="$base/etch-z"
+mkdir -p "$out"
+JAX_PLATFORMS=cpu python -m scripts.check_metric_etch "$base" "$out/preflight.json"
+JAX_PLATFORMS=cuda,cpu python -m scripts.run_metric_etch "$base" "$out"
+JAX_PLATFORMS=cpu python -m scripts.reduce_metric_etch "$base" "$out" "$out/observations.json"
+```

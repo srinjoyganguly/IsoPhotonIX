@@ -113,3 +113,27 @@ class EtchMeasurement(unittest.TestCase):
             np.testing.assert_allclose(result[key],1.)
         for key in ("integrated_relative_l2","calibrated_relative_l2"):
             np.testing.assert_allclose(result[key],0.,atol=1.e-13)
+
+    def test_published_receipt_from_native_complex_coefficients(self):
+        from scripts.check_metric_etch import AXIAL_RECEIPT, PROTOCOL, read, sha
+        record = read(PROTOCOL.with_name("finite-fiber-etch-z.json"))
+        self.assertEqual(record["protocol_sha256"], sha(PROTOCOL))
+        self.assertEqual(record["axial_receipt_sha256"], sha(AXIAL_RECEIPT))
+        self.assertEqual(record["projection_robust"], projection_masks(
+            record["etch_only"], record["control_basis"], record["refined_basis"]))
+
+        def samples(name, channel):
+            x = record[name][channel]
+            return np.array(x["real"]) + 1j*np.array(x["imag"])
+
+        a, b = (samples(side,"s21") for side in ("control","refined"))
+        row = record["etch_only"]
+        np.testing.assert_allclose(row["guide_phase_delta_rad"], np.angle(b/a), atol=1e-12)
+        np.testing.assert_allclose(row["power_delta_pp"], 100*(abs(b)**2-abs(a)**2), atol=1e-12)
+        change = samples("refined","s11") - samples("control","s11")
+        np.testing.assert_allclose(row["complex_return_delta_magnitude"], abs(change), atol=1e-12)
+        for side, field in (("control",a),("refined",b)):
+            result = record[side]
+            error = 100*(abs(field)**2 - record["vendor_power"])
+            np.testing.assert_allclose(result["vendor_error_pp"], error, atol=1e-12)
+            self.assertEqual(result["vendor_pass"], ((abs(error)<=2) & result["time_aperture_pass"]).tolist())
