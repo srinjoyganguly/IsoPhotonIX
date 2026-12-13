@@ -1,0 +1,11 @@
+{
+  "schema":"isophotonix-silicon-reserved-v1",
+  "registered":"13 December 2026 before new fits. Only wavelength coverage and file identity consulted below 740 nm. Earlier 740–840 nm Jellison fit and paired comparisons are known.",
+  "sources":{"jellison-source.yml":"7f8217eeaac5ec7f79590a6471fc9fa4d0863f34bdbc61e4ed4666f5fa04be8a","jellison-room-temperature.json":"963285aca41d962b6948e4b24b9bcbe5414c3caf99fd01d602f8999fef3000e9","silicon-295K.json":"257ce27ff688b154ed0ea5baad44a32e1a8f7ea80c648baa9d5dbca17a751bc9","silicon-source-fit.json":"0a5754e04b1f992323ac256a5fefc0a33b9af9f0c7ff94af4e6ef679d61e7fe7","silicon-paired-error-limits.json":"1e964cf36140744d5b7080dc191d30798c46ff3233fec30d06dbac444e3a328e"},
+  "reserved_nm":[640,655,670,685,700,715,730],
+  "legacy_nm":[745,760,775,790,805,820,835],
+  "diagnostic_nm":[810,830],
+  "design":"Extend the Jellison n-type (100) room-temperature table by seven complete sampling periods to 635–840 nm, step 5 nm. Retain the default interior index mod 3 = 1 split. Grade the seven new and seven previous wavelengths separately. This is a new within-specimen interpolation band. No fresh same-band observations exist in the original transcription. Reproduce the original fit unchanged. Test the two-pole fixed/absolute and continuous/absolute-and-relative passive fits, plus linear interpolation of the same training n,k as a noncausal numerical baseline. Check pole predictions independently. Bound the best possible error for any nonincreasing k on each validation set separately.",
+  "specimens":"Separately exclude both 810 and 830 nm before either source-specific fit, using the two original bands. Also omit the 800 nm calibration value from Jellison. Use default split on each remaining table and the continuous fit with mixed weights. Compare both predictions against each table independently at both removed wavelengths. Recheck published k intervals and minimum error of any common prediction. This diagnostic is retrospective and cannot identify specimen differences separately from instrumental effects.",
+  "limits":"Preserve |Δn| ≤0.01, |Δk| ≤0.0005 and |Δk|/k ≤0.15 when k >0.0001. Preserve prior exploratory restriction. Do not convert experimental intervals to looser engineering gates or pool specimens."
+}

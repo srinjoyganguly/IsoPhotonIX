@@ -1,0 +1,20 @@
+{
+  "schema": "isophotonix-circuit-rail-offset-v1",
+  "question": "Is the phase of a 500 x 250 nm isolated TE-like lead stable to mesh, vertical translation and distance to absorbing boundaries at 1550 nm?",
+  "registered_from": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+  "inputs_sha256": {
+    "examples/hierarchical-coupler/lead-model.json": "65a76344c80d9b43f6d5db278258d3e442ac97af488ab008cd71bd9380b02430",
+    "docs/verification/circuit-bloch-cell-protocol.json": "904aa517bf6da67ca5f93193b6831f3b1b2da43942247d7cf6e81e81713c7a2e",
+    "docs/verification/circuit-bloch-vertical-protocol.json": "b83e0caefd15420e8fef3b50e4141c0cacd4839b7e041caff547f51e12968d3f",
+    "docs/verification/circuit-bloch-homogeneous-holdout.json": "4946fe33be234217afb2e48bdecd0844d330ee042678310c32c908f1040ea246",
+    "scripts/measure_circuit_bloch.py": "b27d9c5935584ec130e18f5d478fea82867d6e64da53f135a0c0dfb1bff072bd"
+  },
+  "meshes_per_um": [32, 36, 40],
+  "offsets_cells": [0, 0.25, 0.5, 0.75],
+  "transverse_um": {"original": [7, 4], "enlarged": [8, 5]},
+  "length_um": 19,
+  "fixed": "Meep 1.35.0 CPU, no mirror. Translate only z of prism, Ey point source, five Ey probes and local vector field section together by offset/mesh. Use parent cell protocol at all three k in one axial cell. Keep y=1.25 um, the 0.75 um PML and original Gaussian and timing settings. Enlarge both transverse dimensions by 1 um separately from registration to add half a micron on all sides at identical grid origin modulo one cell. Homogeneous control at central k and k/n pulse in one and two axial cells on each mesh.",
+  "reduction": "Apply all original probe, window, phase, envelope, polarization, confinement, symmetry and homogeneous analytic and repeat gates from circuit-bloch-cell-protocol.json. Require monotonic f(k), strict bracket and linear vs quadratic test at 1/1.55 per um. Independently check late fitted frequency with a weighted sum of successive complex phase increments and inverse quadratic interpolation with Lagrange weights. No extrapolation. Keep all diagnostics, even when ineligible.",
+  "decision": "Compare unwrapped phase 2*pi*19*delta_n/1.55 against 0.12 rad inclusive. Require all input gates and all comparisons within budget for numerical stability. Use full offset range per transverse size and mesh, consecutive meshes at each fixed offset and size, and enlarged minus original at each fixed mesh and offset. Also report quarter vs three-quarter as a reflection check. Retain the parent sensitivity criterion at two or more meshes. No selecting an offset, extrapolating a continuum or revising prior network or cross-solver decisions.",
+  "resources": "Two independent single-thread CPU workers at most. Checkpoint each of 78 stages. Resume only verified pairs, retain incomplete attempts, stop each worker on a native error. No GPU."
+}

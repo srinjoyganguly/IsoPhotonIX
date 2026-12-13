@@ -1,0 +1,19 @@
+{
+  "question": "Does the full-domain single-target r80 quasi-TM mode persist when the search target or transverse truncation changes, and does the incremental loss agree with perturbation theory?",
+  "registration": "Inherit vector-lossy-tidy-protocol.json. Use Tidy3D 2.11.2 local CPU, one double-precision mode, 500 x 220 nm binary silicon in oxide, 1.55 um, centered full domain. Retain all earlier failures. Each new stage has its own checkpoint and solver wall clock.",
+  "r80": {
+    "target_neff": [1.8, 1.7, 1.9],
+    "span_um": [3.0, 5.0],
+    "k_core": [0.0, 0.001],
+    "delta_real_core_for_derivative": [-0.001, 0.001]
+  },
+  "controls": "Full Cartesian target, span and extinction matrix. Replay the 3 um, target 1.80 pair from independent-lossy-tidy, including r40 for the 40 to 80 mesh gate. Retain the original 0.4 um PML on all sides. Verify coincident grids to +/-0.65 um, binary core occupancy, material and aperture. Reproduce the two rejected r80 tracked-lossy-tidy four-mode bounds against the native r40 reference.",
+  "identity": "Use original trapezoidal balanced complex Ey, Ez, Hy, Hz overlap on 81 x 49 sites in +/-1 x +/-0.6 um, including relative E/H phase. Require >=0.95 against both matching-k native r40 tracker and same nominal resolution native 3 um field. Require >=0.95 for k-pair and for each pair of fields in each contrast. Retain signed imaginary indices. Reject attenuation interpretation on failed identity. One candidate provides no runner-up margin.",
+  "observables": "At k0=2*pi/1.55 per um, report signed lossless leakage 2*k0*Im(n_eff(0)) and incremental power attenuation 2*k0*[Im(n_eff(.001))-Im(n_eff(0))] in inverse um. Independently at target 1.80 for both spans solve k=0 with core real index varied by +/-0.001. For an analytic branch the leading attenuation is 2*k0*0.001 times the central real derivative of Re(n_eff) with respect to real core index. Require both perturbed modes to match the lossless nominal mode and native fields. Compare to direct increment within 5%.",
+  "limits": "Use maximum relative real-index difference over both k <=0.005 and relative incremental absorption difference <=0.05 versus 3 um same-resolution native, dividing by the external value. For fixed span compare targets to 1.80. For fixed target compare 3 to 5 um. For 40 to 80 at target 1.80 and 3 um compare coarse to fine. For all internal contrasts divide by the second value and retain 0.005 in index and 0.03 in absorption. No retargeting, branch selection or inference of commercial agreement.",
+  "pins": {
+    "vector-lossy-tidy.json": "0cfa7cbf8d46e96be2a60bc160f037b9239c40f207a31fdf215e4b86f9db1eb6",
+    "vector-lossy-default-refinement.json": "cd4ab20502970c245af986229f0b1d12cb990b3a9162b394c0582d1a776f4c4f",
+    "vector-lossy-cluster.json": "b723deec4c32ed661bcd2301dc7f9ff1218569b53d420145c0d823abd9cdf516"
+  }
+}
