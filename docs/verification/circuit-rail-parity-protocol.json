@@ -1,0 +1,7 @@
+{
+  "schema": "isophotonix-rail-parity-test-v1",
+  "registration": "Secondary diagnostic proposed after inspecting 32 cells/um original-cladding indices for q = 0, .25 and .5 and before inspecting any 36 or 40 guide results. Acquisitions already underway. Does not change the original experiment, acceptance gates or repeated comparison to FEM.",
+  "premise": "At m cells/um the silicon top is at m/8 + q in grid units. Because m/4 is an integer, both z interfaces have the same fractional coordinate. The lateral edges lie on integer grid positions. A quadratic grid error governed by z registration should swap the centered and half-cell errors at m=36 and preserve them at 40.",
+  "prediction": "Use only the original 32 guide and fixed archived 1550 nm FEM index 2.5510611143551247. Predict n(m,q)=n_FEM+(32/m)^2*(n(32,u)-n_FEM), u=(q+m/8) mod 1. As an otherwise identical control use u=q. Test both formulas at every q=0,.25,.5,.75 for m=36,40 in both transverse domains. Also compare constant n_FEM. All three use unwrapped phase 2*pi*19*(predicted-measured)/1.55 and the original 0.12 rad gate. No refitting.",
+  "decision": "Report signed residuals and RMS separately by mesh and domain. On r36 require strictly lower RMS than both controls on both domains for a supported parity effect, with all input gates passing. At r40 the scaled formulas coincide by construction. Require 16/16 phase passes for a predictive error model. Same-domain and enlarged data share the same training guide and are dependent. No correction, continuum or circuit claim."
+}
