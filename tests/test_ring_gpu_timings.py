@@ -49,3 +49,14 @@ class RingTimingExportTest(unittest.TestCase):
             key = row["receipt"], row["stage"]
             self.assertEqual((row["acquisition_id"], float(row["cuda_event_elapsed_seconds"])), expected[key])
             self.assertEqual(int(row["cells"]), int(row["nx"]) * int(row["ny"]) * int(row["nz"]))
+
+    def test_distributed_timing_tool_has_all_its_inputs(self):
+        root = EVIDENCE.parents[1]
+        catalog = json.loads((root / "docs/benchmarks.json").read_bytes())
+        packaged = set((root / "packaging/source-files.txt").read_text().splitlines())
+        packaged.update("docs/" + r[k] for r in catalog["entries"] for k in ("protocol", "result"))
+        output = io.StringIO()
+        export(EVIDENCE, output)
+        needed = {"docs/verification/" + row["receipt"]
+                  for row in csv.DictReader(io.StringIO(output.getvalue()))}
+        self.assertFalse(needed - packaged)
