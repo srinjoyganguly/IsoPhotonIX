@@ -1,4 +1,6 @@
 """Validate the one-variable grating perturbation and its blinded phase comparison."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 import numpy as np
 
@@ -7,7 +9,7 @@ from scripts.finite_metric_admission import protocol
 from scripts.finite_grating_metric_grid import mesh
 from scripts.metric_taper_refinement import physical_grid,PROTOCOL,STUDY
 from scripts.metric_physical_study import mesh_x
-from scripts.run_metric_taper_refinement import diagnostics
+from scripts.run_metric_taper_refinement import arrivals, diagnostics, weak_return
 
 
 class InteriorTaper(unittest.TestCase):
@@ -36,3 +38,29 @@ class InteriorTaper(unittest.TestCase):
         self.assertFalse(diagnostics(original,measured,np.zeros(5))["axial_dispersion_attribution_qualified"])
         measured["guide_time_phase_qualified"]=[False,False,True,True,True]
         self.assertFalse(diagnostics(original,measured,phase)["axial_dispersion_attribution_qualified"])
+
+    def test_weak_return_keeps_unresolved_phases_masked(self):
+        baseline = np.array([.015, .04, .04, .04, .04])
+        def result(s11):
+            return {"spectrum": {"s11": {"real": s11.real.tolist(), "imag": s11.imag.tolist()},
+                    "weak_return_time": {"phase_qualified": [True] * 5}},
+                    "temporal_aperture_power_qualified": [True] * 5, "phase_anchor_qualified": [True] * 5}
+        old = result(baseline)
+        new = result(baseline * np.exp(1j * np.array([.04, .01, .12, .07, .21])))
+        old["spectrum"]["weak_return_time"]["phase_qualified"][1] = False
+        score = weak_return(old, new)
+        self.assertEqual(score["phase_delta_rad"][:2], [None, None])
+        self.assertEqual(score["phase_pass"], [False, False, False, True, False])
+        self.assertEqual(score["amplitude_pass"], [True, True, True, True, False])
+
+    def test_short_trace_cannot_report_a_late_return(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "reference.npz"
+            np.savez(path, energy_history=[[0, 8, 3]], energy_time_fs=[0, 1, 2])
+            trace = {"real": [[0]*5, [1]*5, [4]*5], "imag": [[0]*5]*3}
+            row = {"native": {"device": {"window_fs": [360., 480., 600.]}},
+                   "spectrum": {"guide_history": trace, "return_history": trace}}
+            actual = arrivals(row, path)
+            self.assertEqual(actual["guide_window_fs"], [480., 600.])
+            self.assertIsNone(actual["late_return_window_fs"])
+            self.assertIsNone(actual["late_to_quiet_ratio"])
