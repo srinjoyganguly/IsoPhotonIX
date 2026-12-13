@@ -110,6 +110,8 @@ class RailOffsetTests(unittest.TestCase):
         result = compare(rows, self.spec, self.parent)
         self.assertFalse(result["stability_pass"])
         self.assertTrue(all(result["registration_sensitive"].values()))
+        self.assertEqual(json.loads(json.dumps(result, allow_nan=False))["registration_sensitive"],
+                         {"original": True, "enlarged": True})
         uniform = Case(40, "uniform", 0, 2, 1.675)
         rows[uniform]["gates"]["probe"] = False
         result = compare(rows, self.spec, self.parent)

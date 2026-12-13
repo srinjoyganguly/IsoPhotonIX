@@ -168,7 +168,7 @@ def compare(rows, spec, parent):
     sensitivity = {}
     for d in domains:
         ranges = [tests[f"range/{m}/{d}"]["delta_rad"] for m in meshes]
-        sensitivity[d] = None if None in ranges else sum(p >= limit for p in ranges) >= 2
+        sensitivity[d] = None if None in ranges else sum(bool(p >= limit) for p in ranges) >= 2
     return dict(controls=controls, indices=list(indices.values()), comparisons=tests,
                 stability_pass=all(t["passed"] is True for t in tests.values()),
                 registration_sensitive=sensitivity, limit_rad=limit,
