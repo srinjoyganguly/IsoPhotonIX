@@ -1,6 +1,7 @@
 """Export measured acquisition costs from the loaded-ring and phase-section studies as a single CSV."""
 import argparse
 import csv
+import gzip
 import json
 import io
 import math
@@ -17,7 +18,12 @@ FIELDS = (
 
 
 def native_times(report, source):
-    if source == "loaded-ring-x-registration.json":
+    if source == "ring-directional-cuts.json.gz":
+        for record in report["records"]:
+            for entry in record["stages"]:
+                stage = f"r{record['mesh']}-{entry['role']}"
+                yield stage, entry["performance"], entry["wall_s"], "complete observer process"
+    elif source == "loaded-ring-x-registration.json":
         for stage, entry in report["native_acquisitions"].items():
             yield stage, entry["performance"], entry["wall_s"], "native through field export"
     elif source == "loaded-ring-direction.json":
@@ -53,8 +59,10 @@ def rows(base):
     sources=["loaded-ring-x-registration.json", "loaded-ring-direction.json", "ring-upper-response.json",
              "ring-smooth-control.json", "ring-gentle-control.json"]
     sources.extend(v for v in ("ring-phase-holdout.json","ring-vertical-device.json","ring-vertical-r20-device.json","ring-matched-wall-device.json","ring-matched-wall-r24-device.json","ring-r28-device.json","ring-r24-duration.json","ring-frequency-azimuth-original.json","ring-frequency-azimuth-revised.json") if (base/v).is_file())
+    sources.append("ring-directional-cuts.json.gz")
     for source in sources:
-        report = json.loads((base / source).read_bytes())
+        data = (base / source).read_bytes()
+        report = json.loads(gzip.decompress(data) if source.endswith(".gz") else data)
         if source in ("ring-smooth-control.json","ring-gentle-control.json"):
             for family,group in report["families"].items():
                 entry=group["timing"]["ref"]

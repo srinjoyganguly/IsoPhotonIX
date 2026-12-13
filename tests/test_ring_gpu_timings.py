@@ -1,5 +1,6 @@
 """The public CSV must reproduce each native event time without counting the reused launch."""
 import csv
+import gzip
 import io
 import json
 import unittest
@@ -34,6 +35,14 @@ class RingTimingExportTest(unittest.TestCase):
             if not holdout.is_file():continue
             for stage,raw in json.loads(holdout.read_bytes())["native_timings"].items():
                 expected[holdout.name,stage]=raw["acquisition_id"],raw["cuda_event_elapsed_seconds"]
+        source = "ring-directional-cuts.json.gz"
+        with gzip.open(EVIDENCE / source) as f:
+            records = json.load(f)["records"]
+        for record in records:
+            for stage in record["stages"]:
+                raw = stage["performance"]
+                key = source, f"r{record['mesh']}-{stage['role']}"
+                expected[key] = raw["acquisition_id"], raw["cuda_event_elapsed_seconds"]
         self.assertEqual(len(rows), len(expected))
         self.assertEqual(len({r["acquisition_id"] for r in rows}), len(expected))
         for row in rows:
