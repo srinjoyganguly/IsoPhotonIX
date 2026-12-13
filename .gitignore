@@ -284,5 +284,3 @@ test-results/
 /docs/verification/uniaxial-slab.json
 /docs/verification/v014-reciprocal-wall-cpu.json
 /docs/verification/finite-fiber-common-apertures.json
-/docs/verification/finite-fiber-tooth-control.json
-/docs/verification/finite-fiber-depth-control.json

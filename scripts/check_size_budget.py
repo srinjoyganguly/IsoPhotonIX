@@ -71,6 +71,13 @@ def check(wheel=None):
     benchmarks = json.loads(git('show', ':docs/benchmarks.json'))['entries']
     official = {'docs/' + row[key] for row in benchmarks for key in ('result', 'protocol')}
     problems.extend(f'registered offline benchmark is untracked: {path}' for path in sorted(official-tracked))
+    # A restored or ignored original can mask a broken export on the developer machine.
+    # Read both lists from the same index as the file identities being checked.
+    required = set(git('show', ':packaging/source-files.txt').decode().splitlines())
+    routes = json.loads(git('show', ':docs/verification/finite-fiber-research-routes.json'))['routes']
+    required.update('docs/verification/' + row[key] for row in routes
+                    for key in ('proof', 'memory_profile') if row.get(key))
+    problems.extend(f'required distribution input is untracked: {path}' for path in sorted(required-tracked))
     missing = exceptions.keys() - tracked
     problems.extend(f'protected file removed without verified relocation: {name}' for name in sorted(missing))
     source = protected = 0
