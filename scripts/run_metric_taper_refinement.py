@@ -134,7 +134,20 @@ def analyze(baseline, parent, registration, nominal, refined_epsilon):
              "telemetry_sha256":sha(telemetry_path), "synchronized_seconds":perf["synchronized_step_seconds"],
              "acquisition_id":perf["acquisition_id"], "device":perf["device"], "gpu":m["device_kind"],
              "jax":m["jax_version"], "fdtdx":m["fdtdx_version"], "epsilon_sha256":m["epsilon_sha256"]}
+        clock_path = study / (role + "-wall.json")
+        if clock_path.exists():
+            clock = json.loads(clock_path.read_bytes())
+            if clock["receipt_sha256"] != sha(f) or clock["resumed_after_step"] != perf["resumed_after_step"]:
+                raise ValueError("Wall timing belongs to another native acquisition")
+            stage_meta[role].update(wall_seconds=clock["wall_seconds"],
+                                    wall_since_step=clock["resumed_after_step"])
     out=diagnostics(original,finer,registration["predicted_guide_phase_principal_rad"])
+    overall = study / "acquisition-wall.json"
+    if overall.exists():
+        clock = json.loads(overall.read_bytes())
+        if clock["spectrum_sha256"] != sha(study / "spectrum.json"):
+            raise ValueError("Acquisition timing belongs to another spectrum")
+        out["wall_timing"] = clock
     ref = "tidy3d-mirror-y-20nm-reference-run-gpu.npz"
     out.update(protocol_sha256=sha(PROTOCOL),original_device_raw_sha256=nominal["raw_sha256"],
                source_eh_sha256=nominal["source_eh_sha256"], source_delay_sha256=nominal["source_delay_sha256"],
