@@ -7,10 +7,10 @@
 | Priority and area | Verified functionality | Open work and next test |
 | --- | --- | --- |
 | **1 · B · Ring** | [Loaded 3D spectra](docs/verification/ring-r28-device.json), two-mesh E/H receivers and independent signed-flux replay. [Bend and short-pulse tests](docs/verification/bend-isolation.json.gz) improved finer CW isolation from 0/9 to 4/9 using the original windows. Flanking receivers improved the −45° and +45° sites on that mesh. | The [open-junction prediction](docs/verification/ring-junction.json.gz) misses the west return by 8.13% and 12.69% at r24/r28. The [signed residual](docs/verification/ring-junction-traces.json.gz) is positive. Probe the tangent arms near the absorbers with matched straight extensions and hold out a second upstream cut before attributing the return. The peak is still 3.692 nm below Lumerical. Require ≤0.30 nm position, ≤2 percentage points power, ≤0.10 rad eligible phase and stable weak returns. |
-| **2 · B · Finite-width gratings** | Tidy3D and Ansys geometries with native E/H and executed exports. The [axial test](docs/verification/finite-fiber-taper-axial.json) passed 1/5 guide phases. The [matched-step vertical test](docs/verification/finite-fiber-etch-z.json) passed 5/5 internal power, phase and weak-return checks and 4/5 nominal Tidy3D powers. | 1500 nm is +2.532 percentage points high. The 1550 nm decision is sensitive to figure readout. The [collection experiment](docs/verification/finite-fiber-collection-protocol.json) is acquiring wider upper support after 12 inset replays. Verify the 1920 fs overlap before extending to 2520 fs. Keep the unresolved axial phase and separate Ansys focusing design open. |
+| **2 · B · Finite-width gratings** | Tidy3D and Ansys geometries with native E/H and executed exports. The [axial test](docs/verification/finite-fiber-taper-axial.json) passed 1/5 guide phases. The [matched-step vertical test](docs/verification/finite-fiber-etch-z.json) passed 5/5 internal power, phase and weak-return checks and 4/5 nominal Tidy3D powers. | 1500 nm is +2.532 percentage points high. The 1550 nm decision is sensitive to figure readout. The [collection experiment](docs/verification/finite-fiber-collection-protocol.json) has matched the reference after 12 inset replays. Check the device at 1920 fs and then at 2520 fs. Keep the unresolved axial phase and separate Ansys focusing design open. |
 | **3 · B · Modes and materials** | Matched-source phase and two absorber regressions passed. [Sampled quasi-TM area](docs/verification/strip-interface-observation.json) 0.359028 µm² (+0.827% vs printed). The integral was 0.338956 µm². Silicon and film studies with exports. | Two [sampling rules](docs/verification/strip-sampling-window.json.gz) meet the printed area. Seek field-level evidence and test remaining absorber orientations. [Silicon extinction](docs/verification/silicon-source-fit.json) misses the 15% held-out limit at 17.14%. The [extended-band fit](docs/verification/silicon-reserved.json.gz) fails at 730 nm. Keep exploratory use and seek independent same-band data. |
 | **4 · B · General optical simulation** | NVIDIA Python/notebook replays matched 25 field and timing arrays. BeamZ planar studies, periodic cells, [lossy-mode tests](docs/verification/vector-lossy-cluster.json) and vector expansion prototypes exist. | Untargeted overlap bounds 0.003281/0.008041 fail 0.95. The [targeted branch](docs/verification/vector-lossy-target.json.gz) persists, but binary sampling fails. [Shared interface fractions](docs/verification/vector-lossy-interface.json.gz) pass for this strip only. Test independent mesh origins and signed leakage. Resolve radiation and weak-port errors in eigenmode expansion, then qualify broader 3D source, monitor, boundary and multimode combinations and oblique polarization mixing. |
-| **5 · C · Layout, PDK and fabrication** | [Mask to circuit](docs/MASK_TO_CIRCUIT.md), hierarchy, GDSII/OASIS, layout versus schematic, 13 public EBeam rule classes, 12 straight powers and [periodic phase checks](docs/verification/circuit-bloch-product.json). | Circuit phase differs by 0.312–0.320 rad against 0.12. The [isolated rail matrix](docs/verification/circuit-rail-offset-protocol.json) is running. Check all 78 stages, then assess phase spread before another network. Recheck direct multiport fields, model interchange, process corners and authorized foundry rules. |
+| **5 · C · Layout, PDK and fabrication** | [Mask to circuit](docs/MASK_TO_CIRCUIT.md), hierarchy, GDSII/OASIS, layout versus schematic, 13 public EBeam rule classes, 12 straight powers and [periodic phase checks](docs/verification/circuit-bloch-product.json). | Circuit phase differs by 0.312–0.320 rad against 0.12. The [isolated rail matrix](docs/verification/circuit-rail-offset-protocol.json) has 70/78 stages and a large offset dependence. Verify the enlarged-cladding series and all comparisons before another network. Recheck direct multiport fields, model interchange, process corners and authorized foundry rules. |
 | **6 · C · Optimization and yield** | [Cartesian sweeps, sampled ranking and seeded independent tolerance studies](docs/PROJECT_SWEEPS.md) with interval estimates. | Verify adjoint gradients by finite differences and independent forward solves. Add constraints, multiple objectives, shape and topology studies. Measure joint process variation before claiming fabrication yield. |
 | **7 · D · Broader engineering** | [Planar film heating](docs/FILM_HEAT.md), [cross-sectional electrostatics](docs/ELECTROSTATICS.md) and a [scalar optical bench](docs/SCALAR_WAVE_OPTICS.md). | Benchmark 3D steady and transient thermal conduction, then thermo-optic feedback. RF electrodes and ports, carrier transport and wider optical systems each need independent validation. |
 | **8 · E · Lasers and advanced devices** | [One-dimensional DBR](docs/DBR_CAVITY.md) loss channels, Q within 0.508% on the finest mesh, passive cavities and an effective rate model with synthetic gain. | Compare matched unloaded and bus-loaded 3D decay to separate internal and coupling losses. Then spatial gain, carrier transport, threshold, light–current curves, modulation and self-heating. Advanced TCAD and quantum devices remain open. |
@@ -30,6 +30,8 @@ The independent [time and spectral audit](docs/verification/ring-junction-traces
 
 **2 · Collection** (`1917f11`). The grating single-axis replay increased the 1500 nm excess in every case. Two dry placements admitted 90 additional upper-plane x intervals without moving the other boundaries. No inference about missing fields from cropped arrays. At fixed guided power, 5.844% more incident power would be needed to bring the parent 1500 nm result to the +2 point limit. `06fd39c` added a separate normalization and output comparison, checks of the last three energy tails, timing intervals and all common field windows. The five-bin old-plane analysis reproduced the parent complex amplitudes within 1e−11. Re-running `scripts.reduce_metric_etch` gave the original file byte-for-byte. `fb35821` reconstructed the reference and device energy and complex settling decisions on both archived grids, including the aggregate endpoint check. 39 tests passed with `PYTHONPATH=src:tests .venv/bin/python -B -m unittest test_metric_collection test_metric_etch test_metric_etch_measurement test_metric_grating_replays test_metric_taper_refinement test_metric_terminal_control test_fiber_metric_geometry test_focusing_metric_geometry`. The 8 setup plans and 6 one-step GPU probes were recorded separately. Final admission required 4,312/6,048 MiB with 13,474/13,526 MiB free.
 
+The new NVIDIA 600 fs reference completed in 16,667 steps (440.161 CUDA-event seconds, 644.187 worker seconds). All three shared upper windows match byte-for-byte after removing 90 new x intervals. Independent direct −Sz integration raised incident power by 3.574e−7 relative at 1500 nm. At fixed guide output this would shift the error by −0.00000345 percentage points. The device matched at 360 fs on both planes. Wait for the original and extended physical endpoints.
+
 **3 · Modes and materials** (`5cdddf7`). Four CPU FEM solves crossed 14/22 layers and 4/5 µm cladding boxes. The 22-layer 4 µm quasi-TM areas in µm² were 0.338956 integrated, 0.337635 averaging interface intensity moments, 0.359028 averaging E and 0.357494 averaging E only on the horizontal faces. The last two pass the 1% printed test. A scalar observation cannot decide between them. Independent ninth-order quadrature agreed within 1.3e−14 relative. The 2 µm observation crop changed the averaged-E area by −0.000275 µm².
 
 The 740–840 nm table has no unused interior wavelengths. Before fitting, reserved seven in an extended 635–840 nm study. The first input check stopped because the original transcription lacks 640 nm. The [amendment](docs/verification/silicon-reserved-input-amendment.json) identifies a separate transcription of that specimen's Table 1. Score it separately. The continuous passive fit reached 20.01% relative extinction error at 730 nm against 15%, also failing without 640 in scoring. Linear interpolation reached 18.18%. For 810/830 nm the retrospective two-source test gives minimum possible common relative errors 18.00% and 18.54%. [Excluding the calibration block](docs/verification/silicon-calibration-block.json.gz) still leaves an absolute error of 0.000856 at 810 nm against 0.0005. No causal attribution to the specimen alone. No change to product tables.
@@ -44,40 +46,63 @@ The 740–840 nm table has no unused interior wavelengths. Before fitting, reser
 
 **Build verification.** `.venv/bin/python -B scripts/build_local_release.py --output "$scratch/pair" --receipt "$scratch/receipt.json"` made two identical pairs, verified an offline rebuild and supplied a local digest receipt. The wheel had 571 members and 4,861,106 bytes. The 6,486,649-byte source tar contained 1,151 files. `scripts/check_size_budget.py --verify-archives --wheel` and `scripts/check_sdist_contents.py --archive` passed. Both grating proofs matched the wheel bytes. The source distribution regenerated all 79 timing rows exactly. Removed only the temporary package pair and extraction, 32,018,432 / 29,383,532 bytes. Kept the existing installed builds untouched.
 
+**Historical verifier.** `defbe13` repairs hash verification for seven compressed spectra and includes the missing index and slabs in source builds. The first build correctly rejected a changed formatter in the frozen 68-file vendor tree. Recording its original bytes as a historical member kept all four export SHA-256s intact. All five focused tests passed. Both identities for all eight files passed `scripts/format_spectral_evidence.py --verify`, including from the unpacked source. Verified `--restore uniaxial-slab.json` and the 79 timing rows there too. Final offline rebuild was identical (570 wheel members, 4,860,541 bytes and 1,155 source files, 6,537,181 bytes). The package check removed 32,350,208 / 29,708,360 scratch bytes. At 19:30 UTC checkout 19,424,260,096 / 19,194,142,367 including an active device restart. Removing the verified extra etch replay reduced collection storage 70,258,688 / 70,053,560 → 70,242,304 / 70,040,006.
+
 **Local replay.** Use the verified numerical environment, pinned datasets and unmodified references in the physical checkout. Select unused destinations for new outputs. Keep numerical threads at one (`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`). For CPU commands use `CUDA_VISIBLE_DEVICES="" JAX_PLATFORMS=cpu`. For GPU commands use the same private absolute `PHOTONICS_GPU_LOCK` across drivers, `XLA_PYTHON_CLIENT_PREALLOCATE=false` and the validated CUDA runtime. The grating alone uses `PYTHONPATH="$PWD/$base/sdk:$PWD/src"` with the project’s FDTDX 0.6.3 overlay and `XLA_PYTHON_CLIENT_ALLOCATOR=platform`. The ring requires its 0.6.2 environment and frozen operators. These are research commands for an equipped checkout.
 
 ```bash
+(
+set -eu
+out=$(mktemp -d datasets/junction-replay.XXXXXXXX)
+echo "$out"
 py="$HOME/miniconda3/envs/fdtdx-gpu/bin/python"
 base=datasets/finite-fiber-qualification/rectilinear
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PHOTONICS_GPU_LOCK="${XDG_RUNTIME_DIR:?}/photonics-workbench-gpu.lock" XLA_PYTHON_CLIENT_PREALLOCATE=false
+unset PYTHONPATH CUDA_VISIBLE_DEVICES JAX_PLATFORMS
 # GPU environment, both dry geometry checks and stage-boundary resume
 "$py" -m scripts.measure_ring_junction datasets/ring-junction --dry
 "$py" -m scripts.measure_ring_junction datasets/ring-junction
 # CPU environment
+export CUDA_VISIBLE_DEVICES="" JAX_PLATFORMS=cpu
 "$py" -m scripts.reduce_ring_junction datasets/ring-junction "$out/ring-junction.json.gz"
+.venv/bin/python -B -m scripts.check_junction_traces
 .venv/bin/python -B -m scripts.export_ring_gpu_timings --output "$out/ring-gpu-acquisitions.csv"
 # Grating overlay, CPU first, then NVIDIA for acquisition
+export PYTHONPATH="$PWD/$base/sdk:$PWD/src" XLA_PYTHON_CLIENT_ALLOCATOR=platform
 "$py" -m scripts.reduce_metric_collection "$base" "$out/replay.json"
+cmp "$out/replay.json" "$base/collection/replay.json"
 "$py" -m scripts.run_metric_collection "$base"
 unset CUDA_VISIBLE_DEVICES
 JAX_PLATFORMS=cuda,cpu "$py" -m scripts.run_metric_collection "$base" --acquire
+)
 ```
 
 **CPU reproduction.** Use fresh output paths and the earlier CPU settings. The extended silicon bundle matched all 42 data rows in standalone Python and all three executed notebook cells. Local Tidy3D took 102.572 solver seconds for the target matrix plus 50.702 for the interface checks. The vector Python and 11-cell notebook replays matched. Input licences and export restrictions are unchanged.
 
 ```bash
+(
+set -eu
+out=$(mktemp -d datasets/solver-replay.XXXXXXXX)
+echo "$out"
+py="$HOME/miniconda3/envs/fdtdx-gpu/bin/python"
+export CUDA_VISIBLE_DEVICES="" JAX_PLATFORMS=cpu PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 p=datasets/checkpoint-items-1-5
 j="$p/jellison-paired-limits"
 PYTHONPATH=.local/corner-fem-validation:src "$py" -m scripts.measure_strip_sampling_window datasets/strip-mode-area "$out/fem"
 export PYTHONPATH=src
 .venv/bin/python -m scripts.reduce_strip_sampling_window datasets/strip-mode-area "$out/fem" "$out/strip-sampling-window.json.gz"
 .venv/bin/python -m scripts.check_silicon_reserved "$p/jellison-source.yml" datasets/local-qualification-inputs/silicon-source-tables/Schinke.yml "$j/jellison_1992__k_100.csv" "$out/silicon-reserved.json.gz" --bundle "$out/extended.zip"
+cmp "$out/silicon-reserved.json.gz" docs/verification/silicon-reserved.json.gz
 .venv/bin/python -m scripts.check_silicon_calibration_block "$p/jellison-source.yml" "$j/jellison_1992__k_100.csv" "$j/jellison_1992.toml" datasets/independent-silicon-observations/isfh-alpha.zip "$out/silicon-calibration-block.json.gz"
-d=datasets/lossy-target-study
+d=datasets/lossy-target-study  # Recheck saved stages. For fresh solves use d="$out/lossy-target-study".
 s=datasets/vector-meep-step
 b=datasets/vector-mode-eme/cross-sections
 "$py" scripts/measure_lossy_target.py "$d" "$s" "$b"
 "$py" scripts/reduce_lossy_target.py "$d" "$s" "$b" "$out/vector-lossy-target.json.gz"
 "$py" scripts/check_lossy_interface.py "$d/interfaces" "$s" "$b" "$out/vector-lossy-interface.json.gz"
+)
 ```
 
 ## 13 December 2026 · Bend leakage, pulse isolation and vertical grating mesh
