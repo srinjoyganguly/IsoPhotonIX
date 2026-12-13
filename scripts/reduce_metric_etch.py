@@ -29,9 +29,9 @@ def verify_pair(data):
             raise ValueError("Mismatched GPU "+key)
 
 
-def verify_schedule(stage, role):
+def verify_schedule(stage, role, *, horizons=END_FS):
     perf = stage["performance"]
-    expected = [math.ceil(t*1e-15/DT) for t in range(360, END_FS[role]+1, 120)]
+    expected = [math.ceil(t*1e-15/DT) for t in range(360, horizons[role]+1, 120)]
     windows = perf["measured_windows"]
     if ([r["end"] for r in windows] != expected or stage["native_index_windows"] != expected
             or stage["window_fs"] != [n*DT*1e15 for n in expected]):
@@ -47,8 +47,8 @@ def verify_schedule(stage, role):
         check(row["performance"], row["end"]-row["start"])
 
 
-def clock(location, role, stage):
-    verify_schedule(stage, role)
+def clock(location, role, stage, *, horizons=END_FS, protocol=PROTOCOL):
+    verify_schedule(stage, role, horizons=horizons)
     stem = f"tidy3d-mirror-y-20nm-{role}-run-gpu"
     path = location / "native" / (stem+".json")
     telemetry = path.with_name(stem+"-telemetry.json")
@@ -76,7 +76,7 @@ def clock(location, role, stage):
             raise ValueError("Changed admission evidence")
     profile = plan["profile"]
     gpu = report["telemetry"]
-    if (plan["protocol_sha256"] != sha(PROTOCOL) or not plan["fits_at_profile"]
+    if (plan["protocol_sha256"] != sha(protocol) or not plan["fits_at_profile"]
             or profile["role"] != role or profile["native_cells"] != perf["cells"]
             or profile["device_kind"] != stage["device_kind"]
             or profile["required_free_mib"] > plan["at_profile"]["free_mib"]):
@@ -175,7 +175,7 @@ def projection_masks(native, control, refined):
 
 def analyze(root, folder):
     check = folder/"preflight.json"
-    preflight = verify_plan(root,check)
+    preflight = verify_plan(root,check,replay=True)
     old = axial_inputs(root)
     paths = [root/AXIAL, folder/CONTROL, folder/REFINED]
     data = [old]

@@ -84,6 +84,8 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
     time_limit=m['max_time_fs']*1e-15 if layout in ('tidy3d','lumerical') else (720.e-15 if stage=='settling' else 160.e-15)
     if study in studies.TERMINALS and layout=='tidy3d':
         time_limit=3600.e-15
+    if study==studies.COLLECTION and etch:
+        time_limit=etch.CONFIG_FS*1e-15
     cfg=fdtdx.SimulationConfig(time=time_limit,grid=grid,backend=backend,
                                courant_factor=etch.courant(grid) if etch else .96,dtype=jnp.float32,
                                symmetry=(0,0,0))
@@ -119,6 +121,8 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
     else:
         sx0,sx1=clipx(m['beam_x'],2*m['waist'])
         sx2,sx3=clipx(m['beam_x'],2.2*m['waist'])
+        if study==studies.COLLECTION and layout=='tidy3d':
+            sx2=studies.module(study).extend(x,xin0,sx2)
         sy0,sy1=indices(y,-1,1)
         sz0,sz1=indices(z,.13-.78,.13+.78)
         outx=coords(0,-m['taper']-m['buffer']/2)
@@ -253,11 +257,17 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
         from scripts.finite_metric_admission import accept
         accept(admission,nm,role,layout,study)
     target=jax.devices(device)[0]
+    if device=='gpu' and study==studies.COLLECTION:
+        probe=(jax.device_put(np.arange(4),target)**2).block_until_ready()
+        if 'NVIDIA' not in target.device_kind or probe.device!=target or int(probe.sum())!=14:
+            raise RuntimeError('Failed explicit NVIDIA placement check')
     host=jax.devices('cpu')[0]
     setup=host if stage=='plan' else target
     with jax.default_device(setup):
         _,cfg,key,native,arrays,m,coords=make(layout,nm,role,setup.platform,stage,domain,study)
         state=(jnp.array(0,dtype=jnp.int32),arrays)
+    if study==studies.COLLECTION and stage=='run':
+        studies.module(study).check_native(output.resolve().parents[2],m,coords)
     shape=m['half_y_shape']
     def evolve(st,last):
         return jax.lax.while_loop(lambda s:s[0]<last,lambda s:forward(s,cfg,native,key,record_detectors=True,

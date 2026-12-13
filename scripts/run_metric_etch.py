@@ -9,16 +9,23 @@ from scripts.measure_finite_metric import sha
 from scripts.metric_etch_refinement import CONTROL, DT, END_FS, PROTOCOL, REFINED, STUDIES
 
 
-def verify_plan(root, path):
+def verify_plan(root, path, *, replay=False):
     axial_inputs(root)
     check = read(path)
     protocol = read(PROTOCOL)
     if check["protocol_sha256"] != sha(PROTOCOL) or protocol["time_step_s"] != DT:
         raise ValueError("Stale etch registration")
     cases = check["study"]
+    expected = sha(Path(__file__).with_name("measure_finite_metric.py"))
+    # Reanalysis of the published vertical pair uses its original worker only.
+    # Fresh launches always require a matching current preflight.
+    if replay:
+        published = read(PROTOCOL.with_name("finite-fiber-etch-z.json"))
+        if sha(path)==published["preflight_sha256"]:
+            expected = published["worker_sha256"]
     for study, name in zip(STUDIES, ("control", "refined"), strict=True):
         record = cases[study]
-        if (record["worker_sha256"] != sha(Path(__file__).with_name("measure_finite_metric.py"))
+        if (record["worker_sha256"] != expected
                 or record["dt_seconds"] != DT or not 0 < record["courant_factor"] <= .96
                 or record["half_y_shape"] != protocol[name+"_half_y_shape"]):
             raise ValueError("Unregistered worker, time step or shape")

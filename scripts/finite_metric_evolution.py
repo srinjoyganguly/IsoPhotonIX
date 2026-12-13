@@ -10,6 +10,9 @@ def advance(compiled,initial,target,metadata,coords,ends,directory,observe,compi
     import jax.numpy as jnp
 
     checkpoint=Checkpoint(directory,metadata,target,ends)
+    # An interruption can occur after saving a window but before checking it.
+    if checkpoint.manifest and hasattr(duration,"validate_resume"):
+        duration.validate_resume(checkpoint)
     if checkpoint.manifest and target.platform=='gpu':
         # Restoring can transiently retain both the newly initialized and recorded dynamic fields.
         from scripts.finite_metric_admission import free_gpu
