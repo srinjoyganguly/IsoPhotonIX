@@ -251,3 +251,18 @@ test-results/
 /docs/verification/vector-eme-basis.json
 /docs/verification/vector-eme-supercell.json
 /docs/verification/vector-eme-step-basis-phase.json
+
+# Keep original December verification JSON files locally after offline restoration.
+/docs/verification/beamz-planar-studio.json
+/docs/verification/causal-film-studio.json
+/docs/verification/causal-layout.json
+/docs/verification/etched-profile-native.json
+/docs/verification/guide-sheet-combined.json
+/docs/verification/guide-sheet-modal-receivers.json
+/docs/verification/guide-sheet-two-band.json
+/docs/verification/open-vector-cross-sections.json
+/docs/verification/phase-polarization-independent-audit.json
+/docs/verification/scalar-wave-gpu.json
+/docs/verification/vector-eme-benchmark-browser.json
+/docs/verification/vector-eme-meep-native-flux.json
+/docs/verification/vector-eme-weak-mode-window.json
