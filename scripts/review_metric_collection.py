@@ -8,6 +8,7 @@ import numpy as np
 
 from scripts import metric_collection as experiment
 from scripts import reduce_metric_collection as crop
+from scripts.calibrate_finite_grating import normal_flux, return_window_status
 from scripts.check_metric_etch import read
 from scripts.measure_finite_metric import array_sha, sha
 from scripts.metric_etch_receiver import transfer
@@ -49,6 +50,7 @@ def intersection(old,wide,delta):
         errs=np.array([[experiment.relative(x,y) for x,y in zip(s,t,strict=True)]
                        for s,t in zip(a,b,strict=True)])
         result[key]=dict(bitwise_equal=bool(np.array_equal(a,b)),max_over_time=errs.max(axis=0).tolist(),
+                         aggregate_endpoint=experiment.relative(a[-1],b[-1]),
                          endpoint=errs[-1].tolist(),passed=(errs.max(axis=0)<=1e-5).tolist())
     return result
 
@@ -119,8 +121,40 @@ def verify_tail(meta,raw,count,decision):
         last=times[used][-1]
         tails.append(float(np.max(trace[times[used]>=last-60])/np.max(trace)))
     np.testing.assert_allclose(tails,decision["energy_tail_fractions"],rtol=1e-12,atol=0)
-    if decision["qualified"] and (max(tails[-2:])>=1e-4 or meta["window_fs"][count-2]<=meta["source_ends_fs"]):
+    passed=max(tails[-2:])<1e-4 and meta["window_fs"][count-2]>meta["source_ends_fs"]
+    if decision["qualified"] and not passed:
         raise ValueError("Ineligible energy decay")
+    return passed
+
+
+def check_duration(pair,basis,role,count,decision):
+    """Rebuild the archived DFT stopping decision, including the original-duration checkpoint."""
+    meta,raw=pair[role]
+    energy=verify_tail(meta,raw,count,decision)
+    mr,ref=pair["reference"]
+    if role=="reference":
+        v=ref["upper"][count-3:count,...,0]*np.sqrt(crop.edge_lengths(ref,{}))
+        def norm(x):
+            return np.sqrt(np.sum(abs(x.astype(complex))**2,axis=(2,3,4)))
+        drift=np.max(norm(np.diff(v,axis=0))/norm(v[1:]),axis=0)
+        series=np.stack([-normal_flux(x,1.) for x in v])
+        info={"max_incident_relative_l2":drift.tolist()}
+        acceptable=max(drift)<=.002
+        key="relative_power_changes"
+    else:
+        last={k:raw[k][count-3:count] for k in ("upper","output")}
+        obs=spectral({"reference":(mr,dict(ref,upper=ref["upper"][-1:])),
+                      "device":(meta,dict(raw,**last))},basis)
+        series=obs["s21"]
+        gate=return_window_status(obs["s11"],mr["duration"]["max_incident_relative_l2"])
+        info={"return_gate":gate,"normalization_reference_sha256":mr["raw_sha256"]}
+        acceptable=all(gate["amplitude_qualified"])
+        key="relative_guide_changes"
+    steps=np.max(abs(np.diff(series,axis=0)),axis=1)/np.max(abs(series[1:]),axis=1)
+    info[key]=steps.tolist()
+    info["qualified"]=bool(energy and acceptable and max(steps)<.002)
+    if any(decision[k]!=v for k,v in info.items()):
+        raise ValueError("Duration decision differs from measured fields")
 
 
 def profile_log(memory,worker):
@@ -241,9 +275,10 @@ def analyze(root):
                 or plan["stage"][role]["metadata"]["worker_sha256"]!=meta["worker_sha256"]):
             raise ValueError("Changed prefix receipt")
         checks=intersection(fields,coords,delta)
-        verify_tail(meta,coords,n,receipt["duration"])
-        verify_tail(meta,coords,len(meta["window_fs"]),meta["duration"])
-        if set(checks)!=set(receipt["relative_l2"]) or not all(0<=v<=1e-5 for v in receipt["relative_l2"].values()):
+        check_duration(wide,basis,role,n,receipt["duration"])
+        check_duration(wide,basis,role,len(meta["window_fs"]),meta["duration"])
+        if (receipt["relative_l2"]!={k:v["aggregate_endpoint"] for k,v in checks.items()}
+                or not all(0<=v<=1e-5 for v in receipt["relative_l2"].values())):
             raise ValueError("Ineligible intersection receipt")
         intersections[role]=dict(checkpoint=receipt,common=checks)
         if not all(all(v["passed"]) for v in checks.values()):

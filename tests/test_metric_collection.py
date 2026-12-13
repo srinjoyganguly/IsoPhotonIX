@@ -129,3 +129,17 @@ class Collection(unittest.TestCase):
         data["energy_history"][-1]=trace
         with self.assertRaises(ValueError):
             verify_tail(meta,data,4,dict(verdict,energy_tail_fractions=[1e-6,1e-6,1.]))
+
+    def test_device_prefix_dft_decision_is_recomputed(self):
+        from scripts import review_metric_collection as audit
+        ref=dict(raw_sha256="ref",duration=dict(max_incident_relative_l2=[0.]*5))
+        raw=dict(upper=np.zeros((3,5)),output=np.zeros((3,5)))
+        pair={"reference":(ref,raw),"device":({},raw)}
+        series={"s11":np.full((3,5),.01),"s21":np.ones((3,5))}
+        saved=dict(return_gate=audit.return_window_status(series["s11"],[0.]*5),
+                   normalization_reference_sha256="ref",relative_guide_changes=[0.,0.],qualified=True)
+        with patch.object(audit,"verify_tail",return_value=True),patch.object(audit,"spectral",return_value=series):
+            audit.check_duration(pair,None,"device",3,saved)
+            for key,value in (("qualified",False),("relative_guide_changes",[0.,.001]),("return_gate",{})):
+                with self.assertRaises(ValueError):
+                    audit.check_duration(pair,None,"device",3,dict(saved,**{key:value}))
