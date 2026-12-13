@@ -266,3 +266,13 @@ test-results/
 /docs/verification/vector-eme-benchmark-browser.json
 /docs/verification/vector-eme-meep-native-flux.json
 /docs/verification/vector-eme-weak-mode-window.json
+/docs/verification/beamz-planar-cpu-replay.json
+/docs/verification/beamz-planar-failed-gap-replay.json
+/docs/verification/beamz-planar-gpu-replay.json
+/docs/verification/beamz-planar-shapes-replay.json
+/docs/verification/guide-sheet-final-cycles-product.json
+/docs/verification/guide-sheet-point-receivers.json
+/docs/verification/guide-sheet-source-controls.json
+/docs/verification/guide-sheet-source-mesh.json
+/docs/verification/guide-sheet-two-band-product.json
+/docs/verification/planar-eme-studio.json
