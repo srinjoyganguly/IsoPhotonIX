@@ -3,9 +3,10 @@ import unittest
 
 import numpy as np
 
-from scripts.metric_etch_receiver import centers, project, remap
+from scripts.metric_etch_receiver import centers, longitudinal, project, remap
+from scripts.metric_etch_refinement import DT
 from scripts.qualify_finite_metric import as_complex
-from scripts.reduce_metric_etch import compare
+from scripts.reduce_metric_etch import compare, projection_masks, verify_schedule
 
 
 class EtchMeasurement(unittest.TestCase):
@@ -34,7 +35,7 @@ class EtchMeasurement(unittest.TestCase):
     def test_phase_wrap_and_weak_reflection_limits(self):
         def record(guide, returned):
             return dict(spectrum=dict(s21=as_complex(guide),s11=as_complex(returned),
-                                      weak_return_time=dict(phase_qualified=[True]*5)),
+                                      weak_return_time=dict(phase_qualified=[True]*5, amplitude_qualified=[True]*5)),
                         temporal_aperture_power_qualified=[True,False,True,True,True],
                         guide_time_phase_qualified=[True]*5,phase_anchor_qualified=[True]*5)
         a = np.full(5, .3*np.exp(1j*(np.pi-.04)))
@@ -45,3 +46,58 @@ class EtchMeasurement(unittest.TestCase):
         self.assertEqual(result["phase_pass"],[True,False,False,True,True])
         self.assertEqual(result["power_pass"],[True,False,True,False,True])
         self.assertEqual(result["weak_return"]["phase_available"],[False,False,True,True,True])
+        left, right = record(a,r), record(b,r+.003)
+        left["phase_anchor_qualified"][2] = False
+        right["spectrum"]["weak_return_time"]["amplitude_qualified"][3] = False
+        gate = compare(left,right)["weak_return"]
+        self.assertEqual(gate["amplitude_pass"],[True,False,False,False,True])
+        self.assertEqual(gate["phase_delta_rad"][:4],[None]*4)
+
+    def test_projection_requires_same_wavelength_across_three_receivers(self):
+        arms = [dict(power_pass=[True]*5, phase_pass=[True]*5,
+                     vendor_pass=[False]*5, weak_return={"amplitude_pass":[False]*5}) for _ in range(3)]
+        for row, power, phase in zip(arms, (2, 0, 3), (3, 1, 0), strict=True):
+            row["power_pass"][power] = False
+            row["phase_pass"][phase] = False
+        result = projection_masks(*arms)
+        self.assertEqual(result["power_pass"], [False, True, False, False, True])
+        self.assertEqual(result["phase_pass"], [False, False, True, False, True])
+        self.assertEqual(result["joint_pass"], [False, False, False, False, True])
+        arms[1]["power_pass"].pop()
+        with self.assertRaises(ValueError):
+            projection_masks(*arms)
+
+    def test_longitudinal_complex_change_survives_unity_overlap(self):
+        edges = np.linspace(0.,1.,6)
+        def sample(launch, scale):
+            incident = np.zeros((5,6,5,5),complex)
+            incident[:,1] = incident[:,3] = launch
+            field = np.zeros((3,5,6,5,5),complex)
+            field[:,:,0] = launch*scale
+            return dict(fields=field,incident=incident,top=(edges,edges),z=edges,
+                        gauge=np.full(5,launch/abs(launch)))
+        weight = np.full((5,5),1/25)
+        target = sample(1,1)
+        for factor in (1.,1j,2.):
+            fidelity,delta = longitudinal(sample(2j,factor),target,weight)
+            np.testing.assert_allclose(fidelity[0],1.)
+            np.testing.assert_allclose(delta[0],abs(factor-1),atol=1.e-14)
+            self.assertEqual(fidelity[1], [None]*5)
+            self.assertEqual(delta[1], [None]*5)
+
+    def test_registered_clock_rejects_shifted_step_and_grid(self):
+        ends = [10001, 13334, 16667]
+        def measured(n):
+            return dict(steps=n, dt_seconds=DT, simulated_time_fs=n*DT*1e15, grid_shape=[2,3,4],
+                        cells=24, device="cuda:0", platform="gpu")
+        windows = [dict(start=i,end=j,performance=measured(j-i)) for i,j in zip([0]+ends[:-1],ends,strict=True)]
+        receipt = dict(native_index_windows=ends.copy(),window_fs=[t*DT*1e15 for t in ends],half_y_shape=[2,3,4],
+                       actual_execution_device="cuda:0",performance=dict(**measured(ends[-1]),measured_windows=windows))
+        verify_schedule(receipt,"reference")
+        for row,key in ((windows[0],"end"),(windows[1]["performance"],"cells"),(receipt["performance"],"dt_seconds"),
+                        (receipt["performance"],"simulated_time_fs"),(receipt["native_index_windows"],1)):
+            value = row[key]
+            row[key] += 1
+            with self.assertRaises(ValueError):
+                verify_schedule(receipt,"reference")
+            row[key] = value

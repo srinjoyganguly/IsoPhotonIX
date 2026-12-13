@@ -90,6 +90,31 @@ def transfer(origin, receiver):
     return history[-1], stable, stable & (phase <= .05) & (abs(history[-1]) >= .02)
 
 
+def longitudinal(origin, receiver, area):
+    """Measured Ex and Hx relative to the fixed target, after incident calibration only."""
+    def calibrated(plane):
+        x, y = plane["top"]
+        beam = widths(x, True)[:,None]*widths(y, True)[None,:]
+        power = -normal_flux(plane["incident"]*np.sqrt(beam), 1.)
+        if not np.all(power > 0) or not np.allclose(abs(plane["gauge"]), 1):
+            raise ValueError("Invalid input gauge or power")
+        return plane["fields"][-1]/(np.sqrt(power)*plane["gauge"])[:,None,None,None]
+
+    a = remap(calibrated(origin), origin["z"], receiver["z"])
+    b = calibrated(receiver)
+    norm = lambda v: np.sum(area*abs(v)**2,axis=(-2,-1))
+    fidelity, relative = [], []
+    for k in (0, 3):
+        x,y = a[:,k], b[:,k]
+        u,v = norm(x),norm(y)
+        inner = np.sum(area*x.conj()*y,axis=(-2,-1))
+        diff = norm(x-y)
+        valid = (u > 0) & (v > 0)
+        fidelity.append([float(abs(inner[i])**2/(u[i]*v[i])) if ok else None for i,ok in enumerate(valid)])
+        relative.append([float(np.sqrt(diff[i]/v[i])) if ok else None for i,ok in enumerate(valid)])
+    return fidelity, relative
+
+
 def overlap(origin, receiver):
     """Weighted SDK basis fidelity and longitudinal E and H mismatch in the common phase gauge."""
     basis = remap(origin["mode"], origin["z"], receiver["z"])
@@ -97,17 +122,12 @@ def overlap(origin, receiver):
     area = widths(receiver["y"], True)[:,None]*widths(receiver["z"], False)[None,:]
     dot = lambda a, b: (area*a.conj()*b).sum(axis=(-3,-2,-1))
     fidelity = abs(dot(basis,target))**2 / (dot(basis,basis)*dot(target,target)).real
-    longitudinal = target[:,:,:1]
-    difference = basis[:,:,:1] - longitudinal
-    ratio = np.sqrt(dot(difference,difference).real / dot(longitudinal,longitudinal).real)
-    a = remap(origin["fields"][-1], origin["z"], receiver["z"])
-    b = receiver["fields"][-1]
-    longitudinal = []
-    for k in (0, 3):
-        x, y = a[:,k:k+1], b[:,k:k+1]
-        longitudinal.append((abs(dot(x,y))**2 / (dot(x,x)*dot(y,y)).real).tolist())
+    ex_hx = target[:,:,:1]
+    difference = basis[:,:,:1] - ex_hx
+    ratio = np.sqrt(dot(difference,difference).real / dot(ex_hx,ex_hx).real)
+    measured, relative = longitudinal(origin, receiver, area)
     return dict(mode_overlap_squared_E_H=fidelity.tolist(),longitudinal_mode_relative_l2_Ex_Hx=ratio.tolist(),
-                longitudinal_field_overlap_squared_Ex_Hx=longitudinal)
+                longitudinal_field_overlap_squared_Ex_Hx=measured, longitudinal_field_relative_l2_Ex_Hx=relative)
 
 
 def common(before, after, data, use_control):
