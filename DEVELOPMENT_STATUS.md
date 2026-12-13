@@ -100,6 +100,33 @@ The grating used **2,601.039 CUDA s**, 3,315.311 s for acquisition including res
 
 **Etch cleanup.** After verifying duplicate analysis files and retaining the original log, removed duplicate receipts, a duplicate SDK log and an empty log. Etch subtree allocated/apparent bytes 722,468,864 / 722,084,015 → 722,432,000 / 722,056,502. Four new raw archives (721,749,501 apparent bytes), admissions, timing and provenance remain. No resume state.
 
+### Checkpoint verification and cleanup
+
+[GitHub Actions for the experiment revision](https://github.com/srinjoyganguly/IsoPhotonIX/actions/runs/49141087661) passed at `b1af4cd`, including a clean install and browser launch. Scope remains #1 and #2. No app or GPU worker left running and no release. The branch contains code, small verification records and timing data. Multi-gigabyte field archives and diagnostic logs remain local.
+
+- `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v` after the final coefficient regression reported 879 entries, 805 passes and 74 environment-dependent skips. All 30 metric tests passed. Replayed the skipped names with `PYTHONPATH=tests:src:. python -m unittest -v` using the corresponding existing interpreters. The first scientific run hit two import errors because its interpreter lacks FastAPI. Retained the log. Retried the two API tests using the project interpreter with the scientific site-packages path appended for SciPy. Both passed. The remaining scientific selection passed 63 tests (55 entries including three modules that expand after import), with JAX explicitly on CPU for analysis. The isolated Meep/MPB worker passed all 17 tests in 733.232 s. These were separate validation tests. No GPU acquisition was replaced by a CPU calculation.
+- `git diff --check bcc35cb`, `scripts/check_benchmark_manifest.py` (57 records), `scripts/check_guide_links.py` (1,535 local links) and `scripts/check_size_budget.py --verify-archives` passed. Verified the exported CSV files for 504 ring windows, five wavelengths and 13 acquisitions. Corrected the initial empty receiver and clean-checkout import issue as recorded above. Scientific failures remain open in the table.
+- Final cleanup removed three verified project bytecode files and two passing test transcripts after retaining the results, skips and hashes. Checked ownership, path, link count and source identity first. Recovered **397,312 allocated / 384,540 apparent bytes**. Preserved all 93 original runs, negative results, environments and builds. The following WSL filesystem measurements precede the final status commit. The directories overlap and hard links can be shared across rows. Windows exports are outside the checkout. No host virtual-disk compaction.
+
+| Location | Before, allocated / apparent bytes | After, allocated / apparent bytes |
+| --- | ---: | ---: |
+| Checkout | 18,106,621,952 / 17,878,435,838 | 18,106,224,640 / 17,878,051,298 |
+| Git | 766,820,352 / 754,081,765 | unchanged |
+| Managed datasets | 12,397,576,192 / 12,362,059,055 | 12,397,273,088 / 12,361,760,889 |
+| Ring experiment | 1,539,121,152 / 1,539,002,291 | 1,538,818,048 / 1,538,704,125 |
+| Etch experiment | 722,432,000 / 722,056,502 | unchanged |
+| Experiment logs | 380,928 / 333,127 | 77,824 / 34,961 |
+| Protected runs | 1,094,045,696 / 1,090,511,812 | unchanged |
+| Build | 4,747,264 / 4,162,484 | unchanged |
+| Wheel store | 19,767,296 / 19,749,558 | unchanged |
+| Frontend output | 1,802,240 / 1,674,129 | unchanged |
+| QA staging | 85,102,592 / 82,204,508 | unchanged |
+| Project environment | 254,877,696 / 239,325,305 | unchanged |
+| Local solver state | 3,472,392,192 / 3,319,774,416 | unchanged |
+| CUDA environment | 6,528,086,016 / 6,444,401,554 | unchanged |
+| User cache | 6,778,810,368 / 6,754,919,555 | unchanged |
+| Managed scratch | 4,096 / 0 | unchanged |
+
 ## 13 December 2026 · Directional ring fields and axial taper
 
 **Scope and starting state.** Starting at `2049d83` on the existing WSL2 checkout, test the first two controls in the engineering review. The existing CUDA interpreter verified JAX 0.10.2 on the NVIDIA GeForce RTX 3080 Ti Laptop GPU (16,384 MiB, driver 621.47). The local app is shut. The two optical experiments have exclusive sequential use of the GPU. No dependency change.
