@@ -281,3 +281,4 @@ test-results/
 /docs/verification/project-field-parity.json
 /docs/verification/project-modal-gpu.json
 /docs/verification/mask-drc-klayout.json
+/docs/verification/uniaxial-slab.json

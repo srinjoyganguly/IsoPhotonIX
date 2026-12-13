@@ -3533,6 +3533,18 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-13",
       "lossless_offline_copy": "docs/verification/mask-drc-klayout.json.gz"
+    },
+    {
+      "path": "docs/verification/uniaxial-slab.json",
+      "revision": "12a51a13a308522a7591e9f2b3633e8f0d746f7a",
+      "title": "Initial uniaxial slab measurements",
+      "bytes": 149987,
+      "sha256": "5698d4eeb54ce74be96c7191f12b005e4f2707c86f5abc36e7395095777aae8e",
+      "git_blob": "d1bf62cb760c5e45ea1b398eaef24a0b5cce2a73",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-13",
+      "lossless_offline_copy": "docs/verification/uniaxial-slab.json.gz"
     }
   ],
   "calibration_arrays": {
