@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-circuit-rail-offset-resources-v1",
+  "protocol_sha256": "52919d5c202e5e8b0d7717192dbf9428388ce2632a66ec34f8269e40230ed547",
+  "worker_sha256": "c09a30998b0e2e3e756add2e1116ca1a60229ba02f155ae07c8aba1f582e2a8a",
+  "change": "Scheduling only. After six uniform and six r32 guide checkpoints, increase from two to at most four single-thread CPU workers on separate physical cores with 4 GiB combined worker budget. The first r32 guide stages took 52 to 73 s. Measured peak RSS was below 145 MiB per worker with 27 GiB available. No numerical settings, axes, observables, inputs, tolerances or outputs changed.",
+  "partition": "Keep original lanes on all uniform and r32/r36 guide jobs. Assign only r40 guide jobs to the two new lanes, split by the original alternating order. Each lane owns disjoint stages. Original loops already running without resume stop on the exclusive-directory guard at their first completed r40 guide, before acquisition. Preserve both exit logs. Verify all 78 stage receipts and field hashes before reduction.",
+  "fresh_replay": "Run python -m scripts.dispatch_rail_offset ROOT --lane N --cpu C once per N in 0,1,2,3 using the Meep interpreter with one distinct logical CPU C per lane. Existing checkpoints require --resume and matching identities. Set CUDA_VISIBLE_DEVICES empty, JAX_PLATFORMS=cpu, OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1. Then use python -m scripts.review_rail_offset ROOT NEW.json.gz."
+}

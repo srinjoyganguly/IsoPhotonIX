@@ -1,0 +1,7 @@
+{
+  "parent_sha256":"755f97188c49d4199471b0d4fb9132d23e10670f823445aca15daa7db9687372",
+  "registered":"13 December 2026 before either silicon calculation, after inspecting only the wavelength grid below 740 nm.",
+  "control":"At every exact Schinke match of a fresh Jellison holdout, compare all three predictions directly against the independent source using the unchanged gates. No Schinke samples enter the extended fit. Distinguish transfer from interpolation and evaluate whether the two central k values admit a single prediction. Use no temperature correction.",
+  "shared_reserved_nm":[640,670,700,730],
+  "Schinke.yml":"24d4d9e669629b0d0f6ada5fb7ea332cf9199d5c928c74b1b524ca3974fbdcb3"
+}

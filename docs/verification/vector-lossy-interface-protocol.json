@@ -1,0 +1,7 @@
+{
+  "question": "Can the choice of silicon interface samples account for the residual index and absorption error on an unchanged nonuniform mesh?",
+  "scope": "Follow-up after the registered target test. Keep vector-lossy-tidy-protocol.json r40 and r80 binary controls, 3 um span, target 1.80, k=0 and 0.001. One double-precision local Tidy3D 2.11.2 CPU mode. Retain PML, wavelength, nominal 500 x 220 nm rectangle, material values and aperture.",
+  "intervention": "First inject the actual sampled complex Ex/Ey/Ez binary permittivities via CustomAnisotropicMedium and verify matrix-input equivalence. Then change only the interface tensor using vector-lossy-shared-tensor-protocol.json on the original fitted axes. Half-index dual cells use the two bracketing nodes. Node duals run between adjacent cell centers. Each component's integrated silicon fraction must recover 0.110 um2 within 1e-12. Require maximum complex sample error <=2e-5 in both arms.",
+  "limits": "Retain balanced E/H >=0.95 vs native r40 tracker, same-mesh native, original binary and within each k pair and mesh contrast. Require injected binary vs original index and incremental absorption relative errors <=1e-5 and E/H >=0.99999 for interpretation. Keep 0.5% index over both k and 5% incremental loss against native using external denominator, 0.5% and 3% mesh using finer denominator. Keep controls and failures. Shared constitutive rule tests sensitivity to interface discretization only.",
+  "target_protocol_sha256": "0ae824eb5eaf6e8183a9e8ee70748c83309d8aa67e91b6efad83d3770ce13d9f"
+}
