@@ -12,6 +12,7 @@ class RingTimingExportTest(unittest.TestCase):
     def test_csv_matches_native_acquisition_sets_and_totals(self):
         output = io.StringIO()
         export(EVIDENCE, output)
+        self.assertEqual((EVIDENCE / "ring-gpu-acquisitions.csv").read_bytes(), output.getvalue().encode())
         rows = list(csv.DictReader(io.StringIO(output.getvalue())))
         expected = {}
         for source, records in [
