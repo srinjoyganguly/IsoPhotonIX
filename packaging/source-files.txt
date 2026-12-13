@@ -137,6 +137,7 @@ docs/verification/measured-material-film.json
 docs/verification/measured-material-refined-film.json
 docs/verification/measured-material-studio.json
 docs/verification/native-tir-material-termination.json
+docs/verification/numerical-vector-format.json
 docs/verification/periodic-independent-audit.json
 docs/verification/periodic-pair-protocol.json
 docs/verification/periodic-pair-studio.json
@@ -209,6 +210,8 @@ docs/verification/strip-vector-sweep-replays.json
 docs/verification/strip-vector-sweep-studio.json
 docs/verification/strip-vector-sweep.json
 docs/verification/tidy3d-local-plugin-check.json
+docs/verification/uniaxial-slab-refinement.json.gz
+docs/verification/uniaxial-slab.json.gz
 docs/verification/v011-a3-release.json
 docs/verification/v011-a3-wheel-install.json
 docs/verification/v011-browser-resume.json
@@ -576,6 +579,7 @@ tests/test_ring_gpu_timings.py
 tests/test_ring_loaded_paths.py
 tests/test_slab_modes.py
 tests/test_source_distribution.py
+tests/test_spectral_archive.py
 tests/test_strip_mode_area.py
 tests/test_strip_mode_sweep.py
 tests/test_upper_ring_network.py

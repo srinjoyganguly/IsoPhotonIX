@@ -7,6 +7,7 @@ After extracting the source archive, the following checks read local files. Run 
 ```sh
 python scripts/check_sdist_contents.py --tree .
 python scripts/check_benchmark_manifest.py
+python scripts/format_spectral_evidence.py --verify
 PYTHONPATH=src:. python -m unittest discover -s tests -v
 ```
 

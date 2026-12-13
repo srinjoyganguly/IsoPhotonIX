@@ -14,7 +14,9 @@ from backend.vendor_grating_sources import CASES,EXPORT,ROOT,SOURCE,TREE,project
 class FullGratingSources(unittest.TestCase):
     def test_plain_package_and_corrupt_project_member(self):
         project=project_files(ROOT)
-        self.assertEqual(len(project),22)
+        self.assertEqual(len(project),21)
+        formatter='scripts/format_spectral_evidence.py'
+        self.assertNotIn(formatter,project)
         indexes=json.loads((ROOT/BASE/'compact-40-members.json').read_bytes())
         with TemporaryDirectory() as stage:
             root=Path(stage)
@@ -24,6 +26,9 @@ class FullGratingSources(unittest.TestCase):
             for name in names:
                 dst=root/name;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes((ROOT/name).read_bytes())
             available,_=sources(root)
+            self.assertEqual(len(available),68)
+            self.assertEqual(sha256(available[formatter]).hexdigest(),
+                             '45bfff2e424d0ea0e10a62c6bd9ec878f1171188efdd20c95097a85d563f677d')
             files={name:sha256(data).hexdigest() for name,data in sorted(available.items())}
             self.assertEqual(sha256(json.dumps(files,separators=(',',':')).encode()).hexdigest(),TREE)
             expected=json.loads((root/EXPORT).read_bytes())['cases']

@@ -23,9 +23,15 @@ def readable_spectral_json(document):
 
 def historical_bytes(path, record):
     """Restore and authenticate the exact historical serialization of a stored spectrum."""
+    import gzip
     import hashlib
 
-    current = path.read_bytes()
+    # An altered unpacked copy must still fail even when a valid archive is present.
+    try:
+        current = path.read_bytes()
+    except FileNotFoundError:
+        with gzip.open(path.with_suffix(path.suffix + ".gz"), "rb") as source:
+            current = source.read(record["stored_bytes"] + 1)
     if len(current) != record["stored_bytes"] or hashlib.sha256(current).hexdigest() != record["stored_sha256"]:
         raise ValueError(f"Stored spectrum does not match its published identity: {path.name}")
     original = (json.dumps(json.loads(current), indent=2, allow_nan=False) + "\n").encode()
