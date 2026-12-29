@@ -36,7 +36,7 @@ class RingTimingExportTest(unittest.TestCase):
             if not holdout.is_file():continue
             for stage,raw in json.loads(holdout.read_bytes())["native_timings"].items():
                 expected[holdout.name,stage]=raw["acquisition_id"],raw["cuda_event_elapsed_seconds"]
-        for source in ("ring-directional-cuts.json.gz", "ring-junction.json.gz"):
+        for source in ("ring-directional-cuts.json.gz", "ring-junction.json.gz", "ring-arm.json.gz"):
             with gzip.open(EVIDENCE / source) as f:
                 records = json.load(f)["records"]
             for record in records:
@@ -44,6 +44,11 @@ class RingTimingExportTest(unittest.TestCase):
                     raw = stage["performance"]
                     key = source, f"r{record['mesh']}-{stage['role']}"
                     expected[key] = raw["acquisition_id"], raw["cuda_event_elapsed_seconds"]
+        with gzip.open(EVIDENCE / "ring-arm.json.gz") as f:
+            for entry in json.load(f)["excluded"]:
+                self.assertGreater(entry["telemetry_timeouts"],0)
+                raw = entry["performance"]
+                expected[("ring-arm.json.gz",entry["stage"])] = raw["acquisition_id"],raw["cuda_event_elapsed_seconds"]
         source = "bend-isolation.json.gz"
         with gzip.open(EVIDENCE / source) as f:
             study = json.load(f)

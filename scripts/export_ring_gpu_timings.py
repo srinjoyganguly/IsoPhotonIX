@@ -18,8 +18,10 @@ FIELDS = (
 
 
 def native_times(report, source):
-    if source in ("bend-isolation.json.gz", "ring-junction.json.gz"):
-        scope = "complete single-junction worker" if source.startswith("ring-") else "complete short-pulse worker"
+    if source in ("bend-isolation.json.gz", "ring-junction.json.gz", "ring-arm.json.gz"):
+        scope = {"ring-arm.json.gz":"complete arm displacement worker",
+                 "ring-junction.json.gz":"complete single-junction worker",
+                 "bend-isolation.json.gz":"complete short-pulse worker"}[source]
         for record in report["records"]:
             for entry in record["stages"]:
                 stage = f"r{record['mesh']}-{entry['role']}"
@@ -27,7 +29,7 @@ def native_times(report, source):
         for entry in report["excluded"]:
             if entry.get("steps") == 0:  # Rejected source before propagation, retained in the receipt.
                 continue
-            yield entry["stage"], entry["performance"], entry["worker_wall_seconds"], "excluded empty aperture"
+            yield entry["stage"], entry["performance"], entry["worker_wall_seconds"], (entry["reason"] if source=="ring-arm.json.gz" else "excluded empty aperture")
     elif source == "ring-directional-cuts.json.gz":
         for record in report["records"]:
             for entry in record["stages"]:
@@ -69,7 +71,7 @@ def rows(base):
     sources=["loaded-ring-x-registration.json", "loaded-ring-direction.json", "ring-upper-response.json",
              "ring-smooth-control.json", "ring-gentle-control.json"]
     sources.extend(v for v in ("ring-phase-holdout.json","ring-vertical-device.json","ring-vertical-r20-device.json","ring-matched-wall-device.json","ring-matched-wall-r24-device.json","ring-r28-device.json","ring-r24-duration.json","ring-frequency-azimuth-original.json","ring-frequency-azimuth-revised.json") if (base/v).is_file())
-    sources.extend(["ring-directional-cuts.json.gz","bend-isolation.json.gz","ring-junction.json.gz"])
+    sources.extend(["ring-directional-cuts.json.gz","bend-isolation.json.gz","ring-junction.json.gz","ring-arm.json.gz"])
     for source in sources:
         data = (base / source).read_bytes()
         report = json.loads(gzip.decompress(data) if source.endswith(".gz") else data)
