@@ -113,6 +113,10 @@ class DatasetCatalogTests(unittest.TestCase):
         self.restore_verified('finite-fiber-compact-meep',
                               'f434da9d2b97b6259c0626654e2f408efb050496bfc4e2cd6bdfe439ff86f416')
 
+    def test_guide_windows_restore_without_checkout_history(self):
+        self.restore_verified('guide-sheet-final-cycles',
+                              '384f3d4a51cf1ecdb60bcee005e18b51ceb93c6bdbaeba622c6c53b2834d0baf')
+
     def restore_verified(self, study, expected):
         from backend.dataset_catalog import restore_arrays
         from hashlib import sha256
