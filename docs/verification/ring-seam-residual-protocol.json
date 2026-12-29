@@ -1,0 +1,6 @@
+{
+ "scope":"Retrospective Item 1 test on seven already measured -y cuts. The discrepancy grows into the changed continuation. Test an explanation on the unaltered negative-y side and at the tangent. No model correction or change to gates.",
+ "source":"bc49eb31b2a0aafd94f3023e0b3f2ac1cc1aec684ce0a2029994f3d481e7f542",
+ "prediction":"If the discrepancy is mainly a change in the amplitude and phase of the same field, a single best complex scale multiplying open O should leave at most 0.15 balanced error against single S for every originally eligible spectrum in the original and wide apertures on both meshes. Use separate E/H normalisation by S power norms, average their squares. Also report unity-gain phase-only and real pulse gain-only residuals. These optimistic in-sample lower bounds cannot qualify a predictive correction.",
+ "flux":"For D=S-O report signed -y self flux P(D) and the mixed contribution P(S)-P(O)-P(D), both normalised by |P(S)|. Test whether P(D) < 0 and the mixed term has the sign of the observed difference and larger absolute value than the self term. Include the inherited pulse windows, full seven-cut profile, fixed masks and all failures. No inference of modal direction or power from the sign alone."
+}
