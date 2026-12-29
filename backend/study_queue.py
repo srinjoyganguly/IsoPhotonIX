@@ -104,17 +104,12 @@ def _gpu_memory():
 
 
 def capacity(device, directory):
-    values = {}
-    for line in Path('/proc/meminfo').read_text().splitlines():
-        key, _, value = line.partition(':')
-        if key in ('MemAvailable', 'MemTotal'):
-            values[key] = int(value.split()[0]) // 1024
+    from .solver_environment import host_memory_bytes
+    total, free = host_memory_bytes(use_cgroups=device == 'gpu')
     disk = shutil.disk_usage(directory)
-    result = {'host_total_mib': values['MemTotal'], 'host_free_mib': values['MemAvailable'],
+    result = {'host_total_mib': total//MIB, 'host_free_mib': free//MIB,
               'disk_total_mib': disk.total//MIB, 'disk_free_mib': disk.free//MIB}
     if device == 'gpu':
-        from .solver_environment import available_host_bytes
-        result['host_free_mib'] = min(result['host_free_mib'], available_host_bytes()//MIB)
         identifier, total, free = _gpu_memory()
         result.update(gpu_uuid=identifier, gpu_total_mib=total, gpu_free_mib=free)
     return result

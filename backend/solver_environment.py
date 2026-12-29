@@ -107,15 +107,19 @@ def extended_grid(config):
     return grid
 
 
-def available_host_bytes():
-    line, = (s for s in Path("/proc/meminfo").read_text().splitlines() if s.startswith("MemAvailable:"))
-    _, count, unit = line.split()
-    if unit != "kB":
-        raise ValueError("Missing host memory units")
-    available = int(count)*1024
+def host_memory_bytes(*, use_cgroups=True):
+    """Return effective total and current headroom, including ancestor memory limits."""
+    lines = Path("/proc/meminfo").read_text().splitlines()
+    def read(name):
+        line, = (s for s in lines if s.startswith(name + ":"))
+        _, count, unit = line.split()
+        if unit != "kB":
+            raise ValueError("Missing host memory units")
+        return int(count)*1024
+    total, available = read("MemTotal"), read("MemAvailable")
     # Include every finite ancestor of the process's cgroup v2, including containers.
     root = Path("/sys/fs/cgroup")
-    if (root/"cgroup.controllers").exists():
+    if use_cgroups and (root/"cgroup.controllers").exists():
         path, = (s[3:] for s in Path("/proc/self/cgroup").read_text().splitlines() if s.startswith("0::/"))
         if ".." in Path(path).parts:
             raise ValueError("Unknown memory cgroup")
@@ -126,11 +130,16 @@ def available_host_bytes():
             if maximum.exists():
                 limit = maximum.read_text().strip()
                 if limit != "max":
-                    available = min(available,int(limit)-int((group/"memory.current").read_text()))
+                    total = min(total, int(limit))
+                    available = min(available, int(limit)-int((group/"memory.current").read_text()))
             if group == root:
                 break
             group = group.parent
-    return available
+    return total, max(0, available)
+
+
+def available_host_bytes():
+    return host_memory_bytes()[1]
 
 
 def capacity_ok(readings):

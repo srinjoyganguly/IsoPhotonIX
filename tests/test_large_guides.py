@@ -104,6 +104,35 @@ class LargeGuideTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             resource_state(req,dict(stats,host_total_mib=7000),"gpu")
 
+    @patch("backend.study_queue._gpu_memory", return_value=("GPU-test", 16384, 16000))
+    def test_ancestor_limits_distinguish_impossible_from_busy(self, _gpu):
+        from tempfile import TemporaryDirectory
+        from backend.study_queue import capacity, resource_state, MIB
+        req = dict(planning_memory_mib=128, planning_disk_mib=32, minimum_free_mib={"host":8192})
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            group = root/"sys/fs/cgroup"
+            leaf = group/"parent/worker"
+            leaf.mkdir(parents=True)
+            (group/"cgroup.controllers").touch()
+            (root/"proc/self").mkdir(parents=True)
+            (root/"proc/self/cgroup").write_text("0::/parent/worker\n")
+            (root/"proc/meminfo").write_text("MemTotal: 33554432 kB\nMemAvailable: 31457280 kB\n")
+            (leaf/"memory.max").write_text("max")
+            parent = leaf.parent
+            (parent/"memory.current").write_text(str(100*MIB))
+            with patch.object(env,"Path",side_effect=lambda p: root/p.lstrip("/")):
+                (parent/"memory.max").write_text(str(6144*MIB))
+                self.assertEqual(capacity("cpu",tmp)["host_total_mib"],32768)
+                stats = capacity("gpu",tmp)
+                self.assertEqual((stats["host_total_mib"],stats["host_free_mib"]),(6144,6044))
+                with self.assertRaisesRegex(ValueError,"8192"):
+                    resource_state(req,stats,"gpu")
+                (parent/"memory.max").write_text(str(8250*MIB))
+                self.assertIn("Waiting",resource_state(req,capacity("gpu",tmp),"gpu"))
+                (parent/"memory.max").write_text(str(9216*MIB))
+                self.assertIsNone(resource_state(req,capacity("gpu",tmp),"gpu"))
+
     def test_output_bound_is_request_specific(self):
         config = guide(self.cases[-1])
         def sample(shape):
