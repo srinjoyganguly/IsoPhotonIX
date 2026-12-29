@@ -72,7 +72,7 @@ def forecast(n, archived, spec, scale, limit):
             rms[name] = None if None in err else sqrt(sum(e*e for e in err)/len(err))
         def shift(values):
             delta = difference(values[0], values[2])
-            return None if delta is None else scale*delta
+            return None if delta is None else float(scale*delta)
 
         expected, actual = shift(parity), shift(observed)
         passed = None
@@ -92,7 +92,7 @@ def compare(n, refined, spec, scale, limit):
     def score(delta):
         if delta is None:
             return dict(delta_rad=None, passed=None)
-        phase = scale*delta
+        phase = float(scale*delta)
         return dict(delta_rad=phase, passed=abs(phase) <= limit)
 
     raw = {}

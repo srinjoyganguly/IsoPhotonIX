@@ -113,3 +113,14 @@ class RailRefinement(unittest.TestCase):
                     self.assertLessEqual(abs(complex(real[k], imag[k])-int(i == k)/eps), 1e-8)
                 volume += p
             self.assertEqual(volume, width*int(m))
+
+    def test_serializable_native_decisions(self):
+        from scripts.review_rail_offset import invert
+        ks = self.parent["fixed"]["k_cycles_per_um"]
+        index = invert([.64, .645, .65], ks, 1.55, .00065)["index"]
+        n = {(m, q): index for m in (32, 36, 40, 44, 48) for q in self.spec["offsets_cells"]}
+        raw, diagnostic = compare(n, float(index), self.spec, self.scale, .12)
+        self.assertTrue(all(row["passed"] is True for row in raw.values()))
+        result = forecast(n, float(index), self.spec, self.scale, .12)
+        self.assertIs(result[44]["passed"], False)
+        json.dumps([raw, diagnostic, result], allow_nan=False)
