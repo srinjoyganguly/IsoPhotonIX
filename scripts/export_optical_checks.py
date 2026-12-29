@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "finite-fiber-launch":"136e7f78750e242e59006e6748b1f687a3a222616ba928b3a928a2b8c70526d6",
     "finite-fiber-echo":"c2a3293ccd57f9f6fcb628ba09775cf0eda917c0072f49b4979b960b102c26f7",
     "finite-fiber-axial30":"76d0a4e0dddb3b48ca25a14bb8beecda1e1460063e6712e79197237a10fdb4d5",
     "silicon-intersections":"cf9684aeca4aff7360e763047cc5445af4c0d5c75b8ddcfb7b86b485aefe339a",
@@ -497,7 +498,15 @@ def echo_rows(study):
         yield row
 
 
+def launch_rows(study):
+    for wave,a,b,c in zip(study["wavelength_um"],*(r["data"] for r in study["cases"]),strict=True):
+        yield dict(wave_nm=round(1000*wave),native_deg=a[5],sdk_deg=a[10],axial=a[1],collection=b[1],
+                   wide=c[1],masked=c[2],native_tail=c[3],sdk_tail=c[4],cropped=c[5],
+                   aperture=verdict(not study["sensitive"],True))
+
+
 READERS = {
+    "finite-fiber-launch":(launch_rows,5),
     "finite-fiber-echo":(echo_rows,15),
     "finite-fiber-axial30":(grating_rows,5),
     "silicon-intersections":(feasibility_rows,428), "vector-eme-weak-poles":(weak_rows,4),
@@ -535,7 +544,7 @@ def inputs(root):
     names.extend(("vector-lossy-thickness-protocol.json","silicon-reserved-input-amendment.json","circuit-rail-parity-protocol.json",
                   "circuit-rail-offset-resources.json","silicon-midpoints-forecast.json.gz",
                   "vector-outgoing-contour.json","circuit-junction-prediction.json.gz",
-                  "finite-fiber-axial30-forecast.json"))
+                  "finite-fiber-launch-nested.json","finite-fiber-axial30-forecast.json"))
     return {name:(root/name).read_bytes() for name in names}
 
 
@@ -553,6 +562,8 @@ def decode(files):
         expected = ("21b5ec10a5aba020b4cfbfe963ec57a8ae9e57b06d86bf7cc75bbe3e61aa9399"
                     if name=="vector-lossy-interface" else report.get("protocol_sha256",report.get("protocol")))
         checks = {protocol(name):expected}
+        if name=="finite-fiber-launch":
+            checks["finite-fiber-launch-nested.json"]=report["nested"]
         if name=="finite-fiber-echo":
             clean=json.loads(files[protocol(name)])
             checks["finite-fiber-axial30.json.gz"]=clean["axial"]
@@ -831,6 +842,11 @@ late increment by the predicted change for two passes. Compare the absolute comp
 with three control forecasts. This retrospective test leaves the original S11 misses in place.""")
     cell("code", """show(data['finite-fiber-echo'],'wave_nm','split_fs','no_change','one_pass',
     'opposite_round_trip','round_trip','original_miss','sufficient')""")
+    cell("markdown", """## The incident beam outside the original aperture
+Compare the same wide-domain reference before and after cropping. Tail fractions
+refer to signed downward flux. Masking the analytic field is a detector diagnostic.
+The passive bound at 1500 nm is conditional on the old aperture.""")
+    cell("code", """show(data['finite-fiber-launch'],'wave_nm','cropped','wide','masked','native_tail','sdk_tail','aperture')""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 

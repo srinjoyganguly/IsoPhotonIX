@@ -39,6 +39,12 @@ class OpticalExport(unittest.TestCase):
             rail=tables["circuit-rail-offset"]
             self.assertEqual(Counter(r["stability"] for r in rail),{"fail":22,"pass":18})
             transverse = tables["finite-fiber-transverse"]
+            for r in tables["finite-fiber-launch"]:
+                self.assertEqual(r["aperture"],"fail")
+                self.assertLess(abs(r["cropped"]-r["collection"]),.002)
+                self.assertLess(r["native_tail"],r["sdk_tail"])
+                self.assertLess(r["masked"],r["cropped"])
+                self.assertGreater(r["wide"]-r["cropped"],.002)
             axial=tables["finite-fiber-axial30"]
             for row in tables["finite-fiber-echo"]:
                 def amplitude(k):
