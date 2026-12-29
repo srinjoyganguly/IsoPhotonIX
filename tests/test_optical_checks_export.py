@@ -131,6 +131,13 @@ class OpticalExport(unittest.TestCase):
                 self.assertGreater(min(r["low_only_floor"],r["high_only_floor"]),.1)
                 self.assertGreater(r["identity"],.9995)
             bend=tables["circuit-bend-xy"]
+            fine_bend=tables["circuit-bend-r20"]
+            self.assertEqual(Counter((r["status"],r["launch"]) for r in fine_bend),
+                             {("fail","left_upper"):12,("fail","right_upper"):12})
+            for r in fine_bend:
+                self.assertLess(r["residual_rad"],-.12)
+                self.assertAlmostEqual(r["target_rad"]+r["residual_rad"],r["shift_rad"])
+                self.assertLess(r["shift_rad"],0)
             self.assertEqual(Counter(r["port"] for r in bend if r["port_check"]=="fail"),{"S32":3,"S42":3})
             for r in bend:
                 self.assertEqual(r["shift_check"],"pass")

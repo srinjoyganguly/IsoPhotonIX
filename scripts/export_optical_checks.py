@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "circuit-bend-r20":"1589e8c2711d1108ecc6241224e4cfbc0f06bead6f3e8e090310a8d9db6a77a6",
     "ring-single":"504d25b96936b396ec48581875ec38b0911725280b0f64d114c4cf41a2219339",
     "finite-fiber-launch":"136e7f78750e242e59006e6748b1f687a3a222616ba928b3a928a2b8c70526d6",
     "finite-fiber-echo":"c2a3293ccd57f9f6fcb628ba09775cf0eda917c0072f49b4979b960b102c26f7",
@@ -521,7 +522,16 @@ def single_rows(study):
                            upper_flux=upper,continuation_flux=continuation)
 
 
+def bend20_rows(study):
+    labels = ("lower","upper","sum","upper_minus_lower")
+    for j,(side,k,shift,err,ok) in enumerate(study["phase"]):
+        yield dict(launch={1:"left_upper",3:"right_upper"}[side],wave_nm=1000/(1/1.55+.02*(k-1)),
+                   projection=labels[j%4],shift_rad=shift,target_rad=shift-err,residual_rad=err,
+                   status=verdict(ok is True,ok is not None))
+
+
 READERS = {
+    "circuit-bend-r20":(bend20_rows,24),
     "ring-single":(single_rows,216),
     "finite-fiber-launch":(launch_rows,5),
     "finite-fiber-echo":(echo_rows,15),
@@ -594,7 +604,7 @@ def decode(files):
             checks[protocol(name)] = report["cut"]["plan"]
             if report["null"]["plan"]!=checks[protocol(name)]:
                 raise ValueError("Unmatched bend treatments")
-        if name=="circuit-gap-phase":
+        if name in ("circuit-gap-phase","circuit-bend-r20"):
             checks[protocol(name)] = report["plan"]
         if name=="circuit-junction-results":
             source = "circuit-junction-prediction.json.gz"
@@ -878,6 +888,11 @@ apertures and the real pulse. The secondary screen also requires single-bus isol
             for pulse in (False,True):
                 values=[r['upper_share'] for r in valid if r['mesh']==mesh and r['aperture']==face and r['pulse']==pulse]
                 print(mesh,face,'pulse' if pulse else 'spectrum',len(values),min(values,default=None),max(values,default=None))""")
+    cell("markdown", """## Bend phase at 20 cells per micrometre
+The projected shift is the measured phase with the selected off-diagonal samples
+removed, relative to the unmodified Meep rerun. A negative shift must reach the
+straight-referenced FDTDX target within 0.12 rad. The four projections share data.""")
+    cell("code", """show(data['circuit-bend-r20'],'launch','wave_nm','projection','shift_rad','target_rad','residual_rad','status')""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 
