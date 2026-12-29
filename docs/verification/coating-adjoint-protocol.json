@@ -1,0 +1,11 @@
+{
+ "scope":"Item 6. Reduced planar anti-reflection design, normal incidence, isotropic lossless synthetic layers. Lengths in um. Free thickness per layer with process bounds. Analytical robustness diagnostics, no measured yield or full-wave shape gradient.",
+ "indices":[1,1.38,1.92,2.28,3.48],
+ "start":[0.18,0.24,0.13],
+ "bounds":[0.06,0.32],
+ "training":[1.45,1.5,1.55,1.6,1.65],
+ "holdout":[1.475,1.525,1.575,1.625],
+ "objective":"Equal mean reflected power on training wavelengths, three thicknesses. Projected gradient with Armijo backtracking, at most 200 updates. Compare fixed starting vector, equal quarter-wave optical thickness at 1.55 and independent coordinate grid with 13 points per dimension. Holdout excluded from search and stopping.",
+ "verification":"Compare reverse-mode reflection recursion to independent complex interface matching with energy balance <=1e-11. Require R agreement within 1e-11, centred thickness differences on independent solver at h=1e-5 and 2.5e-6 within 2e-6 and 2e-7 per um respectively on start, quarter-wave, grid optimum, result, and 8 seeded interior controls. Include one-layer application baseline. Require training and holdout mean R <0.01 and both <= all three baselines. Report all failures.",
+ "robustness":"Use paired Gaussian thickness errors, 0.003 um shared offset and 0.002 um independent standard deviations. 1024 draws from PCG64(8123), all 9 wavelengths. Count draws with max R<=0.02 and every thickness in bounds. Compare to independent layer perturbations with identical marginal variance and shared random deviates. Wilson 95% intervals are for the assumed sampling process alone."
+}
