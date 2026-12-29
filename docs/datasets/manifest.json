@@ -3821,6 +3821,18 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-29",
       "lossless_offline_copy": "docs/verification/v014-gpu-performance.json.gz"
+    },
+    {
+      "path": "docs/verification/v014-gpu-performance.csv",
+      "revision": "d1d7542c7028f52feb5f765a8704fa514e35b551",
+      "title": "GPU timing records in CSV format",
+      "bytes": 120616,
+      "sha256": "0dd8d3bf1a830cb4d6edc172e79ec3b7daa3dbaf5d381f14059a12146864197a",
+      "git_blob": "04ef6b97c37de94de0f22cab29ca7f0a77ccb241",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/v014-gpu-performance.csv.gz"
     }
   ],
   "calibration_arrays": {

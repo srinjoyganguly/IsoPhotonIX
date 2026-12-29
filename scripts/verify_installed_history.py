@@ -74,7 +74,7 @@ def verify(checkout, proof_path):
         disk=json.loads(gzip.decompress((native/'v014-gpu-performance.json.gz').read_bytes()))
         assert json.loads(ledger)==disk['rows']
         timing=asyncio.run(request(app,'/api/calibrations/performance.csv'))
-        assert timing==(native/'v014-gpu-performance.csv').read_bytes()
+        assert timing==gzip.decompress((native/'v014-gpu-performance.csv.gz').read_bytes())
         phases={}
         for filename,saved in proof['installed_phase_csvs'].items():
             data=asyncio.run(request(app,'/api/calibrations/phase.csv',{'receipt':filename}))

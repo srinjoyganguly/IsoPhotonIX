@@ -115,7 +115,7 @@ def collect(base):
 def audit(ledger, base):
     if json.loads(gzip.decompress((base/'v014-gpu-performance.json.gz').read_bytes()))!=ledger:
         raise ValueError('Regenerate GPU timing JSON from the current stage receipts.')
-    if (base/'v014-gpu-performance.csv').read_text()!=timing_csv(ledger['rows']):
+    if gzip.decompress((base/'v014-gpu-performance.csv.gz').read_bytes()).decode()!=timing_csv(ledger['rows']):
         raise ValueError('GPU timing CSV differs from its source records.')
     for row in ledger['rows']:
         if not row['acquisition_id']:
@@ -135,6 +135,6 @@ if __name__=='__main__':
     ledger=collect(BASE)
     if not args.check:
         (BASE/'v014-gpu-performance.json.gz').write_bytes(gzip.compress((json.dumps(ledger,indent=2,allow_nan=False)+'\n').encode(),mtime=0))
-        (BASE/'v014-gpu-performance.csv').write_text(timing_csv(ledger['rows']))
+        (BASE/'v014-gpu-performance.csv.gz').write_bytes(gzip.compress(timing_csv(ledger['rows']).encode(),mtime=0))
     audit(ledger,BASE)
     print(len(ledger['source_sha256']), 'reports;', len(ledger['rows']), 'stage uses;', ledger['totals'])

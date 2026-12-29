@@ -1,6 +1,6 @@
 # GPU time for calibrated runs
 
-Open **Calibrated components → GPU timing records** for the selected preset. The table lists each incident-reference and device stage alongside its actual grid and time steps. Download the CSV to compare meshes. A completed local result export contains its original numerical report, raw arrays and a timing CSV when stage measurements are available. [All recorded stage uses](verification/v014-gpu-performance.csv) · [Source receipt hashes and unique acquisition totals](verification/v014-gpu-performance.json.gz).
+Open **Calibrated components → GPU timing records** for the selected preset. The table lists each incident-reference and device stage alongside its actual grid and time steps. Download the CSV to compare meshes. A completed local result export contains its original numerical report, raw arrays and a timing CSV when stage measurements are available. [All recorded stage uses, compressed CSV](verification/v014-gpu-performance.csv.gz) · [Source receipt hashes and unique acquisition totals](verification/v014-gpu-performance.json.gz).
 
 A ring can finish its physical acquisition while individual wavelengths fail the observation-window check. The failed run then offers **Export diagnostic spectrum, validity mask and replay**. The package identifies the numerical gate failure and preserves the valid-bin mask. A replay reports whether the same measurements and mask were reproduced.
 
