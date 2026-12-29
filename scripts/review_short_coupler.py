@@ -53,13 +53,16 @@ def settled(device):
                     for t,e,d in device["history"][-2:]))
 
 
-def collect(root,m):
+def collect(root,m,prediction):
     folder=root/f"r{m}"
     run=checked(folder,m)
     path=folder/"projection.json"
     p=json.loads(path.read_bytes())
-    if (p["raw"]!=run["raw"] or p["mesh"]!=m or p["forecast"]!=digest(PREDICTION)
-            or p["projector"]!=digest(Path(__file__).with_name("project_short_coupler.py"))
+    versions={digest(Path(__file__).with_name("project_short_coupler.py"))}
+    if prediction==PREDICTION:
+        versions.add("c33e334a9631850802d8b85aa9a4ad1d996643d081030f4ab890846082a85ef6")
+    if (p["raw"]!=run["raw"] or p["mesh"]!=m or p["forecast"]!=digest(prediction)
+            or p["projector"] not in versions
             or digest(path)!=path.with_suffix(".sha256").read_text()):
         raise ValueError("Projection lineage mismatch")
     old=baseline(m)
@@ -76,15 +79,15 @@ def collect(root,m):
     return meta,old,current
 
 
-def report(root):
-    frozen=gzip.decompress(PREDICTION.read_bytes())
+def report(root,prediction=PREDICTION):
+    frozen=gzip.decompress(prediction.read_bytes())
     if gzip.decompress(encoded(forecast(root)))!=frozen:
         raise ValueError("Frozen prediction mismatch")
     models=json.loads(frozen)["models"]
     records,tests={},dict(prediction=[],unchanged=[],mesh20_minus_16=[],parity=[])
     prior=None
     for m in (16,20):
-        record,old,direct=collect(root,m)
+        record,old,direct=collect(root,m,prediction)
         records[m]=record
         ok=settled(record["device"])
         for j,c in enumerate(models[str(m)]["channels"]):
@@ -102,15 +105,16 @@ def report(root):
     summary={name:{key:sum(t["status"]==key for t in rows) for key in ("pass","fail","inconclusive")}
              for name,rows in tests.items()}
     return dict(order="16 then 20, native frequency, S11/S21/S31/S41 or +/-. Errors first minus direct.",
-                forecast=digest(PREDICTION),review=digest(Path(__file__)),runs=records,tests=tests,counts=summary)
+                forecast=digest(prediction),review=digest(Path(__file__)),runs=records,tests=tests,counts=summary)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
     p.add_argument("output",type=Path)
+    p.add_argument("--prediction",type=Path,default=PREDICTION)
     args=p.parse_args()
-    result=report(args.root)
+    result=report(args.root,args.prediction)
     with args.output.open("xb") as dest:
         dest.write(encoded(result))
     print(result["counts"])

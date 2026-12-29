@@ -15,12 +15,12 @@ from scripts.predict_short_coupler import baseline
 PREDICTION = PLAN.with_name("circuit-junction-prediction.json.gz")
 
 
-def project(root,m):
+def project(root,m,prediction=PREDICTION):
     verify = ("import sys; from scripts.predict_short_coupler import encoded, forecast, Path; "
               "sys.stdout.buffer.write(encoded(forecast(Path(sys.argv[1]))))")
     replay=subprocess.check_output([".venv/bin/python","-B","-c",verify,str(root)])
-    if (digest(PREDICTION)!="8376c57e95d2f73c6e2bcf6ea8b772d1348f9cc63204a95683c27afb5b41ff8b"
-            or gzip.decompress(replay)!=gzip.decompress(PREDICTION.read_bytes())):
+    if ((prediction==PREDICTION and digest(prediction)!="8376c57e95d2f73c6e2bcf6ea8b772d1348f9cc63204a95683c27afb5b41ff8b")
+            or gzip.decompress(replay)!=gzip.decompress(prediction.read_bytes())):
         raise ValueError("Forecast not reproduced")
     folder=root/f"r{m}"
     info=checked(folder,m)
@@ -66,7 +66,7 @@ def project(root,m):
                     projection_max_change=float(np.max(abs(np.array(old).T-prior))),
                     incident_change=float(repeat),minimum_Ey=float(pol),maximum_edge=float(bound),
                     aperture_flux_ratio=np.array(flux).T.tolist(),incident_flux=inpower.tolist(),
-                    raw=info["raw"],forecast=digest(PREDICTION),projector=digest(Path(__file__)),
+                    raw=info["raw"],forecast=digest(prediction),projector=digest(Path(__file__)),
                     mesh=m,seconds=perf_counter()-start,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
         with target.open("x") as f:
             json.dump(result,f,allow_nan=False)
@@ -81,5 +81,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
     p.add_argument("mesh",type=int,choices=(16,20))
+    p.add_argument("--prediction",type=Path,default=PREDICTION)
     a=p.parse_args()
-    project(a.root,a.mesh)
+    project(a.root,a.mesh,a.prediction)
