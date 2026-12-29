@@ -1,0 +1,9 @@
+{
+  "scope": "Post hoc diagnostic on existing fields. The west discrepancy, outside-core norms and earlier modal data were already observed. No new propagation or qualification.",
+  "question": "Does the signed change in transmitted flux from open to loaded at the west receiver mainly lie outside the two-dimensional straight-guide basis, even after including interference within each subspace?",
+  "method": "Use the arm experiment, both meshes, all three centre cuts, both wavelengths, the two sets of nine windows and all three comparisons with original eligibility. For each incident-normalised target and predictor independently, project the measured four transverse components onto the same unit-flux real reciprocal pair. Subtract its reconstructed field. Check residual projections, signed forward minus reverse power and closure of direct flux = projected + remaining flux at absolute tolerance 1e-12. Check the signed change by independent difference of the four stored modal powers and both direct fluxes when available. Test a known signed mixture with a nonzero orthogonal remainder first.",
+  "reading": "Retain all signs and masks. Report how often |change in remaining flux| exceeds |change in projected flux|, for each eligible comparison separately. Record the smallest and largest signed changes relative to absolute target power and the fixed 1550.092077 nm, 17 um/c zero-offset example. Do not divide by the possibly tiny difference. Neither the remainder nor an evanescent outside-core field identifies radiation. Keep the original all-order test and the original commercial criteria.",
+  "arm_full": "4c523a4871876b26cc619e5208d5844a5f9ffbeaae09eefe9e15fe1a0b9e985c",
+  "directions": "3fc5936d55c3b42668c32e8893b326516319faf7e4a8543c917f6c27197bbabc",
+  "basis": "346a3a8035898531ce77bb99c8bc82dff5ce816de8a56dca80881f86f8f5a62e"
+}
