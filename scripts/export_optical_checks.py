@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "circuit-bend-transfer":"c62f59d34caadc76044ce1ad30b5f6a2d59a7f9d7ba59e9fb6e6d106129ec10c",
     "vector-eme-weak-transfer":"d5c9e16e9c3f76a18e2c5cf442669de6e74e72b9c72130b958adf64d09fbf0e2",
     "vector-eme-admittance":"36f445e283b78af3a97ac48f3d948decb77644980ea6d826726ef12398056a89",
     "circuit-bend-r20":"1589e8c2711d1108ecc6241224e4cfbc0f06bead6f3e8e090310a8d9db6a77a6",
@@ -582,7 +583,24 @@ def weak_transfer_rows(study):
                    r32_local=study["r32"]["pass_all"])
 
 
+def diagonal_rows(study):
+    for mesh in (16,20):
+        r=study[str(mesh)]
+        def gate(key,index):
+            return dict(p="pass",f="fail",i="ineligible")[r[key][index]]
+        for j in range(12):
+            band,channel=divmod(j,4)
+            idx=2*band+channel
+            yield dict(mesh=mesh,wave_nm=1000/(1/1.55+.02*(band-1)),settled=r["settled"],
+                       projection=("lower","upper","sum","upper_minus_lower")[channel],
+                       phase=gate("phase",j),raw=gate("raw",idx) if channel<2 else None,
+                       referenced=gate("excess",idx) if channel<2 else None,
+                       column_port="S"+str(channel+1)+"2",null=gate("null",j),cut=gate("cut",j),
+                       real=r["s"][band][channel][0],imag=r["s"][band][channel][1])
+
+
 READERS = {
+    "circuit-bend-transfer":(diagonal_rows,24),
     "vector-eme-weak-transfer":(weak_transfer_rows,2),
     "vector-eme-admittance":(admittance_rows,8),
     "circuit-bend-r20":(bend20_rows,24),
@@ -617,6 +635,8 @@ READERS = {
 
 
 def protocol(key):
+    if key=="circuit-bend-transfer":
+        return key+".json"
     return ("circuit-junction-length" if key=="circuit-junction-results" else key)+"-protocol.json"
 
 
@@ -659,6 +679,9 @@ def decode(files):
             checks[protocol(name)] = report["cut"]["plan"]
             if report["null"]["plan"]!=checks[protocol(name)]:
                 raise ValueError("Unmatched bend treatments")
+        if name=="circuit-bend-transfer":
+            checks[protocol(name)]=report["plan"]
+            checks["circuit-bend-r20.json.gz"]=json.loads(files[protocol(name)])["results"]
         if name in ("circuit-gap-phase","circuit-bend-r20"):
             checks[protocol(name)] = report["plan"]
         if name=="circuit-bend-r20":
@@ -982,6 +1005,12 @@ At 20 µm the retrospective transmission bounds use the registered maximum step-
 error and both complex propagation constants. Each error interval includes the
 unknown relative phase of the step-plane mismatch. No result is rephased to pass.""")
     cell("code", """show(data['vector-eme-weak-transfer'])""")
+    cell("markdown", """## Transferring the curved-interface diagonal samples
+For the left upper input, inspect the shift and signed through tests separately
+from the full four-port column changes. The last five columns compare individual
+ports against the unmodified and off-diagonal-only experiments. Blank signed
+through cells for sum and difference have no separate port gate.""")
+    cell("code", """show(data['circuit-bend-transfer'])""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 

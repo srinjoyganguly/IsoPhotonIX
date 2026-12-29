@@ -152,6 +152,15 @@ class OpticalExport(unittest.TestCase):
                 self.assertLessEqual(r["t_drift_lower"],r["mesh_at_20um"])
             bend=tables["circuit-bend-xy"]
             fine_bend=tables["circuit-bend-r20"]
+            shifted=tables["circuit-bend-transfer"]
+            self.assertTrue(all(r["phase"]=="pass" and r["settled"] for r in shifted))
+            for mesh in (16,20):
+                rows=[r for r in shifted if r["mesh"]==mesh]
+                self.assertEqual(Counter(r["raw"] for r in rows),
+                                 {None:6,("fail" if mesh==16 else "pass"):6})
+                self.assertEqual(Counter(r["referenced"] for r in rows),{None:6,"pass":6})
+                self.assertEqual(sum(r["null"]=="fail" for r in rows),6)
+                self.assertEqual(sum(r["cut"]=="fail" for r in rows),0 if mesh==16 else 3)
             floors=[r for r in fine_bend if r["shared_gain_floor"] is not None]
             self.assertEqual(len(floors),6)
             for r in floors:
