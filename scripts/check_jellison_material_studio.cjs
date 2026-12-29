@@ -22,9 +22,32 @@ async function main() {
       await page.getByLabel('Absorption weighting').selectOption('absolute-and-relative');
       await page.getByRole('button',{name:'Evaluate held-out wavelengths'}).click();
       await page.getByRole('heading',{name:'Held-out limits missed'}).waitFor();
+      const evidence = page.getByRole('region',{name:'Scope of material evidence'});
+      await evidence.getByText(/misses at least one external uncertainty check/).waitFor();
+      const summaries = await evidence.locator('summary').allInnerTexts();
+      assert.equal(summaries.length,3);
+      assert.ok(summaries.some(s=>s.includes('835 nm extension · 0/1 central · 0/1 at both endpoints')));
+      assert.ok(summaries.some(s=>s.includes('4/11 central · 1/11 at both endpoints')));
+      assert.ok(summaries.some(s=>s.includes('4/9 central · 0/9 at both endpoints')));
+      for (const row of await evidence.locator('summary').all()) {
+        await row.click();
+        const rows=await row.locator('..').locator('tbody tr').count();
+        assert.equal(rows,Number((await row.innerText()).match(/\/(\d+) central/)[1]));
+        await row.click();
+      }
       await page.getByLabel('Execution target').selectOption('meep/cpu');
       await page.getByText(/Available locally/).waitFor();
       assert.equal(await page.getByRole('button',{name:'Prepare film project'}).isDisabled(),true);
+      const allow=page.getByLabel('Use this failed fit for an exploratory film');
+      await allow.check();
+      const low=page.getByLabel('Minimum wavelength (µm)',{exact:true});
+      const old=await low.inputValue();
+      await low.fill('0.51');
+      await page.getByText(/This fit cannot be extrapolated/).waitFor();
+      assert.equal(await page.getByRole('button',{name:'Prepare film project'}).isDisabled(),true);
+      await low.fill(old);
+      assert.equal(await page.getByRole('button',{name:'Prepare film project'}).isEnabled(),true);
+      await allow.uncheck();
       await page.getByText('Compare independent optical measurements',{exact:true}).click();
       const comparison=page.getByRole('region',{name:'Independent optical measurements'});
       await comparison.getByText(/Jellison.*and Crystalline silicon/).waitFor();
@@ -38,6 +61,7 @@ async function main() {
       await archive.saveAs(destination+'-'+width+'.zip');
       assert.deepEqual(errors,[]);
       report.views.push({width,samples:21,held_out:7,fit_qualified:false,explicit_override_required:true,
+        external:summaries,extrapolation_rejected:true,
         second_source:'Schinke, 295 K',download:archive.suggestedFilename()});
       await page.close();
     }

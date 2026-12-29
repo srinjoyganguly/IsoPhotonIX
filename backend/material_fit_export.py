@@ -33,12 +33,16 @@ def _verify_model(report, frozen, nm, predicted):
     def same(a,b):
         return len(a)==len(b) and np.allclose(a,b,rtol=1e-7,atol=1e-10)
     training = [s['wavelength_um'] for s in report['samples'] if not s['held_out']]
+    archived = dict(material,epsilon_inf=frozen['epsilon_inf'],poles=frozen['poles'])
     if (any(report[k]!=frozen[k] for k in ('table_sha256','qualified','checks'))
             or training != [w/1000 for w in frozen['trained_nm']]
             or material['valid_band_um'] != [training[0],training[-1]]
-            or not same(coefficients(material),coefficients(frozen))
+            or not same([evaluate_material(archived,w/1000)['k'] for w in nm],predicted)
             or not same([evaluate_material(material,w/1000)['k'] for w in nm],predicted)):
         raise ValueError('The computed material differs from the model in the transfer study.')
+    # Two fits may agree in extinction at every probe while differing in a pole.
+    # Keep the numerical identity test separate from access to historical data.
+    return same(coefficients(material),coefficients(frozen))
 
 
 def with_qualification(report, files=None):
@@ -73,6 +77,7 @@ def with_qualification(report, files=None):
                     endpoints=scores['throughout'],max_abs_k=scores['max_absolute'],
                     max_relative_k=scores['max_relative'])
     checks = []
+    matched = True
     try:
         if source in ('schinke','jellison'):
             wang = read('silicon-transfer-295.json.gz',_WANG)
@@ -80,7 +85,7 @@ def with_qualification(report, files=None):
             name = 'silicon-295K.json' if source=='schinke' else 'jellison-room-temperature.json'
             case = wang['transfer'][name]
             k = case['scores']['predicted_k']
-            _verify_model(report,case['fit'],case['nm'],k)
+            matched &= _verify_model(report,case['fit'],case['nm'],k)
             checks.append(series('Wang · 295 K',wang,case['nm'],k,case['scores']))
         if source in ('green','jellison'):
             isfh = read('silicon-midpoints.json.gz',_ISFH)
@@ -90,7 +95,7 @@ def with_qualification(report, files=None):
                 raise ValueError('Unmatched forecast.')
             key = source+('_refined' if refined else '_fixed')
             case = forecast['forecasts'][key]
-            _verify_model(report,case['fit'],forecast['nm'],case['k'])
+            matched &= _verify_model(report,case['fit'],forecast['nm'],case['k'])
             for group,label in (('single_wafer','745–825 nm'),('wafer_change','835 nm extension')):
                 nm = isfh[group]['nm']
                 k = [case['k'][forecast['nm'].index(w)] for w in nm]
@@ -98,9 +103,14 @@ def with_qualification(report, files=None):
     except (OSError,ValueError):
         q.update(state='unverified',message='External results withheld. The records or the fitted response could not be verified.')
         return result
-    q.update(state='matched',series=checks,
-             message='External checks cover extinction k at the listed wavelengths only. '
-                     'They do not establish n, temperature dependence or transfer to another specimen.')
+    if matched:
+        q.update(state='matched',series=checks,
+                 message='External checks cover extinction k at the listed wavelengths only. '
+                         'They do not establish n, temperature dependence or transfer to another specimen.')
+    else:
+        q.update(state='unverified',archived_series=checks,
+                 message='The local coefficients differ from the registered fit. '
+                         'External scores describe the archived fit only. The local fit remains unverified.')
     if files is not None:
         files.update(evidence)
     return result
@@ -162,11 +172,13 @@ if __name__ == '__main__':
         with args.output.open('x') as stream:
             json.dump(result,stream,indent=2,allow_nan=False)
     q=result['qualification']
-    counts=[dict(source=s['label'],central_pass=s['central'],both_endpoints_pass=s['endpoints'],
-                 total=len(s['rows'])) for s in q['series']]
+    def counts(series):
+        return [dict(source=s['label'],central_pass=s['central'],both_endpoints_pass=s['endpoints'],
+                     total=len(s['rows'])) for s in series]
     print(json.dumps({'matches_saved_fit':match,'qualified':result['qualified'],'scope':q['scope'],
                       'held_out_errors':result['held_out_errors'],'external_k':q['message'],
-                      'transfer_counts':counts}))
+                      'transfer_counts':counts(q['series']),
+                      'archived_transfer_counts':counts(q.get('archived_series',[]))}))
     if args.inputs is None and not match: raise SystemExit(1)
 """
     files['replay.py'] = code.encode()
@@ -180,7 +192,7 @@ The qualified flag applies to the source table alone. External scores use the re
         dict(id='scores',cell_type='code',metadata={},execution_count=None,outputs=[],source="""q=result['qualification']
 print(q['scope'],q['band_um'],'µm')
 print(q['message'])
-for series in q['series']:
+for series in q['series']+q.get('archived_series',[]):
     print(series['label'], series['doi'])
     print('nm, predicted k, central, both endpoints')
     for row in series['rows']:
@@ -189,6 +201,7 @@ for series in q['series']:
     files['README.md']=('Install the two pinned numerical dependencies from requirements.txt. Run python replay.py or execute replay.ipynb locally. '
          'To explore another input, copy inputs.json, edit the copy, and run python replay.py --inputs copy.json --output result.json. '
          'The qualified flag covers source-table holdouts only. Transfer counts give source, central passes, passes at both uncertainty endpoints and total. '
+         'If coefficients differ, archived_transfer_counts and archived_series apply only to the registered historical model. '
          'When available, reference.json contains pointwise external extinction checks. Their protocols and results are under docs/verification. '
          'Data provenance and any declared license appear in inputs.json. The film simulation has its own native simulation export.\n').encode()
     files['manifest.json']=encode({'schema':'isophotonix-material-fit-export-v1','sha256':{k:hashlib.sha256(v).hexdigest() for k,v in files.items()}})

@@ -1,5 +1,6 @@
 """Regression checks for measured optical constants, original-design evidence and portable material fits."""
 from copy import deepcopy
+import gzip
 import io
 import json
 from pathlib import Path
@@ -47,6 +48,7 @@ class MeasuredMaterialTests(unittest.TestCase):
             blocked=with_qualification(altered)['qualification']
             self.assertEqual(blocked['state'],'unverified')
             self.assertFalse(blocked['series'])
+            self.assertNotIn('archived_series',blocked)
         # Same source label with edited samples is a distinct input.
         edited=deepcopy(inputs)
         edited['table']['n'][1]+=.0001
@@ -68,19 +70,47 @@ class MeasuredMaterialTests(unittest.TestCase):
                 z.extractall(path)
             saved=json.loads((path/'reference.json').read_bytes())
             self.assertFalse(saved['qualified'])
-            series=saved['qualification']['series']
+            wang=json.loads(gzip.decompress((path/'docs/verification/silicon-transfer-295.json.gz').read_bytes()))
+            frozen=wang['transfer']['jellison-room-temperature.json']['fit']
+            # BLAS implementations can move a pole beyond the registered identity
+            # threshold. Independently check which evidence may be shown locally.
+            local=saved['material']
+            def values(m):
+                return [m['epsilon_inf']]+[p[k] for p in m['poles'] for k in sorted(frozen['poles'][0])]
+            matched=np.allclose(values(local),values(frozen),rtol=1e-7,atol=1e-10)
+            q=saved['qualification']
+            self.assertEqual(q['state'],'matched' if matched else 'unverified')
+            if matched:
+                self.assertNotIn('archived_series',q)
+            else:
+                self.assertEqual(q['series'],[])
+            series=q['series'] if matched else q['archived_series']
             self.assertEqual([(s['central'],s['endpoints'],len(s['rows'])) for s in series],
                              [(4,1,11),(4,0,9),(0,0,1)])
             for s in series:
                 for row in s['rows']:
                     expected=evaluate_material(saved['material'],row['nm']/1000)['k']
                     self.assertAlmostEqual(expected,row['predicted_k'],places=8)
+            registered=deepcopy(saved)
+            registered['material'].update({k:deepcopy(frozen[k]) for k in ('epsilon_inf','poles')})
+            self.assertEqual(with_qualification(registered)['qualification']['series'],series)
+            # Observed Nehalem gamma. Preserve both the measured failure and the
+            # distinction between the historical scores and a local reproduction.
+            registered['material']['poles'][0]['gamma_per_um']=0.009238301255635552
+            different=with_qualification(registered)['qualification']
+            self.assertEqual(different['state'],'unverified')
+            self.assertEqual(different['series'],[])
+            self.assertEqual(different['archived_series'],series)
+            self.assertIn('archived fit only',different['message'])
             def run():
                 return subprocess.run([sys.executable,'-B','replay.py','--output','checked.json'],
                                       cwd=path,capture_output=True,text=True,timeout=60)
             result=run()
             self.assertEqual(result.returncode,0,result.stderr)
-            self.assertTrue(json.loads(result.stdout)['matches_saved_fit'])
+            output=json.loads(result.stdout)
+            self.assertTrue(output['matches_saved_fit'])
+            self.assertEqual(len(output['transfer_counts']),3 if matched else 0)
+            self.assertEqual(len(output['archived_transfer_counts']),0 if matched else 3)
             self.assertEqual(json.loads((path/'checked.json').read_bytes())['qualification'],saved['qualification'])
             forecast=path/'docs/verification/silicon-midpoints-forecast.json.gz'
             forecast.write_bytes(forecast.read_bytes()+b' ')

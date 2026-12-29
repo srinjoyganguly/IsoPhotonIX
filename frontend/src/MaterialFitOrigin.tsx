@@ -4,11 +4,12 @@ import {request} from './api';
 
 type TransferRow={nm:number;predicted_k:number;central:boolean;both_endpoints:boolean};
 type Series={label:string;doi:string;rows:TransferRow[];central:number;endpoints:number};
-export type Qualification={band_um:[number,number];series:Series[];message:string;scope:string;
+export type Qualification={band_um:[number,number];series:Series[];archived_series?:Series[];message:string;scope:string;
   state:'matched'|'unverified'|'no_record'};
 
 export function FitQualification({evidence:q,requested}:{evidence:Qualification;requested?:number[]}){
   const [lo,hi]=q.band_um;
+  const series=q.archived_series??q.series;
   function selection(s:Series){
     if(!requested)return '';
     const rows=s.rows.filter(r=>r.nm/1000>=requested[0]&&r.nm/1000<=requested[requested.length-1]);
@@ -19,11 +20,11 @@ export function FitQualification({evidence:q,requested}:{evidence:Qualification;
   return <section aria-label="Scope of material evidence">
     <p><strong>Source band {lo}–{hi} µm.</strong> {q.scope}</p>
     <p className={q.state==='unverified'?'studio-error':undefined}>{q.message}</p>
-    {!!q.series.length&&<>
-      {q.series.some(s=>s.endpoints<s.rows.length)&&<p className="studio-warning">The fit misses at least one external uncertainty check.</p>}
+    {!!series.length&&<>
+      {series.some(s=>s.endpoints<s.rows.length)&&<p className="studio-warning">The {q.archived_series?'archived ':''}fit misses at least one external uncertainty check.</p>}
       <p>Counts show how many points pass both |Δk| ≤ 0.0005 and relative error ≤ 15%. Wavelengths may share uncertainty.</p>
-      {q.series.map(s=><details key={s.label}>
-        <summary>{s.label} · {s.central}/{s.rows.length} central · {s.endpoints}/{s.rows.length} at both endpoints{selection(s)}</summary>
+      {series.map(s=><details key={s.label}>
+        <summary>{q.archived_series&&'Archived fit · '}{s.label} · {s.central}/{s.rows.length} central · {s.endpoints}/{s.rows.length} at both endpoints{selection(s)}</summary>
         <div className="circuit-table" tabIndex={0}><table aria-label={s.label+' extinction checks'}>
           <thead><tr><th>λ (nm)</th><th>Predicted k</th><th>Central</th><th>Both endpoints</th></tr></thead>
           <tbody>{s.rows.map(r=><tr key={r.nm}><td>{r.nm}</td><td>{r.predicted_k.toPrecision(5)}</td>
