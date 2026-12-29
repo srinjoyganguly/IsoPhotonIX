@@ -40,6 +40,15 @@ class OpticalExport(unittest.TestCase):
             self.assertEqual(Counter(r["stability"] for r in rail),{"fail":22,"pass":18})
             transverse = tables["finite-fiber-transverse"]
             axial=tables["finite-fiber-axial30"]
+            for row in tables["finite-fiber-echo"]:
+                def amplitude(k):
+                    return complex(row[k+"_real"],row[k+"_imag"])
+                self.assertAlmostEqual(amplitude("early")+amplitude("late"),amplitude("total"))
+                self.assertAlmostEqual(abs(amplitude("predicted")-amplitude("total")),row["round_trip"])
+                self.assertEqual(row["original_miss"],row["wave_nm"]!=1500)
+                self.assertTrue(row["sufficient"])
+                if row["original_miss"]:
+                    self.assertLess(row["round_trip"],min(row[k] for k in ("one_pass","no_change","opposite_round_trip")))
             self.assertEqual([r["wave_nm"] for r in axial],[1500,1525,1550,1575,1600])
             self.assertEqual([r["wave_nm"] for r in axial if r["throughout"]=="fail"],[1500,1550,1575])
             self.assertEqual([r["wave_nm"] for r in axial if r["nominal"]=="fail"],[1500])

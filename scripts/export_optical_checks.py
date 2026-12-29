@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "finite-fiber-echo":"c2a3293ccd57f9f6fcb628ba09775cf0eda917c0072f49b4979b960b102c26f7",
     "finite-fiber-axial30":"76d0a4e0dddb3b48ca25a14bb8beecda1e1460063e6712e79197237a10fdb4d5",
     "silicon-intersections":"cf9684aeca4aff7360e763047cc5445af4c0d5c75b8ddcfb7b86b485aefe339a",
     "vector-eme-weak-poles":"575c3ca2dece117e444b4ddb010cc1db70422e6ec86c08f782b401937642c64f",
@@ -485,7 +486,19 @@ def gap_rows(study):
                            residual_rad=r["residual"],status=r["status"])
 
 
+def echo_rows(study):
+    for r in study["rows"]:
+        a,b,c=r["controls"]
+        row=dict(wave_nm=r["wave_nm"],split_fs=r["split_fs"],no_change=a,one_pass=b,
+                 opposite_round_trip=c,round_trip=r["residual"],original_miss=r["original_miss"],
+                 sufficient=r["sufficient"])
+        for k in ("early","late","total","predicted"):
+            row[k+"_real"],row[k+"_imag"]=r[k]
+        yield row
+
+
 READERS = {
+    "finite-fiber-echo":(echo_rows,15),
     "finite-fiber-axial30":(grating_rows,5),
     "silicon-intersections":(feasibility_rows,428), "vector-eme-weak-poles":(weak_rows,4),
     "circuit-bend-xy":(bend_rows,12),
@@ -540,6 +553,10 @@ def decode(files):
         expected = ("21b5ec10a5aba020b4cfbfe963ec57a8ae9e57b06d86bf7cc75bbe3e61aa9399"
                     if name=="vector-lossy-interface" else report.get("protocol_sha256",report.get("protocol")))
         checks = {protocol(name):expected}
+        if name=="finite-fiber-echo":
+            clean=json.loads(files[protocol(name)])
+            checks["finite-fiber-axial30.json.gz"]=clean["axial"]
+            checks["finite-fiber-collection.json.gz"]=clean["control"]
         if name=="finite-fiber-axial30":
             forecast = "finite-fiber-axial30-forecast.json"
             checks[forecast] = report["forecast_sha256"]
@@ -808,6 +825,12 @@ show(axial,'wave_nm','forecast_rad','guide_phase_rad','common_phase_rad','phase'
      'direct_residual_rad','direct_forecast','common_residual_rad','common_forecast')
 show(axial,'wave_nm','direct_delta_pp','incident_delta_pp','guided_delta_pp','power',
      'return_change','amplitude','return_phase','vendor_error_pp','nominal','throughout')""")
+    cell("markdown", """## Can a round trip explain the change in reflection?
+Split each history three ways between the guide peak and late return. Multiply the coarse
+late increment by the predicted change for two passes. Compare the absolute complex residual
+with three control forecasts. This retrospective test leaves the original S11 misses in place.""")
+    cell("code", """show(data['finite-fiber-echo'],'wave_nm','split_fs','no_change','one_pass',
+    'opposite_round_trip','round_trip','original_miss','sufficient')""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 
