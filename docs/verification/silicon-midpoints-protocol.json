@@ -1,0 +1,11 @@
+{
+ "question":"Can a transmission-based extinction estimate at 295 K, or a single-source passive dispersion fit, transfer better than the original Jellison fit to a separate published absorption series?",
+ "registration":"The ISFH 295 K archive was used at other wavelengths and neighbouring silicon data are known. Before reading the ten selected values here, commit predictions for every 5 nm midpoint 745 to 835 nm at 10 nm intervals. No ISFH/Schinke data in any calibration. Score once against the exact ISFH rows. These are processed published values that may be correlated, not ten independent specimens. No new Jellison observations or change to earlier failed gates.",
+ "primary":"Wang et al. Table 1 295 K transmission, DOI 10.1007/s10765-013-1414-2. Train on the 14.3 um wafer alone, 740 to 830 nm every 10 nm. Use the original regression of square root of absorption against inverse wavelength and the piecewise linear k control. Score 745 through 825. Report 835 separately with 840 nm from the second wafer added and both methods refitted over 740 to 840. No claim to n or a causal material.",
+ "passive":"Use the Green 300 K compilation at all 11 wavelengths 740 to 840 in 10 nm steps. Test the existing two-pole fixed and refined fits and linear k interpolation on the same training split. Retain the original Jellison refined fit and its known training grid as the baseline. No mixing tables, inferred temperature correction, reweighting or selection from target results. Compare transfer by maximum absolute and relative errors and simultaneous passes. Check passive predictions by the independent forced oscillator equations.",
+ "limits":"Use |delta k| <= 0.0005 and relative <= 0.15 for k>0.0001 pointwise, retain |delta n| <= 0.01 within passive calibration holdouts. Compare fixed predictions to both expanded ISFH endpoints separately. For Wang also check the envelope of all simultaneous training endpoint combinations against both validation endpoints. Conditional sensitivity only. No distribution or independence assumption.",
+ "green":"4b785ec47ca9a5ac71626dc90194115fba00575689a52c2baf1e78676c752ce4",
+ "jellison":"963285aca41d962b6948e4b24b9bcbe5414c3caf99fd01d602f8999fef3000e9",
+ "wang":"9a41bb7eb28472c7bdfcc2ddeb39720d162969bdf36b625bb9a96df87f54f3d6",
+ "isfh":"6ccc2bf1e94d85330e1d9873b452d7f13b392743257dc0664a8a9bacfec62ecd"
+}
