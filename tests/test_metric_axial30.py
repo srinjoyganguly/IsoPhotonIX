@@ -7,6 +7,20 @@ from scripts.finite_grating_metric_grid import mesh
 
 
 class TaperAxial(unittest.TestCase):
+    def test_phase_forecast_is_circular_and_does_not_fill_missing_data(self):
+        from scripts.review_metric_axial30 import score
+        forecast = [-np.pi+.01, -1., 0., 0., 0.]
+        actual = [np.pi-.01, -1.12, None, .10, -.1001]
+        enabled = [True,True,False,True,True]
+        result = score(forecast,actual,enabled)
+        self.assertEqual(result["passed"],[True,False,False,True,False])
+        self.assertAlmostEqual(result["residual_rad"][0],-.02)
+        self.assertIsNone(result["residual_rad"][2])
+        self.assertEqual(result["available"],enabled)
+        for observed, mask in (([.1],[False]),([None],[True]),([float("nan")],[True]),([],[True])):
+            with self.assertRaises(ValueError):
+                score([.1],observed,mask)
+
     def test_fixed_planes_and_graded_pitch(self):
         self.assertIs(studies.module(trial.STUDY), trial)
         x = mesh(20, "tidy3d")[0]
