@@ -1,0 +1,10 @@
+{
+  "schema": "isophotonix-rail-transfer-v1",
+  "registration": "Secondary study after inspecting 1550 nm on r36/40/44, before either new wavelength comparison or any new FEM answer. Both wavelengths use the same signed time traces and are dependent tests of dispersion, with separately solved FEM controls.",
+  "refinement_sha256": "831f9796f02c23e62cf2f387149c9a1444f2edcf49190675849ed388965257cd",
+  "review_sha256": "e43c4b867f546cf6d0098f6ddc2c7692425aaa7d703bfd9301a25cb1c89dd12e",
+  "wavelength_um": [1.5375, 1.5525],
+  "fem_layers_span_um_flip": [[14,4,true],[22,4,true],[22,4,false],[22,5,false]],
+  "method": "Original 500 x 250 nm rail and original cladding domain throughout. Repeat the registered FEM controls at each wavelength including a fresh 14-layer baseline and the same 22-layer 5 um comparator. Require the original material, area, polarization and index spread limits. Preserve all original Meep launch and extraction gates at 36/40/44/48, q=0,.25,.5,.75. Reuse only native frequency samples with strict monotonicity and a strict target bracket, using the same inverse quadratic and chord gate. Independently invert the forward f(k) quadratic and retain the chord for sensitivity.",
+  "decision": "At each wavelength score 2*pi*19*delta_n/wavelength against 0.12 rad. Preserve raw absolute FEM, registration range, quarter symmetry and adjacent mesh checks. Separately test the frozen paired estimate and unmatched control from the refinement plan. Require every matched-pair range, cross-pair and individual refined FEM check at both wavelengths with all inputs eligible. Report any decision changes for forward or chord interpolation. No replacing a missed wavelength, tuning an offset, changing a native decision or inferring network or continuum accuracy."
+}
