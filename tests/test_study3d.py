@@ -46,7 +46,8 @@ class Study3DTests(unittest.TestCase):
 
     def test_physics_resources_unknown_fields_and_target_fail_early(self):
         changes = [lambda c: c.update(resolution=32), lambda c: c.update(resolution=10),
-                   lambda c: c.update(device='gpu'), lambda c: c.update(extra=1),
+                   lambda c: c.update(device='gpu', sheet_probes_um=[dict(x_um=0., y_um=0., z_um=0.)]),
+                   lambda c: c.update(extra=1),
                    lambda c: c.update(wavelength_um=float('nan')),
                    lambda c: c.update(duration_fs='60'),
                    lambda c: c.update(cladding_index=2.1),
@@ -59,6 +60,15 @@ class Study3DTests(unittest.TestCase):
                 Waveguide3DConfig.model_validate(config)
         config = self.config(); config.update(solver='fdtdx', device='gpu')
         self.assertEqual(Waveguide3DConfig.model_validate(config).device, 'gpu')
+
+    def test_meep_cuda_requires_a_plain_sheet_and_integer_grid(self):
+        config = dict(self.config(), device="gpu")
+        self.assertEqual(parse_study(config).model_dump(), config)
+        config["geometry"]["domain"]["y"] = 4.01
+        config["geometry"]["objects"][0]["size"]["y"] = 4.01
+        with self.assertRaisesRegex(ValidationError, "integer domain"):
+            parse_study(config)
+        self.assertEqual(parse_study(dict(config,device="cpu")).device,"cpu")
 
     def test_unknown_version_never_downgrades_to_2d(self):
         config = self.config(); config['schema_version'] = 3

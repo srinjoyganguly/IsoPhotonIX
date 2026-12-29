@@ -74,8 +74,9 @@ class ProjectWaveguideSettings(StrictModel):
 
     @model_validator(mode='after')
     def native_target(self):
-        if self.solver == 'meep' and self.device != 'cpu':
-            raise ValueError('The native Meep waveguide requires a CPU target.')
+        from .solver_environment import meep_volume_supported
+        if self.solver == 'meep' and self.device == 'gpu' and not meep_volume_supported(self.model_dump()):
+            raise ValueError('Use the default Ey sheet without probes for Meep CUDA.')
         return self
 
 

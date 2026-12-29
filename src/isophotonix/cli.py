@@ -71,7 +71,7 @@ def main(argv=None):
     desktop = commands.add_parser('desktop', help='launch the local workbench in a dedicated browser app window')
     desktop.add_argument('--port', type=int, default=8765)
     desktop.add_argument('--browser', help='path to a Chromium-based browser executable')
-    doctor = commands.add_parser('doctor', help='probe Meep and FDTDX on CPU and NVIDIA (Meep CUDA for 2D slabs only)')
+    doctor = commands.add_parser('doctor', help='probe Meep and FDTDX on CPU and NVIDIA (Meep CUDA for 2D slabs and 3D sheet-driven guides)')
     doctor.add_argument('--json', action='store_true', help='print machine-readable probe results')
     run = commands.add_parser('run', help='run an exported study configuration in its selected solver')
     run.add_argument('config', type=Path)

@@ -4,7 +4,7 @@ The buildable source archive includes the public project policies, CI workflow, 
 
 ## Optional Meep CUDA worker
 
-In this development build the 2D slab can run on one NVIDIA GPU under Linux or WSL2. The [Meep timestepping backend](https://meep.readthedocs.io/en/latest/GPU_Acceleration/) keeps simulation setup and readout on the host. Frequent frame exports can dominate the time for small domains. This option has no speed guarantee. MPB, 3D, calibrated components and port studies keep their existing targets.
+In this development build the 2D slab and the finite-height 3D straight guide can run on one NVIDIA GPU under Linux or WSL2. The [Meep timestepping backend](https://meep.readthedocs.io/en/latest/GPU_Acceleration/) keeps simulation setup and readout on the host. Frequent frame exports can dominate the time for small domains. This option has no speed guarantee. MPB, layout studies, calibrated components and port studies keep their existing targets.
 
 Use Python 3.11 on x86-64 with an NVIDIA driver and one visible device. The official [PyMeep 1.37 wheel](https://pypi.org/project/pymeep/1.37.0/) and MPI packages belong in a separate worker. From the source tree, if you do not already have that worker, create it once.
 
@@ -15,7 +15,20 @@ python3.11 -m venv .local/meep-cuda
 
 For an installed application, a different data directory or a standalone export, point `MEEP_GPU_PYTHON` at the absolute path to that environment's Python before starting the application or notebook. An explicit override takes precedence over `meep_gpu_python` in the local worker registry and then the default `.local/meep-cuda/bin/python` in the data directory. Keep the original `MEEP_PYTHON` for CPU and MPB.
 
-Open **Reference studies & earlier tools → 2D simulation**. Select **Meep · NVIDIA GPU**. Refresh if a previous job held the GPU. The probe must actually propagate and read back a nonzero field. Every completed run records the native CUDA step and transfer counts under `meep_backend` in `metadata.json`. The device must be `cuda:0`, `backend_steps` must equal `time_steps`, and `fallback_steps` must be zero. A failed GPU request stops. The exported field snapshots use float32 even though the solver uses double precision.
+For 3D, open the finite waveguide project and edit its execution target. Use the default Ey sheet, an integer number of cells along each axis and no point probes or modal receivers. There is a separate 3D capability check. A successful slab probe alone cannot enable this option. The existing limits of 1.2 million cells and 1.2 billion cell updates still apply.
+
+For a slab open **Reference studies & earlier tools → 2D simulation**. Select **Meep · NVIDIA GPU**. Refresh if a previous job held the GPU. The probe must actually propagate and read back a nonzero field. Every completed run records the native CUDA step and transfer counts under `meep_backend` in `metadata.json`. The device must be `cuda:0`, `backend_steps` must equal `time_steps`, and `fallback_steps` must be zero. A failed GPU request stops. The exported field snapshots use float32 even though the solver uses double precision.
+
+### Measured 3D case
+
+The [registered comparison](verification/meep-volume-protocol.json) uses the same PyMeep 1.37 worker with a single CPU thread or one RTX 3080 Ti Laptop GPU. Each trial starts a fresh worker. Times below are seconds in acquisition order within each target. Wall time includes start-up, initialisation, stepping, field extraction and writing compressed results. The stepping measurement includes the final synchronising read.
+
+| Grid | Steps | CPU stepping | GPU stepping | CPU wall | GPU wall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 128 × 64 × 64 | 576 | 8.47 / 13.13 | 0.94 / 0.96 | 12.57 / 20.64 | 4.87 / 4.99 |
+| 160 × 80 × 80 | 720 | 22.52 / 20.34 | 1.64 / 1.75 | 31.28 / 25.80 | 7.13 / 8.23 |
+
+Across both grids the six exported arrays per trial matched the corresponding first CPU run byte for byte. Python and Jupyter reproduced the larger NVIDIA run. The [measurements](verification/meep-volume.json.gz) include native device counts and separate CUDA-event timings. The peak board readings of 3,200 and 3,306 MiB include other activity. Concurrent CPU work, file compression and startup affect wall time. Two runs per device cannot establish a general speedup or grid convergence. For reproducible comparisons use a new directory with `python -m scripts.check_meep_volume DIRECTORY` from the development checkout, with the worker selected as above. This command executes both registered cases.
 
 For a checkout with a built interface and workers under its own `.local`, run these commands from the checkout with the application environment active.
 

@@ -67,7 +67,10 @@ FILES += ('examples/ebeam-public/controls.gds', 'examples/ebeam-public/SiEPIC_EB
           'docs/verification/finite-fiber-metric-observations.json')
 FILES += tuple('examples/hierarchical-coupler/'+name for name in
                ('design.gds','network-r16.json','placements.json','schematic.json','swapped-schematic.json','direct-em.json'))
-FILES += ('docs/verification/material-fit-independent-silicon.json',)
+FILES += ('docs/verification/material-fit-independent-silicon.json',
+          'docs/verification/silicon-midpoints-forecast.json.gz',
+          'docs/verification/silicon-transfer-295-protocol.json','docs/verification/silicon-transfer-295.json.gz',
+          'docs/verification/silicon-midpoints.json.gz','docs/verification/silicon-midpoints-protocol.json')
 FILES += tuple('docs/verification/'+name+'.json' for name in (
     'vector-eme-meep-step-protocol',
     'vector-eme-meep-step',

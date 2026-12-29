@@ -1,4 +1,4 @@
-"""Finite-height, fully three-dimensional Meep CPU waveguide adapter.
+"""Finite-height Meep waveguide adapter with explicit device selection.
 
 The study schema owns supported-geometry validation. This adapter translates
 the saved box geometry, not an illustrative extrusion of a 2D calculation.
@@ -16,8 +16,30 @@ C_UM_PER_FS = 0.299792458
 
 
 def run(config: dict, output_dir: Path) -> dict:
+    from backend.solver_environment import native_gpu_lock, meep_volume_supported
+    if config.get("device") == "gpu":
+        if not meep_volume_supported(config):
+            raise ValueError("Only finite-height Ey sheet volumes support Meep CUDA. Modal and point studies use CPU only.")
+        with native_gpu_lock():
+            return _evolve(config, output_dir)
     if config.get("device") != "cpu":
-        raise ValueError("Meep supports CPU only in this application; select CPU explicitly.")
+        raise ValueError("Select CPU or NVIDIA explicitly.")
+    return _evolve(config, output_dir)
+
+
+def probe_volume():
+    """Exercise a real six-face PML volume without a file or controller dependency."""
+    axes = dict(x=6., y=3., z=3.)
+    config = dict(solver="meep", device="gpu", schema_version=2, study_type="waveguide-3d",
+                  wavelength_um=1.55, resolution=12, pml_um=.75, duration_fs=20., cladding_index=1.,
+                  geometry=dict(domain=axes, objects=[dict(id="core", kind="box", rotation_deg=0.,
+                      position=dict.fromkeys(axes,0.), size=dict(x=6., y=.75, z=.5), refractive_index=2.)]))
+    result = run(config, None)
+    return {k:result[k] for k in ("actual_device","device_name","meep_backend","time_steps",
+                                 "field_max_abs","dimensions","grid_shape","versions")}
+
+
+def _evolve(config, output_dir):
     if config.get("study_type") != "waveguide-3d" or config.get("schema_version") != 2:
         raise ValueError("Expected a schema-version-2 finite-height waveguide study.")
     geometry = config["geometry"]
@@ -36,10 +58,16 @@ def run(config: dict, output_dir: Path) -> dict:
             os.environ[variable] = "1"
     import meep as mp
     import numpy as np
+    from .meep_adapter import _receipt, _selection, _Target
+    from scripts.gpu_timing import StageTiming
 
     mp.verbosity(0)
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
+    target = config["device"]
+    options, hardware = _selection(mp, target)
+    timer = StageTiming(_Target(target, hardware))
+    if output_dir is not None:
+        output_dir = Path(output_dir)
+        output_dir.mkdir(parents=True, exist_ok=True)
     domain = geometry["domain"]
     core = by_id["core"]
     wavelength = float(config["wavelength_um"])
@@ -78,18 +106,41 @@ def run(config: dict, output_dir: Path) -> dict:
             size=mp.Vector3(0,core["size"]["y"],core["size"]["z"]))]
         layers=[mp.PML(pml)]
     print("Meep 3D: initializing native fields and boundary layers",flush=True)
-    sim=mp.Simulation(cell_size=cell,dimensions=3,resolution=resolution,Courant=.5,
+    sim=mp.Simulation(**options,cell_size=cell,dimensions=3,resolution=resolution,Courant=.5,
         default_material=mp.Medium(index=float(config["cladding_index"])),geometry=material_objects,
         boundary_layers=layers,sources=sources)
     monitors=detectors(mp,sim,config,aperture) if experiment else []
     probes=GuidePointSampler(mp,sim,config) if config.get("sheet_probes_um") or (experiment and experiment.get("field_probes_um")) else None
     sim.init_sim()
+    if options and (sim.fields.backend_name()!=options["backend"]
+                    or target=="gpu" and sim.fields.allow_cpu_fallback):
+        raise RuntimeError("Meep 3D did not attach the selected backend.")
+    grid = sim.fields.gv
+    shape_native = [grid.nx(), grid.ny(), grid.nz()]
+    if min(shape_native)<=0 or not math.isclose(sim.fields.dt, .5/resolution, rel_tol=1e-12):
+        raise RuntimeError("Unexpected native Meep Yee grid or clock.")
+    if target=="gpu" and shape_native != [round(domain[a]*resolution) for a in "xyz"]:
+        raise RuntimeError("CUDA volume and requested cell counts differ.")
     initialized = time.perf_counter()
     print("Meep 3D: evolving the full vector Maxwell fields", flush=True)
-    if probes:
-        sim.run(probes.sample,until=duration)
-    else:
-        sim.run(until=duration)
+    timer.begin_steps()
+    try:
+        with timer.step():
+            if probes:
+                sim.run(probes.sample,until=duration)
+            else:
+                sim.run(until=duration)
+            # Complete any pending device work before stopping the elapsed clock.
+            if not np.isfinite(sim.get_field_point(mp.Ey,mp.Vector3())):
+                raise RuntimeError("Nonfinite synchronisation sample")
+    finally:
+        timer.end_steps()
+    perf = timer.report(shape=shape_native, steps=sim.timestep(),
+                        dt_seconds=sim.fields.dt/C_UM_PER_FS*1e-15,
+                        spacing_um=1/resolution, pml_cells=pml*resolution)
+    perf.update(compile_seconds=None,compile_note="Precompiled Meep. Driver compilation not isolated.",
+                step_scope="3D stepping including final synchronising point read, excluding volume export.",
+                native_grid_points=int(grid.ntot()))
     solved = time.perf_counter()
     volume = mp.Volume(center=mp.Vector3(), size=cell)
     fields = np.stack([
@@ -113,14 +164,17 @@ def run(config: dict, output_dir: Path) -> dict:
         point_arrays,point_metadata=probes.finish()
         arrays.update(point_arrays)
         observations.update(point_metadata)
-    np.savez_compressed(output_dir / "arrays.npz", **arrays, field=fields[1], fields=fields,
-                        epsilon=epsilon, x_um=x_um, y_um=y_um, z_um=z_um)
+    placement = _receipt(sim, target=="gpu")
+    if output_dir is not None:
+        np.savez_compressed(output_dir / "arrays.npz", **arrays, field=fields[1], fields=fields,
+                            epsilon=epsilon, x_um=x_um, y_um=y_um, z_um=z_um)
     sim.reset_meep()
     finished = time.perf_counter()
     peak = float(np.max(np.abs(fields[1])))
     print(f"Meep 3D: saved {shape} [z,y,x] samples; max |Ey| = {peak:.6g}", flush=True)
     result = {
-        "solver": "meep", "device": "cpu", "actual_device": "CPU", "device_name": "CPU",
+        "solver": "meep", "device": target, "actual_device": str(timer.target), "device_name": hardware,
+        "performance": perf, **({"meep_backend": placement} if placement else {}),
         "versions": {"meep": mp.__version__, "numpy": np.__version__, "python": platform.python_version()},
         "dimensions": "3D", "field_component": "Ey", "field_components": ["Ex", "Ey", "Ez"],
         "array_order": "fields[component,z,y,x]; field and epsilon[z,y,x]",

@@ -96,7 +96,13 @@ def probe(solver, target):
     if solver == "meep":
         from .adapters.meep_adapter import _selection, probe_cuda
         if target == "gpu":
-            return probe_cuda()
+            result = probe_cuda()
+            try:
+                from .adapters.meep3d_adapter import probe_volume
+                result["volume"] = dict(available=True, **probe_volume())
+            except Exception as exc:
+                result["volume"] = dict(available=False, reason=str(exc)[-500:])
+            return result
         if target != "cpu":
             raise RuntimeError("Select a Meep CPU or GPU explicitly.")
         import meep

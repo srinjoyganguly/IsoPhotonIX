@@ -36,8 +36,9 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
   return <form className="studio-form" onSubmit={e=>{e.preventDefault();if(valid&&check.data&&available?.available)onApply(selected);}}>
     <label>Study name<input required value={name} maxLength={120} onChange={e=>setName(e.target.value)}/></label>
     <label>Execution target<select value={target} onChange={e=>setTarget(e.target.value)}>
-      <option value="meep/cpu">Meep · CPU</option><option value="fdtdx/cpu">FDTDX · CPU</option><option value="fdtdx/gpu">FDTDX · NVIDIA GPU</option>
+      <option value="meep/cpu">Meep · CPU</option><option value="meep/gpu">Meep · NVIDIA GPU</option><option value="fdtdx/cpu">FDTDX · CPU</option><option value="fdtdx/gpu">FDTDX · NVIDIA GPU</option>
     </select></label>
+    {target==='meep/gpu'&&<p className="studio-muted">Use the default Ey sheet, final fields and whole cells on all three axes. Custom sources, point probes and modal planes require another target.</p>}
     <div className="field-grid">{fields.map(([key,title,min,max,step])=><label key={key}>{title}
       <input type="number" required min={min} max={max} step={step} value={parameters[key]} onChange={e=>setParameters({...parameters,[key]:e.target.value})}/></label>)}</div>
     {target==='meep/cpu'&&<><label>Excitation and readout<select value={experiment?'custom':'sheet'} onChange={e=>{

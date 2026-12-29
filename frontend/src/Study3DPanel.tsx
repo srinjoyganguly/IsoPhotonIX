@@ -5,13 +5,14 @@ import { RunPassport } from './RunPassport';
 import { CodeExport } from './CodeExport';
 import { validateGeometryDocument, type GeometryDocument } from './geometryModel';
 import './study3d.css';
+import {SliceTrace} from './SliceTrace';
 
 type Solver = 'meep' | 'fdtdx';
 type Device = 'cpu' | 'gpu';
 type Settings = { wavelength_um: number; resolution: number; duration_fs: number; pml_um: number; cladding_index: number };
 type StudyFormat = { schema_version: 2; study_type: 'waveguide-3d' } | { schema_version: 5; study_type: 'taper-3d' } | { schema_version: 6; study_type: 'layout-3d'; source_um: {x:number;y:number;z:number} };
 export type Study3D = Settings & StudyFormat & { geometry: GeometryDocument; solver: Solver; device: Device };
-type Target = { solver: Solver; device: Device; available: boolean; reason?: string; device_name?: string; version?: string };
+type Target = { solver: Solver; device: Device; available: boolean; reason?: string; device_name?: string; version?: string; volume?: {available: boolean; reason?: string} };
 type Job = { id: string; status: string; config: Study3D; logs?: string; error?: string; result?: Record<string, unknown>; elapsed_s?: number };
 type PhysicalLayout = {
   domain: { x: number; y: number; z: number };
@@ -21,7 +22,7 @@ type Validation = { valid: boolean; estimate: Record<string, unknown>; warnings:
 type Plane = 'xy' | 'xz' | 'yz';
 type Component = 'Ex' | 'Ey' | 'Ez';
 type Volume = { components: Component[]; shape: number[]; x_um: number[]; y_um: number[]; z_um: number[]; field_peak_abs: number; field_peaks_by_component?: Record<Component, number>; metadata: Record<string, unknown> };
-type Slice = { field: number[][]; epsilon: number[][]; u_um: number[]; v_um: number[]; u_axis: string; v_axis: string; normal_axis: string; coordinate_um: number; index: number; plane: Plane; component: Component; metadata: Record<string, unknown> };
+export type Slice = { field: number[][]; epsilon: number[][]; u_um: number[]; v_um: number[]; u_axis: string; v_axis: string; normal_axis: string; coordinate_um: number; index: number; plane: Plane; component: Component; metadata: Record<string, unknown> };
 type Comparison = { kind: 'same-study-repeatability'; reference_run_id: string; candidate_run_id: string; components: Record<Component, { relative_l2: number | null; max_abs_error: number }>; overall_relative_l2: number | null; epsilon_identical: boolean; commercial_agreement: 'not_validated'; notes: string[]; reference_target: string; candidate_target: string };
 const initialSettings: Settings = { wavelength_um: 1.55, resolution: 16, duration_fs: 60, pml_um: .75, cladding_index: 1 };
 const fieldNames = {'waveguide-3d':'Finite-height waveguide','taper-3d':'Library taper','layout-3d':'Finite layout'};
@@ -86,9 +87,8 @@ function StudyComparison({ job, recent }: { job: Job; recent: Job[] }) {
   </details>;
 }
 
-function SliceCanvas({ slice, material, peak }: { slice: Slice; material: boolean; peak: number }) {
+function SliceCanvas({ slice, material, peak, run }: { run: string; slice: Slice; material: boolean; peak: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [point, setPoint] = useState<{ x: number; y: number } | null>(null);
   const values = material ? slice.epsilon : slice.field;
   const ny = values.length, nx = values[0]?.length ?? 0;
   let min = Infinity, max = -Infinity;
@@ -113,21 +113,12 @@ function SliceCanvas({ slice, material, peak }: { slice: Slice; material: boolea
       pixels.data[offset + 3] = 255;
     }
     context.putImageData(pixels, 0, 0);
-    setPoint(null);
   }, [values, min, max, limit, nx, ny, material]);
-  const hover = point && values[point.y]?.[point.x] !== undefined
-    ? `${slice.u_axis} ${slice.u_um[point.x].toFixed(4)} µm · ${slice.v_axis} ${slice.v_um[point.y].toFixed(4)} µm · ${material ? 'εr' : slice.component} ${values[point.y][point.x].toExponential(5)}`
-    : 'Move over the slice to inspect an actual stored sample';
-  return <div className="slice3d-display" style={{ maxWidth: `${420 * nx / Math.max(ny, 1) + 60}px`, margin: '0 auto', width: '100%' }}>
-    <div className="slice3d-axis-v">{slice.v_axis} (µm)</div>
-    <div className="slice3d-y-ticks"><span>{slice.v_um.at(-1)?.toFixed(2)}</span><span>{slice.v_um[0]?.toFixed(2)}</span></div>
-    <div className="slice3d-image-wrap"><canvas className="slice3d-canvas" ref={canvas} data-slice-index={slice.index} data-plane={slice.plane} data-component={slice.component} aria-label={`Actual 3D ${material ? 'relative permittivity' : slice.component} ${slice.plane.toUpperCase()} slice, ${nx} by ${ny} samples`}
-      onMouseMove={event => { const rect = event.currentTarget.getBoundingClientRect(); setPoint({ x: Math.min(nx - 1, Math.max(0, Math.floor((event.clientX - rect.left) / rect.width * nx))), y: Math.min(ny - 1, Math.max(0, ny - 1 - Math.floor((event.clientY - rect.top) / rect.height * ny))) }); }}/></div>
-    <div className="slice3d-x-ticks"><span>{slice.u_um[0]?.toFixed(2)}</span><span>{slice.u_um.at(-1)?.toFixed(2)}</span></div>
-    <div className="slice3d-axis-u">{slice.u_axis} (µm)</div>
+  return <SliceTrace run={run} slice={slice} material={material} scale={
     <div className="slice3d-scale"><span>{material ? 'Relative permittivity εr' : `${slice.component} · arbitrary source units`}</span><div><div className={`colorbar ${material ? 'epsilon' : 'field'}`}/><div className="colorbar-labels"><span>{(material ? min : -limit).toPrecision(3)}</span><span>{material ? '' : '0'}</span><span>{(material ? max : limit).toPrecision(3)}</span></div></div></div>
-    <p className="slice3d-readout">{hover}</p>
-  </div>;
+  }>
+    <canvas className="slice3d-canvas" ref={canvas} data-slice-index={slice.index} data-plane={slice.plane} data-component={slice.component} aria-label={`Actual 3D ${material ? 'relative permittivity' : slice.component} ${slice.plane.toUpperCase()} slice, ${nx} by ${ny} samples`}/>
+  </SliceTrace>;
 }
 
 export function VolumeSlices({ job }: { job: { id: string; result?: Record<string, unknown> } }) {
@@ -163,6 +154,7 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
     return () => { active = false; };
   }, [job.id, volume, plane, component, selectedIndex, retry]);
   const metadata = volume?.metadata ?? job.result ?? {};
+  const native = (metadata.meep_backend ?? job.result?.meep_backend) as {backend_steps:number;fallback_steps:number;uploads:number;downloads:number}|undefined;
   const receiveWindow=metadata.modal_time_window as {requested_cycles:number;actual_cycles:number;samples:number;first_sample_fs:number;last_sample_fs:number}|undefined;
   const time = metadata.actual_duration_fs ?? metadata.simulated_time_fs;
   const performance=metadata.performance as {cells:number;steps:number;synchronized_step_seconds:number;cuda_event_elapsed_seconds:number|null}|undefined;
@@ -170,6 +162,7 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
   // newly selected plane/component/index, even for that intermediate render.
   const matchingSlice = slice?.plane === plane && slice.component === component && slice.index === selectedIndex ? slice : null;
   return <div className="volume3d-results">
+    {native && <p aria-label="Native Meep placement">Meep CUDA · {native.backend_steps} native steps · {native.fallback_steps} fallback steps · {native.uploads} uploads · {native.downloads} downloads</p>}
     {performance && <p aria-label="Measured field simulation cost">{performance.cells.toLocaleString()} cells · {performance.steps.toLocaleString()} time steps ·
       {' '}{performance.synchronized_step_seconds.toFixed(3)} s synchronized stepping
       {performance.cuda_event_elapsed_seconds!=null && <> · {performance.cuda_event_elapsed_seconds.toFixed(3)} s GPU clock</>}</p>}
@@ -180,7 +173,7 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
       <button className={material ? 'selected' : ''} aria-pressed={material} onClick={() => setMaterial(value => !value)}>Material grid</button>
     </div>
     {volume && axis && <div className="slice3d-position"><label htmlFor={`slice-${job.id}`}>Slice position <strong>{plane === 'xy' ? 'z' : plane === 'xz' ? 'y' : 'x'} = {axis[selectedIndex]?.toFixed(4)} µm</strong></label><input id={`slice-${job.id}`} aria-label="3D slice index" type="range" min="0" max={axis.length - 1} step="1" value={selectedIndex} onChange={event => setIndex(Number(event.target.value))}/><span>{selectedIndex + 1} / {axis.length}</span></div>}
-    {loading || (!matchingSlice && !error) ? <div className="slice3d-loading"><span className="spinner"/>Reading actual solver samples…</div> : matchingSlice && !error ? <SliceCanvas key={`${plane}:${component}:${selectedIndex}:${material}`} slice={matchingSlice} material={material} peak={volume?.field_peaks_by_component?.[matchingSlice.component] ?? volume?.field_peak_abs ?? 0}/> : null}
+    {loading || (!matchingSlice && !error) ? <div className="slice3d-loading"><span className="spinner"/>Reading actual solver samples…</div> : matchingSlice && !error ? <SliceCanvas run={job.id} key={`${plane}:${component}:${selectedIndex}:${material}`} slice={matchingSlice} material={material} peak={volume?.field_peaks_by_component?.[matchingSlice.component] ?? volume?.field_peak_abs ?? 0}/> : null}
     {error && <div className="frame-error" role="alert"><span>3D results unavailable: {error}</span><button onClick={() => setRetry(value => value + 1)}>Retry 3D results</button></div>}
     {receiveWindow&&<p aria-label="Modal receive interval">Modal receive interval {receiveWindow.first_sample_fs.toFixed(2)}–{receiveWindow.last_sample_fs.toFixed(2)} fs.
       {' '}{receiveWindow.samples} native samples, {receiveWindow.actual_cycles.toFixed(3)} optical cycles.</p>}
@@ -198,7 +191,7 @@ export function Study3DPanel({ geometry, familyNames, onOpenGeometry, onEditGeom
   });
   const [source, setSource] = useState({x:0,y:0,z:0});
   const [model, setModel] = useState<StudyFormat['study_type'] | 'auto'>('auto');
-  const [targets, setTargets] = useState<Target[]>([]);
+  const [allTargets, setTargets] = useState<Target[]>([]);
   const [choice, setChoice] = useState<{ kind: Study3D['study_type']; target: string } | null>(null);
   const [checkingTargets, setCheckingTargets] = useState(true);
   const [validation, setValidation] = useState<{ key: string; data: Validation } | null>(null);
@@ -216,6 +209,10 @@ export function Study3DPanel({ geometry, familyNames, onOpenGeometry, onEditGeom
     instance?.family === 'taper' && Object.values(instance.placement).every(value => value === 0);
   const automatic = geometry.schema_version === 1 ? 'waveguide-3d' : singleTaper ? 'taper-3d' : 'layout-3d';
   const kind = model === 'auto' ? automatic : model;
+  const targets = allTargets.filter(t => kind === 'waveguide-3d' || t.solver !== 'meep' || t.device === 'cpu')
+    .map(t => t.solver === 'meep' && t.device === 'gpu'
+      ? {...t, available: t.available && t.volume?.available === true, reason: t.volume?.reason ?? t.reason}
+      : t);
   const format: StudyFormat = kind === 'layout-3d' ? {schema_version:6, study_type:kind, source_um:source}
     : kind === 'taper-3d' ? {schema_version:5, study_type:kind} : {schema_version:2, study_type:kind};
   const libraryDraft = kind === 'taper-3d';
@@ -233,7 +230,7 @@ export function Study3DPanel({ geometry, familyNames, onOpenGeometry, onEditGeom
   const substrate = geometry.objects.find(object => object.id === 'substrate');
   function checkTargets(refresh = false) {
     setCheckingTargets(true);
-    request<{ targets: Target[] }>(`/api/capabilities${refresh ? '?refresh=true' : ''}`).then(value => setTargets(value.targets.filter(t=>t.solver!=='meep'||t.device==='cpu'))).catch(reason => setError(`Target check: ${reason.message}`)).finally(() => setCheckingTargets(false));
+    request<{ targets: Target[] }>(`/api/capabilities${refresh ? '?refresh=true' : ''}`).then(value => setTargets(value.targets)).catch(reason => { setTargets([]); setError(`Target check: ${reason.message}`); }).finally(() => setCheckingTargets(false));
   }
   function loadRecent() {
     request<Job[]>('/api/jobs').then(value => setRecent(value.filter(item =>
@@ -332,7 +329,7 @@ export function Study3DPanel({ geometry, familyNames, onOpenGeometry, onEditGeom
           </dl>
         </div> : <p className="study3d-source">Fixed source: finite Ey excitation at x = {( -geometry.domain.x / 2 + settings.pml_um + .5).toFixed(3)} µm, spanning the core cross-section. Four-period turn-on. This is not a solved eigenmode or normalized transmission study.</p>}
         <div className="study3d-target-title"><h3>EXPLICIT EXECUTION TARGET</h3><button onClick={() => checkTargets(true)} disabled={checkingTargets || !!busy}>Refresh targets</button></div>
-        <p className="study3d-guidance">Meep CPU provides the reference CPU route. FDTDX offers JAX CPU or NVIDIA GPU; compilation can dominate small runs. Availability is probed separately for each target.</p>
+        <p className="study3d-guidance">{kind === 'waveguide-3d' && 'Meep CUDA supports the default Ey sheet on a whole-cell grid. '}Each target is checked independently. FDTDX compilation can dominate short runs.</p>
         <div className="study3d-targets" role="radiogroup" aria-label="3D execution target">{targets.map(item => { const key = `${item.solver}:${item.device}`; return <label className={`study3d-target ${target === key ? 'selected' : ''} ${!item.available ? 'unavailable' : ''}`} key={key}><input type="radio" name="study3d-target" value={key} checked={target === key} disabled={!item.available || !!busy} onChange={() => setChoice({ kind, target: key })}/><strong>{solverName(item.solver)} · {item.device === 'gpu' ? 'NVIDIA GPU' : 'CPU'}</strong><span>{item.available ? item.device_name ?? 'Ready' : item.reason ?? 'Unavailable'}</span></label>; })}{checkingTargets && !targets.length && <p>Checking installed solvers and devices…</p>}</div>
         <div className="study3d-run-buttons"><button className="button primary" onClick={run} disabled={!valid || !selected?.available || !!busy}>{busy ? '3D simulation running…' : 'Run 3D simulation'}</button>{busy ? <button className="button secondary" onClick={cancel} disabled={submitting || !job}>Cancel 3D run</button> : <button className="button secondary" onClick={() => saveStudy(config)} disabled={!valid || !selected?.available}>Export study JSON</button>}</div>
         <p className="study3d-explicit">{selected ? `${solverName(selected.solver)} / ${selected.device.toUpperCase()} · local process · no CPU fallback` : 'Choose an available target to enable Run.'}</p>

@@ -55,6 +55,15 @@ def native_gpu_lock():
         os.close(fd)
 
 
+def meep_volume_supported(config):
+    """Explicitly limit the GPU volume to a plain finite-height Ey sheet."""
+    return (config.get("solver")=="meep" and config.get("schema_version")==2
+            and config.get("study_type")=="waveguide-3d" and not config.get("experiment")
+            and not config.get("sheet_source") and not config.get("sheet_modal_x_um")
+            and config.get("sheet_mode_count",1)==1 and config.get("sheet_window_cycles") is None
+            and not config.get("sheet_probes_um"))
+
+
 def native_target_matches(config, metadata):
     """Accept the native adapter's recorded target and reject inconsistent explicit claims."""
     solver=config['solver']
@@ -77,7 +86,17 @@ def native_target_matches(config, metadata):
         return False
     if solver == "meep":
         stats = metadata.get("meep_backend")
-        return (config.get("schema_version") == 1 and "study_type" not in config and actual == "cuda:0"
+        slab = config.get("schema_version")==1 and "study_type" not in config and metadata.get("dimensions")!="3D"
+        volume = (meep_volume_supported(config) and metadata.get("dimensions")=="3D"
+                  and isinstance(metadata.get("grid_shape"),list) and len(metadata["grid_shape"])==3
+                  and all(type(n) is int and n>0 for n in metadata["grid_shape"]))
+        if volume and "geometry" in config:
+            try:
+                domain = config["geometry"]["domain"]
+                volume = metadata["grid_shape"] == [round(domain[a]*config["resolution"]) for a in "xyz"]
+            except (KeyError, TypeError, ValueError, OverflowError):
+                return False
+        return ((slab or volume) and actual == "cuda:0"
                 and isinstance(stats,dict)
                 and all(type(stats.get(k)) is int and stats[k]>=0 for k in ("uploads","downloads","processes"))
                 and stats.get("name") == "cuda"
@@ -119,7 +138,7 @@ def solver_interpreter(solver, device, data_dir):
         isolated = directory/"meep-cuda/bin/python"
         if isolated.is_file():
             return str(isolated)
-        raise ValueError("Set MEEP_GPU_PYTHON to a CUDA-enabled Meep 1.37 worker for the 2D slab.")
+        raise ValueError("Set MEEP_GPU_PYTHON to a CUDA-enabled Meep 1.37 worker for the slab or straight guide.")
     if solver=='fourier-modal' and device is None:
         raise ValueError('Choose CPU or NVIDIA GPU for Fourier propagation.')
     if solver=='angular-spectrum':

@@ -18,7 +18,7 @@ class NativeGuideProjectTests(TestCase):
 
     def test_each_historical_name_and_explicit_device_roundtrips_exactly(self):
         for schema in ('photonics-workbench-geometry','isophotonix-geometry'):
-            for solver,device in [('meep','cpu'),('fdtdx','cpu'),('fdtdx','gpu')]:
+            for solver,device in [('meep','cpu'),('meep','gpu'),('fdtdx','cpu'),('fdtdx','gpu')]:
                 with self.subTest(schema=schema,solver=solver,device=device):
                     doc=copy.deepcopy(self.source);doc.update(solver=solver,device=device);doc['geometry']['schema']=schema
                     project=normalize_project(doc)
@@ -27,7 +27,7 @@ class NativeGuideProjectTests(TestCase):
                     self.assertEqual(normalize_project(json.loads(project.model_dump_json())).model_dump(),project.model_dump())
 
     def test_native_parameter_limits_apply_to_editable_project_files(self):
-        for key,value in [('resolution',9), ('wavelength_um',3.01), ('pml_um',0), ('device','gpu')]:
+        for key,value in [('resolution',9), ('wavelength_um',3.01), ('pml_um',0), ('device','auto')]:
             doc=normalize_project(self.source).model_dump()
             doc['studies'][0]['settings'][key]=value
             with self.subTest(key=key),self.assertRaises(ValueError):
@@ -43,11 +43,15 @@ class NativeGuideProjectTests(TestCase):
         with self.assertRaisesRegex(ValueError,'centered'):
             normalize_project(project).compile()
 
-    def test_target_probe_is_specific_and_invalid_meep_gpu_never_probes(self):
+    def test_target_probe_is_specific_and_requires_real_volume(self):
         with patch('backend.app.capabilities',return_value={'targets':[{'available':True}]}) as caps:
             client=TestClient(app)
             q=client.get('/api/guide/target?solver=meep&device=cpu')
             self.assertEqual(q.json(),{'available':True});caps.assert_called_once_with(False,target=('meep','cpu'))
-            self.assertEqual(client.get('/api/guide/target?solver=meep&device=gpu').status_code,422)
+            url='/api/guide/target?solver=meep&device=gpu'
+            self.assertFalse(client.get(url).json()['available'])
+            caps.return_value={'targets':[{'available':True,'volume':{'available':True}}]}
+            self.assertTrue(client.get(url).json()['available'])
+            caps.assert_called_with(False,target=('meep','gpu'))
             self.assertEqual(client.get('/api/guide/target?solver=unknown&device=cpu').status_code,422)
-            self.assertEqual(caps.call_count,1)
+            self.assertEqual(caps.call_count,3)

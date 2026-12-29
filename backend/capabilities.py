@@ -39,6 +39,19 @@ def _probe(target):
                     or type(amplitude) not in (int, float) or not math.isfinite(amplitude) or amplitude <= 0
                     or not native_target_matches(dict(base,schema_version=1),result)):
                 return {**base,"reason":"Meep did not verify the CUDA steps and nonzero field."}
+            volume = result.get("volume")
+            request = dict(base,schema_version=2,study_type="waveguide-3d")
+            if isinstance(volume,dict) and volume.get("available") is False:
+                result["volume"] = dict(available=False, reason=clean_log(str(volume.get("reason","3D probe failed."))))
+            elif (not isinstance(volume,dict) or volume.get("available") is not True
+                    or not native_target_matches(request, volume)
+                    or volume["grid_shape"] != [72,36,36]
+                    or volume.get("device_name") != result.get("device_name")
+                    or not isinstance(volume.get("versions"),dict)
+                    or volume["versions"].get("meep") != result["version"]
+                    or type(volume.get("field_max_abs")) not in (int,float)
+                    or not math.isfinite(volume["field_max_abs"]) or volume["field_max_abs"]<=0):
+                result["volume"] = dict(available=False,reason="Meep did not verify a 3D CUDA volume.")
         return {**base, **result}
     except subprocess.TimeoutExpired:
         return {**base, "reason": f"The local {solver}/{device} probe did not finish within {timeout} seconds. Retry when the workers are less busy."}
@@ -48,6 +61,17 @@ def _probe(target):
         return {**base, "reason": f"{solver.title()} interpreter not found. Install its documented environment or set {solver.upper()}_PYTHON to its Python executable."}
     except Exception as exc:
         return {**base, "reason": clean_log(str(exc))}
+
+
+def volume_target(target):
+    """The slab probe alone cannot authorise the finite-height study."""
+    if not target.get("available"):
+        return target
+    volume = target.get("volume")
+    if not isinstance(volume, dict) or volume.get("available") is not True:
+        reason = volume.get("reason") if isinstance(volume, dict) else None
+        return dict(target,available=False,reason=reason or "Meep CUDA volume support was not verified.")
+    return {**target, **volume}
 
 
 def _target(key, refresh=False):

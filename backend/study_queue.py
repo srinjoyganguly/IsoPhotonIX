@@ -160,3 +160,9 @@ def verify_target(config):
     target = next((row for row in targets if (row['solver'], row['device']) == requested), None)
     if target is None or not target['available']:
         raise ValueError((target or {}).get('reason', 'The selected solver is unavailable at launch.'))
+    if requested == ("meep","gpu") and config.get("schema_version") != 1:
+        from .solver_environment import meep_volume_supported
+        from .capabilities import volume_target
+        volume = volume_target(target)
+        if not meep_volume_supported(config) or not volume["available"]:
+            raise ValueError(volume.get("reason","Meep CUDA volume support was not verified."))

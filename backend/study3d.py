@@ -166,7 +166,12 @@ class Waveguide3DConfig(StrictModel):
         if estimate["cell_updates"] > 1_200_000_000:
             raise ValueError("The requested grid × time steps exceeds the bounded local study budget. Reduce resolution, domain or duration.")
         if self.solver == "meep" and self.device != "cpu":
-            raise ValueError("Meep uses CPU only here. Select FDTDX for the NVIDIA GPU route.")
+            from .solver_environment import meep_volume_supported
+            if not meep_volume_supported(self.model_dump()):
+                raise ValueError("Meep CUDA requires the default Ey sheet with no custom experiment or probes.")
+            if any(not math.isclose(getattr(domain, a)*self.resolution,n,abs_tol=1e-10,rel_tol=0)
+                   for a,n in zip("xyz",estimate["grid"])):
+                raise ValueError("Choose integer domain cell counts along all axes for Meep CUDA.")
         return self
 
     def estimate(self):

@@ -417,9 +417,9 @@ def modal_project_target(solver: Literal['meep', 'fdtdx'], device: Literal['cpu'
 
 @app.get('/api/guide/target')
 def guide_target(solver: Literal['meep', 'fdtdx'], device: Literal['cpu', 'gpu'], refresh: bool = False):
-    if solver == 'meep' and device != 'cpu':
-        raise HTTPException(422, 'The native Meep waveguide requires a CPU target.')
-    return capabilities(refresh, target=(solver, device))['targets'][0]
+    from .capabilities import volume_target
+    target = capabilities(refresh, target=(solver, device))['targets'][0]
+    return volume_target(target) if (solver,device)==("meep","gpu") else target
 
 
 @app.post("/api/validate3d")
@@ -869,6 +869,9 @@ def submit_checked(config, snapshot=None, *, queue_options=None, mesh_request=No
     else:
         targets = capabilities(target=(config.solver, config.device))['targets']
     target = next((t for t in targets if t['solver'] == config.solver and t['device'] == config.device), None)
+    if target and isinstance(config,Waveguide3DConfig) and (config.solver,config.device)==("meep","gpu"):
+        from .capabilities import volume_target
+        target = volume_target(target)
     if not target or not target["available"]:
         raise HTTPException(409, (target or {}).get("reason", "Requested execution target is unavailable."))
     try:

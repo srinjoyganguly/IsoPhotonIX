@@ -22,6 +22,7 @@ class ReproduceAPI(unittest.TestCase):
     def test_all_executable_editor_formats_export_exact_settings_without_starting_workers(self):
         configs = [WaveguideConfig().model_dump(), WaveguideConfig(device="gpu").model_dump(),
                    example3d().model_dump(by_alias=True),
+                   dict(example3d().model_dump(by_alias=True), device="gpu"),
                    example_ports().model_dump(), example_ports3d().model_dump(by_alias=True)]
         client = TestClient(app)
         with patch('backend.app.manager.submit') as submit:
@@ -51,7 +52,8 @@ class ReproduceAPI(unittest.TestCase):
     def test_invalid_target_schema_geometry_and_remote_origin_are_rejected(self):
         client = TestClient(app)
         for config in (dict(WaveguideConfig().model_dump(), device='auto'),
-                       dict(example3d().model_dump(by_alias=True),solver='meep',device='gpu'),
+                       dict(example3d().model_dump(by_alias=True),solver='meep',device='gpu',
+                            sheet_probes_um=[dict(x_um=0.,y_um=0.,z_um=0.)]),
                        dict(WaveguideConfig().model_dump(), schema_version=999), {'schema_version': 4}):
             self.assertEqual(client.post('/api/reproduce/study', json=config).status_code, 422)
         geometry = example3d().geometry.model_dump(by_alias=True)

@@ -136,6 +136,8 @@ docs/verification/measured-material-film-replays.json
 docs/verification/measured-material-film.json
 docs/verification/measured-material-refined-film.json
 docs/verification/measured-material-studio.json
+docs/verification/meep-volume-protocol.json
+docs/verification/meep-volume.json.gz
 docs/verification/native-tir-material-termination.json
 docs/verification/numerical-vector-format.json
 docs/verification/periodic-independent-audit.json
@@ -178,12 +180,17 @@ docs/verification/sem-faceted-outline-protocol.json
 docs/verification/sem-faceted-outline.json
 docs/verification/silicon-experimental-uncertainty-protocol.json
 docs/verification/silicon-experimental-uncertainty.json
+docs/verification/silicon-midpoints-forecast.json.gz
+docs/verification/silicon-midpoints-protocol.json
+docs/verification/silicon-midpoints.json.gz
 docs/verification/silicon-oxide-sensitivity-protocol.json
 docs/verification/silicon-oxide-sensitivity-studio.json
 docs/verification/silicon-oxide-sensitivity.json
 docs/verification/silicon-paired-error-limits-protocol.json
 docs/verification/silicon-paired-error-limits.json
 docs/verification/silicon-table-feasibility.json
+docs/verification/silicon-transfer-295-protocol.json
+docs/verification/silicon-transfer-295.json.gz
 docs/verification/silicon-uncertainty-studio.json
 docs/verification/slab-modes-fdtd.json
 docs/verification/slab-modes-local-tidy.json.gz
@@ -212,6 +219,8 @@ docs/verification/strip-vector-sweep-replays.json
 docs/verification/strip-vector-sweep-studio.json
 docs/verification/strip-vector-sweep.json
 docs/verification/tidy3d-local-plugin-check.json
+docs/verification/tir-readout-protocol.json
+docs/verification/tir-readout.json.gz
 docs/verification/uniaxial-slab-refinement.json.gz
 docs/verification/uniaxial-slab.json.gz
 docs/verification/v011-a3-release.json
@@ -337,6 +346,7 @@ frontend/src/RunPassport.tsx
 frontend/src/ScalarWaveResults.tsx
 frontend/src/SlabModeResults.tsx
 frontend/src/SlantedGratingFields.tsx
+frontend/src/SliceTrace.tsx
 frontend/src/SpatialComparison.tsx
 frontend/src/SpatialPhase.tsx
 frontend/src/StripAreaEvidence.tsx
@@ -346,6 +356,7 @@ frontend/src/StripSweepResults.tsx
 frontend/src/StripVectorModes.tsx
 frontend/src/StudioCommands.tsx
 frontend/src/StudioHelp.tsx
+frontend/src/StudioScene.tsx
 frontend/src/Study3DPanel.tsx
 frontend/src/StudyRecommendation.tsx
 frontend/src/ThinFilm.tsx
@@ -385,9 +396,11 @@ frontend/src/runInputProvenance.css
 frontend/src/scalarWave.css
 frontend/src/sketchGeometry.ts
 frontend/src/sketchHistory.ts
+frontend/src/sliceTrace.css
 frontend/src/storageGroups.css
 frontend/src/studio.css
 frontend/src/studioHelp.css
+frontend/src/studioScene.css
 frontend/src/study3d.css
 frontend/src/studyRecommendation.css
 frontend/src/style.css

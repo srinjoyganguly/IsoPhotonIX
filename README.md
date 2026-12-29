@@ -27,6 +27,7 @@ Open the local address printed by the launcher. In **Help → Local engineering 
 | Workflow | Available measurement | Evidence |
 |---|---|---|
 | 2D slab | Meep CPU, optional Meep CUDA or FDTDX. Export the final field and the saved frames. In the current source build open **Reference studies & earlier tools → 2D simulation**. | [Optional Meep CUDA worker](docs/PACKAGING.md#optional-meep-cuda-worker) |
+| Finite 3D guide | Meep CPU, optional NVIDIA acceleration for the default Ey sheet, or FDTDX. Inspect all three electric components. | [Meep CUDA setup and limits](docs/PACKAGING.md#optional-meep-cuda-worker) |
 | Finite 3D layout | Meep CPU or FDTDX CPU/CUDA. Inspect signed electric-field components, dielectric samples and an immutable run snapshot. The dipole amplitude is arbitrary. | [3D layout and component guide](docs/LAYOUT_FIELDS.md) |
 | Guided ports | Dedicated modal studies measure complex amplitudes at specified port planes. Phase, settling and mesh checks belong to each case. | [Ports and S-parameters](docs/3D_PORTS.md) |
 | Periodic diffraction | Inspect fields, signed diffraction orders and normalized power for a periodic TE/TM grating. For a TE cell, compare a saved Fourier result with the independent finite-difference CPU result on the same physical planes. | [Grating benchmarks](docs/PERIODIC_DIFFRACTION.md) · [Paired solver comparison](docs/PERIODIC_FDFD_VALIDATION.md) |
