@@ -37,7 +37,18 @@ class OpticalExport(unittest.TestCase):
             self.assertEqual(Counter(r["status"] for r in fine if r["case"].startswith("FEM/")),{"fail":40})
             rail=tables["circuit-rail-offset"]
             self.assertEqual(Counter(r["stability"] for r in rail),{"fail":22,"pass":18})
-            for r in tables["finite-fiber-collection"]:
+            transverse = tables["finite-fiber-transverse"]
+            for case in ("domain","aperture"):
+                rows=[r for r in transverse if r["test"]==case]
+                self.assertEqual([r["wave_nm"] for r in rows],[1500,1525,1550,1575,1600])
+                self.assertEqual([r["wave_nm"] for r in rows if r["nominal"]=="fail"],[1500])
+                self.assertEqual([r["wave_nm"] for r in rows if r["throughout"]=="fail"],[1500,1550])
+                for r in rows:
+                    self.assertTrue(all(r[k]=="pass" for k in ("power","phase","amplitude","return_phase")))
+                    self.assertAlmostEqual(r["incident_delta_pp"]+r["guided_delta_pp"],r["direct_delta_pp"])
+                    if case=="aperture":
+                        self.assertAlmostEqual(r["guided_change"],0.,places=11)
+            for r in tables["finite-fiber-collection"]+transverse:
                 self.assertEqual(r["return_phase"]=="ineligible",r["return_phase_rad"] is None)
                 self.assertEqual(r["nominal"]=="pass",abs(r["vendor_error_pp"])<=2
                                  and r["nominal"]!="ineligible")
@@ -51,6 +62,7 @@ class OpticalExport(unittest.TestCase):
                 self.assertEqual(Counter(r["index"] for r in rows),counts)
             self.assertEqual(sum(r["qualified"]=="pass" for r in tables["tir-rotation"]),6)
             for name in ("silicon-reserved-input-amendment.json","ring-junction.json.gz","ring-subspace.json.gz",
+                         "finite-fiber-transverse.json.gz","finite-fiber-transverse-protocol.json",
                          "strip-yee-boundary-protocol.json","vector-lossy-origin.json.gz",
                          "vector-lossy-thickness-protocol.json","circuit-rail-transfer.json.gz"):
                 path=root/name

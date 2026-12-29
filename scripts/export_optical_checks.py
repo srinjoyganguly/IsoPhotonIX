@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "finite-fiber-transverse":"4be8624a3537d0d218421ced2f1df3f49e4d652a65bb3d53829ce390d562e63a",
     "ring-subspace":"f9ae2e42b55b801a6ac814adf5d81120c096c39dd64af7b18a41dc1ad484d927",
     "circuit-rail-transfer":"c3a0fd73ef037e2e6434f365f157730e0b80117ce9fb3a221e3e2b72844d439d",
     "circuit-rail-refinement":"8c2ba03ea45c83f0c672fe7b5dfb919296c3e4c574ef256843221f93c219c502",
@@ -307,6 +308,7 @@ READERS = {
     "vector-lossy-origin":(origin_rows,166), "vector-lossy-vertical":(origin_rows,121),
     "vector-lossy-balance":(balance_rows,6), "circuit-rail-tensor":(tensor_rows,120),
     "ring-junction":(ring_rows,576), "finite-fiber-collection":(grating_rows,10),
+    "finite-fiber-transverse":(grating_rows,10),
     "strip-sampling-window":(areas,40), "silicon-reserved":(extinction,14),
     "vector-lossy-target":(targets,7), "vector-lossy-interface":(interfaces,2),
     "circuit-rail-offset":(rail_rows,40),
@@ -402,6 +404,16 @@ The final columns compare only guide power against the digitized Tidy3D figure, 
 show(bins,'test','wave_nm','guide_power','direct_delta_pp','common_delta_pp','power',
      'vendor_error_pp','nominal','throughout')
 show(bins,'test','wave_nm','guide_phase_rad','common_phase_rad','phase','return_change',
+     'amplitude','return_phase_rad','return_phase')""")
+    cell("markdown", """## Does the transverse collection width explain the discrepancy?
+At 2520 fs, first move the transverse absorbers with the same ±6.33 µm detector.
+Then integrate out to ±7.37814 µm using those same fields. In each step change the incident power
+denominator first and the guided output second. Their signed contributions sum to the change in
+normalised guide power in percentage points. Only the power comparison has a vendor reference.""")
+    cell("code", """lateral = data['finite-fiber-transverse']
+show(lateral,'test','wave_nm','incident_delta_pp','guided_delta_pp','direct_delta_pp',
+     'common_delta_pp','vendor_error_pp','nominal','throughout')
+show(lateral,'test','wave_nm','power','guide_phase_rad','phase','return_change',
      'amplitude','return_phase_rad','return_phase')""")
     cell("markdown", """## Sampling a discontinuous electric field
 Compare the five rules on the same quasi-TM solution, 22 layers and a 4 µm domain.
