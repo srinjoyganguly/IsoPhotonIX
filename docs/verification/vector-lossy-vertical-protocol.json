@@ -1,0 +1,13 @@
+{
+  "schema": "isophotonix-lossy-vertical-v1",
+  "motivation": "Follow-up registered after inspecting the fractional r40 spread from 1.783551 to 1.792715 in real effective index and partial r80 data. The spread at r40 exceeds 0.5%. Large variation along z at fixed y motivates increasing the sampling density through the thin dimension. Preserve the earlier failures.",
+  "question": "Does vertical refinement alone bring all fractional origin and mesh comparisons inside the existing limits, including unseen origins?",
+  "inherit": "Use the local solver, physical strip, wavelength, k pair, 1.8 target, 3 um span, 0.4 um PML, fractional constitutive law, E/H aperture, 0.95 identity checks, signed leakage and dual quadrature from vector-lossy-origin-protocol.json. No binary reruns. Pin original binary and same nominal r native references. A negative background still prevents interpretation as an absolute passive loss.",
+  "change": "For r=40,80 keep the same y lattice and all z PML cells. Bisect each z cell between -0.65 and 0.65 um before the registered grid translation. Use qy/r and qz/(2*r) um so shift fractions remain in units of local nominal cells. Taper the displacement to zero by 1.1 um as before. Keep the guide geometry fixed. This is a nonuniform mesh, with nominal density r by 2r within the central region.",
+  "origins": "Use all nine original (qy,qz) and add held-out (0.125,0.375), (0.375,0.125) on both meshes. Compare all pairs sorted lexicographically using the second denominator, 40 to 80 at every like origin using finer denominator and same-r native to each local solution using local denominator. Require >=0.95 against prior native r40, matching native and original binary anchors at each k, within each pair and per contrast. Withhold loss if identity fails.",
+  "decision": "Keep each k real index error <=0.005 and incremental absorption error <=0.03 internally and <=0.05 versus native. Require all 110 origin comparisons, 11 mesh comparisons and 22 native comparisons. Score the two new origins explicitly. Verify every complex constitutive sample within 2e-5 absolute, area 0.110 um2 within 1e-12. Report signed leakage separately. Restrict inference to this registered local single-mode geometry.",
+  "pins": {
+    "docs/verification/vector-lossy-origin-protocol.json": "f0662fb5fda441916dc038cca669d339fb2c2fdecd3339ab77065ab1ad9c3981",
+    "scripts/measure_lossy_origin.py": "a9abb3e681cc8c6d4b2b8a716764299362b0fec43bcc3d463e1e2dcfae59f28b"
+  }
+}
