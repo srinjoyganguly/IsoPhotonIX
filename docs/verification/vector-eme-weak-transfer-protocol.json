@@ -1,0 +1,6 @@
+{
+ "prediction":"The joint minimum-residual basis brings both r32 transmissions within 0.02 calibrated Meep power at +/-1.25 um. Keep phase <=0.08 rad and independently test complex reflection <=0.01 and relative magnitude <=25% of EME. Keep the original launch, aperture, late-time, native identity and 3x reflection floor checks. No Meep fit.",
+ "test":"Repeat the identical joint outgoing extension on the archived r24 and r32 fields with their registered gauges. Project E and H separately on each weak pole by unconjugated E cross H with complex stretched Yee area. Require absolute agreement within 1e-7 with each other and independent transpose inverse iteration. Use E projection, retain coherent junction flux <=1.02 and continuity <=0.10, quadrature and guided-field checks. Require relative weighted transmission reciprocity <=0.02. Test r,t mesh changes <=0.02 at 0,1,1.25,20 um from step with native complex beta. No full-matrix or radiation release.",
+ "model":"395643071bb2aebacef7cb83e87f87eba99ac2ba7f0f50cfd1c13a5205a798da",
+ "step":"e746f7f0202c2975b6144917528599834f2678e3287e5807373cd48430a06d2c"
+}
