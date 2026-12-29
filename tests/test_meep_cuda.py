@@ -12,6 +12,38 @@ from backend.probe import probe
 
 
 class MeepCuda(unittest.TestCase):
+    def test_recorded_slab_controls_match_registered_inputs_and_exported_bytes(self):
+        import gzip
+        import json
+        from backend.model import WaveguideConfig
+        from backend.solver_environment import native_target_matches
+        from scripts import check_meep_cuda_slab as study
+
+        plan = json.loads(study.PLAN.read_bytes())
+        path = study.PLAN.with_name("meep-cuda-slab.json.gz")
+        measured = json.loads(gzip.decompress(path.read_bytes()))
+        self.assertEqual(measured["protocol_sha256"], study.digest(study.PLAN))
+        self.assertEqual(measured["script_sha256"], study.digest(Path(study.__file__)))
+        self.assertTrue(measured["passed"])
+        self.assertEqual(len(measured["cases"]), 2)
+        for case, changes in zip(measured["cases"], plan["cases"], strict=True):
+            config = WaveguideConfig(**changes).model_dump()
+            self.assertEqual(case["config"], dict(config, device="gpu"))
+            cpu, gpu = case["cpu"], case["gpu"]
+            self.assertTrue(native_target_matches(config, cpu))
+            self.assertTrue(native_target_matches(case["config"], dict(
+                gpu, device_name=case["device"], meep_backend=case["backend"])))
+            self.assertEqual(gpu["versions"]["meep"], "1.37.0")
+            for key in ("time_steps","time_step_fs","actual_duration_fs","frame_count",
+                        "field_shape","versions","implementation_snapshot"):
+                self.assertEqual(cpu[key], gpu[key])
+            self.assertGreater(gpu["performance"]["cuda_event_elapsed_seconds"], 0)
+            self.assertEqual(set(case["arrays"]), set(study.KEYS))
+            for row in case["arrays"].values():
+                self.assertTrue(row["exact"])
+                self.assertEqual(row["gpu_sha256"],row["cpu_sha256"])
+                self.assertEqual(row["maximum_absolute"], 0)
+
     @patch.dict(os.environ, {"MEEP_BACKEND": "cuda", "MEEP_GPU_DEVICE": "0"})
     @patch.object(slab, "_cuda_name", return_value="NVIDIA test")
     def test_explicit_selection_and_legacy_guard(self, name):
