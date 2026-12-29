@@ -1,0 +1,6 @@
+{
+ "control":"4be8624a3537d0d218421ced2f1df3f49e4d652a65bb3d53829ce390d562e63a",
+ "test":"Only extend the upper-transverse illumination from 85 to 96 positive y cells, retaining one cell before PML. Keep PEC mirror, original full-sheet amplitude normalization, native FDTDX 0.6.3 NVIDIA, grating, 20 nm teeth, 40 nm taper interior, 16 nm etch mesh, 36 as, identical apertures and projection. Fresh admission and matched reference/device, 600/2520 fs, checkpoints at 360 then each 120 fs. Require common E/H relative L2 <=1e-6 after one positive gain g, exact parity, same-platform common delay digest and constant delay along y.",
+ "forecast":"Following the recorded outer-strip discrepancy, predict increased collected incident flux at 1500 nm after accounting for the sheet normalization (Pnew>g^2 Pold). Report raw signed incident and guided changes too. No fit or assumed guide sign.",
+ "decision":"Compare to the upper-transverse wide epoch at 1500:25:1600 nm on identical anchor support with each reference and its own incident normalization. Inherit all temporal, energy, eligibility, anchor, native and common-grid checks. Keep 1 pp guide power, 0.10 rad guide and eligible return phase, 0.005 complex return, phase amplitude >=0.02 and Tidy3D 2 pp nominal and throughout +/-0.08 dB. Preserve failed bins and partial aperture limits."
+}
