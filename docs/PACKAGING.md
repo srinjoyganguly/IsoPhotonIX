@@ -230,7 +230,7 @@ The current preview includes managed FDTDX and BeamZ CPU profiles and a dedicate
 
 | Component | Official distribution / requirement | What is established here |
 | --- | --- | --- |
-| Meep | Conda-forge `pymeep`; latest documentation also describes a PyPI `pymeep` wheel route | Conda PyMeep 1.35.0 passed fresh-prefix and real numerical checks; PyPI `pymeep` availability is unresolved, as detailed below |
+| Meep | Conda-forge or PyPI `pymeep` | Conda PyMeep 1.35.0 passed the managed CPU checks. The separate PyPI 1.37.0 worker passed the [measured 3D comparison](#measured-3d-case) on CPU and NVIDIA. |
 | MPB Python interface | Uses the Meep Python environment through `from meep import mpb` | The managed profile verifies a homogeneous mode in MPB 1.12.0. The public slab/strip benchmarks have separate numerical evidence |
 | FDTDX | PyPI `fdtdx`, with a compatible JAX installation | FDTDX 0.6.2 / JAX 0.10.2 passed real slab simulations after fresh CPU and CUDA12 installations |
 | BeamZ | PyPI `beamz`, upstream `beamzorg/beamz` | BeamZ 0.6.2 ran independent CPU and NVIDIA propagation benchmarks and a CPU slab eigenmode comparison |
@@ -238,14 +238,13 @@ The current preview includes managed FDTDX and BeamZ CPU profiles and a dedicate
 
 ### Meep and MPB
 
-[Meep's official installation page](https://meep.readthedocs.io/en/latest/Installation/)
-recommends Conda and now also describes `pymeep` binary wheels for Linux and
-Apple silicon macOS. However, direct reads of the official PyPI project and
-`https://pypi.org/pypi/pymeep/json` both returned **HTTP 404** during this check.
-The documented wheel route must therefore remain an evaluation item until
-real artifacts and installation can be verified. Retain the proven Conda route
-as the initial managed installer. Never substitute `pip install meep`: that
-[PyPI project](https://pypi.org/project/meep/) is an unrelated task runner.
+[Meep's installation guide](https://meep.readthedocs.io/en/latest/Installation/)
+describes both Conda and PyPI packages. The original roadmap recorded a
+404 response for PyPI. The [1.37.0 release](https://pypi.org/project/pymeep/1.37.0/)
+is now available. IsoPhotonIX tested the wheel on Linux x86-64 under WSL2.
+Keep the managed Conda environment for CPU and MPB. The separate CUDA worker
+uses the package named `pymeep`. The [package named meep](https://pypi.org/project/meep/)
+is an unrelated task runner.
 
 Use a pinned, platform-specific Conda environment with conda-forge channel
 priority and a recorded artifact lock. A managed micromamba/Conda bootstrap is
