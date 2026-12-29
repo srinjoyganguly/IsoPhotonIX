@@ -1,6 +1,7 @@
 """Portable evidence must preserve the difference between untested and failed checks."""
 from collections import Counter
 import csv
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -61,7 +62,41 @@ class OpticalExport(unittest.TestCase):
                       if r["test"]=="origins" and r["material"]=="fractional"]
                 self.assertEqual(Counter(r["index"] for r in rows),counts)
             self.assertEqual(sum(r["qualified"]=="pass" for r in tables["tir-rotation"]),6)
+            self.assertEqual(set(tables),set(replay.STUDIES))
+            for cell in json.loads((root/"optical_checks.ipynb").read_bytes())["cells"]:
+                if cell["cell_type"]=="code":
+                    compile("".join(cell["source"]),"optical_checks.ipynb","exec")
+            box = tables["ring-box"]
+            self.assertEqual(Counter(r["joint"] for r in box),{"fail":16,"ineligible":56})
+            self.assertEqual(Counter((r["narrow"],r["wide"]) for r in box if r["eligible"]),
+                             {("pass","pass"):2,("pass","fail"):4,("fail","fail"):10})
+            for r in box:
+                self.assertAlmostEqual(sum(v for k,v in r.items() if k.startswith("delta_")),
+                                       r["outward_change"],delta=5e-13)
+            tir = tables["tir-readout"]
+            self.assertEqual(sum(r["owned"] for r in tir),5700)
+            self.assertTrue(all(r["forecast"]==r["Ez"]==r["field"]=="pass" for r in tir))
+            self.assertEqual(Counter((r["bulk"],r["qualified"]) for r in tir),
+                             {("fail","fail"):6,("pass","pass"):2,("fail","ineligible"):4})
+            si = tables["silicon-midpoints"]
+            for fit,expected in (("wang_root_absorption",(9,4,0)),("jellison_refined",(4,0,0))):
+                group = [r for r in si if r["fit"]==fit and r["group"]=="single_wafer"]
+                self.assertEqual(tuple(sum(r[k]=="pass" for r in group)
+                                       for k in ("central","endpoints","training_and_target")),expected)
+            self.assertEqual({r["wave_nm"] for r in si if r["group"]=="wafer_change"},{835})
+            self.assertEqual(sum(r["training_and_target"]=="ineligible" for r in si),40)
+            for r in tables["vector-outgoing"]:
+                self.assertEqual((r["index"],r["loss"]),("pass","pass"))
+                if r["comparison"]=="boundary":
+                    self.assertLess(r["first_background"],0)
+                    self.assertEqual((r["second_background"],r["second_channels"],r["second_bound"]),(0,0,"pass"))
+            for kind in ("conforming","split"):
+                rows = tables["circuit-rail-"+kind]
+                self.assertTrue(all(r["range_check"]==r["study"]=="pass" for r in rows))
+                self.assertEqual(sum(r["test"]=="split_minus_moving" for r in rows),6 if kind=="split" else 0)
             for name in ("silicon-reserved-input-amendment.json","ring-junction.json.gz","ring-subspace.json.gz",
+                         "ring-box-protocol.json","tir-readout.json.gz","silicon-midpoints-forecast.json.gz",
+                         "vector-outgoing-contour.json","circuit-rail-conforming-protocol.json","circuit-rail-split.json.gz",
                          "finite-fiber-transverse.json.gz","finite-fiber-transverse-protocol.json",
                          "strip-yee-boundary-protocol.json","vector-lossy-origin.json.gz",
                          "vector-lossy-thickness-protocol.json","circuit-rail-transfer.json.gz"):

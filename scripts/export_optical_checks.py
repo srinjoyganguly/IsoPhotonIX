@@ -10,6 +10,12 @@ import zipfile
 
 
 STUDIES = {
+    "ring-box":"fc8ef63d8efb9f669c7a8d6d734de59b152a4d0a536919ca2c82480f14205247",
+    "tir-readout":"7cd5f6c655eaa85fc5dbd1598af57506d2fe644fab0df70944d3271514d533c4",
+    "silicon-midpoints":"be7861baa7ffca9acdd0d7263b6ebb2bd985f6e9b0030e0932deb7670fb928a7",
+    "vector-outgoing":"59aacf72e5b613961a2c11b7c9ad6d57d3305c359d7c231cc43330106f3ed9fe",
+    "circuit-rail-conforming":"29b7229b92050f6c749ff17a4dabfe09dde14b079d5fa688be3dd602cdc51733",
+    "circuit-rail-split":"8f0302592bfcf0137f9f1e4392139d02723b744cca7a432cf24b3f39c74f96d0",
     "finite-fiber-transverse":"4be8624a3537d0d218421ced2f1df3f49e4d652a65bb3d53829ce390d562e63a",
     "ring-subspace":"f9ae2e42b55b801a6ac814adf5d81120c096c39dd64af7b18a41dc1ad484d927",
     "circuit-rail-transfer":"c3a0fd73ef037e2e6434f365f157730e0b80117ce9fb3a221e3e2b72844d439d",
@@ -295,7 +301,95 @@ def tensor_rows(study):
                    max_error=v["max_error"],extent_error_um=v["extent_error_um"],check=verdict(v["passed"],True))
 
 
+def box_rows(study):
+    gates = [(wave,h,d) for wave in study["wave_um"] for h,d in study["windows"]]
+    for rec in study["records"]:
+        for i,((wave,h,d),r) in enumerate(zip(gates,rec["rows"],strict=True)):
+            ok = r["eligible"]
+            row = dict(mesh=rec["mesh"],wave_nm=wave*1000,halfwidth_um_c=h,offset_um_c=d,
+                       example=i==rec["fixed_index"],eligible=ok,joint=verdict(r["joint_pass"],ok))
+            for size in ("narrow","wide"):
+                a = r[size]
+                row.update({size+"_"+k:v for k,v in a.items()})
+                row[size] = verdict(a["flux_pass"] and a["field_pass"] if ok else None,ok)
+            row.update({"delta_"+k:v for k,v in zip(study["faces"],r["face_change"],strict=True)})
+            yield dict(**row,outward_change=r["outward_change"])
+
+
+def readout_rows(study):
+    edges = {e["pose"]:e for e in study["edges"]}
+    tests = {(r["pose"],r["mesh"],r["case"]):r for r in study["comparisons"]}
+    for s in study["stages"]:
+        p,m,c = s["pose"],s["mesh"],s["case"]
+        test = {} if c=="reference" else tests[p,m,c]
+        e = edges[p]
+        yield dict(pose=p,mesh=m,case=c,edge_sites_per_pose=e["samples"],
+                   edge_max=max(e["max_errors"]),edge_model=verdict(e["passed"],True),
+                   owned=s["owned"],inverse_error=s["inverse_error"],Ez=verdict(s["ez_pass"],True),
+                   low_scalar=s["low_scalar"],bulk=verdict(s["scalar_pass"],True),
+                   forecast_error=s["forecast_error"],forecast=verdict(s["forecast_pass"],True),
+                   max_EH_error=max(s["relative_EH"]),field=verdict(s["field_pass"],True),
+                   amplitude_delta=test.get("amplitude"),power_delta=test.get("power"),
+                   **{k:verdict(test.get(k),bool(test)) for k in ("same","optics","original","qualified")})
+
+
+def midpoint_rows(study):
+    forecasts = study["predictions"]
+    for group in ("single_wafer","wafer_change"):
+        target = study[group]
+        if target["nm"]!=forecasts[group]["target_nm"]:
+            raise ValueError("Changed midpoint wavelengths")
+        for model,score in target["models"].items():
+            wang = model.startswith("wang_")
+            for i,w in enumerate(target["nm"]):
+                if wang:
+                    k = forecasts[group]["models"][model[5:]]["k"][i]
+                else:
+                    k = forecasts["forecasts"][model]["k"][forecasts["nm"].index(w)]
+                both = score.get("training_and_target_endpoints")
+                yield dict(group=group,fit=model,wave_nm=w,predicted_k=k,
+                           central=verdict(all(score["central_absolute_relative"][i]),True),
+                           endpoints=verdict(all(score["both_endpoints"][i]),True),
+                           in_interval=verdict(score["within_reported_interval"][i],True),
+                           training_and_target=verdict(all(both[i]) if wang else None,wang))
+
+
+def outgoing_rows(study):
+    for name,test in study["tests"].items():
+        width,case = name.split("-")
+        grid = case.isdigit()
+        pair = (case+"-layer",case+"-open") if grid else ("40-"+case,"56-"+case)
+        ok = test["identity"]
+        row = dict(width_nm=int(width),comparison="boundary" if grid else "mesh",
+                   overlap=min(test["overlap"]),identity=verdict(ok,True),
+                   index_error=max(t["relative"] for t in test["index"]),
+                   index=verdict(all(t["passed"] for t in test["index"]),ok),
+                   relative_loss=test["loss"]["relative"],loss=verdict(test["loss"]["passed"],ok))
+        for label,key in zip(("first","second"),pair,strict=True):
+            item = study["cases"][width+"-"+key]
+            low,high = item["stages"]
+            bound = low.get("bracket",{})
+            values = dict(case=key,background=low["rate"],total=high["rate"],increment=item["increment"],
+                          channels=bound.get("channels"),bound=verdict(bound.get("passed"),bool(bound)),
+                          max_balance_error=max(abs(face[2]) for r in (low,high) for face in r["faces"]),
+                          stages=verdict(low["passed"] and high["passed"],True))
+            row.update({label+"_"+k:v for k,v in values.items()})
+        yield row
+
+
+def conforming_rows(study):
+    for band in study["bands"]:
+        for name,(lo,hi) in band["phase_rad"].items():
+            yield dict(width_nm=band["width"]*1000,wave_nm=band["wave"]*1000,
+                       test=name,min_rad=lo,max_rad=hi,limit_rad=.12,
+                       range_check=verdict(max(abs(lo),abs(hi))<=.12,True),
+                       study=verdict(study["passed"],True))
+
+
 READERS = {
+    "ring-box":(box_rows,72), "tir-readout":(readout_rows,12),
+    "silicon-midpoints":(midpoint_rows,60), "vector-outgoing":(outgoing_rows,8),
+    "circuit-rail-conforming":(conforming_rows,30), "circuit-rail-split":(conforming_rows,36),
     "circuit-rail-transfer":(fine_rail_rows,110),
     "circuit-rail-refinement":(fine_rail_rows,39),
     "vector-lossy-padding":(padding_rows,15),
@@ -318,7 +412,8 @@ READERS = {
 def inputs(root):
     names = [key+ext for key in STUDIES for ext in (".json.gz","-protocol.json")]
     names.extend(("vector-lossy-thickness-protocol.json","silicon-reserved-input-amendment.json","circuit-rail-parity-protocol.json",
-                  "circuit-rail-offset-resources.json"))
+                  "circuit-rail-offset-resources.json","silicon-midpoints-forecast.json.gz",
+                  "vector-outgoing-contour.json"))
     return {name:(root/name).read_bytes() for name in names}
 
 
@@ -336,6 +431,14 @@ def decode(files):
         expected = ("21b5ec10a5aba020b4cfbfe963ec57a8ae9e57b06d86bf7cc75bbe3e61aa9399"
                     if name=="vector-lossy-interface" else report.get("protocol_sha256",report.get("protocol")))
         checks = {name+"-protocol.json":expected}
+        if name=="tir-readout":
+            checks["tir-rotation.json.gz"]=report["control"]
+        if name=="silicon-midpoints":
+            checks["silicon-midpoints-forecast.json.gz"]=report["forecast"]
+        if name=="vector-outgoing":
+            checks["vector-outgoing-contour.json"]=report["contour"]
+        if name=="circuit-rail-split":
+            checks["circuit-rail-conforming-protocol.json"]=json.loads(files[name+"-protocol.json"])["control"]
         if name=="vector-lossy-padding":
             checks[name+"-protocol.json"]=report["jobs"][0]["protocol"]
             checks["vector-lossy-thickness-protocol.json"]=report["extended"][0]
@@ -347,6 +450,11 @@ def decode(files):
         for filename,pin in checks.items():
             if sha256(files[filename]).hexdigest()!=pin:
                 raise ValueError("Protocol mismatch for "+filename)
+        if name=="silicon-midpoints":
+            forecast = json.loads(gzip.decompress(files["silicon-midpoints-forecast.json.gz"]))
+            if forecast["protocol"]!=expected:
+                raise ValueError("Unmatched silicon forecast")
+            report["predictions"] = forecast
         rows = list(generate(report))
         if len(rows)!=count:
             raise ValueError("Incomplete measurement table")
@@ -479,6 +587,55 @@ The two new wavelengths use the same time traces as 1550 nm. Pairing cannot qual
 rail = data['circuit-rail-refinement']+data['circuit-rail-transfer']
 print(Counter((r['wave_nm'],r['group'],r['status']) for r in rail))
 show([r for r in rail if r['case'].startswith('paired/range/')])""")
+    cell("markdown", """## Does the west field fit a wider receiver?
+The counts retain the original joint decision. Narrow and wide compare only the 5% flux and 15% field
+limits. The two fixed 17 µm/c examples remain visible outside the eligible mask. Centre changes use
+absolute loaded flux as denominator. Face differences use incident power. The +y face follows the arm.
+The signed sum over the cube covers a finite time window and cannot establish dissipation.""")
+    cell("code", """box = data['ring-box']
+print(Counter((r['mesh'],r['joint'],r['narrow'],r['wide']) for r in box))
+examples = [r for r in box if r['example']]
+show(examples,'mesh','joint','narrow_change','wide_change','narrow_field_error','wide_field_error')
+show(examples,'mesh','delta_-x','delta_+x','delta_-y','delta_+y','delta_-z','delta_+z','outward_change')""")
+    cell("markdown", """## Does the scalar dielectric sample predict the updated field?
+Bulk compares the uncorrected scalar with the uniform value. Forecast tests interpolation at the wall.
+Ez tests the inverse update coefficient at owned sites. The reference has no scattering verdict.""")
+    cell("code", """readout = data['tir-readout']
+print(Counter((r['bulk'],r['optics'],r['qualified']) for r in readout))
+show([r for r in readout if r['mesh']==80],
+     'pose','case','low_scalar','bulk','forecast','Ez','max_EH_error','optics','qualified')""")
+    cell("markdown", """## Can silicon extinction predictions transfer to a different table?
+Compare frozen predictions with ISFH at 295 K. Count the nine 745–825 nm wavelengths against the central
+value and both uncertainty endpoints. They share source uncertainty. Only the Wang fits vary training
+endpoints too. The 835 nm extension adds another wafer to Wang calibration and is shown separately.""")
+    cell("code", """mid = data['silicon-midpoints']
+counts = []
+for fit in sorted({r['fit'] for r in mid}):
+    rows = [r for r in mid if r['fit']==fit and r['group']=='single_wafer']
+    score = dict(fit=fit)
+    for key in ('central','endpoints','training_and_target'):
+        decisions = [r[key] for r in rows if r[key]!='ineligible']
+        score[key] = decisions.count('pass') if decisions else None
+    counts.append(score)
+show(counts)
+show([r for r in mid if r['group']=='wafer_change'],
+     'fit','wave_nm','predicted_k','central','endpoints','training_and_target')""")
+    cell("markdown", """## How does the exterior affect signed background loss?
+At 1550 nm compare the absorbing layer with an infinite oxide lattice for each width and mesh.
+Background rates use k = 0 and increments use k = 0.001 minus k = 0, all in inverse µm.
+Zero open channels applies only to these straight, lossless lattice modes.""")
+    cell("code", """outgoing = data['vector-outgoing']
+show([r for r in outgoing if r['comparison']=='boundary'],
+     'width_nm','first_case','first_background','second_background','second_channels','relative_loss','loss')
+print(Counter((r['comparison'],r['index'],r['loss']) for r in outgoing))""")
+    cell("markdown", """## Can a conforming grid predict the phase of an isolated rail?
+Compare unwrapped phase over 19 µm when the grid follows the rail and when a fixed lattice splits
+at shifted interfaces. Each range uses a single width and wavelength. The three wavelengths share
+dispersion traces. The earlier time-domain and network limitations remain.""")
+    cell("code", """for study in ('conforming','split'):
+    rows = data['circuit-rail-'+study]
+    print(study, Counter(r['range_check'] for r in rows))
+    show([r for r in rows if r['wave_nm']==1550 and r['test'] in ('FEM','split_minus_moving')])""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 
