@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "meep-scale":"183b11d8cbc4de62272413d00ed130f7c4d679a1df12f1b6b02e3aa00a37a465",
     "circuit-bend-transfer":"c62f59d34caadc76044ce1ad30b5f6a2d59a7f9d7ba59e9fb6e6d106129ec10c",
     "vector-eme-weak-transfer":"d5c9e16e9c3f76a18e2c5cf442669de6e74e72b9c72130b958adf64d09fbf0e2",
     "vector-eme-admittance":"36f445e283b78af3a97ac48f3d948decb77644980ea6d826726ef12398056a89",
@@ -599,7 +600,25 @@ def diagonal_rows(study):
                        real=r["s"][band][channel][0],imag=r["s"][band][channel][1])
 
 
+def scale_rows(study):
+    cpu,gpu=study["records"]
+    names=study["array_order"]
+    count=sum(cpu["arrays"][k][0]==gpu["arrays"][k][0] for k in names)
+    exact=count==10 and len(set(study["combined"]))==1
+    for r in (cpu,gpu):
+        p,b=r["performance"],r["backend"]
+        native=(b["name"]=="cuda" and b["backend_steps"]==p["steps"]==720
+                and b["fallback_steps"]==0 and b["allow_cpu_fallback"] is False) if b else None
+        yield dict(cells=p["cells"],device=p["device"],actual=r["actual"],steps=p["steps"],
+                   duration_fs=p["simulated_time_fs"],native_cuda=verdict(native,r["actual"]=="cuda"),
+                   step_seconds=p["synchronized_step_seconds"],event_seconds=p["cuda_event_elapsed_seconds"],
+                   wall_seconds=r["wall_s"],peak_board_mib=r.get("peak_board_mib"),
+                   max_downstream_Ey=r["arrays"]["downstream"],
+                   exact_arrays=count,all_exact=verdict(exact,True))
+
+
 READERS = {
+    "meep-scale":(scale_rows,2),
     "circuit-bend-transfer":(diagonal_rows,24),
     "vector-eme-weak-transfer":(weak_transfer_rows,2),
     "vector-eme-admittance":(admittance_rows,8),
@@ -1011,6 +1030,12 @@ from the full four-port column changes. The last five columns compare individual
 ports against the unmodified and off-diagonal-only experiments. Blank signed
 through cells for sum and difference have no separate port gate.""")
     cell("code", """show(data['circuit-bend-transfer'])""")
+    cell("markdown", """## Larger standalone PyMeep guide
+One run per target on a single host thread, outside the application. Compare
+six field components, dielectric and three axes. The step interval includes a
+point read. Wall time through field recording excludes reading the CPU control.
+Board usage includes other processes. These are elapsed times for this case.""")
+    cell("code", """show(data['meep-scale'])""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 

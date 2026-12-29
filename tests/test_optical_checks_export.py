@@ -98,6 +98,14 @@ class OpticalExport(unittest.TestCase):
                 self.assertEqual(Counter(r["index"] for r in rows),counts)
             self.assertEqual(sum(r["qualified"]=="pass" for r in tables["tir-rotation"]),6)
             self.assertEqual(set(tables),set(replay.STUDIES))
+            cpu,gpu=tables["meep-scale"]
+            self.assertEqual((cpu["actual"],gpu["actual"]),("cpu","cuda"))
+            self.assertEqual((cpu["native_cuda"],gpu["native_cuda"]),("ineligible","pass"))
+            for r in (cpu,gpu):
+                self.assertEqual((r["cells"],r["steps"]),(160**3,720))
+                self.assertEqual((r["all_exact"],r["exact_arrays"]),("pass",10))
+                self.assertGreater(r["max_downstream_Ey"],1e-6)
+                self.assertGreater(r["wall_seconds"],r["step_seconds"])
             volume=tables["meep-volume"]
             self.assertEqual([r["cells"] for r in volume],[524288]*4+[1024000]*4)
             self.assertEqual([r["device"] for r in volume],["CPU","cuda:0","cuda:0","CPU"]*2)
@@ -210,7 +218,7 @@ class OpticalExport(unittest.TestCase):
                 self.assertEqual(sum(r["test"]=="split_minus_moving" for r in rows),6 if kind=="split" else 0)
             for name in ("silicon-reserved-input-amendment.json","ring-junction.json.gz","ring-subspace.json.gz",
                          "circuit-junction-prediction.json.gz","circuit-junction-length-protocol.json",
-                         "circuit-gap-phase-protocol.json","ring-pulse.json.gz","meep-volume.json.gz",
+                         "circuit-gap-phase-protocol.json","ring-pulse.json.gz","meep-volume.json.gz","meep-scale-protocol.json","meep-scale.json.gz",
                          "silicon-intersections-protocol.json","vector-eme-weak-poles.json.gz","circuit-bend-xy-protocol.json",
                          "ring-box-protocol.json","tir-readout.json.gz","silicon-midpoints-forecast.json.gz",
                          "vector-outgoing-contour.json","circuit-rail-conforming-protocol.json","circuit-rail-split.json.gz",
