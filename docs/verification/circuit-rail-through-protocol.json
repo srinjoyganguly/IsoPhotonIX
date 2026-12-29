@@ -1,0 +1,7 @@
+{
+  "schema": "rail-through-v1",
+  "worker_sha256": "acf868e5a3b8ab1a188c2cbf76754021c9d80dc2456ebd873e494b7d846ca56e",
+  "scope": "After both complete conforming and split matrices pass, test the local analytical compact solver only. Two ideal zero-length reflectionless unit swaps, a single matched connector, exp(-i wt) time dependence and positive travel phase in either direction. This checks propagation and phase bookkeeping only. There is no electromagnetic network, junction, measured S matrix or layout qualification.",
+  "cases": "Both independent width inputs, three target wavelengths, every layer count, box and offset in both matrices. Use the raw interpolated indices in the compact model. Sweep length from 0 to 19 um in 100 equal increments. Even 3.48 at 1.5375 um advances under pi per sample. Sum principal successive phase increments in each transmission direction.",
+  "gates": "Every bin qualified, reciprocal and passive, reflections masked for phase, nonzero through phase valid. Require full complex S within 1e-12 of analytical cosine and sine throughout and endpoint accumulated phase within 1e-10 rad of the unwrapped formula. At 19 um every signed FEM difference must be within 0.12 rad, every swapped-width control must fail it. Export 523 nm split N72 enlarged q=.75 at 19 um with the CLI. Require the Python and notebook replays to match the three-bin CLI matrix within 1e-12 and preserve validity."
+}
