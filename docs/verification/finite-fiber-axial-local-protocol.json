@@ -1,0 +1,8 @@
+{
+ "scope":"Retrospective 30 minus 40 nm grating diagnostic after straight slab. Return and S21 endpoints seen. Are return changes delayed? Can one complex factor describe the output fields? No correction or new qualification.",
+ "axial":"76d0a4e0dddb3b48ca25a14bb8beecda1e1460063e6712e79197237a10fdb4d5",
+ "collection":"63fe884976f302d4b5807ba94a69dbc598af79c4e7e085038956b42cdaff809b",
+ "check":"311240767f235cdd073150c3180a1abae7ed8780223088b20a0561a7a23d8517",
+ "output":"On the common port grid minimize squared distance over one complex coefficient, tangential E and H each weighted by Voronoi area and normalized to its refined norm. Compare to the actual S21 ratio with pin and gauge restored. Report last two field increments per grid as temporal controls. Spatial residual measures shape, not power.",
+ "return":"Project cumulative upper differences onto the same time reversed 600 fs incident mode. Repeat with each reference, verify both original S11 separately. Report first sampled change above 0.005, cumulative magnitude and signed fraction of final difference at 600 and 1200 fs, plus last three windows. Test whether over half the final signed change accumulates after 600 fs in all prior failing bins with both references. Intermediate windows are diagnostic. No specific echo path, grating-only cause, or shift in prior gates inferred."
+}
