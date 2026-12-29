@@ -84,7 +84,16 @@ class OpticalExport(unittest.TestCase):
                     self.assertAlmostEqual(r["incident_delta_pp"]+r["guided_delta_pp"],r["direct_delta_pp"])
                     if case=="aperture":
                         self.assertAlmostEqual(r["guided_change"],0.,places=11)
-            for r in tables["finite-fiber-collection"]+transverse+axial:
+            sheet=tables["finite-fiber-sheet"]
+            self.assertEqual([r["incident_prediction"] for r in sheet],["pass"]+[None]*4)
+            self.assertEqual([r["wave_nm"] for r in sheet if r["nominal"]=="fail"],[1500])
+            self.assertEqual([r["wave_nm"] for r in sheet if r["throughout"]=="fail"],[1500,1550,1575])
+            for r in sheet:
+                self.assertTrue(all(r[k]=="pass" for k in ("power","phase","amplitude","return_phase")))
+                self.assertAlmostEqual(r["incident_delta_pp"]+r["guided_delta_pp"],r["direct_delta_pp"])
+                self.assertGreater(r["incident_at_equal_amplitude"],r["incident_change"])
+                self.assertLess(abs(r["guided_at_equal_amplitude"]),.00057)
+            for r in tables["finite-fiber-collection"]+transverse+axial+sheet:
                 self.assertEqual(r["return_phase"]=="ineligible",r["return_phase_rad"] is None)
                 self.assertEqual(r["nominal"]=="pass",abs(r["vendor_error_pp"])<=2
                                  and r["nominal"]!="ineligible")
@@ -223,6 +232,7 @@ class OpticalExport(unittest.TestCase):
                          "ring-box-protocol.json","tir-readout.json.gz","silicon-midpoints-forecast.json.gz",
                          "vector-outgoing-contour.json","circuit-rail-conforming-protocol.json","circuit-rail-split.json.gz",
                          "finite-fiber-transverse.json.gz","finite-fiber-transverse-protocol.json",
+                         "finite-fiber-sheet.json.gz","finite-fiber-sheet-protocol.json",
                          "finite-fiber-axial30.json.gz","finite-fiber-axial30-forecast.json",
                          "strip-yee-boundary-protocol.json","vector-lossy-origin.json.gz",
                          "vector-lossy-thickness-protocol.json","circuit-rail-transfer.json.gz"):

@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "finite-fiber-sheet":"ae539a896fce9f31a3e0e418c9ded3410792e97f7485e52f8f7b514accfba2aa",
     "meep-scale":"183b11d8cbc4de62272413d00ed130f7c4d679a1df12f1b6b02e3aa00a37a465",
     "circuit-bend-transfer":"c62f59d34caadc76044ce1ad30b5f6a2d59a7f9d7ba59e9fb6e6d106129ec10c",
     "vector-eme-weak-transfer":"d5c9e16e9c3f76a18e2c5cf442669de6e74e72b9c72130b958adf64d09fbf0e2",
@@ -174,7 +175,8 @@ def fine_rail_rows(study):
 
 
 def grating_rows(study):
-    contrasts = ((("axial","refined"),) if "axial" in study else
+    contrasts = ((("sheet","extended"),) if "sheet" in study else
+                 (("axial","refined"),) if "axial" in study else
                  (("domain","common"),("aperture","wide")) if "wide" in study
                  else (("aperture","at_1920"),("duration","at_2520")))
     for test,key in contrasts:
@@ -186,7 +188,13 @@ def grating_rows(study):
             power = a["power_available"][i] and b["power_available"][i]
             phase = a["phase_available"][i] and b["phase_available"][i]
             ok = end["temporal_aperture_power_qualified"][i]
-            budget = power_budget(comparison,i) if "wide" in study or test=="axial" else {}
+            budget = power_budget(comparison,i) if "wide" in study or test in ("axial","sheet") else {}
+            if test=="sheet":
+                for kind in ("incident","guided"):
+                    key=kind+"_at_equal_amplitude"
+                    budget[key]=comparison["budget"][key][i]
+                sign=comparison["budget"]["forecast_1500"]
+                budget["incident_prediction"]=verdict(sign,sign is not None) if i==0 else None
             if test=="axial":
                 budget["forecast_rad"] = study["prediction"]["forecast_rad"][i]
                 for label,projection in (("direct",a),("common",b)):
@@ -618,6 +626,7 @@ def scale_rows(study):
 
 
 READERS = {
+    "finite-fiber-sheet":(grating_rows,5),
     "meep-scale":(scale_rows,2),
     "circuit-bend-transfer":(diagonal_rows,24),
     "vector-eme-weak-transfer":(weak_transfer_rows,2),
@@ -683,6 +692,10 @@ def decode(files):
         expected = ("21b5ec10a5aba020b4cfbfe963ec57a8ae9e57b06d86bf7cc75bbe3e61aa9399"
                     if name=="vector-lossy-interface" else report.get("protocol_sha256",report.get("protocol")))
         checks = {protocol(name):expected}
+        if name=="finite-fiber-sheet":
+            checks["finite-fiber-transverse.json.gz"]=report["control"]
+            if report["control"]!=json.loads(files[protocol(name)])["control"]:
+                raise ValueError("Changed control for wide illumination")
         if name=="finite-fiber-launch":
             checks["finite-fiber-launch-nested.json"]=report["nested"]
         if name=="finite-fiber-echo":
@@ -1036,6 +1049,12 @@ six field components, dielectric and three axes. The step interval includes a
 point read. Wall time through field recording excludes reading the CPU control.
 Board usage includes other processes. These are elapsed times for this case.""")
     cell("code", """show(data['meep-scale'])""")
+    cell("markdown", """## Does a physically wider source close the power gap?
+The outer 11 cells on each side now receive the source. Compare with the same wide
+domain and identical receiver. Equal-amplitude changes divide out the known common
+sheet amplitude factor squared. The prediction concerns incident power at 1500 nm.
+The scores use the actual power ratio and the original gates.""")
+    cell("code", """show(data['finite-fiber-sheet'])""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 
