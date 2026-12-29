@@ -58,6 +58,78 @@
       "stored_bytes": 331684,
       "original_sha256": "6b195313cff447ad7dfaf8c5401b47237a4a66bea90268786f580e88fb0176a8",
       "stored_sha256": "c82f991c14437228283999bc449f314cbbfb7256620421be31e959621cf1501a"
+    },
+    {
+      "path": "periodic-te-native.json",
+      "revision": "6c0a9a64d8a16d251f03a531174e03aadafc51b1",
+      "original_bytes": 73497,
+      "stored_bytes": 44849,
+      "original_sha256": "ea4e692598ece1838a38aae0c1309ca57e51c2674b43fc3eddb8eb2b38f51a65",
+      "stored_sha256": "cbd1cefdb9ce89978e63fbc881ccfa39f539e6bb596d3630da564b5788120411"
+    },
+    {
+      "path": "design-tolerance-results.json",
+      "revision": "6c0a9a64d8a16d251f03a531174e03aadafc51b1",
+      "original_bytes": 66661,
+      "stored_bytes": 50926,
+      "original_sha256": "def997a24baa684fdeb7e0527202acb73b50a51b491bb978d94865e6c6d350ed",
+      "stored_sha256": "ab9616867ed84be935859423a4117d9f3e53ead37844dddd606dde11d7d0201e"
+    },
+    {
+      "path": "periodic-ansys-slant.json",
+      "revision": "6c0a9a64d8a16d251f03a531174e03aadafc51b1",
+      "original_bytes": 56909,
+      "stored_bytes": 42422,
+      "original_sha256": "b398e3b60df98594b8e0515e5b18e316a4b1e671610a416faeda39547704c6b2",
+      "stored_sha256": "1121a55e6dd16cb757648895fc4a849bcc0f22b6ec8862c39c8267e5603766ea"
+    },
+    {
+      "path": "dbr-loss.json",
+      "revision": "6c0a9a64d8a16d251f03a531174e03aadafc51b1",
+      "original_bytes": 78196,
+      "stored_bytes": 68196,
+      "original_sha256": "a39ebd48398e54d26ff9c58a21a0d07a957b13aa478899225e4fd55b950cb884",
+      "stored_sha256": "f1d855293bc8476eee2ec898a56adf9a0dabed2cff958ca8df016e1e909d50ce"
+    },
+    {
+      "path": "electrostatic-cross-section.json",
+      "revision": "6c0a9a64d8a16d251f03a531174e03aadafc51b1",
+      "original_bytes": 47830,
+      "stored_bytes": 37155,
+      "original_sha256": "f3883b63d29e973cf81de048a035c46071b682fb26c88373b6a853da387c2ae2",
+      "stored_sha256": "79788fccc8036100dc84540e03570a3d0559fcfb6aeb3b49d85ad0a48726a067"
+    },
+    {
+      "path": "scalar-wave-cpu.json",
+      "revision": "6c0a9a64d8a16d251f03a531174e03aadafc51b1",
+      "original_bytes": 54328,
+      "stored_bytes": 46250,
+      "original_sha256": "1c5354632ec636e8eedcef1ea0dc6f765f8cd9886d19b62f6e2a15d46be8bb68",
+      "stored_sha256": "3496e602874f388501e29a78c0df26ed3ca0d3d85e69069904518c1c7d7e4d81"
+    },
+    {
+      "path": "beamz-planar.json",
+      "revision": "6c0a9a64d8a16d251f03a531174e03aadafc51b1",
+      "original_bytes": 53086,
+      "stored_bytes": 40867,
+      "original_sha256": "228ab41862fe87d83959cc1276f077a8a5d5c243acf2a1c75bf904b55a782784",
+      "stored_sha256": "5bee5a4429ba05d2a325a3f63956fa43d739f38be1927c4bc98993b326ceb4a8"
+    },
+    {
+      "path": "periodic-tm-blazed.json",
+      "revision": "6c0a9a64d8a16d251f03a531174e03aadafc51b1",
+      "original_bytes": 48225,
+      "stored_bytes": 36058,
+      "original_sha256": "88f3f9fea04044869a35bcdb3c1192fcde22799009d1a8f0821d25b9babe90d8",
+      "stored_sha256": "65f57adb2f0bb58c0d02c1e51057575d635db4300cde6eb322267f827ffd27cf"
+    },
+    {
+      "path": "resonance-inspector-native.json",
+      "revision": "6c0a9a64d8a16d251f03a531174e03aadafc51b1",
+      "original_bytes": 46235,
+      "stored_bytes": 34937,
+      "original_sha256": "0e65b0a725b6f24a7a7fb79db60bb07fcab57a62c8cbc1b9891899965324fe25",
+      "stored_sha256": "5dedf911cfe2a6b0b2fd45f45099b59c22d74a369dc2ef8c1c6beb88d8359891"
     }
   ]
 }

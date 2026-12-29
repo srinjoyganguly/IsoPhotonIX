@@ -9,10 +9,7 @@
   "native_target": "CPU",
   "python": "3.11.18",
   "architecture": "x86_64",
-  "threads": {
-    "OMP_NUM_THREADS": "1",
-    "OPENBLAS_NUM_THREADS": "1"
-  },
+  "threads": {"OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1"},
   "supplemental_oblique_protocol_sha256": "953b1901bdbe1c310acf1af0fca65ddc30216b533b46d9ab63625fe876b24298",
   "supplemental_oblique_FEM": {
     "oblique-80x40": {
@@ -21,53 +18,13 @@
         "bytes": 120399,
         "sha256": "99a918e8f431c8fabeefa240b542e484383ab4f5437d67531d85d14f4162d093",
         "arrays": {
-          "y_um": {
-            "shape": [
-              81
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              41
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              41,
-              81
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              41,
-              81
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              41,
-              81
-            ],
-            "dtype": "float64"
-          },
-          "node_y_um": {
-            "shape": [
-              41,
-              81
-            ],
-            "dtype": "float64"
-          },
-          "node_z_um": {
-            "shape": [
-              41,
-              81
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[81],"dtype":"float64"},
+          "z_um": {"shape":[41],"dtype":"float64"},
+          "potential_V": {"shape":[41,81],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[41,81],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[41,81],"dtype":"float64"},
+          "node_y_um": {"shape":[41,81],"dtype":"float64"},
+          "node_z_um": {"shape":[41,81],"dtype":"float64"}
         }
       },
       "summary": {
@@ -90,53 +47,13 @@
         "bytes": 475297,
         "sha256": "256653ca9a46d8f237571e9f1b836a6bb87571634b07d39ab2791202cbd82fcf",
         "arrays": {
-          "y_um": {
-            "shape": [
-              161
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              81
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          },
-          "node_y_um": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          },
-          "node_z_um": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[161],"dtype":"float64"},
+          "z_um": {"shape":[81],"dtype":"float64"},
+          "potential_V": {"shape":[81,161],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[81,161],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[81,161],"dtype":"float64"},
+          "node_y_um": {"shape":[81,161],"dtype":"float64"},
+          "node_z_um": {"shape":[81,161],"dtype":"float64"}
         }
       },
       "summary": {
@@ -158,56 +75,25 @@
         "versus_FV_fine": 0.000401781078020913
       },
       "potential_V": {
-        "fine_FV": [
-          -0.5371211221063331,
-          1.47265156008475,
-          1.9099065187290212,
-          3.2205846264030833
-        ],
-        "oblique_FE": [
-          -0.5363938870843226,
-          1.46935239542027,
-          1.9094471698484345,
-          3.2201789224904322
-        ],
+        "fine_FV": [-0.5371211221063331,1.47265156008475,1.9099065187290212,3.2205846264030833],
+        "oblique_FE": [-0.5363938870843226,1.46935239542027,1.9094471698484345,3.2201789224904322],
         "maximum_normalized_difference": 0.0005075637945353834
       },
       "Ey_V_per_m": {
-        "fine_FV": [
-          -1066587.0786794857,
-          -140528.99123705673
-        ],
-        "oblique_FE": [
-          -1076976.4699259482,
-          -140263.0027374722
-        ],
+        "fine_FV": [-1066587.0786794857,-140528.99123705673],
+        "oblique_FE": [-1076976.4699259482,-140263.0027374722],
         "maximum_normalized_difference": 0.0031967357681423
       },
       "Ez_V_per_m": {
-        "fine_FV": [
-          -3426455.0276864897,
-          -2494976.3973283786
-        ],
-        "oblique_FE": [
-          -3442356.1314157653,
-          -2497029.8041407173
-        ],
+        "fine_FV": [-3426455.0276864897,-2494976.3973283786],
+        "oblique_FE": [-3442356.1314157653,-2497029.8041407173],
         "maximum_normalized_difference": 0.0048926473013155445
       }
     }
   },
   "native_finite_volume": {
     "vacuum_uniform-40x20": {
-      "config": {
-        "ny": 40,
-        "nz": 20,
-        "width_um": 4,
-        "height_um": 2,
-        "bottom_V": -1.2,
-        "top_V": 5.3,
-        "background_epsilon_r": 1,
-        "rectangles": []
-      },
+      "config": {"ny":40,"nz":20,"width_um":4,"height_um":2,"bottom_V":-1.2,"top_V":5.3,"background_epsilon_r":1,"rectangles":[]},
       "summary": {
         "capacitance_F_per_m": 1.770837563759995e-11,
         "capacitance_energy_F_per_m": 1.7708375637600004e-11,
@@ -239,60 +125,14 @@
         "bytes": 5735,
         "sha256": "e5fd58828d764d14eb664f6dd1b1ee5458585eb5245710e5e7ac5503441fd8b5",
         "arrays": {
-          "y_um": {
-            "shape": [
-              40
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              20
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "epsilon_r": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Dy_faces_C_per_m2": {
-            "shape": [
-              20,
-              41
-            ],
-            "dtype": "float64"
-          },
-          "Dz_faces_C_per_m2": {
-            "shape": [
-              21,
-              40
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[40],"dtype":"float64"},
+          "z_um": {"shape":[20],"dtype":"float64"},
+          "potential_V": {"shape":[20,40],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[20,40],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[20,40],"dtype":"float64"},
+          "epsilon_r": {"shape":[20,40],"dtype":"float64"},
+          "Dy_faces_C_per_m2": {"shape":[20,41],"dtype":"float64"},
+          "Dz_faces_C_per_m2": {"shape":[21,40],"dtype":"float64"}
         }
       },
       "analytic": {
@@ -313,15 +153,7 @@
         "bottom_V": -1.2,
         "top_V": 5.3,
         "background_epsilon_r": 2,
-        "rectangles": [
-          {
-            "y_min_um": -2,
-            "y_max_um": 2,
-            "z_min_um": 0,
-            "z_max_um": 0.8,
-            "epsilon_r": 8
-          }
-        ]
+        "rectangles": [{"y_min_um":-2,"y_max_um":2,"z_min_um":0,"z_max_um":0.8,"epsilon_r":8}]
       },
       "summary": {
         "capacitance_F_per_m": 5.0595358964571345e-11,
@@ -354,60 +186,14 @@
         "bytes": 5574,
         "sha256": "14ed7b2a253c753c018296999151f772bbf03ce846ffa6d5ee042ee75d352762",
         "arrays": {
-          "y_um": {
-            "shape": [
-              40
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              20
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "epsilon_r": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Dy_faces_C_per_m2": {
-            "shape": [
-              20,
-              41
-            ],
-            "dtype": "float64"
-          },
-          "Dz_faces_C_per_m2": {
-            "shape": [
-              21,
-              40
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[40],"dtype":"float64"},
+          "z_um": {"shape":[20],"dtype":"float64"},
+          "potential_V": {"shape":[20,40],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[20,40],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[20,40],"dtype":"float64"},
+          "epsilon_r": {"shape":[20,40],"dtype":"float64"},
+          "Dy_faces_C_per_m2": {"shape":[20,41],"dtype":"float64"},
+          "Dz_faces_C_per_m2": {"shape":[21,40],"dtype":"float64"}
         }
       },
       "analytic": {
@@ -428,15 +214,7 @@
         "bottom_V": -1.2,
         "top_V": 5.3,
         "background_epsilon_r": 2,
-        "rectangles": [
-          {
-            "y_min_um": -1.6,
-            "y_max_um": -0.4,
-            "z_min_um": 0,
-            "z_max_um": 2,
-            "epsilon_r": 8
-          }
-        ]
+        "rectangles": [{"y_min_um":-1.6,"y_max_um":-0.4,"z_min_um":0,"z_max_um":2,"epsilon_r":8}]
       },
       "summary": {
         "capacitance_F_per_m": 6.72918274228799e-11,
@@ -469,60 +247,14 @@
         "bytes": 6129,
         "sha256": "d1f84a8e635a5b0353290c736d4dbc4b7ab44a3238cd0023d05f6e53c68fd1fd",
         "arrays": {
-          "y_um": {
-            "shape": [
-              40
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              20
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "epsilon_r": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Dy_faces_C_per_m2": {
-            "shape": [
-              20,
-              41
-            ],
-            "dtype": "float64"
-          },
-          "Dz_faces_C_per_m2": {
-            "shape": [
-              21,
-              40
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[40],"dtype":"float64"},
+          "z_um": {"shape":[20],"dtype":"float64"},
+          "potential_V": {"shape":[20,40],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[20,40],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[20,40],"dtype":"float64"},
+          "epsilon_r": {"shape":[20,40],"dtype":"float64"},
+          "Dy_faces_C_per_m2": {"shape":[20,41],"dtype":"float64"},
+          "Dz_faces_C_per_m2": {"shape":[21,40],"dtype":"float64"}
         }
       },
       "analytic": {
@@ -544,20 +276,8 @@
         "top_V": 5.3,
         "background_epsilon_r": 2,
         "rectangles": [
-          {
-            "y_min_um": -1.5,
-            "y_max_um": -0.5,
-            "z_min_um": 0,
-            "z_max_um": 0.8,
-            "epsilon_r": 8
-          },
-          {
-            "y_min_um": -0.1,
-            "y_max_um": 1.3,
-            "z_min_um": 0.5,
-            "z_max_um": 1.5,
-            "epsilon_r": 3.5
-          }
+          {"y_min_um":-1.5,"y_max_um":-0.5,"z_min_um":0,"z_max_um":0.8,"epsilon_r":8},
+          {"y_min_um":-0.1,"y_max_um":1.3,"z_min_um":0.5,"z_max_um":1.5,"epsilon_r":3.5}
         ]
       },
       "summary": {
@@ -591,74 +311,19 @@
         "bytes": 32694,
         "sha256": "907c6d59aa112eef0258291494b75d68b2e3ecba29c8a9f1aa697d6bbfff05a5",
         "arrays": {
-          "y_um": {
-            "shape": [
-              40
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              20
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "epsilon_r": {
-            "shape": [
-              20,
-              40
-            ],
-            "dtype": "float64"
-          },
-          "Dy_faces_C_per_m2": {
-            "shape": [
-              20,
-              41
-            ],
-            "dtype": "float64"
-          },
-          "Dz_faces_C_per_m2": {
-            "shape": [
-              21,
-              40
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[40],"dtype":"float64"},
+          "z_um": {"shape":[20],"dtype":"float64"},
+          "potential_V": {"shape":[20,40],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[20,40],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[20,40],"dtype":"float64"},
+          "epsilon_r": {"shape":[20,40],"dtype":"float64"},
+          "Dy_faces_C_per_m2": {"shape":[20,41],"dtype":"float64"},
+          "Dz_faces_C_per_m2": {"shape":[21,40],"dtype":"float64"}
         }
       }
     },
     "vacuum_uniform-80x40": {
-      "config": {
-        "ny": 80,
-        "nz": 40,
-        "width_um": 4,
-        "height_um": 2,
-        "bottom_V": -1.2,
-        "top_V": 5.3,
-        "background_epsilon_r": 1,
-        "rectangles": []
-      },
+      "config": {"ny":80,"nz":40,"width_um":4,"height_um":2,"bottom_V":-1.2,"top_V":5.3,"background_epsilon_r":1,"rectangles":[]},
       "summary": {
         "capacitance_F_per_m": 1.7708375637599843e-11,
         "capacitance_energy_F_per_m": 1.77083756376e-11,
@@ -690,60 +355,14 @@
         "bytes": 15519,
         "sha256": "ef49000ba3a8a10f9adb5e79c2a3613a470aef97f11d855dd6e43261b9f4b142",
         "arrays": {
-          "y_um": {
-            "shape": [
-              80
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              40
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "epsilon_r": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Dy_faces_C_per_m2": {
-            "shape": [
-              40,
-              81
-            ],
-            "dtype": "float64"
-          },
-          "Dz_faces_C_per_m2": {
-            "shape": [
-              41,
-              80
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[80],"dtype":"float64"},
+          "z_um": {"shape":[40],"dtype":"float64"},
+          "potential_V": {"shape":[40,80],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "epsilon_r": {"shape":[40,80],"dtype":"float64"},
+          "Dy_faces_C_per_m2": {"shape":[40,81],"dtype":"float64"},
+          "Dz_faces_C_per_m2": {"shape":[41,80],"dtype":"float64"}
         }
       },
       "analytic": {
@@ -764,15 +383,7 @@
         "bottom_V": -1.2,
         "top_V": 5.3,
         "background_epsilon_r": 2,
-        "rectangles": [
-          {
-            "y_min_um": -2,
-            "y_max_um": 2,
-            "z_min_um": 0,
-            "z_max_um": 0.8,
-            "epsilon_r": 8
-          }
-        ]
+        "rectangles": [{"y_min_um":-2,"y_max_um":2,"z_min_um":0,"z_max_um":0.8,"epsilon_r":8}]
       },
       "summary": {
         "capacitance_F_per_m": 5.059535896457128e-11,
@@ -805,60 +416,14 @@
         "bytes": 14614,
         "sha256": "49efa85beb145b9f815fc788d185a59fd004490cd27146dfd1520459ab5b522c",
         "arrays": {
-          "y_um": {
-            "shape": [
-              80
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              40
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "epsilon_r": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Dy_faces_C_per_m2": {
-            "shape": [
-              40,
-              81
-            ],
-            "dtype": "float64"
-          },
-          "Dz_faces_C_per_m2": {
-            "shape": [
-              41,
-              80
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[80],"dtype":"float64"},
+          "z_um": {"shape":[40],"dtype":"float64"},
+          "potential_V": {"shape":[40,80],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "epsilon_r": {"shape":[40,80],"dtype":"float64"},
+          "Dy_faces_C_per_m2": {"shape":[40,81],"dtype":"float64"},
+          "Dz_faces_C_per_m2": {"shape":[41,80],"dtype":"float64"}
         }
       },
       "analytic": {
@@ -879,15 +444,7 @@
         "bottom_V": -1.2,
         "top_V": 5.3,
         "background_epsilon_r": 2,
-        "rectangles": [
-          {
-            "y_min_um": -1.6,
-            "y_max_um": -0.4,
-            "z_min_um": 0,
-            "z_max_um": 2,
-            "epsilon_r": 8
-          }
-        ]
+        "rectangles": [{"y_min_um":-1.6,"y_max_um":-0.4,"z_min_um":0,"z_max_um":2,"epsilon_r":8}]
       },
       "summary": {
         "capacitance_F_per_m": 6.729182742287932e-11,
@@ -920,60 +477,14 @@
         "bytes": 17705,
         "sha256": "afdde2b1a9826b1ce3340badba6aa51438cc8d66aaa89d43ff0458fbc1f9072f",
         "arrays": {
-          "y_um": {
-            "shape": [
-              80
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              40
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "epsilon_r": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Dy_faces_C_per_m2": {
-            "shape": [
-              40,
-              81
-            ],
-            "dtype": "float64"
-          },
-          "Dz_faces_C_per_m2": {
-            "shape": [
-              41,
-              80
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[80],"dtype":"float64"},
+          "z_um": {"shape":[40],"dtype":"float64"},
+          "potential_V": {"shape":[40,80],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "epsilon_r": {"shape":[40,80],"dtype":"float64"},
+          "Dy_faces_C_per_m2": {"shape":[40,81],"dtype":"float64"},
+          "Dz_faces_C_per_m2": {"shape":[41,80],"dtype":"float64"}
         }
       },
       "analytic": {
@@ -995,20 +506,8 @@
         "top_V": 5.3,
         "background_epsilon_r": 2,
         "rectangles": [
-          {
-            "y_min_um": -1.5,
-            "y_max_um": -0.5,
-            "z_min_um": 0,
-            "z_max_um": 0.8,
-            "epsilon_r": 8
-          },
-          {
-            "y_min_um": -0.1,
-            "y_max_um": 1.3,
-            "z_min_um": 0.5,
-            "z_max_um": 1.5,
-            "epsilon_r": 3.5
-          }
+          {"y_min_um":-1.5,"y_max_um":-0.5,"z_min_um":0,"z_max_um":0.8,"epsilon_r":8},
+          {"y_min_um":-0.1,"y_max_um":1.3,"z_min_um":0.5,"z_max_um":1.5,"epsilon_r":3.5}
         ]
       },
       "summary": {
@@ -1042,60 +541,14 @@
         "bytes": 123682,
         "sha256": "b1dd3419187d9b210102880c72a7fda62f36ae4b66cf87b1661eed764da0647a",
         "arrays": {
-          "y_um": {
-            "shape": [
-              80
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              40
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "epsilon_r": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Dy_faces_C_per_m2": {
-            "shape": [
-              40,
-              81
-            ],
-            "dtype": "float64"
-          },
-          "Dz_faces_C_per_m2": {
-            "shape": [
-              41,
-              80
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[80],"dtype":"float64"},
+          "z_um": {"shape":[40],"dtype":"float64"},
+          "potential_V": {"shape":[40,80],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "epsilon_r": {"shape":[40,80],"dtype":"float64"},
+          "Dy_faces_C_per_m2": {"shape":[40,81],"dtype":"float64"},
+          "Dz_faces_C_per_m2": {"shape":[41,80],"dtype":"float64"}
         }
       }
     },
@@ -1109,20 +562,8 @@
         "top_V": -1.2,
         "background_epsilon_r": 2,
         "rectangles": [
-          {
-            "y_min_um": -1.5,
-            "y_max_um": -0.5,
-            "z_min_um": 0,
-            "z_max_um": 0.8,
-            "epsilon_r": 8
-          },
-          {
-            "y_min_um": -0.1,
-            "y_max_um": 1.3,
-            "z_min_um": 0.5,
-            "z_max_um": 1.5,
-            "epsilon_r": 3.5
-          }
+          {"y_min_um":-1.5,"y_max_um":-0.5,"z_min_um":0,"z_max_um":0.8,"epsilon_r":8},
+          {"y_min_um":-0.1,"y_max_um":1.3,"z_min_um":0.5,"z_max_um":1.5,"epsilon_r":3.5}
         ]
       },
       "summary": {
@@ -1156,60 +597,14 @@
         "bytes": 123459,
         "sha256": "609e8b2a9f02b7cc34f70248b86d5df1bca72637f3fad9ac4adf537296331f2d",
         "arrays": {
-          "y_um": {
-            "shape": [
-              80
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              40
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "epsilon_r": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Dy_faces_C_per_m2": {
-            "shape": [
-              40,
-              81
-            ],
-            "dtype": "float64"
-          },
-          "Dz_faces_C_per_m2": {
-            "shape": [
-              41,
-              80
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[80],"dtype":"float64"},
+          "z_um": {"shape":[40],"dtype":"float64"},
+          "potential_V": {"shape":[40,80],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "epsilon_r": {"shape":[40,80],"dtype":"float64"},
+          "Dy_faces_C_per_m2": {"shape":[40,81],"dtype":"float64"},
+          "Dz_faces_C_per_m2": {"shape":[41,80],"dtype":"float64"}
         }
       }
     },
@@ -1223,20 +618,8 @@
         "top_V": 22.55,
         "background_epsilon_r": 2,
         "rectangles": [
-          {
-            "y_min_um": -1.5,
-            "y_max_um": -0.5,
-            "z_min_um": 0,
-            "z_max_um": 0.8,
-            "epsilon_r": 8
-          },
-          {
-            "y_min_um": -0.1,
-            "y_max_um": 1.3,
-            "z_min_um": 0.5,
-            "z_max_um": 1.5,
-            "epsilon_r": 3.5
-          }
+          {"y_min_um":-1.5,"y_max_um":-0.5,"z_min_um":0,"z_max_um":0.8,"epsilon_r":8},
+          {"y_min_um":-0.1,"y_max_um":1.3,"z_min_um":0.5,"z_max_um":1.5,"epsilon_r":3.5}
         ]
       },
       "summary": {
@@ -1270,60 +653,14 @@
         "bytes": 121811,
         "sha256": "6dccc1bcff892a08be6d5a11cb20dd66ba12715ea509edc27b1bc18654dd3dfc",
         "arrays": {
-          "y_um": {
-            "shape": [
-              80
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              40
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "epsilon_r": {
-            "shape": [
-              40,
-              80
-            ],
-            "dtype": "float64"
-          },
-          "Dy_faces_C_per_m2": {
-            "shape": [
-              40,
-              81
-            ],
-            "dtype": "float64"
-          },
-          "Dz_faces_C_per_m2": {
-            "shape": [
-              41,
-              80
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[80],"dtype":"float64"},
+          "z_um": {"shape":[40],"dtype":"float64"},
+          "potential_V": {"shape":[40,80],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[40,80],"dtype":"float64"},
+          "epsilon_r": {"shape":[40,80],"dtype":"float64"},
+          "Dy_faces_C_per_m2": {"shape":[40,81],"dtype":"float64"},
+          "Dz_faces_C_per_m2": {"shape":[41,80],"dtype":"float64"}
         }
       }
     }
@@ -1348,39 +685,11 @@
         "bytes": 292666,
         "sha256": "54fd932d50eea1de6c586ca3c01d22c0fa5f4b9297e03eb8e8a6839b03861e41",
         "arrays": {
-          "y_um": {
-            "shape": [
-              161
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              81
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[161],"dtype":"float64"},
+          "z_um": {"shape":[81],"dtype":"float64"},
+          "potential_V": {"shape":[81,161],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[81,161],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[81,161],"dtype":"float64"}
         }
       }
     },
@@ -1403,39 +712,11 @@
         "bytes": 292726,
         "sha256": "cf6dfa74a5342bcd0b0694ab219f08284aad56b35f26efd070aa499939fdf6da",
         "arrays": {
-          "y_um": {
-            "shape": [
-              161
-            ],
-            "dtype": "float64"
-          },
-          "z_um": {
-            "shape": [
-              81
-            ],
-            "dtype": "float64"
-          },
-          "potential_V": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          },
-          "Ey_V_per_m": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          },
-          "Ez_V_per_m": {
-            "shape": [
-              81,
-              161
-            ],
-            "dtype": "float64"
-          }
+          "y_um": {"shape":[161],"dtype":"float64"},
+          "z_um": {"shape":[81],"dtype":"float64"},
+          "potential_V": {"shape":[81,161],"dtype":"float64"},
+          "Ey_V_per_m": {"shape":[81,161],"dtype":"float64"},
+          "Ez_V_per_m": {"shape":[81,161],"dtype":"float64"}
         }
       }
     }
@@ -1445,40 +726,18 @@
       "C_relative_difference": 0.0010130346394543466,
       "field_comparisons": {
         "potential_V": {
-          "FV": [
-            -0.5382450102787462,
-            1.478251489876896,
-            1.910509458999416,
-            3.2211699833373446
-          ],
-          "FE": [
-            -0.5363939192327898,
-            1.4692727693934504,
-            1.909439617469928,
-            3.2201728727945143
-          ],
+          "FV": [-0.5382450102787462,1.478251489876896,1.910509458999416,3.2211699833373446],
+          "FE": [-0.5363939192327898,1.4692727693934504,1.909439617469928,3.2201728727945143],
           "max_normalized_difference": 0.0013813416128377694
         },
         "Ey_V_per_m": {
-          "FV": [
-            -1049728.2627049463,
-            -139939.50697031518
-          ],
-          "FE": [
-            -1077652.1064700237,
-            -141112.61965195145
-          ],
+          "FV": [-1049728.2627049463,-139939.50697031518],
+          "FE": [-1077652.1064700237,-141112.61965195145],
           "max_normalized_difference": 0.008591951927716127
         },
         "Ez_V_per_m": {
-          "FV": [
-            -3409195.8983929097,
-            -2493104.9420880424
-          ],
-          "FE": [
-            -3437126.880255705,
-            -2495847.3359503355
-          ],
+          "FV": [-3409195.8983929097,-2493104.9420880424],
+          "FE": [-3437126.880255705,-2495847.3359503355],
           "max_normalized_difference": 0.00859414826547555
         }
       }
@@ -1487,40 +746,18 @@
       "C_relative_difference": 0.0010130346394258138,
       "field_comparisons": {
         "potential_V": {
-          "FV": [
-            -0.5382450102787462,
-            1.478251489876896,
-            1.910509458999416,
-            3.2211699833373446
-          ],
-          "FE": [
-            -0.536393919232782,
-            1.4692727693934948,
-            1.909439617470052,
-            3.220172872794592
-          ],
+          "FV": [-0.5382450102787462,1.478251489876896,1.910509458999416,3.2211699833373446],
+          "FE": [-0.536393919232782,1.4692727693934948,1.909439617470052,3.220172872794592],
           "max_normalized_difference": 0.0013813416128309374
         },
         "Ey_V_per_m": {
-          "FV": [
-            -1049728.2627049463,
-            -139939.50697031518
-          ],
-          "FE": [
-            -1076100.6013151912,
-            -140872.12972789124
-          ],
+          "FV": [-1049728.2627049463,-139939.50697031518],
+          "FE": [-1076100.6013151912,-140872.12972789124],
           "max_normalized_difference": 0.008114565726229204
         },
         "Ez_V_per_m": {
-          "FV": [
-            -3409195.8983929097,
-            -2493104.9420880424
-          ],
-          "FE": [
-            -3436333.148137262,
-            -2495893.8767028726
-          ],
+          "FV": [-3409195.8983929097,-2493104.9420880424],
+          "FE": [-3436333.148137262,-2495893.8767028726],
           "max_normalized_difference": 0.008349922998262283
         }
       }
@@ -1529,40 +766,18 @@
       "C_relative_difference": 0.0004006525208772871,
       "field_comparisons": {
         "potential_V": {
-          "FV": [
-            -0.5371211221063331,
-            1.47265156008475,
-            1.9099065187290212,
-            3.2205846264030833
-          ],
-          "FE": [
-            -0.5363939192327898,
-            1.4692727693934504,
-            1.909439617469928,
-            3.2201728727945143
-          ],
+          "FV": [-0.5371211221063331,1.47265156008475,1.9099065187290212,3.2205846264030833],
+          "FE": [-0.5363939192327898,1.4692727693934504,1.909439617469928,3.2201728727945143],
           "max_normalized_difference": 0.0005198139525076383
         },
         "Ey_V_per_m": {
-          "FV": [
-            -1066587.0786794857,
-            -140528.99123705673
-          ],
-          "FE": [
-            -1077652.1064700237,
-            -141112.61965195145
-          ],
+          "FV": [-1066587.0786794857,-140528.99123705673],
+          "FE": [-1077652.1064700237,-141112.61965195145],
           "max_normalized_difference": 0.0034046239355501645
         },
         "Ez_V_per_m": {
-          "FV": [
-            -3426455.0276864897,
-            -2494976.3973283786
-          ],
-          "FE": [
-            -3437126.880255705,
-            -2495847.3359503355
-          ],
+          "FV": [-3426455.0276864897,-2494976.3973283786],
+          "FE": [-3437126.880255705,-2495847.3359503355],
           "max_normalized_difference": 0.0032836469443739895
         }
       }
@@ -1571,40 +786,18 @@
       "C_relative_difference": 0.00040065252084864333,
       "field_comparisons": {
         "potential_V": {
-          "FV": [
-            -0.5371211221063331,
-            1.47265156008475,
-            1.9099065187290212,
-            3.2205846264030833
-          ],
-          "FE": [
-            -0.536393919232782,
-            1.4692727693934948,
-            1.909439617470052,
-            3.220172872794592
-          ],
+          "FV": [-0.5371211221063331,1.47265156008475,1.9099065187290212,3.2205846264030833],
+          "FE": [-0.536393919232782,1.4692727693934948,1.909439617470052,3.220172872794592],
           "max_normalized_difference": 0.0005198139525008061
         },
         "Ey_V_per_m": {
-          "FV": [
-            -1066587.0786794857,
-            -140528.99123705673
-          ],
-          "FE": [
-            -1076100.6013151912,
-            -140872.12972789124
-          ],
+          "FV": [-1066587.0786794857,-140528.99123705673],
+          "FE": [-1076100.6013151912,-140872.12972789124],
           "max_normalized_difference": 0.002927237734063242
         },
         "Ez_V_per_m": {
-          "FV": [
-            -3426455.0276864897,
-            -2494976.3973283786
-          ],
-          "FE": [
-            -3436333.148137262,
-            -2495893.8767028726
-          ],
+          "FV": [-3426455.0276864897,-2494976.3973283786],
+          "FE": [-3436333.148137262,-2495893.8767028726],
           "max_normalized_difference": 0.0030394216771607216
         }
       }

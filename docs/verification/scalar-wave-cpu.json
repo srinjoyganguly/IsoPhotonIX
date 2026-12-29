@@ -10,32 +10,15 @@
       "config_sha256": "afc5afc6b356aeadbbb52bcf01a39a6e088d47ee051dbd699c8455d29ae93885",
       "project_sha256": "1835d91be0187c868afacdb2f9914811e228ece3cf210a088bde1559eb7e9688",
       "source_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
-      "preview_axes": [
-        63,
-        63
-      ],
+      "preview_axes": [63,63],
       "actual_device": "CPU / NumPy",
-      "native_versions": {
-        "numpy": "2.4.6",
-        "python": "3.11.15"
-      },
+      "native_versions": {"numpy":"2.4.6","python":"3.11.15"},
       "native_seconds": 0.08516869399682037,
-      "grid_xy": [
-        128,
-        128
-      ],
-      "padded_grid_xy": [
-        256,
-        256
-      ],
+      "grid_xy": [128,128],
+      "padded_grid_xy": [256,256],
       "timings": {
         "forward_fft_seconds": 0.005816061999212252,
-        "per_plane_wall_seconds": [
-          3.1989984563551843e-06,
-          0.007433756996761076,
-          0.00912943000002997,
-          0.006332200999167981
-        ],
+        "per_plane_wall_seconds": [3.1989984563551843e-06,0.007433756996761076,0.00912943000002997,0.006332200999167981],
         "synchronized_fft_batches": 4,
         "cuda_event_seconds": null,
         "cuda_clock_note": "NumPy CPU execution",
@@ -58,14 +41,8 @@
           "normalized_cropped_intensity": 1.0,
           "axial_scalar_flux": 14.121216087679011,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            1.5706442871424773e-17,
-            -1.5706442871424773e-17
-          ],
-          "second_moment_radius_xy_um": [
-            2.9999999999999996,
-            3.0
-          ],
+          "centroid_xy_um": [1.5706442871424773e-17,-1.5706442871424773e-17],
+          "second_moment_radius_xy_um": [2.9999999999999996,3.0],
           "moments_qualified": true
         },
         {
@@ -83,14 +60,8 @@
           "normalized_cropped_intensity": 1.0000000000000002,
           "axial_scalar_flux": 14.12121608767901,
           "relative_axial_flux_drift": -1.2579347475251445e-16,
-          "centroid_xy_um": [
-            -3.141288574284954e-17,
-            -4.711932861427432e-17
-          ],
-          "second_moment_radius_xy_um": [
-            3.2880712729781267,
-            3.2880712729781267
-          ],
+          "centroid_xy_um": [-3.141288574284954e-17,-4.711932861427432e-17],
+          "second_moment_radius_xy_um": [3.2880712729781267,3.2880712729781267],
           "moments_qualified": true
         },
         {
@@ -108,14 +79,8 @@
           "normalized_cropped_intensity": 0.9999999999998697,
           "axial_scalar_flux": 14.121216087679011,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -4.380036090501207e-13,
-            -4.3806348986356803e-13
-          ],
-          "second_moment_radius_xy_um": [
-            4.2626607622896975,
-            4.262660762289697
-          ],
+          "centroid_xy_um": [-4.380036090501207e-13,-4.3806348986356803e-13],
+          "second_moment_radius_xy_um": [4.2626607622896975,4.262660762289697],
           "moments_qualified": true
         },
         {
@@ -133,23 +98,12 @@
           "normalized_cropped_intensity": 0.9999949711726426,
           "axial_scalar_flux": 14.12121608767901,
           "relative_axial_flux_drift": -1.2579347475251445e-16,
-          "centroid_xy_um": [
-            -7.096545213917224e-06,
-            -7.096545214036059e-06
-          ],
-          "second_moment_radius_xy_um": [
-            6.758581346969106,
-            6.758581346969106
-          ],
+          "centroid_xy_um": [-7.096545213917224e-06,-7.096545214036059e-06],
+          "second_moment_radius_xy_um": [6.758581346969106,6.758581346969106],
           "moments_qualified": true
         }
       ],
-      "distance_um": [
-        0.0,
-        20.0,
-        45.0,
-        90.0
-      ],
+      "distance_um": [0.0,20.0,45.0,90.0],
       "gates": {
         "all_planes_qualified": true,
         "forward_flux_conservation": true,
@@ -162,136 +116,54 @@
       },
       "direct_rayleigh_sommerfeld": [
         {
-          "xy_um": [
-            0.0,
-            0.0
-          ],
-          "native_re_im": [
-            0.42391886812803264,
-            0.13321408953298877
-          ],
-          "independent_re_im": [
-            0.42391886812805396,
-            0.13321408953298453
-          ],
+          "xy_um": [0.0,0.0],
+          "native_re_im": [0.42391886812803264,0.13321408953298877],
+          "independent_re_im": [0.42391886812805396,0.13321408953298453],
           "complex_error_relative_to_peak": 4.891374426246493e-14
         },
         {
-          "xy_um": [
-            1.5,
-            0.0
-          ],
-          "native_re_im": [
-            0.38888980543432866,
-            0.1661885606727727
-          ],
-          "independent_re_im": [
-            0.3888898054343397,
-            0.16618856067277227
-          ],
+          "xy_um": [1.5,0.0],
+          "native_re_im": [0.38888980543432866,0.1661885606727727],
+          "independent_re_im": [0.3888898054343397,0.16618856067277227],
           "complex_error_relative_to_peak": 2.4880085861478938e-14
         },
         {
-          "xy_um": [
-            -1.5,
-            2.0
-          ],
-          "native_re_im": [
-            0.32386491712212695,
-            0.2124325312648315
-          ],
-          "independent_re_im": [
-            0.32386491712213283,
-            0.21243253126483258
-          ],
+          "xy_um": [-1.5,2.0],
+          "native_re_im": [0.32386491712212695,0.2124325312648315],
+          "independent_re_im": [0.32386491712213283,0.21243253126483258],
           "complex_error_relative_to_peak": 1.3464217560721523e-14
         },
         {
-          "xy_um": [
-            3.0,
-            1.5
-          ],
-          "native_re_im": [
-            0.24142870863705526,
-            0.24927959624431129
-          ],
-          "independent_re_im": [
-            0.24142870863705226,
-            0.24927959624432017
-          ],
+          "xy_um": [3.0,1.5],
+          "native_re_im": [0.24142870863705526,0.24927959624431129],
+          "independent_re_im": [0.24142870863705226,0.24927959624432017],
           "complex_error_relative_to_peak": 2.1095627513090227e-14
         },
         {
-          "xy_um": [
-            5.0,
-            -3.0
-          ],
-          "native_re_im": [
-            -0.04919804927146903,
-            0.2048409858002279
-          ],
-          "independent_re_im": [
-            -0.049198049271462874,
-            0.2048409858002338
-          ],
+          "xy_um": [5.0,-3.0],
+          "native_re_im": [-0.04919804927146903,0.2048409858002279],
+          "independent_re_im": [-0.049198049271462874,0.2048409858002338],
           "complex_error_relative_to_peak": 1.920572411511251e-14
         },
         {
-          "xy_um": [
-            7.0,
-            0.0
-          ],
-          "native_re_im": [
-            -0.11868192002791134,
-            0.0944538328312036
-          ],
-          "independent_re_im": [
-            -0.11868192002789965,
-            0.09445383283119962
-          ],
+          "xy_um": [7.0,0.0],
+          "native_re_im": [-0.11868192002791134,0.0944538328312036],
+          "independent_re_im": [-0.11868192002789965,0.09445383283119962],
           "complex_error_relative_to_peak": 2.7772213835921406e-14
         },
         {
-          "xy_um": [
-            0.0,
-            7.0
-          ],
-          "native_re_im": [
-            -0.11868192002791131,
-            0.09445383283120361
-          ],
-          "independent_re_im": [
-            -0.11868192002789965,
-            0.09445383283119962
-          ],
+          "xy_um": [0.0,7.0],
+          "native_re_im": [-0.11868192002791131,0.09445383283120361],
+          "independent_re_im": [-0.11868192002789965,0.09445383283119962],
           "complex_error_relative_to_peak": 2.7723159277671914e-14
         }
       ],
       "gaussian": {
         "rayleigh_range_um": 44.68131144486115,
-        "analytic_width_um": [
-          3.0,
-          3.2868264550854374,
-          4.25779784493852,
-          6.746507982167694
-        ],
+        "analytic_width_um": [3.0,3.2868264550854374,4.25779784493852,6.746507982167694],
         "native_width_um": [
-          [
-            2.9999999999999996,
-            3.0
-          ],
-          [
-            3.2880712729781267,
-            3.2880712729781267
-          ],
-          [
-            4.2626607622896975,
-            4.262660762289697
-          ],
-          [
-            6.758581346969106,
-            6.758581346969106
-          ]
+          [2.9999999999999996,3.0], [3.2880712729781267,3.2880712729781267], [4.2626607622896975,4.262660762289697],
+          [6.758581346969106,6.758581346969106]
         ],
         "maximum_relative_width_error": 0.0017895724474534802,
         "maximum_relative_center_complex_error": 0.0011269474277652168,
@@ -304,32 +176,15 @@
       "config_sha256": "b44b3567a156c3912eb6d5105b2ea179194ec8a541cb265573f88a2d3eefb228",
       "project_sha256": "f212cdba182f5706c10d4f7e69304e5753714f9bcd506e8c15f0809c2bd9f854",
       "source_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
-      "preview_axes": [
-        63,
-        63
-      ],
+      "preview_axes": [63,63],
       "actual_device": "CPU / NumPy",
-      "native_versions": {
-        "numpy": "2.4.6",
-        "python": "3.11.15"
-      },
+      "native_versions": {"numpy":"2.4.6","python":"3.11.15"},
       "native_seconds": 0.25406797699906747,
-      "grid_xy": [
-        256,
-        256
-      ],
-      "padded_grid_xy": [
-        512,
-        512
-      ],
+      "grid_xy": [256,256],
+      "padded_grid_xy": [512,512],
       "timings": {
         "forward_fft_seconds": 0.013689401999727124,
-        "per_plane_wall_seconds": [
-          2.676999429240823e-06,
-          0.024410387999523664,
-          0.021831450998433866,
-          0.01530420700146351
-        ],
+        "per_plane_wall_seconds": [2.676999429240823e-06,0.024410387999523664,0.021831450998433866,0.01530420700146351],
         "synchronized_fft_batches": 4,
         "cuda_event_seconds": null,
         "cuda_clock_note": "NumPy CPU execution",
@@ -352,14 +207,8 @@
           "normalized_cropped_intensity": 1.0,
           "axial_scalar_flux": 14.121216087679013,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -2.9679655230670842e-18,
-            -1.258892869797059e-17
-          ],
-          "second_moment_radius_xy_um": [
-            3.0,
-            3.0
-          ],
+          "centroid_xy_um": [-2.9679655230670842e-18,-1.258892869797059e-17],
+          "second_moment_radius_xy_um": [3.0,3.0],
           "moments_qualified": true
         },
         {
@@ -377,14 +226,8 @@
           "normalized_cropped_intensity": 1.0000000000000004,
           "axial_scalar_flux": 14.121216087679013,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -6.49180146233263e-17,
-            -1.207610145101815e-16
-          ],
-          "second_moment_radius_xy_um": [
-            3.2880712729781267,
-            3.2880712729781267
-          ],
+          "centroid_xy_um": [-6.49180146233263e-17,-1.207610145101815e-16],
+          "second_moment_radius_xy_um": [3.2880712729781267,3.2880712729781267],
           "moments_qualified": true
         },
         {
@@ -402,14 +245,8 @@
           "normalized_cropped_intensity": 0.999999999999876,
           "axial_scalar_flux": 14.121216087679013,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -2.192162142858409e-13,
-            -2.192149215000188e-13
-          ],
-          "second_moment_radius_xy_um": [
-            4.262660762290035,
-            4.262660762290034
-          ],
+          "centroid_xy_um": [-2.192162142858409e-13,-2.192149215000188e-13],
+          "second_moment_radius_xy_um": [4.262660762290035,4.262660762290034],
           "moments_qualified": true
         },
         {
@@ -427,23 +264,12 @@
           "normalized_cropped_intensity": 0.9999950090925167,
           "axial_scalar_flux": 14.121216087679013,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -3.548272557483164e-06,
-            -3.5482725574885613e-06
-          ],
-          "second_moment_radius_xy_um": [
-            6.75858259027061,
-            6.75858259027061
-          ],
+          "centroid_xy_um": [-3.548272557483164e-06,-3.5482725574885613e-06],
+          "second_moment_radius_xy_um": [6.75858259027061,6.75858259027061],
           "moments_qualified": true
         }
       ],
-      "distance_um": [
-        0.0,
-        20.0,
-        45.0,
-        90.0
-      ],
+      "distance_um": [0.0,20.0,45.0,90.0],
       "gates": {
         "all_planes_qualified": true,
         "forward_flux_conservation": true,
@@ -456,136 +282,54 @@
       },
       "direct_rayleigh_sommerfeld": [
         {
-          "xy_um": [
-            0.0,
-            0.0
-          ],
-          "native_re_im": [
-            0.42391886812804197,
-            0.13321408953299207
-          ],
-          "independent_re_im": [
-            0.42391886812805524,
-            0.13321408953298514
-          ],
+          "xy_um": [0.0,0.0],
+          "native_re_im": [0.42391886812804197,0.13321408953299207],
+          "independent_re_im": [0.42391886812805524,0.13321408953298514],
           "complex_error_relative_to_peak": 3.3694010324151153e-14
         },
         {
-          "xy_um": [
-            1.5,
-            0.0
-          ],
-          "native_re_im": [
-            0.38888980543433393,
-            0.16618856067277887
-          ],
-          "independent_re_im": [
-            0.38888980543434243,
-            0.16618856067277138
-          ],
+          "xy_um": [1.5,0.0],
+          "native_re_im": [0.38888980543433393,0.16618856067277887],
+          "independent_re_im": [0.38888980543434243,0.16618856067277138],
           "complex_error_relative_to_peak": 2.5490139626873876e-14
         },
         {
-          "xy_um": [
-            -1.5,
-            2.0
-          ],
-          "native_re_im": [
-            0.3238649171221263,
-            0.21243253126482556
-          ],
-          "independent_re_im": [
-            0.3238649171221295,
-            0.21243253126482897
-          ],
+          "xy_um": [-1.5,2.0],
+          "native_re_im": [0.3238649171221263,0.21243253126482556],
+          "independent_re_im": [0.3238649171221295,0.21243253126482897],
           "complex_error_relative_to_peak": 1.056056728821485e-14
         },
         {
-          "xy_um": [
-            3.0,
-            1.5
-          ],
-          "native_re_im": [
-            0.24142870863705093,
-            0.24927959624431364
-          ],
-          "independent_re_im": [
-            0.2414287086370514,
-            0.24927959624431825
-          ],
+          "xy_um": [3.0,1.5],
+          "native_re_im": [0.24142870863705093,0.24927959624431364],
+          "independent_re_im": [0.2414287086370514,0.24927959624431825],
           "complex_error_relative_to_peak": 1.0422976555736912e-14
         },
         {
-          "xy_um": [
-            5.0,
-            -3.0
-          ],
-          "native_re_im": [
-            -0.04919804927146201,
-            0.20484098580023374
-          ],
-          "independent_re_im": [
-            -0.04919804927146171,
-            0.20484098580023935
-          ],
+          "xy_um": [5.0,-3.0],
+          "native_re_im": [-0.04919804927146201,0.20484098580023374],
+          "independent_re_im": [-0.04919804927146171,0.20484098580023935],
           "complex_error_relative_to_peak": 1.2636083696603687e-14
         },
         {
-          "xy_um": [
-            7.0,
-            0.0
-          ],
-          "native_re_im": [
-            -0.11868192002791375,
-            0.09445383283120011
-          ],
-          "independent_re_im": [
-            -0.11868192002789832,
-            0.0944538328311983
-          ],
+          "xy_um": [7.0,0.0],
+          "native_re_im": [-0.11868192002791375,0.09445383283120011],
+          "independent_re_im": [-0.11868192002789832,0.0944538328311983],
           "complex_error_relative_to_peak": 3.4965570776166326e-14
         },
         {
-          "xy_um": [
-            0.0,
-            7.0
-          ],
-          "native_re_im": [
-            -0.11868192002791372,
-            0.09445383283120011
-          ],
-          "independent_re_im": [
-            -0.11868192002789828,
-            0.09445383283119829
-          ],
+          "xy_um": [0.0,7.0],
+          "native_re_im": [-0.11868192002791372,0.09445383283120011],
+          "independent_re_im": [-0.11868192002789828,0.09445383283119829],
           "complex_error_relative_to_peak": 3.5000227829680783e-14
         }
       ],
       "gaussian": {
         "rayleigh_range_um": 44.68131144486115,
-        "analytic_width_um": [
-          3.0,
-          3.2868264550854374,
-          4.25779784493852,
-          6.746507982167694
-        ],
+        "analytic_width_um": [3.0,3.2868264550854374,4.25779784493852,6.746507982167694],
         "native_width_um": [
-          [
-            3.0,
-            3.0
-          ],
-          [
-            3.2880712729781267,
-            3.2880712729781267
-          ],
-          [
-            4.262660762290035,
-            4.262660762290034
-          ],
-          [
-            6.75858259027061,
-            6.75858259027061
-          ]
+          [3.0,3.0], [3.2880712729781267,3.2880712729781267], [4.262660762290035,4.262660762290034],
+          [6.75858259027061,6.75858259027061]
         ],
         "maximum_relative_width_error": 0.0017897567356077726,
         "maximum_relative_center_complex_error": 0.0011269474277556674,
@@ -598,31 +342,15 @@
       "config_sha256": "cd51c1e9d53a052214af16e1b5bb9ed60c617cfe79eaeba21e3172e989ad592f",
       "project_sha256": "f3b47011505d9a5267a401674ecb5a4da79fd7cae00cbd078c343634a6847c91",
       "source_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
-      "preview_axes": [
-        63,
-        63
-      ],
+      "preview_axes": [63,63],
       "actual_device": "CPU / NumPy",
-      "native_versions": {
-        "numpy": "2.4.6",
-        "python": "3.11.15"
-      },
+      "native_versions": {"numpy":"2.4.6","python":"3.11.15"},
       "native_seconds": 0.22396763600045233,
-      "grid_xy": [
-        192,
-        192
-      ],
-      "padded_grid_xy": [
-        576,
-        576
-      ],
+      "grid_xy": [192,192],
+      "padded_grid_xy": [576,576],
       "timings": {
         "forward_fft_seconds": 0.02283904100113432,
-        "per_plane_wall_seconds": [
-          5.7299985201098025e-06,
-          0.02600377400085563,
-          0.026501558000745717
-        ],
+        "per_plane_wall_seconds": [5.7299985201098025e-06,0.02600377400085563,0.026501558000745717],
         "synchronized_fft_batches": 3,
         "cuda_event_seconds": null,
         "cuda_clock_note": "NumPy CPU execution",
@@ -645,14 +373,8 @@
           "normalized_cropped_intensity": 1.0,
           "axial_scalar_flux": 110.55054776247074,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            0.0,
-            0.0
-          ],
-          "second_moment_radius_xy_um": [
-            5.9577431880244145,
-            5.9577431880244145
-          ],
+          "centroid_xy_um": [0.0,0.0],
+          "second_moment_radius_xy_um": [5.9577431880244145,5.9577431880244145],
           "moments_qualified": true
         },
         {
@@ -670,14 +392,8 @@
           "normalized_cropped_intensity": 0.9916046161063737,
           "axial_scalar_flux": 110.55054776247074,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -0.000948996071376395,
-            -0.0009489960713763867
-          ],
-          "second_moment_radius_xy_um": [
-            5.409376979626823,
-            5.409376979626822
-          ],
+          "centroid_xy_um": [-0.000948996071376395,-0.0009489960713763867],
+          "second_moment_radius_xy_um": [5.409376979626823,5.409376979626822],
           "moments_qualified": true
         },
         {
@@ -695,22 +411,12 @@
           "normalized_cropped_intensity": 0.9781158896522612,
           "axial_scalar_flux": 110.55054776247074,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -0.0020076549449872085,
-            -0.0020076549449872493
-          ],
-          "second_moment_radius_xy_um": [
-            6.792844584367928,
-            6.7928445843679315
-          ],
+          "centroid_xy_um": [-0.0020076549449872085,-0.0020076549449872493],
+          "second_moment_radius_xy_um": [6.792844584367928,6.7928445843679315],
           "moments_qualified": false
         }
       ],
-      "distance_um": [
-        0.0,
-        40.0,
-        80.0
-      ],
+      "distance_um": [0.0,40.0,80.0],
       "gates": {
         "all_planes_qualified": true,
         "forward_flux_conservation": true,
@@ -721,108 +427,45 @@
       },
       "direct_rayleigh_sommerfeld": [
         {
-          "xy_um": [
-            0.0,
-            0.0
-          ],
-          "native_re_im": [
-            1.0449228361710468,
-            1.9591045183500257
-          ],
-          "independent_re_im": [
-            1.0451654605532665,
-            1.9675120613494956
-          ],
+          "xy_um": [0.0,0.0],
+          "native_re_im": [1.0449228361710468,1.9591045183500257],
+          "independent_re_im": [1.0451654605532665,1.9675120613494956],
           "complex_error_relative_to_peak": 0.0037881608685501576
         },
         {
-          "xy_um": [
-            1.5,
-            0.0
-          ],
-          "native_re_im": [
-            0.6521499557929498,
-            1.779399024589086
-          ],
-          "independent_re_im": [
-            0.6506551406613412,
-            1.7837474435529432
-          ],
+          "xy_um": [1.5,0.0],
+          "native_re_im": [0.6521499557929498,1.779399024589086],
+          "independent_re_im": [0.6506551406613412,1.7837474435529432],
           "complex_error_relative_to_peak": 0.0020709237918373224
         },
         {
-          "xy_um": [
-            -1.5,
-            2.0
-          ],
-          "native_re_im": [
-            0.14582259184427418,
-            1.388887129775475
-          ],
-          "independent_re_im": [
-            0.14409356902794024,
-            1.387151920534646
-          ],
+          "xy_um": [-1.5,2.0],
+          "native_re_im": [0.14582259184427418,1.388887129775475],
+          "independent_re_im": [0.14409356902794024,1.387151920534646],
           "complex_error_relative_to_peak": 0.0011032431166954498
         },
         {
-          "xy_um": [
-            3.0,
-            1.5
-          ],
-          "native_re_im": [
-            -0.17765340653043482,
-            0.8708711078286304
-          ],
-          "independent_re_im": [
-            -0.18099734101514564,
-            0.8733740934804807
-          ],
+          "xy_um": [3.0,1.5],
+          "native_re_im": [-0.17765340653043482,0.8708711078286304],
+          "independent_re_im": [-0.18099734101514564,0.8733740934804807],
           "complex_error_relative_to_peak": 0.0018812082845940908
         },
         {
-          "xy_um": [
-            5.0,
-            -3.0
-          ],
-          "native_re_im": [
-            0.18745340165950372,
-            0.0017983011052917469
-          ],
-          "independent_re_im": [
-            0.18359180703484157,
-            0.00499267639646421
-          ],
+          "xy_um": [5.0,-3.0],
+          "native_re_im": [0.18745340165950372,0.0017983011052917469],
+          "independent_re_im": [0.18359180703484157,0.00499267639646421],
           "complex_error_relative_to_peak": 0.0022571131482068403
         },
         {
-          "xy_um": [
-            7.0,
-            0.0
-          ],
-          "native_re_im": [
-            0.16920243657137382,
-            0.2364327013510921
-          ],
-          "independent_re_im": [
-            0.17007332597300656,
-            0.23762743583539167
-          ],
+          "xy_um": [7.0,0.0],
+          "native_re_im": [0.16920243657137382,0.2364327013510921],
+          "independent_re_im": [0.17007332597300656,0.23762743583539167],
           "complex_error_relative_to_peak": 0.0006658672034110334
         },
         {
-          "xy_um": [
-            0.0,
-            7.0
-          ],
-          "native_re_im": [
-            0.16920243657137546,
-            0.23643270135109215
-          ],
-          "independent_re_im": [
-            0.17007332597300662,
-            0.2376274358353916
-          ],
+          "xy_um": [0.0,7.0],
+          "native_re_im": [0.16920243657137546,0.23643270135109215],
+          "independent_re_im": [0.17007332597300662,0.2376274358353916],
           "complex_error_relative_to_peak": 0.0006658672034105631
         }
       ],
@@ -849,31 +492,15 @@
       "config_sha256": "06b9c6fb6f78a3d18f76728f491229c18a91c0d2101edb4f1d2c9ba30cc828a2",
       "project_sha256": "71294fdaf3c262077fd64d64f8432ad946c47c7b237a840c87cb105bfff66a07",
       "source_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
-      "preview_axes": [
-        63,
-        63
-      ],
+      "preview_axes": [63,63],
       "actual_device": "CPU / NumPy",
-      "native_versions": {
-        "numpy": "2.4.6",
-        "python": "3.11.15"
-      },
+      "native_versions": {"numpy":"2.4.6","python":"3.11.15"},
       "native_seconds": 0.8865015040028084,
-      "grid_xy": [
-        384,
-        384
-      ],
-      "padded_grid_xy": [
-        1152,
-        1152
-      ],
+      "grid_xy": [384,384],
+      "padded_grid_xy": [1152,1152],
       "timings": {
         "forward_fft_seconds": 0.05070384499776992,
-        "per_plane_wall_seconds": [
-          2.4469991330988705e-06,
-          0.13299817600272945,
-          0.1312290470013977
-        ],
+        "per_plane_wall_seconds": [2.4469991330988705e-06,0.13299817600272945,0.1312290470013977],
         "synchronized_fft_batches": 3,
         "cuda_event_seconds": null,
         "cuda_clock_note": "NumPy CPU execution",
@@ -896,14 +523,8 @@
           "normalized_cropped_intensity": 1.0,
           "axial_scalar_flux": 110.9273139605693,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            0.0,
-            0.0
-          ],
-          "second_moment_radius_xy_um": [
-            5.9793087861607495,
-            5.9793087861607495
-          ],
+          "centroid_xy_um": [0.0,0.0],
+          "second_moment_radius_xy_um": [5.9793087861607495,5.9793087861607495],
           "moments_qualified": true
         },
         {
@@ -921,14 +542,8 @@
           "normalized_cropped_intensity": 0.986699746598865,
           "axial_scalar_flux": 110.92731396056932,
           "relative_axial_flux_drift": 2.5621921613018514e-16,
-          "centroid_xy_um": [
-            -0.0005372310310404441,
-            -0.0005372310310404864
-          ],
-          "second_moment_radius_xy_um": [
-            5.4967337713596365,
-            5.496733771359637
-          ],
+          "centroid_xy_um": [-0.0005372310310404441,-0.0005372310310404864],
+          "second_moment_radius_xy_um": [5.4967337713596365,5.496733771359637],
           "moments_qualified": true
         },
         {
@@ -946,22 +561,12 @@
           "normalized_cropped_intensity": 0.9723828214782978,
           "axial_scalar_flux": 110.92731396056932,
           "relative_axial_flux_drift": 2.5621921613018514e-16,
-          "centroid_xy_um": [
-            -0.001047203620718068,
-            -0.0010472036207181006
-          ],
-          "second_moment_radius_xy_um": [
-            6.841567983541326,
-            6.841567983541329
-          ],
+          "centroid_xy_um": [-0.001047203620718068,-0.0010472036207181006],
+          "second_moment_radius_xy_um": [6.841567983541326,6.841567983541329],
           "moments_qualified": false
         }
       ],
-      "distance_um": [
-        0.0,
-        40.0,
-        80.0
-      ],
+      "distance_um": [0.0,40.0,80.0],
       "gates": {
         "all_planes_qualified": true,
         "forward_flux_conservation": true,
@@ -972,108 +577,45 @@
       },
       "direct_rayleigh_sommerfeld": [
         {
-          "xy_um": [
-            0.0,
-            0.0
-          ],
-          "native_re_im": [
-            1.044286579264718,
-            1.9583178670857013
-          ],
-          "independent_re_im": [
-            1.045254289975331,
-            1.967685393920862
-          ],
+          "xy_um": [0.0,0.0],
+          "native_re_im": [1.044286579264718,1.9583178670857013],
+          "independent_re_im": [1.045254289975331,1.967685393920862],
           "complex_error_relative_to_peak": 0.004243292470207493
         },
         {
-          "xy_um": [
-            1.5,
-            0.0
-          ],
-          "native_re_im": [
-            0.6528933864759268,
-            1.7777540265293048
-          ],
-          "independent_re_im": [
-            0.6507468770369649,
-            1.7840058640933947
-          ],
+          "xy_um": [1.5,0.0],
+          "native_re_im": [0.6528933864759268,1.7777540265293048],
+          "independent_re_im": [0.6507468770369649,1.7840058640933947],
           "complex_error_relative_to_peak": 0.00297837062403838
         },
         {
-          "xy_um": [
-            -1.5,
-            2.0
-          ],
-          "native_re_im": [
-            0.14628571899454462,
-            1.3876376546051346
-          ],
-          "independent_re_im": [
-            0.14412855143425607,
-            1.3874974989762028
-          ],
+          "xy_um": [-1.5,2.0],
+          "native_re_im": [0.14628571899454462,1.3876376546051346],
+          "independent_re_im": [0.14412855143425607,1.3874974989762028],
           "complex_error_relative_to_peak": 0.0009740282166055893
         },
         {
-          "xy_um": [
-            3.0,
-            1.5
-          ],
-          "native_re_im": [
-            -0.17712157504095838,
-            0.8706411756877577
-          ],
-          "independent_re_im": [
-            -0.18106062222683625,
-            0.873687675698516
-          ],
+          "xy_um": [3.0,1.5],
+          "native_re_im": [-0.17712157504095838,0.8706411756877577],
+          "independent_re_im": [-0.18106062222683625,0.873687675698516],
           "complex_error_relative_to_peak": 0.0022437513776752535
         },
         {
-          "xy_um": [
-            5.0,
-            -3.0
-          ],
-          "native_re_im": [
-            0.18814852830163303,
-            0.0006776033412550169
-          ],
-          "independent_re_im": [
-            0.1838086142607338,
-            0.005005967107809095
-          ],
+          "xy_um": [5.0,-3.0],
+          "native_re_im": [0.18814852830163303,0.0006776033412550169],
+          "independent_re_im": [0.1838086142607338,0.005005967107809095],
           "complex_error_relative_to_peak": 0.0027617930812624367
         },
         {
-          "xy_um": [
-            7.0,
-            0.0
-          ],
-          "native_re_im": [
-            0.17006960654437372,
-            0.23643673638999066
-          ],
-          "independent_re_im": [
-            0.17040836718128263,
-            0.23809921705982592
-          ],
+          "xy_um": [7.0,0.0],
+          "native_re_im": [0.17006960654437372,0.23643673638999066],
+          "independent_re_im": [0.17040836718128263,0.23809921705982592],
           "complex_error_relative_to_peak": 0.0007644756290786711
         },
         {
-          "xy_um": [
-            0.0,
-            7.0
-          ],
-          "native_re_im": [
-            0.17006960654437545,
-            0.23643673638999071
-          ],
-          "independent_re_im": [
-            0.1704083671812827,
-            0.2380992170598259
-          ],
+          "xy_um": [0.0,7.0],
+          "native_re_im": [0.17006960654437545,0.23643673638999071],
+          "independent_re_im": [0.1704083671812827,0.2380992170598259],
           "complex_error_relative_to_peak": 0.0007644756290784846
         }
       ],
@@ -1100,31 +642,15 @@
       "config_sha256": "50879c0605a1876a9db2f3790e1d1d83702d9dc52ba38c96d81e906d124da7fd",
       "project_sha256": "776ad81c0abd42085e537b2649eda26143bbc92013929c4806c80e338c51592d",
       "source_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
-      "preview_axes": [
-        63,
-        63
-      ],
+      "preview_axes": [63,63],
       "actual_device": "CPU / NumPy",
-      "native_versions": {
-        "numpy": "2.4.6",
-        "python": "3.11.15"
-      },
+      "native_versions": {"numpy":"2.4.6","python":"3.11.15"},
       "native_seconds": 0.17024698900058866,
-      "grid_xy": [
-        192,
-        192
-      ],
-      "padded_grid_xy": [
-        576,
-        576
-      ],
+      "grid_xy": [192,192],
+      "padded_grid_xy": [576,576],
       "timings": {
         "forward_fft_seconds": 0.010438872002850985,
-        "per_plane_wall_seconds": [
-          3.021999873453751e-06,
-          0.035276923001219984,
-          0.034686474999034544
-        ],
+        "per_plane_wall_seconds": [3.021999873453751e-06,0.035276923001219984,0.034686474999034544],
         "synchronized_fft_batches": 3,
         "cuda_event_seconds": null,
         "cuda_clock_note": "NumPy CPU execution",
@@ -1147,14 +673,8 @@
           "normalized_cropped_intensity": 1.0,
           "axial_scalar_flux": 124.15432720058787,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            0.0,
-            0.0
-          ],
-          "second_moment_radius_xy_um": [
-            4.5495508238080715,
-            9.166869479980182
-          ],
+          "centroid_xy_um": [0.0,0.0],
+          "second_moment_radius_xy_um": [4.5495508238080715,9.166869479980182],
           "moments_qualified": true
         },
         {
@@ -1172,14 +692,8 @@
           "normalized_cropped_intensity": 0.9934224696516519,
           "axial_scalar_flux": 124.15432720058787,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -0.0022545610485962646,
-            -0.00027062211496852796
-          ],
-          "second_moment_radius_xy_um": [
-            5.639994585225879,
-            5.811465510672873
-          ],
+          "centroid_xy_um": [-0.0022545610485962646,-0.00027062211496852796],
+          "second_moment_radius_xy_um": [5.639994585225879,5.811465510672873],
           "moments_qualified": true
         },
         {
@@ -1197,22 +711,12 @@
           "normalized_cropped_intensity": 0.9783533940746731,
           "axial_scalar_flux": 124.15432720058787,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -0.0055963371529509955,
-            -0.0014118035181576655
-          ],
-          "second_moment_radius_xy_um": [
-            7.948829964999933,
-            5.467806079549633
-          ],
+          "centroid_xy_um": [-0.0055963371529509955,-0.0014118035181576655],
+          "second_moment_radius_xy_um": [7.948829964999933,5.467806079549633],
           "moments_qualified": false
         }
       ],
-      "distance_um": [
-        0.0,
-        40.0,
-        80.0
-      ],
+      "distance_um": [0.0,40.0,80.0],
       "gates": {
         "all_planes_qualified": true,
         "forward_flux_conservation": true,
@@ -1223,108 +727,45 @@
       },
       "direct_rayleigh_sommerfeld": [
         {
-          "xy_um": [
-            0.0,
-            0.0
-          ],
-          "native_re_im": [
-            1.1787585781024263,
-            2.225465332559557
-          ],
-          "independent_re_im": [
-            1.1848086131533606,
-            2.221787755971187
-          ],
+          "xy_um": [0.0,0.0],
+          "native_re_im": [1.1787585781024263,2.225465332559557],
+          "independent_re_im": [1.1848086131533606,2.221787755971187],
           "complex_error_relative_to_peak": 0.0028113772983844893
         },
         {
-          "xy_um": [
-            1.5,
-            0.0
-          ],
-          "native_re_im": [
-            0.7828536757451571,
-            2.1574815933302682
-          ],
-          "independent_re_im": [
-            0.7881864676393854,
-            2.151857627916574
-          ],
+          "xy_um": [1.5,0.0],
+          "native_re_im": [0.7828536757451571,2.1574815933302682],
+          "independent_re_im": [0.7881864676393854,2.151857627916574],
           "complex_error_relative_to_peak": 0.003077524237362735
         },
         {
-          "xy_um": [
-            -1.5,
-            2.0
-          ],
-          "native_re_im": [
-            0.10812611656829992,
-            1.0645340032475845
-          ],
-          "independent_re_im": [
-            0.11110076972022609,
-            1.0590403421989967
-          ],
+          "xy_um": [-1.5,2.0],
+          "native_re_im": [0.10812611656829992,1.0645340032475845],
+          "independent_re_im": [0.11110076972022609,1.0590403421989967],
           "complex_error_relative_to_peak": 0.0024806994139357883
         },
         {
-          "xy_um": [
-            3.0,
-            1.5
-          ],
-          "native_re_im": [
-            -0.23327023555234408,
-            1.1114769852770294
-          ],
-          "independent_re_im": [
-            -0.23000909359762495,
-            1.1092940785041336
-          ],
+          "xy_um": [3.0,1.5],
+          "native_re_im": [-0.23327023555234408,1.1114769852770294],
+          "independent_re_im": [-0.23000909359762495,1.1092940785041336],
           "complex_error_relative_to_peak": 0.0015582721723953505
         },
         {
-          "xy_um": [
-            5.0,
-            -3.0
-          ],
-          "native_re_im": [
-            -0.0345324976710125,
-            -0.002912500008771808
-          ],
-          "independent_re_im": [
-            -0.03569697106048477,
-            -0.0057128020467519525
-          ],
+          "xy_um": [5.0,-3.0],
+          "native_re_im": [-0.0345324976710125,-0.002912500008771808],
+          "independent_re_im": [-0.03569697106048477,-0.0057128020467519525],
           "complex_error_relative_to_peak": 0.001204260708780359
         },
         {
-          "xy_um": [
-            7.0,
-            0.0
-          ],
-          "native_re_im": [
-            0.12489030236995156,
-            0.1833212951787823
-          ],
-          "independent_re_im": [
-            0.12684758249550587,
-            0.18088099381781758
-          ],
+          "xy_um": [7.0,0.0],
+          "native_re_im": [0.12489030236995156,0.1833212951787823],
+          "independent_re_im": [0.12684758249550587,0.18088099381781758],
           "complex_error_relative_to_peak": 0.0012421787739154719
         },
         {
-          "xy_um": [
-            0.0,
-            7.0
-          ],
-          "native_re_im": [
-            -0.12571547087215748,
-            -0.16108531601750617
-          ],
-          "independent_re_im": [
-            -0.12516249660358836,
-            -0.16417687109491552
-          ],
+          "xy_um": [0.0,7.0],
+          "native_re_im": [-0.12571547087215748,-0.16108531601750617],
+          "independent_re_im": [-0.12516249660358836,-0.16417687109491552],
           "complex_error_relative_to_peak": 0.001247086322115458
         }
       ],
@@ -1351,31 +792,15 @@
       "config_sha256": "0c653e811ff29f792869f8e16e254b56be58342917bf50cb3e38d4fc76db8fd7",
       "project_sha256": "f9bb7345e9fa2869d35415ff198356ca37bff373a941a2e7a38c8a4c0134caad",
       "source_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
-      "preview_axes": [
-        63,
-        63
-      ],
+      "preview_axes": [63,63],
       "actual_device": "CPU / NumPy",
-      "native_versions": {
-        "numpy": "2.4.6",
-        "python": "3.11.15"
-      },
+      "native_versions": {"numpy":"2.4.6","python":"3.11.15"},
       "native_seconds": 0.5815023249997466,
-      "grid_xy": [
-        384,
-        384
-      ],
-      "padded_grid_xy": [
-        1152,
-        1152
-      ],
+      "grid_xy": [384,384],
+      "padded_grid_xy": [1152,1152],
       "timings": {
         "forward_fft_seconds": 0.05420458699882147,
-        "per_plane_wall_seconds": [
-          4.65199991595e-06,
-          0.10357805300009204,
-          0.10836241899960442
-        ],
+        "per_plane_wall_seconds": [4.65199991595e-06,0.10357805300009204,0.10836241899960442],
         "synchronized_fft_batches": 3,
         "cuda_event_seconds": null,
         "cuda_clock_note": "NumPy CPU execution",
@@ -1398,14 +823,8 @@
           "normalized_cropped_intensity": 1.0,
           "axial_scalar_flux": 125.01920246020305,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            0.0,
-            0.0
-          ],
-          "second_moment_radius_xy_um": [
-            4.583434739990091,
-            9.201875341685605
-          ],
+          "centroid_xy_um": [0.0,0.0],
+          "second_moment_radius_xy_um": [4.583434739990091,9.201875341685605],
           "moments_qualified": true
         },
         {
@@ -1423,14 +842,8 @@
           "normalized_cropped_intensity": 0.9864863520226727,
           "axial_scalar_flux": 125.01920246020305,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -0.001459024097814592,
-            -0.00015663378758599592
-          ],
-          "second_moment_radius_xy_um": [
-            5.8191262132701524,
-            5.901402557988305
-          ],
+          "centroid_xy_um": [-0.001459024097814592,-0.00015663378758599592],
+          "second_moment_radius_xy_um": [5.8191262132701524,5.901402557988305],
           "moments_qualified": false
         },
         {
@@ -1448,22 +861,12 @@
           "normalized_cropped_intensity": 0.9700468244791761,
           "axial_scalar_flux": 125.01920246020305,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -0.003094438603959145,
-            -0.0008058282972792812
-          ],
-          "second_moment_radius_xy_um": [
-            8.058177344982266,
-            5.541568932031784
-          ],
+          "centroid_xy_um": [-0.003094438603959145,-0.0008058282972792812],
+          "second_moment_radius_xy_um": [8.058177344982266,5.541568932031784],
           "moments_qualified": false
         }
       ],
-      "distance_um": [
-        0.0,
-        40.0,
-        80.0
-      ],
+      "distance_um": [0.0,40.0,80.0],
       "gates": {
         "all_planes_qualified": true,
         "forward_flux_conservation": true,
@@ -1474,108 +877,45 @@
       },
       "direct_rayleigh_sommerfeld": [
         {
-          "xy_um": [
-            0.0,
-            0.0
-          ],
-          "native_re_im": [
-            1.1729744080129545,
-            2.224175851929101
-          ],
-          "independent_re_im": [
-            1.1848026655929451,
-            2.2217978901022124
-          ],
+          "xy_um": [0.0,0.0],
+          "native_re_im": [1.1729744080129545,2.224175851929101],
+          "independent_re_im": [1.1848026655929451,2.2217978901022124],
           "complex_error_relative_to_peak": 0.004798095831802046
         },
         {
-          "xy_um": [
-            1.5,
-            0.0
-          ],
-          "native_re_im": [
-            0.7778788521443738,
-            2.1580373369986807
-          ],
-          "independent_re_im": [
-            0.7882843228835112,
-            2.1521540346181878
-          ],
+          "xy_um": [1.5,0.0],
+          "native_re_im": [0.7778788521443738,2.1580373369986807],
+          "independent_re_im": [0.7882843228835112,2.1521540346181878],
           "complex_error_relative_to_peak": 0.00475379891113563
         },
         {
-          "xy_um": [
-            -1.5,
-            2.0
-          ],
-          "native_re_im": [
-            0.10494947414234893,
-            1.06690716309443
-          ],
-          "independent_re_im": [
-            0.11114639249748948,
-            1.0594299465701598
-          ],
+          "xy_um": [-1.5,2.0],
+          "native_re_im": [0.10494947414234893,1.06690716309443],
+          "independent_re_im": [0.11114639249748948,1.0594299465701598],
           "complex_error_relative_to_peak": 0.003862108898857779
         },
         {
-          "xy_um": [
-            3.0,
-            1.5
-          ],
-          "native_re_im": [
-            -0.2362532746028099,
-            1.1116557337736654
-          ],
-          "independent_re_im": [
-            -0.23016208329811372,
-            1.1100367545388017
-          ],
+          "xy_um": [3.0,1.5],
+          "native_re_im": [-0.2362532746028099,1.1116557337736654],
+          "independent_re_im": [-0.23016208329811372,1.1100367545388017],
           "complex_error_relative_to_peak": 0.002506508719036784
         },
         {
-          "xy_um": [
-            5.0,
-            -3.0
-          ],
-          "native_re_im": [
-            -0.03394631775752101,
-            -0.002648266775780844
-          ],
-          "independent_re_im": [
-            -0.035776188019769076,
-            -0.005718694578939559
-          ],
+          "xy_um": [5.0,-3.0],
+          "native_re_im": [-0.03394631775752101,-0.002648266775780844],
+          "independent_re_im": [-0.035776188019769076,-0.005718694578939559],
           "complex_error_relative_to_peak": 0.0014214807445799657
         },
         {
-          "xy_um": [
-            7.0,
-            0.0
-          ],
-          "native_re_im": [
-            0.1250730309452528,
-            0.1852757465816003
-          ],
-          "independent_re_im": [
-            0.12719000292445637,
-            0.1814298176306618
-          ],
+          "xy_um": [7.0,0.0],
+          "native_re_im": [0.1250730309452528,0.1852757465816003],
+          "independent_re_im": [0.12719000292445637,0.1814298176306618],
           "complex_error_relative_to_peak": 0.0017458867693590063
         },
         {
-          "xy_um": [
-            0.0,
-            7.0
-          ],
-          "native_re_im": [
-            -0.1248599841891096,
-            -0.15843957148619425
-          ],
-          "independent_re_im": [
-            -0.1254944856353005,
-            -0.16466778767869528
-          ],
+          "xy_um": [0.0,7.0],
+          "native_re_im": [-0.1248599841891096,-0.15843957148619425],
+          "independent_re_im": [-0.1254944856353005,-0.16466778767869528],
           "complex_error_relative_to_peak": 0.002489717594602437
         }
       ],
@@ -1602,30 +942,15 @@
       "config_sha256": "77f6ea19100691278e7c80904cd078c810bfe47cddf989fb95c4853a18f3da8f",
       "project_sha256": "d99b312cc014ab4581267730ae5e37e8d446f28be3da4ae356e1682f347fce3f",
       "source_sha256": "34826510a784edd82bb02107390356ff1a35dc208c4c988d678e2ba279259c92",
-      "preview_axes": [
-        63,
-        63
-      ],
+      "preview_axes": [63,63],
       "actual_device": "CPU / NumPy",
-      "native_versions": {
-        "numpy": "2.4.6",
-        "python": "3.11.15"
-      },
+      "native_versions": {"numpy":"2.4.6","python":"3.11.15"},
       "native_seconds": 0.02447189299709862,
-      "grid_xy": [
-        128,
-        128
-      ],
-      "padded_grid_xy": [
-        128,
-        128
-      ],
+      "grid_xy": [128,128],
+      "padded_grid_xy": [128,128],
       "timings": {
         "forward_fft_seconds": 0.0008383870008401573,
-        "per_plane_wall_seconds": [
-          1.1610027286224067e-06,
-          0.0017525969997223
-        ],
+        "per_plane_wall_seconds": [1.1610027286224067e-06,0.0017525969997223],
         "synchronized_fft_batches": 2,
         "cuda_event_seconds": null,
         "cuda_clock_note": "NumPy CPU execution",
@@ -1648,14 +973,8 @@
           "normalized_cropped_intensity": 1.0,
           "axial_scalar_flux": 14.121213354022238,
           "relative_axial_flux_drift": 0.0,
-          "centroid_xy_um": [
-            -1.770868112719916e-07,
-            -1.7708681126480172e-07
-          ],
-          "second_moment_radius_xy_um": [
-            2.999995687485005,
-            2.999995687485005
-          ],
+          "centroid_xy_um": [-1.770868112719916e-07,-1.7708681126480172e-07],
+          "second_moment_radius_xy_um": [2.999995687485005,2.999995687485005],
           "moments_qualified": true
         },
         {
@@ -1673,39 +992,19 @@
           "normalized_cropped_intensity": 0.9999999992295061,
           "axial_scalar_flux": 14.121213354022236,
           "relative_axial_flux_drift": -1.2579349910425927e-16,
-          "centroid_xy_um": [
-            -0.2653510783868618,
-            -0.26535107838686206
-          ],
-          "second_moment_radius_xy_um": [
-            13.711086471438325,
-            13.711086471438325
-          ],
+          "centroid_xy_um": [-0.2653510783868618,-0.26535107838686206],
+          "second_moment_radius_xy_um": [13.711086471438325,13.711086471438325],
           "moments_qualified": false
         }
       ],
-      "distance_um": [
-        0.0,
-        400.0
-      ],
-      "gates": {
-        "deliberate_wrap_rejected": true
-      }
+      "distance_um": [0.0,400.0],
+      "gates": {"deliberate_wrap_rejected":true}
     }
   },
   "mesh_changes": {
-    "gaussian": {
-      "maximum_sampled_normalized_intensity_change": 9.414691248821327e-14,
-      "passed": true
-    },
-    "circle": {
-      "maximum_sampled_normalized_intensity_change": 0.0028649050268545473,
-      "passed": true
-    },
-    "slit": {
-      "maximum_sampled_normalized_intensity_change": 0.004789053019074396,
-      "passed": true
-    }
+    "gaussian": {"maximum_sampled_normalized_intensity_change":9.414691248821327e-14,"passed":true},
+    "circle": {"maximum_sampled_normalized_intensity_change":0.0028649050268545473,"passed":true},
+    "slit": {"maximum_sampled_normalized_intensity_change":0.004789053019074396,"passed":true}
   },
   "all_acquired_gates_passed": true
 }
