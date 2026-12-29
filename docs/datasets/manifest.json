@@ -3857,6 +3857,18 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-29",
       "lossless_offline_copy": "docs/verification/finite-fiber-compact-meep.json.gz"
+    },
+    {
+      "path": "docs/verification/guide-sheet-final-cycles.json",
+      "revision": "d1d7542c7028f52feb5f765a8704fa514e35b551",
+      "title": "Two-mode guide propagation over full and final optical cycles",
+      "bytes": 30811,
+      "sha256": "384f3d4a51cf1ecdb60bcee005e18b51ceb93c6bdbaeba622c6c53b2834d0baf",
+      "git_blob": "dfeae8a2c6a26ea0d848b984fb09bcf76757143c",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/guide-sheet-final-cycles.json.gz"
     }
   ],
   "calibration_arrays": {
