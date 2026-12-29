@@ -191,9 +191,32 @@ def analyze(data,m):
     return dict(mesh=m,stages=list(stages.values()),through=checks,probes=probes,passages=results)
 
 
+def excluded_attempts(data):
+    """Keep real GPU timings and provenance for completed runs missing board samples."""
+    previous = data/"telemetry-timeouts"
+    for path in sorted(previous.glob("*.telemetry.json")):
+        event = json.loads(path.read_bytes())
+        stem = path.name.rsplit("-",1)[0]
+        resolution,role = stem.split("-",1)
+        receipt = previous/(stem+".json")
+        log = path.with_suffix("").with_suffix(".log")
+        if (not event["errors"] or not all("timed out" in err for err in event["errors"])
+                or event["returncode"]!=0 or sha(receipt)!=event["stage_sha256"]):
+            raise ValueError("Unexpected excluded attempt")
+        original_run = run.validate(previous,int(resolution[1:]),role)
+        fields = original_run["fields_sha256"]
+        yield dict(stage=stem+"-excluded",reason="incomplete GPU telemetry",
+                   telemetry_timeouts=len(event["errors"]),telemetry_sha256=sha(path),
+                   board_peak_mib=max(q[1] for q in event["samples"]),
+                   log_sha256=sha(log),cuda_allocation_failures=log.read_bytes().count(b"CUDA_ERROR_OUT_OF_MEMORY"),
+                   receipt_sha256=sha(receipt),worker_wall_seconds=event["wall_s"],
+                   fields_sha256=fields,matched_repeat=fields==sha(data/(stem+".npz")),
+                   performance=original_run["performance"])
+
+
 def report(data,meshes=(24,28)):
     return dict(protocol_sha256=sha(run.PROTOCOL),reducer_sha256=sha(__file__),timing_sha256=sha(fit.TIMES),
-                angular_orders=fit.ORDERS,wave_um=fit.WAVES,windows=WINDOWS,excluded=[],
+                angular_orders=fit.ORDERS,wave_um=fit.WAVES,windows=WINDOWS,excluded=list(excluded_attempts(data)),
                 order=["open","long-open","loaded"],comparisons=["open vs loaded","long-open vs loaded","long-open vs open"],
                 records=[analyze(data,m) for m in meshes])
 
@@ -201,6 +224,7 @@ def report(data,meshes=(24,28)):
 def publish(result):
     """Keep every gate decision, with order-level numerical fits in the local full report."""
     public=fit.public_view(result)
+    public["excluded"]=result["excluded"]
     public["order_flags"]=["check","sign_consistent","net_sign_ok"]
     for view,row in zip(public["records"],result["records"],strict=True):
         view["stages"]=row["stages"]
