@@ -3809,6 +3809,18 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-29",
       "lossless_offline_copy": "docs/verification/ring-circulation-longitudinal.json.gz"
+    },
+    {
+      "path": "docs/verification/v014-gpu-performance.json",
+      "revision": "d1d7542c7028f52feb5f765a8704fa514e35b551",
+      "title": "GPU performance ledger",
+      "bytes": 361538,
+      "sha256": "29fafd2488de556795a25da728d0025ac433d60f015ed97a889e81a49cd3c2c5",
+      "git_blob": "e5a47d7217f59c6f9d1b4a06ac966cd2e4a0d837",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/v014-gpu-performance.json.gz"
     }
   ],
   "calibration_arrays": {

@@ -1,5 +1,6 @@
 import concurrent.futures
 from io import BytesIO
+import gzip
 import json
 from pathlib import Path
 import tempfile
@@ -111,7 +112,7 @@ class DatasetCatalogTests(unittest.TestCase):
         names=sorted(r['path'] for r in rows)
         self.assertEqual(hashlib.sha256(('\n'.join(names)+'\n').encode()).hexdigest(),proof['cohort_list_sha256'])
         self.assertEqual(sum(r['bytes'] for r in rows),proof['original_bytes'])
-        ledger=json.loads((ROOT/'docs/verification/v014-gpu-performance.json').read_bytes())['source_sha256']
+        ledger=json.loads(gzip.decompress((ROOT/'docs/verification/v014-gpu-performance.json.gz').read_bytes()))['source_sha256']
         for row in rows:
             name=Path(row['path'])
             self.assertNotIn(name.name,ledger)

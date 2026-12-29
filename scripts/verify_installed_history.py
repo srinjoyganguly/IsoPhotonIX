@@ -2,6 +2,7 @@
 import argparse
 import asyncio
 from hashlib import sha256
+import gzip
 import json
 import os
 from pathlib import Path
@@ -70,7 +71,7 @@ def verify(checkout, proof_path):
             recovered[key]=digest(raw)
         from backend.app import app
         ledger=asyncio.run(request(app,'/api/calibrations/performance'))
-        disk=json.loads((native/'v014-gpu-performance.json').read_bytes())
+        disk=json.loads(gzip.decompress((native/'v014-gpu-performance.json.gz').read_bytes()))
         assert json.loads(ledger)==disk['rows']
         timing=asyncio.run(request(app,'/api/calibrations/performance.csv'))
         assert timing==(native/'v014-gpu-performance.csv').read_bytes()

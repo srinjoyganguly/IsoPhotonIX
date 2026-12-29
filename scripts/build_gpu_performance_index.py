@@ -1,6 +1,7 @@
 """Build the public GPU timing ledger from the checked-in stage receipts."""
 import argparse
 import hashlib
+import gzip
 import json
 import math
 from pathlib import Path
@@ -112,7 +113,7 @@ def collect(base):
 
 
 def audit(ledger, base):
-    if json.loads((base/'v014-gpu-performance.json').read_text())!=ledger:
+    if json.loads(gzip.decompress((base/'v014-gpu-performance.json.gz').read_bytes()))!=ledger:
         raise ValueError('Regenerate GPU timing JSON from the current stage receipts.')
     if (base/'v014-gpu-performance.csv').read_text()!=timing_csv(ledger['rows']):
         raise ValueError('GPU timing CSV differs from its source records.')
@@ -133,7 +134,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     ledger=collect(BASE)
     if not args.check:
-        (BASE/'v014-gpu-performance.json').write_text(json.dumps(ledger,indent=2,allow_nan=False)+'\n')
+        (BASE/'v014-gpu-performance.json.gz').write_bytes(gzip.compress((json.dumps(ledger,indent=2,allow_nan=False)+'\n').encode(),mtime=0))
         (BASE/'v014-gpu-performance.csv').write_text(timing_csv(ledger['rows']))
     audit(ledger,BASE)
     print(len(ledger['source_sha256']), 'reports;', len(ledger['rows']), 'stage uses;', ledger['totals'])

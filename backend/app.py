@@ -1,5 +1,6 @@
 from uuid import UUID
 import io
+import gzip
 import json
 import tomllib
 from importlib.metadata import version as installed_version
@@ -626,7 +627,7 @@ def ring_spectrum_measurements(port: str = 'drop', observable: str = 'power'):
 
 @app.get('/api/calibrations/performance')
 def calibrated_performance(case: str | None = None):
-    ledger = json.loads((ROOT/'docs/verification/v014-gpu-performance.json').read_text())
+    ledger = json.loads(gzip.decompress((ROOT/'docs/verification/v014-gpu-performance.json.gz').read_bytes()))
     return [row for row in ledger['rows'] if case is None or case == row['case']]
 
 
