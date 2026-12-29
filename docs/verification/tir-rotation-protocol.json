@@ -1,0 +1,8 @@
+{
+ "schema":"isophotonix-tir-rotation-v1",
+ "registration":"Before new CPU Meep runs. Reuse tir-oriented-termination-protocol and fdfd-evanescent-meep settings, thresholds and reducer. Complete planar Ez orientations by testing ±x normals with both Bloch signs, ±y normals with negative Bloch sign. The earlier ±y positive-sign cases are the comparison.",
+ "design":"Two meshes (40,80), three cases (homogeneous, TIR, 0.23 µm gap), six planes, both times, all optical and scalar gates unchanged. Reverse local depth and flux by the normal sign and transverse coordinate by Bloch sign. Use normal sign times Hx for y propagation and minus normal sign times Hy for x. Compare late complex r,t within 0.01 and R,T within 0.005 of previous +y. Keep actual owned Ez inverse dielectric errors <=1e-8. Preserve every bulk failure.",
+ "prediction":"The low exterior scalar dielectric sample mixes unit ghost inverse coefficients on two tangential axes with physical inverse epsilon on the normal axis. At a half cell predict 3/(1+2/epsilon) there, independent of incidence, and the physical dielectric elsewhere outside the interface guards. Check all scalar samples within 1e-8 independently of the original gate.",
+ "reference":"ba9ab1aec1b17d8e9a6a516bcb050ea5564420d727c990ffeb1053b0d42d8221",
+ "fdfd":"c4489dcf7b36013dad2323dab84c3eb9c4599064d8d41fdde8e8047f355a4acf"
+}
