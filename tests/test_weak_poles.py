@@ -19,6 +19,9 @@ class WeakPoles(unittest.TestCase):
         p=w.support(a,b,np.eye(2))
         np.testing.assert_allclose(p["add_low"],[0,1],atol=1e-10)
         np.testing.assert_allclose(p["add_high"],[1,0],atol=1e-10)
+        # A small high-band drive on a unit DC signal must survive projection.
+        b[2,:,:,0]+=1e-9*high/n
+        np.testing.assert_allclose(w.support(a,b,np.eye(2))["add_low"],[1e-9,1],rtol=0,atol=1e-13)
         with self.assertRaises(ValueError):
             w.floor(np.ones((8,2)),np.zeros((8,2)))
 

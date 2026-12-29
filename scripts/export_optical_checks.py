@@ -14,7 +14,7 @@ STUDIES = {
     "finite-fiber-echo":"c2a3293ccd57f9f6fcb628ba09775cf0eda917c0072f49b4979b960b102c26f7",
     "finite-fiber-axial30":"76d0a4e0dddb3b48ca25a14bb8beecda1e1460063e6712e79197237a10fdb4d5",
     "silicon-intersections":"cf9684aeca4aff7360e763047cc5445af4c0d5c75b8ddcfb7b86b485aefe339a",
-    "vector-eme-weak-poles":"575c3ca2dece117e444b4ddb010cc1db70422e6ec86c08f782b401937642c64f",
+    "vector-eme-weak-poles":"f352b70a62f99cccade99eba7e3d65a94570fa5abc5c4c6b5f2d11ec8fa96236",
     "circuit-bend-xy":"374f87b078de1736b7df4912555485375ef23f559dbde6d4add046591ba10fee",
     "ring-pulse":"cccf73b575f2872bbda246d0c3d2b3943a42d9c3d7c7a3e49b9c2870058fc6dd",
     "meep-volume":"843dbc8586a68b68c7010db2c68a22a7aef606c9d16df712e42759f4fcf416f0",

@@ -88,18 +88,26 @@ def floor(a,b):
 
 
 def stencil(a,b):
-    """Independent real-space Laplacian eigenspaces and a Schur complement."""
+    """Evaluate residuals in independent real-space Laplacian eigenspaces."""
     n=a.shape[1]
     g=np.eye(n)-np.roll(np.eye(n),1,0)
     d,u=np.linalg.eigh(R**2*(g.T@g))
     u=u[:,d<=K*K*B]
     d=d[d<=K*K*B]
     mask=d[:,None]+d<=K*K*B
-    full=np.column_stack([v.reshape(-1,2) for v in (a,b)])
-    low=np.column_stack([(u.T@v[...,i]@u)[:,mask].ravel() for v in (a,b) for i in range(2)])
-    gram=low.T@low
-    for m in (full.T@full-gram,gram):
-        yield np.sqrt(np.maximum(np.diag(m[2:,2:]-m[2:,:2]@np.linalg.solve(m[:2,:2],m[:2,2:])),0))
+    # Subtract projected fields before squaring. Subtracting nearly equal
+    # energies loses the residual when the drive lies wholly in one band.
+    def residual(high):
+        def column(v):
+            coeff=u.T@v@u
+            if high:
+                return (v-u@(coeff*mask)@u.T).ravel()
+            return coeff[:,mask].ravel()
+        x,y=[np.column_stack([column(v[...,i]) for i in range(2)]) for v in (a,b)]
+        weights=np.linalg.solve(x.T@x,x.T@y)
+        return np.linalg.norm(y-x@weights,axis=0)
+    yield residual(True)
+    yield residual(False)
 
 
 def support(a,b,step):
