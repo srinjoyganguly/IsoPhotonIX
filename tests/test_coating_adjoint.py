@@ -40,6 +40,24 @@ class Coatings(unittest.TestCase):
         self.assertEqual(out["d_um"][1],plan["bounds"][0])
         self.assertEqual(out["shared"]["count"]+out["shared"]["outside"],1024)
 
+    def test_blind_margin_controls(self):
+        from scripts import coating_margin as m
+        result = c.json.loads(m.PLAN.with_name("coating-margin.json").read_bytes())
+        self.assertEqual(m.f.sha(m.PLAN),result["protocol"])
+        self.assertEqual(m.f.sha(m.__file__),result["script"])
+        rule = c.json.loads(m.PLAN.read_bytes())
+        first = c.json.loads(c.PLAN.read_bytes())
+        self.assertFalse(set(rule["fresh"])&set(first["training"]+first["holdout"]))
+        self.assertTrue(result["passed"])
+        for case in result["cases"].values():
+            p = c.adjoint(first["indices"],case["d_um"],rule["fresh"])[0]
+            self.assertAlmostEqual(p.mean(),case["means"][1],places=13)
+        a = result["cases"]["margin"]
+        self.assertGreater(a["means"][1],result["cases"]["nominal"]["means"][1])
+        for key in ("shared","independent"):
+            self.assertEqual(a[key]["draws"],4096)
+            self.assertGreaterEqual(a[key]["wilson95"][0],.98)
+
     def test_registration_and_strong_baseline(self):
         doc = c.json.loads(c.gzip.decompress(c.PLAN.with_name("coating-adjoint.json.gz").read_bytes()))
         self.assertEqual(doc["protocol"],c.sha256(c.PLAN.read_bytes()).hexdigest())

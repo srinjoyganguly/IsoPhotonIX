@@ -2,6 +2,20 @@
 
 In **Studies & results**, open **Parameter sweep** below the selected study. A sweep changes the physical project for each case and runs its explicitly selected local solver. Before submitting, **Preview sweep** compiles every edited geometry and reports its coordinates. Geometry and execution snapshots are retained for each case. Reopening a completed sweep preserves the original job identities.
 
+## Independent coating design example
+
+From a development checkout, run the following commands with NumPy installed. The scripts exercise a planar model separately from the interactive sweeps. The first writes a new file. The following two check the committed prior results before searching.
+
+```sh
+python -m scripts.coating_adjoint initial.json.gz
+python -m scripts.refine_coating
+python -m scripts.coating_margin
+```
+
+The example minimises mean reflected power for three lossless layers at normal incidence. A reverse pass through the complex interface reflections differentiates power with respect to thickness in µm. A separate solver matches both tangential fields at every interface and estimates the gradients by central differences. The first local optimum lost to a 13³ grid. [Refining the grid winner](verification/coating-refinement.json) beat a 25³ grid but placed a layer at the 60 nm lower bound.
+
+[Leaving a margin](verification/coating-margin.json) of 3.5 standard deviations on each side gave thicknesses of 148.403, 72.619 and 88.684 nm. On 16 new wavelengths the mean reflected power increased from 0.07769% to 0.08380%. Under the same simulated errors, joint passes increased from 2,036 to 4,094 of 4,096 paired trials. A pass requires every thickness in [60,320] nm and no more than 2% reflectance at any of the 16 wavelengths. The errors include a shared Gaussian offset of standard deviation 3 nm and independent offsets of 2 nm. The [sampling assumptions](verification/coating-margin-protocol.json) have no measured process calibration.
+
 ## Choose the experiment
 
 - **Cartesian grid** runs every combination of one or two axes, up to sixteen designs. Enter absolute coordinates in the displayed units. For example, select both rails of a two-port gap in **Solids to change together** and vary their y width through `0.625, 0.75` µm. A single incompatible lead fails validation before anything is queued.
