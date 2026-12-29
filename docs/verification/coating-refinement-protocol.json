@@ -1,0 +1,6 @@
+{
+ "purpose":"Follow-up after the local adjoint missed the 13^3 grid baseline. Keep that failure. Test grid-seeded refinement with the same training objective, bounds, Armijo rule and termination. No change to any prior threshold.",
+ "parent":"0a17d3257f3ffc0a70db8e5c2804268adf7b44efc520e8fdd29a27c37cae7ea8",
+ "decision":"All original design and validation gates apply. Compare also to an exhaustive independent 25^3 continuity grid containing the old grid, and score eight fresh wavelengths. Require the refined design to beat this finer grid in both training and new wavelength mean R and satisfy 0.01 at both. No process-aware optimisation.",
+ "new":[1.4625,1.4875,1.5125,1.5375,1.5625,1.5875,1.6125,1.6375]
+}
