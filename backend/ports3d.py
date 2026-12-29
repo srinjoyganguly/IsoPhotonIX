@@ -42,6 +42,8 @@ class ModalPortStudy(ModalPortSettings):
 
     @model_validator(mode='after')
     def physical_study(self):
+        if self.solver == 'meep' and self.device != 'cpu':
+            raise ValueError('Meep modal decomposition requires CPU. Select FDTDX for NVIDIA modal runs.')
         # Reuse the established exact solid/substrate contract, with a small
         # dummy duration; this study's four-stage budget is checked separately.
         Waveguide3DConfig(geometry=self.geometry, wavelength_um=self.wavelength_min_um,

@@ -48,6 +48,11 @@ class ModalStudyTests(unittest.TestCase):
         self.assertGreater(ModalPortStudy.model_validate(c).estimate()['cells'],1_000_000)
 
     def test_unsupported_design_physics_target_and_budget_fail(self):
+        for kind in ('straight','gap'):
+            c = dict(example_ports3d(kind).model_dump(),device='gpu')
+            with self.assertRaisesRegex(ValueError, 'modal decomposition requires CPU'):
+                parse_study(c)
+            self.assertEqual(parse_study(dict(c,solver='fdtdx')).device,'gpu')
         for change in ({'device_kind':'straight'}, {'gap_um':.01}, {'device':'gpu'},
                        {'wavelength_min_um':1.65}, {'resolution':20,'max_after_sources_fs':1200.},
                        {'frequency_points':2}, {'extra_option':True}):
