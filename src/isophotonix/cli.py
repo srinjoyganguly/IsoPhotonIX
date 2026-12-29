@@ -71,7 +71,7 @@ def main(argv=None):
     desktop = commands.add_parser('desktop', help='launch the local workbench in a dedicated browser app window')
     desktop.add_argument('--port', type=int, default=8765)
     desktop.add_argument('--browser', help='path to a Chromium-based browser executable')
-    doctor = commands.add_parser('doctor', help='probe Meep CPU and FDTDX CPU/NVIDIA targets')
+    doctor = commands.add_parser('doctor', help='probe Meep and FDTDX on CPU and NVIDIA (Meep CUDA for 2D slabs only)')
     doctor.add_argument('--json', action='store_true', help='print machine-readable probe results')
     run = commands.add_parser('run', help='run an exported study configuration in its selected solver')
     run.add_argument('config', type=Path)
@@ -402,6 +402,10 @@ def main(argv=None):
         print(f'Local data: {data}')
         for target in result['targets']:
             detail = target.get('device_name', '') if target['available'] else target.get('reason', '')
+            if (target['solver'], target['device']) == ('meep', 'gpu') and target['available']:
+                counts = target['meep_backend']
+                detail += (f" · 2D slab probe · {counts['backend_steps']} CUDA steps"
+                           f" · {counts['fallback_steps']} CPU fallback steps")
             status = 'ready' if target['available'] else 'unavailable'
             print(f"{target['solver']} {target['device']}: {status} {detail}")
     return 0

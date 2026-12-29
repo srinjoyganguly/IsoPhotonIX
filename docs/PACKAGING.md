@@ -17,6 +17,15 @@ For an installed application, a different data directory or a standalone export,
 
 Open **Reference studies & earlier tools → 2D simulation**. Select **Meep · NVIDIA GPU**. Refresh if a previous job held the GPU. The probe must actually propagate and read back a nonzero field. Every completed run records the native CUDA step and transfer counts under `meep_backend` in `metadata.json`. The device must be `cuda:0`, `backend_steps` must equal `time_steps`, and `fallback_steps` must be zero. A failed GPU request stops. The exported field snapshots use float32 even though the solver uses double precision.
 
+For a checkout with a built interface and workers under its own `.local`, run these commands from the checkout with the application environment active.
+
+```bash
+PYTHONPATH=src python -m isophotonix doctor --data-dir "$PWD"
+PYTHONPATH=src python -m isophotonix web --data-dir "$PWD"
+```
+
+The doctor prints the number of CUDA steps in the short readiness probe. Use `doctor --json` to inspect its counters. For the saved simulation use its own `metadata.json`. The `performance` record includes elapsed stepping time with frame transfers and callbacks. Its CUDA event interval includes any idle time between launches. Exclusive kernel time is unavailable.
+
 ## Earlier packaged versions
 
 The **IsoPhotonIX 0.13.0a2 wheel** contains the local service, the compiled React interface,
