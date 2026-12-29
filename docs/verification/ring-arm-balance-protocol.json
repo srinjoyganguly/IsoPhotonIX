@@ -1,0 +1,8 @@
+{
+  "scope": "Independent diagnostic after r24 acquisition, before inspecting new arm fields in this replay. Use all three centre cuts, two registered wavelengths, both sets of nine windows and every eligibility mask from ring-arm-protocol.json. No qualification changes or solver calls.",
+  "method": "Transform absolute E and H and the corresponding straight measurements separately with the same incident denominator. Compare signed raw and matched powers. Require matched flux and balanced field error agreement with full reduction to 1e-9 relative plus 1e-13 absolute. For D=target minus predictor, decompose P(target) minus P(predictor) into signed P(D) and the two mixed terms. Test both junctions against loaded and long against original, with and without straight subtraction.",
+  "space": "Compute residual electric and magnetic squared-norm fractions outside the nominal 400 by 180 nm core by intersecting each sample square with the analytic rectangle centred at inward u=0 and z=+0.5 cell. Split P(D) by this same support and by Eu Hz* versus minus Ez Hu*. These are field-plane diagnostics, not material loss, physical attribution or a corrected prediction.",
+  "report": "Retain full precision locally. Publish status strings for every window, extrema and the fixed 1550.092077 nm, halfwidth 17 um/c, zero-shift example regardless of eligibility.",
+  "parent": "b358561de3c50c27dacc399c0583ade7713e0a6653f3f64048916205be37aee5",
+  "driver": "928aa1c331a79fd075200e2b9ae9d3cb480d765e6e82684e0bc7cd5fb9108101"
+}
