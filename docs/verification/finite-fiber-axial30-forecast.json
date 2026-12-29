@@ -1,0 +1,7 @@
+{
+  "scope": "Host preflight before propagation. Retain original model predictions and sign for both native and common guide projections.",
+  "preflight_sha256": "5bf69404c9fb912902e350cdcad8d01432f3c93db7308c70fbcccb5ee8f44a47",
+  "model_sha256": "1420c43fbe45aeb6d55bd3315ee6ef133c6f19e3911da03799afce86747053fb",
+  "wavelength_nm": [1500,1525,1550,1575,1600],
+  "forecast_rad": [-2.0816226914778326,-1.955535928246718,-1.8387030169930085,-1.7303192579561255,-1.6296612998362434]
+}
