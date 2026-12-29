@@ -1,0 +1,11 @@
+{
+ "scope":"One local Linux NVIDIA device, PyMeep 1.37.0 double precision. Same default guide, index 2 core 0.75 x 0.5 um at zero height on index 1.44 substrate, Ey current sheet 0.5 um inside x PML. 1.55 um, 60 fs, Courant 0.5. Dimensions in um. No mesh convergence, performance guarantee or general solver comparison.",
+ "cases":[
+  {"name":"cube","size":[8,8,8],"resolution":20,"pml":0.75,"steps":720},
+  {"name":"long","size":[10,6,5],"resolution":24,"pml":1.5,"steps":864},
+  {"name":"starter","size":[8,4,4],"resolution":32,"pml":0.75,"steps":1152}
+ ],
+ "control":"Before promotion run one independently specified CPU control per grid with CUDA hidden, direct native PyMeep in a fresh one-thread process. Cross-check the cube with the previous standalone double-precision arrays. Run the CUDA case twice per grid via the application CLI in fresh workers, compare to the original control every time. Restart between trials using verified hashes.",
+ "acceptance":"Require each complete six-array export to agree bitwise including shape and dtype, peak downstream |Ey| > 1e-6, correct grid, pulse, components and time, 100% native steps, fallback disabled and zero, one upload and download. Record version, placement, identities, elapsed and CUDA intervals, memory observations and digests. Require wall under 300 s and incremental sampled board and host RSS each < 4096 MiB. Verify the largest case in the installed web app with user-visible estimate, fields, cancellation/retry, readback, export, Python and notebook replay. Retain failed attempts.",
+ "proposal":"Only default sheet CUDA guides over 1200000 cells. Bound 4194304 cells, 1152 steps, 4831838208 updates, axes at most 256 x 160 x 160 whole cells. Require 8192 MiB free host and device and 1024 MiB output disk before allocation inside lock. Fail closed on missing capacity evidence. Preserve existing budgets for smaller volumes and all other solvers and geometries."
+}
