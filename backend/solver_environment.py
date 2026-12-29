@@ -1,6 +1,7 @@
 """Select an explicitly configured native worker in the local IsoPhotonIX state."""
 from contextlib import contextmanager, nullcontext
 import json
+import math
 import stat
 import tempfile
 import os
@@ -64,6 +65,30 @@ def meep_volume_supported(config):
             and not config.get("sheet_probes_um"))
 
 
+def meep_volume_clock_matches(config, metadata):
+    """Check the first step reaching run(until=...) and the physical clock."""
+    from ctypes import c_float
+
+    resolution, duration = config.get("resolution"), config.get("duration_fs")
+    steps = metadata.get("time_steps")
+    step_fs, elapsed = metadata.get("time_step_fs"), metadata.get("actual_duration_fs")
+    if any(type(n) is not int or n <= 0 for n in (resolution, steps)):
+        return False
+    try:
+        if any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0
+               for v in (duration, step_fs, elapsed)):
+            return False
+        # PyMeep 1.37 Simulation._run_until compares round_time() in units
+        # of µm/c, but meep_time() and the saved elapsed time are binary64.
+        c = .299792458
+        dt = .5 / resolution
+        return (c_float((steps - 1) * dt).value < duration * c <= c_float(steps * dt).value
+                and math.isclose(step_fs, dt / c, rel_tol=1e-12)
+                and math.isclose(elapsed, steps * dt / c, rel_tol=1e-12))
+    except OverflowError:
+        return False
+
+
 def native_target_matches(config, metadata):
     """Accept the native adapter's recorded target and reject inconsistent explicit claims."""
     solver=config['solver']
@@ -88,6 +113,7 @@ def native_target_matches(config, metadata):
         stats = metadata.get("meep_backend")
         slab = config.get("schema_version")==1 and "study_type" not in config and metadata.get("dimensions")!="3D"
         volume = (meep_volume_supported(config) and metadata.get("dimensions")=="3D"
+                  and meep_volume_clock_matches(config, metadata)
                   and isinstance(metadata.get("grid_shape"),list) and len(metadata["grid_shape"])==3
                   and all(type(n) is int and n>0 for n in metadata["grid_shape"]))
         if volume and "geometry" in config:

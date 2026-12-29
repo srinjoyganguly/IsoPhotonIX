@@ -40,7 +40,7 @@ def _probe(target):
                     or not native_target_matches(dict(base,schema_version=1),result)):
                 return {**base,"reason":"Meep did not verify the CUDA steps and nonzero field."}
             volume = result.get("volume")
-            request = dict(base,schema_version=2,study_type="waveguide-3d")
+            request = dict(base,schema_version=2,study_type="waveguide-3d",resolution=12,duration_fs=20.)
             if isinstance(volume,dict) and volume.get("available") is False:
                 result["volume"] = dict(available=False, reason=clean_log(str(volume.get("reason","3D probe failed."))))
             elif (not isinstance(volume,dict) or volume.get("available") is not True

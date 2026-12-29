@@ -36,6 +36,7 @@ def probe_volume():
                       position=dict.fromkeys(axes,0.), size=dict(x=6., y=.75, z=.5), refractive_index=2.)]))
     result = run(config, None)
     return {k:result[k] for k in ("actual_device","device_name","meep_backend","time_steps",
+                                 "actual_duration_fs","time_step_fs",
                                  "field_max_abs","dimensions","grid_shape","versions")}
 
 
@@ -142,6 +143,12 @@ def _evolve(config, output_dir):
                 step_scope="3D stepping including final synchronising point read, excluding volume export.",
                 native_grid_points=int(grid.ntot()))
     solved = time.perf_counter()
+    clock = dict(time_steps=int(sim.timestep()), actual_duration_fs=float(sim.meep_time()/C_UM_PER_FS),
+                 time_step_fs=float(sim.fields.dt/C_UM_PER_FS))
+    if target == "gpu":
+        from backend.solver_environment import meep_volume_clock_matches
+        if not meep_volume_clock_matches(config, clock):
+            raise RuntimeError("Meep CUDA did not reach the requested duration on the expected 3D clock.")
     volume = mp.Volume(center=mp.Vector3(), size=cell)
     fields = np.stack([
         np.asarray(sim.get_array(component=component, vol=volume), dtype=np.float32).transpose(2, 1, 0)
@@ -157,8 +164,6 @@ def _evolve(config, output_dir):
         raise RuntimeError("Meep 3D returned non-finite numerical arrays.")
     if not np.any(fields if experiment else fields[1 if polarization=="Ey" else 2]):
         raise RuntimeError("Meep returned a zero field on the requested drive component.")
-    actual_time = float(sim.meep_time() / C_UM_PER_FS)
-    time_steps = int(sim.timestep())
     arrays,observations=readout(mp,sim,config,monitors) if experiment else ({},{})
     if probes:
         point_arrays,point_metadata=probes.finish()
@@ -181,8 +186,7 @@ def _evolve(config, output_dir):
         "field_units": "arbitrary electric-current source amplitude",
         "field_shape": list(shape), "grid_shape": [len(x_um), len(y_um), len(z_um)],
         "field_max_abs": peak, "frame_count": 0,
-        "actual_duration_fs": actual_time, "time_steps": time_steps,
-        "time_step_fs": 0.5 / resolution / C_UM_PER_FS, "courant_factor": 0.5,
+        **clock, "courant_factor": 0.5,
         "grid_spacing_um": 1 / resolution,
         "precision": "Meep float64 evolution; exported electric fields and epsilon float32",
         "timings": {"initialization_s": initialized - started, "compute_s": solved - initialized,

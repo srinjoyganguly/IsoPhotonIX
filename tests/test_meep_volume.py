@@ -39,6 +39,12 @@ class VolumeControls(TestCase):
                     self.assertGreater(row["samples"],0)
                     metadata["meep_backend"] = row["backend"]
                     self.assertFalse(native_target_matches(config,dict(metadata,grid_shape=[1,2,3])))
+                    # Internally consistent solver and backend counts can both
+                    # be wrong for the requested duration.
+                    for n in (1, row["time_steps"]-1, row["time_steps"]+1):
+                        bad = dict(metadata, time_steps=n, actual_duration_fs=n*row["time_step_fs"],
+                                   meep_backend=dict(row["backend"],backend_steps=n))
+                        self.assertFalse(native_target_matches(config, bad))
                 self.assertTrue(native_target_matches(config,metadata))
                 self.assertEqual(row["versions"]["meep"],"1.37.0")
                 self.assertEqual(row["time_steps"],study.parse_study(config).estimate()["estimated_steps"])
@@ -54,15 +60,34 @@ class VolumeControls(TestCase):
             self.assertEqual(replay["backend"]["backend_steps"],720)
             self.assertEqual(replay["arrays_sha256"],record["cases"][-1]["trials"][0]["arrays_sha256"])
 
+    def test_stop_threshold_uses_single_precision_but_elapsed_time_is_double(self):
+        from backend.solver_environment import meep_volume_clock_matches
+        dt, c = .5/12, .299792458
+        # The two adjacent endpoints round in opposite directions. Place the
+        # requested stop halfway between each true and rounded endpoint.
+        for step in (145,146):
+            exact = step*dt
+            duration = (exact+float(np.float32(exact)))/(2*c)
+            config = dict(resolution=12,duration_fs=duration)
+            for n in (145,146,147):
+                clock = dict(time_steps=n,time_step_fs=dt/c,actual_duration_fs=n*dt/c)
+                self.assertEqual(meep_volume_clock_matches(config,clock),n==146)
+
     def test_slab_probe_cannot_authorise_partial_or_fallback_volume(self):
         base = dict(available=True, version="1.37.0", actual_device="cuda:0", actual_platform="gpu",
                     device_name="NVIDIA fixture", field_max_abs=1., time_steps=144,
                     meep_backend=dict(name="cuda",backend_steps=144,fallback_steps=0,uploads=1,downloads=1,
                                       processes=1,precision="double",allow_cpu_fallback=False))
-        valid = dict(base, grid_shape=[72,36,36], dimensions="3D", versions=dict(meep="1.37.0"))
+        dt = .5/12/.299792458
+        valid = dict(base, grid_shape=[72,36,36], dimensions="3D", versions=dict(meep="1.37.0"),
+                     time_step_fs=dt,actual_duration_fs=144*dt)
         job = dict(example3d().model_dump(), device="gpu")
         for volume in (None, dict(valid,available=False), dict(valid,grid_shape=[72,36]),
                        dict(valid,time_steps=145), dict(valid,field_max_abs=0),
+                       dict(valid,time_steps=1,actual_duration_fs=dt,
+                            meep_backend=dict(base["meep_backend"],backend_steps=1)),
+                       dict(valid,time_step_fs=None), dict(valid,time_step_fs=dt*2),
+                       dict(valid,actual_duration_fs=20.), dict(valid,actual_duration_fs=float("nan")),
                        dict(valid,meep_backend=dict(base["meep_backend"],fallback_steps=1)),
                        dict(valid,versions=dict(meep="old")), valid):
             result = SimpleNamespace(returncode=0, stdout="PROBE_JSON="+json.dumps(dict(base,volume=volume)))
