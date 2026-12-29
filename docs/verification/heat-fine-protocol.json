@@ -1,0 +1,5 @@
+{
+ "control":"Heat-volume 100 uW case failed 5% peak-rise refinement. Retain it. Identical physical box, contacts and heater on 36x30x24. Repeat both 40/80 steps to 2 us and steady solve.",
+ "prediction":"Each peak-rise difference from 24x20x16 shrinks in kelvin and is <=5% of new value. Time change <=2%. Retain source, monotonic and global balance tests. Reconstruct all steady and transient control-volume fluxes and storage independently, require sum of absolute residual watts per state <=1e-8 of source.",
+ "base":"4f6c2eb945271376db2169b6f99e400646dc4cb76513726fa355fbf2670c3ecd"
+}
