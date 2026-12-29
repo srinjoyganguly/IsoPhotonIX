@@ -1,0 +1,32 @@
+{
+  "scope": "Analytical ideal connector, 523 nm, N72, split mesh, enlarged domain, q=0.75, 19 um. CLI circuit solve and export.",
+  "wavelength_um": [
+    1.5375,
+    1.55,
+    1.5525
+  ],
+  "valid_bin": [
+    true,
+    true,
+    true
+  ],
+  "network_sha256": "19735f983d54218f913d459f62bb6a8e2b38cfb4677f29352e56eb4b5ab5e249",
+  "cli_sha256": "0c86f6a14750763cceac27223d3f173e8acc37361f035b7192366c41b4523c05",
+  "program_sha256": "89886389a9225cd2ba479e57a2c92fd2f7e1c2d4c4d8a0c69efd8cec095f7a3d",
+  "notebook_sha256": "56cd293f4f82c7c05f32e2e627a853e5072565f030e95483d79e3a183e67f107",
+  "python": {
+    "sha256": "0c86f6a14750763cceac27223d3f173e8acc37361f035b7192366c41b4523c05",
+    "max_abs_s_error": 0.0,
+    "all_values_equal": true
+  },
+  "jupyter": {
+    "sha256": "1eb525bb3a7184b51fc63c0c577fe33ea49c1e9d526ee34cfa562a084c76df0a",
+    "max_abs_s_error": 0.0,
+    "all_values_equal": true
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "nbclient": "0.10.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "inputs": [
+    "29b7229b92050f6c749ff17a4dabfe09dde14b079d5fa688be3dd602cdc51733",
+    "8f0302592bfcf0137f9f1e4392139d02723b744cca7a432cf24b3f39c74f96d0"
+  ],
+  "protocol": "203a435c774b7625a6ce081f8e30da975a7f03ddcb5af53807d145eacb312052",
+  "worker": "938d2b2d45f883c3d9d18d9b446c6db17278be5248f64d77c70629d6c9706dd4",
+  "curves": 96,
+  "max_s_error": 5.694221224789799e-14,
+  "max_closure_rad": 5.684341886080802e-14,
+  "fem_pass": 576,
+  "fem_range_rad": [
+    -0.03458242976120118,
+    -0.013501833982104472
+  ],
+  "wrong_width_fail": 576,
+  "min_abs_wrong_width_rad": 2.4974844401585585
+}
