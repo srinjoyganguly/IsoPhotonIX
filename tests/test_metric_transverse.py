@@ -30,3 +30,13 @@ class Transverse(unittest.TestCase):
         self.assertEqual(positive_count(7,170,92),86)
         original = full_plane(wide[:,:86],1,0,7,170,92)
         np.testing.assert_array_equal(intersection,original)
+
+    def test_match_y_sites_before_integration(self):
+        from scripts.review_metric_transverse import restrict
+        y = np.arange(47)
+        v = np.broadcast_to(y[:-1,None],(1,5,6,2,46,1))
+        pair = {"device":({},dict(upper=v,upper_y_edges_um=y))}
+        kept = restrict(pair,y[11:-11])["device"][1]["upper"]
+        np.testing.assert_array_equal(kept[0,0,0,0,:,0],y[11:-12])
+        with self.assertRaises(AssertionError):
+            restrict(pair,y[11:-11]+1)
