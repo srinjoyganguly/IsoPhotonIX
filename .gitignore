@@ -296,3 +296,9 @@ test-results/
 /docs/verification/project-modal-meep.json
 /docs/verification/sem-profile-studio-replays.json
 /docs/verification/ring-workbench-browser.json
+/docs/verification/ring-joint-poles-r20.json
+/docs/verification/ring-joint-poles-r24.json
+/docs/verification/ring-joint-poles-wall-r20.json
+/docs/verification/ring-joint-poles-wall-r24.json
+/docs/verification/ring-counterchannels-r20.json
+/docs/verification/ring-counterchannels-r24.json

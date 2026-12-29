@@ -3689,6 +3689,78 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-29",
       "lossless_offline_copy": "docs/verification/ring-workbench-browser.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-joint-poles-r20.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Ring joint poles r20",
+      "bytes": 14742,
+      "sha256": "24313985df237978f6446ccbeebfae3b43a393a3d4b9ff99f8d070c571d93ad9",
+      "git_blob": "399778865ea488daa7063b985cf59e9178e503c5",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/ring-joint-poles-r20.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-joint-poles-r24.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Ring joint poles r24",
+      "bytes": 16341,
+      "sha256": "6aa9bd2c45fa3f7b13ecdbc18f9057c2745558317f1fd8d59c4bf908179a2b79",
+      "git_blob": "3c32f6b937d7073bfbdbc07c685b80a5d2c573d2",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/ring-joint-poles-r24.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-joint-poles-wall-r20.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Ring joint poles wall r20",
+      "bytes": 14766,
+      "sha256": "5c808c922fc0e6d75627f8e07d8d3545af630180d6e6a1e4ba5e7b4ccc7c2f42",
+      "git_blob": "6d61d615a380ade31366f090a0df05e5147e9236",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/ring-joint-poles-wall-r20.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-joint-poles-wall-r24.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Ring joint poles wall r24",
+      "bytes": 16357,
+      "sha256": "01ba6fa7c1fd5cdc455fa9b0c9052334557f1a3783fdd41fb894c9f4743c2241",
+      "git_blob": "d01500b17bf142cd610fde0982fc673d8f414dc5",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/ring-joint-poles-wall-r24.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-counterchannels-r20.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Ring counterchannels r20",
+      "bytes": 10097,
+      "sha256": "e61bba9bb0e9908e380b5681ef92aeb29693c541275865bd442f8bca37477d8d",
+      "git_blob": "1ddd85badc0bbe972d1865d87b300b00e9379025",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/ring-counterchannels-r20.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-counterchannels-r24.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Ring counterchannels r24",
+      "bytes": 10155,
+      "sha256": "fb95c97d079bcd9b1666d316e8e7fe0a2a4bb613f432b283447b314c028d83c7",
+      "git_blob": "6dc6a4ae70c5f48ae140c7ef98672ab5d4380d6c",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/ring-counterchannels-r24.json.gz"
     }
   ],
   "calibration_arrays": {
