@@ -21,6 +21,17 @@ class Heat(unittest.TestCase):
         self.assertGreater(r["heater_mesh"],.05)
         self.assertLess(r["max_balance"],1e-8)
 
+    def test_fine(self):
+        from scripts import check_heat_fine as f
+        d=json.loads(gzip.decompress(f.OUT.read_bytes()))
+        self.assertEqual(d["script"],f.digest(f.__file__))
+        self.assertEqual(d["protocol"],f.digest(f.P))
+        self.assertEqual(json.loads(f.P.read_bytes())["base"],f.digest(h.OUT))
+        self.assertTrue(d["passed"] and d["source_monotone"] and d["contract"])
+        self.assertLess(max(d["local"],d["balance"]),1e-8)
+        self.assertLess(max(d["mesh"]),.05)
+        self.assertLess(d["time"],.02)
+
     @unittest.skipUnless(find_spec("scipy"),"SciPy required")
     def test_contact(self):
         box=[1,2,3]
