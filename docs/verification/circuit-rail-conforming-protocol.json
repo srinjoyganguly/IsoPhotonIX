@@ -1,0 +1,20 @@
+{
+  "schema": "rail-conforming-v1",
+  "base": "d1d7542c7028f52feb5f765a8704fa514e35b551",
+  "question": "Can raw phase for an isolated guide survive translation and mesh changes when all four silicon faces coincide with grid planes? Test the original width and a 523 nm holdout, chosen before any new calculation.",
+  "width_um": [0.5, 0.523],
+  "wavelength_um": [1.55, 1.5375, 1.5525],
+  "layers": [40, 56, 72],
+  "k_cycles_per_um": [1.64, 1.675, 1.71],
+  "q": [0, 0.25, 0.5, 0.75],
+  "box_um": [[7,4],[8,5]],
+  "fem": [[14,4,true],[22,4,true],[22,4,false],[22,5,false]],
+  "geometry": "n=3.48/1.45, height 0.25 um, y=1.25 um and z=q/48 um as at r48. Keep outer walls fixed. Uniform interior cells using layers across height and nearest proportional count across width. Grade each exterior outwards by 1.075 with 0.1 um cap, terminating at each wall. Perfect electric walls and enlarged box control.",
+  "solve": "Positive x Bloch phase, continuous axial derivative i*2*pi*k, transverse staggered Yee curl, exact dielectric dual-cell integrals. Lowest-near-target frequency by symmetric curl-curl shift-invert nearest 1/1.55 per um. Require relative eigen residual <=1e-8, positive forward flux, local Ey fraction >=0.65 and original Ey probe gates at +/-0.125 and +/-0.75 um (<=0.06 asymmetry, <=0.2 exterior/centre). At every layer count check homogeneous PEC TE10 in n=3.48, yz 0.6 x 1.2 um, central k. Match discrete frequency to 1e-10 and continuum to 2e-5 per um.",
+  "control": "Separate order-2 triangular FEMwell fixed-frequency propagation constants at both widths and all wavelengths. Use the frozen FEM driver with top=base, guess 3.475. Require area to 1e-12 um^2, TE fraction >=0.8 and max index spread <=0.0005. Last case is comparator.",
+  "decision": "Use original strict monotone inverse quadratic, chord gate 0.00065 and independent Lagrange check. Score signed 2*pi*19*delta_n/wavelength, no wrapping or fitted terms. Require all inputs and every individual FEM difference, adjacent mesh change, offset span, quarter symmetry and box change <=0.12 rad in magnitude. Wavelengths share dispersion traces. This is an alternative propagation calculation. Time-domain and circuit failures stand. No network.",
+  "sha256": {
+    "scripts/check_measured_corners_fem.py": "261c4dbccbf8cbe340cd5e340fec5d65fc00ba0aeff3d6754f9128eac92969b3",
+    "scripts/review_rail_offset.py": "c445c48e267d773dc15aa9e15e746c9be2936ce3f12c2c2d5fcb241485ffba09"
+  }
+}
