@@ -1,0 +1,8 @@
+{
+ "question":"Does the continuation-only discrepancy persist at cuts upstream of the western tangent? The previous centre and two outer box faces were seen. No shift of the physical junction.",
+ "intervention":"Repeat straight, open tangent and single lower-bus closed guides with the frozen lower +x pulse, native 120 um/c clock, r24 then r28 CUDA with reserve and stage restart. Only the observation grid changes. Translate the matched west face by y=-0.75 to 0.75 um in 0.25 um increments, normal -y throughout. Require identical configuration, source, tensor, operator, timing and centre trace within 1e-6 relative to each original box run.",
+ "comparison":"Subtract the matched straight at every cut. Use the same clock, original incident normalization, two wavelengths and 18 windows, both exact crop and full 1.75 um aperture. Carry the original open/loaded and additional closed single-bus eligibility separately. No re-selection. For the spectrum and real pulses report signed flux difference (single minus open)/abs(single), and rms of relative E and H residuals using single as reference. Mark weak zero denominator unavailable.",
+ "prediction":"A discrepancy local to y=0 should pass the existing 5% flux and 15% field gates at all negative y cuts for all eligible comparisons. Report upstream, seam and downstream separately and count any persistent misses on each mesh, also on the stricter subset. This compares the same time windows on parallel cuts, not time of flight or intrinsic reflection. No change to the original ring gates.",
+ "single":"504d25b96936b396ec48581875ec38b0911725280b0f64d114c4cf41a2219339",
+ "box":"fc8ef63d8efb9f669c7a8d6d734de59b152a4d0a536919ca2c82480f14205247"
+}
