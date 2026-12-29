@@ -10,6 +10,12 @@ import zipfile
 
 
 STUDIES = {
+    "circuit-rail-transfer":"c3a0fd73ef037e2e6434f365f157730e0b80117ce9fb3a221e3e2b72844d439d",
+    "circuit-rail-refinement":"8c2ba03ea45c83f0c672fe7b5dfb919296c3e4c574ef256843221f93c219c502",
+    "vector-lossy-padding":"02c0ea7ebfd49f01b5583ab6b3f91fabe192c6286e4e1d52bbfb5cce7597ccf9",
+    "ring-direction-check":"017bdd7ca4fb960d5bbfbbafb4c20891715290893e2327201bd4c4789b94316f",
+    "ring-arm-balance":"9ca72d38e5d810acaa0b119f712ea4c008293e623279d802e0e741abcb7ed813",
+    "ring-arm":"c0af31c82d6c2fe1a1f486df987f3d855641ee7d3165e893917e89980d19f9f7",
     "ring-junction":"b8c762c71c7e438b596916b39cbac2d42be12a3b7dd9ea076b6e8d0c1055e6c9",
     "finite-fiber-collection":"63fe884976f302d4b5807ba94a69dbc598af79c4e7e085038956b42cdaff809b",
     "strip-sampling-window":"5d1bf404ac92ee8b3ecbd63b764c571ca89cc703450f03b806f35af88c9c6f83",
@@ -55,6 +61,75 @@ def ring_rows(study):
                                isolated=t["isolated"], loaded_isolated=t.get("loaded",{}).get("isolated"),
                                centre_clear=t["centre_clear"], flanks_clear=t["flanks_clear"],
                                joint=verdict(w["joint_pass"],w["joint_eligible"]))
+
+
+def decision(code):
+    return {"P":"pass","F":"fail","-":"ineligible"}[code]
+
+
+def arm_rows(study):
+    for mesh in study["records"]:
+        for cut in mesh["passages"]:
+            for wave,band in zip(study["wave_um"],cut["bands"],strict=True):
+                for (h,d),packet,w in zip(study["windows"],cut["packets"],band,strict=True):
+                    for i,(name,case) in enumerate(zip(study["comparisons"],w["comparisons"],strict=True)):
+                        ok = case["joint_pass"]
+                        predict = w["controls"][int(i>0)]
+                        yield dict(mesh=mesh["mesh"],angle_deg=cut["angle"],wave_nm=wave*1000,
+                                   halfwidth_um_c=h,offset_um_c=d,comparison=name,
+                                   predicted_net=predict["net"],measured_net=case["net"],
+                                   field_error=case["field_error"],flux_error=case["flux_error"],
+                                   phase_error_rad=case["phase_error_rad"],trace_error=packet["trace"][i],
+                                   numerical=verdict(case["numerical_pass"],True),
+                                   joint=verdict(ok,ok is not None))
+
+
+def direction_rows(study):
+    for mesh in study["records"]:
+        for cut in mesh["cuts"]:
+            for i,(a,b) in enumerate(zip(cut["scalar"],cut["transport"],strict=True)):
+                yield dict(mesh=mesh["mesh"],angle_deg=cut["angle"],role=cut["role"],
+                           wave_index=i//18,window_index=i%18,scalar=decision(a),transport=decision(b))
+
+
+def residual_rows(study):
+    for row in study["summary"]:
+        v = row["example"]
+        for i,(name,ranges) in enumerate(zip(study["comparisons"],row["eligible_ranges"],strict=True)):
+            mask = row["status"][i::3]
+            valid = mask.count("P")+mask.count("F")
+            e,h,error = ranges if valid else [(None,None)]*3
+            yield dict(mesh=v["mesh"],angle_deg=v["angle"],comparison=name,eligible=valid,
+                       passed=mask.count("P"),failed=mask.count("F"),ineligible=mask.count("-"),
+                       min_outside_E2=e[0],max_outside_E2=e[1],min_outside_H2=h[0],max_outside_H2=h[1],
+                       min_field_error=error[0],max_field_error=error[1])
+
+
+def padding_rows(study):
+    for row in study["cases"]:
+        span,thickness=study["arms_um"][row["i"]]
+        low,high=row["stages"]
+        yield dict(mesh=row["r"],span_um=span,thickness_um=thickness,
+                   onset_um=span/2-thickness if thickness else None,
+                   full_domain=row["i"]==5,background_per_um=low["rate"],total_per_um=high["rate"],
+                   increment_per_um=row["increment"],identity=verdict(row["identity"],True),
+                   power_balance=verdict(low["passed"] and high["passed"],True))
+
+
+def fine_rail_rows(study):
+    if "bands" in study:
+        bands = study["bands"]
+    else:
+        raw = dict(study["comparisons"])
+        raw.update({"paired/"+k:v for k,v in study["cancellation_diagnostic"]["comparisons"].items()})
+        bands = [dict(wavelength_um=1.55,comparisons=raw)]
+    for band in bands:
+        for name,row in band["comparisons"].items():
+            group = ("raw" if not name.startswith("paired/") else
+                     "mismatched" if "40-44" in name else "matched")
+            yield dict(wave_nm=1000*band["wavelength_um"],group=group,case=name,
+                       delta_rad=row["delta_rad"],limit_rad=study.get("limit_rad",.12),
+                       status=verdict(row["passed"],row["delta_rad"] is not None))
 
 
 def grating_rows(study):
@@ -185,6 +260,12 @@ def tensor_rows(study):
 
 
 READERS = {
+    "circuit-rail-transfer":(fine_rail_rows,110),
+    "circuit-rail-refinement":(fine_rail_rows,39),
+    "vector-lossy-padding":(padding_rows,15),
+    "ring-direction-check":(direction_rows,648),
+    "ring-arm-balance":(residual_rows,18),
+    "ring-arm":(arm_rows,648),
     "strip-yee-readout":(yee_rows,6), "strip-yee-boundary":(yee_rows,10),
     "silicon-transfer-295":(transfer_rows,16), "tir-rotation":(rotations,24),
     "vector-lossy-origin":(origin_rows,166), "vector-lossy-vertical":(origin_rows,121),
@@ -198,7 +279,7 @@ READERS = {
 
 def inputs(root):
     names = [key+ext for key in STUDIES for ext in (".json.gz","-protocol.json")]
-    names.extend(("silicon-reserved-input-amendment.json","circuit-rail-parity-protocol.json",
+    names.extend(("vector-lossy-thickness-protocol.json","silicon-reserved-input-amendment.json","circuit-rail-parity-protocol.json",
                   "circuit-rail-offset-resources.json"))
     return {name:(root/name).read_bytes() for name in names}
 
@@ -217,6 +298,9 @@ def decode(files):
         expected = ("21b5ec10a5aba020b4cfbfe963ec57a8ae9e57b06d86bf7cc75bbe3e61aa9399"
                     if name=="vector-lossy-interface" else report.get("protocol_sha256",report.get("protocol")))
         checks = {name+"-protocol.json":expected}
+        if name=="vector-lossy-padding":
+            checks[name+"-protocol.json"]=report["jobs"][0]["protocol"]
+            checks["vector-lossy-thickness-protocol.json"]=report["extended"][0]
         if name=="silicon-reserved":
             checks["silicon-reserved-input-amendment.json"]=report["amendment_sha256"]
         if name=="circuit-rail-offset":
@@ -320,6 +404,26 @@ All rates are in inverse micrometres. A balanced sum does not qualify absolute l
     show([max(rows,key=lambda r:r['index_error'])])
 show(data['vector-lossy-balance'])
 print('Flat-face rail tensor',Counter(r['check'] for r in data['circuit-rail-tensor']))""")
+    cell("markdown", """## Can an extended arm explain the west field?
+The first table retains all centre comparisons, including windows that fail pulse isolation.
+The second shows the field residual outside the guide among eligible windows.
+The final counts compare two ways to predict an unseen central field. Transport assumes the modal signs.
+Its success cannot qualify a weak return independently.""")
+    cell("code", """rows = data['ring-arm']
+print(Counter(r['joint'] for r in rows))
+show([r for r in rows if r['wave_nm']>1550 and r['angle_deg']==180
+      and r['halfwidth_um_c']==17 and not r['offset_um_c']],
+     'mesh','comparison','predicted_net','measured_net','field_error','flux_error','joint')
+show([r for r in data['ring-arm-balance'] if r['angle_deg']==180 and r['comparison']=='open vs loaded'])
+print(Counter((r['mesh'],r['scalar'],r['transport']) for r in data['ring-direction-check']))""")
+    cell("markdown", """## Absorber thickness and circuit phase
+A zero extinction coefficient leaves a signed numerical background that changes sign as the layer grows.
+The circuit study compares raw propagation with two matched mesh pairs and an unmatched control.
+The two new wavelengths use the same time traces as 1550 nm. Pairing cannot qualify the raw circuit.""")
+    cell("code", """show([r for r in data['vector-lossy-padding'] if r['mesh']==40 and r['onset_um']==1.1])
+rail = data['circuit-rail-refinement']+data['circuit-rail-transfer']
+print(Counter((r['wave_nm'],r['group'],r['status']) for r in rail))
+show([r for r in rail if r['case'].startswith('paired/range/')])""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 

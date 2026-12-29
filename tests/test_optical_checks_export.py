@@ -23,6 +23,13 @@ class OpticalExport(unittest.TestCase):
                 self.assertEqual(len(list(csv.DictReader(replay.render(rows).splitlines()))),len(rows))
             self.assertEqual(Counter(r["joint"] for r in tables["ring-junction"]),
                              {"fail":282,"ineligible":294})
+            self.assertEqual(Counter(r["joint"] for r in tables["ring-arm"]),{"fail":254,"ineligible":394})
+            self.assertEqual(sum(r["failed"] for r in tables["ring-arm-balance"]),254)
+            self.assertEqual(Counter((r["mesh"],r["angle_deg"]) for r in tables["ring-direction-check"]
+                                     if r["transport"]=="fail"),{(24,180):2,(28,180):8})
+            fine=tables["circuit-rail-refinement"]+tables["circuit-rail-transfer"]
+            self.assertEqual(Counter(r["status"] for r in fine if r["group"]=="matched"),{"pass":42})
+            self.assertEqual(Counter(r["status"] for r in fine if r["case"].startswith("FEM/")),{"fail":40})
             rail=tables["circuit-rail-offset"]
             self.assertEqual(Counter(r["stability"] for r in rail),{"fail":22,"pass":18})
             for r in tables["finite-fiber-collection"]:
@@ -39,7 +46,8 @@ class OpticalExport(unittest.TestCase):
                 self.assertEqual(Counter(r["index"] for r in rows),counts)
             self.assertEqual(sum(r["qualified"]=="pass" for r in tables["tir-rotation"]),6)
             for name in ("silicon-reserved-input-amendment.json","ring-junction.json.gz",
-                         "strip-yee-boundary-protocol.json","vector-lossy-origin.json.gz"):
+                         "strip-yee-boundary-protocol.json","vector-lossy-origin.json.gz",
+                         "vector-lossy-thickness-protocol.json","circuit-rail-transfer.json.gz"):
                 path=root/name
                 saved=path.read_bytes()
                 path.write_bytes(saved+b" ")
