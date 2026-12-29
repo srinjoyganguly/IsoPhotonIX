@@ -1,0 +1,8 @@
+{
+  "schema": "isophotonix-rail-tensor-v1",
+  "scope": "Separate material diagnostic frozen during first guide acquisition, before sampling any native inverse dielectric tensors. No propagation, fitting, or change to the phase decisions.",
+  "refinement_sha256": "831f9796f02c23e62cf2f387149c9a1444f2edcf49190675849ed388965257cd",
+  "design": "Initialize the unchanged 500 x 250 nm rail prism, no mirror, original domain, central k, with Meep 1.35.0 CPU. For 32,36,40,44,48 cells/um and q=0,.25,.5,.75 read all three rows of the native inverse dielectric tensor at each component's own integer Yee sites on a vertical and a lateral line through the central region. Span both interfaces, core and exterior. Keep off-diagonals, exclude corners by construction.",
+  "prediction": "For each cut, let p be the intersection length of the silicon interval with the unit cell centred at the actual staggered site, in cell units. With a=3.48^2, b=1.45^2 expect normal inverse epsilon p/a+(1-p)/b and tangential inverse epsilon 1/(p*a+(1-p)*b). Require real diagonal agreement, zero off-diagonals and zero imaginary parts to 1e-8 absolute. Invert the measured diagonal rule and sum inferred fractions to check 500 or 250 nm extent within 1e-6 um.",
+  "limits": "Report every mismatch. Correct flat-face coefficients alone cannot exclude corner errors or phase bias from the remaining discretisation."
+}
