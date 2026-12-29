@@ -161,9 +161,9 @@ class Waveguide3DConfig(StrictModel):
         if self.experiment:
             self.experiment.check_domain(self)
         estimate = self.estimate()
-        if estimate["cells"] > 1_200_000:
-            raise ValueError("This 3D milestone is limited to 1,200,000 cells. Reduce domain or resolution.")
-        if estimate["cell_updates"] > 1_200_000_000:
+        if estimate["cells"] > estimate["cell_limit"]:
+            raise ValueError("This study is limited to 1,200,000 cells. Reduce domain or resolution.")
+        if estimate["cell_updates"] > estimate["update_limit"]:
             raise ValueError("The requested grid × time steps exceeds the bounded local study budget. Reduce resolution, domain or duration.")
         if self.solver == "meep" and self.device != "cpu":
             from .solver_environment import meep_volume_supported
@@ -182,7 +182,13 @@ class Waveguide3DConfig(StrictModel):
             steps = meep_volume_steps(self.resolution, self.duration_fs)
         else:
             steps = math.ceil(self.duration_fs * .299792458 * self.resolution / (.99 / math.sqrt(3)))
-        return {"grid": grid, "cells": cells, "estimated_steps": steps, "cell_updates": cells * steps,
+        from .solver_environment import (extended_grid, SMALL_CELLS, SMALL_UPDATES, CUDA_CELLS,
+                                         CUDA_STEPS, CUDA_FREE_MIB)
+        large = extended_grid(self.model_dump())
+        return {"cell_limit": CUDA_CELLS if large else SMALL_CELLS,
+                "update_limit": CUDA_CELLS * CUDA_STEPS if large else SMALL_UPDATES,
+                "minimum_free_mib": dict(CUDA_FREE_MIB) if large else None,
+                "grid": grid, "cells": cells, "estimated_steps": steps, "cell_updates": cells * steps,
                 "grid_spacing_um": 1 / self.resolution,
                 "field_arrays_mib": round(cells * 6 * (8 if self.solver == "meep" else 4) / 2**20, 1),
                 "planning_memory_mib": round(cells * 1024 / 2**20),

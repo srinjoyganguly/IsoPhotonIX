@@ -35,6 +35,10 @@
 .surface-line text {font:700 13px system-ui;fill:#fff;paint-order:stroke;stroke:#173041;stroke-width:3}
 .surface-readout {padding:8px 15px;display:flex;gap:6px 20px;flex-wrap:wrap;overflow-wrap:anywhere;background:#152c3e;color:#deefff;font:12px/1.5 ui-monospace,monospace}
 .surface-readout strong {color:#fdd099}
+.surface-target {position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:18px;height:18px;border:2px solid #ffe49f;border-radius:50%;filter:drop-shadow(0 0 1px #07162d) drop-shadow(0 0 2px #07162d)}
+.surface-target::after,.surface-target::before {content:"";position:absolute;left:50%;top:50%;background:#fff;width:28px;height:1px;transform:translate(-50%,-50%)}
+.surface-target::after {width:1px;height:28px}
+.geometry-3d-host:has(~.surface-target) canvas {cursor:crosshair}
 .geometry-connection-key span { display: flex; align-items: center; gap: 6px; padding: 3px 7px; border-radius: 4px; background: #0d1927dd; }
 .geometry-connection-key .planned::before { content: ''; width: 15px; border-top: 2px dashed #ffb566; }
 .geometry-connection-key .aligned::before { content: ''; width: 7px; height: 7px; background: #72ffdd; border-radius: 50%; }

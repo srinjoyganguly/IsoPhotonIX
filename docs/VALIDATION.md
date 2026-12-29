@@ -147,8 +147,8 @@ this diagnostic, configuration and final time; it is not a reflection bound.
 The default grid is visibly sensitive to refinement. These three grids do not
 prove an asymptotic convergence order or bound the error relative to the exact
 solution. The 24-cells/µm direct-adapter reference has 1,769,472 cells, exceeding
-the application's 1,200,000-cell interactive limit; it is qualification evidence,
-not an available GUI setting. Longer-duration and independent domain-clearance
+the original 1,200,000-cell interactive limit. The [larger CUDA profile](PACKAGING.md#larger-meep-cuda-guides)
+is qualified separately for the default Meep sheet. Longer-duration and independent domain-clearance
 studies remain necessary. Meep recommends checking resolution, runtime and PML
 thickness when assessing convergence. [Meep FAQ](https://meep.readthedocs.io/en/latest/FAQ/).
 

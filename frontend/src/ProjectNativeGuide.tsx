@@ -36,13 +36,18 @@ export function GuideStarter({ready}:{ready:(target:string)=>void}){
       : <><p role="alert">{probe.reason}</p><button className="studio-action" type="button" onClick={()=>setRetry(n=>n+1)}>Recheck target</button></>)}
   </>;
 }
-export type GuideValidation={valid:boolean;estimate:{grid:number[];estimated_steps:number;planning_memory_mib:number}};
+export type GuideValidation={valid:boolean;estimate:{grid:number[];cells:number;cell_limit:number;cell_updates:number;update_limit:number;estimated_steps:number;planning_memory_mib:number;minimum_free_mib:{host:number;device:number;disk:number}|null}};
 export function GuidePlan({value}:{value?:GuideValidation}){
   if (!value?.valid) return null;
-  const {grid,estimated_steps,planning_memory_mib}=value.estimate;
-  return <p className="studio-muted" aria-label="Waveguide run estimate">
-    {grid.join(' × ')} cells · {estimated_steps.toLocaleString()} estimated steps · {planning_memory_mib} MiB planning allowance
-  </p>;
+  const {grid,cells,cell_limit,cell_updates,update_limit,estimated_steps,planning_memory_mib,minimum_free_mib:free}=value.estimate;
+  return <section className="guide-plan" aria-label="Waveguide run estimate" aria-live="polite">
+    <strong>{grid.join(' × ')} cells · {estimated_steps.toLocaleString()} estimated steps</strong>
+    {([['Cells',cells,cell_limit],['Cell updates',cell_updates,update_limit]] as const).map(([label,n,total])=>
+      <div key={label}><span>{label}</span><span>{n.toLocaleString()} / {total.toLocaleString()}</span>
+        <progress aria-label={label+' used'} value={n} max={total}/></div>)}
+    <span>{planning_memory_mib.toLocaleString()} MiB planning allowance</span>
+    {free&&<p>Large grid · Launch checks for {free.device/1024} GiB free GPU memory, {free.host/1024} GiB free RAM and {free.disk/1024} GiB free disk. A busy or undersized device stops the run.</p>}
+  </section>;
 }
 export function ProjectNativeGuide({project,study,onApply}:{project:Project;study:NativeGuideStudy;onApply:(v:NativeGuideStudy)=>void}){
   const [name,setName]=useState(study.name),[target,setTarget]=useState(study.settings.solver+'/'+study.settings.device);
@@ -68,6 +73,8 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
       <GuideOptions/>
     </select></label>
     {target==='meep/gpu'&&<p className="studio-muted">Use the default Ey sheet, final fields and whole cells on all three axes. Custom sources, point probes and modal planes require another target.</p>}
+    {target==='meep/gpu'&&<button className="studio-action" type="button"
+      onClick={()=>setParameters({...parameters,resolution:'32',duration_fs:'60'})}>Set fine mesh · 32 cells/µm · 60 fs</button>}
     <div className="field-grid">{fields.map(([key,title,min,max,step])=><label key={key}>{title}
       <input type="number" required min={min} max={max} step={step} value={parameters[key]} onChange={e=>setParameters({...parameters,[key]:e.target.value})}/></label>)}</div>
     {target==='meep/cpu'&&<><label>Excitation and readout<select value={experiment?'custom':'sheet'} onChange={e=>{

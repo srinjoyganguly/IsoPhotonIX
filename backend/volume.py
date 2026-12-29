@@ -7,7 +7,13 @@ import numpy as np
 COMPONENTS = ("Ex", "Ey", "Ez")
 
 
-def validate_volume(arrays, allow_zero=False):
+def validate_volume(arrays, allow_zero=False, config=None):
+    from .solver_environment import extended_grid
+    grid = extended_grid(config or {})
+    return _validate(arrays, allow_zero, grid)
+
+
+def _validate(arrays, allow_zero, grid):
     required = ("field", "fields", "epsilon", "x_um", "y_um", "z_um")
     result = {name: arrays[name] for name in required}
     if 'epsilon_components' in arrays:
@@ -27,7 +33,9 @@ def validate_volume(arrays, allow_zero=False):
         material = result['epsilon_components']
         if material.shape != (3,*shape) or np.any(material<1) or not np.array_equal(epsilon,material[1]):
             raise ValueError('Component material grids must match Ex/Ey/Ez and primary Ey permittivity.')
-    if field.size > 1_200_000:
+    if grid and (shape != grid[::-1] or 'epsilon_components' in result):
+        raise ValueError("Saved CUDA volume does not match the requested large grid.")
+    if not grid and field.size > 1_200_000:
         raise ValueError("Saved 3D grid exceeds the supported output limit.")
     if not np.array_equal(field, fields[1]):
         raise ValueError("The primary 3D field must be the recorded Ey component.")
@@ -39,16 +47,17 @@ def validate_volume(arrays, allow_zero=False):
 
 
 @lru_cache(maxsize=2)
-def _stored_volume(filename, modified_ns, size, allow_zero):
+def _stored_volume(filename, modified_ns, size, allow_zero, grid):
     del modified_ns, size
     with np.load(filename, allow_pickle=False) as arrays:
-        return validate_volume(arrays, allow_zero=allow_zero)
+        return _validate(arrays, allow_zero, grid)
 
 
-def stored_volume(output, allow_zero=False):
+def stored_volume(output, allow_zero=False, config=None):
+    from .solver_environment import extended_grid
     path = Path(output) / "arrays.npz"
     stat = path.stat()
-    return _stored_volume(str(path.resolve()), stat.st_mtime_ns, stat.st_size, allow_zero)
+    return _stored_volume(str(path.resolve()), stat.st_mtime_ns, stat.st_size, allow_zero, extended_grid(config or {}))
 
 
 def volume_info(data):

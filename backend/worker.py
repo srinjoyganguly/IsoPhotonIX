@@ -194,7 +194,7 @@ def _dispatch(config, output):
                 raise RuntimeError(f"Invalid or missing numerical array: {name}")
         if is3d:
             from .volume import validate_volume
-            validate_volume(data, allow_zero=ismodal)
+            validate_volume(data, allow_zero=ismodal, config=config)
             if islayout and config.get('field_probe_um'):
                 from .causal_layout import probe_arrays
                 probe_arrays(data,metadata)

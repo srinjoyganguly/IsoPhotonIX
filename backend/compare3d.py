@@ -55,7 +55,7 @@ def compare_runs(reference, candidate, directory):
     tb = b.get('actual_duration_fs', b.get('simulated_time_fs'))
     if type(ta) not in (float, int) or type(tb) not in (float, int) or not np.isfinite([ta, tb]).all() or min(ta, tb) <= 0 or abs(ta-tb) > 1e-6:
         raise ValueError('Final recorded physical times differ. Comparing snapshots at different phases is not a repeatability test.')
-    ra, ca = (stored_volume(directory/job['id']) for job in (reference, candidate))
+    ra, ca = (stored_volume(directory/job['id'],config=job['config']) for job in (reference, candidate))
     if any(not np.array_equal(ra[key], ca[key]) for key in ('x_um', 'y_um', 'z_um')):
         raise ValueError('Saved coordinate grids differ. This comparison never resamples or interpolates between runs.')
     if not np.array_equal(ra['epsilon'], ca['epsilon']):

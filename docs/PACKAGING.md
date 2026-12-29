@@ -15,7 +15,7 @@ python3.11 -m venv .local/meep-cuda
 
 For an installed application, a different data directory or a standalone export, point `MEEP_GPU_PYTHON` at the absolute path to that environment's Python before starting the application or notebook. An explicit override takes precedence over `meep_gpu_python` in the local worker registry and then the default `.local/meep-cuda/bin/python` in the data directory. Keep the original `MEEP_PYTHON` for CPU and MPB.
 
-For 3D, choose **Starting geometry → 3D waveguide fields · Meep or FDTDX** and select **Meep · NVIDIA GPU**. Open **Studies & results**. The default example uses 128 × 64 × 64 cells. For the larger case below, choose **Edit study**, set the resolution to **20 cells/µm**, apply and check for 720 estimated steps. Choose **Run native waveguide study**. Verify the native CUDA steps in the result before using the field. Use the default Ey sheet, an integer number of cells along each axis and no point probes or modal receivers. There is a separate 3D capability check. A successful slab probe alone cannot enable this option. The existing limits of 1.2 million cells and 1.2 billion cell updates still apply.
+For 3D, choose **Starting geometry → 3D waveguide fields · Meep or FDTDX** and select **Meep · NVIDIA GPU**. Open **Studies & results**. The default example uses 128 × 64 × 64 cells. For the larger case below, choose **Edit study**, set the resolution to **20 cells/µm**, apply and check for 720 estimated steps. Choose **Run native waveguide study**. Verify the native CUDA steps in the result before using the field. Use the default Ey sheet, an integer number of cells along each axis and no point probes or modal receivers. There is a separate 3D capability check. A successful slab probe alone cannot enable this option. Grids up to 1,200,000 cells retain the 1.2 billion update budget. The larger profile below requires an explicit Meep GPU selection.
 
 For a slab open **Reference studies & earlier tools → 2D simulation**. Select **Meep · NVIDIA GPU**. Refresh if a previous job held the GPU. The probe must actually propagate and read back a nonzero field. Every completed run records the native CUDA step and transfer counts under `meep_backend` in `metadata.json`. The device must be `cuda:0`, `backend_steps` must equal `time_steps`, and `fallback_steps` must be zero. A failed GPU request stops. The exported field snapshots use float32 even though the solver uses double precision.
 
@@ -29,6 +29,40 @@ The [registered comparison](verification/meep-volume-protocol.json) uses the sam
 | 160 × 80 × 80 | 720 | 22.52 / 20.34 | 1.64 / 1.75 | 31.28 / 25.80 | 7.13 / 8.23 |
 
 Across both grids the six exported arrays per trial matched the corresponding first CPU run byte for byte. Python and Jupyter reproduced the larger NVIDIA run. The [measurements](verification/meep-volume.json.gz) include native device counts and separate CUDA-event timings. The peak board readings of 3,200 and 3,306 MiB include other activity. Concurrent CPU work, file compression and startup affect wall time. Two runs per device cannot establish a general speedup or grid convergence. For reproducible comparisons use a new directory with `python -m scripts.check_meep_volume DIRECTORY` from the development checkout, with the worker selected as above. This command executes both registered cases.
+
+### Larger Meep CUDA guides
+
+Select **Edit study → Set fine mesh · 32 cells/µm · 60 fs** on the default guide. Confirm the estimate of 256 × 128 × 128 cells and 1,152 steps. Apply settings and run. This preset changes only the mesh and duration. Keep the 8 × 4 × 4 µm starter geometry for the measured case.
+
+For grids above 1,200,000 cells, the limits are 4,194,304 cells, 1,152 steps, 4,831,838,208 updates and 256 × 160 × 160 per-axis maxima. They apply together. Before allocation, the Linux worker checks for a single NVIDIA device, PyMeep 1.37.0 double precision, at least 8 GiB free on that device, 8 GiB available host memory and 1 GiB free output space. The queue waits for headroom. A direct run stops if verification fails. The five-minute timeout and smaller budgets on other routes remain in force.
+
+| Grid | Steps | CPU control wall (s) | CUDA wall (s) | CUDA stepping (s) |
+| --- | ---: | ---: | ---: | ---: |
+| 160 × 160 × 160 | 720 | 145.46 | 31.17 / 28.09 | 6.12 / 5.68 |
+| 240 × 144 × 120 | 864 | 228.50 | 29.23 / 31.61 | 7.40 / 8.07 |
+| 256 × 128 × 128 | 1,152 | 301.57 | 40.92 / 36.21 | 10.95 / 8.29 |
+
+In these [six trials](verification/meep-large.json.gz) every GPU step ran natively with one upload and one download. Both runs on each grid matched the direct CPU result byte for byte in the six exported arrays. The vector fields, primary Ey and permittivity use float32 samples after double-precision stepping. The other three arrays are coordinates. The largest sampled increase over the initial whole-board reading was 1,078 MiB. Peak child resident memory was below 1.1 GiB. These observations apply to the tested straight guides, hardware and concurrent workload. They provide no convergence estimate.
+
+The [test plan](verification/meep-large-protocol.json) uses separate CPU and application launch paths. CPU wall includes construction and compressed output. CUDA wall also includes the controller and worker startup. The first standalone 256 × 128 × 128 CPU control under load took 301.57 seconds and missed the five-minute target. The [repeat and Studio records](verification/meep-large-studio.json.gz) retain that failure. A repeat under lighter load took 161.36 seconds and reproduced the entire compressed array file. Studio cancelled the first large run and completed the retry in 30.73 seconds. Both the exported Python script and all six notebook code cells reproduced the reference arrays on CUDA. CPU controls run outside the interactive app. Keep CPU studies within their original limits.
+
+To repeat in a checkout with the pinned CUDA worker in `.local/meep-cuda`, start from the controller environment with CUDA visible. Use one available CPU in place of 5 and a new results directory. The cube needs the earlier native double-precision control. Preserve the receipts, board samples and source archives with the data.
+
+```bash
+set -e
+results=datasets/guide-study
+mkdir -p datasets
+mkdir "$results"
+worker=.local/meep-cuda/bin/python
+if [ ! -d datasets/native-volume/scale/cpu ]; then
+  CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 taskset -c 5 "$worker" -B -m scripts.check_meep_scale cpu
+fi
+for name in cube long starter; do
+  CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 taskset -c 5 "$worker" -B -m scripts.large_guide_reference "$name" "$results/$name-cpu"
+done
+python -m scripts.check_large_guides "$results"
+CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 taskset -c 5 "$worker" -B -m scripts.large_guide_reference starter "$results/starter-recheck"
+```
 
 For a checkout with a built interface and workers under its own `.local`, run these commands from the checkout with the application environment active.
 

@@ -102,10 +102,11 @@ its material from the simulation.
 
 Validation enforces material-index ordering, at least four cells across each
 core dimension, ten cells per wavelength in the highest-index material, eight
-cells per PML, and clearance from transverse PML. The current application caps
-the grid at 1,200,000 cells and the estimated grid × step count at 1,200,000,000.
-The isolated worker retains the five-minute execution limit. These bounds make
-the local milestone manageable; they do not establish convergence.
+cells per PML, and clearance from transverse PML. The default limits are
+1,200,000 cells and 1,200,000,000 updates. Only the plain Meep NVIDIA sheet
+supports [larger grids](PACKAGING.md#larger-meep-cuda-guides) up to 4,194,304
+cells, with extra axis, memory and time-step checks. The five-minute worker
+timeout applies to every size. Check convergence separately.
 
 ## Sampling and discretization
 

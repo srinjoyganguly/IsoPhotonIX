@@ -49,6 +49,18 @@ module.exports = async function checkSceneExplorer(page) {
   assert.ok(Number(await axis('y').getAttribute('cy'))<-29.99);
   await button('Measure').click();
   const picked = page.locator('.surface-readout');
+  const eye = await canvas.getAttribute('data-camera');
+  assert.ok(await canvas.evaluate(el=>el===document.activeElement));
+  for (const key of ['Enter','ArrowRight','Shift+ArrowRight','Enter']) await canvas.press(key);
+  await picked.getByText(/^Distance /).waitFor();
+  const distance = Number((await picked.innerText()).match(/Distance ([\d.]+)/)[1]);
+  assert.ok(Math.abs(distance-9*pitch)<.03*pitch,'Keyboard and projection scale must agree');
+  assert.equal(eye,await canvas.getAttribute('data-camera'));
+  await canvas.press('Home');
+  assert.equal(await page.locator('.surface-target').evaluate(el=>el.style.left),'50%');
+  await canvas.press('Escape');
+  assert.equal(await picked.count(),0);
+  await button('Measure').click();
   for (const x of [0,1.35]) await canvas.click({position:{x:size.width/2+x/pitch,y:size.height/2}});
   const label = await picked.innerText();
   assert.match(label,/A · Substrate .*?-0\.11\)/);

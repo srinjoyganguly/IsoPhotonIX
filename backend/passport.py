@@ -306,7 +306,7 @@ def build_passport(job, output):
                             and field.shape == (len(y), len(x)))
             if is3d:
                 from .volume import validate_volume
-                validate_volume(arrays,allow_zero=ismodal)
+                validate_volume(arrays,allow_zero=ismodal,config=config)
                 shape_ok = True
                 finite = True
             nonzero = bool(np.any(field)) if np.isfinite(field).all() else False

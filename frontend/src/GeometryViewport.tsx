@@ -49,12 +49,14 @@ function Orientation({rotation}:{rotation:THREE.Quaternion}) {
 
 type SurfacePoint = {solid:string;point:THREE.Vector3};
 const lengthText = (v:number) => Math.abs(v)<1e-9 ? '0' : String(Number(v.toPrecision(5)));
-function SurfaceReadout({points}:{points:SurfacePoint[]}) {
+function SurfaceReadout({points,miss}:{points:SurfacePoint[];miss:boolean}) {
   const [a,b] = points;
   const delta = a && b && b.point.clone().sub(a.point);
   const xyz = (p:THREE.Vector3)=>p.toArray().map(lengthText).join(', ');
   return <div className="surface-readout" role="status">
     <span>Click {b?'another start point':a?'a second surface point':'a visible surface'} · Approximate picks on the displayed mesh</span>
+    <span>Arrow keys move the crosshair · Shift for 1 px · Home centres · Enter picks · Esc exits</span>
+    {miss&&<strong>No visible surface here. Move the crosshair and try again.</strong>}
     {points.map(({solid,point},i)=><span key={i}>{i?'B':'A'} · {solid} ({xyz(point)}) µm</span>)}
     {delta&&<strong>Distance {lengthText(delta.length())} µm · Δ(x, y, z) ({xyz(delta)}) µm</strong>}
   </div>;
@@ -174,16 +176,27 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
   const [rotation,setRotation] = useState(()=>new THREE.Quaternion());
   const [measure,setMeasure] = useState(false);
   const measuring = useRef(false);
+  const cursor = useRef({x:.5,y:.5});
+  const [crosshair,showCursor] = useState(cursor.current);
+  const [miss,setMiss] = useState(false);
+  function moveCursor(x=.5,y=.5) {
+    const clamp = (n:number)=>Math.min(1,Math.max(0,n));
+    cursor.current = {x:clamp(x),y:clamp(y)};
+    showCursor(cursor.current);
+    setMiss(false);
+  }
   const [points,setPoints] = useState<SurfacePoint[]>([]);
   const [projection,setProjection] = useState(()=>new THREE.Matrix4());
   const projected = points.map(p=>p.point.clone().applyMatrix4(projection));
   function toggleMeasure() {
     measuring.current = !measuring.current;
     setMeasure(measuring.current);
+    moveCursor();
+    if(measuring.current) hostRef.current?.querySelector('canvas')?.focus({preventScroll:true});
     setPoints([]);
     engineRef.current?.render();
   }
-  useEffect(()=>setPoints([]),[document,resetKey]);
+  useEffect(()=>{setPoints([]);moveCursor();},[document,resetKey]);
   function toggleProjection() {
     parallel.current = !parallel.current;
     setOrthographic(parallel.current);
@@ -220,8 +233,8 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     const canvas = renderer.domElement;
     canvas.tabIndex = 0;
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'Interactive 3D geometry. Drag to orbit, scroll to zoom, right-drag or arrow keys to pan. Press F to fit.');
+    canvas.setAttribute('role', 'application');
+    canvas.setAttribute('aria-label', 'Interactive 3D geometry. Drag to orbit, scroll to zoom, right-drag or arrow keys to pan. Press F to fit. In Measure, move the crosshair with arrows, Shift for fine movement, Enter to pick and Escape to exit.');
     host.appendChild(canvas);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(38, 1, 0.001, 10000);
@@ -359,10 +372,16 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       const start = down; down = null;
       if (!start || start.id !== event.pointerId || event.button !== 0 || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 5) return;
       const rect = canvas.getBoundingClientRect();
-      pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1);
+      const x = (event.clientX - rect.left) / rect.width, y = (event.clientY - rect.top) / rect.height;
+      if (measuring.current) moveCursor(x,y);
+      pick(x,y);
+    };
+    function pick(x:number,y:number) {
+      pointer.set(x*2-1,1-2*y);
       raycaster.setFromCamera(pointer, parallel.current ? planar : camera);
       const hit = raycaster.intersectObjects(engine.meshes.filter(mesh => mesh.visible), false)[0];
       if (measuring.current) {
+        setMiss(!hit);
         if (hit) setPoints(previous=>[...(previous.length===1?previous:[]),{solid:hit.object.name,point:hit.point}]);
         return;
       }
@@ -370,6 +389,23 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     };
     const pointerCancel = () => { down = null; };
     const keyDown = (event: KeyboardEvent) => {
+      if (measuring.current && event.key.toLowerCase()!=='f' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        const step = event.shiftKey ? 1 : 8;
+        const {x,y} = cursor.current;
+        switch(event.key) {
+          case 'ArrowLeft': moveCursor(x-step/canvas.clientWidth,y); break;
+          case 'ArrowRight': moveCursor(x+step/canvas.clientWidth,y); break;
+          case 'ArrowUp': moveCursor(x,y-step/canvas.clientHeight); break;
+          case 'ArrowDown': moveCursor(x,y+step/canvas.clientHeight); break;
+          case 'Home': moveCursor(); break;
+          case 'Enter': if(!event.repeat) pick(x,y); break;
+          case 'Escape': toggleMeasure(); break;
+          default: return;
+        }
+        event.preventDefault();
+        event.stopImmediatePropagation(); // Keep OrbitControls from panning during a pick.
+        return;
+      }
       if (event.key.toLowerCase() === 'f' && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault(); engine.fit(undefined,event.shiftKey);
       }
@@ -381,7 +417,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     canvas.addEventListener('pointerdown', pointerDown);
     canvas.addEventListener('pointerup', pointerUp);
     canvas.addEventListener('pointercancel', pointerCancel);
-    canvas.addEventListener('keydown', keyDown);
+    canvas.addEventListener('keydown', keyDown, true);
     canvas.addEventListener('webglcontextlost', lost);
     engine.fit('iso');
     return () => {
@@ -390,7 +426,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       canvas.removeEventListener('pointerdown', pointerDown);
       canvas.removeEventListener('pointerup', pointerUp);
       canvas.removeEventListener('pointercancel', pointerCancel);
-      canvas.removeEventListener('keydown', keyDown);
+      canvas.removeEventListener('keydown', keyDown, true);
       canvas.removeEventListener('webglcontextlost', lost);
       controls.removeEventListener('change', changed); controls.dispose();
       disposeGroup(model); disposeGroup(guides);
@@ -532,6 +568,8 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
           <text x={50*(1+x)+'%'} y={50*(1-y)+'%'} dx="7" dy="-7">{i?'B':'A'}</text>
         </g>)}
       </svg>}
+      {measure&&!error&&<span className="surface-target" aria-hidden="true"
+        style={{left:100*crosshair.x+'%',top:100*crosshair.y+'%'}}/>}
       {portsVisible && !error && visibleConnections.length > 0 && <div className="geometry-connection-key" role="group" aria-label="Connection guide legend">
         {plannedCount > 0 && <span className="planned">{plannedCount} planned {plannedCount === 1 ? 'link' : 'links'}</span>}
         {alignedCount > 0 && <span className="aligned">{alignedCount} aligned {alignedCount === 1 ? 'joint' : 'joints'}</span>}
@@ -539,7 +577,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       {error && <div className="geometry-3d-error" role="alert"><strong>3D view unavailable</strong><p>{error}</p><button type="button" onClick={() => setAttempt(value => value + 1)}>Reopen viewport</button></div>}
       <div className="geometry-3d-selection">{selected ? <><span className="geometry-selection-dot"/>{selected.name}{!selected.visible && ' · hidden'}<span>n = {selected.refractive_index}</span></> : 'Click a solid to select it'}</div>
     </div>
-    {measure&&!error&&<SurfaceReadout points={points}/>}
+    {measure&&!error&&<SurfaceReadout points={points} miss={miss}/>}
     <div className="geometry-3d-help"><span>Drag to orbit · scroll to zoom · right-drag to pan</span><span title={orthographic?'Projected width':'Distance from camera to orbit centre'}>{distance || 'Perspective'} · {document.objects.filter(object => object.visible).length} visible</span></div>
   </section>;
 }

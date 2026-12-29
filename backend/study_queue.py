@@ -66,6 +66,9 @@ def make_record(config_bytes, project_bytes, estimate, priority, after, sequence
     if accelerator:
         resources['planning_gpu_mib']=resources['planning_memory_mib']+1024
         resources['gpu_runtime_reservation_mib']=1024
+        if estimate.get('minimum_free_mib'):
+            limits = estimate['minimum_free_mib']
+            resources['minimum_free_mib'] = dict(host=limits['host'],gpu=limits['device'],disk=limits['disk'])
     return {'version': 1, 'sequence': sequence, 'priority': priority, 'after': list(after),
             'config_sha256': digest(config_bytes), 'project_sha256': digest(project_bytes),
             'implementation_sha256': implementation_id(), 'resources':resources}
@@ -110,6 +113,8 @@ def capacity(device, directory):
     result = {'host_total_mib': values['MemTotal'], 'host_free_mib': values['MemAvailable'],
               'disk_total_mib': disk.total//MIB, 'disk_free_mib': disk.free//MIB}
     if device == 'gpu':
+        from .solver_environment import available_host_bytes
+        result['host_free_mib'] = min(result['host_free_mib'], available_host_bytes()//MIB)
         identifier, total, free = _gpu_memory()
         result.update(gpu_uuid=identifier, gpu_total_mib=total, gpu_free_mib=free)
     return result
@@ -122,8 +127,13 @@ def resource_state(requested, available, device):
     if device == 'gpu':
         required.append(('gpu', requested.get('planning_gpu_mib',requested['planning_memory_mib']), .80))
     for resource, amount, share in required:
+        minimum = requested.get('minimum_free_mib',{}).get(resource,0)
+        if minimum > available[resource+'_total_mib']:
+            raise ValueError(f'This run needs {minimum} MiB free {resource} capacity.')
         if amount > available[resource+'_total_mib'] * share:
             raise ValueError(f'{amount} MiB of planned {resource} capacity exceeds the machine admission limit.')
+        if minimum > available[resource+'_free_mib']:
+            return f'Waiting for {minimum} MiB free {resource} capacity.'
         if amount > available[resource+'_free_mib'] * share:
             return f'Waiting for {resource} capacity ({amount} MiB planned).'
     return None

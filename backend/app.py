@@ -947,7 +947,7 @@ def load_volume(job_id):
     if job["config"].get("study_type") not in ("waveguide-3d","waveguide-ports-3d","taper-3d","layout-3d","taper-ports-3d"):
         raise HTTPException(409, "This run is a 2D slab, not a recorded 3D volume.")
     try:
-        return job, stored_volume(output,allow_zero=job['config'].get('study_type') in ('waveguide-ports-3d','taper-ports-3d'))
+        return job, stored_volume(output,config=job['config'],allow_zero=job['config'].get('study_type') in ('waveguide-ports-3d','taper-ports-3d'))
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
         raise HTTPException(409, "Saved 3D fields are missing or invalid.") from exc
 

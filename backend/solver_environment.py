@@ -77,6 +77,88 @@ def meep_volume_steps(resolution, duration_fs):
     return nearest + int(c_float(nearest * dt).value < stop)
 
 
+SMALL_CELLS = 1_200_000
+SMALL_UPDATES = 1_200_000_000
+CUDA_CELLS = 4_194_304
+CUDA_STEPS = 1152
+CUDA_AXES = (256, 160, 160)
+CUDA_FREE_MIB = {"host": 8192, "device": 8192, "disk": 1024}
+
+
+def extended_grid(config):
+    """Return the permitted large XYZ grid, or None for the ordinary volume budget."""
+    if config.get("device") != "gpu" or not meep_volume_supported(config):
+        return None
+    resolution = config["resolution"]
+    counts = [config["geometry"]["domain"][a]*resolution for a in "xyz"]
+    grid = tuple(round(x) for x in counts)
+    steps = meep_volume_steps(resolution, config["duration_fs"])
+    cells = math.prod(grid)
+    if cells <= SMALL_CELLS:
+        if cells*steps > SMALL_UPDATES:
+            raise ValueError("The requested grid × time steps exceeds the bounded local study budget.")
+        return None
+    if any(abs(x-n)>1e-10 for x,n in zip(counts,grid)):
+        raise ValueError("Choose integer domain cell counts along all axes for Meep CUDA.")
+    if cells > CUDA_CELLS or any(n < 1 or n > limit for n,limit in zip(grid,CUDA_AXES)):
+        raise ValueError("Large Meep CUDA guides allow up to 4,194,304 cells and X/Y/Z up to 256/160/160.")
+    if steps > CUDA_STEPS or steps < 1:
+        raise ValueError("Large Meep CUDA guides allow up to 1,152 time steps. Reduce duration or resolution.")
+    return grid
+
+
+def available_host_bytes():
+    line, = (s for s in Path("/proc/meminfo").read_text().splitlines() if s.startswith("MemAvailable:"))
+    _, count, unit = line.split()
+    if unit != "kB":
+        raise ValueError("Missing host memory units")
+    available = int(count)*1024
+    # Include every finite ancestor of the process's cgroup v2, including containers.
+    root = Path("/sys/fs/cgroup")
+    if (root/"cgroup.controllers").exists():
+        path, = (s[3:] for s in Path("/proc/self/cgroup").read_text().splitlines() if s.startswith("0::/"))
+        if ".." in Path(path).parts:
+            raise ValueError("Unknown memory cgroup")
+        group = root/path.lstrip("/")
+        while True:
+            group.stat()
+            maximum = group/"memory.max"
+            if maximum.exists():
+                limit = maximum.read_text().strip()
+                if limit != "max":
+                    available = min(available,int(limit)-int((group/"memory.current").read_text()))
+            if group == root:
+                break
+            group = group.parent
+    return available
+
+
+def capacity_ok(readings):
+    return isinstance(readings,dict) and all(type(readings.get(k)) is int and readings[k]>=n
+                                             for k,n in CUDA_FREE_MIB.items())
+
+
+def check_cuda_capacity(output):
+    """Sample headroom under the per-user lock immediately before the large allocation."""
+    import shutil
+    import subprocess
+
+    try:
+        smi = shutil.which("nvidia-smi") or "/usr/lib/wsl/lib/nvidia-smi"
+        row, = subprocess.check_output([smi,"--query-gpu=memory.total,memory.free",
+                                        "--format=csv,noheader,nounits"],text=True,timeout=5).splitlines()
+        total, free = map(int,row.split(","))
+        if not 0 <= free <= total:
+            raise ValueError("Invalid free memory")
+        readings = dict(device=free,host=available_host_bytes()//2**20,
+                        disk=shutil.disk_usage(output).free//2**20)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        raise RuntimeError("Could not verify free memory for one NVIDIA GPU, host RAM and output disk.") from exc
+    if not capacity_ok(readings):
+        raise RuntimeError(f"Large Meep guide requires free MiB {CUDA_FREE_MIB}. Observed {readings}.")
+    return readings
+
+
 def meep_volume_clock_matches(config, metadata):
     """Check both the rounded stopping rule and the binary64 elapsed time."""
     resolution, duration = config.get("resolution"), config.get("duration_fs")
@@ -127,6 +209,11 @@ def native_target_matches(config, metadata):
             try:
                 domain = config["geometry"]["domain"]
                 volume = metadata["grid_shape"] == [round(domain[a]*config["resolution"]) for a in "xyz"]
+                if extended_grid(config):
+                    volume = (volume and capacity_ok(metadata.get("free_mib"))
+                              and isinstance(metadata.get("versions"),dict)
+                              and metadata["versions"].get("meep") == "1.37.0"
+                              and isinstance(stats,dict) and stats.get("uploads")==stats.get("downloads")==1)
             except (KeyError, TypeError, ValueError, OverflowError):
                 return False
         return ((slab or volume) and actual == "cuda:0"
