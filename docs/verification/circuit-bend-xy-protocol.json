@@ -1,0 +1,14 @@
+{
+  "schema": "circuit-bend-xy-v1",
+  "question": "The uniform-gap model misses the r16 excess phase by over 0.54 rad. Does dropping Meep's in-plane inverse-dielectric cross terms where the walls turn reproduce that negative FDTDX minus Meep phase?",
+  "intervention": "Two full 3D serial Meep 1.35 CPU launches on the exact archived r16 two-coupler left_upper case. Keep the mask, PML, source, planes and signed ports. Round trip the native structure without changes for the null control. In the paired treatment set only inverse dielectric Ex,Y and Ey,X samples to zero. Check both terms at a bend before and after, absence in parallel and straight sections, identical original material, unchanged other samples and structure readback. Reuse only the verified incident reference. Archive each complex field column.",
+  "decision": "Use original extended 300 um/c cap and minimum ringdown, two successive energy <=1e-4 and DFT change <=.002. Require the null to repeat all 12 original signed amplitudes to 1e-6. Compare both four-port columns using original per-entry limits. Separately test whether the intervention shift predicts the signed FDTDX minus Meep straight-referenced phase at both outputs and both parity combinations. Require all source gates, >.02 powers and residuals <=.12 rad over all three wavelengths. No fitting, no change to earlier criteria. This is a sensitivity experiment. The two discretizations differ in their diagonal terms too.",
+  "sha256": {
+    "datasets/cascaded-four-port/r16-n2-cap300/config.json":"04fd804911eadfb6cf83c7fa41f6238b658621f1f12299a887e0946764a63710",
+    "datasets/cascaded-four-port/r16-n2-cap300/report.json":"9c35ba52af448467627d125d8bd4c27f94e2f85cf70b955e3916340f1eb2403c",
+    "datasets/cascaded-four-port/r16-n2-cap300/left_upper-reference.json":"a6c3cae54619bd05546deb0bb65342df9bcc7ca2c5ba0a9d5c1ad7571e21cdf2",
+    "scripts/calibrate_multiport.py":"880442308bc688066a1bcc2e2afe5019225d01cdac8dc2727d42280fb9561e5b",
+    "docs/verification/hierarchy-straight-referenced.json":"7b2464cdc8434bc61bf45e121e0e6ee734b79e8ae1bc33a14773217bec34ca44",
+    "docs/verification/circuit-gap-phase.json.gz":"dd751f487a50f5a7d6392b0c0827ab0734c7b5a0ae7196183dc3b269383c555e"
+  }
+}
