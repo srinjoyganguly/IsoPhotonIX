@@ -3845,6 +3845,18 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-29",
       "lossless_offline_copy": "docs/verification/ring-substructure-native-audit.json.gz"
+    },
+    {
+      "path": "docs/verification/finite-fiber-compact-meep.json",
+      "revision": "d1d7542c7028f52feb5f765a8704fa514e35b551",
+      "title": "Compact eight-tooth grating comparison with Meep at 18 and 24 cells per micrometre",
+      "bytes": 40383,
+      "sha256": "f434da9d2b97b6259c0626654e2f408efb050496bfc4e2cd6bdfe439ff86f416",
+      "git_blob": "1f117d95d7bafafce655be17c1ae803d3fc1ad68",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/finite-fiber-compact-meep.json.gz"
     }
   ],
   "calibration_arrays": {
