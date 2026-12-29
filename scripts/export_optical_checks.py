@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "ring-subspace":"f9ae2e42b55b801a6ac814adf5d81120c096c39dd64af7b18a41dc1ad484d927",
     "circuit-rail-transfer":"c3a0fd73ef037e2e6434f365f157730e0b80117ce9fb3a221e3e2b72844d439d",
     "circuit-rail-refinement":"8c2ba03ea45c83f0c672fe7b5dfb919296c3e4c574ef256843221f93c219c502",
     "vector-lossy-padding":"02c0ea7ebfd49f01b5583ab6b3f91fabe192c6286e4e1d52bbfb5cce7597ccf9",
@@ -82,6 +83,23 @@ def arm_rows(study):
                                    phase_error_rad=case["phase_error_rad"],trace_error=packet["trace"][i],
                                    numerical=verdict(case["numerical_pass"],True),
                                    joint=verdict(ok,ok is not None))
+
+
+def subspace_rows(study):
+    for row in study["summary"]:
+        v = row["example"]
+        a,b = (study["roles"][i] for i in v["pair"])
+        status = row["status"]
+        if (len(status)!=36 or sum(decision(k)!="ineligible" for k in status)!=row["eligible"]
+                or not 0<=row["larger"]<=row["eligible"]):
+            raise ValueError("Changed arm comparison masks")
+        yield dict(mesh=v["mesh"],angle_deg=v["angle"],comparison=a+" vs "+b,
+                   eligible=row["eligible"],complement_larger=row["larger"],
+                   example_wave_nm=v["wave"]*1000,halfwidth_um_c=v["window"][0],offset_um_c=v["window"][1],
+                   example_joint=decision(status[22]),example_total=v["relative"][0],
+                   example_projected=v["relative"][1],example_complement=v["relative"][2],
+                   **{name+"_"+side:value for name,pair in zip(study["columns"],row["bounds"],strict=True)
+                      for side,value in zip(("min","max"),pair,strict=True)})
 
 
 def direction_rows(study):
@@ -264,6 +282,7 @@ READERS = {
     "circuit-rail-refinement":(fine_rail_rows,39),
     "vector-lossy-padding":(padding_rows,15),
     "ring-direction-check":(direction_rows,648),
+    "ring-subspace":(subspace_rows,18),
     "ring-arm-balance":(residual_rows,18),
     "ring-arm":(arm_rows,648),
     "strip-yee-readout":(yee_rows,6), "strip-yee-boundary":(yee_rows,10),
@@ -416,6 +435,13 @@ show([r for r in rows if r['wave_nm']>1550 and r['angle_deg']==180
      'mesh','comparison','predicted_net','measured_net','field_error','flux_error','joint')
 show([r for r in data['ring-arm-balance'] if r['angle_deg']==180 and r['comparison']=='open vs loaded'])
 print(Counter((r['mesh'],r['scalar'],r['transport']) for r in data['ring-direction-check']))""")
+    cell("markdown", """## What changes at the west receiver?
+Divide loaded minus open signed flux by the absolute loaded flux. The extrema use only eligible windows.
+The same two reciprocal straight-guide profiles define the projected part on each plane. The complementary
+part includes everything they miss. It cannot by itself identify radiation. The two wavelengths and
+overlapping windows share time traces. The original acceptance decisions still apply.""")
+    cell("code", """show([r for r in data['ring-subspace'] if r['angle_deg']==180 and r['comparison']=='open vs loaded'],
+     'mesh','eligible','complement_larger','projected_min','projected_max','complement_min','complement_max')""")
     cell("markdown", """## Absorber thickness and circuit phase
 A zero extinction coefficient leaves a signed numerical background that changes sign as the layer grows.
 The circuit study compares raw propagation with two matched mesh pairs and an unmatched control.

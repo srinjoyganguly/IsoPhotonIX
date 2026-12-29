@@ -25,6 +25,11 @@ class OpticalExport(unittest.TestCase):
                              {"fail":282,"ineligible":294})
             self.assertEqual(Counter(r["joint"] for r in tables["ring-arm"]),{"fail":254,"ineligible":394})
             self.assertEqual(sum(r["failed"] for r in tables["ring-arm-balance"]),254)
+            west=[r for r in tables["ring-subspace"] if r["angle_deg"]==180 and r["comparison"]=="open vs loaded"]
+            self.assertEqual([(r["mesh"],r["eligible"],r["complement_larger"],r["example_joint"]) for r in west],
+                             [(24,6,6,"ineligible"),(28,10,10,"ineligible")])
+            for r in tables["ring-subspace"]:
+                self.assertAlmostEqual(r["example_total"],r["example_projected"]+r["example_complement"])
             self.assertEqual(Counter((r["mesh"],r["angle_deg"]) for r in tables["ring-direction-check"]
                                      if r["transport"]=="fail"),{(24,180):2,(28,180):8})
             fine=tables["circuit-rail-refinement"]+tables["circuit-rail-transfer"]
@@ -45,7 +50,7 @@ class OpticalExport(unittest.TestCase):
                       if r["test"]=="origins" and r["material"]=="fractional"]
                 self.assertEqual(Counter(r["index"] for r in rows),counts)
             self.assertEqual(sum(r["qualified"]=="pass" for r in tables["tir-rotation"]),6)
-            for name in ("silicon-reserved-input-amendment.json","ring-junction.json.gz",
+            for name in ("silicon-reserved-input-amendment.json","ring-junction.json.gz","ring-subspace.json.gz",
                          "strip-yee-boundary-protocol.json","vector-lossy-origin.json.gz",
                          "vector-lossy-thickness-protocol.json","circuit-rail-transfer.json.gz"):
                 path=root/name
