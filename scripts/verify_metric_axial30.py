@@ -1,4 +1,4 @@
-"""Independent guide contraction. Inherit eligibility only, never the measured amplitudes."""
+"""Independent guide and reciprocal return contractions on the measured E/H planes."""
 import argparse
 from contextlib import redirect_stdout
 import gzip
@@ -57,6 +57,28 @@ def guide(field,mode,weights,pin,gauge):
     return (electric-magnetic)/(4*np.sqrt(pm*pin)*gauge)
 
 
+def reflection(field,incident,weights,pin,gauge):
+    """Project onto the time-reversed incident beam using the bilinear flux."""
+    if not (pin>0 and abs(gauge)>0):
+        raise ValueError("Invalid return normalization")
+    diff = field-incident
+    # No conjugates. The reference enters twice, through the source and the receiver.
+    electric = flux(diff[:3],incident[3:],2,weights)
+    magnetic = flux(incident[:3],diff[3:],2,weights)
+    return (magnetic-electric)/(4*pin*gauge**2)
+
+
+def return_time(samples,drift):
+    if len(samples)!=3 or not np.isfinite(samples).all():
+        raise ValueError("Three finite return samples required")
+    delta = abs(np.diff(samples,axis=0)).max(axis=0)
+    angle = abs(np.angle(samples[1:]*samples[:-1].conj())).max(axis=0)
+    ok = (delta<=.001)&(drift<=.002)
+    return dict(max_reference_plane_relative_l2_change=drift,max_absolute_return_change=delta,
+                max_phase_change_rad=angle,amplitude_qualified=ok,
+                phase_qualified=ok&(abs(samples).min(axis=0)>=.005)&(angle<=.05))
+
+
 def phase(field,x,y,wave,dx):
     """Downward Ey from Cartesian angular admittance at z=.93 µm."""
     from scipy.ndimage import map_coordinates
@@ -74,12 +96,26 @@ def phase(field,x,y,wave,dx):
     return sample/abs(sample)
 
 
-def load(folder,prior,host=None):
+def read_stage(path,binding):
+    m = read(path)
+    digest = sha(path.with_suffix(".npz"))
+    if (m["raw_sha256"]!=digest or binding is not None and
+            (sha(path)!=binding["receipt_sha256"] or digest!=binding["raw_sha256"])):
+        raise ValueError("Stage or archive digest mismatch")
+    return m
+
+
+def load(folder,prior,host=None,timing=None):
     values = []
+    if host is None:
+        timing = prior["timings"]
     for role in ("reference","device"):
         f = folder/f"tidy3d-mirror-y-20nm-{role}-run-gpu.json"
         pin = prior["timings"][role]
-        m = read(f,None if host else pin["receipt_sha256"])
+        binding = timing[role] if timing is not None else None
+        if timing is not None and not binding:
+            raise ValueError("Missing stage digest")
+        m = read_stage(f,binding)
         if host:
             request = host["stages"][role]
             # Check GPU delay against the original GPU trace, never against CPU preflight.
@@ -89,7 +125,7 @@ def load(folder,prior,host=None):
                 raise ValueError("Unregistered stage")
         archive = f.with_suffix(".npz")
         ref = role=="reference"
-        if (sha(archive)!=m["raw_sha256"] or m["actual_execution_device"]!="cuda:0"
+        if (m["actual_execution_device"]!="cuda:0"
                 or m["dt_seconds"]!=36e-18 or m["source_eh_sha256"]!=prior["source_eh_sha256"]
                 or m["source_delay_sha256"]!=prior["delay_sha256"]
                 or m["executed_steps"]!=(16667 if ref else 70000)):
@@ -97,12 +133,19 @@ def load(folder,prior,host=None):
         with np.load(archive) as d:
             if ref:
                 coords = {k:d[k] for k in AXES}
-                values.append(d["upper"][-1,...,0].astype(complex))
+                values.append(d["upper"][-3:,...,0].astype(complex))
             else:
                 for k,v in coords.items():
                     np.testing.assert_array_equal(d[k],v)
                 close(m["window_fs"],prior["window_fs"])
                 values.append(d["output"][:,:,:,0].astype(complex))
+                upper = d["upper"]
+                if len(upper)!=len(m["window_fs"]) or len(values[-1])!=len(upper):
+                    raise ValueError("Missing detector windows")
+                ends = {-1:len(upper)}
+                if host is None:
+                    ends[13] = 14
+                values.append({i:upper[end-3:end,...,0].copy() for i,end in ends.items()})
     return coords,*values
 
 
@@ -125,7 +168,8 @@ def receivers(root,coords,prior):
 
 def measure(data,modes,prior,indices):
     from scipy.interpolate import interp1d
-    coords,top,outputs = data
+    coords,incident,outputs,history = data
+    top = incident[-1]
     x,y,u,z,waves = coords.values()
     close(waves,prior["wavelength_um"])
     start, = np.flatnonzero(x==prior["x_edges_um"][1])
@@ -134,6 +178,9 @@ def measure(data,modes,prior,indices):
     g0,g = [np.array([phase(f[:,start:],x[start:-1],y[:-1],w,dx)
                      for f,w in zip(top,waves,strict=True)]) for dx in (.08,.04)]
     phase_ok = abs(np.angle(g/g0))<=.01
+    def norm(a):
+        return np.sqrt(np.sum(abs(a)**2*beam,axis=(1,2,3)))
+    drift = np.maximum.reduce([norm(b-a)/norm(b) for a,b in zip(incident,incident[1:])])
     def centers(a):
         return (a[:-1]+a[1:])/2
     for i in indices:
@@ -144,13 +191,23 @@ def measure(data,modes,prior,indices):
             if not np.array_equal(target,z):
                 fields = interp1d(centers(z),fields,bounds_error=True)(centers(target))
             amplitudes.append(np.array([guide(f,mode[:,k],weights,pin[k],g[k]) for k,f in enumerate(fields)]))
-        yield pin,g,phase_ok,amplitudes
+        samples = np.array([[reflection(f,top[k],beam,pin[k],g[k]) for k,f in enumerate(group)]
+                            for group in history[i]])
+        yield pin,g,phase_ok,(samples[-1],return_time(samples,drift)),amplitudes
 
 
 def check_epoch(value,record):
-    pin,g,available,amps = value
+    pin,g,available,(s11,temporal),amps = value
     close(pin,record["incident_power"])
     np.testing.assert_array_equal(available,record["phase_anchor_qualified"])
+    measured = record["spectrum"]["s11"]
+    close(s11,np.asarray(measured["real"])+1j*np.asarray(measured["imag"]))
+    for key,item in temporal.items():
+        saved = record["spectrum"]["weak_return_time"][key]
+        if key.endswith("qualified"):
+            np.testing.assert_array_equal(item,saved)
+        else:
+            close(item,saved)
     for a,s,p in zip(amps,(record["spectrum"]["s21"],record["common"]["amplitude"]),
                      (record["power"],record["common"]["power"]),strict=True):
         close(a,np.array(s["real"])+1j*np.array(s["imag"]))
@@ -160,6 +217,32 @@ def check_epoch(value,record):
 def masked(values,valid,saved):
     np.testing.assert_array_equal([v is not None for v in saved],valid)
     close(values[valid],[v for v in saved if v is not None])
+
+
+def compare_return(first,last,records):
+    a,early = first[-2]
+    b,late = last[-2]
+    delta = abs(b-a)
+    result = dict(s11_real=b.real.tolist(),s11_imag=b.imag.tolist(),
+                  complex_return_delta_magnitude=delta.tolist())
+    if records:
+        before,after,contrast = records
+        direct = contrast["direct"]
+        close(delta,direct["complex_return_delta_magnitude"])
+        eligible = np.logical_and(before["temporal_aperture_power_qualified"],
+                                  after["temporal_aperture_power_qualified"])
+        eligible &= first[2]&last[2]&early["amplitude_qualified"]&late["amplitude_qualified"]
+        valid = eligible&(abs(a)>=.02)&(abs(b)>=.02)&early["phase_qualified"]&late["phase_qualified"]
+        angle = np.angle(b*a.conj())
+        saved = direct["weak_return"]
+        masked(angle,valid,saved["phase_delta_rad"])
+        flags = dict(amplitude_available=eligible,amplitude_pass=eligible&(delta<=.005),
+                     phase_available=valid,phase_pass=valid&(abs(angle)<=.10))
+        for key,actual in flags.items():
+            np.testing.assert_array_equal(actual,saved[key])
+            result[key] = actual.tolist()
+        result["phase_delta_rad"] = np.where(valid,angle,None).tolist()
+    return result
 
 
 def compare(first,last,forecast,records,vendor):
@@ -229,19 +312,26 @@ def verify(root,historical,check):
     check_epoch(old,b)
     vendor = np.array(prior["vendor_power"])
     control = compare(early,old,None,(a,b,prior["duration"]),vendor)
+    control["direct"]["return"] = compare_return(early,old,(a,b,prior["duration"]))
     if historical:
         return control
+    coords = data[0]
+    del data
     prediction = read(FORECAST)
     host = read(root/"axial30/preflight.json",prediction["preflight_sha256"])
     close(host["forecast_rad"],prediction["forecast_rad"])
-    trial = load(root/"axial30/taper-inner-30nm/native",prior,host)
+    folder = root/"axial30/taper-inner-30nm"
+    report = read(check) if check else None
+    if check and not report.get("timing"):
+        raise ValueError("Missing stage bindings")
+    trial = load(folder/"native",prior,host,report["timing"] if check else None)
     for k in AXES:
-        np.testing.assert_array_equal(data[0][k],trial[0][k])
+        np.testing.assert_array_equal(coords[k],trial[0][k])
     new, = measure(trial,modes,prior,[-1])
     records = None
     if check:
-        report = read(check)
         if (report["prediction"]!=prediction or report["protocol_sha256"]!=sha(PLAN)
+                or report["spectrum_sha256"]!=sha(folder/"spectrum.json")
                 or report["receiver_sha256"]!=prior["receiver_sha256"]
                 or report["forecast_sha256"]!=sha(FORECAST)):
             raise ValueError("Different experiment")
@@ -250,7 +340,9 @@ def verify(root,historical,check):
         close(new[1],np.array(report["anchor"]["gauge_real"])+1j*np.array(report["anchor"]["gauge_imag"]))
         close(report["vendor_power"],vendor)
         records = report["original"],report["refined"],report["axial"]
-    return compare(old,new,np.array(prediction["forecast_rad"]),records,vendor)
+    result = compare(old,new,np.array(prediction["forecast_rad"]),records,vendor)
+    result["direct"]["return"] = compare_return(old,new,records)
+    return result
 
 
 if __name__=="__main__":
