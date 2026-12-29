@@ -19,7 +19,7 @@ from scripts.reduce_metric_etch import clock
 prior = wide.prior
 
 
-def change(old, new, gain, vendor):
+def change(old, new, gain, vendor, *, references_settled):
     """Separate the response to input power from the guided numerator."""
     if not np.isfinite(gain) or gain <= 0:
         raise ValueError("Invalid sheet amplitude")
@@ -28,8 +28,26 @@ def change(old, new, gain, vendor):
         relative = np.asarray(budget[quantity+"_relative_change"])
         budget[quantity+"_at_equal_amplitude"] = ((1+relative)/gain**2-1).tolist()
     # Prediction concerns collected incident power only, at the first wavelength.
-    budget["forecast_1500"] = budget["incident_at_equal_amplitude"][0] > 0
+    budget["forecast_1500"] = (budget["incident_at_equal_amplitude"][0] > 0
+                               if references_settled else None)
     return budget
+
+
+def verify_beam(xedges, yedges, digest):
+    """Reconstruct the pinned 14.5 degree tilted sheet including the added cells."""
+    x = (xedges[1052:1802] + xedges[1053:1803])/2
+    y = (yedges[8:-9] + yedges[9:-8])/2
+    if (x.size,y.size) != (750,192):
+        raise ValueError("Wrong illuminated support")
+    c,s = np.cos(np.deg2rad(14.5)), np.sin(np.deg2rad(14.5))
+    u = np.interp(3.6+c*(x-3.6),x,np.exp(-((x-3.6)/5.4)**2))
+    ey = np.outer(u,np.exp(-(y/5.4)**2))
+    ey /= np.linalg.norm(ey)
+    expected = np.zeros((2,3,750,192),np.float32)
+    expected[0,1],expected[1,0],expected[1,2] = ey,c*ey,-s*ey
+    if array_sha(expected)!=digest:
+        raise ValueError("Expected full Gaussian source")
+    return float(np.sum(ey[:,:11]**2)*2)
 
 
 def analyze(root):
@@ -49,9 +67,13 @@ def analyze(root):
     np.testing.assert_allclose(1000*np.array(stored["wavelength_um"]), np.arange(1500,1601,25), atol=1e-10,rtol=0)
     plan = read(data/"preflight.json")
     pair = native_pair(folder/"native","tidy3d",20,"gpu","run","mirror-y")
+    reference = pair["reference"][0]
     times = {}
     for role,(meta,raw) in pair.items():
         before = trial.check_native(root,meta,raw)
+        if any(meta[k]!=reference[k] for k in ("sheet_gain","sheet_error","source_eh_sha256","source_delay_sha256")):
+            raise ValueError("Unmatched illumination")
+        outer = verify_beam(raw["edges_x_um"],raw["edges_y_um"],meta["source_eh_sha256"])
         pre = plan[role]
         if pre["control_sha256"]!=sha(before) or any(meta[k]!=pre["metadata"][k] for k in
             ("worker_sha256","study_implementation_sha256","study_dispatch_sha256","epsilon_sha256",
@@ -79,10 +101,12 @@ def analyze(root):
         raise ValueError("Timing mismatch")
     meta = pair["device"][0]
     comparison = prior.contrast(previous["wide"],end)
-    comparison["budget"] = change(previous["wide"],end,meta["sheet_gain"],previous["vendor_power"])
+    settled = all(t["reference"]["duration_qualified"] is True for t in (times,previous["timing"]))
+    comparison["budget"] = change(previous["wide"],end,meta["sheet_gain"],previous["vendor_power"],
+                                  references_settled=settled)
     return dict(protocol_sha256=sha(trial.PROTOCOL),review_sha256=sha(Path(__file__)),
         preflight_sha256=sha(data/"preflight.json"),spectrum_sha256=sha(folder/"spectrum.json"),
-        control=sha(frozen),timing=times,acquisition=wall,anchor=anchor,sheet=comparison,extended=end,
+        outer_source_Ey_squared_fraction=outer,control=sha(frozen),timing=times,acquisition=wall,anchor=anchor,sheet=comparison,extended=end,
         receiver_sha256=array_sha(basis),vendor_sha256=control["vendor_sha256"],
         wavelength_um=previous["wavelength_um"],vendor_power=previous["vendor_power"],
         **{k:meta[k] for k in ("worker_sha256","fdtdx_version","jax_version","half_y_shape",
