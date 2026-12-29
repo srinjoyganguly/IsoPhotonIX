@@ -1,0 +1,4 @@
+{
+  "parent":"91a8b34548a525580cb73d607f94c746c3d9a67b0afb7b895f1f81aa8346e9d2",
+  "scope":"Secondary check registered after propagation constants, before reducing contour fluxes. Use both methods, widths, meshes and k. On square half-open index ranges [-a r,a r) with a=.75,1 um, before the stretch, sum signed outward Yee flux through all four faces using E at the first node across each positive step and H at the preceding half step. Divide by enclosed axial flux. Require sum with enclosed material rate to match 2 Im(beta) within 1e-10 per um. Retain raw signs at k=0. No rescoring."
+}
