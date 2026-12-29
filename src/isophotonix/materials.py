@@ -9,12 +9,17 @@ from backend.causal_layout import example_causal_layout,example_uniaxial_layout,
 from backend.film_results import film_response
 from backend.geometry_draft import evaluate_material,validate_material
 from backend.project import normalize_project
-from backend.material_fit import ridge_from_fit, FitRequest, example_table, fit_optical_table, film_from_fit, assign_fitted_material
-from backend.material_fit_export import fit_bundle
+from backend.material_fit import ridge_from_fit, FitRequest, example_table, fit_optical_table as _fit, film_from_fit, assign_fitted_material
+from backend.material_fit_export import fit_bundle, with_qualification
 from backend.polarization import analyze_trace
 from backend.polarization_export import bundle as _polarization_bundle
 
 __all__=['compare_optical_tables','example_table','fit_optical_table','film_from_fit','assign_fitted_material','ridge_from_fit','fit_bundle','new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','new_uniaxial_layout_project','evaluate_material','validate_material','analyze_probe_polarization','polarization_bundle']
+
+
+def fit_optical_table(request):
+    """Return the local fit, source holdouts and separately scoped transfer evidence."""
+    return with_qualification(_fit(request))
 
 
 def new_causal_film_project():

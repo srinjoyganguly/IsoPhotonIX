@@ -26,6 +26,8 @@ class MeasuredMaterialTests(unittest.TestCase):
     def test_silicon_transfer_requires_the_registered_model(self):
         inputs=dict(table=example_table(),method='continuous-variable-projection',weighting='absolute-and-relative')
         report=api.preview(inputs)
+        from isophotonix import materials
+        self.assertEqual(materials.fit_optical_table(inputs),report)
         self.assertTrue(report['qualified'])
         series,=report['qualification']['series']
         self.assertEqual((series['central'],series['endpoints']),(5,4))

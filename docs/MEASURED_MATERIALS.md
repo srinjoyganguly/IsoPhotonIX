@@ -1,5 +1,7 @@
 # Simulate measured silicon films and finite ridges
 
+Studio, `isophotonix material fit` and `isophotonix.materials.fit_optical_table` report the same evidence. The `qualified` flag covers interpolation within the input table. Inspect `qualification.series` for comparisons of extinction against other specimens. Each comparison checks both the central value and the uncertainty endpoints. When local poles differ beyond the registered tolerance, `state` is `unverified`. Any `archived_series` then describes only the historical fit. A missing comparison cannot count as a pass.
+
 Studio fits a passive dielectric to a local table of refractive index *n* and extinction coefficient *k*. Choose the measured-material starter in **New project**. Choose a published silicon table or load a JSON table containing a name, source, strictly increasing vacuum wavelengths in µm and paired *n* and *k*. Positive *k* means absorption for exp(−iωt). Each bundled table identifies its publication, transcription revision and license.
 
 1. Choose fixed candidate frequencies or continuous refinement and evaluate the held-out wavelengths. The remaining wavelengths determine at most two damped Lorentz oscillators. The plot distinguishes measured, fitted and withheld values. Relative absorption checks use a *k* floor of 10⁻⁴.

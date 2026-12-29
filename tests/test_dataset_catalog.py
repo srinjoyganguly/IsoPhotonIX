@@ -105,6 +105,19 @@ class DatasetCatalogTests(unittest.TestCase):
         self.assertEqual(row['bytes'], 612338)
         self.assertIn('/' + row['revision'] + '/' + ID, row['url'])
 
+    def test_native_ring_audit_restores_without_checkout_history(self):
+        from backend.dataset_catalog import restore_arrays
+        from hashlib import sha256
+        from workbench_build import FILES
+        name='docs/verification/ring-substructure-native-audit.json'
+        self.assertIn(name+'.gz',FILES)
+        (self.root/'docs/verification').mkdir(exist_ok=True)
+        with patch('backend.dataset_catalog.urlopen',side_effect=AssertionError('unexpected network')), \
+             patch('backend.dataset_catalog.subprocess.check_output',side_effect=AssertionError('unexpected Git')):
+            path,=restore_arrays(ROOT,self.root,identifier=name)
+        self.assertEqual(sha256(path.read_bytes()).hexdigest(),
+                         '43417f85fe5692545403c7b3dd980727329ef8bb4b2baae2e9deaa7cb30192c6')
+
     def test_historical_support_membership_cache_types_and_preserved_timing_sources(self):
         import hashlib
         rows=[r for r in catalog(ROOT).values() if r.get('collection')=='historical-validation-support']

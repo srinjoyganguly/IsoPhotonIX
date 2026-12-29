@@ -65,3 +65,24 @@ module.exports=async function checkNativeGuide(page, target, folder){
   console.log(JSON.stringify({target,id:start.id,actual:job.result.actual_device,
     steps:job.result.time_steps,duration_fs:job.result.actual_duration_fs,backend:job.result.meep_backend}));
 };
+
+// Point this at a disposable local data directory. This submits a real study.
+if (require.main===module) (async()=>{
+  const {chromium}=require('playwright');
+  const base=new URL(process.env.PHOTONICS_URL);
+  assert.equal(base.hostname,'127.0.0.1');
+  const target=process.env.PHOTONICS_TEST_TARGET;
+  assert.ok(['meep:cpu','meep:gpu'].includes(target),'Select PHOTONICS_TEST_TARGET explicitly');
+  const folder=path.resolve(process.env.PHOTONICS_ARTIFACT_DIR);
+  await require('node:fs/promises').mkdir(folder,{recursive:true});
+  const browser=await chromium.launch({headless:true});
+  try {
+    const page=await browser.newPage({viewport:{width:1540,height:940},acceptDownloads:true});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(base.href);
+    await page.getByRole('heading',{name:'Recent projects'}).waitFor();
+    await module.exports(page,target,folder);
+    assert.deepEqual(errors,[]);
+  } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});
