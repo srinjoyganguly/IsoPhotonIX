@@ -36,3 +36,11 @@ class RecommendationTruthTests(unittest.TestCase):
             self.assertIn("Meep CUDA",rec["reason"])
         with self.assertRaises(ValueError):
             probe_ports("meep","gpu")
+
+    def test_meep_readiness_requires_native_step_proof(self):
+        from backend.capabilities import _probe
+        from types import SimpleNamespace
+        process = SimpleNamespace(returncode=0,stdout='PROBE_JSON={"available":true,"actual_platform":"gpu"}')
+        with patch("backend.capabilities.interpreter",return_value="worker"), patch(
+                "backend.capabilities.subprocess.run",return_value=process):
+            self.assertFalse(_probe(("meep","gpu"))["available"])

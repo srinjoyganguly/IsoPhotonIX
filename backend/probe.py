@@ -127,7 +127,7 @@ if __name__ == "__main__":
             result = {"available": True, **probe(*sys.argv[1:3])}
     except Exception as exc:
         detail = str(exc).strip() or type(exc).__name__
-        if sys.argv[1:3] == ["fdtdx", "gpu"]:
+        if sys.argv[1:3] == ["fdtdx", "gpu"] and not detail.startswith("NVIDIA GPU is busy"):
             detail = "CUDA could not initialize. Check JAX/CUDA packages, the NVIDIA driver, and WSL GPU access. No CPU fallback was attempted. " + detail
         result = {"available": False, "reason": detail}
     print("PROBE_JSON="+json.dumps(result))

@@ -36,6 +36,10 @@ const { chromium } = require('playwright');
     await run.click();
     await page.locator('.status-tag.completed').waitFor({timeout:180000});
     await page.locator('.field-canvas').waitFor();
+    if (target === 'meep:gpu') {
+      const proof = await page.locator('.execution-proof').innerText();
+      assert.match(proof, /NVIDIA.*Meep 1\.37\.0.*960 CUDA steps · 0 CPU fallback steps/);
+    }
     assert.equal(await page.getByRole('tab', {name:'Ez field'}).getAttribute('aria-selected'), 'true');
     await page.locator('.field-canvas').hover();
     await page.screenshot({path:path.join(output,'02-real-fields.png'),fullPage:true});

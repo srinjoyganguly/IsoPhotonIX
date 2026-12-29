@@ -69,3 +69,16 @@ class MeepCuda(unittest.TestCase):
         slab.run(dict(config, device="cpu"), "/unused")
         evolve.assert_called_once()
         self.assertEqual(lock.call_count, 2)
+
+    def test_all_slab_exports_include_signed_zero(self):
+        import numpy as np
+        from scripts.check_meep_cuda_slab import compare, KEYS
+        values = {key:np.array([1.,0.]) for key in KEYS}
+        other = dict(values,frames=np.array([1.,-0.]))
+        checks = compare(values,other)
+        self.assertFalse(checks["frames"]["exact"])
+        self.assertTrue(checks["field"]["exact"])
+        with self.assertRaises(ValueError):
+            compare(values,dict(values,field=np.zeros(2)))
+        with self.assertRaises(ValueError):
+            compare(values,dict(values,epsilon=np.array([1.,np.nan])))

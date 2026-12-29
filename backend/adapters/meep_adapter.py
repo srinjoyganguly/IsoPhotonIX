@@ -69,7 +69,7 @@ def probe_cuda():
                       height_um=4, core_width_um=.6, core_index=2, cladding_index=1,
                       wavelength_um=1.55, pml_um=.75, resolution=16, duration_fs=20), None)
     return dict(version=row["versions"]["meep"], actual_platform="gpu",
-                **{k: row[k] for k in ("device_name", "actual_device", "meep_backend", "field_max_abs")})
+                **{k: row[k] for k in ("device_name", "actual_device", "meep_backend", "field_max_abs", "time_steps")})
 
 
 def run(config: dict, output_dir: Path) -> dict:

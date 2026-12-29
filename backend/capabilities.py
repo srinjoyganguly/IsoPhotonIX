@@ -29,7 +29,13 @@ def _probe(target):
         lines = [s[11:] for s in run.stdout.splitlines() if s.startswith("PROBE_JSON=")]
         if run.returncode or not lines:
             return {**base, "reason": clean_log((run.stderr or run.stdout)[-1800:]) or "Solver probe failed."}
-        return {**base, **json.loads(lines[-1])}
+        result = json.loads(lines[-1])
+        if target == ("meep","gpu") and result.get("available"):
+            from .solver_environment import native_target_matches
+            if (result.get("actual_platform") != "gpu"
+                    or not native_target_matches(dict(base,schema_version=1),result)):
+                return {**base,"reason":"Meep did not verify every step on CUDA."}
+        return {**base, **result}
     except subprocess.TimeoutExpired:
         return {**base, "reason": f"The local {solver}/{device} probe did not finish within {timeout} seconds. Retry when the workers are less busy."}
     except FileNotFoundError:
