@@ -1,0 +1,13 @@
+{
+  "question":"At the r32 500 to 460 nm silicon step (220 nm high, 1550 nm), can removing the absorber explain weak-port mismatch? Which spatial content must a junction correction supply?",
+  "design":"Seek the lossless third pole of each infinite oxide Yee lattice in the native real-index interval +/-0.004 via the third ascending contrast-matrix eigenvalue, 64 um z quadrature. Require a one-count inertia drop at +/-1e-6, spectral gaps exceeding the outgoing image bound and congruence error. Independently reconstruct unit forward E/H by 2D FFT in 24 and 32 um squares. Check physical curls <1e-6 at 32, identity and phase against all registered same-side signed r32 fields on the original 5 um aperture (overlap >=0.95, margin >=0.05).",
+  "junction":"Reproduce both r32 weak residuals and signed r,t. Keep that six-field E/H scale. Use only the parity-isolated weak pair in the new reciprocal junction. Compare signed r,t at +/-1.25 um to original EME and Meep. Retain continuity 0.10, flux excess and power disagreement 0.02, phase 0.08 rad, reflection absolute 0.01 and relative 25%, and all prior failed gates. No release.",
+  "test":"Refit both outgoing coefficients by least squares with arbitrary extra tangential E/H corrections supported either inside or outside the homogeneous oxide Yee light cone. Residual on complementary bins >0.10 excludes that support alone. Require agreement of QR/SVD floors within 1e-9 and check a real-space floor. Require changes across FFT boxes <=0.001 in floors and complex r,t or flag sensitivity. A discontinuous mask can introduce sampling sensitivity. This relaxation tests spatial support only, not the modal classification of inhomogeneous guides or radiated power.",
+  "pins":{
+    "scripts/outgoing_strip.py":"f1632804529642b2a66d6a1ace5c0a042482a860ab7851976e7c0be98f4af0ae",
+    "scripts/measure_matched_third_eme.py":"149f3edccb64169e9e970e8f6236fc4d35b8fc4a46249e59ceba5e44a7e5a234",
+    "backend/vector_eme.py":"c750806cc73fb8fb1a4a8c500d767c09a2a6fa228e700aeaffdee11485f5364b",
+    "docs/verification/vector-eme-matched-third-r32.json":"5d8c79d6dd19eb962b5e1cf04a0f04c6be542cfdf0a084e724a6781f736cd03b",
+    "docs/verification/vector-eme-third-meep-step-r32.json":"e746f7f0202c2975b6144917528599834f2678e3287e5807373cd48430a06d2c"
+  }
+}
