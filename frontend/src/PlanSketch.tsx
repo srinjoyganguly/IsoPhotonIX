@@ -10,6 +10,7 @@ type Drag = { kind: 'point'; pointerId: number; index: number; start: Vec2; orig
   | { kind: 'move'; pointerId: number; id: string; start: Vec2; anchor: Vec2; original: GeometryDocument };
 type Props = {
   scene: GeometryDocument; selectedId: string | null; onSelect: (id: string | null) => void;
+  previewIds?: ReadonlySet<string>;
   onApply: (document: GeometryDocument, message: string) => boolean;
 };
 const WIDTH = 800, HEIGHT = 438;
@@ -42,7 +43,7 @@ export function GeometryStage({children, ...props}: Props & {children: ReactNode
   </>;
 }
 
-function PlanSketch({scene, selectedId, onSelect, onApply}: Props) {
+function PlanSketch({scene, previewIds, selectedId, onSelect, onApply}: Props) {
   const [tool, setTool] = useState<Tool>('route');
   const [history, dispatch] = useReducer(pointHistory, undefined, () => initialPointHistory());
   const { points: placed, selected: selectedPoint } = history.present;
@@ -229,7 +230,8 @@ function PlanSketch({scene, selectedId, onSelect, onApply}: Props) {
     try {preview = routeOutline(tentative,Number(width),radius.trim()?Number(radius):NaN);}
     catch (reason) {previewProblem = (reason as Error).message;}
   } else if (tool === 'polygon') preview = tentative;
-  const visible = scene.objects.filter(o => o.visible).sort((a,b) => (a.position.z+a.size.z/2)-(b.position.z+b.size.z/2));
+  const visible = scene.objects.filter(o => previewIds ? previewIds.has(o.id) : o.visible)
+    .sort((a,b) => (a.position.z+a.size.z/2)-(b.position.z+b.size.z/2));
   const moved = new Set(member?.object_ids ?? (selectedId ? [selectedId] : []));
   const min = canvasPoint({x:-scene.domain.x/2,y:scene.domain.y/2});
   return <section className="plan-sketch" aria-label="XY layout editor"

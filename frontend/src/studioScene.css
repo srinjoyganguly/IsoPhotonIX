@@ -1,0 +1,162 @@
+.studio .studio-scene {
+  margin: 12px 8px 4px;
+  color: var(--ink);
+  font-size: 12px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.studio-scene .scene-query {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 34px;
+  gap: 5px;
+}
+.studio-scene .scene-search, .studio-scene .scene-filter {
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  background: var(--paper);
+}
+.studio-scene .scene-search {gap: 5px; padding: 0 6px;}
+.studio-scene .scene-filter {justify-content: center;}
+.studio-scene svg {flex-shrink: 0;}
+.studio .studio-scene input[type=search] {
+  min-width: 0;
+  width: 100%;
+  padding: 7px 0;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+.studio-scene input::placeholder {color: var(--muted); opacity: 1;}
+.studio-scene .scene-search:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.studio-scene kbd {
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 10px;
+  background: var(--soft);
+}
+@container (max-width: 190px) {
+  .studio-scene .scene-search kbd {display: none;}
+}
+.studio-scene .scene-filter:is(:hover,[aria-expanded=true],[data-active=true]) {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.studio-scene .scene-hint {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 2px 0;
+}
+.studio-scene .scene-filters {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--soft);
+  border-radius: 6px;
+}
+.studio-scene .scene-filters label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.studio-scene .scene-filters select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px;
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.studio-scene .scene-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 30px;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.studio-scene .scene-count button, .studio-scene .scene-reveal {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  background: transparent;
+  padding: 6px 1px;
+}
+.studio-scene .scene-reveal {
+  width: 100%;
+  border-radius: 5px;
+  background: var(--soft);
+  margin-bottom: 5px;
+}
+.studio-scene .scene-count button:hover, .studio-scene .scene-reveal:hover {text-decoration: underline;}
+.studio .studio-scene .geo-object-list {
+  min-height: 0;
+  max-height: clamp(150px,36vh,410px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+}
+.studio .studio-scene .geo-object-row {margin-bottom: 2px;}
+.studio .studio-scene .geo-object-row:not(.selected):hover {background: var(--soft);}
+.studio .studio-scene .geo-object-row.selected {border-color: var(--accent);}
+.studio .studio-scene .geo-object-select {gap: 6px; padding: 7px 5px; line-height: 1.4;}
+.studio .studio-scene .geo-object-select svg {color: var(--accent);}
+.studio .studio-scene .geo-object-select strong {font-weight: 600;}
+.studio .studio-scene .geo-object-select small {margin: 2px 0 0;}
+.studio .studio-scene .geo-object-select .scene-part {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+.studio .studio-scene .geo-visibility {padding: 8px 6px; color: var(--muted);}
+.studio .studio-scene .geo-visibility:enabled:hover {color: var(--accent);}
+.studio .studio-scene .geo-object-list button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 5px;
+}
+.studio .studio-scene .geo-object-row[data-preview=true]:not(.selected) {
+  border-color: var(--accent);
+  border-style: dashed;
+}
+.studio .studio-scene .geo-empty {padding: 10px 4px;}
+.studio .scene-isolation, .studio .button.scene-isolate[data-active=true] {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.studio .scene-isolation {
+  display: flex;
+  gap: 6px 12px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-radius: 6px;
+  margin: 0 0 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.studio .scene-isolation label {display: inline-flex; align-items: center; gap: 5px; cursor: pointer;}
+@media (max-width:650px) {
+  .studio .studio-scene .geo-visibility {padding: 11px;}
+  .studio-scene .scene-search, .studio-scene .scene-filter {min-height: 40px;}
+}

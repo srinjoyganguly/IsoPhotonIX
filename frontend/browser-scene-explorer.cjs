@@ -1,0 +1,85 @@
+// Call on a disposable project in Design, with both panels open.
+const assert = require('node:assert/strict');
+const {readFile} = require('node:fs/promises');
+
+module.exports = async function checkSceneExplorer(page) {
+  const button = name => page.getByRole('button',{name,exact:true});
+  const search = page.getByRole('searchbox',{name:'Find solids'});
+  const results = page.getByRole('list',{name:'Geometry objects'}).getByRole('listitem');
+  const inspector = page.getByLabel('Object name',{exact:true});
+  const visible = n => page.waitForFunction(count =>
+    document.querySelector('.geometry-3d-host canvas')?.dataset.visibleObjects === String(count), n);
+  const focused = () => page.locator('.scene-search input:focus').waitFor();
+  await page.getByRole('button',{name:/Ring & bus/}).click();
+  await visible(3);
+  await button('Hide Substrate').click();
+  await visible(2);
+  await page.locator('.panel-controls summary').click();
+  await page.getByRole('checkbox',{name:'Scene',exact:true}).uncheck();
+  await page.locator('.panel-controls summary').click();
+  await page.keyboard.press('/');
+  await focused();
+  await search.fill('Substrate 1.44');
+  await button('Filter solids').click();
+  const shape = page.getByRole('combobox',{name:'Shape',exact:true});
+  await shape.selectOption('ring');
+  assert.equal(await results.count(),0);
+  await shape.selectOption('box');
+  await page.getByRole('combobox',{name:'Saved visibility'}).selectOption('hidden');
+  assert.equal(await results.count(),1);
+  await search.press('Enter');
+  assert.equal(await inspector.inputValue(),'Substrate');
+  await button('Isolate selection').click();
+  await visible(1);
+  assert(await button('Show Substrate').isDisabled());
+  await button('Draw in XY').click();
+  assert.deepEqual(await page.locator('[data-plan-object]').evaluateAll(rows =>
+    rows.map(row=>row.dataset.planObject)), ['substrate']);
+  const [download] = await Promise.all([page.waitForEvent('download'),button('Export geometry').click()]);
+  const saved = JSON.parse(await readFile(await download.path(),'utf8'));
+  assert.deepEqual(saved.objects.map(o=>[o.id,o.visible]),[['substrate',false],['ring',true],['bus',true]]);
+  await button('3D view').click();
+  await search.press('Escape');
+  assert.equal(await results.count(),3);
+  await search.press('ArrowUp');
+  assert.equal(await inspector.inputValue(),'Bus waveguide');
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await inspector.inputValue(),'Ring core');
+  await visible(1);
+  await button('Restore view').click();
+  await visible(2);
+  await page.keyboard.press('Control+k');
+  await page.getByRole('button',{name:/Find a solid/}).click();
+  await focused();
+  await search.fill('BUS box');
+  assert.equal(await results.count(),1);
+  await button('Reveal selection').click();
+  assert.equal(await inspector.inputValue(),'Ring core');
+  await button('Undo').click();
+  await visible(3);
+  assert(await button('Redo').isEnabled());
+
+  // Import a local two-solid component fixture and search via both port and material.
+  const component = {id:'example',family:'preview',generator_version:1,parameters:{},material_id:'mat',
+    object_ids:['ring','bus'],placement:{x:0,y:0,z:0,rotation_deg:0},
+    ports:[{name:'test-port',x:-5,y:-2.05,z:0,angle_deg:180,width_um:.5}]};
+  const fixture = {...saved,schema_version:2,components:[component],
+    materials:[{id:'mat',name:'Example dielectric',reference_wavelength_um:1.55,model:'constant-nk',
+      n:saved.objects[1].refractive_index,k:0,source:'Test',notes:''}],
+    objects:saved.objects.map(o=>o.id==='substrate'?{...o,visible:true}:{...o,component_id:'example',material_id:'mat'})};
+  await page.getByLabel('Import geometry file').setInputFiles({
+    name:'example.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
+  await page.getByLabel('Select component',{exact:true}).waitFor();
+  await search.fill('test-PORT dielectric');
+  assert.equal(await results.count(),2);
+  await search.press('Enter');
+  await button('Isolate selection').click();
+  await visible(1);
+  await page.getByLabel('Include component').check();
+  await visible(2);
+  await button('Restore view').click();
+  await visible(3);
+  await button('Clear filters').click();
+  await button('Undo').click();
+  assert.equal(await page.getByLabel('Select component',{exact:true}).count(),0);
+};

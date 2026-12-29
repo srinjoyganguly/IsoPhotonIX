@@ -38,6 +38,11 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility, onHelp }: {
   const [visited, setVisited] = useState(waveBench);
   const [name, setName] = useState(project.name);
   const [commands, setCommands] = useState(false);
+  const [sceneRequest, setSceneRequest] = useState(0);
+  const findSolid = useCallback(() => {
+    setPage('design');
+    setSceneRequest(value => value + 1);
+  }, []);
   const downloaded = useRef<Project | null>(null);
   const [, refresh] = useState(0);
   const [fileBusy, setFileBusy] = useState(false);
@@ -70,6 +75,14 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility, onHelp }: {
   const canLeave = !saving && (!persistError || downloaded.current === project);
   useEffect(() => {
     function key(e: KeyboardEvent) {
+      if (page==='design' && e.key==='/' && !e.ctrlKey && !e.metaKey && !e.altKey &&
+          !e.defaultPrevented && !e.isComposing && !e.repeat && !document.querySelector('dialog[open]') &&
+          e.target instanceof HTMLElement && !e.target.isContentEditable &&
+          !e.target.closest('input, textarea, select, [role="textbox"]')) {
+        e.preventDefault();
+        findSolid();
+        return;
+      }
       if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
       const key = e.key.toLowerCase();
       const modal=document.querySelector('dialog[open]');
@@ -84,11 +97,12 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility, onHelp }: {
     function unload(e: BeforeUnloadEvent) { if (!canLeave) { e.preventDefault(); e.returnValue=''; } }
     window.addEventListener('keydown', key); window.addEventListener('beforeunload',unload);
     return () => { window.removeEventListener('keydown',key); window.removeEventListener('beforeunload',unload); };
-  }, [canLeave, save, onSelectFile]);
+  }, [canLeave, save, onSelectFile, page, findSolid]);
   function studies() { setVisited(true); setPage('studies'); }
   return <>
     {commands && <StudioCommands close={()=>setCommands(false)} commands={[
       {label:'Open design',run:()=>setPage('design')}, {label:'Configure studies and inspect results',run:studies}, {label:'Find a study by measurement',run:()=>setPage('recommend')},
+      {label:'Find a solid',shortcut:'/',run:findSolid},
       {label:'Save project file',shortcut:'Ctrl/⌘ S',run:save}, {label:'Open project file',shortcut:'Ctrl/⌘ O',run:onSelectFile,disabled:!canLeave},
       {label:'Studio help',run:onHelp}, {label:'Inspect local storage',run:onUtility}, {label:'Return to recent projects',run:onLeave,disabled:!canLeave},
     ]}/>}
@@ -101,7 +115,7 @@ function Session({ initial, theme, onLeave, onSelectFile, onUtility, onHelp }: {
       <button aria-pressed={page==='recommend'} onClick={()=>setPage('recommend')}>Find a study</button></nav><span role="status">{saving ? 'Saving in this browser…' : persistError ? 'Download to preserve edits' : 'Saved in this browser'}</span></div>
     {(persistError || fileError) && <p className="studio-error" role="alert">{persistError || fileError}</p>}
     <div hidden={page!=='design'}><Suspense fallback={<p role="status">Opening geometry editor…</p>}><GeometryEditor project={{ id:project.id,geometry:project.geometry,theme,mask:{process:project.process,gds_hierarchy:project.gds_hierarchy},
-        materialLibrary:[...(project.material_fit?[project.material_fit]:[]),...(project.material_library??[])],
+        sceneRequest,materialLibrary:[...(project.material_fit?[project.material_fit]:[]),...(project.material_library??[])],
         onImportFit:async(geometry,mask,inputs,solids,exploratory)=>{
           const before=current.current;
           const next=await request<Project>('/api/materials/fit/assign',{project:geometryUpdate(geometry,mask),inputs,object_ids:solids,allow_failed_fit:exploratory});

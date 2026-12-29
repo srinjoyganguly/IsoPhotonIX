@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { GeometryViewport } from './GeometryViewport';
+import { StudioScene } from './StudioScene';
 import { GeometryStage } from './PlanSketch';
 import { Study3DPanel } from './Study3DPanel';
 import { PublicBenchmarks } from './PublicBenchmarks';
@@ -70,6 +71,7 @@ function TextInput({ label, value, onCommit }: { label: string; value: string; o
 
 type ProjectGeometry = {
   id: string; geometry: GeometryDocument; mask: MaskContext;
+  sceneRequest: number;
   onChange: (geometry: GeometryDocument, mask: MaskContext) => void;
   materialLibrary?:MaterialOrigin[];
   onImportFit?:(geometry:GeometryDocument,mask:MaskContext,inputs:unknown,solids:string[],exploratory:boolean)=>Promise<GeometryDocument>;
@@ -110,6 +112,29 @@ export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConf
   const selected = scene.objects.find(object => object.id === selectedId);
   const component = scene.components?.find(instance => instance.id === selected?.component_id);
   const selectionName = component ? familyNames[component.family] ?? component.family : selected?.name;
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [isolation,setIsolation] = useState<'solid'|'component'>();
+  const previewIds = useMemo(() => {
+    if (!selected || !isolation) return;
+    return new Set(isolation==='component' && component ? component.object_ids : [selected.id]);
+  },[isolation,selected,component]);
+  // This projection is for rendering only. Keep edits, exports and undo on the complete scene.
+  const viewport = useMemo(() => !previewIds ? scene : {
+    ...scene, objects:scene.objects.map(o=>({...o,visible:previewIds.has(o.id)})),
+  },[previewIds,scene]);
+  useEffect(() => { setIsolation(undefined); },[resetKey]);
+  useEffect(() => {
+    if (!selected) setIsolation(undefined);
+    else if (!component && isolation==='component') setIsolation('solid');
+  },[selected,component,isolation]);
+  const handledRequest = useRef(0);
+  useLayoutEffect(() => {
+    if (!project?.sceneRequest || handledRequest.current===project.sceneRequest) return;
+    if (!sceneOpen) { setSceneOpen(true); return; }
+    handledRequest.current = project.sceneRequest;
+    searchRef.current?.focus();
+    searchRef.current?.select();
+  },[project?.sceneRequest,sceneOpen]);
 
   function inspectFieldStudy() {
     if (project) { project.onStudy(); return; }
@@ -286,6 +311,14 @@ export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConf
       const target = event.target;
       if (!editor || editor.closest('[hidden]') || event.defaultPrevented || event.isComposing || event.repeat || event.altKey) return;
       if (!(target instanceof Element)) return;
+      if (event.key==='Escape' && isolation && !event.ctrlKey && !event.metaKey &&
+          !document.querySelector('dialog[open]') &&
+          (target===document.body || editor.contains(target) && target.closest('.geo-workspace') &&
+           (!target.closest('input, textarea, select, [contenteditable], [data-sketch-history="active"]') || target===searchRef.current))) {
+        event.preventDefault();
+        setIsolation(undefined);
+        return;
+      }
       if (target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], .polygon-editor, .material-editor, [data-sketch-history="active"]')) return;
       if (target !== window.document.body && (!editor.contains(target) || !target.closest('.geo-workspace, .geo-document-bar, .port-alignment'))) return;
       const mod = event.ctrlKey || event.metaKey;
@@ -295,6 +328,7 @@ export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConf
       } else if (mod && ((key === 'z' && event.shiftKey) || (key === 'y' && !event.shiftKey)) && history.future.length) {
         event.preventDefault(); redo();
       } else if (!mod && !event.shiftKey && (key === 'delete' || key === 'backspace') && selected) {
+        if (target.closest('.studio-scene') && !target.closest('.geo-object-select')) return;
         event.preventDefault(); remove();
       }
     }
@@ -352,10 +386,13 @@ export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConf
             {scene.components.map((item, index) => <option key={item.id} value={item.id}>{index + 1}. {familyNames[item.family] ?? item.family} ({item.placement.x}, {item.placement.y} µm)</option>)}
           </select>
         </label>}
-        <div className="geo-object-list" role="list" aria-label="Geometry objects">{scene.objects.map(object => <div role="listitem" className={`geo-object-row ${selectedId === object.id ? 'selected' : ''}`} key={object.id}>
+        {project ? <StudioScene key={resetKey} scene={scene} selectedId={selectedId} families={familyNames}
+          searchRef={searchRef} previewIds={previewIds} onSelect={setSelectedId}
+          onVisibility={object=>apply({...scene,objects:scene.objects.map(o=>o.id===object.id?{...o,visible:!o.visible}:o)})}/>
+        : <div className="geo-object-list" role="list" aria-label="Geometry objects">{scene.objects.map(object => <div role="listitem" className={`geo-object-row ${selectedId === object.id ? 'selected' : ''}`} key={object.id}>
           <button className="geo-object-select" aria-pressed={selectedId === object.id} onClick={() => setSelectedId(object.id)}><span className="geo-shape-symbol">{object.kind === 'box' ? '▱' : object.kind === 'ring' ? '◎' : object.kind === 'polygon' ? '⬡' : '◉'}</span><span>{object.name}<small>{object.kind} · n = {object.refractive_index}{object.component_id?' · component':''}</small></span></button>
           <button className="geo-visibility" aria-label={`${object.visible ? 'Hide' : 'Show'} ${object.name}`} title={`${object.visible ? 'Hide' : 'Show'} in viewport`} onClick={() => apply({ ...scene, objects: scene.objects.map(item => item.id === object.id ? { ...item, visible: !item.visible } : item) })}>{object.visible ? '◉' : '○'}</button>
-        </div>)}{!scene.objects.length && <p className="geo-empty">Your scene is empty. Add a shape below.</p>}</div>
+        </div>)}{!scene.objects.length && <p className="geo-empty">Your scene is empty. Add a shape below.</p>}</div>}
         <div className="geo-add"><select aria-label="New shape" value={addKind} onChange={e => setAddKind(e.target.value as GeometryObject['kind'])}><option value="box">Box</option><option value="cylinder">Cylinder</option><option value="ring">Ring</option><option value="polygon">Polygon prism</option></select><button className="button secondary compact" onClick={addObject} disabled={scene.objects.length >= (scene.schema_version===2?GEOMETRY_LIMITS.maxV2Objects:GEOMETRY_LIMITS.maxObjects)}>+ Add</button></div>
         <div className="geo-tree-note">Select a solid in the list or viewport. Deleting a component removes its solids, ports and incident connections. Visibility affects the preview only.</div>
       </aside>
@@ -365,14 +402,22 @@ export function GeometryEditor({ slabConfig, onSimulation, project }: { slabConf
             {component && <span>{component.object_ids.length} {component.object_ids.length === 1 ? 'solid' : 'solids'} · {component.ports.length} {component.ports.length === 1 ? 'port' : 'ports'}</span>}
           </div>
           <div className="geo-edit-buttons">
+            {project && <button type="button" className="button secondary compact scene-isolate" disabled={!selected}
+              data-active={!!previewIds} title={previewIds?'Restore saved visibility (Esc)':'Preview just the selected solid in 3D and XY'}
+              onClick={()=>setIsolation(previewIds?undefined:'solid')}>{previewIds?'Restore view':'Isolate selection'}</button>}
             <button className="button secondary compact" onClick={undo} disabled={!history.past.length} title="Undo design edit (Ctrl/⌘+Z). This tab keeps up to 50 edits; recent history can survive a reload." aria-keyshortcuts="Control+Z Meta+Z">Undo</button>
             <button className="button secondary compact" onClick={redo} disabled={!history.future.length} title="Redo design edit (Ctrl/⌘+Shift+Z or Ctrl+Y)" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y">Redo</button>
             <button className="button secondary compact geo-delete-selection" onClick={remove} disabled={!selected} title={component ? 'Delete this component, all its solids and ports (Delete)' : 'Delete the selected object (Delete)'} aria-keyshortcuts="Delete Backspace">Delete {component ? 'component' : 'object'}</button>
           </div>
         </div>
     {message && <div className="geo-message geo-notice" role="status"><span>{message}</span><button aria-label="Dismiss geometry notice" onClick={() => setMessage('')}>×</button></div>}
-        <GeometryStage scene={scene} selectedId={selectedId} onSelect={setSelectedId} onApply={apply}>
-          <GeometryViewport theme={project?.theme} document={scene} selectedId={selectedId} onSelect={setSelectedId} resetKey={resetKey}/>
+        {previewIds && <div className="scene-isolation">
+          <span role="status">Isolated preview · {previewIds.size} of {scene.objects.length} solids. Saved visibility is unchanged.</span>
+          {component && component.object_ids.length>1 && <label><input type="checkbox" checked={isolation==='component'}
+            onChange={e=>setIsolation(e.target.checked?'component':'solid')}/> Include component</label>}
+        </div>}
+        <GeometryStage scene={scene} previewIds={previewIds} selectedId={selectedId} onSelect={setSelectedId} onApply={apply}>
+          <GeometryViewport theme={project?.theme} document={viewport} selectedId={selectedId} onSelect={setSelectedId} resetKey={resetKey}/>
         </GeometryStage>
         {!project && <div className="geo-science-boundary"><div><strong>{scene.mode === 'slab-preview' ? 'Extruded view of the 2D slab' : '3D geometry'}</strong><p>{scene.mode === 'slab-preview' ? 'The slab solver is invariant along z. The displayed thickness is illustrative and does not change its physics.' : 'The field study checks the geometry and mesh before each run. A single taper uses matched access guides. A passive layout uses the finite geometry you drew.'}</p></div><button onClick={onSimulation}>Open tested 2D simulation →</button></div>}
         <div className="geo-status" role="status"><span>{project ? 'Dimensions in µm' : saveState}</span><span>X propagation · Y lateral · Z vertical</span></div>
