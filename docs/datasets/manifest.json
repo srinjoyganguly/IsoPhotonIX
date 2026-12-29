@@ -3833,6 +3833,18 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-29",
       "lossless_offline_copy": "docs/verification/v014-gpu-performance.csv.gz"
+    },
+    {
+      "path": "docs/verification/ring-substructure-native-audit.json",
+      "revision": "d1d7542c7028f52feb5f765a8704fa514e35b551",
+      "title": "Native ring substructure audit at 1550 nm",
+      "bytes": 62546,
+      "sha256": "43417f85fe5692545403c7b3dd980727329ef8bb4b2baae2e9deaa7cb30192c6",
+      "git_blob": "b7c0e03862745fa62b28855e7e31506814c4a865",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/ring-substructure-native-audit.json.gz"
     }
   ],
   "calibration_arrays": {

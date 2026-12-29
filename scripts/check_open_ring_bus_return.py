@@ -1,5 +1,7 @@
 """Measure the coherent change to a saved open semicircle's return when its bus is present."""
 import argparse
+import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -135,8 +137,11 @@ def run(data,output):
                 row.update(matched_duration_complex_drift=duration,resolution_amplitude=3*bound,
                     differential_resolved=bool(stable and abs(row['delta'])>3*bound))
                 details[f'{label}-{case}-{i}']={s:row.pop(s) for s in ('devices','reference','reference_return')}
-    audit=ROOT/'docs/verification/ring-substructure-native-audit.json'
-    by_receipt={r['receipt_sha256']:r for r in json.loads(audit.read_bytes())['centre_checks']}
+    audit=gzip.decompress((ROOT/'docs/verification/ring-substructure-native-audit.json.gz').read_bytes())
+    audit_sha=sha256(audit).hexdigest()
+    if audit_sha!='43417f85fe5692545403c7b3dd980727329ef8bb4b2baae2e9deaa7cb30192c6':
+        raise ValueError('Changed independent 1550 nm audit.')
+    by_receipt={r['receipt_sha256']:r for r in json.loads(audit)['centre_checks']}
     maximum_independent_error=0.
     columns=['wavelength_nm','bare','with_bus','delta','bare_return_power','with_bus_return_power','delta_squared','interference',
              'same_record_controls','window_drift','matched_duration_complex_drift','resolution_amplitude','differential_resolved']
@@ -153,7 +158,7 @@ def run(data,output):
     dfile=data/'ring-upper-response'/'historic-open-return-constraints.json';dfile.parent.mkdir(parents=True,exist_ok=True)
     dfile.write_text(json.dumps(serial(details),separators=(',',':'),allow_nan=False)+'\n')
     output.write_text(json.dumps(serial(dict(protocol_sha256=digest(PROTOCOL),script_sha256=digest(__file__),cases=results,
-        spectral_columns=columns,independent_1550_audit_sha256=digest(audit),independent_1550_max_complex_residual=maximum_independent_error,
+        spectral_columns=columns,independent_1550_audit_sha256=audit_sha,independent_1550_max_complex_residual=maximum_independent_error,
         plane_eligibility=check_planes(data),local_diagnostics_sha256=digest(dfile),local_diagnostics_name=dfile.name,
         note='Computed from historic GPU fields; no additional Maxwell integration. The source cutoff and saved time windows are physical experiment settings. Complex coefficients use [real,imaginary].')),separators=(',',':'),allow_nan=False)+'\n')
 
