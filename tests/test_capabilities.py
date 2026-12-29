@@ -7,6 +7,8 @@ class RecommendationTruthTests(unittest.TestCase):
     def test_doctor_separates_meep_cuda_probes(self):
         import json
         from io import StringIO
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
         from isophotonix.cli import main
 
         def ready(n):
@@ -14,7 +16,8 @@ class RecommendationTruthTests(unittest.TestCase):
 
         gpu = dict(solver="meep",device="gpu",device_name="NVIDIA",volume=ready(12),**ready(7))
         def doctor(*flags):
-            with patch.dict("os.environ"), patch("sys.stdout",StringIO()) as out, patch(
+            with TemporaryDirectory() as root, patch("isophotonix._resources.activate_backend",
+                    return_value=Path(root)), patch.dict("os.environ"), patch("sys.stdout",StringIO()) as out, patch(
                     "backend.capabilities.capabilities",return_value={"targets":[gpu]}):
                 main(["doctor","--data-dir",".",*flags])
                 return out.getvalue()

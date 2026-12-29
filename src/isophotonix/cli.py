@@ -292,7 +292,7 @@ def main(argv=None):
         except (ValueError, OSError) as exc:
             parser.exit(1, f'Could not compare propagation: {exc}\n')
         return 0
-    if not (resources / 'frontend/dist/index.html').is_file():
+    if args.command in ('web', 'desktop') and not (resources / 'frontend/dist/index.html').is_file():
         parser.exit(1, 'The compiled interface is missing. Reinstall the built IsoPhotonIX wheel.\n')
     # The application source lives in a private package resource tree. Numerical
     # subprocesses run with that tree as their cwd and resolve the same sources.
