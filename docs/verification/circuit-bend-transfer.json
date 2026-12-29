@@ -1,0 +1,9 @@
+{
+  "question":"Does replacing the remaining bend diagonals recover the signed FDTDX versus Meep excess phase on both original grids?",
+  "scope":"Independent r16/r20 left_upper cap300 devices from the prior paired protocols. Keep their null, xy-cut and straight references fixed. Use each original inverse matrix with xy and yx removed. Transfer all three FDTDX inverse diagonals on turning sections 1 to 3.25 um from either coupler centre, one-cell axial flank, |y|<=2, |z|<=0.5. Keep port modes and time steps native.",
+  "preflight":"Before any launch require exact mask hash, integer stagger registration, z parity, original tensor hash, straight controls and readback. Retain failed or incomplete stages.",
+  "gates":"Same settling and strength rules. Predict negative shifts for bar, cross and both parities. Require all excess residuals <=.12 rad and separately test full signed raw and straight-phase-referenced transmission with original power, complex, strong phase and weak gates. Report all four-port differences from null and cut. No tuning.",
+  "r20":"31620391e95baecec6f0f94ae95360150192aba23604c2149a30d8010fafd9a3",
+  "results":"1589e8c2711d1108ecc6241224e4cfbc0f06bead6f3e8e090310a8d9db6a77a6",
+  "gap":"c99d434ec7240126b31b158c02e566d33aa20aebe9d077bfb2f82842a690b013"
+}
