@@ -1,0 +1,18 @@
+{
+  "schema": "isophotonix-lossy-origin-v1",
+  "question": "Does sharing physical interface fractions still stabilise the targeted mode on independently shifted grids? Does moving the absorber out change the signed lossless result?",
+  "fixed": "Inherit vector-lossy-interface and vector-lossy-target. Local CPU Tidy3D 2.11.2. Single double-precision x-directed mode near 1.80 at 1.55 um. Silicon 500 by 220 nm at the origin in oxide, unchanged material indices, k=0 and 0.001. PML width 0.4 um on each transverse side. Full 3 um span.",
+  "design": "For r=40 and 80 cells/um cross all y,z offsets in {0,0.25,0.5} nominal cells. Translate the fitted boundaries by q/r um within |axis|<=0.65 um, taper displacement linearly to zero at 1.1 um, keep the outer grid fixed. Replay (0,0) from the pinned interface report with its binary controls. For other shifts compare the SDK box and physical fractions on the same lattice. Verify all component samples within 2e-5 complex absolute and fraction-weighted areas within 1e-12 um2 of 0.110. Record binary areas independently.",
+  "checks": "Use fixed 81 by 49 E/H aperture and two quadratures. Require balanced overlap >=0.95 against same-k native r40, native same r and original binary same r, within each k pair and per contrast. Withhold loss on failure. Report signed 2*k0*Im(n_eff at k=0) and incremental 2*k0*delta Im(n_eff) in inverse um, k0=2*pi/1.55. Index error <=0.5% for both k. Increment error <=5% vs same-resolution native with external denominator. For each like shift compare r40 to r80 with finer denominator. Compare all distinct origins at fixed r in increasing (y,z) order with second denominator. Internal index limit 0.5% and increment limit 3%. Require all, no offset selection.",
+  "secondary": "At (0,0) and (0.5,0.5) repeat both fractional pairs at each r in a 5 um span. Compare 3 to 5 um with larger denominator and internal limits. Test whether absolute background decreases, retain signs with no absolute leakage claim. At (0.5,0.5), span 3 um, each r, repeat fractional k=0 with real core index +/-0.001. Require identity against nominal, native and each other. Compare 2*k0*0.001 times central real derivative with direct increment to 5%. No inference beyond this guide and targeted branch.",
+  "pins": {
+    "docs/verification/vector-lossy-interface-protocol.json": "21b5ec10a5aba020b4cfbfe963ec57a8ae9e57b06d86bf7cc75bbe3e61aa9399",
+    "docs/verification/vector-lossy-interface.json.gz": "0bb85d4ce750201ea13ac4f70122bfc3c5e6519976a16c1f5970f8c0f4d2dc2b",
+    "docs/verification/vector-lossy-target-protocol.json": "0ae824eb5eaf6e8183a9e8ee70748c83309d8aa67e91b6efad83d3770ce13d9f",
+    "scripts/check_lossy_interface.py": "8013e6e32349bf5082916f1cab3f8fa02363245663257d58d6110fb9221dee1c",
+    "scripts/measure_lossy_target.py": "c3564b042cf894c6f8c1cd0b37fcb739335d08b2b6e54b37ddc29f898f75898a",
+    "scripts/reduce_lossy_target.py": "8968b3d2202ebab32aedd20e70ff66c260e236568aec819c24a518639e2b3a71",
+    "scripts/check_open_lossy_tidy.py": "051c6d0c10ca8de087083d276869f3d4135ff56001e1992df553dd4b0ed074f7",
+    "scripts/track_open_lossy_tidy.py": "e3993ca6a0d1cd41a2bcd0f17e166cc36e2bd7df4d25d5ba053958c6762b7b6d"
+  }
+}
