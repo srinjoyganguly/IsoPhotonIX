@@ -51,6 +51,7 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
     if study in studies.ETCH and nm not in (20,40):
         raise ValueError("Etch study requires the 20 nm tooth mesh or 40 nm admission ladder.")
     etch = studies.module(study) if study in studies.ETCH and layout == "tidy3d" and nm == 20 else None
+    transverse = study==studies.TRANSVERSE and etch is not None
     focusing=layout in ('lumerical','ansys-compact')
     if focusing:
         from scripts import metric_focusing_setup as fiber
@@ -65,11 +66,15 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
             x=studies.mesh_x(x,m,nm,study)
         if etch:
             old_z = etch.vertical(old_z, study)
+        if transverse:
+            y=etch.lateral(y)
         z,upper_i=center_observation(old_z)
         axes=(x,y,z)
     shape=tuple(len(a)-1 for a in axes)
     mid=shape[1]//2
     mirror=domain=='mirror-y'
+    if transverse and not mirror:
+        raise ValueError("Transverse control requires y mirror")
     native_axes=(x,y[mid:] if mirror else y,z)
     native_shape=tuple(len(a)-1 for a in native_axes)
     target=jax.devices(backend)[0]
@@ -84,7 +89,7 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
     time_limit=m['max_time_fs']*1e-15 if layout in ('tidy3d','lumerical') else (720.e-15 if stage=='settling' else 160.e-15)
     if study in studies.TERMINALS and layout=='tidy3d':
         time_limit=3600.e-15
-    if study==studies.COLLECTION and etch:
+    if study in studies.COLLECTIONS and etch:
         time_limit=etch.CONFIG_FS*1e-15
     cfg=fdtdx.SimulationConfig(time=time_limit,grid=grid,backend=backend,
                                courant_factor=etch.courant(grid) if etch else .96,dtype=jnp.float32,
@@ -108,6 +113,9 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
     def coords(key,value):
         return int(np.argmin(abs(axes[key][:-1]-value)))
     xin0,xin1=interior[0];yi0,yi1=interior[1]
+    if transverse:
+        yi0,yi1=yi0+etch.PAD,yi1-etch.PAD
+    uy0,uy1=(yi0-etch.WIDE,yi1+etch.WIDE) if transverse else (yi0,yi1)
     def clipx(c,hw):
         return max(xin0,coords(0,c-hw)),min(xin1,coords(0,c+hw)+1)
     if focusing:
@@ -121,7 +129,7 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
     else:
         sx0,sx1=clipx(m['beam_x'],2*m['waist'])
         sx2,sx3=clipx(m['beam_x'],2.2*m['waist'])
-        if study==studies.COLLECTION and layout=='tidy3d':
+        if study in studies.COLLECTIONS and layout=='tidy3d':
             sx2=studies.module(study).extend(x,xin0,sx2)
         sy0,sy1=indices(y,-1,1)
         sz0,sz1=indices(z,.13-.78,.13+.78)
@@ -155,7 +163,7 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
         add(fdtdx.PhasorDetector(name=name,partial_grid_shape=dims,wave_characters=freqs,scaling_mode='pulse',
                                 exact_interpolation=True),start)
     add(source,(sx0,yi0,coords(2,m['source_z'])))
-    detector('upper',(sx2,yi0,upper_i),(sx3-sx2,yi1-yi0,1))
+    detector('upper',(sx2,uy0,upper_i),(sx3-sx2,uy1-uy0,1))
     if role=='device':
         detector('output',(outx,sy0,sz0),(1,sy1-sy0,sz1-sz0))
     if layout in ('tidy3d','lumerical') or stage=='settling':
@@ -177,11 +185,15 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
             planes=(materials(m,native_axes,component,role=='reference') if focusing else permittivity_planes(native_axes,component,layout))
             for k,v in enumerate(planes):
                 inv[component,:,:,k]=v
+        if transverse:
+            common_eps = array_sha(inv[:,:,:-etch.PAD])
         eps_sha=array_sha(inv)
         arr=arr.aset('inv_permittivities',jax.device_put(inv,target))
         del inv
     else:
         eps_sha=array_sha(np.asarray(arr.inv_permittivities))
+        if transverse:
+            common_eps=array_sha(np.asarray(arr.inv_permittivities)[:,:,:-etch.PAD])
     arr,native,_=fdtdx.apply_params(arr,native,params,key)
     if arr.fields.E.device!=target:
         raise ValueError('Allocated electromagnetic arrays left the requested target.')
@@ -206,6 +218,8 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
                   observation_implementation_sha256=sha(ROOT/'scripts/metric_observation_plane.py'))
     if study is not None:
         metadata.update(studies.provenance(study,PROTOCOL,sha))
+    if transverse:
+        metadata["common_epsilon_sha256"]=common_eps
     if etch:
         if cfg.time_step_duration != etch.DT:
             raise ValueError("Native timing changed on placement.")
@@ -215,7 +229,7 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
         count = lambda i, end: positive_count(i, end-i, mid) if mirror else end-i
         expected = {
             "beam": ((sx0,sx1), (y0,y0+yi1-(mid if mirror else yi0)), (sheet_z,sheet_z+1)),
-            "upper": ((sx2,sx3), (y0,y0+count(yi0,yi1)), (upper_i,upper_i+1))}
+            "upper": ((sx2,sx3), (y0,y0+count(uy0,uy1)), (upper_i,upper_i+1))}
         if role == "device":
             guide_y = 0 if mirror else sy0
             expected["output"] = ((outx,outx+1), (guide_y,guide_y+count(sy0,sy1)), (sz0,sz1))
@@ -229,7 +243,7 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
                         fiber_phase_index=phase_index,nominal_tooth_count=m['teeth'],
                         source_center_x_um=m['beam_x'],source_center_y_um=0.)
         metadata['protocol_sha256']=sha(ROOT/'docs/verification/finite-fiber-ansys-metric-protocol.json')
-    positions=dict(mirror_middle=mid,upper_y_start=yi0,port_y_start=sy0,upper_x_edges_um=x[sx2:sx3+1],upper_y_edges_um=y[yi0:yi1+1],port_y_edges_um=y[sy0:sy1+1],
+    positions=dict(mirror_middle=mid,upper_y_start=uy0,port_y_start=sy0,upper_x_edges_um=x[sx2:sx3+1],upper_y_edges_um=y[uy0:uy1+1],port_y_edges_um=y[sy0:sy1+1],
                    port_z_edges_um=z[sz0:sz1+1],edges_x_um=x,edges_y_um=y,edges_z_um=z,wavelength_um=WL)
     if layout in ('tidy3d','lumerical') or stage=='settling':
         schedule=np.flatnonzero(np.asarray(native['energy']._is_on_at_time_step_arr))
@@ -257,7 +271,7 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
         from scripts.finite_metric_admission import accept
         accept(admission,nm,role,layout,study)
     target=jax.devices(device)[0]
-    if device=='gpu' and study==studies.COLLECTION:
+    if device=='gpu' and study in studies.COLLECTIONS:
         probe=(jax.device_put(np.arange(4),target)**2).block_until_ready()
         if 'NVIDIA' not in target.device_kind or probe.device!=target or int(probe.sum())!=14:
             raise RuntimeError('Failed explicit NVIDIA placement check')
@@ -266,7 +280,7 @@ def run(layout,nm,role,device,stage,output,admission=None,domain='mirror-y',max_
     with jax.default_device(setup):
         _,cfg,key,native,arrays,m,coords=make(layout,nm,role,setup.platform,stage,domain,study)
         state=(jnp.array(0,dtype=jnp.int32),arrays)
-    if study==studies.COLLECTION and stage=='run':
+    if study in studies.COLLECTIONS and stage=='run':
         studies.module(study).check_native(output.resolve().parents[2],m,coords)
     shape=m['half_y_shape']
     def evolve(st,last):

@@ -1,15 +1,19 @@
 """Registered variants of the straight grating with distinct physical inputs and memory evidence."""
 from pathlib import Path
 
-from scripts import metric_taper_refinement, metric_terminal_control, metric_etch_refinement, metric_collection
+from scripts import metric_taper_refinement, metric_terminal_control, metric_etch_refinement, metric_collection, metric_transverse
 
 TERMINALS = metric_terminal_control.STUDIES
 TAPER = metric_taper_refinement.STUDY
 COLLECTION = metric_collection.STUDY
-ETCH = (*metric_etch_refinement.STUDIES, COLLECTION)
+TRANSVERSE = metric_transverse.STUDY
+COLLECTIONS = (COLLECTION, TRANSVERSE)
+ETCH = (*metric_etch_refinement.STUDIES, *COLLECTIONS)
 
 
 def module(study):
+    if study == TRANSVERSE:
+        return metric_transverse
     if study == COLLECTION:
         return metric_collection
     if study in ETCH:
