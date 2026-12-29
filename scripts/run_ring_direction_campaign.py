@@ -78,8 +78,10 @@ def complete(data,case,stage,geometry):
 def device_sample():
     fields=('memory.used','memory.free','utilization.gpu','power.draw','temperature.gpu','clocks.sm')
     binary=shutil.which('nvidia-smi') or '/usr/lib/wsl/lib/nvidia-smi'
+    # Under WSL a busy device can take more than three seconds to answer.
+    # Preserve every timeout as an error, even on a successful propagation.
     out=subprocess.check_output([binary,'--query-gpu='+','.join(fields),'--format=csv,noheader,nounits'],
-                                text=True,timeout=3,stderr=subprocess.DEVNULL)
+                                text=True,timeout=15,stderr=subprocess.DEVNULL)
     rows=out.strip().splitlines()
     if len(rows)!=1:raise ValueError('The campaign monitors exactly one physical GPU.')
     values=[]

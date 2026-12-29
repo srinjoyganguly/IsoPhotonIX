@@ -15,12 +15,15 @@ from scripts.reduce_ring_junction import bend, fit, sha, WINDOWS
 def stage(data, mesh, role):
     record = run.validate(data,mesh,role)
     file = data/f"r{mesh}-{role}.json"
-    events = [json.loads(p.read_bytes()) for p in data.glob(file.stem+"-*.telemetry.json")]
-    event, = [e for e in events if e["stage_sha256"]==sha(file) and e["returncode"]==0]
+    events = [(p,json.loads(p.read_bytes())) for p in data.glob(file.stem+"-*.telemetry.json")]
+    (telemetry,event), = [(p,e) for p,e in events if e["stage_sha256"]==sha(file) and e["returncode"]==0]
+    log = telemetry.with_suffix("").with_suffix(".log")
     if not event["samples"] or event["errors"]:
         raise ValueError("Incomplete board telemetry")
     record.update(receipt_sha256=sha(file),worker_wall_seconds=event["wall_s"],
-                  board_peak_mib=max(q[1] for q in event["samples"]))
+                  board_peak_mib=max(q[1] for q in event["samples"]),
+                  telemetry_sha256=sha(telemetry),log_sha256=sha(log),
+                  cuda_allocation_failures=log.read_bytes().count(b"CUDA_ERROR_OUT_OF_MEMORY"))
     with np.load(file.with_suffix(".npz")) as f:
         raw = {k:f[k] for k in ("time_um_c","cuts","projections","basis_E_0","basis_H_0","ui","zi","xyz_grid")}
     t, cuts = raw["time_um_c"], raw["cuts"]
