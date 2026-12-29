@@ -39,6 +39,19 @@ class OpticalExport(unittest.TestCase):
             rail=tables["circuit-rail-offset"]
             self.assertEqual(Counter(r["stability"] for r in rail),{"fail":22,"pass":18})
             transverse = tables["finite-fiber-transverse"]
+            axial=tables["finite-fiber-axial30"]
+            self.assertEqual([r["wave_nm"] for r in axial],[1500,1525,1550,1575,1600])
+            self.assertEqual([r["wave_nm"] for r in axial if r["throughout"]=="fail"],[1500,1550,1575])
+            self.assertEqual([r["wave_nm"] for r in axial if r["nominal"]=="fail"],[1500])
+            self.assertEqual(Counter(r["amplitude"] for r in axial),{"pass":1,"fail":4})
+            self.assertEqual(Counter(r["return_phase"] for r in axial),{"pass":3,"fail":1,"ineligible":1})
+            for row in axial:
+                self.assertEqual((row["power"],row["phase"]),("pass","fail"))
+                for key in ("direct","common"):
+                    self.assertEqual(row[key+"_forecast"],"pass")
+                    self.assertLess(abs(row[key+"_residual_rad"]),.0081)
+                    obs=row["guide_phase_rad" if key=="direct" else "common_phase_rad"]
+                    self.assertAlmostEqual(row[key+"_residual_rad"],obs-row["forecast_rad"])
             for case in ("domain","aperture"):
                 rows=[r for r in transverse if r["test"]==case]
                 self.assertEqual([r["wave_nm"] for r in rows],[1500,1525,1550,1575,1600])
@@ -49,7 +62,7 @@ class OpticalExport(unittest.TestCase):
                     self.assertAlmostEqual(r["incident_delta_pp"]+r["guided_delta_pp"],r["direct_delta_pp"])
                     if case=="aperture":
                         self.assertAlmostEqual(r["guided_change"],0.,places=11)
-            for r in tables["finite-fiber-collection"]+transverse:
+            for r in tables["finite-fiber-collection"]+transverse+axial:
                 self.assertEqual(r["return_phase"]=="ineligible",r["return_phase_rad"] is None)
                 self.assertEqual(r["nominal"]=="pass",abs(r["vendor_error_pp"])<=2
                                  and r["nominal"]!="ineligible")
@@ -133,6 +146,7 @@ class OpticalExport(unittest.TestCase):
                          "ring-box-protocol.json","tir-readout.json.gz","silicon-midpoints-forecast.json.gz",
                          "vector-outgoing-contour.json","circuit-rail-conforming-protocol.json","circuit-rail-split.json.gz",
                          "finite-fiber-transverse.json.gz","finite-fiber-transverse-protocol.json",
+                         "finite-fiber-axial30.json.gz","finite-fiber-axial30-forecast.json",
                          "strip-yee-boundary-protocol.json","vector-lossy-origin.json.gz",
                          "vector-lossy-thickness-protocol.json","circuit-rail-transfer.json.gz"):
                 path=root/name

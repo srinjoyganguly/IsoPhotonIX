@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "finite-fiber-axial30":"76d0a4e0dddb3b48ca25a14bb8beecda1e1460063e6712e79197237a10fdb4d5",
     "silicon-intersections":"cf9684aeca4aff7360e763047cc5445af4c0d5c75b8ddcfb7b86b485aefe339a",
     "vector-eme-weak-poles":"575c3ca2dece117e444b4ddb010cc1db70422e6ec86c08f782b401937642c64f",
     "circuit-bend-xy":"374f87b078de1736b7df4912555485375ef23f559dbde6d4add046591ba10fee",
@@ -165,7 +166,8 @@ def fine_rail_rows(study):
 
 
 def grating_rows(study):
-    contrasts = ((("domain","common"),("aperture","wide")) if "wide" in study
+    contrasts = ((("axial","refined"),) if "axial" in study else
+                 (("domain","common"),("aperture","wide")) if "wide" in study
                  else (("aperture","at_1920"),("duration","at_2520")))
     for test,key in contrasts:
         end = study[key]
@@ -176,7 +178,13 @@ def grating_rows(study):
             power = a["power_available"][i] and b["power_available"][i]
             phase = a["phase_available"][i] and b["phase_available"][i]
             ok = end["temporal_aperture_power_qualified"][i]
-            budget = power_budget(comparison,i) if "wide" in study else {}
+            budget = power_budget(comparison,i) if "wide" in study or test=="axial" else {}
+            if test=="axial":
+                budget["forecast_rad"] = study["prediction"]["forecast_rad"][i]
+                for label,projection in (("direct",a),("common",b)):
+                    check = projection["prediction"]
+                    budget[label+"_residual_rad"] = check["residual_rad"][i]
+                    budget[label+"_forecast"] = verdict(check["passed"][i],check["available"][i])
             yield dict(test=test,wave_nm=wave*1000,guide_power=end["power"][i],**budget,
                        direct_delta_pp=a["power_delta_pp"][i],common_delta_pp=b["power_delta_pp"][i],
                        power=verdict(comparison["joint"]["power_pass"][i],power),
@@ -478,6 +486,7 @@ def gap_rows(study):
 
 
 READERS = {
+    "finite-fiber-axial30":(grating_rows,5),
     "silicon-intersections":(feasibility_rows,428), "vector-eme-weak-poles":(weak_rows,4),
     "circuit-bend-xy":(bend_rows,12),
     "ring-pulse":(pulse_rows,72), "meep-volume":(volume_rows,8),
@@ -512,7 +521,8 @@ def inputs(root):
     names = [name for key in STUDIES for name in (key+".json.gz",protocol(key))]
     names.extend(("vector-lossy-thickness-protocol.json","silicon-reserved-input-amendment.json","circuit-rail-parity-protocol.json",
                   "circuit-rail-offset-resources.json","silicon-midpoints-forecast.json.gz",
-                  "vector-outgoing-contour.json","circuit-junction-prediction.json.gz"))
+                  "vector-outgoing-contour.json","circuit-junction-prediction.json.gz",
+                  "finite-fiber-axial30-forecast.json"))
     return {name:(root/name).read_bytes() for name in names}
 
 
@@ -530,6 +540,11 @@ def decode(files):
         expected = ("21b5ec10a5aba020b4cfbfe963ec57a8ae9e57b06d86bf7cc75bbe3e61aa9399"
                     if name=="vector-lossy-interface" else report.get("protocol_sha256",report.get("protocol")))
         checks = {protocol(name):expected}
+        if name=="finite-fiber-axial30":
+            forecast = "finite-fiber-axial30-forecast.json"
+            checks[forecast] = report["forecast_sha256"]
+            if report["prediction"]!=json.loads(files[forecast]):
+                raise ValueError("Different frozen taper forecast")
         if name=="circuit-bend-xy":
             checks[protocol(name)] = report["cut"]["plan"]
             if report["null"]["plan"]!=checks[protocol(name)]:
@@ -784,6 +799,15 @@ The port check compares cut and unchanged complex amplitudes. The separate shift
 compares four transmission channels against the signed difference between engines.
 The channel and port columns label different tests at the same frequency bin.""")
     cell("code", """show(data['circuit-bend-xy'])""")
+    cell("markdown", """## Does the taper forecast predict the observed phase?
+Compare 30 minus 40 nm at the original reference planes. The circular forecast residual
+and the raw mesh phase change have separate 0.10 rad tests. The vendor power comparison
+uses the original guide power with no phase compensation.""")
+    cell("code", """axial=data['finite-fiber-axial30']
+show(axial,'wave_nm','forecast_rad','guide_phase_rad','common_phase_rad','phase',
+     'direct_residual_rad','direct_forecast','common_residual_rad','common_forecast')
+show(axial,'wave_nm','direct_delta_pp','incident_delta_pp','guided_delta_pp','power',
+     'return_change','amplitude','return_phase','vendor_error_pp','nominal','throughout')""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 
