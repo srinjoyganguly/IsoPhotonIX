@@ -4,3 +4,16 @@
   "forecast":"Repeat negative shifts and <=.12 rad excess errors at cross, bar, sum and bar minus cross, all powers >.02. Expect all 6 straight-referenced transmissions to pass per mesh but all raw to fail at r16 and pass at r20. Compare all four against null, cut and reflected left treatment. Original .035 power, .06 complex, .12 strong phase, .04 weak gates throughout.",
   "straight":"At each original wavelength predict signed FDTDX minus Meep straight phase as 2 pi times 19 um times the archived fundamental index difference divided by wavelength. Compare against direct right straight gauges to .12 rad, then apply predicted phase only to the two transmitted amplitudes for raw comparison. Separate phase-only measured-gauge diagnostic. No fitting or reclassification.",
   "sha256":{
+    "scripts/transfer_bend.py":"0cf05b5f767f1dba1984bbfdec11902f8cda08037fa3344079c4228951c7075b",
+    "scripts/review_transfer_bend.py":"ab860685d0854d09b1dcb8d82bdda179869abf8b1688d038d2a04892e36303eb",
+    "docs/verification/circuit-bend-transfer.json":"17a50bffac821ce43988dc8c861685435d614d642202d5dc7d2050274a32d998",
+    "docs/verification/circuit-bend-transfer.json.gz":"c62f59d34caadc76044ce1ad30b5f6a2d59a7f9d7ba59e9fb6e6d106129ec10c",
+    "docs/verification/circuit-junction-prediction.json.gz":"8376c57e95d2f73c6e2bcf6ea8b772d1348f9cc63204a95683c27afb5b41ff8b",
+    "datasets/cascaded-four-port/r16-n2-cap300/right_upper-reference.json":"b24824b5573ea81938d84f547246a988ab71a6eb8be396febb1ecbb1b54a2121",
+    "datasets/cascaded-four-port/r16-n2-cap300/right_upper.json":"553d34eb7b5d97834f6a7b66a2f8181e09454bf26c31d745a4678cef9077a15c",
+    "datasets/cascaded-four-port/r20-n2-cap300/right_upper.json":"ac7b0b1651187f669c4810fe6a20f39f16c5088505418e25eea8659b50d49c77",
+    "datasets/circuit-bend-transfer/16/transfer.h5.gz":"da18d293e191a838b43f33af1149bed45399eff3064395823a997caefb1d7c92",
+    "datasets/circuit-bend-transfer/20/transfer.h5.gz":"5b3d2295f9a06e9a47fad6c67cf17a27d5d0e5d2f0ef4b8483579bc3d46095eb",
+    "datasets/circuit-junction-length/cut/structure.h5.gz":"ac90f18ec5a6d5ab43b531abac0a7f73d643444b7de304936f612800ddb9ed9d"
+  }
+}
