@@ -25,6 +25,21 @@ class Coatings(unittest.TestCase):
         self.assertTrue(np.all((answer>=.1)&(answer<=.2)))
         self.assertTrue(history and np.all(np.diff(history)<=0))
 
+    def test_refinement_and_process_exclusions(self):
+        from scripts import refine_coating as f
+        out = c.json.loads(f.PLAN.with_name("coating-refinement.json").read_bytes())
+        self.assertEqual(out["script"],f.sha(f.__file__))
+        self.assertEqual(out["protocol"],f.sha(f.PLAN))
+        plan = c.json.loads(c.PLAN.read_bytes())
+        fresh = c.json.loads(f.PLAN.read_bytes())["new"]
+        for prefix in ("","grid_"):
+            a = c.adjoint(plan["indices"],out[prefix+"d_um"],fresh)[0]
+            self.assertAlmostEqual(a.mean(),out[prefix+"mean"][2],places=13)
+        self.assertTrue(out["passed"])
+        self.assertLess(out["mean"][2],out["grid_mean"][2])
+        self.assertEqual(out["d_um"][1],plan["bounds"][0])
+        self.assertEqual(out["shared"]["count"]+out["shared"]["outside"],1024)
+
     def test_registration_and_strong_baseline(self):
         doc = c.json.loads(c.gzip.decompress(c.PLAN.with_name("coating-adjoint.json.gz").read_bytes()))
         self.assertEqual(doc["protocol"],c.sha256(c.PLAN.read_bytes()).hexdigest())
