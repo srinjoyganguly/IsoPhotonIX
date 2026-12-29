@@ -70,7 +70,9 @@ class RingTimingExportTest(unittest.TestCase):
     def test_distributed_timing_tool_has_all_its_inputs(self):
         root = EVIDENCE.parents[1]
         catalog = json.loads((root / "docs/benchmarks.json").read_bytes())
-        packaged = set((root / "packaging/source-files.txt").read_text().splitlines())
+        paths = (root / "packaging/source-files.txt").read_text().splitlines()
+        self.assertEqual(paths,sorted(set(paths)))
+        packaged = set(paths)
         packaged.update("docs/" + r[k] for r in catalog["entries"] for k in ("protocol", "result"))
         output = io.StringIO()
         export(EVIDENCE, output)

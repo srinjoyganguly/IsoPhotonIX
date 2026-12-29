@@ -151,11 +151,11 @@ docs/verification/resonance-inspector-native.json
 docs/verification/resonance-inspector-protocol.json
 docs/verification/resonance-inspector-replays.json
 docs/verification/resonance-inspector-studio.json
+docs/verification/ring-arm-protocol.json
+docs/verification/ring-arm.json.gz
 docs/verification/ring-directional-cuts.json.gz
 docs/verification/ring-gentle-control.json
 docs/verification/ring-gpu-acquisitions.csv
-docs/verification/ring-arm-protocol.json
-docs/verification/ring-arm.json.gz
 docs/verification/ring-junction-protocol.json
 docs/verification/ring-junction.json.gz
 docs/verification/ring-matched-wall-device.json
