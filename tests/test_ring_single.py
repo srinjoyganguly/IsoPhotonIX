@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from scripts import measure_ring_single as run
+from scripts import review_ring_single as review
 
 
 class SingleBus(unittest.TestCase):
@@ -38,3 +39,33 @@ class SingleBus(unittest.TestCase):
             self.assertTrue(all(n>0 for n in counts))
         with self.assertRaises(ValueError):
             run.receivers({}, "loaded")
+
+    def test_negative_share_and_signed_flux_closure(self):
+        # L=1, O=0.5, S=1.5 times the same negative-power wave, plus common R.
+        wave = np.array([1.,0.,0.,-1.])[None,:,None,None].repeat(2,axis=0)
+        raw = [v*wave for v in (.25,.75,1.75,1.25)]
+        real = review.aperture(raw,1,np.array([[.5,.5]]))
+        phasor = review.aperture([v*(1+1j) for v in raw],1,None)
+        expected = [-1,.5,1,.5,1.25,-2,-.25,-2.25,-1,-.25,-1,-.25,1,-1,
+                    -.5625,-3.0625,-1.5625,.5,1,.5,.5,1,.5]
+        np.testing.assert_allclose(real[0],expected)
+        np.testing.assert_allclose(phasor,[expected,expected])
+        # A common background cannot change B,C,D. Raw flux does change.
+        altered = review.aperture([v+wave for v in raw],1,np.array([[.5,.5]]))
+        np.testing.assert_allclose(altered[:,:14],real[:,:14])
+        with self.assertRaisesRegex(ValueError,"Degenerate"):
+            review.aperture([raw[0],raw[-1],raw[2],raw[-1]],1,None)
+
+    def test_no_dominance_without_coverage(self):
+        effects = np.zeros((54,2,6))
+        effects[:,:,0] = .7
+        effects[1,:,0] = .1
+        row = dict(mesh=24,status=("F"+"-"*17)*2,single=[dict(isolated=False)]*18,
+                   faces=[None]*54,apertures=effects)
+        summary = review.summarize(row)
+        self.assertEqual(review.decision([summary],"primary"),"upper loading")
+        self.assertEqual(review.decision([summary],"with_single"),"insufficient coverage")
+        effects[36,1,0] = .5
+        self.assertEqual(review.decision([review.summarize(row)],"primary"),"mixed")
+        effects[:,:,0] = .4
+        self.assertEqual(review.decision([review.summarize(row)],"primary"),"continuation")
