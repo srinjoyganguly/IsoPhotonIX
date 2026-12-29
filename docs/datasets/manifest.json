@@ -3593,6 +3593,102 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-13",
       "lossless_offline_copy": "docs/verification/ring-backscatter-ratio-r24.json.gz"
+    },
+    {
+      "path": "docs/verification/finite-fiber-rectilinear-tooth.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Finite fiber rectilinear tooth",
+      "bytes": 30706,
+      "sha256": "6f1a1ce140255e43ce3f55787ddfe47d044f8cc5ec4bd8c8fdb7030a4386767b",
+      "git_blob": "e4c370887a78ea83e1c0acd2060bddaefef36e18",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/finite-fiber-rectilinear-tooth.json.gz"
+    },
+    {
+      "path": "docs/verification/finite-fiber-ansys-local-physics.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Finite fiber ansys local physics",
+      "bytes": 22363,
+      "sha256": "36a57c8106fee611a7709043f075b370b86de2b199dc23f394b02ef337827378",
+      "git_blob": "4b00a71f5c717ad1b9b8db3e9caeb1d6ec6b0a21",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/finite-fiber-ansys-local-physics.json.gz"
+    },
+    {
+      "path": "docs/verification/finite-fiber-longitudinal-return.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Finite fiber longitudinal return",
+      "bytes": 21001,
+      "sha256": "8c140d742367340dd1995a260e42b6b042ce538388fa30611421b57c3af91e8a",
+      "git_blob": "3742d0d349506695744f12b9b1dd0c1c20835649",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/finite-fiber-longitudinal-return.json.gz"
+    },
+    {
+      "path": "docs/verification/finite-fiber-focusing-metric-control.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Finite fiber focusing metric control",
+      "bytes": 20183,
+      "sha256": "9f012aa12c11d61b71f7a7c0458d6fe2345751426e92dc3c55502bdb4d247005",
+      "git_blob": "3b70c091b25793230719f4029741cab9d0dd3fd2",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/finite-fiber-focusing-metric-control.json.gz"
+    },
+    {
+      "path": "docs/verification/finite-fiber-metric-mirror.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Finite fiber metric mirror",
+      "bytes": 17822,
+      "sha256": "d3361ae6e7a7f5f1aa2f3804689519e9bff7fe847a33e188fceba4798745314b",
+      "git_blob": "b2d3d948c20910d7e02d5c8504465d54e8d9ef0f",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/finite-fiber-metric-mirror.json.gz"
+    },
+    {
+      "path": "docs/verification/project-modal-meep.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Project modal meep",
+      "bytes": 17798,
+      "sha256": "b59a1cdcf3801b370c03f4599b6bfdb2ba1a7026dff069b92b08309f88811fc9",
+      "git_blob": "2c1f69bf14a64bea08e533f8796d9a49bbb53c12",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/project-modal-meep.json.gz"
+    },
+    {
+      "path": "docs/verification/sem-profile-studio-replays.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Sem profile studio replays",
+      "bytes": 10113,
+      "sha256": "6b462b44f0891da3107e6e4c92664b6ce6be37c9a8152d4ab0736d9bb4b77809",
+      "git_blob": "ff70bbb3ea2683a058490350abd219c5f9d2bd7e",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/sem-profile-studio-replays.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-workbench-browser.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Ring workbench browser",
+      "bytes": 10335,
+      "sha256": "9ccc457e41bc6a2df59dae2e060ad2f4d27f8e663642f0ef4851952981726f4c",
+      "git_blob": "0383644fbb6b4d71feb57b77da00500df27518ae",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/ring-workbench-browser.json.gz"
     }
   ],
   "calibration_arrays": {

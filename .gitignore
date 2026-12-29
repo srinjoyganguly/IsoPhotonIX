@@ -286,3 +286,13 @@ test-results/
 /docs/verification/finite-fiber-common-apertures.json
 /docs/verification/ring-backscatter-ratio-r20.json
 /docs/verification/ring-backscatter-ratio-r24.json
+
+# Preserved user copies of losslessly catalogued verification records.
+/docs/verification/finite-fiber-rectilinear-tooth.json
+/docs/verification/finite-fiber-ansys-local-physics.json
+/docs/verification/finite-fiber-longitudinal-return.json
+/docs/verification/finite-fiber-focusing-metric-control.json
+/docs/verification/finite-fiber-metric-mirror.json
+/docs/verification/project-modal-meep.json
+/docs/verification/sem-profile-studio-replays.json
+/docs/verification/ring-workbench-browser.json
