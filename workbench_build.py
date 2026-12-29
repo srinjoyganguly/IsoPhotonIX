@@ -25,6 +25,7 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.t
          'docs/licenses/FDTDX-MIT.txt','docs/licenses/MEEP-GPL-2.0.txt', 'docs/licenses/MPB-GPL-2.0.txt', 'docs/licenses/BEAMZ-APACHE-2.0.txt',
          'docs/verification/v014-ring-wall-stability.json','docs/verification/v014-ring-meshes.json',
          'docs/verification/ring-substructure-native-audit.json.gz',
+         'docs/verification/finite-fiber-compact-meep.json.gz',
          'scripts/reciprocal_ring_wall.py','scripts/run_reciprocal_ring3d.py',
          'environment-meep.yml', 'environment-meep-linux-64.lock', 'requirements-meep-cuda.txt',
          'environment-fdtdx-cpu-linux-64.lock', 'environment-fdtdx-cuda12-linux-64.lock', 'environment-beamz-cpu-linux-64.lock', 'requirements-api.txt', 'scripts/run_simulation.py', 'scripts/benchmark_component_references.py', 'scripts/benchmark_passive_cavity.py', 'scripts/benchmark_beamz_reference.py',

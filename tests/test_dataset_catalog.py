@@ -106,17 +106,24 @@ class DatasetCatalogTests(unittest.TestCase):
         self.assertIn('/' + row['revision'] + '/' + ID, row['url'])
 
     def test_native_ring_audit_restores_without_checkout_history(self):
+        self.restore_verified('ring-substructure-native-audit',
+                              '43417f85fe5692545403c7b3dd980727329ef8bb4b2baae2e9deaa7cb30192c6')
+
+    def test_compact_meep_restores_without_checkout_history(self):
+        self.restore_verified('finite-fiber-compact-meep',
+                              'f434da9d2b97b6259c0626654e2f408efb050496bfc4e2cd6bdfe439ff86f416')
+
+    def restore_verified(self, study, expected):
         from backend.dataset_catalog import restore_arrays
         from hashlib import sha256
         from workbench_build import FILES
-        name='docs/verification/ring-substructure-native-audit.json'
+        name=f'docs/verification/{study}.json'
         self.assertIn(name+'.gz',FILES)
         (self.root/'docs/verification').mkdir(exist_ok=True)
         with patch('backend.dataset_catalog.urlopen',side_effect=AssertionError('unexpected network')), \
              patch('backend.dataset_catalog.subprocess.check_output',side_effect=AssertionError('unexpected Git')):
             path,=restore_arrays(ROOT,self.root,identifier=name)
-        self.assertEqual(sha256(path.read_bytes()).hexdigest(),
-                         '43417f85fe5692545403c7b3dd980727329ef8bb4b2baae2e9deaa7cb30192c6')
+        self.assertEqual(sha256(path.read_bytes()).hexdigest(),expected)
 
     def test_historical_support_membership_cache_types_and_preserved_timing_sources(self):
         import hashlib
