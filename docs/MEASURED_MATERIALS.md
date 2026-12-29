@@ -71,3 +71,20 @@ Simultaneously scanning the reported ±0.02 nm oxide thickness and ±0.02° inci
 In **Measured optical constants**, select **Jellison · n-type Si (100), room temperature** to fit the 21 published samples from 740 to 840 nm. The measurement reports room temperature without a numerical value. The separate comparison defaults to the Schinke 295 K measurements. Both the specimen and its transcription checksum travel with an exported project.
 
 The fixed and refined two-pole fits both miss the original held-out extinction limits. The refined fit has maximum |Δn| 0.00302, |Δk| 0.000910 and relative extinction error 17.14% over seven held-out wavelengths. Studio requires explicit exploratory use before creating a simulation from either fit. A real Meep calculation of a 350 nm film resolved nine samples between 760 and 830 nm. Its largest power discrepancy against the transfer matrix built from the original optical table was 0.01322. Against a transfer matrix using the identical fitted poles, the discrepancy was 0.00422. These are simulated slab powers. The independent silicon absorption discrepancy remains open. Python and Jupyter reproduced the saved fit. [Measured runs, original sources and numerical limits](verification/silicon-source-fit.json) · [Registration](verification/silicon-source-fit-protocol.json)
+
+### Transfer to a separate 295 K absorption curve
+
+We froze six predictions before scoring the [ISFH series](https://isfh.de/en/datensaetze) at 745–825 nm in 10 nm steps. These nine published points may be correlated. The target supplied no fit inputs. A pass requires both |Δk| ≤ 0.0005 and relative error ≤ 15%. The final column varies the target over its expanded uncertainty while holding the prediction fixed.
+
+| Calibration and model | Max absolute error | Max relative | Central passes | Across interval |
+| --- | ---: | ---: | ---: | ---: |
+| Wang 295 K, square root of absorption vs inverse wavelength | 0.000206 | 2.61% | 9 | 4 |
+| Wang, linear k | 0.000184 | 3.93% | 9 | 3 |
+| Green 300 K, fixed poles | 0.000286 | 4.58% | 9 | 4 |
+| Green, refined poles | 0.000191 | 3.27% | 9 | 4 |
+| Green, linear k | 0.000187 | 3.30% | 9 | 3 |
+| Jellison, original refined fit | 0.001478 | 34.36% | 4 | 0 |
+
+The [Wang transmission data](https://doi.org/10.1007/s10765-013-1414-2) cover a single 14.3 µm wafer for these predictions. Allowing all training and target uncertainty endpoints simultaneously leaves zero robust passes for both Wang models. This is a sensitivity bound. The separate 835 nm check includes a second wafer at 840 nm. All except Jellison passed there centrally and across the target interval. We used only extinction from Wang and the Green compilation at 300 K without temperature correction. Neither comparison validates the original Jellison specimen or alters Studio eligibility.
+
+[Registered split](verification/silicon-midpoints-protocol.json) · [Frozen predictions](verification/silicon-midpoints-forecast.json.gz) · [All decisions](verification/silicon-midpoints.json.gz)
