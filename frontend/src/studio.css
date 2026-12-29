@@ -177,3 +177,34 @@
 @media(min-width:980px) and (max-width:1270px){
   .studio .component-library:not([open])>summary small {display:none}
 }
+/* The scientific plot keeps its fixed palette. Its controls use the desktop theme. */
+.studio .study-results .slice3d-header {margin-top:14px; border-top:1px solid var(--line); padding-top:16px}
+.studio .study-results .slice3d-header h3 {color:var(--ink);font-size:17px;font-weight:650}
+.studio .study-results .slice3d-position strong {color:var(--ink);font:600 12px/1.4 ui-monospace,monospace}
+.studio .study-results .slice3d-controls :is(select,button) {
+  color:var(--ink);background:var(--soft);border-color:var(--line);font-size:12px;min-height:34px
+}
+.studio .study-results .slice3d-controls button.selected {background:var(--tint);color:var(--accent);border-color:var(--accent)}
+.studio .study-workspace>aside {padding:16px}
+.studio .study-workspace>aside>.studio-action,.studio .study-analysis>.studio-action {
+  display:flex;align-items:center;gap:9px;text-align:left;justify-content:flex-start;width:100%;
+  border-color:transparent;background:transparent;padding:7px 6px;font-size:12px;font-weight:500
+}
+.studio .study-workspace>aside>.studio-action::before {
+  content:"";flex:none;width:12px;height:12px;color:var(--accent);
+  background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,
+             linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat
+}
+.studio .study-workspace>aside>.studio-action:enabled:hover,.studio .study-analysis>.studio-action:enabled:hover {
+  color:var(--accent);background:var(--tint);border-color:var(--line)
+}
+.studio .geo-properties :is(.material-editor,.polygon-editor,.film-study) {border-color:var(--line);color:var(--ink)}
+.studio .material-editor :is(label,legend,.material-note,.material-assigned p,.material-assigned span),
+.studio .polygon-editor :is(p,label) {color:var(--muted);font-size:11px;line-height:1.5}
+.studio .geo-properties .material-editor :is(summary,.material-assigned button) {color:var(--accent);font-size:12px}
+.studio .geo-properties .material-assigned {background:var(--tint);color:var(--ink)}
+.studio .geo-properties :is(.material-editor,.polygon-editor) :is(select,textarea,input:not([type=file])) {
+  color:var(--ink);background:var(--soft);border-color:var(--line)
+}
+.studio .geo-properties .material-editor .material-custom>summary {padding:12px 0}
+.studio .material-editor .material-note {margin-top:12px}

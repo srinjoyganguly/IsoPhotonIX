@@ -12,6 +12,8 @@ module.exports = async function checkSceneExplorer(page) {
   const focused = () => page.locator('.scene-search input:focus').waitFor();
   await page.getByRole('button',{name:/Ring & bus/}).click();
   await visible(3);
+  await require('./check-studio-contrast.cjs')(page,['.material-editor>label','.material-editor select',
+    '.material-custom summary','.material-note','.film-study summary']);
   const canvas = page.locator('.geometry-3d-host canvas');
   await button('Orthographic').click();
   await button('Top view (XY)').click();

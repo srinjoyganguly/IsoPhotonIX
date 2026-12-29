@@ -57,6 +57,8 @@ module.exports=async function checkNativeGuide(page, target, folder){
   await page.getByLabel('3D slice plane',{exact:true}).selectOption('xz');
   await page.locator('canvas[aria-label^="Actual 3D Ey XZ slice"]').waitFor();
   await page.locator('.slice3d-header').scrollIntoViewIfNeeded();
+  await require('./check-studio-contrast.cjs')(page,['.slice3d-header h3','.slice3d-position strong',
+    '.slice3d-controls select','.slice3d-controls button','.study-workspace>aside>.studio-action:enabled']);
   await page.screenshot({path:path.join(folder,'guide-project.png'),fullPage:true});
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
