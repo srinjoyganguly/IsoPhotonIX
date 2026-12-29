@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "vector-eme-weak-transfer":"d5c9e16e9c3f76a18e2c5cf442669de6e74e72b9c72130b958adf64d09fbf0e2",
     "vector-eme-admittance":"36f445e283b78af3a97ac48f3d948decb77644980ea6d826726ef12398056a89",
     "circuit-bend-r20":"1589e8c2711d1108ecc6241224e4cfbc0f06bead6f3e8e090310a8d9db6a77a6",
     "ring-single":"504d25b96936b396ec48581875ec38b0911725280b0f64d114c4cf41a2219339",
@@ -560,7 +561,29 @@ def admittance_rows(study):
                        both_launches=verdict(ok and study["valid"],study["valid"]))
 
 
+def weak_transfer_rows(study):
+    import cmath
+    re,im = study["S125_re_im"]
+    # Isolate transmission drift due only to propagation between two reference planes.
+    def rate(key):
+        return 2j*cmath.pi/1.55*sum(complex(*m[key]) for m in study["modes"])
+    coarse,fine = rate("original_n"),rate("native_n")
+    error = study["mesh"][0]*abs(cmath.exp(coarse*20))
+    for i,r in enumerate(study["comparisons"]):
+        dp,phase,dr,ratio=r["dT_phase_dr_rel"]
+        t=complex(re[1-i][i],im[1-i][i])*cmath.exp(-1.25*fine)
+        spread=abs(t*(cmath.exp(20*fine)-cmath.exp(20*coarse)))
+        yield dict(t_drift_lower=max(0,spread-error),t_drift_upper=spread+error,launch_nm=(500,460)[i],transmission_delta_pp=100*dp,phase_delta_rad=phase,
+                   r_real=re[i][i],r_imag=im[i][i],t_real=re[1-i][i],t_imag=im[1-i][i],
+                   reflection_error=dr,magnitude_relative=ratio,meep_pass=r["pass_meep"],
+                   mesh_at_face=study["mesh"][0],mesh_at_1um=study["mesh"][1],
+                   mesh_at_1_25um=study["mesh"][2],mesh_at_20um=study["mesh"][3],
+                   mesh_pass=study["stable"],r24_local=study["r24"]["pass_all"],
+                   r32_local=study["r32"]["pass_all"])
+
+
 READERS = {
+    "vector-eme-weak-transfer":(weak_transfer_rows,2),
     "vector-eme-admittance":(admittance_rows,8),
     "circuit-bend-r20":(bend20_rows,24),
     "ring-single":(single_rows,216),
@@ -602,6 +625,7 @@ def inputs(root):
     names.extend(("vector-lossy-thickness-protocol.json","silicon-reserved-input-amendment.json","circuit-rail-parity-protocol.json",
                   "circuit-rail-offset-resources.json","silicon-midpoints-forecast.json.gz",
                   "vector-outgoing-contour.json","circuit-junction-prediction.json.gz",
+                  "vector-eme-matched-third-r32.json","vector-eme-third-meep-step-r32.json",
                   "hierarchy-straight-referenced.json","finite-fiber-launch-nested.json","finite-fiber-axial30-forecast.json"))
     return {name:(root/name).read_bytes() for name in names}
 
@@ -658,6 +682,12 @@ def decode(files):
             checks["tir-rotation.json.gz"]=report["control"]
         if name=="silicon-midpoints":
             checks["silicon-midpoints-forecast.json.gz"]=report["forecast"]
+        if name=="vector-eme-weak-transfer":
+            step = "vector-eme-third-meep-step-r32.json"
+            modes = "vector-eme-matched-third-r32.json"
+            checks[step]=json.loads(files[protocol(name)])["step"]
+            checks[modes]=json.loads(files[step])["matched_EME_sha256"]
+            report["modes"]=json.loads(files[modes])["native_modes"][2::3]
         if name=="vector-outgoing":
             checks["vector-outgoing-contour.json"]=report["contour"]
         if name=="circuit-rail-split":
@@ -943,6 +973,15 @@ Low and high describe the spatial spectrum of the initial differences. Check
 both the continuity residual and excess total outward power for both launches.
 Total power includes interference. It is not a guided transmission.""")
     cell("code", """show(data['vector-eme-admittance'])""")
+    cell("markdown", """## Do both weak guided outputs agree with Meep?
+Compare the two projections at 1.25 µm from the step on each side. Power and
+phase deltas use Meep minus expansion. Relative magnitude error divides by
+the expansion reflection magnitude. Each mesh column shows the largest absolute
+complex change in the two-port matrix at the indicated distance from the step.
+At 20 µm the retrospective transmission bounds use the registered maximum step-plane
+error and both complex propagation constants. Each error interval includes the
+unknown relative phase of the step-plane mismatch. No result is rephased to pass.""")
+    cell("code", """show(data['vector-eme-weak-transfer'])""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 

@@ -141,6 +141,15 @@ class OpticalExport(unittest.TestCase):
                 self.assertEqual(r["both_launches"]=="pass",r["basis"]=="joint")
                 self.assertEqual(r["continuity"]<=.10,r["basis"]=="joint")
                 self.assertEqual(r["outward_flux"]>1.02,(r["basis"],r["launch_nm"])==("low",500))
+            for r in tables["vector-eme-weak-transfer"]:
+                self.assertTrue(r["r24_local"] and r["r32_local"])
+                self.assertFalse(r["mesh_pass"] or r["meep_pass"])
+                self.assertLess(abs(r["transmission_delta_pp"]),2)
+                self.assertLess(r["reflection_error"],.01)
+                self.assertGreater(r["magnitude_relative"],.25)
+                self.assertLess(r["mesh_at_1_25um"],.02)
+                self.assertGreater(r["t_drift_lower"],.22)
+                self.assertLessEqual(r["t_drift_lower"],r["mesh_at_20um"])
             bend=tables["circuit-bend-xy"]
             fine_bend=tables["circuit-bend-r20"]
             floors=[r for r in fine_bend if r["shared_gain_floor"] is not None]
