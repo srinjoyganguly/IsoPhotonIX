@@ -522,10 +522,30 @@ def single_rows(study):
                            upper_flux=upper,continuation_flux=continuation)
 
 
+def gain_floor(x,y):
+    """Smallest possible worst complex error of a single gain across two grids."""
+    a,b = x
+    c,d = y
+    if not a or not b:
+        raise ValueError("A transfer ratio needs two nonzero input amplitudes")
+    return abs(b*c-a*d)/(abs(a)+abs(b))
+
+
 def bend20_rows(study):
     labels = ("lower","upper","sum","upper_minus_lower")
     for j,(side,k,shift,err,ok) in enumerate(study["phase"]):
-        yield dict(launch={1:"left_upper",3:"right_upper"}[side],wave_nm=1000/(1/1.55+.02*(k-1)),
+        wave = 1/(1/1.55+.02*(k-1))
+        floor = None
+        # Only the two transmitted ports for left-upper have both measured meshes.
+        if side==1 and j%4<2 and ok is not None:
+            port, = [p for p in study["ports"] if p["incoming"]=="left_upper" and
+                     p["outgoing"]=="right_"+labels[j%4] and p["wavelength_um"]==wave]
+            if study["coarse"]["phase"][4*k+j%4]["status"]!="inconclusive":
+                x = [complex(*r["s"][k][2+j%4]) for r in (study["coarse"]["cut"],study["runs"][1])]
+                y = [complex(*port["amplitudes"]["fdtdx"+m]["signed_device"]) for m in ("16","20")]
+                floor = gain_floor(x,y)
+        yield dict(launch={1:"left_upper",3:"right_upper"}[side],wave_nm=1000*wave,
+                   shared_gain_floor=floor,
                    projection=labels[j%4],shift_rad=shift,target_rad=shift-err,residual_rad=err,
                    status=verdict(ok is True,ok is not None))
 
@@ -571,7 +591,7 @@ def inputs(root):
     names.extend(("vector-lossy-thickness-protocol.json","silicon-reserved-input-amendment.json","circuit-rail-parity-protocol.json",
                   "circuit-rail-offset-resources.json","silicon-midpoints-forecast.json.gz",
                   "vector-outgoing-contour.json","circuit-junction-prediction.json.gz",
-                  "finite-fiber-launch-nested.json","finite-fiber-axial30-forecast.json"))
+                  "hierarchy-straight-referenced.json","finite-fiber-launch-nested.json","finite-fiber-axial30-forecast.json"))
     return {name:(root/name).read_bytes() for name in names}
 
 
@@ -606,6 +626,12 @@ def decode(files):
                 raise ValueError("Unmatched bend treatments")
         if name in ("circuit-gap-phase","circuit-bend-r20"):
             checks[protocol(name)] = report["plan"]
+        if name=="circuit-bend-r20":
+            key = "hierarchy-straight-referenced.json"
+            proof = json.loads(files[protocol("circuit-bend-xy")])
+            checks[key] = proof["sha256"]["docs/verification/"+key]
+            report["ports"] = json.loads(files[key])["ports"]
+            report["coarse"] = json.loads(gzip.decompress(files["circuit-bend-xy.json.gz"]))
         if name=="circuit-junction-results":
             source = "circuit-junction-prediction.json.gz"
             if sha256(files[source]).hexdigest()!=report["forecast"]:
@@ -891,8 +917,14 @@ apertures and the real pulse. The secondary screen also requires single-bus isol
     cell("markdown", """## Bend phase at 20 cells per micrometre
 The projected shift is the measured phase with the selected off-diagonal samples
 removed, relative to the unmodified Meep rerun. A negative shift must reach the
-straight-referenced FDTDX target within 0.12 rad. The four projections share data.""")
-    cell("code", """show(data['circuit-bend-r20'],'launch','wave_nm','projection','shift_rad','target_rad','residual_rad','status')""")
+straight-referenced FDTDX target within 0.12 rad. The four projections share data.
+
+The retrospective shared gain test uses raw signed through amplitudes x from modified
+Meep and y from FDTDX. For error e, a gain must lie in both discs centred at y/x
+with radii e/|x|. Their first contact sets the error floor. A floor above 0.06
+rules out one complex multiplier shared by both meshes at that port and wavelength.
+Blank cells lack a matching pair. No gain is applied.""")
+    cell("code", """show(data['circuit-bend-r20'],'launch','wave_nm','projection','shift_rad','target_rad','residual_rad','status','shared_gain_floor')""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 

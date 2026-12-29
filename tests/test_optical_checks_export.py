@@ -11,6 +11,13 @@ from scripts import export_optical_checks as replay
 
 
 class OpticalExport(unittest.TestCase):
+    def test_shared_gain_bound(self):
+        # Centres 1 and i have separation sqrt(2), radii e/2 and e.
+        self.assertAlmostEqual(replay.gain_floor((2j,-1),(2j,-1j)),2**.5/1.5)
+        self.assertEqual(replay.gain_floor((1,1j),(1j,-1)),0)
+        with self.assertRaises(ValueError):
+            replay.gain_floor((0,1),(1,1))
+
     def test_offline_decisions(self):
         with TemporaryDirectory() as folder:
             root=Path(folder)
@@ -132,6 +139,12 @@ class OpticalExport(unittest.TestCase):
                 self.assertGreater(r["identity"],.9995)
             bend=tables["circuit-bend-xy"]
             fine_bend=tables["circuit-bend-r20"]
+            floors=[r for r in fine_bend if r["shared_gain_floor"] is not None]
+            self.assertEqual(len(floors),6)
+            for r in floors:
+                self.assertEqual(r["launch"],"left_upper")
+                self.assertEqual(r["shared_gain_floor"]>.06,r["projection"]=="upper")
+                self.assertIn(r["projection"],("lower","upper"))
             self.assertEqual(Counter((r["status"],r["launch"]) for r in fine_bend),
                              {("fail","left_upper"):12,("fail","right_upper"):12})
             for r in fine_bend:
