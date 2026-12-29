@@ -1,0 +1,17 @@
+{
+  "schema":"circuit-bend-r20-v1",
+  "question":"Does the r16 intervention at fc933f0 predict the negative straight-referenced phase discrepancy at r20 for both upper launches?",
+  "controls":"Repeat the original paired test independently from left_upper and right_upper on r20-n2-cap300. Four fresh geometry setups and device launches, same fixed physical tensor probes and MPB basis. Retain both verified r20 incident references, 32 minimum, 300 cap, energy <=1e-4, complex DFT increment <=.002 twice. Require identical original tensors, matched interventions, both null columns within 1e-6 and the previous input and power gates. Record each launch separately.",
+  "decision":"At each original wavelength and launch, require negative shift and <=.12 rad residual against the FDTDX minus Meep excess for lower, upper, sum and upper minus lower. No fit. Report paired column differences separately and test both null and cut columns under x reflection (1 exchanges 3 and 2 exchanges 4). Use the original .035 power, .06 complex, .12 rad strong phase, .02 power boundary and .04 weak tests for all entries. No corrected solver claim.",
+  "sha256":{
+    "docs/verification/circuit-bend-xy-protocol.json":"70029476fd0b55556336a424fb5f2ab43818c945036f9ef76e33e21099113166",
+    "docs/verification/circuit-bend-xy.json.gz":"374f87b078de1736b7df4912555485375ef23f559dbde6d4add046591ba10fee",
+    "scripts/measure_bend_xy.py":"0a4ee40bf3677c4b2d12a15e82a307c1226ff3c9abc01b0bc7e66dfe51d74910",
+    "scripts/review_bend_xy.py":"be0262098713457a64506de285c4bbb7a68364eb26754af2d9c4652e0069b8a3",
+    "scripts/review_short_coupler.py":"1b1e13f8fda499bed52eedc4e406ba47e1cbf8628d095ba785f0860bad1b79ea",
+    "datasets/cascaded-four-port/r20-n2-cap300/config.json":"3bc05e00469bcb21fa9c6b0dca2d373b845aa44672e105816421672bc5ad4326",
+    "datasets/cascaded-four-port/r20-n2-cap300/report.json":"6ac20d681f5df863431d039dd3a33f2453f30aad0ff69cf3daa7390a072f0ffc",
+    "datasets/cascaded-four-port/r20-n2-cap300/left_upper-reference.json":"2fa071f774893379c628eefea970fd98282c22c38d2a0899f735af8d7cd48ec6",
+    "datasets/cascaded-four-port/r20-n2-cap300/right_upper-reference.json":"f44d8c935a61c055e2ce6283ebdc85ab7f502656234709e546b39682fb34cfee"
+  }
+}
