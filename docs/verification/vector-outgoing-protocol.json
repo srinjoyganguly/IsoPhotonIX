@@ -1,0 +1,12 @@
+{
+  "scope": "CPU-only infinite oxide control for the straight silicon strip at 1.55 um. Use the 500 x 220 nm reference and reserve 460 x 220 nm before acquisition. Same fractional Yee tensor, r40 and r56, k=0 and .001. Compare to fresh native even-odd controls near 1.8, 3 um square with .4 um layers. Keep prior signed results.",
+  "independent": "Eliminate the homogeneous cladding with the vector lattice Green function. Use the decaying outgoing branch along y and 16r Fourier angles along z. Solve the core contrast equation near 1.80 with a uniform Ez constraint. Reconstruct E/H independently by 2D Fourier inversion and verify curl equations. Test the radiation convention below the light line.",
+  "bound": "At k=0 require an inertia change of one in the real symmetric contrast matrix at n +/- 1e-6, both endpoints above the cladding index. Require endpoint gaps to exceed the congruence residual and analytic image bound by 1e-10. No exterior channel carries real power at infinity for real beta above the cladding light line. Check for zero propagating channels and preserve signed numerical leakage. This is a conditional lattice-mode result with floating arithmetic, no continuum eigenvalue enclosure or inference for bends or finite guides.",
+  "gates": "Require residuals <=1e-8, tensor drift <=1e-10, and absolute power-balance error <=1e-10 per um. Balanced 81 x 49 E/H overlap >=.95 within k pairs and against same-k controls and across meshes. Withhold attenuation interpretation on identity failure. Compare both real indices within .5%, positive incremental 2 Im(delta beta) within 5% vs outgoing and within 3% across meshes, fine denominator. Retain all failures.",
+  "pins":{
+    "backend/open_vector_modes.py":"b553e41af106ede51c69943ec9c958115a7f318c37ed5d577c116afe73f01065",
+    "scripts/measure_open_vector_modes.py":"1cc9aed6d4bd16d528a621cf8eb5ba4fecdf4f5938a145371f2b21b7e287dfb7",
+    "scripts/check_lossy_balance.py":"79ba46e1b0d6c1a3f6b50a9efab1c300fd53307eac46038433cd2ebaaf5d1683",
+    "scripts/reduce_lossy_target.py":"8968b3d2202ebab32aedd20e70ff66c260e236568aec819c24a518639e2b3a71"
+  }
+}
