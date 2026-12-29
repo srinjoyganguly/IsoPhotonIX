@@ -1,0 +1,6 @@
+{
+ "schema":"isophotonix-strip-yee-boundary-v1",
+ "parent":"791745960327dc3da0225773e3f010c534ee73a74106dd366ec8d3841e72bcdf",
+ "registration":"After r15/30/60 failures and inspection of installed Tidy3D 2.11.2 boundary handling, before acquiring any r90 staggered fields. The archived colocated r90 area is known. Keep all previous decisions.",
+ "prediction":"On the original 500 × 220 nm strip, the padded zero samples outside the solver plane reduce Ey at the two outer y edges and Ez at the two outer z edges. Use only samples inside the registered monitor and nearest interior values at the physical edges where no pair brackets the requested point. Keep the same bilinear rule elsewhere. Test against both polarizations at 15/30/60 and predict the correction on a held-out 90 grid. Verify that interior differences with the original reconstruction are below 1e-12 relative. Retain the original signed E, intensity, area, sidewall and separate printed tests. Validate the padding explanation on the held-out resolution only if the original quasi-TM field check fails, both corrected modes pass and the interior is unchanged. No area calibration, new physical qualification or inference about the printed setup."
+}
