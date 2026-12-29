@@ -1,0 +1,8 @@
+{
+  "schema": "rail-split-v1",
+  "control": "23a563722b0cf8f99d8a502589e939ba265bbd8f1755d75b1000af3ddd59d104",
+  "operator": "fdacd4c65317c51d3c921b039d9369eed0766fd81d95e66d12dd186ea77b9cb2",
+  "registration": "Secondary challenge after seeing part of the first dispersion matrix. The first conforming grid follows the moving rail up to cladding truncation. Does the same technique work when the interior sampling sites are fixed?",
+  "change": "Keep the same physical widths and coordinates, including the original q/48 um shifts, wall locations, layers N and k. Hold the transverse y grid unchanged. Fix the z lattice at zero with pitch h=0.25/N um up to +/- (0.125+6h) um, then use the original cladding grading. Insert exactly the two shifted z interfaces, merging coincident nodes within 1e-12 um. Integrate the silicon on the resulting Yee cells. No field smoothing or selected offsets.",
+  "decision": "Repeat all 144 guide stages with the same curl, eigensolver, target, residual, confinement, symmetry, flux and inversion gates. Reuse the identical operator's three uniform controls and 24 independent FEM comparisons from the first plan. Keep all five unwrapped phase comparisons and require every split-minus-moving phase difference to pass 0.12 rad over 19 um as well. Compare only corresponding, eligible samples. Report failed inputs explicitly. No change to the time-domain gate or network evidence."
+}
