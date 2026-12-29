@@ -1,0 +1,7 @@
+{
+  "schema": "isophotonix-lossy-balance-v1",
+  "scope": "Secondary diagnostic after observing negative lossless imaginary indices. Use only six pinned native 3 um field archives of the 500 by 220 nm strip in oxide, r=40,56,80, k=0 and 0.001, wavelength 1.55 um. The r56 and r80 receipts identify the backend at 4df16a1. No new propagation or fit.",
+  "method": "Apply the discrete Poynting identity to x propagation exp(i beta x - i omega t) with impedance-scaled H. Let D=sum Re(Ey Hz* - Ez Hy*). The material contribution is k0 sum Im(epsilon) |E|^2 / D. For y and z separately evaluate Re sum[H* dot curl E - E dot (curl H)*] / D using only that coordinate's derivative. E uses forward differences at half sites and H backward at nodes. Use the derivative change from unit stretch to 1+3i depth^3 in the outer 0.4 um. The summed material and two signed stretch terms predict 2 Im(beta), all in inverse um.",
+  "controls": "Each unmodified periodic derivative term must vanish within 1e-11 /um. Require unit axial power within 1e-10, k=0 material zero, and reconstruction error <=1e-10 /um per stage. Compare material term alone to the paired incremental index loss at 5% only after tangential balanced E/H overlap >=0.95 in the pair and against native r40 at matching k. Use the original 81 by 49 observation aperture. Sign decomposition identifies terms of this discrete operator. It cannot prove physical attenuation or transfer to another solver.",
+  "prior_sha256": "cd4ab20502970c245af986229f0b1d12cb990b3a9162b394c0582d1a776f4c4f"
+}
