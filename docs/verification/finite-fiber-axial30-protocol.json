@@ -1,0 +1,7 @@
+{
+  "question":"How much of the guide phase sensitivity does longitudinal numerical dispersion explain, and does refining that grid alone resolve the 1500 nm power excess?",
+  "control":"63fe884976f302d4b5807ba94a69dbc598af79c4e7e085038956b42cdaff809b",
+  "fixed":"Repeat the 40 nm interior upper-wide reference and device at 36 as, 600 and 2520 fs. Retain the Tidy3D geometry, native 0.6.3 FDTDX y mirror, fixed 16 nm etch grid, 20 nm teeth, material model, Gaussian launch, phase anchors and physical receiver planes including the original x,y sampling of upper and output. New NVIDIA memory ladder, checkpoint at 360 fs and every 120 fs. Retain original controls.",
+  "change":"Only refine the taper between the old grid nodes closest to -49 and -13 um. Grade the pitch cap from both ends to 30 nm in the interior with slope 0.12. Forecast the signed phase change using the earlier discrete effective index solver on the actual two grids before device acquisition.",
+  "decision":"At 1500,1525,1550,1575,1600 nm compare the native complex amplitudes at unchanged planes and a common independent 20 nm projection. Require all temporal, eligibility and support checks from upper-wide, 1 percentage point power, 0.10 rad guide phase, 0.005 complex return, 0.10 rad return phase when both magnitudes >=0.02 and eligible. Compare vendor guide power within 2 percentage points nominal and throughout +/-0.08 dB. Test the independent phase forecast within 0.10 rad circular error separately. No phase correction, rescoring or vendor phase claim."
+}
