@@ -1,0 +1,18 @@
+{
+  "schema": "circuit-gap-phase-v1",
+  "question": "Can the two uniform 2 um gap sections alone account for the excess FDTDX minus Meep phase of the archived two-coupler mask after straight referencing? Diagnostic only. Covers each original wavelength, both upper launches and both meshes. No phase or geometry fit.",
+  "inputs": "Use native signed Ey parity indices from 545e6e8. Rebuild the archived FDTDX polygon-area tensors at 16 and 20 cells/um. Require exact full-device and upper terminal straight-guide hashes and take a device slice at the centre of each gap. Compare both slices. Keep the float32 inverse permittivity, solve in float64.",
+  "method": "Fixed axial k in cycles/um. Use the vector PEC transverse Yee curl on the same 7 x 4 um box, each tensor on its own stagger, replace 2*pi*k by 2*m*sin(pi*k/m) at mesh m. Recover f with asin(dt*sqrt(eigenvalue)/2)/(pi*dt), dt=.99/(sqrt(3)*m). At each original wavelength solve for both coupled and isolated branches at k=n0_Meep/lambda+[-.045,0,.045]. Require Ey energy fraction >=.65 by sum of squared fields, relative eigen residual <=1e-8, coupled Ey mirror residual <=1e-6, one mode per parity. Use the previous strict brackets and .00065 chord check. Require a homogeneous n=3.48 TE01 PEC cell test at k=1.675 on both grids, absolute frequency error <=1e-9. Keep each failed or unbracketed input inconclusive.",
+  "decision": "For each parity predict 2*pi*4/lambda times the FDTDX minus Meep difference in (n_parity - n_straight). Measure arg((B+/-C)/H) in each engine using archived signed bar, cross and straight H. Compare wrapped FDTDX minus Meep excess phase with the prediction. Require parent eligibility, both modal powers >.02 and independent 19 um straight phase agreement <=.12 rad before interpreting residuals. Uniform gap sufficiency requires every residual <=.12 rad. Keep all rows and failures. No certification of unequal bends, unmodelled scattering or cross-engine agreement. The finite PEC check uses the discrete longitudinal derivative and one sine half-wave along z. Compare wrapped 19 um residuals to each signed H independently.",
+  "sha256": {
+    "scripts/propagate_rail.py": "fdacd4c65317c51d3c921b039d9369eed0766fd81d95e66d12dd186ea77b9cb2",
+    "scripts/phase_polygon_material.py": "3e950002898d94f5a7e0e947603e1eb2afd0888f8420083ded9655ba6a102c64",
+    "scripts/calibrate_fdtdx_multiport.py": "4463643d4b9f7477bbee62c563e0d2781b69daef2c7691a2ce3fe292b98c2742",
+    "examples/hierarchical-coupler/direct-em.json": "21f6aab9b08de0ab9c805989b8e0cb6544746ea331799c062eaa05b3400c10db",
+    "datasets/hierarchy-fdtdx/cpu-modes.json": "cc622e2d69e17b87c3b2a33a43cd929095c4f31014f6db408dbafce94542fcf6",
+    "datasets/hierarchy-fdtdx-fine/cpu-modes.json": "95b62b666aa6fc3ef360b391dc95b3bb4f5959877c334050aeb5b853c7c82622",
+    "docs/verification/hierarchy-straight-referenced.json": "7b2464cdc8434bc61bf45e121e0e6ee734b79e8ae1bc33a14773217bec34ca44",
+    "docs/verification/circuit-junction-prediction.json.gz": "8376c57e95d2f73c6e2bcf6ea8b772d1348f9cc63204a95683c27afb5b41ff8b",
+    "docs/verification/circuit-junction-results.json.gz": "d6ba15f57c631eff173b2a0d18bcc92c946f93f888f9f6da56ebb9ce533e61a9"
+  }
+}
