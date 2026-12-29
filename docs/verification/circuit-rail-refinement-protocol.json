@@ -1,0 +1,23 @@
+{
+  "schema": "isophotonix-rail-refinement-v1",
+  "registered_from": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+  "question": "Do the signed grid-origin changes alternate as forecast and does the uncorrected 19 um phase agree with a refined conforming FEM calculation?",
+  "inputs_sha256": {
+    "docs/verification/circuit-rail-offset-protocol.json": "52919d5c202e5e8b0d7717192dbf9428388ce2632a66ec34f8269e40230ed547",
+    "docs/verification/circuit-rail-offset.json.gz": "0efc9ffb5ceeffaac8e32542539abd73e8c2d91b06651f7029cfa14397f58b60",
+    "docs/verification/circuit-rail-parity-protocol.json": "fa4a6d7c413b531e5d009c83574e558ba697502601ac6471fdd5fddb39781333",
+    "docs/verification/hierarchy-port-dispersion.json": "77eb10927c044f6bf542852dcdb244baf016754c6611405ef73874aa4e99ddd7",
+    "scripts/measure_rail_offset.py": "c09a30998b0e2e3e756add2e1116ca1a60229ba02f155ae07c8aba1f582e2a8a",
+    "scripts/review_rail_offset.py": "c445c48e267d773dc15aa9e15e746c9be2936ce3f12c2c2d5fcb241485ffba09",
+    "scripts/check_measured_corners_fem.py": "261c4dbccbf8cbe340cd5e340fec5d65fc00ba0aeff3d6754f9128eac92969b3"
+  },
+  "meshes_per_um": [44, 48],
+  "offsets_cells": [0, 0.25, 0.5, 0.75],
+  "transverse_um": {"original": [7, 4]},
+  "length_um": 19,
+  "design": "Extend the original-cladding arm only. Keep the pinned Meep 1.35.0 rail worker and all parent controls, including both homogeneous axial repeats, five signed probes, full vector section and three-k inverse interpolation at 1.55 um. Four CPU lanes at most. Retain all 28 checkpoints with stage hashes. Prior enlarged-cladding tests remain separate.",
+  "forecast": "Use only the original r32 indices and archived FEM 2.5510611143551247 in the frozen parity formula. Signed phase at q=0.5 minus q=0 should be -0.58684 and +0.49311 rad at r44 and r48. Require the predicted signs, both differences within 0.12 rad of the unrounded predictions, 8/8 individual phase residuals within 0.12 rad, and lower r44 RMS than same-offset scaling and constant FEM. The scaled forecasts coincide at r48.",
+  "fem": "At 1.55 um use second-order conforming vector Maxwell elements, n=3.48/1.45, 0.50 x 0.25 um rectangular core, guess 3.475. Keep the archived 14-layer, 4 um, flipped reference. Run 22 layers at 4 um flipped, 4 um unflipped and 5 um unflipped. Require exact area within 1e-12 um^2, guided quasi-TE fraction >=0.8 and all pairwise index changes <=0.0005. Use 22 layers, 5 um unflipped as the prospective comparator for every new index.",
+  "decision": "Keep the raw absolute FEM, full offset spans, quarter-pair reflection checks and same-offset adjacent mesh changes r40 to r44 and r44 to r48 separate. Every input gate and every comparison must pass 0.12 rad unwrapped over 19 um. No circuit retest or offset selection.",
+  "diagnostic": "Separately test leading-error cancellation without a fitted coefficient. Pair disjoint meshes (36,44) and (40,48) with equal interface registration within each pair. For each q compare (b^2 n_b - a^2 n_a)/(b^2-a^2) against refined FEM, across pairs and across q with the same phase limit. Compare the unmatched (40,44) pair as a negative control. These dependent extrapolations cannot change any raw result or certify continuum or circuit accuracy."
+}
