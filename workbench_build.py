@@ -25,7 +25,7 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.t
          'docs/licenses/FDTDX-MIT.txt','docs/licenses/MEEP-GPL-2.0.txt', 'docs/licenses/MPB-GPL-2.0.txt', 'docs/licenses/BEAMZ-APACHE-2.0.txt',
          'docs/verification/v014-ring-wall-stability.json','docs/verification/v014-ring-meshes.json',
          'scripts/reciprocal_ring_wall.py','scripts/run_reciprocal_ring3d.py',
-         'environment-meep.yml', 'environment-meep-linux-64.lock',
+         'environment-meep.yml', 'environment-meep-linux-64.lock', 'requirements-meep-cuda.txt',
          'environment-fdtdx-cpu-linux-64.lock', 'environment-fdtdx-cuda12-linux-64.lock', 'environment-beamz-cpu-linux-64.lock', 'requirements-api.txt', 'scripts/run_simulation.py', 'scripts/benchmark_component_references.py', 'scripts/benchmark_passive_cavity.py', 'scripts/benchmark_beamz_reference.py',
          'docs/verification/v014-grating-meshes.json','docs/verification/v014-gpu-performance.json','docs/verification/v014-gpu-performance.csv','docs/verification/v012-calibrated-index.json','docs/verification/v011-calibrated-index.json.gz', 'scripts/calibrate_multiport.py', 'scripts/calibrate_fdtdx_multiport.py',
          'scripts/grating_mirror.py','scripts/grating_cuda_identity.py','scripts/grating_emission.py','scripts/lumerical_grating3d.py', 'scripts/grating_angular_spectrum.py', 'docs/verification/v012-grating-commercial-references.json','docs/verification/v012-grating-memory-budget.json',

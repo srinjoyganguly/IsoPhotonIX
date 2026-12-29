@@ -207,6 +207,9 @@ def run(config, *, output=None, solver_python=None, timeout_seconds=1800, compar
     env.update(PYTHONUNBUFFERED='1', OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2',
                XLA_PYTHON_CLIENT_PREALLOCATE='false', MPLCONFIGDIR=str(output / '.matplotlib'),
                MPLBACKEND='Agg', PYTHONPATH=str(source))
+    if solver in ("meep", "mpb"):
+        env.pop("MEEP_BACKEND", None)
+        env["MEEP_ALLOW_CPU_FALLBACK"] = "0"
     if solver in ('fdtdx','fourier-modal','beamz','angular-spectrum'):
         env['JAX_PLATFORMS'] = 'cuda' if device == 'gpu' else 'cpu'
     command = [str(executable), '-m', 'backend.worker', str(output / 'config.json'), str(output)]

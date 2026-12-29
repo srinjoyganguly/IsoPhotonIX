@@ -69,7 +69,7 @@ export function CalibratedComponents({active}:{active:boolean}) {
     let live=true;
     request<Preset[]>('/api/calibrations').then(c=>{if(live)setCatalog(c);})
       .catch(e=>{if(live)setError(e.message);});
-    request<{targets:Target[]}>('/api/capabilities').then(t=>{if(live)setTargets(t.targets);})
+    request<{targets:Target[]}>('/api/capabilities').then(t=>{if(live)setTargets(t.targets.filter(row=>row.solver!=='meep'||row.device==='cpu'));})
       .catch(e=>{if(live)setError(e.message);});
     return ()=>{live=false;};
   },[active]);

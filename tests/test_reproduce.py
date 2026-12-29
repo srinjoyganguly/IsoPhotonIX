@@ -230,7 +230,12 @@ class ReproductionExports(unittest.TestCase):
             with self.assertRaises(ValueError): runner.check_bundle()
 
     def test_gpu_or_invalid_geometry_cannot_be_silently_downgraded_in_exports(self):
-        with self.assertRaises(ValueError): study_bundle(dict(WaveguideConfig().model_dump(), solver='meep', device='gpu'))
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            unpack(study_bundle(WaveguideConfig(solver="meep",device="gpu").model_dump()),folder)
+            self.assertEqual(json.loads((folder/"config.json").read_bytes())["device"],"gpu")
+            self.assertIn("pymeep==1.37.0",(folder/"requirements-meep-cuda.txt").read_text())
+            runtime(folder).check_bundle()
         geometry = example3d().geometry.model_dump(by_alias=True)
         geometry['objects'][1]['unexpected'] = 'ignored?'
         with self.assertRaises(ValueError): geometry_bundle(geometry)

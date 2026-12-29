@@ -155,7 +155,7 @@ def study_bundle(config, output=None, *, project_snapshot=None, target=None, ref
     files.update(numerical_source if numerical_source is not None else _source_snapshot())
     if config.get('study_type')=='layout-3d':
         files.update(_design_sources())
-    for name in ('environment-meep.yml', 'environment-meep-linux-64.lock', 'environment-beamz-cpu-linux-64.lock', 'requirements-fdtdx.txt', 'requirements-fdtdx-cuda.txt'):
+    for name in ('environment-meep.yml', 'environment-meep-linux-64.lock', 'requirements-meep-cuda.txt', 'environment-beamz-cpu-linux-64.lock', 'requirements-fdtdx.txt', 'requirements-fdtdx-cuda.txt'):
         if (ROOT / name).is_file(): files[name] = (ROOT / name).read_bytes()
     pip_names = {'beamz','scipy','fdtdx', 'jax', 'jaxlib', 'numpy', 'tidy3d', 'equinox', 'pydantic'}
     observed = ['# Install in the selected solver environment after its base requirements.',
@@ -249,7 +249,7 @@ python -m pip install -r requirements-controller.txt
 
 For TE finite-difference diffraction set ISOPHOTONIX_FDFD_PYTHON to a CPU interpreter with the recorded NumPy and SciPy versions. The native grid includes both exterior observation rows.
 For electrostatic capacitance use NumPy and SciPy in a local CPU worker. The full signed potential, electric field and displacement arrays are included; the study reports capacitance per metre. Select that interpreter with ISOPHOTONIX_ELECTROSTATIC_PYTHON.
-For scalar wave optics the CPU solver uses NumPy. NVIDIA scalar propagation requires CUDA-enabled JAX with 64-bit complex transforms. Install the selected numerical engine separately. For BeamZ install BeamZ and JAX in an isolated interpreter. The CPU wheel lock and observed solver versions accompany the export. On NVIDIA use the matching CUDA-enabled JAX build and host driver. Select this interpreter with BEAMZ_PYTHON. For Meep use the provided
+For scalar wave optics the CPU solver uses NumPy. NVIDIA scalar propagation requires CUDA-enabled JAX with 64-bit complex transforms. Install the selected numerical engine separately. For BeamZ install BeamZ and JAX in an isolated interpreter. The CPU wheel lock and observed solver versions accompany the export. On NVIDIA use the matching CUDA-enabled JAX build and host driver. Select this interpreter with BEAMZ_PYTHON. For the 2D Meep NVIDIA slab, install `requirements-meep-cuda.txt` in a separate Linux Python 3.11 environment with the NVIDIA driver and set `MEEP_GPU_PYTHON` to that Python. Expose one CUDA device. The worker verifies every timestep. For Meep CPU use the provided
 official conda-forge `environment-meep.yml` (the PyPI package named `meep` is
 unrelated). For FDTDX use `requirements-fdtdx.txt` for CPU or
 `requirements-fdtdx-cuda.txt` for NVIDIA, with a compatible host driver. The

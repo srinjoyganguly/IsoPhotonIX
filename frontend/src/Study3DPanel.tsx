@@ -233,7 +233,7 @@ export function Study3DPanel({ geometry, familyNames, onOpenGeometry, onEditGeom
   const substrate = geometry.objects.find(object => object.id === 'substrate');
   function checkTargets(refresh = false) {
     setCheckingTargets(true);
-    request<{ targets: Target[] }>(`/api/capabilities${refresh ? '?refresh=true' : ''}`).then(value => setTargets(value.targets)).catch(reason => setError(`Target check: ${reason.message}`)).finally(() => setCheckingTargets(false));
+    request<{ targets: Target[] }>(`/api/capabilities${refresh ? '?refresh=true' : ''}`).then(value => setTargets(value.targets.filter(t=>t.solver!=='meep'||t.device==='cpu'))).catch(reason => setError(`Target check: ${reason.message}`)).finally(() => setCheckingTargets(false));
   }
   function loadRecent() {
     request<Job[]>('/api/jobs').then(value => setRecent(value.filter(item =>

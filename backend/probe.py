@@ -94,9 +94,13 @@ def probe(solver, target):
         if abs(ms.freqs[0]-.2)>1e-6:raise ValueError('Uniform-medium MPB dispersion check failed.')
         return {'version':'.'.join(map(str,mpb.__version__)),'device_name':'CPU / MPB','actual_platform':'cpu'}
     if solver == "meep":
+        from .adapters.meep_adapter import _selection, probe_cuda
+        if target == "gpu":
+            return probe_cuda()
         if target != "cpu":
-            raise RuntimeError("Meep GPU is unsupported.")
+            raise RuntimeError("Select a Meep CPU or GPU explicitly.")
         import meep
+        _selection(meep, target)
         return {"version": meep.__version__, "device_name": "CPU", "actual_platform": "cpu"}
     import jax
     import jax.numpy as jnp
@@ -115,7 +119,12 @@ def probe(solver, target):
 
 if __name__ == "__main__":
     try:
-        result = {"available": True, **probe(*sys.argv[1:3])}
+        if sys.argv[2] == "gpu" and sys.argv[1] != "meep" and sys.platform.startswith("linux"):
+            from .solver_environment import meep_cuda_lock
+            with meep_cuda_lock():
+                result = {"available": True, **probe(*sys.argv[1:3])}
+        else:
+            result = {"available": True, **probe(*sys.argv[1:3])}
     except Exception as exc:
         detail = str(exc).strip() or type(exc).__name__
         if sys.argv[1:3] == ["fdtdx", "gpu"]:

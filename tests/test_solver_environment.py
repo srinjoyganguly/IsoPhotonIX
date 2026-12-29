@@ -57,3 +57,29 @@ class SolverSelection(unittest.TestCase):
             self.assertEqual(solver_interpreter('beamz', 'cpu', tmp), 'beamz-cpu-env')
             import sys
             self.assertEqual(solver_interpreter('beamz', 'gpu', tmp), sys.executable)
+
+    def test_cuda_meep_does_not_inherit_cpu_or_controller(self):
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, {"MEEP_PYTHON":"old"}, clear=True):
+            with self.assertRaisesRegex(ValueError,"MEEP_GPU_PYTHON"):
+                solver_interpreter("meep","gpu",tmp)
+            state = Path(tmp)/".local"
+            state.mkdir()
+            (state/"runtime.json").write_text('{"meep_gpu_python":"dedicated"}')
+            self.assertEqual(solver_interpreter("meep","gpu",tmp),"dedicated")
+            with patch.dict(os.environ,{"MEEP_GPU_PYTHON":"override"}):
+                self.assertEqual(solver_interpreter("meep","gpu",tmp),"override")
+                self.assertEqual(solver_interpreter("meep","cpu",tmp),"old")
+
+    def test_meep_cuda_metadata_needs_native_evidence(self):
+        from backend.solver_environment import native_target_matches
+        cfg = dict(schema_version=1,solver="meep",device="gpu")
+        stats = dict(name="cuda",backend_steps=15,fallback_steps=0,processes=1,uploads=2,downloads=5,
+                     precision="double",allow_cpu_fallback=False)
+        saved = dict(actual_device="cuda:0",time_steps=15,device_name="NVIDIA test",meep_backend=stats)
+        self.assertTrue(native_target_matches(cfg,saved))
+        self.assertFalse(native_target_matches(dict(cfg,schema_version=2),saved))
+        for bad in (dict(backend_steps=0),dict(backend_steps=14),dict(fallback_steps=1),
+                    dict(allow_cpu_fallback=True),dict(name="cpu"),dict(precision="single"),dict(downloads=None),dict(uploads=-1)):
+            self.assertFalse(native_target_matches(cfg,dict(saved,meep_backend={**stats,**bad})))
+        for bad in (dict(actual_device="cpu"),dict(time_steps=16),dict(meep_backend=None),dict(requested_solver="fdtdx")):
+            self.assertFalse(native_target_matches(cfg,dict(saved,**bad)))

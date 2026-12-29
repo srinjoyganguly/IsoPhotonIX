@@ -36,8 +36,6 @@ class WaveguideConfig(BaseModel):
             raise ValueError("PML must span at least eight grid cells.")
         if self.length_um*self.height_um*self.resolution**2 > 180_000:
             raise ValueError("This demo is limited to 180,000 cells in the x-y plane; reduce domain or resolution.")
-        if self.solver == "meep" and self.device != "cpu":
-            raise ValueError("Meep supports CPU execution only in this workbench. Choose FDTDX for NVIDIA GPU.")
         return self
 
     def estimate(self):

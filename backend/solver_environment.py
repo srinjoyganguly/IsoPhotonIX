@@ -1,9 +1,51 @@
 """Select an explicitly configured native worker in the local IsoPhotonIX state."""
+from contextlib import contextmanager
 import json
+import stat
+import tempfile
 import os
 import re
 from pathlib import Path
 import sys
+
+
+@contextmanager
+def meep_cuda_lock():
+    """Use the same private per-user lock as the native NVIDIA campaigns."""
+    if not sys.platform.startswith("linux"):
+        raise RuntimeError("This Meep CUDA worker requires Linux or WSL2.")
+    import fcntl
+    override = os.getenv("PHOTONICS_GPU_LOCK")
+    if override:
+        path = Path(override).expanduser()
+    else:
+        runtime = os.getenv("XDG_RUNTIME_DIR")
+        fallback = Path(tempfile.gettempdir())/f"photonics-workbench-{os.getuid()}"
+        for parent in ([Path(runtime),fallback] if runtime else [fallback]):
+            if parent == fallback:
+                parent.mkdir(mode=0o700, exist_ok=True)
+            if (parent.is_dir() and not parent.is_symlink() and parent.stat().st_uid==os.getuid()
+                    and not parent.stat().st_mode & 0o077):
+                path = parent/"photonics-workbench-gpu.lock"
+                break
+        else:
+            raise PermissionError("A private GPU lock directory is required.")
+    info = path.parent.lstat()
+    if (not path.is_absolute() or not stat.S_ISDIR(info.st_mode) or
+            info.st_uid != os.getuid() or info.st_mode & 0o077):
+        raise PermissionError("Choose an absolute GPU lock in a private directory.")
+    fd = os.open(path,os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW|os.O_NONBLOCK,0o600)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1:
+            raise PermissionError("Invalid GPU lock.")
+        try:
+            fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError("NVIDIA GPU is busy. Refresh after the current job finishes.") from exc
+        yield
+    finally:
+        os.close(fd)
 
 
 def native_target_matches(config, metadata):
@@ -13,16 +55,31 @@ def native_target_matches(config, metadata):
     for key in ('device','requested_device'):
         if key in metadata and metadata[key]!=device:
             return False
-    if 'solver' in metadata and str(metadata['solver']).casefold()!=solver.casefold():
-        return False
+    for key in ("solver","requested_solver"):
+        if key in metadata and str(metadata[key]).casefold()!=solver.casefold():
+            return False
     actual=metadata.get('actual_device')
     if not isinstance(actual,str):
         return False
     label=actual.casefold().split(' / ',1)[0]
     if device=='cpu':
+        if solver=="meep" and "meep_backend" in metadata:
+            return False
         return re.fullmatch(r'cpu(?::[0-9]+)?',label) is not None
     if device!='gpu':
         return False
+    if solver == "meep":
+        stats = metadata.get("meep_backend")
+        return (config.get("schema_version") == 1 and "study_type" not in config and actual == "cuda:0"
+                and isinstance(stats,dict)
+                and all(type(stats.get(k)) is int and stats[k]>=0 for k in ("uploads","downloads","processes"))
+                and stats.get("name") == "cuda"
+                and stats.get("allow_cpu_fallback") is False
+                and type(stats.get("fallback_steps")) is int and stats["fallback_steps"] == 0
+                and type(stats.get("backend_steps")) is int and stats["backend_steps"] > 0
+                and type(metadata.get("time_steps")) is int and metadata["time_steps"] == stats["backend_steps"]
+                and stats.get("precision")=="double" and stats.get("processes")==1
+                and "NVIDIA" in str(metadata.get("device_name","")).upper())
     if solver=='angular-spectrum':
         return actual.startswith('NVIDIA ') and len(actual.strip())>6
     return re.fullmatch(r'(?:cuda|gpu)(?::[0-9]+)?',label) is not None
@@ -43,7 +100,19 @@ def solver_interpreter(solver, device, data_dir):
     if device is not None and device not in ('cpu','gpu'):
         raise ValueError('Choose CPU or NVIDIA GPU explicitly.')
     if solver=='meep' and device=='gpu':
-        raise ValueError('Meep runs on CPU only.')
+        # Never use the CPU profile or the controller Python for this request.
+        override = os.environ.get("MEEP_GPU_PYTHON")
+        if override:
+            return override
+        directory = Path(data_dir)/".local"
+        registry = directory/"runtime.json"
+        profile = json.loads(registry.read_text()).get("meep_gpu_python") if registry.is_file() else None
+        if profile:
+            return profile
+        isolated = directory/"meep-cuda/bin/python"
+        if isolated.is_file():
+            return str(isolated)
+        raise ValueError("Set MEEP_GPU_PYTHON to a CUDA-enabled Meep 1.37 worker for the 2D slab.")
     if solver=='fourier-modal' and device is None:
         raise ValueError('Choose CPU or NVIDIA GPU for Fourier propagation.')
     if solver=='angular-spectrum':

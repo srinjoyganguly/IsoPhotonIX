@@ -1,4 +1,4 @@
-"""Actual Meep CPU FDTD adapter for the bundled two-dimensional slab.
+"""Native Meep FDTD adapter for the bundled two-dimensional slab.
 
 API references: https://meep.readthedocs.io/en/latest/Python_Tutorials/Basics/
 and https://meep.readthedocs.io/en/latest/Python_User_Interface/#array-slices
@@ -8,12 +8,68 @@ from __future__ import annotations
 
 import platform
 import math
+import os
 from pathlib import Path
 import time
 
 
 # Meep uses c=1 and one spatial unit = 1 micrometre in this adapter.
 C_UM_PER_FS = 0.299792458
+
+
+def _cuda_name():
+    """Resolve CUDA ordinal zero after the driver's visibility filtering."""
+    import ctypes as c
+    lib = c.CDLL("libcuda.so.1")
+    count, device = c.c_int(), c.c_int()
+    name = c.create_string_buffer(256)
+    if lib.cuInit(0) or lib.cuDeviceGetCount(c.byref(count)) or count.value != 1:
+        raise RuntimeError("Meep requires one visible NVIDIA GPU. Check CUDA_VISIBLE_DEVICES.")
+    if lib.cuDeviceGet(c.byref(device), 0) or lib.cuDeviceGetName(name, len(name), device):
+        raise RuntimeError("Cannot identify CUDA device zero.")
+    label = name.value.decode("ascii").strip()
+    if "NVIDIA" not in label.upper():
+        raise RuntimeError("Unverified NVIDIA device.")
+    return label
+
+
+def _selection(mp, target):
+    if mp.is_single_precision() or mp.count_processors() != 1:
+        raise RuntimeError("Use double-precision Meep in one process.")
+    if not hasattr(mp.fields, "backend_name"):
+        if target != "cpu" or os.getenv("MEEP_BACKEND") not in (None, "", "cpu"):
+            raise RuntimeError("This Meep build supports CPU only. Install CUDA-enabled PyMeep.")
+        return {}, "CPU"
+    if target == "cpu":
+        return {"backend": "cpu"}, "CPU"
+    if target != "gpu" or os.getenv("MEEP_GPU_DEVICE", "0") != "0":
+        raise ValueError("Select the single visible Meep GPU at ordinal zero.")
+    return {"backend": "cuda", "allow_cpu_fallback": False}, _cuda_name()
+
+
+def _receipt(sim, gpu):
+    f = sim.fields
+    if not gpu:
+        if hasattr(f, "backend_name") and f.backend_name() != "cpu":
+            raise RuntimeError("Meep CPU request changed backend.")
+        return {}
+    stats = f.backend_stats
+    counts = {k: getattr(stats, k) for k in ("backend_steps", "fallback_steps", "uploads", "downloads")}
+    if (f.backend_name() != "cuda" or f.allow_cpu_fallback
+            or any(type(v) is not int or v < 0 for v in counts.values())
+            or not counts["backend_steps"] or counts["fallback_steps"]
+            or counts["backend_steps"] != sim.timestep()):
+        raise RuntimeError("Meep did not verify every timestep on CUDA.")
+    return dict(name="cuda", precision="double", processes=1, allow_cpu_fallback=False, **counts)
+
+
+def probe_cuda():
+    """Exercise the slab source, PML, field transfers and timestep counters in memory."""
+    row = _solve(dict(schema_version=1, solver="meep", device="gpu", length_um=7,
+                      height_um=4, core_width_um=.6, core_index=2, cladding_index=1,
+                      wavelength_um=1.55, pml_um=.75, resolution=16, duration_fs=20), None)
+    return dict(version=row["versions"]["meep"], actual_platform="gpu",
+                **{k: row[k] for k in ("device_name", "actual_device", "meep_backend", "field_max_abs")})
 
 
 def run(config: dict, output_dir: Path) -> dict:
@@ -23,16 +79,29 @@ def run(config: dict, output_dir: Path) -> dict:
     also enforced here so a direct adapter invocation cannot silently use CPU
     for a GPU request. Arrays use image order [y, x], coordinates are micrometres.
     """
-    if config.get("device") != "cpu":
-        raise ValueError("Meep supports CPU only in this application; select CPU explicitly.")
+    return _solve(config, Path(output_dir))
 
+
+def _solve(config, output_dir):
+    target = config.get("device")
+    if (config.get("solver") != "meep" or config.get("schema_version") != 1
+            or "study_type" in config or target not in ("cpu", "gpu")):
+        raise ValueError("Select a version 1 Meep slab explicitly. Legacy Meep supports CPU only.")
+    if target == "gpu":
+        from backend.solver_environment import meep_cuda_lock
+        with meep_cuda_lock():
+            return _evolve(config, output_dir, target)
+    return _evolve(config, output_dir, target)
+
+
+def _evolve(config, output_dir, target):
+    gpu = target == "gpu"
     started = time.perf_counter()
     import meep as mp
     import numpy as np
 
     mp.verbosity(0)
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
+    options, hardware = _selection(mp, target)
     length = float(config["length_um"])
     height = float(config["height_um"])
     width = float(config["core_width_um"])
@@ -49,8 +118,9 @@ def run(config: dict, output_dir: Path) -> dict:
         ramp = min(1.0, max(0.0, t / (4 * wavelength)))
         return -math.cos(2 * math.pi * t / wavelength) * ramp
 
-    print("Meep: initializing 2D Ez slab on explicit CPU target", flush=True)
+    print(f"Meep: initializing 2D Ez slab on {hardware}", flush=True)
     sim = mp.Simulation(
+        **options,
         cell_size=cell,
         dimensions=2,
         resolution=resolution,
@@ -67,6 +137,9 @@ def run(config: dict, output_dir: Path) -> dict:
                            size=mp.Vector3(0, width, 0))],
     )
     sim.init_sim()
+    if options and (sim.fields.backend_name() != options["backend"]
+                    or gpu and sim.fields.allow_cpu_fallback):
+        raise RuntimeError("Meep attached a different backend.")
     initialized = time.perf_counter()
     volume = mp.Volume(center=mp.Vector3(), size=cell)
     frames: list = []
@@ -90,20 +163,24 @@ def run(config: dict, output_dir: Path) -> dict:
     x_um, y_um = np.asarray(x_um), np.asarray(y_um)
     if field.shape != (len(y_um), len(x_um)) or epsilon.shape != field.shape:
         raise RuntimeError("Meep field/material coordinates do not match the exported arrays.")
-    if not np.isfinite(field).all() or not np.isfinite(epsilon).all():
+    if not all(np.isfinite(a).all() for a in (field, epsilon, x_um, y_um, times_fs, *frames)):
         raise RuntimeError("Meep returned non-finite field or material samples.")
     if not np.any(field):
         raise RuntimeError("Meep returned an all-zero field; no result will be claimed.")
-    np.savez_compressed(output_dir / "arrays.npz", field=field, epsilon=epsilon,
-                        x_um=x_um, y_um=y_um, frames=np.stack(frames),
-                        times_fs=np.asarray(times_fs))
+    receipt = _receipt(sim, gpu)
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(output_dir / "arrays.npz", field=field, epsilon=epsilon,
+                            x_um=x_um, y_um=y_um, frames=np.stack(frames),
+                            times_fs=np.asarray(times_fs))
     finished = time.perf_counter()
     print(f"Meep: complete; {field.shape[1]} x {field.shape[0]} field samples; "
           f"max |Ez| = {np.max(np.abs(field)):.6g}", flush=True)
     return {
         "solver": "meep",
-        "device": "cpu",
-        "actual_device": "CPU",
+        "device": target,
+        "actual_device": "cuda:0" if gpu else "CPU",
+        **({"device_name": hardware, "meep_backend": receipt} if gpu else {}),
         "versions": {"meep": mp.__version__, "numpy": np.__version__,
                      "python": platform.python_version()},
         "timings": {"initialization_s": initialized - started,

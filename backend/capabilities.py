@@ -9,9 +9,10 @@ from .runtime import ROOT, clean_log, interpreter, worker_env
 _cache = None
 _checked = 0.0
 _lock = threading.Lock()
-_TARGETS=(("meep","cpu"),("fdtdx","cpu"),("fdtdx","gpu"))
+_TARGETS=(("meep","cpu"),("fdtdx","cpu"),("fdtdx","gpu"),("meep","gpu"))
 _target_locks={key:threading.Lock() for key in (*_TARGETS,('fourier-modal','cpu'),('fourier-modal','gpu'),('mpb','cpu'),('eigenmode-expansion','cpu'),('vector-eme','cpu'),('electrostatic-fvm','cpu'),('fdfd','cpu'),('beamz','cpu'),('beamz','gpu'),('angular-spectrum','cpu'),('angular-spectrum','gpu'))}
 _target_cache={}
+_gpu_probe_lock = threading.Lock()
 
 
 
@@ -32,6 +33,8 @@ def _probe(target):
     except subprocess.TimeoutExpired:
         return {**base, "reason": f"The local {solver}/{device} probe did not finish within {timeout} seconds. Retry when the workers are less busy."}
     except FileNotFoundError:
+        if target == ("meep","gpu"):
+            return {**base,"reason":"Meep CUDA worker not found. Check MEEP_GPU_PYTHON."}
         return {**base, "reason": f"{solver.title()} interpreter not found. Install its documented environment or set {solver.upper()}_PYTHON to its Python executable."}
     except Exception as exc:
         return {**base, "reason": clean_log(str(exc))}
@@ -42,7 +45,11 @@ def _target(key, refresh=False):
         cached=_target_cache.get(key)
         if cached and not refresh and time.monotonic()-cached[0]<60:
             return cached[1]
-        measured=_probe(key)
+        if key[1] == "gpu":
+            with _gpu_probe_lock:
+                measured = _probe(key)
+        else:
+            measured = _probe(key)
         _target_cache[key]=(time.monotonic(),measured)
         return measured
 
@@ -57,16 +64,17 @@ def capabilities(refresh=False, target=None):
         with ThreadPoolExecutor(max_workers=3) as pool:
             targets = list(pool.map(lambda key:_target(key,refresh),_TARGETS))
         ready = [t for t in targets if t["available"]]
-        preferred = next((t for t in ready if t["solver"] == "meep"), next(iter(ready), None))
+        preferred = next((t for t in ready if t["solver"] == "meep" and t["device"] == "cpu"), next(iter(ready), None))
         recommendation = None
         if preferred:
             fdtdx_ready = any(t["solver"] == "fdtdx" for t in ready)
             alternative = (" FDTDX is an available alternative for explicit JAX execution; select a verified CPU or GPU target below. GPU compilation may outweigh compute savings for this small grid."
                            if fdtdx_ready else " FDTDX is currently unavailable; see its readiness error below.")
             recommendation = {"solver": preferred["solver"], "device": preferred["device"],
-                "reason": ("Meep CPU is recommended for this small lossless 2D slab: native 2D FDTD, low startup overhead, and an installed CPU backend." + alternative
+                "reason": ("Meep CUDA is available for the 2D slab. Its field probe ran on NVIDIA with CPU fallback disabled."
+                if (preferred["solver"],preferred["device"]) == ("meep","gpu") else "Meep CPU is recommended for this small lossless 2D slab: native 2D FDTD, low startup overhead, and an installed CPU backend." + alternative
                 if preferred["solver"] == "meep" else "FDTDX is the installed backend for this lossless slab. It uses a three-cell periodic extrusion to model 2D. Select CPU or an individually verified GPU explicitly; compilation can dominate a small run.")}
         _cache = {"targets": targets, "recommendation": recommendation,
-                  "note": "Availability is verified by imports and, for JAX, a synchronized computation. A solver run is separate evidence."}
+                  "note": "Meep CUDA requires a native 2D field probe. JAX targets require a synchronized computation. A solver run is separate evidence."}
         _checked = time.monotonic()
         return _cache

@@ -26,7 +26,7 @@ from backend.sweep_replay import check_case_inputs,check_plan_identity
 class NativeExecutionLineage(unittest.TestCase):
     def test_selector_rejects_unknown_solver_and_unsupported_explicit_targets(self):
         with tempfile.TemporaryDirectory() as base:
-            for args in [('meep','gpu'),('mpb','gpu'),('eigenmode-expansion','gpu'),('angular-spectrum','auto'),
+            for args in [('meep','auto'),('mpb','gpu'),('eigenmode-expansion','gpu'),('angular-spectrum','auto'),
                          ('fdtdx','auto'),('fourier-modal',None),('fourier-modal','unknown'),('other','cpu')]:
                 with self.subTest(pair=args),self.assertRaises(ValueError):
                     solver_interpreter(*args,base)

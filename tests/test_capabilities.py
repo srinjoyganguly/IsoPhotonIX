@@ -24,3 +24,15 @@ class RecommendationTruthTests(unittest.TestCase):
             for _ in range(2):
                 self.assertEqual(capabilities(target=("meep","cpu"))["targets"],[row])
             probe.assert_called_once_with(("meep","cpu"))
+
+    def test_meep_cuda_has_no_port_claim_or_cpu_label(self):
+        from backend.ports_probe import probe_ports
+        def only_cuda(t):
+            return dict(solver=t[0],device=t[1],available=t==("meep","gpu"))
+        with patch("backend.capabilities._probe",side_effect=only_cuda), patch(
+                "backend.capabilities._cache",None),patch("backend.capabilities._target_cache",{}):
+            rec = capabilities(refresh=True)["recommendation"]
+            self.assertEqual(rec["device"],"gpu")
+            self.assertIn("Meep CUDA",rec["reason"])
+        with self.assertRaises(ValueError):
+            probe_ports("meep","gpu")

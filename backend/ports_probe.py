@@ -5,6 +5,8 @@ import sys
 
 
 def probe_ports(solver, device):
+    if solver == "meep" and device != "cpu":
+        raise ValueError("Meep port studies require CPU and MPB.")
     # FDTDX's local mode callback prepares its eigenmode on CPU. Field evolution
     # still requires the explicitly requested device and never falls back.
     if solver == 'fdtdx' and device == 'gpu':
