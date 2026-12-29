@@ -1,0 +1,5 @@
+{
+ "scope":"Standalone PyMeep 1.37.0 double, one pinned thread. Fresh CPU then CUDA processes, one trial each. Require 8 GiB available host and, for CUDA, board memory. No application change, convergence or general speed claim.",
+ "um":"8 cube in air. Centred 8 x 0.75 x 0.5 index 2 core on index 1.44 substrate filling z below -0.25. PML 0.75 all faces. Unit Ey core sheet at x=-2.75, negative cosine at 1.55 ramped over four cycles.",
+ "test":"160 cubed at 20 cells/um, Courant 0.5. Exactly 720 steps to 18 um/c, every CUDA step native without fallback. Require peak |Ey| for x>0 above 1e-6 and identical finite float64 bytes for full Ex Ey Ez Hx Hy Hz, scalar dielectric readout and xyz centres. Compare synchronized stepping including point read and script wall through array recording separately. Retain failures."
+}
