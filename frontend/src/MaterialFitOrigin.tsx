@@ -2,8 +2,41 @@ import {useEffect,useRef,useState} from 'react';
 import type {Project} from './projectStore';
 import {request} from './api';
 
+type TransferRow={nm:number;predicted_k:number;central:boolean;both_endpoints:boolean};
+type Series={label:string;doi:string;rows:TransferRow[];central:number;endpoints:number};
+export type Qualification={band_um:[number,number];series:Series[];message:string;scope:string;
+  state:'matched'|'unverified'|'no_record'};
+
+export function FitQualification({evidence:q,requested}:{evidence:Qualification;requested?:number[]}){
+  const [lo,hi]=q.band_um;
+  function selection(s:Series){
+    if(!requested)return '';
+    const rows=s.rows.filter(r=>r.nm/1000>=requested[0]&&r.nm/1000<=requested[requested.length-1]);
+    if(rows.length===s.rows.length)return '';
+    if(!rows.length)return ' · No data in the current selection';
+    return ' · Selection '+rows.filter(r=>r.both_endpoints).length+'/'+rows.length+' at both endpoints';
+  }
+  return <section aria-label="Scope of material evidence">
+    <p><strong>Source band {lo}–{hi} µm.</strong> {q.scope}</p>
+    <p className={q.state==='unverified'?'studio-error':undefined}>{q.message}</p>
+    {!!q.series.length&&<>
+      {q.series.some(s=>s.endpoints<s.rows.length)&&<p className="studio-warning">The fit misses at least one external uncertainty check.</p>}
+      <p>Counts show how many points pass both |Δk| ≤ 0.0005 and relative error ≤ 15%. Wavelengths may share uncertainty.</p>
+      {q.series.map(s=><details key={s.label}>
+        <summary>{s.label} · {s.central}/{s.rows.length} central · {s.endpoints}/{s.rows.length} at both endpoints{selection(s)}</summary>
+        <div className="circuit-table" tabIndex={0}><table aria-label={s.label+' extinction checks'}>
+          <thead><tr><th>λ (nm)</th><th>Predicted k</th><th>Central</th><th>Both endpoints</th></tr></thead>
+          <tbody>{s.rows.map(r=><tr key={r.nm}><td>{r.nm}</td><td>{r.predicted_k.toPrecision(5)}</td>
+            <td>{r.central?'Pass':'Fail'}</td><td>{r.both_endpoints?'Pass':'Fail'}</td></tr>)}</tbody></table></div>
+        <p><a href={s.doi} rel="noreferrer" target="_blank">Measurement source</a>
+          {s.label.startsWith('Wang')&&' · Wang changes wafer at 840 nm.'}</p>
+      </details>)}
+    </>}
+  </section>;
+}
+
 type Result={current_material_matches_original:boolean;material_present:boolean;original_material_sha256:string;
-  exploratory_override:boolean;fit:{qualified:boolean;table_sha256:string;method:string;samples:{held_out:boolean}[];held_out_errors:{max_abs_n:number;max_abs_k:number;max_relative_k:number|null}}};
+  exploratory_override:boolean;fit:{qualification:Qualification;qualified:boolean;table_sha256:string;method:string;samples:{held_out:boolean}[];held_out_errors:{max_abs_n:number;max_abs_k:number;max_relative_k:number|null}}};
 
 export function MaterialFitOrigin({project}:{project:Project}){
   const [result,setResult]=useState<Result>(),[busy,setBusy]=useState(false),[error,setError]=useState('');
@@ -33,7 +66,9 @@ export function MaterialFitOrigin({project}:{project:Project}){
     <p>This project carries its source wavelengths and optical constants. Recompute the fit to check the current material.</p>
     <button type="button" className="studio-action" disabled={busy} onClick={()=>void inspect()}>Compare current material with fit</button>
     {result&&<div role="status"><strong>{result.current_material_matches_original?'Current material matches its recorded fit':result.material_present?'Current material differs from its recorded fit':'Fitted material is absent from this design'}</strong>
-      <p>{result.fit.samples.filter(v=>v.held_out).length} held-out wavelengths · {result.fit.qualified?'within the recorded limits':'outside the recorded limits'} · maximum |Δn| {result.fit.held_out_errors.max_abs_n.toPrecision(4)}, |Δk| {result.fit.held_out_errors.max_abs_k.toPrecision(4)}.</p></div>}
+      <p>{result.fit.samples.filter(v=>v.held_out).length} held-out wavelengths · {result.fit.qualified?'within the recorded limits':'outside the recorded limits'} · maximum |Δn| {result.fit.held_out_errors.max_abs_n.toPrecision(4)}, |Δk| {result.fit.held_out_errors.max_abs_k.toPrecision(4)}.</p>
+      {!result.current_material_matches_original&&<p>These checks apply only to the recorded fit.</p>}
+      <FitQualification evidence={result.fit.qualification}/></div>}
     {error&&<p className="studio-error" role="alert">{error}</p>}
     <button type="button" className="studio-action" disabled={busy} onClick={()=>void download()}>Download original fit and notebook</button></details>;
 }

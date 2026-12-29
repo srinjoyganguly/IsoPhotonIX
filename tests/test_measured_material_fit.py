@@ -16,10 +16,76 @@ from backend.causal_film import example_film
 from backend.geometry_draft import evaluate_material
 from backend.material_fit import FitRequest, example_table, film_from_fit, fit_optical_table, original_material
 from backend.material_fit_export import fit_bundle
+from backend import material_fit_api as api
+from backend.material_fit_export import with_qualification
 from backend.project import normalize_project
 
 
 class MeasuredMaterialTests(unittest.TestCase):
+    def test_silicon_transfer_requires_the_registered_model(self):
+        inputs=dict(table=example_table(),method='continuous-variable-projection',weighting='absolute-and-relative')
+        report=api.preview(inputs)
+        self.assertTrue(report['qualified'])
+        series,=report['qualification']['series']
+        self.assertEqual((series['central'],series['endpoints']),(5,4))
+        self.assertEqual([r['nm'] for r in series['rows'] if not r['both_endpoints']],[800])
+        self.assertEqual(report['qualification']['band_um'],[.8,.96])
+        for key,value in (('max_poles',1),('weighting','absolute'),('limits',{})):
+            changed=with_qualification({**report,key:value})
+            self.assertEqual(changed['qualification']['state'],'no_record')
+            self.assertFalse(changed['qualification']['series'])
+        for change in ('poles','training','checks','band'):
+            altered=deepcopy(report)
+            if change=='poles':
+                altered['material']['poles'][0]['delta_epsilon']*=1.01
+            if change=='training':
+                altered['samples'][1]['held_out']=False
+            if change=='checks':
+                altered['checks']['abs_k']=False
+            if change=='band':
+                altered['material']['valid_band_um']=[.7,1.]
+            blocked=with_qualification(altered)['qualification']
+            self.assertEqual(blocked['state'],'unverified')
+            self.assertFalse(blocked['series'])
+        # Same source label with edited samples is a distinct input.
+        edited=deepcopy(inputs)
+        edited['table']['n'][1]+=.0001
+        self.assertEqual(api.preview(edited)['qualification']['state'],'no_record')
+        relabelled=deepcopy(inputs)
+        relabelled['table']['temperature_K']=300
+        self.assertEqual(api.preview(relabelled)['qualification']['state'],'no_record')
+        # The installed Green control uses a different band from the forecast.
+        green=api.preview({'table':example_table('green-300K')})['qualification']
+        self.assertEqual(green['state'],'no_record')
+        self.assertIn('different source grid',green['message'])
+
+    def test_failed_external_fit_export_replay_and_integrity(self):
+        inputs=dict(table=example_table('jellison-room-temperature'),
+                    method='continuous-variable-projection',weighting='absolute-and-relative')
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)
+            with zipfile.ZipFile(io.BytesIO(api.export(inputs).body)) as z:
+                z.extractall(path)
+            saved=json.loads((path/'reference.json').read_bytes())
+            self.assertFalse(saved['qualified'])
+            series=saved['qualification']['series']
+            self.assertEqual([(s['central'],s['endpoints'],len(s['rows'])) for s in series],
+                             [(4,1,11),(4,0,9),(0,0,1)])
+            for s in series:
+                for row in s['rows']:
+                    expected=evaluate_material(saved['material'],row['nm']/1000)['k']
+                    self.assertAlmostEqual(expected,row['predicted_k'],places=8)
+            def run():
+                return subprocess.run([sys.executable,'-B','replay.py','--output','checked.json'],
+                                      cwd=path,capture_output=True,text=True,timeout=60)
+            result=run()
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertTrue(json.loads(result.stdout)['matches_saved_fit'])
+            self.assertEqual(json.loads((path/'checked.json').read_bytes())['qualification'],saved['qualification'])
+            forecast=path/'docs/verification/silicon-midpoints-forecast.json.gz'
+            forecast.write_bytes(forecast.read_bytes()+b' ')
+            self.assertIn('Changed original file',run().stderr)
+
     def test_original_table_fail_closed_and_independent_fixed_control(self):
         inputs={'table':example_table()}
         result=fit_optical_table(inputs)

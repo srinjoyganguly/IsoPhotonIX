@@ -1,4 +1,5 @@
 import {MaterialTableComparison} from './MaterialTableComparison';
+import {FitQualification,type Qualification} from './MaterialFitOrigin';
 import {useEffect, useRef, useState} from 'react';
 import {request} from './api';
 import {useModeTarget} from './ProjectSlabModes';
@@ -6,7 +7,7 @@ import type {Project} from './projectStore';
 
 type Table = {name:string;source:string;wavelength_um:number[];n:number[];k:number[];temperature_K?:number};
 type Sample = {wavelength_um:number;n:number;k:number;fit_n:number;fit_k:number;held_out:boolean};
-type Fit = {qualified:boolean;checks:Record<string,boolean|null>;limits:Record<string,number>;held_out_errors:Record<string,number|null>;
+type Fit = {qualified:boolean;qualification:Qualification;checks:Record<string,boolean|null>;limits:Record<string,number>;held_out_errors:Record<string,number|null>;
   samples:Sample[];material:{poles:unknown[]};scope:string;refinement?:{local_identifiability_gate:boolean}};
 const labels = {max_abs_n:'Absolute n error',max_abs_k:'Absolute k error',max_relative_k:'Relative k error'};
 const sources = [['silicon-295K','Schinke et al. · silicon at 295 K'],['green-300K','Green · silicon at 300 K'],['jellison-room-temperature','Jellison · n-type Si (100), room temperature'],['custom','Local optical table (JSON)']];
@@ -36,6 +37,9 @@ export function MaterialFitFields({change}:{change:(p:Project|null)=>void}){
   const [solver,device]=target.split('/');
   const local=useModeTarget(!!target,0,'/api/guide/target?solver='+solver+'&device='+device);
   const [resolution,setResolution]=useState('128'),[lo,setLo]=useState(''),[hi,setHi]=useState('');
+  const requested=shape==='film'?[Number(lo),Number(hi)]:[Number(ridgeWave)];
+  const validRange=!result||requested.every(w=>w>=result.qualification.band_um[0]&&w<=result.qualification.band_um[1])
+    &&(shape==='ridge'||requested[0]<requested[1]);
   const seq=useRef(0);
   function invalidate(fit=true){seq.current++;setBusy(false);setError('');change(null);if(fit){setResult(undefined);setOverride(false);}}
   function loadTable(value:Table){
@@ -84,6 +88,7 @@ export function MaterialFitFields({change}:{change:(p:Project|null)=>void}){
       <div className="field-grid"><FitChart samples={result.samples} quantity="n"/><FitChart samples={result.samples} quantity="k"/></div>
       <dl>{Object.entries(labels).map(([key,label])=><div key={key}><dt>{label}</dt><dd>{result.held_out_errors[key]?.toPrecision(4)??'Below absorption floor'} · limit {result.limits[key]}</dd></div>)}</dl>
       <p>{result.scope}</p>{result.refinement&&<p>Individual oscillator parameters {result.refinement.local_identifiability_gate?'passed':'missed'} the local identifiability check. The exported report includes the condition number and active bounds.</p>}
+      <FitQualification evidence={result.qualification} requested={validRange?requested:undefined}/>
       <button type="button" className="studio-action" disabled={busy} onClick={()=>void perform('export')}>Export fit Python and notebook</button>
       <label>Study geometry<select value={shape} onChange={e=>{invalidate(false);setShape(e.target.value==='ridge'?'ridge':'film');setTarget('');}}>
         <option value="film">Planar film spectrum</option><option value="ridge">Finite 3D ridge with a field probe</option></select></label>
@@ -96,6 +101,7 @@ export function MaterialFitFields({change}:{change:(p:Project|null)=>void}){
         {shape==='ridge'&&<><option value="fdtdx/cpu">FDTDX · CPU</option><option value="fdtdx/gpu">FDTDX · NVIDIA GPU</option></>}</select></label></div>
       {target&&<p role="status">{local?.available?'Available locally · '+(local.device_name??target):local?.reason??'Checking the selected local target…'}</p>}
       {!result.qualified&&<label><input type="checkbox" checked={override} onChange={e=>{invalidate(false);setOverride(e.target.checked);}}/>{shape==='film'?'Use this failed fit for an exploratory film':'Use this failed fit for an exploratory ridge'}</label>}
-      <button type="button" className="studio-action" disabled={busy||!target||!local?.available||(!result.qualified&&!override)} onClick={()=>void perform(shape)}>{shape==='film'?'Prepare film project':'Prepare 3D ridge project'}</button>
+      {!validRange&&<p role="alert" className="studio-error">{shape==='film'?'Enter increasing wavelength bounds':'Enter a wavelength'} within {result.qualification.band_um.join('–')} µm. This fit cannot be extrapolated.</p>}
+      <button type="button" className="studio-action" disabled={busy||!validRange||!target||!local?.available||(!result.qualified&&!override)} onClick={()=>void perform(shape)}>{shape==='film'?'Prepare film project':'Prepare 3D ridge project'}</button>
     </section>}</fieldset>;
 }

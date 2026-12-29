@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import Response
 from pydantic import BaseModel, ConfigDict, Field
 from .material_fit import FitRequest, example_table, film_from_fit, fit_optical_table
-from .material_fit_export import fit_bundle
+from .material_fit_export import fit_bundle, with_qualification
 from .project_api import document, opened, validation_error
 from .material_fit import original_material, assign_fitted_material, ridge_from_fit
 
@@ -67,7 +67,7 @@ def example(dataset: Literal['silicon-295K','green-300K','jellison-room-temperat
 @router.post('/preview')
 def preview(value=Depends(document)):
     try:
-        return fit_optical_table(value)
+        return with_qualification(fit_optical_table(value))
     except (ValueError, TypeError) as exc:
         raise validation_error(exc) from exc
 
@@ -124,7 +124,8 @@ def assign(value=Depends(document)):
 @router.post('/original')
 def original(material_id:str|None=None,project=Depends(opened)):
     try:
-        return original_material(project,material_id)
+        record = original_material(project,material_id)
+        return dict(record,fit=with_qualification(record['fit']))
     except (ValueError, TypeError) as exc:
         raise validation_error(exc) from exc
 
