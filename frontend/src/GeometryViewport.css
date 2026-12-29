@@ -7,6 +7,19 @@
 .geometry-3d button:focus-visible, .geometry-3d canvas:focus-visible { outline: 2px solid #88e6d5; outline-offset: -2px; }
 .geometry-3d-stage { position: relative; height: clamp(380px, 57vh, 680px); min-height: 380px; }
 .geometry-3d-host { position: absolute; inset: 0; }
+.geometry-scale {
+  position:absolute;bottom:15px;right:15px;display:grid;justify-items:center;gap:3px;
+  padding:6px 10px 8px;background:#101e2de8;color:#eaf6fa;
+  font:500 11px/1.1 system-ui,sans-serif;border-radius:5px;
+  pointer-events:none;font-variant-numeric:tabular-nums;
+}
+.geometry-scale i {height:6px;border:solid currentColor;border-width:0 1px 2px}
+.geometry-3d-stage:has(.geometry-scale) .geometry-3d-selection {max-width:calc(100% - 195px)}
+.geometry-3d-toolbar button:disabled {opacity:.55;cursor:default}
+.geometry-3d-toolbar button:focus-visible {outline:2px solid #e3ab44;outline-offset:1px}
+@media(max-width:580px){
+  .geometry-3d-stage:has(.geometry-scale) .geometry-3d-selection {bottom:63px;max-width:calc(100% - 32px)}
+}
 .geometry-3d-host canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .geometry-3d-host canvas:active { cursor: grabbing; }
 .geometry-3d-caption { position: absolute; top: 15px; left: 16px; display: flex; flex-direction: column; gap: 7px; pointer-events: none; color: #94a7ba; font-size: 11px; }

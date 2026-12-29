@@ -23,7 +23,7 @@ type ViewportEngine = {
   meshes: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>[];
   grid: THREE.GridHelper | null;
   domain: THREE.LineSegments | null;
-  fit: (view?: CameraView) => void;
+  fit: (view?: CameraView, selectionOnly?: boolean) => void;
   render: () => void;
   distance: number;
 };
@@ -136,6 +136,14 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
   const [portsVisible, setPortsVisible] = useState(true);
   const [cameraView, setCameraView] = useState<CameraView | 'free'>('iso');
   const [distance, setDistance] = useState('');
+  const parallel = useRef(false);
+  const [orthographic,setOrthographic] = useState(false);
+  const [bar,setBar] = useState({pixels:0, microns:0});
+  function toggleProjection() {
+    parallel.current = !parallel.current;
+    setOrthographic(parallel.current);
+    engineRef.current?.render();
+  }
   const visibleConnections = useMemo(() => {
     const shown = new Set(document.objects.filter(object => object.visible).map(object => object.component_id));
     return connectedPorts(document).filter(({ edge }) => shown.has(edge.a.component_id) && shown.has(edge.b.component_id));
@@ -167,6 +175,9 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     host.appendChild(canvas);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(38, 1, 0.001, 10000);
+    // OrbitControls keeps the same pan and zoom in either projection. Match
+    // the parallel camera to the perspective frustum at the orbit target.
+    const planar = new THREE.OrthographicCamera();
     camera.up.set(0, 0, 1);
     camera.position.set(10, -13, 10);
     const controls = new OrbitControls(camera, canvas);
@@ -190,7 +201,27 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     const render = () => {
       if (disposed || contextLost) return;
       try {
-        renderer.render(scene, camera);
+        if (parallel.current) {
+          const half = camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+          const span = half * camera.aspect;
+          const {x,y,z} = documentRef.current.domain;
+          const depth = Math.hypot(x,y,z) + controls.target.length();
+          planar.quaternion.copy(camera.quaternion);
+          planar.position.copy(controls.target).addScaledVector(camera.getWorldDirection(new THREE.Vector3()),-depth);
+          Object.assign(planar,{left:-span,right:span,bottom:-half,top:half,near:0,far:2*depth});
+          planar.updateProjectionMatrix();
+          const width = host.getBoundingClientRect().width;
+          if (width > 0) {
+            const pitch = 2*span/width;
+            const goal = Math.min(width*.34,135)*pitch;
+            const decade = 10**Math.floor(Math.log10(goal));
+            const microns = decade*(goal>=5*decade ? 5 : goal>=2*decade ? 2 : 1);
+            setBar({microns,pixels:microns/pitch});
+          }
+          canvas.dataset.spanUm = String(2*span);
+        } else delete canvas.dataset.spanUm;
+        canvas.dataset.projection = parallel.current ? 'orthographic' : 'perspective';
+        renderer.render(scene, parallel.current ? planar : camera);
         canvas.dataset.camera = [...camera.position.toArray(), ...controls.target.toArray()].map(v => v.toFixed(4)).join(',');
         canvas.dataset.visibleObjects = String(model.children.filter(node => node.visible).length);
         const layoutPorts = guides.getObjectByName('component-layout-ports');
@@ -202,25 +233,44 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     };
     const engine: ViewportEngine = {
       renderer, scene, camera, controls, model, guides, meshes: [], grid: null, domain: null, distance: 10, render,
-      fit: (view) => {
+      fit: (view, selectionOnly) => {
         const domain = documentRef.current.domain;
-        const radius = new THREE.Vector3(domain.x, domain.y, domain.z).length() / 2;
+        const size = new THREE.Vector3(domain.x,domain.y,domain.z);
+        const centre = new THREE.Vector3();
+        if (selectionOnly) {
+          const mesh = engine.meshes.find(m=>m.visible && m.userData.objectId===selectedRef.current);
+          if (!mesh) return;
+          const box = new THREE.Box3().setFromObject(mesh);
+          if (box.isEmpty()) return;
+          box.getCenter(centre);
+          box.getSize(size);
+        }
+        const radius = size.length()/2;
         const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
-        const horizontalFov = Math.atan(Math.tan(halfFov) * camera.aspect);
-        const distance = radius / Math.sin(Math.min(halfFov, horizontalFov)) * 1.12;
-        const direction = view === 'xy' ? new THREE.Vector3(0, -0.0001, 1)
+        const direction = view === 'xy' ? new THREE.Vector3(0, -1e-6, 1)
           : view === 'xz' ? new THREE.Vector3(0, -1, 0)
           : view === 'yz' ? new THREE.Vector3(1, 0, 0)
           : view === 'iso' ? new THREE.Vector3(1, -1.35, 1)
           : camera.position.clone().sub(controls.target).normalize();
+        direction.normalize();
+        const right = new THREE.Vector3().crossVectors(camera.up,direction).normalize();
+        const up = new THREE.Vector3().crossVectors(direction,right);
+        // Bound each projected box corner. Perspective also needs the depth
+        // of that corner relative to the orbit centre.
+        let distance = .001;
+        for (const i of [-.5,.5]) for (const j of [-.5,.5]) for (const k of [-.5,.5]) {
+          const corner = new THREE.Vector3(i,j,k).multiply(size);
+          const vertical = Math.max(Math.abs(corner.dot(up)),Math.abs(corner.dot(right))/camera.aspect);
+          distance = Math.max(distance, vertical*1.21/Math.tan(halfFov)+(parallel.current ? 0 : corner.dot(direction)));
+        }
         engine.distance = distance;
         controls.minDistance = Math.max(radius / 200, .001);
-        controls.maxDistance = Math.max(distance * 20, 10);
+        controls.maxDistance = Math.max(distance * 20, Math.hypot(domain.x,domain.y,domain.z)*10, 10);
         camera.near = Math.max(radius / 10000, .00001);
-        camera.far = Math.max(distance * 100, 100);
+        camera.far = Math.max(distance * 100, controls.maxDistance*2, 100);
         camera.updateProjectionMatrix();
-        controls.target.set(0, 0, 0);
-        camera.position.copy(direction.normalize().multiplyScalar(distance));
+        controls.target.copy(centre);
+        camera.position.copy(direction.multiplyScalar(distance)).add(centre);
         presetChanging = true;
         controls.update();
         presetChanging = false;
@@ -231,15 +281,16 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     engineRef.current = engine;
     const changed = () => { if (!presetChanging) setCameraView('free'); render(); };
     controls.addEventListener('change', changed);
+    let hasSize = false;
     const resize = () => {
       const rect = host.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       const width = Math.max(1, rect.width), height = Math.max(1, rect.height);
-      const oldAspect = camera.aspect;
       camera.aspect = width / height; camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
       // Preserve inspection framing on resize; fitting is always available in the toolbar.
-      if (oldAspect === 1) engine.fit('iso'); else render();
+      if (!hasSize) engine.fit('iso'); else render();
+      hasSize = true;
     };
     resizeObserver = new ResizeObserver(resize); resizeObserver.observe(host); resize();
     const raycaster = new THREE.Raycaster();
@@ -254,13 +305,15 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       if (!start || start.id !== event.pointerId || event.button !== 0 || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 5) return;
       const rect = canvas.getBoundingClientRect();
       pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1);
-      raycaster.setFromCamera(pointer, camera);
+      raycaster.setFromCamera(pointer, parallel.current ? planar : camera);
       const hit = raycaster.intersectObjects(engine.meshes.filter(mesh => mesh.visible), false)[0];
       selectionRef.current(hit ? String(hit.object.userData.objectId) : null);
     };
     const pointerCancel = () => { down = null; };
     const keyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === 'f' && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); engine.fit(); }
+      if (event.key.toLowerCase() === 'f' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault(); engine.fit(undefined,event.shiftKey);
+      }
     };
     const lost = (event: Event) => {
       event.preventDefault(); contextLost = true;
@@ -388,6 +441,10 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     <div className="geometry-3d-toolbar">
       <div className="geometry-camera-buttons" role="group" aria-label="Camera views">
         <button type="button" onClick={() => engineRef.current?.fit()} title="Fit the whole domain (F)">Fit view</button>
+        <button type="button" disabled={!selected?.visible} onClick={()=>engineRef.current?.fit(undefined,true)}
+          title="Centre on the selected solid (Shift+F)" aria-keyshortcuts="Shift+F">Fit selection</button>
+        <button type="button" onClick={toggleProjection} aria-pressed={orthographic}
+          title="Parallel projection with an in-plane scale">Orthographic</button>
         {([['iso', 'Iso', 'Isometric view'], ['xy', 'Top', 'Top view (XY)'], ['xz', 'Front', 'Front view (XZ)'], ['yz', 'Right', 'Right view (YZ)']] as const).map(([value, label, title]) => <button key={value} type="button" title={title} aria-label={title} aria-pressed={cameraView === value} onClick={() => engineRef.current?.fit(value)}>{label}</button>)}
         <button type="button" onClick={() => zoom(.8)} aria-label="Zoom in" title="Zoom in">+</button>
         <button type="button" onClick={() => zoom(1.25)} aria-label="Zoom out" title="Zoom out">−</button>
@@ -400,6 +457,10 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     </div>
     <div className="geometry-3d-stage">
       <div className="geometry-3d-host" ref={hostRef}/>
+      {orthographic && !error && bar.pixels>0 && <div className="geometry-scale" title="Projected length in the plane of the screen">
+        {bar.microns<1 ? Number((bar.microns*1000).toPrecision(4))+' nm' : Number(bar.microns.toPrecision(4))+' µm'}
+        <i style={{width:bar.pixels}} data-length-um={bar.microns}/>
+      </div>}
       <div className="geometry-3d-caption"><span className="geometry-preview-pill">{document.mode === 'slab-preview' ? 'EXTRUDED 2D PREVIEW' : '3D GEOMETRY DRAFT'}</span><span>{document.domain.x} × {document.domain.y} × {document.domain.z} µm</span></div>
       <div className="geometry-3d-axis-key" aria-hidden="true"><span>x</span><span>y</span><span>z ↑</span></div>
       {portsVisible && !error && visibleConnections.length > 0 && <div className="geometry-connection-key" role="group" aria-label="Connection guide legend">
