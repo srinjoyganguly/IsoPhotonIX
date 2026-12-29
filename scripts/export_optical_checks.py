@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "vector-eme-admittance":"36f445e283b78af3a97ac48f3d948decb77644980ea6d826726ef12398056a89",
     "circuit-bend-r20":"1589e8c2711d1108ecc6241224e4cfbc0f06bead6f3e8e090310a8d9db6a77a6",
     "ring-single":"504d25b96936b396ec48581875ec38b0911725280b0f64d114c4cf41a2219339",
     "finite-fiber-launch":"136e7f78750e242e59006e6748b1f687a3a222616ba928b3a928a2b8c70526d6",
@@ -550,7 +551,17 @@ def bend20_rows(study):
                    status=verdict(ok is True,ok is not None))
 
 
+def admittance_rows(study):
+    for basis,(error,flux,ok) in study["floor_flux_gate"].items():
+        if ok != (max(error)<=.10 and max(flux)<=1.02):
+            raise ValueError("Different discontinuity or outward flux decision")
+        for w,r,p in zip((500,460),error,flux,strict=True):
+            yield dict(basis=basis,launch_nm=w,continuity=r,outward_flux=p,
+                       both_launches=verdict(ok and study["valid"],study["valid"]))
+
+
 READERS = {
+    "vector-eme-admittance":(admittance_rows,8),
     "circuit-bend-r20":(bend20_rows,24),
     "ring-single":(single_rows,216),
     "finite-fiber-launch":(launch_rows,5),
@@ -925,6 +936,13 @@ with radii e/|x|. Their first contact sets the error floor. A floor above 0.06
 rules out one complex multiplier shared by both meshes at that port and wavelength.
 Blank cells lack a matching pair. No gain is applied.""")
     cell("code", """show(data['circuit-bend-r20'],'launch','wave_nm','projection','shift_rad','target_rad','residual_rad','status','shared_gain_floor')""")
+    cell("markdown", """## Weak guide mode at 1550 nm
+Each test starts with the same two incident guided modes. The added electric
+and magnetic traces are completed by Maxwell's equations in the receiving guide.
+Low and high describe the spatial spectrum of the initial differences. Check
+both the continuity residual and excess total outward power for both launches.
+Total power includes interference. It is not a guided transmission.""")
+    cell("code", """show(data['vector-eme-admittance'])""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 

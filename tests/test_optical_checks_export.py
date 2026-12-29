@@ -137,6 +137,10 @@ class OpticalExport(unittest.TestCase):
                 self.assertFalse(r["qualified"])
                 self.assertGreater(min(r["low_only_floor"],r["high_only_floor"]),.1)
                 self.assertGreater(r["identity"],.9995)
+            for r in tables["vector-eme-admittance"]:
+                self.assertEqual(r["both_launches"]=="pass",r["basis"]=="joint")
+                self.assertEqual(r["continuity"]<=.10,r["basis"]=="joint")
+                self.assertEqual(r["outward_flux"]>1.02,(r["basis"],r["launch_nm"])==("low",500))
             bend=tables["circuit-bend-xy"]
             fine_bend=tables["circuit-bend-r20"]
             floors=[r for r in fine_bend if r["shared_gain_floor"] is not None]
