@@ -1,0 +1,8 @@
+{
+ "question":"Can axial Yee dispersion alone reproduce the observed signed 30 minus 40 nm grating phase trend? New straight slab simulation, retrospective comparison. No correction, convergence or device qualification.",
+ "archive":["185eba1db40bbbbd806fefe4e5914deccd5611e1df34b184670d90966a8a8d1b","25864a5e5d1c59d6e60b73c6950140199d9f4f47bd0a929d84737a4bc49f8e70"],
+ "prior":"76d0a4e0dddb3b48ca25a14bb8beecda1e1460063e6712e79197237a10fdb4d5",
+ "simulation":"GPU FDTDX 0.6.3 float32, archived z and central x between nodes nearest -49,-13 um, common 40 nm extensions (600 left, 1350 right), PML 40 x and 9 z each end. Periodic invariant y, unetched slab from old material planes at -25.1,0. Initial Ey fundamental 1550 nm profile times Gaussian (sigma 2 um), carrier from discrete lead, centred 14 um right of right join. H zero. Save Ey,Hz profiles 50 cells outside each join after each of 26000 steps of 36 as.",
+ "forecast":"Freeze before GPU. Independent generalised vertical eigenproblem on Ey nodes -1.45 to 1.71 um, remote Dirichlet, sine temporal symbol. March scalar outgoing left solution rightward through graded mesh by flux balance for each of 1500:25:1600 nm. Predict complex far/near Ey and signed change.",
+ "test":"DFT exp(+iwt), dual-z fundamental projections. Require both monitors each field and bin >1% of its peak across wavelengths, >1e-7 using step mean and unit dual norm. Compare Ey transfer phases to model per mesh and wrapped 30 minus 40 shift within 0.02 rad, Hz vs Ey shift within 0.005 rad, 24000 vs full shift within 0.005 rad and full Ey transfer squared-modulus ratio within 0.01 of unity. Separately flag agreement with original raw axial shift within 0.10 rad in every bin. Retain failures."
+}
