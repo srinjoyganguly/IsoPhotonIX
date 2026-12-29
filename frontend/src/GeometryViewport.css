@@ -24,11 +24,17 @@
 .geometry-3d-host canvas:active { cursor: grabbing; }
 .geometry-3d-caption { position: absolute; top: 15px; left: 16px; display: flex; flex-direction: column; gap: 7px; pointer-events: none; color: #94a7ba; font-size: 11px; }
 .geometry-preview-pill { color: #8cbbcf; font-size: 9px; letter-spacing: 1.3px; font-weight: 700; }
-.geometry-3d-axis-key { position: absolute; right: 16px; top: 15px; display: flex; gap: 10px; font-size: 12px; font-family: ui-monospace, monospace; pointer-events: none; }
-.geometry-3d-axis-key span:nth-child(1) { color: #f58c86; }
-.geometry-3d-axis-key span:nth-child(2) { color: #9bdf98; }
-.geometry-3d-axis-key span:nth-child(3) { color: #85b6ff; }
-.geometry-connection-key { position: absolute; right: 15px; top: 42px; display: grid; justify-items: end; gap: 5px; pointer-events: none; color: #c5d6e4; font-size: 11px; }
+.geometry-3d-axis-key { position:absolute; right:9px; top:7px; width:84px; height:84px; pointer-events:none; }
+.geometry-3d-axis-key [data-axis=x] {color:#f58c86}
+.geometry-3d-axis-key [data-axis=y] {color:#9bdf98}
+.geometry-3d-axis-key [data-axis=z] {color:#85b6ff}
+.geometry-3d-axis-key text {fill:#102333;font:700 10px system-ui}
+.geometry-connection-key { position: absolute; right: 15px; top: 94px; display: grid; justify-items: end; gap: 5px; pointer-events: none; color: #c5d6e4; font-size: 11px; }
+.surface-line {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #082137)}
+.surface-line line,.surface-line circle {stroke:white;stroke-width:2;fill:#ab541b}
+.surface-line text {font:700 13px system-ui;fill:#fff;paint-order:stroke;stroke:#173041;stroke-width:3}
+.surface-readout {padding:8px 15px;display:flex;gap:6px 20px;flex-wrap:wrap;overflow-wrap:anywhere;background:#152c3e;color:#deefff;font:12px/1.5 ui-monospace,monospace}
+.surface-readout strong {color:#fdd099}
 .geometry-connection-key span { display: flex; align-items: center; gap: 6px; padding: 3px 7px; border-radius: 4px; background: #0d1927dd; }
 .geometry-connection-key .planned::before { content: ''; width: 15px; border-top: 2px dashed #ffb566; }
 .geometry-connection-key .aligned::before { content: ''; width: 7px; height: 7px; background: #72ffdd; border-radius: 50%; }

@@ -23,10 +23,42 @@ type ViewportEngine = {
   meshes: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>[];
   grid: THREE.GridHelper | null;
   domain: THREE.LineSegments | null;
+  fittedId: string | null;
   fit: (view?: CameraView, selectionOnly?: boolean) => void;
   render: () => void;
   distance: number;
 };
+
+// Positive axes in the camera basis. The dashed stubs point backwards.
+function Orientation({rotation}:{rotation:THREE.Quaternion}) {
+  const inverse = rotation.clone().invert();
+  const axes = ['x','y','z'].map((axis,i)=>{
+    const point = new THREE.Vector3().setComponent(i,1).applyQuaternion(inverse);
+    return {axis,x:point.x*30,y:-point.y*30,z:point.z};
+  }).sort((a,b)=>a.z-b.z);
+  return <svg className="geometry-3d-axis-key" aria-hidden="true" viewBox="-42 -42 84 84">
+    {axes.map(({axis,x,y})=><line key={axis} data-axis={axis} x2={-x*.7} y2={-y*.7}
+      stroke="currentColor" strokeDasharray="2 2" opacity=".65"/>)}
+    {axes.map(({axis,x,y})=><g key={axis} data-axis={axis}>
+      <line x2={x} y2={y} stroke="currentColor" strokeWidth="1.8"/>
+      <circle cx={x} cy={y} r="8" fill="currentColor"/>
+      <text x={x} y={y} textAnchor="middle" dy=".33em">{axis.toUpperCase()}</text>
+    </g>)}
+  </svg>;
+}
+
+type SurfacePoint = {solid:string;point:THREE.Vector3};
+const lengthText = (v:number) => Math.abs(v)<1e-9 ? '0' : String(Number(v.toPrecision(5)));
+function SurfaceReadout({points}:{points:SurfacePoint[]}) {
+  const [a,b] = points;
+  const delta = a && b && b.point.clone().sub(a.point);
+  const xyz = (p:THREE.Vector3)=>p.toArray().map(lengthText).join(', ');
+  return <div className="surface-readout" role="status">
+    <span>Click {b?'another start point':a?'a second surface point':'a visible surface'} · Approximate picks on the displayed mesh</span>
+    {points.map(({solid,point},i)=><span key={i}>{i?'B':'A'} · {solid} ({xyz(point)}) µm</span>)}
+    {delta&&<strong>Distance {lengthText(delta.length())} µm · Δ(x, y, z) ({xyz(delta)}) µm</strong>}
+  </div>;
+}
 
 function surfaceColors(index: number, selected: boolean, componentMember: boolean) {
   if (selected) return { surface: 0xf2b969, emissive: 0x39230d, edge: 0xffdeac };
@@ -139,10 +171,28 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
   const parallel = useRef(false);
   const [orthographic,setOrthographic] = useState(false);
   const [bar,setBar] = useState({pixels:0, microns:0});
+  const [rotation,setRotation] = useState(()=>new THREE.Quaternion());
+  const [measure,setMeasure] = useState(false);
+  const measuring = useRef(false);
+  const [points,setPoints] = useState<SurfacePoint[]>([]);
+  const [projection,setProjection] = useState(()=>new THREE.Matrix4());
+  const projected = points.map(p=>p.point.clone().applyMatrix4(projection));
+  function toggleMeasure() {
+    measuring.current = !measuring.current;
+    setMeasure(measuring.current);
+    setPoints([]);
+    engineRef.current?.render();
+  }
+  useEffect(()=>setPoints([]),[document,resetKey]);
   function toggleProjection() {
     parallel.current = !parallel.current;
     setOrthographic(parallel.current);
-    engineRef.current?.render();
+    const view = engineRef.current;
+    if (!view) return;
+    // Orthographic framing ignores depth. Refit on exit so the perspective
+    // eye clears the near end even when viewing a long rail end-on.
+    if (parallel.current) view.render();
+    else view.fit(undefined,view.fittedId===selectedId && !!selected?.visible);
   }
   const visibleConnections = useMemo(() => {
     const shown = new Set(document.objects.filter(object => object.visible).map(object => object.component_id));
@@ -221,18 +271,22 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
           canvas.dataset.spanUm = String(2*span);
         } else delete canvas.dataset.spanUm;
         canvas.dataset.projection = parallel.current ? 'orthographic' : 'perspective';
-        renderer.render(scene, parallel.current ? planar : camera);
+        const active = parallel.current ? planar : camera;
+        renderer.render(scene, active);
+        setRotation(camera.quaternion.clone());
+        if (measuring.current) setProjection(new THREE.Matrix4().multiplyMatrices(active.projectionMatrix,active.matrixWorldInverse));
         canvas.dataset.camera = [...camera.position.toArray(), ...controls.target.toArray()].map(v => v.toFixed(4)).join(',');
         canvas.dataset.visibleObjects = String(model.children.filter(node => node.visible).length);
         const layoutPorts = guides.getObjectByName('component-layout-ports');
         canvas.dataset.layoutPorts = String(layoutPorts?.visible ? layoutPorts.children.length : 0);
-        setDistance(`${camera.position.distanceTo(controls.target).toFixed(2)} µm`);
+        setDistance(parallel.current ? `${lengthText(planar.right-planar.left)} µm wide`
+          : `${lengthText(camera.position.distanceTo(controls.target))} µm`);
       } catch {
         setError('The 3D view could not render. Your geometry is still saved in the editor. Try reopening the viewport.');
       }
     };
     const engine: ViewportEngine = {
-      renderer, scene, camera, controls, model, guides, meshes: [], grid: null, domain: null, distance: 10, render,
+      renderer, scene, camera, controls, model, guides, meshes: [], grid: null, domain: null, fittedId:null, distance: 10, render,
       fit: (view, selectionOnly) => {
         const domain = documentRef.current.domain;
         const size = new THREE.Vector3(domain.x,domain.y,domain.z);
@@ -245,6 +299,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
           box.getCenter(centre);
           box.getSize(size);
         }
+        engine.fittedId = selectionOnly ? selectedRef.current : null;
         const radius = size.length()/2;
         const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
         const direction = view === 'xy' ? new THREE.Vector3(0, -1e-6, 1)
@@ -307,6 +362,10 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1);
       raycaster.setFromCamera(pointer, parallel.current ? planar : camera);
       const hit = raycaster.intersectObjects(engine.meshes.filter(mesh => mesh.visible), false)[0];
+      if (measuring.current) {
+        if (hit) setPoints(previous=>[...(previous.length===1?previous:[]),{solid:hit.object.name,point:hit.point}]);
+        return;
+      }
       selectionRef.current(hit ? String(hit.object.userData.objectId) : null);
     };
     const pointerCancel = () => { down = null; };
@@ -444,7 +503,9 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
         <button type="button" disabled={!selected?.visible} onClick={()=>engineRef.current?.fit(undefined,true)}
           title="Centre on the selected solid (Shift+F)" aria-keyshortcuts="Shift+F">Fit selection</button>
         <button type="button" onClick={toggleProjection} aria-pressed={orthographic}
-          title="Parallel projection with an in-plane scale">Orthographic</button>
+          title="Parallel projection with an in-plane scale. Return to perspective to refit.">Orthographic</button>
+        <button type="button" onClick={toggleMeasure} aria-pressed={measure}
+          title="Measure between two visible surface points">Measure</button>
         {([['iso', 'Iso', 'Isometric view'], ['xy', 'Top', 'Top view (XY)'], ['xz', 'Front', 'Front view (XZ)'], ['yz', 'Right', 'Right view (YZ)']] as const).map(([value, label, title]) => <button key={value} type="button" title={title} aria-label={title} aria-pressed={cameraView === value} onClick={() => engineRef.current?.fit(value)}>{label}</button>)}
         <button type="button" onClick={() => zoom(.8)} aria-label="Zoom in" title="Zoom in">+</button>
         <button type="button" onClick={() => zoom(1.25)} aria-label="Zoom out" title="Zoom out">−</button>
@@ -462,7 +523,15 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
         <i style={{width:bar.pixels}} data-length-um={bar.microns}/>
       </div>}
       <div className="geometry-3d-caption"><span className="geometry-preview-pill">{document.mode === 'slab-preview' ? 'EXTRUDED 2D PREVIEW' : '3D GEOMETRY DRAFT'}</span><span>{document.domain.x} × {document.domain.y} × {document.domain.z} µm</span></div>
-      <div className="geometry-3d-axis-key" aria-hidden="true"><span>x</span><span>y</span><span>z ↑</span></div>
+      {!error&&<Orientation rotation={rotation}/>}
+      {measure&&!error&&projected.length>0&&projected.every(p=>Math.abs(p.z)<=1)&&<svg className="surface-line" aria-hidden="true">
+        {projected.length===2&&<line x1={50*(1+projected[0].x)+'%'} y1={50*(1-projected[0].y)+'%'}
+          x2={50*(1+projected[1].x)+'%'} y2={50*(1-projected[1].y)+'%'}/>}
+        {projected.map(({x,y},i)=><g key={i}>
+          <circle cx={50*(1+x)+'%'} cy={50*(1-y)+'%'} r="5"/>
+          <text x={50*(1+x)+'%'} y={50*(1-y)+'%'} dx="7" dy="-7">{i?'B':'A'}</text>
+        </g>)}
+      </svg>}
       {portsVisible && !error && visibleConnections.length > 0 && <div className="geometry-connection-key" role="group" aria-label="Connection guide legend">
         {plannedCount > 0 && <span className="planned">{plannedCount} planned {plannedCount === 1 ? 'link' : 'links'}</span>}
         {alignedCount > 0 && <span className="aligned">{alignedCount} aligned {alignedCount === 1 ? 'joint' : 'joints'}</span>}
@@ -470,7 +539,8 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       {error && <div className="geometry-3d-error" role="alert"><strong>3D view unavailable</strong><p>{error}</p><button type="button" onClick={() => setAttempt(value => value + 1)}>Reopen viewport</button></div>}
       <div className="geometry-3d-selection">{selected ? <><span className="geometry-selection-dot"/>{selected.name}{!selected.visible && ' · hidden'}<span>n = {selected.refractive_index}</span></> : 'Click a solid to select it'}</div>
     </div>
-    <div className="geometry-3d-help"><span>Drag to orbit · scroll to zoom · right-drag to pan</span><span title="Distance from camera to orbit center">{distance || 'Perspective'} · {document.objects.filter(object => object.visible).length} visible</span></div>
+    {measure&&!error&&<SurfaceReadout points={points}/>}
+    <div className="geometry-3d-help"><span>Drag to orbit · scroll to zoom · right-drag to pan</span><span title={orthographic?'Projected width':'Distance from camera to orbit centre'}>{distance || 'Perspective'} · {document.objects.filter(object => object.visible).length} visible</span></div>
   </section>;
 }
 
