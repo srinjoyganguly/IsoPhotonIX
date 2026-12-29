@@ -15,6 +15,20 @@ from backend.calibration_replay import verify_source
 
 
 class CalibratedComponents(unittest.TestCase):
+    def test_standalone_meep_cpu_pin(self):
+        from backend.calibration_replay import run
+        from backend import solver_environment
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            cfg=Calibration(case='multimode',solver='meep',device='cpu')
+            bundle=create_bundle(cfg,root/'replay')
+            with patch.dict('sys.modules',workbench_solver_environment=solver_environment), \
+                 patch.dict('os.environ',MEEP_BACKEND='cuda'), \
+                 patch('backend.calibration_replay.subprocess.run',side_effect=OSError) as launch:
+                with self.assertRaises(OSError):
+                    run(bundle,root/'out')
+                self.assertEqual(launch.call_args.kwargs['env']['MEEP_BACKEND'],'cpu')
+
     def test_target_is_explicit_and_unsupported_routes_are_rejected(self):
         for values in [{'case':'ring'}, {'case':'grating','solver':'fdtdx','device':'cpu'},
                        {'case':'multimode','solver':'meep','device':'gpu'},

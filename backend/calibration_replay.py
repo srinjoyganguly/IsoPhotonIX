@@ -187,6 +187,10 @@ def run(root, output, checkpoint=None):
          'XLA_PYTHON_CLIENT_PREALLOCATE':'false'}
     if config['solver']=='fdtdx':
         env['JAX_PLATFORMS']='cuda' if config['device']=='gpu' else 'cpu'
+    if config['solver']=='meep':
+        if config['device']!='cpu':
+            raise ValueError('Meep calibrations require CPU.')
+        env.update(MEEP_BACKEND='cpu',MEEP_ALLOW_CPU_FALLBACK='0')
     env.pop('PYTHONPATH',None)
     env.pop('PYTHONHOME',None)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:

@@ -64,7 +64,8 @@ def _fields(spec,structure,polarization,captured=None):
         size=mp.Vector3(mp.inf,mp.inf,h) if structure=='film' else mp.Vector3(spec['width_um'],spec['length_um'],h)
         geometry=[mp.Block(size=size,center=mp.Vector3(),material=mp.Medium(index=spec['index']),
                            e1=mp.Vector3(math.cos(angle),math.sin(angle)),e2=mp.Vector3(-math.sin(angle),math.cos(angle)))]
-    sim=mp.Simulation(cell_size=mp.Vector3(p,p,h+2.5*w),resolution=r,k_point=mp.Vector3(),
+    options={'backend':'cpu'} if hasattr(mp.fields,'backend_name') else {}
+    sim=mp.Simulation(**options,cell_size=mp.Vector3(p,p,h+2.5*w),resolution=r,k_point=mp.Vector3(),
                       boundary_layers=[mp.PML(.55*w,direction=mp.Z)],geometry=geometry,
                       sources=[mp.Source(mp.GaussianSource(1/w,fwidth=.35/w,cutoff=5),component=pol,
                                          center=mp.Vector3(z=source_z),size=mp.Vector3(p,p))])
@@ -73,6 +74,10 @@ def _fields(spec,structure,polarization,captured=None):
     def sample(dft):
         weights=sim.get_array_metadata(dft_cell=dft)[3]
         return [np.sum(sim.get_dft_array(dft,c,0)*weights)/np.sum(weights) for c in (mp.Ex,mp.Ey)]
+    if options:
+        sim.init_sim()
+        if sim.fields.backend_name()!='cpu':
+            raise RuntimeError('Vector periodic cells require Meep CPU.')
     sim.run(until_after_sources=35*w)
     prior=np.array([sample(m) for m in monitors])
     sim.run(until=12*w)

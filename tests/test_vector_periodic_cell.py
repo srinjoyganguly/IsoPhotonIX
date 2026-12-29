@@ -15,6 +15,17 @@ from backend.vector_periodic_cell import example, physical_spec, validated
 
 
 class VectorCellTests(unittest.TestCase):
+    def test_native_cpu_pin(self):
+        from unittest.mock import MagicMock, patch
+        from backend.vector_periodic_cell import _fields
+        mp=MagicMock()
+        sim=mp.Simulation.return_value
+        sim.fields.backend_name.return_value='cuda'
+        with patch.dict('sys.modules',meep=mp), self.assertRaisesRegex(RuntimeError,'Meep CPU'):
+            _fields(example(),'empty',0)
+        self.assertEqual(mp.Simulation.call_args.kwargs['backend'],'cpu')
+        sim.run.assert_not_called()
+
     def test_starter_roundtrips_and_validates_rotated_corners(self):
         study = starter()
         raw = study.model_dump()
