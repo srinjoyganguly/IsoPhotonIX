@@ -302,3 +302,7 @@ test-results/
 /docs/verification/ring-joint-poles-wall-r24.json
 /docs/verification/ring-counterchannels-r20.json
 /docs/verification/ring-counterchannels-r24.json
+/docs/verification/loaded-ring-holdout.json
+/docs/verification/ring-shared-quadrant.json
+/docs/verification/straight-registration-dispersion.json
+/docs/verification/ring-circulation-longitudinal.json

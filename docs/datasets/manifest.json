@@ -3761,6 +3761,54 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-29",
       "lossless_offline_copy": "docs/verification/ring-counterchannels-r24.json.gz"
+    },
+    {
+      "path": "docs/verification/loaded-ring-holdout.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Loaded ring holdout",
+      "bytes": 52554,
+      "sha256": "1e8ef5d9fc25b77f8c8915b6077d63db66e7bdd6351ec74828a2ad5697398866",
+      "git_blob": "0cbe5a29f226b2bb507c6dea0cc71e28b4c53551",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/loaded-ring-holdout.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-shared-quadrant.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Ring shared quadrant",
+      "bytes": 27276,
+      "sha256": "53986e999a7b06dc472b7c285d8f60c13fe19d78d4001c93cb68f24f5370e64c",
+      "git_blob": "0f1a9dd8480ab9984ac6b7842d352dd558adf659",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/ring-shared-quadrant.json.gz"
+    },
+    {
+      "path": "docs/verification/straight-registration-dispersion.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Straight registration dispersion",
+      "bytes": 30925,
+      "sha256": "7c38e0e6433e5489a3cf57332aeac116a84b4a49175b4ddcf84019738976853a",
+      "git_blob": "7a53d2e6c7bbd53d5185d6f2f7d8ee0b48489d03",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/straight-registration-dispersion.json.gz"
+    },
+    {
+      "path": "docs/verification/ring-circulation-longitudinal.json",
+      "revision": "baffd4cd5c2736ecd732225358d3d4c6f55fbca9",
+      "title": "Ring circulation longitudinal",
+      "bytes": 20131,
+      "sha256": "9b8f803db9e0e7465a8221aa72144ae4dec3e8b2bee45776528752f2e1b6758d",
+      "git_blob": "ada90cf6ea7191f02e19fb167964ed333fdbdcf3",
+      "role": "Historical optical verification",
+      "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
+      "retrieval_checked": "2026-12-29",
+      "lossless_offline_copy": "docs/verification/ring-circulation-longitudinal.json.gz"
     }
   ],
   "calibration_arrays": {
