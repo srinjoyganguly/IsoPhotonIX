@@ -51,7 +51,8 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
     if study in studies.ETCH and nm not in (20,40):
         raise ValueError("Etch study requires the 20 nm tooth mesh or 40 nm admission ladder.")
     etch = studies.module(study) if study in studies.ETCH and layout == "tidy3d" and nm == 20 else None
-    transverse = study==studies.TRANSVERSE and etch is not None
+    sheet = etch is studies.metric_sheet
+    transverse = (study==studies.TRANSVERSE and etch is not None) or sheet
     focusing=layout in ('lumerical','ansys-compact')
     if focusing:
         from scripts import metric_focusing_setup as fiber
@@ -116,6 +117,8 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
     if transverse:
         yi0,yi1=yi0+etch.PAD,yi1-etch.PAD
     uy0,uy1=(yi0-etch.WIDE,yi1+etch.WIDE) if transverse else (yi0,yi1)
+    if sheet:
+        yi0,yi1=uy0,uy1
     def clipx(c,hw):
         return max(xin0,coords(0,c-hw)),min(xin1,coords(0,c+hw)+1)
     if focusing:
@@ -220,6 +223,9 @@ def make(layout,nm,role,backend,stage,domain='mirror-y',study=None):
         metadata.update(studies.provenance(study,PROTOCOL,sha))
     if transverse:
         metadata["common_epsilon_sha256"]=common_eps
+    if sheet:
+        metadata.update(etch.proof(xx,yy,e,h,np.stack([np.asarray(actual_native._time_offset_E),
+                                                     np.asarray(actual_native._time_offset_H)])))
     if etch:
         if cfg.time_step_duration != etch.DT:
             raise ValueError("Native timing changed on placement.")

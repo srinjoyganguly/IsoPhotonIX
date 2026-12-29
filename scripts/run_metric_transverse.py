@@ -34,9 +34,12 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
     p.add_argument("--acquire",action="store_true")
+    p.add_argument("--sheet",action="store_true")
     args=p.parse_args()
+    if args.sheet:
+        from scripts import metric_sheet as trial
     root=args.root.resolve()
-    folder=root/"transverse"
+    folder=root/("sheet" if args.sheet else "transverse")
     folder.mkdir(exist_ok=True)
     path=folder/"preflight.json"
     if args.acquire:
