@@ -130,6 +130,78 @@
       "stored_bytes": 34937,
       "original_sha256": "0e65b0a725b6f24a7a7fb79db60bb07fcab57a62c8cbc1b9891899965324fe25",
       "stored_sha256": "5dedf911cfe2a6b0b2fd45f45099b59c22d74a369dc2ef8c1c6beb88d8359891"
+    },
+    {
+      "path": "v012-layout-ports.json",
+      "revision": "07ddd56402f93cea83f3fe1447e53a9d21eef46d",
+      "original_bytes": 69744,
+      "stored_bytes": 55944,
+      "original_sha256": "7483588de54d6415a870ef332f5fe07c9d8c06d59f3cb17405e78b58683f0d35",
+      "stored_sha256": "131d4575d1187f6658dc58ac1c7da6578d18d4a7cba6d466fbed61a7dc49c4f0"
+    },
+    {
+      "path": "fabricated-circuit.json",
+      "revision": "07ddd56402f93cea83f3fe1447e53a9d21eef46d",
+      "original_bytes": 162976,
+      "stored_bytes": 151980,
+      "original_sha256": "043fc9491c8abb39259504c88f1aa817c82d705613bb21f87fa8fed29c648a1d",
+      "stored_sha256": "e0d1dae9a9d2a58150a61bcdb5d4c79b4dab14b058c95e235326392527117308"
+    },
+    {
+      "path": "v012-planar-tm.json",
+      "revision": "07ddd56402f93cea83f3fe1447e53a9d21eef46d",
+      "original_bytes": 47241,
+      "stored_bytes": 38771,
+      "original_sha256": "24b27229117b3873e44972171d7b6802b41078f5ba46e895ccc1c8a1ed4018bc",
+      "stored_sha256": "0878449080012cc7dce05635054fd4593ae5ad1e9a2ee4562b466d9b63ff4cba"
+    },
+    {
+      "path": "v014-grating-phase-tidy3d-extended-duration.json",
+      "revision": "07ddd56402f93cea83f3fe1447e53a9d21eef46d",
+      "original_bytes": 29508,
+      "stored_bytes": 21802,
+      "original_sha256": "de050b1ea1ed5e1a7b33b9b5d12d2172703f30f625753a33e802ec660a86fd85",
+      "stored_sha256": "6b602b3032920b4cbfd59594281a499809b6b4140785d3f31f8ffe7161be2a84"
+    },
+    {
+      "path": "v014-grating-phase-tidy3d-timed-meshes.json",
+      "revision": "07ddd56402f93cea83f3fe1447e53a9d21eef46d",
+      "original_bytes": 31940,
+      "stored_bytes": 24772,
+      "original_sha256": "3f5e3980472a9fd186aa7c495e9bd67d5caa61822ccfe5e2303c7380ce5633a0",
+      "stored_sha256": "e313f618027932dbe0ddc93005bf980b8ea372146888af1d2b5b6a01dd7b6204"
+    },
+    {
+      "path": "v014-grating-phase-lumerical-timed-meshes.json",
+      "revision": "07ddd56402f93cea83f3fe1447e53a9d21eef46d",
+      "original_bytes": 37678,
+      "stored_bytes": 31042,
+      "original_sha256": "545f56b6bb76fd6872d7aef1ec3741436af81f792aaebf903e42fba6594e0670",
+      "stored_sha256": "4d1757864773ea8e2a63030d0e79ca43a9634caf6083d345b4065fecdaaf755a"
+    },
+    {
+      "path": "finite-fiber-tooth-control.json",
+      "revision": "07ddd56402f93cea83f3fe1447e53a9d21eef46d",
+      "original_bytes": 29144,
+      "stored_bytes": 23988,
+      "original_sha256": "2597b95a7fe59786b0943f0f58de7e2a4efeea176bd7ab38a8d16c01f8da17a8",
+      "stored_sha256": "a4a2d35711208e3a2c9faed7eb77ff056ef4129a41dcadcc2023e43c1759d9ef"
+    },
+    {
+      "path": "v014-grating-refinement.json",
+      "revision": "07ddd56402f93cea83f3fe1447e53a9d21eef46d",
+      "original_bytes": 34804,
+      "stored_bytes": 29708,
+      "original_sha256": "3594261ac48ce47bb05a922ae6333c1cad3c93ac6d829e4cdc19549367bf4ee4",
+      "stored_sha256": "542ea257a7b551da5e6ac973b0047b58ee10e3b57ac145d58f276d9f00499a50"
+    },
+    {
+      "path": "uniaxial-lumerical.json",
+      "revision": "07ddd56402f93cea83f3fe1447e53a9d21eef46d",
+      "original_bytes": 47530,
+      "stored_bytes": 42844,
+      "original_sha256": "091ce4722ed04e6987e5e1213a453ca9688957fc752084cbc7e819d2e82685d0",
+      "stored_sha256": "2f11ac90faa4658e4ae2432f705a47ee8e3db5a69e979011c8bda2d679e041b8"
     }
   ]
 }

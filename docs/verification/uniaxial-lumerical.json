@@ -6,83 +6,22 @@
     "source_sha256": "dfc99bd490124789b374dd120112599f15e3f7efada34cd5db1b31bc0161365f",
     "native_project_version": "1.1",
     "cladding_index": 1.5,
-    "local_material_index_xyz": [
-      1.5,
-      1.5,
-      1.6
-    ],
-    "director_theta_phi_rad": [
-      1.5707963267948966,
-      0.0
-    ],
+    "local_material_index_xyz": [1.5, 1.5, 1.6],
+    "director_theta_phi_rad": [1.5707963267948966, 0.0],
     "frequency_hz": 545077196363636.3,
     "wavelength_um": 0.55,
     "incident_polarization_deg": 45.0,
     "thickness_um": [
-      2.0,
-      2.052631578947368,
-      2.1052631578947367,
-      2.1578947368421053,
-      2.210526315789474,
-      2.263157894736842,
-      2.3157894736842106,
-      2.3684210526315788,
-      2.4210526315789473,
-      2.4736842105263155,
-      2.526315789473684,
-      2.5789473684210527,
-      2.6315789473684212,
-      2.6842105263157894,
-      2.736842105263158,
-      2.789473684210526,
-      2.842105263157895,
-      2.8947368421052633,
-      2.947368421052632,
-      3.0
+      2.0, 2.052631578947368, 2.1052631578947367, 2.1578947368421053, 2.210526315789474, 2.263157894736842, 2.3157894736842106, 2.3684210526315788, 2.4210526315789473, 2.4736842105263155,
+      2.526315789473684, 2.5789473684210527, 2.6315789473684212, 2.6842105263157894, 2.736842105263158, 2.789473684210526, 2.842105263157895, 2.8947368421052633, 2.947368421052632, 3.0
     ],
     "major_minor": [
-      2.2336614620183184,
-      2.429137562282479,
-      2.654827259715286,
-      2.9186164794157796,
-      3.235376508362845,
-      3.6209340888923034,
-      4.100235771324683,
-      4.7156792606148565,
-      5.536512756128737,
-      6.688310854869419,
-      8.423091963105367,
-      11.34491573052368,
-      17.338301105613546,
-      36.3998080365251,
-      230.90006161546071,
-      29.91762198502609,
-      15.735599595715497,
-      10.63784647706201,
-      8.020951520809767,
-      6.430871098441283
+      2.2336614620183184, 2.429137562282479, 2.654827259715286, 2.9186164794157796, 3.235376508362845, 3.6209340888923034, 4.100235771324683, 4.7156792606148565, 5.536512756128737, 6.688310854869419,
+      8.423091963105367, 11.34491573052368, 17.338301105613546, 36.3998080365251, 230.90006161546071, 29.91762198502609, 15.735599595715497, 10.63784647706201, 8.020951520809767, 6.430871098441283
     ],
     "minor_major": [
-      0.44769541714544697,
-      0.41166874018463356,
-      0.37667234142655437,
-      0.34262809350003065,
-      0.3090830379138831,
-      0.2761718317567925,
-      0.24388841417207704,
-      0.2120585274643158,
-      0.18061910882315463,
-      0.1495145817380708,
-      0.1187212492016206,
-      0.08814521180703738,
-      0.057675777684829475,
-      0.02747267235575962,
-      0.004330878012780233,
-      0.03342511649156155,
-      0.06355016813418923,
-      0.09400398869792514,
-      0.12467348760375546,
-      0.15549992912194746
+      0.44769541714544697, 0.41166874018463356, 0.37667234142655437, 0.34262809350003065, 0.3090830379138831, 0.2761718317567925, 0.24388841417207704, 0.2120585274643158, 0.18061910882315463, 0.1495145817380708,
+      0.1187212492016206, 0.08814521180703738, 0.057675777684829475, 0.02747267235575962, 0.004330878012780233, 0.03342511649156155, 0.06355016813418923, 0.09400398869792514, 0.12467348760375546, 0.15549992912194746
     ],
     "native_analysis": "Magnitude of major/minor electric-field ellipse from 400 evenly spaced optical phases in the far-field specular order.",
     "source_article": "https://optics.ansys.com/hc/en-us/articles/360042216294-Polarization-properties-of-a-uniaxial-liquid-crystal"
@@ -110,18 +49,9 @@
           "independent_transfer_minor_major": 0.45715864092249114,
           "meep_minus_lumerical": -0.013985931908777227,
           "meep_minus_transfer": -0.0234491556858214,
-          "meep_400_sample_minor_major_range": [
-            0.43370948523666975,
-            0.43377842317363524
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.25227129734002063,
-            0.15405001544767286
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.44691667238006627,
-            -0.49006752548620086
-          ],
+          "meep_400_sample_minor_major_range": [0.43370948523666975, 0.43377842317363524],
+          "transmitted_Ex_Ey_real": [0.25227129734002063, 0.15405001544767286],
+          "transmitted_Ex_Ey_imag": [0.44691667238006627, -0.49006752548620086],
           "relative_dft_drift": 1.7703859728568617e-11,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -137,18 +67,9 @@
           "independent_transfer_minor_major": 0.42104944891073043,
           "meep_minus_lumerical": 0.0003790352564783661,
           "meep_minus_transfer": -0.009001673469618499,
-          "meep_400_sample_minor_major_range": [
-            0.41204777544111193,
-            0.4121208301368741
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.2358988112326879,
-            0.15405001544767286
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4563076568388829,
-            -0.4900675254862009
-          ],
+          "meep_400_sample_minor_major_range": [0.41204777544111193, 0.4121208301368741],
+          "transmitted_Ex_Ey_real": [0.2358988112326879, 0.15405001544767286],
+          "transmitted_Ex_Ey_imag": [0.4563076568388829, -0.4900675254862009],
           "relative_dft_drift": 3.420946591873773e-11,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -164,18 +85,9 @@
           "independent_transfer_minor_major": 0.3852795713531099,
           "meep_minus_lumerical": -0.006953888509938333,
           "meep_minus_transfer": -0.015561118436493881,
-          "meep_400_sample_minor_major_range": [
-            0.36971845291661604,
-            0.3698007202434841
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.20149829067527342,
-            0.15405001544767288
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4717131530536112,
-            -0.49006752548620097
-          ],
+          "meep_400_sample_minor_major_range": [0.36971845291661604, 0.3698007202434841],
+          "transmitted_Ex_Ey_real": [0.20149829067527342, 0.15405001544767288],
+          "transmitted_Ex_Ey_imag": [0.4717131530536112, -0.49006752548620097],
           "relative_dft_drift": 2.3664405248637857e-11,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -191,18 +103,9 @@
           "independent_transfer_minor_major": 0.3519208964695108,
           "meep_minus_lumerical": -0.012257373386245052,
           "meep_minus_transfer": -0.021550176355725204,
-          "meep_400_sample_minor_major_range": [
-            0.3303707201137856,
-            0.33046341843306026
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.16794862822035844,
-            0.15405001544767302
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4846268286781451,
-            -0.4900675254862009
-          ],
+          "meep_400_sample_minor_major_range": [0.3303707201137856, 0.33046341843306026],
+          "transmitted_Ex_Ey_real": [0.16794862822035844, 0.15405001544767302],
+          "transmitted_Ex_Ey_imag": [0.4846268286781451, -0.4900675254862009],
           "relative_dft_drift": 3.552133150735157e-11,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -218,18 +121,9 @@
           "independent_transfer_minor_major": 0.318724149157708,
           "meep_minus_lumerical": 0.0013539038104173895,
           "meep_minus_transfer": -0.00828720743340755,
-          "meep_400_sample_minor_major_range": [
-            0.3104369417243005,
-            0.31053585268654943
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.1504959490072228,
-            0.154050015447673
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.49095347917196186,
-            -0.490067525486201
-          ],
+          "meep_400_sample_minor_major_range": [0.3104369417243005, 0.31053585268654943],
+          "transmitted_Ex_Ey_real": [0.1504959490072228, 0.154050015447673],
+          "transmitted_Ex_Ey_imag": [0.49095347917196186, -0.490067525486201],
           "relative_dft_drift": 8.230921319124877e-11,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -245,18 +139,9 @@
           "independent_transfer_minor_major": 0.28499161389834726,
           "meep_minus_lumerical": -0.0058463460577762305,
           "meep_minus_transfer": -0.014666128199330997,
-          "meep_400_sample_minor_major_range": [
-            0.27032548569901627,
-            0.2704395201231083
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.1137415840585809,
-            0.15405001544767297
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.500486964831397,
-            -0.49006752548620097
-          ],
+          "meep_400_sample_minor_major_range": [0.27032548569901627, 0.2704395201231083],
+          "transmitted_Ex_Ey_real": [0.1137415840585809, 0.15405001544767297],
+          "transmitted_Ex_Ey_imag": [0.500486964831397, -0.49006752548620097],
           "relative_dft_drift": 8.698280623809975e-11,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -272,18 +157,9 @@
           "independent_transfer_minor_major": 0.2531427439249103,
           "meep_minus_lumerical": -0.011015620869990722,
           "meep_minus_transfer": -0.020269950622823996,
-          "meep_400_sample_minor_major_range": [
-            0.23287279330208632,
-            0.23300547740904476
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.07814814185580862,
-            0.15405001544767308
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.50668991931012,
-            -0.49006752548620097
-          ],
+          "meep_400_sample_minor_major_range": [0.23287279330208632, 0.23300547740904476],
+          "transmitted_Ex_Ey_real": [0.07814814185580862, 0.15405001544767308],
+          "transmitted_Ex_Ey_imag": [0.50668991931012, -0.49006752548620097],
           "relative_dft_drift": 7.41552794455308e-11,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -299,18 +175,9 @@
           "independent_transfer_minor_major": 0.22201192338617398,
           "meep_minus_lumerical": 0.002164171194374981,
           "meep_minus_transfer": -0.007789224727483196,
-          "meep_400_sample_minor_major_range": [
-            0.21422269865869079,
-            0.21436704749770755
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.06016600420940171,
-            0.154050015447673
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.509683605521482,
-            -0.4900675254862008
-          ],
+          "meep_400_sample_minor_major_range": [0.21422269865869079, 0.21436704749770755],
+          "transmitted_Ex_Ey_real": [0.06016600420940171, 0.154050015447673],
+          "transmitted_Ex_Ey_imag": [0.509683605521482, -0.4900675254862008],
           "relative_dft_drift": 1.503729759950757e-10,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -326,18 +193,9 @@
           "independent_transfer_minor_major": 0.18985920016770946,
           "meep_minus_lumerical": -0.004782425708054122,
           "meep_minus_transfer": -0.014022517052608957,
-          "meep_400_sample_minor_major_range": [
-            0.1758366831151005,
-            0.1760127180604737
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.02235704511534814,
-            0.1540500154476731
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.513035509412257,
-            -0.4900675254862008
-          ],
+          "meep_400_sample_minor_major_range": [0.1758366831151005, 0.1760127180604737],
+          "transmitted_Ex_Ey_real": [0.02235704511534814, 0.1540500154476731],
+          "transmitted_Ex_Ey_imag": [0.513035509412257, -0.4900675254862008],
           "relative_dft_drift": 2.74603407762228e-10,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -353,18 +211,9 @@
           "independent_transfer_minor_major": 0.15882100951180714,
           "meep_minus_lumerical": -0.01019851945757727,
           "meep_minus_transfer": -0.019504947231313602,
-          "meep_400_sample_minor_major_range": [
-            0.13931606228049354,
-            0.13953830640852363
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.014204119158846243,
-            0.15405001544767308
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.512402838391945,
-            -0.4900675254862008
-          ],
+          "meep_400_sample_minor_major_range": [0.13931606228049354, 0.13953830640852363],
+          "transmitted_Ex_Ey_real": [-0.014204119158846243, 0.15405001544767308],
+          "transmitted_Ex_Ey_imag": [0.512402838391945, -0.4900675254862008],
           "relative_dft_drift": 1.6722123112432027e-10,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -380,18 +229,9 @@
           "independent_transfer_minor_major": 0.1289691900518826,
           "meep_minus_lumerical": 0.0027732303006830217,
           "meep_minus_transfer": -0.007474710549578975,
-          "meep_400_sample_minor_major_range": [
-            0.12149447950230362,
-            0.12174930044978095
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.03217001642522102,
-            0.15405001544767322
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.5119130365711911,
-            -0.49006752548620086
-          ],
+          "meep_400_sample_minor_major_range": [0.12149447950230362, 0.12174930044978095],
+          "transmitted_Ex_Ey_real": [-0.03217001642522102, 0.15405001544767322],
+          "transmitted_Ex_Ey_imag": [0.5119130365711911, -0.49006752548620086],
           "relative_dft_drift": 2.9143679491696163e-10,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -407,18 +247,9 @@
           "independent_transfer_minor_major": 0.09800132694660912,
           "meep_minus_lumerical": -0.00372510746072148,
           "meep_minus_transfer": -0.013581222600293222,
-          "meep_400_sample_minor_major_range": [
-            0.0844201043463159,
-            0.08478648487225873
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.06970902206377225,
-            0.1540500154476732
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.5089342545204846,
-            -0.49006752548620086
-          ],
+          "meep_400_sample_minor_major_range": [0.0844201043463159, 0.08478648487225873],
+          "transmitted_Ex_Ey_real": [-0.06970902206377225, 0.1540500154476732],
+          "transmitted_Ex_Ey_imag": [0.5089342545204846, -0.49006752548620086],
           "relative_dft_drift": 6.775165310033241e-10,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -434,18 +265,9 @@
           "independent_transfer_minor_major": 0.06726068461988069,
           "meep_minus_lumerical": -0.0095833811077208,
           "meep_minus_transfer": -0.019168288042772014,
-          "meep_400_sample_minor_major_range": [
-            0.048092396577108676,
-            0.048732693783632416
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.10609835446973567,
-            0.15405001544767322
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.5015850846455386,
-            -0.4900675254862009
-          ],
+          "meep_400_sample_minor_major_range": [0.048092396577108676, 0.048732693783632416],
+          "transmitted_Ex_Ey_real": [-0.10609835446973567, 0.15405001544767322],
+          "transmitted_Ex_Ey_imag": [0.5015850846455386, -0.4900675254862009],
           "relative_dft_drift": 4.809618383934605e-10,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -461,18 +283,9 @@
           "independent_transfer_minor_major": 0.037946222111887175,
           "meep_minus_lumerical": 0.0031608174965298552,
           "meep_minus_transfer": -0.0073127322595977,
-          "meep_400_sample_minor_major_range": [
-            0.030633489852289475,
-            0.03162922410912373
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.1235192530774212,
-            0.15405001544767327
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4975908284197383,
-            -0.49006752548620086
-          ],
+          "meep_400_sample_minor_major_range": [0.030633489852289475, 0.03162922410912373],
+          "transmitted_Ex_Ey_real": [-0.1235192530774212, 0.15405001544767327],
+          "transmitted_Ex_Ey_imag": [0.4975908284197383, -0.49006752548620086],
           "relative_dft_drift": 6.120219740998937e-10,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -488,18 +301,9 @@
           "independent_transfer_minor_major": 0.007756875099266708,
           "meep_minus_lumerical": 0.0012390534196762984,
           "meep_minus_transfer": -0.002186943666810176,
-          "meep_400_sample_minor_major_range": [
-            0.005569931432456532,
-            0.00964475564235506
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.15949367958177735,
-            0.1540500154476733
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.488303032975745,
-            -0.4900675254862008
-          ],
+          "meep_400_sample_minor_major_range": [0.005569931432456532, 0.00964475564235506],
+          "transmitted_Ex_Ey_real": [-0.15949367958177735, 0.1540500154476733],
+          "transmitted_Ex_Ey_imag": [0.488303032975745, -0.4900675254862008],
           "relative_dft_drift": 1.3941309618787428e-09,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -515,18 +319,9 @@
           "independent_transfer_minor_major": 0.023067514929222117,
           "meep_minus_lumerical": 0.00882876179825301,
           "meep_minus_transfer": 0.019186363360592446,
-          "meep_400_sample_minor_major_range": [
-            0.04225387828981456,
-            0.04298124243739508
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.19453760354240504,
-            0.15405001544767333
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4745837110578504,
-            -0.4900675254862008
-          ],
+          "meep_400_sample_minor_major_range": [0.04225387828981456, 0.04298124243739508],
+          "transmitted_Ex_Ey_real": [-0.19453760354240504, 0.15405001544767333],
+          "transmitted_Ex_Ey_imag": [0.4745837110578504, -0.4900675254862008],
           "relative_dft_drift": 1.3477709107821507e-09,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -542,18 +337,9 @@
           "independent_transfer_minor_major": 0.05254236093090721,
           "meep_minus_lumerical": -0.0037361793330411147,
           "meep_minus_transfer": 0.00727162787024091,
-          "meep_400_sample_minor_major_range": [
-            0.05981398880114812,
-            0.06033000600368051
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.21091202499313733,
-            0.15405001544767327
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4671990180223054,
-            -0.49006752548620086
-          ],
+          "meep_400_sample_minor_major_range": [0.05981398880114812, 0.06033000600368051],
+          "transmitted_Ex_Ey_real": [-0.21091202499313733, 0.15405001544767327],
+          "transmitted_Ex_Ey_imag": [0.4671990180223054, -0.49006752548620086],
           "relative_dft_drift": 1.2782948183467533e-09,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -569,18 +355,9 @@
           "independent_transfer_minor_major": 0.08242355812893368,
           "meep_minus_lumerical": 0.0016885656047060799,
           "meep_minus_transfer": 0.013268996173697548,
-          "meep_400_sample_minor_major_range": [
-            0.09569255430263122,
-            0.09601591998522276
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.24411173614844464,
-            0.15405001544767336
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.45180454380752977,
-            -0.49006752548620075
-          ],
+          "meep_400_sample_minor_major_range": [0.09569255430263122, 0.09601591998522276],
+          "transmitted_Ex_Ey_real": [-0.24411173614844464, 0.15405001544767336],
+          "transmitted_Ex_Ey_imag": [0.45180454380752977, -0.49006752548620075],
           "relative_dft_drift": 2.8436764646465566e-09,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -596,18 +373,9 @@
           "independent_transfer_minor_major": 0.11363993858279689,
           "meep_minus_lumerical": 0.008473970715913492,
           "meep_minus_transfer": 0.019507519736872064,
-          "meep_400_sample_minor_major_range": [
-            0.13314745831966895,
-            0.13337999579828455
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.2766408554810855,
-            0.15405001544767336
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4322617211711126,
-            -0.49006752548620075
-          ],
+          "meep_400_sample_minor_major_range": [0.13314745831966895, 0.13337999579828455],
+          "transmitted_Ex_Ey_real": [-0.2766408554810855, 0.15405001544767336],
+          "transmitted_Ex_Ey_imag": [0.4322617211711126, -0.49006752548620075],
           "relative_dft_drift": 3.176117404120235e-09,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -623,18 +391,9 @@
           "independent_transfer_minor_major": 0.14392744923875478,
           "meep_minus_lumerical": 0.013633469505477919,
           "meep_minus_transfer": 0.0252059493886706,
-          "meep_400_sample_minor_major_range": [
-            0.16913339862742538,
-            0.1693164282163788
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.30604535471227623,
-            0.15405001544767338
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4113422316886969,
-            -0.49006752548620075
-          ],
+          "meep_400_sample_minor_major_range": [0.16913339862742538, 0.1693164282163788],
+          "transmitted_Ex_Ey_real": [-0.30604535471227623, 0.15405001544767338],
+          "transmitted_Ex_Ey_imag": [0.4113422316886969, -0.49006752548620075],
           "relative_dft_drift": 3.5578335722016755e-09,
           "steps": 9831,
           "time_fs": 256.1928609291432,
@@ -677,18 +436,9 @@
           "independent_transfer_minor_major": 0.45715864092249114,
           "meep_minus_lumerical": 0.0009977747896822708,
           "meep_minus_transfer": -0.008465448987361901,
-          "meep_400_sample_minor_major_range": [
-            0.44869319193512924,
-            0.44875947238253006
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.3215117822874392,
-            0.08843007076776903
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.40435610973726477,
-            -0.5097254172658418
-          ],
+          "meep_400_sample_minor_major_range": [0.44869319193512924, 0.44875947238253006],
+          "transmitted_Ex_Ey_real": [0.3215117822874392, 0.08843007076776903],
+          "transmitted_Ex_Ey_imag": [0.40435610973726477, -0.5097254172658418],
           "relative_dft_drift": 1.0698896651758213e-11,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -704,18 +454,9 @@
           "independent_transfer_minor_major": 0.42104944891073043,
           "meep_minus_lumerical": 0.00472651087668291,
           "meep_minus_transfer": -0.004654197849413955,
-          "meep_400_sample_minor_major_range": [
-            0.4163952510613165,
-            0.4164674511339851
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.2994646242497332,
-            0.08843007076776907
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.42183675556574685,
-            -0.5097254172658414
-          ],
+          "meep_400_sample_minor_major_range": [0.4163952510613165, 0.4164674511339851],
+          "transmitted_Ex_Ey_real": [0.2994646242497332, 0.08843007076776907],
+          "transmitted_Ex_Ey_imag": [0.42183675556574685, -0.5097254172658414],
           "relative_dft_drift": 3.0811372392543806e-11,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -731,18 +472,9 @@
           "independent_transfer_minor_major": 0.3852795713531099,
           "meep_minus_lumerical": 0.007835696508954715,
           "meep_minus_transfer": -0.0007715334176008337,
-          "meep_400_sample_minor_major_range": [
-            0.3845080379355091,
-            0.3845868857451618
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.2755823621598578,
-            0.08843007076776917
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4372400245343673,
-            -0.5097254172658419
-          ],
+          "meep_400_sample_minor_major_range": [0.3845080379355091, 0.3845868857451618],
+          "transmitted_Ex_Ey_real": [0.2755823621598578, 0.08843007076776917],
+          "transmitted_Ex_Ey_imag": [0.4372400245343673, -0.5097254172658419],
           "relative_dft_drift": 2.569008786482138e-11,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -758,18 +490,9 @@
           "independent_transfer_minor_major": 0.3519208964695108,
           "meep_minus_lumerical": 0.0022792094307521604,
           "meep_minus_transfer": -0.007013593538727991,
-          "meep_400_sample_minor_major_range": [
-            0.3449073029307828,
-            0.34499589413831255
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.24414365379641575,
-            0.08843007076776901
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4549938111453764,
-            -0.5097254172658411
-          ],
+          "meep_400_sample_minor_major_range": [0.3449073029307828, 0.34499589413831255],
+          "transmitted_Ex_Ey_real": [0.24414365379641575, 0.08843007076776901],
+          "transmitted_Ex_Ey_imag": [0.4549938111453764, -0.5097254172658411],
           "relative_dft_drift": 2.069385182641106e-11,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -785,18 +508,9 @@
           "independent_transfer_minor_major": 0.318724149157708,
           "meep_minus_lumerical": 0.006135360256078803,
           "meep_minus_transfer": -0.003505750987746137,
-          "meep_400_sample_minor_major_range": [
-            0.3152183981699619,
-            0.3153157516650485
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.21979105611414668,
-            0.08843007076776913
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.46814858563209066,
-            -0.5097254172658418
-          ],
+          "meep_400_sample_minor_major_range": [0.3152183981699619, 0.3153157516650485],
+          "transmitted_Ex_Ey_real": [0.21979105611414668, 0.08843007076776913],
+          "transmitted_Ex_Ey_imag": [0.46814858563209066, -0.5097254172658418],
           "relative_dft_drift": 7.276489833135007e-11,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -812,18 +526,9 @@
           "independent_transfer_minor_major": 0.28499161389834726,
           "meep_minus_lumerical": 0.008925385764059268,
           "meep_minus_transfer": 0.00010560362250450206,
-          "meep_400_sample_minor_major_range": [
-            0.28509721752085176,
-            0.28520520808430794
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.1935791091722616,
-            0.0884300707677692
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.47952575644326256,
-            -0.5097254172658419
-          ],
+          "meep_400_sample_minor_major_range": [0.28509721752085176, 0.28520520808430794],
+          "transmitted_Ex_Ey_real": [0.1935791091722616, 0.0884300707677692],
+          "transmitted_Ex_Ey_imag": [0.47952575644326256, -0.5097254172658419],
           "relative_dft_drift": 9.012097834905624e-11,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -839,18 +544,9 @@
           "independent_transfer_minor_major": 0.2531427439249103,
           "meep_minus_lumerical": 0.0033717055769222626,
           "meep_minus_transfer": -0.005882624175911011,
-          "meep_400_sample_minor_major_range": [
-            0.2472601197489993,
-            0.24738498747180213
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.15897280689450127,
-            0.08843007076776921
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.49116834198921877,
-            -0.5097254172658418
-          ],
+          "meep_400_sample_minor_major_range": [0.2472601197489993, 0.24738498747180213],
+          "transmitted_Ex_Ey_real": [0.15897280689450127, 0.08843007076776921],
+          "transmitted_Ex_Ey_imag": [0.49116834198921877, -0.5097254172658418],
           "relative_dft_drift": 4.588585463796491e-11,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -866,18 +562,9 @@
           "independent_transfer_minor_major": 0.22201192338617398,
           "meep_minus_lumerical": 0.007408162232309223,
           "meep_minus_transfer": -0.0025452336895489536,
-          "meep_400_sample_minor_major_range": [
-            0.21946668969662503,
-            0.21960756145484872
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.13304055982407412,
-            0.08843007076776921
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.49949411588775083,
-            -0.5097254172658415
-          ],
+          "meep_400_sample_minor_major_range": [0.21946668969662503, 0.21960756145484872],
+          "transmitted_Ex_Ey_real": [0.13304055982407412, 0.08843007076776921],
+          "transmitted_Ex_Ey_imag": [0.49949411588775083, -0.5097254172658415],
           "relative_dft_drift": 1.3775654685787398e-10,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -893,18 +580,9 @@
           "independent_transfer_minor_major": 0.18985920016770946,
           "meep_minus_lumerical": 0.010154706669594726,
           "meep_minus_transfer": 0.0009146153250398914,
-          "meep_400_sample_minor_major_range": [
-            0.19077381549274935,
-            0.19093601963419474
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.10542868709685094,
-            0.08843007076776929
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.5064482659302598,
-            -0.5097254172658419
-          ],
+          "meep_400_sample_minor_major_range": [0.19077381549274935, 0.19093601963419474],
+          "transmitted_Ex_Ey_real": [0.10542868709685094, 0.08843007076776929],
+          "transmitted_Ex_Ey_imag": [0.5064482659302598, -0.5097254172658419],
           "relative_dft_drift": 2.352930345854289e-10,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -920,18 +598,9 @@
           "independent_transfer_minor_major": 0.15882100951180714,
           "meep_minus_lumerical": 0.004337724562382156,
           "meep_minus_transfer": -0.004968703211354175,
-          "meep_400_sample_minor_major_range": [
-            0.15385230630045296,
-            0.15405354426888246
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.06874222788842918,
-            0.08843007076776925
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.511723441985972,
-            -0.5097254172658419
-          ],
+          "meep_400_sample_minor_major_range": [0.15385230630045296, 0.15405354426888246],
+          "transmitted_Ex_Ey_real": [0.06874222788842918, 0.08843007076776925],
+          "transmitted_Ex_Ey_imag": [0.511723441985972, -0.5097254172658419],
           "relative_dft_drift": 1.4731236963630039e-10,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -947,18 +616,9 @@
           "independent_transfer_minor_major": 0.1289691900518826,
           "meep_minus_lumerical": 0.00852165287040206,
           "meep_minus_transfer": -0.0017262879798599362,
-          "meep_400_sample_minor_major_range": [
-            0.12724290207202266,
-            0.12748622274166235
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.0419794337207537,
-            0.08843007076776929
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.5148970798957568,
-            -0.5097254172658415
-          ],
+          "meep_400_sample_minor_major_range": [0.12724290207202266, 0.12748622274166235],
+          "transmitted_Ex_Ey_real": [0.0419794337207537, 0.08843007076776929],
+          "transmitted_Ex_Ey_imag": [0.5148970798957568, -0.5097254172658415],
           "relative_dft_drift": 2.5859650860435076e-10,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -974,18 +634,9 @@
           "independent_transfer_minor_major": 0.09800132694660912,
           "meep_minus_lumerical": 0.0022034001758918925,
           "meep_minus_transfer": -0.007652714963679849,
-          "meep_400_sample_minor_major_range": [
-            0.09034861198292927,
-            0.09069103980141036
-          ],
-          "transmitted_Ex_Ey_real": [
-            0.004361841591925481,
-            0.08843007076776925
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.5172862657381128,
-            -0.5097254172658413
-          ],
+          "meep_400_sample_minor_major_range": [0.09034861198292927, 0.09069103980141036],
+          "transmitted_Ex_Ey_real": [0.004361841591925481, 0.08843007076776925],
+          "transmitted_Ex_Ey_imag": [0.5172862657381128, -0.5097254172658413],
           "relative_dft_drift": 5.84153742920277e-10,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -1001,18 +652,9 @@
           "independent_transfer_minor_major": 0.06726068461988069,
           "meep_minus_lumerical": 0.0053987685309657765,
           "meep_minus_transfer": -0.004186138404085438,
-          "meep_400_sample_minor_major_range": [
-            0.06307454621579525,
-            0.06356409803642885
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.023645711369268973,
-            0.08843007076776938
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.5159926967063837,
-            -0.5097254172658416
-          ],
+          "meep_400_sample_minor_major_range": [0.06307454621579525, 0.06356409803642885],
+          "transmitted_Ex_Ey_real": [-0.023645711369268973, 0.08843007076776938],
+          "transmitted_Ex_Ey_imag": [0.5159926967063837, -0.5097254172658416],
           "relative_dft_drift": 4.601571307034754e-10,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -1028,18 +670,9 @@
           "independent_transfer_minor_major": 0.037946222111887175,
           "meep_minus_lumerical": 0.009474563263543137,
           "meep_minus_transfer": -0.000998986492584418,
-          "meep_400_sample_minor_major_range": [
-            0.03694723561930276,
-            0.037776914571566116
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.05047888272042854,
-            0.08843007076776935
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.5138892927823506,
-            -0.5097254172658414
-          ],
+          "meep_400_sample_minor_major_range": [0.03694723561930276, 0.037776914571566116],
+          "transmitted_Ex_Ey_real": [-0.05047888272042854, 0.08843007076776935],
+          "transmitted_Ex_Ey_imag": [0.5138892927823506, -0.5097254172658414],
           "relative_dft_drift": 5.345367178420183e-10,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -1055,18 +688,9 @@
           "independent_transfer_minor_major": 0.007756875099266708,
           "meep_minus_lumerical": -0.0033903336425765702,
           "meep_minus_transfer": -0.006816330729063044,
-          "meep_400_sample_minor_major_range": [
-            0.0009405443702036632,
-            0.007929804482221716
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.08746908076997767,
-            0.08843007076776929
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.5098792269659023,
-            -0.5097254172658414
-          ],
+          "meep_400_sample_minor_major_range": [0.0009405443702036632, 0.007929804482221716],
+          "transmitted_Ex_Ey_real": [-0.08746908076997767, 0.08843007076776929],
+          "transmitted_Ex_Ey_imag": [0.5098792269659023, -0.5097254172658414],
           "relative_dft_drift": 1.2195530511422803e-09,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -1082,18 +706,9 @@
           "independent_transfer_minor_major": 0.023067514929222117,
           "meep_minus_lumerical": -0.006889314904848436,
           "meep_minus_transfer": 0.003468286657491,
-          "meep_400_sample_minor_major_range": [
-            0.026535801586713117,
-            0.027679340812608193
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.11522510395489305,
-            0.08843007076776944
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.5038222279140498,
-            -0.5097254172658416
-          ],
+          "meep_400_sample_minor_major_range": [0.026535801586713117, 0.027679340812608193],
+          "transmitted_Ex_Ey_real": [-0.11522510395489305, 0.08843007076776944],
+          "transmitted_Ex_Ey_imag": [0.5038222279140498, -0.5097254172658416],
           "relative_dft_drift": 1.19154383337969e-09,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -1109,18 +724,9 @@
           "independent_transfer_minor_major": 0.05254236093090721,
           "meep_minus_lumerical": -0.01070057328778344,
           "meep_minus_transfer": 0.0003072339154985837,
-          "meep_400_sample_minor_major_range": [
-            0.05284959484640579,
-            0.05343291454200211
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.1413681919106461,
-            0.08843007076776946
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4965222179018831,
-            -0.5097254172658416
-          ],
+          "meep_400_sample_minor_major_range": [0.05284959484640579, 0.05343291454200211],
+          "transmitted_Ex_Ey_real": [-0.1413681919106461, 0.08843007076776946],
+          "transmitted_Ex_Ey_imag": [0.4965222179018831, -0.5097254172658416],
           "relative_dft_drift": 1.1054762858268672e-09,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -1136,18 +742,9 @@
           "independent_transfer_minor_major": 0.08242355812893368,
           "meep_minus_lumerical": -0.005517085931943069,
           "meep_minus_transfer": 0.006063344637048398,
-          "meep_400_sample_minor_major_range": [
-            0.08848690276598208,
-            0.08883650885490453
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.17651013085577585,
-            0.08843007076776943
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.4861307040789218,
-            -0.5097254172658419
-          ],
+          "meep_400_sample_minor_major_range": [0.08848690276598208, 0.08883650885490453],
+          "transmitted_Ex_Ey_real": [-0.17651013085577585, 0.08843007076776943],
+          "transmitted_Ex_Ey_imag": [0.4861307040789218, -0.5097254172658419],
           "relative_dft_drift": 2.4766908021885837e-09,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -1163,18 +760,9 @@
           "independent_transfer_minor_major": 0.11363993858279689,
           "meep_minus_lumerical": -0.008265584450711266,
           "meep_minus_transfer": 0.0027679645702473055,
-          "meep_400_sample_minor_major_range": [
-            0.1164079031530442,
-            0.11667384306540429
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.20306345944722398,
-            0.08843007076776954
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.47557790939932093,
-            -0.5097254172658415
-          ],
+          "meep_400_sample_minor_major_range": [0.1164079031530442, 0.11667384306540429],
+          "transmitted_Ex_Ey_real": [-0.20306345944722398, 0.08843007076776954],
+          "transmitted_Ex_Ey_imag": [0.47557790939932093, -0.5097254172658415],
           "relative_dft_drift": 2.8976522857346517e-09,
           "steps": 19661,
           "time_fs": 256.17983108167454,
@@ -1190,18 +778,9 @@
           "independent_transfer_minor_major": 0.14392744923875478,
           "meep_minus_lumerical": -0.003137024911869901,
           "meep_minus_transfer": 0.008435454971322781,
-          "meep_400_sample_minor_major_range": [
-            0.15236290421007756,
-            0.15256611109487242
-          ],
-          "transmitted_Ex_Ey_real": [
-            -0.23572536093966723,
-            0.08843007076776953
-          ],
-          "transmitted_Ex_Ey_imag": [
-            0.45929626670090207,
-            -0.5097254172658415
-          ],
+          "meep_400_sample_minor_major_range": [0.15236290421007756, 0.15256611109487242],
+          "transmitted_Ex_Ey_real": [-0.23572536093966723, 0.08843007076776953],
+          "transmitted_Ex_Ey_imag": [0.45929626670090207, -0.5097254172658415],
           "relative_dft_drift": 2.680892091962122e-09,
           "steps": 19661,
           "time_fs": 256.17983108167454,
