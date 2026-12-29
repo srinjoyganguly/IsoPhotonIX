@@ -1,0 +1,7 @@
+{
+ "test":"In the r32 6 um PML step, subtract the archived phase-registered 460 nm weak E,H from 500 nm. Split each tangential difference at the homogeneous Yee silica light cone. For each guide with beta E=A H and beta H=B E in the even-even sector, extend each E seed with H=B R E and each H seed with E=R A H, R=(A B)^(-1/2) cut on the negative imaginary axis. The companion can mix bands.",
+ "prediction":"Only both seed bands together attain 0.10 continuity on both drives and <=0.02 excess total outgoing flux. Refit outward coefficients only by least squares, keeping the native six-field norm. Compare guided-only, low, high and joint floors. Preserve every failure. A trial-space test only, no radiation fraction or Meep fit or S release.",
+ "checks":"Rotated Gauss integrals at 48/96 nodes. Require relative change of R actions and AB R96 R48 identity errors <=1e-6, native guided H recovery <=1e-7, QR/SVD floors within 1e-9, flux on the same full native grid. Check signed scalar propagating and decaying branches independently.",
+ "data":"5d8c79d6dd19eb962b5e1cf04a0f04c6be542cfdf0a084e724a6781f736cd03b",
+ "operator":"b553e41af106ede51c69943ec9c958115a7f318c37ed5d577c116afe73f01065"
+}
