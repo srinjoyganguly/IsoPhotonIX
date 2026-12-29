@@ -1,4 +1,4 @@
-# Optional 2D slab worker only. Linux x86-64, Python 3.11, double precision.
+# Optional 2D slab and 3D Ey sheet guide worker. Linux x86-64, Python 3.11, double precision.
 # Install separately from the Meep CPU and MPB environments.
 pymeep==1.37.0
 mpi4py==4.1.2

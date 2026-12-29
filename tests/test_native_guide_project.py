@@ -48,6 +48,25 @@ class NativeGuideProjectTests(TestCase):
             self.assertEqual(reply.status_code,422)
             self.assertIn("study budget",reply.text)
 
+    def test_validate_requested_source_and_boundaries(self):
+        client=TestClient(app)
+        def plan(**settings):
+            config=dict(self.source,solver="meep",device="cpu",duration_fs=120.)
+            config.update(settings)
+            reply=client.post("/api/validate3d",json=config)
+            self.assertEqual(reply.status_code,200,reply.text)
+            return reply.json()
+        self.assertEqual(plan()["source"]["component"],"Ey")
+        sheet=plan(sheet_source=dict(x_um=-1.,component="Ez",amplitude=-2.))["source"]
+        self.assertEqual((sheet["component"],sheet["x_um"],sheet["amplitude"]),("Ez",-1.,-2.))
+        drive=dict(kind="guided-mode",x_um=-1.5,band=1,direction=1)
+        custom=plan(experiment=dict(sources=[drive],monitor_x_um=[.5],bands=[1],y_boundary="periodic"))
+        self.assertEqual(custom["boundaries"],"X PML, Y PERIODIC, Z PML")
+        self.assertEqual(custom["source"]["sources"][0]["band"],1)
+        mode=plan(solver="fdtdx",sheet_source=dict(x_um=1.,direction="-",mode_band=2))["source"]
+        self.assertEqual((mode["mode_band"],mode["direction"]),(2,"-"))
+        self.assertNotIn("width_um",mode)
+
     def test_scene_modifications_retain_native_validation(self):
         project=normalize_project(self.source).model_dump()
         project['geometry'].update(schema_version=2,components=[],materials=[])

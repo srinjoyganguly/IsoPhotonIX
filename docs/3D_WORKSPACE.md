@@ -8,11 +8,12 @@ The [XY drawing guide](XY_LAYOUT.md) covers routes, contours and moving whole co
 
 The **3D design** workspace is a local, interactive geometry editor. It lets you
 inspect and edit finite solids in physical units. A bounded **finite-height
-waveguide study** now connects supported geometry to real Meep CPU and FDTDX
-CPU/NVIDIA GPU calculations. Use **Open runnable 3D waveguide** in the study
+waveguide study** now connects supported geometry to Meep and FDTDX
+on CPU and NVIDIA. [Meep CUDA](PACKAGING.md#optional-meep-cuda-worker) requires
+the default Ey sheet and a separate 3D probe. Use **Open runnable 3D waveguide** in the study
 panel, then follow the [3D simulation guide](3D_SIMULATION.md). The [finite-layout study](LAYOUT_FIELDS.md) runs eligible drawn solids and multi-component scenes. [Delete, undo, redo and port alignment](EDITOR_RECOVERY.md).
-The **2D simulation** workspace retains the existing Meep CPU and
-FDTDX CPU/NVIDIA GPU slab workflow, actual field playback and result exports.
+The **2D simulation** workspace retains the Meep and
+FDTDX CPU/NVIDIA slab workflows, actual field playback and result exports.
 Geometry edits do not modify that solver configuration.
 
 See [ROADMAP.md](ROADMAP.md) for the staged numerical and CAD work, and

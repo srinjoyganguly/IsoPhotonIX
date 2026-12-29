@@ -4,8 +4,9 @@ This guide covers the rectangular waveguide study. The library taper has its
 own schema, access guides and validation. [Finite-height taper fields](TAPER_FIELDS.md).
 
 
-This milestone connects a supported geometry from the 3D editor to real Meep
-CPU and FDTDX CPU/NVIDIA GPU calculations. It evolves Maxwell fields in all
+The 3D editor runs supported straight guides with Meep or FDTDX on CPU or NVIDIA.
+The [Meep CUDA worker](PACKAGING.md#optional-meep-cuda-worker) requires the default Ey
+sheet, whole-cell dimensions and no point or modal probes. It evolves Maxwell fields in all
 three spatial dimensions and saves Ex, Ey, Ez and the actual material volume.
 The standard sheet study uses absorbing boundaries on all six faces. The earlier 2D
 slab workflow remains separate.
@@ -23,8 +24,8 @@ slab workflow remains separate.
 4. Review wavelength, background index, resolution, duration and PML thickness.
    The study displays a bounded grid estimate and a planning memory allowance;
    this allowance is not a measured peak-memory guarantee.
-5. Explicitly select an available **Meep CPU**, **FDTDX CPU** or **FDTDX NVIDIA
-   GPU** target, then **Run 3D simulation**. GPU initialization or execution
+5. Select an available **Meep CPU**, **Meep NVIDIA GPU**, **FDTDX CPU** or
+   **FDTDX NVIDIA GPU** target, then **Run 3D simulation**. GPU initialization or execution
    failure never starts a CPU retry. Only one simulation runs at a time; an
    active run can be cancelled.
 6. Inspect the computed final snapshot using **Plane**, **Component**, and
@@ -147,12 +148,11 @@ curl -fsS http://127.0.0.1:8000/api/example3d -o waveguide-3d-study.json
 .venv/bin/python scripts/run_simulation.py waveguide-3d-study.json --output runs/my-first-3d-run
 ```
 
-The default API example explicitly selects Meep CPU. To reproduce a FDTDX GPU
-run, use the configuration exported from that selected target, or deliberately
-set `solver` to `fdtdx` and `device` to `gpu` in a copy of the study. The output
-directory must be new. Existing `MEEP_PYTHON` and `FDTDX_PYTHON` interpreter
-overrides still apply. This milestone reuses the documented solver environments;
-it is not the future pip-managed installer.
+The API example selects Meep CPU. To reproduce a GPU run, use the exported
+study with its original `solver` and `device`. Set `MEEP_GPU_PYTHON` for
+Meep CUDA, `MEEP_PYTHON` for Meep CPU or `FDTDX_PYTHON` for FDTDX.
+Use a new output directory. Check the 3D guide line in `isophotonix doctor`
+before using Meep CUDA and verify the native step count in the result.
 
 ## Local API and exported arrays
 

@@ -37,7 +37,7 @@ PYTHONPATH=src python -m isophotonix doctor --data-dir "$PWD"
 PYTHONPATH=src python -m isophotonix web --data-dir "$PWD"
 ```
 
-The doctor prints the number of CUDA steps in the short readiness probe. Use `doctor --json` to inspect its counters. For the saved simulation use its own `metadata.json`. The `performance` record includes elapsed stepping time with frame transfers and callbacks. Its CUDA event interval includes any idle time between launches. Exclusive kernel time is unavailable.
+`isophotonix setup meep` installs the CPU and MPB environment. For NVIDIA, use the separate worker above. The doctor reports separate readiness and CUDA step counts for the slab and the 3D guide. Use `doctor --json` to inspect its counters. For the saved simulation use its own `metadata.json`. The `performance` record includes elapsed stepping time with frame transfers and callbacks. Its CUDA event interval includes any idle time between launches. Exclusive kernel time is unavailable.
 
 ## Earlier packaged versions
 

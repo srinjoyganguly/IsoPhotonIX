@@ -4,6 +4,30 @@ from backend.capabilities import capabilities
 
 
 class RecommendationTruthTests(unittest.TestCase):
+    def test_doctor_separates_meep_cuda_probes(self):
+        import json
+        from io import StringIO
+        from isophotonix.cli import main
+
+        def ready(n):
+            return dict(available=True,meep_backend=dict(backend_steps=n,fallback_steps=0))
+
+        gpu = dict(solver="meep",device="gpu",device_name="NVIDIA",volume=ready(12),**ready(7))
+        def doctor(*flags):
+            with patch.dict("os.environ"), patch("sys.stdout",StringIO()) as out, patch(
+                    "backend.capabilities.capabilities",return_value={"targets":[gpu]}):
+                main(["doctor","--data-dir",".",*flags])
+                return out.getvalue()
+
+        text = doctor()
+        self.assertIn("2D slab probe: ready NVIDIA · 7 CUDA steps",text)
+        self.assertIn("3D guide probe: ready NVIDIA · 12 CUDA steps",text)
+        gpu["volume"] = dict(available=False,reason="busy")
+        self.assertIn("3D guide probe: unavailable busy",doctor())
+        self.assertEqual(json.loads(doctor("--json"))["targets"],[gpu])
+        gpu.update(available=False,reason="no worker")
+        self.assertEqual(doctor().count("unavailable no worker"),2)
+
     def test_missing_fdtdx_is_not_called_available(self):
         def fake_probe(target):
             solver, device = target

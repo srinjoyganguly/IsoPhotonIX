@@ -424,10 +424,21 @@ def guide_target(solver: Literal['meep', 'fdtdx'], device: Literal['cpu', 'gpu']
 
 @app.post("/api/validate3d")
 def validate3d(config: Waveguide3DConfig):
+    boundaries = "PML on all six faces; finite height along Z"
+    if experiment := config.experiment:
+        source = {"sources": [s.model_dump(exclude_none=True) for s in experiment.sources]}
+        boundaries = f"X PML, Y {experiment.y_boundary.upper()}, Z {experiment.z_boundary.upper()}"
+    else:
+        source = (config.sheet_source.model_dump() if config.sheet_source else
+                  {"component": "Ey", "x_um": -config.geometry.domain.x / 2 + config.pml_um + .5})
+        if config.solver == "fdtdx":
+            source.setdefault("direction", "+")
+        if source.get("mode_band"):
+            source["aperture"] = "Full nonabsorbing transverse section"
+        else:
+            source.update(width_um=config.core.size.y, height_um=config.core.size.z)
     return {"valid": True, "estimate": config.estimate(), "warnings": config.warnings(),
-            "source": {"component": "Ey", "x_um": -config.geometry.domain.x / 2 + config.pml_um + .5,
-                       "width_um": config.core.size.y, "height_um": config.core.size.z},
-            "boundaries": "PML on all six faces; finite height along Z"}
+            "source": source, "boundaries": boundaries}
 
 
 @app.post("/api/jobs3d", status_code=202)

@@ -394,18 +394,24 @@ def main(argv=None):
             parser.exit(1, f'{error}\n')
         print(json.dumps(result, indent=2))
         return 0
-    from backend.capabilities import capabilities
+    from backend.capabilities import capabilities, volume_target
     result = capabilities(refresh=True)
     if args.json:
         print(json.dumps({'data_dir': str(data), 'targets': result['targets']}, indent=2))
     else:
         print(f'Local data: {data}')
         for target in result['targets']:
+            if (target['solver'], target['device']) == ('meep', 'gpu'):
+                for label, probe in [('2D slab', target), ('3D guide', volume_target(target))]:
+                    if probe['available']:
+                        counts = probe['meep_backend']
+                        detail = (f"ready {probe.get('device_name', '')} · {counts['backend_steps']} CUDA steps"
+                                  f" · {counts['fallback_steps']} CPU fallback steps")
+                    else:
+                        detail = f"unavailable {probe.get('reason', '')}"
+                    print(f"meep gpu {label} probe: {detail}")
+                continue
             detail = target.get('device_name', '') if target['available'] else target.get('reason', '')
-            if (target['solver'], target['device']) == ('meep', 'gpu') and target['available']:
-                counts = target['meep_backend']
-                detail += (f" · 2D slab probe · {counts['backend_steps']} CUDA steps"
-                           f" · {counts['fallback_steps']} CPU fallback steps")
             status = 'ready' if target['available'] else 'unavailable'
             print(f"{target['solver']} {target['device']}: {status} {detail}")
     return 0
