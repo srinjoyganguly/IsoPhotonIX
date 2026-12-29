@@ -10,6 +10,10 @@ import zipfile
 
 
 STUDIES = {
+    "ring-pulse":"cccf73b575f2872bbda246d0c3d2b3943a42d9c3d7c7a3e49b9c2870058fc6dd",
+    "meep-volume":"843dbc8586a68b68c7010db2c68a22a7aef606c9d16df712e42759f4fcf416f0",
+    "circuit-junction-results":"d6ba15f57c631eff173b2a0d18bcc92c946f93f888f9f6da56ebb9ce533e61a9",
+    "circuit-gap-phase":"dd751f487a50f5a7d6392b0c0827ab0734c7b5a0ae7196183dc3b269383c555e",
     "ring-box":"fc8ef63d8efb9f669c7a8d6d734de59b152a4d0a536919ca2c82480f14205247",
     "tir-readout":"7cd5f6c655eaa85fc5dbd1598af57506d2fe644fab0df70944d3271514d533c4",
     "silicon-midpoints":"be7861baa7ffca9acdd0d7263b6ebb2bd985f6e9b0030e0932deb7670fb928a7",
@@ -386,7 +390,60 @@ def conforming_rows(study):
                        study=verdict(study["passed"],True))
 
 
+def pulse_rows(study):
+    for r in study["records"]:
+        selected = iter(r["eligible_parts"])
+        for j,(half,shift) in enumerate(study["windows"]):
+            codes = r["status"][6*j:6*j+6]
+            eligible = codes[0]!="-"
+            parts = next(selected) if eligible else [None,None]
+            for face,change,part in zip(study["faces"][6:],r["change"][j],parts,strict=True):
+                yield dict(mesh=r["mesh"],half_width_um_c=half,shift_um_c=shift,aperture=face,
+                           spectral_window_eligible=eligible,signed_change=change,
+                           self_fraction=part[0] if part else None,interference=part[1] if part else None,
+                           retained_lower_bound=r["retained_lower_bound"] if eligible else None)
+        if next(selected,None) is not None:
+            raise ValueError("Unexpected eligible pulse")
+
+
+def volume_rows(study):
+    for case in study["cases"]:
+        for j,t in enumerate(case["trials"],1):
+            p,b = t["performance"],t["backend"]
+            native = (b["name"]=="cuda" and b["backend_steps"]==t["time_steps"]
+                      and not b["fallback_steps"] and b["allow_cpu_fallback"] is False) if b else None
+            yield dict(cells=p["cells"],mesh=case["config"]["resolution"],trial=j,
+                       device=t["actual_device"],hardware=t["device"],steps=t["time_steps"],
+                       duration_fs=t["actual_duration_fs"],native_cuda=verdict(native,t["actual_device"]=="cuda:0"),
+                       step_seconds=p["synchronized_step_seconds"],event_seconds=p["cuda_event_elapsed_seconds"],
+                       wall_seconds=t["wall_s"],exact_arrays=sum(t["exact"].values()),
+                       all_exact=verdict(len(t["exact"])==6 and all(t["exact"].values()),True))
+
+
+def junction_rows(study):
+    for test,rows in study["tests"].items():
+        width = 2 if test=="parity" else 4
+        for j,r in enumerate(rows):
+            m = "20" if test=="mesh20_minus_16" or j>=width*3 else "16"
+            band = study["predictions"][m]["channels"][j//width%3]
+            yield dict(test=test,mesh=int(m),wavelength_um=band["wavelength_um"],
+                       port=None if "sign" in r else "S"+str(j%4+1)+"1",parity=r.get("sign"),
+                       complex_error=r.get("complex"),power_delta=r.get("power"),
+                       phase_error_rad=r.get("phase",r.get("error")),status=r["status"])
+
+
+def gap_rows(study):
+    for mesh,run in study["runs"].items():
+        for band in run["bands"]:
+            for r in band["rows"]:
+                yield dict(mesh=int(mesh),wavelength_um=band["wavelength_um"],launch=r["launch"],
+                           parity=r["parity"],observed_rad=r["measured"],predicted_rad=r["predicted"],
+                           residual_rad=r["residual"],status=r["status"])
+
+
 READERS = {
+    "ring-pulse":(pulse_rows,72), "meep-volume":(volume_rows,8),
+    "circuit-junction-results":(junction_rows,72), "circuit-gap-phase":(gap_rows,24),
     "ring-box":(box_rows,72), "tir-readout":(readout_rows,12),
     "silicon-midpoints":(midpoint_rows,60), "vector-outgoing":(outgoing_rows,8),
     "circuit-rail-conforming":(conforming_rows,30), "circuit-rail-split":(conforming_rows,36),
@@ -409,11 +466,15 @@ READERS = {
 }
 
 
+def protocol(key):
+    return ("circuit-junction-length" if key=="circuit-junction-results" else key)+"-protocol.json"
+
+
 def inputs(root):
-    names = [key+ext for key in STUDIES for ext in (".json.gz","-protocol.json")]
+    names = [name for key in STUDIES for name in (key+".json.gz",protocol(key))]
     names.extend(("vector-lossy-thickness-protocol.json","silicon-reserved-input-amendment.json","circuit-rail-parity-protocol.json",
                   "circuit-rail-offset-resources.json","silicon-midpoints-forecast.json.gz",
-                  "vector-outgoing-contour.json"))
+                  "vector-outgoing-contour.json","circuit-junction-prediction.json.gz"))
     return {name:(root/name).read_bytes() for name in names}
 
 
@@ -430,7 +491,18 @@ def decode(files):
         report = json.loads(gzip.decompress(raw))
         expected = ("21b5ec10a5aba020b4cfbfe963ec57a8ae9e57b06d86bf7cc75bbe3e61aa9399"
                     if name=="vector-lossy-interface" else report.get("protocol_sha256",report.get("protocol")))
-        checks = {name+"-protocol.json":expected}
+        checks = {protocol(name):expected}
+        if name=="circuit-gap-phase":
+            checks[protocol(name)] = report["plan"]
+        if name=="circuit-junction-results":
+            source = "circuit-junction-prediction.json.gz"
+            if sha256(files[source]).hexdigest()!=report["forecast"]:
+                raise ValueError("Changed junction forecast")
+            forecast = json.loads(gzip.decompress(files[source]))
+            checks[protocol(name)] = forecast["protocol"]
+            report["predictions"] = forecast["models"]
+        if name=="ring-pulse":
+            checks["ring-box.json.gz"]=json.loads(files[protocol(name)])["box"]
         if name=="tir-readout":
             checks["tir-rotation.json.gz"]=report["control"]
         if name=="silicon-midpoints":
@@ -636,6 +708,24 @@ dispersion traces. The earlier time-domain and network limitations remain.""")
     rows = data['circuit-rail-'+study]
     print(study, Counter(r['range_check'] for r in rows))
     show([r for r in rows if r['wave_nm']==1550 and r['test'] in ('FEM','split_minus_moving')])""")
+    cell("markdown", """## What changes the signed pulse at the west receiver?
+The real pulse contains both wavelengths. Each row divides loaded minus open by the magnitude
+of the loaded flux. The two interference terms can change the sign. Overlapping windows
+share samples. These numbers do not establish radiation loss or a resonance position.""")
+    cell("code", """show([r for r in data['ring-pulse'] if r['spectral_window_eligible']])""")
+    cell("markdown", """## How much time did the native Meep steps take?
+Each 3D sheet case used one CPU thread and a single GPU in CPU, GPU, GPU, CPU order.
+Wall time includes worker startup and export. The synchronised step interval includes
+a point read. CUDA events measure elapsed time including gaps between kernels.""")
+    cell("code", """show(data['meep-volume'])""")
+    cell("markdown", """## Does the short coupler predict the direct fields on both meshes?
+Read the prediction and the mesh change separately. The latter uses 20 minus 16 cells/µm.
+Power differences are fractions. A blank phase is unavailable. The uniform gap study
+tests a separate explanation of the two-engine phase difference on the original mask.""")
+    cell("code", """direct = data['circuit-junction-results']
+print(Counter((r['test'],r['status']) for r in direct))
+show([r for r in direct if r['test']=='mesh20_minus_16'])
+show(data['circuit-gap-phase'])""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 

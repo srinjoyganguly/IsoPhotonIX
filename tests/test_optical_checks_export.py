@@ -63,6 +63,24 @@ class OpticalExport(unittest.TestCase):
                 self.assertEqual(Counter(r["index"] for r in rows),counts)
             self.assertEqual(sum(r["qualified"]=="pass" for r in tables["tir-rotation"]),6)
             self.assertEqual(set(tables),set(replay.STUDIES))
+            volume=tables["meep-volume"]
+            self.assertEqual([r["cells"] for r in volume],[524288]*4+[1024000]*4)
+            self.assertEqual([r["device"] for r in volume],["CPU","cuda:0","cuda:0","CPU"]*2)
+            for r in volume:
+                self.assertEqual((r["all_exact"],r["exact_arrays"]),("pass",6))
+                self.assertEqual(r["native_cuda"],"pass" if r["device"]=="cuda:0" else "ineligible")
+                self.assertGreater(r["wall_seconds"],r["step_seconds"])
+            pulse=[r for r in tables["ring-pulse"] if r["spectral_window_eligible"]]
+            self.assertEqual(Counter(r["mesh"] for r in pulse),{24:6,28:10})
+            for r in pulse:
+                self.assertAlmostEqual(r["self_fraction"]+r["interference"],r["signed_change"])
+            direct=tables["circuit-junction-results"]
+            self.assertEqual(Counter(r["test"] for r in direct if r["status"]=="fail"),
+                             {"mesh20_minus_16":7,"unchanged":10})
+            self.assertEqual(sum(r["status"]=="pass" and r["test"]=="prediction" for r in direct),24)
+            for row in tables["circuit-gap-phase"]:
+                self.assertEqual(row["status"],"fail")
+                self.assertAlmostEqual(abs(row["observed_rad"]-row["predicted_rad"]),row["residual_rad"])
             for cell in json.loads((root/"optical_checks.ipynb").read_bytes())["cells"]:
                 if cell["cell_type"]=="code":
                     compile("".join(cell["source"]),"optical_checks.ipynb","exec")
@@ -95,6 +113,8 @@ class OpticalExport(unittest.TestCase):
                 self.assertTrue(all(r["range_check"]==r["study"]=="pass" for r in rows))
                 self.assertEqual(sum(r["test"]=="split_minus_moving" for r in rows),6 if kind=="split" else 0)
             for name in ("silicon-reserved-input-amendment.json","ring-junction.json.gz","ring-subspace.json.gz",
+                         "circuit-junction-prediction.json.gz","circuit-junction-length-protocol.json",
+                         "circuit-gap-phase-protocol.json","ring-pulse.json.gz","meep-volume.json.gz",
                          "ring-box-protocol.json","tir-readout.json.gz","silicon-midpoints-forecast.json.gz",
                          "vector-outgoing-contour.json","circuit-rail-conforming-protocol.json","circuit-rail-split.json.gz",
                          "finite-fiber-transverse.json.gz","finite-fiber-transverse-protocol.json",
