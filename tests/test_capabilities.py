@@ -38,9 +38,18 @@ class RecommendationTruthTests(unittest.TestCase):
             probe_ports("meep","gpu")
 
     def test_meep_readiness_requires_native_step_proof(self):
+        import json
         from backend.capabilities import _probe
         from types import SimpleNamespace
         process = SimpleNamespace(returncode=0,stdout='PROBE_JSON={"available":true,"actual_platform":"gpu"}')
         with patch("backend.capabilities.interpreter",return_value="worker"), patch(
                 "backend.capabilities.subprocess.run",return_value=process):
             self.assertFalse(_probe(("meep","gpu"))["available"])
+            stats = dict(name="cuda", backend_steps=1, fallback_steps=0, uploads=1, downloads=1,
+                         precision="double", processes=1, allow_cpu_fallback=False)
+            proof = dict(available=True, version="1.37.0", actual_platform="gpu", actual_device="cuda:0",
+                         device_name="NVIDIA test", field_max_abs=0.1, meep_backend=stats, time_steps=1)
+            for change in ({}, dict(version=None), dict(field_max_abs=None), dict(field_max_abs=0.0),
+                           dict(field_max_abs=float("nan")), dict(field_max_abs=True)):
+                process.stdout = "PROBE_JSON="+json.dumps({**proof, **change})
+                self.assertEqual(_probe(("meep","gpu"))["available"], not change)

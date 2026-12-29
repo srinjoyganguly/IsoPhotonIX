@@ -10,6 +10,12 @@ def main():
     config = json.loads(config_path.read_text())
     if config["solver"] not in ("meep", "fdtdx", "fourier-modal","fdfd","mpb","eigenmode-expansion","vector-eme","electrostatic-fvm","beamz","angular-spectrum"):
         raise ValueError("Unknown solver")
+    from .solver_environment import worker_guard
+    with worker_guard(config["solver"], config["device"]):
+        _dispatch(config, output)
+
+
+def _dispatch(config, output):
     from .source_snapshot import capture_implementation, verify_implementation
     implementation = capture_implementation(output)
     print(f"Starting {config['solver']} on explicitly requested {config['device']}", flush=True)

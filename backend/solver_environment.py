@@ -1,5 +1,5 @@
 """Select an explicitly configured native worker in the local IsoPhotonIX state."""
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import json
 import stat
 import tempfile
@@ -9,8 +9,15 @@ from pathlib import Path
 import sys
 
 
+def worker_guard(solver, device):
+    # The Meep adapter owns its lock to protect direct calls as well as workers.
+    if device == "gpu" and solver != "meep" and sys.platform.startswith("linux"):
+        return native_gpu_lock()
+    return nullcontext()
+
+
 @contextmanager
-def meep_cuda_lock():
+def native_gpu_lock():
     """Use the same private per-user lock as the native NVIDIA campaigns."""
     if not sys.platform.startswith("linux"):
         raise RuntimeError("This Meep CUDA worker requires Linux or WSL2.")

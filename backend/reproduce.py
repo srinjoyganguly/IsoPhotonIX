@@ -211,8 +211,8 @@ def study_bundle(config, output=None, *, project_snapshot=None, target=None, ref
         _cell('code', config_code, 'configuration'),
         *([_cell('code','from workbench_runtime import connection_status\nconnection_status(CONFIG["geometry"])\n',
                  'inspect-connections')] if config.get('geometry',{}).get('connections') else []),
-        _cell('code', '# Use None when the current kernel contains the solver or a local managed worker (or the solver-specific interpreter override) is configured.\n'
-              '# Otherwise set this to your local solver environment Python executable. No machine-specific path is embedded.\n'
+        _cell('code', '# Set an absolute solver Python path, or use None with a configured worker.\n'
+              '# Meep CUDA needs a dedicated worker path, MEEP_GPU_PYTHON or a registered local worker.\n'
               'SOLVER_PYTHON = None\nOUTPUT = run(CONFIG, solver_python=SOLVER_PYTHON)\n', 'run-real-solver'),
         _cell('code', 'METADATA = summarize(OUTPUT)\nMETADATA\n', 'actual-provenance'),
         _cell('markdown', inspection_help, 'inspection-help'),
@@ -259,8 +259,8 @@ guaranteed: missing dependencies or unavailable GPU hardware produce an error.
 No dependency installation or network request happens during a solve.
 For saved runs, apply `requirements-observed.txt` in the selected solver
 environment to pin recorded Python dependencies such as the local Tidy3D mode
-solver. Meep/MPB are native Conda packages, not pip substitutions; the included
-Linux lockfile records the tested native environment.
+solver. The native Conda lockfile describes the Meep CPU and MPB worker.
+Meep CUDA uses a separate PyMeep installation.
 
 ## Run the Python study
 
@@ -268,10 +268,12 @@ Linux lockfile records the tested native environment.
 python study.py --solver-python /path/to/selected/solver/python
 ```
 
-That path is a placeholder: use your installed solver interpreter. If the
-current Python already contains it, omit `--solver-python`. Alternatively set
-`MEEP_PYTHON`, `MEEP_GPU_PYTHON`, `FDTDX_PYTHON`, `MPB_PYTHON`, `BEAMZ_PYTHON`. Without an override, the export also checks the local IsoPhotonIX solver registry. These variables choose an interpreter, not a
-different solver or device. Edit the visible `CONFIG` dictionary in `study.py`
+Replace the placeholder with your solver interpreter. Alternatively set
+`MEEP_PYTHON`, `MEEP_GPU_PYTHON`, `FDTDX_PYTHON`, `MPB_PYTHON` or `BEAMZ_PYTHON`.
+Without an override, the export checks the local IsoPhotonIX worker registry.
+Meep CUDA requires a dedicated interpreter path or a configured GPU worker
+even when the controller can import Meep. The solver and device remain fixed.
+Edit the visible `CONFIG` dictionary in `study.py`
 to create a new experiment. Each run writes a new output directory. Optional
 `--output NEW_DIRECTORY` never overwrites an earlier run. `--timeout` controls
 only the wall-clock limit (default 1800 s); physical time is in CONFIG.

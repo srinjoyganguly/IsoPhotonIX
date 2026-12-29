@@ -33,6 +33,15 @@ class MeepSmokeTest(unittest.TestCase):
                 self.assertGreater(float(np.max(np.abs(field[:, saved["x_um"] > 0]))), 1e-6)
             self.assertEqual(first["device"], "cpu")
             self.assertAlmostEqual(first["actual_duration_fs"], 80, delta=0.2)
+            clock = first["performance"]
+            self.assertEqual(clock["grid_shape"], [200, 100, 1])
+            self.assertEqual(clock["cells"], 20000)
+            self.assertEqual(clock["steps"], first["time_steps"])
+            self.assertAlmostEqual(clock["simulated_time_fs"], first["actual_duration_fs"])
+            self.assertAlmostEqual(clock["dt_seconds"] * 1e15, first["time_step_fs"])
+            self.assertGreater(clock["synchronized_step_seconds"], 0)
+            self.assertEqual(clock["platform"], "cpu")
+            self.assertIsNone(clock["cuda_event_elapsed_seconds"])
             changed = dict(config, core_width_um=0.9)
             second_path = Path(directory) / "wider"
             run(changed, second_path)

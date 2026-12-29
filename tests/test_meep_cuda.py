@@ -1,5 +1,8 @@
 """Placement and receipt checks only. No mock is numerical acceptance evidence."""
 import os
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
@@ -57,7 +60,7 @@ class MeepCuda(unittest.TestCase):
             with self.assertRaises(ValueError):
                 slab.run(dict(solver="meep", device="gpu", schema_version=version), "/unused")
 
-    @patch("backend.solver_environment.meep_cuda_lock")
+    @patch("backend.solver_environment.native_gpu_lock")
     @patch.object(slab, "_evolve")
     def test_probe_and_run_lock_before_solver_import(self, evolve, lock):
         lock.return_value.__enter__.side_effect = RuntimeError("occupied")
@@ -69,6 +72,30 @@ class MeepCuda(unittest.TestCase):
         slab.run(dict(config, device="cpu"), "/unused")
         evolve.assert_called_once()
         self.assertEqual(lock.call_count, 2)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux interprocess lock")
+    def test_shared_lock_stops_gpu_before_import_and_leaves_cpu_usable(self):
+        from backend import worker
+        from backend.ports_probe import probe_ports
+        from backend.solver_environment import native_gpu_lock
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, {"PHOTONICS_GPU_LOCK":tmp+"/gpu.lock"}):
+            config = Path(tmp)/"config.json"
+            config.write_text('{"solver":"fdtdx","device":"gpu"}')
+            with patch.object(sys, "argv", ["worker", str(config), tmp]), patch.object(worker, "_dispatch") as dispatch:
+                with native_gpu_lock():
+                    with self.assertRaisesRegex(RuntimeError, "GPU is busy"):
+                        worker.main()
+                    with self.assertRaisesRegex(RuntimeError, "GPU is busy"):
+                        probe_ports("fdtdx", "gpu")
+                    with self.assertRaisesRegex(RuntimeError, "GPU is busy"):
+                        probe("meep", "gpu")
+                    dispatch.assert_not_called()
+                    config.write_text('{"solver":"fdtdx","device":"cpu"}')
+                    worker.main()
+                    dispatch.assert_called_once()
+                config.write_text('{"solver":"fdtdx","device":"gpu"}')
+                worker.main()
+                self.assertEqual(dispatch.call_count, 2)
 
     def test_all_slab_exports_include_signed_zero(self):
         import numpy as np

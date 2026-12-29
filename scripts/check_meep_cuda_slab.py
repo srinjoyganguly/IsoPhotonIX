@@ -1,8 +1,10 @@
 """Compare measured 2D Meep CUDA and CPU results from the same isolated worker."""
 import argparse
+from contextlib import contextmanager
 from hashlib import sha256
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -24,6 +26,38 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+@contextmanager
+def board_usage(folder, device):
+    """Sample the entire board, including the desktop and process startup."""
+    if device != "gpu":
+        yield {}
+        return
+    samples = folder / "board.csv"
+    query = shutil.which("nvidia-smi") or "/usr/lib/wsl/lib/nvidia-smi"
+    command = ["stdbuf", "-oL", query, "--query-gpu=index,timestamp,memory.used,memory.free",
+               "--format=csv,noheader,nounits", "--loop-ms=100"]
+    board = {}
+    with samples.open("x") as out:
+        monitor = subprocess.Popen(command, stdout=out)
+        try:
+            yield board
+            if monitor.poll() is not None:
+                raise RuntimeError("NVIDIA memory monitor ended before the worker")
+        finally:
+            monitor.terminate()
+            try:
+                monitor.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                monitor.kill()
+                monitor.wait()
+                raise
+    rows = [line.split(",") for line in samples.read_text().splitlines()]
+    if len({row[0] for row in rows}) != 1:
+        raise RuntimeError("Require memory measurements from exactly one physical NVIDIA GPU")
+    values = [int(row[2]) for row in rows]
+    board.update(peak_board_mib=max(values), samples=len(values), board_sha256=digest(samples))
+
+
 def solve(folder, config, worker):
     device = config["device"]
     path = folder/(device+".json")
@@ -32,7 +66,9 @@ def solve(folder, config, worker):
         json.dump(config,f)
     # Match both executions to the same interpreter without changing the registry.
     env = dict(os.environ,MEEP_PYTHON=worker,MEEP_GPU_PYTHON=worker)
-    with (folder/(device+".log")).open("x") as log:
+    if device == "cpu":
+        env.update(CUDA_VISIBLE_DEVICES="", JAX_PLATFORMS="cpu")
+    with (folder/(device+".log")).open("x") as log, board_usage(folder, device) as board:
         start = perf_counter()
         subprocess.run([sys.executable,str(ROOT/"scripts/run_simulation.py"),str(path),"--output",str(run)],
                        cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
@@ -41,9 +77,14 @@ def solve(folder, config, worker):
     if (metadata["config"]!=config or not native_target_matches(config,metadata)
             or metadata["versions"]["meep"]!="1.37.0"):
         raise ValueError("Unexpected configuration, version or native backend")
-    return dict(wall_s=wall,metadata_sha256=digest(run/"metadata.json"),arrays_sha256=digest(run/"arrays.npz"),
+    clock = metadata["performance"]
+    if (clock["platform"] != device or clock["steps"] != metadata["time_steps"]
+            or clock["synchronized_step_seconds"] <= 0
+            or device == "gpu" and not (clock["cuda_event_elapsed_seconds"] or 0) > 0):
+        raise ValueError("Missing or inconsistent native elapsed time")
+    return dict(wall_s=wall,**board,metadata_sha256=digest(run/"metadata.json"),arrays_sha256=digest(run/"arrays.npz"),
                 **{k:metadata[k] for k in ("actual_device","versions","time_steps","time_step_fs",
-                    "actual_duration_fs","timings","field_shape","frame_count","implementation_snapshot")}),metadata
+                    "actual_duration_fs","timings","performance","field_shape","frame_count","implementation_snapshot")}),metadata
 
 
 def compare(cpu,gpu):
@@ -64,6 +105,7 @@ def compare(cpu,gpu):
 
 
 def acquire(folder):
+    started = perf_counter()
     folder.mkdir()
     protocol = json.loads(PLAN.read_bytes())
     worker = str(Path(interpreter("meep","gpu")).absolute())
@@ -91,7 +133,7 @@ def acquire(folder):
             with (folder/"slab.zip").open("xb") as out:
                 study_bundle(requested,current/"gpu",target=out)
     return dict(protocol_sha256=digest(PLAN),script_sha256=digest(Path(__file__)),probe=probe,cases=records,
-                passed=all(r["passed"] for r in records))
+                acquisition_wall_s=perf_counter()-started, passed=all(r["passed"] for r in records))
 
 
 if __name__=="__main__":

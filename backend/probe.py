@@ -119,11 +119,8 @@ def probe(solver, target):
 
 if __name__ == "__main__":
     try:
-        if sys.argv[2] == "gpu" and sys.argv[1] != "meep" and sys.platform.startswith("linux"):
-            from .solver_environment import meep_cuda_lock
-            with meep_cuda_lock():
-                result = {"available": True, **probe(*sys.argv[1:3])}
-        else:
+        from .solver_environment import worker_guard
+        with worker_guard(*sys.argv[1:3]):
             result = {"available": True, **probe(*sys.argv[1:3])}
     except Exception as exc:
         detail = str(exc).strip() or type(exc).__name__

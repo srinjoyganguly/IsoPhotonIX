@@ -17,6 +17,17 @@ import time
 C_UM_PER_FS = 0.299792458
 
 
+class _Target:
+    local_hardware_id = 0
+
+    def __init__(self, platform, name):
+        self.platform = platform
+        self.device_kind = name
+
+    def __str__(self):
+        return "cuda:0" if self.platform == "gpu" else "CPU"
+
+
 def _cuda_name():
     """Resolve CUDA ordinal zero after the driver's visibility filtering."""
     import ctypes as c
@@ -88,8 +99,8 @@ def _solve(config, output_dir):
             or "study_type" in config or target not in ("cpu", "gpu")):
         raise ValueError("Select a version 1 Meep slab explicitly. Legacy Meep supports CPU only.")
     if target == "gpu":
-        from backend.solver_environment import meep_cuda_lock
-        with meep_cuda_lock():
+        from backend.solver_environment import native_gpu_lock
+        with native_gpu_lock():
             return _evolve(config, output_dir, target)
     return _evolve(config, output_dir, target)
 
@@ -101,7 +112,9 @@ def _evolve(config, output_dir, target):
     import numpy as np
 
     mp.verbosity(0)
+    from scripts.gpu_timing import StageTiming
     options, hardware = _selection(mp, target)
+    clock = StageTiming(_Target(target, hardware))
     length = float(config["length_um"])
     height = float(config["height_um"])
     width = float(config["core_width_um"])
@@ -140,6 +153,10 @@ def _evolve(config, output_dir, target):
     if options and (sim.fields.backend_name() != options["backend"]
                     or gpu and sim.fields.allow_cpu_fallback):
         raise RuntimeError("Meep attached a different backend.")
+    # grid_volume.nz() is zero for invariant z. Count a single physical layer.
+    grid = sim.fields.gv
+    if grid.nz() != 0 or not math.isclose(sim.fields.dt, 0.5 / resolution, rel_tol=1e-12):
+        raise RuntimeError("Different native Meep slab clock or dimension.")
     initialized = time.perf_counter()
     volume = mp.Volume(center=mp.Vector3(), size=cell)
     frames: list = []
@@ -152,10 +169,21 @@ def _evolve(config, output_dir, target):
 
     sample(sim)
     print("Meep: evolving Maxwell fields and recording 24 time intervals", flush=True)
-    sim.run(mp.at_every(duration / 24, sample), until=duration)
-    # Retain the exact final solver state even if sampling times round to steps.
-    if not times_fs or abs(times_fs[-1] - sim.meep_time() / C_UM_PER_FS) > 1e-6:
-        sample(sim)
+    clock.begin_steps()
+    try:
+        with clock.step():
+            sim.run(mp.at_every(duration / 24, sample), until=duration)
+            # Reading the final electric field completes the last device step.
+            if abs(times_fs[-1] - sim.meep_time() / C_UM_PER_FS) > 1e-6:
+                sample(sim)
+    finally:
+        clock.end_steps()
+    perf = clock.report(shape=(grid.nx(), grid.ny(), 1), steps=sim.timestep(),
+                        dt_seconds=sim.fields.dt / C_UM_PER_FS * 1e-15,
+                        spacing_um=1 / resolution, pml_cells=pml * resolution)
+    perf.update(compile_seconds=None, compile_note="Precompiled Meep. Driver compilation not isolated.",
+                step_scope="Meep run including frame readbacks, host callbacks and the final field sample.",
+                native_grid_points=int(grid.ntot()))
     solved = time.perf_counter()
     field = np.asarray(sim.get_array(component=mp.Ez, vol=volume), dtype=np.float32).T
     epsilon = np.asarray(sim.get_array(component=mp.Dielectric, vol=volume), dtype=np.float32).T
@@ -183,6 +211,7 @@ def _evolve(config, output_dir, target):
         **({"device_name": hardware, "meep_backend": receipt} if gpu else {}),
         "versions": {"meep": mp.__version__, "numpy": np.__version__,
                      "python": platform.python_version()},
+        "performance": perf,
         "timings": {"initialization_s": initialized - started,
                     "compute_s": solved - initialized,
                     "export_s": finished - solved,

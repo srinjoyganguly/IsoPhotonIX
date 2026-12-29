@@ -1,4 +1,5 @@
 import json
+import math
 import subprocess
 import threading
 import time
@@ -32,9 +33,12 @@ def _probe(target):
         result = json.loads(lines[-1])
         if target == ("meep","gpu") and result.get("available"):
             from .solver_environment import native_target_matches
-            if (result.get("actual_platform") != "gpu"
+            amplitude = result.get("field_max_abs")
+            if (result.get("available") is not True or result.get("actual_platform") != "gpu"
+                    or not isinstance(result.get("version"), str) or not result["version"].strip()
+                    or type(amplitude) not in (int, float) or not math.isfinite(amplitude) or amplitude <= 0
                     or not native_target_matches(dict(base,schema_version=1),result)):
-                return {**base,"reason":"Meep did not verify every step on CUDA."}
+                return {**base,"reason":"Meep did not verify the CUDA steps and nonzero field."}
         return {**base, **result}
     except subprocess.TimeoutExpired:
         return {**base, "reason": f"The local {solver}/{device} probe did not finish within {timeout} seconds. Retry when the workers are less busy."}

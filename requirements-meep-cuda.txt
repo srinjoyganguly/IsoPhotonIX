@@ -7,3 +7,5 @@ numpy==2.4.6
 scipy==1.17.1
 matplotlib==3.11.0
 h5py==3.16.0
+# Device-clock measurements in addition to native Meep placement counters.
+nvidia-cuda-runtime-cu12==12.9.79
