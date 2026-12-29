@@ -2,6 +2,23 @@
 
 The buildable source archive includes the public project policies, CI workflow, offline tests and registered benchmark evidence. [Source distribution contents and checks](SOURCE_DISTRIBUTION.md)
 
+## Optional Meep CUDA worker
+
+In this development build the 2D slab can run on one NVIDIA GPU under Linux or WSL2. The [Meep timestepping backend](https://meep.readthedocs.io/en/latest/GPU_Acceleration/) keeps simulation setup and readout on the host. Frequent frame exports can dominate the time for small domains. This option has no speed guarantee. MPB, 3D, calibrated components and port studies keep their existing targets.
+
+Use Python 3.11 on x86-64 with an NVIDIA driver and one visible device. The official [PyMeep 1.37 wheel](https://pypi.org/project/pymeep/1.37.0/) and MPI packages belong in a separate worker. From the source tree, if you do not already have that worker, create it once.
+
+```bash
+python3.11 -m venv .local/meep-cuda
+.local/meep-cuda/bin/python -m pip install --only-binary=:all: -r requirements-meep-cuda.txt
+```
+
+For an installed application, a different data directory or a standalone export, point `MEEP_GPU_PYTHON` at the absolute path to that environment's Python before starting the application or notebook. An explicit override takes precedence over `meep_gpu_python` in the local worker registry and then the default `.local/meep-cuda/bin/python` in the data directory. Keep the original `MEEP_PYTHON` for CPU and MPB.
+
+Open **Reference studies & earlier tools → 2D simulation**. Select **Meep · NVIDIA GPU**. Refresh if a previous job held the GPU. The probe must actually propagate and read back a nonzero field. Every completed run records the native CUDA step and transfer counts under `meep_backend` in `metadata.json`. The device must be `cuda:0`, `backend_steps` must equal `time_steps`, and `fallback_steps` must be zero. A failed GPU request stops. The exported field snapshots use float32 even though the solver uses double precision.
+
+## Earlier packaged versions
+
 The **IsoPhotonIX 0.13.0a2 wheel** contains the local service, the compiled React interface,
 27 component families, solver adapters, examples and dependency notices. The
 wheel installs the pinned application dependencies through pip. The tested

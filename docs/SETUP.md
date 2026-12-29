@@ -69,6 +69,8 @@ The API wheelhouse is a local cache and is not committed.
 
 ## 2. Meep CPU environment
 
+The current source build also supports a [separate optional 2D CUDA worker](PACKAGING.md#optional-meep-cuda-worker). These CPU instructions still apply to MPB and the existing reference studies.
+
 Install Conda or Miniforge first, then use the official conda-forge PyMeep
 package. The unrelated package named `meep` on PyPI is not the solver.
 

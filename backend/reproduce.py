@@ -270,7 +270,7 @@ python study.py --solver-python /path/to/selected/solver/python
 
 That path is a placeholder: use your installed solver interpreter. If the
 current Python already contains it, omit `--solver-python`. Alternatively set
-`MEEP_PYTHON`, `FDTDX_PYTHON`, `MPB_PYTHON`, `BEAMZ_PYTHON`. Without an override, the export also checks the local IsoPhotonIX solver registry. These variables choose an interpreter, not a
+`MEEP_PYTHON`, `MEEP_GPU_PYTHON`, `FDTDX_PYTHON`, `MPB_PYTHON`, `BEAMZ_PYTHON`. Without an override, the export also checks the local IsoPhotonIX solver registry. These variables choose an interpreter, not a
 different solver or device. Edit the visible `CONFIG` dictionary in `study.py`
 to create a new experiment. Each run writes a new output directory. Optional
 `--output NEW_DIRECTORY` never overwrites an earlier run. `--timeout` controls
