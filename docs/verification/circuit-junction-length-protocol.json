@@ -1,0 +1,26 @@
+{
+  "schema": "circuit-junction-length-v1",
+  "question": "Do the phase rates of a straight guide and the two supermodes of the actual mask gap predict the change in the signed four-port column when the parallel interaction is shortened? The same-mesh r16 two-cell composition previously passed but direct r16/r20 comparison passed only 20/48. The two-engine phase discrepancy after straight referencing remains a separate failure.",
+  "meshes": [16,20],
+  "input": "left_lower",
+  "geometry": "Use the archived one-coupler 1 nm mask. For each half translate the bends inward by exactly 0.75 um (12 or 15 mesh cells). Keep the outermost vertices at x=+/-8.25 um fixed. This reduces the straight central length at y=+/-0.312 um, 124 nm edge gap, from 2.0 to 0.5 um and adds 0.75 um of uncoupled lead on each side. Keep the same volume, source, four terminal planes, aperture, core and cladding. Check area and mirror symmetry. This is one changed physical geometry, not a re-imported full layout.",
+  "device": "At each mesh use native 3D Meep 1.35 CPU, single rank, same signed MPB basis and all three physical frequencies. Reuse only the byte-verified original same-mesh isolated incident reference and check identical reference geometry, numerical source, source plane and port. Keep original z mirror, PML, minimum 32, cap 140 um/c after source and two successive energy <=1e-4 and DFT change <=0.002. Archive raw four-aperture E/H first. No reading new S before a frozen prediction. No substituting a different launch on failure.",
+  "predict": "For each mesh and wavelength use the mean of the two original validated signed straight travelling indices, n0. Separately measure n+ and n- from the actual parallel cross section using equal and opposite Ey parity, the identical x derivative and z symmetry as the direct FDTD. In the original 7 x 4 transverse domain at k=n0/lambda plus [-0.045,0,+0.045] cycles/um excite both rails with the registered Gaussian at target frequency. Use the original 196 um/c timing and 115-150 and 160-195 complex frequency fits at both rail centres. Require the original window, probe, phase, envelope, increment, polarization, bracket and chord checks. Replace isolated-guide symmetry and exterior probes with corresponding parity and exterior probes at +/-0.312 and +/-1.062 um with the same 0.06 and 0.2 limits. Repeat homogeneous one/two-cell controls at k=1.675. Invert strictly within each bracket.",
+  "formula": "With original signed one-coupler bar B and cross C, predict new B'+/-C'=(B+/-C)*exp(i*2*pi*1.5*(n0-n+/-)/lambda). Predict near returns by multiplying each original complex return by exp(i*2*pi*1.5*n0/lambda), the round trip to the translated entrance. This is a leading-return approximation. Keep unchanged original S as a negative control.",
+  "decision": "Keep all 12 entries at each mesh and all 12 direct cross-mesh checks. Compare power <=0.035, complex <=0.06, phase magnitude <=0.12 rad when both powers exceed 0.02, otherwise weak complex <=0.04. Require all relevant inputs, settled controls and all checks for each claimed pass. Keep signed errors, no fitted phases. Separately compare the two mirrored parity phase changes to the predictions within 0.12 and report total guided power. No reciprocal or full-matrix claim, no change to previous gates.",
+  "sha256": {
+    "scripts/calibrate_multiport.py": "880442308bc688066a1bcc2e2afe5019225d01cdac8dc2727d42280fb9561e5b",
+    "backend/calibrated_geometry.py": "01cd64d4474d675daa6d4b77da81d59324ad04fbfe83fc3672a891bf30c57fa9",
+    "scripts/review_rail_offset.py": "c445c48e267d773dc15aa9e15e746c9be2936ce3f12c2c2d5fcb241485ffba09",
+    "scripts/measure_circuit_bloch.py": "b27d9c5935584ec130e18f5d478fea82867d6e64da53f135a0c0dfb1bff072bd",
+    "docs/verification/hierarchy-travelling-phase.json": "e8621c147b1c3918ab45837ab82c7c4cb557440e42508b56f0cb8b89b8bf68f1",
+    "docs/verification/circuit-bloch-cell-protocol.json": "904aa517bf6da67ca5f93193b6831f3b1b2da43942247d7cf6e81e81713c7a2e",
+    "docs/verification/cascaded-four-port-protocol.json": "5a2e5109597e4bebeb491d9e95138cb7da6b5458cbebd56c1b202a9ec902f706",
+    "datasets/cascaded-four-port/r16-n1/config.json": "f0e03ef69f0c72d603d17185c75b0d4a34e37e154b2c09d6557f4c600443ba4e",
+    "datasets/cascaded-four-port/r20-n1/config.json": "0ff02ce336ff2af181feb542b16064eb895c38a7e114b737e2c41475ab12356c",
+    "datasets/cascaded-four-port/r16-n1/report.json": "c0cad25397805a817c1a104adf6ee2184cae81722c0804fa40308654bc59fe5e",
+    "datasets/cascaded-four-port/r20-n1/report.json": "688909d3acb790805e77a6645afa12793ebf1350c9c2ab290a6d6a6845ea3518",
+    "datasets/cascaded-four-port/r16-n1/left_lower-reference.json": "a63dc29ee5390d05d0e7a515e41fec8f93637c6f2deb9ab7a4aa924f46168c6b",
+    "datasets/cascaded-four-port/r20-n1/left_lower-reference.json": "855ac481ce523c9270de44e1f31da35cf82b8240450ed0fded00fd3955a3767a"
+  }
+}
