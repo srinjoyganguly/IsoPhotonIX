@@ -1,0 +1,11 @@
+{
+  "scope": "Optional Linux NVIDIA GPU execution, version 1 2D Ez slabs only. No change to Meep CPU, MPB, port, ring, grating and 3D study targets. Run after the existing GPU campaigns under the same exclusive lock.",
+  "backend": "Official single-rank double precision PyMeep 1.37.0 on Linux x86_64 CPython 3.11. One visible NVIDIA device. Require native fields.backend_name() cuda, allow_cpu_fallback false, backend_steps equal to the positive final timestep and fallback_steps zero. CPU reference from the identical 1.37 wheel with backend cpu. Import, version and memory use alone do not prove GPU stepping.",
+  "cases": [{}, {"wavelength_um": 1.31, "resolution": 24, "core_width_um": 0.75, "duration_fs": 45.0}],
+  "decision": "Override only the listed defaults of WaveguideConfig. Through the normal CLI, compare the coordinates, times, permittivity, final Ez and every saved frame byte for byte at their exported dtypes including field float32. Require nonempty finite arrays and nonzero field. Test the ordinary GPU capability probe and replay of the first GPU run in exported Python and Jupyter. Report timings separately, no speed, solver accuracy, native float64 bitwise or convergence claims.",
+  "wheel_sha256": {
+    "pymeep": "84ad5d093ad20d8240ab8dc0d91872288d64b42666f1485cfbb2536ee1da3c85",
+    "mpi4py": "de484475b80f9e1ffe98cb85e1b776eb9f42bb73ae4d79449d42953f80025bf4",
+    "mpich": "6d92a4fc3783b23b661edb0237da274bf7818287c81cde6a24184113d6278b1c"
+  }
+}
