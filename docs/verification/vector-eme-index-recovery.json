@@ -1,0 +1,5 @@
+{
+  "failure":"All 16 graded Yee reconstructions failed curl <=1e-7, up to 0.00112. Preserve the original fields, index and gate. The correction is separate.",
+  "prediction":"Differentiating a previously differentiated magnetic field loses precision on tiny cells. At fixed beta and transverse fields recover Ex/i from the scalar longitudinal row (D^t M D - K^2 Tx)x = beta D^t M E. Predict restored full curl and magnetic agreement <=1e-7 and relative electric divergence <=1e-7 in the inverse Tx norm. Keep all mode and propagation tests.",
+  "worker":"4458c4845dfa7108a0bb9103252d2d3fe97a9a64d83dc19d3c057072ab355f78"
+}
