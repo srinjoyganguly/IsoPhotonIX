@@ -202,6 +202,102 @@
       "stored_bytes": 42844,
       "original_sha256": "091ce4722ed04e6987e5e1213a453ca9688957fc752084cbc7e819d2e82685d0",
       "stored_sha256": "2f11ac90faa4658e4ae2432f705a47ee8e3db5a69e979011c8bda2d679e041b8"
+    },
+    {
+      "path": "v014-grating-phase-tidy3d-return-windows.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 21006,
+      "stored_bytes": 15566,
+      "original_sha256": "f5b5e33f1db94e7780485af1d55c860de17544ba225f977ba044e8cde8849140",
+      "stored_sha256": "a51403f6222148e881c778e97f03802dd958d1d98b419b6a02bd4723646fe7ef"
+    },
+    {
+      "path": "finite-fiber-tidy-finer.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 26186,
+      "stored_bytes": 21432,
+      "original_sha256": "e6cd6e39d774e7369a7388b31fd257ab6693c69b77614303c97ddcb4c0238fbc",
+      "stored_sha256": "ec56e4eef72ceadff1ad84c9d5654db9aba0c0fdb5b074373f97efaad364074f"
+    },
+    {
+      "path": "project-gap-mesh.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 22144,
+      "stored_bytes": 17422,
+      "original_sha256": "7965a04d6a3f766e69dfde5bb7af2768871d8414c438b68849cf23b5a3cedaea",
+      "stored_sha256": "00ffe08bf7e24ad89399a6c9f24c1baea2f39af8ddcf7ef0df8bbbe80b752bb4"
+    },
+    {
+      "path": "v014-grating-phase-lumerical-return-windows.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 18422,
+      "stored_bytes": 14252,
+      "original_sha256": "7c2c07159163b9646587579f4bb96277165ea12d101048edf24e2d1d1d9954d9",
+      "stored_sha256": "ff0def0c9836714f6eec86e2ec047cc1ca1ec4c4e4b8c1fff05e151af254ee52"
+    },
+    {
+      "path": "v014-grating-tidy3d-r16-return-notebook.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 19508,
+      "stored_bytes": 15710,
+      "original_sha256": "b2126cc258999d9a1bab691f7fd411e30855e25da2c02f4fe516a93a895af170",
+      "stored_sha256": "f77e525ea93c1316219e7895259fda6ae6bb860f202d05e5e7abda4b54292d6c"
+    },
+    {
+      "path": "v014-grating-tidy3d-r16-extended-duration.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 20415,
+      "stored_bytes": 17215,
+      "original_sha256": "9bf42b4a5723250c2c73b74acde1e05b3ee03c9babf65b6bceb1ef1ff884dfbc",
+      "stored_sha256": "3f991060bbd5aec944c793008af3c4be14c7274de343a659335b946186c9392c"
+    },
+    {
+      "path": "v014-coupler-polygon-phase.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 13962,
+      "stored_bytes": 10970,
+      "original_sha256": "6a95e0caff249a7fd100b0784d8cfeee02ae23c97df30886f7c9736d4ecc338f",
+      "stored_sha256": "a41b57f1af15dad4066bf117d446c2a322e5124c4b10fd03f6085752555b506c"
+    },
+    {
+      "path": "v014-grating-lumerical-r20-return-notebook.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 16761,
+      "stored_bytes": 13773,
+      "original_sha256": "2345e3b80cbd3087eb15468715e7d6779a455fdd01f215a7e1860e44808239e3",
+      "stored_sha256": "30e7d15e10ec18b75449fb7573f16bdff2a47eb78cd1a4c53890e8b2b0f59b66"
+    },
+    {
+      "path": "v011-fdtdx-yee-coupler-cpu16.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 20555,
+      "stored_bytes": 17935,
+      "original_sha256": "8369809d6b36e0bed08838c59c8940457a3b17d2b8ef2265a378027dfd117d87",
+      "stored_sha256": "3f34154316adcd4d9d290b275879c0f8f11d8312a94e90498498ac30737c52b3"
+    },
+    {
+      "path": "measured-material-refined-film.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 12297,
+      "stored_bytes": 9689,
+      "original_sha256": "dd3e1526c7cc337342c6a1d29b65b9b9085037785f3d72099786f05605542727",
+      "stored_sha256": "0a30b17ac75b7a142220cbbdbc91824a88a3f7b00a0aa6adcb40a208cdd72561"
+    },
+    {
+      "path": "measured-material-film.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 12256,
+      "stored_bytes": 9648,
+      "original_sha256": "be88da111711802b3631dfbaddbe70957565b064f62204c17ea20e13e25eb427",
+      "stored_sha256": "94571af0f5d10673e4768be0c9791a606450a7b40cf4c50a282aa571c878fcf0"
+    },
+    {
+      "path": "v011-fdtdx-yee-coupler-cpu12.json",
+      "revision": "0072ffff288f2541d70686333777e0782d9342e4",
+      "original_bytes": 19714,
+      "stored_bytes": 17154,
+      "original_sha256": "b64b4e1c850e7b95f4cbe46b35c6c4cab8270705c72455295e1f4f2517f210ef",
+      "stored_sha256": "13c860c00b8397c9fc49a84803aa1377df5628ed0253228518f500056d88a302"
     }
   ]
 }
