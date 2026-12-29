@@ -177,8 +177,11 @@ class Waveguide3DConfig(StrictModel):
     def estimate(self):
         grid = [round(getattr(self.geometry.domain, a) * self.resolution) for a in ("x", "y", "z")]
         cells = math.prod(grid)
-        courant = .5 if self.solver == "meep" else .99 / math.sqrt(3)
-        steps = math.ceil(self.duration_fs * .299792458 * self.resolution / courant)
+        if self.solver == "meep":
+            from .solver_environment import meep_volume_steps
+            steps = meep_volume_steps(self.resolution, self.duration_fs)
+        else:
+            steps = math.ceil(self.duration_fs * .299792458 * self.resolution / (.99 / math.sqrt(3)))
         return {"grid": grid, "cells": cells, "estimated_steps": steps, "cell_updates": cells * steps,
                 "grid_spacing_um": 1 / self.resolution,
                 "field_arrays_mib": round(cells * 6 * (8 if self.solver == "meep" else 4) / 2**20, 1),

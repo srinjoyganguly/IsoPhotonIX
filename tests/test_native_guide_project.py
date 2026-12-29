@@ -33,6 +33,21 @@ class NativeGuideProjectTests(TestCase):
             with self.subTest(key=key),self.assertRaises(ValueError):
                 normalize_project(doc)
 
+    def test_validate3d_plans_native_stop_and_enforces_update_cap(self):
+        client = TestClient(app)
+        for device in ("cpu", "gpu"):
+            config = dict(self.source, solver="meep", device=device, wavelength_um=2., resolution=12)
+            for duration in (20.152830486462094, 20.29181605631384):
+                plan = client.post("/api/validate3d",json=dict(config,duration_fs=duration)).json()["estimate"]
+                self.assertEqual(plan["estimated_steps"],146)
+                self.assertEqual(plan["cell_updates"],96*48*48*146)
+            # A double-precision ceiling predicts 1171 steps. Meep takes
+            # 1172, crossing the existing 1.2 billion cell-update cap.
+            excessive = dict(config,resolution=20,duration_fs=97.650888233036)
+            reply = client.post("/api/validate3d",json=excessive)
+            self.assertEqual(reply.status_code,422)
+            self.assertIn("study budget",reply.text)
+
     def test_scene_modifications_retain_native_validation(self):
         project=normalize_project(self.source).model_dump()
         project['geometry'].update(schema_version=2,components=[],materials=[])

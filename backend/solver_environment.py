@@ -65,10 +65,20 @@ def meep_volume_supported(config):
             and not config.get("sheet_probes_um"))
 
 
-def meep_volume_clock_matches(config, metadata):
-    """Check the first step reaching run(until=...) and the physical clock."""
+def meep_volume_steps(resolution, duration_fs):
+    """First step reaching PyMeep's run(until=...) stop time from t=0."""
     from ctypes import c_float
 
+    # Simulation._run_until compares binary32 round_time() in units of µm/c.
+    # At ≤32 cells/µm and ≤150 fs, rounding shifts a boundary by <0.001
+    # step. Only the nearest step or its successor can be first to reach it.
+    dt, stop = .5 / resolution, duration_fs * .299792458
+    nearest = round(stop / dt)
+    return nearest + int(c_float(nearest * dt).value < stop)
+
+
+def meep_volume_clock_matches(config, metadata):
+    """Check both the rounded stopping rule and the binary64 elapsed time."""
     resolution, duration = config.get("resolution"), config.get("duration_fs")
     steps = metadata.get("time_steps")
     step_fs, elapsed = metadata.get("time_step_fs"), metadata.get("actual_duration_fs")
@@ -78,13 +88,10 @@ def meep_volume_clock_matches(config, metadata):
         if any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0
                for v in (duration, step_fs, elapsed)):
             return False
-        # PyMeep 1.37 Simulation._run_until compares round_time() in units
-        # of µm/c, but meep_time() and the saved elapsed time are binary64.
-        c = .299792458
-        dt = .5 / resolution
-        return (c_float((steps - 1) * dt).value < duration * c <= c_float(steps * dt).value
-                and math.isclose(step_fs, dt / c, rel_tol=1e-12)
-                and math.isclose(elapsed, steps * dt / c, rel_tol=1e-12))
+        dt = .5 / resolution / .299792458
+        return (steps == meep_volume_steps(resolution,duration)
+                and math.isclose(step_fs, dt, rel_tol=1e-12)
+                and math.isclose(elapsed, steps * dt, rel_tol=1e-12))
     except OverflowError:
         return False
 
