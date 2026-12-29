@@ -1,0 +1,4 @@
+{
+  "parent":"7add9bfaa8d026521219ed7035b279cb0836760e63170f77244e749fadf8f56b",
+  "scope":"After observing a sign reversal at .65 um, extend the registered mirror-sector test at onset 1.10 um to thickness .90 (r40,r56) and 1.15 um (r40), and at onset 1.35 to .90 um (r40). The r56 4.5 um span exceeds the native limit. Keep every parent gate, no new full controls. Test consecutive thickness and both .90 onset and mesh contrasts. Preserve signs and any failures of strict magnitude decrease with added thickness or padding."
+}
