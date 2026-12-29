@@ -29,7 +29,17 @@ class OpticalExport(unittest.TestCase):
                 self.assertEqual(r["return_phase"]=="ineligible",r["return_phase_rad"] is None)
                 self.assertEqual(r["nominal"]=="pass",abs(r["vendor_error_pp"])<=2
                                  and r["nominal"]!="ineligible")
-            for name in ("silicon-reserved-input-amendment.json","ring-junction.json.gz"):
+            recovered=tables["strip-yee-boundary"]
+            holdout=[r for r in recovered if r["grid"]==90 and r["mode"]=="quasi_TM"]
+            self.assertEqual([(r["method"],r["reconstruction"],r["printed"]) for r in holdout],
+                             [("original","fail","fail"),("corrected","pass","fail")])
+            for key,counts in (("origin",{"fail":2,"pass":70}),("vertical",{"pass":110})):
+                rows=[r for r in tables["vector-lossy-"+key]
+                      if r["test"]=="origins" and r["material"]=="fractional"]
+                self.assertEqual(Counter(r["index"] for r in rows),counts)
+            self.assertEqual(sum(r["qualified"]=="pass" for r in tables["tir-rotation"]),6)
+            for name in ("silicon-reserved-input-amendment.json","ring-junction.json.gz",
+                         "strip-yee-boundary-protocol.json","vector-lossy-origin.json.gz"):
                 path=root/name
                 saved=path.read_bytes()
                 path.write_bytes(saved+b" ")

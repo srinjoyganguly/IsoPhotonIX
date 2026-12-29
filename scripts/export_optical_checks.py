@@ -1,4 +1,4 @@
-"""Bundle five optical studies for offline Python and Jupyter inspection."""
+"""Bundle the optical validation studies for offline Python and Jupyter inspection."""
 import argparse
 import csv
 from hashlib import sha256
@@ -17,6 +17,14 @@ STUDIES = {
     "vector-lossy-target":"6d05e04ec3de8d3be42c01a3bd349016750b9e9575123d5e10115fd8920ae2a5",
     "vector-lossy-interface":"0bb85d4ce750201ea13ac4f70122bfc3c5e6519976a16c1f5970f8c0f4d2dc2b",
     "circuit-rail-offset":"0efc9ffb5ceeffaac8e32542539abd73e8c2d91b06651f7029cfa14397f58b60",
+    "strip-yee-readout":"791745960327dc3da0225773e3f010c534ee73a74106dd366ec8d3841e72bcdf",
+    "strip-yee-boundary":"7201c8005a8d23d3f7e5072e393a49b8a97bdb4541ecb0e2331be99b39228b22",
+    "silicon-transfer-295":"572d8868e1a4d03616b41d73e75b71d77c775fd3a537cd4b90663386900a7b1c",
+    "tir-rotation":"8657fa4dd3de2a6172225219e9db2a18e24c51d9f61009295edbca78b90c14b7",
+    "vector-lossy-origin":"88ec6e40a746d008b23c5b83d2d85fa0c8841d519861d527598fcec2ad9587ed",
+    "vector-lossy-vertical":"4b88e897e9c7f36e0c3821668b807cb9ee0ab268cee9961346e205a5adccbe6e",
+    "vector-lossy-balance":"bab7b38b0f14820ab94c786448c6f1b02fbdaa4e23d5aaffa8d411282049a07c",
+    "circuit-rail-tensor":"8c41d5413dea307e9f226b19338be00d9eb25099c1fa58c70c61d8d015ee2cb5",
 }
 
 
@@ -122,7 +130,65 @@ def interfaces(study):
                    loss_limit=verdict(r["loss"]["passed"],r["identity"]))
 
 
+def yee_rows(study):
+    for stage in study.get("local",study.get("stages")):
+        for method in ("scores","original","corrected"):
+            for mode,row in stage.get(method,{}).items():
+                yield dict(grid=stage["meta"]["grid"],mode=mode,method=method,
+                           field_error=row["residual"]["full"]["E"],area_um2=row["areas_um2"][0],
+                           reconstruction=verdict(row["passes"],True),
+                           printed=verdict(row["within_printed"][0],True))
+
+
+def transfer_rows(study):
+    for name,row in study["transfer"].items():
+        scores=row["scores"]
+        for i,w in enumerate(row["nm"]):
+            yield dict(fit=name,wavelength_nm=w,relative_error=scores["relative_error"][i],
+                       central=verdict(all(scores["central_absolute_relative"][i]),True),
+                       throughout=verdict(all(scores["both_endpoints"][i]),True))
+
+
+def rotations(study):
+    for v in study["comparisons"]:
+        yield dict(pose=v["pose"],mesh=v["mesh"],case=v["case"],amplitude_delta=v["amplitude_delta"],
+                   power_delta=v["power_delta"],optics=verdict(v["optics"],True),
+                   bulk=verdict(v["gates"]["bulk_including_outer_edges"],True),
+                   qualified=verdict(v["qualified"],True))
+
+
+def origin_rows(study):
+    for name in ("origins","mesh","truncation"):
+        for c in study[name]:
+            valid=c["identity"]
+            yield dict(test=name,material=c.get("arm","fractional"),mesh=c.get("res","40 to 80"),
+                       first=c.get("first",c.get("origin")),second=c.get("second",c.get("origin")),
+                       overlap=min(c["overlaps"]),index_error=max(v["relative"] for v in c["index"]),
+                       index=verdict(all(v["passed"] for v in c["index"]),valid),
+                       loss_error=c["loss"]["relative"] if valid else None,
+                       loss=verdict(c["loss"]["passed"],valid))
+
+
+def balance_rows(study):
+    for c in study["cases"]:
+        for r in c["stages"]:
+            yield dict(mesh=c["res"],k=r["k"],material=r["material"],stretch_y=r["stretch_yz"][0],
+                       stretch_z=r["stretch_yz"][1],rate_per_um=r["index_rate"],
+                       residual=r["residual"],balance=verdict(r["balance_pass"],True))
+
+
+def tensor_rows(study):
+    for key,v in study["cuts"].items():
+        mesh,q,component,axis=key.split("/")
+        yield dict(mesh=mesh,offset=q,component=component,axis=axis,sites=v["rows"],
+                   max_error=v["max_error"],extent_error_um=v["extent_error_um"],check=verdict(v["passed"],True))
+
+
 READERS = {
+    "strip-yee-readout":(yee_rows,6), "strip-yee-boundary":(yee_rows,10),
+    "silicon-transfer-295":(transfer_rows,16), "tir-rotation":(rotations,24),
+    "vector-lossy-origin":(origin_rows,166), "vector-lossy-vertical":(origin_rows,121),
+    "vector-lossy-balance":(balance_rows,6), "circuit-rail-tensor":(tensor_rows,120),
     "ring-junction":(ring_rows,576), "finite-fiber-collection":(grating_rows,10),
     "strip-sampling-window":(areas,40), "silicon-reserved":(extinction,14),
     "vector-lossy-target":(targets,7), "vector-lossy-interface":(interfaces,2),
@@ -149,7 +215,7 @@ def decode(files):
             raise ValueError("Changed evidence for "+name)
         report = json.loads(gzip.decompress(raw))
         expected = ("21b5ec10a5aba020b4cfbfe963ec57a8ae9e57b06d86bf7cc75bbe3e61aa9399"
-                    if name=="vector-lossy-interface" else report["protocol_sha256"])
+                    if name=="vector-lossy-interface" else report.get("protocol_sha256",report.get("protocol")))
         checks = {name+"-protocol.json":expected}
         if name=="silicon-reserved":
             checks["silicon-reserved-input-amendment.json"]=report["amendment_sha256"]
@@ -183,7 +249,7 @@ def notebook():
         cells.append(entry)
     cell("markdown", """# IsoPhotonIX · Five optical checks
 Run from the extracted folder. This replays decisions from simulations and tabulated optical data.
-The raw E/H archives are separate. Run `python optical_checks.py tables` to write seven CSVs to a fresh directory.
+The raw E/H archives are separate. Run `python optical_checks.py tables` to write the CSV tables to a fresh directory.
 Display values are rounded after decisions. All CSVs retain the precision of the published receipts.""")
     cell("code", """from pathlib import Path
 from collections import Counter
@@ -237,6 +303,23 @@ Cladding and mesh differences hold the offset fixed. The rail does not qualify a
     cell("code", """rail = data['circuit-rail-offset']
 print(Counter(r['stability'] for r in rail))
 show(rail)""")
+    cell("markdown", """## Which observations survive independent controls?
+The two reconstructions differ only at the outer boundary. Compare reconstruction error and printed area separately.
+The second table tests the unmodified silicon fits against Wang et al. (2013), Table 1, at 295 K.
+The wafer changes after 830 nm. The last table separates optical agreement from scalar dielectric sampling.""")
+    cell("code", """show(data['strip-yee-boundary'])
+show(data['silicon-transfer-295'])
+print(Counter((r['optics'],r['qualified']) for r in data['tir-rotation']))""")
+    cell("markdown", """## Does a finer vertical mesh stabilise this strip?
+Count every comparison between origins for the shared interface fractions.
+The native power balance locates a negative lossless background in the two absorbing terms.
+All rates are in inverse micrometres. A balanced sum does not qualify absolute loss.""")
+    cell("code", """for name in ('vector-lossy-origin','vector-lossy-vertical'):
+    rows = [r for r in data[name] if r['test']=='origins' and r['material']=='fractional']
+    print(name, Counter((r['index'],r['loss']) for r in rows))
+    show([max(rows,key=lambda r:r['index_error'])])
+show(data['vector-lossy-balance'])
+print('Flat-face rail tensor',Counter(r['check'] for r in data['circuit-rail-tensor']))""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 
