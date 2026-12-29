@@ -1,0 +1,6 @@
+{
+ "scope":"PyMeep 1.37 double precision, one Linux NVIDIA device, full-vector finite-height 3D straight guide, isotropic nondispersive boxes, continuous Ey sheet and PML on all six sides. No MPB, port, point probes or 3D layout support inferred.",
+ "cases":[{"resolution":16,"duration_fs":60},{"resolution":20,"duration_fs":60}],
+ "control":"Use example3d with only the stated changes. Register identical 1.37 CPU (CUDA hidden) and GPU per case, two trials per target with fresh workers, alternating order CPU GPU GPU CPU. Keep the existing 1200000-cell and 1200000000-update caps. Require the actual native grid, positive steps and matching duration. Require explicit CUDA, no allowed or observed fallback, native steps equal total. Capture board use, native stepping including synchronization, CUDA-event elapsed and end-to-end wall separately. Each worker is its own restart boundary.",
+ "acceptance":"All six saved arrays (field, fields, epsilon, x_um, y_um, z_um) identical in dtype, shape and bytes to the first CPU observation for each grid. Require finite samples, driven field nonzero downstream, exact Ey view and unchanged source and implementation. Repeat the larger GPU case through a Python export and Jupyter. Compare wall and propagation times separately with paired CPU controls. No general speedup, commercial accuracy, or convergence claim."
+}
