@@ -59,3 +59,9 @@ class GapTests(unittest.TestCase):
         for t in d["phase"]:
             self.assertAlmostEqual(t["error"],t["shift"]-t["target"])
             self.assertLessEqual(abs(t["error"]),.12)
+
+    def test_finer_mesh_refutes_sufficiency_both_ways(self):
+        d=receipt("bend-r20")
+        self.assertEqual(d["mirror"],["p"*12]*2)
+        self.assertEqual([r[-1] for r in d["phase"]],[False]*24)
+        self.assertTrue(all(r[2]<0 and r[3]<-.12 for r in d["phase"]))
