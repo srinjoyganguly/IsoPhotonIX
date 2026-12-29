@@ -124,3 +124,18 @@ class RailRefinement(unittest.TestCase):
         result = forecast(n, float(index), self.spec, self.scale, .12)
         self.assertIs(result[44]["passed"], False)
         json.dumps([raw, diagnostic, result], allow_nan=False)
+
+    def test_held_out_bracket_and_pair_control(self):
+        from scripts.check_rail_transfer import assess, forward
+        ks = [1.64, 1.675, 1.71]
+        self.assertAlmostEqual(forward([.6, .65, .7], ks, 1/.65), ks[1]/.65)
+        self.assertIsNone(forward([.6, .65, .7], ks, 1/.6))
+        self.assertIsNone(forward([.6, .7, .65], ks, 1/.62))
+        cases = rail.registered()[2]+sum(self.lanes, [])
+        rows = {c: dict(gates={"test": True}, fits_per_um=[[0, c.k/2.56]]) for c in cases}
+        controls = [dict(neff=2.56, core_area_um2=.125, quasi_te_fraction=.99)]*4
+        result = assess(self.spec, self.parent, rows, controls, 1.55)
+        self.assertTrue(result["matched_pass"])
+        self.assertEqual(len(result["comparisons"]), 55)
+        rows[self.lanes[1][0]]["gates"]["test"] = False
+        self.assertFalse(assess(self.spec, self.parent, rows, controls, 1.55)["matched_pass"])
