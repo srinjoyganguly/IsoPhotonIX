@@ -99,3 +99,20 @@ class OriginTests(unittest.TestCase):
         report["origins"].pop()
         with self.assertRaises(ValueError):
             offline.replay(report, "origin")
+
+    def test_vertical_control_passes_unseen_offsets_and_keeps_signed_background(self):
+        with gzip.open(offline.BASE/"vector-lossy-vertical.json.gz") as stream:
+            report = json.load(stream)
+        self.assertEqual(offline.replay(report, "vertical"), (44, 22, 121))
+        self.assertEqual(report["overlap_checks"], 396)
+        self.assertEqual(sum(c["held_out"] for c in report["cases"]), 4)
+        for c in report["cases"]:
+            self.assertGreaterEqual(c["min_overlap"], .95)
+            self.assertLess(c["signed_leakage_per_um"], 0.)
+        controls = [c["vs_native"] for c in report["cases"]]
+        for c in controls + report["mesh"] + report["origins"]:
+            self.assertTrue(c["identity"] and c["loss"]["passed"])
+            self.assertTrue(all(q["passed"] for q in c["index"]))
+        report["cases"][0]["held_out"] = True
+        with self.assertRaises(ValueError):
+            offline.replay(report, "vertical")
