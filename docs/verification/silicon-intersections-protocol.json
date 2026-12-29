@@ -1,0 +1,14 @@
+{
+ "design":"Retrospective. All tables and earlier failures are known. Before calculating joint gates, register one unconstrained real extinction prediction per nominal wavelength, 740 to 840 nm every 5 nm. No fit, interpolation, new holdout or thermal correction. Include each source, pair and triple where available, highlighting 810 and 830 nm.",
+ "J":"Jellison (100), n-type room temperature ellipsometry, propagated limits of unstated coverage. Mark 765 to 805 nm oxide anchors separately. Use the optmat transcription cited in silicon-paired-error-limits-protocol.json and check every centre against the CC0 file.",
+ "W":"Wang Table 1, 295 K boron-doped Si transmission, every 10 nm, expanded 95% limits. Wafer changes at 840 nm. See silicon-transfer-295-protocol.json.",
+ "S":"Schinke/ISFH 295 K processed band-to-band absorption, coverage factor 2. See silicon-experimental-uncertainty-protocol.json. Convert alpha in inverse cm by multiplying by wavelength in nm and 1e-7/(4 pi).",
+ "cases":["printed centres","some value per source within half a last printed place of k or S alpha","some value per source within reported limits","all reported endpoints and centres simultaneously"],
+ "test":"Absolute error <=0.0005 and relative <=15% above k=0.0001. Require all tested ranges above the floor. Intersect admissible predictions with exact rational arithmetic enclosing pi. Cross-check via pairwise minimum worst normalized error. Separate impossible single-source endpoint tests from other failed Wang transfer and ISFH midpoint predictions in the frozen records. No change to scores. Feasibility implies neither physical realizability nor statistical or specimen equivalence.",
+ "inputs":{
+  "silicon-paired-error-limits.json":"1e964cf36140744d5b7080dc191d30798c46ff3233fec30d06dbac444e3a328e",
+  "silicon-midpoints-protocol.json":"676f173e05ccde83b5720dad25bee25779d6b78602d6c1dedae5426026a7fb95",
+  "silicon-midpoints.json.gz":"be7861baa7ffca9acdd0d7263b6ebb2bd985f6e9b0030e0932deb7670fb928a7",
+  "silicon-transfer-295.json.gz":"572d8868e1a4d03616b41d73e75b71d77c775fd3a537cd4b90663386900a7b1c"
+ }
+}
