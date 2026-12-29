@@ -1,0 +1,12 @@
+{
+  "scope":"Native CPU only. Same 500 x 220 nm strip and oxide as vector-lossy-balance, 1.55 um, k=0 and .001, one mode nearest n=1.80. Use exact even-odd mirror sector at r40 and r56. Keep full E/H, tensor, beta and source receipts.",
+  "design":"Cross centre-to-stretch distances 1.10,1.35 um with layer thicknesses .40,.65 um on all sides. Integer cell increments preserve core sampling. Add unstretched 3 um periodic null per mesh. Check 3 um .4 um against archived full operators at both r and 4 um .65 um against fresh r40 full solves.",
+  "checks":"Apply vector-lossy-balance limits and aperture throughout. Require eigen residual <=1e-8 and absolute null lossless rate <=1e-10 per um. Require balanced E/H >=.95 vs full same-k at both r40 and same r, within k pair and per contrast. Withhold loss comparisons if identity fails. Test both real indices and paired incremental loss, denominator second, .5% and 3% along each factorial edge and r40 to r56 at fixed pair. Mirror vs full .001% and .1%. Test strict decrease of absolute k=0 rate on each increasing edge. Keep signs, failures and ineligible cases. No physical gain or loss claim.",
+  "pins":{
+    "backend/open_vector_modes.py":"b553e41af106ede51c69943ec9c958115a7f318c37ed5d577c116afe73f01065",
+    "scripts/measure_open_vector_modes.py":"1cc9aed6d4bd16d528a621cf8eb5ba4fecdf4f5938a145371f2b21b7e287dfb7",
+    "scripts/check_lossy_balance.py":"79ba46e1b0d6c1a3f6b50a9efab1c300fd53307eac46038433cd2ebaaf5d1683",
+    "scripts/reduce_lossy_target.py":"8968b3d2202ebab32aedd20e70ff66c260e236568aec819c24a518639e2b3a71",
+    "docs/verification/vector-lossy-balance.json.gz":"bab7b38b0f14820ab94c786448c6f1b02fbdaa4e23d5aaffa8d411282049a07c"
+  }
+}
