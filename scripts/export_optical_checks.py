@@ -10,6 +10,9 @@ import zipfile
 
 
 STUDIES = {
+    "silicon-intersections":"cf9684aeca4aff7360e763047cc5445af4c0d5c75b8ddcfb7b86b485aefe339a",
+    "vector-eme-weak-poles":"575c3ca2dece117e444b4ddb010cc1db70422e6ec86c08f782b401937642c64f",
+    "circuit-bend-xy":"374f87b078de1736b7df4912555485375ef23f559dbde6d4add046591ba10fee",
     "ring-pulse":"cccf73b575f2872bbda246d0c3d2b3943a42d9c3d7c7a3e49b9c2870058fc6dd",
     "meep-volume":"843dbc8586a68b68c7010db2c68a22a7aef606c9d16df712e42759f4fcf416f0",
     "circuit-junction-results":"d6ba15f57c631eff173b2a0d18bcc92c946f93f888f9f6da56ebb9ce533e61a9",
@@ -390,6 +393,39 @@ def conforming_rows(study):
                        study=verdict(study["passed"],True))
 
 
+def feasibility_rows(study):
+    for sources,band in study["feasible_plus"].items():
+        for nm,codes in band.items():
+            bounds=study["prediction_bounds"].get(nm,{}).get(sources,[None]*4)
+            for case,code,interval in zip(study["cases"],codes,bounds,strict=True):
+                feasible={"+":True,"-":False}[code]
+                if interval and (interval[0]<=interval[1])!=feasible:
+                    raise ValueError("Inconsistent silicon interval")
+                yield dict(sources=sources,wave_nm=int(nm),scenario=case,
+                           minimum_k=interval[0] if interval else None,maximum_k=interval[1] if interval else None,
+                           feasible=feasible)
+
+
+def weak_rows(study):
+    for window in study["windows"]:
+        bounds=window["bounds"]
+        for i,port in enumerate(window["ports"]):
+            yield dict(fft_span_um=window["span"],launch_width_nm=study["widths_nm"][i],
+                       pole_index=study["poles"][i][0],identity=window["curl_overlaps"][i][-1],
+                       transmission_delta_pp=100*port["dT"],reflection_error=port["dr"],
+                       canonical=bounds["canonical"][i],guided_floor=bounds["guided"][i],
+                       low_only_floor=bounds["add_low"][i],high_only_floor=bounds["add_high"][i],
+                       qualified=study["qualified"])
+
+
+def bend_rows(study):
+    for j,(r,s) in enumerate(zip(study["paired"],study["phase"],strict=True)):
+        yield dict(mesh=16,launch="left_upper",frequency_bin=j//4,port="S"+str(j%4+1)+"2",
+                   power_change=r["power"],complex_change=r["complex"],phase_change_rad=r["phase"],
+                   port_check=r["status"],channel=("lower","upper","sum","upper-lower")[j%4],
+                   shift_rad=s["shift"],target_rad=s["target"],residual_rad=s["error"],shift_check=s["status"])
+
+
 def pulse_rows(study):
     for r in study["records"]:
         selected = iter(r["eligible_parts"])
@@ -442,6 +478,8 @@ def gap_rows(study):
 
 
 READERS = {
+    "silicon-intersections":(feasibility_rows,428), "vector-eme-weak-poles":(weak_rows,4),
+    "circuit-bend-xy":(bend_rows,12),
     "ring-pulse":(pulse_rows,72), "meep-volume":(volume_rows,8),
     "circuit-junction-results":(junction_rows,72), "circuit-gap-phase":(gap_rows,24),
     "ring-box":(box_rows,72), "tir-readout":(readout_rows,12),
@@ -492,6 +530,10 @@ def decode(files):
         expected = ("21b5ec10a5aba020b4cfbfe963ec57a8ae9e57b06d86bf7cc75bbe3e61aa9399"
                     if name=="vector-lossy-interface" else report.get("protocol_sha256",report.get("protocol")))
         checks = {protocol(name):expected}
+        if name=="circuit-bend-xy":
+            checks[protocol(name)] = report["cut"]["plan"]
+            if report["null"]["plan"]!=checks[protocol(name)]:
+                raise ValueError("Unmatched bend treatments")
         if name=="circuit-gap-phase":
             checks[protocol(name)] = report["plan"]
         if name=="circuit-junction-results":
@@ -726,6 +768,22 @@ tests a separate explanation of the two-engine phase difference on the original 
 print(Counter((r['test'],r['status']) for r in direct))
 show([r for r in direct if r['test']=='mesh20_minus_16'])
 show(data['circuit-gap-phase'])""")
+    cell("markdown", """## Can one predicted extinction satisfy all three silicon sources?
+J = Jellison, W = Wang, S = ISFH. Bounds apply to a prediction at one wavelength.
+A minimum above the maximum excludes any such prediction. The intervals come from
+different specimens and measurement procedures. Feasibility does not validate a fit.""")
+    cell("code", """si = data['silicon-intersections']
+show([r for r in si if r['sources']=='JWS' and r['wave_nm'] in (810,830)])""")
+    cell("markdown", """## Can a single spectral region account for the missing interface fields?
+At the weak port, compare the lowest possible normalised mismatch with 0.10.
+The low and high columns allow arbitrary correction below or above the oxide light cone.
+They describe field continuity and cannot determine radiated power.""")
+    cell("code", """show(data['vector-eme-weak-poles'])""")
+    cell("markdown", """## Does suppressing in-plane tensor coupling move the phase as predicted?
+The port check compares cut and unchanged complex amplitudes. The separate shift check
+compares four transmission channels against the signed difference between engines.
+The channel and port columns label different tests at the same frequency bin.""")
+    cell("code", """show(data['circuit-bend-xy'])""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 

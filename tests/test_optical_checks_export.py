@@ -81,6 +81,20 @@ class OpticalExport(unittest.TestCase):
             for row in tables["circuit-gap-phase"]:
                 self.assertEqual(row["status"],"fail")
                 self.assertAlmostEqual(abs(row["observed_rad"]-row["predicted_rad"]),row["residual_rad"])
+            intersections=[r for r in tables["silicon-intersections"] if r["sources"]=="JWS"]
+            self.assertEqual([r["wave_nm"] for r in intersections if r["scenario"]=="printed centres"
+                              and not r["feasible"]],[790,810,830])
+            for r in intersections:
+                self.assertEqual(r["minimum_k"]<=r["maximum_k"],r["feasible"])
+            for r in tables["vector-eme-weak-poles"]:
+                self.assertFalse(r["qualified"])
+                self.assertGreater(min(r["low_only_floor"],r["high_only_floor"]),.1)
+                self.assertGreater(r["identity"],.9995)
+            bend=tables["circuit-bend-xy"]
+            self.assertEqual(Counter(r["port"] for r in bend if r["port_check"]=="fail"),{"S32":3,"S42":3})
+            for r in bend:
+                self.assertEqual(r["shift_check"],"pass")
+                self.assertAlmostEqual(r["shift_rad"]-r["target_rad"],r["residual_rad"])
             for cell in json.loads((root/"optical_checks.ipynb").read_bytes())["cells"]:
                 if cell["cell_type"]=="code":
                     compile("".join(cell["source"]),"optical_checks.ipynb","exec")
@@ -115,6 +129,7 @@ class OpticalExport(unittest.TestCase):
             for name in ("silicon-reserved-input-amendment.json","ring-junction.json.gz","ring-subspace.json.gz",
                          "circuit-junction-prediction.json.gz","circuit-junction-length-protocol.json",
                          "circuit-gap-phase-protocol.json","ring-pulse.json.gz","meep-volume.json.gz",
+                         "silicon-intersections-protocol.json","vector-eme-weak-poles.json.gz","circuit-bend-xy-protocol.json",
                          "ring-box-protocol.json","tir-readout.json.gz","silicon-midpoints-forecast.json.gz",
                          "vector-outgoing-contour.json","circuit-rail-conforming-protocol.json","circuit-rail-split.json.gz",
                          "finite-fiber-transverse.json.gz","finite-fiber-transverse-protocol.json",
