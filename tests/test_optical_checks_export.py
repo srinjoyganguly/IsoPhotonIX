@@ -65,3 +65,15 @@ class OpticalExport(unittest.TestCase):
             replay.verdict(None,True)
         with self.assertRaises(ValueError):
             replay.verdict(True,False)
+
+    def test_archive_ratio_budget_is_signed(self):
+        # Known ratios 6/10 and 7/12. Change the denominator before the numerator.
+        delta = 100*(7/12-6/10)
+        comparison = dict(direct=dict(power_delta_pp=[delta]),budget=dict(
+            incident_contribution_pp=[-10.], guided_contribution_pp=[100/12],
+            incident_relative_change=[0.2],guided_relative_change=[1/6]))
+        row = replay.power_budget(comparison,0)
+        self.assertAlmostEqual(row["guided_delta_pp"]+row["incident_delta_pp"],delta)
+        comparison["direct"]["power_delta_pp"] = [-delta]
+        with self.assertRaises(ValueError):
+            replay.power_budget(comparison,0)

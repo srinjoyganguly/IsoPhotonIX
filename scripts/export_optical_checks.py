@@ -151,7 +151,9 @@ def fine_rail_rows(study):
 
 
 def grating_rows(study):
-    for test,key in (("aperture","at_1920"),("duration","at_2520")):
+    contrasts = ((("domain","common"),("aperture","wide")) if "wide" in study
+                 else (("aperture","at_1920"),("duration","at_2520")))
+    for test,key in contrasts:
         end = study[key]
         comparison = study[test]
         a,b = comparison["direct"],comparison["common_20nm"]
@@ -160,7 +162,8 @@ def grating_rows(study):
             power = a["power_available"][i] and b["power_available"][i]
             phase = a["phase_available"][i] and b["phase_available"][i]
             ok = end["temporal_aperture_power_qualified"][i]
-            yield dict(test=test,wave_nm=wave*1000,guide_power=end["power"][i],
+            budget = power_budget(comparison,i) if "wide" in study else {}
+            yield dict(test=test,wave_nm=wave*1000,guide_power=end["power"][i],**budget,
                        direct_delta_pp=a["power_delta_pp"][i],common_delta_pp=b["power_delta_pp"][i],
                        power=verdict(comparison["joint"]["power_pass"][i],power),
                        guide_phase_rad=a["guide_phase_delta_rad"][i],common_phase_rad=b["phase_delta_rad"][i],
@@ -172,6 +175,20 @@ def grating_rows(study):
                        vendor_error_pp=end["vendor"]["error_pp"][i],
                        nominal=verdict(end["vendor"]["nominal"][i],ok),
                        throughout=verdict(end["vendor"]["throughout"][i],ok))
+
+
+def power_budget(comparison,index):
+    """Split the ratio change between incident normalisation and output power."""
+    import math
+    record = comparison["budget"]
+    incident = record["incident_contribution_pp"][index]
+    guide = record["guided_contribution_pp"][index]
+    if not math.isclose(incident+guide,comparison["direct"]["power_delta_pp"][index],
+                        rel_tol=0.,abs_tol=1e-11):
+        raise ValueError("Grating power contributions do not sum to the signed change")
+    return dict(incident_delta_pp=incident,guided_delta_pp=guide,
+                incident_change=record["incident_relative_change"][index],
+                guided_change=record["guided_relative_change"][index])
 
 
 def rail_rows(study):
