@@ -8,6 +8,7 @@ import { StudioCommands } from './StudioCommands';
 import {StudioHelp} from './StudioHelp';
 import type {StudyChoice} from './StudyRecommendation';
 const ToothTarget=lazy(()=>import('./ProjectDiffraction').then(m=>({default:m.ToothTarget})));
+const GuideStarter=lazy(()=>import('./ProjectNativeGuide').then(m=>({default:m.GuideStarter})));
 const StudyRecommendation=lazy(()=>import('./StudyRecommendation').then(m=>({default:m.StudyRecommendation})));
 import { ProjectStorage } from './ProjectStorage';
 import type { MaskContext } from './gdsModel';
@@ -137,6 +138,7 @@ export default function ProjectStudio() {
   const [recents,setRecents] = useState<StoredProject[]>([]);
   const [name,setName] = useState('');
   const [template,setTemplate] = useState('empty');
+  const [guideTarget,setGuideTarget]=useState('');
   const [fitted,setFitted]=useState<Project|null>(null);
   const [etched,setEtched]=useState<Project|null>(null);
   const [toothTarget,setToothTarget]=useState<'cpu'|'gpu'|''>('');
@@ -187,6 +189,17 @@ export default function ProjectStudio() {
     e.preventDefault(); if(!name.trim()) return;
     setBusy(true);setError('');setWarning('');
     try {
+      if(template==='guide'){
+        if(!guideTarget)throw Error('Choose an available waveguide target.');
+        const [solver,device]=guideTarget.split('/');
+        const config=await request<Record<string,unknown>>('/api/example3d');
+        const project=await request<Project>('/api/projects/validate',{...config,solver,device});
+        const settings=project.studies[0]?.settings;
+        if(settings?.study_type!=='waveguide-3d'||settings.device!==device||settings.solver!==solver)
+          throw Error('The current waveguide project does not preserve your execution target.');
+        await enter({...project,name:name.trim(),id:crypto.randomUUID()});
+        return;
+      }
       if(template==='fit'){
         if(!fitted) throw Error('Evaluate the material and prepare its study first.');
         await enter({...fitted,name:name.trim(),id:crypto.randomUUID()});return;
@@ -237,14 +250,15 @@ export default function ProjectStudio() {
       <main className="studio-home"><h1>Projects</h1>
       <div className="project-actions"><section className="studio-card"><h2>New project</h2><form className="studio-form" onSubmit={create}>
         <label>Project name<input placeholder="Untitled photonic circuit" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
-        <label>Starting geometry<select value={template} onChange={e=>{setToothTarget('');setTemplate(e.target.value);}}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option><option value="fit">Measured material · film or 3D ridge</option><option value="film">Dispersive planar film</option><option value="electrostatic">Dielectric-loaded electrodes · capacitance</option><option value="wave">Scalar wave optics · beam and pupil</option><option value="vectorCell">Doubly periodic post · polarization conversion</option><option value="vectorEme">Finite-height step · full-vector eigenmode expansion</option><option value="vectorLossy">Lossy finite-height strip · full-vector modes</option><option value="eme">Dielectric step · eigenmode expansion</option><option value="emeTaper">Segmented taper · eigenmode expansion</option><option value="beamz">Planar waveguide pulse and gap</option><option value="beamzWide">Wide planar waveguide with a 125 nm gap</option><option value="beamzWeak">Wide planar waveguide with a weak index step</option><option value="vector">Full-vector mode of a rectangular strip</option><option value="modes">Guided modes of a dielectric slab</option><option value="dbr">DBR laser cavity</option><option value="causal">Patterned 3D dispersive guide</option><option value="uniaxial">Patterned anisotropic guide</option><option value="periodic">Periodic diffraction cell</option><option value="blazed">Multilevel blazed diffraction grating</option><option value="etched">Etched strip or rib</option><option value="slanted">Slanted surface-relief grating</option><option value="straight-tooth">Straight grating tooth · TE diffraction</option></select></label>
+        <label>Starting geometry<select value={template} onChange={e=>{setToothTarget('');setGuideTarget('');setTemplate(e.target.value);}}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="guide">3D waveguide fields · Meep or FDTDX</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option><option value="fit">Measured material · film or 3D ridge</option><option value="film">Dispersive planar film</option><option value="electrostatic">Dielectric-loaded electrodes · capacitance</option><option value="wave">Scalar wave optics · beam and pupil</option><option value="vectorCell">Doubly periodic post · polarization conversion</option><option value="vectorEme">Finite-height step · full-vector eigenmode expansion</option><option value="vectorLossy">Lossy finite-height strip · full-vector modes</option><option value="eme">Dielectric step · eigenmode expansion</option><option value="emeTaper">Segmented taper · eigenmode expansion</option><option value="beamz">Planar waveguide pulse and gap</option><option value="beamzWide">Wide planar waveguide with a 125 nm gap</option><option value="beamzWeak">Wide planar waveguide with a weak index step</option><option value="vector">Full-vector mode of a rectangular strip</option><option value="modes">Guided modes of a dielectric slab</option><option value="dbr">DBR laser cavity</option><option value="causal">Patterned 3D dispersive guide</option><option value="uniaxial">Patterned anisotropic guide</option><option value="periodic">Periodic diffraction cell</option><option value="blazed">Multilevel blazed diffraction grating</option><option value="etched">Etched strip or rib</option><option value="slanted">Slanted surface-relief grating</option><option value="straight-tooth">Straight grating tooth · TE diffraction</option></select></label>
         {template==='straight-tooth'&&<Suspense fallback={null}><ToothTarget onChange={setToothTarget}/></Suspense>}
         {template==='fit'&&<MaterialFitFields change={setFitted}/>}
+        {template==='guide'&&<Suspense fallback={<p role="status">Opening waveguide settings…</p>}><GuideStarter ready={setGuideTarget}/></Suspense>}
         {template==='etched'&&<EtchedProfileFields change={setEtched}/>}
         {template==='slanted'&&<SlantedGratingFields change={setSlanted}/>}
         {template==='dbr'&&<div className="field-grid"><label>Front mirror pairs<select value={frontPairs} onChange={e=>setFrontPairs(Number(e.target.value))}><option>2</option><option>3</option></select></label>
           <label>Rear mirror pairs<select value={rearPairs} onChange={e=>setRearPairs(Number(e.target.value))}><option>2</option><option>3</option></select></label></div>}
-        <button className="studio-action primary" disabled={busy || !name.trim() || (template==='straight-tooth'&&!toothTarget) || (template==='etched'&&!etched) || (template==='fit'&&!fitted)}>Create project</button></form></section>
+        <button className="studio-action primary" disabled={busy || !name.trim() || (template==='guide'&&!guideTarget) || (template==='straight-tooth'&&!toothTarget) || (template==='etched'&&!etched) || (template==='fit'&&!fitted)}>Create project</button></form></section>
         <section className="studio-card open-card"><h2>Open project</h2><p>Open a local project file, geometry document, finite-layout field study or two-port study.</p>
         <button className="studio-action" onClick={selectFile} disabled={busy}>Choose file…</button></section></div>
         <section className="studio-recent"><h2>Recent projects</h2><p className="studio-muted">Saved in this browser on this device.</p>

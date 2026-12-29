@@ -29,7 +29,12 @@ export function StudioHelp({close,startExample,openProject}:{close:()=>void;star
     </ol>
     <p>This example uses NumPy in the application environment. It models a two-dimensional dielectric step between finite transverse walls.</p>
     {startExample&&<button className="studio-action primary" onClick={startExample}>Choose the dielectric step</button>}
+    <details><summary>Inspecting 3D geometry</summary>
+      <p>Type / to find solids. Use Fit selection (Shift+F) for a close view. Orthographic shows a projected scale. Top, Front and Right align the view to a coordinate plane. Returning to perspective refits the view.</p>
+      <p>Choose Measure and click two visible surfaces. The readout gives both positions, the displacement from A to B and its length in µm. A third click starts another pair. These picks depend on the image resolution and surface triangles. Use the object dimensions for design values.</p>
+    </details>
     <details><summary>Finite-height waveguides and native solvers</summary>
+      <p>Choose <strong>3D waveguide fields · Meep or FDTDX</strong> and select an available execution target. In Studies &amp; results, check the grid and estimated steps, then run the native waveguide study. Meep on NVIDIA supports the default Ey sheet on a whole-cell grid without point or modal probes. Check the native step count in the result.</p>
       <p>For a straight or interrupted finite-height guide with modal transmission and reflection, choose <strong>Two-port waveguide gap</strong>. A two-port study launches both ways on Meep CPU or an available FDTDX CPU or NVIDIA target. The geometry sets the gap and the solver reports the reference planes.</p>
       <p>The older <code>waveguide-3d</code> JSON opens as its original finite-height sheet-source study. A general <code>layout-3d</code> field study uses a local dipole. Each study lists its source and dimensional assumptions.</p>
       <p>Install a native profile with <code>isophotonix setup meep</code>, <code>isophotonix setup fdtdx-cpu</code> or <code>isophotonix setup fdtdx-cuda12</code>. Meep setup also installs MPB. Use <code>isophotonix doctor</code> to inspect configured targets.</p>

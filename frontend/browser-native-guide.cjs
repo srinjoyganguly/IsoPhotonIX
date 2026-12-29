@@ -1,0 +1,65 @@
+/** A real project in a disposable workspace with an explicitly selected worker. */
+const assert=require('node:assert/strict');
+const path=require('node:path');
+module.exports=async function checkNativeGuide(page, target, folder){
+  const [solver,device]=target.split(':');
+  assert.equal(solver,'meep');
+  assert.ok(['cpu','gpu'].includes(device));
+  const button=name=>page.getByRole('button',{name,exact:true});
+  await page.getByLabel('Project name').fill('Straight guide · '+device.toUpperCase());
+  await page.getByLabel('Starting geometry').selectOption('guide');
+  const selection=page.getByRole('combobox',{name:'Execution target',exact:true});
+  await selection.waitFor();
+  assert.equal(await selection.inputValue(),'');
+  assert.ok(await button('Create project').isDisabled());
+  await selection.selectOption(solver+'/'+device);
+  await page.getByText(/Available locally/).waitFor({timeout:90000});
+  await button('Create project').click();
+  await button('Studies & results').click();
+  const plan=page.getByLabel('Waveguide run estimate',{exact:true});
+  await plan.waitFor();
+  assert.match(await plan.innerText(),/128 × 64 × 64 cells · 576 estimated steps/);
+  await button('Edit study').click();
+  assert.equal(await selection.inputValue(),solver+'/'+device);
+  const mesh=page.getByLabel('Resolution (cells/µm)',{exact:true});
+  await mesh.fill('32');
+  await page.getByRole('alert').filter({hasText:'1,200,000 cells'}).waitFor();
+  assert.ok(await button('Apply settings').isDisabled());
+  await mesh.fill('20');
+  await page.getByText(/160 × 80 × 80 cells · 720 estimated steps/).waitFor();
+  await button('Apply settings').click();
+  await page.getByText('Saved in this browser',{exact:true}).waitFor();
+  const [save]=await Promise.all([page.waitForEvent('download'),button('Save project file').click()]);
+  const saved=JSON.parse(await require('node:fs/promises').readFile(await save.path(),'utf8'));
+  assert.equal(saved.studies[0].settings.device,device);
+  assert.equal(saved.studies[0].settings.resolution,20);
+  await page.reload();
+  await page.getByRole('button',{name:/Straight guide · /}).first().click();
+  await button('Studies & results').click();
+  await page.getByText(/160 × 80 × 80 cells · 720 estimated steps/).waitFor();
+  const [res]=await Promise.all([page.waitForResponse(r=>r.request().method()==='POST'&&
+    r.url().endsWith('/api/projects/guide-1/jobs')),button('Run native waveguide study').click()]);
+  assert.ok(res.ok(),await res.text());
+  const start=await res.json();
+  assert.equal(start.config.device,device);
+  assert.equal(start.config.solver,solver);
+  assert.equal(start.config.resolution,20);
+  await page.getByRole('heading',{name:'Actual 3D fields'}).waitFor({timeout:300000});
+  const job=await (await page.request.get(new URL('/api/jobs/'+start.id,page.url()).href)).json();
+  assert.equal(job.result.time_steps,720);
+  if (device==='gpu'){
+    assert.equal(job.result.actual_device,'cuda:0');
+    assert.equal(job.result.meep_backend.backend_steps,720);
+    assert.equal(job.result.meep_backend.fallback_steps,0);
+    assert.equal(job.result.meep_backend.allow_cpu_fallback,false);
+    assert.match(await page.getByLabel('Native Meep placement').innerText(),/720 native steps/);
+  } else assert.equal(job.result.actual_device,'CPU');
+  await page.getByLabel('3D slice plane',{exact:true}).selectOption('xz');
+  await page.locator('canvas[aria-label^="Actual 3D Ey XZ slice"]').waitFor();
+  await page.locator('.slice3d-header').scrollIntoViewIfNeeded();
+  await page.screenshot({path:path.join(folder,'guide-project.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  console.log(JSON.stringify({target,id:start.id,actual:job.result.actual_device,
+    steps:job.result.time_steps,duration_fs:job.result.actual_duration_fs,backend:job.result.meep_backend}));
+};

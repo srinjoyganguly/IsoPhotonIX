@@ -7,7 +7,7 @@ import {VectorCellForm,VectorCellResults} from './VectorPeriodicCell';
 import {isVectorCellStudy,isVectorEmeStudy} from './projectStore';
 const VectorEmeResults=lazy(()=>import('./VectorEmeResults').then(m=>({default:m.VectorEmeResults})));
 import {isNativeGuideStudy} from './projectStore';
-import {ProjectNativeGuide,nativeGuideTarget} from './ProjectNativeGuide';
+import {ProjectNativeGuide,nativeGuideTarget,GuidePlan,type GuideValidation} from './ProjectNativeGuide';
 import './runInputProvenance.css';
 import {isElectrostaticStudy} from './projectStore';
 import {ElectrostaticAdmission,ProjectElectrostatic,useElectrostaticAdmission} from './ProjectElectrostatic';
@@ -100,8 +100,8 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
   const checkedField=fieldStudy&&(causal||fieldStudy.settings.field_probe_um)?fieldStudy:undefined;
   const fieldValidation=useStudyAdmission<unknown>(project,editing?undefined:checkedField);
   const guideStudy=study&&isNativeGuideStudy(study)?study:undefined;
-  const guideCheck=useStudyAdmission<unknown>(project,editing?undefined:guideStudy);
-  const invalidConfig=(!!cellStudy&&!cellCheck.data)||(!!vemeStudy&&!vemeCheck.data)||(!!vectorStudy&&!vectorCheck.data)||(!!fdfdStudy&&!fdfdValidation.data)||(electrostatic&&!electroValidation.data)||(!!guideStudy&&!guideCheck.data)||(wave&&!waveValidation.data)||(eme&&!emeValidation.data)||(beamz&&!beamzValidation.data)||(modes&&!modeValidation.data)||(dbr&&!dbrValidation.data)||(periodic&&!periodicValidation.data)||(film&&!filmValidation.data)||(modal&&!validation.data?.valid)||(!!checkedField&&!fieldValidation.data);
+  const guideCheck=useStudyAdmission<GuideValidation>(project,editing?undefined:guideStudy,'/api/validate3d');
+  const invalidConfig=(!!cellStudy&&!cellCheck.data)||(!!vemeStudy&&!vemeCheck.data)||(!!vectorStudy&&!vectorCheck.data)||(!!fdfdStudy&&!fdfdValidation.data)||(electrostatic&&!electroValidation.data)||(!!guideStudy&&!guideCheck.data?.valid)||(wave&&!waveValidation.data)||(eme&&!emeValidation.data)||(beamz&&!beamzValidation.data)||(modes&&!modeValidation.data)||(dbr&&!dbrValidation.data)||(periodic&&!periodicValidation.data)||(film&&!filmValidation.data)||(modal&&!validation.data?.valid)||(!!checkedField&&!fieldValidation.data);
   const [compareOpen, setCompareOpen] = useState(false);
   const [circuitOpen,setCircuitOpen]=useState(false);
   const circuitButton=useRef<HTMLButtonElement>(null);
@@ -278,6 +278,7 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
         : [['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um + ' µm'],['Resolution',study.settings.resolution + ' cells/µm'],['Duration',study.settings.duration_fs + ' fs']]
       ).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       {electrostatic&&<ElectrostaticAdmission check={electroValidation}/>}
+      {guideStudy&&<GuidePlan value={guideCheck.data}/>}
       {guideCheck.error&&<p role="alert" className="studio-error">{guideCheck.error}</p>}
       {wave&&<WaveAdmission check={waveValidation}/>}
       {eme&&<EmeAdmission check={emeValidation}/>}

@@ -1,4 +1,4 @@
-import {useMemo, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {useStudyAdmission} from './ProjectModalStudy';
 import {useModeTarget} from './ProjectSlabModes';
 import {basicExperiment,GuideExperimentControls,GuidePointControls,type GuideExperiment,type GuidePoint} from './GuideExperimentControls';
@@ -14,6 +14,35 @@ const fields:[Parameter,string,number,number,number|'any'][]=[
 ];
 export function nativeGuideTarget(s:Pick<Settings,'solver'|'device'>){
   return '/api/guide/target?solver='+s.solver+'&device='+s.device;
+}
+function GuideOptions(){
+  return <>
+    <option value="meep/cpu">Meep · CPU</option><option value="meep/gpu">Meep · NVIDIA GPU</option>
+    <option value="fdtdx/cpu">FDTDX · CPU</option><option value="fdtdx/gpu">FDTDX · NVIDIA GPU</option>
+  </>;
+}
+export function GuideStarter({ready}:{ready:(target:string)=>void}){
+  const [target,setTarget]=useState(''),[retry,setRetry]=useState(0);
+  const [solver,device]=target.split('/') as [Settings['solver'],Settings['device']];
+  const probe=useModeTarget(!!target,retry,target?nativeGuideTarget({solver,device}):'');
+  useEffect(()=>ready(probe?.available?target:''),[probe,target,ready]);
+  return <>
+    <label>Execution target<select required value={target} onChange={e=>{ready('');setTarget(e.target.value);}}>
+      <option value="">Choose a local solver and device</option><GuideOptions/>
+    </select></label>
+    <p className="studio-muted">Launch an Ey sheet into a straight guide. Open Studies &amp; results to adjust the mesh, run and inspect the final 3D field.</p>
+    {target && (!probe ? <p role="status">Checking the selected worker…</p> : probe.available
+      ? <p role="status">Available locally{probe.device_name?' · '+probe.device_name:''}</p>
+      : <><p role="alert">{probe.reason}</p><button className="studio-action" type="button" onClick={()=>setRetry(n=>n+1)}>Recheck target</button></>)}
+  </>;
+}
+export type GuideValidation={valid:boolean;estimate:{grid:number[];estimated_steps:number;planning_memory_mib:number}};
+export function GuidePlan({value}:{value?:GuideValidation}){
+  if (!value?.valid) return null;
+  const {grid,estimated_steps,planning_memory_mib}=value.estimate;
+  return <p className="studio-muted" aria-label="Waveguide run estimate">
+    {grid.join(' × ')} cells · {estimated_steps.toLocaleString()} estimated steps · {planning_memory_mib} MiB planning allowance
+  </p>;
 }
 export function ProjectNativeGuide({project,study,onApply}:{project:Project;study:NativeGuideStudy;onApply:(v:NativeGuideStudy)=>void}){
   const [name,setName]=useState(study.name),[target,setTarget]=useState(study.settings.solver+'/'+study.settings.device);
@@ -31,12 +60,12 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
     return {...study,name:name.trim(),settings:{...study.settings,...values,solver,device,experiment,sheet_source:drive,sheet_window_cycles:!experiment&&receivers.length?windowCycles:undefined,sheet_mode_count:!experiment&&receivers.length&&bands===2?bands:undefined,sheet_modal_x_um:!experiment&&receivers.length?receivers:undefined,sheet_probes_um:!experiment&&sheetProbes.length?sheetProbes:undefined}};
   },[bands,experiment,name,parameters,receivers,sheetProbes,sheetSource,study,target,windowCycles]);
   const valid=!!name.trim()&&fields.every(([k,,min,max,step])=>selected.settings[k]>=min&&selected.settings[k]<=max&&(step==='any'||Number.isInteger(selected.settings[k])));
-  const check=useStudyAdmission<unknown>(project,valid?selected:undefined);
+  const check=useStudyAdmission<GuideValidation>(project,valid?selected:undefined,'/api/validate3d');
   const available=useModeTarget(true,0,nativeGuideTarget(selected.settings));
-  return <form className="studio-form" onSubmit={e=>{e.preventDefault();if(valid&&check.data&&available?.available)onApply(selected);}}>
+  return <form className="studio-form" onSubmit={e=>{e.preventDefault();if(valid&&check.data?.valid&&available?.available)onApply(selected);}}>
     <label>Study name<input required value={name} maxLength={120} onChange={e=>setName(e.target.value)}/></label>
     <label>Execution target<select value={target} onChange={e=>setTarget(e.target.value)}>
-      <option value="meep/cpu">Meep · CPU</option><option value="meep/gpu">Meep · NVIDIA GPU</option><option value="fdtdx/cpu">FDTDX · CPU</option><option value="fdtdx/gpu">FDTDX · NVIDIA GPU</option>
+      <GuideOptions/>
     </select></label>
     {target==='meep/gpu'&&<p className="studio-muted">Use the default Ey sheet, final fields and whole cells on all three axes. Custom sources, point probes and modal planes require another target.</p>}
     <div className="field-grid">{fields.map(([key,title,min,max,step])=><label key={key}>{title}
@@ -55,6 +84,7 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
     </>}
     {check.error&&<p className="studio-error" role="alert">{check.error}</p>}
     {available&&!available.available&&<p role="alert">{available.reason}</p>}
-    <button className="studio-action primary" disabled={!valid||!check.data||!available?.available}>Apply settings</button>
+    <GuidePlan value={check.data}/>
+    <button className="studio-action primary" disabled={!valid||!check.data?.valid||!available?.available}>Apply settings</button>
   </form>;
 }
