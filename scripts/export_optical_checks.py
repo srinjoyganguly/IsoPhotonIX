@@ -10,6 +10,7 @@ import zipfile
 
 
 STUDIES = {
+    "ring-single":"504d25b96936b396ec48581875ec38b0911725280b0f64d114c4cf41a2219339",
     "finite-fiber-launch":"136e7f78750e242e59006e6748b1f687a3a222616ba928b3a928a2b8c70526d6",
     "finite-fiber-echo":"c2a3293ccd57f9f6fcb628ba09775cf0eda917c0072f49b4979b960b102c26f7",
     "finite-fiber-axial30":"76d0a4e0dddb3b48ca25a14bb8beecda1e1460063e6712e79197237a10fdb4d5",
@@ -505,7 +506,23 @@ def launch_rows(study):
                    aperture=verdict(not study["sensitive"],True))
 
 
+def single_rows(study):
+    for r in study["records"]:
+        for j,(cuts,status) in enumerate(zip(r["effects"],r["status"]+r["status"][:18],strict=True)):
+            idx = j%18
+            half,shift = study["windows"][idx]
+            isolated = r["single"][idx]["isolated"]
+            for face,(share,b,c,d,upper,continuation) in zip(("narrow","wide"),cuts,strict=True):
+                yield dict(mesh=r["mesh"],wave_um=study["wave_um"][j//18] if j<36 else None,
+                           pulse=j>=36,half_width_um_c=half,shift_um_c=shift,aperture=face,
+                           original_eligible=status!="-",single_isolated=isolated,
+                           single_check=verdict(status!='-' and b<=.15 and abs(upper)<=.05,status!='-'),
+                           upper_share=share,upper_norm=b,continuation_norm=c,full_norm=d,
+                           upper_flux=upper,continuation_flux=continuation)
+
+
 READERS = {
+    "ring-single":(single_rows,216),
     "finite-fiber-launch":(launch_rows,5),
     "finite-fiber-echo":(echo_rows,15),
     "finite-fiber-axial30":(grating_rows,5),
@@ -586,6 +603,8 @@ def decode(files):
             forecast = json.loads(gzip.decompress(files[source]))
             checks[protocol(name)] = forecast["protocol"]
             report["predictions"] = forecast["models"]
+        if name=="ring-single":
+            checks["ring-box.json.gz"]=json.loads(files[protocol(name)])["box"]
         if name=="ring-pulse":
             checks["ring-box.json.gz"]=json.loads(files[protocol(name)])["box"]
         if name=="tir-readout":
@@ -847,6 +866,18 @@ Compare the same wide-domain reference before and after cropping. Tail fractions
 refer to signed downward flux. Masking the analytic field is a detector diagnostic.
 The passive bound at 1500 nm is conditional on the old aperture.""")
     cell("code", """show(data['finite-fiber-launch'],'wave_nm','cropped','wide','masked','native_tail','sdk_tail','aperture')""")
+    cell("markdown", """## How much of the west field difference follows the upper bus?
+Each share projects loaded minus single onto loaded minus open. It may be negative or
+exceed one. The remainder includes ring continuation and the seam. Compare both
+apertures and the real pulse. The secondary screen also requires single-bus isolation.""")
+    cell("code", """for strict in (False,True):
+    valid=[r for r in data['ring-single'] if r['original_eligible'] and (not strict or r['single_isolated'])]
+    print('Extra isolation required',strict)
+    for mesh in (24,28):
+        for face in ('narrow','wide'):
+            for pulse in (False,True):
+                values=[r['upper_share'] for r in valid if r['mesh']==mesh and r['aperture']==face and r['pulse']==pulse]
+                print(mesh,face,'pulse' if pulse else 'spectrum',len(values),min(values,default=None),max(values,default=None))""")
     return json.dumps(dict(cells=cells,metadata={},nbformat=4,nbformat_minor=4),ensure_ascii=False)
 
 

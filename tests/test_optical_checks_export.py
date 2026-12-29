@@ -102,6 +102,18 @@ class OpticalExport(unittest.TestCase):
             self.assertEqual(Counter(r["mesh"] for r in pulse),{24:6,28:10})
             for r in pulse:
                 self.assertAlmostEqual(r["self_fraction"]+r["interference"],r["signed_change"])
+            single=tables["ring-single"]
+            eligible=[r for r in single if r["original_eligible"]]
+            self.assertEqual(Counter(r["single_check"] for r in single),
+                             {"ineligible":168,"fail":42,"pass":6})
+            self.assertEqual(Counter((r["mesh"],r["pulse"]) for r in eligible if r["single_isolated"]),
+                             {(24,False):8,(24,True):4,(28,False):16,(28,True):8})
+            larger=[r for r in eligible if r["upper_share"]>.5]
+            self.assertEqual([(r["mesh"],r["aperture"],r["pulse"]) for r in larger],[(28,"wide",True)]*3)
+            self.assertEqual(sum(r["single_isolated"] for r in larger),2)
+            for r in single:
+                b,c,d=[r[key+"_norm"] for key in ("upper","continuation","full")]
+                self.assertAlmostEqual(r["upper_share"],(b*b+d*d-c*c)/(2*d*d),places=11)
             direct=tables["circuit-junction-results"]
             self.assertEqual(Counter(r["test"] for r in direct if r["status"]=="fail"),
                              {"mesh20_minus_16":7,"unchanged":10})
