@@ -1,5 +1,7 @@
 """Longitudinal redistribution, registration and signed acceptance checks."""
+from decimal import Decimal, localcontext
 import gzip
+import math
 import json
 from pathlib import Path
 import unittest
@@ -83,7 +85,18 @@ class SplitMeasurement(unittest.TestCase):
         self.assertEqual(data["code"],review.sha(Path(review.__file__)))
         self.assertEqual(data["replay"],review.sha(path.with_name("finite-fiber-axial35.json.gz")))
         uniform=json.loads(gzip.decompress(path.with_name("finite-fiber-axial35.json.gz").read_bytes()))
-        self.assertEqual(data["decision"],review.assess(uniform["held_out"],data["split"],data["from35"]))
+        computed = review.assess(uniform["held_out"], data["split"], data["from35"])
+        # BLAS norm reductions can differ by one rounding unit. Check the recorded
+        # diagnostic independently and compare every decision bit exactly.
+        a = uniform["held_out"]["spectrum"]["s11"]
+        b = data["split"]["spectrum"]["s11"]
+        with localcontext() as ctx:
+            ctx.prec = 80
+            total = sum((Decimal(x)-Decimal(y))**2 for key in ("real", "imag")
+                        for x,y in zip(a[key], b[key], strict=True))
+            rms = float((total / 5).sqrt())
+        self.assertLessEqual(abs(computed["unchanged35_rms"] - rms), math.ulp(rms))
+        self.assertEqual(data["decision"], dict(computed, unchanged35_rms=rms))
         self.assertTrue(data["decision"]["all_five"])
         self.assertEqual(data["decision"]["return_phase_required"],[True]*4+[False])
         for k in ("from40","to30"):
