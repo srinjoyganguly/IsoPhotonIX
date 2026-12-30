@@ -80,6 +80,9 @@ OPTIONAL = {"p_cluster", "cluster", "p_wide_radiation", "wide_radiation", "p_sec
 
 # Preserve the byte-exact original JSONs for offline scientists while keeping the installed package compact.
 PACKED_MEASUREMENTS = {
+    'vector-eme-meep-step.json': (54828, 'ccefd39af6df282be371c8d8715a677030cf63476ecae1011072d9a9bc8cd777'),
+    'vector-eme-meep-matched-step.json': (54642, '8e6e63636413b3d08ffe8f667821a1b766599e79573079eb7610249ab54146ae'),
+    'vector-eme-meep-open-step.json': (63959, '836d3b9ca04c1c5d5c70d671d72cf61229dd2b07aacb63e76bd308625196b081'),
     'vector-eme-mirror-sector.json': (108435, 'a19e0d4213a792a45b721caa586726664362740c10f6f37b46a2bb351e2d481b'),
     'vector-eme-wide-angle.json': (117139, 'ab3ad140cb113cfa2d93f88c15c4d9c8b87b9f9143a0cd67299e7dacc29fea8b'),
 }
@@ -103,7 +106,7 @@ def original_measurement_bytes(path):
             raise ValueError("Local plain and packed optical measurements disagree.")
     else:
         if path.stat().st_size!=size:
-            raise ValueError("The original numerical record changed size.")
+            raise ValueError("The measured source bytes changed length.")
         data=path.read_bytes()
     if len(data)!=size or hashlib.sha256(data).hexdigest()!=expected:
         raise ValueError("Decoded optical evidence differs from its original measured bytes.")

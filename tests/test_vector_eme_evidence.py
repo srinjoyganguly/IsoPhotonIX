@@ -106,12 +106,15 @@ class VectorEvidenceTest(unittest.TestCase):
             self.assertEqual(completed.returncode,0,completed.stderr)
             self.assertEqual(json.loads(completed.stdout),client.get('/api/modes/vector-eme/benchmarks').json())
             original=root/'measurements'/(RECORDS['original']+'.json')
+            raw, parsed=read_records(root/'measurements')
             original.write_bytes(original.read_bytes()+b" ")
             with self.assertRaisesRegex(ValueError,"source bytes"):
                 verify_archive(root)
-            evidence=json.loads(original.read_bytes());evidence['comparison'][0]['through_phase_rad']+=.1
-            original.write_text(json.dumps(evidence))
-            raw, parsed=read_records(root/'measurements')
+            # A changed measurement is now rejected at read time, before semantic checks.
+            with self.assertRaisesRegex(ValueError,"source bytes"):
+                read_records(root/'measurements')
+            parsed['original']['comparison'][0]['through_phase_rad']+=.1
+            raw[original.name]=json.dumps(parsed['original']).encode()
             with self.assertRaisesRegex(ValueError,"signed reference-plane"):
                 verified_summary(raw, parsed)
 

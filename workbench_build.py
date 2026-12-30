@@ -76,8 +76,6 @@ FILES += ('docs/verification/material-fit-independent-silicon.json',
           'docs/verification/silicon-midpoints.json.gz','docs/verification/silicon-midpoints-protocol.json')
 FILES += tuple('docs/verification/'+name+'.json' for name in (
     'vector-eme-meep-step-protocol',
-    'vector-eme-meep-step',
-    'vector-eme-meep-matched-step',
     'vector-eme-continuous-solids',
     'vector-eme-meep-open-protocol',
     'vector-lossy-tidy-protocol',
@@ -86,7 +84,6 @@ FILES += tuple('docs/verification/'+name+'.json' for name in (
     'vector-lossy-shared-tensor-protocol',
     'vector-lossy-shared-tensor',
     'vector-eme-meep-matched-native-flux',
-    'vector-eme-meep-open-step',
     'vector-lossy-shared-tensor-refinement-protocol',
     'vector-lossy-shared-tensor-refinement',
     'vector-lossy-parity-protocol'))

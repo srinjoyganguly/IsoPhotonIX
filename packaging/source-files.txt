@@ -258,7 +258,7 @@ docs/verification/v08-wheel-browser.json
 docs/verification/v08-wheel-install.json
 docs/verification/v09-wheel-install.json
 docs/verification/vector-eme-meep-matched-native-flux.json
-docs/verification/vector-eme-meep-open-step.json
+docs/verification/vector-eme-meep-open-step.json.gz
 docs/verification/vector-lossy-parity-protocol.json
 docs/verification/vector-lossy-shared-tensor-refinement-protocol.json
 docs/verification/vector-lossy-shared-tensor-refinement.json
