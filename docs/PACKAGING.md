@@ -92,6 +92,19 @@ The [registered mesh check](verification/meep-dense-protocol.json) compares the 
 
 After both meshes complete, open [Compare meshes · Ey profiles](3D_SIMULATION.md#compare-the-guide-on-two-meshes) to inspect the signed difference and export the trace with its run identities.
 
+### Larger offline CUDA controls
+
+We kept the guide unchanged and stopped at 18 µm/c (60.041537 fs) to match the 40 cells/µm fields. At 44 and 48 cells/µm requesting 60 fs would stop one step early. The [fixed protocol](verification/meep-fine-protocol.json) therefore uses a step count.
+
+| Cells/µm | Grid and cells | CUDA steps | CUDA events / solver record (s) | Peak board increase (MiB) | CPU elapsed with checkpoints (s) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 44 | 352 × 176 × 176 · 10,903,552 | 1,584 | 21.85 / 61.26 | 2,260 | 899.43 |
+| 48 | 384 × 192 × 192 · 14,155,776 | 1,728 | 30.77 / 88.11 | 2,453 | 1,432.64 |
+
+[Both runs](verification/meep-fine.json.gz) match CPU byte for byte on all six fields, permittivity and three axes. Each used a single upload and download, with no fallback. Across 12 signed Ey profiles (all three pairs of 40, 44 and 48, four lines each) the largest relative L2 change was 3.362% and the largest relative mean-square change was 3.879%. The external CUDA processes took 65.47 and 92.84 s including startup. CPU and GPU elapsed times cover different checkpoint workloads. These offline measurements do not qualify either mesh for application jobs, which have additional memory reserves and replay requirements.
+
+The [side clearance control](verification/meep-buffer-protocol.json) widened the domain to 4.5 µm. [Native arrays](verification/meep-buffer.json.gz) again agreed exactly at 36 and 40 cells/µm (6,718,464 and 9,216,000 cells). The 44 cells/µm wider reference ran only on CPU. Across all 12 matched-width mesh comparisons the largest trace and mean-square changes were 3.883% and 3.879%. At fixed mesh, changing width altered the traces by at most 1.12 × 10⁻⁷ in relative L2. Reproduction of these research controls requires the Git checkout and the original double-precision CUDA build.
+
 ### Inspect a section
 
 In **Design → 3D view**, choose **Section**. The axis selects the coordinate held fixed. For example, X gives a YZ section. Drag the slider, use the arrow keys or enter an offset in µm from the domain centre. **Through selection** moves the plane to the midpoint of the selected object's world bounds along this axis, including rotated and off-centre polygons. **Centre** restores zero. **Flip side** changes the retained half. The inequality beside the coordinate identifies the visible side.

@@ -50,3 +50,34 @@ class OfflineMeep(unittest.TestCase):
         for k,v in (('peak_kib',3200*1024),('peak_board_mib',5200),('baseline_mib',5000)):
             with self.assertRaises(ValueError):
                 next_size(dict(record,**{k:v}))
+
+    def test_offline_evidence(self):
+        import gzip
+        import hashlib
+        import json
+        from scripts.review_fine_guide import BASE, gpu_clock
+
+        raw = BASE.with_name("meep-fine.json.gz").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "0a5bba65621a289173202c880895d92eebd519de42db59358ccb9995de400416")
+        report = json.loads(gzip.decompress(raw))
+        self.assertTrue(report["mesh_pass"] and report["native_cuda_parity"])
+        self.assertEqual(set(report["mesh"]), {"40-44", "40-48", "44-48"})
+        for pair in report["mesh"].values():
+            self.assertEqual(set(pair), {"axis", "1.0", "1.5", "2.0"})
+            for line in pair.values():
+                self.assertTrue(line["passed"])
+                for k in ("trace", "mean_square"):
+                    self.assertTrue(0 <= line[k] <= 0.05)
+        runs = set()
+        for r in (44, 48):
+            entry = report["cases"][str(r)]
+            g = entry["gpu"]
+            self.assertEqual(set(g["arrays"]), set("Dielectric Ex Ey Ez Hx Hy Hz x y z downstream".split()))
+            self.assertGreater(g["arrays"]["downstream"], 1e-6)
+            self.assertEqual(g["arrays"], entry["cpu"]["arrays"])
+            self.assertEqual(g["backend"]["fallback_steps"], 0)
+            self.assertEqual((g["backend"]["uploads"], g["backend"]["downloads"]), (1, 1))
+            runs.add(gpu_clock(g, r))
+        self.assertEqual(len(runs), 2)
+        next_size(report["cases"]["44"]["gpu"])

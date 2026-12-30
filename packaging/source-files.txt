@@ -152,12 +152,16 @@ docs/verification/measured-material-film-replays.json
 docs/verification/measured-material-film.json
 docs/verification/measured-material-refined-film.json
 docs/verification/measured-material-studio.json
+docs/verification/meep-buffer-protocol.json
+docs/verification/meep-buffer.json.gz
 docs/verification/meep-cuda-slab-protocol.json
 docs/verification/meep-cuda-slab.json.gz
 docs/verification/meep-dense-application.json.gz
 docs/verification/meep-dense-protocol.json
 docs/verification/meep-dense-standalone.json.gz
 docs/verification/meep-dense-studio.json.gz
+docs/verification/meep-fine-protocol.json
+docs/verification/meep-fine.json.gz
 docs/verification/meep-large-protocol.json
 docs/verification/meep-large-studio.json.gz
 docs/verification/meep-large.json.gz
@@ -188,6 +192,8 @@ docs/verification/ring-arm.json.gz
 docs/verification/ring-directional-cuts.json.gz
 docs/verification/ring-gentle-control.json
 docs/verification/ring-gpu-acquisitions.csv
+docs/verification/ring-grid-z-forecast.json
+docs/verification/ring-grid-z-result.json.gz
 docs/verification/ring-junction-protocol.json
 docs/verification/ring-junction.json.gz
 docs/verification/ring-matched-wall-device.json
@@ -198,6 +204,8 @@ docs/verification/ring-phase-holdout.json
 docs/verification/ring-r24-duration.json
 docs/verification/ring-r28-device.json
 docs/verification/ring-smooth-control.json
+docs/verification/ring-transport30-score.json.gz
+docs/verification/ring-transport30.json.gz
 docs/verification/ring-upper-guide-transfer-protocol.json
 docs/verification/ring-upper-reciprocity-protocol.json
 docs/verification/ring-upper-response-figure.json
