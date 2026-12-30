@@ -22,6 +22,23 @@ class LateralBuffer(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     w.acquire(44, "gpu")
 
+    def test_all_axes_pairs_and_wider_denominator(self):
+        from scripts.review_buffer_guide import scores
+        def controls():
+            return {r:{key:np.ones(101) for key in ("axis","1.0","1.5","2.0")} for r in (36,40,44)}
+        narrow,wide=controls(),controls()
+        self.assertTrue(scores(narrow,wide)[1])
+        narrow[36]["axis"]*=1.03
+        row, passed=scores(narrow,wide)
+        self.assertFalse(passed)
+        self.assertEqual(sum(len(v) for v in row.values()),24)
+        self.assertAlmostEqual(row["width-36"]["axis"]["mean_square"],.0609)
+        wide[40]["1.5"]*=-1
+        self.assertEqual(scores(narrow,wide)[0]["mesh-40-44"]["1.5"]["trace"],2.)
+        del narrow[44]["2.0"]
+        with self.assertRaises(ValueError):
+            scores(narrow,wide)
+
     def test_signed_fields_axis_and_dark_output(self):
         r = 4
         dims = (32,18,16)
