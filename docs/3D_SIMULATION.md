@@ -46,6 +46,14 @@ The 3D viewport remains a geometry view. Field slices below it come from the
 saved solver volume; the application does not paint an invented field onto the
 preview. This increment records final-time 3D fields, not a 3D time animation.
 
+## Inspect three sections through the same point
+
+In **Studies & results**, open a completed 3D field study. Pin a point on the field map and select **Linked sections**. The XY, XZ and YZ views share the sample under the crosshairs. Use **Component** for Ex, Ey or Ez. All three use the same signed scale for that component across the full volume. **Material grid** uses the permittivity range on the three visible sections. The small drawing shows the planes between the first and last recorded coordinates along each axis.
+
+Click any map or focus it and use the arrow keys. Right and up follow increasing coordinates. Hold Shift for ten cells. To locate a physical point, enter X, Y and Z in µm and choose **Go to sample**. Studio selects the nearest stored coordinate on each axis and displays the result. Halfway values select the smaller coordinate. Points outside the saved coordinate ranges are rejected.
+
+**Profile** opens the chosen section with the probe pinned. **Export three profiles CSV** writes one line through the shared point along each of X, Y and Z in turn. The first column identifies the line. Each row includes the saved position in µm, the selected signed field in source units and the corresponding relative permittivity. The shared point occurs three times. The viewer checks both recorded quantities along each entire intersection before drawing or exporting. A field profile is an instantaneous sample. It cannot determine transmitted power or modal amplitude on its own.
+
 ## Edit the source and inspect six field components
 
 Open a finite-height project in Studio, choose **Studies & results**, then **Edit study**. Select a target and enable **Edit sheet source**. Set the X position in micrometres, Ey or Ez polarization and signed amplitude. FDTDX exposes the propagation direction of its E/H plane. The Meep electric-current sheet emits toward both ends of the guide. The initial settings use the original Ey excitation.

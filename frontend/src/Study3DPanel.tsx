@@ -6,6 +6,8 @@ import { CodeExport } from './CodeExport';
 import { validateGeometryDocument, type GeometryDocument } from './geometryModel';
 import './study3d.css';
 import {SliceTrace} from './SliceTrace';
+import {LinkedSections} from './LinkedSections';
+import {order,paintCut,rangeOf,validateAxes,validateSlice,type Indices} from './volumeSections';
 
 type Solver = 'meep' | 'fdtdx';
 type Device = 'cpu' | 'gpu';
@@ -21,7 +23,7 @@ type PhysicalLayout = {
 type Validation = { valid: boolean; estimate: Record<string, unknown>; warnings: string[]; physical_layout?: PhysicalLayout; scene_layout?: { domain: Record<string,number>; source_um: Record<string,number>; objects: unknown[] } };
 type Plane = 'xy' | 'xz' | 'yz';
 type Component = 'Ex' | 'Ey' | 'Ez';
-type Volume = { components: Component[]; shape: number[]; x_um: number[]; y_um: number[]; z_um: number[]; field_peak_abs: number; field_peaks_by_component?: Record<Component, number>; metadata: Record<string, unknown> };
+export type Volume = { components: Component[]; shape: number[]; x_um: number[]; y_um: number[]; z_um: number[]; field_peak_abs: number; field_peaks_by_component?: Record<Component, number>; metadata: Record<string, unknown> };
 export type Slice = { field: number[][]; epsilon: number[][]; u_um: number[]; v_um: number[]; u_axis: string; v_axis: string; normal_axis: string; coordinate_um: number; index: number; plane: Plane; component: Component; metadata: Record<string, unknown> };
 type Comparison = { kind: 'same-study-repeatability'; reference_run_id: string; candidate_run_id: string; components: Record<Component, { relative_l2: number | null; max_abs_error: number }>; overall_relative_l2: number | null; epsilon_identical: boolean; commercial_agreement: 'not_validated'; notes: string[]; reference_target: string; candidate_target: string };
 const initialSettings: Settings = { wavelength_um: 1.55, resolution: 16, duration_fs: 60, pml_um: .75, cladding_index: 1 };
@@ -87,34 +89,20 @@ function StudyComparison({ job, recent }: { job: Job; recent: Job[] }) {
   </details>;
 }
 
-function SliceCanvas({ slice, material, peak, run }: { run: string; slice: Slice; material: boolean; peak: number }) {
+function SliceCanvas({ slice, material, peak, run, point, onPoint }: {
+  onPoint:(value:Indices|null)=>void;
+  run: string; slice: Slice; material: boolean; peak: number; point:Indices|null
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const values = material ? slice.epsilon : slice.field;
   const ny = values.length, nx = values[0]?.length ?? 0;
-  let min = Infinity, max = -Infinity;
-  for (const row of values) for (const value of row) { min = Math.min(min, value); max = Math.max(max, value); }
+  const {min,max}=rangeOf([values]);
   const limit = peak > 0 && Number.isFinite(peak) ? peak : Math.max(Math.abs(min), Math.abs(max)) || 1;
+  const [u,v]=order[slice.plane];
   useEffect(() => {
-    const element = canvas.current;
-    if (!element || !nx || !ny) return;
-    element.width = nx; element.height = ny;
-    const context = element.getContext('2d'); if (!context) return;
-    const pixels = context.createImageData(nx, ny);
-    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
-      const offset = ((ny - y - 1) * nx + x) * 4, value = values[y][x];
-      if (material) {
-        const t = (value - min) / (max - min || 1);
-        pixels.data[offset] = 22 + 67 * t; pixels.data[offset + 1] = 37 + 182 * t; pixels.data[offset + 2] = 54 + 143 * t;
-      } else {
-        const normalized = Math.max(-1, Math.min(1, value / limit));
-        const base = [19, 28, 41], color = normalized < 0 ? [73, 141, 249] : [255, 157, 104];
-        base.forEach((channel, i) => { pixels.data[offset + i] = Math.round(channel + (color[i] - channel) * Math.abs(normalized)); });
-      }
-      pixels.data[offset + 3] = 255;
-    }
-    context.putImageData(pixels, 0, 0);
+    if (canvas.current && nx && ny) paintCut(canvas.current,values,material,min,material?max:limit);
   }, [values, min, max, limit, nx, ny, material]);
-  return <SliceTrace run={run} slice={slice} material={material} scale={
+  return <SliceTrace onPoint={onPoint} start={point?{x:point[u],y:point[v]}:undefined} run={run} slice={slice} material={material} scale={
     <div className="slice3d-scale"><span>{material ? 'Relative permittivity εr' : `${slice.component} · arbitrary source units`}</span><div><div className={`colorbar ${material ? 'epsilon' : 'field'}`}/><div className="colorbar-labels"><span>{(material ? min : -limit).toPrecision(3)}</span><span>{material ? '' : '0'}</span><span>{(material ? max : limit).toPrecision(3)}</span></div></div></div>
   }>
     <canvas className="slice3d-canvas" ref={canvas} data-slice-index={slice.index} data-plane={slice.plane} data-component={slice.component} aria-label={`Actual 3D ${material ? 'relative permittivity' : slice.component} ${slice.plane.toUpperCase()} slice, ${nx} by ${ny} samples`}/>
@@ -130,6 +118,14 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
     return source?.component==='Ez'?'Ez':source?.component==='Ex'?'Ex':'Ey';
   });
   const [index, setIndex] = useState<number | null>(null);
+  const [linked,setLinked]=useState(false);
+  const [point,setPoint]=useState<Indices|null>(null);
+  function openProfile(view:Plane,p:Indices){
+    setPoint(p);
+    setPlane(view);
+    setIndex(p[order[view][2]]);
+    setLinked(false);
+  }
   const [material, setMaterial] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -137,22 +133,21 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
   useEffect(() => {
     let active = true;
     setError(''); setLoading(true);
-    request<Volume>(`/api/jobs/${job.id}/volume`).then(value => { if (active) setVolume(value); }).catch(reason => { if (active) { setError(reason.message); setLoading(false); } });
+    request<Volume>(`/api/jobs/${job.id}/volume`).then(value => { if (active) setVolume(validateAxes(value)); }).catch(reason => { if (active) { setError(reason.message); setLoading(false); } });
     return () => { active = false; };
   }, [job.id, retry]);
   const axis = plane === 'xy' ? volume?.z_um : plane === 'xz' ? volume?.y_um : volume?.x_um;
   const selectedIndex = index ?? Math.floor((axis?.length ?? 1) / 2);
   useEffect(() => {
-    if (!volume || !axis?.length) return;
+    if (linked || !volume || !axis?.length) return;
     let active = true;
     setLoading(true); setError(''); setSlice(null);
     request<Slice>(`/api/jobs/${job.id}/slice?plane=${plane}&index=${selectedIndex}&component=${component}`).then(value => {
       if (!active) return;
-      if (value.plane !== plane || value.component !== component || value.index !== selectedIndex || value.field.length !== value.v_um.length || value.field.some(row => row.length !== value.u_um.length)) throw new Error('Stored slice does not match the requested plane, component, or coordinates.');
-      setSlice(value); setLoading(false);
+      setSlice(validateSlice(volume,value,plane,selectedIndex,component)); setLoading(false);
     }).catch(reason => { if (active) { setError(reason.message); setLoading(false); } });
     return () => { active = false; };
-  }, [job.id, volume, plane, component, selectedIndex, retry]);
+  }, [job.id, volume, plane, component, selectedIndex, retry, linked]);
   const metadata = volume?.metadata ?? job.result ?? {};
   const native = (metadata.meep_backend ?? job.result?.meep_backend) as {backend_steps:number;fallback_steps:number;uploads:number;downloads:number}|undefined;
   const receiveWindow=metadata.modal_time_window as {requested_cycles:number;actual_cycles:number;samples:number;first_sample_fs:number;last_sample_fs:number}|undefined;
@@ -168,13 +163,20 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
       {performance.cuda_event_elapsed_seconds!=null && <> · {performance.cuda_event_elapsed_seconds.toFixed(3)} s GPU clock</>}</p>}
     <div className="slice3d-header"><div><h3>Actual 3D fields</h3><p>Final solver snapshot{typeof time === 'number' ? ` · ${time.toFixed(2)} fs` : ''} · slices through the saved volume</p><p>Exploratory grid · Commercial solver agreement: not validated</p></div><span className="viewport-badge">COMPUTED</span></div>
     <div className="slice3d-controls">
-      <label>Plane<select aria-label="3D slice plane" value={plane} onChange={event => { setPlane(event.target.value as Plane); setIndex(null); }}><option value="xy">XY · z normal</option><option value="xz">XZ · y normal</option><option value="yz">YZ · x normal</option></select></label>
+      {!linked && <label>Plane<select aria-label="3D slice plane" value={plane} onChange={event => { setPlane(event.target.value as Plane); setIndex(null); setPoint(null); }}><option value="xy">XY · z normal</option><option value="xz">XZ · y normal</option><option value="yz">YZ · x normal</option></select></label>}
       <label>Component<select aria-label="3D field component" value={component} onChange={event => setComponent(event.target.value as Component)}>{['Ex', 'Ey', 'Ez'].map(value => <option key={value}>{value}</option>)}</select></label>
       <button className={material ? 'selected' : ''} aria-pressed={material} onClick={() => setMaterial(value => !value)}>Material grid</button>
+      <button type="button" disabled={!volume} className={linked?'selected':''} aria-pressed={linked}
+        onClick={()=>{if(linked && point) openProfile(plane,point); else setLinked(!linked);}}>Linked sections</button>
     </div>
+    {linked && volume ? <LinkedSections key={job.id} run={job.id} volume={volume} component={component}
+      initial={{x:Math.floor(volume.x_um.length/2),y:Math.floor(volume.y_um.length/2),
+        z:Math.floor(volume.z_um.length/2),...point,[order[plane][2]]:selectedIndex}}
+      material={material} open={openProfile} onPoint={setPoint}/> : <>
     {volume && axis && <div className="slice3d-position"><label htmlFor={`slice-${job.id}`}>Slice position <strong>{plane === 'xy' ? 'z' : plane === 'xz' ? 'y' : 'x'} = {axis[selectedIndex]?.toFixed(4)} µm</strong></label><input id={`slice-${job.id}`} aria-label="3D slice index" type="range" min="0" max={axis.length - 1} step="1" value={selectedIndex} onChange={event => setIndex(Number(event.target.value))}/><span>{selectedIndex + 1} / {axis.length}</span></div>}
-    {loading || (!matchingSlice && !error) ? <div className="slice3d-loading"><span className="spinner"/>Reading actual solver samples…</div> : matchingSlice && !error ? <SliceCanvas run={job.id} key={`${plane}:${component}:${selectedIndex}:${material}`} slice={matchingSlice} material={material} peak={volume?.field_peaks_by_component?.[matchingSlice.component] ?? volume?.field_peak_abs ?? 0}/> : null}
+    {loading || (!matchingSlice && !error) ? <div className="slice3d-loading"><span className="spinner"/>Reading actual solver samples…</div> : matchingSlice && !error ? <SliceCanvas onPoint={setPoint} point={point} run={job.id} key={`${plane}:${component}:${selectedIndex}:${material}`} slice={matchingSlice} material={material} peak={volume?.field_peaks_by_component?.[matchingSlice.component] ?? volume?.field_peak_abs ?? 0}/> : null}
     {error && <div className="frame-error" role="alert"><span>3D results unavailable: {error}</span><button onClick={() => setRetry(value => value + 1)}>Retry 3D results</button></div>}
+    </>}
     {receiveWindow&&<p aria-label="Modal receive interval">Modal receive interval {receiveWindow.first_sample_fs.toFixed(2)}–{receiveWindow.last_sample_fs.toFixed(2)} fs.
       {' '}{receiveWindow.samples} native samples, {receiveWindow.actual_cycles.toFixed(3)} optical cycles.</p>}
     <GuidePortResults data={metadata.monitor_ports}/>

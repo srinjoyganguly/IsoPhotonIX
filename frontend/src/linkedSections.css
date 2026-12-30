@@ -1,0 +1,74 @@
+.linked-sections {
+  container-type:inline-size;
+  --cut-cyan:#70e5d8;
+  --cut-edge:#30495d;
+  --cut-label:#afc6d7;
+  background:#101e2b;
+  color:#e0edf5;
+  margin-block:16px;
+  border:1px solid var(--cut-edge);
+  border-radius:9px;
+  font:12px/1.5 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  min-width:0;
+}
+.linked-sections :is(button,input) {
+  border:1px solid #45637a;
+  border-radius:5px;
+  background:#1a3143;
+  color:#e2f1fa;
+  font:inherit;
+  min-height:32px;
+  padding:5px 10px;
+}
+.linked-sections button:hover:not(:disabled){background:#204b54;border-color:var(--cut-cyan)}
+.linked-sections button:disabled{opacity:.5}
+.linked-sections :focus-visible{outline:2px solid var(--cut-cyan);outline-offset:3px}
+.linked-sections :is(.linked-heading,.linked-measure,.linked-scale,.linked-point){
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:12px 15px;
+}
+.linked-heading{border-bottom:1px solid var(--cut-edge)}
+.linked-heading strong{font-size:14px;margin-right:auto}
+.linked-sections .linked-point{align-items:end;padding-bottom:6px}
+.linked-point label{flex:1 1 90px;font-size:11px;color:var(--cut-label);min-width:0}
+.linked-point input{width:100%;min-width:0;display:block;font:12px ui-monospace,monospace;margin-top:3px;background:#0a1722}
+.linked-point button{background:#85e2d6;color:#0c2935;border-color:transparent;font-weight:650}
+.linked-sections .linked-point button:hover:not(:disabled){background:#bcf6e8}
+.linked-point [role=alert]{width:100%;color:#ffd1aa;overflow-wrap:anywhere;margin:0}
+.linked-sections>p{padding:0 15px;color:var(--cut-label);font-size:11px;margin:2px 0 8px}
+.linked-measure{background:#182d3d;color:var(--cut-label);overflow-wrap:anywhere}
+.linked-measure span{flex:auto}
+.linked-measure b{font-family:ui-monospace,monospace;color:var(--cut-cyan)}
+.linked-views {padding:12px;display:grid;grid-template-columns:minmax(0,2fr) minmax(218px,1fr);gap:10px}
+.linked-section{border:1px solid var(--cut-edge);border-radius:6px;min-width:0;display:flex;flex-direction:column}
+.linked-section :is(header,footer){display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;color:var(--cut-label);padding:6px 10px;font-size:11px}
+.linked-section strong{font-size:13px;color:#ecf7fc}
+.linked-section button{margin-left:auto;background:none;border-color:transparent;color:var(--cut-cyan);padding:2px}
+.linked-section footer{justify-content:space-between}
+.cut-yz{grid-column:2;grid-row:1}
+.cut-locator {grid-column:2;grid-row:2}
+.cut-locator svg{display:block;flex:auto;height:0;min-height:160px;width:100%}
+.cut-locator footer{justify-content:center;gap:20px}
+.linked-plot{padding:0 10px;flex:1;display:grid;place-items:center}
+.linked-plot [role=group]{position:relative;overflow:hidden;cursor:crosshair;box-shadow:0 0 0 1px #40576a;background:#0b1621}
+.linked-plot canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.linked-plot i,.linked-plot i::after,.linked-plot i::before{position:absolute;pointer-events:none}
+.linked-plot i::before,.linked-plot i::after{content:'';background:#fff;box-shadow:0 0 0 1px #12263388}
+.linked-plot i::before{width:1px;top:-1000px;bottom:-1000px}
+.linked-plot i::after{height:1px;left:-1600px;right:-1600px}
+.linked-scale{justify-content:center;color:var(--cut-label);border-top:1px solid var(--cut-edge)}
+.linked-scale i{height:9px;width:min(42%,224px);background:linear-gradient(to right,#498df9,#131c29,#ff9d68)}
+.linked-scale i.is-material{background:linear-gradient(to right,#162536,#59dbc5)}
+.linked-scale i[data-flat=true]{background:#131c29}
+.linked-scale i.is-material[data-flat=true]{background:#162536}
+@container(max-width:610px){
+  .linked-views{grid-template-columns:minmax(0,1fr)}
+  .cut-yz,.cut-locator{grid-column:auto;grid-row:auto;align-self:stretch}
+  .cut-locator svg{height:186px}
+  .linked-scale span:first-child{width:100%;text-align:center}
+}
+@container(max-width:375px){
+  .linked-sections .linked-heading strong{width:100%}
+  .linked-point label{flex-basis:65px}
+  .linked-point button{width:100%}
+}

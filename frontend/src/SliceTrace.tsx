@@ -1,5 +1,6 @@
-import { useId, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useId, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import type { Slice } from './Study3DPanel';
+import {order,type Indices} from './volumeSections';
 import './sliceTrace.css';
 
 type Cursor = { x: number; y: number };
@@ -7,17 +8,26 @@ const fmt = (value: number) => value === 0 ? '0' : value.toPrecision(5);
 const stay = (value: number, length: number) => Math.min(length - 1, Math.max(0, value));
 
 /** Keep the raw pixel buffer intact. The two cursors and ruler live in a separate layer. */
-export function SliceTrace({slice, run, material, children, scale}: {
+export function SliceTrace({slice, run, material, children, scale, start, onPoint}: {
+  onPoint:(value:Indices|null)=>void;
+  start?: Cursor;
   slice: Slice; run: string; material: boolean; children: ReactNode; scale: ReactNode;
 }) {
   const { u_axis: u, v_axis: v, u_um: xs, v_um: ys, field, epsilon, component } = slice;
   const nx = xs.length, ny = ys.length;
-  const [cursor, setCursor] = useState<Cursor>({x: Math.floor(nx / 2), y: Math.floor(ny / 2)});
-  const [pinned, setPinned] = useState(false);
+  const [cursor, setCursor] = useState<Cursor>(start ?? {x: Math.floor(nx / 2), y: Math.floor(ny / 2)});
+  const [pinned, setPinned] = useState(!!start);
   const [origin, setOrigin] = useState<Cursor | null>(null);
   const [vertical, setVertical] = useState(false);
   const instructions = useId();
   const {x, y} = cursor;
+  useEffect(()=>{
+    if (!pinned) return onPoint(null);
+    const [a,b,n]=order[slice.plane];
+    const point={x:0,y:0,z:0};
+    point[a]=x; point[b]=y; point[n]=slice.index;
+    onPoint(point);
+  },[onPoint,slice.index,slice.plane,pinned,x,y]);
   const value = material ? epsilon : field;
   const unit = material ? 'εr' : component + ' (a.u.)';
   const axis = vertical ? v : u;

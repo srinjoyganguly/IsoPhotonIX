@@ -1,0 +1,138 @@
+/** Exercise the shared probe against an actual saved volume on a temporary local service. */
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const {chromium}=require('playwright');
+
+async function test(page,base,dir,id){
+  const button=name=>page.getByRole('button',{name,exact:true});
+  const label=name=>page.getByLabel(name,{exact:true});
+  if(id){
+    assert.match(id,/^[a-f0-9]{32}$/);
+    await page.goto(new URL('/?workspace=legacy',base).href);
+    await label('Recent 3D run').selectOption(id);
+  }else{
+    await page.goto(base);
+    await label('Project name').fill('Through the core');
+    await page.getByLabel('Starting geometry').selectOption('guide');
+    await page.getByRole('combobox',{name:'Execution target',exact:true}).selectOption('meep/cpu');
+    await page.getByText(/Available locally/).waitFor({timeout:90000});
+    await button('Create project').click();
+    await button('Studies & results').click();
+    const [res]=await Promise.all([page.waitForResponse(r=>r.request().method()==='POST'
+      &&r.url().endsWith('/api/projects/guide-1/jobs')),button('Run native waveguide study').click()]);
+    assert.equal(res.status(),202);
+    id=(await res.json()).id;
+    await page.getByText('Run status · completed',{exact:true}).waitFor({timeout:300000});
+  }
+  await page.locator('.slice3d-canvas[data-plane="xy"]').waitFor();
+  async function get(suffix){
+    const res=await page.request.get(base+'/api/jobs/'+id+'/'+suffix);
+    assert.ok(res.ok(),String(res.status()));
+    return await res.json();
+  }
+  const v=await get('volume');
+  const xyz=['x','y','z'];
+  const panel=page.getByRole('region',{name:'Linked orthogonal sections'});
+  const read=axis=>label('Probe '+axis+' (µm)');
+  const wait=async(x,y,z)=>{
+    for(const [plane,i] of [['xy',z],['xz',y],['yz',x]])
+      await panel.locator('.cut-'+plane+' canvas[data-index="'+i+'"]').waitFor();
+    for(const [a,i] of [['x',x],['y',y],['z',z]])assert.equal(Number(await read(a).inputValue()),v[a+'_um'][i]);
+  };
+  let [x,y,z]=xyz.map(a=>Math.floor(v[a+'_um'].length/2));
+  await button('Linked sections').click();
+  await wait(x,y,z);
+  await read('z').fill('100000');
+  await button('Go to sample').click();
+  await panel.getByRole('alert').waitFor();
+  await read('z').fill(String(v.z_um[z-2]+.01*(v.z_um[z-1]-v.z_um[z-2])));
+  await button('Go to sample').click();
+  z-=2;
+  await wait(x,y,z);
+  const probe=plane=>panel.getByRole('group',{name:plane+' section probe'});
+  await probe('YZ').press('Shift+ArrowRight');
+  y+=10;
+  await wait(x,y,z);
+  await probe('XZ').press('ArrowLeft');
+  x-=1;
+  await wait(x,y,z);
+  const rect=await probe('XY').boundingBox();
+  await probe('XY').click({position:{x:Math.floor(rect.width*.35),y:Math.floor(rect.height*.64)}});
+  await page.waitForFunction(()=>document.querySelector('.linked-views[aria-busy="false"]') &&
+    !document.querySelector('.linked-views[aria-busy="true"]') && document.querySelector('.cut-yz canvas'));
+  x=v.x_um.indexOf(Number(await read('x').inputValue()));
+  y=v.y_um.indexOf(Number(await read('y').inputValue()));
+  assert.ok(Math.abs(x/v.x_um.length-.35)<.03 && Math.abs(y/v.y_um.length-.36)<.04);
+  await wait(x,y,z);
+  const planes=await Promise.all([['xy',z],['xz',y],['yz',x]].map(([plane,i])=>
+    get('slice?plane='+plane+'&index='+i+'&component=Ey')));
+  for (const slice of planes){
+    const canvas=panel.locator('.cut-'+slice.plane+' canvas');
+    const pixel=await canvas.evaluate(el=>Array.from(el.getContext('2d').getImageData(5,4,1,1).data));
+    const raw=slice.field[slice.field.length-5][5]/v.field_peaks_by_component.Ey;
+    const color=raw<0?[73,141,249]:[255,157,104];
+    assert.deepEqual(pixel,[...[19,28,41].map((c,i)=>Math.round(c+(color[i]-c)*Math.abs(raw))),255]);
+  }
+  const [dl]=await Promise.all([page.waitForEvent('download'),button('Export three profiles CSV').click()]);
+  const text=await fs.readFile(await dl.path(),'utf8');
+  const rows=text.trim().split('\r\n');
+  assert.equal(rows.shift(),'line,x_um,y_um,z_um,Ey_au,epsilon_r');
+  const [xy,xz]=planes;
+  for(const a of xyz){
+    for(let i=0;i<v[a+'_um'].length;i++){
+      const j=a==='x'?i:x,k=a==='y'?i:y,l=a==='z'?i:z;
+      const [line,...cols]=rows.shift().split(',');
+      const [s,b,c]=a==='z'?[xz,l,j]:[xy,k,j];
+      assert.equal(line,a);
+      assert.deepEqual(cols.map(Number),[v.x_um[j],v.y_um[k],v.z_um[l],s.field[b][c],s.epsilon[b][c]]);
+    }
+  }
+  assert.equal(rows.length,0);
+  await dl.saveAs(path.join(dir,dl.suggestedFilename()));
+  await panel.screenshot({path:path.join(dir,'sections.png')});
+  await button('Material grid').click();
+  await panel.locator('.linked-scale .is-material').waitFor();
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 &&
+    [...el.querySelectorAll('button,header,footer')].every(c=>c.scrollWidth<=c.clientWidth+1)));
+  await panel.screenshot({path:path.join(dir,'mobile.png')});
+  await button('Material grid').click();
+  await page.setViewportSize({width:1610,height:1040});
+  await button('Inspect XZ profile').click();
+  await page.locator('.slice3d-canvas[data-plane="xz"][data-slice-index="'+y+'"]').waitFor();
+  assert.equal(await button('Resume tracking').getAttribute('aria-pressed'),'true');
+  const reading=await page.locator('.sample-readings').innerText();
+  assert.ok(reading.includes(v.x_um[x].toFixed(5))&&reading.includes(v.z_um[z].toFixed(5)));
+  await button('Linked sections').click();
+  await wait(x,y,z);
+  await page.route('**/api/jobs/'+id+'/slice?**',async route=>{
+    const res=await route.fetch();
+    await new Promise(resolve=>setTimeout(resolve,350));
+    await route.fulfill({response:res}).catch(()=>{});
+  });
+  const response=page.waitForRequest(r=>r.url().includes('component=Ex'));
+  await label('3D field component').selectOption('Ex');
+  await response;
+  assert.equal(await panel.locator('canvas').count(),0);
+  assert.ok(await button('Export three profiles CSV').isDisabled());
+  await label('3D field component').selectOption('Ez');
+  await wait(x,y,z);
+  await panel.locator('.linked-measure').filter({hasText:'Ez'}).waitFor();
+  console.log('Verified',id,v.shape,'sample',x,y,z,'three planes and profiles');
+}
+(async()=>{
+  const [base,dir,id]=process.argv.slice(2);
+  assert.equal(new URL(base).hostname,'127.0.0.1');
+  const browser=await chromium.launch({headless:true});
+  const errors=[];
+  const page=await browser.newPage({viewport:{width:1610,height:1040},acceptDownloads:true});
+  page.on('pageerror',e=>errors.push(e.message));
+  try{
+    await test(page,base,dir,id);
+    assert.deepEqual(errors,[]);
+  }catch(e){
+    await page.screenshot({path:path.join(dir,'error.png')});
+    throw e;
+  }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -268,6 +268,7 @@ examples/material-fit/silicon-disjoint-control.json
 examples/parametric-gap.isophotonix.json
 frontend/browser-dense-guide.cjs
 frontend/browser-geometry-section.cjs
+frontend/browser-linked-sections.cjs
 frontend/browser-native-guide.cjs
 frontend/browser-project-templates.cjs
 frontend/browser-scene-explorer.cjs
@@ -319,6 +320,7 @@ frontend/src/HierarchyPortField.tsx
 frontend/src/ImportMeasuredMaterial.tsx
 frontend/src/LayoutProbe.tsx
 frontend/src/LoadedRingMeasurements.tsx
+frontend/src/LinkedSections.tsx
 frontend/src/LocalGuides.tsx
 frontend/src/LorentzParameters.tsx
 frontend/src/MaskExchange.tsx
@@ -408,6 +410,7 @@ frontend/src/geometryEditor.css
 frontend/src/geometryModel.ts
 frontend/src/geometrySection.ts
 frontend/src/layoutProbe.css
+frontend/src/linkedSections.css
 frontend/src/main.tsx
 frontend/src/maskExchange.css
 frontend/src/maskRules.css
@@ -436,8 +439,10 @@ frontend/src/style.css
 frontend/src/sweep.css
 frontend/src/thinFilm.css
 frontend/src/vectorEmeEvidence.css
+frontend/src/volumeSections.ts
 frontend/tsconfig.json
 frontend/vite.config.ts
+frontend/volume-sections.test.mjs
 packaging/source-files.txt
 pyproject.toml
 requirements-api.txt
