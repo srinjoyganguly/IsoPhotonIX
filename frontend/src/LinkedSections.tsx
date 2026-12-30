@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useRef,useState,type KeyboardEvent} from 'react';
 import {request} from './api';
 import type {Slice,Volume} from './Study3DPanel';
-import {axes,coordinates,cutsCsv,inspectCuts,nearestSample,order,paintCut,planes,rangeOf,validateSlice,
+import {axes,centreSample,coordinates,cutsCsv,entryValue,inspectCuts,nearestSample,order,paintCut,planes,rangeOf,validateSlice,
   type Cuts,type Indices} from './volumeSections';
 import './linkedSections.css';
 
@@ -108,11 +108,12 @@ function CoordinateForm({volume,move,p}:{volume:Volume;move:(q:Indices)=>void;p:
     }
     setMessage('');
     move(next);
-    for(const a of axes)(e.currentTarget.elements.namedItem(a) as HTMLInputElement).value=String(coordinates(volume,a)[next[a]]);
+    for(const a of axes)(e.currentTarget.elements.namedItem(a) as HTMLInputElement).value=entryValue(coordinates(volume,a),next[a]);
   }}>
     {axes.map(a=><label key={a}>{a.toUpperCase()} (µm)
       <input type="text" aria-label={'Probe '+a+' (µm)'} autoComplete="off" name={a}
-        defaultValue={coordinates(volume,a)[p[a]]} onChange={()=>setMessage('')}/>
+        title={String(coordinates(volume,a)[p[a]])}
+        defaultValue={entryValue(coordinates(volume,a),p[a])} onChange={()=>setMessage('')}/>
     </label>)}
     <button type="submit">Go to sample</button>
     {message && <p role="alert">{message}</p>}
@@ -125,6 +126,7 @@ export function LinkedSections({run,volume,component,material,initial,open,onPoi
   open:(plane:Plane,p:Indices)=>void;
 }){
   const [p,setPoint]=useState(initial);
+  const [formEpoch,resetForm]=useState(0);
   useEffect(()=>onPoint(p),[onPoint,p]);
   const [result,setResult]=useState<Result|null>(null);
   const [retry,setRetry]=useState(0);
@@ -173,11 +175,13 @@ export function LinkedSections({run,volume,component,material,initial,open,onPoi
   }
   return <section className="linked-sections" aria-label="Linked orthogonal sections">
     <div className="linked-heading"><strong>Shared probe</strong>
-      <button type="button" onClick={()=>move({x:Math.floor(volume.x_um.length/2),
-        y:Math.floor(volume.y_um.length/2),z:Math.floor(volume.z_um.length/2)})}>Centre</button>
+      <button type="button" onClick={()=>{
+        resetForm(n=>n+1);
+        move({x:centreSample(volume.x_um),y:centreSample(volume.y_um),z:centreSample(volume.z_um)});
+      }}>Centre</button>
       <button type="button" onClick={download} disabled={!current}>Export three profiles CSV</button>
     </div>
-    <CoordinateForm key={position} volume={volume} p={p} move={move}/>
+    <CoordinateForm key={position+'/'+formEpoch} volume={volume} p={p} move={move}/>
     <p>Coordinates snap to the nearest stored sample. Click a section or use the arrow keys. Hold Shift for ten cells.</p>
     <div className="linked-measure" role="status">
       {current ? <>

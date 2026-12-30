@@ -38,10 +38,30 @@ async function test(page,base,dir,id){
   const wait=async(x,y,z)=>{
     for(const [plane,i] of [['xy',z],['xz',y],['yz',x]])
       await panel.locator('.cut-'+plane+' canvas[data-index="'+i+'"]').waitFor();
-    for(const [a,i] of [['x',x],['y',y],['z',z]])assert.equal(Number(await read(a).inputValue()),v[a+'_um'][i]);
+    for(const [a,i] of [['x',x],['y',y],['z',z]]){
+      const exact=v[a+'_um'][i];
+      assert.equal(await read(a).getAttribute('title'),String(exact));
+    }
   };
   let [x,y,z]=xyz.map(a=>Math.floor(v[a+'_um'].length/2));
   await button('Linked sections').click();
+  await wait(x,y,z);
+  // All three axes are centred and uniformly sampled on these two real guide runs.
+  const centre=xyz.map(a=>Math.floor((v[a+'_um'].length-1)/2));
+  for(const a of xyz)await read(a).fill('0');
+  await button('Go to sample').click();
+  await wait(...centre);
+  await read('z').fill('0.9');
+  await panel.getByRole('button',{name:'Centre',exact:true}).click();
+  await wait(...centre);
+  await button('Go to sample').click();
+  await wait(...centre);
+  for(const [j,a] of xyz.entries()){
+    const exact=v[a+'_um'][centre[j]];
+    assert.equal(await read(a).inputValue(),String(Number(exact.toPrecision(12))));
+    await read(a).fill(String(v[a+'_um'][[x,y,z][j]]));
+  }
+  await button('Go to sample').click();
   await wait(x,y,z);
   await read('z').fill('100000');
   await button('Go to sample').click();
@@ -61,8 +81,8 @@ async function test(page,base,dir,id){
   await probe('XY').click({position:{x:Math.floor(rect.width*.35),y:Math.floor(rect.height*.64)}});
   await page.waitForFunction(()=>document.querySelector('.linked-views[aria-busy="false"]') &&
     !document.querySelector('.linked-views[aria-busy="true"]') && document.querySelector('.cut-yz canvas'));
-  x=v.x_um.indexOf(Number(await read('x').inputValue()));
-  y=v.y_um.indexOf(Number(await read('y').inputValue()));
+  x=v.x_um.indexOf(Number(await read('x').getAttribute('title')));
+  y=v.y_um.indexOf(Number(await read('y').getAttribute('title')));
   assert.ok(Math.abs(x/v.x_um.length-.35)<.03 && Math.abs(y/v.y_um.length-.36)<.04);
   await wait(x,y,z);
   const planes=await Promise.all([['xy',z],['xz',y],['yz',x]].map(([plane,i])=>

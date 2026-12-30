@@ -42,7 +42,24 @@ export function nearestSample(grid:number[],text:string) {
       !Number.isFinite(value) || value<grid[0] || value>grid.at(-1)!) return null;
   // A physical midpoint belongs to the smaller coordinate. No interpolation.
   const high=grid.findIndex(x=>x>=value);
-  return high>0 && value <= (grid[high-1]+grid[high])/2 ? high-1 : high;
+  if (!high || value===grid[high]) return high;
+  const spacing=grid[high]-grid[high-1];
+  // Subtracting the grid origin can perturb even the midpoint at zero.
+  // Bound roundoff by both the coordinate scale and the local sample spacing.
+  const noise=4*Number.EPSILON*Math.max(1,Math.abs(grid[0]),Math.abs(grid.at(-1)!));
+  const middle=grid[high-1]/2+grid[high]/2;
+  return value-middle <= Math.min(noise,spacing*1e-9) ? high-1 : high;
+}
+
+export function centreSample(grid:number[]) {
+  return nearestSample(grid,String(grid[0]/2+grid.at(-1)!/2))!;
+}
+
+export function entryValue(grid:number[],index:number) {
+  // Only shorten a coordinate if submitting it still selects the exact sample.
+  const exact=grid[index];
+  const short=String(Number(exact.toPrecision(12)));
+  return nearestSample(grid,short)===index ? short : String(exact);
 }
 
 function line(cuts:Cuts,p:Indices,a:Axis,i:number) {

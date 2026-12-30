@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {nearestSample,validateSlice,validateAxes,inspectCuts,cutsCsv,paintCut} from './src/volumeSections.ts';
+import {nearestSample,centreSample,entryValue,validateSlice,validateAxes,inspectCuts,cutsCsv,paintCut} from './src/volumeSections.ts';
 
 const volume={shape:[2,3,4],x_um:[-.7,-.2,0,.2],y_um:[1,2,3],z_um:[4,5]};
 const p={x:2,y:0,z:1};
@@ -21,6 +21,24 @@ test('the probe follows stored coordinates with lower-midpoint tie breaking',()=
   assert.equal(nearestSample(volume.x_um,'-0.700'),0);
   for(const value of ['0.21','0xab','-0.70001','1.2.2',' ','NaN','1e999','±0'])
     assert.equal(nearestSample(volume.x_um,value),null);
+});
+test('nominal midpoints, origin and centre agree despite roundoff on the 40 cells/µm starter',()=>{
+  const x=Array.from({length:320},(_,i)=>(i+.5)/40-4);
+  assert.equal(x[159],-.012500000000000178);
+  assert.equal(x[160],.012500000000000178);
+  x[160]=.012499999999999734;
+  for(let i=1;i<320;i++){
+    const midpoint=(i-160)/40;
+    assert.equal(nearestSample(x,String(midpoint)),i-1);
+    assert.equal(nearestSample(x,String(midpoint+1e-12)),i);
+  }
+  assert.equal(centreSample(x),159);
+  assert.equal(centreSample([1,1.5,4,7]),2);
+  assert.equal(centreSample([-.5,0,.5]),1);
+  assert.equal(entryValue(x,159),'-0.0125');
+  const tight=[.0125,.0125000000000006,.012500000000001];
+  for(const grid of [x,tight,[-.03749999999999987,0,.06666666666666]])
+    for(let i=0;i<grid.length;i++)assert.equal(nearestSample(grid,entryValue(grid,i)),i);
 });
 test('nonsquare sections agree along all three full lines including the common sample',()=>{
   validateAxes(volume);
