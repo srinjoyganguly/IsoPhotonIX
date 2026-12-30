@@ -119,3 +119,14 @@ class OfflineMeep(unittest.TestCase):
             self.assertEqual(set(group),{"axis","1.0","1.5","2.0"})
             for v in group.values():
                 self.assertTrue(v["passed"] and max(v["trace"],v["mean_square"])<=.05)
+
+    def test_signed_volume(self):
+        import numpy as np
+        from scripts.volume52 import score
+        b = np.arange(24.).reshape(3,2,2,2)
+        self.assertEqual(score(-b,b),(2.,0.,False))
+        self.assertFalse(score(1.03*b,b)[2])
+        self.assertTrue(score(1.01*b,b)[2])
+        for field in (b*0, b*np.nan, b[:1]):
+            with self.assertRaises(ValueError):
+                score(b,field)
