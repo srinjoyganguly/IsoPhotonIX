@@ -62,3 +62,18 @@ class MultiRing(unittest.TestCase):
                 self.assertLess(max(row["parity_max"]),.05)
             lo,hi = np.asarray(row["limits"])[:,0]
             self.assertTrue(np.all((hi-lo)/lo<=[.002,.05]))
+
+    @unittest.skipUnless(find_spec("scipy"),"SciPy for nonlinear refits")
+    def test_sensitivity_scale(self):
+        from scripts import condition_si30 as c
+
+        t = np.arange(1283)/8
+        a = np.exp(-.001*t)*np.cos(2*np.pi*.637*t)
+        b = np.exp(-.003*t)*np.sin(2*np.pi*.663*t)
+        y = np.c_[a+.2*b,a-.2*b,b]
+        noise = np.random.default_rng(455).standard_normal(y.shape)
+        first,twice = [c.check(np.c_[t,y+z*noise]) for z in (1e-6,2e-6)]
+        self.assertTrue(first[5] and twice[5])
+        self.assertFalse(twice[6])
+        self.assertAlmostEqual(first[0],.002,7)
+        self.assertAlmostEqual(twice[2]/first[2],2,5)
