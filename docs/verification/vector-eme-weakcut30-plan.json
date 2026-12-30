@@ -1,0 +1,6 @@
+{
+ "question":"Does the weak 460 nm prism branch remain below the light line at 32/80 on larger MPB apertures? Can a common, commensurate MPB resolution of 160 resolve the sign on both simulation meshes?",
+ "study":"CPU source only. Extend weaksource30 to a fixed 6 by 9 by 9 um cell. Cross simulation meshes 32,40 with MPB 64,80,160 and apertures 5,6.5,8 um. Same two bands, registered material cuts within 1e-6, central 101 by 101 samples, signs and all source gates. Retain full apertures at 0.05 um pitch. Compare central and full signed axial power. At aperture 5 repeat prior band-1 indices to 1e-6 and joint field overlap magnitude >=0.999999 wherever available.",
+ "decision":"Record sign changes, all failures and every index. Require unique band 1 throughout each mesh pair for robust admission, and absolute index drift <=8e-5 on 6.5 to 8 um for aperture stability. Separately compare the largest aperture index to the converged common grid with the same index tolerance. No override or step qualification.",
+ "pins":["755ce04f9a0c8bc35abf5c903261494e7901bafc8db1a1fe23fdf46721b78720","97871a961a584b4d3491746f3b04b1ddb36e47fa9cede4c272fd41c5c8d0cd4b","065e7501b2f402985ec299aa11636027698bf414fc08854ccf5cdec41617b1d3","a00bcc50a4c7d34fa35f9d8d4b284287d26896a8147f7e17b07a4a64bc586c0d"]
+}
