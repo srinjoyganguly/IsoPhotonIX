@@ -2,17 +2,19 @@
 from pathlib import Path
 
 from scripts import metric_taper_refinement, metric_terminal_control, metric_etch_refinement, metric_collection, metric_transverse, metric_axial30
-from scripts import metric_sheet
+from scripts import metric_sheet, metric_lead
 
 TERMINALS = metric_terminal_control.STUDIES
 TAPER = metric_taper_refinement.STUDY
 COLLECTION = metric_collection.STUDY
 TRANSVERSE = metric_transverse.STUDY
-COLLECTIONS = (COLLECTION, TRANSVERSE, metric_axial30.STUDY, metric_sheet.STUDY)
+COLLECTIONS = (COLLECTION, TRANSVERSE, metric_axial30.STUDY, metric_sheet.STUDY, *metric_lead.GRID)
 ETCH = (*metric_etch_refinement.STUDIES, *COLLECTIONS)
 
 
 def module(study):
+    if study in metric_lead.GRID:
+        return metric_lead
     if study==metric_sheet.STUDY:
         return metric_sheet
     if study == metric_axial30.STUDY:
@@ -46,6 +48,8 @@ def arguments(study):
 
 def mesh_x(x,model,nm,study):
     engine=module(study)
+    if engine is metric_lead and nm==20:
+        return engine.grid(x,model["pml"],study)
     if study in ETCH:
         return engine.taper_grid(x) if nm == 20 else x
     if study==TAPER:
