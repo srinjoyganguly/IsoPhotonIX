@@ -1,0 +1,6 @@
+{
+ "parent":"f38269f0d718bf8c264f7863d9a931585594e4c88370268ed9917133d9b5e09a",
+ "scope":"The t=0 homogeneous forecast overestimated the periodic projection. Relative discrepancies -7.2844 and -3.5880 percent at r16 and r32. The r24 direct current sum missed 1e-9. Keep the original failures. Before examining ring controls at r16/20 or the first update, test a separate predictor at the electric-current half-step. No fitted delay or scale.",
+ "design":"Keep the original spatial projection and pulse. Set dt=0.5/r. Use p(dt/2) from the same analytic Gaussian dipole, independently test native dipole and negative cumulative current at (k+0.5)dt within 1e-9 relative. Preserve common-clock diagnostics. For zero initial fields forecast the first Dy at the source as -r^3 times the real dipole difference from 0.5 to 1.5 dt divided by two, rather than from zero to dt. Require centred relative error <=1e-9 in all cases.",
+ "checks":"Keep all original gates. Rerun ordinary periodic controls with 8 cells per axis at r16,20,24,32 including the unseen r20/24. Check both source clocks. Require centred prediction within 1e-8 of the periodic native longitudinal field and agreement with averaged ring offsets within 10 percent everywhere and 5 percent at r24/32. Keep the integrated-source intervention as originally scored. No reinterpretation of measured coupling."
+}
