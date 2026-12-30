@@ -1,0 +1,5 @@
+{
+ "control":"If time allows, repeat the fixed 8 um analytic guide at 120 then 160 cells/um with MPB mesh_size=9 instead of 3. Change only this option. Recheck material, count, two-band E/H, velocity, frequency, cladding and homogeneous controls. Record maximum change in scalar epsilon map and signed index shifts against 3 at each resolution.",
+ "decision":"For 9 test absolute 160−120 drift and each index error against common-grid 72 at unchanged 8e-5. Keep every original failure. Report drift change from 3. If sampled maps and drift are unchanged this shows insensitivity to the option only. No inference about all subpixel rules.",
+ "runner":"bbf434ef87b0b5daf5a8948939fe330188d05ed31cde4bf069e9d75c78796052"
+}
