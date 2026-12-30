@@ -20,7 +20,11 @@ def digest(path):
 
 
 def command(args, cwd, env):
-    result=subprocess.run([sys.executable,*args],cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    # Pip extracts LICENSE under the inherited umask. Setuptools copies that
+    # mode verbatim to the wheel. Match the sdist's 0644 files in the private
+    # build directory, without changing the caller's permissions or output files.
+    result=subprocess.run([sys.executable,*args],cwd=cwd,env=env,stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT,text=True,umask=0o022 if os.name=="posix" else -1)
     if result.returncode:
         raise RuntimeError(result.stdout[-6000:])
 
