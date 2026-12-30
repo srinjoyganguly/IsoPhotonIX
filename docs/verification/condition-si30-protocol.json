@@ -1,0 +1,4 @@
+{
+ "scope":"Estimate local model sensitivity of the lower ring pole, after seeing the r16 and r20 joint fits. Use original and new r24/r32 pairs. Not a confidence interval or certified global bound.",
+ "design":"Central 40:140 window. Keep original per-channel L2 scales. At the fitted two-line nonlinear model, project the primary energy-rate column off all channel quadratures, both frequencies and the secondary energy rate. Allow additive perturbations up to the full observed normalised residual L2 norm. Report first-order worst change in primary rate (Gauss-Newton) and refit both signs of that direction. Require refitted excursions within 10% of predicted excursion as a linearisation check. Flag a sensitivity issue above 5% of fitted rate. No retuning or exclusion from original scores."
+}
