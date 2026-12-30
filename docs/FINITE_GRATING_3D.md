@@ -126,6 +126,37 @@ The [new test](verification/finite-fiber-axial35-protocol.json) keeps the later 
 
 [Signed spectra, clocks, masks and budgets](verification/finite-fiber-axial35.json.gz) cover 22,310,000 cells, 16,667 reference and 70,000 device steps of 36 as. To review retained data in the pinned grating environment use `python -m scripts.review_metric_axial35 "$base" result.json.gz` with a new output path. The stage wall clock after a restart covers the last process. CUDA events and synchronised times include all completed windows.
 
+## Redistributing the fine cells
+
+A large guide phase change across taper meshes complicates comparisons of weak returns. We therefore changed where the fine cells lie while matching the predicted integrated phase to leading order. In the [split taper](verification/finite-fiber-split-protocol.json) the first 482 original intervals at the narrow end (19.2743 µm) receive nominal 30 nm spacing. The rest keep the original 40 nm grid. Grading and integer counts leave a [predicted difference](verification/finite-fiber-split-forecast.json) of +0.02173 to +0.02676 rad from the uniform refinement labelled 35 nm.
+
+[All five comparisons](verification/finite-fiber-split.json.gz) with that reference pass the registered power, guide phase and complex return gates. The four eligible return phases pass. The 1600 nm return is below the 0.02 amplitude floor for phase. Signed E/H reconstruction using a separate Fourier sum agreed to 1.28 × 10⁻¹⁴ in the complex coefficients.
+
+| nm | Split power (%) | Split minus 35 (pp) | Guide phase change (rad) | Absolute complex return change | Split minus Tidy3D (pp) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1500 | 9.675 | +0.0293 | +0.02866 | 0.000528 | +2.564 |
+| 1525 | 27.351 | −0.0026 | +0.02718 | 0.003243 | +1.447 |
+| 1550 | 36.675 | +0.1693 | +0.02712 | 0.003687 | −1.344 |
+| 1575 | 26.097 | +0.0860 | +0.02307 | 0.000522 | −1.351 |
+| 1600 | 12.439 | +0.0216 | +0.02449 | 0.000616 | +0.311 |
+
+This tests sensitivity to where the cells are placed. Both adjacent comparisons with the endpoint grids still fail all five guide-phase checks. Only 4/5 powers pass the nominal Tidy3D comparison and 3/5 pass throughout ±0.08 dB. Even the low end of the 1500 nm error is +2.432 pp against a 2 pp limit.
+
+**The two-transit prediction fails at 1525 nm.** The absolute error is 0.00509107 against 0.005. A retrospective check at 2280 and 2400 fs gives 0.00508956 and 0.00509115 with the same reference. The two-transit RMS is 0.002585 versus 0.003623 for one transit, which passes all five individual limits. Keeping the 35 nm return unchanged gives lower RMS (0.002238) for this nearby phase. [Changing the calibration pair](verification/finite-fiber-return-pairs.md) leaves both laws short of full support.
+
+The RTX 3080 Ti Laptop GPU evolved 22,666,500 cells, 36 as per step. Reference/device lengths were 16,667/70,000 steps. CUDA-event times were 353.660/1,422.251 s. Three device batches took 702.25, 589.64 and 527.79 s, including overhead and the telemetry delay. The reference took 405.50 s. Observed board maxima were 5,312/7,505 MiB. At the second pause a blocked memory query was terminated after the field checkpoint. Its thread stopped sampling. The worker closed with 188 samples including the final independent reading. All three batch records are present, but the true peak and the duration of the gap are unknown.
+
+For read-only replay use the original grating environment and records. From the checkout add the dedicated split-study directory ahead of the existing FDTDX 0.6.3 overlay. Use a fresh output name. Recompute the uniform record first with its original dispatcher.
+
+```sh
+base=datasets/finite-fiber-qualification/rectilinear
+export PYTHONSAFEPATH=1 CUDA_VISIBLE_DEVICES='' JAX_PLATFORMS=cpu
+export PYTHONPATH="$PWD/$base/sdk:$PWD/src:$PWD"
+python -m scripts.review_metric_axial35 "$base" uniform.gz
+export PYTHONPATH="$PWD/scripts/split_taper:$PYTHONPATH"
+python -m scripts.review_metric_split "$base" uniform.gz split.gz
+```
+
 ## Changing only the vertical sampling through the etch
 
 The [registered comparison](verification/finite-fiber-etch-z-protocol.json) keeps the 160 nm etch and 100 nm residual slab. Both runs use the same refined taper grid in x. Only the layer from z = 100 to 260 nm changes, from eight 20 nm cells to ten 16 nm cells. This tensor-product mesh also resamples the same heights in the strip and taper. The experiment therefore measures sensitivity to vertical discretization across the chip. It cannot attribute a change to the grating teeth alone.

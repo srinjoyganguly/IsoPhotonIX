@@ -120,6 +120,10 @@ docs/verification/fdtdx-lorentz-phase-refinement-protocol.json
 docs/verification/fdtdx-lorentz-phase-refinement.json
 docs/verification/fdtdx-lorentz-source-location-protocol.json
 docs/verification/fdtdx-lorentz-source-location.json
+docs/verification/finite-fiber-return-pairs.md
+docs/verification/finite-fiber-split-forecast.json
+docs/verification/finite-fiber-split-protocol.json
+docs/verification/finite-fiber-split.json.gz
 docs/verification/fitted-ridge-native-targets.json
 docs/verification/fitted-ridge-target-protocol.json
 docs/verification/fitted-ridge-wizard.json

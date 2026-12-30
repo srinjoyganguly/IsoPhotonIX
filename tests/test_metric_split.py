@@ -74,3 +74,37 @@ class SplitGrid(unittest.TestCase):
         self.c["direct"]["complex_return_delta_magnitude"][4] = .00001
         with self.assertRaises(AssertionError):
             self.score()
+
+class SplitMeasurement(unittest.TestCase):
+    def test_signed_comparisons_and_device_ledger(self):
+        path=split.PROTOCOL.with_name("finite-fiber-split.json.gz")
+        data=json.loads(gzip.decompress(path.read_bytes()))
+        self.assertEqual(data["plan"],review.sha(split.PROTOCOL))
+        self.assertEqual(data["code"],review.sha(Path(review.__file__)))
+        self.assertEqual(data["replay"],review.sha(path.with_name("finite-fiber-axial35.json.gz")))
+        uniform=json.loads(gzip.decompress(path.with_name("finite-fiber-axial35.json.gz").read_bytes()))
+        self.assertEqual(data["decision"],review.assess(uniform["held_out"],data["split"],data["from35"]))
+        self.assertTrue(data["decision"]["all_five"])
+        self.assertEqual(data["decision"]["return_phase_required"],[True]*4+[False])
+        for k in ("from40","to30"):
+            self.assertEqual(data[k]["direct"]["phase_pass"],[False]*5)
+        self.assertEqual(data["split"]["vendor"]["nominal"],[False]+[True]*4)
+        self.assertEqual(data["split"]["vendor"]["throughout"],[False,True,False,True,True])
+        self.assertFalse(data["reflection"]["supported"])
+        self.assertEqual(data["reflection"]["methods"]["two_pass"]["passed"],[True,False,True,True,True])
+        self.assertEqual(data["reflection"]["methods"]["one_way"]["passed"],[True]*5)
+        for role,count,windows in (("reference",16667,3),("device",70000,19)):
+            c=data["clocks"][role]
+            self.assertEqual((c["cells"],c["device"],c["steps"],c["dt_seconds"],len(c["windows"])),
+                             (22666500,"cuda:0",count,3.6e-17,windows))
+            self.assertTrue(c["duration_qualified"] and c["cuda_event_seconds"]>0)
+
+    def test_cross_calibration_does_not_qualify_either_return_law(self):
+        from scripts.cross_taper_returns import evaluate
+        rows=evaluate()
+        self.assertEqual(len(rows),5)
+        self.assertNotIn(("35","split"),rows)
+        self.assertTrue(all(t[2]["rms"]<t[1]["rms"] for t in rows.values()))
+        for n,count in ((1,36),(2,47)):
+            self.assertEqual(sum(t[n]["passed"] for t in rows.values()),count)
+            self.assertTrue(all(1<=t[n]["factor"]<=3.17 for t in rows.values()))
