@@ -49,6 +49,8 @@ class DistributionGovernance(unittest.TestCase):
                 ("v011-fdtdx-yee-splitter-cpu12","2d0ab6e31209559a6facdbe31ab6253429f2be8cc3f592d3c9e296edd30f852b"),
                 ("v011-fdtdx-yee-splitter-cpu16","46c6547680cf0f4a2c8da5ca6bfd0ad0536d50e10ef4488b5fcee714acb56ac9"),
                 ("v011-fdtdx-yee-splitter-gpu16","25e121982d29866bbaa7bd0a1c0b64b3c356a09bd56ee761acdd054969d8c113"),
+                ("guide-sheet-two-band-gpu","06ab4d940aa4b307be901b05f655763884eee7a24af98e79844a6c7a59052ae0"),
+                ("v012-layout-ports3d-modes","6939e8545a4345edd92c92ad0b8da07dade4414feb1c02ce55ed2ad8eac40993"),
                 ("v011-fdtdx-yee-coupler-gpu16","2a6b9ebb2563dced418fe4f1e38b713700d66a5b888edfdc7281566101034274"),
                 ("guide-multimode","3f16af45287d7cd95f3ec1d21ef2d0ce7b2f551874829db641866595952362e1")):
             raw=gzip.decompress((folder/(stem+'.json.gz')).read_bytes())
