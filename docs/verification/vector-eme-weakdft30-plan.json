@@ -1,0 +1,6 @@
+{
+ "question":"Does automatic temporal decimation explain the 500 nm straight finite-aperture net T above unity at 40 cells/um? Simultaneous old-default and every-step flux and tangential DFT at +/-1.25 on the 5 um aperture, both original clocks, in otherwise identical fresh 32 and 40 cells/um Meep runs. No changed acceptance or extrapolation to the step.",
+ "test":"Require both stored automatic net power ratios within 1e-8 of their original values, actual automatic strides >1 and requested stride 1. At both epochs compare net ratios to independent integrated Re(Ey Hz* - Ez Hy*) within 0.0002. Report relative L2 field change. Predict a monitoring explanation if final 40 ratio changes by >=0.005, every-step T40 within 0.005 of unity and every-step mesh change <=0.005.",
+ "driver":"83c99c0790e4b4a0cb5aae91ea6cae089b675f48dc29a2521401200b20a20f21",
+ "reference":["7403f5cf190c9932a071c304d551ef873ed1d07dd0720a22b014708451727a7c","fe1d23abdeb0cb69ac2ee6da97e85a83056aa8ddd552c41e01bf5e65038c67fb"]
+}
