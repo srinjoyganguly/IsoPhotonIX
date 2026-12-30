@@ -126,3 +126,28 @@ class GuidedTransfer(unittest.TestCase):
                 self.assertIs(v["qualified_split"],None if arm=="core" else True)
                 self.assertIs(v["eligible"],arm=="pair")
         self.assertEqual(len(ids),64)
+
+    def test_external_only_search_preserves_both_branches(self):
+        from scripts import centred_strip_si30 as c
+        self.assertEqual(strip.sha(c.PLAN),c.PIN)
+        p=json.loads(c.PLAN.read_bytes())
+        self.assertEqual(strip.sha(c.t.__file__),p["worker"])
+        self.assertEqual(strip.sha(c.PLAN.with_name("strip-si30-core.json.gz")),p["core"])
+        row=json.loads(gzip.decompress(c.PLAN.with_name("strip-si30-centred.json.gz").read_bytes()))
+        self.assertEqual((row["worker"],row["plan"]),(strip.sha(c.__file__),c.PIN))
+        self.assertEqual(len(set(row["checkpoints"])),32)
+        self.assertEqual(len(row["seed_match"]),8)
+        self.assertTrue(all(a and b>=.95 and d>=.2 for a,b,d in row["seed_match"]))
+        self.assertTrue(row["passed"])
+        binary=json.loads(gzip.decompress(c.PLAN.with_name("strip-si30-tidy.json.gz").read_bytes()))
+        for key in ("810","830"):
+            result=row["results"][key]
+            metrics=result["worst_and_pass"]
+            self.assertTrue(result["matched"] and result["eligible"] and result["qualified_split"])
+            self.assertTrue(all(v[1] for v in metrics.values()))
+            self.assertLessEqual(metrics["lossless"][0],1e-10)
+            self.assertLessEqual(metrics["index"][0],.005)
+            self.assertLess(metrics["index"][0],binary["results"][key]["worst_and_pass"]["index"][0])
+            delta=np.array(result["raw_delta_if_matched"])
+            self.assertEqual(delta.shape,(2,2,2))
+            self.assertGreater(delta.min(),.02)

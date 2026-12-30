@@ -27,6 +27,12 @@ The [explicit tensor](strip-si30-core.json.gz) assigns the actual silicon fracti
 
 With the original core-index search, the maximum real-index discrepancy fell to 0.146%. Both lossless checks still failed at 2.027 and 3.052 × 10⁻¹⁰ µm⁻¹. We then [centred the search](strip-si30-pair.json.gz) on the mean of the two **native** lossless indices at each wavelength, source and mesh. Every gate passed. The worst null rate was 5.713 × 10⁻¹⁵ µm⁻¹. The transmitted power difference remained above 5.04 percentage points across the sampled pairs. The search now uses information from the comparator, and both solvers use the same effective permittivity rule. This result tests consistency under those conditions.
 
+## Can Tidy3D find the modes on its own?
+
+For the [independent search](strip-si30-centred-protocol.json), we averaged the two real lossless indices from the first Tidy3D pass. We kept this target at every extinction value, including a new lossless solve. All 32 cases finished before native fields were read for scoring. This removes the native starting value while keeping the common material sampling.
+
+[Both wavelengths passed](strip-si30-centred.json.gz). The maximum index and incremental loss differences were 0.146% and 0.139%, respectively. The largest lossless rate was 6.15 × 10⁻¹⁵ µm⁻¹. An independent calculation ordered each pair by real index and found positive forward flux in all 64 sampled fields. Across 72 power differences (two wavelengths, two meshes, two modes and nine extinction pairs), the smallest was 5.049 percentage points. This checks the calculated effect of changing optical constants. It leaves the choice of optical constants for a new specimen unresolved.
+
 ## Reproduction
 
 From the Git checkout, choose fresh paths for D, C and T. Use the CPU environment with Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and Tidy3D 2.11.2.
@@ -45,6 +51,9 @@ do
   python -m scripts.tensor_strip_si30 "$D" "$T-$arm" "$T-$arm-replay.gz" "$arm"
   cmp "$T-$arm.gz" "$T-$arm-replay.gz"
 done
+python -m scripts.centred_strip_si30 "$T-core" "$T-centred" "$D" "$T-centred.gz" --acquire
+python -m scripts.centred_strip_si30 "$T-core" "$T-centred" "$D" "$T-centred-replay.gz"
+cmp "$T-centred.gz" "$T-centred-replay.gz"
 python -m unittest discover -s tests -p test_strip_si30.py
 ```
 
