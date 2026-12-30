@@ -17,6 +17,27 @@ async function inspect(browser,origin,width,output) {
     const button=name=>s.getByRole('button',{name,exact:true});
     await button('Compare measurements').click();
     await s.getByText('2 of 5 wavelengths have no common acceptable extinction coefficient after rounding.').waitFor();
+    const panel=s.getByRole('region',{name:'Predicted film power'});
+    await panel.getByText(/disjoint at 2 of 4 independent wavelengths/).waitFor();
+    const selectWave=nm=>panel.getByRole('button',{name:new RegExp('^'+nm+' nm')});
+    assert.match(await selectWave(800).getAttribute('aria-label'),/calibration/);
+    await selectWave(830).click();
+    assert.equal(await selectWave(830).getAttribute('aria-pressed'),'true');
+    const checkPlot=async(q,climate,original)=>{
+      await panel.getByLabel('Power quantity').selectOption(q);
+      await panel.getByLabel('Schinke temperature').selectOption(climate);
+      const record=climate==='range'?'temperature_envelope':'at_295K';
+      const ref=climate==='range'?'schinke_temperature_envelope':'schinke_295K';
+      const pct=x=>Number((100*x).toPrecision(4))+'%';
+      for(const row of original.published_bounds.rows){
+        const label=await selectWave(row.wavelength_nm).getAttribute('aria-label');
+        const expected=row[record].minimum_power_gaps[q];
+        assert(label.endsWith(expected>0?Number((100*expected).toPrecision(3))+' pp':'Overlap'),label);
+        for(const which of [ref,'jellison'])assert(label.includes(row[which][q].map(pct).join(' – ')),label);
+      }
+      assert.equal(await selectWave(830).getAttribute('aria-pressed'),'true');
+      assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+    };
     await s.getByText('Published experimental uncertainty',{exact:true}).click();
     const measured=s.getByRole('table',{name:'Schinke and Jellison experimental uncertainty'});
     await s.getByText(/2 of 4 independent comparison wavelengths/).waitFor();
@@ -43,16 +64,29 @@ async function inspect(browser,origin,width,output) {
     async function file(name){const [d]=await Promise.all([page.waitForEvent('download'),button(name).click()]);return fs.readFile(await d.path());}
     const original=JSON.parse(await file('Download measurement comparison'));
     assert.equal(original.published_uncertainty.rows.length,5);
+    assert.equal(original.published_bounds.rows.filter(r=>r.independent_of_oxide_calibration&&r.at_295K.robust_k.joint_interval).length,0);
+    assert.equal(original.rows.filter(r=>r.robust_k.joint_interval).length,await table.locator('tbody tr td:nth-child(3)').evaluateAll(cells=>cells.filter(e=>e.textContent!=='None').length));
+    for(const q of ['A','R','T','internal_power'])for(const climate of ['fixed','range'])await checkPlot(q,climate,original);
     const bundle=await file('Export comparison Python + notebook');
+    for(const name of ['rounding.csv','silicon-power.csv'])assert(bundle.includes(Buffer.from(name)));
     assert(bundle.includes(Buffer.from('compare.ipynb'))&&bundle.includes(Buffer.from('compare.py')));
     if(width===1440)await fs.writeFile(output+'.zip',bundle);
     await s.getByLabel('Film thickness (µm)',{exact:true}).fill('0.5');
+    assert.equal(await panel.count(),0);
     await button('Compare measurements').click();
     await table.waitFor();
     const changed=JSON.parse(await file('Download measurement comparison'));
     assert.equal(changed.thickness_um,.5);
     assert.notEqual(changed.rows[0].film_flux_left.A,original.rows[0].film_flux_left.A);
     assert.deepEqual(changed.rows[0].rounded_k,original.rows[0].rounded_k);
+    assert.notDeepEqual(changed.published_bounds.rows[1].schinke_295K.A,original.published_bounds.rows[1].schinke_295K.A);
+    await page.keyboard.press('Escape');
+    const trigger=page.getByRole('button',{name:'Compare independent optical measurements'});
+    await trigger.waitFor();
+    assert(await trigger.evaluate(e=>document.activeElement===e));
+    await trigger.click();
+    await table.waitFor();
+    await page.getByRole('dialog',{name:'Optical measurement comparison'}).getByRole('button',{name:'Close'}).click();
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     return {width,samples:original.rows.length,disjoint_nm:original.rows.filter(r=>!r.rounded_k.joint_interval).map(r=>r.wavelength_um*1000),
             native_film_absorption_at_810:[original.rows.find(r=>r.wavelength_um===.81).film_flux_left.A,

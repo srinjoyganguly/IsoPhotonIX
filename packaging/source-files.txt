@@ -298,6 +298,7 @@ frontend/src/EtchedProfileFields.tsx
 frontend/src/EvolutionPlayer.tsx
 frontend/src/FieldCanvas.tsx
 frontend/src/FilmHeatResults.tsx
+frontend/src/FilmPowerBounds.tsx
 frontend/src/FilmResults.tsx
 frontend/src/FiniteGratingEvidence.tsx
 frontend/src/GeometryEditor.tsx
@@ -395,6 +396,7 @@ frontend/src/diffraction.css
 frontend/src/electrostatic.css
 frontend/src/emeResults.css
 frontend/src/fieldPalette.ts
+frontend/src/filmPowerBounds.css
 frontend/src/filmResults.css
 frontend/src/gdsModel.ts
 frontend/src/geometryEditor.css

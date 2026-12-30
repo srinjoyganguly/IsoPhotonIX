@@ -55,6 +55,8 @@ async function main() {
       assert.equal(Number(await comparison.getByLabel('Second table k reporting step').inputValue()),.0000001);
       await comparison.getByRole('button',{name:'Compare measurements'}).click();
       await comparison.getByRole('table').first().waitFor();
+      await comparison.getByRole('region',{name:'Predicted film power'}).waitFor();
+      await page.getByRole('dialog',{name:'Optical measurement comparison'}).getByRole('button',{name:'Close'}).click();
       const ready=page.getByRole('button',{name:'Export fit Python and notebook'});
       const [archive]=await Promise.all([page.waitForEvent('download'),ready.click()]);
       assert.equal(archive.suggestedFilename(),'measured-material.zip');
