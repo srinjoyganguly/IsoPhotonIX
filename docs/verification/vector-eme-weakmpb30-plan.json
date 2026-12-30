@@ -1,0 +1,5 @@
+{
+ "study":"Standalone MPB analytic block, 460 by 220 nm silicon in the same silica. Periodic transverse squares 5,6,6.5,8 um, same measured sample counts as the first four weakpitch30 controls. Resolution request 80, default subpixel mesh 3. No Meep dielectric grid. Solve even-even band 1 at 1550 nm then run two bands at the returned k. Band 2 is an identity competitor only. This does not change source or propagation decisions.",
+ "gates":"Repeat the tested homogeneous index 1.5 to 1e-8. Check counts, core/cladding, relative frequency within 1e-5, positive velocity, n above silica, original signed overlap >=0.95 and margin >=0.05 at the same 101 by 101 points. Require the 6.5 to 8 um index change and the difference between 8 um and common-grid 72 each <=8e-5. Report signed differences to matched native r32.",
+ "pins":["89f8145a80f38e390198973e31ae85bcdcf6f7edcd56886a6d73b2341b3af64f","8777a0c950a08bcdaa2bc00c71f8ab72c1a02dbc41c13f1e62ab601aff470eda","4728b5ddfebf43d2aa96a67819387cdd38b7d0112f0a75d8c5cb45cf21241f52","0787add815ea3e6ec031fcac0e553cca47bbd59aa7fd2cc269fdb33e8c2fc0af"]
+}
