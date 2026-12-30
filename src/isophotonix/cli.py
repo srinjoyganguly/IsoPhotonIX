@@ -128,7 +128,7 @@ def main(argv=None):
     mesh.add_argument('fine', type=Path, help='finer result directory for the same physical study and target')
     mesh.add_argument('--output', type=Path, help='new JSON file for the report (default: standard output)')
     propagation = commands.add_parser('compare-propagation', help='compare measured straight-guide propagation phase')
-    propagation.add_argument('input', type=Path, help='v1 JSON with paired effective indices, wavelengths and lengths')
+    propagation.add_argument('input', type=Path, help='v1 JSON or JSON.gz with paired effective indices, wavelengths and lengths')
     propagation.add_argument('--output', type=Path, help='new report file (default: standard output)')
     propagation.add_argument('--format', choices=('json', 'csv'), default='json')
     setup = commands.add_parser('setup', help='install a managed local numerical environment')

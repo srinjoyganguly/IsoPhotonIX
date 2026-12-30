@@ -220,7 +220,7 @@ docs/verification/slab-modes-fdtd.json
 docs/verification/slab-modes-local-tidy.json.gz
 docs/verification/slab-modes-studio.json
 docs/verification/slab-modes.json
-docs/verification/straight-registration-comparison-input.json
+docs/verification/straight-registration-comparison-input.json.gz
 docs/verification/straight-registration-historical-protocol.json
 docs/verification/straight-registration-historical.json.gz
 docs/verification/strip-area-independent-fem-protocol.json

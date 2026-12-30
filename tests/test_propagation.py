@@ -1,6 +1,8 @@
 """Independent analytic limits, qualification masks, mismatches and offline report I/O."""
 import copy
 import csv
+import gzip
+import hashlib
 import io
 import json
 import math
@@ -105,6 +107,25 @@ class PropagationTests(unittest.TestCase):
         self.assertEqual(float(row['wavelength_um']), 1.5)
         self.assertEqual(float(row['propagation_length_um']), 6.0)
         self.assertEqual(report['comparisons'][0]['case']['name'], '=1+2')
+
+    def test_registered_batch_and_compressed_file_limits(self):
+        path = Path(__file__).resolve().parents[1]/'docs/verification/straight-registration-comparison-input.json.gz'
+        body = gzip.decompress(path.read_bytes())
+        self.assertEqual(hashlib.sha256(body).hexdigest(),
+                         '48fb5d4a2cc74265f0543d57eb351ae25364f8d46a84609fb0c7c92f148873d0')
+        report = read_propagation(path)
+        self.assertEqual(report, compare_propagation(json.loads(body)))
+        self.assertEqual(report["counts"], {"pass":44, "fail":76, "inconclusive":0})  # counted before compression
+        packed = path.read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory)/'batch.json.gz'
+            for data in (packed[:-1], packed+b'x', packed+packed, packed[:-4]+b'1234',
+                         gzip.compress(body.ljust(4*1024**2+1)), gzip.compress(b'{"a":1,"a":2}')):
+                file.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    read_propagation(file)
+            file.write_bytes(gzip.compress(body.ljust(4*1024**2)))
+            self.assertEqual(read_propagation(file), report)
 
     def test_offline_cli_and_python_api_from_another_directory(self):
         source = Path(__file__).resolve().parents[1] / 'src'

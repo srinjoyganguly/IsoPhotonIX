@@ -94,7 +94,16 @@
 
 .study-analysis{margin-top:24px;border-top:1px solid var(--line)}
 .study-analysis h3,.propagation-dialog h3{font-size:15px;margin:16px 0 10px}
-.studio .propagation-dialog{width:min(900px,calc(100% - 28px))}
+.studio .propagation-dialog{width:min(1040px,calc(100% - 28px));overflow-wrap:anywhere}
+.phase-form fieldset,.phase-filters label{min-width:0}
+.studio-form.phase-filters{display:grid;grid-template-columns:2fr 1fr 1.25fr;gap:10px;padding:12px;background:var(--soft);border-radius:8px}
+.phase-table table{min-width:780px;overflow-wrap:normal}
+.phase-table caption small{margin-top:6px}
+.phase-table th[scope=row]{overflow-wrap:anywhere;min-width:140px;max-width:300px}
+.phase-table td:nth-child(5),.phase-table td:last-child{font-weight:600}
+.phase-table tr[data-status=fail] td:last-child,.phase-table tr[data-status=fail] .phase-bar{color:var(--danger)}
+.phase-bar{width:118px;display:block;margin-top:3px;color:var(--accent)}
+@media(max-width:620px){.studio-form.phase-filters{grid-template-columns:1fr}.studio .propagation-dialog{padding:14px}}
 .phase-form fieldset{padding:12px;border:1px solid var(--line);border-radius:6px}
 .phase-form legend{font-size:13px;font-weight:600;padding:0 4px}
 .phase-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
@@ -106,6 +115,15 @@
 .phase-table td,.phase-table th{padding:8px;text-align:left;border-bottom:1px solid var(--line)}
 .phase-table thead{background:var(--soft)}
 .phase-table small{display:block;color:var(--muted);font-weight:400}
+@media(max-width:880px){
+  .phase-table table,.phase-table caption,.phase-table tbody,.phase-table th[scope=row]{display:block;min-width:0;max-width:none;overflow-wrap:anywhere}
+  .phase-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .phase-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 12px;border:1px solid var(--line);border-radius:7px}
+  .phase-table th[scope=row]{grid-column:1/-1;background:var(--soft);border-radius:6px 6px 0 0}
+  .phase-table td::before{content:attr(data-label);display:block;color:var(--muted);font-size:12px;font-weight:400;margin-bottom:3px}
+  .phase-table td:nth-last-child(-n+2){border-bottom:0}
+  .phase-table .phase-bar{max-width:100%}
+}
 
 .studio-modal-admission{padding:0 14px 12px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
 .studio-modal-admission .study-summary{margin:0;padding:12px 0;gap:12px 22px}

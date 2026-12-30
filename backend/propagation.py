@@ -2,6 +2,7 @@
 import csv
 import io
 import math
+import zlib
 from pathlib import Path
 
 
@@ -117,6 +118,16 @@ def read_propagation(path):
         data = stream.read(MAX_PROJECT_BYTES + 1)
     if len(data) > MAX_PROJECT_BYTES:
         raise ValueError('Propagation comparison JSON exceeds 4 MiB.')
+    if data.startswith(b'\x1f\x8b'):
+        decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        try:
+            data = decoder.decompress(data, MAX_PROJECT_BYTES + 1)
+        except zlib.error as exc:
+            raise ValueError('Invalid gzip comparison file.') from exc
+        if len(data) > MAX_PROJECT_BYTES:
+            raise ValueError('Expanded propagation comparison JSON exceeds 4 MiB.')
+        if not decoder.eof or decoder.unused_data:
+            raise ValueError('Expected one complete gzip member with no trailing bytes.')
     return compare_propagation(parse_json(data))
 
 
