@@ -93,3 +93,36 @@ class GuidedTransfer(unittest.TestCase):
             self.assertIsNone(test['qualified_split'])
             failures={k for k,(_,passed) in test['worst_and_pass'].items() if not passed}
             self.assertEqual(failures,{'index','lossless'})
+
+    def test_each_component_integrates_the_physical_section(self):
+        from scripts.tensor_strip_si30 import fractions
+        for r in (80,100):
+            for key in "xyz":
+                area=1.
+                for axis,a in (("y",.25),("z",.11)):
+                    edges=sdk.edges(r,a)
+                    x,w,h=fractions(edges,key==axis,a)
+                    self.assertTrue((np.diff(x)>0).all() and np.all((w>=0)&(w<=1)))
+                    self.assertAlmostEqual(h.sum(),2.4)
+                    self.assertAlmostEqual(w@h,2*a)
+                    area*=w@h
+                self.assertAlmostEqual(area,.11)
+
+    def test_tensor_representation_and_search_separately(self):
+        from scripts import tensor_strip_si30 as t
+        self.assertEqual(strip.sha(t.PLAN),t.PIN)
+        ids=set()
+        for arm in ("core","pair"):
+            data=json.loads(gzip.decompress(t.PLAN.with_name("strip-si30-"+arm+".json.gz").read_bytes()))
+            self.assertEqual((data["worker"],data["plan"],data["arm"]),(strip.sha(t.__file__),t.PIN,arm))
+            self.assertEqual(len(data["checkpoints"]),32)
+            ids.update(data["checkpoints"])
+            self.assertLessEqual(data["maximum_tensor_error"],2e-5)
+            self.assertEqual(set(data["results"]),{"810","830"})
+            for v in data["results"].values():
+                self.assertTrue(v["matched"] and v["index_improved"])
+                misses={k for k,(_,ok) in v["worst_and_pass"].items() if not ok}
+                self.assertEqual(misses,{"lossless"} if arm=="core" else set())
+                self.assertIs(v["qualified_split"],None if arm=="core" else True)
+                self.assertIs(v["eligible"],arm=="pair")
+        self.assertEqual(len(ids),64)

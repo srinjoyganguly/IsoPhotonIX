@@ -21,6 +21,12 @@ The [registered native study](strip-si30-protocol.json) used a 2.4 µm domain at
 
 The [two-mode control](strip-si30-tidy-protocol.json) used Tidy3D 2.11.2 locally in double precision. The field overlap exceeded 0.999 on both meshes. The incremental loss difference was below 0.157%, yet [both wavelengths failed qualification](strip-si30-tidy.json.gz). The worst real-index discrepancy was 1.556% against 0.5%. The absolute lossless power rates reached 1.545 × 10⁻¹⁰ and 3.291 × 10⁻¹⁰ µm⁻¹ against 10⁻¹⁰. The external binary grids represent the silicon by areas from 0.1122 to 0.11912 µm² depending on field component and mesh, versus the physical 0.1100 µm². The [tensor and search controls](strip-si30-tensor-protocol.json) test those effects separately. The original bulk fit's 17.14% held-out error still prevents qualification at 15%.
 
+## Separating interface placement and mode search
+
+The [explicit tensor](strip-si30-core.json.gz) assigns the actual silicon fraction on each component grid. At both resolutions all three integrated areas are 0.1100 µm². The SDK emitted coverage warnings for permittivity and conductivity on the unbounded material region. We checked every sampled component position and the complex permittivity on the solver grid. The largest absolute permittivity difference was 6.94 × 10⁻¹⁸. This check only covers the finite mode calculation.
+
+With the original core-index search, the maximum real-index discrepancy fell to 0.146%. Both lossless checks still failed at 2.027 and 3.052 × 10⁻¹⁰ µm⁻¹. We then [centred the search](strip-si30-pair.json.gz) on the mean of the two **native** lossless indices at each wavelength, source and mesh. Every gate passed. The worst null rate was 5.713 × 10⁻¹⁵ µm⁻¹. The transmitted power difference remained above 5.04 percentage points across the sampled pairs. The search now uses information from the comparator, and both solvers use the same effective permittivity rule. This result tests consistency under those conditions.
+
 ## Reproduction
 
 From the Git checkout, choose fresh paths for D, C and T. Use the CPU environment with Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and Tidy3D 2.11.2.
@@ -33,6 +39,12 @@ python -m scripts.score_strip_si30 "$D" "${D}-native.gz"
 python -m scripts.cross_strip_si30 "$D" "$C" "$C/exchange.gz"
 python -m scripts.tidy_strip_si30 "$T"
 python -m scripts.score_tidy_strip_si30 "$T" "$D" "$T/control.gz"
+for arm in core pair
+do
+  python -m scripts.tensor_strip_si30 "$D" "$T-$arm" "$T-$arm.gz" "$arm" --acquire
+  python -m scripts.tensor_strip_si30 "$D" "$T-$arm" "$T-$arm-replay.gz" "$arm"
+  cmp "$T-$arm.gz" "$T-$arm-replay.gz"
+done
 python -m unittest discover -s tests -p test_strip_si30.py
 ```
 
