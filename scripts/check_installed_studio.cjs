@@ -30,6 +30,9 @@ async function run() {
     const templates = await browser.newPage();
     templates.on('pageerror', error=>errors.push(error.message));
     await require('../frontend/browser-project-templates.cjs')(templates, origin);
+    const geometry = await browser.newPage({viewport:{width:1440,height:900},acceptDownloads:true});
+    geometry.on('pageerror', error=>errors.push(error.message));
+    await require('../frontend/browser-geometry-section.cjs')(geometry,origin);
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

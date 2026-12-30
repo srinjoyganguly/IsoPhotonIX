@@ -353,3 +353,63 @@ test('history storage budget preserves adjacent undo/redo steps and the in-memor
   assert.equal(history.past.length, 6);
   assert.equal(history.future.length, 6);
 });
+
+import * as THREE from 'three';
+import {sectionHit, sectionPlane, sliceSolid} from './src/geometrySection.ts';
+
+test('orthogonal cut areas follow translated and rotated mesh coordinates',()=>{
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(4,2,.5));
+  mesh.position.set(2,-1,.25);
+  mesh.rotation.z=Math.PI/4;
+  for(const positive of [false,true]){
+    for(const [axis,offset,area] of [['x',2,Math.SQRT2],['y',-1,Math.SQRT2],['z',.3,8]]){
+      const cut={axis,offset,positive};
+      const plane=sectionPlane(cut);
+      const face=sliceSolid(mesh,cut);
+      assert.equal(face.visible,true);
+      assert.ok(Math.abs(face.area-area)<1e-10);
+      for(let i=0;i<face.vertices.length;i+=3){
+        const v=new THREE.Vector3().fromArray(face.vertices,i);
+        assert.ok(Math.abs(plane.distanceToPoint(v))<1e-10);
+      }
+    }
+    const outside=sliceSolid(mesh,{axis:'z',offset:1.,positive});
+    assert.equal(outside.visible,!positive);
+    assert.equal(outside.vertices.length,0);
+  }
+});
+
+test('horizontal and vertical cuts honour a through-hole and never bridge the void',()=>{
+  const path=r=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([x,y])=>new THREE.Vector2(x,y));
+  const shape=new THREE.Shape(path(2));
+  shape.holes.push(new THREE.Path(path(1).reverse()));
+  const mesh=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.5,bevelEnabled:false}));
+  assert.equal(sliceSolid(mesh,{axis:'z',offset:.2,positive:false}).area,12);
+  for(const axis of ['x','y']){
+    const section=sliceSolid(mesh,{axis,offset:0,positive:false});
+    assert.equal(section.area,1);
+    assert.equal(section.vertices.length,36);
+    for(let i=0;i<36;i+=18){
+      const u=section.vertices.slice(i,i+18).filter((_,j)=>j%3===(axis==='x'?1:0));
+      assert.ok(u.every(v=>v<=-1)||u.every(v=>v>=1));
+    }
+    assert.equal(sliceSolid(mesh,{axis,offset:1,positive:false}).area,1);
+    assert.equal(sliceSolid(mesh,{axis,offset:1,positive:true}).area,2);
+    for(const positive of [true,false]){
+      const side=sliceSolid(mesh,{axis,offset:2,positive});
+      assert.equal(side.visible,!positive);
+      assert.equal(side.area,0);
+    }
+  }
+});
+
+test('section picking excludes discarded surfaces and hidden solids',()=>{
+  const hit=(z,visible=true)=>({object:{visible,userData:{}},point:new THREE.Vector3(0,0,z)});
+  const hits=[hit(2),hit(-.1,false),hit(-1)];
+  const plane=sectionPlane({axis:'z',offset:0,positive:false});
+  assert.equal(sectionHit(hits,plane),hits[2]);
+  assert.equal(sectionHit(hits,null),hits[0]);
+  const cap=hit(3e-8);
+  cap.object.userData.sectionFace=true;
+  assert.equal(sectionHit([hits[0],cap,hits[2]],plane),cap);
+});

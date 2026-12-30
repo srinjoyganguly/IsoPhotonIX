@@ -75,6 +75,14 @@ PYTHONPATH=src python -m isophotonix web --data-dir "$PWD"
 
 `isophotonix setup meep` installs the CPU and MPB environment. For NVIDIA, use the separate worker above. The doctor reports separate readiness and CUDA step counts for the slab and the 3D guide. Use `doctor --json` to inspect its counters. For the saved simulation use its own `metadata.json`. The `performance` record includes elapsed stepping time with frame transfers and callbacks. Its CUDA event interval includes any idle time between launches. Exclusive kernel time is unavailable.
 
+### Inspect a section
+
+In **Design → 3D view**, choose **Section**. The axis selects the coordinate held fixed. For example, X gives a YZ section. Drag the slider, use the arrow keys or enter an offset in µm from the domain centre. **Through selection** moves the plane to the selected object's position along this axis. **Centre** restores zero. **Flip side** changes the retained half. The inequality beside the coordinate identifies the visible side.
+
+The area in µm² belongs to the selected visible solid's cut face. It includes all disconnected pieces and excludes holes. For the ring template, the plane X = 0 cuts two 0.50 × 0.22 µm rectangles for a total of 0.22 µm². The plane Z = 0 cuts an annulus. The viewer uses the displayed triangle mesh, so its area differs slightly from the analytic value for a circle. Coincidence with an outer face gives no new cut. Overlapping objects remain separate.
+
+**Measure** selects visible exterior surfaces and cut faces, including by keyboard. Moving the section clears earlier picks. Port arrows are hidden during sectioning. Disabling **Section** restores the full view with the same saved visibility. These controls leave the geometry, exports and solver inputs unchanged.
+
 ## Earlier packaged versions
 
 The **IsoPhotonIX 0.13.0a2 wheel** contains the local service, the compiled React interface,

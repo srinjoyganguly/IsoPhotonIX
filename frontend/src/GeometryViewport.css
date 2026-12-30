@@ -51,3 +51,28 @@
 .geometry-3d-error p { max-width: 440px; font-size: 13px; line-height: 1.7; color: #9fb1c4; }
 .geometry-3d-error button { color: #9be9dc; border: 1px solid #397d70; border-radius: 6px; background: #163a33; padding: 10px 16px; cursor: pointer; }
 @media (max-width: 600px) { .geometry-3d-stage { height: 400px; } .geometry-3d-toolbar { padding: 8px; } .geometry-3d-toolbar button { padding: 7px; } .geometry-3d-caption { top: 12px; left: 12px; } }
+
+.geo-section {
+  --paper-section:var(--paper,#162433); display:grid; gap:7px; padding:9px 12px;
+  font-size:12px; color:var(--ink,#eaf6fa); background:var(--soft,#203449);
+  border-bottom:1px solid var(--line,#3d5263); font-variant-numeric:tabular-nums;
+}
+.geo-section-controls,.geo-section-summary {display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.geo-section-controls :is(select,button,input[type=number]){
+  color:inherit; background:var(--paper-section); border:1px solid var(--line,#3d5263);
+  padding:6px; font:inherit; border-radius:4px; min-height:29px; min-width:0;
+}
+.geo-section-controls input[type=range] {accent-color:var(--accent,#80dfc9); flex:1 0 100px; width:100px; margin:0 3px; cursor:pointer}
+.geo-section-controls label {display:flex; align-items:center; gap:4px; min-width:0}
+.geo-section-controls input[type=number] {width:82px}
+.geo-section-controls button {cursor:pointer}
+.geo-section-controls button:hover:enabled {border-color:var(--accent,#80dfc9)}
+.geo-section-controls :focus-visible {outline:2px solid var(--accent,#80dfc9); outline-offset:1px}
+.geo-section-summary {color:var(--muted,#abbdcb); gap:4px 12px; overflow-wrap:anywhere}
+.geo-section-summary strong {color:var(--accent,#80dfc9)}
+.geo-section-summary span:last-child {margin-left:auto; font-size:11px}
+.geo-section [role=alert] {color:var(--danger,#ffb5ab)}
+.geometry-3d:fullscreen {display:flex; flex-direction:column; overflow:auto; border:0; border-radius:0}
+.geometry-3d:fullscreen .geometry-3d-stage {flex:1 0 220px; min-height:220px}
+.geometry-3d:fullscreen .geometry-3d-toolbar {flex-shrink:0}
+.geo-section-controls button[aria-pressed=true]{color:var(--accent,#80dfc9); border-color:currentColor}

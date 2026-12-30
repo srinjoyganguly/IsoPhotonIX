@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { connectedPorts, type GeometryDocument, type GeometryObject, type Vec3 } from './geometryModel';
+import {sectionHit,sectionPlane,sliceSolid,type Axis} from './geometrySection';
 import './GeometryViewport.css';
 
 export type GeometryViewportProps = {
@@ -20,6 +21,8 @@ type ViewportEngine = {
   controls: OrbitControls;
   model: THREE.Group;
   guides: THREE.Group;
+  sections: THREE.Group;
+  plane: THREE.Plane|null;
   meshes: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>[];
   grid: THREE.GridHelper | null;
   domain: THREE.LineSegments | null;
@@ -160,6 +163,21 @@ function axisLabel(text: string, color: string): THREE.Sprite {
 export function GeometryViewport({ document, selectedId, onSelect, resetKey, theme }: GeometryViewportProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<ViewportEngine | null>(null);
+  const frame = useRef<HTMLElement>(null);
+  const [fullScreen,setFullScreen] = useState(false);
+  const [screenError,setScreenError] = useState(false);
+  useEffect(()=>{
+    const dom=window.document;
+    const update=()=>{setFullScreen(dom.fullscreenElement===frame.current);setScreenError(false);};
+    dom.addEventListener('fullscreenchange',update);
+    return ()=>dom.removeEventListener('fullscreenchange',update);
+  },[]);
+  async function expand(){
+    try {
+      if(window.document.fullscreenElement===frame.current)await window.document.exitFullscreen();
+      else await frame.current?.requestFullscreen();
+    } catch {setScreenError(true);}
+  }
   const documentRef = useRef(document);
   const selectionRef = useRef(onSelect);
   const selectedRef = useRef(selectedId);
@@ -167,6 +185,15 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
   const [attempt, setAttempt] = useState(0);
   const [gridVisible, setGridVisible] = useState(true);
   const [domainVisible, setDomainVisible] = useState(true);
+  const [cutting,toggleCut] = useState(false);
+  const [axis,setAxis] = useState<Axis>('x');
+  const [offset,setOffset] = useState('0');
+  const [positive,flip] = useState(false);
+  const [areas,setAreas] = useState<Map<string,number>>(()=>new Map());
+  const limit = document.domain[axis]/2;
+  const numeric = Number(offset);
+  const offsetValid = offset.trim()!=='' && Number.isFinite(numeric) && Math.abs(numeric)<=limit;
+  const cuttingAt = Math.max(-limit,Math.min(limit,Number.isFinite(numeric)?numeric:0));
   const [portsVisible, setPortsVisible] = useState(true);
   const [cameraView, setCameraView] = useState<CameraView | 'free'>('iso');
   const [distance, setDistance] = useState('');
@@ -196,7 +223,8 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     setPoints([]);
     engineRef.current?.render();
   }
-  useEffect(()=>{setPoints([]);moveCursor();},[document,resetKey]);
+  useEffect(()=>{setPoints([]);moveCursor();},[document,resetKey,cutting,axis,positive,cuttingAt]);
+  useEffect(()=>{toggleCut(false);setAxis('x');setOffset('0');flip(false);},[resetKey]);
   function toggleProjection() {
     parallel.current = !parallel.current;
     setOrthographic(parallel.current);
@@ -231,6 +259,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x0b141f);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.localClippingEnabled = true;
     const canvas = renderer.domElement;
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'application');
@@ -257,6 +286,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     rim.position.set(-8, 3, 4); scene.add(rim);
     const model = new THREE.Group(); scene.add(model);
     const guides = new THREE.Group(); scene.add(guides);
+    const sections = new THREE.Group(); scene.add(sections);
     let disposed = false;
     let contextLost = false;
     let presetChanging = false;
@@ -299,7 +329,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       }
     };
     const engine: ViewportEngine = {
-      renderer, scene, camera, controls, model, guides, meshes: [], grid: null, domain: null, fittedId:null, distance: 10, render,
+      renderer, scene, camera, controls, model, guides, sections, plane:null, meshes: [], grid: null, domain: null, fittedId:null, distance: 10, render,
       fit: (view, selectionOnly) => {
         const domain = documentRef.current.domain;
         const size = new THREE.Vector3(domain.x,domain.y,domain.z);
@@ -379,7 +409,8 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     function pick(x:number,y:number) {
       pointer.set(x*2-1,1-2*y);
       raycaster.setFromCamera(pointer, parallel.current ? planar : camera);
-      const hit = raycaster.intersectObjects(engine.meshes.filter(mesh => mesh.visible), false)[0];
+      const hits = raycaster.intersectObjects<THREE.Object3D>([...engine.meshes,...sections.children],false);
+      const hit = sectionHit(hits,engine.plane);
       if (measuring.current) {
         setMiss(!hit);
         if (hit) setPoints(previous=>[...(previous.length===1?previous:[]),{solid:hit.object.name,point:hit.point}]);
@@ -429,7 +460,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       canvas.removeEventListener('keydown', keyDown, true);
       canvas.removeEventListener('webglcontextlost', lost);
       controls.removeEventListener('change', changed); controls.dispose();
-      disposeGroup(model); disposeGroup(guides);
+      disposeGroup(model); disposeGroup(guides); disposeGroup(sections);
       renderer.dispose(); renderer.forceContextLoss();
       canvas.remove();
       if (engineRef.current === engine) engineRef.current = null;
@@ -490,6 +521,43 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     engine.render();
   }, [document, visibleConnections, attempt]);
 
+  useEffect(()=>{
+    const engine=engineRef.current;
+    if(!engine)return;
+    disposeGroup(engine.sections);
+    const cut={axis,offset:cuttingAt,positive};
+    const plane=cutting ? sectionPlane(cut) : null;
+    engine.plane=plane;
+    const values=new Map<string,number>();
+    engine.meshes.forEach((mesh,i)=>{
+      const object=document.objects[i];
+      const edges=mesh.children[0] as THREE.LineSegments<THREE.EdgesGeometry, THREE.LineBasicMaterial>;
+      for(const material of [mesh.material,edges.material]){
+        const changed=Boolean(material.clippingPlanes)!==Boolean(plane);
+        material.clippingPlanes=plane?[plane]:null;
+        if(changed)material.needsUpdate=true;
+      }
+      mesh.visible=object.visible;
+      if(!plane||!mesh.visible)return;
+      const face=sliceSolid(mesh,cut);
+      mesh.visible=face.visible;
+      if(!face.vertices.length)return;
+      values.set(object.id,face.area);
+      const geometry=new THREE.BufferGeometry();
+      geometry.setAttribute('position',new THREE.Float32BufferAttribute(face.vertices,3));
+      const fill=new THREE.MeshBasicMaterial({side:THREE.DoubleSide, color:mesh.material.color});
+      const cap=new THREE.Mesh(geometry,fill);
+      cap.name=object.name+' · cut face';
+      cap.userData={objectId:object.id,sectionFace:true};
+      const outline=new THREE.LineSegments(new THREE.EdgesGeometry(geometry),
+        new THREE.LineBasicMaterial({color:0xf8e4b2}));
+      cap.add(outline);
+      engine.sections.add(cap);
+    });
+    setAreas(values);
+    engine.render();
+  },[cutting,axis,cuttingAt,positive,document,visibleConnections,attempt]);
+
   useEffect(() => {
     const engine = engineRef.current;
     if (!engine) return;
@@ -502,6 +570,12 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       const outline = mesh.children[0] as THREE.LineSegments<THREE.EdgesGeometry, THREE.LineBasicMaterial>;
       outline.material.color.setHex(colors.edge);
     });
+    const colorsById=new Map(engine.meshes.map(m=>[m.userData.objectId,m.material.color]));
+    for(const child of engine.sections.children){
+      const cap=child as THREE.Mesh<THREE.BufferGeometry,THREE.MeshBasicMaterial>;
+      const color=colorsById.get(child.userData.objectId);
+      if(color)cap.material.color.copy(color);
+    }
     engine.render();
   }, [selectedId, attempt]);
 
@@ -511,9 +585,9 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     if (engine.grid) engine.grid.visible = gridVisible;
     if (engine.domain) engine.domain.visible = domainVisible;
     const ports = engine.guides.getObjectByName('component-layout-ports');
-    if (ports) ports.visible = portsVisible;
+    if (ports) ports.visible = portsVisible && !cutting;
     engine.render();
-  }, [gridVisible, domainVisible, portsVisible, attempt]);
+  }, [gridVisible, domainVisible, portsVisible, cutting, document, visibleConnections, attempt]);
 
   useEffect(() => {
     const view = engineRef.current;
@@ -532,7 +606,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     engine.controls.update(); engine.render();
   };
   const selected = document.objects.find(object => object.id === selectedId);
-  return <section className="geometry-3d" aria-label="3D geometry viewport">
+  return <section ref={frame} className="geometry-3d" aria-label="3D geometry viewport">
     <div className="geometry-3d-toolbar">
       <div className="geometry-camera-buttons" role="group" aria-label="Camera views">
         <button type="button" onClick={() => engineRef.current?.fit()} title="Fit the whole domain (F)">Fit view</button>
@@ -547,11 +621,40 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
         <button type="button" onClick={() => zoom(1.25)} aria-label="Zoom out" title="Zoom out">−</button>
       </div>
       <div className="geometry-guide-buttons" role="group" aria-label="Viewport guides">
+        {window.document.fullscreenEnabled&&<button type="button" onClick={()=>void expand()}
+          title={fullScreen?'Return to the workspace':'Use the whole screen for inspection'}>{fullScreen?'Exit full screen':'Full screen'}</button>}
+        <button type="button" aria-pressed={cutting} onClick={()=>toggleCut(v=>!v)} title="Cut the display without editing the design">Section</button>
         <button type="button" aria-pressed={gridVisible} onClick={() => setGridVisible(value => !value)}>Grid</button>
         <button type="button" aria-pressed={domainVisible} onClick={() => setDomainVisible(value => !value)}>Domain</button>
-        {document.schema_version === 2 && <button type="button" aria-pressed={portsVisible} title="Show named port directions and saved connections" onClick={() => setPortsVisible(value => !value)}>Layout ports</button>}
+        {document.schema_version === 2 && <button type="button" disabled={cutting} aria-pressed={portsVisible&&!cutting} title={cutting?'Port guides are hidden during a section':'Show named port directions and saved connections'} onClick={() => setPortsVisible(value => !value)}>Layout ports</button>}
       </div>
     </div>
+    {screenError&&<div role="alert" className="geo-section">Full screen is unavailable in this window.</div>}
+    {cutting&&<div className="geo-section" role="group" aria-label="Section plane">
+      <div className="geo-section-controls">
+        <select aria-label="Section axis" value={axis} onChange={e=>{setAxis(e.target.value as Axis);setOffset('0');}}>
+          <option value="x">X · YZ plane</option><option value="y">Y · XZ plane</option><option value="z">Z · XY plane</option>
+        </select>
+        <input type="range" aria-label="Section position" min={-limit} max={limit} step={limit/500}
+          aria-valuetext={lengthText(cuttingAt)+' µm'} value={cuttingAt} onChange={e=>setOffset(e.target.value)}/>
+        <label><input type="number" min={-limit} max={limit} step="any" aria-label="Section offset (µm)"
+          aria-invalid={!offsetValid} value={offset} onChange={e=>setOffset(e.target.value)}
+          onBlur={()=>setOffset(String(cuttingAt))} onKeyDown={e=>{
+            if(e.key==='Enter'){e.preventDefault();setOffset(String(cuttingAt));}
+          }}/> µm</label>
+        <button type="button" onClick={()=>flip(v=>!v)} title="Reverse the visible half" aria-pressed={positive}>Flip side</button>
+        <button type="button" onClick={()=>setOffset('0')}>Centre</button>
+        <button type="button" disabled={!selected?.visible||Math.abs(selected.position[axis])>limit}
+          onClick={()=>selected&&setOffset(String(selected.position[axis]))}>Through selection</button>
+      </div>
+      {!offsetValid&&<span role="alert">Use −{limit} to {limit} µm. Preview at {lengthText(cuttingAt)} µm.</span>}
+      <div className="geo-section-summary" role="status">
+        <strong>{axis.toUpperCase()} {positive?'≥':'≤'} {lengthText(cuttingAt)} µm</strong>
+        <span>{areas.size} {areas.size===1?'solid':'solids'} cut</span>
+        {selected?.visible&&<span>{selected.name} · {areas.has(selected.id)?Number(areas.get(selected.id)!.toPrecision(5))+' µm²':'no cut face'}</span>}
+        <span>Display mesh only</span>
+      </div>
+    </div>}
     <div className="geometry-3d-stage">
       <div className="geometry-3d-host" ref={hostRef}/>
       {orthographic && !error && bar.pixels>0 && <div className="geometry-scale" title="Projected length in the plane of the screen">
@@ -570,7 +673,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       </svg>}
       {measure&&!error&&<span className="surface-target" aria-hidden="true"
         style={{left:100*crosshair.x+'%',top:100*crosshair.y+'%'}}/>}
-      {portsVisible && !error && visibleConnections.length > 0 && <div className="geometry-connection-key" role="group" aria-label="Connection guide legend">
+      {portsVisible && !cutting && !error && visibleConnections.length > 0 && <div className="geometry-connection-key" role="group" aria-label="Connection guide legend">
         {plannedCount > 0 && <span className="planned">{plannedCount} planned {plannedCount === 1 ? 'link' : 'links'}</span>}
         {alignedCount > 0 && <span className="aligned">{alignedCount} aligned {alignedCount === 1 ? 'joint' : 'joints'}</span>}
       </div>}

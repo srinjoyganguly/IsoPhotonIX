@@ -10,6 +10,8 @@ Use **Studies & results → Compare propagation** to check measured guide indice
 
 ![Editable ring and bus in the project workspace](frontend/evidence/studio-design.webp)
 
+To inspect a cross-section, open **Ring & bus** in Design, choose **Section** in the 3D toolbar and select **Right**. The cut at X = 0 passes through both sides of the ring and the bus. **Orthographic** removes perspective, and **Measure** picks the visible walls or exposed cut faces. Use **Full screen** for a larger view where the browser supports it. These are [display measurements](docs/PACKAGING.md#inspect-a-section), independent of solver meshing.
+
 ## Install locally
 
 The tested development platform is Ubuntu 24.04 under WSL2 with Python 3.11. From a checkout with the frontend built, or from a built source distribution, install the application in a Python environment. A wheel includes the compiled interface.
