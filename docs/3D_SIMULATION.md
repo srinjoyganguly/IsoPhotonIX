@@ -113,7 +113,10 @@ core dimension, ten cells per wavelength in the highest-index material, eight
 cells per PML, and clearance from transverse PML. The default limits are
 1,200,000 cells and 1,200,000,000 updates. Only the plain Meep NVIDIA sheet
 supports [larger grids](PACKAGING.md#larger-meep-cuda-guides) up to 4,194,304
-cells, with extra axis, memory and time-step checks. The five-minute worker
+cells with extra axis, memory and time-step checks. Two [higher-resolution
+presets](PACKAGING.md#two-higher-resolutions-on-the-unchanged-starter)
+allow 5,971,968 or 8,192,000 cells only on the unchanged 60 fs starter.
+The five-minute worker
 timeout applies to every size. Check convergence separately.
 
 ## Sampling and discretization

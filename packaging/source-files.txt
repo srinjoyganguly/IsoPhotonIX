@@ -146,6 +146,10 @@ docs/verification/measured-material-refined-film.json
 docs/verification/measured-material-studio.json
 docs/verification/meep-cuda-slab-protocol.json
 docs/verification/meep-cuda-slab.json.gz
+docs/verification/meep-dense-application.json.gz
+docs/verification/meep-dense-protocol.json
+docs/verification/meep-dense-standalone.json.gz
+docs/verification/meep-dense-studio.json.gz
 docs/verification/meep-large-protocol.json
 docs/verification/meep-large-studio.json.gz
 docs/verification/meep-large.json.gz

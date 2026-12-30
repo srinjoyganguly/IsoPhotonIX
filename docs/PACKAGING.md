@@ -36,7 +36,7 @@ Across both grids the six exported arrays per trial matched the corresponding fi
 
 Select **Edit study → Set fine mesh · 32 cells/µm · 60 fs** on the default guide. Confirm the estimate of 256 × 128 × 128 cells and 1,152 steps. Apply settings and run. This preset changes only the mesh and duration. Keep the 8 × 4 × 4 µm starter geometry for the measured case.
 
-For grids above 1,200,000 cells, the limits are 4,194,304 cells, 1,152 steps, 4,831,838,208 updates and 256 × 160 × 160 per-axis maxima. They apply together. Before allocation, the Linux worker checks for a single NVIDIA device, PyMeep 1.37.0 double precision, at least 8 GiB free on that device, 8 GiB available host memory and 1 GiB free output space. The queue waits for headroom. A direct run stops if verification fails. The five-minute timeout and smaller budgets on other routes remain in force.
+For guides above 1,200,000 cells through 32 cells/µm, the limits are 4,194,304 cells, 1,152 steps, 4,831,838,208 updates and 256 × 160 × 160 per-axis maxima. They apply together. Before allocation, the Linux worker checks for a single NVIDIA device, PyMeep 1.37.0 double precision, at least 8 GiB free on that device, 8 GiB available host memory and 1 GiB free output space. The queue waits for headroom. A direct run stops if verification fails. The five-minute timeout and smaller budgets on other routes remain in force.
 
 | Grid | Steps | CPU control wall (s) | CUDA wall (s) | CUDA stepping (s) |
 | --- | ---: | ---: | ---: | ---: |
@@ -74,6 +74,21 @@ PYTHONPATH=src python -m isophotonix web --data-dir "$PWD"
 ```
 
 `isophotonix setup meep` installs the CPU and MPB environment. For NVIDIA, use the separate worker above. The doctor reports separate readiness and CUDA step counts for the slab and the 3D guide. Use `doctor --json` to inspect its counters. For the saved simulation use its own `metadata.json`. The `performance` record includes elapsed stepping time with frame transfers and callbacks. Its CUDA event interval includes any idle time between launches. Exclusive kernel time is unavailable.
+
+### Two higher resolutions on the unchanged starter
+
+For a local mesh study of the same guide, select **Meep · NVIDIA GPU**, then **Edit study**. Choose **36** or **40 cells/µm**. These two presets require the original 8 × 4 × 4 µm geometry, materials and default Ey sheet, wavelength 1.55 µm, PML 0.75 µm and duration 60 fs. The buttons change only resolution and duration. Verify the grid, queue reserves and target before applying settings.
+
+| Cells/µm | Grid and cells | Steps | Free MiB to launch in queue (GPU / RAM / disk) | Two CLI runs (s) |
+| ---: | --- | ---: | ---: | ---: |
+| 36 | 288 × 144 × 144 · 5,971,968 | 1,296 | 8,570 / 8,192 / 1,024 | 48.49 / 45.97 |
+| 40 | 320 × 160 × 160 · 8,192,000 | 1,440 | 11,280 / 10,320 / 1,112 | 59.84 / 64.61 |
+
+In [standalone controls](verification/meep-dense-standalone.json.gz), the three electric and three magnetic components, permittivity and three axes agreed byte for byte between CPU and CUDA. The [four application runs](verification/meep-dense-application.json.gz) reproduced all six exported arrays exactly against CPU after the documented storage conversion. Each used one upload and one download, with zero fallback steps. The largest sampled increase in whole-board memory was 1,910 MiB. The peak child resident size was 1,752,924 KiB. These are observations on one RTX 3080 Ti Laptop GPU. Reserve checks remain deliberately higher. Other machines or loads can still time out.
+
+[Studio on the installed wheel](verification/meep-dense-studio.json.gz) cancelled a running 40 cells/µm job. Both field and reproduction requests for the cancelled job returned HTTP 409. A fresh run completed in 62.26 s. Its detached Python and notebook replays each made a new CUDA acquisition and returned the same arrays.
+
+The [registered mesh check](verification/meep-dense-protocol.json) compares the signed final Ey trace on the guide centreline at 101 points from x = 0 to 2.5 µm. Across all pairs of 32, 36 and 40 cells/µm the largest relative L2 change was 2.20% and the largest relative mean-square change was 1.26%, both within 5%. The mean square describes an instantaneous field. Optical power, phase and other devices require separate convergence checks. The offline CPU controls took 562.16 and 669.79 seconds including checkpoints. Their timing protocol differs from the CLI runs.
 
 ### Inspect a section
 

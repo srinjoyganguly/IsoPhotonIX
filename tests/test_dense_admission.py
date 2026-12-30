@@ -31,6 +31,54 @@ class DenseAdmission(unittest.TestCase):
             self.assertGreater(values["downstream"], 1e-6)
         self.assertTrue(all(v["passed"] for v in result["mesh"].values()))
 
+    def test_four_application_trials_and_installed_replays(self):
+        from scripts import review_dense_studio as studio
+        root = Path(__file__).resolve().parents[1]
+        folder = root/"docs/verification"
+        standalone, app, browser = [folder/f"meep-dense-{name}.json.gz"
+                                    for name in ("standalone","application","studio")]
+        record = json.loads(gzip.decompress(app.read_bytes()))
+        self.assertEqual(studio.sha(app),"b63f3e36407a127579e5c6eb2fccd2d949e50dc99a16ba713b14c3549acd0938")
+        self.assertEqual(record["prior"],studio.sha(standalone))
+        self.assertEqual([r["resolution"] for r in record["cases"]],[36,40])
+        self.assertIs(record["passed"], True)
+        previous = json.loads(gzip.decompress(standalone.read_bytes()))
+        ids = {c["gpu"]["timing"]["acquisition_id"] for c in previous["cases"]}
+        for case in record["cases"]:
+            self.assertEqual(len(case["trials"]),2)
+            for t in case["trials"]:
+                self.assertIs(t["passed"], True)
+                self.assertEqual(t["exact"], dict.fromkeys(studio.m.KEYS,True))
+                self.assertTrue(0<t["wall_s"]<300 and 0<t["board_delta_mib"]<4096)
+                self.assertTrue(0<t["child_high_water_kib"]<4096*1024 and t["samples"]>=2)
+                self.assertTrue(env.capacity_ok(t["free_mib"]))
+                self.assertEqual(t["actual_device"],"cuda:0")
+                self.assertEqual(t["backend"]["backend_steps"],dense_guide.CASES[case["resolution"]]["steps"])
+                self.assertEqual(t["backend"]["fallback_steps"],0)
+                self.assertIs(t["backend"]["allow_cpu_fallback"],False)
+                self.assertEqual(t["backend"]["uploads"],1)
+                self.assertEqual(t["backend"]["downloads"],1)
+                ids.add(t["performance"]["acquisition_id"])
+        self.assertEqual(len(ids),6)
+        ui = json.loads(gzip.decompress(browser.read_bytes()))
+        self.assertEqual(ui["script"],studio.sha(Path(studio.__file__)))
+        self.assertEqual(ui["browser"],studio.sha(root/"frontend/browser-dense-guide.cjs"))
+        self.assertEqual(ui["config"],check_large_guides.guide(dense_guide.CASES[40]))
+        self.assertEqual(ui["implementation"],record["implementation"]["sha256"])
+        self.assertEqual(ui["application"],studio.sha(app))
+        self.assertEqual(len(ui["checks"]),2)
+        self.assertEqual(len(ui["resources"]),3)
+        for sample in ui["resources"]:
+            self.assertTrue(0<sample["wall_s"]<300 and 0<sample["rss_kib"]<4096*1024)
+            self.assertTrue(0<sample["board_delta_mib"]<4096 and sample["status"]==0)
+        self.assertEqual(len(ui["runs"]),4)
+        self.assertEqual(ui["runs"][0]["arrays"],ui["runs"][1]["arrays"])
+        for run in ui["runs"]:
+            self.assertEqual(run["backend"],record["cases"][1]["trials"][0]["backend"])
+            self.assertTrue(env.capacity_ok(run["free"]))
+            ids.add(run["performance"]["acquisition_id"])
+        self.assertEqual(len(ids),9)
+
     def test_exact_guides_and_queue_headroom(self):
         for r, cells, steps, needed in ((36,5971968,1296,(8192,8570,1024)),
                                         (40,8192000,1440,(10320,11280,1112))):
