@@ -14,7 +14,7 @@ def read(root,r,j,case='base'):
     path = rec/'samples.npy'
     d = json.loads((rec/'done.json').read_bytes())
     a = np.load(path,allow_pickle=False)
-    step = (8*(240 if case=='cut' else 160)+1602)*r//(1 if case in ('axis','dt') else 4)
+    step = (8*(240 if case=='cut' else 160)+1602)*(2*r if case in ('axis','dt') else r//4)
     if (a.shape!=(1603,11) or not np.isfinite(a).all() or min(a[:,4])<=0 or
         d['cpu'] not in ([1],[2]) or any(d[k]!=v for k,v in dict(samples=m.sha(path),mesh=r,
         run=m.sha(m.__file__),sector=m.sha(m.PLAN),order=j,case=case,library=m.src.m.LIBRARY,

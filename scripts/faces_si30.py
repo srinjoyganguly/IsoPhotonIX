@@ -18,8 +18,11 @@ LO, HI = 1.44**2, 3.48**2
 def identity():
     d = m.identity()
     p = json.loads(PLAN.read_bytes())
+    file = m.PLAN.with_name('sector-si30-clock.json')
+    if m.sha(file)!='ab2af22f9e6633e55b64302eb47448480a610c4773dd365bfff9951b19613388':
+        raise ValueError('Different clock correction')
     if (m.sha(PLAN)!='70cc508e9862a0fe52f05575936adf6e53b05ae70ffa10201e5e855131aaa050' or
-        m.sha(ref.__file__)!=p['scorer'] or m.sha(m.PLAN.with_name('sector-si30-id.json'))!=p['baseline']):
+        m.sha(ref.__file__)!=json.loads(file.read_bytes())['after'] or m.sha(m.PLAN.with_name('sector-si30-id.json'))!=p['baseline']):
         raise ValueError('Different baseline')
     return dict(d,faces=m.sha(__file__),intervention=m.sha(PLAN))
 
