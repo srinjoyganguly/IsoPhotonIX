@@ -1,0 +1,9 @@
+{
+ "scope":"Item 6. Synthetic lossless three-layer coating as in coating-adjoint. In um. No fabrication inference. Compare unpolarised mean reflected fractions J0 and J45 at external 0 and 45 degrees on original five training wavelengths.",
+ "parent":"963c9aeb78ca4436c7fce797bf7c728712be7810e100e72bcf530b934242ae78",
+ "constraint":"Keep original per-layer bounds and add 0.350 total realised thickness limit. Reserve 3.5 sigma for each, using the larger sum variance under the two original process models.",
+ "fit":"For oblique weights i/8, i=0..8, minimise the convex combination of J0 and J45. Start at the best independent characteristic-matrix grid design for each weight. Grid increments are 1/64 of the available sum slack per coordinate, from the lower margins. Use Euclidean projection, Armijo 1e-4 and <=500 steps. Include prior margin control. Freeze all candidates and choose the refined design minimising max(J0/0.002,J45/0.01), then lower i. No global claim.",
+ "numerics":"Require R agreement and energy balance within 1e-11 for both polarisations, both angles and all final designs. Apply original independent two-step centred gradient limits 2e-6,2e-7 per um to each channel. Require feasibility within 1e-12 and unit-step projected residual <=1e-6. Report any failure.",
+ "validation":"After freeze use 32 new wavelengths 1.453125 to 1.646875 step 0.00625, plus ancillary 22.5 degrees. Require J0<=0.002 and J45<=0.01 on train and fresh, and strictly better normalised worst mean than the prior margin control on both. Compare each scalarisation with its grid seed on both.",
+ "process":"Paired PCG64(84032) x 8192 x 4 standard normals, original common and independent laws. At all fresh wavelengths and all three angles, require max R over TE and TM <=0.02, original thickness bounds and new sum constraint. Require 95% Wilson lower >=0.98 in both laws for chosen design. Report original normal-only gate separately."
+}
