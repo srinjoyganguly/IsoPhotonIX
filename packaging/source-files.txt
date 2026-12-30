@@ -317,6 +317,7 @@ frontend/src/GeometryViewport.css
 frontend/src/GeometryViewport.tsx
 frontend/src/GpuPerformance.tsx
 frontend/src/GuideExperimentControls.tsx
+frontend/src/GuideMesh.tsx
 frontend/src/GuideSheetControls.tsx
 frontend/src/HierarchicalCircuit.tsx
 frontend/src/HierarchicalField.tsx
@@ -414,6 +415,7 @@ frontend/src/gdsModel.ts
 frontend/src/geometryEditor.css
 frontend/src/geometryModel.ts
 frontend/src/geometrySection.ts
+frontend/src/guideMesh.css
 frontend/src/layoutProbe.css
 frontend/src/linkedSections.css
 frontend/src/main.tsx

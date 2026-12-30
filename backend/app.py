@@ -543,6 +543,19 @@ def compare3d(config: Compare3DRequest):
         raise HTTPException(409, "Saved result files are incomplete; comparison is unavailable.") from exc
 
 
+@app.post("/api/guide-mesh")
+def guide_mesh(config: Compare3DRequest):
+    from .guide_mesh import mesh_comparison
+    left=get_job(config.reference_run_id)
+    right=get_job(config.candidate_run_id)
+    try:
+        return mesh_comparison(left,right,manager.directory)
+    except ValueError as exc:
+        raise HTTPException(409,str(exc)) from exc
+    except (OSError, KeyError, IndexError, TypeError, zipfile.BadZipFile) as exc:
+        raise HTTPException(409,"The run files or solver metadata are incomplete.") from exc
+
+
 class TaperMeshRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     coarse_run_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,80}$")

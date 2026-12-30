@@ -54,6 +54,16 @@ Click any map or focus it and use the arrow keys. Right and up follow increasing
 
 **Profile** opens the chosen section with the probe pinned. **Export three profiles CSV** writes one line through the shared point along each of X, Y and Z in turn. The first column identifies the line. Each row includes the saved position in µm, the selected signed field in source units and the corresponding relative permittivity. The shared point occurs three times. The viewer checks both recorded quantities along each entire intersection before drawing or exporting. A field profile is an instantaneous sample. It cannot determine transmitted power or modal amplitude on its own.
 
+## Compare the guide on two meshes
+
+Run the same Meep 3D waveguide at two resolutions on the same target using the default Ey sheet. Leave the domain, materials, wavelength, duration and PML unchanged. In either completed run, open **Compare meshes · Ey centreline** and select **Second mesh**. Studio checks the solver version, archived numerical implementation, source, coordinate axes and actual end times. Rounding to whole time steps can give different physical end times at the same requested duration. Studio rejects pairs more than 0.000001 fs apart.
+
+The upper graph overlays the two final signed fields. The lower graph subtracts coarse from fine. Move along the graph or use the slider and arrow keys. **Go to maximum** finds the largest absolute difference. Studio interpolates linearly in three dimensions on the saved cell centres to sample y = z = 0 at 101 positions from x = 0 to 2.5 µm every 25 nm.
+
+**Relative L2** divides the norm of the difference by the norm of the finer trace. **Mean-square change** divides the absolute change of mean squared Ey by the finer mean square. Both are undefined if the finer trace vanishes. Neither is a power or modal phase measurement. Even exact agreement here would leave the fields away from this line untested.
+
+**Export trace CSV** includes the two signed traces and their difference. **Export mesh report** adds the settings, run IDs, step counts, solver identity and checksums of the array files. Use **Same-study comparison** separately to check repeats at a single resolution.
+
 ## Edit the source and inspect six field components
 
 Open a finite-height project in Studio, choose **Studies & results**, then **Edit study**. Select a target and enable **Edit sheet source**. Set the X position in micrometres, Ey or Ez polarization and signed amplitude. FDTDX exposes the propagation direction of its E/H plane. The Meep electric-current sheet emits toward both ends of the guide. The initial settings use the original Ey excitation.
@@ -179,6 +189,7 @@ before using Meep CUDA and verify the native step count in the result.
 | `GET /api/jobs/{id}/slice?plane=xz&index=32&component=Ey` | Exact saved field/material slice with coordinates |
 | `GET /api/jobs/{id}/passport` | Inspectable provenance and file checks |
 | `GET /api/jobs/{id}/export` | ZIP with numerical arrays and reproduction material |
+| `POST /api/guide-mesh` | Compare two Meep waveguide meshes using `reference_run_id` and `candidate_run_id` in either order |
 | `POST /api/compare3d` | Compare compatible completed runs using `reference_run_id` and `candidate_run_id` |
 
 Slice planes are `xy`, `xz` or `yz`; components are `Ex`, `Ey` or `Ez`. An

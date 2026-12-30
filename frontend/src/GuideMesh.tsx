@@ -1,0 +1,151 @@
+import {useEffect,useState} from 'react';
+import {request} from './api';
+import './guideMesh.css';
+
+type Excitation={experiment?:unknown;sheet_source?:unknown;sheet_modal_x_um?:unknown[]|null;sheet_probes_um?:unknown[]|null;sheet_mode_count?:number;sheet_window_cycles?:number|null};
+export function plainGuide(c:Excitation){
+  return !(c.experiment||c.sheet_source||c.sheet_modal_x_um?.length||c.sheet_probes_um?.length||
+    (c.sheet_mode_count??1)!==1||c.sheet_window_cycles!=null);
+}
+type Choice={id:string;status:string;config:Excitation&{solver:string;device:string;study_type:string;resolution:number}};
+type Run={id:string;resolution:number;steps:number;actual_fs:number;ey:number[]};
+type Trace={
+  kind:'guide-mesh-trace';coarse:Run;fine:Run;x_um:number[];
+  physical_inputs:{actual_device:string};
+  metrics:{maximum_index:number;maximum_abs:number;relative_l2:number|null;relative_mean_square:number|null};
+};
+
+const fmt=(n:number)=>Number(n.toPrecision(6)).toString();
+const percent=(n:number|null)=>n===null?'Undefined':(100*n).toFixed(3)+'%';
+const colour=['#ffb782','#61e7d0','#b6acff'];
+
+function save(d:Trace,format:'csv'|'json'){
+  const {coarse:a,fine:b,x_um}=d;
+  const data=format==='json'?JSON.stringify(d,null,2)+'\n':
+    ['x_um,y_um,z_um,coarse_cells_per_um,fine_cells_per_um,coarse_Ey_au,fine_Ey_au,fine_minus_coarse_au',
+     ...x_um.map((x,i)=>[x,0,0,a.resolution,b.resolution,a.ey[i],b.ey[i],b.ey[i]-a.ey[i]].join(','))].join('\r\n')+'\r\n';
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([data],{type:format==='csv'?'text/csv':'application/json'}));
+  link.download=['guide',a.id,b.id].join('-')+'.'+format;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+
+function Plot({data:d}:{data:Trace}){
+  const {coarse:a,fine:b,x_um:x,metrics:m}=d;
+  const [i,select]=useState(m.maximum_index);
+  const diff=b.ey.map((v,k)=>v-a.ey[k]);
+  const all=[a.ey,b.ey,diff];
+  const peak=Math.max(...a.ey.map(Math.abs),...b.ey.map(Math.abs));
+  const largest=Math.max(...diff.map(Math.abs));
+  const xAt=(k:number)=>k*6;
+  const yAt=(row:number,v:number)=>row===2?242-39*v/(largest||1):92-76*v/(peak||1);
+  const sample=(client:number,svg:SVGSVGElement)=>{
+    const box=svg.getBoundingClientRect();
+    select(Math.min(100,Math.max(0,Math.round(100*(client-box.left)/box.width))));
+  };
+  return <>
+    <div className="mesh-summary">
+      <span>Relative L2<b>{percent(m.relative_l2)}</b></span>
+      <span>Mean-square change<b>{percent(m.relative_mean_square)}</b></span>
+      <span>Largest |ΔEy|<b>{fmt(m.maximum_abs)} a.u.</b></span>
+      <button onClick={()=>select(m.maximum_index)}>Go to maximum</button>
+    </div>
+    <div className="mesh-legend">
+      <b>Signed Ey · a.u. against x · µm</b>
+      {[a,b].map((row,k)=><span key={row.id} style={{color:colour[k]}}>
+        {k===0?'┄ Coarse':'━ Fine'} · {row.resolution} cells/µm
+      </span>)}
+    </div>
+    <div className="mesh-chart">
+      <div className="mesh-axis">{[peak,0,-peak,largest,0,-largest].map((v,k)=>
+        <span key={k} style={{top:[16,92,168,203,242,281][k]/3+'%'}}>{v?Number(v.toPrecision(3)):0}</span>)}</div>
+      <svg role="img" aria-label="Ey on two meshes and fine minus coarse below" viewBox="0 0 600 300" preserveAspectRatio="none"
+        onPointerMove={e=>{if(e.pointerType==='mouse'||e.buttons)sample(e.clientX,e.currentTarget);}}
+        onPointerDown={e=>sample(e.clientX,e.currentTarget)}>
+        <rect y="197" width="600" height="90" fill="#191f35"/>
+        {[0,1,2,3,4,5].map(t=><path key={t} d={'M'+t*120+' 8v280'} stroke="#30445c"/>)}
+        {[16,92,168,203,242,281].map(y=><path key={y} d={'M0 '+y+'h600'} stroke={y===92||y===242?'#728096':'#294057'}/>)}
+        {all.map((row,k)=><polyline key={k} fill="none" stroke={colour[k]} vectorEffect="non-scaling-stroke"
+          strokeWidth={k===0?2.7:1.8} strokeDasharray={k===0?'6 4':undefined}
+          points={row.map((v,j)=>xAt(j)+','+yAt(k,v)).join(' ')}/>)}
+        <path d={'M'+xAt(i)+' 8v280'} stroke="#e7f4ff" strokeDasharray="4 3" vectorEffect="non-scaling-stroke"/>
+      </svg>
+      {all.map((row,k)=><i key={k} style={{left:i+'%',top:yAt(k,row[i])/3+'%',background:colour[k]}}/>)}
+      <strong>ΔEy · fine − coarse</strong>
+      <div className="mesh-ticks">{[0,.5,1,1.5,2,2.5].map(v=><span key={v}>{v}</span>)}</div>
+      <input type="range" min="0" max="100" step="1" value={i} aria-label="Centreline sample" aria-valuetext={x[i]+' micrometres'}
+        onChange={e=>select(Number(e.target.value))}/>
+    </div>
+    <div className="mesh-probe" role="status">
+      <b>x {x[i].toFixed(3)} µm</b>
+      {['Coarse','Fine','ΔEy'].map((s,k)=><span key={s} style={{color:colour[k]}}>{s} {fmt(all[k][i])}</span>)}
+    </div>
+    <p>{d.physical_inputs.actual_device} · {a.actual_fs.toFixed(6)} fs · {a.steps} and {b.steps} steps. Both changes use the finer trace as the denominator.
+      One snapshot cannot establish power, phase or full-volume convergence.</p>
+    <div className="mesh-actions">
+      <button onClick={()=>save(d,'csv')}>Export trace CSV</button>
+      <button onClick={()=>save(d,'json')}>Export mesh report</button>
+    </div>
+  </>;
+}
+
+export function GuideMesh({id,resolution,device}:{id:string;resolution:number;device:string}){
+  const [open,setOpen]=useState(false);
+  const [choices,setChoices]=useState<Choice[]|null>(null);
+  const [other,choose]=useState('');
+  const [error,fail]=useState('');
+  const [data,setData]=useState<Trace|null>(null);
+  const [attempt,retry]=useState(0);
+  const [busy,setBusy]=useState(false);
+  useEffect(()=>{
+    if(!open)return;
+    const ctrl=new AbortController();
+    request<Choice[]>('/api/jobs',undefined,ctrl.signal).then(list=>{
+      if(!ctrl.signal.aborted)setChoices(list.filter(r=>r.id!==id&&r.status==='completed'&&
+        r.config.study_type==='waveguide-3d'&&plainGuide(r.config)&&r.config.solver==='meep'&&r.config.device===device&&r.config.resolution!==resolution));
+    }).catch(e=>{if(!ctrl.signal.aborted)fail(e.message);});
+    return ()=>ctrl.abort();
+  },[id,open,resolution,device]);
+  useEffect(()=>{
+    if(!open||!other)return;
+    const ctrl=new AbortController();
+    setBusy(true);
+    request<Trace>('/api/guide-mesh',{reference_run_id:other,candidate_run_id:id},ctrl.signal).then(value=>{
+      if(ctrl.signal.aborted)return;
+      const {coarse:a,fine:b,x_um:x}=value;
+      if(value.kind!=='guide-mesh-trace'||!((a.id===id&&b.id===other)||(a.id===other&&b.id===id))
+        ||!(a.resolution<b.resolution)||(a.id===id?a.resolution:b.resolution)!==resolution
+        ||value.physical_inputs.actual_device!==(device==='gpu'?'cuda:0':'CPU')
+        ||[a,b].some(r=>!Number.isFinite(r.actual_fs)||!Number.isInteger(r.steps)||r.steps<1)
+        ||Math.abs(a.actual_fs-b.actual_fs)>1e-6
+        ||!Number.isFinite(value.metrics.maximum_abs)||value.metrics.maximum_abs<0
+        ||[value.metrics.relative_l2,value.metrics.relative_mean_square].some(v=>v!==null&&(!Number.isFinite(v)||v<0))
+        ||x.length!==101||x.some((v,i)=>!Number.isFinite(v)||Math.abs(v-i/40)>1e-12)
+        ||[a,b].some(r=>r.ey.length!==101||!r.ey.every(Number.isFinite))
+        ||!Number.isInteger(value.metrics.maximum_index)||value.metrics.maximum_index<0||value.metrics.maximum_index>100)
+        throw Error('The mesh traces do not match the selected runs.');
+      setData(value);
+    }).catch(e=>{if(!ctrl.signal.aborted)fail(e.message);}).finally(()=>{if(!ctrl.signal.aborted)setBusy(false);});
+    return ()=>ctrl.abort();
+  },[id,open,other,attempt,device,resolution]);
+  const reset=()=>{setData(null);fail('');setBusy(false);};
+  return <details className="mesh-comparison" onToggle={e=>{
+    setOpen(e.currentTarget.open);setChoices(null);choose('');reset();
+  }}>
+    <summary>Compare meshes · Ey centreline</summary>
+    {open&&<section aria-label="Guide mesh comparison">
+      <p>Compare {resolution} cells/µm with another completed Meep {device.toUpperCase()} run. Studio checks the same guide, source, solver and final time.
+        It interpolates Ey at 101 points from x = 0 to 2.5 µm along y = z = 0.</p>
+      {choices?.length?<label>Second mesh
+        <select value={other} onChange={e=>{reset();choose(e.target.value);}}>
+          <option value="">Choose a completed run…</option>
+          {choices.map(r=><option key={r.id} value={r.id}>{r.config.resolution} cells/µm · {r.id.slice(0,10)}</option>)}
+        </select>
+      </label>:!error&&<p>{choices?'Run the same study at another resolution on this target, then reopen this panel.':'Reading saved runs…'}</p>}
+      {busy&&<p role="status">Checking the two snapshots…</p>}
+      {error&&<p role="alert">{error} {other&&<button onClick={()=>{reset();retry(a=>a+1);}}>Retry comparison</button>}</p>}
+      {data&&other&&!error&&!busy&&[data.coarse.id,data.fine.id].includes(other)&&<Plot data={data}/>}
+    </section>}
+  </details>;
+}

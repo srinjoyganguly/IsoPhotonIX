@@ -7,6 +7,7 @@ import { validateGeometryDocument, type GeometryDocument } from './geometryModel
 import './study3d.css';
 import {SliceTrace} from './SliceTrace';
 import {LinkedSections} from './LinkedSections';
+import {GuideMesh,plainGuide} from './GuideMesh';
 import {order,paintCut,rangeOf,validateAxes,validateSlice,type Indices} from './volumeSections';
 
 type Solver = 'meep' | 'fdtdx';
@@ -109,7 +110,7 @@ function SliceCanvas({ slice, material, peak, run, point, onPoint }: {
   </SliceTrace>;
 }
 
-export function VolumeSlices({ job }: { job: { id: string; result?: Record<string, unknown> } }) {
+export function VolumeSlices({ job }: { job: { id: string; result?: Record<string, unknown>; config?:Parameters<typeof plainGuide>[0]&{study_type:string;solver?:string;resolution?:number;device?:string} } }) {
   const [volume, setVolume] = useState<Volume | null>(null);
   const [slice, setSlice] = useState<Slice | null>(null);
   const [plane, setPlane] = useState<Plane>('xy');
@@ -181,6 +182,9 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
       {' '}{receiveWindow.samples} native samples, {receiveWindow.actual_cycles.toFixed(3)} optical cycles.</p>}
     <GuidePortResults data={metadata.monitor_ports}/>
     <GuidePointResults rows={metadata.point_probes} times={metadata.point_probe_preview_bounds_fs}/>
+    {volume && job.config?.study_type==='waveguide-3d' && job.config.solver==='meep' &&
+      plainGuide(job.config) && job.config.device && job.config.resolution!==undefined &&
+      <GuideMesh key={job.id} id={job.id} device={job.config.device} resolution={job.config.resolution}/>}
     {volume && <p className="slice3d-note">Volume: {volume.shape[2]} × {volume.shape[1]} × {volume.shape[0]} samples (x × y × z). Field scale is fixed across slices of each component. Final-time samples only; no synthesized time evolution. Permittivity shows the solver's stored material sampling.{typeof metadata.field_sampling === 'string' ? ` ${metadata.field_sampling}` : ''}</p>}
   </div>;
 }
