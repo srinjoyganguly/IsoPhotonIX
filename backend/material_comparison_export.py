@@ -17,7 +17,7 @@ def bundle(inputs):
     script="""from pathlib import Path
 import hashlib
 import json
-from material_comparison import compare_optical_tables
+from material_comparison import compare_optical_tables, comparison_csv
 
 source = Path('inputs.json').read_bytes()
 report = compare_optical_tables(**json.loads(source))
@@ -25,6 +25,8 @@ reference = json.loads(Path('reference.json').read_bytes())
 if hashlib.sha256(source).hexdigest() == reference['inputs_sha256'] and report != reference['report']:
     raise ValueError('The result differs from the saved original comparison.')
 Path('calculated.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\\n')
+for name, payload in comparison_csv(report).items():
+    Path('calculated-'+name).write_bytes(payload)
 for row in report['rows']:
     print(row['wavelength_um'], row['rounded_k']['joint_interval'], row['film_flux_left']['A'], row['film_flux_right']['A'])
 """
@@ -41,7 +43,18 @@ for row in report['rows']:
            'The published-index sensitivity holds a synthetic ellipsometric signal fixed while varying the native '
            'oxide by ±0.02 nm and the incidence by ±0.02 degrees. Raw instrument data were unavailable. '
            'Schinke gives a Tauc fit in this wavelength interval, anchored to ellipsometry and transmission. Edit inputs.json, then run '
-           'python compare.py or run compare.ipynb in a Python 3.11 kernel.')
+           'python compare.py or run compare.ipynb in a Python 3.11 kernel.\n\n'
+           'The two CSV files contain the saved comparison. Replay writes calculated.json and corresponding '
+           'calculated-*.csv files. Rounding limits and reported measurement limits are separate analyses. '
+           'Possible agreement means a single predicted k could fit some value per source. Robust agreement '
+           'requires it to fit every value of both intervals. Empty prediction bounds indicate infeasibility. '
+           'A positive k gap gives the separation of the most restrictive lower and upper requirements. '
+           'A prediction interval alone does not establish the existence of a causal optical model.\n\n'
+           'The silicon power file has only a heading when the complete source grids are unavailable or edited. '
+           'Internal power is one pass without interfaces. Coherent reflected, transmitted and absorbed fractions '
+           'hold the thickness and each real index fixed. A zero minimum power gap means absence of demonstrated '
+           'separation under the numerical bounds. The temperature envelope varies only Schinke. The bounds '
+           'do not propagate index error, temperature dependence of n, oxide uncertainty or covariance.')
     files={'inputs.json':raw,'reference.json':encode(dict(inputs_sha256=hashlib.sha256(raw).hexdigest(),report=result)),
            'material_comparison.py':Path(material_comparison.__file__).read_bytes(),'compare.py':script.encode(),
            'compare.ipynb':_notebook([_cell('markdown','# Independent optical measurements\n\n'+intro,'scope'),
@@ -49,6 +62,7 @@ for row in report['rows']:
            'README.md':(intro+'\n').encode(),'LICENSE':(Path(__file__).resolve().parents[1]/'LICENSE').read_bytes()}
     license_file=Path(__file__).resolve().parents[1]/'docs/licenses/REFRACTIVEINDEX-CC0-1.0.txt'
     files['data-license.txt']=license_file.read_bytes()
+    files.update(material_comparison.comparison_csv(result))
     output=BytesIO()
     with ZipFile(output,'w',ZIP_DEFLATED) as archive:
         for name,data in files.items():
