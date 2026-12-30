@@ -15,6 +15,8 @@ with holes, including rotations, material records, component recipes, geometric
 ports and hidden-state flags. Use the taper **study** export for a numerical
 replay and the **geometry** export for standalone layout editing.
 
+A saved reference cannot be its own replay. New 3D Meep guide bundles require a distinct solver acquisition ID for each run. Copying the reference into a different folder leaves its ID unchanged. Run the bundled study to generate a new result. Older Meep volume records without acquisition IDs cannot establish an independent replay with this check. Previously downloaded bundles keep their original controller.
+
 The export is a ZIP containing source code, configuration and setup files. It
 does not call the workbench API when executed. A completed-run export also
 includes the original numerical arrays, so a replay can be checked against the

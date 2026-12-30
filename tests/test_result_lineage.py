@@ -24,6 +24,40 @@ from backend.sweep_replay import check_case_inputs,check_plan_identity
 
 
 class NativeExecutionLineage(unittest.TestCase):
+    def test_meep_volume_rejects_reference_aliases_and_copied_acquisitions(self):
+        from backend import reproduction_runtime as runtime
+        from uuid import UUID, uuid4
+        with tempfile.TemporaryDirectory() as tmp, patch.object(runtime, 'check_bundle', return_value={}):
+            root=Path(tmp)
+            ref, out=root/'reference',root/'out'
+            ref.mkdir()
+            out.mkdir()
+            alias=root/'alias'
+            alias.symlink_to(ref, target_is_directory=True)
+            with patch.object(runtime, 'BUNDLE', root):
+                for path in (ref,alias):
+                    with self.assertRaisesRegex(ValueError,'own replay'):
+                        compare_results(path)
+                for target in ('cpu','gpu'):
+                    cfg=dict(study_type='waveguide-3d',solver='meep',device=target)
+                    key=uuid4()
+                    for p in (ref,out):
+                        (p/'config.json').write_bytes(canonical_bytes(cfg))
+                    def record(p,value):
+                        meta=dict(config=cfg,performance={'acquisition_id':value})
+                        (p/'metadata.json').write_bytes(canonical_bytes(meta))
+                    record(ref,key.hex)
+                    for value in (key.hex,str(key).upper(),None,[],True,' ',UUID(int=0).hex):
+                        record(out,value)
+                        with self.assertRaisesRegex(ValueError,'acquisition ID'):
+                            compare_results(out)
+                    record(ref,None)
+                    record(out,uuid4().hex)
+                    with self.assertRaisesRegex(ValueError,'acquisition ID'):
+                        compare_results(out)
+                for p in (ref,out):
+                    self.assertFalse((p/'reproduction-check.json').exists())
+
     def test_selector_rejects_unknown_solver_and_unsupported_explicit_targets(self):
         with tempfile.TemporaryDirectory() as base:
             for args in [('meep','auto'),('mpb','gpu'),('eigenmode-expansion','gpu'),('angular-spectrum','auto'),
