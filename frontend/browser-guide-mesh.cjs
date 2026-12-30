@@ -7,6 +7,8 @@ const path=require('node:path');
 async function run(page,base,dir,target,coarse,fine){
   const button=name=>page.getByRole('button',{name,exact:true});
   const label=name=>page.getByLabel(name,{exact:true});
+  const wide=target==='gpu-wide';
+  if(wide)target='gpu';
   const grids=target==='gpu'?[36,40]:[16,20];
   if(!coarse&&!fine){
     await page.goto(base);
@@ -14,6 +16,7 @@ async function run(page,base,dir,target,coarse,fine){
     await page.getByLabel('Starting geometry').selectOption('guide');
     await page.getByRole('combobox',{name:'Execution target',exact:true}).selectOption('meep/'+target);
     await page.getByText(/Available locally/).waitFor({timeout:90000});
+    if(wide)await page.getByRole('combobox',{name:'Simulation width (y)',exact:true}).selectOption('wide');
     await button('Create project').click();
     await button('Studies & results').click();
     async function solve(r){
@@ -28,6 +31,7 @@ async function run(page,base,dir,target,coarse,fine){
       assert.ok(response.ok(),await response.text());
       const job=await response.json();
       assert.deepEqual([job.config.device,job.config.resolution],[target,r]);
+      if(wide)assert.equal(job.config.geometry.domain.y,4.5);
       const limit=Date.now()+300000;
       for(;;){
         const res=await page.request.get(base+'/api/jobs/'+job.id);
@@ -82,6 +86,16 @@ async function run(page,base,dir,target,coarse,fine){
   assert.equal(d.fine.id,fine);
   assert.deepEqual([d.coarse.resolution,d.fine.resolution],grids);
   assert.equal(Number(await slider.inputValue()),d.metrics.maximum_index);
+  if(wide){
+    assert.equal(d.physical_inputs.domain.y,4.5);
+    assert.deepEqual([d.coarse.grid,d.fine.grid],[[288,162,144],[320,180,160]]);
+    for(const row of [d,...d.transverse.profiles]){
+      for(const k of ['relative_l2','relative_mean_square']){
+        const value=row.metrics[k];
+        assert.ok(Number.isFinite(value)&&value>0&&value<=.05);
+      }
+    }
+  }
   assert.equal(csv.length,101);
   for(const [i,line] of csv.entries()){
     const a=d.coarse.ey[i],b=d.fine.ey[i];
@@ -177,7 +191,7 @@ async function run(page,base,dir,target,coarse,fine){
 (async()=>{
   const [origin,dir,target,a,b]=process.argv.slice(2);
   assert.equal(new URL(origin).hostname,'127.0.0.1');
-  assert.ok(['cpu','gpu'].includes(target));
+  assert.ok(['cpu','gpu','gpu-wide'].includes(target));
   const browser=await chromium.launch({headless:true});
   const page=await browser.newPage({viewport:{width:1536,height:1000},acceptDownloads:true});
   const errors=[];
