@@ -27,6 +27,10 @@ async function run() {
     await page.getByRole('button', {name:/Installed studio smoke/}).first().waitFor();
     assert.deepEqual(errors, []);
     console.log('Installed project, lazy workspace, studies and browser persistence passed.');
+    const templates = await browser.newPage();
+    templates.on('pageerror', error=>errors.push(error.message));
+    await require('../frontend/browser-project-templates.cjs')(templates, origin);
+    assert.deepEqual(errors, []);
   } finally {
     await browser.close();
   }

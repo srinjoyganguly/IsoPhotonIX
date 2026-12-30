@@ -14,6 +14,7 @@ import { ProjectStorage } from './ProjectStorage';
 import type { MaskContext } from './gdsModel';
 import { scalarWaveStarter, vectorCellStarter, vectorEmeStarter, emeStarter, beamzPlanarStarter, stripModeStarter, slabModeStarter, finiteStripStarter, gapStarter, filmStarter, causalLayoutStarter, uniaxialLayoutStarter, dbrStarter, periodicStarter, routedStripStarter, isFieldStudy, downloadProject, recentProjects, writeProject, type Project, type StoredProject } from './projectStore';
 import './studio.css';
+import { TemplateLibrary, templates } from './ProjectTemplates';
 
 const GeometryEditor = lazy(() => import('./GeometryEditor').then(module => ({default:module.GeometryEditor})));
 const ProjectStudies = lazy(() => import('./ProjectStudies').then(module => ({default:module.ProjectStudies})));
@@ -185,6 +186,13 @@ export default function ProjectStudio() {
     } catch(e) {setWarning('This project is open in memory. Download a file to keep it. ' + (e as Error).message);}
     setOpened({project,revision,savedAt:Date.now()});
   }
+  function selectTemplate(id:string) {
+    if(template===id)return;
+    setToothTarget('');setGuideTarget('');
+    setSlanted(null);setEtched(null);setFitted(null);
+    setTemplate(id);
+    setError('');
+  }
   async function create(e: FormEvent) {
     e.preventDefault(); if(!name.trim()) return;
     setBusy(true);setError('');setWarning('');
@@ -248,9 +256,11 @@ export default function ProjectStudio() {
     {opened ? <Session key={opened.project.id} initial={opened} theme={theme} onLeave={home} onSelectFile={selectFile} onUtility={()=>setStorage(true)} onHelp={openHelp}/> : <>
       <header className="studio-head"><Brand/><div className="head-actions"><button className="studio-action" data-studio-help onClick={openHelp}>Help</button><button className="studio-action" onClick={()=>setStorage(true)}>Local storage</button><button className="studio-action" onClick={toggle}>{theme==='light'?'Dark':'Light'} appearance</button></div></header>
       <main className="studio-home"><h1>Projects</h1>
-      <div className="project-actions"><section className="studio-card"><h2>New project</h2><form className="studio-form" onSubmit={create}>
-        <label>Project name<input placeholder="Untitled photonic circuit" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
-        <label>Starting geometry<select value={template} onChange={e=>{setToothTarget('');setGuideTarget('');setTemplate(e.target.value);}}><option value="empty">Empty 3D layout</option><option value="strip">Strip waveguide</option><option value="guide">3D waveguide fields · Meep or FDTDX</option><option value="gap">Two-port waveguide gap</option><option value="route">Offset waveguides to route</option><option value="fit">Measured material · film or 3D ridge</option><option value="film">Dispersive planar film</option><option value="electrostatic">Dielectric-loaded electrodes · capacitance</option><option value="wave">Scalar wave optics · beam and pupil</option><option value="vectorCell">Doubly periodic post · polarization conversion</option><option value="vectorEme">Finite-height step · full-vector eigenmode expansion</option><option value="vectorLossy">Lossy finite-height strip · full-vector modes</option><option value="eme">Dielectric step · eigenmode expansion</option><option value="emeTaper">Segmented taper · eigenmode expansion</option><option value="beamz">Planar waveguide pulse and gap</option><option value="beamzWide">Wide planar waveguide with a 125 nm gap</option><option value="beamzWeak">Wide planar waveguide with a weak index step</option><option value="vector">Full-vector mode of a rectangular strip</option><option value="modes">Guided modes of a dielectric slab</option><option value="dbr">DBR laser cavity</option><option value="causal">Patterned 3D dispersive guide</option><option value="uniaxial">Patterned anisotropic guide</option><option value="periodic">Periodic diffraction cell</option><option value="blazed">Multilevel blazed diffraction grating</option><option value="etched">Etched strip or rib</option><option value="slanted">Slanted surface-relief grating</option><option value="straight-tooth">Straight grating tooth · TE diffraction</option></select></label>
+      <div className="project-actions"><div className="project-setup"><section className="studio-card"><h2>New project</h2><form className="studio-form" onSubmit={create}>
+        <label>Project name<input id="project-title" placeholder="Untitled photonic circuit" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
+        <label>Starting geometry<select value={template} disabled={busy} onChange={e=>selectTemplate(e.target.value)}>
+          {templates.map(([id,,,label])=><option key={id} value={id}>{label}</option>)}
+        </select></label>
         {template==='straight-tooth'&&<Suspense fallback={null}><ToothTarget onChange={setToothTarget}/></Suspense>}
         {template==='fit'&&<MaterialFitFields change={setFitted}/>}
         {template==='guide'&&<Suspense fallback={<p role="status">Opening waveguide settings…</p>}><GuideStarter ready={setGuideTarget}/></Suspense>}
@@ -258,16 +268,27 @@ export default function ProjectStudio() {
         {template==='slanted'&&<SlantedGratingFields change={setSlanted}/>}
         {template==='dbr'&&<div className="field-grid"><label>Front mirror pairs<select value={frontPairs} onChange={e=>setFrontPairs(Number(e.target.value))}><option>2</option><option>3</option></select></label>
           <label>Rear mirror pairs<select value={rearPairs} onChange={e=>setRearPairs(Number(e.target.value))}><option>2</option><option>3</option></select></label></div>}
-        <button className="studio-action primary" disabled={busy || !name.trim() || (template==='guide'&&!guideTarget) || (template==='straight-tooth'&&!toothTarget) || (template==='etched'&&!etched) || (template==='fit'&&!fitted)}>Create project</button></form></section>
-        <section className="studio-card open-card"><h2>Open project</h2><p>Open a local project file, geometry document, finite-layout field study or two-port study.</p>
-        <button className="studio-action" onClick={selectFile} disabled={busy}>Choose file…</button></section></div>
+        <button className="studio-action primary" disabled={busy || !name.trim() || (template==='slanted'&&!slanted) || (template==='guide'&&!guideTarget) || (template==='straight-tooth'&&!toothTarget) || (template==='etched'&&!etched) || (template==='fit'&&!fitted)}>Create project</button></form></section>
+        <section className="studio-card open-card" onDragOver={e=>{e.preventDefault();e.dataTransfer.dropEffect=busy?'none':'copy';}}
+          onDrop={e=>{
+            e.preventDefault();
+            if(busy)return;
+            if(e.dataTransfer.files.length!==1){setError('Drop one project or geometry file at a time.');return;}
+            void openFile(e.dataTransfer.files[0]);
+          }}>
+          <h2>Open project</h2>
+          <p>Drop a local project, geometry or study JSON file here. Maximum 4 MiB.</p>
+          <button className="studio-action" onClick={selectFile} disabled={busy}>Choose file…</button>
+          <kbd>Ctrl / ⌘ O</kbd>
+        </section></div>
+        <TemplateLibrary selected={template} choose={selectTemplate} busy={busy}/></div>
         <section className="studio-recent"><h2>Recent projects</h2><p className="studio-muted">Saved in this browser on this device.</p>
         {recents.length ? <ul>{recents.map(r=><li key={r.project.id}><button onClick={()=>{setOpened(r);setWarning('');setError('');}}><strong>{r.project.name}</strong><span>{r.project.geometry.objects.length} solids · {r.project.studies.length} studies</span><time dateTime={new Date(r.savedAt).toISOString()}>{new Date(r.savedAt).toLocaleString()}</time></button></li>)}</ul> : <p className="recent-empty">Your projects will appear here after you create or open one.</p>}</section>
         <footer className="studio-foot"><span>IsoPhotonIX · Local photonics studio</span><a href={legacy}>Reference studies &amp; earlier tools ↗</a></footer></main></>}
     {help&&<StudioHelp close={closeHelp} openProject={opened?undefined:async project=>{
       await enter({...project,id:crypto.randomUUID()});setHelp(false);
     }} startExample={opened?undefined:()=>{
-      setTemplate('eme');setName(old=>old.trim()?old:'Dielectric step');setHelp(false);
+      selectTemplate('eme');setName(old=>old.trim()?old:'Dielectric step');setHelp(false);
       requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.studio-home input[placeholder]')?.focus());
     }}/>}
     {storage && <ProjectStorage onClose={()=>setStorage(false)}/>}
