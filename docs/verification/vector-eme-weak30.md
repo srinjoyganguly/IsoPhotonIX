@@ -81,6 +81,21 @@ For a fresh acquisition in an empty `datasets/weak30`, run each module with
   The 160-cell pair passes those two tests. The index shifts from 120 to
   160 cells per micrometre are still −9.71 × 10⁻⁵ at both apertures,
   larger than the 8 × 10⁻⁵ tolerance. Mesh convergence remains open.
+* Run `limit_weakmpb30 acquire` then `limit_weakmpb30 review`. For the
+  fixed 8 µm periodic square, 200 cells/µm gives n = 1.468904892.
+  Its changes from 160 and from common-grid 72 (16 µm with absorbing
+  layers) are −1.0553 × 10⁻⁵ and −5.3604 × 10⁻⁵. Both pass. The prior
+  120 to 160 change still blocks two successive passes. The 200 grid
+  places the block faces at integer offsets. The finer pitch and new
+  alignment vary together. Memory limited this test to one aperture.
+* Run `quad_weakmpb30` with `120`, `160` and `review` in order. With
+  MPB `mesh_size` changed from 3 to 9, both resolutions reproduce their
+  earlier scalar dielectric and two-band E/H archives byte for byte.
+  The −9.7132 × 10⁻⁵ drift persists. This tests sensitivity to one setting.
+  [MPB 1.12](https://github.com/NanoComp/mpb/blob/master/NEWS.md#mpb-112)
+  documents 1 as the setting to disable smoothing. Neither arm tests
+  that switch. [Grid spacing](https://mpb.readthedocs.io/en/latest/Python_User_Interface/)
+  follows `resolution`. These straight guides cannot qualify the junction.
 
 The source study also records a post hoc decomposition of the prism
 transmission at the 5 µm aperture and final epoch. Each `NFCMPI` row gives

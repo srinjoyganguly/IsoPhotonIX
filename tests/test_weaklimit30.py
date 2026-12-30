@@ -18,3 +18,14 @@ class Mesh(unittest.TestCase):
         self.assertFalse(compare(rows,0)["latest"])
         with self.assertRaises(ValueError):
             compare(rows[1:],0)
+
+    def test_record(self):
+        import gzip,json
+        from pathlib import Path
+        def read(tag):
+            p=Path(__file__).resolve().parents[1]/f"docs/verification/vector-eme-weakmpb30-{tag}.json.gz"
+            return json.loads(gzip.decompress(p.read_bytes()))
+        a,b=read(200),read("quad")
+        self.assertEqual(a["shifts"][1],b["drift"])
+        self.assertTrue(a["local"])
+        self.assertFalse(a["successive"] or b["passed"])
