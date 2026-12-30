@@ -43,6 +43,10 @@ class DistributionGovernance(unittest.TestCase):
         for stem, expected in (
                 ("differential-bend-geometry","bbeab9a4d986dc5c022916d429c750bb1ce820467b9f050e04f8be9aa9075ed5"),
                 ("differential-bend-historical-source","84c270aaa79d3e68f0d422b9a8a4d4bff3f201988a52891c39b1a62abdd84237"),
+                # Original bytes also verified against d951361bee3090c34092bf3ccc1a2acabe3569f9.
+                ("slab-modes","4cf5d347dedc93aa411b1920f54a06846c15a0836604b204f823602523a00694"),
+                ("v011-fdtdx-yee-coupler-gpu12","8cc54d0a6afdd91d6d35a35603ccbe994eb4c490aeb3d1e37880ad4a66ae66f9"),
+                ("v011-fdtdx-yee-coupler-gpu16","2a6b9ebb2563dced418fe4f1e38b713700d66a5b888edfdc7281566101034274"),
                 ("guide-multimode","3f16af45287d7cd95f3ec1d21ef2d0ce7b2f551874829db641866595952362e1")):
             raw=gzip.decompress((folder/(stem+'.json.gz')).read_bytes())
             self.assertEqual(hashlib.sha256(raw).hexdigest(),expected)

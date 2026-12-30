@@ -232,8 +232,9 @@ docs/verification/silicon-transfer-295.json.gz
 docs/verification/silicon-uncertainty-studio.json
 docs/verification/slab-modes-fdtd.json
 docs/verification/slab-modes-local-tidy.json.gz
+docs/verification/slab-modes-protocol.json
 docs/verification/slab-modes-studio.json
-docs/verification/slab-modes.json
+docs/verification/slab-modes.json.gz
 docs/verification/straight-registration-comparison-input.json.gz
 docs/verification/straight-registration-historical-protocol.json
 docs/verification/straight-registration-historical.json.gz
@@ -267,6 +268,8 @@ docs/verification/uniaxial-slab.json.gz
 docs/verification/v011-a3-release.json
 docs/verification/v011-a3-wheel-install.json
 docs/verification/v011-browser-resume.json
+docs/verification/v011-fdtdx-yee-coupler-gpu12.json.gz
+docs/verification/v011-fdtdx-yee-coupler-gpu16.json.gz
 docs/verification/v012-example-exports.json
 docs/verification/v012-release.json
 docs/verification/v012-vendor-grating-exports.json

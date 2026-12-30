@@ -87,7 +87,7 @@ All four corrected-grid coupler launches also passed at 16 cells/µm on CUDA.
 At 1.55 µm, the first launch delivered 0.79177 guided power to the through
 port and 0.07670 to the cross port. The corresponding Meep values were
 0.87387 and 0.07320. Across the band, the largest difference in guided power
-was 0.08211. [CUDA coupler matrix and matched Meep comparison](verification/v011-fdtdx-yee-coupler-gpu16.json).
+was 0.08211. [CUDA coupler matrix and matched Meep comparison](verification/v011-fdtdx-yee-coupler-gpu16.json.gz).
 
 ## Straight-guide phase control
 
