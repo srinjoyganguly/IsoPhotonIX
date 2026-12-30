@@ -1,0 +1,40 @@
+{
+ "question": "Does the native 3D Meep solver carry all six signed fields unchanged from CPU to CUDA on 10,903,552 and 14,155,776 cells? This is a separate offline scale experiment. Do not lift queue, replay, export or UI limits.",
+ "parent": "95b0a0e94792a51ac184518ee4ac7dd2f2b5ed8cb35117dd48db7cb738468f11",
+ "cases": [
+  {
+   "name": "fine44",
+   "size": [
+    8,
+    4,
+    4
+   ],
+   "resolution": 44,
+   "pml": 0.75,
+   "steps": 1584
+  },
+  {
+   "name": "fine48",
+   "size": [
+    8,
+    4,
+    4
+   ],
+   "resolution": 48,
+   "pml": 0.75,
+   "steps": 1728
+  }
+ ],
+ "clock": "Preserve the measured 40 cells/um physical clock 18 um/c (60.041537 fs), not a 60 fs stopping request which would terminate one step earlier here. Use the original 1.55 um Ey sheet, geometry, PML, Courant 0.5 and four-cycle turn-on. No phase alignment.",
+ "parity": "Use the same double PyMeep 1.37 binary for CPU and CUDA. Complete single-thread CPU tracks with resumable checkpoints at multiples of 3 um/c first. Prove SHA-256, shape, dtype and byte equality of Ex Ey Ez Hx Hy Hz epsilon and all three axes. Retain the native step ledger, nonzero downstream >1e-6, positive device events, one upload and download, no fallback on any step. Verify input identities on restart.",
+ "memory": "One locked board after the two ring tests, 44 then 48. Require at least 10240 MiB free GPU, 12288 MiB host and 4096 MiB disk for standalone work. Same limits as dense controls of <4096 MiB each sampled board increase and host peak RSS, <300 s end to end on CUDA including outputs. Record CPU separately. Stop before 48 CUDA if 44 fails parity or resource gates, or the larger/smaller cell ratio times either measured 44 memory exceeds 4096 MiB. These are offline native probes with no application process.",
+ "mesh": "CPU 40,44,48 all three pairs, no rescaling. Signed final Ey in double, y=z=0 and x=0:0.025:2.5 um, same independent interpolation and <=0.05 relative L2 and mean-square change against finer. Also test each transverse line y=-1:0.02:1 um, z=0, x=1,1.5,2 um with identical gates. Report every line, including any failures, separately from CPU/CUDA parity. No modal, phase or power qualification.",
+ "pins": {
+  "scripts/dense_guide.py": "6b6bf6fe95e9aaa68b346c6837d3e6bef65e20bd85c716424de8fb79997b3c34",
+  "scripts/check_meep_scale.py": "55b8a10e16c04f3a5d2747b320d1d4f630fb011c81b6cd0e7350ce7f11cc3fc4",
+  "scripts/review_dense_guides.py": "b3df9a1660f89ddd236cec2408ebd4c8b7f2914d58890f94d917ca36dfdacad5",
+  "scripts/check_meep_cuda_slab.py": "00e3746ee0f9255b1cc7d0da698a7fc52bf1baebdfbab8165d01851bf8cb4e43",
+  "backend/adapters/meep_adapter.py": "239ed97cb5b1feac80bb4dce5b47cb2c24fcfd0deaea4a7d5288215a5e100542",
+  "scripts/gpu_timing.py": "7150612d42ed0dbb5cfe2ab9c0feda5fa1b74d8e307ac36b62da21395f34633b"
+ }
+}
