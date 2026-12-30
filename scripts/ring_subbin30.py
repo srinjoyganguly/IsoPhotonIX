@@ -69,3 +69,5 @@ if __name__=="__main__":
         rad=.30/abs(delta)
         for values in (w[-1],w):
             print(mesh,a,b,s.min(),s.max(),max(0.,(values-rad).max()),min(1.,(values+rad).min()))
+            observed=s[-1:] if values.ndim==3 else s
+            print((abs(motion[...,None]-observed)<=.30).sum((1,2,3)))
