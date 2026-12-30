@@ -16,9 +16,8 @@ def main():
 
 
 def _dispatch(config, output):
-    if config.get("study_type") == "waveguide-3d":
-        from .solver_environment import extended_grid
-        extended_grid(config)
+    from .solver_environment import BUFFER_GUIDES, planned_grid, guide_reservation, native_target_matches
+    grid = planned_grid(config) if config.get("study_type") == "waveguide-3d" else None
     from .source_snapshot import capture_implementation, verify_implementation
     implementation = capture_implementation(output)
     print(f"Starting {config['solver']} on explicitly requested {config['device']}", flush=True)
@@ -189,7 +188,8 @@ def _dispatch(config, output):
     if version not in suffix or version == 5 and not istaper or version == 6 and not islayout or version == 7 and not ismodal:
         raise ValueError("Unknown worker study version or type.")
     adapter = importlib.import_module(f"backend.adapters.{config['solver']}{suffix[version]}")
-    metadata = adapter.run(config, output)
+    with guide_reservation(grid):
+        metadata = adapter.run(config, output)
     import numpy as np
     with np.load(output/"arrays.npz") as data:
         for name in ("field", "epsilon", "x_um", "y_um"):
@@ -213,6 +213,8 @@ def _dispatch(config, output):
         metadata["field_peak_abs"] = float(np.max(np.abs(data["field"])))
         metadata["field_shape"] = list(data["field"].shape)
     metadata.update(config=config, requested_solver=config["solver"], requested_device=config["device"])
+    if grid in BUFFER_GUIDES.values() and not native_target_matches(config, metadata):
+        raise RuntimeError("Missing or inconsistent Meep CUDA acquisition for the 4.5 µm guide.")
     if isports:
         from .spectra import stored_spectrum, spectrum_csv
         spectra = stored_spectrum(output, metadata)

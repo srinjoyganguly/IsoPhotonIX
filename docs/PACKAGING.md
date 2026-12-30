@@ -92,6 +92,19 @@ The [registered mesh check](verification/meep-dense-protocol.json) compares the 
 
 After both meshes complete, open [Compare meshes · Ey profiles](3D_SIMULATION.md#compare-the-guide-on-two-meshes) to inspect the signed difference and export the trace with its run identities.
 
+### Extra side clearance on the NVIDIA guide
+
+Choose **3D waveguide fields · Meep or FDTDX**, then **Meep · NVIDIA GPU**. Set **Simulation width (y) → 4.5 µm · Extra side clearance** before creating the project. This adds 0.25 µm between the core and each lateral absorber. It widens the substrate with the domain. Core, launch and material indices stay fixed. In **Studies & results → Edit study**, choose 36 or 40 cells/µm and check the displayed memory reserves. Save and run each mesh separately, then compare signed Ey profiles. The wider guide at 32 cells/µm exceeds the general cell limit and has no exception.
+
+| Cells/µm | Grid and cells | Steps | Required free MiB (GPU / RAM / disk) | Two CLI runs (s) |
+| ---: | --- | ---: | ---: | ---: |
+| 36 | 288 × 162 × 144 · 6,718,464 | 1,296 | 9,482 / 8,522 / 1,024 | 46.68 / 44.92 |
+| 40 | 320 × 180 × 160 · 9,216,000 | 1,440 | 12,530 / 11,570 / 1,250 | 63.75 / 60.76 |
+
+These two exceptions apply to the same 60 fs settings as above. The queue and native worker enforce the reserves, including during replay. A free-memory check cannot guarantee that capacity will remain available. The [four CLI trials and installed package](verification/meep-buffer-product.json.gz) reproduced CPU fields after the storage conversion. At 40 cells/µm, Studio cancelled a propagating job, refused its volume and export (409), and completed a new job in 64.19 s. The X, Y and Z sections matched saved array values and coordinates exactly. Detached Python and notebook runs completed in 75.89 and 87.56 s including replay overhead. Peak sampled board increase across these workflows was 2,089 MiB. All seven completed application acquisitions used CUDA throughout.
+
+On the wider guide the signed 36-to-40 centreline change was 0.765% in relative L2. At x = 1, 1.5 and 2 µm, the three transverse changes were 3.883%, 3.849% and 3.852%. These tests cover one guide on one machine. The ordinary limit for the supported Meep CUDA sheet remains 4,194,304 cells. The [native comparison](verification/meep-buffer.json.gz) also checks changing the side clearance at fixed resolution.
+
 ### Larger offline CUDA controls
 
 We kept the guide unchanged and stopped at 18 µm/c (60.041537 fs) to match the 40 cells/µm fields. At 44 and 48 cells/µm requesting 60 fs would stop one step early. The [fixed protocol](verification/meep-fine-protocol.json) therefore uses a step count.

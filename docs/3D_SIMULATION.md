@@ -129,7 +129,9 @@ cells per PML, and clearance from transverse PML. The default limits are
 supports [larger grids](PACKAGING.md#larger-meep-cuda-guides) up to 4,194,304
 cells with extra axis, memory and time-step checks. Two [higher-resolution
 presets](PACKAGING.md#two-higher-resolutions-on-the-unchanged-starter)
-allow 5,971,968 or 8,192,000 cells only on the unchanged 60 fs starter.
+allow 5,971,968 or 8,192,000 cells on the unchanged 60 fs starter.
+The [4.5 µm width option](PACKAGING.md#extra-side-clearance-on-the-nvidia-guide)
+allows 6,718,464 or 9,216,000 cells with the same fixed settings and extra memory checks.
 The five-minute worker
 timeout applies to every size. Check convergence separately.
 

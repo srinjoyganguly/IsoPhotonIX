@@ -211,8 +211,14 @@ export default function ProjectStudio() {
     try {
       if(template==='guide'){
         if(!guideTarget)throw Error('Choose an available waveguide target.');
-        const [solver,device]=guideTarget.split('/');
-        const config=await request<Record<string,unknown>>('/api/example3d');
+        const [solver,device,clearance]=guideTarget.split('/');
+        const config=await request<{geometry:Project['geometry']}>('/api/example3d');
+        if(clearance==='wide'){
+          const base=config.geometry.objects.find(o=>o.id==='substrate');
+          if(!base||solver!=='meep'||device!=='gpu')throw Error('The wider guide requires the Meep NVIDIA starter.');
+          config.geometry.domain.y=4.5;
+          base.size.y=4.5;
+        }
         const project=await request<Project>('/api/projects/validate',{...config,solver,device});
         const settings=project.studies[0]?.settings;
         if(settings?.study_type!=='waveguide-3d'||settings.device!==device||settings.solver!==solver)

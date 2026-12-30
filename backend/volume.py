@@ -8,8 +8,8 @@ COMPONENTS = ("Ex", "Ey", "Ez")
 
 
 def validate_volume(arrays, allow_zero=False, config=None):
-    from .solver_environment import extended_grid
-    grid = extended_grid(config or {})
+    from .solver_environment import planned_grid
+    grid = planned_grid(config or {})
     return _validate(arrays, allow_zero, grid)
 
 
@@ -36,8 +36,8 @@ def _validate(arrays, allow_zero, grid):
     if grid and (shape != grid[::-1] or 'epsilon_components' in result):
         raise ValueError("Saved CUDA volume does not match the requested large grid.")
     if grid:
-        from .solver_environment import DENSE_GUIDES
-        for resolution, dims in DENSE_GUIDES.items():
+        from .solver_environment import DENSE_GUIDES, BUFFER_GUIDES
+        for resolution, dims in (*DENSE_GUIDES.items(), *BUFFER_GUIDES.items()):
             if dims != grid:
                 continue
             if any(a.dtype != np.float32 for a in (field, fields, epsilon)):
@@ -65,10 +65,10 @@ def _stored_volume(filename, modified_ns, size, allow_zero, grid):
 
 
 def stored_volume(output, allow_zero=False, config=None):
-    from .solver_environment import extended_grid
+    from .solver_environment import planned_grid
     path = Path(output) / "arrays.npz"
     stat = path.stat()
-    return _stored_volume(str(path.resolve()), stat.st_mtime_ns, stat.st_size, allow_zero, extended_grid(config or {}))
+    return _stored_volume(str(path.resolve()), stat.st_mtime_ns, stat.st_size, allow_zero, planned_grid(config or {}))
 
 
 def volume_info(data):

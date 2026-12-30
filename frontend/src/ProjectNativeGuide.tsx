@@ -23,13 +23,21 @@ function GuideOptions(){
 }
 export function GuideStarter({ready}:{ready:(target:string)=>void}){
   const [target,setTarget]=useState(''),[retry,setRetry]=useState(0);
+  const [wide,setWide]=useState(false);
   const [solver,device]=target.split('/') as [Settings['solver'],Settings['device']];
   const probe=useModeTarget(!!target,retry,target?nativeGuideTarget({solver,device}):'');
-  useEffect(()=>ready(probe?.available?target:''),[probe,target,ready]);
+  useEffect(()=>ready(probe?.available?(target==='meep/gpu'&&wide?target+'/wide':target):''),[probe,target,ready,wide]);
   return <>
-    <label>Execution target<select required value={target} onChange={e=>{ready('');setTarget(e.target.value);}}>
+    <label>Execution target<select required value={target} onChange={e=>{ready('');setWide(false);setTarget(e.target.value);}}>
       <option value="">Choose a local solver and device</option><GuideOptions/>
     </select></label>
+    {target==='meep/gpu'&&<>
+      <label>Simulation width (y)<select value={wide?'wide':'standard'} onChange={e=>{ready('');setWide(e.target.value==='wide');}}>
+        <option value="standard">4 µm · Standard</option>
+        <option value="wide">4.5 µm · Extra side clearance</option>
+      </select></label>
+      {wide&&<p className="studio-muted">Moves both side absorbers 250 nm farther from the core. The core and source stay fixed. Fine meshes at 36 and 40 cells/µm require separate memory checks.</p>}
+    </>}
     <p className="studio-muted">Launch an Ey sheet into a straight guide. Open Studies &amp; results to adjust the mesh, run and inspect the final 3D field.</p>
     {target && (!probe ? <p role="status">Checking the selected worker…</p> : probe.available
       ? <p role="status">Available locally{probe.device_name?' · '+probe.device_name:''}</p>
@@ -46,7 +54,8 @@ export function GuidePlan({value}:{value?:GuideValidation}){
       <div key={label}><span>{label}</span><span>{n.toLocaleString()} / {total.toLocaleString()}</span>
         <progress aria-label={label+' used'} value={n} max={total}/></div>)}
     <span>{planning_memory_mib.toLocaleString()} MiB planning allowance</span>
-    {free&&<p>Large grid · Launch checks for {free.device/1024} GiB free GPU memory, {free.host/1024} GiB free RAM and {free.disk/1024} GiB free disk. A busy or undersized device stops the run.</p>}
+    {free&&free.device>8192&&<p>Launch checks require the listed free GPU, RAM and disk capacity immediately before allocation, including in Python and notebook runs.</p>}
+    {free&&free.device<=8192&&<p>Large grid · Launch checks for {free.device/1024} GiB free GPU memory, {free.host/1024} GiB free RAM and {free.disk/1024} GiB free disk. A busy or undersized device stops the run.</p>}
     {queue&&<div className="guide-reserve" aria-label="Queue admission">
       <strong>Free capacity to start in the queue</strong>
       {([['GPU',queue.gpu],['RAM',queue.host],['Disk',queue.disk]] as const).map(([label,n])=>
@@ -72,6 +81,8 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
   const limit=(k:Parameter,max:number)=>k==='resolution'&&target==='meep/gpu'?40:max;
   const valid=!!name.trim()&&fields.every(([k,,min,max,step])=>selected.settings[k]>=min&&selected.settings[k]<=limit(k,max)&&(step==='any'||Number.isInteger(selected.settings[k])));
   const check=useStudyAdmission<GuideValidation>(project,valid?selected:undefined,'/api/validate3d');
+  const {x,y,z}=project.geometry.domain;
+  const wide=x===8&&y===4.5&&z===4;
   const available=useModeTarget(true,0,nativeGuideTarget(selected.settings));
   return <form className="studio-form" onSubmit={e=>{e.preventDefault();if(valid&&check.data?.valid&&available?.available)onApply(selected);}}>
     <label>Study name<input required value={name} maxLength={120} onChange={e=>setName(e.target.value)}/></label>
@@ -81,13 +92,14 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
     {target==='meep/gpu'&&<p className="studio-muted">Use the default Ey sheet, final fields and whole cells on all three axes. Custom sources, point probes and modal planes require another target.</p>}
     {target==='meep/gpu'&&<fieldset className="guide-mesh">
       <legend>Mesh presets · 60 fs</legend>
-      <div>{[32,36,40].map(r=><button type="button" key={r}
+      <div>{(wide?[36,40]:[32,36,40]).map(r=><button type="button" key={r}
         aria-label={'Set fine mesh · '+r+' cells/µm · 60 fs'}
         aria-pressed={selected.settings.resolution===r&&selected.settings.duration_fs===60}
         onClick={()=>setParameters({...parameters,resolution:String(r),duration_fs:'60'})}>
         <b>{r} cells/µm</b><span>{Number((1000/r).toFixed(2))} nm spacing</span>
       </button>)}</div>
-      <p>36 and 40 require the 8 × 4 × 4 µm guide starter at 1.55 µm with the original materials, default sheet and 0.75 µm PML. These presets change only resolution and duration. Check convergence for your measurement.</p>
+      <p>36 and 40 require the 8 × 4 × 4 µm or 8 × 4.5 × 4 µm guide starter at 1.55 µm with the original materials, default sheet and 0.75 µm PML. These presets change only resolution and duration. Check convergence for your measurement.</p>
+      {wide&&<p>The 32 cells/µm mesh exceeds the general cell limit for this domain. The two fine presets have fixed geometry and time limits.</p>}
     </fieldset>}
     {target!=='meep/gpu'&&Number(parameters.resolution)>32&&<p role="alert">Use at most 32 cells/µm on this target.</p>}
     <div className="field-grid">{fields.map(([key,title,min,max,step])=><label key={key}>{title}

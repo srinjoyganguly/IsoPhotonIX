@@ -182,9 +182,9 @@ class Waveguide3DConfig(StrictModel):
             steps = meep_volume_steps(self.resolution, self.duration_fs)
         else:
             steps = math.ceil(self.duration_fs * .299792458 * self.resolution / (.99 / math.sqrt(3)))
-        from .solver_environment import (extended_grid, SMALL_CELLS, SMALL_UPDATES, CUDA_CELLS,
-                                         CUDA_STEPS, CUDA_FREE_MIB)
-        large = extended_grid(self.model_dump())
+        from .solver_environment import (planned_grid, SMALL_CELLS, SMALL_UPDATES, CUDA_CELLS,
+                                         CUDA_STEPS, guide_free_mib)
+        large = planned_grid(self.model_dump())
         cell_limit = CUDA_CELLS if large else SMALL_CELLS
         update_limit = CUDA_CELLS * CUDA_STEPS if large else SMALL_UPDATES
         if self.resolution > 32:
@@ -192,7 +192,7 @@ class Waveguide3DConfig(StrictModel):
             cell_limit, update_limit = cells, cells * steps
         return {"cell_limit": cell_limit,
                 "update_limit": update_limit,
-                "minimum_free_mib": dict(CUDA_FREE_MIB) if large else None,
+                "minimum_free_mib": guide_free_mib(large) if large else None,
                 "grid": grid, "cells": cells, "estimated_steps": steps, "cell_updates": cells * steps,
                 "grid_spacing_um": 1 / self.resolution,
                 "field_arrays_mib": round(cells * 6 * (8 if self.solver == "meep" else 4) / 2**20, 1),
