@@ -26,8 +26,8 @@ def power(y,r,phase=0):
 def inverse(t,r):
     # Returns optical depth, using a rationalised positive root.
     b = (1-r)**2
-    if np.any(t<=0) or np.any(t>power(1,r)):
-        raise ValueError('Outside nominal passive incoherent model')
+    if np.any(t<=0) or np.any(t>=(1-r)/np.sqrt(r)):
+        raise ValueError('Outside monotone inverse branch')
     return -np.log(2*t/(b+np.hypot(b,2*r*t)))
 
 
@@ -101,7 +101,7 @@ def check(w,k,nm,d,arms):
         # Include individual lines and a positive broadband average.
         for obs in (t,t.mean(axis=1)):
             obs = obs*(1-.03*sign)
-            lower,upper = 0.,64.
+            lower,upper = .5*np.log(r),64.
             for _ in range(54):
                 mid = (upper+lower)/2
                 above = power(np.exp(-mid),r)>obs
@@ -118,6 +118,8 @@ def check(w,k,nm,d,arms):
 
 def evaluate(root):
     plan = json.loads(src.checked(PLAN,PIN))
+    src.checked(PLAN.with_name('band-si30-inverse.json'),
+                '60c049a56f8a55d3b38e00a16e36c7ef00577043907bd44ea77848bf86aa4995')
     src.checked(Path(src.__file__),plan['reader'])
     src.checked(src.DOC/'wafer-si30-protocol.json',plan['wafer'])
     tables,_,_ = src.inputs(root,json.loads(src.checked(src.PLAN,plan['tables'])))
@@ -134,7 +136,7 @@ def evaluate(root):
             arms = {a:limits(w,k,nm,d,target,a) for a in 'ABC'}
             worst = np.maximum(worst,check(w,k,nm,d,arms))
             records.append(dict(anchor=bool(key=='J' and w[0]<=805 and w[-1]>=765),
-                mask=''.join(v[2] for v in arms.values()),
+                mask=''.join(v[2] for v in arms.values()), negative=[a for a,v in arms.items() if v[0]<0],
                 detail=[(a,b,x,y) for a,b,_,x,y in arms.values()] if nm in (810,830) else None))
         rows[f'{key}-{half}-{mode}'] = records
     return dict(protocol=PIN,script=sha256(Path(__file__).read_bytes()).hexdigest(),
