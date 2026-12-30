@@ -77,7 +77,7 @@ PYTHONPATH=src python -m isophotonix web --data-dir "$PWD"
 
 ### Inspect a section
 
-In **Design → 3D view**, choose **Section**. The axis selects the coordinate held fixed. For example, X gives a YZ section. Drag the slider, use the arrow keys or enter an offset in µm from the domain centre. **Through selection** moves the plane to the selected object's position along this axis. **Centre** restores zero. **Flip side** changes the retained half. The inequality beside the coordinate identifies the visible side.
+In **Design → 3D view**, choose **Section**. The axis selects the coordinate held fixed. For example, X gives a YZ section. Drag the slider, use the arrow keys or enter an offset in µm from the domain centre. **Through selection** moves the plane to the midpoint of the selected object's world bounds along this axis, including rotated and off-centre polygons. **Centre** restores zero. **Flip side** changes the retained half. The inequality beside the coordinate identifies the visible side.
 
 The area in µm² belongs to the selected visible solid's cut face. It includes all disconnected pieces and excludes holes. For the ring template, the plane X = 0 cuts two 0.50 × 0.22 µm rectangles for a total of 0.22 µm². The plane Z = 0 cuts an annulus. The viewer uses the displayed triangle mesh, so its area differs slightly from the analytic value for a circle. Coincidence with an outer face gives no new cut. Overlapping objects remain separate.
 

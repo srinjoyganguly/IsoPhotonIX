@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { connectedPorts, type GeometryDocument, type GeometryObject, type Vec3 } from './geometryModel';
+import { connectedPorts, sectionCentre, type GeometryDocument, type GeometryObject, type Vec3 } from './geometryModel';
 import {sectionHit,sectionPlane,sliceSolid,type Axis} from './geometrySection';
 import './GeometryViewport.css';
 
@@ -189,6 +189,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
   const [axis,setAxis] = useState<Axis>('x');
   const [offset,setOffset] = useState('0');
   const [positive,flip] = useState(false);
+  const [clipped,setClipped] = useState<Set<string>>(()=>new Set());
   const [areas,setAreas] = useState<Map<string,number>>(()=>new Map());
   const limit = document.domain[axis]/2;
   const numeric = Number(offset);
@@ -528,6 +529,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     const cut={axis,offset:cuttingAt,positive};
     const plane=cutting ? sectionPlane(cut) : null;
     engine.plane=plane;
+    const hidden=new Set<string>();
     const values=new Map<string,number>();
     engine.meshes.forEach((mesh,i)=>{
       const object=document.objects[i];
@@ -541,6 +543,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       if(!plane||!mesh.visible)return;
       const face=sliceSolid(mesh,cut);
       mesh.visible=face.visible;
+      if (!face.visible) hidden.add(object.id);
       if(!face.vertices.length)return;
       values.set(object.id,face.area);
       const geometry=new THREE.BufferGeometry();
@@ -554,6 +557,7 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
       cap.add(outline);
       engine.sections.add(cap);
     });
+    setClipped(hidden);
     setAreas(values);
     engine.render();
   },[cutting,axis,cuttingAt,positive,document,visibleConnections,attempt]);
@@ -606,11 +610,12 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     engine.controls.update(); engine.render();
   };
   const selected = document.objects.find(object => object.id === selectedId);
+  const middle = selected && cutting ? sectionCentre(selected,axis) : 0;
   return <section ref={frame} className="geometry-3d" aria-label="3D geometry viewport">
     <div className="geometry-3d-toolbar">
       <div className="geometry-camera-buttons" role="group" aria-label="Camera views">
         <button type="button" onClick={() => engineRef.current?.fit()} title="Fit the whole domain (F)">Fit view</button>
-        <button type="button" disabled={!selected?.visible} onClick={()=>engineRef.current?.fit(undefined,true)}
+        <button type="button" disabled={!selected?.visible || clipped.has(selected.id)} onClick={()=>engineRef.current?.fit(undefined,true)}
           title="Centre on the selected solid (Shift+F)" aria-keyshortcuts="Shift+F">Fit selection</button>
         <button type="button" onClick={toggleProjection} aria-pressed={orthographic}
           title="Parallel projection with an in-plane scale. Return to perspective to refit.">Orthographic</button>
@@ -644,8 +649,8 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
           }}/> µm</label>
         <button type="button" onClick={()=>flip(v=>!v)} title="Reverse the visible half" aria-pressed={positive}>Flip side</button>
         <button type="button" onClick={()=>setOffset('0')}>Centre</button>
-        <button type="button" disabled={!selected?.visible||Math.abs(selected.position[axis])>limit}
-          onClick={()=>selected&&setOffset(String(selected.position[axis]))}>Through selection</button>
+        <button type="button" disabled={!selected?.visible||Math.abs(middle)>limit}
+          onClick={()=>setOffset(String(middle))}>Through selection</button>
       </div>
       {!offsetValid&&<span role="alert">Use −{limit} to {limit} µm. Preview at {lengthText(cuttingAt)} µm.</span>}
       <div className="geo-section-summary" role="status">

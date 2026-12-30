@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import {
   createGeometryObject, createGeometryTemplate, createSlabPreview,
   parseGeometryDocument, serializeGeometryDocument, validateGeometryDocument,
-  evaluateMaterial, geometryBounds, upgradeToV2, detachComponent, connectedPorts, portRelation,
+  evaluateMaterial, geometryBounds, sectionCentre, upgradeToV2, detachComponent, connectedPorts, portRelation,
 } from './src/geometryModel.ts';
 import { commitDesign, deleteSelection, initialHistory, redoDesign, selectObject, undoDesign } from './src/designHistory.ts';
 import { packHistory, unpackHistory } from './src/designRecovery.ts';
@@ -400,6 +400,31 @@ test('horizontal and vertical cuts honour a through-hole and never bridge the vo
       assert.equal(side.visible,!positive);
       assert.equal(side.area,0);
     }
+  }
+});
+
+test('section centre follows displaced polygon vertices and their rotation',()=>{
+  const vertices=[{x:2,y:-.5},{x:3,y:-.5},{x:3,y:.5},{x:2,y:.5}];
+  const mesh=new THREE.Mesh(new THREE.ExtrudeGeometry(
+    new THREE.Shape(vertices.map(p=>new THREE.Vector2(p.x,p.y))),{depth:.22,bevelEnabled:false}));
+  for(const [rotation_deg,axis] of [[0,'x'],[90,'y']]){
+    mesh.rotation.z=rotation_deg*Math.PI/180;
+    const offset=sectionCentre({kind:'polygon',vertices,rotation_deg,size:{z:.22},position:{x:0,y:0,z:0}},axis);
+    assert.equal(offset,2.5);
+    assert.ok(Math.abs(sliceSolid(mesh,{axis,offset,positive:false}).area-.22)<1e-7);
+  }
+});
+
+test('decimal tangent faces are excluded on both sides even on a long guide',()=>{
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(1000,.2,.2));
+  for(const axis of ['y','z'])for(const positive of [false,true]){
+    for(const offset of [-.1,.1]){
+      const s=sliceSolid(mesh,{axis,offset,positive});
+      assert.equal(s.visible,positive===(offset<0));
+      assert.equal(s.area,0);
+      assert.deepEqual(s.vertices,[]);
+    }
+    assert.ok(sliceSolid(mesh,{axis,offset:.099999,positive}).area>199);
   }
 });
 

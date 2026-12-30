@@ -21,8 +21,14 @@ export function sliceSolid(mesh:THREE.Mesh, cut:Section) {
   const height = bounds.max.z-bounds.min.z;
   const z0 = bounds.min.z+mesh.matrixWorld.elements[14], z1 = z0+height;
   const result = {visible:true, vertices:[] as number[], area:0};
-  const scale = Math.max(1, bounds.max.length(),bounds.min.length(),Math.abs(offset));
-  const eps = 1e-10*scale;
+  // Position attributes store float32 coordinates. Bound the rounding along
+  // the cut normal, so the length of a straight guide never sets its Y tolerance.
+  const row = {x:0,y:1,z:2}[axis];
+  const world = mesh.matrixWorld.elements;
+  const extent = (key:Axis) => Math.max(Math.abs(bounds.min[key]),Math.abs(bounds.max[key]));
+  const projected = Math.abs(world[row])*extent('x') + Math.abs(world[row+4])*extent('y')
+    + Math.abs(world[row+8])*extent('z');
+  const eps = projected*2**-24 + 8*Number.EPSILON*Math.max(1,Math.abs(offset),Math.abs(world[row+12]));
   if (axis==='z' && (offset<=z0+eps || offset>=z1-eps)) {
     result.visible = positive ? offset<z1-eps : offset>z0+eps;
     return result;
@@ -71,10 +77,11 @@ export function sliceSolid(mesh:THREE.Mesh, cut:Section) {
   result.visible = positive ? max>eps : min< -eps;
   if(!result.visible || min>=-eps || max<=eps) return result;
   const spans:[number,number][]=[];
+  const along = Number.EPSILON*16*Math.max(1,extent('x'),extent('y'),Math.abs(world[12]),Math.abs(world[13]));
   for(const [a,b] of segments.sort((l,r)=>l[0]-r[0])){
     const last=spans.at(-1);
-    if (last && last[1]>=a-eps) last[1]=Math.max(last[1],b);
-    else if (b-a>eps) spans.push([a,b]);
+    if (last && last[1]>=a-along) last[1]=Math.max(last[1],b);
+    else if (b-a>along) spans.push([a,b]);
   }
   const point = (s:number,z:number) => axis==='x' ? [offset,s,z] : [s,offset,z];
   for(const [a,b] of spans){

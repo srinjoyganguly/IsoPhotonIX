@@ -234,6 +234,11 @@ export function validatePolygon(vertices: unknown, holes: unknown): { vertices: 
   return { vertices: outer, holes: rings };
 }
 
+export function sectionCentre(object: GeometryObject, axis: keyof Vec3) {
+  const {min,max} = geometryBounds(object);
+  return (min[axis]+max[axis])/2;
+}
+
 /** Actual world-space bounds, including off-centre polygon vertices. */
 export function geometryBounds(object: GeometryObject): { min: Vec3; max: Vec3 } {
   let min: Vec3, max: Vec3;

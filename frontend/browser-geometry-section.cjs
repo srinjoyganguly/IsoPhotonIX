@@ -49,6 +49,12 @@ module.exports = async (page, origin) => {
   const area=Number((await section.innerText()).match(/Ring core · ([\d.]+) µm²/)[1]);
   assert(Math.abs(area-Math.PI*(1.6**2-1.1**2))<.002);
   const offset=section.getByLabel('Section offset (µm)');
+  await offset.fill('-0.5');
+  await section.getByText('Z ≤ -0.5 µm').waitFor();
+  await page.locator('button:disabled').filter({hasText:'Fit selection'}).waitFor();
+  await button('Through selection').click();
+  assert.equal(Number(await offset.inputValue()),0);
+  await button('Fit selection').click();
   await offset.fill('8');
   await section.getByRole('alert').waitFor();
   await offset.press('Enter');
