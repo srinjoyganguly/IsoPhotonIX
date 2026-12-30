@@ -1,0 +1,31 @@
+{
+  "scope": "Additional explicit Meep CUDA sheet presets for the 8 x 4 x 4 um starter only. One NVIDIA board under the per-user lock, double-precision PyMeep 1.37.0. Keep every existing limit for other configurations. No general fidelity or performance claim.",
+  "cases": [
+    {
+      "name": "fine36",
+      "size": [
+        8,
+        4,
+        4
+      ],
+      "resolution": 36,
+      "pml": 0.75,
+      "steps": 1296
+    },
+    {
+      "name": "fine40",
+      "size": [
+        8,
+        4,
+        4
+      ],
+      "resolution": 40,
+      "pml": 0.75,
+      "steps": 1440
+    }
+  ],
+  "fixed": "Use the previous 32/um control and its unchanged 60 fs drive at 1.55 um. A 0.75 x 0.50 um core, n=2, on n=1.44 substrate. PML 0.75 um. Sheet at x=-2.75 um with four-cycle linear turn-on, Ey only, amplitude 1. Courant 0.5. Stop at 18 um/c. Same wave form and physical source. Controls independently construct the guide and clock outside the application.",
+  "standalone": "First run a single-thread CPU reference for each with CUDA hidden and resumable field checkpoints every 3 um/c. Time every segment including checkpoint cost. Then fresh native CUDA per grid. Require exactly equal double-precision Ex,Ey,Ez,Hx,Hy,Hz,epsilon,x,y,z arrays and dtype/shape. All CUDA steps with no fallback, one upload and download, nonzero downstream |Ey| > 1e-6. Record the CPU reference time separately, even if slower than the existing 300 s interactive limit. CPU references are offline.",
+  "product": "Only after standalone success, test both presets through the app CLI twice each. Compare six delivered arrays bitwise to direct CPU results, all backend checks as above, plus successful registered replay and capacity checks. All NVIDIA trials must satisfy wall <300 s, sampled peak board increase and peak host RSS each <4096 MiB. Require >=8192 MiB free on host and GPU and 1024 MiB disk at admission. Verify largest via installed web UI, cancellation and restart, volume readback, export and detached script and notebook cells. No raised general cap.",
+  "mesh": "Separate diagnostic at 18 um/c on all three CPU grids. Trilinearly sample Ey along the guide centre y=z=0 at x=0:0.025:2.5 um, outside source and absorber. Cross-check with independent sequential linear interpolation. Test relative L2 of signed real trace and relative change in its mean square (a field statistic, not a power), each <=5% versus the finer result for adjacent and endpoint pairs. No alignment, amplitude correction or inference of asymptotic order. Report any failure independently from bitwise implementation parity."
+}
