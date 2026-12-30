@@ -108,6 +108,24 @@ JAX_PLATFORMS=cuda,cpu python -m scripts.run_metric_taper_refinement \
 
 Each GPU worker takes the local lock and checks hardware placement. Matching completed stages are reused. For archives produced by an earlier worker revision, use the analysis-only option below. For a new GPU acquisition, set `--data` to a fresh local directory and place the output under its `taper-interior-40nm` subdirectory. To re-reduce both pairs of existing E/H archives, append `--analysis-only` to the last command, choose a distinct output file and use `JAX_PLATFORMS=cpu`. To inspect the arithmetic directly from Git without a GPU or raw archives, run `python -m unittest discover -s tests -p test_metric_taper_refinement.py`.
 
+## Testing a predicted return on a withheld grid
+
+The [new test](verification/finite-fiber-axial35-protocol.json) keeps the later 16 nm vertical sampling band through the 160 nm etch. The older 40 nm case above used a different vertical grid. On this common band, the [40 and 30 nm results](verification/finite-fiber-axial30.json.gz) determine two complex constants per wavelength. If a prompt reflection interferes with light travelling down and back through the taper, the return should be a + b exp(2iφ), where φ is the signed one-way phase change predicted from the actual Yee grid. We [froze the prediction](verification/finite-fiber-axial35-forecast.json) before acquiring the 35 nm reference and device fields. No measured phase was corrected.
+
+**The return model passed at the withheld pitch.** All five absolute complex errors were ≤0.003463 against 0.005. Their RMS was 0.002276, compared with 0.004770 for one transit, 0.006991 for interpolation in squared pitch and 0.007098 or 0.010070 for retaining 30 or 40 nm. This supports the two-transit dependence at one new pitch. It cannot locate the reflection. The local modal solver also warned that it did not apply subpixel averaging.
+
+| Wavelength (nm) | 35 nm guide power (%) | Error vs Tidy3D (pp) | Guide phase 40→35 (rad) | Guide phase 35→30 (rad) | Predicted return error at 35 nm |
+|---:|---:|---:|---:|---:|---:|
+| 1500 | 9.645 | +2.535 | −1.1258 | −0.9540 | 0.001236 |
+| 1525 | 27.354 | +1.449 | −1.0608 | −0.8937 | 0.003303 |
+| 1550 | 36.506 | −1.513 | −0.9980 | −0.8390 | 0.003462 |
+| 1575 | 26.011 | −1.437 | −0.9415 | −0.7907 | 0.000896 |
+| 1600 | 12.417 | +0.289 | −0.8817 | −0.7561 | 0.000825 |
+
+**The meshes still disagree.** Both adjacent comparisons pass all five 1 pp guide-power checks and fail all five 0.10 rad phase checks. Both the native and common 20 nm projections follow the predicted phase changes to 0.00834 rad. Each pair meets the raw 0.005 complex reflection tolerance only at 1500 and 1600 nm. Return phases pass 3/4 then 4/4, with 1600 nm below the amplitude floor. Against the digitised Tidy3D power, 4/5 points pass ±2 pp nominally. Only 1525, 1575 and 1600 nm pass throughout the ±0.08 dB digitisation interval.
+
+[Signed spectra, clocks, masks and budgets](verification/finite-fiber-axial35.json.gz) cover 22,310,000 cells, 16,667 reference and 70,000 device steps of 36 as. To review retained data in the pinned grating environment use `python -m scripts.review_metric_axial35 "$base" result.json.gz` with a new output path. The stage wall clock after a restart covers the last process. CUDA events and synchronised times include all completed windows.
+
 ## Changing only the vertical sampling through the etch
 
 The [registered comparison](verification/finite-fiber-etch-z-protocol.json) keeps the 160 nm etch and 100 nm residual slab. Both runs use the same refined taper grid in x. Only the layer from z = 100 to 260 nm changes, from eight 20 nm cells to ten 16 nm cells. This tensor-product mesh also resamples the same heights in the strip and taper. The experiment therefore measures sensitivity to vertical discretization across the chip. It cannot attribute a change to the grating teeth alone.
