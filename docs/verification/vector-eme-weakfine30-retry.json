@@ -1,0 +1,7 @@
+{
+ "rejected":"At r48 the 460 to 500 nm prism failed epsilon by up to 1.3228895650030381e-6 on each of the three negative-x cuts (20 samples per cut above 1e-6). No propagated fields on this mask.",
+ "order":"For the same r48 prism first tighten subpixel integration to tolerance 1e-10 and maximum 1000000. If any of the six cuts fails in either direction, retain these settings and subdivide each 3 um horizontal edge into two equal collinear parts on both junctions and reference straights. If still rejected try four equal parts. Only the first completely passing family advances. Unchanged physical vertices and cell. Retain every fine30 and parent gate including absolute epsilon difference <=1e-6. No step before matched sources and propagation checks.",
+ "failure":"a21e2227bb561f6054bd5b5e79cfc5da3bd614b71d78f041b02c734e08f950a2",
+ "worker":"623f4498c741fa19129a4672eff3126ed03205cec17be46d5a82569255c25af8",
+ "reference":"3ff8ffecc034d38ff8d5a8588b7cbb2900054dcbe9ffa7206c322b22e3ea8f1a"
+}
