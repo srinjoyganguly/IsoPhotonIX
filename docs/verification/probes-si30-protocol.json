@@ -1,0 +1,6 @@
+{
+ "parent":"9269c693f01635720b38ce7caa6b5ad11c8a5efeb4d1455dc8ec91718157aed3",
+ "scope":"Alias tests suggest a sign flip from residuals in the lower frequency channel. Avoid angular quadrature. Solve exactly for three combinations of the original Cartesian north, south and east samples. No angular-order or physical gain inference.",
+ "trial":"Each mesh and training window separately, fit each combination to one damped line plus constant by variable projection from the triplet starts. Restore each subset of training residuals (bits 1,2,4 in ascending branch order). Also restore 25,50,75% of only the first residual. Reapply the original two triple estimators. Predict the original fields without supplying any residual outside training.",
+ "gate":"Require exact all-in sign replay, valid branches and no new nonpositive lines. At r32 start 60 require positive upper single-line estimate, negative upper pencil estimate iff bit 1 present and strictly decreasing upper pencil rate across the five fractional steps. Retain original and late 5% held-out errors. Any failure prevents full confirmation."
+}
