@@ -81,6 +81,8 @@ OPTIONAL = {"p_cluster", "cluster", "p_wide_radiation", "wide_radiation", "p_sec
 
 # Preserve the byte-exact original JSONs for offline scientists while keeping the installed package compact.
 PACKED_MEASUREMENTS = {
+    'vector-eme-radiation-completeness.json': (56981, 'dfb68bd97cffee7d9cbcd16f9a7d8ef8f24147f04139c614ee54b6cab74d73f8'),
+    'vector-eme-junction-lower-bound.json': (20166, 'ca07585e2a7c6c0348e0042a1c5686bf826777ad17e4e2889b881b1673eb3506'),
     'vector-eme-open-radiation-basis.json': (44387, '274cfb245cc977c91bfe106a0b120677e1427106f4c7b7e1792b670f6cb9e987'),
     'vector-eme-open-port-identity.json': (16263, '86d3ddab4270ddea0b729a71063bc157621680371cf5af25d3adc1bab135bfea'),
     'vector-eme-continuous-solids.json': (15778, '9d2ca20a68b1e3a549076d87767787440ea62383fffae69ae0070e20ce9deb02'),

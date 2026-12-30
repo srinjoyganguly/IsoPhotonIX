@@ -31,8 +31,9 @@ def main():
         return
     if a.output is None:p.error("Select the compact public result file.")
     parent_bytes=original_measurement_bytes(CENTERED)
-    parent=json.loads(parent_bytes);anchor=json.loads(PREVIOUS.read_bytes())
-    if parent["previous_pool_sha256"]!=digest(PREVIOUS):raise ValueError("Original registered near-cutoff pool changed.")
+    anchor_bytes=original_measurement_bytes(PREVIOUS)
+    parent=json.loads(parent_bytes);anchor=json.loads(anchor_bytes)
+    if parent["previous_pool_sha256"]!=sha256(anchor_bytes).hexdigest():raise ValueError("Original registered near-cutoff pool changed.")
     windows=[]
     for native,old in zip(anchor["windows"],parent["windows"]):
         if old["span_um"]!=native["span_um"]:raise ValueError("Different physical transverse boxes.")

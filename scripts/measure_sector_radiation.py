@@ -1,5 +1,6 @@
 """Acquire and test independently eligible true open Maxwell modes in the weak-guide mirror sector."""
 import argparse
+from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
 import json
@@ -7,6 +8,7 @@ import json
 import numpy as np
 
 from backend.open_vector_modes import solve_vector_section
+from backend.vector_eme_evidence import original_measurement_bytes
 from backend.vector_eme import port_power
 from scripts.measure_complete_radiation_pool import digest,evaluate,matrix,parity
 from scripts.probe_open_radiation_basis import joint,load_bases,original
@@ -146,8 +148,9 @@ def main():
         acquire(a.raw,a.window)
     else:
         if a.output is None:p.error("Select the public compact result path.")
-        previous=json.loads(PREVIOUS.read_bytes())
-        report=dict(protocol_sha256=digest(PROTOCOL),previous_pool_sha256=digest(PREVIOUS),
+        previous_bytes=original_measurement_bytes(PREVIOUS)
+        previous=json.loads(previous_bytes)
+        report=dict(protocol_sha256=digest(PROTOCOL),previous_pool_sha256=sha256(previous_bytes).hexdigest(),
                     windows=[reduce_window(a.raw,w) for w in previous["windows"]])
         a.output.write_text(json.dumps(report,separators=(",",":"),allow_nan=False)+"\n")
 

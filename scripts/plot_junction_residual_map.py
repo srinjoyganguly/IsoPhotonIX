@@ -11,12 +11,13 @@ from matplotlib.colors import LogNorm
 from matplotlib.patches import Rectangle
 import numpy as np
 
+from backend.vector_eme_evidence import original_measurement_bytes
 from scripts.measure_junction_lower_bound import masks,partition
 
 
 def plot(raw,records,output):
     study=json.loads((records/"vector-eme-matched-third-r32.json").read_bytes())
-    bound=json.loads((records/"vector-eme-junction-lower-bound.json").read_bytes())
+    bound=json.loads(original_measurement_bytes(records/"vector-eme-junction-lower-bound.json"))
     checked=next(c for c in bound["cases"] if c["mesh"]==32)
     fields=[[],[]]
     for mode in study["native_modes"]:
