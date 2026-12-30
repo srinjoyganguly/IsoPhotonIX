@@ -1,0 +1,25 @@
+{
+  "question": "Does a rigid change in vertical sampling explain the 5.30 nm blue motion between the two finest matched-wall meshes? At r28 the 180 nm rail spans 5.04 steps. At r24 it spans 4.32. At zero shift the r28 slab almost coincides with complete layers of tangential E dual cells. Constant dielectric indices and all lateral dimensions stay fixed.",
+  "intervention": "For the same +0.5 x registration, move the entire dielectric stack from +0.5 to 0 z cells. Rebuild the same reciprocal matched wall, pulse, eigenmodes and both straight references. Relative vertical position to the fixed absorbing layers also changes by half a step. This is a numerical sensitivity experiment. It cannot identify a unique microscopic scattering channel or adjust fabrication dimensions.",
+  "parents": {
+    "24": [
+      "04dcccff5efda250ac285a3b7f28c891207a380f8fead50e29ff07e78ffba181",
+      "cbe48ccd62f116caf3b190d77e041e8836ac259d3094050ebb38bc9d83928c2e",
+      "702f7dd538f451f3a247e4fcd74e499f5194ac27283142cf1aa22b5ca8f09541",
+      "5e112b6e55a43744857e5d0511996fdb99769f057bdd295f8cf6a31d1e14a482",
+      "a9a51fec112085730d800d2b82167da270a7a6975741b24a1212649814e4e012"
+    ],
+    "28": [
+      "36005031a910220aefaa53274e7f8248537f0f6b64c84f12e5f6b32c216969d4",
+      "80ceb3edc8c31e907b7efbd55dffe755f9027221a5950db2dc0638ced78ad904",
+      "361d29d56dab2cc0ea0d0312b8c07bfc76fb4456d4d047ab0aaa857cd3d370d2",
+      "a018cd9d02fa36207b6d42fd8ab08fe5ab44a8a7292e476478d9e9fb20c77d55",
+      "21ac5a40a11e6c47847e0d3d71e34881f2dd2de355ce50f41fd104553d8331bd"
+    ]
+  },
+  "hash_order": "SHA256 of frozen manifest, CPU certificate, loaded +x half, lower and upper reference receipts. Require the referenced raw digests.",
+  "forecast": "Before GPU launch evaluate both z samplings at the filed mode wavelength 1548.387 nm using ring_vertical_registration.case. Use both 1.45/1.65 um crop radii, ±3.1 um ideal bend signs and the full Yee time/axial correction in the straight rail. Predict delta lambda in nm = 1000 * lambda_parent_um * (n_zero - n_half) / n_g. Combine the discrete straight prediction with the difference of ideal bend corrections n_bent - n_straight_continuous. Report the straight-only prediction too. Use all previously measured parent adjacent group indices from that mesh via 2*pi*R and the three parent peak reciprocal wavelengths, no tuning. Keep the signs, full ranges and separate predictions against no motion.",
+  "controls": "Require unique guided TE, previous tracking checks in both signs, max epsilon error 2e-5, and change across crops <=0.0008 index. Reconstruct the new vertical material before propagation. For each straight reference compare measured beta change at the filed mode wavelength with the full discrete prediction using every prefix. Limit absolute effective-index error to 0.0005. The guided correction is a hypothesis about a loaded ring. Retain failed predictions.",
+  "gpu": "Run r28 then r24 as capacity and time permit. Same source clock, geometry, time, 134360 or 156753 loaded steps, 6296 or 7344 straight steps respectively. Repeat both smaller-mesh memory stages with the new geometry, enforce the matching original thermal and memory checks, one locked NVIDIA device, positive CUDA events and zero allocation failures. Verify raw files at every stage. Checkpoint the loaded trajectory in addition to the three native stage receipts. Require restart equivalence before any restart is trusted.",
+  "evaluation": "Report all three peak wavelengths and powers, signed powers and phases at both central peaks and 1550.092077 nm, identical 1003 wavelength DFT grid, 80/90/100 percent windows, native masks and temporal qualification, common +/-3.85 um port planes. Require each central line qualified. A prediction passes only if both ends of its range are within 0.30 nm of the observed motion. Require <=0.30 nm central change, <=0.02 absolute power changes and <=0.10 rad phase differences at every eligible bin. Retain exclusion counts and weak channels. Compute D=(zero28-zero24)-(half28-half24) in nm. If the same-signed reduction of the blue drift is >=50% without sign reversal, report partial sensitivity. Even then require zero-pair agreement to the original limits. Never choose the registration closest to the vendor. No extrapolation."
+}
