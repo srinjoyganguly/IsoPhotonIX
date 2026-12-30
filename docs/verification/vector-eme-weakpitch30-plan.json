@@ -1,0 +1,6 @@
+{
+ "observation":"Nominal 32/80 straddles the light line over 5,6.5,8 um. Upstream https://github.com/NanoComp/meep/blob/master/src/mpb.cpp (lines 250-279,311-326,435-437 when checked) suggests linear interpolation and rounding each dimension up to a product of 2,3,5,7 after nearest integer rounding. Check the installed CPU build independently.",
+ "test":"Keep the weakcut30 cell and all source gates. Repeat 32/80 apertures 5,6.5,8 and add 6 um on both simulation meshes at MPB 80. Also test 32/64 and 32/160 at 6.5 um and 32/78.75 at 6.5 um for the adjacent 512-count control. Record all failures. Require repeated first indices within 1e-6 and joint overlap >=0.999999.",
+ "prediction":"For band 1 sample all four tangential components on both transverse axes, y varying at z=0.0625 and z varying at y=0.1875. The predicted periodic grid must reproduce independently sampled midpoints with relative L2 error <=1e-10 on each axis. Both neighbouring counts and the nearest requested count when distinct must exceed 1e-8. Report the observed pitch separately from the requested resolution. No propagation or reinterpretation of old decisions.",
+ "pins":["803121065d14b2b73cd6cc3dc5425065181c1c8c54fee7da468dad5f22bd4845","fe5444aa52a2ee93452db135f651778913350b2cfaaa5f1d61f25041fb765395"]
+}
