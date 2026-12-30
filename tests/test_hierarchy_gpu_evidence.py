@@ -14,6 +14,29 @@ class HierarchyEvidenceTests(unittest.TestCase):
     def setUpClass(cls):
         cls.root=Path(__file__).resolve().parents[1]
 
+    def test_plain_and_packed_cuts_are_byte_identical_and_bound(self):
+        from backend.hierarchy_gpu_evidence import CUTS, cut_bytes
+        for name in CUTS:
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                plain, packed = root/name, root/(name+".gz")
+                plain.parent.mkdir(parents=True)
+                data = cut_bytes(self.root,name)
+                plain.write_bytes(data)
+                self.assertEqual(cut_bytes(root,name), data)
+                packed.write_bytes(gzip.compress(data))
+                self.assertEqual(cut_bytes(root,name), data)
+                plain.write_bytes(data[:-1])
+                with self.assertRaisesRegex(ValueError, "Conflicting"):
+                    cut_bytes(root,name)
+                plain.unlink()
+                packed.write_bytes(gzip.compress(data+b"x"))
+                with self.assertRaisesRegex(ValueError, "Changed"):
+                    cut_bytes(root,name)
+                packed.write_bytes(gzip.compress(data)[:-2])
+                with self.assertRaisesRegex(ValueError, "Invalid compressed"):
+                    cut_bytes(root,name)
+
     def test_native_ports_source_and_checks(self):
         result=verified_result(self.root)
         self.assertEqual(len(result["samples"]),48)
@@ -24,7 +47,7 @@ class HierarchyEvidenceTests(unittest.TestCase):
     def test_immutable_sources_survive_future_solver_edits(self):
         with tempfile.TemporaryDirectory() as where:
             root=Path(where)
-            names={CAPSULE,CUT16,FLUX[16],FLUX_PROTOCOL,RESULT,"examples/hierarchical-coupler/design.gds","examples/hierarchical-coupler/direct-em.json",
+            names={CAPSULE,CUT16+".gz",FLUX[16],FLUX_PROTOCOL,RESULT,"examples/hierarchical-coupler/design.gds","examples/hierarchical-coupler/direct-em.json",
                    "docs/verification/hierarchy-fdtdx-protocol.json","backend/adapters/fdtdx3d_adapter.py"}
             for name in names:
                 (root/name).parent.mkdir(parents=True,exist_ok=True)
@@ -40,7 +63,7 @@ class HierarchyEvidenceTests(unittest.TestCase):
     def test_phase_and_source_tampering_fail_closed(self):
         with tempfile.TemporaryDirectory() as where:
             root=Path(where)
-            for name in (*NATIVE_FILES,RESULT,CUT16,CAPSULE,FLUX[16],FLUX_PROTOCOL):
+            for name in (*NATIVE_FILES,RESULT,CUT16+".gz",CAPSULE,FLUX[16],FLUX_PROTOCOL):
                 (root/name).parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(self.root/name,root/name)
             result=json.loads((root/RESULT).read_bytes())

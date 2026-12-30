@@ -3,6 +3,7 @@ from collections import Counter
 from hashlib import sha256
 from io import BytesIO
 import gzip
+import zlib
 import json
 import math
 from pathlib import Path
@@ -70,8 +71,37 @@ def source_files(root, refined=False):
     return {path:(root/path).read_bytes() for path in names}
 
 
+CUTS = {
+    CUT16: (76158, "e55778f713f1575c441b988f198038952c38b720d22f131e80e4b6ab44eef0b0"),
+    CUT20: (93570, "226502ecb06d0bc1ecbfebe1d6903e397b803bdca941836f3db34f2b01081f1b"),
+}
+
+
+def cut_bytes(root, name):
+    """Read the same original field table in a distribution or a plain export."""
+    size, digest = CUTS[name]
+    path = root/name
+    packed = root/(name+".gz")
+    if packed.is_file():
+        if packed.stat().st_size > size+1024:
+            raise ValueError("Unexpected packed field table size.")
+        try:
+            with gzip.open(packed, "rb") as stream:
+                data = stream.read(size+1)
+        except (OSError, EOFError, zlib.error) as exc:
+            raise ValueError("Invalid compressed field table.") from exc
+        if path.exists() and (path.stat().st_size != size or path.read_bytes() != data):
+            raise ValueError("Conflicting plain and compressed field tables.")
+    else:
+        with path.open("rb") as stream:
+            data = stream.read(size+1)
+    if len(data) != size or sha256(data).hexdigest() != digest:
+        raise ValueError("Changed transverse field measurements.")
+    return data
+
+
 def read_field_cuts(root, file, stages, mask, ports, wavelengths, resolution):
-    cuts=json.loads((root/file).read_bytes())
+    cuts=json.loads(cut_bytes(root, file))
     archive={s["name"]:s["archive_sha256"] for s in stages}
     if (cuts["mask_sha256"]!=mask or cuts["resolution"]!=resolution or cuts["ports"]!=ports or cuts["wavelength_um"]!=wavelengths
             or cuts["component"]!="Ey" or cuts["reference_sha256"]!={p:archive[p+"-reference"] for p in ports}):
@@ -170,7 +200,7 @@ def _verified_coarse(root):
 def verified_result(root, resolution=16):
     original=_verified_coarse(root)
     if resolution==16:
-        original["available_meshes"]=[16,20] if (root/FINE).is_file() and (root/CUT20).is_file() else [16]
+        original["available_meshes"]=[16,20] if (root/FINE).is_file() and ((root/CUT20).is_file() or (root/(CUT20+".gz")).is_file()) else [16]
         return original
     if resolution!=20:
         raise ValueError("Supported measured GPU grids are 16 and 20 cells per micrometre.")
@@ -314,7 +344,7 @@ def replay_bundle(root,resolution=16):
     if resolution==20:
         resources+=(FINE,CUT20,RELATIVE_PROTOCOL,FLUX[20])
     for path in resources:
-        files[path]=(root/path).read_bytes()
+        files[path]=cut_bytes(root,path) if path in CUTS else (root/path).read_bytes()
     files["review.py"]=Path(__file__).read_bytes()
     files["replay.py"]=REPLAY.replace("ARCHIVE_RESOLUTION",str(resolution)).encode()
     book=dict(nbformat=4,nbformat_minor=5,metadata={"kernelspec":{"name":"python3","display_name":"Python 3","language":"python"}},
