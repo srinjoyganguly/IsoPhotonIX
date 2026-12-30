@@ -1,0 +1,13 @@
+{
+ "aim":"Recompute the junction and 20 um phase together. Retain all weak30 decisions and original meshes. No fitted face term or replacement of a failed result. Same ports, signs and units. Separate numerical experiment, no radiation or full-S release.",
+ "grid":"Common quarter-domain even-even staggered Maxwell, PEC outside 16 um square, coordinate derivative 1+3i(max(0,x-6)/2)^3 on each half-axis. Per n=48,72 layers across 220 nm, use 1-(1-t)^1.5 on uniform t from centre to 230 nm and 110 nm, nearest integer proportional cell counts. Between 230 and 250 nm use cosine clustering with round(n*0.03/0.22) cells. Grow exterior pitch x1.11 to 90 nm cap and merge last fraction below 0.4 pitch. Both widths share every line.",
+ "control":"Before scattering require raw uniform-box discrete TM index within 1e-9, lossless common-grid guide indices within 1e-9 of prior Yee assembly on these axes, unit signed flux, area errors <=1e-12, r32 signed overlaps >=0.95 and margin >=0.05, eigen and separate E,H first-order relative residuals <=1e-7, electric PML fraction <=0.005, -20 Im beta <=1e-5. Predict full index diameter per guide <=0.000080 including original upper FEM and Yee levels and both common grid sizes.",
+ "solve":"Mass-scale both tangential fields, reuse weak30 block Krylov with the analytical curl-gradient cancellation before assembly. Rotated inverse root by 96-point Gauss-Legendre t=36((1+x)/(1-x))^2 and 144-point replay at scale 48. Require scalar errors <=1e-7 for real and imaginary beta from 0.3 to 10000 per um. Retain weak30 residual, replay, E/H projection, flux, reciprocity, mesh and both aligned Meep gates for each mesh. Preserve all failures.",
+ "pins":{
+  "scripts/solve_weak30.py":"dde16e2db76b0156af4fb189f5e24cc060cea914b1fffccdb8e70c9576bae46a",
+  "scripts/measure_weak_index.py":"4458c4845dfa7108a0bb9103252d2d3fe97a9a64d83dc19d3c057072ab355f78",
+  "scripts/review_weak_index.py":"7fb26e9fa53f49bc92978d7c0844136b7fe80e42e580ab964a4a7a04125180a5",
+  "docs/verification/vector-eme-index.json.gz":"a7ee88e5f0ec3db75d9efb9edbaa0cb85487234748fc3efc8a92515750e26ebe",
+  "docs/verification/vector-eme-weak30-protocol.json":"97f255c79b485cb38725198fc9585890d46f0b90a41d07caecbf6821806be9aa"
+ }
+}
