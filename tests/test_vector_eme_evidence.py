@@ -202,7 +202,15 @@ class VectorEvidenceTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"signed native fields"):
                 verified_summary(raw,records)
 
-    def test_two_packed_records_export_the_identical_original_numerical_bytes(self):
+    def test_changed_protocol_cannot_enter_a_fresh_archive(self):
+        for key, expected in (("p_open","open-boundary protocol"),("p_tidy","single-target protocol")):
+            raw, data = read_records(Path(__file__).resolve().parents[1]/"docs"/"verification")
+            data[key]["question"] += " (edited)"
+            raw[RECORDS[key]+".json"] = json.dumps(data[key]).encode()
+            with self.assertRaisesRegex(ValueError, expected):
+                verified_summary(raw, data)
+
+    def test_packed_records_export_the_identical_original_numerical_bytes(self):
         import gzip
         from hashlib import sha256
         from backend.vector_eme_evidence import PACKED_MEASUREMENTS,original_measurement_bytes
@@ -218,6 +226,20 @@ class VectorEvidenceTest(unittest.TestCase):
                 packed=logical.with_suffix('.json.gz')
                 packed.write_bytes(gzip.compress(contents,mtime=0))
                 self.assertEqual(original_measurement_bytes(logical),contents)
+                logical.write_bytes(contents)
+                self.assertEqual(original_measurement_bytes(logical),contents)
+                logical.write_bytes(contents+b" ")
+                with self.assertRaisesRegex(ValueError,"disagree"):
+                    original_measurement_bytes(logical)
+                logical.unlink()
+                damaged = bytearray(packed.read_bytes())
+                # Reserved DEFLATE block type. Also check an incomplete footer.
+                broken = damaged[:-1]
+                damaged[10] |= 6
+                for payload in (damaged, broken):
+                    packed.write_bytes(payload)
+                    with self.assertRaisesRegex(ValueError,"cannot be decoded"):
+                        original_measurement_bytes(logical)
                 packed.write_bytes(gzip.compress(contents[:-1]+b' ',mtime=0))
                 with self.assertRaisesRegex(ValueError,'original measured bytes'):
                     original_measurement_bytes(logical)

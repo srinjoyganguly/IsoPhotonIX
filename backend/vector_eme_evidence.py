@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 import zipfile
+import zlib
 
 
 # The running service and the exported reviewer must use the same implementation,
@@ -100,7 +101,7 @@ def original_measurement_bytes(path):
         try:
             with gzip.open(packed,"rb") as stream:
                 data=stream.read(size+1)
-        except (OSError,EOFError) as exc:
+        except (OSError,EOFError,zlib.error) as exc:
             raise ValueError("The packed native optical record cannot be decoded.") from exc
         if path.is_file() and path.read_bytes()!=data:
             raise ValueError("Local plain and packed optical measurements disagree.")
@@ -600,6 +601,16 @@ def source_hashes(raw):
 
 def verified_summary(raw, measurements):
     hashes = source_hashes(raw)
+    # The aggregate open-boundary record omits the registration digest.
+    # All eight open-pml acquisition receipts carry this same protocol.
+    if "open" in measurements and hashes[RECORDS["p_open"]+".json"] != (
+            "645397503755d39bb763cb16527b1d3eed2745ff3b7f5ce4f58ca7fc9258f3db"):
+        raise ValueError("The open-boundary protocol differs from the eight Meep acquisitions.")
+    cases = measurements["tidy"]["cases"]
+    if len(cases) != 4 or any(len(case["measurements"]) != 2 or any(
+            item["config"].get("protocol_sha256") != hashes[RECORDS["p_tidy"]+".json"]
+            for item in case["measurements"]) for case in cases):
+        raise ValueError("The single-target protocol differs from the Tidy3D mode measurements.")
     protocol_hash = hashes[RECORDS["p0"]+".json"]
     if any(measurements[k]["protocol_sha256"] != protocol_hash for k in ("original","matched")):
         raise ValueError("The recorded periodic acquisition protocol differs from the supplied protocol.")
