@@ -3,3 +3,15 @@
 Retrospective after 5a3d62b. Test every fixed convex mixture of axis, diagonal and 2:1 shifts. Require ≤0.30 nm error for both meshes, all matched crops and group indices and every phase combination. Test registered shifts, then final fine extrema, then all nine fine window pairs. Eliminate diagonal weight pairwise between its lower and upper bounds. Report the remaining 2:1 interval per mesh and jointly. No weight selection or change to any earlier score.
 
 `python -m scripts.ring_mix30 datasets` on one SciPy CPU thread. Reversed bounds mean empty.
+
+## Results after 2bea0f7
+
+| Shifts (joint count) | 24 cells/µm | 28 cells/µm | Both |
+|---|---|---|---|
+| Registered (32) | 0–0.816721 | 0–1 | 0.111457–0.816721 |
+| Fine final (32) | 0–0.791401 | 0–1 | 0.123333–0.791401 |
+| Fine all (288) | 0–0.789006 | 0–1 | 0.148341–0.789006 |
+
+Extrema suffice for all windows because each test is affine. A separate linear programme using all raw indices and finite-difference peak estimates agrees within 1.59 × 10⁻⁹ in weight.
+
+Within each unrounded joint interval, a compatible diagonal fraction exists for every 2:1 weight. This test leaves a common mixture possible. It cannot identify physical weights or explain the loaded-ring motion. The two-direction and withheld harmonic failures stand.
