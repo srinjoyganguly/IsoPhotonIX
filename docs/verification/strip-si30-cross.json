@@ -1,0 +1,6 @@
+{
+  "intent": "Separate n and k in the registered 10 µm conditional transmission test. This runs after the original native table contrast was observed. Each synthetic material pair is a sensitivity control, not a measured joint response.",
+  "base": "d51837ec9f021a6740098ca483189e22ed32a20dbac62e50f0b903b970f2b596",
+  "review": "11c5632bb417287cf96fc6e115ddce10bd226dbf4cad8663caa3d68e7f106c49",
+  "test": "Repeat all 128 cases exchanging n only. Match k=0 field hashes with the corresponding native n. Apply all native gates twice, once at each fixed n, on the three k samples from each source. Require Schinke k minus Jellison k through-power difference >0.02 across every grid and k cross-pair for both real indices. At each fixed k require changing n alone to change through power by <=0.002 (one tenth the target scale). Preserve all failures."
+}

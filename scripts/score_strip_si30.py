@@ -1,10 +1,12 @@
 """Compare matched power-normalized strip modes on four grids."""
 from pathlib import Path
 import sys
+import gzip
+import json
 
 import numpy as np
 
-from scripts.strip_si30 import cases, balanced, save, sha, SECTORS, PIN
+from scripts.strip_si30 import balanced, save, sha, SECTORS, PIN
 
 
 def rate(rows):
@@ -62,10 +64,47 @@ def study(data):
                 pass_over_two_points=[bool(np.min(v)>.02) if ok else None for v in zip(*powers)])
 
 
+def read_cases(folder):
+    """Review never starts a solve, including for a missing or corrupt stage."""
+    import re
+    import scipy
+    import platform
+    from scripts import strip_si30 as worker
+
+    records={}
+    for n,src,index,ks in worker.inputs():
+        for sector in SECTORS:
+            for g in range(4):
+                spec=[n,sector,src,g,index,ks]
+                ident=dict(spec=spec,rule=PIN,source=sha(worker.__file__),
+                           platform=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__)
+                tag=f'{n}-{sector}-{src}-{g}'
+                p=folder/(tag+'.json.gz')
+                e=folder/(tag+'.npy')
+                if any(x.is_symlink() or not x.is_file() for x in (p,e)):
+                    raise ValueError('Missing or indirect record '+tag)
+                rec=json.loads(gzip.decompress(p.read_bytes()))
+                if rec['identity']!=ident or rec['fields']!=sha(e):
+                    raise ValueError('Stale receipt '+tag)
+                rows=rec['rows']
+                for row,k in zip(rows,ks,strict=True):
+                    if (row['k']!=k or len(row['hashes'])!=3
+                            or not all(re.fullmatch('[0-9a-f]{64}',v) for v in row['hashes'])
+                            or not 0<=row['tail']<=1 or not 0<=row['polarization']<=1
+                            or not row['residual']>=0 or not all(type(v) in (int,float) and np.isfinite(v)
+                            for a,v in row.items() if a!='hashes')):
+                        raise ValueError('Invalid loss state '+tag)
+                fields=np.load(e,allow_pickle=False)
+                if fields.dtype!=np.complex128 or fields.shape!=(4,4,81,49):
+                    raise ValueError('Invalid aperture '+tag)
+                records[n,sector,src,g]=(index,rows,fields,sha(p))
+    return records
+
+
 def score(folder):
     if len(list(folder.glob('*.json.gz')))!=32:
         raise ValueError('Expected 32 complete checkpoints')
-    full=dict(cases(folder))
+    full=read_cases(folder)
     acq=Path(__file__).with_name('strip_si30.py')
     records={f'{n}-{sector}':study({(s,g):full[n,sector,s,g] for s in 'SJ' for g in range(4)})
              for n in (810,830) for sector in SECTORS}
