@@ -34,3 +34,26 @@ class Trace(unittest.TestCase):
             self.assertGreater(np.linalg.norm(ab["E52"]),0.)
             for k,v in ab.items():
                 np.testing.assert_array_equal(v,restored[k])
+
+
+class Fit(unittest.TestCase):
+    def test_holdout_is_blind(self):
+        from scripts.review_bend30_distance import fit, TRAIN, D
+        self.assertEqual(TRAIN.sum(),90)
+        self.assertFalse(TRAIN[0] or TRAIN[-1])
+        wave = np.exp(10.3j*D)[:,None]
+        x = wave + .03j*wave.conj()
+        fields = [x,1.e-4*np.hstack([1j*x,-x])]
+        a = fit(fields,.645)
+        self.assertAlmostEqual(a["beta"],10.3,places=10)
+        self.assertAlmostEqual(a["recurrence_beta"],10.3,places=10)
+        self.assertAlmostEqual(a["reverse"],.03,places=10)
+        self.assertLess(a["error"],1.e-10)
+        fields[1][40] *= 1j
+        b = fit(fields,.645)
+        self.assertEqual(b["beta"],a["beta"])
+        self.assertGreater(b["error"],.06)
+        self.assertEqual(b["worst"],40)
+        for bad in [0*x,x[:90]]:
+            with self.assertRaises(ValueError):
+                fit([bad],.645)
