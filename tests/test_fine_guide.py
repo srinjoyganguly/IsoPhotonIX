@@ -99,3 +99,23 @@ class OfflineMeep(unittest.TestCase):
         self.assertFalse(f.baseline_matches(dict(p,cases=keys,mesh_pass=False)))
         keys[48]["gpu"]["backend"]["fallback_steps"]=1
         self.assertFalse(f.baseline_matches(dict(p,cases=keys)))
+
+    def test_larger_grid_is_offline_only(self):
+        import json
+        import gzip
+        from scripts import fine52 as f
+        data=json.loads(gzip.decompress(f.BASE.with_name("meep-52.json.gz").read_bytes()))
+        self.assertEqual(data["parent"],f.d.digest(f.BASE))
+        cpu,gpu=data["cpu"],data["gpu"]
+        for row in (cpu,gpu):
+            self.assertEqual(row["identity"]["case"],f.case())
+            self.assertEqual(row["steps"],1872)
+        f.d.compare(cpu,gpu)
+        f.s.admit(gpu["free_mib"])
+        self.assertTrue(f.review.gpu_clock(gpu,52))
+        self.assertEqual(set(data["mesh"]),{"40","44","48"})
+        self.assertTrue(data["mesh_pass"])
+        for group in data["mesh"].values():
+            self.assertEqual(set(group),{"axis","1.0","1.5","2.0"})
+            for v in group.values():
+                self.assertTrue(v["passed"] and max(v["trace"],v["mean_square"])<=.05)
