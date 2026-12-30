@@ -36,6 +36,22 @@ def prior():
     return last
 
 
+def baseline_matches(parent):
+    # JSON object keys are strings. Reject duplicate or unexpected meshes.
+    return (set(parent["cases"]) == {44, 48}
+            and json.loads(json.dumps(parent, allow_nan=False)) == json.loads(gzip.decompress(BASE.read_bytes())))
+
+
+def cpu_control(c):
+    row = d.read(c, "cpu")
+    blocks = np.array(row["timing"]["segments"])
+    check(blocks.shape == (6,2) and np.isfinite(blocks).all() and (blocks>0).all()
+          and (blocks[:,1]>=blocks[:,0]).all() and abs(row["steps"]*row["dt_fs"]-18/.299792458)<1e-11
+          and row["free_mib"]["host"]>=12288 and row["free_mib"]["disk"]>=4096
+          and len(row["core"])==1 and 0<row["peak_kib"]<4096*1024, "CPU intervals, clock or memory")
+    return row
+
+
 def acquire(c, target):
     check(len(os.sched_getaffinity(0)) == 1 and Path(sys.prefix) == Path(".local/meep-cuda").absolute()
           and d.env.available_host_bytes() >= 12288*2**20 and shutil.disk_usage(d.HOME).free >= 4096*2**20,
@@ -46,7 +62,7 @@ def acquire(c, target):
         d.acquire(c, target)
         return
     check(target == "gpu", "Unknown target")
-    d.read(c, "cpu")
+    cpu_control(c)
     prior()
     if not (path/"record.json").exists():
         with d.env.native_gpu_lock():
@@ -65,16 +81,13 @@ def acquire(c, target):
 def evaluate(c, output):
     prior()
     parent = review.evaluate(True)
-    check(parent == json.loads(gzip.decompress(BASE.read_bytes())), "Baseline replay failed")
+    check(baseline_matches(parent), "Baseline replay failed")
     gpu = s.verify(c)
     uid = review.gpu_clock(gpu, 52)
-    check(all(uid != row["gpu"]["timing"]["acquisition_id"] for row in parent["cases"].values()),
+    earlier = json.loads(gzip.decompress(review.BASE.read_bytes()))["cases"][-1]
+    check(all(uid != row["gpu"]["timing"]["acquisition_id"] for row in [earlier,*parent["cases"].values()]),
           "Different acquisitions required")
-    cpu = d.read(c, "cpu")
-    blocks = np.array(cpu["timing"]["segments"])
-    check(blocks.shape == (6,2) and np.isfinite(blocks).all() and (blocks>0).all()
-          and (blocks[:,1]>=blocks[:,0]).all() and abs(cpu["steps"]*cpu["dt_fs"]-18/.299792458)<1e-11,
-          "CPU segments or time")
+    cpu = cpu_control(c)
     def lines(config):
         root = d.HOME/(config["name"]+"-cpu")
         *axes, ey = [np.load(root/(a+".npy"), allow_pickle=False, mmap_mode="r") for a in ("x","y","z","Ey")]

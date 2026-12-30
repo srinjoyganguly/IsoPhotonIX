@@ -81,3 +81,21 @@ class OfflineMeep(unittest.TestCase):
             runs.add(gpu_clock(g, r))
         self.assertEqual(len(runs), 2)
         next_size(report["cases"]["44"]["gpu"])
+
+    def test_next_mesh_clock_and_baseline_ledger(self):
+        import json
+        import gzip
+        from scripts import fine52 as f
+        from backend.solver_environment import meep_volume_steps, DENSE_GUIDES
+        c=f.case()
+        self.assertNotIn(52,DENSE_GUIDES)
+        self.assertEqual(c['steps'],1872)
+        self.assertEqual(meep_volume_steps(52,60),1871)
+        self.assertEqual(c['steps']*.5/52,18.)
+        p=json.loads(gzip.decompress(f.BASE.read_bytes()))
+        keys={int(k):v for k,v in p["cases"].items()}
+        self.assertTrue(f.baseline_matches(dict(p,cases=keys)))
+        self.assertFalse(f.baseline_matches(dict(p,cases={**keys, "44":keys[44]})))
+        self.assertFalse(f.baseline_matches(dict(p,cases=keys,mesh_pass=False)))
+        keys[48]["gpu"]["backend"]["fallback_steps"]=1
+        self.assertFalse(f.baseline_matches(dict(p,cases=keys)))
