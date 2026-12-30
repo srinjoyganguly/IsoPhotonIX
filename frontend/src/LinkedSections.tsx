@@ -2,16 +2,16 @@ import {useEffect,useLayoutEffect,useRef,useState,type KeyboardEvent} from 'reac
 import {request} from './api';
 import type {Slice,Volume} from './Study3DPanel';
 import {axes,centreSample,coordinates,cutsCsv,entryValue,inspectCuts,nearestSample,order,paintCut,planes,rangeOf,validateSlice,
-  type Cuts,type Indices} from './volumeSections';
+  separation,type Probe,type Cuts,type Indices} from './volumeSections';
 import './linkedSections.css';
 
 type Plane=Slice['plane'];
 type Result={key:string;cuts:Cuts;sample:number[]};
 const fmt=(x:number)=>Number(x.toPrecision(6)).toString();
 
-function SectionMap({plane,volume,p,move,open,slice,material,min,max}:{
+function SectionMap({plane,volume,p,move,open,slice,material,min,max,anchor}:{
   plane:Plane;volume:Volume;p:Indices;move:(delta:Partial<Indices>)=>void;open:()=>void;
-  slice?:Slice;material:boolean;min:number;max:number;
+  anchor?:Indices;slice?:Slice;material:boolean;min:number;max:number;
 }){
   const [u,v,n]=order[plane];
   const canvas=useRef<HTMLCanvasElement>(null);
@@ -44,6 +44,8 @@ function SectionMap({plane,volume,p,move,open,slice,material,min,max}:{
         }}>
         {slice && <>
           <canvas ref={canvas} aria-label={title+' saved samples'} data-index={p[n]}/>
+          {anchor && anchor[n]===p[n] && <b className="cut-anchor" aria-hidden="true"
+            style={{left:(anchor[u]+.5)/nu*100+'%',top:(nv-anchor[v]-.5)/nv*100+'%'}}/>}
           <i aria-hidden="true" style={{left:(p[u]+.5)/nu*100+'%',top:(nv-p[v]-.5)/nv*100+'%'}}/>
         </>}
       </div>
@@ -53,7 +55,7 @@ function SectionMap({plane,volume,p,move,open,slice,material,min,max}:{
 }
 
 /** Orthographic projection of the stored coordinate spans, without surface or field interpolation. */
-function PlaneLocator({volume,p}:{volume:Volume;p:Indices}){
+function PlaneLocator({volume,p,anchor}:{volume:Volume;p:Indices;anchor?:Indices}){
   const [dx,dy,dz]=axes.map(a=>{
     const grid=coordinates(volume,a);
     return grid.at(-1)!-grid[0];
@@ -73,6 +75,7 @@ function PlaneLocator({volume,p}:{volume:Volume;p:Indices}){
   ];
   const lines=[[project(0,y,z),project(dx,y,z)],[project(x,0,z),project(x,dy,z)],[project(x,y,0),project(x,y,dz)]];
   const [cx,cy]=project(x,y,z);
+  const mark=anchor && project(...axes.map(a=>coordinates(volume,a)[anchor[a]]-coordinates(volume,a)[0]) as [number,number,number]);
   const colours=['#78dbcf','#ffb173','#88b9ff'];
   return <div className="linked-section cut-locator">
     <header><strong>Probe location</strong><span>Sample extents</span></header>
@@ -81,6 +84,10 @@ function PlaneLocator({volume,p}:{volume:Volume;p:Indices}){
         <line key={i+'-'+bit} x1={a} y1={b} x2={corners[i+bit][0]} y2={corners[i+bit][1]} stroke="#597084"/>))}
       {faces.map((face,i)=><polygon key={i} points={face.join(' ')} stroke={colours[i]} fill={colours[i]} fillOpacity=".18"/>)}
       {lines.map(([[a,b],[h,k]],i)=><line key={i} x1={a} y1={b} x2={h} y2={k} stroke="#e5faff" strokeDasharray="3 3"/>)}
+      {mark && <>
+        <line x1={cx} y1={cy} x2={mark[0]} y2={mark[1]} stroke="#ffb064" strokeWidth="2"/>
+        <circle cx={mark[0]} cy={mark[1]} r="6" fill="#121e2b" stroke="#ffb064" strokeWidth="2"/>
+      </>}
       <circle cx={cx} cy={cy} r="4" stroke="#081b2a" strokeWidth="2" fill="white"/>
       {axes.map((a,i)=>{
         const [h,k]=corners[[1,6,4][i]];
@@ -126,6 +133,9 @@ export function LinkedSections({run,volume,component,material,initial,open,onPoi
   open:(plane:Plane,p:Indices)=>void;
 }){
   const [p,setPoint]=useState(initial);
+  const [pin,setPin]=useState<Probe|null>(null);
+  const a=pin?.run===run && pin.component===component?pin:null;
+  useEffect(()=>setPin(null),[component,run]);
   const [formEpoch,resetForm]=useState(0);
   useEffect(()=>onPoint(p),[onPoint,p]);
   const [result,setResult]=useState<Result|null>(null);
@@ -164,14 +174,14 @@ export function LinkedSections({run,volume,component,material,initial,open,onPoi
   const current=!problem && result?.key===key?result:null;
   const peak=volume.field_peaks_by_component?.[component]??volume.field_peak_abs;
   const {min,max}=material && current ? rangeOf(planes.map(a=>current.cuts[a].epsilon)) : {min:-peak,max:peak};
-  function download(){
-    if(!current)return;
-    const blob=new Blob([cutsCsv(volume,current.cuts,p)],{type:'text/csv;charset=utf-8'});
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download=[run,component,'xyz',position].join('-')+'.csv';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  const b=current && {p,sample:current.sample,component,run};
+  const pair=a && b && separation(volume,a,b);
+  function download(body:string,format:string,suffix:string){
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([body],{type:format+';charset=utf-8'}));
+    link.download=[run,component,suffix].join('-');
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   }
   return <section className="linked-sections" aria-label="Linked orthogonal sections">
     <div className="linked-heading"><strong>Shared probe</strong>
@@ -179,7 +189,9 @@ export function LinkedSections({run,volume,component,material,initial,open,onPoi
         resetForm(n=>n+1);
         move({x:centreSample(volume.x_um),y:centreSample(volume.y_um),z:centreSample(volume.z_um)});
       }}>Centre</button>
-      <button type="button" onClick={download} disabled={!current}>Export three profiles CSV</button>
+      <button type="button" onClick={()=>setPin(a?null:b)} disabled={!a&&!b}>{a?'Clear A':'Pin reference A'}</button>
+      <button type="button" onClick={()=>current&&download(cutsCsv(volume,current.cuts,p),'text/csv','xyz-'+position+'.csv')}
+        disabled={!current}>Export three profiles CSV</button>
     </div>
     <CoordinateForm key={position+'/'+formEpoch} volume={volume} p={p} move={move}/>
     <p>Coordinates snap to the nearest stored sample. Click a section or use the arrow keys. Hold Shift for ten cells.</p>
@@ -191,10 +203,30 @@ export function LinkedSections({run,volume,component,material,initial,open,onPoi
       </>:problem ? <><span>{problem}</span><button type="button" onClick={()=>setRetry(n=>n+1)}>Retry sections</button></>
         : 'Reading three sections…'}
     </div>
+    {a && <section className="probe-pair" aria-label="Two-point measurement">
+      <div>
+        <strong>{pair?'A to B · '+fmt(pair.distance_um)+' µm':'Reading point B…'}</strong>
+        <button type="button" disabled={!pair} onClick={()=>{
+          if(pair){setPin(b);move(a.p);resetForm(n=>n+1);}
+        }}>Swap A and B</button>
+        <button type="button" disabled={!pair} onClick={()=>pair&&download(JSON.stringify(pair,null,2)+'\n','application/json',
+          'probes-'+axes.map(k=>a.p[k]).join('-')+'-to-'+position+'.json')}>Export points JSON</button>
+      </div>
+      {pair && <table>
+        <thead><tr><th>Sample</th><th>A</th><th>B</th><th>B − A</th></tr></thead>
+        <tbody>{['x (µm)','y (µm)','z (µm)',component+' (a.u.)','εr'].map((name,i)=>
+          <tr key={name}><th scope="row">{name}</th>
+            {[pair.A,pair.B,pair.B_minus_A].map((row,j)=>{
+              const value=[...row.xyz_um,row.field_au,row.epsilon_r][i];
+              return <td key={j} title={String(value)}>{fmt(value)}</td>;
+            })}</tr>)}</tbody>
+      </table>}
+      <small>Move the white crosshair B. The orange ring marks A on sections through it. Changing components clears A.</small>
+    </section>}
     <div className="linked-views" aria-busy={!current&&!problem}>
-      {planes.map(plane=><SectionMap key={plane} {...{plane,volume,p,move,material,min,max}}
+      {planes.map(plane=><SectionMap key={plane} anchor={a?.p} {...{plane,volume,p,move,material,min,max}}
         open={()=>open(plane,p)} slice={current?.cuts[plane]}/>)}
-      <PlaneLocator volume={volume} p={p}/>
+      <PlaneLocator volume={volume} p={p} anchor={a?.p}/>
     </div>
     {current && <div className="linked-scale">
       <span>{material?'εr · these sections':component+' · full volume (a.u.)'}</span>

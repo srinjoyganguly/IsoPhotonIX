@@ -80,6 +80,25 @@ export function inspectCuts(v:Volume,cuts:Cuts,p:Indices,component:string) {
   return line(cuts,p,'x',p.x);
 }
 
+export type Probe={p:Indices;sample:number[];component:Slice['component'];run:string};
+
+/** Two actual samples in the same snapshot, including non-uniform axes. */
+export function separation(v:Volume,a:Probe,b:Probe){
+  if(a.component!==b.component || a.run!==b.run)throw Error('Choose two samples in one run and component.');
+  function point({p,sample}:Probe){
+    const position=axes.map(k=>coordinates(v,k)[p[k]]);
+    if(!axes.every(k=>Number.isInteger(p[k])) || sample.length!==2 ||
+       ![...position,...sample].every(Number.isFinite))throw Error('Expected two finite, saved samples.');
+    return {index:p,xyz_um:position,field_au:sample[0],epsilon_r:sample[1]};
+  }
+  const A=point(a), B=point(b);
+  const xyz_um=B.xyz_um.map((x,i)=>x-A.xyz_um[i]);
+  const delta={xyz_um,field_au:B.field_au-A.field_au,epsilon_r:B.epsilon_r-A.epsilon_r};
+  const time=v.metadata.actual_duration_fs??v.metadata.simulated_time_fs;
+  return {schema:'isophotonix-two-probes-v1',run:a.run,component:a.component,device:v.metadata.actual_device??null,
+    snapshot_fs:typeof time==='number'?time:null,A,B,B_minus_A:delta,distance_um:Math.hypot(...xyz_um)};
+}
+
 export function cutsCsv(v:Volume,cuts:Cuts,p:Indices) {
   const component=cuts.xy.component;
   inspectCuts(v,cuts,p,component);

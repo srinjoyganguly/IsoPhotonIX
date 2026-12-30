@@ -170,7 +170,7 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
       <button type="button" disabled={!volume} className={linked?'selected':''} aria-pressed={linked}
         onClick={()=>{if(linked && point) openProfile(plane,point); else setLinked(!linked);}}>Linked sections</button>
     </div>
-    {linked && volume ? <LinkedSections key={job.id} run={job.id} volume={volume} component={component}
+    {linked && volume ? <LinkedSections key={'sections-'+job.id} run={job.id} volume={volume} component={component}
       initial={{x:Math.floor(volume.x_um.length/2),y:Math.floor(volume.y_um.length/2),
         z:Math.floor(volume.z_um.length/2),...point,[order[plane][2]]:selectedIndex}}
       material={material} open={openProfile} onPoint={setPoint}/> : <>
@@ -184,7 +184,7 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
     <GuidePointResults rows={metadata.point_probes} times={metadata.point_probe_preview_bounds_fs}/>
     {volume && job.config?.study_type==='waveguide-3d' && job.config.solver==='meep' &&
       plainGuide(job.config) && job.config.device && job.config.resolution!==undefined &&
-      <GuideMesh key={job.id} id={job.id} device={job.config.device} resolution={job.config.resolution}/>}
+      <GuideMesh key={'profiles-'+job.id} id={job.id} device={job.config.device} resolution={job.config.resolution}/>}
     {volume && <p className="slice3d-note">Volume: {volume.shape[2]} × {volume.shape[1]} × {volume.shape[0]} samples (x × y × z). Field scale is fixed across slices of each component. Final-time samples only; no synthesized time evolution. Permittivity shows the solver's stored material sampling.{typeof metadata.field_sampling === 'string' ? ` ${metadata.field_sampling}` : ''}</p>}
   </div>;
 }

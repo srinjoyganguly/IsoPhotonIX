@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {nearestSample,centreSample,entryValue,validateSlice,validateAxes,inspectCuts,cutsCsv,paintCut} from './src/volumeSections.ts';
+import {nearestSample,centreSample,entryValue,validateSlice,validateAxes,inspectCuts,cutsCsv,paintCut,separation} from './src/volumeSections.ts';
 
 const volume={shape:[2,3,4],x_um:[-.7,-.2,0,.2],y_um:[1,2,3],z_um:[4,5]};
 const p={x:2,y:0,z:1};
@@ -14,6 +14,19 @@ function model(plane,n,i){
     u_um:volume[u+'_um'],v_um:volume[v+'_um'],coordinate_um:volume[n+'_um'][i],
     field:rows(x=>x-102),epsilon:rows(x=>1+x)};
 }
+test('two-point differences use physical coordinates, never pixel spacings',()=>{
+  const v={...volume,metadata:{actual_device:'cpu',actual_duration_fs:2.3}};
+  const start={p,sample:[-.5,1],component:'Ey',run:'same'};
+  const end={...start,p:{x:1,y:2,z:0},sample:[.75,4]};
+  const ab=separation(v,start,end);
+  assert.deepEqual(ab.B_minus_A,{xyz_um:[-.2,2,-1],field_au:1.25,epsilon_r:3});
+  assert.equal(ab.distance_um,Math.hypot(.2,2,1));
+  assert.equal(ab.snapshot_fs,2.3);
+  assert.equal(separation(v,end,start).distance_um,ab.distance_um);
+  assert.equal(separation(v,end,end).distance_um,0);
+  for (const invalid of [{component:'Ez'},{run:'other'},{p:{...p,x:-1}},{sample:[.1,NaN]}])
+    assert.throws(()=>separation(v,start,{...end,...invalid}));
+});
 const cuts={xy:model('xy','z',1),xz:model('xz','y',0),yz:model('yz','x',2)};
 test('the probe follows stored coordinates with lower-midpoint tie breaking',()=>{
   assert.equal(nearestSample(volume.x_um,'-1e-1'),1);

@@ -44,8 +44,17 @@ async function test(page,base,dir,id){
     }
   };
   let [x,y,z]=xyz.map(a=>Math.floor(v[a+'_um'].length/2));
+  // Both panels are siblings on a Meep guide. A key collision remounted the
+  // sections every time the probe updated, continuously fetching the same cuts.
+  const initial=[];
+  function observe(req){if(req.url().includes('/jobs/'+id+'/slice?'))initial.push(req.url().split('?')[1]);}
+  page.on('request',observe);
   await button('Linked sections').click();
   await wait(x,y,z);
+  await page.waitForTimeout(220);
+  page.off('request',observe);
+  assert.deepEqual(initial,['xy','xz','yz'].map((plane,i)=>'plane='+plane+'&index='+[z,y,x][i]+'&component=Ey'));
+  assert.equal(await panel.count(),1);
   // All three axes are centred and uniformly sampled on these two real guide runs.
   const centre=xyz.map(a=>Math.floor((v[a+'_um'].length-1)/2));
   for(const a of xyz)await read(a).fill('0');
@@ -111,12 +120,52 @@ async function test(page,base,dir,id){
   assert.equal(rows.length,0);
   await dl.saveAs(path.join(dir,dl.suggestedFilename()));
   await panel.screenshot({path:path.join(dir,'sections.png')});
+  const reference=[x,y,z];
+  const pair=panel.getByRole('region',{name:'Two-point measurement'});
+  await button('Pin reference A').click();
+  await pair.getByText('A to B · 0 µm').waitFor();
+  assert.equal(await panel.locator('.cut-anchor').count(),3);
+  await probe('XY').press('Shift+ArrowRight');
+  await wait(x+10,y,z);
+  assert.equal(await panel.locator('.cut-anchor').count(),2);
+  await probe('YZ').press('ArrowUp');
+  await wait(x+10,y,z+1);
+  await probe('YZ').press('ArrowRight');
+  const moved=[x+10,y+1,z+1];
+  await wait(...moved);
+  assert.equal(await panel.locator('.cut-anchor').count(),0);
+  const sample=(pos,s)=>({index:{x:pos[0],y:pos[1],z:pos[2]},xyz_um:pos.map((i,k)=>v[xyz[k]+'_um'][i]),
+    field_au:s.field[pos[1]][pos[0]],epsilon_r:s.epsilon[pos[1]][pos[0]]});
+  const a=sample(reference,xy);
+  const b=sample(moved,await get('slice?plane=xy&index='+(z+1)+'&component=Ey'));
+  async function checkPair(A,B,save){
+    const [dl]=await Promise.all([page.waitForEvent('download'),button('Export points JSON').click()]);
+    const rep=JSON.parse(await fs.readFile(await dl.path(),'utf8'));
+    assert.equal(rep.run,id);
+    assert.equal(rep.snapshot_fs,v.metadata.actual_duration_fs??v.metadata.simulated_time_fs);
+    assert.equal(rep.component,'Ey');
+    assert.equal(rep.device,v.metadata.actual_device);
+    assert.deepEqual(rep.A,A);
+    assert.deepEqual(rep.B,B);
+    const delta=B.xyz_um.map((u,j)=>u-A.xyz_um[j]);
+    assert.deepEqual(rep.B_minus_A,{xyz_um:delta,field_au:B.field_au-A.field_au,epsilon_r:B.epsilon_r-A.epsilon_r});
+    assert.ok(Math.abs(rep.distance_um-Math.hypot(...delta))<1e-14);
+    if(save)await dl.saveAs(path.join(dir,dl.suggestedFilename()));
+  }
+  await checkPair(a,b,true);
+  await panel.screenshot({path:path.join(dir,'pair.png')});
+  await button('Swap A and B').click();
+  await wait(...reference);
+  await checkPair(b,a,false);
   await button('Material grid').click();
   await panel.locator('.linked-scale .is-material').waitFor();
   await page.setViewportSize({width:390,height:844});
   assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 &&
     [...el.querySelectorAll('button,header,footer')].every(c=>c.scrollWidth<=c.clientWidth+1)));
   await panel.screenshot({path:path.join(dir,'mobile.png')});
+  await checkPair(b,a,false);
+  await button('Clear A').click();
+  assert.equal(await pair.count(),0);
   await button('Material grid').click();
   await page.setViewportSize({width:1610,height:1040});
   await button('Inspect XZ profile').click();
@@ -131,9 +180,12 @@ async function test(page,base,dir,id){
     await new Promise(resolve=>setTimeout(resolve,350));
     await route.fulfill({response:res}).catch(()=>{});
   });
+  await button('Pin reference A').click();
   const response=page.waitForRequest(r=>r.url().includes('component=Ex'));
   await label('3D field component').selectOption('Ex');
   await response;
+  assert.equal(await pair.count(),0);
+  assert.ok(await button('Pin reference A').isDisabled());
   assert.equal(await panel.locator('canvas').count(),0);
   assert.ok(await button('Export three profiles CSV').isDisabled());
   await label('3D field component').selectOption('Ez');
