@@ -1,0 +1,15 @@
+{
+  "scope": "Supplement after observing r28 (+8.6 nm, original bend forecast fails), before reading the r24 zero-registration device. No use of its device, provisional windows or Ansys target in any prediction. Both meshes already have new straight references. Aims to distinguish first-order index linearisation from a missing loaded-ring phase. Retain original tests unchanged.",
+  "inputs": {
+    "scripts/loaded_ring_x_spectra.py": "661f2050b5878590f3b073dbf8cd5fd8e9276064ed0d0181c03c3277242444be",
+    "scripts/review_ring_grid_z.py": "565630212a63779e65d615d84d8f05d215baa086d0f9b6ee2836475896204533",
+    "docs/verification/ring-grid-z-forecast.json": "b1b56f4e36081d0f1c04a2afbe4d5b9d3033c3daee0e17f6b4898a36f8dcf2f5"
+  },
+  "anchors": "Take the three registered parent drop wavelengths in order. Predict the central line using both independent rails, all nine cross combinations of 80, 90 and 100 percent straight traces. Use both old crop radii and both bend signs for bent predictions. All cases mandatory. No angular order identification.",
+  "rules": [
+    "Preserve beta exactly, solving beta_zero(lambda) = beta_half(parent centre).",
+    "Fit relative parent round trips M=+1,0,-1 by quadratic interpolation in reciprocal wavelength through the three parent lines. Set M(lambda) + R*(beta_zero(lambda)-beta_half(lambda)) = 0 with R=3.1 um. Beta in rad/um. This assumes successive lines and all other round-trip phase contributions unchanged.",
+    "As in rule two, add 2*pi*R*(delta_n_bent-delta_n_straight)/lambda using the original static differential correction. This assumes a wavelength independent index correction."
+  ],
+  "gates": "Search only within half the smaller neighbouring separation. Require both valid straight traces, negative discrete slope for each equation on every sampled interval, and a strict single crossing. Interpolate linearly between bracketing points and check using bisection within 1e-9 nm. An inadmissible branch fails the rule. Centre root errors against stored native grid peaks must all be <=0.30 nm at each mesh with qualified native centres. For joint support require both meshes. Only r24 is predictive. No frequency shifts, extrapolated indices, fitting of loaded zero data or phase compensation of measured scattering."
+}
