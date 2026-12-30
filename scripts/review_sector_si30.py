@@ -93,7 +93,7 @@ def digest_row(rec,v):
     e = np.max(rec['errors'],axis=0) if complete else []
     c = rec['closure']
     return dict(f=limits(v[:,0]),k=limits(v[:,1]),u=limits(rec['log_energy']),
-        local=rec['passed'], energy=sum(x is not None and x<=.1 for x in c),
+        local=rec['passed'], energy=int(sum(x is not None and x<=.1 for x in c)),
         err=[float(f'{x:.4g}') for x in e],fit=bool(complete and max(e)<=.05))
 
 
