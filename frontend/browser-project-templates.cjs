@@ -75,5 +75,56 @@ module.exports = async function validateTemplates(page, origin) {
   await button('Save project file').waitFor();
   await page.getByText('Saved in this browser',{exact:true}).waitFor();
   assert.equal(await page.locator('.studio-project-name').inputValue(),'Imported by drop');
+  await button('‹ Projects').click();
+  const recent=page.locator('.studio-recent button').filter({hasText:'Imported by drop'}).first();
+  await recent.waitFor();
+  const held='**/api/projects/validate';
+  async function pauseValidation(){
+    let release;
+    const gate=new Promise(r=>release=r);
+    await page.route(held,async route=>{await gate;await route.continue();},{times:1});
+    return {release,blocked:page.waitForRequest(held)};
+  }
+  await button('Help').click();
+  await button('Local engineering guides').click();
+  const strip=page.locator('details[data-guide="strip-modes"]');
+  await strip.locator('summary').click();
+  const guide=await pauseValidation();
+  try{
+    await strip.getByRole('button',{name:'Open as new project'}).click();
+    await guide.blocked;
+    await button('Close').click();
+    await recent.click();
+    await button('Save project file').waitFor();
+  }finally{guide.release();}
+  await page.waitForLoadState('networkidle');
+  assert.equal(await page.locator('.studio-project-name').inputValue(),'Imported by drop');
+  await button('‹ Projects').click();
+  for(const session of [false,true]){
+    const expected=session?'Next project':'Delayed project';
+    const next=await page.request.post(origin+'/api/projects/new',{data:{name:expected}});
+    const json=await next.text();
+    const {blocked,release}=await pauseValidation();
+    if(session)await page.locator('input[aria-label="Open project file"]').setInputFiles({
+      name:'slow.json',mimeType:'application/json',buffer:Buffer.from(json)});
+    else await drop([json]);
+    try{
+      await blocked;
+      await page.getByText('Opening project…',{exact:true}).waitFor();
+      if(session){
+        assert(await page.locator('.studio-main').evaluate(el=>el.inert));
+        assert(await page.locator('button.back').isDisabled());
+      }else{
+        assert(await recent.isDisabled());
+        assert(await button('Help').isDisabled());
+        await recent.evaluate(el=>el.click());
+      }
+      await page.keyboard.press('Control+o');
+      assert(await page.locator('input[aria-label="Open project file"]').isDisabled());
+    }finally{release();}
+    await page.getByText('Opening project…',{exact:true}).waitFor({state:'detached'});
+    await button('Save project file').waitFor();
+    assert.equal(await page.locator('.studio-project-name').inputValue(),expected);
+  }
   console.log('All 27 project templates, keyboard, 5 widths, target reset and local file import passed.');
 };

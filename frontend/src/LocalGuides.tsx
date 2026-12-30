@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import type {Project} from './projectStore';
 import {request} from './api';
 
@@ -20,6 +20,8 @@ async function checkedProject(resource:Download){
 export function LocalGuides({openProject}:{openProject?:OpenProject}){
   const [guides,setGuides]=useState<Guide[]>(),[failure,setFailure]=useState(''),[retry,setRetry]=useState(0);
   const [query,setQuery]=useState(''),[method,setMethod]=useState(''),[level,setLevel]=useState('');
+  const active = useRef(false);
+  useEffect(()=>{active.current=true;return ()=>{active.current=false;};},[]);
   const [opening,setOpening]=useState(''),[openError,setOpenError]=useState('');
   useEffect(()=>{let live=true;setFailure('');request<{guides:Guide[]}>('/api/guides').then(d=>{
     if(live)setGuides(d.guides);}).catch(e=>{if(live)setFailure(e.message);});return()=>{live=false;};},[retry]);
@@ -30,7 +32,10 @@ export function LocalGuides({openProject}:{openProject?:OpenProject}){
     return (!method||method===g.method)&&(!level||level===g.level)&&terms.every(t=>text.includes(t));});
   async function open(g:Guide){
     if(!g.project||!openProject)return;setOpening(g.id);setOpenError('');
-    try{await openProject(await checkedProject(g.project));}
+    try{
+      const project=await checkedProject(g.project);
+      if(active.current)await openProject(project);
+    }
     catch(e){setOpenError(e instanceof Error?e.message:String(e));}
     finally{setOpening('');}
   }
