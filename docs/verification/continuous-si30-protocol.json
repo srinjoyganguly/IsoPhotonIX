@@ -1,0 +1,7 @@
+{
+ "parent":"bbc3b58aa69d9e43fccf748cad88e0327a06d2fcb5b3fe3565c9be7168c0d530",
+ "scope":"Item 6. After the discrete library and thickness search failed joint process limits, keep three layers in the order n2<n1<n3 with minimum contrast 0.001. Vary thickness and synthetic real indices continuously in [1.1,3.4]. No empirical material or process claim. Same physical constraints and 3.5 sigma margins.",
+ "train":"Original five wavelengths and all order-si30 deterministic stresses. Minimise worst polarisation and wavelength reflected power at normal and 45 degrees under stress via epigraph SLSQP with analytic derivatives. Require nominal J0<=0.002 and J45<=0.01 with 0.25 percent design cushion. Initialise at both preceding selected and nominal grid designs plus 12 ordered random starts PCG64(421313). Up to 250 steps per start. Freeze the lowest feasible successful solution, retain failures.",
+ "checks":"Recompute R by independent characteristic matrices and analytic gradients by centred differences, including index derivatives. Preserve original error gates for all stresses. Compare with preceding nominal grid and stress designs.",
+ "holdout":"Score 128 fresh wavelengths 1.45078125 to 1.64921875 um, step 0.0015625. Original nominal limits train and fresh. Apply identical process criteria as order-si30 for all channels and 22.5 degrees with new paired 8192 x 4 PCG64(84237) draws. Both 95 percent Wilson lower limits >=0.98."
+}
