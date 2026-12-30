@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.concurrency import run_in_threadpool
 
 from .calibrated_network import reduce_hierarchy
+from .evidence import recorded_json
 from .optical_touchstone import export_touchstone, import_touchstone
 from .project_api import read_document
 from .port_sampling import port_sampling
@@ -22,11 +23,16 @@ def example():
     folder = ROOT / 'examples/hierarchical-coupler'
     def read(name):
         return json.loads((folder / (name+'.json')).read_bytes())
+    try:
+        benchmark=recorded_json(ROOT/'docs/verification/hierarchical-four-port.json.gz', 41861,
+                                'ad6da5a79589b9738dfa2148bff0b232a10ecfb35742ecbdb1d19cdf0e3e8e1f')
+    except ValueError as exc:
+        raise HTTPException(503, 'The registered four-port reference is unavailable.') from exc
     return dict(schema='isophotonix-hierarchy-workspace-v1',network=read('network-r16'),
                 placements=read('placements'),schematic=read('schematic'),
                 mask_base64=base64.b64encode((folder/'design.gds').read_bytes()).decode('ascii'),
                 swapped_schematic=read('swapped-schematic'),
-                benchmark=json.loads((ROOT/'docs/verification/hierarchical-four-port.json').read_bytes()))
+                benchmark=benchmark)
 
 
 @router.get('/port-grid')

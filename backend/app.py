@@ -512,7 +512,9 @@ def beamz_benchmark():
 @app.get('/api/cavity-benchmark')
 def passive_cavity_benchmark():
     try:
-        return json.loads((ROOT / 'docs/verification/v010-passive-cavity.json').read_text())
+        from .evidence import recorded_json
+        return recorded_json(ROOT/'docs/verification/v010-passive-cavity.json.gz', 43730,
+                             '814f34b046d2a984f03497bb7db9dae44a6cfcbb8d28539d4417bf636bf7e000')
     except (OSError, ValueError) as exc:
         raise HTTPException(503, 'The measured cavity report is unavailable.') from exc
 

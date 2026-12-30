@@ -36,7 +36,7 @@ FILES = ('docs/datasets/manifest.json', 'docs/licenses/REFRACTIVEINDEX-CC0-1.0.t
          'scripts/gpu_timing.py','scripts/phase_polygon_material.py','scripts/ring_wall_tensor.py','scripts/ring_stage_provenance.py', 'scripts/measure_loaded_ring_losses.py', 'scripts/calibrate_loaded_ring3d.py', 'scripts/calibrate_finite_grating.py', 'scripts/calibrate_planar_tm.py', 'scripts/calibrate_layout_ports.py', 'scripts/calibrate_layout_ports3d.py',
          'scripts/ring_ade_stage.py','scripts/ring_palik_dispersion.py','docs/verification/v013-ring-project-audit.json',
          'scripts/calibrate_multimode.py', 'scripts/calibrate_ring.py', 'scripts/calibrate_grating.py', 'scripts/calibration_checkpoint.py',
-         'docs/verification/v010-passive-cavity.json', 'docs/verification/v010-beamz-cpu.json', 'docs/verification/v010-beamz-gpu.json',
+         'docs/verification/v010-passive-cavity.json.gz', 'docs/verification/v010-beamz-cpu.json', 'docs/verification/v010-beamz-gpu.json',
          'requirements-fdtdx.txt', 'requirements-fdtdx-cuda.txt', 'docs/verification/public-mode-benchmarks.json',
          'docs/verification/public-component-comparisons.json', 'docs/verification/v09-family-fields.json', 'examples/finite-waveguide-3d.json', 'examples/ports-gap.json', 'examples/ports-straight.json',
          'examples/ports3d-gap.json', 'examples/ports3d-straight.json', 'examples/slab-waveguide.json')
@@ -87,7 +87,7 @@ FILES += tuple('docs/verification/'+name+'.json' for name in (
     'vector-lossy-shared-tensor-refinement',
     'vector-lossy-parity-protocol'))
 FILES += ('scripts/run_placed_mask.py','scripts/measure_hierarchy_field.py','scripts/project_hierarchy_native_fields.py')
-FILES += ('docs/verification/hierarchical-mask-plane.json.gz','docs/verification/hierarchical-four-port.json','docs/verification/vector-periodic-cell.json','docs/verification/finite-fiber-field-crops.json','docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
+FILES += ('docs/verification/hierarchical-mask-plane.json.gz','docs/verification/hierarchical-four-port.json.gz','docs/verification/vector-periodic-cell.json','docs/verification/finite-fiber-field-crops.json','docs/verification/measured-die-corners.json','docs/verification/vector-periodic-cell-protocol.json',
           'docs/verification/multiport-layout-interchange.json')
 FILES += ('docs/verification/ring-workbench-measurements.json','docs/verification/ring-plotted-spectra.json.gz',)
 FILES += ('examples/finite-guide-multimode.json','examples/ebeam-optical-mask-rules.json','docs/licenses/SIEPIC-EBEAM-MIT.txt','scripts/grating_residual_depth.py','scripts/grating_tooth_depth.py','docs/verification/finite-fiber-research-routes.json')

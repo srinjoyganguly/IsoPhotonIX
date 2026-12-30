@@ -16,6 +16,20 @@ class HierarchyApiTests(unittest.TestCase):
         self.example=response.json()
         self.assembly={k:self.example[k] for k in ('network','placements')}
 
+    def test_complete_offline_records_and_refusal_when_changed(self):
+        import gzip
+        from pathlib import Path
+        from unittest.mock import patch
+        base=Path(__file__).resolve().parents[1]/'docs/verification'
+        for route,name in (('cavity-benchmark','v010-passive-cavity'),
+                           ('hierarchy/example','hierarchical-four-port')):
+            ref=json.loads(gzip.decompress((base/(name+'.json.gz')).read_bytes()))
+            actual=self.client.get('/api/'+route).json()
+            self.assertEqual(actual if route=='cavity-benchmark' else actual['benchmark'],ref)
+            with patch("backend.evidence.hashlib") as changed:
+                changed.sha256.return_value.hexdigest.return_value='0'*64
+                self.assertEqual(self.client.get('/api/'+route).status_code,503)
+
     def test_four_port_interchange_and_moved_reference_rejected(self):
         model=self.client.post('/api/hierarchy/reduce',json=self.assembly)
         self.assertEqual(model.status_code,200)

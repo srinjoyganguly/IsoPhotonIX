@@ -1,16 +1,35 @@
 """Bounded local installation of the pinned historical spatial reference gallery."""
+import gzip
 import hashlib
 import json
 import os
 from pathlib import Path
 import stat
 import tempfile
+import zlib
 
 SPATIAL_INDEX = 'v012-calibrated-index.json'
 SIZE = 18336848
 SHA256 = 'b4be6e0bc88bf82d2b3efccc78028f237b3d80af5056c0ca8ee37314112f0289'
 URL = ('https://raw.githubusercontent.com/srinjoyganguly/IsoPhotonIX/'
        '8ecd616d66708f1648ddde8626545b02729bbd2e/docs/verification/' + SPATIAL_INDEX)
+
+
+def recorded_json(path, size, digest):
+    """Read an entire archived local JSON measurement, preserving every digit."""
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as raw:
+            meta = os.fstat(fd)
+            if not stat.S_ISREG(meta.st_mode) or not 0 < meta.st_size <= size + 1024:
+                raise ValueError("Unexpected packed measurement size.")
+            with gzip.GzipFile(fileobj=raw, mode="rb") as stream:
+                data = stream.read(size+1)
+    except (OSError, EOFError, zlib.error) as exc:
+        raise ValueError("Cannot read the recorded measurement.") from exc
+    if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError("The original measurement checksum does not match.")
+    return json.loads(data)
 
 
 def verified_bytes(path):

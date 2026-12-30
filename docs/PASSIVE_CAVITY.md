@@ -22,7 +22,7 @@ interface the internal amplitude reflection coefficient is 0.6. The
 round-trip pole condition gives the independent exact frequency
 `f_m = mc/(2nL)` and quality factor `Q_m = −mπ/(2 log(0.6))`.
 Against those unrounded values the largest relative differences are 0.00933%
-in frequency and 0.00607% in Q. [Measured report](verification/v010-passive-cavity.json).
+in frequency and 0.00607% in Q. [Measured report](verification/v010-passive-cavity.json.gz).
 
 ## Reproduce the measurement
 
@@ -75,7 +75,7 @@ values enter only after estimating the poles.
 - Five fit variants per trace tested three observation windows and three
   matrix ranks. Their largest Q change on the finest baseline was 0.01239%.
   The largest relative field-fit residual across all thirty fits was
-  0.00001825. [Detailed fits and tolerances](verification/v010-passive-cavity.json).
+  0.00001825. [Detailed fits and tolerances](verification/v010-passive-cavity.json.gz).
 
 This case qualifies one passive longitudinal cavity measurement with Meep CPU.
 Finite-width radiation, material loss, carrier dynamics, optical gain,
