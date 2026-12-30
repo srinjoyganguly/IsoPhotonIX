@@ -1,0 +1,6 @@
+{
+ "failed":"The tight r48 maps still failed epsilon by 1.31118582658e-6 at the 460 nm input. Native Prism membership then terminated with non-coplanar vertices in init_prism on two and four subdivisions at 500 to 460 nm despite z=-0.11 throughout. Cyclic ordering controls failed too. Additional membership checks failed for three and seven subdivisions and passed for five, before any such material maps.",
+ "test":"One final same-prism r48 attempt with five equal pieces per 3 um edge and the same tightened quadrature. Preserve all prior gates including terminal and common-stripe epsilon <=1e-6 and every weakfine30 measurement. Independently test two adjacent native blocks meeting at zero on straights and steps with the same cuts and tolerance. Also require these straights to match single unbroken blocks at all cuts including x=0. Blocks are static controls only since at r40 the unbroken 500 nm block differs from the prism by 0.28277 in epsilon.",
+ "worker":"0f9e441bed18a363a507b0a74830016dfe28083267b050c1e5699eb96b7e14ee",
+ "tight":"2ec697e8ae9188f6b301e1aa40d5a87edf5a4e444ac3598003e7cfe5dc2a8bb9"
+}
