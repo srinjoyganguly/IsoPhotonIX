@@ -1,0 +1,4 @@
+{
+ "plan":"97f255c79b485cb38725198fc9585890d46f0b90a41d07caecbf6821806be9aa",
+ "test":"Additional readout control before completing shifted drives. Project the measured total device field against the local straight reference at x=-1.25 um, full 5 um aperture, final epoch. R=(Edev x Href - Eref x Hdev)/(2 Eref x Href) using integrated normal components, no conjugation. For a pure incident mode and its backward counterpart this is the local amplitude ratio. Test both alignments and drives against coherent subtraction and the terminal gauge with |delta r|<=0.001 and magnitude change <=25% of the latter. Retain every prior decision."
+}
