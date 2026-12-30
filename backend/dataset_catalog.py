@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import stat
 import subprocess
+import zlib
 from urllib.request import urlopen
 from uuid import uuid4
 
@@ -92,8 +93,18 @@ def _source(row,local_source,git_root,packed=None):
     if local_source is not None:
         with open_artifact(local_source) as source:yield source
     elif packed is not None:
-        with open_artifact(packed) as sealed, gzip.GzipFile(fileobj=sealed) as source:
-            yield source
+        with open_artifact(packed) as sealed:
+            info = os.fstat(sealed.fileno())
+            if git_root is not None and packed.absolute() == Path(git_root).absolute()/row['lossless_offline_copy']:
+                if info.st_uid != os.getuid() or info.st_nlink != 1:
+                    raise ValueError('Use a user-owned checkout archive with a single link.')
+            if info.st_size > row['bytes'] + 65536:
+                raise ValueError('Packed archive exceeds the compressed-size allowance.')
+            try:
+                with gzip.GzipFile(fileobj=sealed) as source:
+                    yield source
+            except (gzip.BadGzipFile, EOFError, zlib.error) as exc:
+                raise ValueError('Invalid packed reference archive.') from exc
     elif git_root is not None:
         revision=row['revision']+':'+row['path']
         env={**os.environ,'GIT_NO_LAZY_FETCH':'1','GIT_TERMINAL_PROMPT':'0','GIT_ALLOW_PROTOCOL':'file'}
@@ -125,7 +136,11 @@ def fetch(root, identifier, output, *, local_source=None,git_root=None):
         owned = os.fstat(fd)
         try:
             with os.fdopen(fd, 'wb') as sink:
-                packed = _packed_copy(root, row) if git_root is not None and local_source is None else None
+                packed = None
+                if git_root is not None and local_source is None:
+                    # An installed CLI can restore an offline checkout whose
+                    # packed measurements are absent from the smaller wheel.
+                    packed = _packed_copy(root, row) or _packed_copy(git_root, row)
                 with _source(row,local_source,git_root,packed) as stream:
                     _verify(stream, row, sink)
                 sink.flush()

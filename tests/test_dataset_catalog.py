@@ -2,12 +2,13 @@ import concurrent.futures
 from io import BytesIO
 import gzip
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from backend.dataset_catalog import cache_path, catalog, fetch, historical_report_bytes
+from backend.dataset_catalog import cache_path, catalog, fetch, historical_report_bytes, restore_arrays
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = 'docs/verification/component-library-mobile.png'
@@ -80,8 +81,6 @@ class DatasetCatalogTests(unittest.TestCase):
             self.assertIsNone(historical_report_bytes(self.root/'docs/verification/unknown.json'))
 
     def test_restore_packed_measurements_without_git_or_network(self):
-        import gzip
-        from backend.dataset_catalog import restore_arrays
         name='docs/verification/measured.json'
         manifest=self.root/'docs/datasets/manifest.json'
         spec=json.loads(manifest.read_bytes())
@@ -99,6 +98,64 @@ class DatasetCatalogTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'exceeds'):
                 list(restore_arrays(self.root,self.root,identifier=name))
             self.assertFalse(original.exists())
+
+    def checkout_archive(self):
+        # A wheel provides the manifest. Only the separate checkout has this archive.
+        checkout = self.root/'shallow'
+        name = 'docs/verification/measurement.json'
+        path = self.root/'docs/datasets/manifest.json'
+        spec = json.loads(path.read_bytes())
+        spec['external_entries'][0].update(path=name, lossless_offline_copy=name+'.gz')
+        path.write_text(json.dumps(spec))
+        original = checkout/name
+        original.parent.mkdir(parents=True)
+        packed = checkout/(name+'.gz')
+        packed.write_bytes(gzip.compress(self.data))
+        self.enterContext(patch('backend.dataset_catalog.urlopen', side_effect=AssertionError('unexpected network')))
+        self.enterContext(patch('backend.dataset_catalog.subprocess.check_output', side_effect=AssertionError('unexpected Git')))
+        return original, packed, lambda: list(restore_arrays(self.root, checkout, identifier=name))
+
+    def test_installed_manifest_can_use_checkout_archive(self):
+        original, packed, restore = self.checkout_archive()
+        self.assertEqual(restore(), [original])
+        self.assertEqual(original.read_bytes(), self.data)
+        packed.unlink()
+        self.assertEqual(restore(), [original])
+
+    def test_invalid_checkout_archive_never_published(self):
+        original, packed, restore = self.checkout_archive()
+        for raw in (gzip.compress(b'z'*len(self.data)), gzip.compress(self.data+b'x'),
+                    gzip.compress(self.data)[:-2], b'bad gzip', gzip.compress(self.data) + bytes(65536)):
+            with self.subTest(raw=raw):
+                packed.write_bytes(raw)
+                with self.assertRaises(ValueError):
+                    restore()
+                self.assertEqual(list(original.parent.iterdir()), [packed])
+
+    def test_checkout_archive_requires_direct_owned_file(self):
+        original, packed, restore = self.checkout_archive()
+        with patch('backend.dataset_catalog.os.getuid', return_value=os.getuid()+1):
+            with self.assertRaisesRegex(ValueError, 'owned'):
+                restore()
+        other = self.root/'other.gz'
+        os.link(packed, other)
+        with self.assertRaisesRegex(ValueError, 'link'):
+            restore()
+        packed.unlink()
+        packed.symlink_to(other)
+        with self.assertRaises(OSError):
+            restore()
+        self.assertEqual(list(original.parent.iterdir()), [packed])
+        self.assertEqual(gzip.decompress(other.read_bytes()), self.data)
+
+    def test_indirect_checkout_directory_is_refused(self):
+        original, packed, restore = self.checkout_archive()
+        target = self.root/'elsewhere'
+        original.parent.rename(target)
+        original.parent.symlink_to(target, target_is_directory=True)
+        with self.assertRaises((ValueError, OSError)):
+            restore()
+        self.assertEqual(list(target.iterdir()), [target/packed.name])
 
     def test_installed_manifest_has_known_entry_and_unique_ids(self):
         row = catalog(ROOT)[ID]
