@@ -1,0 +1,4 @@
+{
+ "initial":"First execution of scripts/band_si30.py (1ff591fdfede8ece8de69473537244b80385275ed232e566387deccb1e95be73) stopped before report generation at an out-of-passive-model transmission bound. A diagnostic scan identified only Jellison published limits, 830 nm, half-width 10 nm, 14.3 um, full phase range. Peak upper bound was 0.723741. No pass masks were inspected.",
+ "handling":"Keep the signed apparent k from the algebraic inverse, flag any negative lower bound and retain all rows and gates. This is a failure of the nominal passive incoherent description to cover the full enclosure, never evidence of gain. For y=exp(-optical depth) the inverse remains monotone in R at fixed T for R y^2 < 1, or T < (1-R)/sqrt(R). Verify that condition and start independent bisection at half log R."
+}
