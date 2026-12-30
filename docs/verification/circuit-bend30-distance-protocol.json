@@ -1,0 +1,13 @@
+{
+ "question": "At fixed r24 is the phase change between the known full-z straight controls consistent with a propagation constant shift? The endpoints are known. Interior field data, including phase fits, are new. A constant launch or readout phase cannot produce a phase slope.",
+ "parent": "d10aa83f915a8338063aa00591dfa8d72a80a26772424530b6943e124137c838",
+ "sample": "Repeat both padded straight references in circuit-bend30-z. Same full grid, source, material, port and time gates. Add 153 +x flux patches at x=9.5-d um with d=n/8 um for n=0..152, centred on the rail, width and height 1/96 um. Keep every packed E and H component and every frequency. Same checkpoint mechanism, include the patches in the combined DFT increment. Require settled, original step count and exact agreement of both full port field vectors with the archived reference.",
+ "prediction": "Fit a forward and reverse plane wave exp(±i beta d) by linear least squares per component. One shared positive beta from cladding to core wavenumber. Use E and H separately and jointly with equal training energy per field. Search at least 1001 equally spaced candidates then minimise inside the adjacent bracket. Reject an endpoint solution. Use only n=16..136 with n mod 4 nonzero. Withhold all 63 other planes per run. Relative error at a plane is the norm of its complex residual divided by training RMS norm, using identical scaling.",
+ "gates": "Each fit requires worst held-out error <=0.06, reverse/forward amplitude norm <=0.10, and abs(angle(exp(i beta*19)/H))<=0.12 rad for the prior straight transfer H. Require E-only and H-only slopes within 0.12 rad over 19 um of the joint slope. At all three frequencies and all three fits require phase change from 19*(beta_half-beta_zero) within 0.12 rad of the known straight change and both strong left device transfer changes, wrapped without fitting offsets. Report zero slope change separately. Preserve all misses. No correction to any raw comparison or claim of unique causation, continuum accuracy or source independence.",
+ "software": {
+  "bend30_shift":"320baa6f6ae7904ded532156ca09d8ec15bc73d8333bb08fc7dfe5948ab6d701",
+  "bend30_clock":"881c3db868be30df15c40cd8269718625a15715069d3c26d3480add0d35ef753",
+  "calibrate_multiport":"880442308bc688066a1bcc2e2afe5019225d01cdac8dc2727d42280fb9561e5b",
+  "measure_short_coupler":"8fd121aba4f294f5f3966ffc537253eb270f507c2800c9bced2dece9ec536d54"
+ }
+}
