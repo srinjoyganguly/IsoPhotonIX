@@ -58,6 +58,18 @@ For a fresh acquisition in an empty `datasets/weak30`, run each module with
   Each band's metrics are index, minimum signed-field overlap magnitude
   and identity margin. Q rows index the simulation mesh and columns the
   MPB resolution. Both increasing-resolution contrasts are reported.
+* Run `measure_weakcut30` for every triple of mesh (32, 40), MPB grid
+  (64, 80, 160) and square aperture (5, 6.5, 8 µm), then
+  `review_weakcut30`. The probe concerns the 460 nm lead only.
+  In increasing aperture order `first` gives band-1 index, overlap
+  and margin, `second` gives band-2 index, `bands` identifies the
+  admitted bands and `p` compares signed axial power in the central
+  5 µm square to the full aperture. Verified bands resume separately.
+* Run `measure_weakpitch30` with each integer from 0 to 7 then
+  `review`. Each row records simulation mesh, requested MPB resolution,
+  aperture and predicted sample count. When `pitch_ok` holds, divide
+  the count by the aperture for the measured samples per micrometre.
+  This test concerns interpolation. The light-line gate still applies.
 
 The source study also records a post hoc decomposition of the prism
 transmission at the 5 µm aperture and final epoch. Each `NFCMPI` row gives
