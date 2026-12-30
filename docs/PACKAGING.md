@@ -90,7 +90,7 @@ In [standalone controls](verification/meep-dense-standalone.json.gz), the three 
 
 The [registered mesh check](verification/meep-dense-protocol.json) compares the signed final Ey trace on the guide centreline at 101 points from x = 0 to 2.5 µm. Across all pairs of 32, 36 and 40 cells/µm the largest relative L2 change was 2.20% and the largest relative mean-square change was 1.26%, both within 5%. The mean square describes an instantaneous field. Optical power, phase and other devices require separate convergence checks. The offline CPU controls took 562.16 and 669.79 seconds including checkpoints. Their timing protocol differs from the CLI runs.
 
-After both meshes complete, open [Compare meshes · Ey centreline](3D_SIMULATION.md#compare-the-guide-on-two-meshes) to inspect the signed difference and export the trace with its run identities.
+After both meshes complete, open [Compare meshes · Ey profiles](3D_SIMULATION.md#compare-the-guide-on-two-meshes) to inspect the signed difference and export the trace with its run identities.
 
 ### Inspect a section
 

@@ -11,12 +11,23 @@ from .source_snapshot import read_implementation
 from .volume import COMPONENTS, stored_volume
 
 POINTS = np.linspace(0., 2.5, 101)
+TRANSVERSE = np.linspace(-1., 1., 101)
+STATIONS = (1., 1.5, 2.)
 
 
 def centreline(arrays, xs=POINTS):
-    """Interpolate the raw signed field, without shifting or normalising either run."""
+    return interpolate(arrays, "x", xs, 0.)
+
+
+def interpolate(arrays, axis_name, points, fixed):
+    """Slice the raw z,y,x samples along x or y. The other horizontal coordinate is fixed."""
+    if axis_name not in ("x","y"):
+        raise ValueError("Choose the x or y axis.")
     result=arrays["field"]
-    for axis,coordinate in (("z",0.),("y",0.),("x",xs)):
+    other="y" if axis_name=="x" else "x"
+    if axis_name=="y":
+        result=result.swapaxes(1,2)
+    for axis,coordinate in (("z",0.),(other,fixed),(axis_name,points)):
         grid=arrays[axis+"_um"]
         if np.any(coordinate<grid[0]) or np.any(coordinate>grid[-1]):
             raise ValueError("The sampling line extends outside the stored grid.")
@@ -96,7 +107,12 @@ def read_trace(job,path,row):
         h=sha256()
         for block in iter(lambda:f.read(1024*1024),b""):
             h.update(block)
-    return dict(row,arrays_sha256=h.hexdigest(),ey=centreline(arrays).tolist())
+    available=job["config"]["geometry"]["domain"]["y"]/2-job["config"]["pml_um"]
+    ys=arrays["y_um"]
+    cuts = []
+    if available>1 and ys[0]<=-1 and ys[-1]>=1:
+        cuts=[interpolate(arrays,"y",TRANSVERSE,x) for x in STATIONS]
+    return dict(row,arrays_sha256=h.hexdigest(),ey=centreline(arrays).tolist()),cuts
 
 
 def mesh_comparison(first,second,directory):
@@ -111,10 +127,15 @@ def mesh_comparison(first,second,directory):
         raise ValueError("Match guide geometry, materials, source, solver version, numerical code and target.")
     if abs(coarse["actual_fs"]-fine["actual_fs"])>1e-6:
         raise ValueError("The snapshots occur at different physical times.")
-    coarse=read_trace(a,directory/a["id"],coarse)
-    fine=read_trace(b,directory/b["id"],fine)
+    coarse,left=read_trace(a,directory/a["id"],coarse)
+    fine,right=read_trace(b,directory/b["id"],fine)
+    transverse=None
+    if left and right:
+        transverse=dict(y_um=TRANSVERSE.tolist(),profiles=[
+            dict(x_um=x,coarse=u.tolist(),fine=v.tolist(),metrics=measures(u,v))
+            for x,u,v in zip(STATIONS,left,right,strict=True)])
     result=measures(np.array(coarse["ey"]),np.array(fine["ey"]))
     return dict(kind="guide-mesh-trace",schema_version=1,x_um=POINTS.tolist(),y_um=0.,z_um=0.,
-                coarse=coarse,fine=fine,metrics=result,physical_inputs=spec,
-                method="Trilinear signed Ey on the centreline. Differences are fine minus coarse, relative to fine.",
-                scope="One instantaneous field trace. This does not establish power, phase or full-volume convergence.")
+                coarse=coarse,fine=fine,metrics=result,physical_inputs=spec,transverse=transverse,
+                method="Trilinear signed Ey along x and, if supported, across y at z = 0 µm. Differences are fine minus coarse, relative to fine.",
+                scope="Instantaneous field profiles. This does not establish power, phase or full-volume convergence.")

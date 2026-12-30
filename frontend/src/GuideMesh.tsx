@@ -9,17 +9,40 @@ export function plainGuide(c:Excitation){
 }
 type Choice={id:string;status:string;config:Excitation&{solver:string;device:string;study_type:string;resolution:number}};
 type Run={id:string;resolution:number;steps:number;actual_fs:number;ey:number[]};
+type XYZ={x:number;y:number;z:number};
+type Box={id:string;kind:string;rotation_deg:number;position:XYZ;size:XYZ};
+type Metrics={maximum_index:number;maximum_abs:number;relative_l2:number|null;relative_mean_square:number|null};
+type Section={x_um:number;coarse:number[];fine:number[];metrics:Metrics};
+type Profile={axis:'x'|'y';fixed:number;position:number[];coarse:Run;fine:Run;metrics:Metrics};
 type Trace={
   kind:'guide-mesh-trace';coarse:Run;fine:Run;x_um:number[];
-  physical_inputs:{actual_device:string};
-  metrics:{maximum_index:number;maximum_abs:number;relative_l2:number|null;relative_mean_square:number|null};
+  physical_inputs:{actual_device:string;objects:Box[]};
+  y_um:number;z_um:number;metrics:Metrics;
+  transverse:null|{y_um:number[];profiles:Section[]};
 };
 
 const fmt=(n:number)=>Number(n.toPrecision(6)).toString();
 const percent=(n:number|null)=>n===null?'Undefined':(100*n).toFixed(3)+'%';
 const colour=['#ffb782','#61e7d0','#b6acff'];
 
-function metricsAgree({coarse:a,fine:b,metrics:m}:Trace){
+function profiles(d:Trace):Profile[]{
+  const lines:Profile[]=[{axis:'x',fixed:0,position:d.x_um,coarse:d.coarse,fine:d.fine,metrics:d.metrics}];
+  if(d.transverse){
+    const {y_um,profiles}=d.transverse;
+    for(const s of profiles)lines.push({
+      axis:'y',fixed:s.x_um,position:y_um,metrics:s.metrics,
+      coarse:{...d.coarse,ey:s.coarse},fine:{...d.fine,ey:s.fine},
+    });
+  }
+  return lines;
+}
+
+function metricsAgree({coarse:a,fine:b,metrics:m,axis,position:t,fixed}:Profile,k:number){
+  if(fixed!==[0,1,1.5,2][k]||t.length!==101||
+     t.some((v,i)=>!Number.isFinite(v)||Math.abs(v-(axis==='x'?i/40:i/50-1))>1e-12)||
+     [a,b].some(r=>r.ey.length!==101||!r.ey.every(Number.isFinite))||
+     !Number.isFinite(m.maximum_abs)||[m.relative_l2,m.relative_mean_square].some(v=>v!==null&&(!Number.isFinite(v)||v<0)))
+    return false;
   const norm=(v:number[])=>Math.hypot(...v);
   const e=norm(b.ey);
   const delta=b.ey.map((v,k)=>Math.abs(v-a.ey[k]));
@@ -30,20 +53,52 @@ function metricsAgree({coarse:a,fine:b,metrics:m}:Trace){
       close(m.relative_l2,norm(delta)/e)&&close(m.relative_mean_square,Math.abs((norm(a.ey)/e)**2-1)));
 }
 
-function save(d:Trace,format:'csv'|'json'){
-  const {coarse:a,fine:b,x_um}=d;
+function save(d:Trace,line:Profile,format:'csv'|'json'){
+  const {coarse:a,fine:b,axis,fixed,position}=line;
   const data=format==='json'?JSON.stringify(d,null,2)+'\n':
     ['x_um,y_um,z_um,coarse_cells_per_um,fine_cells_per_um,coarse_Ey_au,fine_Ey_au,fine_minus_coarse_au',
-     ...x_um.map((x,i)=>[x,0,0,a.resolution,b.resolution,a.ey[i],b.ey[i],b.ey[i]-a.ey[i]].join(','))].join('\r\n')+'\r\n';
+     ...position.map((v,i)=>[axis==='x'?v:fixed,axis==='y'?v:0,0,a.resolution,b.resolution,a.ey[i],b.ey[i],b.ey[i]-a.ey[i]].join(','))].join('\r\n')+'\r\n';
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([data],{type:format==='csv'?'text/csv':'application/json'}));
-  link.download=['guide',a.id,b.id].join('-')+'.'+format;
+  const suffix=format==='csv'&&axis==='y'?'-x'+fixed+'um':'';
+  link.download=['guide',a.id,b.id].join('-')+suffix+'.'+format;
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 
-function Plot({data:d}:{data:Trace}){
-  const {coarse:a,fine:b,x_um:x,metrics:m}=d;
+function Profiles({data}:{data:Trace}){
+  const rows=profiles(data);
+  const [active,setActive]=useState(0);
+  const scale=Math.max(...rows.map(v=>v.metrics.maximum_abs))||1;
+  return <>
+    {rows.length>1?<div className="mesh-lines" role="group" aria-label="Ey profiles at z = 0 µm">
+      {rows.map(({fine,coarse,metrics,axis,fixed},k)=>{
+        const label=axis==='x'?'Centreline':'x = '+fixed+' µm';
+        return <button key={label} type="button" aria-pressed={k===active}
+          aria-label={label+' · relative L2 '+percent(metrics.relative_l2)} onClick={()=>setActive(k)}>
+          <span>{label}</span>
+          <svg aria-hidden="true" viewBox="0 0 100 26" preserveAspectRatio="none">
+            <path d="M0 13h100" stroke="#66829b" strokeDasharray="3 3" />
+            <polyline fill="none" stroke={colour[2]} vectorEffect="non-scaling-stroke" strokeWidth="1.4"
+              points={fine.ey.map((v,i)=>i+','+(13-11*(v-coarse.ey[i])/scale)).join(' ')}/>
+          </svg>
+          <small>L2 {percent(metrics.relative_l2)}</small>
+        </button>;
+      })}
+    </div>:<p>Only the centreline fits. A transverse profile needs y = −1 to 1 µm inside the grid, away from the absorber.</p>}
+    <Plot key={active} data={data} line={rows[active]}/>
+  </>;
+}
+
+function Plot({data:d,line}:{data:Trace;line:Profile}){
+  const {coarse:a,fine:b,position:x,metrics:m,axis,fixed}=line;
+  const along=axis==='x';
+  const plane=along?'y = 0':'x = '+fixed;
+  const ticks=along?[0,.5,1,1.5,2,2.5]:[-1,-.5,0,.5,1];
+  const core=!along&&d.physical_inputs.objects.find(o=>o.id==='core'&&o.kind==='box'&&o.rotation_deg===0&&
+    Math.abs(fixed-o.position.x)<o.size.x/2&&Math.abs(o.position.z)<o.size.z/2);
+  const edges=core?[core.position.y-core.size.y/2,core.position.y+core.size.y/2]:[];
+  const drawn=edges.length===2&&edges[0]>=-1&&edges[1]<=1&&edges[0]<edges[1];
   const [i,select]=useState(m.maximum_index);
   const diff=b.ey.map((v,k)=>v-a.ey[k]);
   const all=[a.ey,b.ey,diff];
@@ -63,7 +118,7 @@ function Plot({data:d}:{data:Trace}){
       <button onClick={()=>select(m.maximum_index)}>Go to maximum</button>
     </div>
     <div className="mesh-legend">
-      <b>Signed Ey · a.u. against x · µm</b>
+      <b>Ey (a.u.) along {axis} (µm) · {plane} µm</b>
       {[a,b].map((row,k)=><span key={row.id} style={{color:colour[k]}}>
         {k===0?'┄ Coarse':'━ Fine'} · {row.resolution} cells/µm
       </span>)}
@@ -71,11 +126,15 @@ function Plot({data:d}:{data:Trace}){
     <div className="mesh-chart">
       <div className="mesh-axis">{[peak,0,-peak,largest,0,-largest].map((v,k)=>
         <span key={k} style={{top:[16,92,168,203,242,281][k]/3+'%'}}>{v?Number(v.toPrecision(3)):0}</span>)}</div>
-      <svg role="img" aria-label="Ey on two meshes and fine minus coarse below" viewBox="0 0 600 300" preserveAspectRatio="none"
+      <svg role="img" aria-label={'Ey on two meshes along '+axis+' at '+plane+' µm and fine minus coarse below'} viewBox="0 0 600 300" preserveAspectRatio="none"
         onPointerMove={e=>{if(e.pointerType==='mouse'||e.buttons)sample(e.clientX,e.currentTarget);}}
         onPointerDown={e=>sample(e.clientX,e.currentTarget)}>
         <rect y="197" width="600" height="90" fill="#191f35"/>
-        {[0,1,2,3,4,5].map(t=><path key={t} d={'M'+t*120+' 8v280'} stroke="#30445c"/>)}
+        {drawn&&<g className="mesh-core" aria-hidden="true">
+          <rect x={(1+edges[0])*300} y="8" width={(edges[1]-edges[0])*300} height="280" fill="#6ea7ff" opacity=".085"/>
+          {edges.map(y=><path key={y} d={'M'+(1+y)*300+' 8v280'} stroke="#76a9e8" strokeDasharray="2 4"/>)}
+        </g>}
+        {ticks.map((t,k)=><path key={t} d={'M'+k*600/(ticks.length-1)+' 8v280'} stroke="#30445c" className="mesh-grid-line"/> )}
         {[16,92,168,203,242,281].map(y=><path key={y} d={'M0 '+y+'h600'} stroke={y===92||y===242?'#728096':'#294057'}/>)}
         {all.map((row,k)=><polyline key={k} fill="none" stroke={colour[k]} vectorEffect="non-scaling-stroke"
           strokeWidth={k===0?2.7:1.8} strokeDasharray={k===0?'6 4':undefined}
@@ -84,19 +143,20 @@ function Plot({data:d}:{data:Trace}){
       </svg>
       {all.map((row,k)=><i key={k} style={{left:i+'%',top:yAt(k,row[i])/3+'%',background:colour[k]}}/>)}
       <strong>ΔEy · fine − coarse</strong>
-      <div className="mesh-ticks">{[0,.5,1,1.5,2,2.5].map(v=><span key={v}>{v}</span>)}</div>
-      <input type="range" min="0" max="100" step="1" value={i} aria-label="Centreline sample" aria-valuetext={x[i]+' micrometres'}
+      <div className="mesh-ticks">{ticks.map(v=><span key={v}>{v}</span>)}</div>
+      <input type="range" min="0" max="100" step="1" value={i} aria-label={along?'Centreline sample':'Transverse sample'} aria-valuetext={axis+' '+fmt(x[i])+' micrometres'}
         onChange={e=>select(Number(e.target.value))}/>
     </div>
     <div className="mesh-probe" role="status">
-      <b>x {x[i].toFixed(3)} µm</b>
+      <b>{axis} {x[i].toFixed(3)} µm</b>
       {['Coarse','Fine','ΔEy'].map((s,k)=><span key={s} style={{color:colour[k]}}>{s} {fmt(all[k][i])}</span>)}
     </div>
+    {drawn&&<p className="mesh-core-note">Drawn core · y = {fmt(edges[0])} to {fmt(edges[1])} µm</p>}
     <p>{d.physical_inputs.actual_device} · {a.actual_fs.toFixed(6)} fs · {a.steps} and {b.steps} steps. Both changes use the finer trace as the denominator.
       One snapshot cannot establish power, phase or full-volume convergence.</p>
     <div className="mesh-actions">
-      <button onClick={()=>save(d,'csv')}>Export trace CSV</button>
-      <button onClick={()=>save(d,'json')}>Export mesh report</button>
+      <button onClick={()=>save(d,line,'csv')}>Export trace CSV</button>
+      <button onClick={()=>save(d,line,'json')}>Export mesh report</button>
     </div>
   </>;
 }
@@ -124,18 +184,15 @@ export function GuideMesh({id,resolution,device}:{id:string;resolution:number;de
     setBusy(true);
     request<Trace>('/api/guide-mesh',{reference_run_id:other,candidate_run_id:id},ctrl.signal).then(value=>{
       if(ctrl.signal.aborted)return;
-      const {coarse:a,fine:b,x_um:x}=value;
+      const {coarse:a,fine:b}=value;
       if(value.kind!=='guide-mesh-trace'||!((a.id===id&&b.id===other)||(a.id===other&&b.id===id))
         ||!(a.resolution<b.resolution)||(a.id===id?a.resolution:b.resolution)!==resolution
         ||(a.id===id?b.resolution:a.resolution)!==choices?.find(row=>row.id===other)?.config.resolution
         ||value.physical_inputs.actual_device!==(device==='gpu'?'cuda:0':'CPU')
         ||[a,b].some(r=>!Number.isFinite(r.actual_fs)||!Number.isInteger(r.steps)||r.steps<1)
         ||Math.abs(a.actual_fs-b.actual_fs)>1e-6
-        ||!Number.isFinite(value.metrics.maximum_abs)||value.metrics.maximum_abs<0
-        ||[value.metrics.relative_l2,value.metrics.relative_mean_square].some(v=>v!==null&&(!Number.isFinite(v)||v<0))
-        ||x.length!==101||x.some((v,i)=>!Number.isFinite(v)||Math.abs(v-i/40)>1e-12)
-        ||[a,b].some(r=>r.ey.length!==101||!r.ey.every(Number.isFinite))
-        ||!Number.isInteger(value.metrics.maximum_index)||value.metrics.maximum_index<0||value.metrics.maximum_index>100||!metricsAgree(value))
+        ||value.z_um!==0||value.y_um!==0||(value.transverse!==null&&value.transverse.profiles.length!==3)
+        ||!profiles(value).every(metricsAgree))
         throw Error('The mesh traces do not match the selected runs.');
       setData(value);
     }).catch(e=>{if(!ctrl.signal.aborted)fail(e.message);}).finally(()=>{if(!ctrl.signal.aborted)setBusy(false);});
@@ -145,10 +202,10 @@ export function GuideMesh({id,resolution,device}:{id:string;resolution:number;de
   return <details className="mesh-comparison" onToggle={e=>{
     setOpen(e.currentTarget.open);setChoices(null);choose('');reset();
   }}>
-    <summary>Compare meshes · Ey centreline</summary>
+    <summary>Compare meshes · Ey profiles</summary>
     {open&&<section aria-label="Guide mesh comparison">
       <p>Compare {resolution} cells/µm with another completed Meep {device.toUpperCase()} run. Studio checks the same guide, source, solver and final time.
-        It interpolates Ey at 101 points from x = 0 to 2.5 µm along y = z = 0.</p>
+        Each profile samples 101 positions at z = 0 µm. The small difference plots share a vertical scale.</p>
       {choices?.length?<label>Second mesh
         <select value={other} onChange={e=>{reset();choose(e.target.value);}}>
           <option value="">Choose a completed run…</option>
@@ -157,7 +214,7 @@ export function GuideMesh({id,resolution,device}:{id:string;resolution:number;de
       </label>:!error&&<p>{choices?'Run the same study at another resolution on this target, then reopen this panel.':'Reading saved runs…'}</p>}
       {busy&&<p role="status">Checking the two snapshots…</p>}
       {error&&<p role="alert">{error} {other&&<button onClick={()=>{reset();retry(a=>a+1);}}>Retry comparison</button>}</p>}
-      {data&&other&&!error&&!busy&&[data.coarse.id,data.fine.id].includes(other)&&<Plot data={data}/>}
+      {data&&other&&!error&&!busy&&[data.coarse.id,data.fine.id].includes(other)&&<Profiles data={data}/>}
     </section>}
   </details>;
 }

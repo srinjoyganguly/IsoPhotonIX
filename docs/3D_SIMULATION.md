@@ -56,13 +56,15 @@ Click any map or focus it and use the arrow keys. Right and up follow increasing
 
 ## Compare the guide on two meshes
 
-Run the same Meep 3D waveguide at two resolutions on the same target using the default Ey sheet. Leave the domain, materials, wavelength, duration and PML unchanged. In either completed run, open **Compare meshes · Ey centreline** and select **Second mesh**. Studio checks the solver version, archived numerical implementation, source, coordinate axes and actual end times. Rounding to whole time steps can give different physical end times at the same requested duration. Studio rejects pairs more than 0.000001 fs apart.
+Run the same Meep 3D waveguide at two resolutions on the same target using the default Ey sheet. Leave the domain, materials, wavelength, duration and PML unchanged. In either completed run, open **Compare meshes · Ey profiles** and select **Second mesh**. Studio checks the solver version, archived numerical implementation, source, coordinate axes and actual end times. Rounding to whole time steps can give different physical end times at the same requested duration. Studio rejects pairs more than 0.000001 fs apart.
+
+Select **Centreline** for the x direction or a station at x = 1, 1.5 or 2 µm for a transverse profile. Each station samples y from −1 to +1 µm in 20 nm steps at z = 0. These options appear only when both grids contain the full line outside their absorbing layers. The four small graphs share one vertical scale for the signed difference. Their L2 values use the respective finer trace. If the guide has an unrotated box with ID `core`, the transverse view shades the drawn core in blue wherever both edges fit inside the profile. Check **Material grid** separately for the permittivity actually sampled by the solver.
 
 The upper graph overlays the two final signed fields. The lower graph subtracts coarse from fine. Move along the graph or use the slider and arrow keys. **Go to maximum** finds the largest absolute difference. Studio interpolates linearly in three dimensions on the saved cell centres to sample y = z = 0 at 101 positions from x = 0 to 2.5 µm every 25 nm.
 
 **Relative L2** divides the norm of the difference by the norm of the finer trace. **Mean-square change** divides the absolute change of mean squared Ey by the finer mean square. Both are undefined if the finer trace vanishes. Neither is a power or modal phase measurement. Even exact agreement here would leave the fields away from this line untested.
 
-**Export trace CSV** includes the two signed traces and their difference. **Export mesh report** adds the settings, run IDs, step counts, solver identity and checksums of the array files. Use **Same-study comparison** separately to check repeats at a single resolution.
+**Export trace CSV** includes the selected profile on both meshes and their signed difference. **Export mesh report** includes every available profile and adds the settings, run IDs, step counts, solver identity and checksums of the array files. Use **Same-study comparison** separately to check repeats at a single resolution.
 
 ## Edit the source and inspect six field components
 

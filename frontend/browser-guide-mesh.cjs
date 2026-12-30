@@ -60,6 +60,12 @@ async function run(page,base,dir,target,coarse,fine){
   const plot=page.getByRole('img',{name:/Ey on two meshes/});
   await plot.waitFor();
   const slider=page.getByRole('slider',{name:'Centreline sample'});
+  async function checkGrid(n){
+    const positions=await pane.locator('.mesh-grid-line').evaluateAll(paths=>paths.map(path=>path.getPointAtLength(0).x));
+    assert.deepEqual(positions,Array.from({length:n},(_,i)=>600*i/(n-1)));
+    assert.equal(await pane.locator('.mesh-ticks span').count(),n);
+  }
+  await checkGrid(6);
   await slider.press('Home');
   await slider.press('ArrowRight');
   assert.match(await pane.locator('.mesh-probe').innerText(),/0\.025 µm/);
@@ -92,11 +98,51 @@ async function run(page,base,dir,target,coarse,fine){
     await pane.screenshot({path:path.join(dir,'trace-'+width+'.png')});
     assert.ok(await pane.evaluate(p=>p.scrollWidth<=p.clientWidth+1));
   }
+  assert.deepEqual(d.transverse.profiles.map(v=>v.x_um),[1,1.5,2]);
+  const transverse=page.getByRole('slider',{name:'Transverse sample'});
+  const selectProfile=async name=>{
+    const line=pane.getByRole('button',{name:new RegExp('^'+name+' · relative L2')});
+    await line.focus();
+    await line.press('Enter');
+    assert.equal(await line.getAttribute('aria-pressed'),'true');
+    assert.equal(await pane.locator('.mesh-lines [aria-pressed="true"]').count(),1);
+  };
+  for(const row of d.transverse.profiles){
+    await selectProfile('x = '+row.x_um+' µm');
+    await checkGrid(5);
+    assert.deepEqual(await pane.locator('.mesh-core path').evaluateAll(paths=>paths.map(path=>path.getPointAtLength(0).x)),[187.5,412.5]);
+    assert.equal(Number(await transverse.inputValue()),row.metrics.maximum_index);
+    await transverse.press('Home');
+    await transverse.press('ArrowRight');
+    assert.match(await pane.locator('.mesh-probe').innerText(),/y -0\.980 µm/);
+    await button('Go to maximum').click();
+    const lines=(await get('Export trace CSV')).trim().split('\r\n').slice(1);
+    assert.equal(lines.length,101);
+    for(const [i,text] of lines.entries()){
+      const a=row.coarse[i], b=row.fine[i];
+      assert.deepEqual(text.split(',').map(Number),[row.x_um,d.transverse.y_um[i],0,...grids,a,b,b-a]);
+    }
+  }
+  for(const width of [390,1536]){
+    await page.setViewportSize({width,height:1160});
+    await page.mouse.move(1,1);
+    await button('Go to maximum').click();
+    await pane.screenshot({path:path.join(dir,'across-'+width+'.png')});
+    assert.ok(await pane.evaluate(p=>p.scrollWidth<=p.clientWidth+1));
+  }
+  await selectProfile('Centreline');
+  await checkGrid(6);
+  assert.equal(await pane.locator('.mesh-core').count(),0);
+  assert.equal(Number(await slider.inputValue()),d.metrics.maximum_index);
   await picker.selectOption('');
   assert.equal(await plot.count(),0);
   const reject=await page.request.post(base+'/api/guide-mesh',{data:{reference_run_id:fine,candidate_run_id:fine}});
   assert.equal(reject.status(),409);
-  for(const json of [{...d,coarse:{...d.coarse,id:fine}},
+  const reversed=structuredClone(d);
+  reversed.transverse.y_um.reverse();
+  const spliced=structuredClone(d);
+  spliced.transverse.profiles[1].coarse[15]+=1;
+  for(const json of [reversed,spliced,{...d,coarse:{...d.coarse,id:fine}},
                      {...d,coarse:{...d.coarse,resolution:grids[0]-1}},
                      {...d,metrics:{...d.metrics,relative_l2:0}}]){
     await picker.selectOption('');
@@ -125,7 +171,7 @@ async function run(page,base,dir,target,coarse,fine){
   await page.waitForTimeout(150);
   assert.equal(await plot.count(),0);
   assert.equal(await button('Export mesh report').count(),0);
-  console.log('Verified signed centreline, CSV, JSON, controls and response rejection',d.metrics);
+  console.log('Verified four profiles, CSV, JSON, controls and response rejection',d.metrics);
 }
 
 (async()=>{

@@ -49,3 +49,17 @@
   .mesh-axis span{right:5px}
   .mesh-probe{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));font-size:11px}
 }
+.mesh-comparison p.mesh-core-note{display:flex;align-items:center;gap:8px;color:#a4caff;font-size:12px}
+.mesh-core-note::before{content:"";background:#6ea7ff25;border-inline:1px dashed #76a9e8;width:21px;height:12px;flex:none}
+.mesh-lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.mesh-lines button{display:grid;gap:3px;justify-items:start;text-align:left;background:#15283b;min-width:0}
+.mesh-lines button[aria-pressed=true]{border-color:#61e7d0;box-shadow:inset 0 0 0 1px #61e7d0;background:#183342;color:#aafcef}
+.mesh-lines svg{display:block;width:100%;height:26px}
+.mesh-lines small{font:11px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#c1d4e5}
+.mesh-lines+.mesh-summary{margin-top:10px}
+.mesh-comparison section label{margin-bottom:10px}
+@container (max-width:530px){
+  .mesh-lines{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .mesh-lines button{padding:5px 8px}
+  .mesh-lines svg{height:19px}
+}

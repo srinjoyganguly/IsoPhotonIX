@@ -8,7 +8,7 @@ import unittest
 import numpy as np
 
 from backend.compare3d import compare_runs
-from backend.guide_mesh import POINTS, centreline, measured, measures, mesh_comparison
+from backend.guide_mesh import POINTS, centreline, interpolate, measured, measures, mesh_comparison
 from backend.source_snapshot import capture_implementation
 from backend.study3d import example3d
 
@@ -21,6 +21,10 @@ class Centreline(unittest.TestCase):
         w,v,u=np.meshgrid(z,y,x,indexing="ij")
         data=dict(x_um=x,y_um=y,z_um=z,field=4*u-3+v-8*w+2*u*v*w)
         np.testing.assert_allclose(centreline(data),4*POINTS-3,atol=1e-14)
+        u=np.linspace(-.98,.18,101)
+        np.testing.assert_allclose(interpolate(data,"y",u,.81),4*.81-3+u,atol=1e-14)
+        with self.assertRaisesRegex(ValueError,"axis"):
+            interpolate(data,"z",u,.81)
         with self.assertRaisesRegex(ValueError,"outside"):
             centreline(data,np.array([-1.]))
 
@@ -71,6 +75,12 @@ class Comparison(unittest.TestCase):
         self.assertEqual(raw,mesh_comparison(self.a,self.b,self.root))
         self.assertEqual(raw["coarse"]["id"],"coarse")
         self.assertEqual(len(raw["x_um"]),101)
+        cuts=raw["transverse"]
+        np.testing.assert_allclose(cuts["y_um"],np.linspace(-1,1,101))
+        self.assertEqual([row["x_um"] for row in cuts["profiles"]],[1.,1.5,2.])
+        for row in cuts["profiles"]:
+            for tag in ("coarse","fine"):
+                np.testing.assert_allclose(row[tag],2*row["x_um"]-1,atol=2e-7)
         for key in ("coarse","fine"):
             np.testing.assert_allclose(raw[key]["ey"],2*POINTS-1,atol=2e-7)
         with self.assertRaisesRegex(ValueError,"resolution"):
@@ -106,6 +116,18 @@ class Comparison(unittest.TestCase):
             (folder/"metadata.json").write_text(json.dumps(meta))
             with self.assertRaisesRegex(ValueError,"CUDA"):
                 measured(self.a,folder)
+
+    def test_no_transverse_samples_in_absorber(self):
+        for job in (self.a,self.b):
+            path=self.root/job["id"]
+            cfg=job["config"]
+            cfg["pml_um"]=1.
+            (path/"config.json").write_text(json.dumps(cfg))
+            m=json.loads((path/"metadata.json").read_bytes())
+            (path/"metadata.json").write_text(json.dumps(dict(m,config=cfg)))
+        report=mesh_comparison(self.a,self.b,self.root)
+        self.assertIsNone(report["transverse"])
+        self.assertEqual(len(report["fine"]["ey"]),101)
 
     def test_contradictory_job_receipt_is_rejected(self):
         folder=self.root/self.a["id"]
