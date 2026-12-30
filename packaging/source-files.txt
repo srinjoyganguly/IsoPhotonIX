@@ -19,6 +19,7 @@ backend/mask_continuity.py
 backend/material_comparison_export.py
 backend/vector_eme_evidence.py
 docs/3D_PORTS.md
+docs/3D_SIMULATION.md
 docs/ARCHITECTURE.md
 docs/BEAMZ_REFERENCE.md
 docs/CALIBRATED_COMPONENTS.md
@@ -319,8 +320,8 @@ frontend/src/HierarchyGpuEvidence.tsx
 frontend/src/HierarchyPortField.tsx
 frontend/src/ImportMeasuredMaterial.tsx
 frontend/src/LayoutProbe.tsx
-frontend/src/LoadedRingMeasurements.tsx
 frontend/src/LinkedSections.tsx
+frontend/src/LoadedRingMeasurements.tsx
 frontend/src/LocalGuides.tsx
 frontend/src/LorentzParameters.tsx
 frontend/src/MaskExchange.tsx
