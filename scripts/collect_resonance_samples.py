@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import historical_report_bytes
 from backend.resonance import normalize_spectrum
 
 VERIFY = Path('docs/verification')
@@ -25,10 +26,11 @@ def make_catalog():
     catalog = {}
     for key, geometry, name, label in CASES:
         path = VERIFY/name
-        record = json.loads(path.read_bytes())
+        raw = historical_report_bytes(path)
+        record = json.loads(raw)
         row = record['series'][geometry]
         catalog[key] = {'source': {'label': label, 'solver': 'IsoPhotonIX FDTDX on NVIDIA CUDA',
-                                   'receipt': name, 'receipt_sha256': digest(path), 'raw_sha256': record['arrays_sha256'],
+                                   'receipt': name, 'receipt_sha256': sha256(raw).hexdigest(), 'raw_sha256': record['arrays_sha256'],
                                    'qualification': 'Original per-bin port power mask from this native run.'},
                         'wavelength_um': row['wavelength_um'], 'valid_bin': row['valid_bins'],
                         'channels': {channel: row[channel] for channel in ('drop','through','reflection')}}

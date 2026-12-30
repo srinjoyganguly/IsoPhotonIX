@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 
 import numpy as np
+from hashlib import sha256
+from backend.dataset_catalog import historical_report_bytes
 
 from scripts.loaded_ring_x_registration import ROOT,archive,digest,key,read
 from scripts.loaded_ring_x_spectra import CHANNELS,EXACT_ANSYS,MODE_WAVELENGTH,WAVES,extract,native,peaks,straight
@@ -97,7 +99,8 @@ def run(data,public,*,matched_wall=False,duration_scale=1):
     cn=abs(remaining)-max(abs(remaining+s) for s in bshift)
     references=folder/"isolated-ring-vendor-references.json"
     tidyfile=folder/"v014-ring3d-tidy3d-r20-t4800-wall-tensor.json"
-    tidy=json.loads(tidyfile.read_bytes());tr=json.loads(references.read_bytes())["references"]["tidy3d"]
+    tidy_bytes=historical_report_bytes(tidyfile)
+    tidy=json.loads(tidy_bytes);tr=json.loads(references.read_bytes())["references"]["tidy3d"]
     tc=tr["loaded_ring"]["central_peak_um"]
     tlocal=min(tidy["qualified_peaks"],key=lambda s:abs(s["wavelength_um"]-tc))
     comparison=channel_comparison(fixed["s_vendor_planes"][-1],vendor,pmask,phmask)
@@ -152,7 +155,7 @@ def run(data,public,*,matched_wall=False,duration_scale=1):
         temporal_pole_check=dict(protocol_sha256=pole["pole_protocol_sha256"],native_analysis_sha256=digest(polepath),
             current=pole_summary(pole),baseline=pole_summary(oldp["cases"][tag]),
             native_commercial_power_linewidth=oldp["commercial_native"]),
-        independent_Tidy3D_reference=dict(receipt_sha256=digest(tidyfile),source_url=tidy["source_url"],
+        independent_Tidy3D_reference=dict(receipt_sha256=sha256(tidy_bytes).hexdigest(),source_url=tidy["source_url"],
             reference_manifest_sha256=digest(references),geometry=tr["add_drop_geometry"],published_central_nm=tc*1000,
             measured_central_nm=tlocal["wavelength_um"]*1000,central_difference_nm=1000*(tlocal["wavelength_um"]-tc),
             measured_central_power=tlocal["drop_power"],stable_bins=tidy["valid_bins"],total_bins=tidy["total_bins"],

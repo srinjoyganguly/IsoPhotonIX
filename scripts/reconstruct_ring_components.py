@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from backend.dataset_catalog import historical_report_bytes
 
 MESH_POWER_LIMIT = .02
 MESH_PHASE_LIMIT = .10
@@ -273,9 +274,10 @@ def load_and_compare(directory):
         name=(f'v014-ring3d-lumerical-r{mesh}-t3200-reciprocal-wall.json' if vendor=='lumerical'
               else 'v014-ring3d-tidy3d-r20-t4800-wall-tensor.json')
         path=directory/name
-        identity[name]=file_sha(path)
+        control=historical_report_bytes(path)
+        identity[name]=hashlib.sha256(control).hexdigest()
         inputs = (wave, refs['references'][vendor], refs['independent_bent_mode_prediction']['cases'][vendor],
-                  json.loads(path.read_bytes()), vendor=='lumerical' or mesh==20)
+                  json.loads(control), vendor=='lumerical' or mesh==20)
         selected_bend = bend['cases'][key]
         nominal_bend = bend['original_cases_followed_by_extension'].get(key, selected_bend)
         nominal_result = compare_case(run, nominal_bend, *inputs)
@@ -332,7 +334,7 @@ def plot_comparison(result, directory, output):
                           linewidth=1.65,label=f'{mesh} cells/µm')
         source = ('v014-ring3d-lumerical-r20-t3200-reciprocal-wall.json' if vendor=='lumerical'
                   else 'v014-ring3d-tidy3d-r20-t4800-wall-tensor.json')
-        reference = json.loads((directory/source).read_bytes())['vendor_comparison']['channels']['drop']['paired_spectrum']
+        reference = json.loads(historical_report_bytes(directory/source))['vendor_comparison']['channels']['drop']['paired_spectrum']
         wx = 1000*np.asarray(reference['wavelength_um'])
         inside = (wx >= x[0]-1e-7) & (wx <= x[-1]+1e-7)
         axes[1,col].plot(wx[inside],100*np.asarray(reference['published_power'])[inside],color='#202830',
