@@ -1,0 +1,6 @@
+{
+ "target":"Jellison and Joshi 2019, DOI 10.1007/978-3-319-75377-5_8. Use the printed indirect absorption model of 40–240 um transmission samples at 295 K (Eqs. 8.9–10 and Table 8.2), only if its implementation can be verified. A different method sharing an author with Jellison 1992. Do not assume the same wafer, independence or raw point measurements. Bibliography, qualitative Green comparison and methods seen. Register before reading fitted parameters. Keep the local transcription untracked.",
+ "tests":"No fitting or target interpolation. Use all available frozen predictions at 740:10:840 nm. Compare J, W, S, J_fit, S_fit, plus Franta conditional 295 K. Disclosure of 765–805 J anchor range, W specimen ambiguity, fit and table dependence, temperature assumptions. Require both |dk| <=0.0005 and relative <=15% above floor 0.0001 against target at every point. Report 810 and 830 separately. Check parameter errors if reported as separate sensitivity only. Verify independently in SI and fail closed on unexplained numerical inconsistency. Keep older failures.",
+ "forecasts":"5b441ef2b9655ba89103ba1695abc1f7ff94a53d73f11cac261ecda34521f634",
+ "franta":"69d9b355dea2c4b98a2b0c53bbc57b3127a67e33f9eaf2a0bb26651b4e326d5d"
+}
