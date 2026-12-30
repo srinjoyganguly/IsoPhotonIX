@@ -22,6 +22,12 @@ At 32 cells/µm, excluding the east receiver left one conjugate pair and two rea
 
 The separately registered offset test resolves all six missing estimates. It estimates oscillatory lines from first differences, independently fits a stationary component and the two oscillations to the original fields, then tests predictions on undifferenced data. The worst receiver error per held-out window did not increase in 12/12 cases. On this diagnostic the 24-to-32 mesh checks pass for 48/48 rates and 24/24 rate increments. The 32-cell isolated field still misses the 5% training and prediction tests and the loaded rate spread still exceeds 5%. The end-window mismatch persists. No coupling constant is qualified.
 
+## Source intervention
+
+The truncated Gaussian dipole starts at a nonzero value. Applying its forward difference at electric-current half steps leaves a longitudinal field. A homogeneous Yee-grid projection predicts the north offset within 2.41% for all eight records. The earlier zero-time hypothesis failed the periodic cube test by up to 7.29%. Both time conventions miss the independent 10⁻⁹ cumulative-current tolerance at r24. Using shared endpoints reduces that discrepancy below 2 × 10⁻¹³.
+
+After the new r8 split control, setting `is_integrated=True` on both r16 acquisitions reduced the mean north offset by over 99.96%. All 48 paired primary rate changes stayed below 0.054%. This result isolates a source effect. It leaves the r32 residual and aperture disagreement open. See the [source protocol](source-si30-protocol.json) and [clock test](clock-si30-protocol.json).
+
 ## Replay
 
 Use one CPU core per acquisition with GPU visibility disabled, the registered serial PyMeep 1.35.0 double-precision library, NumPy 2.4.6 and SciPy 1.17.1. Begin in a fresh output directory. The historical 16- and 20-cell acquisitions must be present at the paths checked in `scripts.poles_si30`.

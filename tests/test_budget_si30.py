@@ -1,4 +1,5 @@
 """Checks on signed flux normalisation, cancellation and exclusions."""
+from importlib.util import find_spec
 import unittest
 
 import numpy as np
@@ -7,6 +8,7 @@ from scripts import budget_si30 as b
 
 
 class Budget(unittest.TestCase):
+    @unittest.skipUnless(find_spec("scipy"),"SciPy required for nonlinear fits")
     def test_offset_and_signed_growth(self):
         o = b.f.o
         t = np.arange(801)/8
