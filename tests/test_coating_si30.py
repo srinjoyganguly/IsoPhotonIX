@@ -44,3 +44,23 @@ class CoatingAngles(unittest.TestCase):
             powers = [m.c.continuity(y,x[sel]*(p/y)[1:-1],s.FRESH)[0] for y in (p,n*n/p)]
             self.assertAlmostEqual(np.mean(powers),v["fresh_0_45"][sel][j],13)
         self.assertTrue(all(a>.98>b for a,b in v["wilson95_lower"]))
+
+    def test_simplex_exclusion_and_corners(self):
+        from itertools import product
+        from scripts import bound_coating_si30 as b
+
+        out = b.certify()
+        doc = json.loads(gzip.decompress(m.PLAN.with_name("coating-si30-bound.json.gz").read_bytes()))
+        self.assertEqual(out["script"],doc["script"])
+        self.assertEqual(out["plan"],doc["plan"])
+        self.assertEqual(out["examined_kept"][-1][1],0)
+        self.assertAlmostEqual(out["lower"],doc["lower"],12)
+        self.assertGreater(out["lower"],.010001)
+        n,w,_ = m.inputs()
+        x = np.asarray(s.read()["d"])
+        offsets = np.array(list(product((-1,1),repeat=3)))
+        for h in (1e-6,.00025,.0075):
+            lower,err = b.bound(n,x,w,h)
+            direct = m.means(n,x[:,None,:]+h*offsets,w)[:,:,1]
+            self.assertTrue(np.all(direct>=lower[:,None]))
+            self.assertLess(err,1e-11)
