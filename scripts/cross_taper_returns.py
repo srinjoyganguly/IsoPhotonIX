@@ -16,6 +16,8 @@ def controls():
     if (u["phase30"]!=v["phase30"] or a["wavelength_um"]!=b["wavelength_um"] or
         not all(r["reflection"]["eligible"]==[True]*5 for r in (a,b))):
         raise ValueError("Incompatible spectra or masks")
+    if a["wavelength_um"] != [1.5, 1.525, 1.55, 1.575, 1.6]:
+        raise ValueError("Different wavelength grid")
     rows={}
     for key in ("unchanged_40","unchanged_30"):
         if u["predictions"][key]!=v["predictions"][key]:
@@ -23,11 +25,11 @@ def controls():
         rows[key[-2:]]=components(u["predictions"][key])
     rows["35"]=components(a["held_out"]["spectrum"]["s11"])
     rows["split"]=components(b["split"]["spectrum"]["s11"])
-    return rows,{"40":np.zeros(5),"30":u["phase30"],"35":u["phase35"],"split":v["phase_split"]}
+    return rows,{"40":np.zeros(5),"30":u["phase30"],"35":u["phase35"],"split":v["phase_split"]},a,b
 
 
 def evaluate():
-    r,phi=controls()
+    r,phi,_,_=controls()
     r={k:np.asarray(v) for k,v in r.items()}
     rows={}
     for i,j in combinations(r,2):
@@ -57,6 +59,52 @@ def evaluate():
     return rows
 
 
+def phase_checks():
+    """Retrospective guide-phase envelope. No fitted rotation of a return."""
+    values, forecast, uniform, split = controls()
+    r = {k: np.asarray(x) for k, x in values.items()}
+    phases = [{k: np.asarray(x) for k, x in forecast.items()}]
+    for method, field in (("direct", "guide_phase_delta_rad"), ("common_20nm", "phase_delta_rad")):
+        phi = {"40": np.zeros(5)}
+        for name, data in (("35", uniform), ("split", split)):
+            start, end = (data[path][method] for path in ("from40", "to30"))
+            if any(row["phase_available"] != [True]*5 for row in (start, end)):
+                raise ValueError("Missing guide phase")
+            phi[name] = np.asarray(start[field])
+            last = phi[name] + end[field]
+            if "30" in phi:
+                np.testing.assert_allclose(last, phi["30"], atol=1e-13, rtol=0)
+            phi["30"] = last
+        phases.append(phi)
+    admitted = evaluate()
+    for n in (1, 2):
+        zs = [{k: np.exp(1j*n*x) for k, x in phi.items()} for phi in phases]
+        z = zs[0]
+        # Chord length is bounded by arc length, with a separate radius per grid and wavelength.
+        d = {k: n*np.maximum(abs(phases[1][k]-p), abs(phases[2][k]-p)) for k,p in phases[0].items()}
+        for i, j in admitted:
+            sep = abs(z[j]-z[i]) - d[i] - d[j]
+            if min(sep) <= 0:
+                raise ValueError("Unbounded interpolation weights")
+            for k in (key for key in r if key not in (i, j)):
+                def weight(x):
+                    return (x[k]-x[i])/(x[j]-x[i])
+                w = weight(z)
+                change = (d[k]+abs(w)*d[j]+abs(1-w)*d[i])/sep
+                errors = np.array([abs(r[i]+weight(x)*(r[j]-r[i])-r[k]) for x in zs])
+                radius = abs(r[j]-r[i])*change
+                lower = np.maximum(0, errors[0]-radius)
+                upper = errors[0]+radius
+                delayed = (r[j]-r[i])/(z[j]-z[i])
+                prompt = r[i]-delayed*z[i]
+                circle = abs(abs(r[k]-prompt)-abs(delayed))
+                yield n, i, j, k, errors, lower, upper, circle
+
+
 if __name__=="__main__":
     for key,pair in evaluate().items():
         print(*key,pair)
+    print("Transits, grids, nm, forecast, direct, common, lower, fixed-pair circle distance")
+    for n,i,j,k,errors,lower,upper,circle in phase_checks():
+        for t in np.flatnonzero(errors[0] > .005):
+            print(n,i,j,k,1500+25*t,*(f"{x:.9f}" for x in (*errors[:,t],lower[t],circle[t])))

@@ -121,3 +121,17 @@ class SplitMeasurement(unittest.TestCase):
         for n,count in ((1,36),(2,47)):
             self.assertEqual(sum(t[n]["passed"] for t in rows.values()),count)
             self.assertTrue(all(1<=t[n]["factor"]<=3.17 for t in rows.values()))
+
+    def test_return_sensitivity(self):
+        from scripts.cross_taper_returns import phase_checks
+        rows = list(phase_checks())
+        self.assertEqual(len(rows), 20)
+        for n,i,j,k,err,lo,hi,circle in rows:
+            self.assertEqual(err.shape, (3,5))
+            self.assertTrue(np.all((lo <= err) & (err <= hi)))
+            self.assertTrue(np.all(circle <= err[0]))
+            self.assertTrue(np.all((lo > .005) | (hi <= .005)))
+            if (n,i,j,k) == (2,"40","30","split"):
+                self.assertAlmostEqual(lo[1], .005080845, places=9)
+            if (n,i,j,k) == (2,"30","split","40"):
+                self.assertAlmostEqual(circle[1], .005768283, places=9)
