@@ -45,6 +45,31 @@ For a fresh acquisition in an empty `datasets/weak30`, run each module with
   meshes at the junction by the same two errors, calibrated power change
   and through phase change in radians. The three model comparisons report
   power and phase differences then both reflection errors at the monitors.
+* At 48 cells per micrometre run `refine_weaksolid30 maps`,
+  `resolve_weakfine30 1 maps` and `match_weakfine30 maps`. Each stops
+  with a material error. The last case has five collinear segments per
+  long half-edge. The two- and four-segment membership failures are
+  described in the match protocol. The rejected archive gives all six
+  cut errors in each direction. Run `match_weakfine30 blocks` separately
+  to check the static block seam. No r48 deployment or propagation.
+* Run `cross_weaksource30` with each triple of prism mesh (32, 40),
+  MPB resolution (64, 80) and width in nm (500, 460). Finish with
+  `review_weaksource30`. The order above is slow to fast in `cases`.
+  Each band's metrics are index, minimum signed-field overlap magnitude
+  and identity margin. Q rows index the simulation mesh and columns the
+  MPB resolution. Both increasing-resolution contrasts are reported.
+
+The source study also records a post hoc decomposition of the prism
+transmission at the 5 µm aperture and final epoch. Each `NFCMPI` row gives
+six factors in that order. Use native axial transmission N, receiving
+straight power fraction F, centred-field to native output flux ratio C
+(relative to the output straight) and ratio M of forward MPB fractions
+(output straight over input straight). Their product NFCM reproduces the
+calibrated modal power. The centred axial transmission P and incident
+straight projection fraction I give raw power PF/I. Fractions use the
+symmetrised conjugate Poynting product. The projected residual carries
+the complementary signed power, which can include radiation and numerical
+mismatch. The study keeps the original decisions.
 
 In the common-grid records `face` is the raw r32-basis matrix.
 `face_common` uses the original r24 signs. Both phases are reported.
