@@ -1,0 +1,7 @@
+{
+ "question": "Do the tensor results survive a search independent of the native eigenvalues? Post-failure control using only the original external two-mode calculation with the explicit component areas.",
+ "core": "be6c91ffaac48599330a08c77cb205b6d6c9a8ec2d8d300917d4558d14612994",
+ "worker": "6117258042740c955070ce2b434184308d2f2194a9a545d45380dc99ec23b0ae",
+ "search": "For each wavelength, source and mesh, set the Tidy3D target to the arithmetic mean of the two real parts from the tensor core-search k=0 solution. Fix this target for all four extinction labels, including a fresh k=0. No input from native modes until scoring. Both external solves share the same geometry and material rule.",
+ "gates": "Preserve every gate of strip-si30-tensor-protocol.json and strip-si30-tidy-protocol.json. Require both wavelengths eligible including the null and >2 pp separation for every pair on both meshes. Confirm the shifted lossless pair has balanced field overlap at least 0.95 with its external seed (distinct assignment with margin >=0.20). No search retries with adjusted parameters."
+}
