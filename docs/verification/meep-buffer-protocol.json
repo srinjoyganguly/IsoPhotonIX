@@ -1,0 +1,57 @@
+{
+ "geometry": "Meep CUDA lateral buffer study. Change the total y span from 4 to 4.5 um, moving both lateral PML entrances away from the core by 0.25 um each. Extend the full-width substrate. Otherwise identical to meep-dense, centred 0.75 x 0.50 um guide, default Ey current at x=-2.75 um, 1.55 um, Courant 0.5, PML 0.75 um. Default requested 60 fs only at 36 and 40. All fields at actual 18 um/c without rotating, rescaling or fitting.",
+ "cases": [
+  {
+   "name": "buffer36",
+   "size": [
+    8,
+    4.5,
+    4
+   ],
+   "resolution": 36,
+   "pml": 0.75,
+   "steps": 1296
+  },
+  {
+   "name": "buffer40",
+   "size": [
+    8,
+    4.5,
+    4
+   ],
+   "resolution": 40,
+   "pml": 0.75,
+   "steps": 1440
+  },
+  {
+   "name": "buffer44",
+   "size": [
+    8,
+    4.5,
+    4
+   ],
+   "resolution": 44,
+   "pml": 0.75,
+   "steps": 1584
+  }
+ ],
+ "mesh": "First three fresh single-thread hidden-CUDA CPU controls, double PyMeep 1.37, six checkpointed intervals. The 44 mesh is an offline CPU reference at exactly 18 um/c. Compare every pair on the enlarged domain and all three with their original 4 um controls at equal resolution. Use the four axial and transverse 101-point signed Ey lines of meep-fine, checked by independent interpolation. Require relative L2 and relative mean square change <=5% everywhere, finer or wider denominator respectively. No modal or asymptotic claims.",
+ "native": "Only after CPU acceptance run standalone CUDA 36 then 40 on the one locked NVIDIA device. Ten native CPU and CUDA arrays each identical in dtype, shape, bytes and values. Each CUDA run requires positive events, one upload, one download and all native steps with zero CPU fallback. Independent same-resolution boundary controls remain mandatory. Both fields must be non-dark with downstream peak >1e-6.",
+ "resources": "For standalone tests require 12288 MiB host and 4096 MiB disk free, also 10000/12530 MiB GPU free at 36/40. All CUDA runs <300 s, sampled board increase and host peak RSS each <4096 MiB. Keep existing scheduler reserves and launch safety requirements for all application trials.",
+ "product": "Only both exact geometry variants at 36 and 40 eligible. Require two CLI processes per preset after native success, full timing and storage checks against the converted direct CPU arrays. Repeat 40 in the installed browser with active cancellation, fresh completion, signed cuts and export. Replay both detached Python and notebook on CUDA and check all delivered arrays. No other changes in grid, sources, PML, materials, solver, duration or default caps. Keep unavailable if any gate fails.",
+ "pins": {
+  "scripts/dense_guide.py": "6b6bf6fe95e9aaa68b346c6837d3e6bef65e20bd85c716424de8fb79997b3c34",
+  "scripts/review_dense_guides.py": "b3df9a1660f89ddd236cec2408ebd4c8b7f2914d58890f94d917ca36dfdacad5",
+  "scripts/check_meep_scale.py": "55b8a10e16c04f3a5d2747b320d1d4f630fb011c81b6cd0e7350ce7f11cc3fc4",
+  "scripts/review_fine_guide.py": "a06db0223497c88d2ade889ace1f2ac307ba0230f44966f6b805e2d7131f17c9",
+  "scripts/check_meep_volume.py": "62960c27045a6aa94a9b035da23eb4cab0691c81f5b3bc411a74a7af3022aa3a",
+  "scripts/check_large_guides.py": "d2ad2f8d507199d5d21f0978aa8ea47c45df2e3d1ee1abe2a315e978a97efd16",
+  "scripts/check_meep_cuda_slab.py": "00e3746ee0f9255b1cc7d0da698a7fc52bf1baebdfbab8165d01851bf8cb4e43",
+  "scripts/gpu_timing.py": "7150612d42ed0dbb5cfe2ab9c0feda5fa1b74d8e307ac36b62da21395f34633b",
+  "backend/adapters/meep_adapter.py": "239ed97cb5b1feac80bb4dce5b47cb2c24fcfd0deaea4a7d5288215a5e100542",
+  "backend/adapters/meep3d_adapter.py": "be925e3eda27e2b4e2cd4061111ad8da4812ea04054da90ba2c15a7d4955279b",
+  "docs/verification/meep-dense-protocol.json": "f349cba78b1a7849cb9179ff6c6e4da3bb54afdddd6b5ad809d2111fbbbad590",
+  "docs/verification/meep-dense-standalone.json.gz": "95b0a0e94792a51ac184518ee4ac7dd2f2b5ed8cb35117dd48db7cb738468f11",
+  "scripts/fine_guide.py": "c735a5fd913cbc598d10e8c2e6084b85914f8a876e86ba5013e3b68111aa78e0"
+ }
+}
