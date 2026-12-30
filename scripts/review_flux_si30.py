@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from scripts import poles_si30 as p, flux_si30 as m
+from scripts import offset_si30 as o
 
 
 def read(root,r,bus):
@@ -57,9 +58,9 @@ def integrate(data,start):
                 other=(total-gross)/energy,log_rate=slope,errors=terms,passed=bool(ok))
 
 
-def pair(root,r):
+def pair(root,r,dc=False):
     traces,receipts = zip(*(read(root,r,z) for z in (False,True)))
-    stats,branches,raw = zip(*(p.stage(a) for a in traces))
+    stats,branches,raw = zip(*(o.stage(a,dc) for a in traces))
     windows = [[integrate(a,t) for t in p.prior.TIMES] for a in traces]
     # Difference of loaded and isolated powers per integrated stored energy.
     diff = {k:np.subtract(*[[v[k] for v in row] for row in windows[::-1]])
@@ -74,7 +75,8 @@ def pair(root,r):
                    windows_passed=[v["passed"] for v in rows],
                    maximum_errors=np.max([v["errors"] for v in rows],0).tolist(),
                    increments={k:v.tolist() for k,v in diff.items()},
-                   pole_range=[pole.min(),pole.max()],agree=int(agree.sum()))
+                   pole_range=[np.nanmin(pole),np.nanmax(pole)],agree=int(agree.sum()),
+                   available=int(np.isfinite(pole).sum()),required=int(pole.size))
     return summary,branches,dict(fields=raw,flux=windows)
 
 
@@ -82,7 +84,7 @@ def compare(first,second):
     return p.prior.matched(np.asarray([first,second]))
 
 
-def verify(root,details,fine):
+def verify(root,details,fine,offset_from=None):
     import scipy
 
     base = p.PLAN.with_name("poles-si30.json.gz")
@@ -91,26 +93,48 @@ def verify(root,details,fine):
     parent = json.loads(p.gzip.decompress(base.read_bytes()))
     if m.sha(p.__file__)!=parent["script"]:
         raise ValueError("Changed estimator")
+    if m.sha(o.PLAN)!="a4f00dd318e10122e819bb5fdb1c283c44d9174597489c805dfe82f06d482b50":
+        raise ValueError("Changed diagnostic")
+    dc = offset_from is not None
     raw = {}
     earlier = [p.stage(a)[1] for a in list(p.inputs())[:2]]
     report = dict(protocol=m.sha(m.PLAN),worker=m.sha(m.__file__),script=m.sha(__file__),
                   numpy=np.__version__,scipy=scipy.__version__,
                   order="Isolated then loaded. Windows 20,40,60. Max errors closure, log-rate, "
                         "symmetry, decimation. Signed increments loaded minus isolated in c/um.",
-                  complete=fine,meshes={},comparisons={})
+                  complete=fine,meshes={},comparisons={},offset=dc,
+                  analysis=m.sha(o.__file__),registration=m.sha(o.PLAN))
     ok = True
     previous = None
     for r in ([24,32] if fine else [24]):
-        stats,branches,raw[r] = pair(root,r)
+        stats,branches,raw[r] = pair(root,r,dc)
         report["meshes"][r] = stats
-        matched = report["comparisons"][r] = compare(earlier,branches)
-        ok &= stats["passed"] and list(matched.values())==[48]*4+[24]
+        ok &= stats["passed"]
+        if not dc or previous is not None:
+            matched = report["comparisons"][r] = compare(earlier,branches)
+            ok &= list(matched.values())==[48]*4+[24]
         delta = np.array(stats["increments"]["aperture"])
         if previous is not None:
             test = (delta>0)&(previous>0)&(abs(previous-delta)<=.1*delta)
             report["stable_aperture"] = test.tolist()
             ok &= bool(np.all(test))
         previous,earlier = delta,branches
+    if dc:
+        old = json.loads(p.gzip.decompress(offset_from.read_bytes()))
+        if not fine or old["offset"] or any(report[k]!=old[k] for k in ("analysis","registration","script","protocol")):
+            raise ValueError("Require complete original analysis")
+        tests = []
+        missing = 0
+        for r,current in report["meshes"].items():
+            original = old["meshes"][str(r)]
+            if original["receipts"]!=list(current["receipts"]):
+                raise ValueError("Different simulations")
+            for a,b in zip(original["stages"],current["stages"],strict=True):
+                tests.extend(np.array(b["errors"])[:,1]<=np.array(a["errors"])[:,1])
+                missing += len(a.get("unavailable_window_group_method",[]))
+        supported = missing==6 and all(tests) and all(v["available"]==24 for v in report["meshes"].values())
+        report.update(baseline=m.sha(offset_from),forecast_not_worse=int(sum(tests)),offset_supported=supported)
+        ok &= supported
     report.update(detail_sha256=p.save(details,raw),passed=bool(fine and ok))
     return report
 
@@ -120,7 +144,8 @@ if __name__=="__main__":
     for name in ("root","output","details"):
         parser.add_argument(name,type=Path)
     parser.add_argument("--coarse-only",action="store_true")
+    parser.add_argument("--offset-from",type=Path)
     args = parser.parse_args()
-    out = verify(args.root,args.details,not args.coarse_only)
+    out = verify(args.root,args.details,not args.coarse_only,args.offset_from)
     p.save(args.output,out)
     print(out)
