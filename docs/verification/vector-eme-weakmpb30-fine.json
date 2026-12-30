@@ -1,0 +1,5 @@
+{
+ "test":"Keep the weakmpb30 analytic study and both failed deltas. Same block, homogeneous check, solver settings and physical gates at 120 cells/um on 8 then 10 um squares. Verify 960 and 1200 samples. Require the 10 minus 8 um and 10 um minus common grid 72 index changes each <=8e-5 in magnitude. Report the same-aperture change from 80 separately. If 120 fails and resources permit a full pair, repeat both apertures at 160 (1280 and 1600 samples) with unchanged criteria. Static control only.",
+ "worker":"399972ab139fa2de49bc086da6becd34a2a00d879343d435a176a6cbd4c010fb",
+ "prior":"784d54357a9a4ebf2b5cfdaf6d5f9cd561bf176cba7ac1cb8dc18ca4b0e828ae"
+}
