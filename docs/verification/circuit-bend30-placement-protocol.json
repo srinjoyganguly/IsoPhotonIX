@@ -1,0 +1,6 @@
+{
+  "question": "What changes the 1550 nm parity index splitting at fixed physical dimensions? Test the actual 124 nm gap. The r24, r28 250 nm thicknesses span six and seven cells. A half-cell vertical translation exchanges the grid placement of both faces.",
+  "protocol": "704c6b9 CPU Meep, same signed k triples and gates, no mirror. Shift rails, sources and probes together by +0.5 cell in y, z or both, or neither. Repeat opposite signs in the original box and the four nonnegative cases with one extra cell of cladding on every transverse side. Require all parity and interpolation checks, all signed frequency repeats within 2e-5 per um (mirror, inversion, padding) and corresponding index changes <=0.12 rad over 19 um. Retain failed cases.",
+  "prediction": "For each of these two boxes take G=r24 minus r28 of D=n+ minus n-. Expand G over {0,1}^2 (shift present) in the basis 1, (-1)^y, (-1)^z, (-1)^(y+z). Predict positive vertical coefficient larger than the absolute sum of the other three. At both y placements, matching vertical face registration by shifting one mesh should cut |G(0,0)| by at least half in both directions. Require every test. Fixed-k gap diagnostic only. No change to any device gate.",
+  "forecast": "e8442120a6b7feb47d05d582fca4ed5ac3bb5f652c4432a165ddd8d3a0228f04"
+}

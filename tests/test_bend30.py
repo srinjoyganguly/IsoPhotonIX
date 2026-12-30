@@ -60,6 +60,18 @@ class Prediction(unittest.TestCase):
         with self.assertRaises(ValueError):
             theta(np.ones((1,2)))
 
+    def test_placement(self):
+        from scripts.bend30_placement import contrast
+        y,z,yz=np.array([[1,-1,1,-1],[1,1,-1,-1],[1,-1,-1,1]])
+        for base,offset in [(z,True),(y,False),(yz,False),(-z,False)]:
+            q=contrast(.04+base*.002,.04-base*.002)
+            self.assertEqual(q["dominant"],offset)
+            self.assertEqual(q["halved"],not np.array_equal(base,y))
+        q=contrast(1+2*y+3*z+4*yz,np.zeros(4))
+        np.testing.assert_equal(q["coeff"],[1.,2.,3.,4.])
+        q=contrast([0,0,0,0],np.zeros(4))
+        self.assertFalse(q["halved"] or q["dominant"])
+
     def test_anchor(self):
         from scripts.bend30_device import bound
         self.assertGreater(bound(1.,1.,[0,.001,.002]),.002)
