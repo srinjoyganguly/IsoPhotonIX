@@ -1,0 +1,4 @@
+{
+ "parent":"ac8c31b60c46b657ebb8ba93acbccea0b237d38c455f6995af7241e74d78981f",
+ "test":"Does the 45 degree training failure extend to the entire margin-constrained simplex? Bisect all three axes to depth 14. At each cell centre compare matrix to direct Fresnel recursion with R and energy tolerance 1e-11. Enclose reflection amplitude via hyperbolic path length, adding 1e-8 absolute amplitude slack. Prune only if mean power lower bound exceeds 0.010001. Retain every unresolved cell count. Floating-point numerical exclusion only, no interval arithmetic or claims outside these materials and constraints."
+}
