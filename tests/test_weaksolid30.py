@@ -1,12 +1,18 @@
 from importlib.util import find_spec
 import unittest
+from unittest.mock import patch
 
 
 @unittest.skipUnless(find_spec("meep"),"Requires native Meep")
 class Mask(unittest.TestCase):
     def test_open_halves(self):
         import meep as mp
+        from scripts import measure_vector_step_meep
         from scripts.retry_weaksolid30 import geometry,priority,prism,s
+        # The acquisition scripts also run directly with scripts/ on sys.path.
+        module=patch.dict("sys.modules",measure_vector_step_meep=measure_vector_step_meep)
+        module.start()
+        self.addCleanup(module.stop)
         for method in (geometry,priority,prism):
             for a,b in s.PAIRS:
                 shapes=method(None,(a/1000,b/1000))["geometry"]
