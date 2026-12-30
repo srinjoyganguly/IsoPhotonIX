@@ -1,0 +1,5 @@
+{
+ "parent":"f39601d566a1035eed8979f735f893bf462dd6d5c77e4a1719a1a66fa1c33837",
+ "observation":"Raw 48-layer phase comparison with original Meep failed by -3.132 and -3.084 rad. The grid modes match the raw r32 basis in review_weak_index.references. The signed physical basis also uses the archived phase_gauge in vector-eme-matched-third-r32. Preserve raw phases and failures. No new fit or solver change.",
+ "test":"Before interpreting r40 or 72-layer transfer, reconstruct g_i=exp(-i arg <r24_i,r32_i>) from both signed archives, require agreement with each historical gauge to 1e-12. Independently sample the actual grid modes on the same 5 um aperture. Verify raw overlap with r32 >=0.95 with phase <=1e-10 rad. Require corrected overlap with r24 >=0.95 with phase <=0.001 rad. Express S in common coordinates as conj(g_i) S_ij g_j. Require unchanged reflections and magnitudes to 1e-12. Keep every original gate on common-basis comparisons, no release."
+}
