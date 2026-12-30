@@ -12,6 +12,7 @@ else:
 
 import numpy as np
 
+from backend.dataset_catalog import analysis_archive, historical_report_bytes
 from scripts.compare_loaded_ring3d import ANSYS_SHA, tidy_spectrum
 from scripts.lumerical_grating3d import lp01, reflected_fiber_amplitude
 from scripts.grating_angular_spectrum import angular_components
@@ -28,8 +29,8 @@ def file_sha(path):
 
 
 def native_data(path, allow_partial_ring=False):
-    report = json.loads(path.read_text())
-    archive = path.parent / report.get('arrays_file', 'arrays.npz')
+    report = json.loads(historical_report_bytes(path))
+    archive = analysis_archive(path.parent / report.get('arrays_file', 'arrays.npz'))
     partial = (allow_partial_ring and report.get('case_id')=='loaded-ring-3d' and report.get('measurement_complete') and
                report.get('checkpoint_identity',{}).get('persistent_reuse_eligible') and
                set(report.get('stages',{}))=={'reference','device'} and

@@ -311,3 +311,5 @@ test-results/
 /docs/verification/ring-substructure-native-audit.json
 /docs/verification/finite-fiber-compact-meep.json
 /docs/verification/guide-sheet-final-cycles.json
+/docs/verification/v014-ring3d-lumerical-r24-t3200-wall-tensor.json
+/docs/verification/v014-ring3d-tidy3d-r16-t4800-wall-tensor.json

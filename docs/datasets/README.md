@@ -53,6 +53,8 @@ isophotonix datasets restore --id docs/verification/v014-ring-bent-modes.json --
 isophotonix datasets restore --id docs/verification/public-mode-convergence.svg --checkout .
 ```
 
+The Lumerical r24 and Tidy3D r16 wall-tensor ring reports have lossless offline copies. The timing index and ring analysis commands read the original bytes and verify the registered hashes. This includes the unstable r24 run. To use the original JSON path with another reader, run `isophotonix datasets restore --id docs/verification/v014-ring3d-lumerical-r24-t3200-wall-tensor.json --checkout .` or select the Tidy3D entry in the catalog.
+
 ## Inspect and clean
 
 ```bash

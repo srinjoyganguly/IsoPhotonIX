@@ -1,32 +1,36 @@
 """Measure late probe growth and broadband qualification for a completed ring acquisition."""
 import argparse
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from scripts.calibrate_loaded_ring3d import field_stability
-from scripts.check_ring_wall_windows import load, check_window
-from scripts.compare_ring_interface_models import digest
+from backend.dataset_catalog import historical_report_bytes
 
 
 def rejection_for(path):
-    record=json.loads(path.read_text())
+    raw=historical_report_bytes(path)
+    record=json.loads(raw)
+    checksum=hashlib.sha256(raw).hexdigest()
     current=record.get('stability',{})
     if current.get('usable_spectrum') is False:
-        return dict(current,source_receipt=path.name,source_report_sha256=digest(path),source_arrays_sha256=record['arrays_sha256'])
+        return dict(current,source_receipt=path.name,source_report_sha256=checksum,source_arrays_sha256=record['arrays_sha256'])
     receipt=path.parent/'v014-ring-wall-stability.json'
     if not receipt.is_file():
         return None
     check=json.loads(receipt.read_text())
     if check['source_receipt']!=path.name or check['usable_spectrum']:
         return None
-    if check['source_report_sha256']!=digest(path) or check['source_arrays_sha256']!=json.loads(path.read_text())['arrays_sha256']:
+    if check['source_report_sha256']!=checksum or check['source_arrays_sha256']!=record['arrays_sha256']:
         raise ValueError('Global stability decision and measured archive do not agree.')
     return check
 
 
 def diagnose(path):
+    from scripts.calibrate_loaded_ring3d import field_stability
+    from scripts.check_ring_wall_windows import load, check_window
+    from scripts.compare_ring_interface_models import digest
     r,ref,dev,wl,s,original=load(path)
     window,mask,_=check_window(ref,dev,wl,r['duration_um_c'])
     if 'stability' in r:

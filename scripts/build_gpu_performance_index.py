@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 
 from backend.calibration_performance import FIELDS, current_totals, stage_rows, timing_csv
+from backend.dataset_catalog import catalog, historical_report_bytes
 
 BASE=Path(__file__).resolve().parents[1]/'docs/verification'
 
@@ -93,10 +94,15 @@ def extra_costs(report, name):
 def collect(base):
     rows=[]
     hashes={}
-    for path in sorted(base.glob('v0*.json')):
+    paths = set(base.glob('v0*.json'))
+    archived = set()
+    if base.resolve() == BASE:
+        archived = {base/Path(name).name for name,row in catalog(BASE.parents[1]).items()
+                    if row.get('role') == 'historical native ring measurement'}
+    for path in sorted(paths | archived):
         if 'index' in path.name or 'performance' in path.name:
             continue
-        data=path.read_bytes()
+        data=historical_report_bytes(path) if path in archived else path.read_bytes()
         report=json.loads(data)
         if not isinstance(report,dict):
             continue

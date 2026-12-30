@@ -1,5 +1,6 @@
 """Reconstruct duration stability separately from launch, straight-lead and passivity checks."""
 import argparse
+from backend.dataset_catalog import historical_report_bytes
 import json
 from pathlib import Path
 from backend.dataset_catalog import analysis_archive
@@ -50,7 +51,7 @@ def check_window(reference,device,wl,end):
 
 
 def load(path):
-    report=json.loads(path.read_text())
+    report=json.loads(historical_report_bytes(path))
     archive=analysis_archive(path.parent/report['arrays_file'])
     if digest(archive)!=report['arrays_sha256']:
         raise ValueError('Unexpected ring waveform archive.')

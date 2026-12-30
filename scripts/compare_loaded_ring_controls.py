@@ -8,12 +8,12 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from backend.dataset_catalog import analysis_archive
+from backend.dataset_catalog import analysis_archive, historical_report_bytes
 from scripts.calibrate_loaded_ring3d import directional_spectrum
 
 
 def read(path):
-    r=json.loads(path.read_text())
+    r=json.loads(historical_report_bytes(path))
     a=analysis_archive(path.parent/r['arrays_file'])
     if hashlib.sha256(a.read_bytes()).hexdigest()!=r['arrays_sha256']:
         raise ValueError(f'Archive hash mismatch for {path.name}.')

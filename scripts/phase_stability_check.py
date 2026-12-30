@@ -7,7 +7,7 @@ import sys
 if __package__ in (None,''):
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
-from backend.dataset_catalog import analysis_archive
+from backend.dataset_catalog import analysis_archive, historical_report_bytes
 
 import numpy as np
 
@@ -34,7 +34,7 @@ def growth_diagnostic(report,archive):
 
 
 def inspect(path):
-    r=json.loads(path.read_text())
+    r=json.loads(historical_report_bytes(path))
     arrays=analysis_archive(path.parent/r.get('arrays_file','arrays.npz'))
     sha=hashlib.sha256(arrays.read_bytes()).hexdigest()
     if r['case_id']!='loaded-ring-3d' or r['actual_device']!='cuda:0' or sha!=r['arrays_sha256']:

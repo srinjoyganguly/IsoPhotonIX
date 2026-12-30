@@ -1,5 +1,6 @@
 """Compare full-vector GPU measurements after changing only the ring's lateral fill rule."""
 import argparse
+from backend.dataset_catalog import historical_report_bytes
 import hashlib
 import json
 from pathlib import Path
@@ -15,11 +16,12 @@ BASE=Path(__file__).resolve().parents[1]/'docs/verification'
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    raw = historical_report_bytes(path) if path.suffix == '.json' else path.read_bytes()
+    return hashlib.sha256(raw).hexdigest()
 
 
 def check_record(path, vendor, mesh, duration, method):
-    r=json.loads(path.read_text())
+    r=json.loads(historical_report_bytes(path))
     g=r['physical_model']
     if not (r['measurement_complete'] and r['actual_device']=='cuda:0' and r['vendor']==vendor and
             g.get('ring_interface','legacy')==method):

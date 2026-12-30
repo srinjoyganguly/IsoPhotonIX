@@ -1,5 +1,6 @@
 """Plot public reference powers against the measured, qualified loaded-ring spectra."""
 import argparse
+from backend.dataset_catalog import historical_report_bytes
 import json
 from pathlib import Path
 
@@ -14,7 +15,7 @@ from scripts.compare_ring_interface_models import BASE, digest
 
 def curve(directory,vendor,mesh,duration,interface='wall-tensor'):
     name=f'v014-ring3d-{vendor}-r{mesh}-t{duration}-{interface}.json'
-    record=json.loads((directory/name).read_text())
+    record=json.loads(historical_report_bytes(directory/name))
     from scripts.diagnose_ring_stability import rejection_for
     if rejection_for(directory/name):
         raise ValueError('A globally rejected ring spectrum cannot be plotted.')

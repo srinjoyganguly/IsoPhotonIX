@@ -3869,6 +3869,30 @@
       "licensing": "Original IsoPhotonIX verification record under the project MIT license. See CREDITS.md for solver attributions.",
       "retrieval_checked": "2026-12-29",
       "lossless_offline_copy": "docs/verification/guide-sheet-final-cycles.json.gz"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r24-t3200-wall-tensor.json",
+      "revision": "00f60c62820a1a08970f1361dc4953f87a9eaf95",
+      "title": "v014-ring3d-lumerical-r24-t3200-wall-tensor",
+      "bytes": 180540,
+      "sha256": "07bd8a82732d5ebddefe167d3f95b6296013a47dbc7d740e4f9087cfb655574b",
+      "git_blob": "b17ac0ae9f39054b2c84c0a89f44cb5c44852a78",
+      "role": "historical native ring measurement",
+      "licensing": "Project simulation and derived comparisons. See CREDITS.md and the vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-30",
+      "lossless_offline_copy": "docs/verification/v014-ring3d-lumerical-r24-t3200-wall-tensor.json.gz"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-tidy3d-r16-t4800-wall-tensor.json",
+      "revision": "00f60c62820a1a08970f1361dc4953f87a9eaf95",
+      "title": "v014-ring3d-tidy3d-r16-t4800-wall-tensor",
+      "bytes": 204835,
+      "sha256": "cb060e77d9e43ab55bf3209154ae6a363693e68297283bfcbabd7690f377662f",
+      "git_blob": "25f6146a2759d14ea2344a2397447e7d6d09ad21",
+      "role": "historical native ring measurement",
+      "licensing": "Project simulation and derived comparisons. See CREDITS.md and the vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-30",
+      "lossless_offline_copy": "docs/verification/v014-ring3d-tidy3d-r16-t4800-wall-tensor.json.gz"
     }
   ],
   "calibration_arrays": {
