@@ -72,6 +72,7 @@ def source_files(root, refined=False):
 
 
 CUTS = {
+    FINE: (107481, '3dc0ae69abe48481fabfc7bc088546ad4d22a85d51f010b81d456c4f6910dfbb'),
     CUT16: (76158, "e55778f713f1575c441b988f198038952c38b720d22f131e80e4b6ab44eef0b0"),
     CUT20: (93570, "226502ecb06d0bc1ecbfebe1d6903e397b803bdca941836f3db34f2b01081f1b"),
 }
@@ -200,11 +201,11 @@ def _verified_coarse(root):
 def verified_result(root, resolution=16):
     original=_verified_coarse(root)
     if resolution==16:
-        original["available_meshes"]=[16,20] if (root/FINE).is_file() and ((root/CUT20).is_file() or (root/(CUT20+".gz")).is_file()) else [16]
+        original["available_meshes"]=[16,20] if ((root/FINE).is_file() or (root/(FINE+".gz")).is_file()) and ((root/CUT20).is_file() or (root/(CUT20+".gz")).is_file()) else [16]
         return original
     if resolution!=20:
         raise ValueError("Supported measured GPU grids are 16 and 20 cells per micrometre.")
-    fine=json.loads((root/FINE).read_bytes())
+    fine=json.loads(cut_bytes(root,FINE))
     sources=source_files(root,refined=True)
     if (fine["coarse_sha256"]!=sha256((root/RESULT).read_bytes()).hexdigest() or fine["mask_sha256"]!=original["mask"]["mask_sha256"]
             or {p:sha256(b).hexdigest() for p,b in sources.items()}!=fine["transported_source_sha256"]

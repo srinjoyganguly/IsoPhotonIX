@@ -76,8 +76,9 @@ def meep_reference(folder, name, mesh, cut):
 
 
 def assess(lead_record,new_meep,coarse_cuda,fine_cuda):
-    data_path=PROOFS/"hierarchy-fdtdx-refinement.json"
-    physical,cut=read(data_path),read(lead_record)
+    from backend.hierarchy_gpu_evidence import FINE, cut_bytes
+    data=cut_bytes(ROOT,FINE)
+    physical,cut=json.loads(data),read(lead_record)
     refs,reference_rows={},[]
     for mesh,cuda_dir in zip(MESHES,(coarse_cuda,fine_cuda),strict=True):
         for name in LAUNCHES:
@@ -126,7 +127,7 @@ def assess(lead_record,new_meep,coarse_cuda,fine_cuda):
                       maximum_rad=max(abs(r["comparisons"][key]["straight_referenced_delta_rad"]) for r in rows))
              for key in rows[0]["comparisons"]}
     return dict(schema="isophotonix-straight-referenced-circuit-v1",protocol_sha256=digest(PROOFS/"hierarchy-straight-referenced-protocol.json"),
-                original_four_port_sha256=digest(data_path),travelling_phase_sha256=digest(lead_record),
+                original_four_port_sha256=hashlib.sha256(data).hexdigest(),travelling_phase_sha256=digest(lead_record),
                 phase_tolerance_rad=.12,straight_references=reference_rows,ports=rows,summary=summary)
 
 
