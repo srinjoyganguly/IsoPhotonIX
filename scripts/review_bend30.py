@@ -27,7 +27,8 @@ def stage(folder,key):
     return [c.sha(report),y["steps"],r["peak"],sum(t[-1] for t in y["series"])+y["tail"],y["resumes"]]
 
 
-def replay(mp,m,model):
+def load_mask(mp,m):
+    # Same pre-init tensor import as the two original right-upper launches.
     path=c.ROOT/f"mask{m}"
     class Replay:
         def __getattr__(self,k):
@@ -37,8 +38,12 @@ def replay(mp,m,model):
             s=mp.Simulation(**kw)
             s.load(str(path),load_fields=False)
             return s
-    s,mon=c.native.build_simulation(Replay(),model,3,m,False)
-    d.verify(s,path,d.material(m)[0]["checks"],mp)
+    return Replay()
+
+
+def replay(mp,m,model):
+    s,mon=c.native.build_simulation(load_mask(mp,m),model,3,m,False)
+    d.verify(s,c.ROOT/f"mask{m}",d.material(m)[0]["checks"],mp)
     return s,mon
 
 
@@ -104,5 +109,12 @@ def report():
 
 
 if __name__=="__main__":
-    with Path(sys.argv[1]).open("xb") as f:
-        f.write(b.encoded(report()))
+    if sys.argv[1]=="acquire":
+        m=int(sys.argv[2])
+        mp=c.solver()
+        mp.verbosity(0)
+        d.device(load_mask(mp,m),m)
+    else:
+        data=b.encoded(report())
+        with Path(sys.argv[1]).open("xb") as f:
+            f.write(data)
