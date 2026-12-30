@@ -1,16 +1,27 @@
 """Bounded native data adapters and portable exports for spectral feature inspection."""
+import gzip
 import hashlib
 import io
 import json
 from pathlib import Path
 import zipfile
+import zlib
 
 from .resonance import SKIND, inspect_spectrum, normalize_spectrum
 from .runtime import ROOT
 
 
 def _catalog():
-    return json.loads((ROOT/'examples/measured-ring-powers.json').read_bytes())
+    # Keep the entire original JSON including the native valid-bin masks.
+    path = ROOT/'examples/measured-ring-powers.json.gz'
+    try:
+        with gzip.open(path, 'rb') as f:
+            data = f.read(88247)
+    except (OSError,EOFError,zlib.error) as exc:
+        raise ValueError('Cannot read the archived ring data.') from exc
+    if len(data) != 88246 or hashlib.sha256(data).hexdigest() != '6e7bbc5b07c9c3c9680e7d222e9a14dd175d904131680cbca604eaa0f943113c':
+        raise ValueError('Recorded ring spectra or masks changed.')
+    return json.loads(data)
 
 
 def recorded_catalog():

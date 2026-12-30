@@ -170,6 +170,25 @@ class SpectralInspection(unittest.TestCase):
             with ZipFile(BytesIO(download.content)) as z:
                 self.assertEqual(json.loads(z.read('reference.json')),inspect_spectrum(doc,'dip'))
 
+    def test_frozen_spectra_are_complete(self):
+        import gzip
+        from unittest.mock import patch
+        from backend import resonance_io
+        name='examples/measured-ring-powers.json.gz'
+        packed=(resonance_io.ROOT/name).read_bytes()
+        raw=gzip.decompress(packed)
+        with TemporaryDirectory() as folder, patch.object(resonance_io,'ROOT',Path(folder)):
+            dest=Path(folder)/name
+            dest.parent.mkdir()
+            for bad in (packed[:-2], gzip.compress(raw+b' '), gzip.compress(raw[:-1]+b' ')):
+                dest.write_bytes(bad)
+                with self.assertRaises(ValueError):
+                    recorded_catalog()
+            dest.write_bytes(packed)
+            for row in recorded_catalog():
+                for channel in row['channels']:
+                    self.assertEqual(len(recorded_spectrum(row['id'],channel)['power']),row['sample_count'])
+
     def test_catalog_and_portable_python(self):
         with TemporaryDirectory() as folder:
             check_native_catalog_and_standalone_replay(Path(folder))

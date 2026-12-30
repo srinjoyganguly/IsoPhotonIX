@@ -1,5 +1,6 @@
 """Extract only IsoPhotonIX native ring powers and provenance for the offline inspector."""
 import argparse
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -61,4 +62,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(make_catalog(), ensure_ascii=False, separators=(',', ':'), allow_nan=False)+'\n')
+    body=(json.dumps(make_catalog(), ensure_ascii=False, separators=(',', ':'), allow_nan=False)+'\n').encode()
+    args.output.write_bytes(gzip.compress(body,mtime=0) if args.output.suffix=='.gz' else body)
