@@ -1,0 +1,8 @@
+{
+ "control":"After initiating straight controls and before either step at either resolution, extend vector-eme-weak30-reaction to the analytic model. Same total field readout, x=-1.25 um, 5 um aperture, final epoch, each direction and both meshes. Require absolute complex and relative magnitude deviations from the coherently subtracted reflection <=0.001 and <=25% respectively. Retain all prior gates.",
+ "worker":"cdfc407beb9f8faeb25700948ad78577ec878e4249d4081257f9a69afcb12aab",
+ "readout":"f7ebd344ea3fe1bec55a4843a6f9d5f3f6c699fc2fa320242c61514db15e6747",
+ "parent":"b7d19b9adb6e2b8e8e9b2ad1c24e09e30d2ba8ebe6364aa7f6307e5f5f8b1ae4",
+ "grid":"a00bcc50a4c7d34fa35f9d8d4b284287d26896a8147f7e17b07a4a64bc586c0d",
+ "r32":"854a99803bc2c126e553580691e0596b33d537c5839138ce15da8692f22bcda7"
+}
