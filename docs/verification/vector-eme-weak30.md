@@ -78,6 +78,9 @@ For a fresh acquisition in an empty `datasets/weak30`, run each module with
 * For the analytic refinement use `refine_weakmpb30 120` followed by
   `8`, `10` and `review` in turn. After the recorded failure repeat with
   160. The final deltas compare 10 µm to 8 µm and to common-grid 72.
+  The 160-cell pair passes those two tests. The index shifts from 120 to
+  160 cells per micrometre are still −9.71 × 10⁻⁵ at both apertures,
+  larger than the 8 × 10⁻⁵ tolerance. Mesh convergence remains open.
 
 The source study also records a post hoc decomposition of the prism
 transmission at the 5 µm aperture and final epoch. Each `NFCMPI` row gives
