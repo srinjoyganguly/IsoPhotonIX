@@ -1,0 +1,12 @@
+{
+ "question":"How stable is independently resolved weak reflection to 32 vs 40 Meep cells/um? Extend the existing source-factorial protocol to r40, span 6, aperture 5 um. Same continuous physical nominal step at x=0, 500 and 460 nm drives, 220 nm height, 1550 nm, serial native CPU. Keep prior decisions. No selection by agreement.",
+ "admission":"Measure both bands in even-even sector against both signed field archives. Require every prior source-refinement criterion, adjacent r32 weak sign and one common admitted pair before straight drives. Apply all original physical purity gates on each r40 straight. Record any failed gates. Run bilateral steps only with both qualified sources. Preserve all windows and apertures, including 35 time units after sources and a further 30 (final time within one new dt of 96.828125 um/c).",
+ "comparison":"Replay identical straight-referenced extraction at +/-1.25 um. Keep original launch, t aperture, late, reflection floor, calibrated T and drift rules. Report native signed total axial transmission. Compare r32 block projector to r40 Meep without refitting. Repeat on both common grids. Keep weak30 gates dT<=.02, phase<=.08, |dr|<=.01, relative magnitude error <=25% of EME. Additionally predict |delta r|<=.001, magnitude change <=25% of r32 Meep, calibrated T change <=.005 and phase change <=.08 between Meep meshes after removing their own measured straight propagation to x=0.",
+ "pins":{
+  "scripts/probe_weak_source_dispersion.py":"e2d6493fc642508d561617c4523bdce4ff451652e722a5956f8b56173f4cf0e8",
+  "scripts/measure_weak30.py":"839886872b6719de04cbdd9fe3ff8c83d783a76636edbfb857bb06aaa7bbdc1e",
+  "docs/verification/vector-eme-third-meep-source-500.json":"5fafebabccb2b9d1aa3889d0586757a643e2dbf0f0c320149c677f8319ee54f4",
+  "docs/verification/vector-eme-third-meep-source-460.json":"8a2d850d074b379f0ea0e5204bd969636b95c9e9e2419a2352da8638aa574904",
+  "datasets/weak-port-window/recovered/w6.0-p0.75/arrays.npz":"ec8cc03aa78ed2da93087e24b206d0bfca8b5ff887fc676714b5973a4081a9ea"
+ }
+}
