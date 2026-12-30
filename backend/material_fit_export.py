@@ -186,9 +186,12 @@ if __name__ == '__main__':
         {'id':'scope','cell_type':'markdown','metadata':{},'source':'# Measured material fit\nRecompute the passive fit from the original training wavelengths. Compare the measured and fitted n and k at every held-out wavelength.'},
         {'id':'fit','cell_type':'code','metadata':{},'source':"from replay import replay\nresult, matches = replay()\nassert matches\nprint(result['method'], result['qualified'], result['held_out_errors'])",'execution_count':None,'outputs':[]},
         {'id':'held','cell_type':'code','metadata':{},'source':"for s in result['samples']:\n    if s['held_out']:\n        print(s['wavelength_um'], s['n'], s['fit_n'], s['k'], s['fit_k'])",'execution_count':None,'outputs':[]}]
+    wafer = (' Wang used different wafers at 820 and 840 nm. The 830 nm assignment is uncertain. '
+             'Historical descriptions and the single_wafer key assumed a switch at 840 nm.'
+             if 'docs/verification/silicon-transfer-295.json.gz' in evidence else '')
     cells += [
         dict(id='external',cell_type='markdown',metadata={},source="""## Transfer to other silicon measurements
-The qualified flag applies to the source table alone. External scores use the recorded model after verifying its inputs, poles and predicted extinction. Central and expanded endpoint checks each require both |Δk| ≤ 0.0005 and relative error ≤ 15%. Wavelengths may share uncertainty. Wang changes wafer at 840 nm. The ISFH extension is reported separately."""),
+The qualified flag applies to the source table alone. External scores use the recorded model after verifying its inputs, poles and predicted extinction. Central and expanded endpoint checks each require both |Δk| ≤ 0.0005 and relative error ≤ 15%. Wavelengths may share uncertainty. The ISFH extension is reported separately."""+wafer),
         dict(id='scores',cell_type='code',metadata={},execution_count=None,outputs=[],source="""q=result['qualification']
 print(q['scope'],q['band_um'],'µm')
 print(q['message'])
@@ -202,8 +205,8 @@ for series in q['series']+q.get('archived_series',[]):
          'To explore another input, copy inputs.json, edit the copy, and run python replay.py --inputs copy.json --output result.json. '
          'The qualified flag covers source-table holdouts only. Transfer counts give source, central passes, passes at both uncertainty endpoints and total. '
          'If coefficients differ, archived_transfer_counts and archived_series apply only to the registered historical model. '
-         'When available, reference.json contains pointwise external extinction checks. Their protocols and results are under docs/verification. '
-         'Data provenance and any declared license appear in inputs.json. The film simulation has its own native simulation export.\n').encode()
+         'When available, reference.json contains pointwise external extinction checks. Their protocols and results are under docs/verification.'
+         +wafer+' Data provenance and any declared license appear in inputs.json. The film simulation has its own native simulation export.\n').encode()
     files['manifest.json']=encode({'schema':'isophotonix-material-fit-export-v1','sha256':{k:hashlib.sha256(v).hexdigest() for k,v in files.items()}})
     stream = io.BytesIO()
     with zipfile.ZipFile(stream,'w',compression=zipfile.ZIP_DEFLATED) as archive:

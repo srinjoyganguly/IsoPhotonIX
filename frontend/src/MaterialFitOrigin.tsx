@@ -30,7 +30,7 @@ export function FitQualification({evidence:q,requested}:{evidence:Qualification;
           <tbody>{s.rows.map(r=><tr key={r.nm}><td>{r.nm}</td><td>{r.predicted_k.toPrecision(5)}</td>
             <td>{r.central?'Pass':'Fail'}</td><td>{r.both_endpoints?'Pass':'Fail'}</td></tr>)}</tbody></table></div>
         <p><a href={s.doi} rel="noreferrer" target="_blank">Measurement source</a>
-          {s.label.startsWith('Wang')&&' · Wang changes wafer at 840 nm.'}</p>
+          {s.label.startsWith('Wang')&&' · Wang used different wafers at 820 and 840 nm. The 830 nm assignment is uncertain.'}</p>
       </details>)}
     </>}
   </section>;
