@@ -26,12 +26,32 @@ For a fresh acquisition in an empty `datasets/weak30`, run each module with
   and `decimate_weak30 review` with Meep.
 * For the triggered closed-surface test, run `balance_weak30 32`,
   `balance_weak30 40` and `balance_weak30 review`.
+* For the material and timing diagnostics, run `contrast_weak30` with
+  `callback`, `block`, `off` and `review` in turn. The `block` and `off`
+  controls do not carry source qualification.
+* For the analytic study run `measure_weaksolid30 maps`, then
+  `retry_weaksolid30 priority maps`. Both stop at the material check.
+  Retain their masks. Continue with
+  `retry_weaksolid30 prism` followed in turn by `maps`, `source 500`,
+  `source 460`, `admit` and three integers for each drive. Give the
+  resolution (32 or 40), input width and output width in nm. Complete
+  both straights before either step for each mesh. Finish with
+  `review_weaksolid30`. The supplementary `solid.json` in each run
+  identifies the analytic model used with the shared source and detector code.
+  The resulting study lists 32 then 40 cells per micrometre, and 500 then
+  460 nm inputs. At each mesh `box` lists both straights then both steps.
+  `reaction` compares the local Lorentz readout with subtracted reflection
+  by complex distance and relative magnitude error. `drift` compares the
+  meshes at the junction by the same two errors, calibrated power change
+  and through phase change in radians. The three model comparisons report
+  power and phase differences then both reflection errors at the monitors.
 
 In the common-grid records `face` is the raw r32-basis matrix.
 `face_common` uses the original r24 signs. Both phases are reported.
 `gauge_check` gives the archived gauge reconstruction error followed by
 the raw r32 and corrected r24 overlap magnitudes and phase angles in radians.
 
-For interrupted Meep drives with a verified checkpoint, use `--resume`
-for the translation or `--mode resume` at 40 cells per micrometre.
+For interrupted Meep drives with a verified checkpoint, append `--resume`
+for the translation and diagnostic cases, `--mode resume` for
+`measure_weakmesh30` or `resume` for `retry_weaksolid30`.
 The projector solvers verify stored iterations on restart.
