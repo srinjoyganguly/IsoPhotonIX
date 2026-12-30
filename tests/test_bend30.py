@@ -35,3 +35,34 @@ class Clocks(unittest.TestCase):
             self.assertEqual(baseline,{k:info[k] for k in baseline})
             for k,v in c.data(a,am).items():
                 np.testing.assert_array_equal(v,c.data(s,mon)[k])
+
+
+class Prediction(unittest.TestCase):
+    def test_flux(self):
+        from scripts.review_bend30 import signed
+        e=np.arange(6)+1j
+        h=np.ones(6)-1j
+        np.testing.assert_array_equal(signed(e,h),[1,3,5])
+        np.testing.assert_array_equal(signed(-e,h),[-1,-3,-5])
+        with self.assertRaises(ValueError):
+            signed(e,h.real)
+
+    def test_parity(self):
+        from scripts.bend30_bands import predict,theta
+        from scripts.review_bend30 import compare
+        def unit(t):
+            return np.exp(1.1j)*np.array([[1j*np.sin(t),np.cos(t)]])
+        p,_,u=predict(unit(.45),.01,1.55,.03)
+        a,b,d,e=compare(p,unit(.60))
+        self.assertEqual((a,d),(2,1))
+        self.assertLess(max(b,e),1e-14)
+        self.assertEqual(compare(u,unit(.60))[0],0)
+        with self.assertRaises(ValueError):
+            theta(np.ones((1,2)))
+
+    def test_anchor(self):
+        from scripts.bend30_device import bound
+        self.assertGreater(bound(1.,1.,[0,.001,.002]),.002)
+        self.assertLess(bound(2.,1.,[.1,.0001,.0002]),.002)
+        with self.assertRaises(ValueError):
+            bound(3.,1.,[0,1,.001])
