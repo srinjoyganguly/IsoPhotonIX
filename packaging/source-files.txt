@@ -270,6 +270,9 @@ docs/verification/v011-a3-wheel-install.json
 docs/verification/v011-browser-resume.json
 docs/verification/v011-fdtdx-yee-coupler-gpu12.json.gz
 docs/verification/v011-fdtdx-yee-coupler-gpu16.json.gz
+docs/verification/v011-fdtdx-yee-splitter-cpu12.json.gz
+docs/verification/v011-fdtdx-yee-splitter-cpu16.json.gz
+docs/verification/v011-fdtdx-yee-splitter-gpu16.json.gz
 docs/verification/v012-example-exports.json
 docs/verification/v012-release.json
 docs/verification/v012-vendor-grating-exports.json

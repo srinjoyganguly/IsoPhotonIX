@@ -46,6 +46,9 @@ class DistributionGovernance(unittest.TestCase):
                 # Original bytes also verified against d951361bee3090c34092bf3ccc1a2acabe3569f9.
                 ("slab-modes","4cf5d347dedc93aa411b1920f54a06846c15a0836604b204f823602523a00694"),
                 ("v011-fdtdx-yee-coupler-gpu12","8cc54d0a6afdd91d6d35a35603ccbe994eb4c490aeb3d1e37880ad4a66ae66f9"),
+                ("v011-fdtdx-yee-splitter-cpu12","2d0ab6e31209559a6facdbe31ab6253429f2be8cc3f592d3c9e296edd30f852b"),
+                ("v011-fdtdx-yee-splitter-cpu16","46c6547680cf0f4a2c8da5ca6bfd0ad0536d50e10ef4488b5fcee714acb56ac9"),
+                ("v011-fdtdx-yee-splitter-gpu16","25e121982d29866bbaa7bd0a1c0b64b3c356a09bd56ee761acdd054969d8c113"),
                 ("v011-fdtdx-yee-coupler-gpu16","2a6b9ebb2563dced418fe4f1e38b713700d66a5b888edfdc7281566101034274"),
                 ("guide-multimode","3f16af45287d7cd95f3ec1d21ef2d0ce7b2f551874829db641866595952362e1")):
             raw=gzip.decompress((folder/(stem+'.json.gz')).read_bytes())

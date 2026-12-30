@@ -10,15 +10,17 @@ from scripts.build_calibration_index import BASE, build
 
 
 def read(name):
-    if name == 'v011-calibrated-index.json':
-        from backend.dataset_catalog import historical_report_bytes
-        return json.loads(historical_report_bytes(BASE / name))
-    return json.loads((BASE / name).read_text())
+    from backend.dataset_catalog import historical_report_bytes
+    return json.loads(historical_report_bytes(BASE / name))
 
 
 def verify_archives():
     archives = {}
-    for file in sorted(BASE.glob("v011-*.json")):
+    from backend.dataset_catalog import catalog
+    files = set(BASE.glob("v011-*.json"))
+    files.update(BASE / Path(name).name for name in catalog(BASE.parents[1])
+                 if name.startswith("docs/verification/v011-") and name.endswith(".json"))
+    for file in sorted(files):
         record = read(file.name)
         if not isinstance(record, dict):
             continue

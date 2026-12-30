@@ -81,7 +81,7 @@ mirror-related guided-power difference across the three frequencies was
 0.00000867, and the largest reciprocity difference in complex S was 0.000797.
 Against Meep's signed-electric-phase result at the same resolution, the
 largest guided-power difference was 0.03846 and the complex relative L2
-difference was 0.15235. [CUDA splitter matrix and matched Meep comparison](verification/v011-fdtdx-yee-splitter-gpu16.json).
+difference was 0.15235. [CUDA splitter matrix and matched Meep comparison](verification/v011-fdtdx-yee-splitter-gpu16.json.gz).
 
 All four corrected-grid coupler launches also passed at 16 cells/µm on CUDA.
 At 1.55 µm, the first launch delivered 0.79177 guided power to the through
@@ -154,7 +154,7 @@ The 12- and 16-cell CUDA splitter matrices differ by up to 0.02164 in
 guided port power. The relative L2 difference in their complex physical-plane
 matrices is 1.003 using the 16-cell matrix as the denominator. The two meshes
 give similar center-input output powers with appreciably different phases.
-[Splitter mesh comparison](verification/v011-fdtdx-yee-splitter-gpu12.json).
+[Splitter mesh comparison](verification/v011-fdtdx-yee-splitter-gpu12.json) · [CPU at 12](verification/v011-fdtdx-yee-splitter-cpu12.json.gz) · [CPU at 16](verification/v011-fdtdx-yee-splitter-cpu16.json.gz).
 
 To verify target repeatability, pass completed studies at identical settings
 to `scripts/compare_fdtdx_targets.py --cpu CPU_DIR --gpu CUDA_DIR --output checks.json`.

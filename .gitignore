@@ -317,3 +317,8 @@ test-results/
 /docs/verification/v014-ring3d-tidy3d-r20-t4800-wall-tensor.json
 /docs/verification/v012-layout-ports3d.json
 /docs/verification/v012-layout-ports.json
+/docs/verification/v011-fdtdx-yee-coupler-gpu12.json
+/docs/verification/v011-fdtdx-yee-coupler-gpu16.json
+/docs/verification/v011-fdtdx-yee-splitter-cpu12.json
+/docs/verification/v011-fdtdx-yee-splitter-cpu16.json
+/docs/verification/v011-fdtdx-yee-splitter-gpu16.json
