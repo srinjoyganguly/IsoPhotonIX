@@ -107,6 +107,47 @@ class Comparison(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"CUDA"):
                 measured(self.a,folder)
 
+    def test_contradictory_job_receipt_is_rejected(self):
+        folder=self.root/self.a["id"]
+        record=json.loads((folder/"metadata.json").read_bytes())
+        job=dict(self.a,result=record)
+        measured(job,folder)
+        job["result"]["actual_duration_fs"]+=1.
+        with self.assertRaisesRegex(ValueError,"receipt disagree"):
+            measured(job,folder)
+
+    def test_matching_corrupt_dense_receipts_cannot_validate_each_other(self):
+        folder=self.root/self.a["id"]
+        cfg=self.a["config"]
+        cfg.update(device="gpu",resolution=36)
+        (folder/"config.json").write_text(json.dumps(cfg))
+        meta=json.loads((folder/"metadata.json").read_bytes())
+        meta.update(config=cfg,device="gpu",actual_device="cuda:0",requested_device="gpu",
+                    time_steps=1296,time_step_fs=.5e9/(36*299792458),grid_spacing_um=1/36,
+                    grid_shape=[288,144,144],field_shape=[144,144,288],device_name="NVIDIA test",
+                    meep_backend=dict(name="cuda",precision="double",processes=1,allow_cpu_fallback=False,
+                                      backend_steps=1296,fallback_steps=0,uploads=1,downloads=1),
+                    free_mib=dict(host=9000,device=9000,disk=4096),versions=dict(meep="1.37.0"),
+                    boundaries=dict(x="PML both faces",y="PML both faces",z="PML both faces",pml_um=.75))
+        meta["source"].update(y_um=0.,z_um=0.,width_um=.75,height_um=.5,amplitude=1.,
+                              startup_periods=4,temporal_profile="-cos(2*pi*t/T) * clip(t/(4*T),0,1)")
+        receipt=folder/"metadata.json"
+        receipt.write_text(json.dumps(meta))
+        measured(dict(self.a,result=meta),folder)
+        for key,part in (("source",dict(amplitude=2)),("free_mib",dict(device=1000)),
+                         ("meep_backend",dict(processes=2)),("meep_backend",dict(downloads=0)),
+                         ("meep_backend",dict(uploads=2))):
+            altered=copy.deepcopy(meta)
+            altered[key].update(part)
+            receipt.write_text(json.dumps(altered))
+            with self.subTest(part=part),self.assertRaisesRegex(ValueError,"CUDA"):
+                measured(dict(self.a,result=altered),folder)
+        receipt.write_text(json.dumps(meta))
+        bad=copy.deepcopy(meta)
+        bad["meep_backend"]["fallback_steps"]=1
+        with self.assertRaisesRegex(ValueError,"receipt disagree"):
+            measured(dict(self.a,result=bad),folder)
+
     def test_no_duplicate_or_forged_implementation(self):
         with self.assertRaises(ValueError):
             mesh_comparison(self.a,self.a,self.root)

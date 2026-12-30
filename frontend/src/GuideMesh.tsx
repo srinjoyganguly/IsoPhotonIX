@@ -19,6 +19,17 @@ const fmt=(n:number)=>Number(n.toPrecision(6)).toString();
 const percent=(n:number|null)=>n===null?'Undefined':(100*n).toFixed(3)+'%';
 const colour=['#ffb782','#61e7d0','#b6acff'];
 
+function metricsAgree({coarse:a,fine:b,metrics:m}:Trace){
+  const norm=(v:number[])=>Math.hypot(...v);
+  const e=norm(b.ey);
+  const delta=b.ey.map((v,k)=>Math.abs(v-a.ey[k]));
+  const peak=Math.max(...delta);
+  const close=(v:number|null,w:number)=>v!==null&&Math.abs(v-w)<=1e-12*Math.max(1,w);
+  return m.maximum_index===delta.indexOf(peak)&&m.maximum_abs===peak&&
+    (e===0?m.relative_l2===null&&m.relative_mean_square===null:
+      close(m.relative_l2,norm(delta)/e)&&close(m.relative_mean_square,Math.abs((norm(a.ey)/e)**2-1)));
+}
+
 function save(d:Trace,format:'csv'|'json'){
   const {coarse:a,fine:b,x_um}=d;
   const data=format==='json'?JSON.stringify(d,null,2)+'\n':
@@ -116,6 +127,7 @@ export function GuideMesh({id,resolution,device}:{id:string;resolution:number;de
       const {coarse:a,fine:b,x_um:x}=value;
       if(value.kind!=='guide-mesh-trace'||!((a.id===id&&b.id===other)||(a.id===other&&b.id===id))
         ||!(a.resolution<b.resolution)||(a.id===id?a.resolution:b.resolution)!==resolution
+        ||(a.id===id?b.resolution:a.resolution)!==choices?.find(row=>row.id===other)?.config.resolution
         ||value.physical_inputs.actual_device!==(device==='gpu'?'cuda:0':'CPU')
         ||[a,b].some(r=>!Number.isFinite(r.actual_fs)||!Number.isInteger(r.steps)||r.steps<1)
         ||Math.abs(a.actual_fs-b.actual_fs)>1e-6
@@ -123,12 +135,12 @@ export function GuideMesh({id,resolution,device}:{id:string;resolution:number;de
         ||[value.metrics.relative_l2,value.metrics.relative_mean_square].some(v=>v!==null&&(!Number.isFinite(v)||v<0))
         ||x.length!==101||x.some((v,i)=>!Number.isFinite(v)||Math.abs(v-i/40)>1e-12)
         ||[a,b].some(r=>r.ey.length!==101||!r.ey.every(Number.isFinite))
-        ||!Number.isInteger(value.metrics.maximum_index)||value.metrics.maximum_index<0||value.metrics.maximum_index>100)
+        ||!Number.isInteger(value.metrics.maximum_index)||value.metrics.maximum_index<0||value.metrics.maximum_index>100||!metricsAgree(value))
         throw Error('The mesh traces do not match the selected runs.');
       setData(value);
     }).catch(e=>{if(!ctrl.signal.aborted)fail(e.message);}).finally(()=>{if(!ctrl.signal.aborted)setBusy(false);});
     return ()=>ctrl.abort();
-  },[id,open,other,attempt,device,resolution]);
+  },[id,open,other,attempt,device,resolution,choices]);
   const reset=()=>{setData(null);fail('');setBusy(false);};
   return <details className="mesh-comparison" onToggle={e=>{
     setOpen(e.currentTarget.open);setChoices(null);choose('');reset();

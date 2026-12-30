@@ -6,7 +6,7 @@ import math
 import numpy as np
 
 from .compare3d import physics_spec
-from .solver_environment import meep_volume_supported, meep_volume_steps
+from .solver_environment import meep_volume_supported, meep_volume_steps, native_target_matches
 from .source_snapshot import read_implementation
 from .volume import COMPONENTS, stored_volume
 
@@ -65,13 +65,11 @@ def measured(job,path):
     target=c["device"]
     if m["device"]!=target or m["requested_device"]!=target or target not in ("cpu","gpu"):
         raise ValueError("The requested and recorded targets must agree.")
-    if target=="gpu":
-        gpu=m["meep_backend"]
-        if (m["actual_device"]!="cuda:0" or gpu["name"]!="cuda" or gpu["precision"]!="double"
-                or gpu["allow_cpu_fallback"] is not False or gpu["fallback_steps"]!=0
-                or gpu["backend_steps"]!=steps):
-            raise ValueError("Each NVIDIA step must be recorded on CUDA without fallback.")
-    elif m["actual_device"]!="CPU":
+    if "result" in job and job["result"]!=m:
+        raise ValueError("The completed job and its saved solver receipt disagree.")
+    if not native_target_matches(c,m):
+        raise ValueError("Verify the native CPU or CUDA receipt, source and capacity checks.")
+    if target=="cpu" and m["actual_device"]!="CPU":
         raise ValueError("Missing native CPU evidence.")
     code=m["implementation_snapshot"]["sha256"]
     read_implementation(path/"implementation.zip",code)

@@ -96,11 +96,16 @@ async function run(page,base,dir,target,coarse,fine){
   assert.equal(await plot.count(),0);
   const reject=await page.request.post(base+'/api/guide-mesh',{data:{reference_run_id:fine,candidate_run_id:fine}});
   assert.equal(reject.status(),409);
-  await page.route('**/api/guide-mesh',r=>r.fulfill({json:{...d,coarse:{...d.coarse,id:fine}}}),{times:1});
-  await picker.selectOption(coarse);
-  await pane.getByRole('alert').getByText('Retry comparison').waitFor();
-  assert.equal(await plot.count(),0);
-  assert.equal(await button('Export mesh report').count(),0);
+  for(const json of [{...d,coarse:{...d.coarse,id:fine}},
+                     {...d,coarse:{...d.coarse,resolution:grids[0]-1}},
+                     {...d,metrics:{...d.metrics,relative_l2:0}}]){
+    await picker.selectOption('');
+    await page.route('**/api/guide-mesh',r=>r.fulfill({json}),{times:1});
+    await picker.selectOption(coarse);
+    await pane.getByRole('alert').getByText('Retry comparison').waitFor();
+    assert.equal(await plot.count(),0);
+    assert.equal(await button('Export mesh report').count(),0);
+  }
   await button('Retry comparison').click();
   await plot.waitFor();
   await picker.selectOption('');
