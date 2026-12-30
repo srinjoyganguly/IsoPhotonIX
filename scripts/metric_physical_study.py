@@ -2,13 +2,13 @@
 from pathlib import Path
 
 from scripts import metric_taper_refinement, metric_terminal_control, metric_etch_refinement, metric_collection, metric_transverse, metric_axial30
-from scripts import metric_sheet, metric_lead
+from scripts import metric_sheet, metric_lead, metric_axial35
 
 TERMINALS = metric_terminal_control.STUDIES
 TAPER = metric_taper_refinement.STUDY
 COLLECTION = metric_collection.STUDY
 TRANSVERSE = metric_transverse.STUDY
-COLLECTIONS = (COLLECTION, TRANSVERSE, metric_axial30.STUDY, metric_sheet.STUDY, *metric_lead.GRID)
+COLLECTIONS = (COLLECTION, TRANSVERSE, metric_axial30.STUDY, metric_axial35.STUDY, metric_sheet.STUDY, *metric_lead.GRID)
 ETCH = (*metric_etch_refinement.STUDIES, *COLLECTIONS)
 
 
@@ -17,6 +17,8 @@ def module(study):
         return metric_lead
     if study==metric_sheet.STUDY:
         return metric_sheet
+    if study == metric_axial35.STUDY:
+        return metric_axial35
     if study == metric_axial30.STUDY:
         return metric_axial30
     if study == TRANSVERSE:

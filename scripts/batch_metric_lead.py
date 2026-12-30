@@ -34,16 +34,22 @@ def covered(native, stem, worker):
 
 def advance(root, study, windows):
     from scripts import run_metric_lead as run
-    from scripts import metric_physical_study as studies
-    from scripts.profile_finite_metric import main as profile
-    from scripts.metric_native_checkpoint import durable_json,sha
-
     run.overlay(root)
     plan=read(root/"lead"/(study+"-preflight.json"))
     for role in ("reference","device"):
         if plan[role]["sources"]!=run.inputs(root,study,role):
             raise ValueError("Changed host preflight")
-    folder=root/"lead"/study
+    if advance_role(root/"lead"/study, study, windows):
+        run.main(root,study,True)
+
+
+def advance_role(folder, study, windows):
+    """Advance one role, or report that both have already been fully verified."""
+    from scripts import metric_physical_study as studies
+    from scripts.profile_finite_metric import main as profile
+    from scripts.metric_native_checkpoint import durable_json,sha
+    if type(windows) is not int or windows < 0 or folder.name != study:
+        raise ValueError("Invalid study folder or window count")
     native,memory=folder/"native",folder/"memory"
     for path in (native,memory):
         path.mkdir(parents=True,exist_ok=True)
@@ -56,13 +62,13 @@ def advance(root, study, windows):
     for role in ("reference","device"):
         stem="tidy3d-mirror-y-20nm-"+role+"-run-gpu"
         path=native/(stem+".json")
-        worker=sha(Path(run.__file__).with_name("measure_finite_metric.py"))
+        worker=sha(Path(__file__).with_name("measure_finite_metric.py"))
         if path.exists():
             m=read(path)
             telemetry=read(native/(stem+"-telemetry.json"))
             if (m["worker_sha256"]!=worker or m["physical_study"]!=study
                     or sha(path.with_suffix(".npz"))!=m["raw_sha256"]
-                    or m["protocol_sha256"]!=sha(run.lead.PROTOCOL)
+                    or m["protocol_sha256"]!=sha(studies.module(study).PROTOCOL)
                     or sha(path)!=telemetry["native_report_sha256"]
                     or not telemetry["all_native_steps_observed"]
                     or read(folder/(role+"-wall.json"))["receipt_sha256"]!=sha(path)):
@@ -95,8 +101,7 @@ def advance(root, study, windows):
                     resources_sha256=sha(resources),driver_sha256=sha(Path(__file__))))
         print(study,role,"end",end,"process seconds",elapsed,flush=True)
         return
-    # Final replay checks the original inputs again and regenerates the registered spectrum.
-    run.main(root,study,True)
+    return True
 
 
 if __name__=="__main__":

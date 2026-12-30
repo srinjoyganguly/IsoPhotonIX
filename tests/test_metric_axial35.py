@@ -40,6 +40,26 @@ class TestPitch(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.study.forecast(base, base, self.p, [np.nan]*5)
 
+    def test_registered_dispatch_and_adjacent_margins(self):
+        from scripts import metric_physical_study as studies
+        from scripts.check_metric_echo import components
+        from scripts.review_metric_axial35 import discriminate
+        self.assertIs(studies.module(self.study.STUDY),self.study)
+        self.assertEqual(studies.arguments(self.study.STUDY),["--etch-z",self.study.STUDY])
+        a,b = np.linspace(.02,.09,5), np.linspace(.07,.21,5)*1j
+        preds = self.study.forecast(a,b,self.p,self.q)
+        forecast = {"predictions":preds}
+        measured = {"spectrum":{"s11":preds["two_pass"]}}
+        def step(v):
+            return {"direct":{"weak_return":{"amplitude_available":[True]*5},
+                              "complex_return_delta_magnitude":abs(v-components(preds["two_pass"])).tolist()}}
+        score = discriminate(measured,forecast,step(a),step(b))
+        self.assertTrue(score["supported"])
+        self.assertGreater(score["methods"]["one_way"]["rms_minus_two_pass"],0)
+        np.testing.assert_allclose(score["minimum_worse_adjacent_return"],abs(a-b)/2)
+        with self.assertRaises(AssertionError):
+            discriminate(measured,forecast,step(a+.1),step(b))
+
     def test_origins_and_pitch(self):
         x = np.linspace(-50, -12, 951)
         y = self.study.refine(x)
