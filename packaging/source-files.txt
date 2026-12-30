@@ -173,7 +173,7 @@ docs/verification/meep-volume-protocol.json
 docs/verification/meep-volume.json.gz
 docs/verification/native-tir-material-termination.json
 docs/verification/numerical-vector-format.json
-docs/verification/periodic-independent-audit.json
+docs/verification/periodic-independent-audit.json.gz
 docs/verification/periodic-pair-protocol.json
 docs/verification/periodic-pair-studio.json
 docs/verification/periodic-pair.json
