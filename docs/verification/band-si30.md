@@ -30,3 +30,11 @@ python -m unittest discover -s tests -p test_band_si30.py
 ```
 
 [Receipt](band-si30.json.gz) masks list A/B/C in order. R means the full enclosure meets both tolerances, C includes the centre, G reaches tolerance only, X misses. The sign marks centre inclusion separately. For 810 and 830 nm each detail lists k bounds followed by outside fraction bounds for the centre and tolerance. The latter uses both absolute 0.0005 and relative 15% simultaneously.
+
+## What if the 20 nm band has a central peak?
+
+In a [follow-up](centred-si30-protocol.json), let the spectral weight on either side decrease or stay flat away from the centre. Every such profile mixes uniforms extending out from the centre, even with asymmetry. To see this, integrate its horizontal slices. Enclose each side by 256 constant power bounds over equal cells. An average ending inside a cell lies between the adjacent prefix means of those bounds. All 27 enclosures nested inside the 128-cell results to numerical tolerance. Endpoints changed by at most 1.18e−5 in k.
+
+For Jellison centres at 810 nm the minima in A, B and C are at least 0.006402, 0.005903 and 0.005044. Only C reaches tolerance, missing Wang's exact centre by less than half a last printed place at the bound. For 830 nm only A excludes agreement at tolerance for either thickness. Published Jellison limits again remove every exclusion.
+
+Replay with the command above using `scripts.centred_si30`. The [27 rows](centred-si30.json.gz) follow the table order, then centres, rounding and published limits, then A/B/C. Each lists bounds, maximum endpoint change and the gate mask. G means some overlap, with centre inclusion indicated by +.

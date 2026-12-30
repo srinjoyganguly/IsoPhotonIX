@@ -49,3 +49,21 @@ class Passband(unittest.TestCase):
         self.assertEqual(rows['J-5-round'][6]['mask'],'X-X-G-')
         self.assertEqual(rows['J-10-centre'][6]['mask'],'C+C+C+')
         self.assertTrue(all(x['mask']=='R+C+C+' for x in rows['S-5-centre']))
+
+    def test_central_enclosure(self):
+        from scripts import centred_si30 as c
+        w = np.arange(800,821,5)
+        k = np.array([[.003,.004,.004,.005,.009],[.004,.005,.006,.006,.009]])
+        loose = m.limits(w,k,810,14.3,.006,'A')
+        coarse = c.bound(w,k,14.3,'A',128)
+        lo,hi = c.bound(w,k,14.3,'A',256)
+        self.assertTrue(loose[0]<coarse[0]<=lo<hi<=coarse[1]<loose[1])
+        for pair in c.samples(w,k,14.3):
+            self.assertTrue(lo<=min(pair)<=max(pair)<=hi)
+        with self.assertRaises(ValueError):
+            c.bound(w,k,14.3,'A',127)
+        d = json.loads(gzip.decompress(c.PLAN.with_name('centred-si30.json.gz').read_bytes()))
+        self.assertEqual(d['code'],m.sha256(Path(c.__file__).read_bytes()).hexdigest())
+        self.assertEqual(d['plan'],m.sha256(c.PLAN.read_bytes()).hexdigest())
+        self.assertEqual(len(d['rows']),27)
+        self.assertEqual([r[-1] for r in d['rows'][:3]],['X-','X-','G-'])
