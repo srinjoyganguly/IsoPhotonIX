@@ -1,0 +1,5 @@
+{
+ "plan":"eb13b9f6bab041dce8a3fbd3a53d948a25f277712ed38ed031d82b417af9cd80",
+ "input":"5cef96e8e1660824bb650fa6fba4c8a32611bc4c244f7f96d1a9405636e100c2",
+ "diagnostic":"After parameter review and rough discrepancy estimate at 810 nm, before scoring. Keep 1 minus Bose occupation as in the retrieved text. Also test 1 plus occupation per Noffsinger et al. 2012, without altering coefficients. Report departures above 2% relative to Schinke (section 8.4 consistency check over our grid, not a published pointwise tolerance), negative channel contributions and all 128 joint parameter error corners at fixed 295 K. Use the chapter Boltzmann constant and exact SI conversion. Withhold empirical qualification for unresolved implementation ambiguity."
+}
