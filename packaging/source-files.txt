@@ -62,6 +62,7 @@ docs/SETUP.md
 docs/SOURCE_DISTRIBUTION.md
 docs/SPECTRAL_RESONANCES.md
 docs/STRIP_VECTOR_MODES.md
+docs/THERMO_OPTIC.md
 docs/UNIAXIAL_MATERIALS.md
 docs/benchmarks.json
 docs/datasets/README.md
@@ -231,6 +232,7 @@ docs/verification/strip-vector-sweep-protocol.json
 docs/verification/strip-vector-sweep-replays.json
 docs/verification/strip-vector-sweep-studio.json
 docs/verification/strip-vector-sweep.json
+docs/verification/thermo-si30-protocol.json
 docs/verification/tidy3d-local-plugin-check.json
 docs/verification/tir-readout-protocol.json
 docs/verification/tir-readout.json.gz

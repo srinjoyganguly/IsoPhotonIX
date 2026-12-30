@@ -1,5 +1,7 @@
 # Optical absorption and steady film temperature
 
+For a separate analytical example where temperature also changes the optical absorption, see [steady thermo-optic feedback](THERMO_OPTIC.md).
+
 In a planar causal-film study, enable **Calculate steady film temperature**, choose a wavelength, specify incident irradiance in W/m², film conductivity in W/(m·K) and both face temperatures in K. The computed result shows the spatial heat source, predicted steady temperature when optical power closes, and heat leaving each face. A positive internal heat flux points along +z.
 
 ```sh
