@@ -165,3 +165,31 @@ class Compare3DTests(unittest.TestCase):
         self.assertEqual(result['components']['Ex']['max_abs_error'], 0)
         self.assertEqual(result['overall_relative_l2'], 0)
         json.dumps(result, allow_nan=False)
+
+    def test_meep_target_and_separate_acquisitions(self):
+        from uuid import uuid4
+        meta=dict(self.metadata,actual_device='CPU',grid_shape=[4,3,2])
+        a,b=self.reference,self.candidate
+        for job in (a,b):
+            job['config'].update(solver='meep', device='cpu')
+        def write(job,key,**kwargs):
+            clock=dict(acquisition_id=key,grid_shape=[4,3,2],cells=24,native_grid_points=60)
+            self.save(job,metadata=dict(meta,performance=dict(clock,**kwargs)))
+        first,second=uuid4().hex,uuid4().hex
+        write(a,first)
+        write(b,first)
+        with self.assertRaisesRegex(ValueError,'reused'):
+            self.compare()
+        write(b,second,native_grid_points=24)
+        with self.assertRaisesRegex(ValueError,'grid'):
+            self.compare()
+        write(b,second)
+        self.assertEqual(self.compare()['overall_relative_l2'],0)
+        b['result']={}
+        with self.assertRaisesRegex(ValueError,'receipt'):
+            self.compare()
+        del b['result']
+        b['config']['device']='gpu'
+        write(b,second)
+        with self.assertRaisesRegex(ValueError,'execution target'):
+            self.compare()

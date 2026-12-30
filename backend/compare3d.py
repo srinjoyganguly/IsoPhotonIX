@@ -41,8 +41,17 @@ def compare_runs(reference, candidate, directory):
         config = json.loads((directory/job['id']/'config.json').read_text())
         if saved.get('config') != config or config != job['config']:
             raise ValueError('Saved run configuration does not match its metadata.')
+        if 'result' in job and job['result'] != saved:
+            raise ValueError('The job and saved solver receipt disagree.')
+        if config['solver'] == 'meep' and config['study_type'] == 'waveguide-3d':
+            from .solver_environment import native_target_matches
+            if not native_target_matches(config, saved):
+                raise ValueError('The native Meep execution target could not be verified.')
         metadata.append(saved)
     a, b = metadata
+    if a['config']['solver'] == 'meep' and a['config']['study_type'] == 'waveguide-3d':
+        from .reproduction_runtime import require_distinct_volumes
+        require_distinct_volumes(a, b)
     for saved in metadata:
         if saved.get('dimensions') != '3D' or saved.get('field_components') != list(COMPONENTS) or saved.get('field_component') != 'Ey':
             raise ValueError('Saved metadata must identify 3D Ex/Ey/Ez fields with Ey as the primary component.')

@@ -39,6 +39,35 @@ def check_bundle():
     return manifest
 
 
+def require_distinct_volumes(old, new):
+    """Require separately timed Meep guide acquisitions, including for identical fields."""
+    def acquisition(meta):
+        timing = meta.get('performance')
+        key = timing.get('acquisition_id') if isinstance(timing, dict) else None
+        try:
+            value = uuid.UUID(key) if isinstance(key, str) else None
+        except ValueError:
+            value = None
+        if value is None or value.version != 4:
+            raise ValueError('A Meep 3D comparison requires a recorded acquisition ID for both runs.')
+        return value
+
+    if acquisition(old) == acquisition(new):
+        raise ValueError('The Meep 3D acquisition ID was reused. Run the solver again.')
+    for meta in (old, new):
+        t, shape = meta['performance'], meta.get('grid_shape')
+        if (not isinstance(shape, list) or len(shape) != 3 or
+                not all(type(n) is int and n > 0 for n in shape) or
+                t.get('grid_shape') != shape or t.get('cells') != math.prod(shape) or
+                t.get('native_grid_points') != math.prod(n + 1 for n in shape)):
+            raise ValueError('The recorded Meep grid does not match the timing record.')
+        if shape in ([288, 162, 144], [320, 180, 160]):
+            for key in ('synchronized_step_seconds', 'cuda_event_elapsed_seconds'):
+                value = t.get(key)
+                if type(value) not in (float, int) or not 0 < value < 300:
+                    raise ValueError('The wider guide requires timing within its five-minute budget.')
+
+
 def compare_results(output, *, rtol=1e-6, atol=1e-12):
     """Compare numerical samples, not ZIP bytes, wall times or human labels.
 
@@ -64,20 +93,7 @@ def compare_results(output, *, rtol=1e-6, atol=1e-12):
     old_meta = json.loads((reference / 'metadata.json').read_text())
     new_meta = json.loads((output / 'metadata.json').read_text())
     if expected_config.get('solver') == 'meep' and expected_config.get('study_type') == 'waveguide-3d':
-        # A copied result retains the original solver acquisition even in a new directory.
-        def acquisition(meta):
-            timing = meta.get('performance')
-            key = timing.get('acquisition_id') if isinstance(timing, dict) else None
-            try:
-                value = uuid.UUID(key) if isinstance(key, str) else None
-            except ValueError:
-                value = None
-            if value is None or value.version != 4:
-                raise ValueError('A Meep 3D replay requires a recorded acquisition ID for both runs.')
-            return value
-
-        if acquisition(old_meta) == acquisition(new_meta):
-            raise ValueError('The Meep 3D acquisition ID was reused. Run the bundled solver again.')
+        require_distinct_volumes(old_meta, new_meta)
     versions_match = new_meta.get('versions') == old_meta.get('versions')
     old_implementation = old_meta.get('implementation_snapshot')
     new_implementation = new_meta.get('implementation_snapshot')
