@@ -1,0 +1,7 @@
+{
+ "parent":"ce90bb4e99357f1a850be1f0a4f38980067d1011ebe30f284ae88583b86f88f4",
+ "source":"Independent cylindrical m=12,13,14 annulus controls at 24,32,48 cells/um. Reuse both pulse cutoffs. Original triple estimator SHA256 66db5fd0667cc9bacc3454e0b8e497c0b882eafd5af435216d24086ba52f86ae. No new target or bus interpretation.",
+ "construction":"For each isolated radial complex field use its real part at 1.25 um. Sum m>0 contributions with weights [1,1,1] north, [-1,1,-1] south and [1,0,-1] east. Common normalization immaterial. Keep sum of native complex energies as quadrature diagnostic. No angular orders outside this span or Cartesian symmetry breaking represented.",
+ "control":"For each set synthesize an exact three-line signal with the same weights. Use single-sector centre receiver nonlinear frequency and independent log-energy rate from [20,120]. Fit scalar real quadratures within that window only. Signed rates, no filtering.",
+ "criteria":"Retain all native triplet gates, signed failures and denominators. For both constructed signals compare all three lines to their control inputs within 1% frequency and 10% energy rate, require positive rates. Count all 72 estimates per stage and the 18 full-receiver estimates separately. A false growth diagnostic needs a growing full-channel estimate despite positive single-sector log decay in the same window. Compare with cutoff 6 and the exact-line control at the same mesh, estimator, order and window. Keep misses and report whether changing cutoff removes every such event."
+}
