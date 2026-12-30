@@ -158,6 +158,9 @@ docs/verification/periodic-independent-audit.json
 docs/verification/periodic-pair-protocol.json
 docs/verification/periodic-pair-studio.json
 docs/verification/periodic-pair.json
+docs/verification/power-si30-protocol.json
+docs/verification/power-si30.json.gz
+docs/verification/power-si30.md
 docs/verification/project-modal-studio.webp
 docs/verification/project-queue.json
 docs/verification/project-sweep-gap-replays.json
