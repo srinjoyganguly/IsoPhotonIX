@@ -24,6 +24,8 @@ For a fresh acquisition in an empty `datasets/weak30`, run each module with
   with each of `grid`, `mesh` and `joint`.
 * To test monitor sampling, run `decimate_weak30 32`, `decimate_weak30 40`
   and `decimate_weak30 review` with Meep.
+* For the triggered closed-surface test, run `balance_weak30 32`,
+  `balance_weak30 40` and `balance_weak30 review`.
 
 In the common-grid records `face` is the raw r32-basis matrix.
 `face_common` uses the original r24 signs. Both phases are reported.

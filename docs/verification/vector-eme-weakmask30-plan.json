@@ -1,0 +1,6 @@
+{
+ "test":"Retain the r40 500 nm six-face failure. Replay original callback. Independently substitute a native silicon block with averaging or disable averaging on the callback and simulation. Same nominal dimensions, clock and band-1 command. MPB profiles recompute. These material controls have no new source, step or release qualification.",
+ "gates":"Both epochs. Signed faces as weakwall30. Require original repeat within 1e-8, mirrors <=1e-8, axial T within 0.0002 of integrated Fourier power. Independently sum every tangential field sample at x=+/-1.25, y=.1875, z=.0625 um, averaging straddling cells, H half a step behind E. Require relative error <=1e-8. Predict both alternatives restore absolute six-face closure <=0.0002.",
+ "driver":"feab5527716dd9cbbea8ee8744f5ee6dd43e37fb8ad7de597119f2cf3eb54935",
+ "ref":"13c2283436418ce40558adfa1fd707099bf2e26266e5c3cdb2bc4819e2678c30"
+}
