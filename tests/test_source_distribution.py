@@ -37,6 +37,22 @@ class DistributionGovernance(unittest.TestCase):
                 self.assertEqual(json.loads(raw)["protocol_sha256"],
                                  hashlib.sha256((base/(name+"-protocol.json")).read_bytes()).hexdigest())
 
+    def test_bend_and_multimode_report_identity(self):
+        # Original uncompressed JSON from 2b85b00dad4e5c6c7a0f470ab61130efb898aaa1.
+        folder=ROOT/'docs/verification'
+        for stem, expected in (
+                ("differential-bend-geometry","bbeab9a4d986dc5c022916d429c750bb1ce820467b9f050e04f8be9aa9075ed5"),
+                ("differential-bend-historical-source","84c270aaa79d3e68f0d422b9a8a4d4bff3f201988a52891c39b1a62abdd84237"),
+                ("guide-multimode","3f16af45287d7cd95f3ec1d21ef2d0ce7b2f551874829db641866595952362e1")):
+            raw=gzip.decompress((folder/(stem+'.json.gz')).read_bytes())
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),expected)
+            data=json.loads(raw)
+            pins=data.get("protocols",{})
+            if "protocol_sha256" in data:
+                pins[stem+"-protocol.json"]=data["protocol_sha256"]
+            for name, digest in pins.items():
+                self.assertEqual(hashlib.sha256((folder/name).read_bytes()).hexdigest(),digest)
+
     def test_required_public_materials_and_benchmark_index(self):
         result=audit_tree(ROOT)
         self.assertGreaterEqual(result['benchmark_entries'],22)

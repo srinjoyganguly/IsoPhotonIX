@@ -81,6 +81,9 @@ docs/verification/component-recipe-replays.json
 docs/verification/component-recipe-studio.json
 docs/verification/design-tolerance-protocol.json
 docs/verification/design-tolerance-results.json
+docs/verification/differential-bend-geometry.json.gz
+docs/verification/differential-bend-historical-source-protocol.json
+docs/verification/differential-bend-historical-source.json.gz
 docs/verification/differential-bend-residual-protocol.json
 docs/verification/differential-bend-residual.json.gz
 docs/verification/diffraction-basis-cpu-replays.json
@@ -121,6 +124,9 @@ docs/verification/fitted-ridge-native-targets.json
 docs/verification/fitted-ridge-target-protocol.json
 docs/verification/fitted-ridge-wizard.json
 docs/verification/fixed-current-yee-interface.json
+docs/verification/guide-multimode-mesh-protocol.json
+docs/verification/guide-multimode-protocol.json
+docs/verification/guide-multimode.json.gz
 docs/verification/hierarchy-native-replays.json
 docs/verification/hierarchy-parity-mesh-protocol.json
 docs/verification/hierarchy-port-dispersion-protocol.json
