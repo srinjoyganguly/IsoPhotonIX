@@ -45,6 +45,8 @@ class DistributionGovernance(unittest.TestCase):
                 ("differential-bend-historical-source","84c270aaa79d3e68f0d422b9a8a4d4bff3f201988a52891c39b1a62abdd84237"),
                 # Original bytes also verified against d951361bee3090c34092bf3ccc1a2acabe3569f9.
                 ("slab-modes","4cf5d347dedc93aa411b1920f54a06846c15a0836604b204f823602523a00694"),
+                ("fixed-current-yee-interface","b6aa0bc1a5900c3bda2f480925c6852cd26d01b05e7ea3433fd559f05ac6ff35"),
+                ("v012-example-exports","5e59cb1b1ad442b78263a039145c04209c2309443d390216fa11928af327fefa"),
                 ("v011-fdtdx-yee-coupler-gpu12","8cc54d0a6afdd91d6d35a35603ccbe994eb4c490aeb3d1e37880ad4a66ae66f9"),
                 ("v011-fdtdx-yee-splitter-cpu12","2d0ab6e31209559a6facdbe31ab6253429f2be8cc3f592d3c9e296edd30f852b"),
                 ("v011-fdtdx-yee-splitter-cpu16","46c6547680cf0f4a2c8da5ca6bfd0ad0536d50e10ef4488b5fcee714acb56ac9"),

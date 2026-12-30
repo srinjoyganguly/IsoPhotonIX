@@ -123,7 +123,7 @@ docs/verification/fdtdx-lorentz-source-location.json
 docs/verification/fitted-ridge-native-targets.json
 docs/verification/fitted-ridge-target-protocol.json
 docs/verification/fitted-ridge-wizard.json
-docs/verification/fixed-current-yee-interface.json
+docs/verification/fixed-current-yee-interface.json.gz
 docs/verification/guide-multimode-mesh-protocol.json
 docs/verification/guide-multimode-protocol.json
 docs/verification/guide-multimode.json.gz
@@ -275,7 +275,7 @@ docs/verification/v011-fdtdx-yee-coupler-gpu16.json.gz
 docs/verification/v011-fdtdx-yee-splitter-cpu12.json.gz
 docs/verification/v011-fdtdx-yee-splitter-cpu16.json.gz
 docs/verification/v011-fdtdx-yee-splitter-gpu16.json.gz
-docs/verification/v012-example-exports.json
+docs/verification/v012-example-exports.json.gz
 docs/verification/v012-layout-ports3d-modes.json.gz
 docs/verification/v012-release.json
 docs/verification/v012-vendor-grating-exports.json

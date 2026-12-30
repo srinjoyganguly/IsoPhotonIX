@@ -66,7 +66,7 @@ To run the default finite-height example with a registered NVIDIA worker, use th
 isophotonix calibrate layout-ports-3d --solver fdtdx --device gpu --resolution 16 --output finite-elbow
 ```
 
-Its measured bundle includes Python and Jupyter entry points, source, settings, field samples and reference hashes. Both independent CUDA replays reproduced all complex coefficients and powers exactly. Python reproduced every array byte. The notebook's largest difference was 0.00003052 in the west reference energy trace and passed the recorded tolerance. [3D elbow replay](verification/v012-layout-ports3d-replays.json) · [Download manifest](verification/v012-example-exports.json).
+Its measured bundle includes Python and Jupyter entry points, source, settings, field samples and reference hashes. Both independent CUDA replays reproduced all complex coefficients and powers exactly. Python reproduced every array byte. The notebook's largest difference was 0.00003052 in the west reference energy trace and passed the recorded tolerance. [3D elbow replay](verification/v012-layout-ports3d-replays.json) · [Download manifest](verification/v012-example-exports.json.gz).
 
 ## Run and replay the planar studies
 
