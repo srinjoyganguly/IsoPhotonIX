@@ -262,6 +262,7 @@ examples/hierarchical-coupler/direct-em.json
 examples/material-fit/silicon-disjoint-control.json
 examples/parametric-gap.isophotonix.json
 frontend/browser-native-guide.cjs
+frontend/browser-project-templates.cjs
 frontend/browser-scene-explorer.cjs
 frontend/check-studio-contrast.cjs
 frontend/evidence/propagation-comparison.webp
@@ -349,6 +350,7 @@ frontend/src/ProjectSlabModes.tsx
 frontend/src/ProjectStorage.tsx
 frontend/src/ProjectStudies.tsx
 frontend/src/ProjectStudio.tsx
+frontend/src/ProjectTemplates.tsx
 frontend/src/ProjectVectorEme.tsx
 frontend/src/PropagationComparison.tsx
 frontend/src/PublicBenchmarks.tsx
@@ -406,6 +408,7 @@ frontend/src/planSketch.css
 frontend/src/planarPulse.css
 frontend/src/portStudy.css
 frontend/src/projectStore.ts
+frontend/src/projectTemplates.css
 frontend/src/publicBenchmarks.css
 frontend/src/resonance.css
 frontend/src/runInputProvenance.css
