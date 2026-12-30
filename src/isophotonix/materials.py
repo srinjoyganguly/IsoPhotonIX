@@ -8,13 +8,14 @@ from backend.causal_film import example_film,example_film_heat
 from backend.causal_layout import example_causal_layout,example_uniaxial_layout,probe_response
 from backend.film_results import film_response
 from backend.geometry_draft import evaluate_material,validate_material
-from backend.project import normalize_project
+from backend.project import Project, normalize_project
+from backend import thermo_optic as _thermal
 from backend.material_fit import ridge_from_fit, FitRequest, example_table, fit_optical_table as _fit, film_from_fit, assign_fitted_material
 from backend.material_fit_export import fit_bundle, with_qualification
 from backend.polarization import analyze_trace
 from backend.polarization_export import bundle as _polarization_bundle
 
-__all__=['compare_optical_tables','example_table','fit_optical_table','film_from_fit','assign_fitted_material','ridge_from_fit','fit_bundle','new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','new_uniaxial_layout_project','evaluate_material','validate_material','analyze_probe_polarization','polarization_bundle']
+__all__=['compare_optical_tables','example_table','fit_optical_table','film_from_fit','assign_fitted_material','ridge_from_fit','fit_bundle','new_causal_film_project','read_film_result','new_film_heat_project','new_causal_layout_project','read_layout_probe','new_uniaxial_layout_project','evaluate_material','validate_material','analyze_probe_polarization','polarization_bundle','thermo_optic','thermo_optic_bundle']
 
 
 def fit_optical_table(request):
@@ -28,6 +29,34 @@ def new_causal_film_project():
 
 def new_film_heat_project():
     return normalize_project(example_film_heat().model_dump())
+
+
+def _thermal_inputs(project, study, eta_per_k):
+    doc = normalize_project(project.model_dump() if isinstance(project, Project) else project)
+    if doc.material_fit or doc.material_library:
+        raise ValueError('Use the synthetic heat example without fitted materials.')
+    cfg = doc.compile(study).model_dump()
+    example = example_film_heat().model_dump()
+    if (not cfg.get('heat_flow') or any(cfg.get(k) != example[k] for k in (
+            'study_type','film_object_id','wavelength_min_um','wavelength_max_um',
+            'frequency_points','geometry','solver','device'))):
+        raise ValueError('Use the original material heat-example film, geometry and frequency grid.')
+    settings = cfg['heat_flow']
+    if any(settings[k] != example['heat_flow'][k] for k in (
+            'conductivity_w_m_k','front_temperature_k','rear_temperature_k')):
+        raise ValueError('Use conductivity 1.4 W/(m K) and fixed 300 K faces.')
+    return dict(irradiance_w_m2=settings['irradiance_w_m2'],
+                wavelength_index=settings['wavelength_index'],eta_per_k=eta_per_k)
+
+
+def thermo_optic(project, *, study=None, eta_per_k=.0005):
+    """Compare fixed and temperature-dependent synthetic films analytically."""
+    return _thermal.calculate(_thermal_inputs(project, study, eta_per_k))
+
+
+def thermo_optic_bundle(project, *, study=None, eta_per_k=.0005):
+    """Export portable Python, notebook, CSV profiles and reference results."""
+    return _thermal.bundle(_thermal_inputs(project, study, eta_per_k))
 
 
 def new_causal_layout_project():
@@ -61,6 +90,13 @@ def add_cli(commands):
     new.add_argument('--output','-o',type=Path,required=True)
     heat=actions.add_parser('heat-example',help='create a film with measured optical absorption and steady conduction')
     heat.add_argument('--output','-o',type=Path,required=True)
+    coupled=actions.add_parser('thermo-optic',help='predict synthetic heat-example feedback analytically, without Meep')
+    coupled.add_argument('input',type=Path,help='editable heat-example project')
+    coupled.add_argument('--study',help='select the film study ID')
+    coupled.add_argument('--eta-per-k',type=float,default=.0005,help='assumed fractional pole redshift per kelvin (default 0.0005)')
+    outputs=coupled.add_mutually_exclusive_group()
+    outputs.add_argument('--output','-o',type=Path)
+    outputs.add_argument('--bundle',type=Path,help='write portable Python and notebook ZIP')
     layout=actions.add_parser('layout-example',help='create a finite Lorentz guide with a native field probe')
     layout.add_argument('--output','-o',type=Path,required=True)
     crystal=actions.add_parser('uniaxial-example',help='create a finite guide with real dielectric tensors and a vector field probe')
@@ -113,6 +149,24 @@ def add_cli(commands):
 
 
 def run_cli(args):
+    if args.operation=='thermo-optic':
+        from .project import read_project
+        if not args.input.is_file():
+            raise ValueError('Supply an editable heat-example project. Use material spectrum for completed runs.')
+        project=read_project(args.input)
+        options=dict(study=args.study,eta_per_k=args.eta_per_k)
+        if args.bundle:
+            payload=thermo_optic_bundle(project,**options)
+            with args.bundle.open('xb') as stream:
+                stream.write(payload)
+        else:
+            data=json.dumps(thermo_optic(project,**options),allow_nan=False,indent=2)+'\n'
+            if args.output is None:
+                print(data,end='')
+            else:
+                with args.output.open('x') as stream:
+                    stream.write(data)
+        return 0
     starters={'example':new_causal_film_project,'layout-example':new_causal_layout_project,'heat-example':new_film_heat_project,'uniaxial-example':new_uniaxial_layout_project}
     if args.operation=='compare-tables':
         from backend.project import parse_json
