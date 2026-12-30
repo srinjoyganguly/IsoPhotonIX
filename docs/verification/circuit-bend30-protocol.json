@@ -1,0 +1,16 @@
+{
+  "target": "Do uniform-gap supermode changes predict the 3D cross/bar redistribution of the two-coupler mask with aligned bends? Calibration at r20 only. r16 retrospective, r24 and r28 prospective. No continuum, full matrix or vendor claim.",
+  "fixture": "Pin the prior right_upper transfer (00f60c6). Retain every dimension, source, frequency, port gauge and time criterion, including two successive energy <=1e-4 and complex DFT change <=.002 every 8 um/c, minimum 32 and cap 300 after 75. New incident isolation and aligned devices at 24 and 28 cells/um. Additional straight output at x=-9.5 um for diagnostics. Single-rank CPU PyMeep 1.35 double. Retain all failures. Checkpoint fields AND complex DFT plus settling state. Restore only after an exact continuation test.",
+  "material": "Reproduce circuit-bend-transfer diagonals including the one-cell flanks and zero xy/yx. Verify original r16/r20 hashes in dry tests and read back every changed tensor. No geometry fit.",
+  "dispersion": "Use original 124 nm gap fixed-k Meep prescription, both signed parities, all wavelengths. Centre k at mean of original r16 and r20 straight indices divided by wavelength, offsets [-.045,0,.045] cycles/um. Repeat homogeneous one/two-cell controls at k=1.675. Require predict_short_coupler masks, bracket and .00065 chord criterion. Record prediction before reading new device outputs.",
+  "prediction": "Let theta=arg((B+C)/(B-C))/2, D=n+ minus n-. Rotate measured r20 B+C and B-C by opposite angles +d and -d, where d=theta20*(Dnew/D20-1). Assume the ratio of integrated to uniform coupling unchanged. Separately try just 4 um of parallel propagation, d=pi*4*(Dnew-D20)/lambda, and unchanged power. Require absolute power differences <=.035 each output and half-angle error <=.12 rad at every frequency and both new meshes. Expect scaled model to pass, both controls to miss at least once. Check changes in signed native aperture flux independently of MPB. Test all four raw native entries between every pair of meshes separately, .035 power, .06 complex, .12 rad phase above .02 in both, otherwise .04 complex. Never remove common phase to claim raw convergence.",
+  "sha256": {
+    "scripts/measure_coupled_bloch.py": "97279e90b9684298df2ca5e936f1fcdca6bc9245e6885598ca2284590279b2ef",
+    "scripts/predict_short_coupler.py": "69ed0fbeda20a0c0342765a962a4afcb4df86e13f182cab9457f53b0bef0d9da",
+    "scripts/measure_bend_opposite.py": "870dd538022d453a850d044de7bc7cf22bdff3cdfc0161d1e5ebb6979860e9e8",
+    "scripts/review_bend_opposite.py": "0f7ae98ea3e5ef32d0d137e24a4236f673de07d46e411fd9b303438871dbb906",
+    "docs/verification/circuit-bend-opposite-protocol.json": "9f44529659d72b4685aeb18475075cd03607649bc811f0ac2a28d7074fec2e4b",
+    "docs/verification/circuit-bend-opposite.json.gz": "c2af86e54ff3a4ab4bd92c2c05ad37e835e50524c540aac71a39025d65e28e6c",
+    "docs/verification/circuit-junction-length-protocol.json": "593d97cbe326b4dac057da09b10e1c66e07c45f5d32b7b36353c176e7320bb34"
+  }
+}
