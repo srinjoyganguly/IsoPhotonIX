@@ -1,0 +1,7 @@
+{
+ "parent":"72b7e32ff3456a126c017dce39f542b7c6a3f2c08504ecb6757fb624d1f50648",
+ "scope":"Item 8. Original passive ring geometry and unmodified source, clocks, 0.125 samples through 160.25 um/c with .local PyMeep 1.35.0 serial double, one CPU per mesh and load. Matched r24 then r32 pairs for aligned thickness and bus placement. Keep all older failures, compare r16/r24 and r24/r32 with poles-si30 rules, no extrapolation. Pilot at r8 for checkpoint verification only.",
+ "flux":"Collect time-synchronised energy and six outward powers for the original central 4 x 5 x 1.5 um box. Also integrate outgoing x power in each end window y in [-2.5,-1.25] um with full central z, including in the isolated control. No modal interpretation. Record every monitor, no clipping. Use original analysis windows.",
+ "gates":"Require total six-face trapezoidal integral within 10% of energy loss in each window, flux rate versus log-energy within 10%, opposite x symmetry within 1% of total loss and decimation change <=5% of total loss. Require positive loaded minus isolated window rates and <=10% relative change on r24/r32. Compare with the independently inferred pole increment within 10%, retain disagreements as physical or numerical diagnostics. The bus also alters radiation, so even agreement is not a coupling decomposition.",
+ "restart":"Preserve partial trajectories. Require checkpoint identities and exact continuation of pilot observations before allowing field restore. No relabelling an interrupted run. Preserve failures and diagnostics."
+}
