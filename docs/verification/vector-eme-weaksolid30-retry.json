@@ -1,0 +1,6 @@
+{
+ "failure":"At x=0 original overlap gave max |delta epsilon| 0.3953075642 and 0.2660259128 in both directions at 32 and 40. All five terminal maxima <=4.45e-16. Preserve original rejection.",
+ "order":"First reverse only the block priority. If any mask fails, try one continuous native prism and rectangular reference prisms, all spanning x=-3 to +3 um. Split each reference long edge at x=0 so terminal edges have the same endpoints as the junction. Tight subpixel tolerance 1e-8, maximum 100000. Only first mask family passing both meshes advances. Preserve every parent gate, including the common stripe.",
+ "original":"51599da3056ad96aa47b77a7ed48a13f3c7592c51ec9f1171837c115bcc26c1a",
+ "worker":"c97250b0af474d529c8b43cb8f2d18465e9552c46699ef262db70f9e5f546990"
+}
