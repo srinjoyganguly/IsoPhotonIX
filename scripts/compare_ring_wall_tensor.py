@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from backend.dataset_catalog import analysis_archive
 from scripts.calibrate_loaded_ring3d import directional_spectrum, PORTS
 from scripts.compare_ring_interface_models import BASE, check_record, digest
 from scripts.compare_loaded_ring_controls import compare as compare_planes
@@ -37,7 +38,7 @@ def pair(directory, vendor, mesh):
             wall_tensor_mae=float(abs(published-changed).mean()),
             at_1550=None if center is None else dict(scalar=float(previous[center]),tensor=float(changed[center]),
                                                      published=float(published[center])))
-    with np.load(directory/wall['arrays_file'],allow_pickle=False) as data:
+    with np.load(analysis_archive(directory/wall['arrays_file']),allow_pickle=False) as data:
         mask = data['valid_bins'] & (data['wavelength_um']>=1.5) & (data['wavelength_um']<=1.6)
         if not mask.any():
             raise ValueError('No qualified wavelengths in the comparison band.')

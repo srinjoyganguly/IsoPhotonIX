@@ -3893,6 +3893,18 @@
       "licensing": "Project simulation and derived comparisons. See CREDITS.md and the vendor sources in the ring calibration guide.",
       "retrieval_checked": "2026-12-30",
       "lossless_offline_copy": "docs/verification/v014-ring3d-tidy3d-r16-t4800-wall-tensor.json.gz"
+    },
+    {
+      "path": "docs/verification/v014-ring3d-lumerical-r20-t3200-wall-tensor.json",
+      "revision": "00f60c62820a1a08970f1361dc4953f87a9eaf95",
+      "title": "v014-ring3d-lumerical-r20-t3200-wall-tensor",
+      "bytes": 237692,
+      "sha256": "63abd780a641cc8b9add92bcc08d0648d34025a7fd91a73dc0fccbef584d515d",
+      "git_blob": "5a5a8ab0c69565b9f3b1833e72e9378c0b8cec87",
+      "role": "historical native ring measurement",
+      "licensing": "Project simulation and derived comparisons. See CREDITS.md and the vendor sources in the ring calibration guide.",
+      "retrieval_checked": "2026-12-30",
+      "lossless_offline_copy": "docs/verification/v014-ring3d-lumerical-r20-t3200-wall-tensor.json.gz"
     }
   ],
   "calibration_arrays": {

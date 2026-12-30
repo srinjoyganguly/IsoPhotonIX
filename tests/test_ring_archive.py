@@ -14,7 +14,7 @@ class RingArchive(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         base = root/"docs/verification"
         timing = json.loads(gzip.decompress((base/"v014-gpu-performance.json.gz").read_bytes()))
-        for case,rejected in (("lumerical-r24-t3200",True), ("tidy3d-r16-t4800",False)):
+        for case,rejected in (("lumerical-r20-t3200",False), ("lumerical-r24-t3200",True), ("tidy3d-r16-t4800",False)):
             path = base/f"v014-ring3d-{case}-wall-tensor.json"
             entry = catalog(root)[path.relative_to(root).as_posix()]
             raw = gzip.decompress((root/entry["lossless_offline_copy"]).read_bytes())

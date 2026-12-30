@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import historical_report_bytes
 from scripts.check_ring_gap_modes import boundaries
 
 BASE = Path(__file__).resolve().parents[1]/'docs/verification'
@@ -103,9 +104,10 @@ def main():
                 cases={})
     for vendor in ('lumerical','tidy3d'):
         receipt=BASE/f'v014-ring3d-{vendor}-r20-t{3200 if vendor=="lumerical" else 4800}-wall-tensor.json'
-        native=json.loads(receipt.read_bytes())
+        raw=historical_report_bytes(receipt)
+        native=json.loads(raw)
         model=native['physical_model']
-        case=dict(source_receipt=receipt.name,source_receipt_sha256=hashlib.sha256(receipt.read_bytes()).hexdigest(),
+        case=dict(source_receipt=receipt.name,source_receipt_sha256=hashlib.sha256(raw).hexdigest(),
                   model={k:model[k] for k in ('width_um','height_um','radius_um','top_index','substrate_index','silicon_index')},
                   loaded_workbench_fsr_nm=native['measured_drop_fsr_nm'],
                   published_loaded_fsr_nm=native['published_drop_fsr_nm'],samples=[])

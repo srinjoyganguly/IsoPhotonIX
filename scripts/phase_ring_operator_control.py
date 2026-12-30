@@ -6,15 +6,17 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import historical_report_bytes
 from backend.calibration_phase import phase_bytes
-from scripts.phase_component_comparison import compare, file_sha, mode_gauge_valid, native_data
+from scripts.phase_component_comparison import compare, mode_gauge_valid, native_data
 
 
 def control(directory):
     names=('wall-tensor','reciprocal-wall')
     paths=[directory/f'v014-ring3d-lumerical-r20-t3200-{name}.json' for name in names]
     phase_paths=[directory/'v014-ring-phase-wall.json',directory/'v014-ring-phase-reciprocal.json']
-    receipts=[json.loads(p.read_text()) for p in paths]
+    reports=[historical_report_bytes(p) for p in paths]
+    receipts=[json.loads(b) for b in reports]
     if dict(receipts[0]['physical_model'],ring_interface=names[1]) != receipts[1]['physical_model']:
         raise ValueError('The wall intervention requires identical physical geometry.')
     fixed={}
@@ -54,7 +56,7 @@ def control(directory):
     if any(len(m)!=3 for m in observed):
         raise ValueError('The line-order comparison requires exactly three interior peaks on each operator.')
     return {'case':'Lumerical ring, 20 cells/µm, 3200 µm/c','interfaces':list(names),
-            'source_report_sha256':[file_sha(p) for p in paths],'source_arrays_sha256':[r['arrays_sha256'] for r in receipts],
+            'source_report_sha256':[hashlib.sha256(b).hexdigest() for b in reports],'source_arrays_sha256':[r['arrays_sha256'] for r in receipts],
             'registered_report_sha256':[hashlib.sha256(phase_bytes(p)).hexdigest() for p in phase_paths],
             'byte_identical_fields':fixed,'ordered_peak_positions_nm':observed,
             'reciprocal_minus_original_peak_nm':(np.asarray(observed[1])-observed[0]).tolist(),
