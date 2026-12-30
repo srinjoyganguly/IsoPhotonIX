@@ -15,6 +15,21 @@ At the identical filed wavelength of 1550.092077 nm, the revised drop powers are
 The 24-cell blue line stayed at 1525.400 nm while its power rose from 0.76286 to 0.80110 across the three acquisition windows. Its 0.03824 drift exceeds 0.02. The red and central peaks passed the same tests. In the [longer run](verification/ring-r24-duration.json) the first 16,795 samples of both the port and magnetic probe traces match exactly. After 268,728 steps, the blue peak power spans 0.83116–0.83334. All three lines pass the time-window checks. The central wavelength remains 1551.7 nm. The [independent 28-cell run](verification/ring-r28-device.json) completed 156,753 steps on 9,752,832 cells. At matched physical duration, going from 24 to 28 cells/µm moves the peak from 1551.7 to 1546.4 nm and raises the peak drop fraction from 0.65372 to 0.76994. The measured −5.30 nm and +11.62 percentage points exceed the 0.30 nm and 2 percentage point limits. The longer 24-cell centre height was 0.65030. [Duration-only protocol](verification/ring-r24-duration-protocol.json) · [Independent finer-grid protocol](verification/ring-r28-independent-protocol.json) · [Source-certified material](verification/ring-r28-material.json)
 
 
+## Paired vertical registration at 24 and 28 cells per micrometre
+
+The [four-port experiment](verification/ring-grid-z-result.json.gz) moved the vertical lattice from half a cell to zero offset without changing the physical device. We used the same three time windows (80%, 90%, 100%), launch reference convention and 1,003 wavelengths. Both central peaks passed the temporal tests on both placements.
+
+| Cells/µm | Half-cell centre (nm) | Zero-offset centre (nm) | Zero-offset drop power | Measured shift (nm) | Predicted with local bend (nm) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 24 | 1551.7 | 1546.1 | 0.738456 | −5.6 | −6.340 to −6.277 |
+| 28 | 1546.4 | 1555.0 | 0.752446 | +8.6 | +9.254 to +9.396 |
+
+Refinement changes the centre by −5.30 nm on the half-cell lattice and +8.90 nm at zero offset. Their difference is +14.20 nm. The registration strongly affects the result, yet neither placement meets 0.30 nm. The zero-offset height change of +1.399 percentage points meets the two-point limit only at the central peaks. The 1519.6 nm line at 24 cells/µm is unqualified because the drop fraction spans 0.03336 across the windows. Relative to the Ansys central wavelength the zero-offset errors are −3.992 and +4.908 nm.
+
+At matched wavelengths, power passes within two percentage points for 951/1003 reflection, 424/942 through, 485/987 drop and 952/1003 add-side comparisons. Through and drop phase pass within 0.10 rad for 44/933 and 0/891. Neither reverse channel has a common eligible phase. Replaying the signed integrals directly reproduced all 48,144 entries to within 4.51 × 10⁻¹³.
+
+The [original forecasts](verification/ring-grid-z-forecast.json) predicted both signs and overestimated both magnitudes. [Finite phase transport](verification/ring-transport30-score.json.gz) gave 108 roots on each mesh. Even the closest miss exceeds 0.55 nm. Only the 24-cell test of that additional model was prospective. No wavelength correction or averaging of the two lattices is justified by these data.
+
 ## Loaded ring with the filed vertical mesh registration
 
 The independently acquired 20 and 24 cells/µm devices used the filed vertical placement, the same physical 400 × 180 nm strip, 100 nm gaps and 3.1 µm radius, and independently acquired straight references. Peak drop power agrees within **0.00353**, but the central wavelengths differ by **2.400 nm**, exceeding the registered 0.30 nm mesh limit. The 24-cell peak lies 0.308 nm above the Ansys value, while the 20-cell peak lies 2.092 nm below. The closer commercial wavelength at 24 cells/µm cannot qualify a mesh-independent device.
