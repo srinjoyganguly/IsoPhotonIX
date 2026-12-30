@@ -1,0 +1,7 @@
+{
+ "failure":"Initial reduction stopped on r24 dt. The readout expected 69168 steps. At Courant 1/16 the 360.25 um/c run has 138336. All other cases retain their original clocks. Each trajectory must have every one of the 1603 native observation times.",
+ "correction":"After the running acquisitions, correct this counter only and allow that exact scorer hash in the intervention preflight. No changes to stepping, prediction or scoring. Bind the original intervention worker, require one worker revision per study and rerun the new preflight and one r24 m13 base check for exact equality.",
+ "before":"15d4cf7e36319b14fcb8a392e4f04159b9feb11d8cf3c0f01cd49c28f531033e",
+ "after":"62e943564bd81492502667fd3c14e05a720fd1f9ce138c0a514e879c12a81788",
+ "worker":"30abb018cdaaebbc1158eb35ca958ae78a827b52e4684ce0a6fd4b7178a31467"
+}
