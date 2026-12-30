@@ -55,3 +55,22 @@ class StackControls(unittest.TestCase):
             w = np.array(f.m.inputs()[1])
             v = f.constraints(x,w,f.noise(len(d)),np.argsort(n[1:-1]))[0]
             self.assertGreaterEqual(min(v),-1e-9)
+
+    def test_rejections_remain_visible(self):
+        from scripts import score_shape_si30 as score
+
+        path = f.PLAN.with_name('shape-si30-validation.json.gz')
+        data = json.loads(gzip.decompress(path.read_bytes()))
+        self.assertEqual(data['design'],score.PIN)
+        self.assertEqual(data['script'],f.m.sha(score.__file__))
+        self.assertFalse(data['passed'])
+        self.assertEqual(len(score.FRESH),256)
+        self.assertFalse(set(score.FRESH)&set(f.earlier.FRESH))
+        for row in [data['prior'],*data['rows'].values()]:
+            self.assertTrue(row['valid'])
+            self.assertTrue(np.all(np.array(row['means'])<=f.m.LIMITS))
+            self.assertFalse(row['passed'])
+            for law,control in zip(row['laws'],data['prior']['laws']):
+                self.assertEqual(law['joint'],control['joint']+law['gain']-law['loss'])
+                self.assertLess(law['lower'],.98)
+                self.assertEqual(law['lower'],f.earlier.c.old.s.lower(law['joint']))
