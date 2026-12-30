@@ -1,0 +1,7 @@
+{
+ "observation":"Prior prism MPB launch profiles have a bilateral power overlap of 0.93865047 at 32/64 and 0.95065280 at 40/80. This diagonal difference confounds the simulation mesh with the eigensolver resolution.",
+ "experiment":"Fresh full factorial. Keep the r32/40 prism straights, span 6 um, frequency 1/1.55, both widths, signs, native CPU library, bands 1 and 2 and probe settings. Cross each mesh with MPB 64 and 80 cells per um. Before solving require the registered dielectric cuts within 1e-6 of the corresponding archived prism. Require original signed source gates and band 1 alone eligible per case. Repeat the two original diagonal overlaps within 1e-6 and individual effective indices within 1e-6. No time stepping or decision changes.",
+ "endpoint":"Q is squared magnitude of the symmetrised conjugated power overlap of the two band-1 MPB profiles divided by their two positive powers, on the native 101 by 101 profile samples over the 5 um aperture with trapezoidal integration. Compare mean simple effects of increasing each resolution, report all simple contrasts and interaction. Name a dominant factor only if all controls pass, its two contrasts are positive and its effect is at least twice the absolute size of the other. An effect is confined to this source calculation.",
+ "receipt":"3ff8ffecc034d38ff8d5a8588b7cbb2900054dcbe9ffa7206c322b22e3ea8f1a",
+ "maps":"085b699bae0996c931815819ada6b5c8b248f989e32124f6efb54fafc6a24733"
+}
