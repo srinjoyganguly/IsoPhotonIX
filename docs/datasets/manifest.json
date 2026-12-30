@@ -3917,6 +3917,30 @@
       "licensing": "Project simulation and derived comparisons. See CREDITS.md and the vendor sources in the ring calibration guide.",
       "retrieval_checked": "2026-12-30",
       "lossless_offline_copy": "docs/verification/v014-ring3d-tidy3d-r20-t4800-wall-tensor.json.gz"
+    },
+    {
+      "path": "docs/verification/v012-layout-ports3d.json",
+      "revision": "00f60c62820a1a08970f1361dc4953f87a9eaf95",
+      "title": "v012-layout-ports3d",
+      "bytes": 59358,
+      "sha256": "8237b7b0f957de7776f8d9d098454d4f71a61e0b07374d5cd8f43e62ead1db3e",
+      "git_blob": "fa4dfe9d3c9b051ac644f7212f1a8534c5e91aec",
+      "role": "historical native layout measurement",
+      "licensing": "Project simulations of planar and finite-height polygon layouts. See CREDITS.md and docs/PLANAR_PORT_CALIBRATION.md.",
+      "retrieval_checked": "2026-12-30",
+      "lossless_offline_copy": "docs/verification/v012-layout-ports3d.json.gz"
+    },
+    {
+      "path": "docs/verification/v012-layout-ports.json",
+      "revision": "00f60c62820a1a08970f1361dc4953f87a9eaf95",
+      "title": "v012-layout-ports",
+      "bytes": 55944,
+      "sha256": "131d4575d1187f6658dc58ac1c7da6578d18d4a7cba6d466fbed61a7dc49c4f0",
+      "git_blob": "307e918735717cee2d4c8b0863bf58124a5e9423",
+      "role": "historical native layout measurement",
+      "licensing": "Project simulations of planar and finite-height polygon layouts. See CREDITS.md and docs/PLANAR_PORT_CALIBRATION.md.",
+      "retrieval_checked": "2026-12-30",
+      "lossless_offline_copy": "docs/verification/v012-layout-ports.json.gz"
     }
   ],
   "calibration_arrays": {

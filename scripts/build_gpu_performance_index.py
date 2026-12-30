@@ -98,7 +98,7 @@ def collect(base):
     archived = set()
     if base.resolve() == BASE:
         archived = {base/Path(name).name for name,row in catalog(BASE.parents[1]).items()
-                    if row.get('role') == 'historical native ring measurement'}
+                    if row.get('role') in ('historical native ring measurement', 'historical native layout measurement')}
     for path in sorted(paths | archived):
         if 'index' in path.name or 'performance' in path.name:
             continue

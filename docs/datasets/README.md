@@ -55,6 +55,8 @@ isophotonix datasets restore --id docs/verification/public-mode-convergence.svg 
 
 The Lumerical r20 and r24 and Tidy3D r16 and r20 wall-tensor ring reports have lossless offline copies. The timing index and ring analysis commands read the original bytes and verify the registered hashes. This includes the unstable r24 run. To use the original JSON path with another reader, run `isophotonix datasets restore --id docs/verification/v014-ring3d-lumerical-r24-t3200-wall-tensor.json --checkout .` or select the Tidy3D entry in the catalog.
 
+The native planar and finite-height elbow reports are also available offline. To recover the exact input to the crossing example, use `isophotonix datasets restore --id docs/verification/v012-layout-ports.json --checkout .`. Use `v012-layout-ports3d.json` for the finite-height study. Both retain their original filenames inside the calibration and timing indices.
+
 ## Inspect and clean
 
 ```bash

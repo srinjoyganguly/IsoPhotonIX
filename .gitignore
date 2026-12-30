@@ -315,3 +315,5 @@ test-results/
 /docs/verification/v014-ring3d-tidy3d-r16-t4800-wall-tensor.json
 /docs/verification/v014-ring3d-lumerical-r20-t3200-wall-tensor.json
 /docs/verification/v014-ring3d-tidy3d-r20-t4800-wall-tensor.json
+/docs/verification/v012-layout-ports3d.json
+/docs/verification/v012-layout-ports.json

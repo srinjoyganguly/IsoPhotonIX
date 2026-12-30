@@ -100,7 +100,7 @@ def spatial_index():
         raise ValueError('Accuracy gates belong to a different power comparison.')
     paths = {*BASE.glob('v012-*.json'), *BASE.glob('v013-ring3d-*.json'), *BASE.glob('v013-grating3d-*.json'), *BASE.glob('v014-ring3d-*.json'), *BASE.glob('v014-grating3d-*.json')}
     archived = {ROOT / name for name, row in catalog(ROOT).items()
-                if row.get('role') == 'historical native ring measurement'}
+                if row.get('role') in ('historical native ring measurement', 'historical native layout measurement')}
     paths.update(archived)
     stability_path=BASE/'v014-ring-wall-stability.json'
     stability=json.loads(stability_path.read_bytes())
