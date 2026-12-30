@@ -9,7 +9,9 @@ import numpy as np
 
 from scripts.summarize_fdtdx_hierarchy import decode, digest, pairs, read
 
-COARSE=Path("docs/verification/hierarchy-fdtdx-gpu.json")
+from backend.hierarchy_gpu_evidence import RESULT, cut_bytes
+from hashlib import sha256
+
 PROTOCOL=Path("docs/verification/hierarchy-fdtdx-refinement-protocol.json")
 RELATIVE=Path("docs/verification/hierarchy-relative-port-phase-protocol.json")
 FIXTURE=Path("examples/hierarchical-coupler/direct-em.json")
@@ -93,7 +95,8 @@ def relative_outputs(rows, directions, limits, controls):
 
 
 def compare(root,meep):
-    coarse=read(COARSE);cfg=read(FIXTURE);limits=coarse["thresholds"]
+    data=cut_bytes(Path.cwd(),RESULT)
+    coarse=json.loads(data);cfg=read(FIXTURE);limits=coarse["thresholds"]
     plan=read(root/"gpu-r20/run.json");gpu=read(root/"gpu-r20/report.json")
     provenance=plan["model"].copy();binding=provenance.pop("physical_provenance")
     if plan["resolution"]!=20 or plan["material_model"]!="polygon-area" or provenance!=cfg["study"]["model"] or plan["after_source_cap_um_over_c"]!=300:
@@ -162,7 +165,7 @@ def compare(root,meep):
                    board=dict(samples=len(board),start_utc=board[0]["utc"],end_utc=board[-1]["utc"],
                               peaks={k:max(float(r[k]) for r in board) for k in board[0] if k!="utc"},
                               raw_sha256=digest(root/"gpu-telemetry.csv")))
-    return dict(schema="isophotonix-two-coupler-refinement-v1",mask_sha256=mask["mask_sha256"],coarse_sha256=digest(COARSE),
+    return dict(schema="isophotonix-two-coupler-refinement-v1",mask_sha256=mask["mask_sha256"],coarse_sha256=sha256(data).hexdigest(),
                 protocol_sha256=digest(PROTOCOL),transported_source_sha256=sources,source=binding,cpu_mask=mask,cpu_modes=modes,
                 cpu_reference=lead,meep_config_sha256=digest(meep/"config.json"),meep_archive_sha256=mr["arrays_sha256"],
                 meep_native_field_sha256=mr["native_monitor_sha256"],meep_projection_sha256=digest(root/"meep-r20-fresh.json"),

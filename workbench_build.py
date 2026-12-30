@@ -124,7 +124,7 @@ FILES += (
     'docs/verification/vector-eme-open-radiation-basis-protocol.json',
     'scripts/refine_fdtdx_hierarchy.py', 'docs/verification/hierarchy-fdtdx-replay.json',
     'docs/verification/hierarchy-fdtdx-protocol.json', 'docs/verification/hierarchy-fdtdx-preflight.json',
-    'docs/verification/hierarchy-fdtdx-gpu.json', 'docs/verification/hierarchy-fdtdx-refinement-protocol.json',
+    'docs/verification/hierarchy-fdtdx-gpu.json.gz', 'docs/verification/hierarchy-fdtdx-refinement-protocol.json',
     'docs/verification/vector-lossy-parity.json', 'docs/verification/vector-lossy-tidy-tracking.json',
     'docs/verification/vector-eme-near-cutoff-window-protocol.json','docs/verification/vector-eme-near-cutoff-window.json',
     'docs/verification/vector-eme-open-port-identity-protocol.json',

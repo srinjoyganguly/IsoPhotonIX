@@ -72,6 +72,7 @@ def source_files(root, refined=False):
 
 
 CUTS = {
+    RESULT: (63553, 'b28b5c95b60cd275c391bbcace2642fa7d224bbf9b1d3c345d4f57bfe3ad2d93'),
     FINE: (107481, '3dc0ae69abe48481fabfc7bc088546ad4d22a85d51f010b81d456c4f6910dfbb'),
     CUT16: (76158, "e55778f713f1575c441b988f198038952c38b720d22f131e80e4b6ab44eef0b0"),
     CUT20: (93570, "226502ecb06d0bc1ecbfebe1d6903e397b803bdca941836f3db34f2b01081f1b"),
@@ -144,7 +145,7 @@ def read_flux(root, resolution, data, ports, waves, mask):
 
 
 def _verified_coarse(root):
-    result=json.loads((root/RESULT).read_bytes())
+    result=json.loads(cut_bytes(root,RESULT))
     if result["mask"]["mask_sha256"]!=sha256((root/"examples/hierarchical-coupler/design.gds").read_bytes()).hexdigest():
         raise ValueError("The independently simulated mask bytes have changed.")
     if result["protocol_sha256"]!=sha256((root/"docs/verification/hierarchy-fdtdx-protocol.json").read_bytes()).hexdigest():
@@ -207,7 +208,7 @@ def verified_result(root, resolution=16):
         raise ValueError("Supported measured GPU grids are 16 and 20 cells per micrometre.")
     fine=json.loads(cut_bytes(root,FINE))
     sources=source_files(root,refined=True)
-    if (fine["coarse_sha256"]!=sha256((root/RESULT).read_bytes()).hexdigest() or fine["mask_sha256"]!=original["mask"]["mask_sha256"]
+    if (fine["coarse_sha256"]!=sha256(cut_bytes(root,RESULT)).hexdigest() or fine["mask_sha256"]!=original["mask"]["mask_sha256"]
             or {p:sha256(b).hexdigest() for p,b in sources.items()}!=fine["transported_source_sha256"]
             or fine["source"]["transported_source_sha256"]!=fine["transported_source_sha256"]):
         raise ValueError("The refined GPU evidence refers to a different source or coarser measurement.")

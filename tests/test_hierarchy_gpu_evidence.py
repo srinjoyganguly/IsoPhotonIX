@@ -47,7 +47,7 @@ class HierarchyEvidenceTests(unittest.TestCase):
     def test_immutable_sources_survive_future_solver_edits(self):
         with tempfile.TemporaryDirectory() as where:
             root=Path(where)
-            names={CAPSULE,CUT16+".gz",FLUX[16],FLUX_PROTOCOL,RESULT,"examples/hierarchical-coupler/design.gds","examples/hierarchical-coupler/direct-em.json",
+            names={CAPSULE,CUT16+".gz",FLUX[16],FLUX_PROTOCOL,RESULT+".gz","examples/hierarchical-coupler/design.gds","examples/hierarchical-coupler/direct-em.json",
                    "docs/verification/hierarchy-fdtdx-protocol.json","backend/adapters/fdtdx3d_adapter.py"}
             for name in names:
                 (root/name).parent.mkdir(parents=True,exist_ok=True)
@@ -63,17 +63,27 @@ class HierarchyEvidenceTests(unittest.TestCase):
     def test_phase_and_source_tampering_fail_closed(self):
         with tempfile.TemporaryDirectory() as where:
             root=Path(where)
-            for name in (*NATIVE_FILES,RESULT,CUT16+".gz",CAPSULE,FLUX[16],FLUX_PROTOCOL):
+            for name in (*NATIVE_FILES,CUT16+".gz",CAPSULE,FLUX[16],FLUX_PROTOCOL):
                 (root/name).parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(self.root/name,root/name)
-            result=json.loads((root/RESULT).read_bytes())
+            from hashlib import sha256
+            from unittest.mock import patch
+            from backend.hierarchy_gpu_evidence import CUTS, cut_bytes
+
+            def reject_change(result, reason):
+                data=json.dumps(result).encode()
+                (root/RESULT).write_bytes(data)
+                with self.assertRaisesRegex(ValueError,"Changed transverse"):
+                    verified_result(root)
+                # Even a re-signed record must fail the underlying physics or provenance check.
+                with patch.dict(CUTS,{RESULT:(len(data),sha256(data).hexdigest())}):
+                    with self.assertRaisesRegex(ValueError,reason):
+                        verified_result(root)
+
+            result=json.loads(cut_bytes(self.root,RESULT))
             weak=next(s for s in result["samples"] if not s["strong"])
             weak["reported_phase_difference_rad"]=0
-            (root/RESULT).write_text(json.dumps(result))
-            with self.assertRaisesRegex(ValueError,"unqualified"):
-                verified_result(root)
+            reject_change(result,"unqualified")
             weak["reported_phase_difference_rad"]=None
             result["transported_source_sha256"].pop("scripts/gpu_timing.py")
-            (root/RESULT).write_text(json.dumps(result))
-            with self.assertRaisesRegex(ValueError,"manifest"):
-                verified_result(root)
+            reject_change(result,"manifest")
