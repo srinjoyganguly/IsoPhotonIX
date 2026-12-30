@@ -50,7 +50,7 @@ class Waveguide3DConfig(StrictModel):
     geometry: Geometry
     wavelength_um: float = Field(1.55, ge=.5, le=3)
     cladding_index: float = Field(1, ge=1, le=2.5)
-    resolution: int = Field(16, ge=10, le=32)
+    resolution: int = Field(16, ge=10, le=40)
     duration_fs: float = Field(60, ge=20, le=150)
     pml_um: float = Field(.75, ge=.5, le=1.5)
     solver: Literal["meep", "fdtdx"] = "meep"
@@ -185,8 +185,13 @@ class Waveguide3DConfig(StrictModel):
         from .solver_environment import (extended_grid, SMALL_CELLS, SMALL_UPDATES, CUDA_CELLS,
                                          CUDA_STEPS, CUDA_FREE_MIB)
         large = extended_grid(self.model_dump())
-        return {"cell_limit": CUDA_CELLS if large else SMALL_CELLS,
-                "update_limit": CUDA_CELLS * CUDA_STEPS if large else SMALL_UPDATES,
+        cell_limit = CUDA_CELLS if large else SMALL_CELLS
+        update_limit = CUDA_CELLS * CUDA_STEPS if large else SMALL_UPDATES
+        if self.resolution > 32:
+            # No unused headroom from a second preset is transferable to this one.
+            cell_limit, update_limit = cells, cells * steps
+        return {"cell_limit": cell_limit,
+                "update_limit": update_limit,
                 "minimum_free_mib": dict(CUDA_FREE_MIB) if large else None,
                 "grid": grid, "cells": cells, "estimated_steps": steps, "cell_updates": cells * steps,
                 "grid_spacing_um": 1 / self.resolution,

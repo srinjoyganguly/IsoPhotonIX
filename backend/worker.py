@@ -16,6 +16,9 @@ def main():
 
 
 def _dispatch(config, output):
+    if config.get("study_type") == "waveguide-3d":
+        from .solver_environment import extended_grid
+        extended_grid(config)
     from .source_snapshot import capture_implementation, verify_implementation
     implementation = capture_implementation(output)
     print(f"Starting {config['solver']} on explicitly requested {config['device']}", flush=True)

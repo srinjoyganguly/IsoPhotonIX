@@ -36,10 +36,10 @@ export function GuideStarter({ready}:{ready:(target:string)=>void}){
       : <><p role="alert">{probe.reason}</p><button className="studio-action" type="button" onClick={()=>setRetry(n=>n+1)}>Recheck target</button></>)}
   </>;
 }
-export type GuideValidation={valid:boolean;estimate:{grid:number[];cells:number;cell_limit:number;cell_updates:number;update_limit:number;estimated_steps:number;planning_memory_mib:number;minimum_free_mib:{host:number;device:number;disk:number}|null}};
+export type GuideValidation={valid:boolean;estimate:{grid:number[];cells:number;cell_limit:number;cell_updates:number;update_limit:number;estimated_steps:number;planning_memory_mib:number;minimum_free_mib:{host:number;device:number;disk:number}|null;queue_free_mib?:{host:number;gpu:number;disk:number}}};
 export function GuidePlan({value}:{value?:GuideValidation}){
   if (!value?.valid) return null;
-  const {grid,cells,cell_limit,cell_updates,update_limit,estimated_steps,planning_memory_mib,minimum_free_mib:free}=value.estimate;
+  const {grid,cells,cell_limit,cell_updates,update_limit,estimated_steps,planning_memory_mib,minimum_free_mib:free,queue_free_mib:queue}=value.estimate;
   return <section className="guide-plan" aria-label="Waveguide run estimate" aria-live="polite">
     <strong>{grid.join(' × ')} cells · {estimated_steps.toLocaleString()} estimated steps</strong>
     {([['Cells',cells,cell_limit],['Cell updates',cell_updates,update_limit]] as const).map(([label,n,total])=>
@@ -47,6 +47,11 @@ export function GuidePlan({value}:{value?:GuideValidation}){
         <progress aria-label={label+' used'} value={n} max={total}/></div>)}
     <span>{planning_memory_mib.toLocaleString()} MiB planning allowance</span>
     {free&&<p>Large grid · Launch checks for {free.device/1024} GiB free GPU memory, {free.host/1024} GiB free RAM and {free.disk/1024} GiB free disk. A busy or undersized device stops the run.</p>}
+    {queue&&<div className="guide-reserve" aria-label="Queue admission">
+      <strong>Free capacity to start in the queue</strong>
+      {([['GPU',queue.gpu],['RAM',queue.host],['Disk',queue.disk]] as const).map(([label,n])=>
+        <span key={label}>{label} <b>{n.toLocaleString()} MiB</b></span>)}
+    </div>}
   </section>;
 }
 export function ProjectNativeGuide({project,study,onApply}:{project:Project;study:NativeGuideStudy;onApply:(v:NativeGuideStudy)=>void}){
@@ -64,7 +69,8 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
     const drive=sheetSource&&!experiment?{...sheetSource,direction:solver==='fdtdx'?sheetSource.direction:undefined}:undefined;
     return {...study,name:name.trim(),settings:{...study.settings,...values,solver,device,experiment,sheet_source:drive,sheet_window_cycles:!experiment&&receivers.length?windowCycles:undefined,sheet_mode_count:!experiment&&receivers.length&&bands===2?bands:undefined,sheet_modal_x_um:!experiment&&receivers.length?receivers:undefined,sheet_probes_um:!experiment&&sheetProbes.length?sheetProbes:undefined}};
   },[bands,experiment,name,parameters,receivers,sheetProbes,sheetSource,study,target,windowCycles]);
-  const valid=!!name.trim()&&fields.every(([k,,min,max,step])=>selected.settings[k]>=min&&selected.settings[k]<=max&&(step==='any'||Number.isInteger(selected.settings[k])));
+  const limit=(k:Parameter,max:number)=>k==='resolution'&&target==='meep/gpu'?40:max;
+  const valid=!!name.trim()&&fields.every(([k,,min,max,step])=>selected.settings[k]>=min&&selected.settings[k]<=limit(k,max)&&(step==='any'||Number.isInteger(selected.settings[k])));
   const check=useStudyAdmission<GuideValidation>(project,valid?selected:undefined,'/api/validate3d');
   const available=useModeTarget(true,0,nativeGuideTarget(selected.settings));
   return <form className="studio-form" onSubmit={e=>{e.preventDefault();if(valid&&check.data?.valid&&available?.available)onApply(selected);}}>
@@ -73,10 +79,19 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
       <GuideOptions/>
     </select></label>
     {target==='meep/gpu'&&<p className="studio-muted">Use the default Ey sheet, final fields and whole cells on all three axes. Custom sources, point probes and modal planes require another target.</p>}
-    {target==='meep/gpu'&&<button className="studio-action" type="button"
-      onClick={()=>setParameters({...parameters,resolution:'32',duration_fs:'60'})}>Set fine mesh · 32 cells/µm · 60 fs</button>}
+    {target==='meep/gpu'&&<fieldset className="guide-mesh">
+      <legend>Mesh presets · 60 fs</legend>
+      <div>{[32,36,40].map(r=><button type="button" key={r}
+        aria-label={'Set fine mesh · '+r+' cells/µm · 60 fs'}
+        aria-pressed={selected.settings.resolution===r&&selected.settings.duration_fs===60}
+        onClick={()=>setParameters({...parameters,resolution:String(r),duration_fs:'60'})}>
+        <b>{r} cells/µm</b><span>{Number((1000/r).toFixed(2))} nm spacing</span>
+      </button>)}</div>
+      <p>36 and 40 require the 8 × 4 × 4 µm guide starter at 1.55 µm with the original materials, default sheet and 0.75 µm PML. These presets change only resolution and duration. Check convergence for your measurement.</p>
+    </fieldset>}
+    {target!=='meep/gpu'&&Number(parameters.resolution)>32&&<p role="alert">Use at most 32 cells/µm on this target.</p>}
     <div className="field-grid">{fields.map(([key,title,min,max,step])=><label key={key}>{title}
-      <input type="number" required min={min} max={max} step={step} value={parameters[key]} onChange={e=>setParameters({...parameters,[key]:e.target.value})}/></label>)}</div>
+      <input type="number" required min={min} max={limit(key,max)} step={step} value={parameters[key]} onChange={e=>setParameters({...parameters,[key]:e.target.value})}/></label>)}</div>
     {target==='meep/cpu'&&<><label>Excitation and readout<select value={experiment?'custom':'sheet'} onChange={e=>{
       if(e.target.value==='custom'){setExperiment(current=>current??basicExperiment());if(Number(parameters.duration_fs)<100)setParameters({...parameters,duration_fs:'120'});}
       else setExperiment(undefined);

@@ -16,13 +16,14 @@ C_UM_PER_FS = 0.299792458
 
 
 def run(config: dict, output_dir: Path) -> dict:
-    from backend.solver_environment import native_gpu_lock, meep_volume_supported
+    from backend.solver_environment import native_gpu_lock, meep_volume_supported, extended_grid
+    grid = extended_grid(config)
     if config.get("device") == "gpu":
         if not meep_volume_supported(config):
             raise ValueError("Only finite-height Ey sheet volumes support Meep CUDA. Modal and point studies use CPU only.")
-        from backend.solver_environment import extended_grid, check_cuda_capacity
+        from backend.solver_environment import check_cuda_capacity
         with native_gpu_lock():
-            if not extended_grid(config):
+            if not grid:
                 return _evolve(config, output_dir)
             import meep as mp
             if mp.__version__ != "1.37.0" or mp.is_single_precision() or output_dir is None:

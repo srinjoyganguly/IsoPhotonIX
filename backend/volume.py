@@ -35,6 +35,17 @@ def _validate(arrays, allow_zero, grid):
             raise ValueError('Component material grids must match Ex/Ey/Ez and primary Ey permittivity.')
     if grid and (shape != grid[::-1] or 'epsilon_components' in result):
         raise ValueError("Saved CUDA volume does not match the requested large grid.")
+    if grid:
+        from .solver_environment import DENSE_GUIDES
+        for resolution, dims in DENSE_GUIDES.items():
+            if dims != grid:
+                continue
+            if any(a.dtype != np.float32 for a in (field, fields, epsilon)):
+                raise ValueError("Dense guide fields and permittivity require float32 samples.")
+            for axis, n in zip(axes, grid):
+                expected = (np.arange(n)+.5-n/2)/resolution
+                if axis.dtype != np.float64 or not np.allclose(axis, expected, rtol=0, atol=1e-12):
+                    raise ValueError("Dense guide requires centred float64 coordinates in µm.")
     if not grid and field.size > 1_200_000:
         raise ValueError("Saved 3D grid exceeds the supported output limit.")
     if not np.array_equal(field, fields[1]):

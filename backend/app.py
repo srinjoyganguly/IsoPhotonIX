@@ -437,7 +437,11 @@ def validate3d(config: Waveguide3DConfig):
             source["aperture"] = "Full nonabsorbing transverse section"
         else:
             source.update(width_um=config.core.size.y, height_um=config.core.size.z)
-    return {"valid": True, "estimate": config.estimate(), "warnings": config.warnings(),
+    estimate = config.estimate()
+    if estimate["minimum_free_mib"]:
+        from .study_queue import admission_thresholds
+        estimate["queue_free_mib"] = admission_thresholds(config.model_dump(), estimate)
+    return {"valid": True, "estimate": estimate, "warnings": config.warnings(),
             "source": source, "boundaries": boundaries}
 
 

@@ -80,6 +80,8 @@ def grid_layout(config: dict) -> dict:
 
 
 def run(config: dict, output_dir: Path) -> dict:
+    if config.get("study_type") == "waveguide-3d" and config.get("resolution", 0) > 32:
+        raise ValueError("FDTDX finite guides support at most 32 cells/µm.")
     import numpy as np
 
     from scripts.gpu_timing import StageTiming

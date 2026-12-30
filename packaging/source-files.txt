@@ -266,6 +266,7 @@ docs/verification/vector-lossy-shared-tensor.json
 examples/hierarchical-coupler/direct-em.json
 examples/material-fit/silicon-disjoint-control.json
 examples/parametric-gap.isophotonix.json
+frontend/browser-dense-guide.cjs
 frontend/browser-geometry-section.cjs
 frontend/browser-native-guide.cjs
 frontend/browser-project-templates.cjs

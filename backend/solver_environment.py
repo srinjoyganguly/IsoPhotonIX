@@ -70,7 +70,7 @@ def meep_volume_steps(resolution, duration_fs):
     from ctypes import c_float
 
     # Simulation._run_until compares binary32 round_time() in units of µm/c.
-    # At ≤32 cells/µm and ≤150 fs, rounding shifts a boundary by <0.001
+    # At ≤40 cells/µm and ≤150 fs, rounding shifts a boundary by <0.001
     # step. Only the nearest step or its successor can be first to reach it.
     dt, stop = .5 / resolution, duration_fs * .299792458
     nearest = round(stop / dt)
@@ -85,8 +85,51 @@ CUDA_AXES = (256, 160, 160)
 CUDA_FREE_MIB = {"host": 8192, "device": 8192, "disk": 1024}
 
 
+# Measured CPU/CUDA controls in docs/verification/meep-dense-standalone.json.gz.
+# These are individual presets, never global axis, cell or time budgets.
+DENSE_GUIDES = {36: (288, 144, 144), 40: (320, 160, 160)}
+DENSE_ERROR = ("Above 32 cells/µm use 36 or 40 only on the unmodified 8 × 4 × 4 µm "
+               "Meep NVIDIA guide starter with its default Ey sheet, 1.55 µm wavelength, "
+               "0.75 µm PML and 60 fs duration.")
+
+
+def dense_settings(config):
+    """Check the target and settings even before a project has supplied the solids."""
+    r = config.get("resolution", 0)
+    if r <= 32:
+        return False
+    if (type(r) is not int or r not in DENSE_GUIDES or config.get("device") != "gpu"
+            or not meep_volume_supported(config) or config.get("duration_fs") != 60
+            or config.get("wavelength_um") != 1.55 or config.get("pml_um") != .75
+            or config.get("cladding_index") != 1 or type(config.get("cladding_index")) is bool
+            or config.get("sheet_source") is not None or config.get("experiment") is not None
+            or config.get("sheet_modal_x_um", []) != [] or config.get("sheet_probes_um", []) != []
+            or type(config.get("sheet_mode_count", 1)) is not int):
+        raise ValueError(DENSE_ERROR)
+    return True
+
+
+def dense_grid(config):
+    geometry = config.get("geometry") or {}
+    solids = geometry.get("objects", [])
+    if geometry.get("domain") != dict(x=8, y=4, z=4) or len(solids) != 2:
+        raise ValueError(DENSE_ERROR)
+    expected = {"substrate": ((8,4,1.75), -1.125, 1.44), "core": ((8,.75,.5), 0., 2.)}
+    for obj in solids:
+        spec = expected.pop(obj.get("id"), None)
+        if spec is None or obj.get("kind") != "box" or obj.get("rotation_deg") != 0:
+            raise ValueError(DENSE_ERROR)
+        size, z, index = spec
+        if (obj.get("position") != dict(x=0,y=0,z=z) or obj.get("size") != dict(zip("xyz",size))
+                or obj.get("refractive_index") != index):
+            raise ValueError(DENSE_ERROR)
+    return DENSE_GUIDES[config["resolution"]]
+
+
 def extended_grid(config):
     """Return the permitted large XYZ grid, or None for the ordinary volume budget."""
+    if config.get("study_type") == "waveguide-3d" and dense_settings(config):
+        return dense_grid(config)
     if config.get("device") != "gpu" or not meep_volume_supported(config):
         return None
     resolution = config["resolution"]
@@ -191,6 +234,22 @@ def native_target_matches(config, metadata):
     """Accept the native adapter's recorded target and reject inconsistent explicit claims."""
     solver=config['solver']
     device=config['device']
+    if config.get("study_type") == "waveguide-3d":
+        try:
+            if dense_settings(config):
+                grid = dense_grid(config)
+                expected = dict(component="Ey", x_um=-2.75, y_um=0., z_um=0., width_um=.75,
+                                height_um=.5, wavelength_um=1.55, amplitude=1., startup_periods=4,
+                                temporal_profile="-cos(2*pi*t/T) * clip(t/(4*T),0,1)")
+                source = metadata.get("source")
+                if (not isinstance(source, dict) or any(source.get(k) != v for k,v in expected.items())
+                        or metadata.get("field_shape") != list(reversed(grid))
+                        or metadata.get("courant_factor") != .5
+                        or metadata.get("boundaries") != dict(x="PML both faces",y="PML both faces",
+                                                              z="PML both faces",pml_um=.75)):
+                    return False
+        except (KeyError, TypeError, ValueError, AttributeError):
+            return False
     for key in ('device','requested_device'):
         if key in metadata and metadata[key]!=device:
             return False

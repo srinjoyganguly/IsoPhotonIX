@@ -11,6 +11,15 @@
 .studio [hidden]{display:none!important}
 .guide-plan{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--muted);font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums;min-width:0;margin-bottom:12px}
 .guide-plan strong{color:var(--ink)}
+.guide-plan .guide-reserve{border-top:1px solid var(--line);padding-top:10px;gap:9px}
+.guide-reserve strong{flex-basis:100%}.guide-reserve span{display:grid;gap:2px}
+.guide-reserve b{color:var(--ink);font-variant-numeric:tabular-nums}
+.studio-form .guide-mesh{min-width:0;padding:12px}
+.guide-mesh>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(111px,100%),1fr));gap:7px}
+.guide-mesh button{display:grid;gap:4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:10px 5px;color:var(--ink);font:inherit;cursor:pointer}
+.guide-mesh button[aria-pressed=true]{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.guide-mesh button:hover{border-color:var(--accent)}.guide-mesh span{color:var(--muted);font-size:12px}
+.guide-mesh p{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
 .guide-plan>div{display:flex;gap:5px;flex-wrap:wrap;justify-content:space-between}
 .guide-plan progress{width:100%;height:7px;accent-color:var(--accent)}
 .guide-plan p{margin:0;padding:9px 11px;background:var(--tint);color:var(--ink);border-radius:5px}

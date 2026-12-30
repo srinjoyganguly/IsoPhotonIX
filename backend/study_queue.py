@@ -26,7 +26,7 @@ def implementation_id():
                              sort_keys=True, separators=(',', ':')).encode())
 
 
-def make_record(config_bytes, project_bytes, estimate, priority, after, sequence):
+def planned_resources(config, estimate):
     if estimate.get('work_type')=='angular-spectrum':
         resources={k:estimate[k] for k in ('work_type','cells','planes','fft_count','planning_memory_mib','planning_disk_mib')}
     elif estimate.get('work_type')=='vector guided mode':
@@ -54,7 +54,6 @@ def make_record(config_bytes, project_bytes, estimate, priority, after, sequence
         resources={'cells':cells,'steps_per_stage':steps,'stages':stages,
                    'planning_memory_mib':max(1,math.ceil(estimate['planning_memory_mib'])),
                    'planning_disk_mib':max(32,math.ceil(cells*128/MIB))}
-    config=json.loads(config_bytes)
     spectral=estimate.get('work_type')=='spectral-boundary'
     accelerator=config.get('device')=='gpu'
     jax_worker=config.get('solver') in ('fdtdx','beamz') or ((spectral or estimate.get('work_type')=='angular-spectrum') and accelerator)
@@ -69,6 +68,11 @@ def make_record(config_bytes, project_bytes, estimate, priority, after, sequence
         if estimate.get('minimum_free_mib'):
             limits = estimate['minimum_free_mib']
             resources['minimum_free_mib'] = dict(host=limits['host'],gpu=limits['device'],disk=limits['disk'])
+    return resources
+
+
+def make_record(config_bytes, project_bytes, estimate, priority, after, sequence):
+    resources = planned_resources(json.loads(config_bytes), estimate)
     return {'version': 1, 'sequence': sequence, 'priority': priority, 'after': list(after),
             'config_sha256': digest(config_bytes), 'project_sha256': digest(project_bytes),
             'implementation_sha256': implementation_id(), 'resources':resources}
@@ -115,13 +119,23 @@ def capacity(device, directory):
     return result
 
 
-def resource_state(requested, available, device):
+def reservations(requested, device):
     """Hold 20% of available memory and 10% of free disk outside the job's allowance."""
     required = [('host', requested.get('planning_host_mib',requested['planning_memory_mib']), .80),
                 ('disk', requested['planning_disk_mib'], .90)]
     if device == 'gpu':
         required.append(('gpu', requested.get('planning_gpu_mib',requested['planning_memory_mib']), .80))
-    for resource, amount, share in required:
+    return required
+
+
+def admission_thresholds(config, estimate):
+    planned = planned_resources(config, estimate)
+    return {name: max(math.ceil(amount/share), planned.get('minimum_free_mib', {}).get(name,0))
+            for name, amount, share in reservations(planned, config['device'])}
+
+
+def resource_state(requested, available, device):
+    for resource, amount, share in reservations(requested, device):
         minimum = requested.get('minimum_free_mib',{}).get(resource,0)
         if minimum > available[resource+'_total_mib']:
             raise ValueError(f'This run needs {minimum} MiB free {resource} capacity.')
