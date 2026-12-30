@@ -1,0 +1,6 @@
+{
+ "question":"T40 remains above 1.005 with every-step monitors. Does lateral influx account for the excess? Repeat the 500 nm paired straight runs at r32 and r40. Add four every-step signed native faces on y,z=+/-2.5 um, x=+/-1.25 ends. Positive outward, normalise by incoming net axial flux. Order x-,x+,y-,y+,z-,z+.",
+ "test":"Retain DFT gates. At both epochs require every-step axial T within 1e-8 of prior and opposite side readings within 1e-8. Require |sum|<=0.0002 and final r40 signed side sum below -0.005. No step or radiation claim.",
+ "driver":"931c99b35dd3486171e3b404d8531abb983b385583a8bfa07cd5a0b125b78b5e",
+ "source":"d3b8423e452c05ce49b49921da71c22411250d1f7a071ed8874b44773249e758"
+}

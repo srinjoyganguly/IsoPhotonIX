@@ -22,6 +22,13 @@ For a fresh acquisition in an empty `datasets/weak30`, run each module with
   Both straight calibrations must pass before either step.
 * In the Meep environment run `review_weak30`, then `review_weakgrid30`
   with each of `grid`, `mesh` and `joint`.
+* To test monitor sampling, run `decimate_weak30 32`, `decimate_weak30 40`
+  and `decimate_weak30 review` with Meep.
+
+In the common-grid records `face` is the raw r32-basis matrix.
+`face_common` uses the original r24 signs. Both phases are reported.
+`gauge_check` gives the archived gauge reconstruction error followed by
+the raw r32 and corrected r24 overlap magnitudes and phase angles in radians.
 
 For interrupted Meep drives with a verified checkpoint, use `--resume`
 for the translation or `--mode resume` at 40 cells per micrometre.
