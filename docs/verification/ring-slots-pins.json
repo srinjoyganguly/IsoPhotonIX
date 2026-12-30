@@ -1,0 +1,184 @@
+{
+  "worker": "002342af2973320bff1228e2d6f74ae1cc1cc3c02006d97997c31c4e0f2f157a",
+  "protocol": "a56c874ebf0c7b653d2a3bad687f4bc23c0a8390b20333cf23a44b33f5bb0930",
+  "r24-west-250": {
+    "diagonals": [
+      534,
+      540,
+      465
+    ],
+    "edges": [
+      103,
+      139,
+      165,
+      129
+    ],
+    "material": "46fc322315f44405f3fcba13cb879dfae29565026b388d0b0925d0c921ac9fee",
+    "links": "4dbd77de02380b2ac6570f782219574508968fab5ce049dd7ce59a95c7dc548d"
+  },
+  "r24-east-250": {
+    "diagonals": [
+      534,
+      540,
+      465
+    ],
+    "edges": [
+      139,
+      103,
+      129,
+      165
+    ],
+    "material": "377bea11778fd37ce17d08116621aa149c014355140c0b79ab441af3c198e26e",
+    "links": "efbdbed518d35aaa7298fb626a3a55539c32210f6d8a819daf72328e868e4e1e"
+  },
+  "r24-both-250": {
+    "diagonals": [
+      1068,
+      1080,
+      930
+    ],
+    "edges": [
+      242,
+      242,
+      294,
+      294
+    ],
+    "material": "884f26d9ee442690770af01a4e8dbf62e85fbd736101d6188de199e98e15e96f",
+    "links": "4a4bf1d70d155ff247b3cc1b639a20424354214eac0660941265407d33083af8"
+  },
+  "r24-west-500": {
+    "diagonals": [
+      1146,
+      1158,
+      980
+    ],
+    "edges": [
+      216,
+      288,
+      319,
+      253
+    ],
+    "material": "28027423252928d9052885b10c5b264c3455555b8d6dc8a55d1e6ca2a42a9d93",
+    "links": "95ecec97a0bca198a4eab3e47b04397d90b70330c12a11d991288d737070e4f9"
+  },
+  "r24-east-500": {
+    "diagonals": [
+      1146,
+      1158,
+      980
+    ],
+    "edges": [
+      288,
+      216,
+      253,
+      319
+    ],
+    "material": "14bb6ab73ef72ac3df30ea931bc6d4d4078c1683852a41a36f515d385e660297",
+    "links": "6d223f5f2aa3dd1a46eb10076d478abc930bfd0cca08b7451b30a2cd5dbc1a8d"
+  },
+  "r24-both-500": {
+    "diagonals": [
+      2292,
+      2316,
+      1960
+    ],
+    "edges": [
+      504,
+      504,
+      572,
+      572
+    ],
+    "material": "999ec108f08b7c00339154bd8f82a024591bd914d7c6d8e5b520ecdd904c0b1d",
+    "links": "9aaae100b6121ba36b15317c32cecb609e981feca73a1a118b7463b99258c1fe"
+  },
+  "r28-west-250": {
+    "diagonals": [
+      738,
+      738,
+      833
+    ],
+    "edges": [
+      120,
+      162,
+      183,
+      141
+    ],
+    "material": "6a1e72c87a0fd966177908f50053fec70604f92a7e208dfc310ddb5638e08c7d",
+    "links": "11cc67628916a163a6f5f3998759933e9a429dec43e562f05c925b73dc57b156"
+  },
+  "r28-east-250": {
+    "diagonals": [
+      738,
+      738,
+      833
+    ],
+    "edges": [
+      162,
+      120,
+      141,
+      183
+    ],
+    "material": "8d1c3324041432ac40bc98ebc76c8ef21097996f257152392269b8f7c835746a",
+    "links": "1a5efd0156fcb8ba9ef1ae2ab7f1c33a526ac06199141a4753c84cbcc82b3b39"
+  },
+  "r28-both-250": {
+    "diagonals": [
+      1476,
+      1476,
+      1666
+    ],
+    "edges": [
+      282,
+      282,
+      324,
+      324
+    ],
+    "material": "fc305eba7686914ccc6209e6f3e9e81269440a4612c037eb069dafed80c938a9",
+    "links": "2997721710160ef88a64118371e7e104d534603dc1a5d61bfee1acb68035c0ef"
+  },
+  "r28-west-500": {
+    "diagonals": [
+      1554,
+      1572,
+      1820
+    ],
+    "edges": [
+      255,
+      339,
+      370,
+      286
+    ],
+    "material": "be88157dd8b5b48af400c19cbeb600cda605d4c45b6a0cfca8b612bce5b63bb5",
+    "links": "e4fbad1b118a8a3b512be3fe287a66c893e680f2d65b606bef118f2fd244f52f"
+  },
+  "r28-east-500": {
+    "diagonals": [
+      1554,
+      1572,
+      1820
+    ],
+    "edges": [
+      339,
+      255,
+      286,
+      370
+    ],
+    "material": "d7ad98e14ea49f75343be89d3c0dc17df209d457e8c23c03b068bfa0b406b2b0",
+    "links": "f049d684816d657d4799f22901f55241afffb736b8ee44b727ae9c4622e9cc95"
+  },
+  "r28-both-500": {
+    "diagonals": [
+      3108,
+      3144,
+      3640
+    ],
+    "edges": [
+      594,
+      594,
+      656,
+      656
+    ],
+    "material": "0dad0d309d9e715ff09b08b4241ca3217c79890d29c309bc2276581af406bf89",
+    "links": "0841c4dd9f1594764971f1c56eca7de68aae13be5026c5325809cd5d78cb19ba"
+  }
+}
