@@ -1,0 +1,6 @@
+{
+ "trigger":"Four native prism straights passed, with output modal fractions changing by up to 0.0086. The 32 vs 40 steps are unfinished. If the full registered prism comparison fails, test 48 cells/um against 40, retaining the entire original decision.",
+ "method":"Unchanged prism geometry, subpixel tolerances, physical source settings, nominal spans, apertures, time windows, signed controls and reduction. Keep every gate of weaksolid30 and its parent protocols. Apply all epsilon and source gates before propagation, require the adjacent r40 and both r48 sources, then require the original straight purities before either junction. Predict 6415 and 9295 steps. Checkpoint every 1024 steps until the first window. Repeat each bilateral and three-model comparison, including the Lorentz check, signed six-face balance and all four mesh criteria, now relative to r40. No override of failing coarser results.",
+ "control":"194f2c7d660f1f6b6d0152f89eb3a3a34f5f7a0b00204cbd8c1815d34b309506",
+ "summary":"4e24ec7e36bc95fd6bd37f3387e11dc25e348bbfab11d55559cede6c4f2d803c"
+}
