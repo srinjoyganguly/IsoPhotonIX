@@ -20,7 +20,6 @@ PDF = "https://nvlpubs.nist.gov/nistpubs/jres/095/jresv95n5p549_A1b.pdf"
 PIN = "a56ac55e11ec3e553b30915e63b1a52a517b0976ba09c88b4e2443a23fe23f04"
 FROZEN = "4cb1494c556976e90f02bdc0cc06900533a6415bd4a2d338413b2b99d3b956f2"
 # Printed rows descend in k for transmittance and alpha, ascend for thickness.
-import numpy as np
 T = np.array([[802,778,824],[786,783,816],[766,768,800]])*1e-5
 X = np.array([[12.87,12.75,12.69],[12.84,12.78,12.79],[12.89,12.88,12.81]])
 A = np.array([[3114,3106,3090],[3114,3123,3128],[3099,3089,3081]])
