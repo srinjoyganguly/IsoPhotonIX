@@ -70,6 +70,11 @@ For a fresh acquisition in an empty `datasets/weak30`, run each module with
   aperture and predicted sample count. When `pitch_ok` holds, divide
   the count by the aperture for the measured samples per micrometre.
   This test concerns interpolation. The light-line gate still applies.
+* Run `direct_weakmpb30` with indices 0 through 3, then `review`.
+  These standalone block calculations use the four measured grid counts
+  at apertures 5, 6, 6.5 and 8 µm. Each index change is relative to the
+  matched r32 native source. The two final deltas compare 8 µm to 6.5 µm
+  and to common-grid 72 respectively.
 
 The source study also records a post hoc decomposition of the prism
 transmission at the 5 µm aperture and final epoch. Each `NFCMPI` row gives
