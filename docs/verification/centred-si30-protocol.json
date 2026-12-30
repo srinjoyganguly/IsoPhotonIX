@@ -1,0 +1,6 @@
+{
+ "prior":"f14142b0573aff350933585e48d483e24b25820368ae131ceaa084d443ab8602",
+ "code":"3608c9c3ed09d83f6e956fa1ba24237e426cfaa38015026f3cd236c33bfd22f9",
+ "question":"Arbitrary weighting over ±10 nm no longer excludes Wang at 810 or 830 nm. Can the discrepancy survive a central maximum? Before evaluating, restrict only the normalized incident spectral weight to nonincreasing away from the centre on either side, any asymmetry. Unknown actual profile. Keep both thicknesses at 830, all A/B/C models, gates and input treatments, Jellison only. Retrospective. No new validation.",
+ "test":"Every such profile averages one-sided uniforms beginning at the centre. On each half bound power per cell and take extrema over all prefix means. Include centre delta. Use 512 reflectance bins, 256 cells per side with 128 controls. Require enclosure nesting within 1e-12, report changes. Independently check symmetric uniform, triangular and one-sided half-Gaussian (sigma 3 nm) profiles with 10001 quadrature samples, nominal R=.33 and d in A. Retain the signed inverse and 1e-12 padding."
+}
