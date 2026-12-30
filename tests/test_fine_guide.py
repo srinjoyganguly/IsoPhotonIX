@@ -12,6 +12,31 @@ class OfflineMeep(unittest.TestCase):
             self.assertEqual(meep_volume_steps(r,18/.299792458),c['steps'])
             self.assertEqual(c['steps']*.5/r,18.)
 
+    def test_cross_sections_on_a_signed_multilinear_field(self):
+        import numpy as np
+        from scripts.review_fine_guide import rows
+        x=np.arange(-3.125,3.13,.25)
+        y=z=np.arange(-1.375,1.38,.25)
+        a,b,c=np.meshgrid(x,y,z,indexing="ij")
+        trace=rows((x,y,z),3*a+b+2*a*b+c+a*b*c)
+        for p in (1.,1.5,2.):
+            np.testing.assert_allclose(trace[str(p)],3*p+(1+2*p)*np.linspace(-1,1,101),atol=1e-14)
+
+    def test_clock_rejects_changes_to_frozen_parent(self):
+        import copy
+        import gzip
+        import json
+        from scripts.review_fine_guide import BASE,gpu_clock
+        row=json.loads(gzip.decompress(BASE.read_bytes()))["cases"][-1]["gpu"]
+        gpu_clock(row,40)
+        for k,v in (("platform","cpu"),("steps",1439),("dt_seconds",1e-16),
+                    ("cells",100),("device","cuda:1"),("pml_cells",3),
+                    ("precision","single"),("processes",2)):
+            changed=copy.deepcopy(row)
+            changed['timing' if k in row['timing'] else 'backend'][k]=v
+            with self.subTest(field=k),self.assertRaises(ValueError):
+                gpu_clock(changed,40)
+
     def test_headroom(self):
         limits=dict(host=12288,device=10240,disk=4096)
         admit(limits)
