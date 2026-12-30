@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
+from backend.dataset_catalog import historical_report_bytes
 from backend.calibration_replay import diagnostic_ring, ring_rejection
 from backend.calibrations import Calibration, create_bundle, grating_meshes
 from scripts.build_grating_meshes import collect, BASE
@@ -42,7 +43,7 @@ class CalibrationRefinements(unittest.TestCase):
 
     def test_unstable_record_cannot_be_promoted_by_one_nominal_bin(self):
         proof=json.loads((BASE/'v014-ring-wall-stability.json').read_text())
-        native=json.loads((BASE/proof['source_receipt']).read_text())
+        native=json.loads(historical_report_bytes(BASE/proof['source_receipt']))
         self.assertEqual(native['valid_bins'],1)
         self.assertEqual(ring_rejection(native),proof['reason'])
         self.assertIsNone(ring_rejection({**native,'arrays_sha256':'another measured array'}))

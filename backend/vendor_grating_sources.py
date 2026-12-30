@@ -55,8 +55,10 @@ def sources(root=ROOT):
         path=PurePosixPath(name)
         if path.is_absolute() or '..' in path.parts or path.parts[0] not in ('scripts','backend','docs') or row['bytes']>100*1024:
             raise ValueError('Invalid registered scientific source member.')
-        if row['origin']=='project':
+        if row['origin'] in ('project','project-edit'):
             data=regular(root,name,100*1024);project.add(name)
+            if row['origin']=='project-edit':
+                data=apply_edits(data,index['edits'][name])
         elif row['origin']=='compact':
             data=compact[name]
         elif row['origin']=='historical':

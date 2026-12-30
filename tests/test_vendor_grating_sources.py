@@ -42,6 +42,13 @@ class FullGratingSources(unittest.TestCase):
                     cfg=json.loads(zf.read('design.json'))
                     self.assertEqual(f"{cfg['geometry']}-{cfg['local_tooth_nm']}",case)
                     self.assertEqual(cfg['target'],'gpu')
+            for name in ('phase_component_comparison','phase_stability_check'):
+                path=root/'scripts'/(name+'.py')
+                current=path.read_bytes()
+                path.write_bytes(current+b' ')
+                with self.assertRaisesRegex(ValueError,'historical source base differs'):
+                    sources(root)
+                path.write_bytes(current)
             worker=root/'scripts/metric_focusing_setup.py'
             worker.write_bytes(worker.read_bytes().replace(b'parameters',b'parameterX',1))
             with self.assertRaisesRegex(ValueError,'measured source differs'):
