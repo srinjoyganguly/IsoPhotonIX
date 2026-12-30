@@ -46,9 +46,19 @@ def rows(root,r):
             l,h=base["index"][t][j]
             return F(str((l-h)*scale))
         x=move(0),move(i+1),F(str(tilt["delta"][k][j]*scale))
-        for n,centres in enumerate([[-5.6 if r==24 else 8.6],fine[-1:],[min(fine),max(fine)]]):
+        for n,centres in enumerate([[-5.6 if r==24 else 8.6],fine[-1:],[min(fine),max(fine)],fine]):
             for s in centres:
                 yield n,(*x,F(str(s)))
+
+
+def angular(group, n):
+    # Moments of cos(4 theta) for a uniform angle.
+    w = [F(39,128), F(11,72), F(625,1152)]
+    x = [1, -1, F(-7,25)]
+    o.check([sum(t*u**k for t,u in zip(w,x)) for k in range(3)] == [1,0,F(1,2)], "moments")
+    errors = [abs(w[0]*a+w[1]*b+w[2]*c-s) for j,(a,b,c,s) in group if j==n]
+    o.check(len(errors)==(144 if n==3 else 16), "angular cases")
+    return sum(e<=F(3,10) for e in errors), len(errors), float(max(errors))
 
 
 if __name__=="__main__":
@@ -60,3 +70,5 @@ if __name__=="__main__":
     a,b=[list(rows(Path(sys.argv[1]),r)) for r in (24,28)]
     for n in range(3):
         print(n,*(interval(v for j,v in group if j==n) for group in (a,b,a+b)))
+    for n in (0,1,3):
+        print('angular',n,angular(a,n),angular(b,n))

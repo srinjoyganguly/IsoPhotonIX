@@ -19,3 +19,5 @@ Within each unrounded joint interval, a compatible diagonal fraction exists for 
 ## Uniform angular average
 
 Retrospective with all three tangent and both loaded spectra known. Test the simplest uniform path integral that reproduces the three tangent samples and respects square-grid symmetry. Interpolate the shift quadratically in x = cos(4θ) on axis, diagonal and 2:1 rails. At x = 1, −1, −7/25, match uniform angular moments 1, 0, 1/2. This fixes weights 39/128, 11/72, 625/1152 without using measured shifts. Require every prediction within 0.30 nm for both registered shifts, final fine peaks and all nine fine window pairs. Keep every crop, group index and translation combination. No tuning. This approximation ignores curvature, higher harmonics and coupling phase.
+
+Run the same command after `04ac753`. Both meshes pass 16/16 at the registered bins. On fine final peaks r24 passes 12/16 and r28 passes 16/16. Across all window pairs the counts are 116/144 and 144/144. Worst errors 0.31882 and 0.23334 nm. Uniform weighting of this interpolant fails at r24.
