@@ -1,0 +1,3 @@
+# Downstream field check
+
+Before computing volume errors, freeze this extension of the [matched-clock guide](meep-52-protocol.json). Compare saved native 40, 44 and 48 grids separately with 52 cells/µm after verifying the CPU/CUDA receipts. Interpolate the signed snapshots trilinearly to midpoint grids at both 40 and 80 samples/µm over x = 1 to 2 µm, y,z = −1 to 1 µm. For each density and pair, test E and H separately, concatenating the three Cartesian components. Require relative L2 difference and absolute relative mean-square change ≤5% each, using 52 as denominator, no fit or alignment. Require all 12 comparisons. These are spatial diagnostics at the recorded step, with native time staggering. They do not measure flux, certify convergence or extend app admission.
