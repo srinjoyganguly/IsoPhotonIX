@@ -68,6 +68,17 @@ def build(h,j,case,wall):
     return s,dict(check,pulse=original,grid=[gv.nr(),gv.nz()])
 
 
+def checkpoint_call(func):
+    # The legacy sector restart stores the native observation under 'test'.
+    # Name the production pilot hash separately in both directions.
+    def call(path,s,d,*args):
+        info = d.copy()
+        if 'test' in info:
+            info['pilot'] = info.pop('test')
+        return func(path,s,info,*args)
+    return call
+
+
 def run(root,index,r,resume):
     anchor()
     path = root/str(index)
@@ -75,7 +86,9 @@ def run(root,index,r,resume):
     wall = WALLS[index]
     info = dict(faces.identity(),wall=list(wall),absorber=m.sha(__file__),pin=PIN)
     with patch.object(faces,'identity',lambda:info.copy()),patch.object(
-            faces,'build',lambda *args:build(*args,wall)):
+            faces,'build',lambda *args:build(*args,wall)),patch.object(
+            m,'checkpoint',checkpoint_call(m.checkpoint)),patch.object(
+            m,'restore',checkpoint_call(m.restore)):
         faces.acquire(path,r,13,'cut',resume)
 
 
