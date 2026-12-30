@@ -1,0 +1,18 @@
+{
+ "question": "Can the unchanged 8 × 4 × 4 µm offline test retain exact CPU/CUDA equality at 17,997,824 cells? Does signed Ey still meet each prior bound against 40, 44 and 48? No application limit change.",
+ "case": {
+  "name": "fine52",
+  "size": [
+   8,
+   4,
+   4
+  ],
+  "resolution": 52,
+  "pml": 0.75,
+  "steps": 1872
+ },
+ "parent": "0a5bba65621a289173202c880895d92eebd519de42db59358ccb9995de400416",
+ "runner": "c735a5fd913cbc598d10e8c2e6084b85914f8a876e86ba5013e3b68111aa78e0",
+ "review": "a06db0223497c88d2ade889ace1f2ac307ba0230f44966f6b805e2d7131f17c9",
+ "decision": "Inherit meep-fine-protocol.json clock (18 µm/c), mesh, parity and resource gates. Before CUDA require exact CPU receipt and prior r48 verified with both memory forecasts below 4096 MiB after scaling by (52/48)^3. Check four signed profiles at the original locations against each previous mesh. Score all twelve separately with no phase adjustment. CPU on one thread, checkpoint every 312 steps. One GPU worker only."
+}
