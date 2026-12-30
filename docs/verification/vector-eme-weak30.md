@@ -75,6 +75,9 @@ For a fresh acquisition in an empty `datasets/weak30`, run each module with
   at apertures 5, 6, 6.5 and 8 µm. Each index change is relative to the
   matched r32 native source. The two final deltas compare 8 µm to 6.5 µm
   and to common-grid 72 respectively.
+* For the analytic refinement use `refine_weakmpb30 120` followed by
+  `8`, `10` and `review` in turn. After the recorded failure repeat with
+  160. The final deltas compare 10 µm to 8 µm and to common-grid 72.
 
 The source study also records a post hoc decomposition of the prism
 transmission at the 5 µm aperture and final epoch. Each `NFCMPI` row gives
