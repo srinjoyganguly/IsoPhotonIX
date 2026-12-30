@@ -1,0 +1,13 @@
+{
+  "question": "Does choosing the published silicon extinction data change predicted through power by over 2 percentage points in a 10 µm guide? Retrospective conditional transfer, no fitting, fresh devices, no assignment of a common coverage probability. Preserve bulk and solver failures.",
+  "physical": "Uniform 500 × 220 nm silicon rectangle centred in index 1.44. Vacuum wavelengths 810,830 nm. Propagation +x. Each source keeps its tabulated n. Schinke k from alpha at 295 K with published expanded limits, Jellison room-temperature k and propagated limits. Simulate k=0, lower, centre, upper. Endpoints are samples, no certification between them. No reflections or launch mismatch. Neither a measurement nor a device specification.",
+  "operator": "One eigenpair per centre-symmetric polar sector in open_vector_modes, shift at real core index, 0.18 µm PML. Square domains 2.4 µm at 60,80,100 per µm then 3 µm at 80. 128 complex solves. Recheck loss via 2pi/lambda times area-integrated Im(epsilon)|E|² over twice the real signed forward power. Also predict it from k=0 E and H and the corresponding complex epsilon. No free parameters.",
+  "gates": "All cases require residual <=1e-8, PML energy fraction <=1e-6, lossless absolute 2 Im(beta) <=1e-10 /µm, n_eff real between background and core, Ey or Ez transverse fraction >0.9 for odd-even or even-odd. Original 81x49 trapezoidal balanced overlap >=0.95 vs lossless, across sources within each grid, consecutive 2.4 grids and 80 small vs 80 large, all k labels. Compare real indices <=0.5% across grids and each incremental loss <=3% across meshes or <=5% across spans relative to second. Require positive loss. Balance vs incremental loss <=1e-5 relative. Perturbation <=5% relative, scored separately. No attenuation conclusion without all identity, convergence and balance tests for each wavelength and mode. Score Schinke minus Jellison power exp(-10*increment) on every mesh, central and worst over all 3x3 sampled cross-pairs. Require >0.02 in each. No superseding original limits.",
+  "pins": {
+    "backend/open_vector_modes.py": "b553e41af106ede51c69943ec9c958115a7f318c37ed5d577c116afe73f01065",
+    "backend/material_comparison.py": "2826eacb95bd8084fc8a190cd6026f45abac520fa141b42f219b14428900a889",
+    "examples/material-fit/silicon-295K.json": "257ce27ff688b154ed0ea5baad44a32e1a8f7ea80c648baa9d5dbca17a751bc9",
+    "examples/material-fit/jellison-room-temperature.json": "963285aca41d962b6948e4b24b9bcbe5414c3caf99fd01d602f8999fef3000e9",
+    "scripts/reduce_lossy_target.py": "8968b3d2202ebab32aedd20e70ff66c260e236568aec819c24a518639e2b3a71"
+  }
+}
