@@ -15,3 +15,7 @@ Retrospective after 5a3d62b. Test every fixed convex mixture of axis, diagonal a
 Extrema suffice for all windows because each test is affine. A separate linear programme using all raw indices and finite-difference peak estimates agrees within 1.59 × 10⁻⁹ in weight.
 
 Within each unrounded joint interval, a compatible diagonal fraction exists for every 2:1 weight. This test leaves a common mixture possible. It cannot identify physical weights or explain the loaded-ring motion. The two-direction and withheld harmonic failures stand.
+
+## Uniform angular average
+
+Retrospective with all three tangent and both loaded spectra known. Test the simplest uniform path integral that reproduces the three tangent samples and respects square-grid symmetry. Interpolate the shift quadratically in x = cos(4θ) on axis, diagonal and 2:1 rails. At x = 1, −1, −7/25, match uniform angular moments 1, 0, 1/2. This fixes weights 39/128, 11/72, 625/1152 without using measured shifts. Require every prediction within 0.30 nm for both registered shifts, final fine peaks and all nine fine window pairs. Keep every crop, group index and translation combination. No tuning. This approximation ignores curvature, higher harmonics and coupling phase.
