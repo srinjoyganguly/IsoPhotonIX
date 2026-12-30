@@ -1,0 +1,8 @@
+{
+ "parent":"838cd271e364a226b18882752467cef8486b4b9191089c2650d70adf584389c6",
+ "scope":"After exclusion for fixed indices change only the synthetic three-layer material sequence. Not a fabricated stack or 2D topology optimisation. Preserve all coating-si30 constraints, process laws and numerical limits.",
+ "library":[1.1,1.18,1.25,1.32,1.38,1.45,1.55,1.65,1.78,1.92,2.1,2.28,2.46,2.65,2.85,3.05,3.25,3.4],
+ "grid":"Enumerate every ordered triple except equal neighbours, on the same thickness simplex with 16 intervals. Keep the best nominal thickness per triple. Score is the largest ratio of normal and 45 degree mean R to their original limits and any TE/TM R to 0.02, using the original five wavelengths and those two angles.",
+ "search":"Also score peak R under deterministic stresses at 2.5 sigma in +/- coordinate and body-diagonal directions under both covariance square roots. Use the worst ratio including these stresses. Refine thickness for 24 lowest stressed scores via feasible single-coordinate and thickness exchange steps, halve from slack/16 to slack/65536 after no descent. At most 240 updates. Freeze the lowest stressed score, best nominal grid design, best stressed grid design and prior constrained selection before final scoring.",
+ "validation":"Use independent matrices and original energy, R, and adjoint finite differences. Require nominal train and fresh J0<=0.002 and J45<=0.01. Repeat 8192 x 4 paired draws with PCG64(84236), including 22.5 degrees, same power and thickness tests, lower Wilson >=0.98 for each joint law. Fresh 64 wavelengths 1.4515625 to 1.6484375 um, step 0.003125. Report penalties and all failures. Stresses are design heuristics only."
+}
