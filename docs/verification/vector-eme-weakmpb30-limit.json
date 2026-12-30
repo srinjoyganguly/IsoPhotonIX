@@ -1,0 +1,6 @@
+{
+ "question":"Is the observed oscillation with 40 cells/um refinements smaller on the next 8 um mesh? Repeat the standalone 460 by 220 nm analytic block at 200 cells/um (1600²). Faces now fall on integral grid offsets 46 and 22. Resolution and interface alignment change together.",
+ "test":"Retain every prior failure. Repeat homogeneous index, material, count, n, velocity, frequency, two-band E/H identity, signed fields and margin tests from weakmpb30. At fixed 8 um report n for 80,120,160,200, adjacent signed increments and errors against common-grid 72. Check |n200−n160| and |n200−n72ref| separately at 8e-5. Require both and every modal gate for local agreement. Require also |n160−n120|<=8e-5 for two successive refinements. No fitted extrapolation, release or aperture claim. 10 um at 200 exceeds available memory.",
+ "prior":["4ad02d88ebf285d444d216ed9bc9bc135d3ede8b5bb477caff2a52a27ec6aecd","51b9d8fdd67e7454f46807ed0bb04be645aa3a7a3553fb4d1a0d875570beb530"],
+ "direct":"469bb7d527645cc300429ed8c13e33b04e9e7c1b3235d745a5945ced883a7af7"
+}
