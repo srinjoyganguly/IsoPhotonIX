@@ -1,0 +1,11 @@
+{
+  "question": "Can changing only the external material sampling account for the index discrepancy? Can centering the search on the two native lossless modes reduce the null-rate error? These are post-failure controls, never a replacement for either original failure.",
+  "binary_result": "788259043d47f2c56b3db3e22b1225c8d43434fa166e976bf231d40d774b1b07",
+  "pins": {
+    "scripts/score_tidy_strip_si30.py": "f34f04287661dcdfe0e984c6065f48e2b2decf7819f2970c11ea439379c4b61c",
+    "scripts/tidy_strip_si30.py": "ccf755ca0adb3c2ee7bfbbaceafc29dd256913ff3b29ccb6ea3bf2930a961d4b",
+    "scripts/score_strip_si30.py": "11c5632bb417287cf96fc6e115ddce10bd226dbf4cad8663caa3d68e7f106c49"
+  },
+  "arms": "Repeat full strip-si30-tidy matrix twice. Both use explicit Cartesian tensors built from exact component cell fractions and the same normal harmonic and tangential arithmetic rule as open_vector_modes. Verify area 0.11 µm² ±1e-12 at each component, actual tensor absolute error <=2e-5. First keep binary experiment target n, then use mean of the two native k=0 real effective indices per source, mesh and wavelength for all four k states. Fixed double precision and two-mode search. Separate jobs and strict receipt replay.",
+  "decision": "All original matching, null, mesh, cross-solver and separation criteria remain. Require maximum relative real-index error <=0.005 and smaller than the original on each wavelength before attributing index improvement to representation. Attribute null improvement only if first arm still misses and second passes both wavelengths. Conditional on a common material rule, no independent specimen validation."
+}
