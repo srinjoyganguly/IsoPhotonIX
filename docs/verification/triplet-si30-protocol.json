@@ -1,0 +1,7 @@
+{
+ "offset":"6d11137d25a0d84df82dcd62baea0facf6407f4d5e61e3ed5dc0198b091f3a7e",
+ "integrated":"e516d0bff329794ab8e0ed297bb341e792a3b1cc93bd620339d541aaa0303781",
+ "scope":"The two-line t20:120 training residuals peak at 0.6113 to 0.6124 cycles/um on r24 and r32. Prior full forecast summaries known. Test one additional line on both loads r16,20,24,32 plus integrated r16. No new observations. Retain original failures.",
+ "fit":"Use the offset protocol, adding one line. Rank-six shift invariance of first differences and independent nonlinear variable projection at 0.61,0.64,0.67 with zero damping. Signed rates. Keep all three original windows and four receiver subsets. Require exactly three positive-frequency pairs within 0.01 of their starts, no reassignment. The original primary line near 0.64 is now the middle branch. Keep all local, original disjoint forecast, adjacent mesh and aperture thresholds. Compare full-receiver maximum forecast errors with the original two-line offset model.",
+ "extra":"Test every full-channel fit on previously unscored initial decay [0,10) and [10,20) um/c separately with the same 5 percent L2 error limit. Test adjacent-line interpretation only for the isolated ring. Require spacing difference <=5 percent of mean spacing, positive rates, and complex south/north Ey ratios within 0.05 of minus one for the side lines and plus one for the primary. Require east Ex relative to north Ey <=0.05 in magnitude for primary, within 0.05 of unit magnitude for both neighbours. No order or coupling inference."
+}
