@@ -81,6 +81,8 @@ docs/verification/component-recipe-replays.json
 docs/verification/component-recipe-studio.json
 docs/verification/design-tolerance-protocol.json
 docs/verification/design-tolerance-results.json
+docs/verification/differential-bend-residual-protocol.json
+docs/verification/differential-bend-residual.json.gz
 docs/verification/diffraction-basis-cpu-replays.json
 docs/verification/diffraction-basis-cpu.json
 docs/verification/diffraction-basis-gpu-replays.json
@@ -219,6 +221,8 @@ docs/verification/slab-modes-local-tidy.json.gz
 docs/verification/slab-modes-studio.json
 docs/verification/slab-modes.json
 docs/verification/straight-registration-comparison-input.json
+docs/verification/straight-registration-historical-protocol.json
+docs/verification/straight-registration-historical.json.gz
 docs/verification/strip-area-independent-fem-protocol.json
 docs/verification/strip-area-independent-fem.json
 docs/verification/strip-interface-area.json

@@ -57,7 +57,7 @@ The Lumerical r20 and r24 and Tidy3D r16 and r20 wall-tensor ring reports have l
 
 The native planar and finite-height elbow reports are also available offline. To recover the exact input to the crossing example, use `isophotonix datasets restore --id docs/verification/v012-layout-ports.json --checkout .`. Use `v012-layout-ports3d.json` for the finite-height study. Both retain their original filenames in the spatial calibration index. The GPU timing index includes the four finite-height stages.
 
-The [historical straight-guide comparison](../verification/straight-registration-historical.json.gz) and [differential bend residuals](../verification/differential-bend-residual.json.gz) are stored as gzip files. Run `gzip -cd` on either file to read the full JSON offline. The [archive tests](../../tests/test_ring_archive.py) check the decompressed bytes against the SHA-256 digests from [the published MIT-licensed revision](https://github.com/srinjoyganguly/IsoPhotonIX/tree/2b85b00dad4e5c6c7a0f470ab61130efb898aaa1/docs/verification) and the protocol digests inside each report.
+The [historical straight-guide comparison](../verification/straight-registration-historical.json.gz) and [differential bend residuals](../verification/differential-bend-residual.json.gz) are stored as gzip files. Run `gzip -cd` on either file to read the full JSON offline. The [archive tests](../../tests/test_source_distribution.py) check the decompressed bytes against the SHA-256 digests from [the published MIT-licensed revision](https://github.com/srinjoyganguly/IsoPhotonIX/tree/2b85b00dad4e5c6c7a0f470ab61130efb898aaa1/docs/verification) and the protocol digests inside each report.
 
 ## Inspect and clean
 
