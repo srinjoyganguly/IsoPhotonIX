@@ -465,3 +465,15 @@ class WeakPort(unittest.TestCase):
         obs = wall.measure([rows,rows],n)
         np.testing.assert_allclose(obs["error"],0,atol=1e-13)
         self.assertTrue(obs["guards"])
+
+    def test_factor_split(self):
+        from scripts.factor_weak01 import change
+        x = np.ones((2,4))
+        x[1,3] = 1.006
+        trial = change(x,.006)
+        self.assertEqual(trial["decisive"],[False,False,False,True])
+        np.testing.assert_allclose(trial["increments"],[0,0,0,.006],atol=1e-14)
+        x[1,:2] = [.8,1.25]
+        forward = change(x,.006)
+        reverse = change(x[::-1],-.006)
+        np.testing.assert_allclose(forward["increments"],-np.array(reverse["increments"]),atol=1e-14)
