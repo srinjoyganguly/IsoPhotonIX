@@ -1,0 +1,14 @@
+{
+ "question":"Will native MPB launches on the registered diagonal map close the six-face balance and preserve transmission between r32 and r40? Keep all original decisions. A separate small vacuum pilot suggested a second source of readout disagreement. Test two predictions on every drive without changing the historical score.",
+ "admission":"Require the map-weak01 site, mask, source and discrete guide controls before stepping. Retain index errors and pitch decisions as separate convergence gates. Use original clocks, detector extents and locations, 6 µm box, materials, pulse, PML, parity and CPU Meep 1.35.0. Both widths straight first at each mesh, then both junction directions only when both straights pass every existing purity check. Preserve incident subtraction. Keep the two registered epochs, volume and signed E/H data, checkpoint every 1024 steps during the long first window.",
+ "pair":"At each of the two 5 µm axial apertures, x=±1.25 µm, also retain every-step DFT E,H at x±dx/2. Predict that their mean equals the centred fields, and that the mean of their Poynting integrals matches native flux. Require relative errors ≤1e-8 for each field set and each signed flux and the native T ratio. Retain the old product of mean fields with its own 0.0002 test.",
+ "yee":"Independently measure the field on all six box faces at Yee sites, with no tangential interpolation. For each crossed component pair take centred H in the face normal direction. Use unit weights for the interior half-cell sites and trapezoidal weights for the integer sites in each tangential direction. Retain the same outward signed orientation and normalise by net input. Require |sum|≤0.0002 and opposing side differences ≤1e-8 at each epoch. Compare to original six-face flux, retaining both decisions.",
+ "decision":"Retain the original weaksolid30 comparisons, weakmesh30 gates including calibrated power drift ≤.005, reflection and phase checks and all weakwall30 balances. Report new paired-field and discrete balance flags separately. Require all for a joint pass. Neither can reverse any original failure.",
+ "pins":{
+ "scripts/map_weak01.py":"3f8d48e5643c57c7e3739153e4e4499eebc8df714c3ae73821626dd9f3f46044",
+ "scripts/phase_weak01.py":"1731dc95637a321f66b2134538b291ffa6f327a7d283dbf15e2683f9a1b3ac70",
+ "scripts/measure_third_meep_step.py":"78431809163b5cbd242f049305fb8e5279a86ef4f6945f51464a19bd3573fa73",
+ "scripts/review_weaksolid30.py":"4e24ec7e36bc95fd6bd37f3387e11dc25e348bbfab11d55559cede6c4f2d803c",
+ "scripts/measure_weak30.py":"839886872b6719de04cbdd9fe3ff8c83d783a76636edbfb857bb06aaa7bbdc1e"
+ }
+}
