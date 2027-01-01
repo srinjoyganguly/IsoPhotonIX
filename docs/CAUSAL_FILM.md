@@ -25,6 +25,12 @@ The study binds one centered, unrotated box filling the entire XY design domain.
 
 The output retains complex fields from both probes and both runs, incident-subtracted flux, R = |r|², T = |t|² and unclipped A = 1 − R − T. The independent flux measurements provide a second normalization check. The recorded validity mask requires meaningful reference power in both probes and relative Fourier-field change of at most 10⁻⁵ in the second half of the after-source period. No other solver route silently substitutes a constant dielectric for a causal material.
 
+### Probe sampling
+
+At odd integer resolutions the planes lie halfway between Ex nodes. With serial double-precision Meep 1.35.0 a zero-width Fourier monitor returned exactly zero at all 304 such planes in a vacuum test covering 16–320 cells/µm. The CPU film worker now samples the centre of a two-cell span at each requested plane. It checks the coordinates before reading the field. A separate time integral of the live Ex field agreed within 1.53 × 10⁻¹⁴ relative error at all 304 planes. A missing vacuum field or flux now stops the run before division.
+
+Even resolutions keep the original point acquisition. Its spatial interpolation affects raw field amplitudes. The independent vacuum test found up to 3.62% difference from the live nodal field at 16 cells/µm. Use the stored reference and film data together for scattering ratios. Run metadata records `dft_plane_sampling` and `dft_span_um`. These checks address probe placement only. A valid spectrum can still have substantial discretisation error.
+
 ## Measured accuracy
 
 | Cells/µm | Fractional coordinate of the film face on the z grid | Maximum absolute R/T error | Maximum absolute A error | Maximum phase error (rad) |

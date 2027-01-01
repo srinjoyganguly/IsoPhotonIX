@@ -17,6 +17,39 @@ def film_fill(z, thickness, pitch):
     return max(0., min(1., (high-low)/pitch))
 
 
+def _plane_index(z, centre, resolution):
+    """Identify the original physical plane on an odd-grid two-cell DFT span."""
+    z = np.asarray(z)
+    if z.ndim != 1 or len(z) not in (3, 5):
+        raise ValueError('Unexpected Meep film monitor coordinates.')
+    middle = len(z)//2
+    expected = centre + (np.arange(len(z))-middle)/resolution
+    if not np.allclose(z, expected, rtol=0, atol=1e-12):
+        raise ValueError('The Meep film monitor missed its requested reference plane.')
+    return middle
+
+
+def _sample_planes(sim, component, monitors, frequency_points, resolution):
+    rows = []
+    for monitor, z in zip(monitors, (LEFT, RIGHT), strict=True):
+        if resolution % 2:
+            axis = sim.get_array_metadata(dft_cell=monitor)[2]
+            index = _plane_index(axis, z, resolution)
+            count = len(axis)
+        else:
+            count, index = 1, 0
+        fields = [np.asarray(sim.get_dft_array(monitor, component, i)).reshape(count)[index]
+                  for i in range(frequency_points)]
+        rows.append(fields)
+    return np.asarray(rows, dtype=complex)[:, ::-1]
+
+
+def _check_reference(field, flux):
+    if (not np.isfinite(field).all() or not np.isfinite(flux).all()
+            or np.any(field == 0) or np.any(flux == 0)):
+        raise ValueError('Missing or nonfinite vacuum field or flux at a film reference plane.')
+
+
 def run(config,output_dir):
     import meep as mp
     if (config.get('study_type'),config.get('solver'),config.get('device'))!=('causal-film-1d','meep','cpu'):
@@ -29,6 +62,9 @@ def run(config,output_dir):
     n=config['frequency_points'];fc=(fmin+fmax)/2;fw=fmax-fmin
     frequencies=np.linspace(fmin,fmax,n)[::-1]
     after=config['after_source_fs']*C_UM_PER_FS
+    # At half-integer grid positions a zero-width centred Ex DFT can be identically
+    # zero in Meep. Keep the physical plane at the centre of a finite span there.
+    span=2/resolution if resolution%2 else 0.
     def medium_at_fraction(fill):
         return mp.Medium(epsilon=1.+fill*(material['epsilon_inf']-1.),E_susceptibilities=[
             mp.LorentzianSusceptibility(frequency=p['resonance_per_um'],gamma=p['gamma_per_um'],sigma=fill*p['delta_epsilon'])
@@ -56,7 +92,7 @@ def run(config,output_dir):
             boundary_layers=[mp.PML(pml)],sources=[mp.Source(mp.GaussianSource(fc,fwidth=2*fw,cutoff=6.),
                                         component=mp.Ex,center=mp.Vector3(z=SOURCE))])
         try:
-            monitors=[sim.add_dft_fields([mp.Ex],fc,fw,n,center=mp.Vector3(z=z),size=mp.Vector3(),decimation_factor=1)
+            monitors=[sim.add_dft_fields([mp.Ex],fc,fw,n,center=mp.Vector3(z=z),size=mp.Vector3(z=span),decimation_factor=1)
                       for z in (LEFT,RIGHT)]
             flux=[sim.add_flux(fc,fw,n,mp.FluxRegion(center=mp.Vector3(z=z),direction=mp.Z),decimation_factor=1)
                   for z in (LEFT,RIGHT)]
@@ -68,17 +104,14 @@ def run(config,output_dir):
                 spatial=sim.add_dft_fields([mp.Ex],frequencies[heat['wavelength_index']],0.,1,
                     center=mp.Vector3(),size=mp.Vector3(z=thickness+4/resolution),decimation_factor=1)
             if incident_flux is not None:sim.load_minus_flux_data(flux[0],incident_flux)
-            def sample():
-                return np.asarray([[complex(np.asarray(sim.get_dft_array(m,mp.Ex,i)).item()) for i in range(n)]
-                                   for m in monitors])[:,::-1]
             print('FILM_STAGE='+('film' if device else 'vacuum_reference'),flush=True)
             sim.run(until_after_sources=after/2)
-            early=sample()
+            early=_sample_planes(sim,mp.Ex,monitors,n,resolution)
             heat_raw={}
             if spatial is not None:
                 heat_raw['heat_dft_mid']=np.array(sim.get_dft_array(spatial,mp.Ex,0))
             sim.run(until=after/2)
-            final=sample()
+            final=_sample_planes(sim,mp.Ex,monitors,n,resolution)
             if spatial is not None:
                 heat_raw['heat_dft_final']=np.array(sim.get_dft_array(spatial,mp.Ex,0))
                 heat_raw['heat_dft_z_um']=np.array(sim.get_array_metadata(dft_cell=spatial)[2])
@@ -90,7 +123,9 @@ def run(config,output_dir):
                     'incident_flux':None if device else sim.get_flux_data(flux[0]),
                     'steps':int(sim.fields.t),'time_fs':sim.meep_time()/C_UM_PER_FS,'wall_seconds':time.perf_counter()-begin}
         finally:sim.reset_meep()
-    ref=measure(False);dev=measure(True,ref.pop('incident_flux'))
+    ref=measure(False)
+    _check_reference(ref['late'],ref['flux'])
+    dev=measure(True,ref.pop('incident_flux'))
     wave=1/frequencies;k=2*np.pi*frequencies
     ref_field,film_field=ref['late'],dev['late']
     strong=np.all(abs(ref_field)**2 > np.max(abs(ref_field)**2,axis=1)[:,None]*1e-6,axis=0)
@@ -122,6 +157,7 @@ def run(config,output_dir):
             'field_units':'Arbitrary electric-field units','phase_convention':'exp(-iωt); r at front face; t from front face to rear face; +z incidence',
             'stage_records':{s:{k:d[k] for k in ('steps','time_fs','wall_seconds')} for s,d in [('reference',ref),('film',dev)]},
             'source_z_um':SOURCE,'monitors_z_um':[LEFT,RIGHT],'face_z_um':[-thickness/2,thickness/2],
+            'dft_plane_sampling':'span-centre' if span else 'point','dft_span_um':span,
             'thresholds':{'max_dft_change':1e-5,'min_reference_power_fraction':1e-6},
             'material_record':material,'interface_sampling':sampling,'epsilon_note':'Stored Meep Dielectric sample is high-frequency epsilon; frequency-dependent permittivity is reconstructed from the declared native Lorentz poles.',
             'total_seconds':time.perf_counter()-started}
