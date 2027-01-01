@@ -1,0 +1,9 @@
+{
+ "question":"In the observed 20 µm mesh difference, how much is due to lead phase and how much to local scattering? The native MPB drive difference 0.39105 is already known. No new qualification or replacement of a measured propagation index.",
+ "basis":"Use both measured modal matrices transported to x=0 as in modal-weak01. Repeat for sheet-weak01 if both meshes and directions are available. Independent second-order FEM controls are the archived 12 and 16 µm boxes with 20 and 28 layers and both flipped 28-layer meshes. Require their recorded field, physical and propagation controls and preserve the original unqualified state. Compare all six FEM index pairs against each r500 10,12,14 µm guide with both exterior choices at 8e-5.",
+ "test":"For outer phase products P and deembedded matrices F, decompose the complex 20 µm change into mean(F) times ΔP and ΔF times mean(P) entry by entry. Require exact replay to 1e-12. Test the original 0.02 limit separately with the 72-layer interface fixed and the two measured phases. Then hold each measured interface fixed across all six FEM phase choices and compare r32 and r40 for all 36 pairings. Require |T| power invariance under transport to 1e-12. Identify phase as dominant only if its largest absolute entry is ≥5 times the interface term, the interface term is ≤0.02, the measured phase change with fixed reference junction exceeds 0.02, and all crossed FEM differences are ≤0.02. Preserve the original power and phase decisions irrespective of these diagnostic changes.",
+ "fem":"a7ee88e5f0ec3db75d9efb9edbaa0cb85487234748fc3efc8a92515750e26ebe",
+ "modal":"cce707661819f367934a156195060583964ba532b88abfd17a4cab07110ff72f",
+ "grid":"a00bcc50a4c7d34fa35f9d8d4b284287d26896a8147f7e17b07a4a64bc586c0d",
+ "worker":"0a4caa364751038084b0455fc2e89265137255a5b53d1b580fb4bf26b7adb4c6"
+}

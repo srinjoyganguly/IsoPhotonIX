@@ -425,3 +425,16 @@ class WeakPort(unittest.TestCase):
             p = dissection(n)
             np.testing.assert_array_equal(np.sort(p),np.arange(2*n*n))
             np.testing.assert_array_equal(p[1::2]-p[::2],n*n)
+
+    def test_propagation_split(self):
+        from scripts import cross_weak01 as c
+        f = np.array([[.01,.97],[.97,-.01]])
+        n = np.array([1.505,1.469])
+        fem = np.stack([n,n+.00001])
+        result = c.split([f,f],np.stack([n,n+.001]),f,fem)
+        self.assertTrue(result["dominant"])
+        self.assertEqual(result["step"],0)
+        result = c.split([f,f*.9],np.stack([n,n]),f,fem)
+        self.assertFalse(result["dominant"])
+        self.assertEqual(result["phase"],0)
+        self.assertAlmostEqual(result["step"],.097)
