@@ -9,7 +9,7 @@ import re
 
 import numpy as np
 
-PLAN="b2d57b744f880a7f2efea5fc2405c88f7c2c76fe21643c154c824a82fcb80d43"
+PLAN="8938ca2e14d965a519d6d5059f6787bef8330b5015923526182f01262c3bb9ad"
 DIR=Path(__file__).resolve().parent
 FAIL=re.compile(r"failed to allocate|out[ _]of[ _]memory|resource_exhausted|CUDA_ERROR|"
                 r"allocation failed|\bOOM\b|Traceback \(most recent call last\)",re.I)
@@ -60,7 +60,7 @@ def monitor(logs,base,name,host,batch,stages,diagnostic):
                 maximum_rss_KiB=int(re.search(r"Maximum resident set size \(kbytes\): (\d+)",timing)[1]))
 
 
-def acquisition(path,logs,name,tag,report,diagnostic=False):
+def acquisition(path,logs,name,tag,report):
     folder=path/name
     host=sha(path/(name+".json"))
     require(host==report["host"][name],"CPU registration mismatch")
@@ -78,8 +78,7 @@ def acquisition(path,logs,name,tag,report,diagnostic=False):
                 and data["executed_steps"]==end and windows[0]["start"]==0 and windows[-1]["end"]==end
                 and data["actual_execution_device"]=="cuda:0","Role identity mismatch")
         captures[role]=clk["acquisition_id"]
-        parts=(["reference-3"] if role=="reference" else
-               ["early-6","late-6","finish-7"] if diagnostic else ["device-19"])
+        parts=["reference-3"] if role=="reference" else ["device-19"]
         offset=0
         for batch in parts:
             count=int(batch.split("-")[1])
@@ -92,11 +91,11 @@ def acquisition(path,logs,name,tag,report,diagnostic=False):
                     and process["driver_sha256"]==sha(DIR/"batch_metric_lead.py"),"Changed interval")
             batches[batch]=[(row,end) for row in group]
             offset+=count
-        require(len(windows)==offset and (diagnostic or clk["wall_since_step"]==0),"Unexpected restart")
+        require(len(windows)==offset and clk["wall_since_step"]==0,"Unexpected restart")
     batches["reduce-1"]=[]
-    checks={key:monitor(logs,tag,name,host,key,records,diagnostic) for key,records in batches.items()}
-    require(any(c["failures"] for c in checks.values())==diagnostic,"Lost the failed allocation")
-    return dict(captures=captures,processes=checks,allocation_clean=not diagnostic)
+    checks={key:monitor(logs,tag,name,host,key,records,False) for key,records in batches.items()}
+    require(not any(c["failures"] for c in checks.values()),"Failed allocation")
+    return dict(captures=captures,processes=checks,allocation_clean=True)
 
 
 def identical(first,second):
@@ -115,35 +114,106 @@ def identical(first,second):
         return rows
 
 
-def review(root,logs,trial,clean,fixed_only):
+INVENTORY="128bf27237da5a20f30fb6e4747403b99111bbadf318bc1d2a46879f35db1f26"
+RESUME="d0219e3ddce4c1d276f1d656e25f9eae65ad1fb75dc758bfa2d2a95f7902b1b1"
+
+
+def interrupted(root,logs):
+    # There is deliberately no call to the optical reducer for this incomplete trial.
+    base=root/"span01-restore"
+    inventory=logs/"span01-restore-inventory.json"
+    require(sha(inventory)==INVENTORY,"Changed recovery inventory")
+    files=json.loads(inventory.read_bytes())
+    require(len(files)==69 and {str(p.relative_to(base)) for p in base.rglob("*") if p.is_file()}==set(files),
+            "Incomplete recovered trial")
+    for name,expected in files.items():
+        p=base/name
+        require(p.resolve()==p.absolute() and sha(p)==expected,"Changed diagnostic file")
+    native=base/"span-fixed/native"
+    stem="tidy3d-mirror-y-20nm-"
+    saved=native/(stem+"device-run-gpu-resume")
+    path=saved/"resume.json"
+    require(sha(path)==RESUME,"Different interrupted manifest")
+    data=json.loads(path.read_bytes())
+    require(data["end"]==36667 and len(data["windows"])==9
+            and sha(saved/data["state_file"])==data["state_sha256"],"Different last saved state")
+    prefix="span-fixed-gpu-b-late-6."
+    log=logs/(prefix+"log")
+    failure=[line for line in log.read_text().splitlines() if FAIL.search(line)]
+    require(any("CUDA_ERROR_OUT_OF_MEMORY" in line for line in failure) and
+            (logs/(prefix+"time")).stat().st_size==0,"Missing interruption record")
+    n=0
+    for w in data["windows"]:
+        require(w["start"]==n and sha(saved/w["file"])==w["sha256"] and
+                w["performance"]["device"]=="cuda:0","Broken diagnostic window")
+        n=w["end"]
+    require(n==data["end"],"No matching interrupted end")
+    # Verify timing only through the last closed process.
+    host=sha(base/"span-fixed.json")
+    reference=json.loads((native/(stem+"reference-run-gpu.json")).read_bytes())
+    prior={"profile-0":[],"reference-3":[(row,16667) for row in reference["performance"]["measured_windows"]],
+           "early-6":[(row,70000) for row in data["windows"][:6]]}
+    checked={k:monitor(logs,"b","span-fixed",host,k,v,False) for k,v in prior.items()}
+    return data,dict(inventory=INVENTORY,resume=RESUME,processes=checked,failures=failure,
+                    partial_log=sha(log),allocation_clean=False,closed_end=26667,saved_end=n)
+
+
+def compare_partial(root,data,clean):
+    def folder(name):
+        return root/name/"span-fixed/native"
+    prev,live=map(folder,("span01-restore","span01-native"))
+    ref="tidy3d-mirror-y-20nm-reference-run-gpu.npz"
+    device="tidy3d-mirror-y-20nm-device-run-gpu"
+    fields=identical(prev/ref,live/ref)
+    require(sha(prev.parent.parent/"span-fixed.json")==clean["host"]["span-fixed"],"Different host plans")
+    meta=json.loads((live/(device+".json")).read_bytes())
+    require(all(data["binding"][k]==meta[k] for k in (
+        "epsilon_sha256","source_eh_sha256","source_delay_sha256","grid_implementation_sha256",
+        "worker_sha256","dt_seconds","physical_study","study_implementation_sha256")),"Different worker inputs")
+    steps=meta["performance"]["measured_windows"]
+    saved=prev/(device+"-resume")
+    result={}
+    with np.load(live/(device+".npz"),allow_pickle=False) as output:
+        for k in ("upper","output","energy_history"):
+            arr=output[k]
+            require(len(arr)==19,"Wrong final length")
+            for i,w in enumerate(data["windows"]):
+                require(w["end"]==steps[i]["end"] and
+                        w["performance"]["acquisition_id"]!=steps[i]["performance"]["acquisition_id"],
+                        "Different or reused interval")
+                with np.load(saved/w["file"],allow_pickle=False) as raw:
+                    require(set(raw.files)=={"upper","output","energy_history"},"Incomplete diagnostic export")
+                    a,b=raw[k],arr[i]
+                    same=(a.dtype==b.dtype and a.shape==b.shape and a.tobytes()==b.tobytes())
+                    result.setdefault(str(w["end"]),{})[k]=same
+            del arr
+    return dict(reference=fields,windows=result,
+                all_available_bytes_equal=all(row["same"] for row in fields.values())
+                    and all(all(r.values()) for r in result.values()))
+
+
+def review(root,logs,clean,fixed_only):
     require(sha(DIR.parent/"docs/verification/span01-restart.md")==PLAN,"Changed protocol")
-    old,new=[json.loads(gzip.decompress(p.read_bytes())) for p in (trial,clean)]
-    require(old["code"]==new["code"]==sha(DIR/"review_span01.py") and old["host"]==new["host"],
-            "Different reduction")
-    diagnostic=root/"span01-restore"
+    new=json.loads(gzip.decompress(clean.read_bytes()))
+    require(new["code"]==sha(DIR/"review_span01.py"),"Different reduction")
     repeat=root/"span01-native"
-    history=dict(first=acquisition(diagnostic,logs,"span-fixed","b",old,True),
-                 fixed=acquisition(repeat,logs,"span-fixed","c",new))
+    data,failed=interrupted(root,logs)
+    history=dict(fixed=acquisition(repeat,logs,"span-fixed","c",new))
     if not fixed_only:
         history["wide"]=acquisition(repeat,logs,"span-wide","c",new)
     ids=[uid for row in history.values() for uid in row["captures"].values()]
     require(len(set(ids))==len(ids) and all(ids),"Repeated acquisition ID")
-    arrays={}
-    for role in ("reference","device"):
-        stem=Path("span-fixed/native")/f"tidy3d-mirror-y-20nm-{role}-run-gpu.npz"
-        arrays[role]=identical(diagnostic/stem,repeat/stem)
-    matches=all(v["same"] for fields in arrays.values() for v in fields.values())
-    return dict(archive=sha(trial),primary=sha(clean),code=sha(__file__),plan=PLAN,histories=history,
-                arrays=arrays,byte_identical=matches)
+    return dict(primary=sha(clean),code=sha(__file__),plan=PLAN,histories=history,
+                interrupted=failed,comparison=compare_partial(root,data,new))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    for key in ("root","logs","trial","clean","output"):
+    for key in ("root","logs","clean","output"):
         p.add_argument(key,type=Path)
     p.add_argument("--fixed-only",action="store_true")
     a=p.parse_args()
-    report=review(a.root,a.logs,a.trial,a.clean,a.fixed_only)
+    report=review(a.root,a.logs,a.clean,a.fixed_only)
     with a.output.open("xb") as stream:
         stream.write(gzip.compress(json.dumps(report,sort_keys=True,separators=(",",":"),allow_nan=False).encode(),mtime=0))
-    print("Diagnostic compared with clean repeat",report["byte_identical"])
+    print("Interrupted trial compared with clean repeat",report["comparison"]["all_available_bytes_equal"])
