@@ -159,6 +159,8 @@ docs/verification/measured-material-film.json
 docs/verification/measured-material-refined-film.json
 docs/verification/measured-material-studio.json
 docs/verification/meep-52-protocol.json
+docs/verification/meep-52-studio.json.gz
+docs/verification/meep-52-studio.md
 docs/verification/meep-52.json.gz
 docs/verification/meep-buffer-product.json.gz
 docs/verification/meep-buffer-protocol.json
