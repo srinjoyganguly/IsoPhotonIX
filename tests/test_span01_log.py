@@ -13,11 +13,27 @@ class Guard(unittest.TestCase):
         timing="Exit status: 0\n"
         expected=[({"end":10001,"performance":{"synchronized_step_seconds":300.0011}},16667)]
         self.assertEqual(signals(log,timing,expected),[])
+        for text in ("cudaErrorMemoryAllocation","cudaMalloc failed","failed to alloc",
+                     "std::bad_alloc","CUBLAS_STATUS_ALLOC_FAILED","insufficient memory"):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                signals(text+"\n"+log,timing,expected)
         self.assertEqual(signals(err+log,timing,expected,True),[err.strip()])
         for body,wall in [(err+log,timing),("RESOURCE_EXHAUSTED\n"+log,timing),
                           (log,"Exit status: 1"),(log,""),("",timing),(log+log,timing)]:
             with self.assertRaises(ValueError):
                 signals(body,wall,expected)
+
+    def test_unchanged_launch(self):
+        from scripts.audit_span01 import reconcile
+        record=dict(steps=13,wall_seconds=1.5,acquisition_id="id")
+        log="span-wide device end 13 process seconds 1.5\n"
+        def check(r=record,s=1.5,text=log):
+            reconcile(r,record,s,text,"span-wide","device")
+        check()
+        for kw in (dict(r=dict(record,acquisition_id="other")),dict(s=-1),dict(s=1.4),
+                   dict(text=""),dict(text=log*2),dict(text=log.replace("13","12"))):
+            with self.assertRaises(ValueError):
+                check(**kw)
 
     def test_all_windows_and_signed_zero(self):
         with tempfile.TemporaryDirectory() as td:

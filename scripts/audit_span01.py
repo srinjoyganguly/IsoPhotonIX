@@ -12,7 +12,9 @@ import numpy as np
 PLAN="8938ca2e14d965a519d6d5059f6787bef8330b5015923526182f01262c3bb9ad"
 DIR=Path(__file__).resolve().parent
 FAIL=re.compile(r"failed to allocate|out[ _]of[ _]memory|resource_exhausted|CUDA_ERROR|"
-                r"allocation failed|\bOOM\b|Traceback \(most recent call last\)",re.I)
+                r"allocation failed|\bOOM\b|Traceback \(most recent call last\)|"
+                r"cudaErrorMemoryAllocation|cudaMalloc\w*\s+failed|failed to alloc\b|"
+                r"bad_alloc\b|alloc_failed|insufficient memory|cannot allocate memory",re.I)
 STEPS=re.compile(r"^Saved native step (\d+)/(\d+) with ([0-9.]+) s synchronized propagation\.$",re.M)
 
 
@@ -60,7 +62,17 @@ def monitor(logs,base,name,host,batch,stages,diagnostic):
                 maximum_rss_KiB=int(re.search(r"Maximum resident set size \(kbytes\): (\d+)",timing)[1]))
 
 
+def reconcile(clk,expected,elapsed,log,name,role):
+    require(clk==expected and clk["acquisition_id"] and type(elapsed) in (int,float)
+            and np.isfinite(elapsed) and elapsed>0 and elapsed==clk["wall_seconds"],
+            "Inconsistent role clock")
+    lines=re.findall(r"^.* process seconds .*$",log,re.M)
+    require(lines==[f'{name} {role} end {clk["steps"]} process seconds {elapsed}'],
+            "Missing or different launcher time")
+
+
 def acquisition(path,logs,name,tag,report):
+    from scripts.review_span01 import control, job
     folder=path/name
     host=sha(path/(name+".json"))
     require(host==report["host"][name],"CPU registration mismatch")
@@ -89,6 +101,12 @@ def acquisition(path,logs,name,tag,report):
             resource=prefix/f"{stem}-resource-{u}-{v}.json"
             require(process["start"]==u and process["end"]==v and process["resources_sha256"]==sha(resource)
                     and process["driver_sha256"]==sha(DIR/"batch_metric_lead.py"),"Changed interval")
+            expected=control.clock(folder,role,data,horizons=job.fixed.END_FS,protocol=job.fixed.PROTOCOL)
+            expected["windows"]=[dict(start=w["start"],end=w["end"],sha=w["sha256"],
+                **{k:w["performance"][k] for k in ("acquisition_id","synchronized_step_seconds",
+                    "cuda_event_elapsed_seconds","compile_seconds")}) for w in windows]
+            log=(logs/f"{name}-gpu-{tag}-{batch}.log").read_text()
+            reconcile(clk,expected,process["wall_seconds"],log,name,role)
             batches[batch]=[(row,end) for row in group]
             offset+=count
         require(len(windows)==offset and clk["wall_since_step"]==0,"Unexpected restart")
