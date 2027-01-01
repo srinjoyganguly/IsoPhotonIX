@@ -1,0 +1,7 @@
+{
+ "prior":"Only 20/306 even vacuum points met 1e-10 relative error after division by cos^2(beta/2), worst 1.159e-8. Retain this failure. No correction applied to product data.",
+ "prediction":"At zero source in vacuum and Courant 1/2, native twice-averaged field at step n equals E(n+1) + E(n-1) - E(n) by the discrete wave equation. With E(0)=E(1)=0, the DFT differs from the infinite sinusoidal result by dt/sqrt(2*pi) exp(i theta N) [E(N+1) - exp(i theta) E(N)], theta=2*pi*f*dt. Require residual at most 1e-10 relative to the live DFT across all 306 even cases. Repeat all even probes exactly and request one independent step after original output capture. Retain exact step count and fields.",
+ "domain":"2dd8660994f1750c0b8264e81bc75aa1abc2e4972d2531aaaeba25a7b2a62f8e",
+ "worker":"5f8f2394480c76a5a56e9ca5901a522549a580750b268921a8d2b114ffdc3f3f",
+ "even":"08f65a7afca65fabf4e5eda09b59ec3b3dbd4e6d65c52023b5e36b5eefa4ffb5"
+}
