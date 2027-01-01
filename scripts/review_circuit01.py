@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 import numpy as np
-from scripts import circuit01 as y, review_conforming_rail as prior, review_bend01 as measured
+from scripts import gauss_circuit01 as gauss, circuit01 as y, review_conforming_rail as prior, review_bend01 as measured
 
 b,c = y.b,y.c
 OUT = y.PLAN.with_name("circuit01-conforming.json.gz")
@@ -66,7 +66,7 @@ def field(e,axes,args,index,i):
     return bool(ok),metrics
 
 
-def inspect(key,row):
+def inspect(key,row,*,direct=False):
     args = row["args"]
     w,wave,pair,n,span,q = args
     indices = row["index"]
@@ -81,12 +81,19 @@ def inspect(key,row):
                      and imag<=1e-8 and te>=.8 and power>0 and parity<=.06)
             checks.append((valid,dict(area=area,imag=imag,te=te,flux=power,parity=parity)))
     else:
-        a,d,_ = y.geometry(w,pair,n,span,q)
+        a,d,eps = y.geometry(w,pair,n,span,q)
         with np.load(y.ROOT/(key+".npz")) as raw:
             np.testing.assert_array_equal(raw["y"],a)
             np.testing.assert_array_equal(raw["z"],d)
-            checks = [field(e,(a,d),args,index,i) for i,(e,index) in
-                      enumerate(zip(raw["E"],indices,strict=True))]
+            checks = []
+            for i,(e,index) in enumerate(zip(raw["E"],indices,strict=True)):
+                if direct:
+                    e,error,delta = gauss.reconstruct(a,d,eps,e,2*np.pi*index/wave)
+                valid,values = field(e,(a,d),args,index,i)
+                if direct:
+                    values.update(agreement=error,change=delta)
+                    valid = valid and error<=1e-10
+                checks.append((valid,values))
     return ok and all(v for v,_ in checks),[z for _,z in checks]
 
 
@@ -116,6 +123,8 @@ def score(grid,fem,w,wave,fixed):
 
 
 def collect():
+    if c.sha(gauss.PLAN)!=gauss.PIN:
+        raise ValueError("Recovery plan")
     old = b.r.packet("circuit-rail-conforming")
     if not old["passed"]:
         raise ValueError("Initial conforming reference")
@@ -123,6 +132,7 @@ def collect():
     raw = defaultdict(list)
     checks = {"y":defaultdict(list),"f":defaultdict(list)}
     hashes,fail,peak,seconds = [],[],0,0.
+    second,recovered = [],defaultdict(list)
     for kind,group in y.cases().items():
         for i,args in enumerate(group):
             key = f"{kind}{i}"
@@ -130,6 +140,15 @@ def collect():
             ok,data = inspect(key,row)
             if not ok:
                 fail.append(key)
+            if kind=="y":
+                valid,fields = inspect(key,row,direct=True)
+                if not valid:
+                    second.append(key)
+                for entry in fields:
+                    for name,z in entry.items():
+                        recovered[name].append(z)
+            elif not ok:
+                second.append(key)
             for entry in data:
                 for name,z in entry.items():
                     checks[kind][name].append(z)
@@ -150,11 +169,14 @@ def collect():
             tests[k].extend(v)
         bands.append(dict(width=w,wave=wave,yee=grid.tolist(),fem=fem.tolist()))
     count = {k:measured.old.summary(np.asarray(t)) for k,t in tests.items()}
-    ok = not fail and max(spreads)<=.0005 and all(not v[2] for v in count.values())
+    phase = max(spreads)<=.0005 and all(not v[2] for v in count.values())
+    ok = not fail and phase
+    extra = dict(plan=gauss.PIN,worker=c.sha(Path(gauss.__file__)),failed=second,
+                 limits=prior.bounds(recovered),passed=bool(not second and phase))
     return dict(plan=y.PIN,worker=c.sha(Path(y.__file__)),review=c.sha(Path(__file__)),
                 archive=sha256("".join(hashes).encode()).hexdigest(),stages=len(hashes),seconds=seconds,peak=peak,
                 limits={k:prior.bounds(v) for k,v in checks.items()},failed=fail,passed=bool(ok),
-                spread=max(spreads),tests=count,bands=bands)
+                spread=max(spreads),tests=count,bands=bands,gauss=extra)
 
 
 def rates(data,width,tag):
@@ -201,4 +223,4 @@ if __name__=="__main__":
                 f.write(data)
         if OUT.read_bytes()!=data:
             raise ValueError("Control receipt")
-    print(d["passed"],d["spread"],d["tests"],d["failed"])
+    print(d["passed"],d["spread"],d["tests"],d["failed"],d["gauss"])

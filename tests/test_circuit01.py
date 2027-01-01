@@ -37,3 +37,21 @@ class Propagation(unittest.TestCase):
         # Deliberately coarse grid. Matching the stencil alone is insufficient.
         self.assertGreater(m["continuum"],1e-5)
         self.assertFalse(ok)
+
+
+class LongitudinalField(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("scipy"),"Requires SciPy")
+    def test_flux_cancellation(self):
+        from scripts.gauss_circuit01 import reconstruct
+        args = [.477,1.55,True,6,[4,3],.5]
+        g = y.geometry(.477,True,6,[4,3],.5)
+        n,modes = y.fixed(*g,1.55,2)
+        for i,e in enumerate(modes):
+            disturbed = e.copy()
+            disturbed[0] += .01
+            self.assertFalse(review.field(disturbed,g[:2],args,n[i],i)[0])
+            result,error,change = reconstruct(*g,disturbed,2*np.pi*n[i]/1.55)
+            self.assertLess(error,1e-10)
+            self.assertGreater(change,1e-6)
+            self.assertTrue(review.field(result,g[:2],args,n[i],i)[0])
+            np.testing.assert_allclose(result,e,atol=1e-10,rtol=1e-10)
