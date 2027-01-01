@@ -438,3 +438,15 @@ class WeakPort(unittest.TestCase):
         self.assertFalse(result["dominant"])
         self.assertEqual(result["phase"],0)
         self.assertAlmostEqual(result["step"],.097)
+
+    def test_fem_crossed_phases(self):
+        from scripts import cross_weak01 as c
+        trial = c.study(False)
+        self.assertTrue(trial["within"] and trial["checks"])
+        observed = trial["native"]
+        self.assertTrue(observed["dominant"])
+        self.assertGreater(observed["fixed"],.02)
+        self.assertLess(np.max(observed["cross"]),.02)
+        with gzip.open(c.DOC/"cross-weak01.json.gz") as f:
+            saved = json.load(f)
+        np.testing.assert_allclose(observed["cross"],saved["native"]["cross"],atol=1e-12,rtol=0)

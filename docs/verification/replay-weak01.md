@@ -189,6 +189,53 @@ agrees to 8.66 × 10⁻¹⁵ in power and 1.56 × 10⁻¹⁴ in ratio across
 both calibration epochs and all 14 held-out epochs. This explains
 the instrument's arithmetic. It cannot improve native wall closure.
 
+## Moving the PEC wall and separating phase from scattering
+
+Run `weak_port extent_weak01 r` for 300 and 400. At 500 the two
+ordinary 12 µm solves succeeded before SuperLU ran out of memory
+on the 454-interval exterior. The original virtual memory cap was
+2,900,000 KiB. The minimum-degree recovery `weak_port order_weak01 500`
+also exhausted memory, on the first 403-interval control. Keep both
+[failures](nested-weak01.json). To replay without repeating memory
+failures on a fresh copy, regenerate just the two successful ordinary
+12 µm cases after r300 and r400.
+
+```sh
+taskset -c 4 .local/meep-conda/bin/python -B - <<'END'
+from scripts import extent_weak01 as e
+from unittest.mock import patch
+g = e.g
+with g.p.model.session() as (_,s,_,_):
+    with patch.object(g,"PLAN",e.PLAN), patch.object(g,"ROOT",g.ROOT.parent/"extent"):
+        for w in s.W:
+            print(g.case(s,500,w,12,False,True))
+END
+```
+
+Run `weak_port order_weak01 nested 500`, then
+`weak_port order_weak01 nested review`. This permutes the exact same
+matrix on both axes, placing each separator after both of its subdomains.
+The maximum first-solve relative residual is 1.95 × 10⁻¹¹.
+The two successful controls replay within 3.02 × 10⁻¹³ in n.
+All [30 checks](extent-weak01.json.gz) over 10, 12 and 14 µm pass.
+The largest index span across walls and exterior meshes is 7.42 × 10⁻⁶.
+The largest r500 absolute error is 5.82 × 10⁻⁵. The 8 µm miss stands.
+
+Run `weak_port cross_weak01 native`. The [crossed calculation](cross-weak01.json.gz)
+uses six archived second-order FEM pairs in 12 and 16 µm boxes, with
+20 and 28 layers and flipped 28-layer meshes. All six agree with all
+six enlarged-box r500 pairs within 6.05 × 10⁻⁵.
+
+Let F be the measured junction matrix referred to x = 0 and P the
+entrywise phase factor to reach 20 µm on each side. Split Δ(FP) into
+mean(F) ΔP and ΔF mean(P). Their maximum entry magnitudes are 0.391259
+and 0.008832. The complex sum recovers the actual change to 8.89 × 10⁻¹⁷.
+Fixing F to common-grid 72 gives 0.387652. Using the two measured F
+and replacing only P by the 36 pairs of independent FEM predictions
+gives 0.008893–0.009144 against 0.02. Lead phase dominates the 20 µm
+change. These are counterfactual propagations. Measured drift and
+the failed power gates remain unchanged.
+
 ## Electric and magnetic currents
 
 Run `weak_port sheet_pilot_weak01` then `weak_port trace_weak01`.
