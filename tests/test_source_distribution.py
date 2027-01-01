@@ -27,8 +27,14 @@ def scenario(root, rows=None):
 class DistributionGovernance(unittest.TestCase):
     def test_native_gpu_timings_include_packed_reports(self):
         from scripts.build_gpu_performance_index import BASE, collect, audit
-        ledger=collect(BASE)
+        from unittest.mock import patch
+        from backend.dataset_catalog import catalog
+        archived = set(catalog(ROOT))
+        tree = [p for p in BASE.glob('v0*.json') if p.relative_to(ROOT).as_posix() not in archived]
+        with patch.object(Path, "glob", return_value=tree):
+            ledger=collect(BASE)
         self.assertIn("v014-coupler-z-origin-control.json",ledger["source_sha256"])
+        self.assertIn("v012-ring3d-lumerical-r16-t1600.json",ledger["source_sha256"])
         audit(ledger,BASE)
 
     def test_straight_and_bend_controls(self):

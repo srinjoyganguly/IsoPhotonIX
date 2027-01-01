@@ -97,9 +97,10 @@ def collect(base):
     paths = set(base.glob('v0*.json'))
     archived = set()
     if base.resolve() == BASE:
-        archived = {base/Path(name).name for name,row in catalog(BASE.parents[1]).items()
-                    if Path(name).parent == Path("docs/verification") and Path(name).match("v0*.json")
-                    and row.get("lossless_offline_copy") == name + ".gz"}
+        # A restored receipt and its Git-only counterpart must contribute
+        # identically, regardless of the availability of a packed copy.
+        archived = {base/Path(name).name for name in catalog(BASE.parents[1])
+                    if Path(name).parent == Path("docs/verification") and Path(name).match("v0*.json")}
     for path in sorted(paths | archived):
         if 'index' in path.name or 'performance' in path.name:
             continue
