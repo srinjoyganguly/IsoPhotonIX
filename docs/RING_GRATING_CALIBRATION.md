@@ -537,3 +537,31 @@ A [second-order recurrence](verification/pair-turn01.md) predicts each complex b
 Each denominator represents 15 qualified peaks at three correlated gate positions. Nine excluded cases per fit remain in the data. At eight blocks the second-order fit has three unstable predictions. At twelve, the worst unseen block error is 0.000657 of the incident amplitude and the largest phase error is 0.01326 rad. This supports using more of the early history at known peak wavelengths. It does not identify two physical modes. Test [the full band](verification/band-turn01.md) next.
 
 Run `python -m scripts.pair_turn01 NEW.gz` from the repository root. Within each case, wavelength precedes gate shift. Each row lists eligibility, fit conditions, maximum held error, signed power and phase differences and the four pass flags. The fit conditions store the singular value ratio, minimum and maximum root moduli, independently verified error or null, and validity. `test_pair_turn01.py` independently solves the equivalent real system for every case.
+
+### Recovering the spectrum from a shortened time series
+
+**The first passing second-order fit uses 20 complete blocks.** For the central partition this is a cutoff at 1861.5 µm/c of a requested 3200 µm/c. The first-order fit needs 28 among the tested lengths. All native simulations ran for their full duration. The truncated inputs contain only the earlier drop fields and the matched incident spectrum. No peak positions were supplied during prediction.
+
+The [original](verification/band-turn01.md) and [extended](verification/extent-turn01.md) studies each cover 1,003 samples per spectrum, six loaded geometries and three correlated choices of boundary. The table counts failed wavelength tests among 17,952 eligible for power. Of these 17,244 are also eligible for phase. Separate peak comparisons use 45 eligible maxima out of 54. A power pass at a fixed wavelength can coexist with a phase failure when comparing two distinct maxima.
+
+| Blocks | One previous block, failed samples | Two previous blocks, failed samples | Two previous blocks, failed peak phase | Largest root modulus for two |
+|---:|---:|---:|---:|---:|
+| 12 | 533 | 847 | 4 | 1.09453 |
+| 16 | 294 | 300 | 0 | 1.01687 |
+| 20 | 69 | 0 | 0 | 0.99642 |
+| 24 | 3 | 0 | 0 | 0.98550 |
+| 28 | 0 | 0 | 0 | 0.98168 |
+
+All 300 failures at 16 blocks are unstable roots on r24 at zero or quarter-cell placement. None was clipped. At 20 blocks the largest absolute pointwise power error is 0.005118, the largest phase error 0.01556 rad and the largest error in the unseen field or remainder is 0.001472 of the incident amplitude. At independently selected maxima the largest displacement is 0.10 nm, power error 0.003568 and phase error 0.09538 rad. No mesh, vendor or stopping-rule qualification follows. The comparisons use an existing set of six simulated devices.
+
+Run the following commands again with `--long` appended to each and fresh directories. The two forecast runs take only the shortened inputs. The replay of the full response checks the signed partition and the three original peak targets.
+
+```sh
+python -m scripts.band_turn01 extract datasets PREFIX
+python -m scripts.band_turn01 forecast PREFIX FIRST
+python -m scripts.band_turn01 forecast PREFIX SECOND
+diff -qr FIRST SECOND
+python -m scripts.band_turn01 score datasets REPORT.gz --forecasts FIRST
+```
+
+[12/16 results](verification/band-turn01.json.gz) and [20/24/28 results](verification/extent-turn01.json.gz) include forecast file digests. Each case lists shifts −1, 0, +1. The three count rows give eligible bins, eligible misses and misses before exclusions in order of fit, held field, power and phase. Joint counts use the union of eligible misses. Extrema give wavelength index and value for eligible power, phase and field, ineligible power and phase, then the largest modulus. Peak data give observed and predicted indices, signed wavelength, power and phase errors, phase eligibility, predicted amplitude check and original peak qualification.
