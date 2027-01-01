@@ -41,3 +41,20 @@ class Guard(unittest.TestCase):
             np.savez(second,output=[3])
             with self.assertRaises(ValueError):
                 identical(first,second)
+
+    def test_shared_nodes_only(self):
+        from scripts.fields_span01 import differences
+        def grid(n):
+            a=np.ones((5,6,3,2*n),complex)
+            return dict(upper_x_edges_um=np.arange(4),upper_y_edges_um=np.arange(-n,n+1),
+                        port_y_edges_um=np.arange(4),port_z_edges_um=np.arange(3),
+                        wavelength_um=np.arange(5),reference=a,device=a.copy(),
+                        guide=np.ones((5,6,3,2),complex))
+        a,b=grid(2),grid(4)
+        b["device"][...,:2]=-100
+        b["reference"][:,:3]*=1j
+        d=differences(a,b)
+        self.assertTrue(all(not any(row) for name,row in d.items() if name!="referenceE"))
+        np.testing.assert_allclose(d["referenceE"],np.sqrt(2))
+        b["upper_y_edges_um"][3]=1
+        self.assertRaises(AssertionError,differences,a,b)
