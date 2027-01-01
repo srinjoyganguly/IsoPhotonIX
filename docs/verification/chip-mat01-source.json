@@ -1,0 +1,25 @@
+{
+ "archive": "https://github.com/lukasc-ubc/SiP-variability/tree/b96e26205358fef3215b9ea7316120d2fc388595/datasets",
+ "readme": "c608d020c294f87471b1e05c45575ac3263449f8",
+ "license": "1c258977e53b6f9494fee0abe301abe6b62a8425",
+ "parent": "bec6581558949e6aaf8e577cbe0287de4da2dd5af2ff812248737a7ecaaf0094",
+ "sources": [
+  {
+   "archive": "A1-waferS3-1-chip10_1st_run_TE_in_2_out_1_3.zip",
+   "sha256": "fea99e2229aeb8098e0c83c9f65bcdcc442732cb18fe3dcfb972cc73eea133da",
+   "bytes": 67677677
+  },
+  {
+   "archive": "A1S3Chip13_2014_03_08.zip",
+   "sha256": "c6a796c19f0bd7db6dbc676f152e6c3ec863e70642eba4aa494414316b297973",
+   "bytes": 45268060
+  },
+  {
+   "archive": "SiEPIC_A1_371_Rings_New.zip",
+   "sha256": "d4f4c0c0697f2964fbc826fb44cd0b9784084ddf32474ac8e53082d30d6b9d69",
+   "bytes": 229666515
+  }
+ ],
+ "reason": "A1 two-chip transfer with the earlier A4 dip criteria. No optical power values inspected. Chip10 has 371 labelled x,y positions. Chip13 has 369 serial IDs with no coordinate mapping, including 13 scans lacking the common 7001-sample metadata axes. The 2014_02_19 analysis directory covers another acquisition. The published GDS top cell holds one label. No transfer by assumed ordering. Check the alternate 2013-10-13 archive for independent coordinate labels. Never derive correspondence from measured dip positions.",
+ "access": "Require published Git LFS digests before reading metadata. No inclusion of raw records, unrelated instrument configuration or claims of validated independent wafers. Measure only if units, channel conventions and coordinates can be established or explicitly isolated as assumptions. If no match, register explicit alternatives before reading power values."
+}
