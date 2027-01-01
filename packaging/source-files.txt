@@ -623,6 +623,9 @@ setup.py
 src/isophotonix/__init__.py
 src/isophotonix/__main__.py
 src/isophotonix/_resources.py
+src/isophotonix/_thermal_example.py
+src/isophotonix/_thermal_report.py
+src/isophotonix/_thermal_tolerance.py
 src/isophotonix/beamz_setup.py
 src/isophotonix/cavity.py
 src/isophotonix/circuit.py
@@ -646,6 +649,7 @@ src/isophotonix/queue.py
 src/isophotonix/resonances.py
 src/isophotonix/routing.py
 src/isophotonix/sweeps.py
+src/isophotonix/thermal_ellipsometry.py
 src/isophotonix/vector_cell.py
 src/isophotonix/wave_optics.py
 src/photonics_workbench/__init__.py
@@ -683,6 +687,7 @@ tests/test_source_distribution.py
 tests/test_spectral_archive.py
 tests/test_strip_mode_area.py
 tests/test_strip_mode_sweep.py
+tests/test_thermal_product_mat01.py
 tests/test_upper_ring_network.py
 tests/test_vector_eme.py
 tests/test_vector_periodic_cell.py
