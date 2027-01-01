@@ -5,6 +5,22 @@ import unittest
 
 @unittest.skipUnless(find_spec("scipy"), "uses the sparse guide eigensolver")
 class QuarterAudit(unittest.TestCase):
+    def test_trajectory_comparison_checks_dtype_sign_and_members(self):
+        from io import BytesIO
+        import numpy as np
+        from scripts.review_quarter_recovery import compare_arrays
+        def sample(**arrays):
+            f = BytesIO()
+            np.savez(f, **arrays)
+            f.seek(0)
+            return np.load(f,allow_pickle=False)
+        with sample(x=[0.]) as a, sample(x=[-0.]) as signed, sample(x=[0]) as integer, sample(y=[0.]) as other:
+            self.assertEqual(compare_arrays(a,a)["mismatched"],[])
+            self.assertEqual(compare_arrays(a,signed)["mismatched"],["x"])
+            self.assertEqual(compare_arrays(a,integer)["mismatched"],["x"])
+            with self.assertRaises(ValueError):
+                compare_arrays(a,other)
+
     def test_audit_preserves_original_protocol(self):
         from scripts import review_quarter01 as q
         source = getsource(q.old.audit)
