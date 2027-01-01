@@ -1,0 +1,6 @@
+{
+ "prior":"The domain test passed 304 of 304 odd span observations. All 306 even points and span centres disagreed with the direct field, max 0.03617 at r16. Keep this raw-amplitude failure. No numerical correction of even product outputs.",
+ "hypothesis":"Adjacent-node averaging followed by interpolation back onto a vacuum node multiplies both propagation directions by cos^2(beta/2) = 1 - 4 sin^2(pi f/(2r)) at Courant 1/2. Test the unmodified even/odd acquisitions at 0.97 against that formula, retaining 1e-10 relative tolerance. Compare both even terminals separately.",
+ "device":"At r320 repeat the 45 C centred 224 nm control with live fields and the existing point monitor, both stages and windows. Keep all archived tests. Require exact monitor replay, amplitude divided by this frequency-specific factor within 1e-10 of the live field relative to peak, r and t within 1e-10 absolute and identical 0.002 decisions with and without the factor. In the separate r192 heating example quantify the effect of changing the reference alone on absorbed power. No claim of correction to the in-film spatial profile.",
+ "time_worker":"2fe80ca1cdd3249d5cf3dbe7388b463202c82d1dca4437b52426bcb53628d282"
+}
