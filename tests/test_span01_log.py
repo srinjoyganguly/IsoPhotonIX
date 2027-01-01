@@ -27,6 +27,17 @@ class Guard(unittest.TestCase):
             result=identical(first,second)
             self.assertFalse(result["upper"]["same"])
             self.assertTrue(result["output"]["same"])
+            diff=result["upper"]["difference"]
+            self.assertEqual(diff["changed_bits_in_elements"],1)
+            self.assertEqual(diff["unequal_values"],0)
+            from scripts.audit_span01 import difference
+            x=np.ones(65537,dtype=np.float32)
+            y=x.copy()
+            y[-1]=np.nextafter(x[-1],np.float32(2))
+            record=difference(x,y)
+            self.assertEqual(record["unequal_values"],1)
+            self.assertEqual(record["max_abs_change"],2**-23)
+            self.assertTrue(difference(x,y.astype(float))["incompatible"])
             np.savez(second,output=[3])
             with self.assertRaises(ValueError):
                 identical(first,second)

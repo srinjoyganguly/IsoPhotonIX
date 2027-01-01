@@ -98,6 +98,25 @@ def acquisition(path,logs,name,tag,report):
     return dict(captures=captures,processes=checks,allocation_clean=True)
 
 
+def difference(a,b):
+    """Diagnostics only. Even a one-bit difference still fails exact repeatability."""
+    if a.dtype!=b.dtype or a.shape!=b.shape:
+        return dict(incompatible=True)
+    changed=0
+    n=0
+    peak=largest=0.
+    for pos in range(0,a.size,65536):
+        x,y=(v.flat[pos:pos+65536] for v in (a,b))
+        require(np.isfinite(x).all() and np.isfinite(y).all(),"Nonfinite diagnostic")
+        changed+=int(np.any(x.view(np.uint8).reshape(len(x),-1)!=y.view(np.uint8).reshape(len(y),-1),axis=1).sum())
+        n+=int(np.count_nonzero(x!=y))
+        dt=np.result_type(x.dtype,np.float64)
+        peak=max(peak,float(np.max(abs(x.astype(dt)))))
+        largest=max(largest,float(np.max(abs(x.astype(dt)-y.astype(dt)))))
+    return dict(elements=a.size,changed_bits_in_elements=changed,unequal_values=n,
+                peak_abs_first=peak,max_abs_change=largest)
+
+
 def identical(first,second):
     with np.load(first,allow_pickle=False) as a,np.load(second,allow_pickle=False) as b:
         require(len(a.files)==len(b.files)==len(set(a.files)) and set(a.files)==set(b.files),"Different exports")
@@ -111,6 +130,7 @@ def identical(first,second):
             rows[k]=dict(first=old,same=bool(equal and old==new))
             if not rows[k]["same"]:
                 rows[k]["repeat"]=new
+                rows[k]["difference"]=difference(x,y)
         return rows
 
 
@@ -173,6 +193,7 @@ def compare_partial(root,data,clean):
     steps=meta["performance"]["measured_windows"]
     saved=prev/(device+"-resume")
     result={}
+    differences={}
     with np.load(live/(device+".npz"),allow_pickle=False) as output:
         for k in ("upper","output","energy_history"):
             arr=output[k]
@@ -186,8 +207,10 @@ def compare_partial(root,data,clean):
                     a,b=raw[k],arr[i]
                     same=(a.dtype==b.dtype and a.shape==b.shape and a.tobytes()==b.tobytes())
                     result.setdefault(str(w["end"]),{})[k]=same
+                    if not same:
+                        differences.setdefault(str(w["end"]),{})[k]=difference(a,b)
             del arr
-    return dict(reference=fields,windows=result,
+    return dict(reference=fields,windows=result,differences=differences,
                 all_available_bytes_equal=all(row["same"] for row in fields.values())
                     and all(all(r.values()) for r in result.values()))
 
