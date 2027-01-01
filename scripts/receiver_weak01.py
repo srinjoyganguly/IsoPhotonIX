@@ -9,7 +9,8 @@ import numpy as np
 from scripts import mirror_weak01 as mirror, wire_weak01 as wire
 
 PLAN = "899fec7d5b79a0e789e65e7da6f1b642cb919404cf0f9204432d98efa7e82812"
-ROOT = Path("datasets/weak01/receiver")
+RULE = "062f112eb4839bb0a2b4e21c05c8051a262102a2eb1e9b78403cd39adaccde99"
+ROOT = Path("datasets/weak01/receiver-repeat")
 X = (-1.25,1.25)
 
 
@@ -154,9 +155,9 @@ def solve(mp,s,row,d):
             sim.load_flux_data(p,stored)
             return mp.get_fluxes(p)[0]
 
-        def coef(p,h):
+        def coef(p,h,tol=1e-10):
             q = sim.get_eigenmode_coefficients(p,[1],eig_resolution=h,
-                            eig_parity=mp.EVEN_Y+mp.EVEN_Z,eig_tolerance=1e-10)
+                            eig_parity=mp.EVEN_Y+mp.EVEN_Z,eig_tolerance=tol)
             return abs(q.alpha[0,0,0])**2,q.kpoints[0].x
 
         powers = abs(d["native_alpha"][:,:,0])**2
@@ -170,16 +171,22 @@ def solve(mp,s,row,d):
         result = []
         for h in (64,80):
             rows = mode(mp,s,sim,h,w)
-            a = np.zeros((2,2,3))
-            for i in (0,1):
-                for j,p in enumerate(one):
-                    net = load(p,pack(mp,p,X[j],r,d["pairs"][i][j]))
-                    P,k = coef(p,h)
-                    a[i,j] = P,net/d["net"][i,j]-1,k/(rows[0][0]*FREQ)-1
-            z = np.abs(a[:,:,1:]).max(axis=(0,1))
-            if not (z[0]<=1e-8 and z[1]<=1e-5 and a[:,:,0].min()>0):
-                raise ValueError(("Coefficient replay",a))
-            result.append(dict(rows=rows,p=a[:,:,0].tolist(),errors=z.tolist()))
+            def project(tol):
+                a = np.zeros((2,2,3))
+                for i in (0,1):
+                    for j,p in enumerate(one):
+                        net = load(p,pack(mp,p,X[j],r,d["pairs"][i][j]))
+                        P,k = coef(p,h,tol)
+                        a[i,j] = P,net/d["net"][i,j]-1,k/(rows[0][0]*FREQ)-1
+                z = np.abs(a[:,:,1:]).max(axis=(0,1))
+                if not (z[0]<=1e-8 and a[:,:,0].min()>0):
+                    raise ValueError(("Coefficient replay",a))
+                print(r,w,h,tol,z,flush=True)
+                return dict(p=a[:,:,0].tolist(),errors=z.tolist(),ok=bool(z[1]<=1e-5))
+            v = project(1e-10)
+            if not v["ok"]:
+                v = dict(**project(1e-12),initial=v)
+            result.append(dict(rows=rows,**v))
     finally:
         sim.reset_meep()
     return dict(stride=stride,replay=diff,one=result)
@@ -232,7 +239,8 @@ def review(s,old,rows):
         for i,z in enumerate(group):
             expected = [complex(*z[j]) for j in ("Meep_r","Meep_t")]+[z["calibrated_modal_T"]]
             np.testing.assert_allclose([*waves[0,k,i,:2,1],T[0,0,k,i,1]],expected,atol=1e-12,rtol=0)
-    results = [[metrics(w,t) for t in u] for w,u in zip(waves,T)]
+    valid = [True]+[all(d["one"][i//2 if h<0 else h]["ok"] for i,d in enumerate(rows)) for h in (-1,0,1)]
+    results = [[metrics(w,t) if ok else None for t,ok in zip(u,valid)] for w,u in zip(waves,T)]
     return dict(real=waves.real.tolist(),imag=waves.imag.tolist(),factors=factor.tolist(),checks=results)
 
 def study(mp,s,cmd,args):
@@ -241,7 +249,9 @@ def study(mp,s,cmd,args):
     p = m.DOC/"receiver-weak01.json"
     if m.sha(p)!=PLAN or any(m.sha(k)!=v for k,v in m.read(p)["pins"].items()):
         raise ValueError("Protocol")
-    key = dict(plan=PLAN,worker=m.sha(__file__))
+    if m.sha(m.DOC/"tolerance-weak01.json")!=RULE:
+        raise ValueError("Rule")
+    key = dict(plan=PLAN,worker=m.sha(__file__),rule=RULE)
     old = json.loads(gzip.decompress((m.DOC/"sheet-weak01.json.gz").read_bytes()))
     ROOT.mkdir(exist_ok=True)
     marker = ROOT/"pilot.json"
