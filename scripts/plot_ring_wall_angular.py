@@ -1,8 +1,12 @@
 """Render the registered comparison of angular wall harmonics and external ring power."""
 import argparse
+import gzip
+import hashlib
 import json
 from pathlib import Path
 import numpy as np
+
+from backend.dataset_catalog import required_report_bytes
 from scripts.plot_registered_calibration import ROOT,digest
 
 
@@ -12,7 +16,11 @@ def render(receipt,output,manifest=None):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import ScalarFormatter
 
-    study=json.loads(receipt.read_bytes());rows=study['conclusions']['ratios']
+    raw=required_report_bytes(receipt)
+    if receipt.suffix=='.gz':
+        raw=gzip.decompress(raw)
+    study=json.loads(raw)
+    rows=study['conclusions']['ratios']
     fig,axes=plt.subplots(1,2,figsize=(9.8,4.9),sharey=True,layout='constrained')
     fig.suptitle('Does the sampled wall explain the return-power trend?',x=.05,ha='left',weight='semibold',fontsize=16)
     offsets=[-.18,0,.18];colors=['#133746','#007988','#AB522E'];markers=['D','o','s']
@@ -41,7 +49,7 @@ def render(receipt,output,manifest=None):
     with Image.open(output) as im:im.verify()
     with Image.open(output) as im:dims=list(im.size)
     if manifest:
-        result=dict(input_sha256=digest(receipt),source_sha256=digest(Path(__file__)),sha256=digest(output),bytes=output.stat().st_size,
+        result=dict(input_sha256=hashlib.sha256(raw).hexdigest(),source_sha256=digest(Path(__file__)),sha256=digest(output),bytes=output.stat().st_size,
             dimensions=dims,matplotlib=matplotlib.__version__,local_path=str(output.resolve().relative_to(ROOT)),
             scope='Measured four-port power ratios at each device central maximum. The two squared m=24 geometry proxies share only an ordering test, with no fitted absolute scale or electromagnetic power interpretation.')
         manifest.write_text(json.dumps(result,indent=2)+'\n')

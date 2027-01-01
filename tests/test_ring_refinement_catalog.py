@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from backend.dataset_catalog import required_report_bytes
 from backend.ring_refinement_evidence import measured_ring_catalog, measured_ring_spectrum
 
 
@@ -43,7 +44,7 @@ class RingSpectrumTests(unittest.TestCase):
         self.assertGreater(model["peak_edge_fraction"],model["edge_limit"])
         for filename,identity in model["source_sha256"].items():
             source=ROOT/"docs/verification"/filename
-            self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),identity)
+            self.assertEqual(hashlib.sha256(required_report_bytes(source)).hexdigest(),identity)
         fine=model["contrasts"][1]
         self.assertAlmostEqual(fine["observed_nm"],-5.3,8)
         self.assertAlmostEqual(fine["straight_nm"],-9.40824,4)

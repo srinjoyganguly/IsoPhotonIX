@@ -66,6 +66,8 @@ class DistributionGovernance(unittest.TestCase):
                 ("v011-fdtdx-coupler-gpu","249c2f4db5a676c7b5c7852894feffbaf8e4e0eadb0a21b4015863997c6dcfd3"),
                 ("v011-fdtdx-splitter-gpu","9d9e146e1695edbcefb5c73d6e082180808a25026d3880033d5f4fbec61888df"),
                 ("project-modal-gpu-physics","bd4815dc3506cb544f7a4690917d7732cc005bb5f9a2ae6074e1c6af67deb508"),
+                ("ring-three-mesh-bend","5a80aa43606e07ea25dd0b603976105a7022562bebfd59491afece522928b5bb"),
+                ("ring-wall-angular","1d18815bc5fcd5fb68378a0a40b8ef2e7986bcae0d8dbfa3577919b93b34382a"),
                 ("v011-fdtdx-yee-coupler-cpu12","13c860c00b8397c9fc49a84803aa1377df5628ed0253228518f500056d88a302"),
                 ("v011-fdtdx-yee-coupler-cpu16","3f34154316adcd4d9d290b275879c0f8f11d8312a94e90498498ac30737c52b3"),
                 ("v014-splitter-polygon-matrix-gui16","cafad34729421c09ec16e6daed28253d45dcd3382dfd2d7703ba21c17309bdf2"),

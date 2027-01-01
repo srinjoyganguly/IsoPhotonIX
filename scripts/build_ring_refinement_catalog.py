@@ -5,6 +5,12 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from backend.dataset_catalog import required_report_bytes
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/"docs/verification"
@@ -21,7 +27,9 @@ def row(value):
 
 def phase_mechanisms():
     paths=[BASE/name for name in ("ring-three-mesh-guide-shifts.json","ring-three-mesh-bend.json","ring-first-pass-arc.json.gz")]
-    straight,bend,arc=[json.loads(gzip.decompress(p.read_bytes()) if p.suffix==".gz" else p.read_bytes()) for p in paths]
+    records={p:required_report_bytes(p) for p in paths}
+    straight,bend,arc=[json.loads(gzip.decompress(data) if p.suffix==".gz" else data)
+                       for p,data in records.items()]
     contrasts=[]
     for old,new in ((20,24),(24,28)):
         k=f"r{old}_to_r{new}"
@@ -41,7 +49,7 @@ def phase_mechanisms():
     if len(set(clipped))!=1 or len(total)!=1:raise ValueError("The paired mesh windows cannot share the same label.")
     return dict(contrasts=contrasts,window_count=total.pop(),clipped_window_count=clipped[0],edge_limit=.20,quarter_limit_nm=.30,
         peak_edge_fraction=max(max(q["left_edge_to_peak"],q["right_edge_to_peak"]) for r in windows for w in r for q in w["probes"]),
-        source_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
+        source_sha256={p.name:hashlib.sha256(data).hexdigest() for p,data in records.items()})
 
 
 def build():
