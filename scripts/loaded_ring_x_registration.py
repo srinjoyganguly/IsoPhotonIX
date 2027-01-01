@@ -16,7 +16,20 @@ SOURCE_KEYS=('source_E','source_H','source_offset_E','source_offset_H')
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def registered_input(path):
+    # Frozen workers carry the original files without the checkout catalogue.
+    path=Path(path)
+    if path.name.endswith('-t3200-reciprocal-wall.json') and (ROOT/'docs/datasets/manifest.json').is_file():
+        from backend.dataset_catalog import historical_report_bytes
+        data=historical_report_bytes(path)
+        if data is None:raise FileNotFoundError(path)
+        return data
+    return path.read_bytes()
+
+
 def digest(path):
+    if Path(path).name.endswith('-t3200-reciprocal-wall.json'):
+        return hashlib.sha256(registered_input(path)).hexdigest()
     with Path(path).open('rb') as stream:
         return hashlib.file_digest(stream,'sha256').hexdigest()
 
@@ -32,7 +45,7 @@ def key(mesh,role,scale=1):
 
 def archive(mesh):
     path=ROOT/f'docs/verification/v014-ring3d-lumerical-r{mesh}-t3200-reciprocal-wall.json'
-    return json.loads(path.read_bytes()),path
+    return json.loads(registered_input(path)),path
 
 
 def configuration(mesh,role,scale=1):

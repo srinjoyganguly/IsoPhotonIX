@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
+from scripts.loaded_ring_x_registration import registered_input
 
 
 def sha(content):return hashlib.sha256(content).hexdigest()
@@ -48,7 +49,7 @@ def inputs(root, direction=False):
               'v014-ring3d-lumerical-r20-t3200-reciprocal-wall','v014-ring3d-lumerical-r24-t3200-reciprocal-wall',
               'v014-ring-memory-lumerical-r24-reciprocal','isolated-ring-vendor-references'):
         p=docs/(n+'.json')
-        if not p.is_file():raise FileNotFoundError(p)
+        if not p.is_file():registered_input(p)
         seen.add(p.relative_to(root))
     if direction:
         seen.update(Path('docs/verification')/n for n in ('loaded-ring-direction-protocol.json','loaded-ring-direction-analysis-protocol.json'))
@@ -61,7 +62,7 @@ def freeze(root,directory,direction=False):
     stage.mkdir();files=inputs(root,direction);hashes={}
     with ZipFile(zip_path,'x',compression=ZIP_DEFLATED) as z:
         for p in files:
-            b=(root/p).read_bytes();hashes[p.as_posix()]=sha(b)
+            b=registered_input(root/p);hashes[p.as_posix()]=sha(b)
             target=stage/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(b)
             info=ZipInfo(p.as_posix());info.compress_type=ZIP_DEFLATED;z.writestr(info,b)
         manifest={'files':hashes,'git_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),

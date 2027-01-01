@@ -10,6 +10,19 @@ from scripts.diagnose_ring_stability import rejection_for
 
 
 class RingArchive(unittest.TestCase):
+    def test_reciprocal_registration(self):
+        from scripts.loaded_ring_x_registration import ROLES, archive, configuration, digest
+        root = Path(__file__).resolve().parents[1]
+        timing = json.loads(gzip.decompress((root/"docs/verification/v014-gpu-performance.json.gz").read_bytes()))
+        cases = []
+        for mesh in (20,24):
+            _, path = archive(mesh)
+            self.assertEqual(digest(path), timing["source_sha256"][path.name])
+            cases.extend(configuration(mesh, role) for role in ROLES)
+        # Pre-archive configuration fingerprint including both reference planes.
+        self.assertEqual(hashlib.sha256(json.dumps(cases,sort_keys=True).encode()).hexdigest(),
+                         "30263616257a43b1098a66fe95911945fffd53a12db3f58d5808e21a7aac0a4c")
+
     def test_original_measurements_and_rejection(self):
         root = Path(__file__).resolve().parents[1]
         base = root/"docs/verification"

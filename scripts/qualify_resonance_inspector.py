@@ -13,7 +13,7 @@ from backend.dataset_catalog import analysis_archive
 from backend.resonance import C_UM_THZ, SKIND, inspect_spectrum, normalize_spectrum
 from backend.resonance_io import recorded_catalog, recorded_spectrum
 from scripts.loaded_ring_poles import BAND_UM, SPECTRAL_WAVES
-from scripts.loaded_ring_x_registration import archive
+from scripts.loaded_ring_x_registration import archive, digest as registration_digest
 from scripts.qualify_loaded_ring_poles import positive_dft_channels
 
 PROTOCOL = Path('docs/verification/resonance-inspector-protocol.json')
@@ -116,7 +116,7 @@ def measured_history(mesh, historical):
                        (new,historical['old_8sigma_dense_windows'][-1]['peak_um'])]:
         if abs(row['principal_feature']['wavelength_um']-saved)>1e-9:
             raise ValueError('Previously registered spectral extremum mismatch.')
-    return {'native_archive_sha256':digest(source),'native_record_sha256':digest(receipt),
+    return {'native_archive_sha256':digest(source),'native_record_sha256':registration_digest(receipt),
             'coarse_8sigma':old,'same_fields_dense_8sigma':new}
 
 
