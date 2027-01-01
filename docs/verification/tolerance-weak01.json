@@ -1,0 +1,7 @@
+{
+ "trigger": "27b9d05 first 32/500 replay failed relative k by +0.58614841 despite <=2.23e-16 net flux error. Diagnostic at h80 gave n=2.35401649 (coefficient) and 1.48410860 (signed eigenfield). Both automatic and every-step flux monitors, before and after the signed solve, returned the former. Order and stride do not explain this discrepancy.",
+ "rule": "Retain all original 1e-10 coefficients and k errors. In each failing h arm repeat at eig_tolerance=1e-12 matching the signed eigenfield solve. Hold its geometry, parity, monitor, band, h, both epochs, both planes and all gates. A rescued projection is a diagnostic only. Withhold any score that relies on unverified coefficients. Preserve matched 2r and fixed h studies separately.",
+ "failure": "f88018e0f0b51b236e5719de8565112b9e25503b0144dd12d128851173fe9698",
+ "worker": "70b0ebc4182b777670077cf07a9f39b63f49332a12b17aa147307000fa5be611",
+ "plan": "899fec7d5b79a0e789e65e7da6f1b642cb919404cf0f9204432d98efa7e82812"
+}
