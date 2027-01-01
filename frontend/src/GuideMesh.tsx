@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {request} from './api';
 import './guideMesh.css';
 
@@ -66,6 +66,38 @@ function save(d:Trace,line:Profile,format:'csv'|'json'){
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 
+type Marks = {a?:number;b?:number};
+function interval(line:Profile,marks:Marks){
+  const {a,b}=marks;
+  if(a===undefined||b===undefined||a===b)return null;
+  const lo=Math.min(a,b),hi=Math.max(a,b);
+  const delta=line.fine.ey.map((v,j)=>v-line.coarse.ey[j]);
+  const selected=delta.slice(lo,hi+1);
+  const difference=Math.hypot(...selected);
+  const fine=Math.hypot(...line.fine.ey.slice(lo,hi+1));
+  const total=Math.hypot(...delta);
+  const peak=Math.max(...selected.map(Math.abs));
+  return {a,b,lo,hi,peak,peakIndex:lo+selected.findIndex(v=>Math.abs(v)===peak),
+    span:line.position[hi]-line.position[lo],count:selected.length,
+    rms:difference/Math.sqrt(selected.length),
+    relative:fine>0?difference/fine:null,share:total>0?(difference/total)**2:null};
+}
+
+function saveInterval(line:Profile,range:NonNullable<ReturnType<typeof interval>>){
+  const {axis,position,fixed,coarse,fine}=line;
+  const {a,b,lo,hi}=range;
+  const rows=['sample,marker,x_um,y_um,z_um,coarse_cells_per_um,fine_cells_per_um,actual_fs,coarse_Ey_au,fine_Ey_au,fine_minus_coarse_au'];
+  for(let j=lo;j<=hi;j++){
+    rows.push([j,j===a?'A':j===b?'B':'',axis==='x'?position[j]:fixed,axis==='y'?position[j]:0,
+      0,coarse.resolution,fine.resolution,fine.actual_fs,coarse.ey[j],fine.ey[j],fine.ey[j]-coarse.ey[j]].join(','));
+  }
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([rows.join('\r\n')+'\r\n'],{type:'text/csv'}));
+  link.download=['guide',coarse.id,fine.id,axis,fixed,'A'+a,'B'+b].join('-')+'.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+
 function Profiles({data}:{data:Trace}){
   const rows=profiles(data);
   const [active,setActive]=useState(0);
@@ -106,16 +138,31 @@ function Plot({data:d,line}:{data:Trace;line:Profile}){
   const largest=Math.max(...diff.map(Math.abs));
   const xAt=(k:number)=>k*6;
   const yAt=(row:number,v:number)=>row===2?242-39*v/(largest||1):92-76*v/(peak||1);
+  const slider=useRef<HTMLInputElement>(null);
+  const [marks,mark]=useState<Marks|null>(null);
+  const range=marks&&interval(line,marks);
+  const next=marks&&!range?(marks.a===undefined?'A':'B'):null;
+  const pick=(j:number)=>{
+    if(next==='A')mark({a:j});
+    if(next==='B'&&j!==marks?.a)mark({...marks,b:j});
+  };
+  const focusCursor=()=>slider.current?.focus({preventScroll:true});
   const sample=(client:number,svg:SVGSVGElement)=>{
     const box=svg.getBoundingClientRect();
-    select(Math.min(100,Math.max(0,Math.round(100*(client-box.left)/box.width))));
+    return Math.min(100,Math.max(0,Math.round(100*(client-box.left)/box.width)));
   };
   return <>
     <div className="mesh-summary">
       <span>Relative L2<b>{percent(m.relative_l2)}</b></span>
       <span>Mean-square change<b>{percent(m.relative_mean_square)}</b></span>
       <span>Largest |ΔEy|<b>{fmt(m.maximum_abs)} a.u.</b></span>
-      <button onClick={()=>select(m.maximum_index)}>Go to maximum</button>
+      <div className="mesh-tools">
+        <button type="button" onClick={()=>{select(m.maximum_index);focusCursor();}}>Go to maximum</button>
+        <button type="button" aria-pressed={marks!==null} onClick={()=>{
+          mark(marks?null:{});
+          if(!marks)focusCursor();
+        }}>Measure interval</button>
+      </div>
     </div>
     <div className="mesh-legend">
       <b>Ey (a.u.) along {axis} (µm) · {plane} µm</b>
@@ -127,14 +174,21 @@ function Plot({data:d,line}:{data:Trace;line:Profile}){
       <div className="mesh-axis">{[peak,0,-peak,largest,0,-largest].map((v,k)=>
         <span key={k} style={{top:[16,92,168,203,242,281][k]/3+'%'}}>{v?Number(v.toPrecision(3)):0}</span>)}</div>
       <svg role="img" aria-label={'Ey on two meshes along '+axis+' at '+plane+' µm and fine minus coarse below'} viewBox="0 0 600 300" preserveAspectRatio="none"
-        onPointerMove={e=>{if(e.pointerType==='mouse'||e.buttons)sample(e.clientX,e.currentTarget);}}
-        onPointerDown={e=>sample(e.clientX,e.currentTarget)}>
+        onPointerMove={e=>{if(e.pointerType==='mouse'||e.buttons)select(sample(e.clientX,e.currentTarget));}}
+        onPointerDown={e=>select(sample(e.clientX,e.currentTarget))}
+        onClick={e=>{const j=sample(e.clientX,e.currentTarget);select(j);pick(j);}}>
         <rect y="197" width="600" height="90" fill="#191f35"/>
         {drawn&&<g className="mesh-core" aria-hidden="true">
           <rect x={(1+edges[0])*300} y="8" width={(edges[1]-edges[0])*300} height="280" fill="#6ea7ff" opacity=".085"/>
           {edges.map(y=><path key={y} d={'M'+(1+y)*300+' 8v280'} stroke="#76a9e8" strokeDasharray="2 4"/>)}
         </g>}
         {ticks.map((t,k)=><path key={t} d={'M'+k*600/(ticks.length-1)+' 8v280'} stroke="#30445c" className="mesh-grid-line"/> )}
+        {marks&&<g className="mesh-markers" aria-hidden="true" pointerEvents="none">
+          {range&&<rect x={xAt(range.lo)} y="8" width={xAt(range.hi-range.lo)} height="280" fill="#f4cd75" opacity=".10"/>}
+          {[marks.a,marks.b].map((j,k)=>j===undefined?null:
+            <path key={k} d={'M'+xAt(j)+' 8v280'} stroke="#ffd27c" strokeWidth="2"
+              strokeDasharray={k?'2 3':undefined} vectorEffect="non-scaling-stroke"/>)}
+        </g>}
         {[16,92,168,203,242,281].map(y=><path key={y} d={'M0 '+y+'h600'} stroke={y===92||y===242?'#728096':'#294057'}/>)}
         {all.map((row,k)=><polyline key={k} fill="none" stroke={colour[k]} vectorEffect="non-scaling-stroke"
           strokeWidth={k===0?2.7:1.8} strokeDasharray={k===0?'6 4':undefined}
@@ -142,15 +196,49 @@ function Plot({data:d,line}:{data:Trace;line:Profile}){
         <path d={'M'+xAt(i)+' 8v280'} stroke="#e7f4ff" strokeDasharray="4 3" vectorEffect="non-scaling-stroke"/>
       </svg>
       {all.map((row,k)=><i key={k} style={{left:i+'%',top:yAt(k,row[i])/3+'%',background:colour[k]}}/>)}
+      {[marks?.a,marks?.b].map((j,k)=>j===undefined?null:
+        <span key={k} className={'mesh-pin'+(k?' second':'')} aria-hidden="true"
+          style={{left:j+'%',transform:j>50?'translateX(-100%)':undefined}}>{k?'B':'A'}</span>)}
       <strong>ΔEy · fine − coarse</strong>
       <div className="mesh-ticks">{ticks.map(v=><span key={v}>{v}</span>)}</div>
-      <input type="range" min="0" max="100" step="1" value={i} aria-label={along?'Centreline sample':'Transverse sample'} aria-valuetext={axis+' '+fmt(x[i])+' micrometres'}
+      <input ref={slider} type="range" min="0" max="100" step="1" value={i}
+        onKeyDown={e=>{
+          if(e.key==='Escape')mark(null);
+          if(e.key==='Enter'&&next){e.preventDefault();if(!e.repeat)pick(i);}
+        }} aria-label={along?'Centreline sample':'Transverse sample'} aria-valuetext={axis+' '+fmt(x[i])+' micrometres'}
         onChange={e=>select(Number(e.target.value))}/>
     </div>
     <div className="mesh-probe" role="status">
       <b>{axis} {x[i].toFixed(3)} µm</b>
       {['Coarse','Fine','ΔEy'].map((s,k)=><span key={s} style={{color:colour[k]}}>{s} {fmt(all[k][i])}</span>)}
     </div>
+    {marks&&<div className="mesh-interval" role="group" aria-label="Interval measurement">
+      <div className="mesh-mark-bar">
+        {(['a','b'] as const).map((k,j)=>{
+          const index=marks[k];
+          return <span key={k} className={next===k.toUpperCase()?'active':''}>
+            <b>{j?'B':'A'}</b> {index===undefined?'—':x[index].toFixed(3)+' µm'}
+          </span>;
+        })}
+        {next&&<button type="button" disabled={i===marks.a} onClick={()=>{pick(i);focusCursor();}}>Set {next} at cursor</button>}
+        {range&&<button type="button" onClick={()=>{mark({});focusCursor();}}>New interval</button>}
+        <button type="button" onClick={()=>mark(null)}>Clear interval</button>
+      </div>
+      {next&&<p role="status">Click the plot to set {next}, or move the slider and press Enter.{next==='B'&&' Choose a different sample from A.'}</p>}
+      {range&&<>
+        <dl className="mesh-measures" aria-live="polite">
+          <div><dt>Span · {range.count} samples</dt><dd>{fmt(range.span)} µm</dd></div>
+          <div><dt>RMS of ΔEy</dt><dd>{fmt(range.rms)} a.u.</dd></div>
+          <div><dt>Interval L2 change</dt><dd>{percent(range.relative)}</dd></div>
+          <div><dt>Share of squared ΔEy</dt><dd>{percent(range.share)}</dd></div>
+        </dl>
+        <p>Includes both endpoints. L2 uses the finer field in this interval. The share compares squared differences here with the entire line.</p>
+        <div className="mesh-actions">
+          <button type="button" onClick={()=>{select(range.peakIndex);focusCursor();}}>Go to interval maximum</button>
+          <button type="button" onClick={()=>saveInterval(line,range)}>Export interval CSV</button>
+        </div>
+      </>}
+    </div>}
     {drawn&&<p className="mesh-core-note">Drawn core · y = {fmt(edges[0])} to {fmt(edges[1])} µm</p>}
     {a.requested_fs!==undefined&&b.requested_fs!==undefined&&a.requested_fs!==b.requested_fs&&
       <p>Stop requests of {a.requested_fs} and {b.requested_fs.toFixed(6)} fs reached the same physical time on these meshes.</p>}

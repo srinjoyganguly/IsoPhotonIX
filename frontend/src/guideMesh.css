@@ -63,3 +63,33 @@
   .mesh-lines button{padding:5px 8px}
   .mesh-lines svg{height:19px}
 }
+
+.mesh-summary .mesh-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+.mesh-summary .mesh-tools button{margin:0}
+.mesh-tools button[aria-pressed=true]{border-color:#ffd27c;color:#ffdf9e;background:#3a352b}
+.mesh-pin{position:absolute;top:8%;padding:1px 6px;background:#ffd27c;color:#182631;
+  z-index:1;border-radius:3px;font:700 11px/17px system-ui,sans-serif;pointer-events:none}
+.mesh-pin.second{top:43%}
+.mesh-interval{background:#142639;border:1px solid #38526a;border-left:3px solid #ffd27c;
+  padding:12px 14px;margin:4px 0 12px;border-radius:5px;overflow-wrap:anywhere}
+.mesh-mark-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.mesh-mark-bar span{font:13px/1.5 ui-monospace,monospace;color:#f1f6fd}
+.mesh-mark-bar span b{display:inline-block;text-align:center;min-width:20px;
+  color:#ffd68a;border:1px solid #8e7852;border-radius:4px}
+.mesh-mark-bar span.active b{color:#102236;background:#ffd27c}
+.mesh-mark-bar span:nth-child(2){margin-inline-end:auto}
+.mesh-interval .mesh-mark-bar+p{margin:9px 0 0}
+.mesh-measures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+  border-top:1px solid #38526a;padding-top:10px;margin:11px 0}
+.mesh-measures dt{color:#c1d4e5;font-size:12px}
+.mesh-measures dd{margin:0;color:#fff;font-weight:650;font-size:15px}
+@container (max-width:720px){
+  .mesh-measures{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mesh-summary .mesh-tools{margin:0}
+}
+@container (max-width:440px){
+  .mesh-interval{padding:10px}
+  .mesh-mark-bar{gap:8px 6px}
+  .mesh-mark-bar span{flex:1 0 42%;font-size:11px}
+  .mesh-interval button,.mesh-tools button{font-size:12px;padding:6px}
+}
