@@ -35,6 +35,30 @@ class FarTaper(unittest.TestCase):
         np.testing.assert_allclose(predicted,a+far+delay*phase["f"],atol=1e-14,rtol=0)
         self.assertGreater(np.max(abs(predicted-plain)),.005)
 
+    def test_ineligibility_and_failure_on_just_one_cut(self):
+        from scripts.review_far01 import CONTROLS, grade
+        series = np.ones((5,19),complex)*(.001-.018j)
+        time = np.arange(360,2521,120)
+        exact = trial.column(series[:,0])
+        models = {name:trial.column(series[:,0]+.01j) for name in CONTROLS}
+        models.update({f"late_{n}":exact for n in trial.CUTS})
+        pred = dict(models=models,early={str(n):exact for n in trial.CUTS})
+        def run(mask=(True,)*5):
+            return grade(series,time,pred,mask)
+        self.assertTrue(run()["supported"])
+        self.assertFalse(run([True]*4+[False])["supported"])
+        models["one_way"] = exact
+        self.assertTrue(run()["all_late_pass"])
+        self.assertFalse(run()["lower_rms_all"])
+        models["late_1200"] = trial.column(series[:,0]+.00501j)
+        self.assertFalse(run()["all_late_pass"])
+        self.assertTrue(run()["early_all_pass"])
+        series[4,7] += .006
+        self.assertFalse(run()["early_all_pass"])
+        models.pop("two_pass")
+        with self.assertRaises(ValueError):
+            run()
+
     def test_prior_forecast_unchanged(self):
         self.assertEqual(trial.sha(trial.FORECAST),"bcd3cdb351e0888880847888d5b5e8fde06d531c30a219e32d1c30313be4eb1f")
         data = json.loads(trial.FORECAST.read_bytes())
