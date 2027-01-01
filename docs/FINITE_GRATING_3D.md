@@ -157,6 +157,26 @@ export PYTHONPATH="$PWD/scripts/split_taper:$PYTHONPATH"
 python -m scripts.review_metric_split "$base" uniform.gz split.gz
 ```
 
+## Refining the other end of the taper
+
+The split test changed only the 482 intervals near the narrow guide. We now refine the other 418 intervals and leave the near end coarse. This [fourth calculation](verification/taper-far01-score.json.gz) tests whether the two refinements act independently and whether a late returning field accounts for their interaction. We fixed the [models and errors](verification/taper-far01.md) before solving. All five signed returns were eligible. Errors below are absolute differences between complex coefficients in the same phase convention.
+
+| Wavelength (nm) | New minus split power (pp) | Guide phase (rad) | Return change | Two-transit prediction error | New minus Tidy3D (pp) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1500 | −0.03994 | +0.11855 | 0.001130 | 0.001683 | +2.524 |
+| 1525 | −0.05024 | +0.10999 | 0.004031 | 0.002846 | +1.396 |
+| 1550 | −0.05238 | +0.10077 | 0.005440 | 0.003367 | −1.396 |
+| 1575 | −0.13747 | +0.09536 | 0.000516 | 0.002424 | −1.488 |
+| 1600 | −0.12030 | +0.08807 | 0.000987 | 0.001336 | +0.191 |
+
+The raw power passed all 20 comparisons with the split and the three uniform controls on both readout grids (1 pp limit). Against the split, only the final two wavelengths meet both the raw 0.10 rad phase and 0.005 return criteria. Against uniform 35 nm all five guide phases differ by more than 0.10 rad. The calculated dispersion change predicts the signed guide phases within 0.10 rad throughout. The uncorrected phase remains the convergence test.
+
+Simply adding the two mesh changes predicted none of the five final reflections within 0.005. At each of 1080, 1200 and 1320 fs, the early contributions alone were consistent with additivity at all five wavelengths. Including the measured late increment from the coarse mesh reduced the final RMS error from 0.013317 to 0.003463–0.003549. It still missed 1525 nm at every cut (0.006385–0.006713). The original two-transit law passed 5/5 with RMS 0.002447, better than the late-increment prediction. Its earlier failure on the near-only split stands.
+
+At 1500 nm the entire reading interval remains 2.392–2.654 pp above Tidy3D. Four of five powers pass at the nominal reading and three pass throughout ±0.08 dB. Next compare the [two illumination radii](verification/span01.md) at a common width and power normalisation.
+
+The RTX 3080 Ti Laptop GPU ran 22,425,000 cells at 36 as per step. The 16,667-step reference and 70,000-step device recorded 388.134 and 1,507.878 s of CUDA events respectively. The device resumed from verified checkpoints at 26,667 and 46,667 steps. Its last 722.07 s wall interval covers only the final batch. Long gaps in WSL board sampling and deliberate cooling pauses preclude a throughput comparison. From the checkout, set the same CPU replay environment as above, replacing `scripts/split_taper` with `scripts/far01`. Run `python -m scripts.review_far01 "$base" far.gz` with the original local records and a new output path.
+
 ## Changing only the vertical sampling through the etch
 
 The [registered comparison](verification/finite-fiber-etch-z-protocol.json) keeps the 160 nm etch and 100 nm residual slab. Both runs use the same refined taper grid in x. Only the layer from z = 100 to 260 nm changes, from eight 20 nm cells to ten 16 nm cells. This tensor-product mesh also resamples the same heights in the strip and taper. The experiment therefore measures sensitivity to vertical discretization across the chip. It cannot attribute a change to the grating teeth alone.
