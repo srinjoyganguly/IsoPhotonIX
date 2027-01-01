@@ -410,3 +410,35 @@ A second independent calculation added the local phase of an isolated 3.1 µm-ra
 In Studio, open **Help → Ring measurements**. **Native four-port spectra** lets you inspect drop, through, return or add power and common-plane phase for the four measured records. Choose the central or full spectral range, then use the wavelength slider or **Inspect filed wavelength**. The table retains the duration and accepted sample count of each run. Weak phase is blank wherever the original signal-floor or stability test excluded it. The downloadable gzip-compressed UTF-8 JSON stores the 1,003 wavelengths in nm, a per-run clock, and one array per quantity and physical port. A JSON null is an excluded measurement; finite samples are full-precision values from the signed native fields. [Lossless power and phase data](verification/ring-plotted-spectra.json.gz) · [browser checks](https://github.com/srinjoyganguly/IsoPhotonIX/blob/baffd4cd5c2736ecd732225358d3d4c6f55fbca9/docs/verification/ring-workbench-browser.json) · [headless Python and Jupyter replay](verification/ring-r28-replay.json).
 
 Three existing signed Hz receivers also measured the first pulse on the loaded Cartesian ring. The direct bottom-to-top half-turn predicted −5.087 to −5.083 nm from 24 to 28 cells/µm, compared with the measured −5.300 nm resonance shift. At the previous mesh transition it predicted +2.095 to +2.105 nm versus +2.500 nm. Within the finer pair, the bottom-to-right quarter predicted −5.421 to −5.265 nm and the right-to-top quarter −4.901 to −4.752 nm when each phase was repeated around a hypothetical uniform loop. The finer result already appears in the first transit. The two quarters failed their 0.30 nm agreement limit. Two shifted short windows clipped more than the allowed 20% of pulse amplitude, and opposite traveling waves can reach the top receiver together. The evidence therefore leaves the source of scattering unresolved. [Preregistered signed arc-phase method](verification/ring-first-pass-arc-protocol.json) · [measured pulse windows and all acceptance decisions](verification/ring-first-pass-arc.json.gz).
+
+## Does the peak survive a quarter-cell vertical translation?
+
+At fixed radius, gap, clock and launch, moving the stack tests how accurately a mesh represents the same physical ring. We [specified the translation](verification/ring-quarter01.md) and recalculated both straight arms and the loaded device at each pitch. The following [native results](verification/ring-quarter01.json.gz) use 1,003 wavelength bins on the shared port planes. The last column uses the recorded Ansys wavelength of 1550.092077 nm and powers referred to the filed planes.
+
+| Cells/µm | Half-cell peak (nm) | Quarter-cell peak (nm) | Quarter minus half (nm) | Quarter peak power | Power at filed wavelength |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 24 | 1551.7 | 1550.4 | −1.30 | 0.71117 | 0.61636 |
+| 28 | 1546.4 | 1548.7 | +2.30 | 0.77291 | 0.16716 |
+
+The mesh shift fell from −5.30 to −1.70 nm. Both central wavelengths were stable over 80%, 90% and 100% observation windows. Their difference still exceeds 0.30 nm, and the peak powers differ by 6.175 percentage points against 2. Even the closer r24 peak misses the filed position by +0.307923 nm. At the filed wavelength the reference power is 0.71532. The short-wavelength r24 peak at 1524.0 nm fails its own window test. No registration qualifies.
+
+| Port | Power differences within 0.02 / eligible | Phase differences within 0.10 rad / eligible |
+| --- | ---: | ---: |
+| Reflection | 958 / 1003 | 0 / 4 |
+| Through | 722 / 986 | 2 / 982 |
+| Drop | 753 / 995 | 0 / 953 |
+| Add side | 958 / 1003 | 2 / 6 |
+
+The remaining bins were excluded by the original masks. Very few weak-return phases qualify. The raw comparisons above include no fitted delay or peak shift.
+
+On the finer mesh the independently predicted straight and bend displacements miss by at most 0.06911 and 0.05079 nm respectively. On the coarser mesh both fail, with worst errors of 0.64728 and 0.62486 nm. The even first harmonic and stationary predictions both fail on each mesh. The [additional angular average](verification/ring-angular01.json.gz) accounts for more orientations of the guide. All 32 cubic predictions and 288 fine-window comparisons per mesh meet the displacement tolerance. Simpler two-direction and quadratic rules pass here too. This success concerns motion within one mesh. It does not explain the remaining difference between meshes.
+
+The independent r28 repeat ran 156,753 device steps and recorded 2,703.785 s of CUDA events. The [interrupted prefix check](verification/ring-quarter01-prefix.json.gz) matched all 23 arrays in each straight reference and all four arrays in each of the first three observation windows. The terminated worker lacks a final receipt. Its cold restore failed allocation. Only the complete acquisition from zero enters the physical comparison.
+
+The original local fields and frozen numerical environments are required for full replay. With CUDA hidden, use a fresh output path for each command.
+
+```sh
+python -m scripts.review_quarter01 datasets quarter.gz
+python -m scripts.review_angular01 datasets datasets/ring-angular01 quarter.gz angular.gz
+python -m scripts.review_quarter_recovery datasets prefix.gz --prefix datasets/jan01-qa/quarter/signal-15-resume.json
+```
