@@ -1,0 +1,6 @@
+{
+ "plan":"898462fa250f0c7a4c832dce461b68419286a8c7150e4d03d9b6dd803368cfcd",
+ "index":"e6d0c9ddd33c50cbe6fb358e8b097f181ad1eb397dbacca40f9b230ebc36be4c",
+ "prediction":"Before further native measurements, the open lattice predicts first success at 436, a reversal on 441 and 442 and contiguous success from 443 through 640 at every temperature. Retain all registered controls. Additionally run 440 and 441 at 45 C to test the reversal boundary directly. Keep all nine bins, the same 0.002 and 1e-6 comparisons and the original mesh improvement tests.",
+ "additional":[440,441]
+}
