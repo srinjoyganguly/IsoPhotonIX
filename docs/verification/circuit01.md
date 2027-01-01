@@ -84,3 +84,19 @@ Use the existing FEMwell 0.1.12 and scikit-fem 12.0.2 validation path alongside 
 Both [dense field runs](circuit01-line.json.gz) reproduced all 52 original DFT arrays byte for byte, at 7,169 steps for 16 cells/µm and 7,041 for 20. A process interruption in the latter preserved all 18 observed settling samples. The verified restart at step 5,760 passed both original and dense settling tests. The cause of the interruption is unknown.
 
 An extra forward and backward wave improved the even-field fit enough to reach relative complex L2 below 0.06 on all 24 withheld traces, but reduced error two-fold only on 12. It beat an equal-rank fixed-π alternative on 14. The best training-only extra rate agreed within 0.12 rad over 2.5 µm on three. Only 2/24 even and 0/24 odd comparisons met all [registered tests](circuit01-line.txt). The residual wave content cannot be assigned to that additional guided mode from these samples. Run `python -m scripts.line_bend01 acquire M` for M equal to 16 and 20 after the length runs. The retained archive replays with `python -m scripts.line_bend01 check`.
+
+## Predicting a device from its halves
+
+Each [half](circuit01-half.txt) extends both rails straight beyond x = 0. One measured column supplies a four-port model by assumed axial and transverse symmetry and reciprocity. Connect two 9.5 µm components at x = 0, local planes ±4.75 µm. Keep positive centre Ey and exp(+iβL−iωt).
+
+At 16, 20 and 24 cells/µm, [equal pairs](circuit01-half.json.gz) at L = 1 and 3 pass 21/36 signed through and 36/36 return checks. L = 2 passes 12/12 each at 16 and 20. We omitted optional 24-2 for time. After a WSL restart at 20-2 we recovered step 3840. All 12 settling samples and 13 four-port samples matched. Two straight rails pass signed checks, yet cascade singular maxima at 16 and 24 reach 1.00000450 and 1.00001733 against 1.000001.
+
+The diagnostic export uses tracked records. Valid bins indicate numerical settlement only. See comparison.json for physical failures.
+
+```bash
+python -m scripts.review_half_circuit01 export 20 1 assay
+isophotonix circuit touchstone-import assay/half.s4p --basis assay/basis.json -o restored.json
+isophotonix circuit solve assay/circuit.json -o solved.json
+```
+
+Replay the local fields and scikit-rf 1.8.0 interchange with `python -m scripts.review_half_circuit01 check --omit-unmeasured-24-2`. The compact, analytical and external cascade results agree within 5 × 10⁻¹⁶.
