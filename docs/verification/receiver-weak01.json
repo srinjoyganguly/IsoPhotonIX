@@ -1,0 +1,17 @@
+{
+  "scope": "Post hoc diagnostic of reverse 0.0051477 against 0.005. No new sheet propagation or replacement of prior controls. Read both sheet epochs at x=-1.25,+1.25 um, r=32,40, 5 um aperture. Prior direct automatic versus stride-one net flux differed by up to ~0.0003 relative on straights.",
+  "controls": "Rebuild native E,H buffers from the two adjacent stride-one field planes, Meep chunk order, weights and signs. Require relative norm error <=1e-8 separately on E,H against live native paired monitors at r8 and r16 on both faces using a pulse in silica and an analytic guide respectively. Replayed stride-one straight flux must match directly archived box.dat within 1e-8 relative. Replaying original automatic input buffers with original receiver resolution must reproduce forward |alpha|^2, wavenumber and net flux within 1e-6 relative at both epochs. Automatic output buffers unavailable, retain measured coefficients.",
+  "identity": "Recreate the same straight, tensor and sheet currents for each mesh and width. On the receiver section identify even-even MPB bands 1 and 2 for h=64 and 80 cells/um. As in check_third_meep_source require only band 1 admitted with forward velocity, n>n_clad, relative frequency error <=1e-5 and joint E,H overlap >=.95, margin >=.05 on both signed external references at 101x101 points. Extracted k must match that eigenmode within 1e-5 relative.",
+  "decision": "Within each sampling choice use anchored_basis on final straight output and project both epochs, compare signed r and t, calibrated T per compare_third_meep_step. Reproduce prior final auto r,t,T to 1e-12. Cross centred auto vs stride-one with auto native 2r vs stride-one h=2r,64,80 forward power independently. Primary alternative uses entirely stride-one 2r. Report all signed r40-r32 changes including arg(t40/t32). For all diagnostic cases require both directions |delta T|<=.005, |delta phase|<=.08 rad, |delta r|<=.001 and |delta |r||/|r32|<=.25 at final time plus |change|<=.005 for each complex r,t between epochs. Mixed sampling is sensitivity only. A rescue of mesh agreement does not qualify the weak index, lead or original detector.",
+  "pins": {
+    "scripts/mirror_weak01.py": "ff9dd931fd7422b986d572b45f999734d2447449090455bba730ceacbbade655",
+    "scripts/flux_weak01.py": "223e565b31db76a8c34932c91333dafe8b7358c32a2ec1c5c777e3d5ce73219d",
+    "scripts/wire_weak01.py": "f2d9d1e9144d11dbcb394e64de062d359da80863a2ed88dbee350953968eb247",
+    "scripts/sheet_weak01.py": "f13d0ecf607ded7a9ed9c5b3dd121db1cc7594e77adaa4cf265a008e0ed41d48",
+    "scripts/check_third_meep_source.py": "05c5ed911f39e0d223c5c9e551ed812ff4e9244b0bbc624d4bb9b1a1a1af5618",
+    "scripts/compare_third_meep_step.py": "d5cf5c2dc55c1b1ffc2ea3b61277fc0922c9cfc0698cb42564ce75c420e1a73f",
+    "scripts/compare_vector_step_meep.py": "705950e816a420e9122da19e8eb5eda14ae2eb63b0b89d48c2e5ca76d7d84e00",
+    "scripts/analyze_third_meep_straight.py": "dbae6a80a134cbfb665083844244b7f485a5b82a8a6d66db73028b68bc84472a",
+    "docs/verification/sheet-weak01.json.gz": "91950565bd7b83c1fb4ef7c2b90490093459947ce9701a0f0bb58d8bde9ec099"
+  }
+}
