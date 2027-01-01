@@ -1,0 +1,12 @@
+{
+ "scope": "Diagnostic only. Freeze before the wider step receipts. Use both final 7 um aperture matrices deembedded with their own measured indices as in span. Transport with either the original indices or each of the six archived 12,16 um FEM 20,28,flipped 28 pairs. No refitting or replacement of the raw verdict or FEM qualifications.",
+ "controls": "Compare both raw meshes and all 36 crossed FEM assignments between meshes, plus every case against the 72-layer reference including complex beta. Require diameter <=8e-5 over each index family including reference. Require original material and propagation controls, bilateral local acceptance and no missing arms.",
+ "length": "Independent left and right leads from 0 to 20 um. Bound worst entrywise complex change using the exact extrema for real propagation over the interval of attainable phase differences, plus a conservative amplitude bound for imaginary beta. Check independently with full complex diagonal multiplication over all 201x201 lead pairs in 0.1 um steps and at endpoints to 1e-12. Verify sampled real maxima are within the half-step Lipschitz bound.",
+ "gates": "Keep all mesh and reference thresholds from span throughout both length ranges. Require absolute complex difference <=.02 for all entries. Report raw misses and signed power and phase separately.",
+ "pins": {
+  "docs/verification/vector-eme-weakgrid30.json.gz": "a00bcc50a4c7d34fa35f9d8d4b284287d26896a8147f7e17b07a4a64bc586c0d",
+  "docs/verification/vector-eme-index.json.gz": "a7ee88e5f0ec3db75d9efb9edbaa0cb85487234748fc3efc8a92515750e26ebe",
+  "scripts/span_weak01.py": "a61ae187b6bccd69c02456c7c98ac0bb9edfad5542c73e5fc36404b94aea3fcf",
+  "scripts/modal_weak01.py": "0a4caa364751038084b0455fc2e89265137255a5b53d1b580fb4bf26b7adb4c6"
+ }
+}
