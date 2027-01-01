@@ -30,3 +30,20 @@ class Slide(unittest.TestCase):
         self.assertEqual(len(solved),48)
         for (_,i,_,_),p in solved.items():
             self.assertEqual(p|({0,4} if i else {0}),set(range(8)))
+
+    def test_alternating_offsets_without_average_bias(self):
+        from scripts.review_slide01 import integrate
+        # A zero eight-point mean must not hide a failed even/odd comparison.
+        d=np.zeros((4,8,2))
+        d[:,::2]=.00026
+        d[:,1::2]=-.00026
+        result=integrate([(k,d,np.array([330.,345.]),0.,np.zeros(9),k=="cross") for k in ("within","cross")])
+        self.assertFalse(any(result["passed"].values()))
+        self.assertEqual(8,result["controls"]["cross"]["holdout_misses"])
+        self.assertEqual(0,result["groups"]["all"]["values"]["cross"]["rules"]["cubic"]["windows"]["max_error"])
+
+    def test_wrong_polarisation(self):
+        from scripts.review_slide01 import inspect
+        sample=dict(index=1.93,trace=[[1.93,.65,.999,1.,0.,0.]],gradient=0.,margin=0.)
+        with self.assertRaises(ValueError):
+            inspect(sample,1)
