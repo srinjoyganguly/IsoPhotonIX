@@ -172,3 +172,28 @@ class WeakPort(unittest.TestCase):
         self.assertTrue(all(row["admitted"]==[1] for row in data["rows"]))
         self.assertTrue(all(abs(row["aperture"])<=8e-5 for row in data["rows"]))
         self.assertTrue(all(abs(v)>8e-5 for v in data["changes"]))
+
+    def test_signed_modal_reaction(self):
+        from scripts import modal_weak01 as a
+        x = np.ones((8,7))/5
+        y = np.zeros((7,8))
+        basis = [x,y,y,x]
+        a.check(basis)
+        field = [1j*x,2*x.T,-2*x.T,1j*x]
+        np.testing.assert_allclose(a.split(field,basis),[1j,0,5,4],atol=1e-13,rtol=0)
+        bad = [x[:,:-1],y,y,x]
+        with self.assertRaises(ValueError):
+            a.cross(bad,basis)
+
+    def test_modal_plane_shift(self):
+        from scripts import modal_weak01 as a
+        n = [1.5,1.47]
+        phase = np.add.outer(n,n)*m.g.K
+        matrix = np.array([[.01,.92j],[.92j,-.01]])*np.exp(1.25j*phase)
+        def pair(v):
+            return [[v.real,v.imag]]
+        data = dict(straight=[dict(n=[v]) for v in n],
+                    step=[dict(t=pair(matrix[1-i,i]),r=pair(matrix[i,i])) for i in (0,1)])
+        face,far = a.face(data)
+        np.testing.assert_allclose(face,[[.01,.92j],[.92j,-.01]],rtol=0,atol=1e-13)
+        np.testing.assert_allclose(far,face*np.exp(20j*phase),rtol=0,atol=1e-13)
