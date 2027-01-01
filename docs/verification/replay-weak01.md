@@ -104,3 +104,107 @@ actual time step and axial difference stencil. Extending the PEC box
 from 8 to 10 µm changes n by at most 2.45 × 10⁻⁵. The r32→40 shifts
 of −0.004014 and −0.000984 still exceed 8 × 10⁻⁵ for the 500 and 460 nm
 ports. Preserve these separate convergence failures.
+
+## Refined straight leads
+
+Run `weak_port guide_weak01 low`, then replace `low` by
+100, 200, 300, 400, 500 and finally `review`. Keep the pitch uniform
+through the core and the first 400 nm from the origin. The graded
+exterior at r32 and r40 gives n within 1.09 × 10⁻⁵ of the two uniform
+boxes. All 32 field, area, residual and sign controls pass.
+
+The [lead series](guide-weak01.json.gz) aligns each dielectric boundary
+to the mesh. From r300 through r500 in 8 and 10 µm PEC boxes, the two
+successive shifts fall within 5.35 × 10⁻⁵. With the common-grid 72
+interface fixed, the corresponding changes in the propagated 20 µm
+matrix stay below 0.00723 and 0.00362. At r500 the 10 µm index errors
+are +5.64 × 10⁻⁵ and +5.82 × 10⁻⁵. The 460 nm guide in 8 µm misses
+the 8 × 10⁻⁵ limit at +8.57 × 10⁻⁵. These tests isolate the phase
+supplied by the leads. They do not measure junction coupling.
+
+## Native launch, independent receivers
+
+First run `weak_port modal_weak01 profiles`. At r32 and then r40, run
+`weak_port flux_weak01 new r a b` and `weak_port flux_weak01 verify r a b`
+for (a,b) = (500,500), (460,460), (500,460), (460,500) nm in order.
+Use `resume` only for an interrupted run with a verified checkpoint
+and no completed epochs. Both straights must pass the original purity
+tests before the junctions. Check each with `weak_port modal_weak01 r a`.
+The MPB source drives Meep in a 6 µm cube. All cases record signed
+fields at both epochs, after 4277 and 6197 steps at r32 or after 5346
+and 7746 steps at r40. Finish with `weak_port flux_weak01 review`,
+`weak_port modal_weak01 review` and `weak_port mirror_weak01 review`.
+
+The native six-face readings and field arrays are direct simulator
+outputs. The Yee fluxes, amplitudes and indices are independent
+reductions of the same run. Integrate crossed E and H at their shared
+tangential sites. Weight integer edge sites by one half and interior
+half-cell sites by one. For the signed receiver, normalise the projected
+forward guide to unit power with H averaged to the E plane. The forward
+and backward amplitudes are half the sum and difference of the two
+cross-power products. Subtract the input straight coherently for r.
+Divide both amplitudes by the incident straight forward amplitude.
+Leave residual signed power in the balance. Infer the phase index
+between x = −1.25 and +1.25 µm using the principal phase plus 4π.
+
+The [legacy comparisons](flux-weak01.json.gz) pass the reference
+matrix checks. The mesh changes in calibrated power are +0.013146
+and +0.016747, in 500→460 and 460→500 order. Both fail 0.005.
+Native six-face closure passes 14/16 epochs. The two failures are
+the 460→500 direction at r32. The centred-field ratio also fails
+on all four junction runs. The complete box test passes only the
+four straights. The separate staggered six-face test passes all
+16 epochs with a maximum absolute closure of 3.554 × 10⁻⁵.
+
+The [matched projection](modal-weak01.json.gz) gives these results.
+
+| r | 500 nm Δn | 460 nm Δn | 500→460 T | 460→500 T |
+|---|---:|---:|---:|---:|
+| 32 | −0.00001429 | −0.00029838 | 0.953912 | 0.924780 |
+| 40 | −0.00001508 | −0.00027756 | 0.951593 | 0.940431 |
+
+Δn is the final measured phase index minus the prediction for that
+finite Yee grid in a 10 µm PEC box. All four are closer to that
+prediction than to the MPB launch index. Both 460 nm differences
+still fail 8 × 10⁻⁵. T is the square of the projected transmission
+magnitude. Its r32→40 change meets 0.005 only in the 500→460
+direction. All four local comparisons with common-grid 72 pass.
+After 20 µm of propagation, the largest absolute difference between
+corresponding matrix entries is 0.39105 against 0.02.
+
+The full-plane average of the adjacent Poynting integrals misses
+Meep's native flux even where the mean fields exactly match. The
+Poynting maps disagree under reflection only on the two samples
+flanking each mirror. The r32 500 nm straight informed the separate
+[mirror rule](mirror-weak01.json), frozen while the second drive was
+running and before inspecting its results. Run `weak_port mirror_weak01 r`
+for r = 8, 32, 40. Native integration chunks weight the represented
+quadrant by four with 7/8 and 1/8 on each internal pair. The outer
+edge retains its normal 7/8 and 1/8 weights. Both 5 µm apertures
+match these weights within 3.47 × 10⁻¹⁶ in cell units.
+
+All 16 full-plane paired tests miss 10⁻⁸ with power errors up to
+1.48 × 10⁻⁷. The [reconstructed native sum](mirror-weak01.json.gz)
+agrees to 8.66 × 10⁻¹⁵ in power and 1.56 × 10⁻¹⁴ in ratio across
+both calibration epochs and all 14 held-out epochs. This explains
+the instrument's arithmetic. It cannot improve native wall closure.
+
+## Electric and magnetic currents
+
+Run `weak_port sheet_pilot_weak01` then `weak_port trace_weak01`.
+The first attempt at a uniform periodic source used infinite width
+and failed before stepping. Passing the 1 µm period exposed zero Ez
+point DFTs and invalid ratios. The repeat keeps those zeros and stores
+undefined ratios as null. The Ez receiver sits exactly on a Yee node.
+The Ey receiver lies between nodes in y.
+
+The [second test](trace-weak01.json) sums the live field at the same
+points with exp(+iωt) Δt/√(2π) once per time step. Taking the middle
+sample or pair on a two-cell line gives the same signed complex values
+within 9.93 × 10⁻¹⁶ of the right-hand reference. A centred DFT divided
+by cos²(β Δx/2) to account for two spatial averages agrees within
+1.97 × 10⁻⁶. These three checks pass for both polarisations, both
+meshes, the matched and electric-only launches and both epochs.
+With both sheet currents the largest left/right amplitude ratio is
+1.27 × 10⁻⁵. The largest absolute phase-index error is 1.02 × 10⁻⁵.
+The original point readings still fail.

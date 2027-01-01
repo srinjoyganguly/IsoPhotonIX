@@ -373,3 +373,48 @@ class WeakPort(unittest.TestCase):
         self.assertFalse(result["stable"])
         with self.assertRaises(ValueError):
             paired(old,new,errors(.01,.02),errors(.005,np.nan))
+
+    def test_closed_box_receivers(self):
+        from hashlib import sha256
+        root = Path("docs/verification")
+        p = root/"flux-weak01.json.gz"
+        with gzip.open(p) as f:
+            old = json.load(f)
+        with gzip.open(root/"mirror-weak01.json.gz") as f:
+            corrected = json.load(f)
+        self.assertEqual(sha256(p.read_bytes()).hexdigest(),corrected["source"])
+        self.assertFalse(old["joint"])
+        self.assertEqual(sum(v["passed"] for v in old["box"]),4)
+        self.assertEqual(sum(abs(t)<=2e-4 for v in old["box"] for t in v["sum"]),14)
+        self.assertEqual(len(old["samples"]),16)
+        for a,b in zip(old["samples"],corrected["epochs"],strict=True):
+            self.assertAlmostEqual(sum(a["flux"]),a["closure"])
+            self.assertLessEqual(abs(a["closure"]),2e-4)
+            self.assertTrue(a["closed"])
+            self.assertFalse(a["paired"])
+            self.assertGreater(a["power"],1e-8)
+            self.assertLess(max(b["field"],b["power"],abs(b["ratio"])),1e-8)
+            self.assertTrue(b["passed"])
+        self.assertTrue(corrected["pilot"] and corrected["others"])
+
+    def test_modal_power_replay(self):
+        from scripts import modal_weak01 as m
+        base = Path("docs/verification")
+        with gzip.open(base/"modal-weak01.json.gz") as f:
+            data = json.load(f)
+        with gzip.open(base/"flux-weak01.json.gz") as f:
+            native = json.load(f)
+        (a,p),(b,q) = map(m.face,data["scans"])
+        self.assertEqual([v["passed"] for v in m.compare(a,b,True)],[True,False])
+        self.assertAlmostEqual(abs(p-q).max(),data["drift_20"])
+        self.assertFalse(data["stable_20"])
+        for j,d in enumerate(native["drift"]):
+            change = np.diff([row[j]["calibrated_modal_T"] for row in native["drives"]])[0]
+            self.assertAlmostEqual(change,d[2])
+            self.assertGreater(abs(change),.005)
+        for scan in data["scans"]:
+            self.assertEqual([v["n_ok"] for v in scan["straight"]],[True,False])
+            for v in scan["straight"]:
+                recovered = 1-np.array(v["residual"])/v["net"]
+                np.testing.assert_allclose(recovered,v["fraction"],rtol=1e-13,atol=0)
+                self.assertTrue(v["passed"])
