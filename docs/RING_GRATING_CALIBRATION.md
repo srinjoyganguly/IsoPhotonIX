@@ -483,3 +483,19 @@ The [complex amplitudes and all decisions](verification/arc01-score.json.gz) ret
 The tighter index test exposes a different limitation. For the zero placement on the coarser mesh, the cubic angular model passes 172/288 predictions to 0.0005 in index even though all 288 phases agree within 0.10 rad. This failure is visible before introducing either bus. The mismatch between meshes remains open.
 
 On the original records use `python -m scripts.review_arc01 docs/verification/ring-quarter01.json.gz result.gz`. The 12 new runs used one NVIDIA device in sequence. Nineteen sensor requests timed out. The 164 valid samples reached 7,406 MiB and 86.9 °C, with gaps up to 108.11 s. True peaks are unknown. To verify the displacements from archived outgoing and incoming amplitudes alone, run `python -m unittest discover -s tests -p test_arc01_score.py`.
+
+### Does the bend follow the change between meshes?
+
+Taking a phase difference on one grid removes any common error on that grid. We therefore repeated the comparison from 24 to 28 cells/µm at fixed vertical placement. The reference port separation changes from 7.750 to 7.714286 µm. Using the simulated axial index on each mesh, the straight phase change matches the prediction from both lengths to within 0.000064 in equivalent index. The [bend comparison](verification/bend-transfer01.md) removes the straight phase change and the calculated contribution of one extra pitch of lead on each mesh.
+
+| Vertical placement in cells | Loaded shift (nm) | Eligible bend estimates (nm) | Within 0.30 nm / all |
+| --- | ---: | ---: | ---: |
+| 0 | +8.90 | +8.763 to +8.988 | 144/144 |
+| ¼ | −1.70 | −1.737 to −1.660 | 144/144 |
+| ½ | −5.30 | −5.472 to −5.310 | 128/144 |
+
+The [signed record](verification/bend-transfer01.json.gz) includes both directions, nine gates, two crops and four scales from the original loaded spectra. The half-cell power failure disqualifies 16 comparisons. The largest eligible error is 0.17203 nm against registered centres. Comparing with each of the nine fine-window differences, 3,744/3,888 pass with maximum eligible error below 0.11583 nm. All 48 separate full-record comparisons with registered centres pass.
+
+The change is already present with the two buses absent. This implicates propagation on the bend or its terminations. It does not distinguish those two effects. For the cubic straight-rail average, only 3,164/6,656 eligible comparisons to the inferred bend index change agree to 0.0005, although all 6,656 agree to 0.10 rad. The loaded mesh changes themselves still exceed 0.30 nm in every row. No peak has been moved.
+
+Use `python -m scripts.bend_transfer01 output.gz` with the original fields and single-threaded SciPy. In the archived result subtract `observed_nm` or any of the nine `windows_nm` entries from `predicted_nm` to recover each signed residual. To verify the predictions from the input and output port amplitudes use `python -m unittest discover -s tests -p test_bend_transfer01.py`.
