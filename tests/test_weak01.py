@@ -296,3 +296,18 @@ class WeakPort(unittest.TestCase):
             self.assertEqual(result["ok"],row["pol"]==0)
             if row["pol"]:
                 self.assertTrue(np.all(signal==0))
+
+    def test_time_integral_comparison(self):
+        from scripts import trace_weak01 as trace
+        self.assertEqual(trace.middle(np.arange(4)),1.5)
+        self.assertEqual(trace.middle(np.arange(3)),1)
+        self.assertEqual(trace.middle(np.arange(4).reshape(4,1)),1.5)
+        with self.assertRaises(ValueError):
+            trace.middle(np.array([[0.]]))
+        raw = np.array([[0.,1.,np.exp(1.5j)]]*2)
+        packet = dict(data=np.zeros((2,3,2)),r=16,beta=6,paired=True)
+        center = raw*np.cos(6/32)**2
+        trial = trace.check(packet,packet,raw,raw,center)
+        self.assertTrue(trial["passed"])
+        trial = trace.check(packet,packet,raw,raw*1.001,center)
+        self.assertFalse(trial["passed"])
