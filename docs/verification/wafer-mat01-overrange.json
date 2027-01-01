@@ -1,0 +1,5 @@
+{
+ "audit":"b46678ddea8997e5e104e14d49ecbe6e372f3d2440a7da6666e939ca8499732d",
+ "finding":"The all-negative axis guard stopped on 19 second-run PDF plots reaching +500 dBm. Decode each sign individually. Keep the original endpoint checks, measurements and decisions.",
+ "control":"Flag power >=100 dBm (10 megawatts) or nonfinite values in any raw sample, in 1544–1556 nm and on the 10 pm subset. Identify affected devices and score sensitivity with every flagged scan forced to no dip. Do not infer a hardware threshold, error code or noise floor."
+}
