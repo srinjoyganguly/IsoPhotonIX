@@ -282,3 +282,17 @@ class WeakPort(unittest.TestCase):
         self.assertTrue(pilot.score(data,beta,False)["ok"])
         self.assertFalse(pilot.score(data,beta,True)["ok"])
         self.assertFalse(pilot.score(data.conj(),beta,False)["ok"])
+
+    def test_silica_point_dft_failure(self):
+        from scripts import sheet_pilot_weak01 as p
+        with gzip.open(Path("docs/verification/sheet-pilot-weak01.json.gz")) as f:
+            out = json.load(f)
+        self.assertFalse(out["passed"])
+        self.assertEqual(len(out["rows"]),8)
+        for row in out["rows"]:
+            raw = np.asarray(row["data"])
+            signal = raw[...,0]+1j*raw[...,1]
+            result = p.score(signal,row["beta"],row["paired"])
+            self.assertEqual(result["ok"],row["pol"]==0)
+            if row["pol"]:
+                self.assertTrue(np.all(signal==0))

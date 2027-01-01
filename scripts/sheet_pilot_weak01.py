@@ -12,6 +12,8 @@ def sheets(ey,ez,hy,hz,phase):
 
 def score(data,beta,paired):
     left,right,other = data.T
+    if np.any(right==0):
+        return dict(ratio=None,error=None,ok=False)
     n = np.angle(other/right)/(.25*model.g.K)
     ratio = abs(left/right)
     error = n-beta/model.g.K
@@ -27,7 +29,7 @@ def case(mp,r,j,paired):
     ey,ez = np.eye(2)[j]
     amplitudes = sheets(ey,ez,-n*ez,n*ey,np.exp(-.5j*beta/r))
     sources = [mp.Source(mp.GaussianSource(FREQ,fwidth=.22,cutoff=3.5),component=c[i],amplitude=a,
-                         center=mp.Vector3(-.5/r if i>=2 else 0),size=mp.Vector3(0,mp.inf))
+                         center=mp.Vector3(-.5/r if i>=2 else 0),size=mp.Vector3(0,1))
                for i,a in enumerate(amplitudes) if a and (i<2 or paired)]
     sim = mp.Simulation(cell_size=mp.Vector3(8,1),resolution=r,Courant=.5,k_point=mp.Vector3(),
                         default_material=mp.Medium(epsilon=model.g.B),sources=sources,
