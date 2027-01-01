@@ -523,3 +523,17 @@ Run `python -m scripts.turn01 datasets NEW.gz` then `python -m unittest discover
 Stopping the tapered sum at 35 arrivals gives 18/135 eligible power passes and 130/135 phase passes. Every [contiguous partition](verification/tail01.json.gz) reconstructs the signed native drop to 10⁻¹⁰ complex. The final omitted fragment contributes at most 0.000240 of the incident amplitude on qualified targets. Using the first two individual, five-pulse or seven-pulse groups to predict the rest gives 15, 18 or 21 joint passes out of 45. Failures in the held groups alone number 9, 24 and 21. The common phase test passes all 45 in each set. Finite duration and incomplete gating therefore leave a power discrepancy. Test [a second damped contribution](verification/pair-turn01.md).
 
 Run `python -m scripts.tail01 datasets NEW.gz`. Each shift and wavelength lists a prompt sample, 35 integrated packets and one remainder as signed real and imaginary pairs. Scores give total tests, qualified targets, then passes for the group conditions, power, phase and all together among those qualified. `test_tail01.py` checks the sums independently.
+
+### Predict the late pulses from the early field
+
+A [second-order recurrence](verification/pair-turn01.md) predicts each complex block from the preceding two. Fit using only the first 8, 12 or 16 blocks at the known peak wavelengths. Extrapolate to 35 without any later inputs. The [results](verification/pair-turn01.json.gz) separate stability, complex error on unseen blocks, and total power and phase.
+
+| Observed blocks | One previous block, joint passes | Two previous blocks, joint passes | Two previous blocks, largest absolute power error |
+|---:|---:|---:|---:|
+| 8 | 18/45 | 36/45 | 0.03732 |
+| 12 | 21/45 | 45/45 | 0.01078 |
+| 16 | 33/45 | 45/45 | 0.00704 |
+
+Each denominator represents 15 qualified peaks at three correlated gate positions. Nine excluded cases per fit remain in the data. At eight blocks the second-order fit has three unstable predictions. At twelve, the worst unseen block error is 0.000657 of the incident amplitude and the largest phase error is 0.01326 rad. This supports using more of the early history at known peak wavelengths. It does not identify two physical modes. Test [the full band](verification/band-turn01.md) next.
+
+Run `python -m scripts.pair_turn01 NEW.gz` from the repository root. Within each case, wavelength precedes gate shift. Each row lists eligibility, fit conditions, maximum held error, signed power and phase differences and the four pass flags. The fit conditions store the singular value ratio, minimum and maximum root moduli, independently verified error or null, and validity. `test_pair_turn01.py` independently solves the equivalent real system for every case.
