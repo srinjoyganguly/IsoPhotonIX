@@ -1,0 +1,14 @@
+{
+  "scope": "Held-out 500 nm straight, then steps with 7 um sheet source and 7 um receiver on the wall-weak01 domain. The r32 460 nm straight with 5 um source improved only at the 7 um receiver. Freeze before 7 um source results. Separate from all earlier gates. Both 460/460 records already planned in wall-weak01 are reused intact.",
+  "order": "Use r32 and r40 cells/um at 1550 nm and the same two time windows. Only after all four wall arms pass acquisition guards including 7/7 straight n at both meshes, add 500/500 for both. Only if its 7/7 gates pass, run both 460\u2192500 steps as the primary independent contrast. Add both 500\u2192460 only if projected pair fits with 8 minutes reserve on the active shift. Keep failures, checkpoints and partial results explicit. Require both directions for bilateral credit.",
+  "method": "As in wall-weak01, analytic Yee tensors, same mirror sector, 6\u00d78\u00d78 um, source x=-1.875 um, monitors \u00b11.25 um, 0.5/r stagger, same boundary layers, frequency and time step. Read material on all parent cuts at 1e-6 and current interior on the 5 um square excluding two edge cells at 1e-10 relative. Use 10 um signed discrete profiles extended to actual 7 um Yee sites with central data unchanged. Validate against original 460 nm extension and reproduce both wall receptors at both epochs. Treat simultaneous 5 um projections as sensitivity.",
+  "limits": "All 7/7 straight gates as in wall-weak01, including measured-predicted |n error|<=8e-5 in both epochs. All cases require Yee closure of the central 5 um box <=.0002, mirror <=1e-8, projection balance <=1e-10. For each direction use modal-weak01 straight-subtracted r, straight-normalised t, both late complex changes <=.005. At final epoch remove measured lead phases to face. Require r40-r32 differences and independent common grid 72 comparisons at each mesh per modal-weak01. Signed powers and phases, absolute and relative magnitude reflection gates (.005,.08,.001,.25) for mesh and (.02,.08,.01,.25) for reference. Keep 20 um extrapolated complex difference <=.02 and original independent index convergence as additional requirements for full agreement. No recalibration.",
+  "pins": {
+    "scripts/wall_weak01.py": "84484e698820274937a1cca67a458e79e87e0b16e64c6e069a38fb43cb3e594a",
+    "scripts/modal_weak01.py": "0a4caa364751038084b0455fc2e89265137255a5b53d1b580fb4bf26b7adb4c6",
+    "scripts/wire_weak01.py": "f2d9d1e9144d11dbcb394e64de062d359da80863a2ed88dbee350953968eb247",
+    "docs/verification/sheet-weak01.json.gz": "91950565bd7b83c1fb4ef7c2b90490093459947ce9701a0f0bb58d8bde9ec099",
+    "docs/verification/wall-weak01.json": "2a9baed7593fcce87392369e6ff98cb87912e7553041c5efe6b27cb5410b889b",
+    "docs/verification/vector-eme-weakgrid30.json.gz": "a00bcc50a4c7d34fa35f9d8d4b284287d26896a8147f7e17b07a4a64bc586c0d"
+  }
+}
