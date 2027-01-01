@@ -1,0 +1,32 @@
+"""Allocation errors stay visible even when a retry returns normally."""
+from pathlib import Path
+import tempfile
+import unittest
+import numpy as np
+from scripts.audit_span01 import identical, signals
+
+
+class Guard(unittest.TestCase):
+    def test_reported_oom_on_success(self):
+        log="Saved native step 10001/16667 with 300.001 s synchronized propagation.\n"
+        err="Failed to allocate device memory of 4.00GiB: CUDA_ERROR_OUT_OF_MEMORY\n"
+        timing="Exit status: 0\n"
+        expected=[({"end":10001,"performance":{"synchronized_step_seconds":300.0011}},16667)]
+        self.assertEqual(signals(log,timing,expected),[])
+        self.assertEqual(signals(err+log,timing,expected,True),[err.strip()])
+        for body,wall in [(err+log,timing),("RESOURCE_EXHAUSTED\n"+log,timing),
+                          (log,"Exit status: 1"),(log,""),("",timing),(log+log,timing)]:
+            with self.assertRaises(ValueError):
+                signals(body,wall,expected)
+
+    def test_all_windows_and_signed_zero(self):
+        with tempfile.TemporaryDirectory() as td:
+            first,second=[Path(td)/(n+".npz") for n in ("a","b")]
+            np.savez(first,upper=[[-0.],[1.]],output=[3])
+            np.savez(second,upper=[[+0.],[1.]],output=[3])
+            result=identical(first,second)
+            self.assertFalse(result["upper"]["same"])
+            self.assertTrue(result["output"]["same"])
+            np.savez(second,output=[3])
+            with self.assertRaises(ValueError):
+                identical(first,second)
