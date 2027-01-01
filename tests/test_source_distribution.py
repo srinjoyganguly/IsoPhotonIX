@@ -71,6 +71,24 @@ class DistributionGovernance(unittest.TestCase):
             for name, digest in pins.items():
                 self.assertEqual(hashlib.sha256((folder/name).read_bytes()).hexdigest(),digest)
 
+    def test_blue_forecast_and_crossover_offline(self):
+        from backend.dataset_catalog import historical_report_bytes
+        folder=ROOT/"docs/verification"
+        def report(name,expected):
+            target=folder/(name+".json")
+            data=historical_report_bytes(target)
+            self.assertEqual(gzip.decompress(target.with_suffix(".json.gz").read_bytes()),data)
+            self.assertEqual(hashlib.sha256(data).hexdigest(),expected)
+            return json.loads(data)
+        pin="99e6e75600c01c7dfc6c458d044fd634d57bded220904776a9259bd7980523f0"
+        forecast=report("ring-blue-tail-forecast",pin)
+        observed=report("ring-blue-tail-observed","8f0722bde02493f6af2f94a811ab0675762cdda065b164908ed15278d3268358")
+        crossover=report("differential-bend-source-crossover","743a04b58726f82989aa04e9c0def36743f6a39d5193bdb27a3a40c9d8c9e8db")
+        self.assertEqual(observed["frozen_prediction_sha256"],pin)
+        self.assertNotEqual(forecast["acquisition_id"],observed["new_native_acquisition_id"])
+        self.assertEqual(forecast["analysis_sha256"],hashlib.sha256((ROOT/"scripts/check_ring_blue_tail.py").read_bytes()).hexdigest())
+        self.assertEqual(crossover["matched_8_and_12_sigma_stage_count"],17)
+
     def test_packed_benchmarks_are_individually_pinned_and_bounded(self):
         from scripts.check_benchmark_manifest import document, MAX_BYTES, PACKED
         docs=ROOT/'docs'
