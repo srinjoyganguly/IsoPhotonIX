@@ -15,6 +15,7 @@ import numpy as np
 from scripts.check_silicon_intersections import DOC, checked
 
 PLAN = "e4c07c7b571433b9f574103a7cc8c088b94b802372332daadf4ee1573cc57f46"
+GRID = '5045090a1deab046d17f4d496420fa3b7051723bbf04cb6783576ef8fb4cc8d7'
 DEVICES = range(399, 460)
 CHOICE = {"joint": [443,442,444], "product": [443,442,444], "compact": [444,445,446]}
 
@@ -22,9 +23,9 @@ CHOICE = {"joint": [443,442,444], "product": [443,442,444], "compact": [444,445,
 def dips(x):
     """Indices relative to 1550 nm, in 10 pm units. Verify with a separate filter."""
     from scipy.ndimage import minimum_filter1d
-    if x.shape != (10001,) or not np.isfinite(x).all():
+    if x.shape != (1201,) or not np.isfinite(x).all():
         raise ValueError("Invalid detector readings")
-    j = np.arange(6500, 7501)
+    j = np.arange(100, 1101)
     candidates = j[x[j] == minimum_filter1d(x, size=21)[j]]
     found = []
     for i in candidates:
@@ -32,14 +33,14 @@ def dips(x):
             continue
         shoulder = min(np.median(x[i-70:i-49]), np.median(x[i+50:i+71]))
         if shoulder >= max(x[i]+3, max(x[i-1], x[i+1])+1):
-            found.append(i-7000)
+            found.append(i-600)
     w = np.lib.stride_tricks.sliding_window_view(x, 21)
     unique = (w[j-10] <= x[j, None]).sum(axis=1) == 1
     k = j[unique]
     for d in (-70, 50):
         med = np.sort(w[k+d], axis=1)[:, 10]
         k = k[(med >= x[k]+3) & (med >= x[k+1]+1) & (med >= x[k-1]+1)]
-    if found != (k-7000).tolist():
+    if found != (k-600).tolist():
         raise ArithmeticError("Dip filters disagree")
     return found
 
@@ -67,12 +68,16 @@ def read(path, training):
             data = loadmat(io.BytesIO(z.read(f)), simplify_cells=True)
             m, scan = data["metadata"], data["scandata"]
             point = [m["gds_x_coord"], m["gds_y_coord"]]
-            if (dev not in DEVICES or dev in series[key] or m["device"]+".mat" != f.split("/")[-1]
+            label = m["coord_file_line"].split(",")
+            if (label[2:4] != ["TE", "1550"] or int(label[5].split("_")[-1]) != dev
+                    or list(map(float, label[:2])) != point or dev not in DEVICES
+                    or dev in series[key] or m["device"]+".mat" != f.split("/")[-1]
                     or xy.setdefault(dev, point) != point):
                 raise ValueError(f"Inconsistent site {key}/{dev}")
-            np.testing.assert_allclose(scan["wavelength"], np.arange(148000, 158001)*1e-11,
+            low, step, n = (1520, 1, 50001) if repeat else (1500 if key == 0 else 1480, 10, 10001)
+            np.testing.assert_allclose(scan["wavelength"], (low*1000+step*np.arange(n))*1e-12,
                                        rtol=0, atol=1e-15)
-            p = scan["power"]
+            p = scan["power"][np.arange((1544-low)*1000, (1556-low)*1000+1, 10)//step]
             series[key][dev] = [dips(p), dips(np.convolve(p, [.25,.5,.25], "same"))]
     if (len(series) != (16 if training else 23) or any(
             set(row) != ({436,437,440} if d == 0 else set(DEVICES)) for d, row in series.items())):
@@ -117,8 +122,54 @@ def train(path):
     return data, xy, optimise(data, xy)
 
 
-if __name__ == "__main__":
-    data, _, choice = train(Path(sys.argv[1]))
+def wilson(k, n):
+    z = 1.959963984540054
+    p = k/n
+    return max(0., (p+z*z/(2*n)-z*sqrt(p*(1-p)/n+z*z/(4*n*n)))/(1+z*z/n))
+
+
+def score(data, ids):
+    p, j, k = ids
+    y = targets([data[d] for d in sorted(data)], p)
+    a, b = y[:, j-399], y[:, k-399]
+    both = a & b
+    lower = wilson(int(sum(both)), len(y))
+    return dict(masks=["".join("+" if flag else "-" for flag in r) for r in (a,b,both)],
+                count=int(sum(both)), lower=lower, passed=lower >= .98)
+
+
+def assess(path):
+    import scipy
+    if json.loads(checked(DOC/"wafer-mat01-grid.json", GRID))["plan"] != PLAN:
+        raise ValueError("Grid mismatch")
+    trained, coords, choice = train(path)
     if choice != CHOICE:
-        raise ValueError("Training selection changed")
-    print(sorted(data), json.dumps(choice))
+        raise ValueError("Selection changed before scoring")
+    other, xy = read(path, False)
+    np.testing.assert_array_equal(coords, xy)
+    early = other.pop(0)
+    held = {k:v for k,v in other.items() if k > 0}
+    repeat = {-k:v for k,v in other.items() if k < 0}
+    if sorted(repeat) != [2,3,5,6] or set(trained) & set(held):
+        raise ValueError("Die assignment")
+    primary = {**trained, **held}
+    arms = dict(choice, fixed=[None]+choice["joint"][1:])
+    rows = {}
+    for name, data in (("train", trained), ("held", held), ("repeat", repeat)):
+        rows[name] = dict(dies=sorted(data), empty=[sum(not d[i] for row in data.values()
+                          for d in row.values()) for i in (0,1)],
+                          **{key:score(data, ids) for key, ids in arms.items()})
+    pairs = []
+    for group in (primary,repeat):
+        pairs.append(targets([group[d] for d in (2,5,6)], choice["joint"][0]))
+    a,b = pairs
+    prior = targets([{**primary[2], **early}], choice["joint"][0])[0]
+    return dict(plan=PLAN, grid=GRID, choice=choice, rows=rows, numpy=np.__version__, scipy=scipy.__version__,
+                changes=(a!=b).sum(axis=1).tolist(), duplicates=[int(prior[d-399] != a[0,d-399])
+                    for d in sorted(early)], code=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+
+
+if __name__ == "__main__":
+    result = assess(Path(sys.argv[1]))
+    with Path(sys.argv[2]).open("xb") as out:
+        out.write(gzip.compress(json.dumps(result, separators=(",", ":"), allow_nan=False).encode(), mtime=0))
