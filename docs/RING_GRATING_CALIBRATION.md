@@ -442,3 +442,11 @@ python -m scripts.review_quarter01 datasets quarter.gz
 python -m scripts.review_angular01 datasets datasets/ring-angular01 quarter.gz angular.gz
 python -m scripts.review_quarter_recovery datasets prefix.gz --prefix datasets/jan01-qa/quarter/signal-15-resume.json
 ```
+
+### Restarting the loaded ring in another process
+
+A previous attempt to restore the saved state exhausted the GPU allocator on the first update. At that point the original stage still held the template arrays as well as the restored arrays. The [separate diagnostic](verification/ring-quarter01-cold.md) releases the obsolete reference when loading the new state. The allocator fraction remained 0.375 and the Maxwell update was unchanged. The new worker remeasured both memory controls and required 11,618.47 MiB free.
+
+One process stopped after 55,296 updates. A fresh process resumed at sample 6,144 and finished step 156,753. The [comparison with the uninterrupted run](verification/ring-quarter01-cold.json.gz) matched the dtype, shape and bytes of all 106 arrays. These cover the two straight references (46 arrays), the loaded result (24), eight observation windows (32) and the last saved state at step 147,456 (4). The loaded projection includes all 17,417 samples. This verifies that specific controlled restart. Accidental termination during a write and other devices remain untested.
+
+Run `python -m scripts.review_quarter_recovery datasets cold.gz --cold` on the local records to verify the comparison. For a fresh test use the [registered procedure](verification/ring-quarter01-cold.md) with a separate empty diagnostic directory. The CUDA-event total of 2,778.136 s includes windows before and after restart. The 1,919.503 s wall interval covers the final worker alone. Neither is a speed benchmark.

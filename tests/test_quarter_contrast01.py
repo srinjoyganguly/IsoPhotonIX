@@ -44,3 +44,21 @@ class QuarterContrast(unittest.TestCase):
         self.assertFalse(row["full_recovery_trial_pass"])
         self.assertEqual(sorted(v["count"] for v in row["fields"].values()),[4,4,4,23,23])
         self.assertFalse(any(v["mismatched"] for v in row["fields"].values()))
+
+    def test_fresh_process_matches_the_entire_native_series(self):
+        result = receipt("quarter01-cold")
+        t = result["trial"]
+        a, b = t["pause"], t["timing"]["plus-half"]
+        self.assertEqual(a["step"], 55296)
+        self.assertEqual(t["restart"]["resumed_at_sample"]*9, a["step"])
+        self.assertEqual(b["steps"], 156753)
+        self.assertNotEqual(a["id"], b["acquisition_id"])
+        self.assertEqual(len(set(result["identities"]+result["confirmation"])), 11)
+        fields = result["fields"]
+        self.assertEqual(fields["plus-half"]["original"]["projections"][1], [17417,4,5,2])
+        self.assertEqual(fields["last_state"]["count"], 4)
+        self.assertEqual(sum(row["count"] for row in fields.values()), 106)
+        for row in fields.values():
+            self.assertEqual(row["mismatched"], [])
+            self.assertEqual(len(row["original"]), row["count"])
+        self.assertTrue(result["pilot_match"] and result["full_recovery_trial_pass"])
