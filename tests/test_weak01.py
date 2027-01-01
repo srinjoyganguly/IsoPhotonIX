@@ -215,3 +215,35 @@ class WeakPort(unittest.TestCase):
         out = guide.evaluate(series,n,face)
         self.assertFalse(out["limits"])
         self.assertGreater(out["propagation"][-2][0],.02)
+
+    def test_guide_receipt(self):
+        from scripts import guide_weak01 as lead
+        path = Path("docs/verification")
+        with gzip.open(path/"guide-weak01.json.gz") as f:
+            out = json.load(f)
+        with gzip.open(path/"vector-eme-weakgrid30.json.gz") as f:
+            ref = json.load(f)["levels"][-1]
+        x,y = np.array(ref["face_common"])
+        sample = np.array([a["n"] for a in out["cases"][8:28]]).reshape(5,2,2)
+        trial = lead.evaluate(sample,np.array(ref["beta"][0])/lead.g.K,x+1j*y)
+        for key,val in trial.items():
+            np.testing.assert_allclose(out[key],val,atol=1e-12,rtol=0)
+        self.assertTrue(all(v["ok"] for v in out["cases"]))
+        self.assertFalse(out["passed"])
+        self.assertGreater(out["errors"][-1][0][1],8e-5)
+        self.assertLess(np.max(np.abs(out["errors"][-1][1])),8e-5)
+
+    def test_combined_extent(self):
+        from scripts import extent_weak01 as box
+        n = np.array([1.505,1.469])
+        scan = np.tile(n,(3,3,1))
+        alt = scan[1:].copy()
+        face = np.array([[.01,.967],[.967,-.01]])
+        self.assertTrue(box.evaluate(scan,alt,n,face)["limits"])
+        scan[-1,0,1] += 5e-5
+        alt[-1,2,1] -= 5e-5
+        trial = box.evaluate(scan,alt,n,face)
+        self.assertFalse(trial["limits"])
+        self.assertAlmostEqual(trial["span"][-1][1],1e-4)
+        with self.assertRaises(ValueError):
+            box.evaluate(scan,alt[:1],n,face)
