@@ -190,3 +190,13 @@ JAX_PLATFORMS=cpu python -m scripts.check_metric_etch "$base" "$out/preflight.js
 JAX_PLATFORMS=cuda,cpu python -m scripts.run_metric_etch "$base" "$out"
 JAX_PLATFORMS=cpu python -m scripts.reduce_metric_etch "$base" "$out" "$out/observations.json"
 ```
+
+## How strongly can illumination alone change the comparison?
+
+At 1500 nm the two measured Gaussian illuminations gave different complex transmissions on the same grating. Their difference tells us how the chip responded to the extra light near the sides. This supplies a second constraint on what the ideal incident beam could produce. We used only the propagating waves reconstructed from the finite air plane. Each constraint assumes the same linear, passive guide response and exact input and output coefficients.
+
+With a 40 nm resampling pitch, no zero padding and normalisation by incident propagating power, one illumination allowed 4.37–16.57% guide power. Both together restrict it to **8.59–10.35%**. Across all eight analysis choices, the lowest admissible power ranges from 8.47 to 8.62%. Even the upper reading of the Tidy3D plot, 7.11% × 10^(0.08/10) ≈ 7.24%, is lower. The 2 percentage point tolerance still leaves overlap. Under these assumptions correcting the illumination alone cannot reproduce the centre of the plot at 1500 nm, but could bring the result inside tolerance.
+
+At all five wavelengths each conditional interval allowed at least one value within tolerance throughout the ±0.08 dB reading range. Padding and resampling change an endpoint by more than 0.2 percentage points at 1525 and 1550 nm. No new field was propagated for this test. It cannot constrain energy outside the measured aperture or the difference between the numerical operators.
+
+[Measured inputs and derivation](verification/launch-pair01.md) · [All 40 intervals, complex rows and checks](verification/launch-pair01.json.gz). Reproduce from the repository root with the two native references and device archives present using `python -m scripts.launch_pair01 /tmp/launch-pair.json.gz` in the FDTDX environment with Tidy3D 2.11.2.
