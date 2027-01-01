@@ -6,6 +6,17 @@ import numpy as np
 
 @unittest.skipUnless(find_spec("scipy"),"requires the rail eigensolver")
 class Slide(unittest.TestCase):
+    def test_calibration_cannot_change_the_raw_result(self):
+        from scripts.review_slide16 import score
+        d=np.zeros((4,16,2))
+        d[0,8:]=.00051
+        checks=score((k,d,np.arange(1.,5.),1.,np.linspace(.95,1.05,9),True)
+                     for k in ("half","quarter","zero"))
+        self.assertEqual(checks["raw"]["zero"][1][:2],[0,72])
+        self.assertEqual(checks["calibrated"]["zero"][1][:2],[648,648])
+        self.assertAlmostEqual(checks["calibrated"]["quarter"][1][2],.1)
+        self.assertEqual(checks["controls"]["half"]["miss"],[[True]*2,[False]*2])
+
     def test_period_and_masks(self):
         from scripts.ring_slide01 import slab,mask_checks
         for r in (24,28):
