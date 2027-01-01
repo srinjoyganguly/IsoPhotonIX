@@ -1,0 +1,6 @@
+{
+ "pilot": "The first tails modal check r24 odd Ey .64 returned full/vg-1 of magnitude 5.55e-15, but a relative 1.5172e-5 discrepancy against the archived inverse-solve group velocity at the same k. Preserve both criteria and original outcomes.",
+ "question": "Can numerical convergence explain disagreement between HF group velocity, power integral and frequency differences for the same discrete MPB guide? Use all 12 largest-box modes, fixed k from the archived inverse solution and exactly the same symmetry, mesh, geometry and materials. Cold-start at tolerance 1e-14. Keep all failures including non-convergence. No change to any gate.",
+ "method": "Compute centred df/dk with steps 0.0004 and 0.0002 cycles/um, extrapolate with (4 fine - coarse)/3. Compare both estimates, the direct MPB derivative, the full cross product and original MPB derivative against extrapolation within 1e-5 relative. Retain the original frequency gate 1e-7. Compare integrated finite power to the original sampled mode and repeat the aperture fraction using matching full-grid power within 1e-5 relative of the original prediction. A numerical sensitivity diagnosis requires all new derivatives and power to agree even when one previous result fails.",
+ "lead": "4a6fedc61fdf57ed6afadd37f1e83c3c3dc099ac5c7730ca05bc845383d6a2f4"
+}
