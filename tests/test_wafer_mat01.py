@@ -41,3 +41,19 @@ class RacetrackYield(unittest.TestCase):
         self.assertAlmostEqual(m.wilson(12, 18), rows["joint"]["lower"])
         self.assertLess(m.wilson(18, 18), .98)
         self.assertEqual(raw["changes"], [0, 1, 0])
+
+    def test_audit(self):
+        from scripts import audit_wafer_mat01 as a
+        review = json.loads(gzip.decompress((m.DOC/"wafer-mat01-audit.json.gz").read_bytes()))
+        self.assertEqual(sha256(Path(a.__file__).read_bytes()).hexdigest(), review["code"])
+        self.assertEqual(review["centres"], review["masked_choices"])
+        self.assertEqual(review["centres"], m.CHOICE)
+        self.assertEqual(review["repeats"], [[44,0,0],[61,1,1],[61,0,0]])
+        for row in review["rows"].values():
+            for arm in row.values():
+                self.assertEqual(arm["extractors"], [arm["masked"]]*2)
+        p = review["pdf"]
+        self.assertEqual((p["n"],p["failed"]), (2321,[]))
+        self.assertTrue(np.all(np.less_equal(p["maxima"], [1e-6,1e-5])))
+        self.assertEqual(len(p["flagged"]), 19)
+        self.assertEqual(sum(v[4] for v in p["flagged"]), 13114)

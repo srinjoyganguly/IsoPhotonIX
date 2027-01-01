@@ -21,3 +21,19 @@ Obtain [IME_A4_2015_02.zip](https://media.githubusercontent.com/media/lukasc-ubc
 PYTHONPATH=src:. python -m scripts.wafer_mat01 IME_A4_2015_02.zip replay.json.gz
 PYTHONPATH=src:tests:. python -m unittest test_wafer_mat01
 ```
+
+## Source and measurement audit
+
+The [separate reread](wafer-mat01-audit.json) found that all 61 measurement labels coincide with GDS input markers. The archive's two coordinate files match the MAT metadata. In the layout 28 cells rotate by 270°. Using the actual racetrack centres from the two 500 nm × 4.5 µm straight sections preserved every selection. KLayout also confirmed marker locations and rotations. The layout describes nominal geometry.
+
+All 2,321 companion plots have wavelength and power axes in nm and dBm. Their first and last points agree with the matrices within 2.28 × 10⁻¹³ nm and 8.31 × 10⁻¹¹ dBm. An initial reader took the penultimate point and failed on 234 scans. Reading the actual endpoint and decoding signed ticks individually resolved the parser failures. This cross-check tests file associations and units. The plots derive from the same acquisitions.
+
+**Nineteen second-run scans contain implausible power approaching 415.32 dBm.** The [additional screen](wafer-mat01-overrange.json) flags 161,816 raw samples, including 13,114 on the analysis grid. These scans affect 17 devices on die 2 and two on die 3, outside the selected triples. Counting each flagged scan as a failed device preserves every selection and reported joint decision. The original one change in 183 individual comparisons against pilot 443 becomes **one in 166** when restricted to unflagged pairs. We could not establish the cause of these readings.
+
+The [audit receipt](wafer-mat01-audit.json.gz) shows identical target and joint masks for raw-only and smoothed-only extraction in each row of the table. These methods share samples. The flags list negative second-run die ID, device ID, counts on the full scan, 1544–1556 nm and common grid, then peak power. Repeat rows for dies 2, 5 and 6 give unflagged counts, changes among them and changes with flagged devices forced to fail.
+
+Replay also requires gdstk 1.0.0.
+
+```sh
+PYTHONPATH=src:. python -m scripts.audit_wafer_mat01 IME_A4_2015_02.zip audit.json.gz
+```
