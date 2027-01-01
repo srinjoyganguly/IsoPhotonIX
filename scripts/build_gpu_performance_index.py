@@ -98,8 +98,8 @@ def collect(base):
     archived = set()
     if base.resolve() == BASE:
         archived = {base/Path(name).name for name,row in catalog(BASE.parents[1]).items()
-                    if row.get('role') in ('historical native ring measurement', 'historical native layout measurement',
-                                           'historical native port measurement', 'historical native grating measurement')}
+                    if Path(name).parent == Path("docs/verification") and Path(name).match("v0*.json")
+                    and row.get("lossless_offline_copy") == name + ".gz"}
     for path in sorted(paths | archived):
         if 'index' in path.name or 'performance' in path.name:
             continue

@@ -25,6 +25,12 @@ def scenario(root, rows=None):
 
 
 class DistributionGovernance(unittest.TestCase):
+    def test_native_gpu_timings_include_packed_reports(self):
+        from scripts.build_gpu_performance_index import BASE, collect, audit
+        ledger=collect(BASE)
+        self.assertIn("v014-coupler-z-origin-control.json",ledger["source_sha256"])
+        audit(ledger,BASE)
+
     def test_straight_and_bend_controls(self):
         base = ROOT/"docs/verification"
         for name, size, expected in (
