@@ -1,0 +1,14 @@
+# Can a terminated bend predict a loaded resonance without a loaded group index?
+
+The [between-grid comparison](bend-transfer01.md) multiplied the simulated bend index change by scales taken from the loaded spectrum. A close estimate could depend on that choice. Use the same terminal pulses to test the more restrictive hypothesis that propagation around two isolated half-turns is sufficient to locate the three loaded peaks. This is a retrospective test of a physical model. All target spectra have already been seen. No new acquisitions, fitting or adjustment of peak positions.
+
+For each mesh, placement, direction and gate of [the isolated turn](arc01.md), let S be the complex straight transmission and T the corresponding bend transmission. Use exp(+ikct) and linearly interpolate the signed projections between the two bracketing native bases at the actual wavelength. Scan 1.490 to 1.610 µm every 0.05 nm, with k = 2π/λ. Keep straight and bend windows fixed in physical time. At the original wavenumber k₀ obtain an absolute axial index n from each of the two registered crops. With reference length L and pitch h from [the port comparison](bend-transfer01.md), form
+
+    β(λ) = k₀ n + [unwrap(arg S(λ)) − arg S(k₀)] / L
+    B(λ) = T(λ) / S(λ) exp(−i h β(λ)).
+
+Anchor the continuous branch at k₀. Require steps in straight and differential phase below π/4, nonzero incident and outgoing amplitudes above 10⁻¹⁰ in magnitude and decreasing unwrapped bend phase with increasing wavelength. Locate successive zeros of Im B. This tests zero phase modulo 2π for B², so constant sign reversal at the turn does not matter. Choose the zero nearest 1.5483870967741937 µm and its immediate shorter and longer neighbours. Require a bracket on either side of each target, exact scalar refinement of each crossing to |Im B|/|B| ≤10⁻⁸ and the original independent scalar Fourier check at those wavelengths. Report failures. Exclude the full-record sensitivity from the nine-gate totals.
+
+Keep every original power, time and reciprocity check at k₀. Repeat them at each root against both directional transmissions at the same wavelength. Retain each invalid root and each failed loaded peak qualification, including the three unstable short-wave peaks on the coarser mesh. Compare all three peak positions and the two adjacent spacings to the corresponding simulated loaded values, using ≤0.30 nm for each discrepancy. Separately predict the changes in the central root for zero minus half, quarter minus half on each mesh, and 28 minus 24 at each placement. Require agreement to ≤0.30 nm for the registered difference and every one of the nine fine peak differences. Pair identical directions, time gates and crops. Never choose the best window.
+
+An accurate difference with a failed absolute test would indicate a common phase bias. It would not establish its origin. Do not infer filter power, Q, absolute loaded phase or validated mesh convergence from either test.
