@@ -30,3 +30,11 @@ def proof(x,y,e,h,delay):
         raise ValueError("Incorrect common amplitude")
     return dict(sheet_gain=float(gain),sheet_error=float(error),original_eh=digest(expected),
                 original_delay=digest(delay[:,:,:,:85]))
+
+
+def check_native(root,metadata,coordinates):
+    """Check the expanded sheet against its own registered slices and delays."""
+    from scripts.run_span01 import check_native as validate
+    if metadata["physical_study"]!=STUDY:
+        raise ValueError("Expected the wide source")
+    return validate(root,metadata,coordinates,host=False)

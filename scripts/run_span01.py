@@ -19,6 +19,8 @@ CONTROL="2aaa5c06f34686765e7f1eae64591c56473fe275ed010d903ab9ae53566c1957"
 PARENT="c67858645cb53997f65e4244757d93fc52139aaf7181a91ef4e80b75b3e6a99a"
 HERE=Path(__file__).resolve().parent
 CASES=(fixed.STUDY,wide.STUDY)
+# The original placement and first failed pre-step attempt remain under span01.
+DIRECTORY="span01-native"
 
 
 def require(ok,msg):
@@ -39,6 +41,8 @@ def inputs(root,study):
     require(sha(fixed.PROTOCOL)==PLAN and sha(root/"transverse/preflight.json")==PARENT
             and sha(root/"transverse/upper-transverse/spectrum.json")==CONTROL,
             "Changed plan or baseline")
+    require(all(callable(getattr(registry.module(case),"check_native",None)) for case in CASES),
+            "Missing native propagation check")
     for fn in (advance_role,acquire,make):
         require(Path(fn.__globals__["__file__"]).resolve().parent==HERE,"wrong worker path")
     modules=("span01","span01_wide","run_span01","measure_finite_metric","profile_finite_metric",
@@ -100,7 +104,7 @@ def host_plan(root,study):
 
 
 def verify(root,study,expected):
-    p=root/"span01"/(study+".json")
+    p=root/DIRECTORY/(study+".json")
     require(sha(p)==expected,"changed host certificate")
     info=read(p)
     require(info["sources"]==inputs(root,study) and set(info["stages"])=={"reference","device"},
@@ -114,7 +118,7 @@ def verify(root,study,expected):
 
 def driver(root,study,windows,certificate):
     pins=inputs(root,study)
-    home=root/"span01"
+    home=root/DIRECTORY
     home.mkdir(exist_ok=True)
     p=home/(study+".json")
     if windows is None:

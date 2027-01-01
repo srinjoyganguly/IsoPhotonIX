@@ -12,8 +12,8 @@ from scripts import check_metric_launch as single
 from scripts.run_span01 import require, read, sha
 
 HOST={
-    "span-fixed": "b0e9e054e89238177b654e58bdee302adcbcc40cfbc15f43d82bc877287ce820",
-    "span-wide": "fe894dfb9a0bf7dc8ffc749568478e36910c463765a897776b6a8cf4ceae34ea"
+    "span-fixed": "b20d8c4070dd01e65b73aa28f576c578fb9e0ef6b259ebef26c0e29815507593",
+    "span-wide": "d2683e9b4c5d0a7d1fd4b83bc5db1f4c7157e4ec018049742b54004be5c0dbdb"
 }
 BASE={"transverse":"4be8624a3537d0d218421ced2f1df3f49e4d652a65bb3d53829ce390d562e63a",
       "sheet":"ae539a896fce9f31a3e0e418c9ded3410792e97f7485e52f8f7b514accfba2aa"}
@@ -92,7 +92,7 @@ def validate_host(root):
 def reconstruct(root,study,host,details,small):
     report,_,basis,coarse,delta,edges=details
     prior=control.prior
-    loc=root/"span01"/study
+    loc=root/job.DIRECTORY/study
     stored=read(loc/"spectrum.json")
     require(stored==prior.reduce(loc/"native",20) and stored["receiver_sha256"]==control.array_sha(basis)
             and stored["commercial_reference_sha256"]==report["vendor_sha256"]

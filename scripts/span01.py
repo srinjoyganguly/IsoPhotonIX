@@ -28,3 +28,11 @@ def vertical(z,study):
     if study!=STUDY:
         raise ValueError("Wrong fixed sheet")
     return base.vertical(z,base.STUDY)
+
+
+def check_native(root,metadata,coordinates):
+    """The full propagation worker calls this hook before its first time step."""
+    from scripts.run_span01 import check_native as validate
+    if metadata["physical_study"]!=STUDY:
+        raise ValueError("Expected the fixed source")
+    return validate(root,metadata,coordinates,host=False)

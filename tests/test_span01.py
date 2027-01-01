@@ -49,3 +49,18 @@ class BeamSupport(unittest.TestCase):
         np.testing.assert_array_equal(data["upper"].ravel(),[2,3,4,5])
         self.assertRaises(AssertionError,restrict,pair,edges[3:-1])
         self.assertRaises(ValueError,restrict,pair,edges[2:-1])
+
+    def test_worker_checks_native_setup_before_evolution(self):
+        from unittest.mock import patch
+        from scripts import span01,span01_wide
+        from scripts import run_span01 as driver
+        for engine,wrong in ((span01,span01_wide),(span01_wide,span01)):
+            receipt={"physical_study":engine.STUDY}
+            coords=object()
+            with patch.object(driver,"check_native",side_effect=ValueError("wrong grid")) as validate:
+                with self.assertRaisesRegex(ValueError,"wrong grid"):
+                    engine.check_native("root",receipt,coords)
+                validate.assert_called_once_with("root",receipt,coords,host=False)
+                with self.assertRaisesRegex(ValueError,"Expected"):
+                    wrong.check_native("root",receipt,coords)
+                self.assertEqual(validate.call_count,1)
