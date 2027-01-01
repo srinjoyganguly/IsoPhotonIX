@@ -88,6 +88,9 @@ class DistributionGovernance(unittest.TestCase):
         self.assertNotEqual(forecast["acquisition_id"],observed["new_native_acquisition_id"])
         self.assertEqual(forecast["analysis_sha256"],hashlib.sha256((ROOT/"scripts/check_ring_blue_tail.py").read_bytes()).hexdigest())
         self.assertEqual(crossover["matched_8_and_12_sigma_stage_count"],17)
+        report("ring-azimuth-meep","892caf51c8a97daf9551d166e87358038e1daa82d9c9f06bb6d3f3ecbc927022")
+        report("v014-coupler-z-origin-control","b2907712c54855b1a7416fb6f2d3185a943d44bdd210d2b90c296043dd454369")
+        report("ring-matched-wall-meshes","75872df47c5303116d85e08892cf1d3621a9e33e76fe4503c61e778be9168c9e")
 
     def test_packed_benchmarks_are_individually_pinned_and_bounded(self):
         from scripts.check_benchmark_manifest import document, MAX_BYTES, PACKED

@@ -363,3 +363,6 @@ test-results/
 /docs/verification/ring-blue-tail-forecast.json
 /docs/verification/ring-blue-tail-observed.json
 /docs/verification/differential-bend-source-crossover.json
+/docs/verification/ring-azimuth-meep.json
+/docs/verification/v014-coupler-z-origin-control.json
+/docs/verification/ring-matched-wall-meshes.json
