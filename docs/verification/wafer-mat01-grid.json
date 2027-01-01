@@ -1,0 +1,4 @@
+{
+ "plan":"e4c07c7b571433b9f574103a7cc8c088b94b802372332daadf4ee1573cc57f46",
+ "reason":"The initial scorer stopped on the grid of a duplicate before producing scores. Primary scans use 1480–1580 nm in 10 pm steps, three earlier scans use 1500–1600 nm in 10 pm steps and 244 second-run scans use 1520–1570 nm in 1 pm steps. Retain the exact original 1544–1556 nm samples on the common 10 pm grid, including every shoulder, with no interpolation. Repeat the unchanged training selection before scoring."
+}
