@@ -20,7 +20,9 @@ class RingTimingExportTest(unittest.TestCase):
             ("loaded-ring-direction.json", "timing"),
             ("ring-upper-response.json", "new_native_timings"),
         ]:
-            entries = json.loads((EVIDENCE / source).read_bytes())[records]
+            path=EVIDENCE/source
+            raw=path.read_bytes() if path.is_file() else gzip.decompress((EVIDENCE/(source+".gz")).read_bytes())
+            entries=json.loads(raw)[records]
             for stage, entry in entries.items():
                 raw = entry.get("performance", entry)
                 expected[(source, stage)] = (raw.get("id") or raw["acquisition_id"],
@@ -78,4 +80,16 @@ class RingTimingExportTest(unittest.TestCase):
         export(EVIDENCE, output)
         needed = {"docs/verification/" + row["receipt"]
                   for row in csv.DictReader(io.StringIO(output.getvalue()))}
-        self.assertFalse(needed - packaged)
+        # The public CSV preserves the original receipt name. Require each
+        # distributed archive and compare its contents with the catalogue pin.
+        from scripts.check_benchmark_manifest import PACKED
+        import hashlib
+        self.assertIn("scripts/check_benchmark_manifest.py", packaged)
+        for name in needed:
+            relative=name.removeprefix("docs/")+".gz"
+            if relative in PACKED:
+                self.assertIn(name+".gz",packaged)
+                raw=gzip.decompress((root/(name+".gz")).read_bytes())
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),PACKED[relative])
+            else:
+                self.assertIn(name,packaged)

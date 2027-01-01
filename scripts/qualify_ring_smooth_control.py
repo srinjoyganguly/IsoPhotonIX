@@ -13,6 +13,24 @@ from scripts.loaded_ring_x_registration import digest
 from scripts.ring_smooth_control import PROTOCOL, ROOT, GENTLE, configuration
 
 
+# The four gentle acquisitions have a single common, complete source manifest.
+# Only evidence reduction may consult it. New GPU launches require the live files.
+GENTLE_SNAPSHOT="1a6b93ac25bb94826b30dd20a7261cfaef0a41f2"
+GENTLE_INPUTS="519021faf91648c3c82531a122501e8eff42db69942ffb41cbc0719a6408bb5c"
+
+
+def verify_gentle_inputs(sources):
+    raw=json.dumps(sources,sort_keys=True,separators=(",",":")).encode()
+    if hashlib.sha256(raw).hexdigest()!=GENTLE_INPUTS:
+        raise ValueError("Unexpected gentle-profile source manifest.")
+    if all(digest(ROOT/name)==sha for name,sha in sources.items()):
+        return
+    for name,sha in sources.items():
+        saved=subprocess.check_output(["git","show",GENTLE_SNAPSHOT+":"+name],cwd=ROOT)
+        if hashlib.sha256(saved).hexdigest()!=sha:
+            raise ValueError("Original gentle-profile source differs at "+name)
+
+
 def native(data, case):
     mp=data/(case+".json")
     m=json.loads(mp.read_bytes())
@@ -22,19 +40,24 @@ def native(data, case):
         or res["stage_sha256"]!=digest(mp) or m["performance"]["platform"]!="gpu"
         or not m["performance"]["cuda_event_elapsed_seconds"]>0):
         raise ValueError("Native stage integrity or timed NVIDIA placement failed for "+case)
-    for name,value in m["sources"].items():
-        if digest(ROOT/name)==value:
-            continue
-        # The four first-stage acquisitions precede the second registered profile.
-        if case.endswith("gentle"):
-            raise ValueError("Restore the matching gentle-profile implementation for this source.")
-        saved=subprocess.check_output(["git","show","1db7ecb0fd5d945e23341f3d0b804f3f854fb6ef:"+name],cwd=ROOT)
-        if hashlib.sha256(saved).hexdigest()!=value:
-            raise ValueError("The original native source cannot be reconstructed from its registered commit.")
+    if case.endswith("gentle"):
+        verify_gentle_inputs(m["sources"])
+    else:
+        verify_original_inputs(m["sources"])
     with np.load(path,allow_pickle=False) as stream:
         arrays=dict(stream)
     arrays["sides"]=m["config"]["observer_sides"]
     return m,arrays,res
+
+
+def verify_original_inputs(sources):
+    for name,value in sources.items():
+        if digest(ROOT/name)==value:
+            continue
+        # The four first-stage acquisitions precede the second registered profile.
+        saved=subprocess.check_output(["git","show","1db7ecb0fd5d945e23341f3d0b804f3f854fb6ef:"+name],cwd=ROOT)
+        if hashlib.sha256(saved).hexdigest()!=value:
+            raise ValueError("The original native source cannot be reconstructed from its registered commit.")
 
 
 def fluxes(cfg, arrays):

@@ -1,10 +1,12 @@
 """Predict closed-ring smooth holdouts using only the unchanged old training launches."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import required_report_bytes
 from scripts.compare_loaded_ring3d import lumerical_spectrum
 from scripts.loaded_ring_direction import SIDES, WAVELENGTHS
 from scripts.loaded_ring_x_registration import ROOT,digest
@@ -16,7 +18,8 @@ from scripts.qualify_ring_upper_response import (CROPS,WINDOWS,STUDIES,compare,e
 def run(data,prior,reference):
     directory=ROOT/"docs"/"verification"
     original_file=directory/"ring-upper-response.json"
-    original=json.loads(original_file.read_bytes())
+    raw=required_report_bytes(original_file)
+    original=json.loads(raw)
     cal_file=data/"control-result.json"
     if not json.loads(cal_file.read_bytes())["qualified"]:
         raise ValueError("Independent fixture calibration failed.")
@@ -85,7 +88,7 @@ def run(data,prior,reference):
             vendor_original_drop_power=float(np.interp(wavelength,vendor_wave,vendor_drop))))
     full=data/"gentle-upper-all-fits.json"
     full.write_text(json.dumps(serial(details),allow_nan=False,separators=(",",":"))+"\n")
-    return dict(original_network_sha256=digest(original_file),local_all_fits_sha256=digest(full),calibration_sha256=digest(cal_file),
+    return dict(original_network_sha256=sha256(raw).hexdigest(),local_all_fits_sha256=digest(full),calibration_sha256=digest(cal_file),
         source_sha256=digest(Path(__file__)),geometry_sha256=digest(data/"geometry.json"),reference_sha256=provenance["attachment_sha256"],
         native_timings=receipts,wavelengths=rows,scope="The original unchanged dual-bus drop is comparable with the public power. Modified phase-section powers and phases are sensitivity controls. No published matched complex internal tangent fields are available. The bare case has no upper bus; the through-port sensitivity is shown there.")
 

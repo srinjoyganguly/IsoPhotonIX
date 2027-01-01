@@ -51,3 +51,10 @@ class EnclosureFlux(unittest.TestCase):
                 self.assertEqual(face["size"][a],1)
                 self.assertTrue(np.all(indices>0))
                 self.assertTrue(np.all(indices+face["size"]<cfg["geometry"]["shape"]))
+
+class MatchingWorker(unittest.TestCase):
+    def test_gentle_rejects_unregistered_sources_before_file_access(self):
+        from scripts.qualify_ring_smooth_control import verify_gentle_inputs
+        for candidate in ({},{"scripts/ring_smooth_control.py":"0"*64}):
+            with self.assertRaisesRegex(ValueError,"manifest"):
+                verify_gentle_inputs(candidate)

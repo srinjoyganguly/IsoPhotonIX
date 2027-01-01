@@ -1,11 +1,13 @@
 """Compare unshifted loaded peak motion with a conditional round trip built only from measured bends."""
 import argparse
+from hashlib import sha256
 from itertools import product
 import json
 from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import required_report_bytes
 from scripts import differential_bend as bend
 from scripts import loaded_ring_x_registration as loaded
 from scripts.qualify_loaded_ring_poles import finite_json
@@ -98,7 +100,8 @@ def get_windows(data,mesh,placement,receipt):
 
 def compare(arc_dir,ring_dir,poles,output):
     path=ROOT/'docs/verification/differential-bend.json'
-    arc=json.loads(path.read_bytes())
+    raw=required_report_bytes(path)
+    arc=json.loads(raw)
     methods=[constitutive(mesh,ring_dir,arc_dir) for mesh in (20,24)]
     tolerance=3e-7  # float32 material scale, around unity for the vacuum background
     front_ok=all(max(max(v[f]['max_abs_by_component']) for f in ('tensor','links'))<=tolerance
@@ -146,7 +149,7 @@ def compare(arc_dir,ring_dir,poles,output):
     observed=[1000*(y-x) for x,y in product(*peak_wave)]
     predicted=[n for term in by_term.values() for n in term['equivalent_peak_displacement_nm']]
     bins=sorted(set(j for vals in peak_wave for v in vals for j in (np.searchsorted(WAVES,v)-1,np.searchsorted(WAVES,v))))
-    result={'schema':1,'source_sha256':loaded.digest(__file__),'differential_receipt_sha256':loaded.digest(path),
+    result={'schema':1,'source_sha256':loaded.digest(__file__),'differential_receipt_sha256':sha256(raw).hexdigest(),
         'loaded_linewidth_receipts_sha256':case_hash,'geometric_controls':dict(r20=methods[0],r24=methods[1]),
         'constitutive_absolute_gate':tolerance,'shared_constitutive_gate':front_ok,
         'shared_volume':'Within 2 mesh cells of the annulus and both horizontal interfaces, beyond 0.75 µm from either tangent plane and at least 3 cells from the nearer bus core. Signed reciprocal edges and all nine Yee rows tested against actual whole-grid native material identities on every mesh.',

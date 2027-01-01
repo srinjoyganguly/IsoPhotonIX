@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # These original JSON identities travel in the installed source archive as well.
 PACKED = {
+    "verification/differential-bend.json.gz": "e4653591501b11e6c6eec93a9d92b9dea34fe0fa8b57ba28403fb467eb93ffe9",
+    "verification/loaded-ring-direction.json.gz": "c94fc00454415e25cd0e86e76c706aff655ec95fddf48e6d39d8e1933afeb100",
+    "verification/ring-upper-response.json.gz": "8bb8dcd2451ef190bbb9bf30e028eb0870fdd2111911ce92a67f301090abce51",
     "verification/resonance-inspector-native.json.gz": "5dedf911cfe2a6b0b2fd45f45099b59c22d74a369dc2ef8c1c6beb88d8359891",
     "verification/design-tolerance-results.json.gz": "ab9616867ed84be935859423a4117d9f3e53ead37844dddd606dde11d7d0201e",
     "verification/fdfd-periodic-refinement.json.gz": "f79c11c9b913cd271eb3cfd2f81fb8c12564cfb32ba741e4b6875c9c919828a0",

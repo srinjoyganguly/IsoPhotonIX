@@ -230,7 +230,7 @@
         "FDTDX NVIDIA"
       ],
       "protocol": "verification/differential-bend-protocol.json",
-      "result": "verification/differential-bend.json",
+      "result": "verification/differential-bend.json.gz",
       "scope": "Local isolated curved coupon with registered straight controls. Vendor loaded-ring power is a different observable."
     },
     {
@@ -409,7 +409,7 @@
         "FDTDX NVIDIA"
       ],
       "protocol": "verification/loaded-ring-direction-protocol.json",
-      "result": "verification/loaded-ring-direction.json",
+      "result": "verification/loaded-ring-direction.json.gz",
       "scope": "Six signed source controls and a full native device. Counterpropagation qualifies near the local peak; its generating site remains unresolved."
     },
     {
@@ -578,7 +578,7 @@
         "FDTDX NVIDIA"
       ],
       "protocol": "verification/ring-upper-response-protocol.json",
-      "result": "verification/ring-upper-response.json",
+      "result": "verification/ring-upper-response.json.gz",
       "scope": "Bus-present and bare upper arcs of the 100 nm gap ring at fixed grid registration, with field completeness, signed flux, reciprocity and independent lower-geometry controls. Attribution requires every registered gate."
     },
     {

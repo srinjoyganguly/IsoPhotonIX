@@ -8,6 +8,11 @@ import math
 from pathlib import Path
 import sys
 
+if __package__:
+    from .check_benchmark_manifest import PACKED, payload_bytes
+else:
+    from check_benchmark_manifest import PACKED, payload_bytes
+
 EVIDENCE = Path(__file__).resolve().parents[1] / "docs" / "verification"
 FIELDS = (
     "receipt", "stage", "acquisition_id", "device_kind", "nx", "ny", "nz", "cells",
@@ -73,7 +78,11 @@ def rows(base):
     sources.extend(v for v in ("ring-phase-holdout.json","ring-vertical-device.json","ring-vertical-r20-device.json","ring-matched-wall-device.json","ring-matched-wall-r24-device.json","ring-r28-device.json","ring-r24-duration.json","ring-frequency-azimuth-original.json","ring-frequency-azimuth-revised.json") if (base/v).is_file())
     sources.extend(["ring-directional-cuts.json.gz","bend-isolation.json.gz","ring-junction.json.gz","ring-arm.json.gz"])
     for source in sources:
-        data = (base / source).read_bytes()
+        # Keep the original receipt ID in the published CSV.
+        packed = source+".gz"
+        relative = "verification/"+packed
+        data = (payload_bytes(base/packed,relative)
+                if relative in PACKED and (base/packed).is_file() else (base/source).read_bytes())
         report = json.loads(gzip.decompress(data) if source.endswith(".gz") else data)
         if source in ("ring-smooth-control.json","ring-gentle-control.json"):
             for family,group in report["families"].items():

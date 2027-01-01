@@ -357,3 +357,6 @@ test-results/
 /docs/verification/design-tolerance-results.json
 /docs/verification/fdfd-periodic-refinement.json
 /docs/verification/fdtdx-lorentz-native-source-cpu.json
+/docs/verification/differential-bend.json
+/docs/verification/loaded-ring-direction.json
+/docs/verification/ring-upper-response.json
