@@ -1,0 +1,4 @@
+{
+ "plan":"1f4e0270d7f4a6ea950b17a90ec02935308c7fe96c7aee29a7b34dc06995c284",
+ "replay":"A dry run on old reductions found 156 differing floats after refitting, largest absolute change 2.75e-10, with unchanged decisions. Compare new increments against exact archived poles verified by both original detail hashes. Separately repeat the fits and require identical missing entries, stage failures and every pass mask at the original tolerance. Report the maximum pole-increment change. Retain bitwise equality on all original FDTD traces. Registered before the first loaded trace completed."
+}
