@@ -1,0 +1,6 @@
+{
+ "question":"After predicting the 45 C reversal, does changing only the offset relative to the Yee lattice move the failures? Centre controls are already acquired. Keep all earlier tests. No app cap changes.",
+ "scope":"Use the same physical vacuum film, coordinates, source, material, runtime, resolution and signed field and flux checks as the independent control. Translate only the film by +0.25 and +0.5 cell at each of 440 through 443 cells/um. Re-reference r at the actual front face. Also score the unshifted reference as a separate negative control. The t reference separation stays 224 nm.",
+ "prediction":"Before acquiring shifted native data, freeze a separate two-by-two lattice transfer calculation with direct overlap lengths. Require the centred result to agree with the earlier banded predictions within 1e-10. Require all nine bins valid and both complex amplitudes within 1e-6 of their new forecasts, identical 0.002 error decisions on R,T,A,r,t, and retain every failed point. Compare each shifted mask against the centred mask at fixed material, mesh and optical thickness.",
+ "parent":"cc94705f9ec40a57082037a0b21c4f51b1d36095efd7723580ce7244d53b7a04"
+}
