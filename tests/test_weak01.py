@@ -136,3 +136,39 @@ class WeakPort(unittest.TestCase):
             self.assertAlmostEqual(power,k/(eps*f),places=9)
             self.assertLess(err,1e-7)
             self.assertLess(edge,1e-10)
+
+    def test_projection_retains_failed_index_gate(self):
+        from scripts import project_weak01 as spectral
+        doc = Path(__file__).resolve().parents[1]/"docs"/"verification"
+        def receipt(name):
+            return json.loads(gzip.decompress((doc/(name+"-weak01.json.gz")).read_bytes()))
+        a,b,c = map(receipt,("parity","fold","project"))
+        self.assertFalse(a["edge"])
+        self.assertTrue(b["supported"])
+        self.assertEqual(c["worker"],m.g.digest(Path(spectral.__file__)))
+        self.assertEqual([x["n"] for x in c["pairs"]],[640,625])
+        for old,new in zip(b["pairs"],c["pairs"]):
+            self.assertEqual(old["n"],new["n"])
+            self.assertTrue(z.evidence(old["even"],old["full"]))
+            self.assertTrue(new["consistent"])
+            self.assertLess(abs(new["delta"]),1e-6)
+            self.assertGreater(new["match"],.999999)
+            self.assertFalse(new["reference"])
+            for key,error in zip(("even","full"),new["errors"]):
+                row = new[key]
+                self.assertLess(row["trace"][-1][-2],1e-7)
+                self.assertGreater(row["trace"][-1][-1],.02)
+                self.assertLess(abs(row["power"]-row["v"]),1e-8)
+                self.assertAlmostEqual(error,row["n"]-receipt("register")["reference"])
+                self.assertGreater(abs(error),8e-5)
+
+    def test_separate_admission_and_convergence(self):
+        p = Path(__file__).resolve().parents[1]/"docs"/"verification"/"map-weak01.json.gz"
+        data = json.loads(gzip.decompress(p.read_bytes()))
+        self.assertTrue(data["controls"])
+        self.assertFalse(data["converged"])
+        self.assertEqual(sum(v[0] for r0 in data["sites"] for v in r0["sites"]),24066)
+        self.assertTrue(all(m.passed(row["sites"]) for row in data["sites"]))
+        self.assertTrue(all(row["admitted"]==[1] for row in data["rows"]))
+        self.assertTrue(all(abs(row["aperture"])<=8e-5 for row in data["rows"]))
+        self.assertTrue(all(abs(v)>8e-5 for v in data["changes"]))

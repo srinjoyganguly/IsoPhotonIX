@@ -131,7 +131,13 @@ def run(w,p,n,b,new):
     m = w.m
     stem = w.ROOT/f"project-{n}-{b}"
     fold = m.DOC/"fold-weak01.json.gz"
-    key = dict(worker=m.sha(__file__),plan=PLAN,parent=m.sha(fold),n=n,b=b)
+    # The first acquisition completed, but json.dumps rejected a NumPy
+    # boolean in the comparison summary. Retain its exact worker identity.
+    original = "b9357b2746484ac58da8d0fe71e994631e521321f1e82ce46a04df03fb7f5a45"
+    first = stem.with_name(stem.name+"-0.json")
+    legacy = first.exists() and m.read(first)["key"]["worker"]==original
+    worker = original if legacy else m.sha(__file__)
+    key = dict(worker=worker,plan=PLAN,parent=m.sha(fold),n=n,b=b)
     ref = m.DOC/"parity-weak01.json.gz"
     report = json.loads(gzip.decompress(fold.read_bytes()))
     expected = json.loads(gzip.decompress(ref.read_bytes()))["pairs"][str(n)]["even" if b==1 else "full"]
@@ -154,6 +160,7 @@ def run(w,p,n,b,new):
         out,raw = [stem.with_name(stem.name+f"-{j}{s}") for s in (".json",".npz")]
         op = setup(n,n/80,k,material)
         if not out.exists() and new:
+            w.check(not legacy,"legacy acquisition is read-only")
             steps = []
             h = minimise(op,seed,steps)
             with raw.open("xb") as f:
@@ -180,7 +187,7 @@ def run(w,p,n,b,new):
     index = before/w.FREQ
     ok = (power>0 and velocity>0 and err<=1e-7 and abs(f/w.FREQ-1)<=1e-9
           and index>np.sqrt(w.CLAD) and match>=.95 and margin>=.05)
-    return dict(id=m.sha(out),n=index,v=velocity,power=power,trace=trace,defect=defect,
+    return dict(id=m.sha(out),acquisition=worker,n=index,v=velocity,power=power,trace=trace,defect=defect,
                 match=match,margin=margin,source=source,ok=bool(ok)),joint
 
 
@@ -204,7 +211,7 @@ if __name__=="__main__":
             errors = [t["n"]-ref for t in (a,d)]
             ok = bool(a["ok"] and d["ok"] and match>=.999999 and abs(delta)<=1e-6)
             pairs.append(dict(n=n,even=a,full=d,delta=delta,match=match,consistent=ok,
-                              errors=errors,reference=max(map(abs,errors))<=8e-5))
+                              errors=errors,reference=bool(max(map(abs,errors))<=8e-5)))
         w.r.b.q.v.archive(dict(pairs=pairs,plan=PLAN,worker=m.sha(__file__)),
                           m.DOC/"project-weak01.json.gz")
     else:
