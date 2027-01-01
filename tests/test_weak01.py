@@ -497,3 +497,20 @@ class WeakPort(unittest.TestCase):
                 trial = change(x[:,i,:4],row["drift"][i][2])
                 np.testing.assert_allclose(trial["increments"],old["increments"],atol=1e-12,rtol=0)
                 self.assertEqual(trial["decisive"],old["decisive"])
+
+    def test_receiver_signs(self):
+        from scripts.receiver_weak01 import metrics
+        w = np.ones((2,2,3,2),complex)
+        w[:,:,0] = .002
+        w[1,:,0] *= .9
+        w[1,:,1] *= np.exp(-.07j)
+        t = np.ones((2,2,2))
+        t[1,0] = .996
+        row = metrics(w,t)
+        np.testing.assert_allclose(row["delta"][0],[.0002,-.1,-.004,-.07])
+        self.assertTrue(row["ok"])
+        t[1,1,1] = 1.0051
+        self.assertFalse(metrics(w,t)["ok"])
+        t[1,1,1] = 1
+        w[1,1,1,0] += .006
+        self.assertFalse(metrics(w,t)["ok"])
