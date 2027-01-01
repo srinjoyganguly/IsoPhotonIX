@@ -247,3 +247,23 @@ class WeakPort(unittest.TestCase):
         self.assertAlmostEqual(trial["span"][-1][1],1e-4)
         with self.assertRaises(ValueError):
             box.evaluate(scan,alt[:1],n,face)
+
+    def test_symmetry_cubature(self):
+        from scripts import mirror_weak01 as m
+        for r in (8,32,40):
+            w = m.weights(r)
+            n = 5*r//2
+            exterior = np.r_[.125,.875,np.ones(2*n-2),.875,.125]/r
+            full = np.outer(exterior,exterior)
+            np.testing.assert_allclose(.25*(w+w[::-1]+w[:,::-1]+w[::-1,::-1]),full,atol=1e-15,rtol=0)
+            self.assertAlmostEqual(w.sum(),25)
+            self.assertAlmostEqual(w[n,n]*r**2,4*.875**2)
+            self.assertAlmostEqual(w[n,n+1]*r**2,4*.875*.125)
+            p = np.ones_like(w)
+            p[n,n] = 2
+            self.assertAlmostEqual(m.asymmetry(p)[0,0],.5)
+            self.assertEqual(m.asymmetry(p)[0,1],0)
+            p[n-1,0] = 5
+            self.assertGreater(m.asymmetry(p)[1,1],0)
+        with self.assertRaises(ValueError):
+            m.weights(7)
