@@ -1,0 +1,6 @@
+{
+ "primary": "7d8bc6554f5520b8d41dda25fdea752e9403a903972824aff3c848bc8665e0ed",
+ "reader": "548fe462afaf555d9e7a20b8bf5cc602250451f04c59854c3021ebf39a0955ff",
+ "trigger": "Primary selection favours detector column two on chip10. But 260 raw and 278 smoothed traces have more than two dips over 10 nm there. Column one has zero such traces. Chrostowski et al. DOI 10.1364/OFC.2014.Th2A.37 Fig.1b discussion gives a typical ~7 nm free spectral range. The reserved power values remain unseen. Retain the original protocol and every primary result.",
+ "control": "Separately require the nearest lower and higher dips of the same extractor to be 5.5 to 8.5 nm away, spacings differing by at most 0.30 nm. Assumed diagnostic bands. Use unchanged filters on three adjacent windows centred at 1540,1550,1560 nm. Deduplicate events exactly and require all three windows valid. Retain supported central-window events only. Repeat the original selection and freeze the mask and choices digest before scoring all reserved channels. Include same decision counts on every detector and overlapping disjointness cautions. No inference of port identity from values."
+}
