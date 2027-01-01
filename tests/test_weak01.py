@@ -477,3 +477,23 @@ class WeakPort(unittest.TestCase):
         forward = change(x,.006)
         reverse = change(x[::-1],-.006)
         np.testing.assert_allclose(forward["increments"],-np.array(reverse["increments"]),atol=1e-14)
+
+    def test_sheet_receivers(self):
+        from scripts import cross_weak01 as c, review_sheet_weak01 as q
+        def load(k):
+            with gzip.open(c.DOC/(k+"-weak01.json.gz")) as f:
+                return json.load(f)
+        d = load("sheet")
+        compared = q.paired(load("flux"),d["launch"],load("modal"),d["modal"])
+        self.assertEqual(compared,d["comparison"])
+        self.assertTrue(compared["weak"] and compared["reduced"])
+        self.assertFalse(compared["stable"] or d["joint"])
+        self.assertTrue(d["readouts"] and all(v["passed"] for v in d["modal"]["mesh"]))
+        self.assertTrue(c.study(True)["sheet"]["dominant"])
+        from scripts.factor_weak01 import change
+        for row in load("factor")["trials"]:
+            x = np.array([v["NFCMPI"] for v in row["scans"]])
+            for i,old in enumerate(row["trial"]):
+                trial = change(x[:,i,:4],row["drift"][i][2])
+                np.testing.assert_allclose(trial["increments"],old["increments"],atol=1e-12,rtol=0)
+                self.assertEqual(trial["decisive"],old["decisive"])

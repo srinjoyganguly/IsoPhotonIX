@@ -255,3 +255,49 @@ meshes, the matched and electric-only launches and both epochs.
 With both sheet currents the largest left/right amplitude ratio is
 1.27 × 10⁻⁵. The largest absolute phase-index error is 1.02 × 10⁻⁵.
 The original point readings still fail.
+
+Run `weak_port wire_weak01 new` then `weak_port wire_weak01 verify`.
+With the complete native comparison available, run
+`weak_port sheet_weak01 controls`. This rechecks all eight control drives.
+The new source uses the signed Yee fields with the same aperture, spectrum,
+PML and detector setup. With x increasing to the right, J = x̂ × H at
+x₀ = −1.875 µm and M = −x̂ × E at x₀ − h/2, where h is the mesh pitch.
+Undo the receiver cosine on H and include exp(−iβh/2) for the magnetic
+field feeding J. The native MPB files still define a reference receiver.
+
+Use `weak_port sheet_weak01 new r a b`, then `verify` in place of `new`.
+Run r32 and r40 for the 460 nm straight then the 500 nm straight. Run
+both directions at r32 then r40 only after both purity checks. The
+r40 460 nm straight was interrupted at exit 143. Its `resume` invocation
+verified and restored the fields and DFTs at step 3072. Finish with
+`weak_port review_sheet_weak01` and `weak_port cross_weak01 sheet`.
+
+| Signed r40 minus r32 change in T | 500→460 nm | 460→500 nm |
+|---|---:|---:|
+| MPB launch, native calibration | +0.013146 | +0.016747 |
+| MPB launch, Yee receiver | −0.002319 | +0.015652 |
+| Sheet launch, native calibration | +0.004038 | +0.005148 |
+| Sheet launch, Yee receiver | +0.003703 | +0.003833 |
+
+The [sheet launches](sheet-weak01.json.gz) meet both 0.005 tests
+with the matched receiver. The native reverse calibration still fails.
+For the matched receiver, signed transmission phase changes are
+−5.25 × 10⁻⁶ and +1.138 × 10⁻⁴ rad. The four comparisons to common-grid
+72 pass. Native closure passes 12/16 and the full legacy box check
+passes 4/8. Full-plane paired powers, the mirror reconstruction and
+Yee closure pass all 16 epochs. The largest Yee residual is 3.82 × 10⁻⁶.
+
+The two 460 nm index errors improve to −1.52 × 10⁻⁴ and −1.59 × 10⁻⁴,
+still outside tolerance. The 20 µm difference is 0.390866. Its
+[phase and interface terms](cross-sheet-weak01.json.gz) reach
+0.390969 and 0.001938 respectively. Crossed FEM values give
+0.001976–0.002016 for the hypothetical 20 µm difference.
+
+Run `weak_port factor_weak01` to repeat the [post hoc attribution](factor-weak01.json.gz).
+Use the [six factors and power denominators](vector-eme-weak30.md)
+and average each factor's signed contribution over all 24 replacement
+orders. In the reverse sheet case the four contributions to ΔT are
++0.0007694 from axial power, +0.0038034 from the receiving projection,
+−0.0000414 from the centred/native ratio and +0.0006164 from the
+MPB fraction ratio. Fixing N, F or M separately at either endpoint
+would move the total inside 0.005. These factors are correlated.
