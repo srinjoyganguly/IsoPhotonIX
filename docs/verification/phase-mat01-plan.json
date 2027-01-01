@@ -1,0 +1,8 @@
+{
+ "goal": "Do finite grids or the choice of mode frequency explain the upper odd H phase failure? Preserve every prior gate. Reuse all loaded records and even and odd straight controls at both meshes. No new fit selection or claim of guided power.",
+ "method": "For both damped estimates, all three windows, two lines and both symmetries, reproduce original E and H overlaps and phases to 1e-9. Repeat phase alone with MPB first-order correction 2 pi dx (f-f0)/vg. Independently project the loaded phasor and straight-guide pulses onto the same fixed reference modes (lower .64, upper .67) and take the complex x2/x1 ratios per E and H. Use the same measured fitted complex pole for each pulse projection: integrate exp((2 pi i f + decay/2)t) with trapezoidal endpoints from 0 to 120, dx=.25 um.",
+ "checks": "Compare loaded propagation with the nearest guide launch first, then all three carriers separately. Require both E and H phase errors <=.05 rad, magnitude errors <=5%, both loaded squared overlaps >=.95 and <=10% weighted L2 residual on propagating the complete transverse loaded profile at 1.75 um to 2 um with the pulse ratio. Require original launch controls, pulse spectra >=.001 of own carrier amplitudes at both planes and <=1% complex ratio change cutting to t=100. Keep sub-cutoff failures. A successful diagnostic cannot override the original phase, frequency, resonance or power tests. Check known phase and magnitude controls and independently recompute ratios by projecting before time integration.",
+ "leak": "534622c908baacb54d135588fa6586765680c8faf6a299bb3dbe1408e17a6c7c",
+ "parity": "93603b8dce660d7f6461c4c9ce67be1dd4ab8473c182918d889e14ff1fda9f11",
+ "prior": "d442a1b12ad11219c0740add61e9df02b0e83c649cadf30895318b4e109ae15d"
+}
