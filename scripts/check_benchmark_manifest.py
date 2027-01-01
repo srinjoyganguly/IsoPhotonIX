@@ -15,7 +15,14 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKED = {
     "verification/planar-eme.json.gz": "65e8b31b6e4bc6f0ada3f5dd48e8608bca9cc429ebf353991e66711ac0f41a64",
     "verification/dbr-loss.json.gz": "f1d855293bc8476eee2ec898a56adf9a0dabed2cff958ca8df016e1e909d50ce",
-    "verification/fabricated-circuit.json.gz": "e0d1dae9a9d2a58150a61bcdb5d4c79b4dab14b058c95e235326392527117308"
+    "verification/fabricated-circuit.json.gz": "e0d1dae9a9d2a58150a61bcdb5d4c79b4dab14b058c95e235326392527117308",
+    "verification/scalar-wave-cpu.json.gz": "3496e602874f388501e29a78c0df26ed3ca0d3d85e69069904518c1c7d7e4d81",
+    "verification/material-fit-refinement.json.gz": "eea3f7661ab5c60f2b3296dc8acf69d9a865e2c5919d926a992bc21f18a028d0",
+    "verification/uniaxial-lumerical.json.gz": "2f11ac90faa4658e4ae2432f705a47ee8e3db5a69e979011c8bda2d679e041b8",
+    "verification/beamz-planar.json.gz": "5bee5a4429ba05d2a325a3f63956fa43d739f38be1927c4bc98993b326ceb4a8",
+    "verification/pupil-astigmatism-cpu.json.gz": "fbec832f098ec49c8f4ca2c2f6c277463326e64614ab0825d39acb687dabf87d",
+    "verification/electrostatic-cross-section.json.gz": "79788fccc8036100dc84540e03570a3d0559fcfb6aeb3b49d85ad0a48726a067",
+    "verification/ring-loaded-return-paths.json.gz": "3a0697cf2149460ed096ff6c18ec10c27cc70cde017612511c13e2afc8930771"
 }
 MAX_BYTES = 1024**2
 

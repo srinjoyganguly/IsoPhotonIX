@@ -73,7 +73,7 @@
         "BeamZ CPU"
       ],
       "protocol": "verification/beamz-planar-protocol.json",
-      "result": "verification/beamz-planar.json",
+      "result": "verification/beamz-planar.json.gz",
       "scope": "Finite planar structure, projected fundamental only."
     },
     {
@@ -94,7 +94,7 @@
         "NumPy CPU"
       ],
       "protocol": "verification/scalar-wave-protocol.json",
-      "result": "verification/scalar-wave-cpu.json",
+      "result": "verification/scalar-wave-cpu.json.gz",
       "scope": "Scalar homogeneous angular-spectrum field with sampling controls."
     },
     {
@@ -136,7 +136,7 @@
         "Meep CPU"
       ],
       "protocol": "verification/uniaxial-lumerical-protocol.json",
-      "result": "verification/uniaxial-lumerical.json",
+      "result": "verification/uniaxial-lumerical.json.gz",
       "scope": "Keep minor/major ratio and conditioning of the reciprocal ratio."
     },
     {
@@ -210,7 +210,7 @@
         "Independent triangular FEM CPU"
       ],
       "protocol": "verification/electrostatic-protocol.json",
-      "result": "verification/electrostatic-cross-section.json",
+      "result": "verification/electrostatic-cross-section.json.gz",
       "scope": "Insulated lateral walls, two full-width conductors, x-invariant static dielectrics."
     },
     {
@@ -271,7 +271,7 @@
         "NumPy CPU"
       ],
       "protocol": "verification/material-fit-refinement-protocol.json",
-      "result": "verification/material-fit-refinement.json",
+      "result": "verification/material-fit-refinement.json.gz",
       "scope": "Original and disjoint same-table bands, independently solved oscillators and a failed external silicon ellipsometry transfer."
     },
     {
@@ -301,7 +301,7 @@
         "Angular spectrum CPU"
       ],
       "protocol": "verification/pupil-astigmatism-protocol.json",
-      "result": "verification/pupil-astigmatism-cpu.json",
+      "result": "verification/pupil-astigmatism-cpu.json.gz",
       "scope": "Paired ideal and aberrated focal fields, normalized pupil wavefront and separate angular quadrature."
     },
     {
@@ -588,7 +588,7 @@
         "FDTDX NVIDIA"
       ],
       "protocol": "verification/ring-loaded-return-paths-protocol.json",
-      "result": "verification/ring-loaded-return-paths.json",
+      "result": "verification/ring-loaded-return-paths.json.gz",
       "scope": "Coherent field decomposition at the measured tangent planes, conditioned on independent fits and the measured incident vector."
     },
     {

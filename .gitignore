@@ -342,3 +342,10 @@ test-results/
 /docs/verification/planar-eme.json
 /docs/verification/dbr-loss.json
 /docs/verification/fabricated-circuit.json
+/docs/verification/scalar-wave-cpu.json
+/docs/verification/material-fit-refinement.json
+/docs/verification/uniaxial-lumerical.json
+/docs/verification/beamz-planar.json
+/docs/verification/pupil-astigmatism-cpu.json
+/docs/verification/electrostatic-cross-section.json
+/docs/verification/ring-loaded-return-paths.json
