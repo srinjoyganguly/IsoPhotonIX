@@ -1,0 +1,7 @@
+{
+ "question":"Does moving the PEC walls farther from the same weak mode remove the one remaining absolute failure in guide-weak01? This is a new control prompted by the 8 µm error of +8.5691e-5 at r500. Retain guide-weak01 including every failed gate and the existing 10 µm measurements. No extrapolation, fitting or replacement of the prior study.",
+ "experiment":"Use the original lead protocol and solver with identical axes and settings. Add full widths 12 and 14 µm at r300,400,500, both 500 nm and 460 nm. Use both growth settings at r400,500. Compare every common mesh and exterior variant with its counterpart in the 10 µm box. Require identical signed-mode, margin, power, area and residual decisions. Require the maximum span over 10,12,14 µm and both variants at each width and mesh, the two consecutive shifts in each default exterior, each final absolute error including changed exteriors and each exterior difference to satisfy 8e-5. Use the same 20 µm propagation test and unchanged matrix with each consecutive default shift, requiring at most 0.02. Report all cases and the original 8 µm miss. A pass qualifies only the refined straight-guide phase supplied to the frozen junction.",
+ "worker":"fdaa4b8f7354529f3880d410757822578bdd9602a8f9ee46bf6e2db145bc0f7a",
+ "prior":"b695b8430c561324dd926356bbafa9f1546c804347e66ae15f86c07fcbc2bb29",
+ "protocol":"bcbd719111f4223acd71383e037eb1e8f333fc2f42b29f4e73d3096e877f9e87"
+}
