@@ -100,3 +100,19 @@ isophotonix circuit solve assay/circuit.json -o solved.json
 ```
 
 Replay the local fields and scikit-rf 1.8.0 interchange with `python -m scripts.review_half_circuit01 check --omit-unmeasured-24-2`. The compact, analytical and external cascade results agree within 5 × 10⁻¹⁶.
+
+### A held-out unequal pair
+
+For [1 µm on the right, 3 on the left](circuit01-mix.txt), [compact forecasts](circuit01-mix.json.gz) frozen before each solve pass 10/18 signed transmissions and 18/18 returns. The matched-length 2 + 2, averaged 1 + 1 and 3 + 3 amplitudes, and crossed links pass 4, 5 and 0 transmissions. The largest compact power error is 0.07220 against 0.035. The original compact model fails every mesh. All component failures stand.
+
+Retaining the actual tangential fields on both central apertures improves prediction. [Same-index](circuit01-lorentz.txt) incident normalisation fails on every mesh. [Reflection](circuit01-xflip.txt) requires pairing ±Δx/2 sites in the unconjugated electric–magnetic product. All 90 native flux checks agree within 1.57 × 10⁻¹³.
+
+[Bar](circuit01-lorentz.json.gz) was exploratory at 16 and held out at 20 and 24. Complex RMS fell from 0.03730 and 0.04311 to 0.002224 and 0.002864 respectively on the latter meshes. [Cross](circuit01-yflip.txt) also swaps rails, reverses y and negates Ez and Hy. Only 24 was held out for cross. Its [two throughs](circuit01-yflip.json.gz) pass 6/6 signed and 6/6 parity checks, reducing joint complex RMS from 0.04094 to 0.002694. Omitting y reflection fails all three cross checks there. No separate lower launch was available at 24.
+
+This tests one mixed geometry on each mesh. Returns remain fixed. The overlap omits exterior fields and repeated scattering. Raw convergence and calibration remain open. Replay the local archive with scikit-rf 1.8.0 for the first command and CPU Meep for the next two.
+
+```bash
+python -m scripts.mix_circuit01 check
+python -m scripts.check_lorentz_circuit01 check
+python -m scripts.cross_circuit01 check
+```
