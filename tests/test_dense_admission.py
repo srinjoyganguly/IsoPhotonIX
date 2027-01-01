@@ -88,6 +88,13 @@ class DenseAdmission(unittest.TestCase):
             self.assertEqual(study.model_dump(), config)
             plan = study.estimate()
             self.assertEqual(plan["grid"], [8*r,4*r,4*r])
+            self.assertEqual(plan["minimum_free_mib"],dict(zip(("host","device","disk"),needed)))
+            with self.assertRaisesRegex(ValueError,"study worker"):
+                env.extended_grid(config)
+            with env.guide_reservation(env.BUFFER_GUIDES[r]), self.assertRaisesRegex(ValueError,"study worker"):
+                env.extended_grid(config)
+            with env.guide_reservation(env.DENSE_GUIDES[r]):
+                self.assertEqual(env.extended_grid(config),tuple(plan["grid"]))
             self.assertEqual(plan["cells"], cells)
             self.assertEqual(plan["estimated_steps"], steps)
             self.assertEqual(plan["cell_limit"], cells)

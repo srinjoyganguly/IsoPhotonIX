@@ -70,6 +70,7 @@ docs/datasets/README.md
 docs/verification/archived-component-analyses.json
 docs/verification/bend-isolation-protocol.json
 docs/verification/bend-isolation.json.gz
+docs/verification/buffer01.json.gz
 docs/verification/coating-adjoint-protocol.json
 docs/verification/coating-adjoint.json.gz
 docs/verification/coating-margin-protocol.json

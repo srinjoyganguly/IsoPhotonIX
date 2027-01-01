@@ -77,9 +77,9 @@ PYTHONPATH=src python -m isophotonix web --data-dir "$PWD"
 
 ### Two higher resolutions on the unchanged starter
 
-For a local mesh study of the same guide, select **Meep · NVIDIA GPU**, then **Edit study**. Choose **36** or **40 cells/µm**. These two presets require the original 8 × 4 × 4 µm geometry, materials and default Ey sheet, wavelength 1.55 µm, PML 0.75 µm and duration 60 fs. The buttons change only resolution and duration. Verify the grid, queue reserves and target before applying settings.
+For a local mesh study of the same guide, select **Meep · NVIDIA GPU**, then **Edit study**. Choose **36** or **40 cells/µm**. These two presets require the original 8 × 4 × 4 µm geometry, materials and default Ey sheet, wavelength 1.55 µm, PML 0.75 µm and duration 60 fs. The buttons change only resolution and duration. Verify the grid, reserves and target before applying settings. The worker now repeats the queue minima immediately before allocation under the GPU lock, including in new detached exports. Earlier exports retain their original worker.
 
-| Cells/µm | Grid and cells | Steps | Free MiB to launch in queue (GPU / RAM / disk) | Two CLI runs (s) |
+| Cells/µm | Grid and cells | Steps | Required free MiB (GPU / RAM / disk) | Two CLI runs (s) |
 | ---: | --- | ---: | ---: | ---: |
 | 36 | 288 × 144 × 144 · 5,971,968 | 1,296 | 8,570 / 8,192 / 1,024 | 48.49 / 45.97 |
 | 40 | 320 × 160 × 160 · 8,192,000 | 1,440 | 11,280 / 10,320 / 1,112 | 59.84 / 64.61 |
@@ -147,7 +147,7 @@ We kept the guide unchanged and stopped at 18 µm/c (60.041537 fs) to match the 
 
 The [52 cells/µm extension](verification/meep-52-protocol.json) kept the same clock. [All ten arrays](verification/meep-52.json.gz) matched both CPU references exactly. The 12 additional signed profiles against 40, 44 and 48 passed. The largest L2 and mean-square changes were 3.005% and 4.678%, both at x = 2 µm against 40. GPU peak host RSS was 3,314,576 KiB. The shorter wall time than at 48 is one observation under different concurrent loads. It does not demonstrate scaling. To repeat with the same local Meep build, use `python -m scripts.fine52 cpu` with CUDA hidden, then `python -m scripts.fine52 gpu` with CUDA enabled and `python -m scripts.fine52 review --output fresh.gz`. Each acquisition needs one CPU core, the verified earlier mesh records and the original checkout environment. The [separate Studio qualification](#one-17997824-cell-snapshot-in-studio) covers only the fixed 52 cells/µm snapshot.
 
-The [side clearance control](verification/meep-buffer-protocol.json) widened the domain to 4.5 µm. [Native arrays](verification/meep-buffer.json.gz) again agreed exactly at 36 and 40 cells/µm (6,718,464 and 9,216,000 cells). The 44 cells/µm wider reference ran only on CPU. Across all 12 matched-width mesh comparisons the largest trace and mean-square changes were 3.883% and 3.879%. At fixed mesh, changing width altered the traces by at most 1.12 × 10⁻⁷ in relative L2. Reproduction of these research controls requires the Git checkout and the original double-precision CUDA build.
+The [side clearance control](verification/meep-buffer-protocol.json) widened the domain to 4.5 µm. [Native arrays](verification/meep-buffer.json.gz) again agreed exactly at 36 and 40 cells/µm (6,718,464 and 9,216,000 cells). That initial 44 cells/µm control used CPU only. The [following offline tests](verification/buffer01.json.gz) matched all ten CPU and CUDA arrays at 44, 48 and 52. Wider Studio presets still stop at 40. Across all 12 matched-width mesh comparisons the largest trace and mean-square changes were 3.883% and 3.879%. At fixed mesh, changing width altered the traces by at most 1.12 × 10⁻⁷ in relative L2. Reproduction of these research controls requires the Git checkout and the original double-precision CUDA build.
 
 ### Inspect a section
 

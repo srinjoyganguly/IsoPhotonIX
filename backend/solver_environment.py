@@ -113,7 +113,18 @@ def requires_guide_reservation(grid):
 
 
 def guide_free_mib(grid):
+    """Minimum recorded by the original qualification for each grid."""
     return dict(_RESERVED_MIB.get(grid, CUDA_FREE_MIB))
+
+
+# The first narrow guides historically enforced these larger reserves in the
+# queue alone. Repeat them under lock for new launches, including exports.
+_DENSE_START = {DENSE_GUIDES[36]: dict(host=8192,device=8570,disk=1024),
+                DENSE_GUIDES[40]: dict(host=10320,device=11280,disk=1112)}
+
+
+def launch_free_mib(grid):
+    return dict(_DENSE_START[grid]) if grid in _DENSE_START else guide_free_mib(grid)
 
 
 @contextmanager
@@ -167,7 +178,7 @@ def dense_grid(config):
 def extended_grid(config):
     """Native adapter entry. Enforce the matching per-preset worker reservation."""
     grid = planned_grid(config)
-    if requires_guide_reservation(grid) and _worker_grid.get() != grid:
+    if (requires_guide_reservation(grid) or grid in _DENSE_START) and _worker_grid.get() != grid:
         raise ValueError("Use the study worker for this guide so its memory limits are enforced.")
     return grid
 
@@ -231,9 +242,13 @@ def available_host_bytes():
     return host_memory_bytes()[1]
 
 
-def capacity_ok(readings, grid=None):
+def _sufficient(readings, limits):
     return isinstance(readings,dict) and all(type(readings.get(k)) is int and readings[k]>=n
-                                             for k,n in guide_free_mib(grid).items())
+                                             for k,n in limits.items())
+
+
+def capacity_ok(readings, grid=None):
+    return _sufficient(readings, guide_free_mib(grid))
 
 
 def check_cuda_capacity(output):
@@ -253,8 +268,9 @@ def check_cuda_capacity(output):
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         raise RuntimeError("Could not verify free memory for one NVIDIA GPU, host RAM and output disk.") from exc
     grid = _worker_grid.get()
-    if not capacity_ok(readings, grid):
-        raise RuntimeError(f"Large Meep guide requires free MiB {guide_free_mib(grid)}. Observed {readings}.")
+    limits = launch_free_mib(grid)
+    if not _sufficient(readings, limits):
+        raise RuntimeError(f"Large Meep guide requires free MiB {limits}. Observed {readings}.")
     return readings
 
 

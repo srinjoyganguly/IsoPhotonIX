@@ -60,8 +60,8 @@ class Clearance(unittest.TestCase):
     def test_worker_guard_rechecks_each_limit_and_resets(self):
         from unittest.mock import patch
         from types import SimpleNamespace
-        for grid in env.BUFFER_GUIDES.values():
-            enough=env.guide_free_mib(grid)
+        for grid in (*env.BUFFER_GUIDES.values(), *env.DENSE_GUIDES.values()):
+            enough=env.launch_free_mib(grid)
             def check(host,device,disk):
                 with patch('subprocess.check_output',return_value=f"16384,{device}"), \
                      patch.object(env,'available_host_bytes',return_value=host*2**20), \
