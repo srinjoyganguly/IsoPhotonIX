@@ -1,0 +1,7 @@
+{
+ "plan":"3a84fecf7f561476d5fe6f9dead4803563edea9d523492544ef8cc6f25f00016",
+ "missing":"No verified companion volume values. Indexed contents stop before the Si chapter and the university archive requires login. Withhold the planned comparison. Separately test the measured literature comparison cited on p.223.",
+ "references":"Volume 1 p.223 names Schinke [18], which resolves to 2014 Table I DOI 10.1063/1.4866916 (only 950–1350 nm). Table 8.4 instead labels [18] as 2015, the year of [19], DOI 10.1063/1.4923379. Retain both separately at 295 K, without assuming independent data. Header and first 950 nm row of [18] seen, [19] already used in this repository.",
+ "design":"Use 950 through 1200 nm in [18] and 700 through 1200 nm in [19], every available 10 nm row. Primary comparison over 950–1000 nm. Also report the earlier 740–840 nm series and the >1000 nm range, taking forbidden channels to be zero at nonpositive detunings. Test both signs, 295 K and Table 8.2 fixed. Use same central criteria. For all wavelengths test full box of all seven parameter errors and reference expanded intervals. Where a central prediction vanishes outside all thresholds report it. Neither joint coverage nor correction of any publication follows. Check the temperature for negative transverse emission against Fig. 8.7 settings.",
+ "isfh":"6ccc2bf1e94d85330e1d9873b452d7f13b392743257dc0664a8a9bacfec62ecd"
+}
