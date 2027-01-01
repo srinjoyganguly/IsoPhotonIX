@@ -4,8 +4,10 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+from platform import python_version
 
 import numpy as np
+import pydantic
 
 from scripts.check_silicon_reserved import DOC, ROOT, checked, digest, fit, predict
 
@@ -56,11 +58,92 @@ def bind(out):
     return sha256(json.dumps(data, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
+def score(target, estimate):
+    if (target.shape != estimate.shape or target.ndim != 2 or target.shape[1] != 2
+            or not target.size or not np.isfinite([target, estimate]).all()
+            or np.any(np.minimum(target, estimate) < 0)):
+        raise ValueError("Invalid optical constants")
+    dn, dk = abs(estimate-target).T
+    k = target[:, 1]
+    eligible = k > .0001
+    rel = dk[eligible]/k[eligible]
+    joint = (dn <= .01) & (dk <= .0005)
+    joint[eligible] &= rel <= .15
+
+    def mask(x):
+        return "".join("+" if p else "-" for p in x)
+
+    rel_mask = np.full(len(k), ".")
+    rel_mask[eligible] = np.where(rel <= .15, "+", "-")
+    return dict(maximum=[max(dn), max(dk), max(rel, default=None)],
+                n=mask(dn <= .01), k=mask(dk <= .0005), relative="".join(rel_mask),
+                joint=mask(joint), joint_count=int(joint.sum()))
+
+
+def local(x, y):
+    hold = np.arange(len(x)) % 3 == 1
+    hold[[0, -1]] = False
+    out = dict(nm=nm(x[hold]), linear=score(y[hold], interpolate(x[~hold], y[~hold], x[hold])))
+
+    def table(data):
+        return dict(name="SOI 25 C", temperature_K=298., source="https://doi.org/10.1063/5.0276240",
+                    wavelength_um=x.tolist(), n=data[:, 0].tolist(), k=data[:, 1].tolist())
+
+    dummy = y.copy()
+    dummy[hold] = [4.1, .01]
+    for method in ("fixed", "refined"):
+        mat, record = fit(table(y), method)
+        other, _ = fit(table(dummy), method)
+        prediction = predict(mat, x[hold])
+        np.testing.assert_array_equal(prediction, predict(other, x[hold]))
+        result = score(y[hold], prediction)
+        if record["qualified"] != (result["joint_count"] == sum(hold)):
+            raise ValueError("Application and replay disagree")
+        out[method] = dict(**result, epsilon_inf=mat["epsilon_inf"], poles=mat["poles"])
+    return out
+
+
+def nm(grid):
+    return (1000*grid).round(7).tolist()
+
+
+def assess(path):
+    spec, wave, block = load(path)
+    forecasts = forecast(spec, wave)
+    if bind(forecasts) != FORECAST:
+        raise ValueError("Changed predictions")
+    fit_path = ROOT/"backend"
+    receipt = dict(plan=PLAN, forecast=FORECAST, generator=digest(Path(__file__)), numpy=np.__version__,
+                   python=python_version(), pydantic=pydantic.__version__,
+                   control=digest(Path(__file__).with_name("check_silicon_reserved.py")),
+                   code={p: digest(fit_path/p) for p in
+                         ("geometry_draft.py", "material_fit.py", "material_fit_refinement.py")})
+    take = (.740 <= wave) & (wave <= .960)
+    x = wave[take]
+    y = np.loadtxt([v for v, keep in zip(block, take, strict=True) if keep])[:, 1:]
+    i = np.searchsorted(x, ANCHORS)
+    anchors = dict(nm=nm(ANCHORS), below_nm=nm(x[i-1]), above_nm=nm(x[i]))
+    targets = dict(wavelength=interpolate(x, y, ANCHORS),
+                   energy=interpolate(-1/x, y, -1/ANCHORS), below=y[i-1], above=y[i])
+    for key, (grid, passive, linear) in forecasts.items():
+        indices = np.searchsorted(x, grid[:-2])
+        np.testing.assert_array_equal(x[indices], grid[:-2])
+        for name, predicted in ((key+"_fit", passive), (key+"_table", linear)):
+            anchors[name] = {k: score(v, predicted[-2:]) for k, v in targets.items()}
+            for band, keep in (("short", x < .8), ("common", (.8 <= x) & (x <= .84)), ("long", x > .84)):
+                hits = keep[indices]
+                if hits.any():
+                    np.testing.assert_array_equal(grid[:-2][hits], x[keep])
+                    data = receipt.setdefault(band, dict(nm=nm(x[keep])))
+                    data[name] = score(y[keep], predicted[:-2][hits])
+    return dict(**receipt, anchors=anchors, local=local(x[x <= .84], y[x <= .84]))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
+    parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    spec, wave, _ = load(args.data)
-    if bind(forecast(spec, wave)) != FORECAST:
-        raise ValueError("Changed predictions")
-    print(FORECAST)
+    raw = json.dumps(assess(args.data), allow_nan=False, separators=(",", ":")).encode()
+    with args.output.open("xb") as output:
+        output.write(gzip.compress(raw, mtime=0))
