@@ -4,6 +4,7 @@ Use python -m isophotonix.thermal_ellipsometry --help or call analyse() directly
 No network, device time stepping, heating law or hidden extrapolation is involved.
 """
 import argparse
+import cmath
 from hashlib import sha256
 import json
 import math
@@ -91,7 +92,19 @@ def _material(s, fits, temp):
              f"{s.temperature_c[0]:.12g} and {s.temperature_c[-1]:.12g} °C. "
              "Use the accompanying temperature report to inspect interpolation and secant errors. "
              "This material provides no heating law.")
-    return validate_material(dict(parameters,id="thermal-"+key,name=f"{s.name} at {temp:.12g} °C",
+    if s.temperature_c[0]<temp<s.temperature_c[-1] and (
+            not 0<fraction<1 or any(p["delta_epsilon"]<1e-8 for p in poles)):
+        # A nonzero term can be too small for the native oscillator schema.
+        # Evaluate the exact blend on the measured grid without dropping poles.
+        def epsilon(sample):
+            return complex(sample["fit_n"],sample["fit_k"])**2
+        values = [cmath.sqrt((1-fraction)*epsilon(a)+fraction*epsilon(b))
+                  for a,b in zip(fits[0]["samples"],fits[1]["samples"],strict=True)]
+        parameters = dict(model="tabulated-nk",wavelength_um=s.wavelength_um,
+                          n=[z.real for z in values],k=[z.imag for z in values],
+                          reference_wavelength_um=cold["reference_wavelength_um"])
+    label = f"{s.name} at {temp:.12g} °C"
+    return validate_material(dict(parameters,id="thermal-"+key,name=label if len(label)<=80 else s.name,
                                   source=s.source,notes=notes))
 
 
@@ -224,9 +237,15 @@ def analyse(study, *, temperature_c=None, thickness_tolerance_nm=0., minimum_pow
     config = _film(s,material)
     target = film_spectrum(config)["samples"]
     intervals = _tolerance(s,material,target,radius,minimum_power)
+    withheld = material["model"]!="lorentz"
+    reason = ("A blended pole is below the minimum export strength of 1e-8. "
+              "The spectrum uses the full permittivity blend at the listed wavelengths. "
+              "Material and project exports are withheld.")
     project,refusal = None,None
     if vacuum_control:
-        if optical:
+        if withheld:
+            refusal = reason
+        elif optical:
             try:
                 project = _vacuum_control(s,material)
             except ValueError as exc:
@@ -239,7 +258,9 @@ def analyse(study, *, temperature_c=None, thickness_tolerance_nm=0., minimum_pow
                 limits=dict(**LIMITS.model_dump(),k_floor=K_FLOOR,per_k=dict(SLOPE_LIMITS)),
                 optical_passed=optical,secants_passed=thermal,endpoint_fits=fits,
                 holdouts=held,secants=derivatives,spectrum=target,thickness=intervals,
-                planar_film=config if optical else None,vacuum_project=project,vacuum_refusal=refusal)
+                planar_film=config if optical and not withheld else None,
+                vacuum_project=project,vacuum_refusal=refusal,
+                **({"material_refusal":reason} if withheld else {}))
 
 
 def bundle(study, **settings):
@@ -304,6 +325,8 @@ def main(argv=None):
     if result["vacuum_refusal"]:
         print("No vacuum control.",result["vacuum_refusal"],file=sys.stderr)
         return 1
+    if result.get("material_refusal"):
+        print(result["material_refusal"],file=sys.stderr)
     return 0
 
 

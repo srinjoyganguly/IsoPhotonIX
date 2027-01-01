@@ -68,6 +68,34 @@ class MeasuredSeries(unittest.TestCase):
                 self.assertEqual(len(rows),n)
                 self.assertNotIn(None,rows[0])
 
+    def test_tiny_weight_retains_optical_signal_but_refuses_native_export(self):
+        study = dict(self.study,name="X"*64)
+        temp = 25.00001
+        data = thermal.analyse(study,temperature_c=temp,vacuum_control=True,
+                               thickness_tolerance_nm=4,minimum_power=.7)
+        self.assertTrue(data["optical_passed"])
+        self.assertIsNone(data["planar_film"])
+        self.assertIsNone(data["vacuum_project"])
+        self.assertIn("1e-8",data["material_refusal"])
+        self.assertEqual(len(data["thickness"]),20)
+        for row in data["spectrum"]:
+            f = 1/row["wavelength_um"]
+            def raw(entry):
+                m = entry["material"]
+                return m["epsilon_inf"]+sum(p["delta_epsilon"]*p["resonance_per_um"]**2/
+                    (p["resonance_per_um"]**2-f**2-1j*p["gamma_per_um"]*f) for p in m["poles"])
+            cold,hot = map(raw,data["endpoint_fits"])
+            expected = cold+(temp-25)/40*(hot-cold)
+            self.assertLess(abs(complex(row["n"],row["k"])**2-expected),1e-12)
+        with ZipFile(io.BytesIO(archive(study,data))) as z:
+            self.assertNotIn("material.json",z.namelist())
+            self.assertNotIn("vacuum-control.project.json",z.namelist())
+            self.assertIn(b"25.00001",z.read("report.html"))
+            self.assertIn(b"exports are withheld",z.read("report.html"))
+        series = thermal._Series.model_validate(study)
+        for t,kind in ((25,"lorentz"),(33.123456789,"lorentz"),(64.9999999,"tabulated-nk"),(65,"lorentz")):
+            self.assertEqual(thermal._material(series,data["endpoint_fits"],t)["model"],kind)
+
     def test_guards(self):
         for params in (dict(temperature_c=24),dict(temperature_c=float("nan")),dict(minimum_power=.9),
                        dict(vacuum_control="yes"),dict(thickness_tolerance_nm=225)):

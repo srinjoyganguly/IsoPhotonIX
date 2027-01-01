@@ -124,6 +124,7 @@ def _status(value):
 def _report(study, d):
     settings = d["settings"]
     c = settings["temperature_c"]
+    label = f"{c:g}" if float(f"{c:g}")==c else str(c)
     h = study["thickness_um"]*1000
     held,slopes = d["holdouts"],d["secants"]
     temperatures = study["temperature_c"]
@@ -134,6 +135,8 @@ def _report(study, d):
     passes = d["optical_passed"]
     available = ("The archive includes material.json and planar-film.json." if passes else
                  "The spectrum is exploratory. Reusable material and project files are withheld.")
+    if d.get("material_refusal"):
+        available = escape(d["material_refusal"])
     warning = ("The secants satisfy the requested limits here." if d["secants_passed"] else
                "The model misses one or more thermal changes. Use the interval tests before inferring a response to heating.")
     parts = [f"""<!doctype html><html lang="en"><meta charset="utf-8">
@@ -141,7 +144,7 @@ def _report(study, d):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>IsoPhotonIX · {escape(study['name'])}</title><style>{_STYLE}</style>
 <header><div class="eyebrow">IsoPhotonIX · Temperature study</div>
-<h1>{escape(study['name'])} at {c:g} °C</h1>
+<h1>{escape(study['name'])} at {label} °C</h1>
 <p>{h:g} nm film · Normal incidence · Incident index {study['incident_index']:g} ·
 Substrate index {study['substrate_index']:g}</p></header><main>
 <section class="pair">
@@ -211,7 +214,7 @@ Linear interpolation of the full n and k tables passed {linear}/{len(held)} inte
         parts.append("<p>Open vacuum-control.project.json in Studio for a separate CPU Meep simulation. "
                      "This control places vacuum on both sides of the film. "
                      "<strong>Verify convergence before using its complex amplitudes.</strong></p>")
-    if d["vacuum_refusal"]:
+    if d["vacuum_refusal"] and d["vacuum_refusal"]!=d.get("material_refusal"):
         parts.append(f'<p>Vacuum control unavailable. {escape(d["vacuum_refusal"])}</p>')
     parts.append(f"""<details><summary>Data and limitations</summary>
 <p>{escape(study["source"])}</p>

@@ -17,6 +17,12 @@ Open `product/report.html` to toggle the spectra and inspect individual thicknes
 
 For your own measurements copy `input.json`, replace its `source`, and use `--input your-copy.json` in place of `--example`. Keep the same schema. Supply 3–25 increasing temperatures in °C and 11–201 increasing vacuum wavelengths in µm from 0.2 through 5. Each row of `n` and `k` corresponds to one temperature. Use dimensionless passive constants with 0 < n ≤ 20 and 0 ≤ k ≤ 20. Thickness is in µm in the JSON and the symmetric tolerance is in nm on the command line. Surrounding media have real refractive indices. In Python the same module provides `example()`, `analyse(study, **settings)` and `bundle(study, **settings)`. The last returns ZIP bytes.
 
+## Close to an endpoint
+
+At 25.00001 °C the example's hot contribution includes a pole below the supported strength of 10⁻⁸. The report keeps the full permittivity blend on the submitted wavelengths, including the weaker contribution. It explains the missing material and project files in `material_refusal`. Requesting `--vacuum-control` then saves the report and exits with status 1. A temperature exactly at either endpoint uses just that endpoint's fitted poles.
+
+A boundary sweep covered 291 temperatures and all 20 wavelengths. Of these, 192 temperatures required sampled evaluation. An independent susceptibility sum and film characteristic matrix agreed on n, k, R and T within 2.67 × 10⁻¹⁵. The 45 °C example's analysis, report and exports stayed byte-identical. The source hashes in its manifest changed.
+
 ## Reading the example
 
 The endpoint models at 25 and 65 °C each pass six reserved wavelengths. Interpolation of their permittivities passes all 60 pairs at 35, 45 and 55 °C. The limits are absolute errors of 0.01 in n and 0.0005 in k plus 15% relative error where k exceeds 0.0001. A static material is exported only when the optical gates pass. Post `planar-film.json` to the local `/api/materials/film` endpoint to recompute its spectrum.
