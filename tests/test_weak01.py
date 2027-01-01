@@ -311,3 +311,21 @@ class WeakPort(unittest.TestCase):
         self.assertTrue(trial["passed"])
         trial = trace.check(packet,packet,raw,raw*1.001,center)
         self.assertFalse(trial["passed"])
+
+    def test_independent_silica_fields(self):
+        from scripts import sheet_pilot_weak01 as pilot
+        base = Path("docs/verification")
+        with gzip.open(base/"trace-weak01.json.gz") as f:
+            result = json.load(f)
+        with gzip.open(base/"sheet-pilot-weak01.json.gz") as f:
+            prior = json.load(f)
+        self.assertTrue(result["passed"])
+        for old,new in zip(prior["rows"],result["rows"],strict=True):
+            self.assertTrue(new["repeat"])
+            data = np.array(new["data"])
+            actual = data[...,0]+1j*data[...,1]
+            for x in actual:
+                self.assertTrue(pilot.score(x,old["beta"],old["paired"])["ok"])
+            err = np.max(abs((actual[1:]-actual[0])/actual[0,:,1:2]),axis=(1,2))
+            self.assertLess(err[0],1e-7)
+            self.assertLess(err[1],2e-4)
