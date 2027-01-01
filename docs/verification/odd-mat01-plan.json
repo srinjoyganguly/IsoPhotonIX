@@ -1,0 +1,8 @@
+{
+ "basis":"After the forward odd Ey branch at .61, .64 and .67 cycles/um on the 2.5 by 3 um MPB box, test direct injection at both registered Meep meshes. Any confinement, phase, profile and aperture failures remain visible.",
+ "pulses":"Repeat the three guide launches of aperture-mat01-protocol.json, changing only eigenmode parity to EVEN_Y + EVEN_Z on the original centred guide aperture, band one within this sector. Keep clocks and all signed native and transverse observations. Verify split continuation at r8 first. Record the source eigenmode index and group velocity using the same material grid. Require forward group velocity and n_eff >1.44 for guided interpretation. Keep any below-cladding runs as controls.",
+ "analysis":"Apply the same weighted electric and magnetic profile and phase tests to the odd Ey sector. Require sampled odd Ey fraction >=99%, positive native flux, signed plane-integral drift <=5%, and at each plane the previously registered central-pulse total correction within 5% of native integrated power. Keep failures at individual frequencies. Never use launch fits to alter the loaded-structure predictions.",
+ "registration":"e62fc8c7c0f27ffce617b4f2a5a185b043e9bff0dd0d680ea47fb1a1855e315d",
+ "solver":"4a6fedc61fdf57ed6afadd37f1e83c3c3dc099ac5c7730ca05bc845383d6a2f4",
+ "guide":"0f629d66ae6b9ce20df1e6535ea2c4245bfd7f008ba1640b38467ec747c6f7ed"
+}
