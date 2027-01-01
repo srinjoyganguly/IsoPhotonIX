@@ -1,0 +1,123 @@
+"""Small algebraic controls for the weak-channel studies. No native launcher."""
+import gzip
+import json
+from itertools import product
+from pathlib import Path
+import unittest
+import numpy as np
+from scripts import fold_weak01 as z, phase_weak01 as q, flux_weak01 as u
+from scripts import map_weak01 as m, parity_weak01 as p, review_register_weak01 as r
+
+
+class WeakPort(unittest.TestCase):
+    def test_registration_masks(self):
+        # A vanishing mean error must not hide the opposite extreme shifts.
+        vals = dict(zip(r.COORDS,[1,1.00006,.99994,1]))
+        z = r.diameter(vals,1)
+        self.assertAlmostEqual(z["mean"],1)
+        self.assertTrue(all(z["index_mask"]))
+        self.assertEqual(z["pair_mask"],[True,True,True,False,True,True])
+        for invalid in ({},dict(vals,extra=1),dict(vals,**{"11":float("nan")})):
+            with self.assertRaises(ValueError):
+                r.diameter(invalid,1)
+
+    def test_fourier_branch(self):
+        for n in (10,11):
+            e = np.zeros((n,n,3),complex)
+            wave = np.exp(2j*np.pi*(n//2)*np.arange(n)/n)[:,None]
+            e[:,:,2] = wave
+            h = np.cross([1,n//2,0],e)
+            rows = p.faraday(e,h,1,1,1/n)
+            self.assertLess(rows[-1][0],1e-12)
+            self.assertEqual(len(rows),2 if n==10 else 1)
+            if n==10:
+                self.assertGreater(rows[0][0],1)
+                self.assertAlmostEqual(rows[0][1],1.)
+        with self.assertRaises(ValueError):
+            p.faraday(e,h*0,1,1,1/n)
+        with self.assertRaises(ValueError):
+            p.faraday(e[:1],h,1,1,1/n)
+
+    def test_independent_boxes(self):
+        for r,a,b in product((32,40),(.46,.5),(.46,.5)):
+            for site in product((0,-.01,.004),(-.244,.233,.251,0),(-.11,.105,0)):
+                expected = [m.reference(r,a,b,site,d) for d in range(3)]
+                actual = m.diagonal(r,a,b,*site)
+                np.testing.assert_allclose(actual,expected,rtol=0,atol=1e-12)
+                # Reflecting x and exchanging the leads preserves the local tensor.
+                x,y,z = site
+                np.testing.assert_allclose(actual,m.diagonal(r,b,a,-x,y,z),atol=1e-12,rtol=0)
+
+    def test_interface_orientation(self):
+        a,b = m.g.C,m.g.B
+        parallel,normal = (a+b)/2,2*a*b/(a+b)
+        for d,point in enumerate(((0,.24,0),(-1,.25,0),(-1,0,.11))):
+            row = [parallel]*3
+            row[d] = normal
+            np.testing.assert_allclose(m.diagonal(80,.5,.46,*point),row,rtol=0,atol=1e-12)
+
+    def test_components_share_positions(self):
+        def sample(x,j):
+            return np.array([x,j*x])
+        np.testing.assert_array_equal(q.tangential(sample,2,3,5,-7),[[2,0],[3,3],[7,7],[5,0]])
+
+    def test_interpolated_power(self):
+        f = np.zeros((2,4,2,2),complex)
+        f[:,0] = f[:,3] = np.array([1+1j,1-1j])[:,None,None]
+        np.testing.assert_array_equal(u.paired(f,f.mean(axis=0),np.ones((2,2)),8),[0,0,8])
+        with self.assertRaises(ValueError):
+            u.paired(f,f.mean(axis=0),np.ones((2,2)),0)
+
+    def test_signed_area(self):
+        a,b = np.ones((10,13)),np.ones((9,14))
+        self.assertEqual(u.staggered((a,b,b,2*a),[2,8,12],0,4),6)
+        with self.assertRaises(ValueError):
+            u.staggered((a,b,b,a),[2,8,10],0,4)
+
+    def test_recover_unpaired_harmonic(self):
+        for n in (8,9):
+            c = (n+1)//2
+            q = [1,c,c]
+            # One vacuum plane wave with q dot E = 0.
+            f = np.linalg.norm(q)
+            s,t = np.indices((n,n))
+            wave = np.exp(2j*np.pi*c*(s+t)/n)
+            E = wave[...,None]*[0,1,-1]
+            H = np.cross(q,E)/f
+            result = z.assess(E,H,E,1,f,1)
+            self.assertLess(result["native"]["faraday"],1e-12)
+            self.assertLess(result["native"]["ampere"],1e-12)
+            self.assertGreater(result["standard"]["faraday"],1)
+            for count,value,error in result["axes"]:
+                self.assertEqual(count,1)
+                self.assertAlmostEqual(value,c)
+                self.assertLess(error,1e-12)
+
+    def test_registration_receipt(self):
+        root = Path(__file__).resolve().parents[1]
+        doc = root/"docs"/"verification"
+        row = json.loads(gzip.decompress((doc/"register-weak01.json.gz").read_bytes()))
+        self.assertEqual(row["plan"],m.g.digest(doc/"register-weak01.json"))
+        self.assertEqual(row["worker"],m.g.digest(root/"scripts"/"register_weak01.py"))
+        self.assertEqual(row["review"],m.g.digest(Path(r.__file__)))
+        values = {k:row["cases"][k]["n"] for k in r.COORDS}
+        for key,v in r.diameter(values,row["reference"]).items():
+            self.assertEqual(row[key],v)
+        self.assertEqual(sum(row["pair_mask"]),2)
+        self.assertEqual(sum(row["index_mask"]),1)
+        self.assertEqual(row["stopped"],[120,160])
+        self.assertLess(abs(row["full_shift"]),1e-6)
+        self.assertGreater(row["full_match"],.999999)
+        for k in ("00","22"):
+            self.assertGreater(abs(row["cases"][k]["shift"]),1e-6)
+            self.assertFalse(row["cases"][k]["ok"])
+        self.assertFalse(row["passed"])
+
+    def test_preserve_pilot_failure(self):
+        file = Path(__file__).resolve().parents[1]/"docs"/"verification"/"pilot-weak01.json.gz"
+        row = json.loads(gzip.decompress(file.read_bytes()))
+        self.assertLess(row["axes"]["rejected_overlap"],.95)
+        self.assertGreater(row["axes"]["corrected"]["match"],.95)
+        self.assertGreater(abs(row["pulse"]["native"]),.0002)
+        self.assertLess(abs(row["pulse"]["yee"]),.0002)
+        self.assertLess(np.max(abs(np.asarray(row["pulse"]["pairs"]))),1e-8)
