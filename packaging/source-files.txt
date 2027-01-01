@@ -80,7 +80,7 @@ docs/verification/component-recipe-native.json
 docs/verification/component-recipe-replays.json
 docs/verification/component-recipe-studio.json
 docs/verification/design-tolerance-protocol.json
-docs/verification/design-tolerance-results.json
+docs/verification/design-tolerance-results.json.gz
 docs/verification/differential-bend-geometry.json.gz
 docs/verification/differential-bend-historical-source-protocol.json
 docs/verification/differential-bend-historical-source.json.gz
@@ -104,7 +104,7 @@ docs/verification/fdfd-periodic-cli.json
 docs/verification/fdfd-periodic-independent.json.gz
 docs/verification/fdfd-periodic-protocol.json
 docs/verification/fdfd-periodic-refinement-protocol.json
-docs/verification/fdfd-periodic-refinement.json
+docs/verification/fdfd-periodic-refinement.json.gz
 docs/verification/fdfd-periodic-replays.json
 docs/verification/fdfd-periodic-studio.json
 docs/verification/fdtdx-fixed-current-protocol.json
@@ -115,7 +115,7 @@ docs/verification/fdtdx-lorentz-gpu-exports.json
 docs/verification/fdtdx-lorentz-layout-protocol.json
 docs/verification/fdtdx-lorentz-meep-source-support-protocol.json
 docs/verification/fdtdx-lorentz-meep-source-support.json
-docs/verification/fdtdx-lorentz-native-source-cpu.json
+docs/verification/fdtdx-lorentz-native-source-cpu.json.gz
 docs/verification/fdtdx-lorentz-phase-refinement-protocol.json
 docs/verification/fdtdx-lorentz-phase-refinement.json
 docs/verification/fdtdx-lorentz-source-location-protocol.json
@@ -194,7 +194,7 @@ docs/verification/project-queue.json
 docs/verification/project-sweep-gap-replays.json
 docs/verification/project-sweep-grating-replays.json
 docs/verification/public-ebeam-complete-deck.json
-docs/verification/resonance-inspector-native.json
+docs/verification/resonance-inspector-native.json.gz
 docs/verification/resonance-inspector-protocol.json
 docs/verification/resonance-inspector-replays.json
 docs/verification/resonance-inspector-studio.json

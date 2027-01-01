@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 import numpy as np
 
+if __package__:
+    from .check_benchmark_manifest import packed_result
+else:
+    from check_benchmark_manifest import packed_result
+
 ROOT=Path(__file__).resolve().parents[1]
 DOC=ROOT/'docs/verification';DATA=ROOT/'datasets'
 
@@ -110,7 +115,7 @@ def all_signed_basis_changes(record,which,job_root):
 
 def design():
     from scipy.stats import beta
-    r=read(DOC/'design-tolerance-results.json');s=r['tolerance_trials'];rng=np.random.default_rng(s['sampling']['seed'])
+    r=packed_result('design-tolerance-results');s=r['tolerance_trials'];rng=np.random.default_rng(s['sampling']['seed'])
     lo=np.array([a['values'][0] for a in s['axes']]);hi=np.array([a['values'][1] for a in s['axes']])
     expected=rng.uniform(lo,hi,(s['count'],len(lo)))
     coords=np.array([v['coordinates'] for v in s['rows']])

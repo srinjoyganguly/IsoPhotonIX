@@ -34,7 +34,7 @@ The spectral estimate uses `Q = (c / λ_center) / (c / λ_left − c / λ_right)
 
 ## Results on saved native fields
 
-For the same historical time records, evaluating more DFT frequencies changed the power maximum and linewidth. Both meshes failed the sample-spacing gate on the original 0.5 nm grid. The finer grid uses the same finite time record and has no source-qualified mask at every 0.025 nm evaluation. [Native evidence and independent SciPy check](verification/resonance-inspector-native.json)
+For the same historical time records, evaluating more DFT frequencies changed the power maximum and linewidth. Both meshes failed the sample-spacing gate on the original 0.5 nm grid. The finer grid uses the same finite time record and has no source-qualified mask at every 0.025 nm evaluation. [Native evidence and independent SciPy check](verification/resonance-inspector-native.json.gz)
 
 | Geometry and sampling | Sampled center (nm) | Width at half prominence (nm) | Status |
 |---|---:|---:|---|

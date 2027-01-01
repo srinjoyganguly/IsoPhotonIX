@@ -7,6 +7,11 @@ from pathlib import Path
 import meep as mp
 import numpy as np
 
+if __package__:
+    from .check_benchmark_manifest import packed_result
+else:
+    from check_benchmark_manifest import packed_result
+
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRATION = ROOT/'docs/verification/fdtdx-lorentz-meep-source-support-protocol.json'
 DIGEST = '6f658d01fd06e215bf4cfe007b45af14cfbe7a058bec4c9548570196e9a1c5ea'
@@ -49,7 +54,7 @@ def current_support(mesh, cells, position):
 def main(output):
     if hashlib.sha256(REGISTRATION.read_bytes()).hexdigest()!=DIGEST:
         raise ValueError('Native source-support preregistration changed.')
-    base=json.loads((ROOT/'docs/verification/fdtdx-lorentz-native-source-cpu.json').read_bytes())
+    base=packed_result('fdtdx-lorentz-native-source-cpu')
     refinement=json.loads((ROOT/'docs/verification/fdtdx-lorentz-phase-refinement.json').read_bytes())
     source_design=json.loads((ROOT/'docs/verification/fdtdx-lorentz-source-location-protocol.json').read_bytes())['design']
     points={}

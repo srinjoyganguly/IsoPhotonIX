@@ -353,3 +353,7 @@ test-results/
 /docs/verification/fdfd-periodic-independent.json
 /docs/verification/fdtdx-lorentz-fixed-current-cpu.json
 /docs/verification/material-film-interfaces.json
+/docs/verification/resonance-inspector-native.json
+/docs/verification/design-tolerance-results.json
+/docs/verification/fdfd-periodic-refinement.json
+/docs/verification/fdtdx-lorentz-native-source-cpu.json

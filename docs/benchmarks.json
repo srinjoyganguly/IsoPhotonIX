@@ -178,7 +178,7 @@
         "Meep CPU"
       ],
       "protocol": "verification/design-tolerance-protocol.json",
-      "result": "verification/design-tolerance-results.json",
+      "result": "verification/design-tolerance-results.json.gz",
       "scope": "Hypothetical independent uniform width errors. All registered failures retained."
     },
     {
@@ -291,7 +291,7 @@
         "NumPy CPU"
       ],
       "protocol": "verification/resonance-inspector-protocol.json",
-      "result": "verification/resonance-inspector-native.json",
+      "result": "verification/resonance-inspector-native.json.gz",
       "scope": "Measured native ring spectra, sampled published Ansys values and independent shape controls. Unknown bin quality withholds formal Q."
     },
     {
@@ -323,7 +323,7 @@
         "Meep CPU"
       ],
       "protocol": "verification/fdfd-periodic-refinement-protocol.json",
-      "result": "verification/fdfd-periodic-refinement.json",
+      "result": "verification/fdfd-periodic-refinement.json.gz",
       "scope": "20 registered checks at 160 and 192 cells per period, including asymmetric and historical multiorder cells."
     },
     {
@@ -367,7 +367,7 @@
         "Meep CPU"
       ],
       "protocol": "verification/fdtdx-lorentz-layout-protocol.json",
-      "result": "verification/fdtdx-lorentz-native-source-cpu.json",
+      "result": "verification/fdtdx-lorentz-native-source-cpu.json.gz",
       "scope": "Raw native sources produced incompatible impressed-current amplitudes inside a dispersive solid."
     },
     {

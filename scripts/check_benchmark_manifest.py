@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # These original JSON identities travel in the installed source archive as well.
 PACKED = {
+    "verification/resonance-inspector-native.json.gz": "5dedf911cfe2a6b0b2fd45f45099b59c22d74a369dc2ef8c1c6beb88d8359891",
+    "verification/design-tolerance-results.json.gz": "ab9616867ed84be935859423a4117d9f3e53ead37844dddd606dde11d7d0201e",
+    "verification/fdfd-periodic-refinement.json.gz": "f79c11c9b913cd271eb3cfd2f81fb8c12564cfb32ba741e4b6875c9c919828a0",
+    "verification/fdtdx-lorentz-native-source-cpu.json.gz": "effe6d8dd40f4309d2538e6eef53bf5b11f4913dd7fd78e6731d5f9b2e1f89ee",
     "verification/fdfd-periodic-independent.json.gz": "9fb344e81935bf75782558e3447cf8eda203f5b962e4f6c3e00b51690173eada",
     "verification/fdtdx-lorentz-fixed-current-cpu.json.gz": "8d33d70a342a921e799501b31a1d82940e42a8303db612ca2298eb9f6b3452b7",
     "verification/material-film-interfaces.json.gz": "b05622a9697315bf57d821a6e29762912963cbe00e3e2a274e629ef994af8e5f",
@@ -49,6 +53,14 @@ def payload_bytes(path, relative):
     if len(raw)>MAX_BYTES or hashlib.sha256(raw).hexdigest()!=PACKED[relative]:
         raise ValueError(f'Changed or oversized compressed evidence {relative!r}.')
     return raw
+
+
+def packed_result(name):
+    """Read one pinned result for an independent replay from this checkout."""
+    relative = f'verification/{name}.json.gz'
+    if relative not in PACKED:
+        raise ValueError('Unregistered compressed result.')
+    return json.loads(payload_bytes(ROOT/'docs'/relative, relative))
 
 
 def calibration_bytes(path):
