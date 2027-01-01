@@ -102,3 +102,20 @@ class LengthClock(unittest.TestCase):
             b.c.native.atomic_json(out/"stage.json",dict(stage=result))
             self.assertLessEqual(d.check(out,key),.002)
             self.assertTrue(b.c.read(out/"ports.json")["same"])
+            from scripts import clock16_bend01 as fast
+            out = src/"short"
+            out.mkdir()
+            launch = dict(mesh=8,earlier=None)
+            for repeated in (False,True):
+                short,probes = setup()
+                guarded = d.Guard(mp,short,probes,src,out,launch)
+                run = fast.clock(mp,guarded,probes,out,launch)
+                self.assertEqual(run["steps"],first["steps"])
+                self.assertEqual(run["history"],first["history"])
+                self.assertEqual(bool(run["resumes"]),repeated)
+                self.assertEqual([a[0] for a in run["series"]],list(range(256,1537,256)))
+                b.c.native.atomic_json(out/"stage.json",dict(stage=run))
+                self.assertLessEqual(d.check(out,launch),.002)
+                sample = b.c.data(short,probes)
+                for k,v in b.c.data(a,x).items():
+                    self.assertEqual(sample[k].tobytes(),v.tobytes())
