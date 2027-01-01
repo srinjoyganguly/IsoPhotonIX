@@ -418,3 +418,10 @@ class WeakPort(unittest.TestCase):
                 recovered = 1-np.array(v["residual"])/v["net"]
                 np.testing.assert_allclose(recovered,v["fraction"],rtol=1e-13,atol=0)
                 self.assertTrue(v["passed"])
+
+    def test_ordering(self):
+        from scripts.order_weak01 import dissection
+        for n in (8,9,20,37,479):
+            p = dissection(n)
+            np.testing.assert_array_equal(np.sort(p),np.arange(2*n*n))
+            np.testing.assert_array_equal(p[1::2]-p[::2],n*n)

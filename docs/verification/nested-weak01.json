@@ -1,0 +1,10 @@
+{
+ "failure":"The order-weak01 attempt failed on its 403-interval control before any new record was made. SuperLU with MMD_AT_PLUS_A reported MemoryError at column 250984 (1262300 KiB RSS). Preserve both failures.",
+ "strategy":"Use geometric nested dissection of the original shifted Yee matrix. Permute both rows and columns with the same index array, factor using SuperLU NATURAL with default numerical pivoting, permute each right hand side and undo the permutation on the solution. Retain every original nonzero and require an exact matrix round trip. Check one explicit linear residual per factorisation ≤1e-6. Use the same two previously successful control cases, all vector and numerical limits of order-weak01, and its same six targets. No memory or physics changes.",
+ "log":"6681b617b40ffbd450cdb99979ce05a8c30e61057788807cbef8e99facab2446",
+ "time":"1e33e0a15acbb7930c2cf1629b3c52ec3597fd80778a1547147ade27a0d7b9df",
+ "previous":"e2d119c949382508f1a9cf71334a49167c441e56e9295e0052740a577674730d",
+ "original":"d3c15cccd3a2d218c79a0d20ee007f53bf42bdb213829a811ee8d2c145ceb964",
+ "parent":"6818b28259bca68a5e48e5c2526852f9d263bcbda0f5abf7a3446294e1433a75",
+ "worker":"46bf941468d5ae9bcf78529ea9e22dfee347a730d3f63e0fd518fc4e2d784b1d"
+}
