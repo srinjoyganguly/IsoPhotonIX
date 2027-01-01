@@ -450,3 +450,19 @@ A previous attempt to restore the saved state exhausted the GPU allocator on the
 One process stopped after 55,296 updates. A fresh process resumed at sample 6,144 and finished step 156,753. The [comparison with the uninterrupted run](verification/ring-quarter01-cold.json.gz) matched the dtype, shape and bytes of all 106 arrays. These cover the two straight references (46 arrays), the loaded result (24), eight observation windows (32) and the last saved state at step 147,456 (4). The loaded projection includes all 17,417 samples. This verifies that specific controlled restart. Accidental termination during a write and other devices remain untested.
 
 Run `python -m scripts.review_quarter_recovery datasets cold.gz --cold` on the local records to verify the comparison. For a fresh test use the [registered procedure](verification/ring-quarter01-cold.md) with a separate empty diagnostic directory. The CUDA-event total of 2,778.136 s includes windows before and after restart. The 1,919.503 s wall interval covers the final worker alone. Neither is a speed benchmark.
+
+### Does the same angular average describe changes between meshes?
+
+Subtracting two vertical placements on the same mesh eliminates any bias common to both. To expose that bias we [compared absolute rail indices](verification/ring-between01.md) at 1548.3870967741937 nm between the two meshes, using the same tangent models. The [record](verification/ring-between01.json.gz) keeps each of four half-cell wavelength/group-index scales, two crops and all lateral combinations. The cubic rule counts 512 combinations per registration. The nine fine-window pairs give 4,608 comparisons. These are sensitivity tests on the same six simulations.
+
+| Vertical offset in cells | Measured r28 − r24 (nm) | Cubic prediction (nm) | Within 0.30 nm of registered shift | Within 0.30 nm of fine extrema |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | +8.90 | +8.305 to +9.009 | 278/512 | 2,644/4,608 |
+| ¼ | −1.70 | −2.302 to −1.628 | 256/512 | 2,304/4,608 |
+| ½ | −5.30 | −5.970 to −5.198 | 256/512 | 2,376/4,608 |
+
+The axial, linear and quadratic rules miss all three registered shifts for every combination. Even the largest crop effect is only 3.26 × 10⁻⁸ in the index difference. A freely chosen convex mixture of the four directions could fit all seven centre comparisons through all observation windows to a worst error of 0.24765 nm. That fit uses the same fields as the test.
+
+A circular path gives equal length per unit angle. We then [required the integration weights](verification/ring-moments01.md) to reproduce the mean and mean square of cos(4θ) on this path. The smallest possible worst error across all windows is 0.29424 nm within meshes but 0.47038 nm between them. The second moment alone forces ≥0.46670 nm between meshes. The bounds use explicit nonnegative witnesses evaluated with rational arithmetic on the numerical coefficients. No such four-direction rule passes all lateral placements. Additional tangents, the actual distribution of offsets, dispersion and coupling remain unresolved.
+
+Use `python -m scripts.ring_between01 datasets output.gz` with the original fields, single-threaded SciPy and a fresh output path.
