@@ -39,8 +39,26 @@ module.exports = async (page, origin) => {
   const pitch=Number(await canvas.getAttribute('data-span-um'))/box.width;
   await canvas.click({position:{x:box.width/2+1.35/pitch,y:box.height/2}});
   await readout.getByText(/B · Ring core · cut face \(0,/).waitFor();
+  // Check the first DOM update, even if the old ruler disappears by the next frame.
+  const transition=await section.evaluateHandle(root=>{
+    const plane=root.querySelector('strong');
+    const viewport=root.closest('.geometry-3d');
+    const result={};
+    const observer=new MutationObserver(()=>{
+      if (!plane.textContent.includes('≥')) return;
+      observer.disconnect();
+      result.readout=viewport.querySelector('.surface-readout').innerText;
+      result.line=!!viewport.querySelector('.surface-line');
+    });
+    observer.observe(plane,{subtree:true,childList:true,characterData:true});
+    return result;
+  });
   await button('Flip side').click();
   await section.getByText('X ≥ 0 µm').waitFor();
+  const first=await transition.jsonValue();
+  await transition.dispose();
+  assert.equal(first.line,false);
+  assert.doesNotMatch(first.readout,/A ·|B ·|Distance /);
   assert.doesNotMatch(await readout.innerText(),/A ·/);
   await button('Measure').click();
   await button('Flip side').click();

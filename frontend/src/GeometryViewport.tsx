@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { connectedPorts, sectionCentre, type GeometryDocument, type GeometryObject, type Vec3 } from './geometryModel';
@@ -224,7 +224,8 @@ export function GeometryViewport({ document, selectedId, onSelect, resetKey, the
     setPoints([]);
     engineRef.current?.render();
   }
-  useEffect(()=>{setPoints([]);moveCursor();},[document,resetKey,cutting,axis,positive,cuttingAt]);
+  // A new cut must never paint with the previous surface endpoints or distance.
+  useLayoutEffect(()=>{setPoints([]);moveCursor();},[document,resetKey,cutting,axis,positive,cuttingAt]);
   useEffect(()=>{toggleCut(false);setAxis('x');setOffset('0');flip(false);},[resetKey]);
   function toggleProjection() {
     parallel.current = !parallel.current;
