@@ -1,0 +1,5 @@
+{
+ "plan":"7cbe3ece409eacae19b032c3669bf94606a11ef99e4aad9d54ea00914099007c",
+ "selection":"After inspecting Fig. 1c and colours, before calculating time blocks. Read native RGB from PDF object 169. Calibrate linear axes by seven 100 ns top tick groups at row 877 and five 0.2 left tick groups at column 87. Report maximum tick residual. Black 3.2 µm x=98:146, y=940:1320 avoiding lower text, max channel distance 6 from (59,60,60). Blue 10 µm x=174:602, y=940:1335, distance 30 from (51,68,148). Ranges inclusive. Per column use median ordinate of the largest contiguous colour group, earlier row breaks ties. Sensitivity uses median of all qualifying rows with distances 9 and 42 respectively.",
+ "coverage":"Integrate piecewise linear traces exactly. Withhold any block or reference extending beyond a boundary. Keep annotation gaps of up to four missing columns as interpolation diagnostics, tagging all gaps and all multiply matched columns. Larger gaps invalidate a block. No agreement claim over the complete set with any block missing or obscured. Keep independently shifted scaling comparisons for all nine shift pairs. Test signed failures and coverage separately."
+}
