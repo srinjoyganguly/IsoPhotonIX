@@ -15,3 +15,24 @@ class Scale(unittest.TestCase):
             with self.assertRaises(ValueError):
                 admit(44,dict(row,**change),LIMITS)
         self.assertRaises(ValueError,admit,48,row,LIMITS)
+
+    def test_exact_profile_boundary(self):
+        from fractions import Fraction as F
+        from scripts.verify_buffer_profiles import metrics
+        fine=[10,16,8]
+        self.assertTrue(metrics([11,16,8],fine)[2])  # 441/420
+        self.assertFalse(metrics([11+F(1,10**20),16,8],fine)[2])
+        self.assertTrue(metrics([20,1],[20,0])[2])
+        self.assertFalse(metrics([20,-1-F(1,10**20)],[20,0])[2])
+        self.assertFalse(metrics([-10,-16,-8],fine)[2])
+        self.assertRaises(ValueError,metrics,[0],[0])
+
+    def test_exact_trilinear(self):
+        from fractions import Fraction as F
+        import numpy as np
+        from scripts.verify_buffer_profiles import trace
+        x,y,z=np.indices((32,16,16))
+        field=(2*x-31)+2*(2*y-15)+3*(2*z-15)
+        lines=trace(field/8,4)
+        self.assertEqual(lines["axis"],[F(i,40) for i in range(101)])
+        self.assertEqual(lines["1.5"],[F(3,2)+F(i,25) for i in range(-50,51)])
