@@ -6,6 +6,8 @@ Record completed user workflows, implementation commit IDs, actual test commands
 
 Maintain the single nine-priority table at the top of DEVELOPMENT_STATUS.md. Preserve the original numbering, distinguish active work from prior evidence for each row, and update completed work, outstanding acceptance tests and next steps at each milestone.
 
+When the private sibling `../IsoPhotonIX-Decisions` is present, read its README and latest checkpoint. Maintain the decision report for all nine priorities at each milestone. Record evidence, negative results, exact reproduction commands, storage changes and the next test in its continuation chapter. After the scoped commit run `bash tools/refresh.sh` and `python3 -B tools/update.py --check` there. Keep this private material outside Git. A past retirement authorises no further removals.
+
 ## Checkpoint gate
 
 1. Use the existing canonical checkout, environments and lockfiles. Inspect local changes, active jobs and pinned data before work. Use scoped local commits. Public pushes, releases, history rewrites, remote deletions and virtual-disk compaction require separate authorisation.
