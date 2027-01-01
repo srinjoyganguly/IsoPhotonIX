@@ -551,3 +551,49 @@ class WeakPort(unittest.TestCase):
         wall = json.loads(gzip.decompress(Path("docs/verification/wall-weak01.json.gz").read_bytes()))
         self.assertEqual(wall["credited"],[False,True,True,True])
         self.assertTrue(all(v["closed"] for g in wall["runs"] for v in g))
+
+    def test_hybrid_extrema(self):
+        from scripts.hybrid_weak01 import bounds
+        a = np.ones((2,2),complex)
+        k = np.array([1.,2.])
+        z,q = bounds(a,k,a,k+[.19,-.03])
+        self.assertEqual(abs(z[1]),np.pi)
+        self.assertAlmostEqual(z[-1],2.)
+        self.assertGreater(z[-1],q[-1])
+        b,d = bounds(a,k-1e-6j,a,k)
+        self.assertAlmostEqual(b[-1],np.expm1(40e-6))
+        self.assertAlmostEqual(b[0],-np.expm1(80e-6))
+        with self.assertRaises(ValueError):
+            bounds(a,k,a,k+1e-7j)
+
+    def test_directional_powers(self):
+        from scripts.polar_weak01 import polar
+        e,h = np.ones((4,3)),np.zeros((3,4))
+        a,b = .8+.2j,.03-.09j
+        z = polar([(a+b)*e,h,h,(a-b)*e],[e,h,h,e],2,1)
+        np.testing.assert_allclose(z,[a,b],atol=1e-15,rtol=0)
+
+    def test_lead_decisions(self):
+        from scripts import hybrid_weak01 as h
+        def load(k):
+            return json.loads(gzip.decompress((h.DOC/(k+".json.gz")).read_bytes()))
+        span = load("span-review-weak01")
+        self.assertTrue(span["bilateral"])
+        self.assertFalse(span["far"] or span["index"] or span["joint"])
+        live = load("live-weak01")
+        self.assertTrue(live["passed"] and len(live["rows"])==4)
+        self.assertLessEqual(np.max(abs(np.array(live["difference"]))),1e-8)
+        record = load("hybrid-weak01")
+        fresh = h.study()
+        self.assertTrue(fresh["local"])
+        self.assertFalse(fresh["prior_fem"])
+        for name,expected,n in (("raw",False,1),("hybrid",True,6)):
+            a,b = fresh[name],record[name]
+            self.assertEqual(a["passes"],expected)
+            self.assertEqual(a["passes"],b["passes"])
+            self.assertEqual(a["diameter"]<=8e-5,expected)
+            for k,count in (("mesh",n*n),("reference",2*n)):
+                self.assertEqual(a[k]["count"],count)
+                self.assertEqual(a[k]["ok"],expected)
+                for label in ("dense","extrema"):
+                    np.testing.assert_allclose(a[k][label],b[k][label],atol=1e-12,rtol=0)

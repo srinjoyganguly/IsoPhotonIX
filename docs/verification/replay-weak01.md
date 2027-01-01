@@ -370,3 +370,69 @@ With both apertures at 7 µm, the errors were −3.152 and −3.353 × 10⁻⁵.
 All eight [central Yee balances](wall-weak01.json.gz) pass, with maximum
 absolute residual 3.77 × 10⁻⁶. The 7 µm source gives central 5 µm axial
 ratios above unity, accompanied by inward transverse power.
+
+## New direct flux measurements
+
+Run `weak_port live_weak01 new r w` for all four (r,w) pairs from
+{32,40} × {500,460}. Use `verify` for completed acquisitions, then
+`weak_port live_weak01 review`. Each trial reruns the original sheet
+straight on the 6 µm cube. These use the same native solver and source.
+They check the detector reconstruction by direct propagation, including
+the magnetic half-cell offset, six material cuts and both epoch clocks.
+The step fields still come from the original simultaneous measurements.
+
+All four [straight replays](live-weak01.json.gz) passed. Across both
+times and planes, maximum relative complex buffer errors were
+5.37 × 10⁻¹⁵ for E and zero for H. The direct forward powers agreed
+within 8.89 × 10⁻¹⁶ relative. Both mesh changes in T from the
+stride-one 2r analysis were reproduced within 8.89 × 10⁻¹⁶ absolute.
+
+## Wider held-out junction
+
+Run `weak_port span_weak01 static`, then
+`weak_port span_weak01 new r a b` at both meshes for each pair
+(500,500), (460,500), (500,460), in order. The 460 nm leads are reused
+from the wall study. Use `verify` to audit completed fields.
+Run `weak_port span_weak01 review`, then `weak_port polar_weak01`.
+The first static attempt accessed a missing restart path. Two subsequent
+preflight checks rejected roundoff differences up to 4.45 × 10⁻¹⁶.
+The profile values were identical. Restoring contiguous storage on
+the transposed arrays reproduced both original readouts exactly.
+
+For [the 7 µm source and receiver](span-review-weak01.json.gz),
+the 500 nm index errors at final time were −2.31 and −2.93 × 10⁻⁷.
+All four straight guides met the prediction gate at both epochs. For
+500→460 and 460→500 nm respectively, measured r40 minus r32 changes
+in T are +0.003761 and +0.003803. After removing measured lead phases,
+signed phase changes at the junction are +1.04 × 10⁻⁵ and
++9.94 × 10⁻⁵ rad. Both mesh and all four reference checks pass locally.
+All 16 central power balances pass, with maximum residual 3.79 × 10⁻⁶.
+
+The independent extraction holds the signed guide fields fixed. Recover
+each overlap from four signed powers of field plus basis multiplied
+by 1, i, −1 and −i, using the polarisation identity. Reverse H and
+negate the result for the backward amplitude. Over both apertures,
+128 complex amplitudes agree within 9.16 × 10⁻¹⁶ absolute.
+
+## External lead lengths
+
+Run `weak_port hybrid_weak01`. The [comparison](hybrid-weak01.json.gz)
+retains the measured local matrix and changes only the propagation
+outside it. Both external lengths vary independently from 0 to 20 µm.
+For each entry, real lead phases give an interval of phase differences.
+The largest chord occurs at an endpoint or at opposite phases.
+The reference has complex propagation constants. Add the maximum
+radial excursion to bound the difference, and independently check
+complex diagonal propagation on all 201² length pairs.
+
+Measured lead indices give a diameter of 0.008671 including the reference.
+The r32/r40 extrapolation differs by 0.389127 at two 20 µm leads,
+above 0.02. Its worst through-phase change is −0.40536 rad and its
+largest complex reflection difference 0.006141, also outside limits.
+
+The six independent FEM index pairs reduce the diameter including
+the reference to 1.024 × 10⁻⁵. All 36 cross-mesh and 12 reference
+comparisons pass the separate hybrid tests. Worst entry bounds are
+0.002004 and 0.002153 respectively. This tests a propagation model
+using measured local scattering from simulations. The original
+FEM qualification and raw 3D mesh discrepancy remain open.
