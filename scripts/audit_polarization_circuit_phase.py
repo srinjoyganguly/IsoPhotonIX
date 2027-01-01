@@ -117,7 +117,9 @@ def together(a,b):
 
 
 def circuits():
-    receipt=read(DOC/'fabricated-circuit.json');base=DATA/'fabricated-circuit-qualification'
+    from backend.dataset_catalog import required_report_bytes
+    receipt=json.loads(required_report_bytes(DOC/'fabricated-circuit.json'))
+    base=DATA/'fabricated-circuit-qualification'
     measurements={};checks={};rows={}
     for case in receipt['native_cases']:
         folder=base/'runs'/case['job'];ident=case['mesh'],case['device']

@@ -339,3 +339,6 @@ test-results/
 /docs/verification/v014-grating3d-lumerical-mirror-control-r12.json
 /docs/verification/v014-grating3d-lumerical-mirror-r20-return-windows.json
 /docs/verification/v014-grating3d-lumerical-mirror-r20.json
+/docs/verification/planar-eme.json
+/docs/verification/dbr-loss.json
+/docs/verification/fabricated-circuit.json

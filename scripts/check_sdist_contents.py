@@ -9,9 +9,9 @@ from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
 try:
-    from scripts.check_benchmark_manifest import verify
+    from scripts.check_benchmark_manifest import verify, payload_bytes
 except ModuleNotFoundError:  # direct invocation inside an extracted source archive
-    from check_benchmark_manifest import verify
+    from check_benchmark_manifest import verify, payload_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY_GUIDES = ('README.md','SECURITY.md','CONTRIBUTING.md','CHANGELOG.md','CODE_OF_CONDUCT.md',
@@ -76,7 +76,11 @@ def audit_tree(root):
     paths=expected | evidence
     for name in paths:
         p=_regular(root,name)
-        if p.suffix in ('.json','.md','.cff','.yml') and PRIVATE_PATH.search(p.read_text()):
+        if name in evidence:
+            text=payload_bytes(p,name.removeprefix('docs/')).decode('utf-8')
+        else:
+            text=p.read_text() if p.suffix in ('.json','.md','.cff','.yml') else ''
+        if PRIVATE_PATH.search(text):
             raise ValueError('Local account path in distribution-facing material: '+name)
     return {'required_files':len(paths),'benchmark_entries':records,'benchmark_evidence_files':len(evidence),
             'protocol_digests_verified':identities,'ci_programs':ci_files,

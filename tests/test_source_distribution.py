@@ -71,6 +71,28 @@ class DistributionGovernance(unittest.TestCase):
             for name, digest in pins.items():
                 self.assertEqual(hashlib.sha256((folder/name).read_bytes()).hexdigest(),digest)
 
+    def test_packed_benchmarks_are_individually_pinned_and_bounded(self):
+        from scripts.check_benchmark_manifest import document, MAX_BYTES, PACKED
+        docs=ROOT/'docs'
+        paths={e['result'] for e in json.loads((docs/'benchmarks.json').read_bytes())['entries']}
+        self.assertEqual({p for p in paths if p.endswith('.gz')},set(PACKED))
+        with TemporaryDirectory() as temp:
+            base=Path(temp)
+            (base/'verification').mkdir()
+            for name,expected in PACKED.items():
+                payload=(docs/name).read_bytes()
+                target=base/name
+                target.write_bytes(payload)
+                self.assertEqual(document(base,name)[1],expected)
+                for bad in (payload[:-2],gzip.compress(b'{}'),gzip.compress(b' '*(MAX_BYTES+1))):
+                    target.write_bytes(bad)
+                    with self.assertRaises(ValueError):
+                        document(base,name)
+            alien='verification/unknown.json.gz'
+            (base/alien).write_bytes(payload)
+            with self.assertRaises(ValueError):
+                document(base,alien)
+
     def test_required_public_materials_and_benchmark_index(self):
         result=audit_tree(ROOT)
         self.assertGreaterEqual(result['benchmark_entries'],22)

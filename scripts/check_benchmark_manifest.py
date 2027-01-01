@@ -1,5 +1,7 @@
 """Verify that each named benchmark resolves to its registered local protocol and result."""
 import argparse
+import gzip
+import zlib
 import hashlib
 import json
 from pathlib import Path
@@ -9,13 +11,42 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# These original JSON identities travel in the installed source archive as well.
+PACKED = {
+    "verification/planar-eme.json.gz": "65e8b31b6e4bc6f0ada3f5dd48e8608bca9cc429ebf353991e66711ac0f41a64",
+    "verification/dbr-loss.json.gz": "f1d855293bc8476eee2ec898a56adf9a0dabed2cff958ca8df016e1e909d50ce",
+    "verification/fabricated-circuit.json.gz": "e0d1dae9a9d2a58150a61bcdb5d4c79b4dab14b058c95e235326392527117308"
+}
+MAX_BYTES = 1024**2
+
+
+def approved(relative):
+    return isinstance(relative,str) and (relative in PACKED or
+        re.fullmatch(r'verification/[A-Za-z0-9._-]+[.]json',relative))
+
+
+def payload_bytes(path, relative):
+    if not approved(relative) or path.is_symlink() or not path.is_file() or path.stat().st_size>MAX_BYTES:
+        raise ValueError(f'Invalid benchmark evidence path or length {relative!r}.')
+    if relative not in PACKED:
+        return path.read_bytes()
+    try:
+        with gzip.open(path, 'rb') as stream:
+            raw = stream.read(MAX_BYTES+1)
+    except (OSError, EOFError, zlib.error) as exc:
+        raise ValueError(f'Unreadable compressed evidence {relative!r}.') from exc
+    if len(raw)>MAX_BYTES or hashlib.sha256(raw).hexdigest()!=PACKED[relative]:
+        raise ValueError(f'Changed or oversized compressed evidence {relative!r}.')
+    return raw
+
+
 def document(root, relative):
-    if not isinstance(relative, str) or not re.fullmatch(r'verification/[A-Za-z0-9._-]+\.json', relative):
+    if not approved(relative):
         raise ValueError(f'Invalid benchmark evidence path {relative!r}.')
     path = root/relative
     if not path.is_file() or path.is_symlink() or path.resolve().parent != (root/'verification').resolve():
         raise ValueError(f'Absent or indirect benchmark evidence {relative!r}.')
-    payload = path.read_bytes()
+    payload = payload_bytes(path,relative)
     data = json.loads(payload)
     if not isinstance(data, dict) or not data:
         raise ValueError(f'Expected a populated JSON object in {relative!r}.')
@@ -74,7 +105,7 @@ def include_sdist_evidence(source_root, destination):
     rows = json.loads(catalog.read_bytes())['entries']
     expected = {row[k] for row in rows for k in ('protocol','result')}
     for relative in sorted(expected):
-        if not isinstance(relative,str) or not re.fullmatch(r'verification/[A-Za-z0-9._-]+[.]json',relative):
+        if not approved(relative):
             raise ValueError('Invalid benchmark evidence path in source archive.')
         source = source_root/'docs'/relative
         if source.resolve()!=source or not source.is_file() or source.stat().st_size>1024*1024:

@@ -52,7 +52,7 @@
         "Meep CPU"
       ],
       "protocol": "verification/planar-eme-protocol.json",
-      "result": "verification/planar-eme.json",
+      "result": "verification/planar-eme.json.gz",
       "scope": "Scalar planar problem. Conducting transverse walls and finite section basis."
     },
     {
@@ -116,7 +116,7 @@
         "Meep CPU"
       ],
       "protocol": "verification/fabricated-circuit-protocol.json",
-      "result": "verification/fabricated-circuit.json",
+      "result": "verification/fabricated-circuit.json.gz",
       "scope": "Two single-mode ports and a measured spacer."
     },
     {
@@ -157,7 +157,7 @@
         "Meep CPU"
       ],
       "protocol": "verification/dbr-loss-protocol.json",
-      "result": "verification/dbr-loss.json",
+      "result": "verification/dbr-loss.json.gz",
       "scope": "Loss or quality factor is observable- and observation-window-dependent."
     },
     {
