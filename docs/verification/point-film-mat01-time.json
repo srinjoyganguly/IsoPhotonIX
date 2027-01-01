@@ -1,0 +1,7 @@
+{
+ "worker":"bebf90ab5cce84b09738ae7c1cdf386534c1236e2b7ea3b54161b36f0c9727b2",
+ "problem":"The one-cell Yee span returned three values at r443. Keep those raw tests unsuccessful. A separate shape pilot on both planes, r16 through 320 and 435, 441, 443, also found five default samples at r149 in the two-cell span. Use only its unique measured centre (odd number of points, coordinate verified to 1e-12 um).",
+ "scan":"7e644144aa53f010dd5a8e1d15593850c55bfd9650c292b23781b2416330f8f0",
+ "test":"Independently integrate the live native Ex at each physical plane over every step from 1 through both cutoffs. Compare with the centre of the simultaneous default two-cell span, relative error at most 1e-10 of peak. Require identical repetition of every previous monitor and flux array. Use all eight previous odd controls at 45 C, plus unshifted r149. Keep the original optical, flux and forecast limits. Include r149 as a separate challenge, and verify the public runner there too.",
+ "origin":"Same live-field convention as trace_weak01, implemented separately. Test no even-point changes by replaying the r320 app control."
+}
