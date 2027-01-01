@@ -1,0 +1,6 @@
+{
+ "motivation":"At r32 the 460 nm straight has signed modal fraction above .991 but a -2.984e-4 error in the 2.5 µm phase index despite the independently corrected Yee receiver. Before a 3D source intervention, check the direction and staggering of an equivalent-current plane in a uniform 2D wave. This pilot changes no existing simulation, decision or gate.",
+ "problem":"Double serial CPU Meep 1.35.0. Uniform silica, 1550 nm, e^(-iωt), 8 × 1 µm periodic in y, x PML thickness 1.5 µm, Courant .5, 16 and 32 cells/µm. Gaussian fwidth .22 and cutoff 3.5. Record every-step DFT of each tangential electric component on axis at -0.5, 0.5 and 0.75 µm after 35 and 65 extra time units. Use the same FDTD ω derivative as phase-weak01 and β = 2r asin(n Kd / (2r)), n from silica permittivity. Retain E-only and matched E/H cases at both resolutions and both linear polarisations.",
+ "prediction":"At x=0 inject J=x̂×H, with H=exp(-iβ/(2r)) n x̂×E, and at x=-0.5/r inject M=-x̂×E. For each epoch require the absolute ratio |E_left/E_right| ≤2e-4. In the control with M absent require that ratio to equal one within 2e-4. Require |arg(E(.75)/E(.5)) /(.25 K) - β/K| ≤8e-5 in each case. Retain all failed trials. No 3D launch until all signs and phases pass independently.",
+ "source":"3f8d48e5643c57c7e3739153e4e4499eebc8df714c3ae73821626dd9f3f46044"
+}

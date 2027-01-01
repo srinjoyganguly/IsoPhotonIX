@@ -267,3 +267,18 @@ class WeakPort(unittest.TestCase):
             self.assertGreater(m.asymmetry(p)[1,1],0)
         with self.assertRaises(ValueError):
             m.weights(7)
+
+    def test_sheet_currents(self):
+        from scripts import sheet_pilot_weak01 as pilot
+        f = np.exp(-.5j)
+        self.assertEqual(pilot.sheets(1,0,0,2,f),(-2*f,0,0,-1))
+        self.assertEqual(pilot.sheets(0,1,-2,0,f),(0,-2*f,1,0))
+        beta = 6.2
+        right = np.exp(.25j*beta)
+        data = np.array([[0,1,right],[0,1,right]])
+        self.assertTrue(pilot.score(data,beta,True)["ok"])
+        self.assertFalse(pilot.score(data,beta,False)["ok"])
+        data[:,0] = 1
+        self.assertTrue(pilot.score(data,beta,False)["ok"])
+        self.assertFalse(pilot.score(data,beta,True)["ok"])
+        self.assertFalse(pilot.score(data.conj(),beta,False)["ok"])
