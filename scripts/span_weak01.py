@@ -36,7 +36,8 @@ def profile(mp,s,r,row):
     x = [scale*v for v in fields]
     for a,b in zip(base,x):
         np.testing.assert_allclose(a,b[r:-r,r:-r],atol=1e-10,rtol=0)
-    wide = [a/np.sqrt(modal.cross(x,x).real) for a in x]
+    # Match the original summation order on the two transposed components.
+    wide = [np.ascontiguousarray(a/np.sqrt(modal.cross(x,x).real)) for a in x]
     modal.check(wide)
     current = wire.pilot.sheets(*x[:2],x[2]/c,x[3]/c,np.exp(-.5j*beta/r))
     if w==460:

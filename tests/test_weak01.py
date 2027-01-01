@@ -531,3 +531,23 @@ class WeakPort(unittest.TestCase):
         for q in (old,x):
             q["step"].pop()
         self.assertEqual(len(score([old,x],ref)),1)
+
+    def test_native_receiver_receipts(self):
+        from scripts import receiver_weak01 as v
+        d = json.loads(gzip.decompress(Path("docs/verification/receiver-weak01.json.gz").read_bytes()))
+        waves = np.array(d["real"])+1j*np.array(d["imag"])
+        for x,checks in zip(waves,d["checks"],strict=True):
+            for row,p in zip(checks,d["factors"],strict=True):
+                if p is None:
+                    self.assertIsNone(row)
+                else:
+                    y = v.metrics(x,x[:,:,2,:].real*p)
+                    np.testing.assert_allclose(y["delta"],row["delta"],atol=1e-13,rtol=0)
+                    self.assertEqual(y["ok"],row["ok"])
+        self.assertFalse(d["checks"][0][0]["ok"])
+        self.assertTrue(d["checks"][1][1]["ok"])
+        self.assertFalse(d["checks"][1][2]["ok"])
+        self.assertIsNone(d["checks"][1][3])
+        wall = json.loads(gzip.decompress(Path("docs/verification/wall-weak01.json.gz").read_bytes()))
+        self.assertEqual(wall["credited"],[False,True,True,True])
+        self.assertTrue(all(v["closed"] for g in wall["runs"] for v in g))

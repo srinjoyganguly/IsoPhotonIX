@@ -10,7 +10,8 @@ from scripts import mirror_weak01 as mirror, wire_weak01 as wire
 
 PLAN = "899fec7d5b79a0e789e65e7da6f1b642cb919404cf0f9204432d98efa7e82812"
 RULE = "062f112eb4839bb0a2b4e21c05c8051a262102a2eb1e9b78403cd39adaccde99"
-ROOT = Path("datasets/weak01/receiver-repeat")
+ISOLATED = "b57b052a815e27cfdfd83c9d60cd1494f081f3b7af279cb8597bf5814c025083"
+ROOT = Path("datasets/weak01/isolated")
 X = (-1.25,1.25)
 
 
@@ -129,7 +130,7 @@ def read(s,old,r,a,b):
         u["pairs"] = pairs
     return u
 
-def solve(mp,s,row,d):
+def solve(mp,s,row,d,target):
     from measure_vector_step_meep import FREQ
     r,w = row["mesh"],row["width"]
     values,expected,report,_ = wire.static(mp,s,row,False)
@@ -169,7 +170,7 @@ def solve(mp,s,row,d):
         if not np.max(np.abs(diff))<=1e-6:
             raise ValueError(("Control replay",diff))
         result = []
-        for h in (64,80):
+        for h in (target,):
             rows = mode(mp,s,sim,h,w)
             def project(tol):
                 a = np.zeros((2,2,3))
@@ -225,23 +226,36 @@ def metrics(waves,T):
 
 
 def review(s,old,rows):
-    meshes,power = [],[]
+    meshes,auto = [],[]
     for k,r in enumerate(s.R):
         data = [read(s,old,r,*p) for p in s.PAIRS]
         meshes.append([[readings(s.m,data,i,j) for i in (0,1)] for j in (0,1)])
-        P = np.array([[abs(d["native_alpha"][:,:,0])**2] +
-            [np.array(rows[2*k+i]["one"][t]["p"]) for t in (k,0,1)] for i,d in enumerate(data[:2])])
-        power.append(P[::-1,:,:,1]/P[:,:,:,0])
+        auto.extend([abs(d["native_alpha"][:,:,0])**2 for d in data[:2]])
     waves = np.array(meshes).transpose(1,0,2,3,4)
-    factor = np.array(power).transpose(2,0,1,3)
-    T = waves[:,:,:,2,:].real[:,None]*factor[None]
-    for k,group in enumerate(old["launch"]["drives"]):
-        for i,z in enumerate(group):
-            expected = [complex(*z[j]) for j in ("Meep_r","Meep_t")]+[z["calibrated_modal_T"]]
-            np.testing.assert_allclose([*waves[0,k,i,:2,1],T[0,0,k,i,1]],expected,atol=1e-12,rtol=0)
-    valid = [True]+[all(d["one"][i//2 if h<0 else h]["ok"] for i,d in enumerate(rows)) for h in (-1,0,1)]
-    results = [[metrics(w,t) if ok else None for t,ok in zip(u,valid)] for w,u in zip(waves,T)]
-    return dict(real=waves.real.tolist(),imag=waves.imag.tolist(),factors=factor.tolist(),checks=results)
+    results,factors = [[],[]],[]
+    for case in ("auto","matched",0,1):
+        if case=="auto":
+            p = auto
+        else:
+            q = [d["one"][i//2 if case=="matched" else case] for i,d in enumerate(rows)]
+            if not all(t and t["ok"] for t in q):
+                factors.append(None)
+                for line in results:
+                    line.append(None)
+                continue
+            p = [t["p"] for t in q]
+        a = np.array(p).reshape(2,2,2,2)
+        scale = a[:,::-1,:,1]/a[:,:,:,0]
+        factors.append(scale.tolist())
+        for j,t in enumerate(waves):
+            T = t[:,:,2,:].real*scale
+            if case=="auto" and j==0:
+                for k,group in enumerate(old["launch"]["drives"]):
+                    for i,z in enumerate(group):
+                        y = [complex(*z[k]) for k in ("Meep_r","Meep_t")]+[z["calibrated_modal_T"]]
+                        np.testing.assert_allclose([*t[k,i,:2,1],T[k,i,1]],y,atol=1e-12,rtol=0)
+            results[j].append(metrics(t,T))
+    return dict(real=waves.real.tolist(),imag=waves.imag.tolist(),factors=factors,checks=results)
 
 def study(mp,s,cmd,args):
     from scripts.review_weaksolid30 import archive
@@ -251,7 +265,11 @@ def study(mp,s,cmd,args):
         raise ValueError("Protocol")
     if m.sha(m.DOC/"tolerance-weak01.json")!=RULE:
         raise ValueError("Rule")
-    key = dict(plan=PLAN,worker=m.sha(__file__),rule=RULE)
+    path = m.DOC/"isolate-weak01.json"
+    if m.sha(path)!=ISOLATED:
+        raise ValueError("Failure provenance")
+    issue = m.read(path)
+    key = dict(plan=PLAN,worker=m.sha(__file__),rule=RULE,isolate=ISOLATED)
     old = json.loads(gzip.decompress((m.DOC/"sheet-weak01.json.gz").read_bytes()))
     ROOT.mkdir(exist_ok=True)
     marker = ROOT/"pilot.json"
@@ -268,12 +286,14 @@ def study(mp,s,cmd,args):
         raise ValueError("Pilot")
     rows = wire.protocol(s)["rows"]
 
-    def one(row,new):
+    def one(row,new,h):
         r,w = row["mesh"],row["width"]
-        path = ROOT/f"{r}-{w}.json"
-        info = dict(key=key,r=r,w=w)
+        if h not in (64,80) or (h==80 and r==32):
+            raise ValueError("Arm")
+        path = ROOT/f"{r}-{w}-{h}.json"
+        info = dict(key=key,r=r,w=w,h=h)
         if new:
-            data = solve(mp,s,row,read(s,old,r,w,w))
+            data = solve(mp,s,row,read(s,old,r,w,w),h)
             print(data)
             if not path.exists():
                 m.save(path,dict(info=info,data=data))
@@ -285,10 +305,32 @@ def study(mp,s,cmd,args):
         return d["data"]
 
     if cmd=="solve":
-        r,w = map(int,args)
-        one(next(t for t in rows if (t["mesh"],t["width"])==(r,w)),True)
+        r,w,h = map(int,args)
+        one(next(t for t in rows if (t["mesh"],t["width"])==(r,w)),True,h)
     elif cmd=="review":
-        values = [one(row,False) for row in rows]
+        def past(k,name):
+            p = ROOT.parent/name
+            if m.sha(p)!=issue[k]:
+                raise ValueError("Failed trial provenance")
+            return p
+        past("time","receiver-32-460-repeat.time")
+        past("log","receiver-32-460-repeat.log")
+        trial = m.read(past("record","receiver-repeat/32-500.json"))
+        if trial["info"]["key"]["worker"]!=issue["source"]:
+            raise ValueError("Prior control")
+        values = []
+        for i,row in enumerate(rows):
+            a = one(row,False,64)
+            if i==0 and a!=dict(trial["data"],one=trial["data"]["one"][:1]):
+                raise ValueError("Isolated repeat")
+            if i<2:
+                b = trial["data"]["one"][1] if i==0 else None
+            else:
+                z = one(row,False,80)
+                if a["stride"]!=z["stride"] or a["replay"]!=z["replay"]:
+                    raise ValueError("Automatic replay")
+                b = z["one"][0]
+            values.append(dict(a,one=[a["one"][0],b]))
         result = review(s,old,values)
         print(result["checks"])
         archive(dict(**test,rows=values,**result),m.DOC/"receiver-weak01.json.gz")

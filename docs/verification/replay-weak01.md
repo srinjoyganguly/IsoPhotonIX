@@ -301,3 +301,72 @@ orders. In the reverse sheet case the four contributions to ΔT are
 −0.0000414 from the centred/native ratio and +0.0006164 from the
 MPB fraction ratio. Fixing N, F or M separately at either endpoint
 would move the total inside 0.005. These factors are correlated.
+
+## Native receivers
+
+The [receiver study](receiver-weak01.json) uses the archived 6 µm sheet
+launches at ±1.25 µm, before any lead-phase removal. Repeat with
+`weak_port receiver_weak01 pilot`, then
+`weak_port receiver_weak01 solve r w h` in separate processes for
+(32,500,64), (32,460,64), (40,500,80), (40,460,80), (40,500,64),
+(40,460,64), then `weak_port receiver_weak01 review`.
+Widths w are in nm and h sets the MPB receiver in cells/µm.
+Replay also checks the preserved [native failure records](isolate-weak01.json).
+
+A development pilot initially omitted the mirror signs on some native
+chunks. The corrected packing reverses Ey and Hz on reflection in y
+and Ez and Hy on reflection in z. Silica at r8 and a guide at r16 give
+relative complex buffer errors ≤5.68 × 10⁻¹⁶ for both fields on both faces.
+Original automatic sampling used strides 42 and 53. Both native coefficients
+and both net powers were recorded directly. Only the input flux buffer
+survives for exact replay. The stride-one calculation reconstructs both
+buffers from simultaneous adjacent E,H samples, checks their powers
+against direct measurements and recomputes coefficients.
+
+The first h80 crossover at r32/500 in `27b9d05` failed identity.
+The coefficient routine gave n = 2.354016 while the signed mode gave
+1.484109, on both strides before and after the signed solve. A
+[tighter tolerance](tolerance-weak01.json) in `888ee52` left the
+58.6% error. At r32/460 the same program ended on signal 11 after
+the h64 control. GNU time's final zero status conflicts with its
+signal header. The exact native call was not recorded. This excludes
+the fixed h80 score. The interrupted r40/460 matched detector was
+rerun from the beginning after the host restart.
+
+[Signed comparisons](receiver-weak01.json.gz) list centred field sampling
+as automatic then every-step, with power calibration in order automatic,
+every-step 2r, every-step h64, unavailable h80. Replaying the original
+inputs reproduced flux, wavenumber and forward coefficient power within
+4.45 × 10⁻¹⁶ relative. The six admitted stride-one cases reproduced
+native flux within 1.12 × 10⁻¹⁵ and signed mode k within 1.71 × 10⁻⁹.
+
+| Field and power settings | ΔT 500→460 | ΔT 460→500 |
+|---|---:|---:|
+| Original automatic 2r | +0.004038 | +0.005148 |
+| Automatic fields, stride-one 2r power | +0.003500 | +0.004585 |
+| Stride-one fields, automatic 2r power | +0.004187 | +0.004978 |
+| Both stride-one 2r | +0.003649 | +0.004415 |
+| Both stride-one h64 | +0.002431 | +0.005049 |
+
+Both stride-one 2r mesh differences pass all local diagnostic gates.
+The signed phase changes at these physical planes are −0.025429 and
+−0.025214 rad. Fixed h64 fails the reverse power gate. Mixed settings
+measure sensitivity only. The original reverse failure stands.
+
+## Transverse extent
+
+Repeat `weak_port wall_weak01 new r L` for r = 32, 40 at source widths
+L = 5, 7 µm in turn. Replace `new` with `verify` for completed trials or
+`resume` for interrupted ones, then run `weak_port wall_weak01 review`.
+Recoveries used 2048 and 5120 steps for the 5 µm launches. After the
+host restart r40/7 resumed from 5120, replaying the stored 5346-step
+epoch. Run times on resumed records cover only the restarted segment.
+
+With the same 5 µm source, displacing the side absorbers by 1 µm altered
+the final index errors by less than 4 × 10⁻⁹. Enlarging the receiver to
+7 µm on the same fields reduced the errors from −1.524 and −1.589
+to −0.464 and −0.485, in units of 10⁻⁴ for r32 and r40.
+With both apertures at 7 µm, the errors were −3.152 and −3.353 × 10⁻⁵.
+All eight [central Yee balances](wall-weak01.json.gz) pass, with maximum
+absolute residual 3.77 × 10⁻⁶. The 7 µm source gives central 5 µm axial
+ratios above unity, accompanied by inward transverse power.
