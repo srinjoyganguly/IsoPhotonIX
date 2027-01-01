@@ -366,3 +366,6 @@ test-results/
 /docs/verification/ring-azimuth-meep.json
 /docs/verification/v014-coupler-z-origin-control.json
 /docs/verification/ring-matched-wall-meshes.json
+/docs/verification/v011-fdtdx-coupler-gpu.json
+/docs/verification/v011-fdtdx-splitter-gpu.json
+/docs/verification/project-modal-gpu-physics.json
