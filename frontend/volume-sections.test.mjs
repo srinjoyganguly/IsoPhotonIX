@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {nearestSample,centreSample,entryValue,validateSlice,validateAxes,inspectCuts,cutsCsv,paintCut,separation} from './src/volumeSections.ts';
+import {nearestSample,centreSample,entryValue,validateSlice,validateAxes,inspectCuts,cutsCsv,paintCut,separation,halfTone,rulerProfile,rulerCsv} from './src/volumeSections.ts';
 
 const volume={shape:[2,3,4],x_um:[-.7,-.2,0,.2],y_um:[1,2,3],z_um:[4,5]};
 const p={x:2,y:0,z:1};
@@ -86,4 +86,73 @@ test('raw canvas uses increasing vertical coordinates upwards and signed full-vo
   assert.deepEqual(pixels,[255,157,104,255,137,93,73,255,73,141,249,255,19,28,41,255]);
   paintCut(el,[[1],[4]],true,1,4);
   assert.deepEqual(pixels,[89,219,197,255,22,37,54,255]);
+});
+
+test('nonlinear colour scale keeps zero and both extrema, with calibrated half intensities',()=>{
+  let pixels;
+  const el={getContext:()=>({createImageData:(nx,ny)=>({data:new Uint8ClampedArray(nx*ny*4)}),
+    putImageData:({data})=>pixels=[...data]})};
+  for(const strength of [0,10,100]){
+    const half=halfTone(5,strength);
+    assert.ok(Math.abs(half - 5/Math.sqrt(2*(1+Math.hypot(1,strength)))) < 1e-14);
+    paintCut(el,[[-5,-half,0,half,5]],false,-5,5,strength);
+    const target=[73,141,249,255,46,85,145,255,19,28,41,255,137,93,73,255,255,157,104,255];
+    pixels.forEach((v,i)=>assert.ok(Math.abs(v-target[i])<=1));
+    paintCut(el,[[1],[4]],true,1,4,strength);
+    assert.deepEqual(pixels,[89,219,197,255,22,37,54,255]);
+    paintCut(el,[[0]],false,0,0,strength);
+    assert.deepEqual(pixels,[19,28,41,255]);
+  }
+});
+
+test('diagonal interpolation on an irregular mesh is exact on a bilinear field in physical coordinates',()=>{
+  const f=(x,y)=>2*x-3*y+5*x*y;
+  const grid=cuts.xy.v_um.map(y=>cuts.xy.u_um.map(x=>f(x,y)));
+  const s={...cuts.xy,field:grid};
+  const a={x:0,y:2}, b={x:3,y:0};
+  for(const [start,end] of [[a,b],[b,a],[a,{x:0,y:0}],[b,{x:0,y:0}]]){
+    const rows=rulerProfile(s,start,end);
+    const x0=s.u_um[start.x], y0=s.v_um[start.y];
+    assert.equal(rows[0].field,grid[start.y][start.x]);
+    assert.equal(rows.at(-1).field,grid[end.y][end.x]);
+    for(const [i,r] of rows.entries()){
+      assert.ok(Math.abs(r.distance-Math.hypot(r.u-x0,r.v-y0))<1e-14);
+      assert.ok(Math.abs(r.field-f(r.u,r.v))<1e-14);
+      if(i) assert.ok(r.distance>rows[i-1].distance);
+    }
+  }
+  assert.deepEqual(rulerProfile(s,a,a),[]);
+  assert.throws(()=>rulerCsv(s,[]));
+  assert.throws(()=>rulerProfile(s,a,{x:1.2,y:0}));
+});
+test('ruler endpoints, interpolated columns and coordinate order in every normal plane',()=>{
+  for(const s of Object.values(cuts)){
+    const rows=rulerProfile(s,{x:0,y:0},{x:1,y:1});
+    assert.equal(rows.length,3);
+    const csv=rulerCsv(s,rows).trim().split('\r\n');
+    assert.equal(csv[0],'distance_um,x_um,y_um,z_um,Ez_au_bilinear,epsilon_r_bilinear');
+    assert.deepEqual(csv[1].split(',').slice(1,4).map(Number),
+      ['x','y','z'].map(k=>k===s.normal_axis?s.coordinate_um:volume[k+'_um'][0]));
+    for(const k of ['field','epsilon']){
+      const corners=s[k].slice(0,2).flatMap(row=>row.slice(0,2));
+      assert.ok(Math.abs(rows[1][k]-corners.reduce((a,b)=>a+b)/4)<1e-12);
+    }
+  }
+});
+
+test('coincident corners on offset guide axes produce one distance per crossing',()=>{
+  for(const resolution of [16,20,40,52]){
+    const grid=span=>Array.from({length:span*resolution},(_,i)=>(i+.5)/resolution-span/2);
+    const x=grid(8), y=grid(4), field=y.map(()=>x);
+    const s={u_um:x,v_um:y,field,epsilon:field};
+    const p=k=>({x:x.length/2+k,y:y.length/2+k});
+    for(const sign of [-1,1]){
+      const rows=rulerProfile(s,p(-20*sign),p(20*sign));
+      assert.equal(rows.length,81);
+      for(let i=1;i<rows.length;i++){
+        const delta=rows[i].distance-rows[i-1].distance;
+        assert.ok(Math.abs(delta-Math.SQRT1_2/resolution)<1e-13);
+      }
+    }
+  }
 });

@@ -40,7 +40,10 @@
 .sample-hair:before,.sample-hair:after {content:"";position:absolute;inset:50% 0 auto;height:1px;background:#e8f8ffb3;box-shadow:0 0 1px #0c1c2b}
 .sample-hair:after {inset:0 auto 0 50%;width:1px;height:auto}
 .sample-inspector .slice3d-image-wrap {overflow:hidden}
-.sample-ruler line,.sample-ruler circle {stroke:#ffc565;stroke-width:2;fill:#17232e}
+.sample-ruler polyline {stroke:#ffc565;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.sample-origin {position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:#17232e;border:2px solid #ffc565;pointer-events:none}
+.sample-toolbar [role=group] {flex-wrap:wrap}
+.sample-inspector .sample-toolbar button:disabled {opacity:.55;cursor:not-allowed}
 .sample-inspector .sample-readings {border-block:1px solid var(--trace-rule);gap:6px 18px;background:#162632}
 .sample-readings b {font:500 12px ui-monospace,monospace;color:var(--trace-accent)}
 .sample-inspector>p {margin:0;padding:8px 14px 11px;font-size:11px;color:#adc5d6}
@@ -60,4 +63,23 @@
   .sample-inspector .sample-toolbar,.sample-inspector .sample-readings {padding:8px;gap:6px}
   .sample-inspector .sample-toolbar button {font-size:11px;padding:4px 6px}
   .sample-inspector .slice3d-scale>div {width:90%}
+}
+
+.field-key {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 12px;
+  font:11px/1.35 system-ui,sans-serif; font-variant-numeric:tabular-nums; color:#c5daeb;
+  margin:10px 0 0; container-type:inline-size;
+}
+.linked-sections .field-key {border-top:1px solid var(--cut-edge);padding:12px}
+.field-key>div {flex:1 1 272px; max-width:390px; margin-inline:23px; min-width:0}
+.field-key .colorbar {height:9px}
+.field-key .colorbar.field[data-flat=true] {background:#131c29}
+.sample-inspector .colorbar.epsilon[data-flat=true] {background:#162536}
+.field-key-labels {position:relative;height:17px;font-size:10px}
+.field-key-labels span {position:absolute;top:4px;white-space:nowrap;transform:translateX(-50%)}
+.field-key-labels span::before {position:absolute;content:'';left:50%;top:-6px;height:5px;border-left:1px solid #d0e1eb}
+@container (width < 320px) {
+  .field-key-labels {height:31px}
+  .field-key-labels span:nth-child(even) {top:18px}
+  .field-key-labels span:nth-child(even)::before {top:-20px;height:18px}
 }

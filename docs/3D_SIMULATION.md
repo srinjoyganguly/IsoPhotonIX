@@ -46,6 +46,14 @@ The 3D viewport remains a geometry view. Field slices below it come from the
 saved solver volume; the application does not paint an invented field onto the
 preview. This increment records final-time 3D fields, not a 3D time animation.
 
+## Read weak fields and measure along a ruler
+
+In a saved 3D study, start with **Field contrast → Linear**. If strong peaks obscure weaker structure, try **Asinh 10×** or **Asinh 100×**. Blue and orange still denote negative and positive field. The legend marks the actual field values at quarter intervals along the colour bar. For a signed value divided by the full component peak, \(q\), the colour coordinate is \(\operatorname{asinh}(s q)/\operatorname{asinh}(s)\). The setting \(s\) controls curvature. It does not multiply field values. Linked sections share this setting. Probe readings, plots and exports retain the original units. The material map always uses a linear scale.
+
+Click on the map to pin the first sample. Choose **Set ruler start**, then click a second sample or use the arrow keys. **Along ruler** plots the signed field against distance from the first sample in µm. Toggle **Material grid** to inspect the same path in relative permittivity. The two endpoints are saved samples. Between them the viewer uses bilinear interpolation in physical coordinates at every grid crossing and interval midpoint. On a nonuniform grid, a straight physical line can bend on the sample map. The plotted minimum and maximum apply to the listed points. Intermediate permittivities across a boundary can mix two materials.
+
+**Export profile CSV** includes distance, x, y and z in µm and both interpolated quantities, with `bilinear` in the column names. The spacing can vary along the ruler. Choose either axis button for the original row or column of stored samples. **Clear ruler** removes the start point. Selecting a different section or component clears the ruler.
+
 ## Inspect three sections through the same point
 
 In **Studies & results**, open a completed 3D field study. Pin a point on the field map and select **Linked sections**. The XY, XZ and YZ views share the sample under the crosshairs. Use **Component** for Ex, Ey or Ez. All three use the same signed scale for that component across the full volume. **Material grid** uses the permittivity range on the three visible sections. The small drawing shows the planes between the first and last recorded coordinates along each axis.

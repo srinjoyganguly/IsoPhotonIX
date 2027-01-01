@@ -312,6 +312,7 @@ frontend/browser-geometry-section.cjs
 frontend/browser-linked-sections.cjs
 frontend/browser-native-guide.cjs
 frontend/browser-project-templates.cjs
+frontend/browser-ruler.cjs
 frontend/browser-scene-explorer.cjs
 frontend/check-studio-contrast.cjs
 frontend/evidence/propagation-comparison.webp

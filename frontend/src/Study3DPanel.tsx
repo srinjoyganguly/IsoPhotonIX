@@ -1,11 +1,11 @@
 import {GuidePortResults,GuidePointResults} from './GuideExperimentControls';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { request } from './api';
 import { RunPassport } from './RunPassport';
 import { CodeExport } from './CodeExport';
 import { validateGeometryDocument, type GeometryDocument } from './geometryModel';
 import './study3d.css';
-import {SliceTrace} from './SliceTrace';
+import {SliceTrace,FieldKey} from './SliceTrace';
 import {LinkedSections} from './LinkedSections';
 import {GuideMesh,plainGuide} from './GuideMesh';
 import {order,paintCut,rangeOf,validateAxes,validateSlice,type Indices} from './volumeSections';
@@ -90,21 +90,24 @@ function StudyComparison({ job, recent }: { job: Job; recent: Job[] }) {
   </details>;
 }
 
-function SliceCanvas({ slice, material, peak, run, point, onPoint }: {
+function SliceCanvas({ slice, material, peak, strength, run, point, onPoint }: {
   onPoint:(value:Indices|null)=>void;
-  run: string; slice: Slice; material: boolean; peak: number; point:Indices|null
+  run: string; slice: Slice; material: boolean; peak: number; strength:number; point:Indices|null
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const values = material ? slice.epsilon : slice.field;
   const ny = values.length, nx = values[0]?.length ?? 0;
   const {min,max}=rangeOf([values]);
-  const limit = peak > 0 && Number.isFinite(peak) ? peak : Math.max(Math.abs(min), Math.abs(max)) || 1;
+  const limit = peak > 0 && Number.isFinite(peak) ? peak : Math.max(Math.abs(min), Math.abs(max));
   const [u,v]=order[slice.plane];
-  useEffect(() => {
-    if (canvas.current && nx && ny) paintCut(canvas.current,values,material,min,material?max:limit);
-  }, [values, min, max, limit, nx, ny, material]);
+  useLayoutEffect(() => {
+    if (canvas.current && nx && ny) paintCut(canvas.current,values,material,min,material?max:limit,strength);
+  }, [values, min, max, limit, nx, ny, material, strength]);
   return <SliceTrace onPoint={onPoint} start={point?{x:point[u],y:point[v]}:undefined} run={run} slice={slice} material={material} scale={
-    <div className="slice3d-scale"><span>{material ? 'Relative permittivity εr' : `${slice.component} · arbitrary source units`}</span><div><div className={`colorbar ${material ? 'epsilon' : 'field'}`}/><div className="colorbar-labels"><span>{(material ? min : -limit).toPrecision(3)}</span><span>{material ? '' : '0'}</span><span>{(material ? max : limit).toPrecision(3)}</span></div></div></div>
+    material ? <div className="slice3d-scale"><span>Relative permittivity εr</span><div>
+      <div className="colorbar epsilon" data-flat={min===max}/>
+      <div className="colorbar-labels"><span>{min.toPrecision(3)}</span><span>{max.toPrecision(3)}</span></div>
+    </div></div> : <FieldKey component={slice.component} peak={limit} strength={strength}/>
   }>
     <canvas className="slice3d-canvas" ref={canvas} data-slice-index={slice.index} data-plane={slice.plane} data-component={slice.component} aria-label={`Actual 3D ${material ? 'relative permittivity' : slice.component} ${slice.plane.toUpperCase()} slice, ${nx} by ${ny} samples`}/>
   </SliceTrace>;
@@ -128,6 +131,7 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
     setLinked(false);
   }
   const [material, setMaterial] = useState(false);
+  const [strength, setStrength] = useState(0);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [retry, setRetry] = useState(0);
@@ -166,6 +170,10 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
     <div className="slice3d-controls">
       {!linked && <label>Plane<select aria-label="3D slice plane" value={plane} onChange={event => { setPlane(event.target.value as Plane); setIndex(null); setPoint(null); }}><option value="xy">XY · z normal</option><option value="xz">XZ · y normal</option><option value="yz">YZ · x normal</option></select></label>}
       <label>Component<select aria-label="3D field component" value={component} onChange={event => setComponent(event.target.value as Component)}>{['Ex', 'Ey', 'Ez'].map(value => <option key={value}>{value}</option>)}</select></label>
+      <label>Field contrast<select aria-label="Field contrast" disabled={material} value={strength}
+        onChange={e=>setStrength(Number(e.target.value))}>
+        <option value="0">Linear</option><option value="10">Asinh 10×</option><option value="100">Asinh 100×</option>
+      </select></label>
       <button className={material ? 'selected' : ''} aria-pressed={material} onClick={() => setMaterial(value => !value)}>Material grid</button>
       <button type="button" disabled={!volume} className={linked?'selected':''} aria-pressed={linked}
         onClick={()=>{if(linked && point) openProfile(plane,point); else setLinked(!linked);}}>Linked sections</button>
@@ -173,9 +181,9 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
     {linked && volume ? <LinkedSections key={'sections-'+job.id} run={job.id} volume={volume} component={component}
       initial={{x:Math.floor(volume.x_um.length/2),y:Math.floor(volume.y_um.length/2),
         z:Math.floor(volume.z_um.length/2),...point,[order[plane][2]]:selectedIndex}}
-      material={material} open={openProfile} onPoint={setPoint}/> : <>
+      material={material} strength={strength} open={openProfile} onPoint={setPoint}/> : <>
     {volume && axis && <div className="slice3d-position"><label htmlFor={`slice-${job.id}`}>Slice position <strong>{plane === 'xy' ? 'z' : plane === 'xz' ? 'y' : 'x'} = {axis[selectedIndex]?.toFixed(4)} µm</strong></label><input id={`slice-${job.id}`} aria-label="3D slice index" type="range" min="0" max={axis.length - 1} step="1" value={selectedIndex} onChange={event => setIndex(Number(event.target.value))}/><span>{selectedIndex + 1} / {axis.length}</span></div>}
-    {loading || (!matchingSlice && !error) ? <div className="slice3d-loading"><span className="spinner"/>Reading actual solver samples…</div> : matchingSlice && !error ? <SliceCanvas onPoint={setPoint} point={point} run={job.id} key={`${plane}:${component}:${selectedIndex}:${material}`} slice={matchingSlice} material={material} peak={volume?.field_peaks_by_component?.[matchingSlice.component] ?? volume?.field_peak_abs ?? 0}/> : null}
+    {loading || (!matchingSlice && !error) ? <div className="slice3d-loading"><span className="spinner"/>Reading actual solver samples…</div> : matchingSlice && !error ? <SliceCanvas onPoint={setPoint} point={point} run={job.id} key={`${plane}:${component}:${selectedIndex}`} strength={strength} slice={matchingSlice} material={material} peak={volume?.field_peaks_by_component?.[matchingSlice.component] ?? volume?.field_peak_abs ?? 0}/> : null}
     {error && <div className="frame-error" role="alert"><span>3D results unavailable: {error}</span><button onClick={() => setRetry(value => value + 1)}>Retry 3D results</button></div>}
     </>}
     {receiveWindow&&<p aria-label="Modal receive interval">Modal receive interval {receiveWindow.first_sample_fs.toFixed(2)}–{receiveWindow.last_sample_fs.toFixed(2)} fs.

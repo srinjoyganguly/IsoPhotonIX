@@ -3,23 +3,24 @@ import {request} from './api';
 import type {Slice,Volume} from './Study3DPanel';
 import {axes,centreSample,coordinates,cutsCsv,entryValue,inspectCuts,nearestSample,order,paintCut,planes,rangeOf,validateSlice,
   separation,type Probe,type Cuts,type Indices} from './volumeSections';
+import {FieldKey} from './SliceTrace';
 import './linkedSections.css';
 
 type Plane=Slice['plane'];
 type Result={key:string;cuts:Cuts;sample:number[]};
 const fmt=(x:number)=>Number(x.toPrecision(6)).toString();
 
-function SectionMap({plane,volume,p,move,open,slice,material,min,max,anchor}:{
+function SectionMap({plane,volume,p,move,open,slice,material,min,max,strength,anchor}:{
   plane:Plane;volume:Volume;p:Indices;move:(delta:Partial<Indices>)=>void;open:()=>void;
-  anchor?:Indices;slice?:Slice;material:boolean;min:number;max:number;
+  anchor?:Indices;slice?:Slice;material:boolean;min:number;max:number;strength:number;
 }){
   const [u,v,n]=order[plane];
   const canvas=useRef<HTMLCanvasElement>(null);
   const nu=coordinates(volume,u).length, nv=coordinates(volume,v).length;
   const title=plane.toUpperCase();
   useLayoutEffect(()=>{
-    if(canvas.current && slice) paintCut(canvas.current,material?slice.epsilon:slice.field,material,min,max);
-  },[slice,material,min,max]);
+    if(canvas.current && slice) paintCut(canvas.current,material?slice.epsilon:slice.field,material,min,max,strength);
+  },[slice,material,min,max,strength]);
   function navigate(event:KeyboardEvent){
     const jump=event.shiftKey?10:1;
     const key=event.key;
@@ -127,9 +128,9 @@ function CoordinateForm({volume,move,p}:{volume:Volume;move:(q:Indices)=>void;p:
   </form>;
 }
 
-export function LinkedSections({run,volume,component,material,initial,open,onPoint}:{
+export function LinkedSections({run,volume,component,material,strength,initial,open,onPoint}:{
   onPoint:(p:Indices)=>void;
-  run:string;volume:Volume;component:Slice['component'];material:boolean;initial:Indices;
+  run:string;volume:Volume;component:Slice['component'];material:boolean;strength:number;initial:Indices;
   open:(plane:Plane,p:Indices)=>void;
 }){
   const [p,setPoint]=useState(initial);
@@ -224,13 +225,13 @@ export function LinkedSections({run,volume,component,material,initial,open,onPoi
       <small>Move the white crosshair B. The orange ring marks A on sections through it. Changing components clears A.</small>
     </section>}
     <div className="linked-views" aria-busy={!current&&!problem}>
-      {planes.map(plane=><SectionMap key={plane} anchor={a?.p} {...{plane,volume,p,move,material,min,max}}
+      {planes.map(plane=><SectionMap key={plane} anchor={a?.p} {...{plane,volume,p,move,material,min,max,strength}}
         open={()=>open(plane,p)} slice={current?.cuts[plane]}/>)}
       <PlaneLocator volume={volume} p={p} anchor={a?.p}/>
     </div>
-    {current && <div className="linked-scale">
-      <span>{material?'εr · these sections':component+' · full volume (a.u.)'}</span>
-      <span>{fmt(min)}</span><i className={material?'is-material':''} data-flat={min===max}/><span>{fmt(max)}</span>
-    </div>}
+    {current && (material ? <div className="linked-scale">
+      <span>εr · these sections</span>
+      <span>{fmt(min)}</span><i className="is-material" data-flat={min===max}/><span>{fmt(max)}</span>
+    </div> : <FieldKey component={component} peak={peak} strength={strength}/>)}
   </section>;
 }
