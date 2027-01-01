@@ -32,7 +32,10 @@ def verified_source(directory,expected=None):
             # is already present with the same bytes in this local project.
             for name,value in manifest['files'].items():
                 check=ROOT/PurePosixPath(name)
-                if not check.is_file() or check.resolve()!=check or not check.is_relative_to(ROOT) or digest(check)!=value:
+                packed = (check.parent==ROOT/'docs/verification' and not os.path.lexists(check)
+                          and check.name.endswith('-t3200-reciprocal-wall.json'))
+                if (check.resolve()!=check or not check.is_relative_to(ROOT)
+                        or not (check.is_file() or packed) or digest(check)!=value):
                     raise ValueError('Archived code differs from the checkout. Use the recorded acquisition SHA for a historical replay.')
         names=set(bundle.namelist())
         if names!=set(manifest['files'])|{'frozen-manifest.json'}:raise ValueError('Unexpected source archive members.')

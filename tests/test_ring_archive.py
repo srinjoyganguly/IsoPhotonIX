@@ -10,6 +10,20 @@ from scripts.diagnose_ring_stability import rejection_for
 
 
 class RingArchive(unittest.TestCase):
+    def test_directional_worker_verifies_restored_bytes(self):
+        from tempfile import TemporaryDirectory
+        from scripts.run_ring_direction_campaign import verified_source
+        from scripts.loaded_ring_x_registration import archive
+        with TemporaryDirectory() as folder:
+            stage = verified_source(Path(folder))
+            for mesh in (20,24):
+                _, path = archive(mesh)
+                copy = stage/"docs/verification"/path.name
+                self.assertEqual(copy.read_bytes(), historical_report_bytes(path))
+            copy.write_bytes(copy.read_bytes()+b" ")
+            with self.assertRaisesRegex(ValueError,"Extracted native source differs"):
+                verified_source(Path(folder))
+
     def test_reciprocal_registration(self):
         from scripts.loaded_ring_x_registration import ROLES, archive, configuration, digest
         root = Path(__file__).resolve().parents[1]
