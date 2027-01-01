@@ -7,6 +7,10 @@ import re
 from tempfile import NamedTemporaryFile
 from pathlib import Path
 import numpy as np
+if __package__:
+    from .check_benchmark_manifest import calibration_bytes
+else:
+    from check_benchmark_manifest import calibration_bytes
 
 ROOT=Path(__file__).resolve().parents[1]
 STUDIES={
@@ -29,7 +33,8 @@ def digest(path):
 def store(study,source=None):
     label,dirname,filename,reduce,acquire,ids=STUDIES[study]
     receipt=ROOT/'docs/verification'/(label+'.json');raw=ROOT/'datasets'/dirname
-    meta=json.loads(receipt.read_bytes());portable=meta['portable_spectra'];expected=portable['sha256']
+    old=calibration_bytes(receipt)
+    meta=json.loads(old);portable=meta['portable_spectra'];expected=portable['sha256']
     if not isinstance(expected,str) or not re.fullmatch(r'[0-9a-f]{64}',expected):
         raise ValueError('Receipt contains an invalid SHA-256 digest.')
     cache=ROOT/'datasets/calibration-arrays';cache.mkdir(parents=True,exist_ok=True)
@@ -52,10 +57,11 @@ def store(study,source=None):
         native_data_directory=args['raw'],source='Computed locally from the hashed native FDTDX/CUDA stage records in this receipt. The result is retained in the local digest cache. Fresh checkouts can run the recorded acquisition and reduction.',
         rebuild_from_native_inputs=reduce.format(**args),native_reacquisition=acquire.format(**args),
         verify_and_cache=f'scripts/store_verification_spectra.py {study} --archive {args["bundle"]}')
-    old=receipt.read_bytes()
     if not old.endswith(b'\n'):raise ValueError('Unexpected JSON record.')
     updated=(json.dumps(meta,allow_nan=False,separators=(',',':'))+'\n').encode()
     if updated!=old:
+        if not receipt.is_file():
+            raise ValueError('Regenerate a plain receipt before updating its spectrum locator.')
         with NamedTemporaryFile(dir=receipt.parent,prefix=receipt.name+'.',delete=False) as tmp:
             staged=Path(tmp.name)
             try:

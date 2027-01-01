@@ -188,7 +188,7 @@
         "FDTDX NVIDIA"
       ],
       "protocol": "verification/grating-xz-sampling-protocol.json",
-      "result": "verification/grating-xz-sampling.json",
+      "result": "verification/grating-xz-sampling.json.gz",
       "scope": "Separate guided coupon, not a finite fiber coupler."
     },
     {

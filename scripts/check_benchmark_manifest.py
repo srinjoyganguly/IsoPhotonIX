@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # These original JSON identities travel in the installed source archive as well.
 PACKED = {
+    "verification/grating-xz-sampling.json.gz": "ef35f68b3586d0bad8384c7e5352445c3b3dcbb383fd4ca44f97ead8e0114ff2",
     "verification/planar-eme.json.gz": "65e8b31b6e4bc6f0ada3f5dd48e8608bca9cc429ebf353991e66711ac0f41a64",
     "verification/dbr-loss.json.gz": "f1d855293bc8476eee2ec898a56adf9a0dabed2cff958ca8df016e1e909d50ce",
     "verification/fabricated-circuit.json.gz": "e0d1dae9a9d2a58150a61bcdb5d4c79b4dab14b058c95e235326392527117308",
@@ -45,6 +46,24 @@ def payload_bytes(path, relative):
     if len(raw)>MAX_BYTES or hashlib.sha256(raw).hexdigest()!=PACKED[relative]:
         raise ValueError(f'Changed or oversized compressed evidence {relative!r}.')
     return raw
+
+
+def calibration_bytes(path):
+    """Preserve the original JSON identity for calibration and plot replays.
+
+    Recognise only the registered path in this checkout. Independent user
+    receipts and regenerated plain inputs keep their own bytes and hashes.
+    """
+    path = Path(path)
+    relative = 'verification/grating-xz-sampling.json.gz'
+    packed = ROOT / 'docs' / relative
+    if path.absolute() == packed:
+        return payload_bytes(path, relative)
+    if path.absolute() == packed.with_suffix('') and not path.exists():
+        if path.is_symlink():
+            raise ValueError('Indirect coupon receipt.')
+        return payload_bytes(packed, relative)
+    return path.read_bytes()
 
 
 def document(root, relative):

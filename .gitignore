@@ -349,3 +349,4 @@ test-results/
 /docs/verification/pupil-astigmatism-cpu.json
 /docs/verification/electrostatic-cross-section.json
 /docs/verification/ring-loaded-return-paths.json
+/docs/verification/grating-xz-sampling.json

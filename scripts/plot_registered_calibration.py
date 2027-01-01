@@ -4,6 +4,10 @@ import hashlib
 import json
 from pathlib import Path
 import numpy as np
+if __package__:
+    from .check_benchmark_manifest import calibration_bytes
+else:
+    from check_benchmark_manifest import calibration_bytes
 
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -13,12 +17,12 @@ LABELS={'T':'Guided through','R':'Guided return','up':'Upward','down':'Downward'
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(calibration_bytes(path)).hexdigest()
 
 
 def record(name):
     path=EVIDENCE/(name+'.json')
-    return json.loads(path.read_bytes()),path
+    return json.loads(calibration_bytes(path)),path
 
 
 def heading(ax,title):

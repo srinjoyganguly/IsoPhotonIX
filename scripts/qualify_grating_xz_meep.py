@@ -1,5 +1,10 @@
 """Compare native Meep contour and modal measurements with the registered CUDA coupon."""
 import argparse
+import hashlib
+if __package__:
+    from .check_benchmark_manifest import calibration_bytes
+else:
+    from check_benchmark_manifest import calibration_bytes
 import json
 from pathlib import Path
 import numpy as np
@@ -115,7 +120,7 @@ def compare(a,b):
 
 
 def cuda_values(path):
-    cuda=json.loads(path.read_bytes())
+    cuda=json.loads(calibration_bytes(path))
     p=cuda['portable_spectra'];f=Path(p['cache_path'])
     if sha(f)!=p['sha256']:raise ValueError('CUDA spectral archive authentication failed.')
     with np.load(f,allow_pickle=False) as arr:
@@ -154,7 +159,7 @@ def summarize(data, cuda, output, partial=False):
                           acquisitions=stages)
         results[f'FDTDX40_minus_Meep{mesh}']=compare(fd,vals)
     results['Meep40_minus_Meep60']=compare(local[40],local[60])
-    report={'schema':1,'protocol_sha256':sha(PROTOCOL),'cuda_receipt_sha256':sha(cuda),
+    report={'schema':1,'protocol_sha256':sha(PROTOCOL),'cuda_receipt_sha256':hashlib.sha256(calibration_bytes(cuda)).hexdigest(),
             'wavelength_um':WAVES,'cases':rows,'comparisons':results,
             'native_modal_power_convention':'Meep MPB alpha has unit-power normalization. The reflected power interval uses the triangle and reverse-triangle inequalities on the native device and matched background amplitudes. This rigorous interval is independent of relative eigenmode gauge. The signed field measurement must agree with both bounds within 0.02. Only canonical signed E/H overlaps are used for cross-solver phases.',
             'raw_reproduction':{'acquisition':'OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=. /path/to/meep/bin/python scripts/measure_grating_xz_meep.py --data datasets/grating-xz-meep --mesh MESH --state STATE (each mesh 40 and 60 and each state ridge, film, pattern)',
