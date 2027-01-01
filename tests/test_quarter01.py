@@ -26,6 +26,17 @@ class QuarterAudit(unittest.TestCase):
             self.assertFalse(q.strict({**decision,name:False}))
         self.assertFalse(q.old.bounds(-1.9,{"broad":[-2.21,-1.89]})["broad"]["passed"])
 
+    def test_quadrature_preserves_low_harmonics(self):
+        import numpy as np
+        from scripts.review_angular01 import rules
+        x=np.array([1,-1,-1,-7/25,-7/25,7/25,7/25])
+        for k,want in enumerate((1.,0.,.5,0.)):
+            forecasts=rules(np.stack([x**k]*2,axis=1))
+            for n,(label,d) in enumerate(forecasts.items()):
+                self.assertEqual(d.shape,(2,)*(n+1))
+                if n>=k:
+                    np.testing.assert_allclose(d,want,rtol=0,atol=1e-13)
+
     def test_angular_registration_levels(self):
         from scripts import angular01 as a
         rows = list(a.cases())

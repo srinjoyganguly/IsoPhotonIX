@@ -19,6 +19,11 @@ def peaks(base,r,z,record):
     if not z:
         o.check(o.digest(device)==record["audit"]["timing"]["plus-half"]["field_sha256"],"trace")
     peak=record["half" if z else "zero"]["peaks"][1]
+    return resolved_centre(device,path,peak),forecast
+
+
+def resolved_centre(device,path,peak):
+    """Locate each time window's local drop maximum using signed projections."""
     o.check(peak["qualified"],"time gate")
     w0=peak["wavelength_um"]
     waves=w0+np.arange(-60,61)/400000
@@ -52,7 +57,7 @@ def peaks(base,r,z,record):
         root=brentq(slope,waves[i-1],waves[i+1],xtol=1e-14)
         o.check(abs(root-waves[i])<=1.25e-6,"grid")
         out.append(1000*root)
-    return np.array(out),forecast
+    return np.array(out)
 
 
 if __name__=="__main__":
