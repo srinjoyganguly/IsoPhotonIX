@@ -187,8 +187,8 @@ their original digests in the verification directory. Changing basis reverses
 entries whose two ports are on the same end of the circuit; opposite-end
 transmission entries, powers and singular values keep their measured values.
 The original E/H streams were byte-checked during the conversion.
-[Four-port Meep matrix](verification/v011-meep-multiport-coupler-electric.json) ·
-[Three-port Meep matrix](verification/v011-meep-multiport-splitter-electric.json).
+[Four-port Meep matrix](verification/v011-meep-multiport-coupler-electric.json.gz) ·
+[Three-port Meep matrix](verification/v011-meep-multiport-splitter-electric.json.gz).
 
 At 1.55 µm, launching into the lower-left coupler port gave 0.873874 bar
 power, 0.073204 cross power and a 0.077294 forward-normalized cross fraction.

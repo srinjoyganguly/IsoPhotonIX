@@ -7,12 +7,16 @@ import shutil
 
 import numpy as np
 
+from backend.dataset_catalog import historical_report_bytes
 from scripts.calibrate_fdtdx_multiport import load_stage,save_record
 from scripts.qualify_port_phase import native_column, qualify
 
 
 def independent_meep(plan, column, reference):
-    data = json.loads(reference.read_text())
+    raw_receipt = historical_report_bytes(reference)
+    if raw_receipt is None:
+        raise FileNotFoundError(reference)
+    data = json.loads(raw_receipt)
     if 'physical_model_sha256' in data:
         digest=hashlib.sha256(json.dumps(plan['model'],sort_keys=True).encode()).hexdigest()
         names=[p['port'] for p in data['ports']]

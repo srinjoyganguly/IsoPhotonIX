@@ -330,3 +330,8 @@ test-results/
 /docs/verification/v014-grating3d-tidy3d-mirror-r16-resolved-return.json
 /docs/verification/v014-grating3d-tidy3d-mirror-r16-return-windows.json
 /docs/verification/v014-grating3d-tidy3d-mirror-r16.json
+/docs/verification/v011-meep-multiport-coupler-electric.json
+/docs/verification/v011-meep-multiport-splitter-electric.json
+/docs/verification/v011-fdtdx-yee-coupler-cpu12.json
+/docs/verification/v011-fdtdx-yee-coupler-cpu16.json
+/docs/verification/v014-splitter-polygon-matrix-gui16.json

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import analysis_archive
 from scripts.build_calibration_index import BASE, build
 
 
@@ -17,8 +18,10 @@ def read(name):
 def verify_archives():
     archives = {}
     from backend.dataset_catalog import catalog
+    known = catalog(BASE.parents[1])
+    published = {Path(n).name for n in known if n.startswith("docs/verification/v011-") and n.endswith(".npz")}
     files = set(BASE.glob("v011-*.json"))
-    files.update(BASE / Path(name).name for name in catalog(BASE.parents[1])
+    files.update(BASE / Path(name).name for name in known
                  if name.startswith("docs/verification/v011-") and name.endswith(".json"))
     for file in sorted(files):
         record = read(file.name)
@@ -27,12 +30,17 @@ def verify_archives():
         source = record.get("source_arrays", {})
         name = source.get("file") or record.get("arrays_file")
         expected = source.get("sha256") or record.get("arrays_sha256")
-        if not name and expected and file.with_suffix(".npz").is_file():
+        if not name and expected and (file.with_suffix(".npz").is_file() or file.with_suffix(".npz").name in published):
             name = file.with_suffix(".npz").name
         if not name or not expected:
             continue
-        path = BASE / name
-        if not path.is_file() or path.resolve().parent != BASE.resolve():
+        if not isinstance(name,str) or Path(name).name!=name:
+            raise ValueError("Expected an archive basename")
+        original = BASE / name
+        if original.is_symlink():
+            raise ValueError(f"Redirected numerical archive: {name}")
+        path = analysis_archive(original)
+        if not path.is_file() or path.is_symlink() or path.resolve()!=path.absolute():
             raise ValueError(f"Numerical archive missing for {file.name}: {name}. For catalogued archives run: "
                              f"isophotonix datasets fetch docs/verification/{name} -o docs/verification/{name}")
         with path.open("rb") as stream:
@@ -46,7 +54,7 @@ def verify_archives():
                 if data[key].dtype.hasobject:
                     raise ValueError(f"Unexpected object payload: {name}/{key}")
         archives[name] = actual
-    unreferenced = {file.name for file in BASE.glob("v011-*.npz")} - archives.keys()
+    unreferenced = (published | {file.name for file in BASE.glob("v011-*.npz")}) - archives.keys()
     if unreferenced:
         raise ValueError(f"Public numerical archives without a verified hash: {sorted(unreferenced)}")
     return archives
@@ -88,7 +96,7 @@ def audit():
         record = read(filename)
         matrix = np.array(record["s_real"]) + 1j * np.array(record["s_imag"])
         np.testing.assert_allclose(abs(matrix) ** 2, record["power"], atol=1e-14, rtol=1e-12)
-        with np.load(BASE / record["source_arrays"]["file"], allow_pickle=False) as source:
+        with np.load(analysis_archive(BASE / record["source_arrays"]["file"]), allow_pickle=False) as source:
             np.testing.assert_allclose(matrix, source[f"mesh{record['mesh']}_s_electric"], atol=1e-14, rtol=1e-12)
 
     return {

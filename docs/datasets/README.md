@@ -55,6 +55,8 @@ isophotonix datasets restore --id docs/verification/public-mode-convergence.svg 
 
 Lossless offline copies cover the Lumerical r20 and r24 wall-tensor and reciprocal-wall ring reports and the Tidy3D r16 and r20 wall-tensor reports. The timing index and ring analysis commands read the original bytes and verify the registered hashes. This includes the unstable r24 run. To use the original JSON path with another reader, run `isophotonix datasets restore --id docs/verification/v014-ring3d-lumerical-r24-t3200-wall-tensor.json --checkout .` or select the Tidy3D entry in the catalog.
 
+Both Meep electric-field multiport matrices, the v011 aligned 12 and 16 cells/µm CPU coupler and the v014 polygon splitter matrix are available in lossless offline copies. Use `python -m scripts.audit_calibration_receipts` to verify the v011 archive set from the checkout or its verified array cache. This requires the 24 v011 arrays in the catalog.
+
 The five v014 Tidy3D grating receipts and the compact narrow return history are also available as verified offline gzip copies. The mesh, spatial and GPU timing indexes use their original logical names. For a reader that needs an ordinary file, restore it with `isophotonix datasets restore --id docs/verification/v014-grating3d-tidy3d-mirror-r16.json --checkout .`.
 
 The native planar and finite-height elbow reports are also available offline. To recover the exact input to the crossing example, use `isophotonix datasets restore --id docs/verification/v012-layout-ports.json --checkout .`. Use `v012-layout-ports3d.json` for the finite-height study. Both retain their original filenames in the spatial calibration index. The GPU timing index includes the four finite-height stages.

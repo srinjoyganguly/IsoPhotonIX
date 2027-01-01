@@ -27,7 +27,7 @@ For the coupler's 16→20 pair, maximum physical changes are 1.009 rad at the ot
 
 
 
-The independent full three-port GUI splitter run at r16 reproduces the separately acquired stem column exactly across all nine complex values. Its maximum |Sᵢⱼ−Sⱼᵢ| over all wavelengths and port pairs is 0.000803; the output-arm pair differs by 0.000000691. The largest measured singular value is 0.91577. These establish reciprocity and sampled passivity for the full r16 splitter. Mesh convergence still needs the independent refinements below. [Full three-port acquisition](verification/v014-splitter-polygon-matrix-gui16.json)
+The independent full three-port GUI splitter run at r16 reproduces the separately acquired stem column exactly across all nine complex values. Its maximum |Sᵢⱼ−Sⱼᵢ| over all wavelengths and port pairs is 0.000803; the output-arm pair differs by 0.000000691. The largest measured singular value is 0.91577. These establish reciprocity and sampled passivity for the full r16 splitter. Mesh convergence still needs the independent refinements below. [Full three-port acquisition](verification/v014-splitter-polygon-matrix-gui16.json.gz)
 
 
 The 20→24 coupler pair has a maximum physical phase change of 1.695 rad. Both forward ports stay within 0.075 rad in the straight-relative check, while the incident-port return changes by 0.01240. Holding the positive z wall at the same fractional lattice position instead (16→24) still gives up to 0.666 rad on the through port. The JSON includes this supplementary equal-registration series and every adjacent mesh pair. Both comparisons retain the actual port-plane phase.
