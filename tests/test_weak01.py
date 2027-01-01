@@ -345,3 +345,31 @@ class WeakPort(unittest.TestCase):
             grid(SimpleNamespace(x=0,y=0,z=0))
             with self.assertRaises(ValueError):
                 grid.control()
+
+    def test_current_branches(self):
+        from scripts import sheet_weak01 as sheet
+        prior = Path("prior")/"r32"
+        root = sheet.Branch(32,prior)
+        for name in ("THIRD-500-500.npz","probes","phase-460-10"):
+            self.assertEqual(root/name,prior/name)
+        for name in ("THIRD-500-500","THIRD-460-500-state","currents-500.npz","admit.json"):
+            self.assertEqual(root/name,sheet.wire.ROOT/"r32"/name)
+        for mode,a,b in (("new",450,500),("reuse",460,460)):
+            with self.assertRaises(ValueError):
+                from types import SimpleNamespace
+                sheet.drive(None,SimpleNamespace(R=(32,40),PAIRS=((460,460),)),None,None,mode,32,a,b)
+
+    def test_launch_contrast(self):
+        from scripts.review_sheet_weak01 import paired
+        def errors(wide,weak):
+            waves = [dict(w=500,error=[wide]),dict(w=460,error=[weak])]
+            return dict(scans=[dict(r=r,straight=waves) for r in (32,40)])
+        old = dict(drift=[[0,0,-.009,0],[0,0,.007,0]])
+        new = dict(drift=[[0,0,.001,0],[0,0,-.006,0]])
+        result = paired(old,new,errors(0,-.01),errors(.001,.002))
+        self.assertTrue(result["weak"])
+        self.assertEqual(result["closer"],[False,True,False,True])
+        self.assertTrue(result["reduced"])
+        self.assertFalse(result["stable"])
+        with self.assertRaises(ValueError):
+            paired(old,new,errors(.01,.02),errors(.005,np.nan))
