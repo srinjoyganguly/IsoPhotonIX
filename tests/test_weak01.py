@@ -197,3 +197,21 @@ class WeakPort(unittest.TestCase):
         face,far = a.face(data)
         np.testing.assert_allclose(face,[[.01,.92j],[.92j,-.01]],rtol=0,atol=1e-13)
         np.testing.assert_allclose(far,face*np.exp(20j*phase),rtol=0,atol=1e-13)
+
+    def test_aligned_lead_series(self):
+        from scripts import guide_weak01 as guide
+        for r in guide.LEVELS:
+            for L in (8,10):
+                x = guide.axis(r,L,False)
+                self.assertEqual(x[-1],L/2)
+                self.assertTrue(np.all(np.diff(x)>0))
+                for edge in (.11,.23,.25):
+                    self.assertIn(edge,x)
+        n = np.array([1.505,1.469])
+        series = np.tile(n,(5,2,1))
+        face = np.array([[.01,.967],[.967,-.01]])
+        self.assertTrue(guide.evaluate(series,n,face)["limits"])
+        series[-3,0,0] += .001
+        out = guide.evaluate(series,n,face)
+        self.assertFalse(out["limits"])
+        self.assertGreater(out["propagation"][-2][0],.02)
