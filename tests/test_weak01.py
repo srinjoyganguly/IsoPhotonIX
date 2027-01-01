@@ -121,3 +121,18 @@ class WeakPort(unittest.TestCase):
         self.assertGreater(abs(row["pulse"]["native"]),.0002)
         self.assertLess(abs(row["pulse"]["yee"]),.0002)
         self.assertLess(np.max(abs(np.asarray(row["pulse"]["pairs"]))),1e-8)
+
+    def test_projected_homogeneous_limit(self):
+        from scripts import project_weak01 as spectral
+        for n in (8,9):
+            k,L,eps = .95,2.5,2.25
+            op = spectral.setup(n,L,k,lambda x:x/eps)
+            rng = np.random.default_rng(224)
+            seed = rng.normal(size=(n,n,3))+1j*rng.normal(size=(n,n,3))
+            mode = spectral.minimise(op,seed,[])
+            _,_,f,power,err,edge = spectral.evaluate(op,mode)
+            # Even-even magnetic parity excludes the transverse constant.
+            self.assertAlmostEqual(f,np.sqrt((k**2+1/L**2)/eps),places=10)
+            self.assertAlmostEqual(power,k/(eps*f),places=9)
+            self.assertLess(err,1e-7)
+            self.assertLess(edge,1e-10)
