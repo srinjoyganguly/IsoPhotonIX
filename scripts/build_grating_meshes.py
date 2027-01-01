@@ -6,16 +6,26 @@ import sys
 if __package__ in (None,''):
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
-from backend.dataset_catalog import analysis_archive
+from backend.dataset_catalog import analysis_archive, catalog, historical_report_bytes
 
 BASE=Path(__file__).resolve().parents[1]/'docs/verification'
+
+
+def report_paths(base):
+    paths = set(base.glob('v014-grating3d-*.json'))
+    if base.resolve() == BASE:
+        root = BASE.parents[1]
+        paths.update(root/name for name,row in catalog(root).items()
+                     if row.get('role')=='historical native grating measurement')
+    return sorted(paths)
 
 
 def collect(base):
     candidates={}
     durations={}
-    for path in sorted(base.glob('v014-grating3d-*.json')):
-        run=json.loads(path.read_text())
+    base = base.resolve()
+    for path in report_paths(base):
+        run=json.loads(historical_report_bytes(path))
         if run.get('case_id')!='finite-grating-3d' or run.get('actual_device')!='cuda:0' or not run['passed']:
             continue
         model=run['settings']

@@ -11,6 +11,24 @@ from scripts.build_grating_meshes import collect, BASE
 
 
 class CalibrationRefinements(unittest.TestCase):
+    def test_offline_native_grating_reports(self):
+        import gzip
+        import hashlib
+        from scripts.build_grating_meshes import report_paths
+        from backend.dataset_catalog import catalog
+        records = set(report_paths(BASE))
+        count = 0
+        for name,row in catalog(BASE.parents[1]).items():
+            if row.get('role')!='historical native grating measurement':
+                continue
+            path = BASE.parents[1]/name
+            self.assertIn(path,records)
+            raw = gzip.decompress((BASE.parents[1]/row["lossless_offline_copy"]).read_bytes())
+            self.assertEqual(historical_report_bytes(path),raw)
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),row["sha256"])
+            count += 1
+        self.assertGreaterEqual(count,6)
+
     def test_exposed_grating_meshes_have_source_and_field_evidence(self):
         catalogue=collect(BASE)
         self.assertEqual(catalogue,json.loads((BASE/'v014-grating-meshes.json').read_text()))

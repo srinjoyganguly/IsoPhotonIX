@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from backend.dataset_catalog import calibration_rows,fetch
+from backend.dataset_catalog import calibration_rows,fetch,historical_report_bytes
 from check_size_budget import published_tree
 
 
@@ -48,8 +48,12 @@ def verify(online):
             out['independent_public_download']={'id':small['path'],'sha256':hashlib.sha256(download.read_bytes()).hexdigest()}
         # Recompute the finite grating qualifications using original receipts and all restored native arrays.
         import shutil
-        from build_grating_meshes import collect
-        for f in (ROOT/'docs/verification').glob('v014-grating*.json'):shutil.copyfile(f,d/f.name)
+        from build_grating_meshes import collect, report_paths
+        base = ROOT/'docs/verification'
+        for f in base.glob('v014-grating-*.json'):shutil.copyfile(f,d/f.name)
+        for f in report_paths(base):
+            with (d/f.name).open('xb') as stream:
+                stream.write(historical_report_bytes(f))
         expected=json.loads((d/'v014-grating-meshes.json').read_bytes())
         calculated=collect(d)
         assert calculated==expected,(type(calculated),type(expected))

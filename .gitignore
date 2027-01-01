@@ -324,3 +324,9 @@ test-results/
 /docs/verification/v011-fdtdx-yee-splitter-gpu16.json
 /docs/verification/v014-ring3d-lumerical-r20-t3200-reciprocal-wall.json
 /docs/verification/v014-ring3d-lumerical-r24-t3200-reciprocal-wall.json
+/docs/verification/v014-grating3d-compact-narrow-return-windows-r12.json
+/docs/verification/v014-grating3d-tidy3d-full-control-r12.json
+/docs/verification/v014-grating3d-tidy3d-mirror-control-r12.json
+/docs/verification/v014-grating3d-tidy3d-mirror-r16-resolved-return.json
+/docs/verification/v014-grating3d-tidy3d-mirror-r16-return-windows.json
+/docs/verification/v014-grating3d-tidy3d-mirror-r16.json
