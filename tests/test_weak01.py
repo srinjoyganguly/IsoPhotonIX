@@ -329,3 +329,19 @@ class WeakPort(unittest.TestCase):
             err = np.max(abs((actual[1:]-actual[0])/actual[0,:,1:2]),axis=(1,2))
             self.assertLess(err[0],1e-7)
             self.assertLess(err[1],2e-4)
+
+    def test_yee_component_registration(self):
+        from scripts import wire_weak01 as wire
+        from types import SimpleNamespace
+        for u,v in [(42,41),(41,42)]:
+            fields = np.arange(u*v).reshape(u,v)+1j
+            grid = wire.Sample(8,fields)
+            with self.assertRaises(ValueError):
+                grid.control()
+            for i,j in product(range(u),range(v)):
+                point = SimpleNamespace(x=0,y=(i-(u-1)/2)/8,z=(j-(v-1)/2)/8)
+                self.assertEqual(grid(point),fields[i,j])
+            self.assertEqual(grid.control(),[u*v,0,0])
+            grid(SimpleNamespace(x=0,y=0,z=0))
+            with self.assertRaises(ValueError):
+                grid.control()
