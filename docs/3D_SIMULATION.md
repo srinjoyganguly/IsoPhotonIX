@@ -132,8 +132,11 @@ presets](PACKAGING.md#two-higher-resolutions-on-the-unchanged-starter)
 allow 5,971,968 or 8,192,000 cells on the unchanged 60 fs starter.
 The [4.5 µm width option](PACKAGING.md#extra-side-clearance-on-the-nvidia-guide)
 allows 6,718,464 or 9,216,000 cells with the same fixed settings and extra memory checks.
-The five-minute worker
-timeout applies to every size. Check convergence separately.
+On the original 4 µm width, the [52 cells/µm preset](PACKAGING.md#one-17997824-cell-snapshot-in-studio)
+uses 17,997,824 cells and exactly 1,872 steps. Keep the preset duration.
+Typing 60 fs would stop one step early and is refused at this resolution.
+Allow at least 22,290 MiB free RAM, 11,520 MiB free GPU memory and 4,096 MiB
+free disk. The five-minute worker timeout applies to every size. Check convergence separately.
 
 ## Sampling and discretization
 

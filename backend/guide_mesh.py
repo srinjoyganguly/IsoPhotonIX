@@ -6,7 +6,7 @@ import math
 import numpy as np
 
 from .compare3d import physics_spec
-from .solver_environment import meep_volume_supported, meep_volume_steps, native_target_matches
+from .solver_environment import FINE_DURATION_FS, meep_volume_supported, meep_volume_steps, native_target_matches
 from .source_snapshot import read_implementation
 from .volume import COMPONENTS, stored_volume
 
@@ -92,7 +92,8 @@ def measured(job,path):
     grid=[round(r*dims[a]) for a in "xyz"]
     if m["grid_shape"]!=grid or m["field_shape"]!=grid[::-1]:
         raise ValueError("Recorded shape differs from the physical volume.")
-    return spec,dict(id=job["id"],resolution=r,steps=steps,actual_fs=m["actual_duration_fs"],grid=grid)
+    return spec,dict(id=job["id"],resolution=r,steps=steps,actual_fs=m["actual_duration_fs"],
+                     requested_fs=c["duration_fs"],grid=grid)
 
 
 def read_trace(job,path,row):
@@ -123,6 +124,13 @@ def mesh_comparison(first,second,directory):
     other,fine=measured(b,directory/b["id"])
     if coarse["resolution"]==fine["resolution"]:
         raise ValueError("Use two different mesh resolutions.")
+    # Only the new 52 preset needs a different run(until=...) argument.
+    # Both clocks must realise the same 18 µm/c, with evidence for every step.
+    if (fine["resolution"]==52 and coarse["resolution"] in (32,36,40)
+            and spec["duration_fs"]==60 and other["duration_fs"]==FINE_DURATION_FS
+            and all(row["steps"]==36*row["resolution"] and
+                    math.isclose(row["actual_fs"],FINE_DURATION_FS,rel_tol=1e-12) for row in (coarse,fine))):
+        spec = {**spec,"duration_fs":FINE_DURATION_FS}
     if spec!=other:
         raise ValueError("Match guide geometry, materials, source, solver version, numerical code and target.")
     if abs(coarse["actual_fs"]-fine["actual_fs"])>1e-6:

@@ -63,7 +63,16 @@ def planned_resources(config, estimate):
     resources['planning_host_mib']=resources['planning_memory_mib']+overhead
     resources['host_runtime_reservation_mib']=overhead
     if accelerator:
-        resources['planning_gpu_mib']=resources['planning_memory_mib']+1024
+        allocation = resources['planning_memory_mib']
+        if 'planning_device_mib' in estimate:
+            # This exception derives from a specific measured device footprint.
+            # Never use an arbitrary estimate to reduce another job's reservation.
+            from .solver_environment import FINE_DEVICE_MIB, FINE_GRID, planned_grid
+            if (planned_grid(config) != FINE_GRID or estimate['planning_device_mib'] != FINE_DEVICE_MIB
+                    or estimate.get('grid') != list(FINE_GRID) or estimate.get('cells') != math.prod(FINE_GRID)):
+                raise ValueError('This guide does not match the measured device memory plan.')
+            allocation = FINE_DEVICE_MIB
+        resources['planning_gpu_mib']=allocation+1024
         resources['gpu_runtime_reservation_mib']=1024
         if estimate.get('minimum_free_mib'):
             limits = estimate['minimum_free_mib']

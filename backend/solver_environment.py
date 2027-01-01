@@ -71,7 +71,7 @@ def meep_volume_steps(resolution, duration_fs):
     from ctypes import c_float
 
     # Simulation._run_until compares binary32 round_time() in units of µm/c.
-    # At ≤40 cells/µm and ≤150 fs, rounding shifts a boundary by <0.001
+    # At ≤52 cells/µm and ≤150 fs, rounding shifts a boundary by <0.001
     # step. Only the nearest step or its successor can be first to reach it.
     dt, stop = .5 / resolution, duration_fs * .299792458
     nearest = round(stop / dt)
@@ -91,20 +91,29 @@ CUDA_FREE_MIB = {"host": 8192, "device": 8192, "disk": 1024}
 DENSE_GUIDES = {36: (288, 144, 144), 40: (320, 160, 160)}
 # The 4.5 µm domain has separately measured side clearances and a wider substrate.
 BUFFER_GUIDES = {36: (288, 162, 144), 40: (320, 180, 160)}
-DENSE_ERROR = ("Above 32 cells/µm use 36 or 40 only on the unmodified 8 × 4 × 4 µm or 8 × 4.5 × 4 µm "
-               "Meep NVIDIA guide starter with its default Ey sheet, 1.55 µm wavelength, "
-               "0.75 µm PML and 60 fs duration.")
+# The 52-cell starter has a different stopping request. 60 fs gives 1,871 steps.
+FINE_GRID = (416, 208, 208)
+FINE_DURATION_FS = 18 / .299792458
+FINE_DEVICE_MIB = 2 * 4096  # Twice the acceptance ceiling, before runtime and reserve.
+DENSE_ERROR = ("Above 32 cells/µm use the unmodified Meep NVIDIA guide starter with its "
+               "default Ey sheet, 1.55 µm wavelength and 0.75 µm PML. Choose 36 or 40 at "
+               "60 fs on either width, or the 52 preset at 60.04153713566737 fs on the 4 µm width.")
 
 
 # Repeat the measured queue floors under the native lock even for detached
 # study exports. The solver calls check_cuda_capacity with the output path only.
-_BUFFER_FREE_MIB = {(288,162,144): dict(host=8522,device=9482,disk=1024),
-                    (320,180,160): dict(host=11570,device=12530,disk=1250)}
+_RESERVED_MIB = {(288,162,144): dict(host=8522,device=9482,disk=1024),
+                 (320,180,160): dict(host=11570,device=12530,disk=1250),
+                 FINE_GRID: dict(host=22290,device=11520,disk=4096)}
 _worker_grid = ContextVar("meep_worker_grid", default=None)
 
 
+def requires_guide_reservation(grid):
+    return grid in _RESERVED_MIB
+
+
 def guide_free_mib(grid):
-    return dict(_BUFFER_FREE_MIB.get(grid, CUDA_FREE_MIB))
+    return dict(_RESERVED_MIB.get(grid, CUDA_FREE_MIB))
 
 
 @contextmanager
@@ -121,8 +130,9 @@ def dense_settings(config):
     r = config.get("resolution", 0)
     if r <= 32:
         return False
-    if (type(r) is not int or r not in DENSE_GUIDES or config.get("device") != "gpu"
-            or not meep_volume_supported(config) or config.get("duration_fs") != 60
+    duration = FINE_DURATION_FS if r == 52 else 60
+    if (type(r) is not int or r not in (*DENSE_GUIDES,52) or config.get("device") != "gpu"
+            or not meep_volume_supported(config) or config.get("duration_fs") != duration
             or config.get("wavelength_um") != 1.55 or config.get("pml_um") != .75
             or config.get("cladding_index") != 1 or type(config.get("cladding_index")) is bool
             or config.get("sheet_source") is not None or config.get("experiment") is not None
@@ -147,14 +157,18 @@ def dense_grid(config):
         if (obj.get("position") != dict(x=0,y=0,z=z) or obj.get("size") != dict(zip("xyz",size))
                 or obj.get("refractive_index") != index):
             raise ValueError(DENSE_ERROR)
+    if config["resolution"] == 52:
+        if width != 4:
+            raise ValueError(DENSE_ERROR)
+        return FINE_GRID
     return (BUFFER_GUIDES if width == 4.5 else DENSE_GUIDES)[config["resolution"]]
 
 
 def extended_grid(config):
-    """Native adapter entry. Side-clearance cases require the matching worker reservation."""
+    """Native adapter entry. Enforce the matching per-preset worker reservation."""
     grid = planned_grid(config)
-    if grid in _BUFFER_FREE_MIB and _worker_grid.get() != grid:
-        raise ValueError("Use the study worker for the 4.5 µm guide so its memory limits are enforced.")
+    if requires_guide_reservation(grid) and _worker_grid.get() != grid:
+        raise ValueError("Use the study worker for this guide so its memory limits are enforced.")
     return grid
 
 
@@ -264,7 +278,7 @@ def meep_volume_clock_matches(config, metadata):
 
 
 def _buffer_guide_record(metadata, resolution, grid):
-    """Extended side-clearance volumes require a native timing record and matching sample axes."""
+    """Reserved volumes require a native timing record and matching sample axes."""
     t = metadata.get("performance")
     if not isinstance(t, dict):
         return False
@@ -333,7 +347,7 @@ def native_target_matches(config, metadata):
                 domain = config["geometry"]["domain"]
                 volume = metadata["grid_shape"] == [round(domain[a]*config["resolution"]) for a in "xyz"]
                 grid = planned_grid(config)
-                if grid in _BUFFER_FREE_MIB and not _buffer_guide_record(metadata, config["resolution"], grid):
+                if requires_guide_reservation(grid) and not _buffer_guide_record(metadata, config["resolution"], grid):
                     return False
                 if grid:
                     volume = (volume and capacity_ok(metadata.get("free_mib"), grid)

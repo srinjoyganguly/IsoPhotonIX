@@ -7,7 +7,7 @@ import {VectorCellForm,VectorCellResults} from './VectorPeriodicCell';
 import {isVectorCellStudy,isVectorEmeStudy} from './projectStore';
 const VectorEmeResults=lazy(()=>import('./VectorEmeResults').then(m=>({default:m.VectorEmeResults})));
 import {isNativeGuideStudy} from './projectStore';
-import {ProjectNativeGuide,nativeGuideTarget,GuidePlan,type GuideValidation} from './ProjectNativeGuide';
+import {ProjectNativeGuide,guideDuration,nativeGuideTarget,GuidePlan,type GuideValidation} from './ProjectNativeGuide';
 import './runInputProvenance.css';
 import {isElectrostaticStudy} from './projectStore';
 import {ElectrostaticAdmission,ProjectElectrostatic,useElectrostaticAdmission} from './ProjectElectrostatic';
@@ -255,7 +255,7 @@ export function ProjectStudies({ project, onChange, initialChoice }: { initialCh
       : modal
       ? <ProjectModalForm bindings={hint?.bindings} key={modalStudy?.id ?? 'new-modal'} project={project} study={modalStudy} targets={targets} onTargetChange={setPickedTarget} onApply={apply}/>
       : <ProjectFieldStudy project={project} key={study?.id ?? 'new-field'} study={study && isFieldStudy(study)?study:undefined} targets={targets} onTargetChange={setPickedTarget} onApply={apply}/>) : <>
-      <dl className="study-summary">{(isElectrostaticStudy(study) ? [['Execution target',targetsLabel(study.settings)],['Bottom electrode',study.settings.bottom_V+' V'],['Top electrode',study.settings.top_V+' V'],['Background εr',String(study.settings.background_epsilon_r)]] : isNativeGuideStudy(study) ? [['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um+' µm'],['Resolution',study.settings.resolution+' cells/µm'],['Duration',study.settings.duration_fs+' fs']] : isScalarWaveStudy(study)
+      <dl className="study-summary">{(isElectrostaticStudy(study) ? [['Execution target',targetsLabel(study.settings)],['Bottom electrode',study.settings.bottom_V+' V'],['Top electrode',study.settings.top_V+' V'],['Background εr',String(study.settings.background_epsilon_r)]] : isNativeGuideStudy(study) ? [['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um+' µm'],['Resolution',study.settings.resolution+' cells/µm'],['Duration',guideDuration(study.settings)]] : isScalarWaveStudy(study)
         ? [['Execution target',targetsLabel(study.settings)],['Wavelength',study.settings.wavelength_um+' µm'],['Transverse grid',study.settings.points_x+' × '+study.settings.points_y],['Propagation distances',study.settings.distances_um.join(', ')+' µm']]
         : isVectorCellStudy(study) ? [['Execution target','Meep CPU'],['Wavelength',study.settings.wavelength_um+' µm'],['Spatial mesh',study.settings.resolution+' cells/µm']]
         : isVectorEmeStudy(study) ? [['Execution target','Full-vector expansion CPU'],['Wavelengths',study.settings.wavelength_um.join(', ')+' µm'],['Retained modes',String(study.settings.mode_count)]]

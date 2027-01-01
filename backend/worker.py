@@ -16,7 +16,7 @@ def main():
 
 
 def _dispatch(config, output):
-    from .solver_environment import BUFFER_GUIDES, planned_grid, guide_reservation, native_target_matches
+    from .solver_environment import requires_guide_reservation, planned_grid, guide_reservation, native_target_matches
     grid = planned_grid(config) if config.get("study_type") == "waveguide-3d" else None
     from .source_snapshot import capture_implementation, verify_implementation
     implementation = capture_implementation(output)
@@ -192,29 +192,34 @@ def _dispatch(config, output):
         metadata = adapter.run(config, output)
     import numpy as np
     with np.load(output/"arrays.npz") as data:
-        for name in ("field", "epsilon", "x_um", "y_um"):
-            if name not in data or not np.isfinite(data[name]).all():
-                raise RuntimeError(f"Invalid or missing numerical array: {name}")
         if is3d:
+            # NPZ members are decompressed on each access. Reuse the validated
+            # Ey array for metadata without retaining the entire vector volume.
             from .volume import validate_volume
-            validate_volume(data, allow_zero=ismodal, config=config)
+            field = validate_volume(data, allow_zero=ismodal, config=config)["field"]
             if islayout and config.get('field_probe_um'):
                 from .causal_layout import probe_arrays
                 probe_arrays(data,metadata)
                 if config['solver']=='fdtdx':
                     from .ade_evidence import validate_ade
                     validate_ade(data,metadata,config)
-        elif data["field"].ndim != 2 or data["field"].shape != data["epsilon"].shape:
-            raise RuntimeError("Field and permittivity must be matching 2D arrays.")
-        if not is3d and data["field"].shape != (len(data["y_um"]), len(data["x_um"])):
-            raise RuntimeError("Array shape does not match coordinate axes.")
-        if not (isports or ismodal) and not np.any(data["field"]):
+        else:
+            for name in ("field", "epsilon", "x_um", "y_um"):
+                if name not in data or not np.isfinite(data[name]).all():
+                    raise RuntimeError(f"Invalid or missing numerical array: {name}")
+            field = data["field"]
+            if field.ndim != 2 or field.shape != data["epsilon"].shape:
+                raise RuntimeError("Field and permittivity must be matching 2D arrays.")
+            if field.shape != (len(data["y_um"]), len(data["x_um"])):
+                raise RuntimeError("Array shape does not match coordinate axes.")
+        if not (isports or ismodal) and not np.any(field):
             raise RuntimeError("Simulation returned only zero fields.")
-        metadata["field_peak_abs"] = float(np.max(np.abs(data["field"])))
-        metadata["field_shape"] = list(data["field"].shape)
+        metadata["field_peak_abs"] = float(np.max(np.abs(field)))
+        metadata["field_shape"] = list(field.shape)
+        del field
     metadata.update(config=config, requested_solver=config["solver"], requested_device=config["device"])
-    if grid in BUFFER_GUIDES.values() and not native_target_matches(config, metadata):
-        raise RuntimeError("Missing or inconsistent Meep CUDA acquisition for the 4.5 µm guide.")
+    if requires_guide_reservation(grid) and not native_target_matches(config, metadata):
+        raise RuntimeError("Missing or inconsistent Meep CUDA acquisition for the reserved guide.")
     if isports:
         from .spectra import stored_spectrum, spectrum_csv
         spectra = stored_spectrum(output, metadata)

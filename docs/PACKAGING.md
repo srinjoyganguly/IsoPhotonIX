@@ -105,6 +105,34 @@ These two exceptions apply to the same 60 fs settings as above. The queue and na
 
 On the wider guide the signed 36-to-40 centreline change was 0.765% in relative L2. At x = 1, 1.5 and 2 µm, the three transverse changes were 3.883%, 3.849% and 3.852%. These tests cover one guide on one machine. The ordinary limit for the supported Meep CUDA sheet remains 4,194,304 cells. The [native comparison](verification/meep-buffer.json.gz) also checks changing the side clearance at fixed resolution.
 
+### One 17,997,824-cell snapshot in Studio
+
+Open the original 8 × 4 × 4 µm guide, choose the plain Meep NVIDIA Ey sheet and select **Edit study → 52 cells/µm**. Keep the 1.55 µm wavelength, 0.75 µm PML and both material boxes unchanged. Check that the estimate reads 416 × 208 × 208 and 1,872 steps, then apply and run. The preset stores 18 / 0.299792458 fs, about 60.041537 fs. Typing 60 fs would stop one step early, so validation rejects it. The 4.5 µm version still stops at 40 cells/µm. The general CUDA limit remains 4,194,304 cells.
+
+Keep 22,290 MiB of host RAM, 11,520 MiB on the single NVIDIA GPU and 4,096 MiB of disk free. The queue checks available memory before launch. The worker repeats the checks under the GPU lock, including on exported runs. The [predeclared plan](verification/meep-52-studio.md) sets a 4,096 MiB measured ceiling on the board increase for this exact configuration. The device budget reserves twice that plus 1,024 MiB for the runtime, inside 80% of free memory. The host budget retains 1,024 bytes per cell plus 256 MiB inside the same fraction. There is no CPU fallback.
+
+| Route | Elapsed (s) | CUDA events (s) | Peak increase on board (MiB) | Child high water (KiB) |
+| --- | ---: | ---: | ---: | ---: |
+| CLI 1 | 100.57 | 38.77 | 3,078 | 3,552,992 |
+| CLI 2 | 99.73 | 38.11 | 3,180 | 3,568,728 |
+| Installed Studio | 185.86 | 46.51 | 3,093 | 3,552,904 |
+| Exported Python | 121.36 | 39.79 | 3,133 | 3,570,264 |
+| Exported notebook | 132.60 | 36.95 | 2,992 | 3,570,512 |
+
+The Studio interval includes launching the private service, cancelling a live run, verifying that its incomplete results were inaccessible, running again and inspecting and exporting the result. The completed job took 110.376 s. CUDA events cover propagation only. The board readings include other display activity. Child high water is a maximum over individual processes, including preceding trials in the same driver. These durations do not measure speedup.
+
+The [installed and replay records](verification/meep-52-studio.json.gz) show distinct native CUDA runs with all 1,872 steps, one upload and one download each. Every saved Ex, Ey, Ez and permittivity value agreed with the native CPU controls after conversion to float32. The field coordinates and signed Ey sections also matched. The earlier [mesh controls](verification/meep-52.json.gz) document the remaining discretisation changes. Agreement on this double-precision Meep 1.37 build and RTX 3080 Ti Laptop GPU establishes a reproducible snapshot on this host. Test other systems independently.
+
+To repeat in a prepared checkout, keep the pinned double-precision CUDA worker and both original CPU controls. Use the same shared absolute GPU lock, the verified local wheel installed in the private staging directory, Playwright with headless Chromium and the local notebook interpreter. From the repository root use new directories below `datasets` and supply the local build receipt as `$build`. Run the following commands one at a time.
+
+```bash
+python -m scripts.review_studio52 datasets/new-cli datasets/new-cli.json.gz --launch
+python -m scripts.run_studio52 studio datasets/new-studio --build "$build"
+python -m scripts.run_studio52 python datasets/new-studio
+python -m scripts.run_studio52 notebook datasets/new-studio
+python -m scripts.review_studio52 datasets/new-cli datasets/new-review.json.gz --studio datasets/new-studio
+```
+
 ### Larger offline CUDA controls
 
 We kept the guide unchanged and stopped at 18 µm/c (60.041537 fs) to match the 40 cells/µm fields. At 44 and 48 cells/µm requesting 60 fs would stop one step early. The [fixed protocol](verification/meep-fine-protocol.json) therefore uses a step count.
@@ -117,7 +145,7 @@ We kept the guide unchanged and stopped at 18 µm/c (60.041537 fs) to match the 
 
 [The 44 and 48 cells/µm runs](verification/meep-fine.json.gz) match CPU byte for byte on all six fields, permittivity and three axes. Each used a single upload and download, with no fallback. Across 12 signed Ey profiles (all three pairs of 40, 44 and 48, four lines each) the largest relative L2 change was 3.362% and the largest relative mean-square change was 3.879%. The external CUDA processes took 65.47 and 92.84 s including startup. CPU and GPU elapsed times cover different checkpoint workloads. These offline measurements do not qualify either mesh for application jobs, which have additional memory reserves and replay requirements.
 
-The [52 cells/µm extension](verification/meep-52-protocol.json) kept the same clock. [All ten arrays](verification/meep-52.json.gz) matched both CPU references exactly. The 12 additional signed profiles against 40, 44 and 48 passed. The largest L2 and mean-square changes were 3.005% and 4.678%, both at x = 2 µm against 40. GPU peak host RSS was 3,314,576 KiB. The shorter wall time than at 48 is one observation under different concurrent loads. It does not demonstrate scaling. To repeat with the same local Meep build, use `python -m scripts.fine52 cpu` with CUDA hidden, then `python -m scripts.fine52 gpu` with CUDA enabled and `python -m scripts.fine52 review --output fresh.gz`. Each acquisition needs one CPU core, the verified earlier mesh records and the original checkout environment. This mesh remains outside the app.
+The [52 cells/µm extension](verification/meep-52-protocol.json) kept the same clock. [All ten arrays](verification/meep-52.json.gz) matched both CPU references exactly. The 12 additional signed profiles against 40, 44 and 48 passed. The largest L2 and mean-square changes were 3.005% and 4.678%, both at x = 2 µm against 40. GPU peak host RSS was 3,314,576 KiB. The shorter wall time than at 48 is one observation under different concurrent loads. It does not demonstrate scaling. To repeat with the same local Meep build, use `python -m scripts.fine52 cpu` with CUDA hidden, then `python -m scripts.fine52 gpu` with CUDA enabled and `python -m scripts.fine52 review --output fresh.gz`. Each acquisition needs one CPU core, the verified earlier mesh records and the original checkout environment. The [separate Studio qualification](#one-17997824-cell-snapshot-in-studio) covers only the fixed 52 cells/µm snapshot.
 
 The [side clearance control](verification/meep-buffer-protocol.json) widened the domain to 4.5 µm. [Native arrays](verification/meep-buffer.json.gz) again agreed exactly at 36 and 40 cells/µm (6,718,464 and 9,216,000 cells). The 44 cells/µm wider reference ran only on CPU. Across all 12 matched-width mesh comparisons the largest trace and mean-square changes were 3.883% and 3.879%. At fixed mesh, changing width altered the traces by at most 1.12 × 10⁻⁷ in relative L2. Reproduction of these research controls requires the Git checkout and the original double-precision CUDA build.
 

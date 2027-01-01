@@ -6,6 +6,14 @@ import {GuideSheetControls,SheetReceiverControls,type SheetSource} from './Guide
 import type {NativeGuideStudy, Project} from './projectStore';
 
 type Settings=NativeGuideStudy['settings'];
+// Meep's first step at or after 60 fs is one step short at 52 cells/µm.
+const fineDuration=18/.299792458;
+
+export function guideDuration(s:Settings) {
+  return s.resolution===52&&s.duration_fs===fineDuration
+    ? '≈ '+fineDuration.toFixed(6)+' fs'
+    : s.duration_fs+' fs';
+}
 type Parameter='wavelength_um'|'cladding_index'|'resolution'|'duration_fs'|'pml_um';
 const fields:[Parameter,string,number,number,number|'any'][]=[
   ['wavelength_um','Vacuum wavelength (µm)',.5,3,'any'],['cladding_index','Cladding index',1,2.5,'any'],
@@ -44,19 +52,32 @@ export function GuideStarter({ready}:{ready:(target:string)=>void}){
       : <><p role="alert">{probe.reason}</p><button className="studio-action" type="button" onClick={()=>setRetry(n=>n+1)}>Recheck target</button></>)}
   </>;
 }
-export type GuideValidation={valid:boolean;estimate:{grid:number[];cells:number;cell_limit:number;cell_updates:number;update_limit:number;estimated_steps:number;planning_memory_mib:number;minimum_free_mib:{host:number;device:number;disk:number}|null;queue_free_mib?:{host:number;gpu:number;disk:number}}};
+export type GuideValidation={valid:boolean;estimate:{grid:number[];cells:number;cell_limit:number;cell_updates:number;update_limit:number;estimated_steps:number;planning_memory_mib:number;planning_device_mib?:number;minimum_free_mib:{host:number;device:number;disk:number}|null;queue_free_mib?:{host:number;gpu:number;disk:number}}};
 export function GuidePlan({value}:{value?:GuideValidation}){
   if (!value?.valid) return null;
   const {grid,cells,cell_limit,cell_updates,update_limit,estimated_steps,planning_memory_mib,minimum_free_mib:free,queue_free_mib:queue}=value.estimate;
-  return <section className="guide-plan" aria-label="Waveguide run estimate" aria-live="polite">
+  const device=value.estimate.planning_device_mib;
+  const separate=device!=null&&queue&&free;
+  return <section className={separate?'guide-plan guide-split':'guide-plan'} aria-label="Waveguide run estimate" aria-live="polite">
+    <article className="guide-counts">
     <strong>{grid.join(' × ')} cells · {estimated_steps.toLocaleString()} estimated steps</strong>
     {([['Cells',cells,cell_limit],['Cell updates',cell_updates,update_limit]] as const).map(([label,n,total])=>
       <div key={label}><span>{label}</span><span>{n.toLocaleString()} / {total.toLocaleString()}</span>
         <progress aria-label={label+' used'} value={n} max={total}/></div>)}
-    <span>{planning_memory_mib.toLocaleString()} MiB planning allowance</span>
-    {free&&free.device>8192&&<p>Launch checks require the listed free GPU, RAM and disk capacity immediately before allocation, including in Python and notebook runs.</p>}
+    </article>
+    {separate ? <>
+      <table className="guide-budget" aria-label="Queue admission">
+        <thead><tr><th scope="col">Resource</th><th scope="col">Model</th><th scope="col">Required free</th></tr></thead>
+        <tbody>{([['GPU',device,queue.gpu],['RAM',planning_memory_mib,queue.host],['Disk',null,queue.disk]] as const)
+          .map(([label,model,minimum])=><tr key={label}><th scope="row">{label}</th>
+            <td>{model==null?<span aria-label="No model allowance">—</span>:model.toLocaleString()+' MiB'}</td>
+            <td><b>{minimum.toLocaleString()} MiB</b></td></tr>)}</tbody>
+      </table>
+      <p><strong>Before launch</strong> · Studio, Python and notebooks check the required free capacity. It includes room for the solver and a reserve.</p>
+    </> : <span>{planning_memory_mib.toLocaleString()} MiB planning allowance</span>}
+    {!separate&&free&&free.device>8192&&<p>Launch checks require the listed free GPU, RAM and disk capacity immediately before allocation, including in Python and notebook runs.</p>}
     {free&&free.device<=8192&&<p>Large grid · Launch checks for {free.device/1024} GiB free GPU memory, {free.host/1024} GiB free RAM and {free.disk/1024} GiB free disk. A busy or undersized device stops the run.</p>}
-    {queue&&<div className="guide-reserve" aria-label="Queue admission">
+    {queue&&!separate&&<div className="guide-reserve" aria-label="Queue admission">
       <strong>Free capacity to start in the queue</strong>
       {([['GPU',queue.gpu],['RAM',queue.host],['Disk',queue.disk]] as const).map(([label,n])=>
         <span key={label}>{label} <b>{n.toLocaleString()} MiB</b></span>)}
@@ -78,11 +99,12 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
     const drive=sheetSource&&!experiment?{...sheetSource,direction:solver==='fdtdx'?sheetSource.direction:undefined}:undefined;
     return {...study,name:name.trim(),settings:{...study.settings,...values,solver,device,experiment,sheet_source:drive,sheet_window_cycles:!experiment&&receivers.length?windowCycles:undefined,sheet_mode_count:!experiment&&receivers.length&&bands===2?bands:undefined,sheet_modal_x_um:!experiment&&receivers.length?receivers:undefined,sheet_probes_um:!experiment&&sheetProbes.length?sheetProbes:undefined}};
   },[bands,experiment,name,parameters,receivers,sheetProbes,sheetSource,study,target,windowCycles]);
-  const limit=(k:Parameter,max:number)=>k==='resolution'&&target==='meep/gpu'?40:max;
+  const {x,y,z}=project.geometry.domain;
+  const standard=x===8&&y===4&&z===4,wide=x===8&&y===4.5&&z===4;
+  const meshes=wide?[36,40]:standard?[32,36,40,52]:[32];
+  const limit=(k:Parameter,max:number)=>k==='resolution'&&target==='meep/gpu'?Math.max(...meshes):max;
   const valid=!!name.trim()&&fields.every(([k,,min,max,step])=>selected.settings[k]>=min&&selected.settings[k]<=limit(k,max)&&(step==='any'||Number.isInteger(selected.settings[k])));
   const check=useStudyAdmission<GuideValidation>(project,valid?selected:undefined,'/api/validate3d');
-  const {x,y,z}=project.geometry.domain;
-  const wide=x===8&&y===4.5&&z===4;
   const available=useModeTarget(true,0,nativeGuideTarget(selected.settings));
   return <form className="studio-form" onSubmit={e=>{e.preventDefault();if(valid&&check.data?.valid&&available?.available)onApply(selected);}}>
     <label>Study name<input required value={name} maxLength={120} onChange={e=>setName(e.target.value)}/></label>
@@ -91,14 +113,24 @@ export function ProjectNativeGuide({project,study,onApply}:{project:Project;stud
     </select></label>
     {target==='meep/gpu'&&<p className="studio-muted">Use the default Ey sheet, final fields and whole cells on all three axes. Custom sources, point probes and modal planes require another target.</p>}
     {target==='meep/gpu'&&<fieldset className="guide-mesh">
-      <legend>Mesh presets · 60 fs</legend>
-      <div>{(wide?[36,40]:[32,36,40]).map(r=><button type="button" key={r}
-        aria-label={'Set fine mesh · '+r+' cells/µm · 60 fs'}
-        aria-pressed={selected.settings.resolution===r&&selected.settings.duration_fs===60}
-        onClick={()=>setParameters({...parameters,resolution:String(r),duration_fs:'60'})}>
-        <b>{r} cells/µm</b><span>{Number((1000/r).toFixed(2))} nm spacing</span>
-      </button>)}</div>
-      <p>36 and 40 require the 8 × 4 × 4 µm or 8 × 4.5 × 4 µm guide starter at 1.55 µm with the original materials, default sheet and 0.75 µm PML. These presets change only resolution and duration. Check convergence for your measurement.</p>
+      <legend>Mesh presets</legend>
+      <div>{meshes.map(r=>{
+        const duration=r===52?fineDuration:60;
+        const label=r===52?'1,872 steps':duration+' fs';
+        return <button type="button" key={r}
+          aria-label={'Set fine mesh · '+r+' cells/µm · '+label}
+          aria-pressed={selected.settings.resolution===r&&selected.settings.duration_fs===duration}
+          onClick={()=>setParameters({...parameters,resolution:String(r),duration_fs:String(duration)})}>
+          <b>{r} cells/µm</b><span>{Number((1000/r).toFixed(2))} nm spacing</span>
+          <span>{(Math.round(x*r)*Math.round(y*r)*Math.round(z*r)/1e6).toFixed(2)} M cells</span>
+        </button>;
+      })}</div>
+      {(wide||standard)&&<p>Fine presets require the original guide, 1.55 µm wavelength, default Ey sheet and 0.75 µm PML. Choosing one sets resolution and duration.</p>}
+      {standard&&<p className="guide-clock" role="status">
+        {selected.settings.resolution===52
+          ? <><b>52 cells/µm · 1,872 steps</b>Use the preset’s exact duration (about 60.041537 fs). Entering 60 fs stops one step early.</>
+          : <>32, 36 and 40 use a 60 fs request. The 52 preset uses 1,872 steps to reach the same final time.</>}
+      </p>}
       {wide&&<p>The 32 cells/µm mesh exceeds the general cell limit for this domain. The two fine presets have fixed geometry and time limits.</p>}
     </fieldset>}
     {target!=='meep/gpu'&&Number(parameters.resolution)>32&&<p role="alert">Use at most 32 cells/µm on this target.</p>}

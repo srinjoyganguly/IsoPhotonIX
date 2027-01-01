@@ -16,11 +16,24 @@
 .guide-reserve b{color:var(--ink);font-variant-numeric:tabular-nums}
 .studio-form .guide-mesh{min-width:0;padding:12px}
 .guide-mesh>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(111px,100%),1fr));gap:7px}
-.guide-mesh button{display:grid;gap:4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:10px 5px;color:var(--ink);font:inherit;cursor:pointer}
+.guide-mesh .guide-clock{padding:9px 11px;border-left:3px solid var(--accent);border-radius:3px;background:var(--tint);color:var(--ink);font-variant-numeric:tabular-nums}
+.guide-clock b{display:block;margin-bottom:3px}
+.guide-mesh button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.guide-mesh button{display:grid;font-variant-numeric:tabular-nums;gap:4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:10px 5px;color:var(--ink);font:inherit;cursor:pointer}
 .guide-mesh button[aria-pressed=true]{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
 .guide-mesh button:hover{border-color:var(--accent)}.guide-mesh span{color:var(--muted);font-size:12px}
 .guide-mesh p{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
-.guide-plan>div{display:flex;gap:5px;flex-wrap:wrap;justify-content:space-between}
+.guide-plan>div,.guide-counts>div{display:flex;gap:5px;flex-wrap:wrap;justify-content:space-between}
+.guide-counts{display:grid;gap:10px;min-width:0;align-content:center}
+.guide-split{grid-template-columns:repeat(auto-fit,minmax(min(max(340px,40%),100%),1fr));column-gap:28px}
+.guide-split p{grid-column:1/-1}
+.guide-plan .guide-budget{width:100%;border-collapse:collapse;font-size:inherit;font-weight:400;line-height:1.4;align-self:center}
+.guide-plan .guide-budget :is(td,th){text-align:right;padding:5px 0;color:inherit;white-space:nowrap;border-bottom:1px solid var(--line)}
+.guide-plan .guide-budget th:first-child{text-align:left}
+.guide-plan .guide-budget tbody th{font-weight:500}
+.guide-plan .guide-budget :is(thead,b){color:var(--ink)}
+.guide-plan .guide-budget tr:last-child td,.guide-plan .guide-budget tbody tr:last-child th{border-bottom:0}
+@media(max-width:400px){.guide-plan .guide-budget{font-size:12px}}
 .guide-plan progress{width:100%;height:7px;accent-color:var(--accent)}
 .guide-plan p{margin:0;padding:9px 11px;background:var(--tint);color:var(--ink);border-radius:5px}
 .studio :focus-visible{outline:3px solid #2586bd;outline-offset:2px}

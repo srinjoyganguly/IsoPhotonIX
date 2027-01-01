@@ -8,7 +8,7 @@ export function plainGuide(c:Excitation){
     (c.sheet_mode_count??1)!==1||c.sheet_window_cycles!=null);
 }
 type Choice={id:string;status:string;config:Excitation&{solver:string;device:string;study_type:string;resolution:number}};
-type Run={id:string;resolution:number;steps:number;actual_fs:number;ey:number[]};
+type Run={id:string;resolution:number;steps:number;actual_fs:number;requested_fs?:number;ey:number[]};
 type XYZ={x:number;y:number;z:number};
 type Box={id:string;kind:string;rotation_deg:number;position:XYZ;size:XYZ};
 type Metrics={maximum_index:number;maximum_abs:number;relative_l2:number|null;relative_mean_square:number|null};
@@ -152,6 +152,8 @@ function Plot({data:d,line}:{data:Trace;line:Profile}){
       {['Coarse','Fine','ΔEy'].map((s,k)=><span key={s} style={{color:colour[k]}}>{s} {fmt(all[k][i])}</span>)}
     </div>
     {drawn&&<p className="mesh-core-note">Drawn core · y = {fmt(edges[0])} to {fmt(edges[1])} µm</p>}
+    {a.requested_fs!==undefined&&b.requested_fs!==undefined&&a.requested_fs!==b.requested_fs&&
+      <p>Stop requests of {a.requested_fs} and {b.requested_fs.toFixed(6)} fs reached the same physical time on these meshes.</p>}
     <p>{d.physical_inputs.actual_device} · {a.actual_fs.toFixed(6)} fs · {a.steps} and {b.steps} steps. Both changes use the finer trace as the denominator.
       One snapshot cannot establish power, phase or full-volume convergence.</p>
     <div className="mesh-actions">

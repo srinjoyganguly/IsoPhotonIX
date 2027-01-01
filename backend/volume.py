@@ -36,8 +36,8 @@ def _validate(arrays, allow_zero, grid):
     if grid and (shape != grid[::-1] or 'epsilon_components' in result):
         raise ValueError("Saved CUDA volume does not match the requested large grid.")
     if grid:
-        from .solver_environment import DENSE_GUIDES, BUFFER_GUIDES
-        for resolution, dims in (*DENSE_GUIDES.items(), *BUFFER_GUIDES.items()):
+        from .solver_environment import DENSE_GUIDES, BUFFER_GUIDES, FINE_GRID
+        for resolution, dims in (*DENSE_GUIDES.items(), *BUFFER_GUIDES.items(), (52,FINE_GRID)):
             if dims != grid:
                 continue
             if any(a.dtype != np.float32 for a in (field, fields, epsilon)):
@@ -61,7 +61,14 @@ def _validate(arrays, allow_zero, grid):
 def _stored_volume(filename, modified_ns, size, allow_zero, grid):
     del modified_ns, size
     with np.load(filename, allow_pickle=False) as arrays:
-        return _validate(arrays, allow_zero, grid)
+        result = _validate(arrays, allow_zero, grid)
+    # Keep both members in the immutable artifact. In the cache, share the
+    # already checked vector component only when even signed zeros are identical.
+    ey, vector = result["field"], result["fields"][1]
+    if (grid and ey.dtype == vector.dtype == np.float32 and
+            np.array_equal(ey.view(np.uint32), vector.view(np.uint32))):
+        result["field"] = vector
+    return result
 
 
 def stored_volume(output, allow_zero=False, config=None):
