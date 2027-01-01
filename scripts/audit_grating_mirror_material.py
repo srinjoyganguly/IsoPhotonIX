@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import required_report_bytes
+
 from scripts.calibrate_finite_grating import aligned, digest, grid, material, settings
 from scripts.lumerical_grating3d import silicon_on_yee_grid
 
@@ -43,7 +45,7 @@ if __name__=="__main__":
     result={"scope":"Full intended material volumes on the staggered Ex/Ey/Ez lattices, prior to selecting the positive-y half. This is a geometry audit with zero electromagnetic timesteps.",
             "examples":[check("lumerical",20),check("tidy3d",16)]}
     for path in args.receipts:
-        run=json.loads(path.read_text());m=run["settings"]
+        run=json.loads(required_report_bytes(path));m=run["settings"]
         matches=[item for item in result["examples"] if (item["geometry"],item["mesh"])==(m["geometry"],m["resolution"])]
         if not run["passed"] or m.get("grating_domain")!="mirror-y" or len(matches)!=1:
             raise ValueError("Expected a qualified fine mirror acquisition.")

@@ -550,7 +550,7 @@ def analyze(component, paths, vendor_file, vendor_project=None, allow_partial=Fa
         if row['vendor']=='tidy3d':
             record['commercial_phase_data']='Pinned notebook exposes a power plot; it does not include the complex monitor data in its saved outputs.'
             if component=='grating':
-                comparisons=json.loads(source.read_text())['comparisons']
+                comparisons=json.loads(historical_report_bytes(source))['comparisons']
                 ref=next(x for x in comparisons if x['vendor']=='Tidy3D' and x['geometry_matched'])
                 np.testing.assert_allclose(ref['wavelength_um'],w,rtol=0,atol=1e-12)
                 power=published_power_summary(s[:,1],np.array(ref['published_power']),row['valid'])

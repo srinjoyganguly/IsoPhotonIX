@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import required_report_bytes
+
 from backend.adapters.fdtdx_ports3d_adapter import modal_amplitudes
 from scripts.qualify_fiber_apertures import ROOT, sha
 
@@ -18,7 +20,7 @@ def residual(phasor, reference, x, origin, beta):
 
 
 def measure(receipt, cache):
-    report=json.loads(receipt.read_bytes())
+    report=json.loads(required_report_bytes(receipt))
     local=receipt.parent/report.get('arrays_file','arrays.npz')
     archive=local if local.is_file() else cache/(report['arrays_sha256']+'.npz')
     if not report['passed'] or sha(archive)!=report['arrays_sha256']:

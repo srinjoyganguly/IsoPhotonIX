@@ -5,11 +5,13 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import required_report_bytes
+
 from scripts.phase_component_comparison import grating_measurement, compare
 
 
 def check(full,mirror):
-    records=[json.loads(path.read_text()) for path in (full,mirror)]
+    records=[json.loads(required_report_bytes(path)) for path in (full,mirror)]
     first,second=[grating_measurement(path) for path in (full,mirror)]
     np.testing.assert_array_equal(first['w'],second['w'])
     if first['case_key']!=second['case_key'] or first['r']!=second['r']:

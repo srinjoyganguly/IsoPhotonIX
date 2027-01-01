@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 
 import numpy as np
+
+from backend.dataset_catalog import required_report_bytes
 from scipy.interpolate import RegularGridInterpolator
 
 from scripts.qualify_fiber_apertures import ROOT, sha
@@ -14,7 +16,7 @@ Z_LO,Z_HI=-.30,.75
 
 
 def native(path,cache):
-    r=json.loads(path.read_bytes())
+    r=json.loads(required_report_bytes(path))
     file=path.parent/r.get('arrays_file','arrays.npz')
     archive=file if file.exists() else cache/(r['arrays_sha256']+'.npz')
     if not r['passed'] or sha(archive)!=r['arrays_sha256']:

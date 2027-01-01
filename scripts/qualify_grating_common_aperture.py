@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import required_report_bytes
+
 from scripts.qualify_fiber_apertures import ROOT, sha
 
 PROTOCOL = ROOT / "docs/verification/finite-fiber-common-aperture-protocol.json"
@@ -36,7 +38,7 @@ def projections(fields, bounds):
 
 
 def geometry(path, scored, cache):
-    report = json.loads(path.read_bytes())
+    report = json.loads(required_report_bytes(path))
     case = next(c for c in scored if c["arrays_sha256"] == report["arrays_sha256"])
     if not report["passed"] or report["actual_device"] != "cuda:0":
         raise ValueError("Require a completed native CUDA acquisition.")

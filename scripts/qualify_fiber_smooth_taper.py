@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 
 import numpy as np
+
+from backend.dataset_catalog import required_report_bytes
 from scipy.optimize import brentq, root
 
 from scripts.calibrate_finite_grating import grid
@@ -127,7 +129,7 @@ def main(receipts,cache):
     analytic_gate=abs(mapped-analytical)<=.01
     tables={};deltas={};flat={};terminal={}
     for mesh,path in zip((20,22),receipts,strict=True):
-        receipt=json.loads(path.read_bytes())
+        receipt=json.loads(required_report_bytes(path))
         if receipt['settings']['resolution']!=mesh or receipt['settings']['geometry']!='lumerical':
             raise ValueError('Unexpected measured archive.')
         file=path.parent/receipt.get('arrays_file','arrays.npz')

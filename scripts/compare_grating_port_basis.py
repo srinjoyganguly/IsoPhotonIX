@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from backend.dataset_catalog import analysis_archive
+from backend.dataset_catalog import analysis_archive, required_report_bytes
 import re
 import struct
 import zipfile
@@ -90,7 +90,7 @@ def project_basis(path):
 
 
 def basis_check(receipt, vendor, axes, fields):
-    row=json.loads(receipt.read_text())
+    row=json.loads(required_report_bytes(receipt))
     if not row['passed'] or row['actual_device']!='cuda:0' or row['settings']['geometry']!='lumerical':
         raise ValueError('Input must be a qualified native Lumerical grating.')
     arrays=analysis_archive(receipt.parent/row.get('arrays_file','arrays.npz'))

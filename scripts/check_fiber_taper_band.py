@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import required_report_bytes
+
 from scripts.qualify_fiber_apertures import ROOT, sha
 from scripts.qualify_fiber_smooth_taper import local_index, model, study
 
@@ -18,7 +20,7 @@ def compare(paths, cache):
     monochrome = json.loads(locked.read_bytes())
     native = {}
     for path in paths:
-        report = json.loads(path.read_bytes())
+        report = json.loads(required_report_bytes(path))
         case = next(c for c in verified["cases"] if c["arrays_sha256"] == report["arrays_sha256"])
         archive = path.parent / report.get("arrays_file", "arrays.npz")
         if not archive.is_file():

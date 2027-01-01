@@ -1,17 +1,21 @@
 """Score source-bound finite-grating fields on common physical port planes."""
 import argparse
+import hashlib
 import json
 import tempfile
 from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import required_report_bytes
+
 from scripts.phase_component_comparison import compare, grating_measurement, optical_sfile
 from scripts.qualify_fiber_apertures import PROTOCOL, ROOT, evaluate, sha
 
 
 def read(path, cache, vendor, commercial):
-    raw = json.loads(path.read_text())
+    body = required_report_bytes(path)
+    raw = json.loads(body)
     if raw['case_id'] != 'finite-grating-3d':
         raise ValueError('Expected an original finite-grating receipt.')
     name = raw.get('arrays_file', 'arrays.npz')
@@ -22,7 +26,7 @@ def read(path, cache, vendor, commercial):
     else:
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            (base/'report.json').symlink_to(path.resolve())
+            (base/'report.json').write_bytes(body)
             (base/name).symlink_to((cache/(raw['arrays_sha256']+'.npz')).resolve(strict=True))
             measured = grating_measurement(base/'report.json')
     aperture = evaluate(path, cache)
@@ -39,7 +43,7 @@ def read(path, cache, vendor, commercial):
     field_crops = aperture['crops']
     result = dict(geometry=geometry, mesh=measured['r'], material=aperture['material'],
                   wavelength_um=wavelengths.tolist(), valid_bins=valid.tolist(),
-                  arrays_sha256=measured['sha'], receipt_sha256=sha(path),
+                  arrays_sha256=measured['sha'], receipt_sha256=hashlib.sha256(body).hexdigest(),
                   stages={}, planes=measured['info'],
                   native_S11_S21_real=s.real.tolist(), native_S11_S21_imag=s.imag.tolist(),
                   native_S11_S21_power=(abs(s)**2).tolist(),

@@ -242,3 +242,11 @@ def historical_report_bytes(path):
         data = BytesIO()
         _verify(stream, row, data)
         return data.getvalue()
+
+
+def required_report_bytes(path):
+    """Resolve a mandatory analysis input, including offline copies of published reports."""
+    data = historical_report_bytes(path)
+    if data is None:
+        raise FileNotFoundError(path)
+    return data

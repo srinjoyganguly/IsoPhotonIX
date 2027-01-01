@@ -27,7 +27,21 @@ class CalibrationRefinements(unittest.TestCase):
             self.assertEqual(historical_report_bytes(path),raw)
             self.assertEqual(hashlib.sha256(raw).hexdigest(),row["sha256"])
             count += 1
-        self.assertGreaterEqual(count,6)
+        self.assertGreaterEqual(count,10)
+
+    def test_mandatory_input_preserves_bytes_and_missing_files_fail(self):
+        from backend.dataset_catalog import required_report_bytes
+        with TemporaryDirectory() as folder:
+            local = Path(folder)/"report.json"
+            with self.assertRaises(FileNotFoundError):
+                required_report_bytes(local)
+            local.write_bytes(b'{"report":1}\r\n')
+            self.assertEqual(required_report_bytes(local),local.read_bytes())
+        protocol = json.loads((BASE/"finite-fiber-smooth-taper-holdout-protocol.json").read_bytes())
+        import hashlib
+        for item in protocol["inputs"]:
+            data = required_report_bytes(BASE/item["path"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(),item["sha256"])
 
     def test_exposed_grating_meshes_have_source_and_field_evidence(self):
         catalogue=collect(BASE)

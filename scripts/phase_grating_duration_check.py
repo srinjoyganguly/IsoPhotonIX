@@ -1,15 +1,18 @@
 """Register an extended Tidy grating run and check its entire original detector prefix."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 
-from scripts.phase_component_comparison import analyze, file_sha
+from backend.dataset_catalog import analysis_archive, required_report_bytes
+
+from scripts.phase_component_comparison import analyze
 
 
 def compare_duration(original, extended):
-    reports=[json.loads(p.read_text()) for p in (original,extended)]
+    reports=[json.loads(required_report_bytes(p)) for p in (original,extended)]
     old,new=reports
     settings=dict(new['settings'])
     if (settings.pop('resolve_weak_return',False) is not True or settings!=old['settings']
@@ -34,7 +37,7 @@ def compare_duration(original, extended):
     check('device_sample_times_fs',history0['time_fs'],history1['time_fs'][:count])
     for key in ('registered_real','registered_imag'):
         check(key,history0[key],history1[key][:count])
-    with np.load(original.parent/old.get('arrays_file','arrays.npz'),allow_pickle=False) as a, np.load(extended.parent/new.get('arrays_file','arrays.npz'),allow_pickle=False) as b:
+    with np.load(analysis_archive(original.parent/old.get('arrays_file','arrays.npz')),allow_pickle=False) as a, np.load(analysis_archive(extended.parent/new.get('arrays_file','arrays.npz')),allow_pickle=False) as b:
         for key in ('ref_upper','ref_upper_x_um','ref_upper_y_um','ref_wavelength_um','incident_power','dev_upper_x_um',
                     'dev_upper_y_um','dev_grid_x_um','dev_grid_y_um','dev_grid_z_um','dev_material_yz','dev_material_xy',
                     'dev_material_xz','dev_mode_e','dev_mode_h','dev_mode_neff','ref_source_E','ref_source_H',
@@ -62,8 +65,8 @@ def compare_duration(original, extended):
     delta=np.angle(s1*s0.conj())
     result=measured[1]
     result['duration_control']={
-        'original_report':original.name,'original_report_sha256':file_sha(original),
-        'original_arrays_sha256':old['arrays_sha256'],'extended_report_sha256':file_sha(extended),
+        'original_report':original.name,'original_report_sha256':hashlib.sha256(required_report_bytes(original)).hexdigest(),
+        'original_arrays_sha256':old['arrays_sha256'],'extended_report_sha256':hashlib.sha256(required_report_bytes(extended)).hexdigest(),
         'source_and_detector_prefix_bit_identical':all(r['bit_identical'] for k,r in prefix.items() if k!='dev_energy'),
         'all_checked_prefix_data_bit_identical':all(r['bit_identical'] for r in prefix.values()),
         'original_time_fs':history0['time_fs'][-1],'extended_time_fs':history1['time_fs'][-1],

@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from backend.dataset_catalog import analysis_archive
+from backend.dataset_catalog import analysis_archive, required_report_bytes
 
 import numpy as np
 
@@ -21,7 +21,7 @@ def read(path):
     else:
         receipt, arrays = path, path.with_name(path.stem+"-arrays.npz")
     arrays=analysis_archive(arrays)
-    report = json.loads(receipt.read_text())
+    report = json.loads(required_report_bytes(receipt))
     if not report["passed"] or file_hash(arrays) != report["arrays_sha256"]:
         raise ValueError(f"Unqualified grating receipt or changed fields: {receipt}")
     return report, arrays

@@ -1,9 +1,12 @@
 """Open the locked coarse-mesh smooth-taper predictions against the two original 3D field archives."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
+
+from backend.dataset_catalog import required_report_bytes
 
 from scripts.qualify_fiber_apertures import ROOT, sha
 from scripts.qualify_fiber_taper_fields import check_limits, native, pair
@@ -22,10 +25,11 @@ def check(cache):
     terminal = {}
     for item in protocol["inputs"]:
         path = EVIDENCE / item["path"]
-        if sha(path) != item["sha256"]:
+        body = required_report_bytes(path)
+        if hashlib.sha256(body).hexdigest() != item["sha256"]:
             raise ValueError("Held-out receipt differs from its registered source.")
         paths.append(path)
-        record = json.loads(path.read_bytes())
+        record = json.loads(body)
         m = record["settings"]
         if m.get("grating_domain") != "mirror-y" or m.get("grating_material_model") != "direct-yee":
             raise ValueError("Expected the same mirrored device and direct-cell model.")

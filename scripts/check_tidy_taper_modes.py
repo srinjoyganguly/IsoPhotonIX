@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 
 import numpy as np
+
+from backend.dataset_catalog import required_report_bytes
 from scipy.optimize import root
 
 from scripts import calibrate_finite_grating as grating
@@ -41,7 +43,7 @@ def matched_pole(mesh, epsilon, lower, upper, match_index, seed):
 
 
 def column(path):
-    r = json.loads(path.read_bytes())
+    r = json.loads(required_report_bytes(path))
     m = r["settings"]
     mesh = m["resolution"]
     if r["actual_device"] != "cuda:0" or not r["passed"] or (m["geometry"], m["grating_domain"], m["grating_material_model"]) != ("tidy3d", "mirror-y", "direct-yee"):

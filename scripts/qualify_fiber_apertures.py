@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import required_report_bytes
+
 from backend.adapters.fdtdx_ports3d_adapter import modal_amplitudes
 from scripts.calibrate_finite_grating import normal_flux, return_window_status
 from scripts.lumerical_grating3d import reflected_fiber_amplitude
@@ -41,7 +43,8 @@ def readout(report, archive, trim, axis):
 
 
 def evaluate(path, cache):
-    report = json.loads(path.read_bytes())
+    body = required_report_bytes(path)
+    report = json.loads(body)
     if report['case_id'] != 'finite-grating-3d' or report['actual_device']!='cuda:0':
         raise ValueError('Require a native finite-width NVIDIA grating.')
     ref = report['stages']['reference']
@@ -85,7 +88,7 @@ def evaluate(path, cache):
                                   retained_incident_fraction=(cropped_inc/inc).tolist(),
                                   return_absolute_change=return_delta.tolist(),
                                   aperture_pass=((abs(guide_delta)<=.005)&(abs(incident_delta)<=.005)&(return_delta<=.001)).tolist()))
-    return dict(receipt_sha256=sha(path), arrays_sha256=sha(original), geometry=report['settings']['geometry'],
+    return dict(receipt_sha256=hashlib.sha256(body).hexdigest(), arrays_sha256=sha(original), geometry=report['settings']['geometry'],
                 cells_per_um=report['settings']['resolution'], material=report['settings'].get('grating_material_model','volume-average'),
                 wavelength_um=fields['ref_wavelength_um'].tolist(), power=power.tolist(), return_power=(abs(returned)**2).tolist(),
                 strict_all_crops_pass=np.all([r['aperture_pass'] for r in crops],axis=0).tolist(),

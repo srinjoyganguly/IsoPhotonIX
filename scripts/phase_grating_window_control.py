@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from backend.dataset_catalog import analysis_archive, required_report_bytes
+
 from scripts.phase_component_comparison import analyze, compare, file_sha
 
 
@@ -14,15 +16,15 @@ def check(current_path, previous_path, previous_registry, vendor_file=None):
     windows = current_sample['registered_return_time_history']
     if windows is None:
         raise ValueError('This comparison requires a measured return time history.')
-    old = json.loads(previous_path.read_text())
+    old = json.loads(required_report_bytes(previous_path))
     archival_scan = json.loads(previous_registry.read_text())
-    source = json.loads(current_path.read_text())
+    source = json.loads(required_report_bytes(current_path))
     if source['settings']!=old['settings'] or source['arrays_sha256']==old['arrays_sha256']:
         raise ValueError('Expected a fresh acquisition of the same physical, numerical and aperture settings.')
     samples=[s for s in archival_scan['native_samples'] if s['native_receipt']==previous_path.name]
     if len(samples)!=1 or samples[0]['arrays_sha256']!=old['arrays_sha256']:
         raise ValueError('Prior registered observation does not match the requested numerical archive.')
-    if file_sha(previous_path.parent/old['arrays_file'])!=old['arrays_sha256']:
+    if file_sha(analysis_archive(previous_path.parent/old['arrays_file']))!=old['arrays_sha256']:
         raise ValueError('Prior numeric archive has changed.')
     prior=samples[0]
     if prior['physical_model']!=current_sample['physical_model'] or archival_scan['vendor']!=current['vendor']:
