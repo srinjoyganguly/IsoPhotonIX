@@ -22,6 +22,18 @@ async function inspect(page,base,dir,id) {
   await label('Recent 3D run').selectOption(id);
   await canvas.waitFor();
   const v=await get('volume');
+  const placement=label('Native Meep placement');
+  const native=v.metadata.meep_backend;
+  if(native){
+    assert.equal(native.name,'cuda');
+    const text=await placement.innerText();
+    assert.ok(text.includes(native.backend_steps+' native steps'));
+    assert.match(text,/0 fallback steps/);
+    assert.match(text,/1 upload · 1 download\b/);
+  } else assert.equal(await placement.count(),0);
+  const cost=await label('Measured field simulation cost').innerText();
+  assert.ok(cost.includes(v.metadata.performance.synchronized_step_seconds.toFixed(3)+' s'));
+  assert.equal(cost.includes('CUDA event time'),v.metadata.performance.cuda_event_elapsed_seconds!=null);
   const peak=v.field_peaks_by_component.Ey;
   assert.ok(peak>0);
   const section=(plane,i)=>get('slice?plane='+plane+'&index='+i+'&component=Ey');

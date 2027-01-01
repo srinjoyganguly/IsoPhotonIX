@@ -14,3 +14,10 @@
 
 .study3d-preset { display:grid; gap:4px; flex-basis:100%; justify-items:start; }
 .study3d-preset small { color:#a4bacb; font-size:10px; line-height:1.4; }
+
+.field-run {margin-bottom:16px;border:1px solid var(--line,#324c5e);border-radius:6px;background:var(--soft,#162837);padding:10px 12px;color:var(--muted,#bdd2e1);font-size:12px;line-height:1.55;font-variant-numeric:tabular-nums}
+.field-run>div {display:flex;flex-wrap:wrap;gap:4px 18px}
+.field-run>div+div {border-top:1px solid var(--line,#324c5e);margin-top:7px;padding-top:7px}
+.field-run strong {color:var(--accent,#79e3cb)}
+.field-run b {color:var(--ink,#edf7ff);font-weight:600}
+.field-run .fallback {color:var(--danger,#ffb687);font-weight:650}

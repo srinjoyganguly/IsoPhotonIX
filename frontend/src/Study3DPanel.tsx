@@ -162,10 +162,20 @@ export function VolumeSlices({ job }: { job: { id: string; result?: Record<strin
   // newly selected plane/component/index, even for that intermediate render.
   const matchingSlice = slice?.plane === plane && slice.component === component && slice.index === selectedIndex ? slice : null;
   return <div className="volume3d-results">
-    {native && <p aria-label="Native Meep placement">Meep CUDA · {native.backend_steps} native steps · {native.fallback_steps} fallback steps · {native.uploads} uploads · {native.downloads} downloads</p>}
-    {performance && <p aria-label="Measured field simulation cost">{performance.cells.toLocaleString()} cells · {performance.steps.toLocaleString()} time steps ·
-      {' '}{performance.synchronized_step_seconds.toFixed(3)} s synchronized stepping
-      {performance.cuda_event_elapsed_seconds!=null && <> · {performance.cuda_event_elapsed_seconds.toFixed(3)} s GPU clock</>}</p>}
+    {(native || performance) && <div className="field-run">
+      {native && <div role="group" aria-label="Native Meep placement">
+        <strong>Meep CUDA</strong><span>{native.backend_steps} native steps</span>
+        <span className={native.fallback_steps ? 'fallback' : ''}>{native.fallback_steps} fallback {native.fallback_steps===1?'step':'steps'}</span>
+        <span>{native.uploads} {native.uploads===1?'upload':'uploads'} · {native.downloads} {native.downloads===1?'download':'downloads'}</span>
+      </div>}
+      {performance && <div role="group" aria-label="Measured field simulation cost">
+        <span><b>{performance.cells.toLocaleString()}</b> cells</span>
+        {native?.backend_steps!==performance.steps && <span>{performance.steps.toLocaleString()} time steps</span>}
+        <span><b>{performance.synchronized_step_seconds.toFixed(3)} s</b> synchronized stepping</span>
+        {performance.cuda_event_elapsed_seconds!=null && <span title="Elapsed time between CUDA events includes waits and can overlap the stepping time.">
+          <b>{performance.cuda_event_elapsed_seconds.toFixed(3)} s</b> CUDA event time</span>}
+      </div>}
+    </div>}
     <div className="slice3d-header"><div><h3>Actual 3D fields</h3><p>Final solver snapshot{typeof time === 'number' ? ` · ${time.toFixed(2)} fs` : ''} · slices through the saved volume</p><p>Exploratory grid · Commercial solver agreement: not validated</p></div><span className="viewport-badge">COMPUTED</span></div>
     <div className="slice3d-controls">
       {!linked && <label>Plane<select aria-label="3D slice plane" value={plane} onChange={event => { setPlane(event.target.value as Plane); setIndex(null); setPoint(null); }}><option value="xy">XY · z normal</option><option value="xz">XZ · y normal</option><option value="yz">YZ · x normal</option></select></label>}
