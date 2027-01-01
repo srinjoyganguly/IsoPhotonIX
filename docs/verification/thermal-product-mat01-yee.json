@@ -1,0 +1,4 @@
+{
+ "prior":"65517c44ccaec6c802e1f2b5239b347fa401c22e0f45eba7cba1687cbc252579",
+ "control":"Separate diagnosis after seeing the nine-bin CPU failure. Preserve the raw r160 and r320 project scores. Predict the centred 224 nm film using an infinite 1D Yee recurrence with exact dual cell fractions, discrete Lorentz response, numerical exterior phase and original amplitude reference planes. Require both raw complex amplitudes within 1e-6 on all bins at both resolutions. Test the unfitted complex extrapolation (4*fine-coarse)/3 against the same continuum limits, recomputing R,T,A from amplitudes. No change to the app ceiling and no extrapolated substitution for a measured point."
+}
