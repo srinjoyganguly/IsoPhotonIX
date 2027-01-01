@@ -1,0 +1,7 @@
+{
+ "question": "Can direct native detectors reproduce the successful stride-one calibration? Rerun only the sheet straights on the original 6 um cube for r=32,40 and widths 500,460 nm. Keep 5 um apertures, two epochs, tensor, exact currents and native h=2r. No injection of reconstructed samples. Retain both complex buffers and native coefficients at both planes.",
+ "require": "At every plane and epoch require direct vs reconstructed relative complex norm <=1e-8 separately on E,H, native flux and forward coefficient power <=1e-8 relative and k vs signed mode <=1e-5 relative. Apply the unchanged physical-plane tests to the original stride-one fields with direct powers. Require |change from reconstructed delta T|<=1e-8 in both directions. This verifies the straight calibration only.",
+ "receiver": "3c36328851fc8dedea639f1fb851f9f21025ef6183f4d26353b502a26b6f0f62",
+ "worker": "6c140a83fb2f09a946c41b6a1dd378875a3e4b6b20cf905f0def377d44357d0e",
+ "clock": "Require original source planes including the half-cell H shift, all six axial cuts, bulk values, analytic staggered material within 1e-8, registered cut masks within 1e-6, source readback equality, time step and step counts and exact epoch times. Save raw complex E and H separately from the derived k and alpha outputs."
+}
