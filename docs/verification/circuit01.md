@@ -60,3 +60,21 @@ PY
 ```
 
 The first 16-cell/µm pilot reached its aggregate settling rule at 176 µm/c, but its conservative four-port bound was 0.00602 against 0.002. The separate [joint clock](circuit01-clock.txt) resumed at 128 µm/c. It reproduced all 52 arrays at the old stop, still exceeded the four-port threshold and qualified at 216 µm/c. One early bytewise review failed. Two subsequent replays matched the stored digest. Two interrupted 20-cell/µm jobs resumed from verified states. All 26 and 15 prefix samples respectively matched, including six and three recomputed samples. Their cause is unknown. A shell error after completing the second review was separately rechecked. The [shorter restart interval](circuit01-clock16.txt) preserves both settling rules. Across the eight accepted time windows the worst terminal four-port increment was 0.001808.
+
+## Which propagation constants can the circuit use?
+
+The [fixed-frequency experiment](circuit01-conforming-protocol.json) tests precisely aligned silicon interfaces. It includes 435 full-vector Yee solves and 72 independent second-order triangular finite-element solves. Both methods use continuous axial propagation. In the [original comparison](circuit01-conforming.json.gz), all 3,504 unwrapped 19 µm phase differences meet 0.12 rad. The largest errors are 0.03908 rad against finite elements, 0.01135 rad across adjacent refinements and below 6 × 10⁻¹² rad across box, offset span and quarter-offset controls. The result is specific to meshes that move with the interfaces.
+
+A stable propagation constant can still have a poor reconstructed electric field. The original full-curl residual exceeded 10⁻⁸ at 184 stages, reaching 5.36 × 10⁻⁸. Recovering the longitudinal field from [discrete Gauss law](circuit01-gauss.txt) left eight failures, as high as 1.75 × 10⁻⁸. After seeing two nominal failures we registered [one inverse iteration on either side of each unchanged propagation constant](circuit01-residual.txt). Both shifted solves pass on the eight misses and three homogeneous checks. The largest refined residual is 1.88 × 10⁻¹¹, with relative field changes below 5.19 × 10⁻¹². The [separate refined check](circuit01-residual.json.gz) preserves the original failed checks and uses the same 10⁻⁸ tolerance.
+
+For an ideal matched 4 µm pair at 1550 nm, the cross powers from the two modal phase rates are as follows. Width changes are synthetic. Pitch stays at 624 nm.
+
+| Width / gap (nm) | Finest Yee | Finest finite elements |
+|---|---:|---:|
+| 500 / 124 | 0.082302 | 0.082199 |
+| 477 / 147 | 0.074987 | 0.074891 |
+| 523 / 101 | 0.096413 | 0.096293 |
+
+Substituting either solver's nominal rates into the original length prediction passes only 4/48 signed and 14/48 power tests. Correct straight modes leave the transfer failure unresolved.
+
+Use the existing FEMwell 0.1.12 and scikit-fem 12.0.2 validation path alongside the CPU environment. Two early f7 attempts reached a virtual-address cap during allocations. The identical retry measured 1,433,604 KiB peak resident memory with a resident guard. All completed stages peaked at or below 1,442,672 KiB. To regenerate the fields, run `python -m scripts.circuit01 KEY` for y0 through y434 and f0 through f71. Run `python -m scripts.review_circuit01 rates` for the original and Gauss checks. On the retained original archives `python -m scripts.review_circuit01 check` verifies the transfer and `python -m scripts.refine_circuit01 check` independently recomputes both shifted solves and checks each retained field exactly.
