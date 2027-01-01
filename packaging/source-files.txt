@@ -101,7 +101,7 @@ docs/verification/fdfd-evanescent-meep-boundary-protocol.json
 docs/verification/fdfd-evanescent-meep-protocol.json
 docs/verification/fdfd-evanescent-meep.json
 docs/verification/fdfd-periodic-cli.json
-docs/verification/fdfd-periodic-independent.json
+docs/verification/fdfd-periodic-independent.json.gz
 docs/verification/fdfd-periodic-protocol.json
 docs/verification/fdfd-periodic-refinement-protocol.json
 docs/verification/fdfd-periodic-refinement.json
@@ -109,7 +109,7 @@ docs/verification/fdfd-periodic-replays.json
 docs/verification/fdfd-periodic-studio.json
 docs/verification/fdtdx-fixed-current-protocol.json
 docs/verification/fdtdx-lorentz-cpu-exports.json
-docs/verification/fdtdx-lorentz-fixed-current-cpu.json
+docs/verification/fdtdx-lorentz-fixed-current-cpu.json.gz
 docs/verification/fdtdx-lorentz-fixed-current-gpu.json
 docs/verification/fdtdx-lorentz-gpu-exports.json
 docs/verification/fdtdx-lorentz-layout-protocol.json
@@ -143,7 +143,7 @@ docs/verification/independent-sem-index-protocol.json
 docs/verification/independent-sem-index.json
 docs/verification/installed-guides-studio.json
 docs/verification/material-film-interface-protocol.json
-docs/verification/material-film-interfaces.json
+docs/verification/material-film-interfaces.json.gz
 docs/verification/material-fit-independent-silicon.json
 docs/verification/material-fit-refinement-protocol.json
 docs/verification/material-library-cpu-replays.json

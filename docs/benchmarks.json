@@ -281,7 +281,7 @@
         "Meep CPU"
       ],
       "protocol": "verification/material-film-interface-protocol.json",
-      "result": "verification/material-film-interfaces.json",
+      "result": "verification/material-film-interfaces.json.gz",
       "scope": "Four native meshes, two oscillatory material fits, field amplitudes, powers and source-data transfer matrix."
     },
     {
@@ -312,7 +312,7 @@
         "Meep CPU"
       ],
       "protocol": "verification/fdfd-periodic-protocol.json",
-      "result": "verification/fdfd-periodic-independent.json",
+      "result": "verification/fdfd-periodic-independent.json.gz",
       "scope": "39 lossless periodic calculations with exact discrete exterior boundaries. Four of 69 initial checks failed."
     },
     {
@@ -378,7 +378,7 @@
         "Meep CPU"
       ],
       "protocol": "verification/fdtdx-fixed-current-protocol.json",
-      "result": "verification/fdtdx-lorentz-fixed-current-cpu.json",
+      "result": "verification/fdtdx-lorentz-fixed-current-cpu.json.gz",
       "scope": "Magnitude improves at two registered meshes. Finer-grid phase remains outside the 0.18 rad limit."
     },
     {

@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # These original JSON identities travel in the installed source archive as well.
 PACKED = {
+    "verification/fdfd-periodic-independent.json.gz": "9fb344e81935bf75782558e3447cf8eda203f5b962e4f6c3e00b51690173eada",
+    "verification/fdtdx-lorentz-fixed-current-cpu.json.gz": "8d33d70a342a921e799501b31a1d82940e42a8303db612ca2298eb9f6b3452b7",
+    "verification/material-film-interfaces.json.gz": "b05622a9697315bf57d821a6e29762912963cbe00e3e2a274e629ef994af8e5f",
     "verification/grating-xz-sampling.json.gz": "ef35f68b3586d0bad8384c7e5352445c3b3dcbb383fd4ca44f97ead8e0114ff2",
     "verification/planar-eme.json.gz": "65e8b31b6e4bc6f0ada3f5dd48e8608bca9cc429ebf353991e66711ac0f41a64",
     "verification/dbr-loss.json.gz": "f1d855293bc8476eee2ec898a56adf9a0dabed2cff958ca8df016e1e909d50ce",

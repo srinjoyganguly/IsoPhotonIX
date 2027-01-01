@@ -350,3 +350,6 @@ test-results/
 /docs/verification/electrostatic-cross-section.json
 /docs/verification/ring-loaded-return-paths.json
 /docs/verification/grating-xz-sampling.json
+/docs/verification/fdfd-periodic-independent.json
+/docs/verification/fdtdx-lorentz-fixed-current-cpu.json
+/docs/verification/material-film-interfaces.json
