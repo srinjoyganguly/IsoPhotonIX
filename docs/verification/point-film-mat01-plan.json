@@ -1,0 +1,9 @@
+{
+ "finding":"Before evaluating the original reports, all Ex DFTs on odd meshes were zero in the centred runs. Reference flux was positive and scoring stopped on non-finite values. The public CLI at r319 exited 1. On a separate vacuum pilot at 63 and 64 cells/um, the default point vanished on a half-integer and the Yee point on an integer.",
+ "preserve":"Keep all 22 centred runs and all eight shifted controls. Mark missing observations unavailable in every original denominator. Publish separate diagnostics. Original masks and thresholds remain binding. Record every raw acquisition digest.",
+ "control":"At 45 C repeat unshifted 319,320,435,441,443 and both shifted offsets on 441 and 443. Same CPU double PyMeep 1.35.0, configuration, geometry, clocks and coordinates. Capture a default point and a two-cell DFT span at the same positions, and on odd meshes the mean of the two Ex samples on a one-cell Yee span. Require the centred two-cell result to equal the two-node mean on odd meshes or the original point on even meshes, to 1e-10 relative to peak field. Require signed flux to agree with the original within 1e-10 absolute. Retain every zero reading. Apply the original nine-bin 0.002 optical, 1e-6 prediction and validity tests separately to all corrected runs. Do not increase the app resolution limit.",
+ "application":"If the controls agree, take the central sample in the two-cell span for odd r only. Keep the existing even acquisition. Verify r319 and 320 through the ordinary project runner against both independent measurements, including drift and reference planes, and retain all optical failures. Test a heating example at adjacent odd and even grids. Reject missing reference spectra before division.",
+ "adapter":"31e2b9bd8da246864e73a655315484a4f45410c980d11e4707aad661056bf1f2",
+ "centred":"cc94705f9ec40a57082037a0b21c4f51b1d36095efd7723580ce7244d53b7a04",
+ "shift":"786b277a8666a04173a58f9a41b0eead10ab09b6f132861e7af880ad6509ddf7"
+}
