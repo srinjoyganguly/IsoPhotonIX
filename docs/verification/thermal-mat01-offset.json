@@ -1,0 +1,5 @@
+{
+ "input":"ad8179088d133e22f67daea5fb28c3630237bd0994bb63c86b26d3c45f3f80ad",
+ "diagnosis":"After the registered raw scores, before any offset calculation. Retain all failures. Can an unknown constant background alone account for the difference in normalised shapes? For each period take block 6 (40 to 45 ns on the short scale) as a second calibration, then test every other available block including 7. Compute (Y_i-Y_6)/(Y_0-Y_6), with positive denominator required. Compare both periods and both closed-form responses under the original shift combinations and 0.05 tolerance. Require all available comparisons across shifts and extraction choices. No new holdouts, no offset correction or assertion of an actual baseline.",
+ "separate":"Within each extraction and period, test existence of a single positive scale p over all available blocks, including block 6 and all timing shifts, with |Y_i/Y_0 - [1+p(exp(-D q² Δt_i)-1)]| <=0.05 simultaneously. Check both candidate rates and their doubles. This feasibility test is retrospective and gives no measurement interval or extrapolation."
+}
