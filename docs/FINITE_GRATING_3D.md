@@ -220,3 +220,29 @@ With a 40 nm resampling pitch, no zero padding and normalisation by incident pro
 At all five wavelengths each conditional interval allowed at least one value within tolerance throughout the ±0.08 dB reading range. Padding and resampling change an endpoint by more than 0.2 percentage points at 1525 and 1550 nm. No new field was propagated for this test. It cannot constrain energy outside the measured aperture or the difference between the numerical operators.
 
 [Measured inputs and derivation](verification/launch-pair01.md) · [All 40 intervals, complex rows and checks](verification/launch-pair01.json.gz). Reproduce from the repository root with the two native references and device archives present using `python -m scripts.launch_pair01 /tmp/launch-pair.json.gz` in the FDTDX environment with Tidy3D 2.11.2.
+
+## Does a larger beam explain the short-wavelength discrepancy?
+
+We moved the side boundaries and then widened the source on the same [31,692,500-cell grid](verification/span01.md). Widening it improved the incident Gaussian match in 20/20 comparisons. It also increased the incident flux after accounting for the common field gain (0.993636). The last column tests whether this extra incident power alone explains the change in guide efficiency. It subtracts the predicted wide efficiency, holding guided amplitude fixed after removing that gain. Errors are in percentage points.
+
+| nm | Fixed % | Wide % | Wide minus Tidy3D | Wide minus prediction |
+|---:|---:|---:|---:|---:|
+|1500|9.5881|9.3919|+2.2815|−0.00118|
+|1525|27.3633|26.7982|+0.8935|−0.00851|
+|1550|36.6519|35.9153|−2.1036|+0.00796|
+|1575|26.0605|25.5292|−1.9190|−0.00245|
+|1600|12.2127|11.9670|−0.1609|+0.00233|
+
+[All five predictions](verification/span01-result.json.gz) pass 0.2 points. [Complex fields](verification/span01-fields.json.gz) still change. Guide phase moves by up to 0.00144 rad, complex return by 0.003224 and eligible return phase by 0.01165 rad. The nominal 2 point comparison drops from 4/5 to 3/5, and from 3/5 to 2/5 throughout the ±0.08 dB reading interval. The new miss at 1550 nm offsets part of the improvement at 1500 nm. The new source still truncates the beam along x.
+
+The [passivity bound](verification/span01-bound.md) allows each complex transmission to change by 0.005. In [all eight analyses](verification/span01-bound.json.gz) at 1500 nm the ideal beam on this plane must deliver at least 8.420% to the guide, above even the upper reading of 7.243%. This excludes exact agreement under those assumptions. The allowed interval still overlaps the 2 point tolerance. Changing pitch or padding moves either exact endpoint by at most 0.01773 points.
+
+Replay from the checkout in the CPU grating environment with `scripts/span01` first on PYTHONPATH. Set OUT to a new directory and QA to the original monitor logs. The last command checks the published result against the native records. The [first trial](verification/span01-restart.md) remains failed. The [history](verification/span01-history.json.gz) records the allocation failure, incomplete clock and unequal energy samples.
+
+```sh
+python -m scripts.review_span01 "$base" "$OUT/result.gz"
+cmp "$OUT/result.gz" docs/verification/span01-result.json.gz
+python -m scripts.audit_span01 "$base" "$QA" "$OUT/result.gz" "$OUT/history.gz"
+python -m scripts.fields_span01 "$base" "$OUT/result.gz" "$OUT/fields.gz"
+python -m scripts.span01_bound "$OUT/bound.gz"
+```
