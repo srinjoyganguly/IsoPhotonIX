@@ -154,13 +154,14 @@ def diagnose(directory, lumerical_file, names):
 
 
 def measured_controls(directory):
+    directory=directory.resolve()
     paths={p for revision in ('v013','v014') for case in ('ring3d','grating3d')
            for p in directory.glob(f'{revision}-{case}-*.json')}
     root=Path(__file__).resolve().parents[1]
     if directory.resolve()==root/'docs/verification':
         paths.update(root/name for name,row in catalog(root).items()
-                     if row.get('role')=='historical native ring measurement'
-                     and Path(name).name.startswith(('v013-ring3d-','v014-ring3d-')))
+                     if row.get('role') in ('historical native ring measurement','historical native grating measurement')
+                     and Path(name).name.startswith(('v013-ring3d-','v014-ring3d-','v013-grating3d-','v014-grating3d-')))
     result=[]
     for path in sorted(paths):
         receipt=historical_report_bytes(path)

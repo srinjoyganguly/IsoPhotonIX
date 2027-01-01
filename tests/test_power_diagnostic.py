@@ -15,6 +15,14 @@ from scripts.diagnose_component_power import gain_interval
 
 
 class PowerDiagnosticTests(unittest.TestCase):
+    def test_registered_controls_include_offline_reports_exactly_once(self):
+        from scripts.diagnose_component_power import measured_controls, NOMINAL
+        base = Path(__file__).resolve().parents[1]/"docs/verification"
+        expected = json.loads((base/"v014-accuracy-gates.json").read_bytes())["records"]
+        paths = measured_controls(base)
+        self.assertEqual(len(paths),len(set(paths)))
+        self.assertEqual({name+".json" for name in NOMINAL+paths},set(expected))
+
     def test_four_port_mapping_and_power_interpretation(self):
         with tempfile.TemporaryDirectory() as directory:
             file = Path(directory)/'vendor.txt'
