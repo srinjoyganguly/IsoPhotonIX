@@ -1,0 +1,5 @@
+{
+ "receipt":"504c5132e8822a96e1b8857e4ce1beb4ded41813b6807767efd1cae42f8e41da",
+ "purpose":"Post-analysis audit of the same source. No new held-out claims. Prior local scalar re-extraction of 2321 scans matched joint masks. Show individual masks independently for both raw and smoothed paths. Verify original ranking, counts, duplicates, repeat comparisons and Wilson bounds.",
+ "files":"Check 61 probe coordinates in the two text files and every metadata label against the hierarchical ring GDS. Rotations differ, so also rank with physical ring centres. Verify dates and primary duplicates by scan clocks. Check every same-name PDF axis and compare plotted wavelength and power endpoints with MAT data to 1e-6 nm and 1e-5 dBm. Three example PDF structures inspected. Keep any failures."
+}
