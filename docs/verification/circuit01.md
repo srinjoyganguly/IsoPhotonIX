@@ -116,3 +116,11 @@ python -m scripts.mix_circuit01 check
 python -m scripts.check_lorentz_circuit01 check
 python -m scripts.cross_circuit01 check
 ```
+
+### Sensitivity to internal reflection
+
+Run `python -m scripts.passive_circuit01` with the [two-mode records](two-mode-weak01.md). This post hoc check reports signed transmissions, returns and parity phases out of 84 each. In each parity let n be squared transmission norm and r the measured reflection. For a reciprocal rank-one completion along the transmitted vector, passivity puts the unknown internal scalar w in a disk centred at −n conj(r)/(1−|r|²) with radius 1−n/(1−|r|²).
+
+The test samples real and imaginary displacements of both signs, equal or opposite between parities. Transmission is proportional to 1/(1−h w₁ w₂), where h is the squared unconjugated product of the two unit through vectors.
+
+The centre and sampled quarter and half radii pass all gates. Eight boundary choices pass only 55–60 returns despite passing every transmission and parity. Triangle inequalities on the feedback denominator cover all transmissions and parities but only 33 returns across the full disk. The remaining 51 bounds are inconclusive. Contract the disk halfway towards −conj(r) and all bounds pass. These per-frequency floating-point estimates add 10⁻¹¹ to amplitude radii. They exclude other internal directions and do not establish broadband passivity or calibration.
