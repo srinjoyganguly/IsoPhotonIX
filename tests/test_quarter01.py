@@ -62,3 +62,58 @@ class QuarterAudit(unittest.TestCase):
             if h!=1:
                 self.assertIn(i,(3,4))
                 self.assertIn(h,(0,2))
+
+    def test_release_drops_only_replaced_template(self):
+        from scripts import cold01
+        import ast
+        import weakref
+        import gc
+
+        class Storage:
+            pass
+
+        def run(release, fresh):
+            arrays=Storage()
+            template=weakref.ref(arrays)
+            state=(0,arrays)
+            if fresh:
+                state=(55296,Storage())
+            if release:
+                arrays=state[1]
+            gc.collect()
+            return template() is None, arrays is state[1]
+
+        self.assertEqual(ast.dump(ast.parse(cold01.RELEASE.strip())),ast.dump(ast.parse("arrays=state[1]")))
+        self.assertEqual(run(False,True),(False,False))
+        self.assertEqual(run(True,True),(True,True))
+        self.assertEqual(run(True,False),(False,True))
+
+    def test_boundary_only_after_third_complete_window(self):
+        from scripts import cold01
+        from pathlib import Path
+        from types import SimpleNamespace
+        from tempfile import TemporaryDirectory
+        from textwrap import dedent
+        from unittest.mock import patch
+        import json
+        import os
+        code=compile(dedent(cold01.BOUNDARY),"<registered-boundary>","exec")
+        with TemporaryDirectory() as folder,patch.dict(os.environ,RING_COLD_BOUNDARY="yes"):
+            base=Path(folder)
+            path=base/"state.json"
+            path.write_text("{}")
+            resume=SimpleNamespace(start=0,file=path,root=base/"restart",proof=lambda:"pilot")
+            inputs=dict(chunk=16,timer=SimpleNamespace(stage_id="trial"),resume=resume,os=os)
+            for step in (18432,36864):
+                exec(code,dict(inputs,state=(step,),first=step//9-16))
+            self.assertFalse((base/"pause.json").exists())
+            row=dict(inputs,state=(55296,),first=6128)
+            with self.assertRaises(ValueError):
+                exec(code,dict(row,state=(55295,)))
+            with self.assertRaises(SystemExit) as paused:
+                exec(code,dict(row))
+            self.assertEqual(paused.exception.code,0)
+            p=json.loads((base/"pause.json").read_bytes())
+            self.assertEqual((p["step"],p["id"],p["manifest"]),(55296,"trial",cold01.digest(path)))
+            with self.assertRaises(ValueError):
+                exec(code,dict(row))
