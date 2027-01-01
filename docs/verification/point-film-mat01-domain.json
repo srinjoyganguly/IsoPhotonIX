@@ -1,0 +1,4 @@
+{
+ "test":"Independent vacuum-only probe test at every integer resolution 16 to 320. Use the 8 um cell, 1 um PML and Ex source/observation positions of the app. One Gaussian with centre 0.97, fwidth 0.5 and cutoff 5, run to time 28. Record native fields each step from 1 inclusive and integrate at 0.97. Check odd centres (two-cell span) and unmodified even points against that integral at both planes to 1e-10 relative. Also report the original point and centred span separately. Require finite nonzero live fields. This tests coordinate registration, not mesh convergence or performance.",
+ "scope":"All registered odd time-domain controls stay mandatory. Investigate any even disagreement separately. Do not substitute a changed solver."
+}
