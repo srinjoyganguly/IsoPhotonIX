@@ -466,3 +466,20 @@ The axial, linear and quadratic rules miss all three registered shifts for every
 A circular path gives equal length per unit angle. We then [required the integration weights](verification/ring-moments01.md) to reproduce the mean and mean square of cos(4θ) on this path. The smallest possible worst error across all windows is 0.29424 nm within meshes but 0.47038 nm between them. The second moment alone forces ≥0.46670 nm between meshes. The bounds use explicit nonnegative witnesses evaluated with rational arithmetic on the numerical coefficients. No such four-direction rule passes all lateral placements. Additional tangents, the actual distribution of offsets, dispersion and coupling remain unresolved.
 
 Use `python -m scripts.ring_between01 datasets output.gz` with the original fields, single-threaded SciPy and a fresh output path.
+
+### Does the isolated bend predict motion on each mesh?
+
+Removing both buses leaves a terminated half-turn and straight leads. On each mesh we measured the change of its signed transmission phase relative to the half-cell vertical origin. The [protocol](verification/arc01.md) subtracts the corresponding change on a straight guide and accounts for the one extra cell in the lead. The comparison with the loaded ring uses both adjacent group indices measured on that mesh, so this checks a change of path phase with the couplers removed. It cannot establish a resonance wavelength independently of loaded-ring data.
+
+| Cells/µm | Vertical change in cells | Loaded displacement (nm) | Bend estimate over eligible windows (nm) | Within 0.30 nm / all |
+| ---: | --- | ---: | ---: | ---: |
+| 24 | ½ → 0 | −5.60 | −5.626 to −5.524 | 36/36 |
+| 24 | ½ → ¼ | −1.30 | −1.340 to −1.311 | 36/36 |
+| 28 | ½ → 0 | +8.60 | +8.663 to +8.761 | 32/36 |
+| 28 | ½ → ¼ | +2.30 | +2.337 to +2.381 | 32/36 |
+
+The [complex amplitudes and all decisions](verification/arc01-score.json.gz) retain nine time gates per direction. For the 28-cell half-offset parent with half-width 15 and shift +1 µm/c the two power ratios are 1.023003 and 1.023002 against a ceiling of 1.02. This invalidates eight comparisons, counting two translations, both directions and two group scales. Of the 136 remaining comparisons the largest error is 0.16084 nm rounded upwards. All 16 full-record sensitivities are within 0.105 nm. The tests share references and windows.
+
+The tighter index test exposes a different limitation. For the zero placement on the coarser mesh, the cubic angular model passes 172/288 predictions to 0.0005 in index even though all 288 phases agree within 0.10 rad. This failure is visible before introducing either bus. The mismatch between meshes remains open.
+
+On the original records use `python -m scripts.review_arc01 docs/verification/ring-quarter01.json.gz result.gz`. The 12 new runs used one NVIDIA device in sequence. Nineteen sensor requests timed out. The 164 valid samples reached 7,406 MiB and 86.9 °C, with gaps up to 108.11 s. True peaks are unknown. To verify the displacements from archived outgoing and incoming amplitudes alone, run `python -m unittest discover -s tests -p test_arc01_score.py`.
