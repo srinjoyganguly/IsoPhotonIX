@@ -514,3 +514,20 @@ class WeakPort(unittest.TestCase):
         t[1,1,1] = 1
         w[1,1,1,0] += .006
         self.assertFalse(metrics(w,t)["ok"])
+
+    def test_wide_receivers(self):
+        from scripts.span_weak01 import score
+        t = [dict(n=[1.5,1.5]),dict(n=[1.4,1.4])]
+        def scan(f):
+            return dict(straight=t,step=[dict(w=w,t=[[f,0]],r=[[.02,0]],late=True) for w in (460,500)])
+        old = scan(1.)
+        from scripts.modal_weak01 import face
+        ref,_ = face(dict(straight=t,step=old["step"][::-1]))
+        a,b = score([old,scan(.998)],ref)
+        self.assertTrue(a["local"] and b["local"])
+        self.assertAlmostEqual(a["mesh"]["errors"][0],.998**2-1)
+        x = scan(.997)
+        self.assertFalse(score([old,x],ref)[0]["local"])
+        for q in (old,x):
+            q["step"].pop()
+        self.assertEqual(len(score([old,x],ref)),1)

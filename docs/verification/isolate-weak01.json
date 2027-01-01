@@ -1,0 +1,8 @@
+{
+ "issue": "After successful automatic replay and h64 stride-one checks for r32/460, GNU time records termination by signal 11 (despite its Exit status field of 0). No h80 result. The log cannot distinguish which subsequent native call failed.",
+ "rule": "Isolate each r,width,h in its own serial process. Retain r32/500 h80 negative control from the full previous run and preserve r32/460 h80 as missing due to signal. Do not repeat this failed arm. Repeat all 2r controls independently. Check r40 h64 in separate workers. Keep all original thresholds and withhold scores using any missing or unverified detector.",
+ "source": "5a79498e1c5680d2ff8cdd7103b3b54c5d57c9ceab9d6e490c09ce35acc1f89d",
+ "record": "cb951c3fa8813aa1ad359ac1a8f5d9fffdff81b40d44225f5b7a7bc55d7aabb1",
+ "log": "5eebab340f07cc432feb104112d2879c5a17e19dd2d3c597a2954700ad36bc30",
+ "time": "9c66dfd1dd3da4e8dc4aed43d02e7794c2602aead95e28e268212ef1f60510a9"
+}
