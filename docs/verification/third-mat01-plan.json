@@ -1,0 +1,9 @@
+{
+ "question": "Only the isolated east Ex receiver fails the r32 two-line native waveform check. Can the extra earlier side line predict this channel, and does retaining the middle branch change the signed detector discrepancy? Retrospective control on the same clearance trajectories. Never replace or relax the earlier tests.",
+ "method": "Use every isolated and loaded r24 and r32 pair, same twelve native Gram states, all 3 windows, 4 receiver groups and both estimators. Run the exact triplet protocol on the enlarged domains. Keep the frequency-sorted branch near .64 cycles/um as primary in every case. Keep all signed growth and solver failures. Also compare to the previously registered two-line offset predictions.",
+ "observations": "Require the registered fit, positivity, symmetry, local and mesh tests. Require <=5% relative L2 per channel on all 45 native forecasts for training and the same disjoint adjacent samples, plus the intervals [0,10) and [10,20) um/c independently. Keep all failures in the denominator. Use the same conditioning, signed power, volume, aperture, 5% phase-average, plane and 10% mesh and pole checks as in the native analysis. Count 80%, 90%, exact signed attribution and stable changes as before. Require positive fitted rates for every line for physical interpretation. No coupling or angular-order inference.",
+ "native": "500e359ff32faaa15852e5d1f2bd9efce7ed15256c92104999bc914ef606fcef",
+ "triplet": "66db5fd0667cc9bacc3454e0b8e497c0b882eafd5af435216d24086ba52f86ae",
+ "previous": "5cdeb6ac3ec873ccb49ad976c8df9379dace493d81cb2581c1f51fd836126be1",
+ "mesh": "9fa7b4dec35d01e2a5f0afefb5b6a55757d3d6ff62084d9b786775fdb3c530d6"
+}
