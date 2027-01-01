@@ -450,3 +450,18 @@ class WeakPort(unittest.TestCase):
         with gzip.open(c.DOC/"cross-weak01.json.gz") as f:
             saved = json.load(f)
         np.testing.assert_allclose(observed["cross"],saved["native"]["cross"],atol=1e-12,rtol=0)
+
+    def test_wall_contrasts(self):
+        from scripts import wall_weak01 as wall
+        a = dict(error=[1e-3,-2e-4],guards=True)
+        b = dict(error=[8e-5,5e-5],guards=True)
+        self.assertTrue(wall.contrast(a,b,True)["credit"])
+        self.assertFalse(wall.contrast(a,b,False)["credit"])
+        self.assertFalse(wall.contrast(a,b|dict(guards=False),True)["credit"])
+        self.assertFalse(wall.contrast(a,b|dict(error=[9e-5,0]),True)["credit"])
+        n = 1.47
+        t = np.exp(2.5j*wall.wire.g.K*n)
+        rows = [[1,0,1,0],[t,0,1,0]]
+        obs = wall.measure([rows,rows],n)
+        np.testing.assert_allclose(obs["error"],0,atol=1e-13)
+        self.assertTrue(obs["guards"])
