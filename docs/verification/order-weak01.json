@@ -1,0 +1,8 @@
+{
+ "failure":"The 12 µm 500 nm r500 slower exterior (454×454 intervals per quadrant) failed in SuperLU column 409474 with MemoryError under a 2900000 KiB virtual limit. Peak RSS 2014560 KiB. Preserve every existing case.",
+ "recovery":"Change only the column reordering inside ARPACK's existing shifted sparse LU solve to MMD_AT_PLUS_A. Retain the matrix, shift, starting vector, all physical and numerical targets, precision, convergence gates and memory cap. Reproduce the two already measured r500 12 µm default-exterior cases with this ordering. Require the original checks, |Δn|≤1e-10 and absolute normalised vector products ≥1−1e-9 for E and H separately before the six outstanding cases. Record new identities, keep the original 12 µm default results in the main series and recheck the pilots at review. Any remaining failure stays open.",
+ "log":"9e233c556acecc31ec36452d267c1f81308a16b57dd8b43fd4cf301deb1dd47c",
+ "time":"faf49febbc7be20d789a41715fdfb3d510abc2bd4331f7a1ee15f1bf7c6bf151",
+ "parent":"6818b28259bca68a5e48e5c2526852f9d263bcbda0f5abf7a3446294e1433a75",
+ "worker":"46bf941468d5ae9bcf78529ea9e22dfee347a730d3f63e0fd518fc4e2d784b1d"
+}
