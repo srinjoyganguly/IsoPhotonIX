@@ -1,0 +1,12 @@
+{
+ "question":"Does assigning the common-grid dielectric rule at the actual Yee sites remove terminal-mask and gain artefacts while retaining the original 3D MPB launch? Separate 500/460 by 220 nm silicon in silica, 1550 nm, r32 and r40 cells/µm. Do not alter original controls. CPU native serial double Meep as in weaksolid30.",
+ "map":"Centred cuboid at each E site with one-cell edges. Harmonic mean permittivity along the component, arithmetic over the other two coordinates. Diagonal approximation, no fitted constants or off-diagonal terms. Evaluate analytically for the abrupt step at x=0. Disable additional callback averaging. First pilot on a different guide. Verify all diagonal and off-diagonal inverse entries against an independent sub-box decomposition within 1e-8 on core, edge and adjacent sites through the interface and around each reference cut. Require the original weaksolid30 scalar terminal and central-stripe agreement ≤1e-6 on both straights and both steps at both resolutions. No stepping if a mask fails.",
+ "source":"Only if maps pass, repeat both native even-even MPB bands, signed joint E/H on the same 101² points versus both references, original light line, frequency, velocity, identity margin and overlap. Require band 1 alone admitted for all four, before any 3D drive. Preserve all failed candidates. Independent prediction for the corresponding discrete guided phase uses the uniform quadrant Maxwell matrix with these analytic diagonal masses, Kd=2 sin(K dt/2)/dt and axial β=2 asin(βd dx/2)/dx, dt=dx/2. Compare 8 and 10 µm PEC boxes, require positive flux, material area error ≤1e-12 µm², signed scores ≥.95, margin ≥.05 and aperture change ≤8e-5. Report index error against the common-grid 72 and changes with pitch against 8e-5. Keep all failures. Do not fit to them. No continuum, junction, transmission or convergence claim from this study.",
+ "pins":{
+ "scripts/measure_weaksolid30.py":"c97250b0af474d529c8b43cb8f2d18465e9552c46699ef262db70f9e5f546990",
+ "scripts/probe_weak_source_dispersion.py":"e2d6493fc642508d561617c4523bdce4ff451652e722a5956f8b56173f4cf0e8",
+ "scripts/measure_weak_index.py":"4458c4845dfa7108a0bb9103252d2d3fe97a9a64d83dc19d3c057072ab355f78",
+ "scripts/measure_vector_step_meep.py":"fadb8b5f0fbaedd5c0dbde0a7861640e0f59b4a0d505e03f01bf493291a0dc0d",
+ "docs/verification/vector-eme-weakgrid30.json.gz":"a00bcc50a4c7d34fa35f9d8d4b284287d26896a8147f7e17b07a4a64bc586c0d"
+ }
+}
